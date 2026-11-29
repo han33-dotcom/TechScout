@@ -30,7 +30,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.scout.catalog import ShopSearch, score
 from app.scout.language import detect, has_scope_note, t
 from app.scout.evidence import Evidence, contains_quote
-from app.scout.tools import Tools
+from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
                               currency_amounts)
 from app.scout.web import SafeWeb
@@ -182,6 +182,7 @@ class RunResult:
     warnings: list[str] = field(default_factory=list)
     observations: list[dict] = field(default_factory=list)
     searches: list[dict] = field(default_factory=list)
+    catalog: dict | None = None   # the catalogue run id and each shop's snapshot age (#305)
 
     def public(self) -> dict:
         return dict(run_id=self.run_id, request=self.request, status=self.status, message=self.message,
@@ -189,7 +190,7 @@ class RunResult:
                     turns=self.turns, tool_calls=self.tool_calls, model_calls=self.model_calls,
                     retailer_requests=self.retailer_requests, seconds=self.seconds, spend=self.spend,
                     fallback=self.fallback, warnings=self.warnings, prompt_version=PROMPT_VERSION,
-                    observations=self.observations, searches=self.searches)
+                    observations=self.observations, searches=self.searches, catalog=self.catalog)
 
 
 class ScoutAgent:
@@ -307,6 +308,7 @@ class ScoutAgent:
             message = deterministic_message(final, offers, detect(request.get('text')))
         if self.scope == 'listed':
             message = with_contract_notes(message, offers, detect(request.get('text')))
+        message = with_catalogue_note(message, tools.searches, shops, detect(request.get('text')))
         status = final.status
         if status == 'clarify' and final.request_kind == 'needs' and final.question:
             # Asking comes first: picks made before the buyer answers are not shown alongside the question.
@@ -319,7 +321,8 @@ class ScoutAgent:
         return RunResult(run_id, request, status, message, final.question, offers,
                          [c.model_dump() for c in final.offers], turns, tools.calls, model_calls,
                          self.web.requests, round(elapsed(), 1), spend, fallback, warnings,
-                         observations=snapshot(evidence, final), searches=tools.searches)
+                         observations=snapshot(evidence, final), searches=tools.searches,
+                         catalog=catalog_record(self.search))
 
 
 def snapshot(evidence: Evidence, final: Final) -> list[dict]:
