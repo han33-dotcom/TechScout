@@ -48,7 +48,7 @@ import re
 import subprocess
 import sys
 from typing import Callable
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 from app.scout import shops as shop_dir
 from app.scout.web import FetchError, SafeWeb
@@ -88,6 +88,7 @@ soundcore'''.split())
 # pressure monitor, a baby monitor), on top of the catalogue's accessory words.
 NOT_OURS = frozenset('''book books paperback hardcover novel edition stories blood pressure baby glucose
 diffuser refill vacuum scale'''.split())
+ISBN = re.compile(r'(?<![0-9])97[89][0-9]{10}(?![0-9])')   # a book's ISBN-13 in a product URL
 NEAR = 50                       # delivery evidence: the delivery word and Lebanon within this many characters
 SAMPLE_PAGES = 3                # sitemap shops: product pages read to prove schema.org prices
 EVIDENCE_PAGES = 6              # contact, delivery and about pages read besides the home page
@@ -398,7 +399,8 @@ class Collector:
         if urls:
             self._listing_robots(record, robots, urls[0])
         products['counted'] = len(urls)
-        named = [u for u in urls if in_our_categories(urlsplit(u).path.replace('-', ' ').replace('_', ' '))]
+        named = [u for u in urls if not ISBN.search(u) and
+                 in_our_categories(unquote(urlsplit(u).path).replace('-', ' ').replace('_', ' '))]
         products['in_categories'] = len(named)
         rng = random.Random(shop_id)
         for url in rng.sample(named, min(SAMPLE_PAGES, len(named))):

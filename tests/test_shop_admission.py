@@ -150,6 +150,17 @@ class ContractTests(Base):
         self.assertTrue(adm.in_our_categories('HP notebook 250 G9'))
         self.assertTrue(adm.in_our_categories('Galaxy Tab S9 tablet'))
         self.assertFalse(adm.in_our_categories('iPhone 15 silicone case'))
+        self.assertFalse(adm.in_our_categories('Xiaomi smart scent diffuser refill'))
+        self.assertTrue(adm.in_our_categories('Xiaomi Redmi Note 14 128GB'))
+        self.assertFalse(adm.in_our_categories('Smart Phone Dumb Phone (book)'))
+        self.assertTrue(adm.ISBN.search('https://books.example/p/Hitchhiking-the-Galaxy/9780345460950'))
+
+    def test_delivery_counts_only_next_to_lebanon(self):
+        text = 'Home Delivery Shop Contact Brands Laptops Phones Tablets Monitors Call us at our store in Beirut'
+        self.assertIsNone(adm.near_quote(text, text.index('Delivery'), text.index('Delivery') + 8))
+        text = 'Great prices. We offer $5 delivery all over Lebanon. Free above $100.'
+        self.assertIn('delivery all over Lebanon', adm.near_quote(text, text.index('delivery'),
+                                                                 text.index('delivery') + 8))
 
     def test_a_rate_limited_robots_txt_is_incomplete_not_failed(self):
         class Busy(Site):
