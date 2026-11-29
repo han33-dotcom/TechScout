@@ -69,9 +69,10 @@ class FetchError(Exception):
 class _SlowDown(FetchError):
     """HTTP 429 from a shop. ``retry_in`` is the pause before the one retry, or None when there is no retry."""
 
-    def __init__(self, retry_in: float | None):
+    def __init__(self, retry_in: float | None, asked: float | None = None):
         super().__init__('RATE_LIMITED', 'the shop asked us to slow down')
         self.retry_in = retry_in
+        self.retry_after = asked   # what the shop's Retry-After asked for, if it sent one
 
 
 @dataclass(frozen=True)
@@ -188,6 +189,7 @@ class _HostState:
     next_at: float = 0.0
     used: int = 0
     interval: float | None = None   # a slower pace for this host after it said "slow down" in this run
+    floor: float = 0.0              # the slowest pace a caller asked for this host (``pace_host``)
     robots: robots_rules.Robots | None = None
     robots_lock: threading.Lock = field(default_factory=threading.Lock)
     robots_retry_at: float = float('-inf')   # robots.txt failed for a passing reason: not asked again before this
@@ -291,6 +293,15 @@ class SafeWeb:
                     state.robots = robots_rules.DISALLOW_ALL
             return state.robots
 
+    def pace_host(self, url: str, interval_s: float) -> None:
+        """Ask this host at most once every ``interval_s`` for the rest of the run (robots.txt included).
+
+        Only ever slows a host down: the pace is the slowest of this, ``min_interval_s``, the robots.txt
+        crawl delay and any "slow down" pacing."""
+        state = self._hosts[_host(url)]
+        with state.lock:
+            state.floor = max(state.floor, float(interval_s))
+
     def host_requests(self, url: str) -> int:
         """Requests charged to this host in this run (robots.txt is not charged)."""
         return self._hosts[_host(url)].used
@@ -341,7 +352,7 @@ class SafeWeb:
             if count:  # robots.txt is paced like any request but not charged to the shop's allowance
                 state.used += 1
             now = self._clock()
-            delay = max(self.min_interval_s, state.interval or 0.0)
+            delay = max(self.min_interval_s, state.interval or 0.0, state.floor)
             if state.robots is not None and state.robots.crawl_delay:
                 delay = max(delay, min(state.robots.crawl_delay, 5.0))
             wait = max(0.0, state.next_at - now)
@@ -408,12 +419,12 @@ class SafeWeb:
         except _SlowDown as first:
             if first.retry_in is None:
                 _note_slowdown(url, self._clock())
-                raise FetchError(first.code, first.reason) from None
+                raise _refused(first) from None
         try:
             return self._once(url, accept, deadline, started, original, **kw)   # _pace waits out the pause
         except _SlowDown as again:
             _note_slowdown(url, self._clock())
-            raise FetchError(again.code, again.reason) from None
+            raise _refused(again) from None
 
     def _slowed(self, host: str, response: httpx2.Response, deadline: float | None) -> _SlowDown:
         """Record a 429 for this run's pacing and decide whether one retry is allowed, and after what pause."""
@@ -424,8 +435,8 @@ class SafeWeb:
             state.interval = min(SLOWED_INTERVAL_MAX_S, max(SLOWED_INTERVAL_S, (state.interval or 0.0) * 2))
             state.next_at = max(state.next_at, now + min(pause, SLOWDOWN_REST_S))
         if pause > RETRY_AFTER_MAX_S or (deadline is not None and now + pause + 1.0 >= deadline):
-            return _SlowDown(None)
-        return _SlowDown(pause)
+            return _SlowDown(None, asked)
+        return _SlowDown(pause, asked)
 
     def _once(self, url: str, accept: str, deadline: float | None, started: float, original: str, *,
               allow_status: bool = False, count_robots: bool = True, read_timeout: float | None = None,
@@ -505,6 +516,13 @@ class SafeWeb:
                 raise FetchError('DEADLINE', 'no time left for this read')
             chunks.append(chunk)
         return b''.join(chunks)
+
+
+def _refused(slow: _SlowDown) -> FetchError:
+    """The "slow down" a caller sees: RATE_LIMITED, with the shop's Retry-After (seconds or None) attached."""
+    error = FetchError(slow.code, slow.reason)
+    error.retry_after = slow.retry_after
+    return error
 
 
 def same_site(a: str, b: str) -> bool:

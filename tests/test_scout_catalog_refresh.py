@@ -140,6 +140,95 @@ class ShopifyTests(Harness):
         self.assertEqual((hits[0].title, hits[0].price, hits[0].available), ('Galaxy S24 2-1', Decimal('650.00'), True))
 
 
+class ShopifyEdgeTests(Harness):
+    """A fake Shopify edge shared by several shops: it counts one address's requests across all of them (#354)."""
+
+    SHOPS = [Shop(f'shop{i}', f'Shop {i}', f'https://shop{i}.example', platform='shopify', provenance='test')
+             for i in range(3)]
+
+    def edge(self, *, min_gap=3.0, retry_after='20', pages=2):
+        """429 when two requests to any of the shops come less than ``min_gap`` apart."""
+        self.sent: list[tuple[float, str, str]] = []
+        self.refusals = 0
+
+        def handle(request):
+            host, path, now = request.url.host, request.url.path, self.clock()
+            throttled = bool(self.sent) and now - self.sent[-1][0] < min_gap
+            self.sent.append((now, host, path))
+            if throttled:
+                self.refusals += 1
+                return httpx2.Response(429, headers={'Retry-After': retry_after} if retry_after else {})
+            if path == '/robots.txt':
+                return httpx2.Response(200, text=ALLOW)
+            if path == '/meta.json':
+                return httpx2.Response(200, json=dict(currency='USD'))
+            if path == '/products.json':
+                n = int(request.url.params['page'])
+                return httpx2.Response(200, json=dict(products=[
+                    dict(title=f'{host} phone {n}', handle=f'phone-{n}', variants=[dict(price='100.00', available=True)])
+                ] if n <= pages else []))
+            return httpx2.Response(404)
+        return handle
+
+    def refresh_all(self, web, shops=None):
+        return {r['shop_id']: r for r in cr.refresh_all(web, shops or self.SHOPS, cache_dir=self.dir,
+                                                        sleep=self.clock.sleep)}
+
+    def test_shopify_shops_share_one_lane_at_the_shopify_pace(self):
+        (self.dir / 'shop0.json').write_text('{"rows": []}' + ' ' * 5000, encoding='utf-8')   # largest: read last
+        reports = self.refresh_all(self.web(self.edge(min_gap=cr.SHOPIFY_INTERVAL_S - 0.5)))
+        self.assertEqual({r['status'] for r in reports.values()}, {'ok'})
+        self.assertEqual({r['rows'] for r in reports.values()}, {2})
+        hosts = [h for _, h, _ in self.sent]
+        self.assertEqual(hosts, sorted(hosts, key=['shop1.example', 'shop2.example', 'shop0.example'].index))
+        gaps = [b[0] - a[0] for a, b in zip(self.sent, self.sent[1:]) if a[1] == b[1]]
+        self.assertTrue(gaps and min(gaps) >= cr.SHOPIFY_INTERVAL_S)
+        self.assertEqual(self.refusals, 0)
+
+    def test_retry_after_is_waited_out_in_full(self):
+        # The old pace (2 s) against an edge that wants 3 s and asks for 45 s after a refusal.
+        with mock.patch.object(cr, 'SHOPIFY_INTERVAL_S', 2.0):
+            reports = self.refresh_all(self.web(self.edge(min_gap=3.0, retry_after='45')), self.SHOPS[:1])
+        self.assertEqual((reports['shop0']['status'], reports['shop0']['rows']), ('ok', 2))
+        self.assertGreater(self.refusals, 0)
+        times = [t for t, _, _ in self.sent]
+        self.assertTrue(any(b - a >= 45 for a, b in zip(times, times[1:])))   # the asked 45 s, not 30 s
+
+    def test_a_retry_after_longer_than_the_back_off_cap_stops_the_lane(self):
+        with mock.patch.object(cr, 'SHOPIFY_INTERVAL_S', 1.0):
+            reports = self.refresh_all(self.web(self.edge(min_gap=3.0, retry_after='3600')))
+        limited = [r for r in reports.values() if 'Retry-After' in (r.get('reason') or '')]
+        self.assertEqual(len(limited), 1)
+        first = limited[0]['shop_id']
+        self.assertEqual({h for _, h, _ in self.sent}, {f'{first}.example'})   # the others were not asked
+        for shop_id, r in reports.items():
+            self.assertEqual(r['status'], 'rate_limited')
+            if shop_id != first:
+                self.assertEqual((r['requests'], r['rows']), (0, 0))
+                self.assertIn('not asked', r['reason'])
+        self.assertLess(self.clock.t - 1000.0, 3600)   # refused, not waited out for the hour
+
+    def test_a_busy_ledger_limit_does_not_stop_the_lane(self):
+        calls = []
+
+        def booker(url):
+            calls.append(url)
+            if 'shop0' in url:
+                raise cr.FetchError('LEDGER_BUSY', "the shop's shared request limit stayed busy")
+        web = self.web(self.edge(min_gap=0), booker=booker)
+        reports = self.refresh_all(web)
+        self.assertEqual(reports['shop0']['status'], 'rate_limited')
+        self.assertEqual((reports['shop1']['status'], reports['shop2']['status']), ('ok', 'ok'))
+
+    def test_other_shops_are_not_slowed_by_the_shopify_pace(self):
+        web = self.web(self.edge(min_gap=0))
+        web.pace_host('https://shop0.example/', 6.0)
+        state = web._hosts['other.example']
+        self.assertEqual(state.floor, 0.0)
+        web.pace_host('https://shop0.example/', 1.0)   # never speeds a host up
+        self.assertEqual(web._hosts['shop0.example'].floor, 6.0)
+
+
 class WooTests(Harness):
     SHOP = Shop('woo', 'Woo', 'https://woo.example', platform='woocommerce', provenance='test')
     ITEMS = [

@@ -20,7 +20,10 @@ run keeps what it read. A catch-up pass is recorded in the file (``catch_up: {st
 it is complete, the next run (catch-up or daily) reads only the pages not read since the pass started.
 
 Every request is booked in the shared ledger before it is sent (``LedgerBooking``, #324) and goes through ``SafeWeb``: robots.txt, public addresses only, one request every 2 s per shop,
-the shop's crawl delay, and its "slow down" answers. A shop that keeps saying "slow down" is backed off and
+the shop's crawl delay, and its "slow down" answers (a ``Retry-After`` is waited out in full, or, above
+BACKOFF_MAX_S, honoured by not asking again in the run). Shopify shops share one edge that counts an
+address's requests across all of them, so they are read one after another in one lane, at one request every
+SHOPIFY_INTERVAL_S (#354). A shop that keeps saying "slow down" is backed off and
 finally reported ``rate_limited``; a shop that answers with a bot challenge or keeps refusing (403) is
 stopped and reported ``blocked``. Catalogue rows are leads for search: an offer shown to a buyer still comes
 from a page read in that buyer's run.
@@ -57,6 +60,10 @@ SITEMAP_MAX_URLS = 80_000
 SITEMAP_MAX_BYTES = 60 * 1024 * 1024
 BACKOFF_S = 30.0                 # first pause after a refused "slow down" retry; doubles, up to BACKOFF_MAX_S
 BACKOFF_MAX_S = 600.0
+# Shopify serves every shop from one shared edge, which counts the requests from one address across all of
+# them (#354): 13 shops read in parallel at 2 s each were refused from a GitHub runner within seconds. So the
+# Shopify shops are read one after another, in one lane, at one request every SHOPIFY_INTERVAL_S.
+SHOPIFY_INTERVAL_S = 6.0
 MAX_SLOWDOWNS = 6                # refused retries before a shop is reported rate_limited ...
 CALM_AFTER = 100                 # ... counted again from zero after this many clean reads in a row
 MAX_FORBIDDEN = 3                # 403s in a row before a shop is reported blocked
@@ -307,6 +314,7 @@ class ShopRefresh:
         if shop.feed_url:
             return self._feed(), None
         if shop.platform == 'shopify':
+            self.web.pace_host(shop.origin + '/', SHOPIFY_INTERVAL_S)
             return self._listing('products_json')
         if shop.platform == 'woocommerce':
             return self._listing('store_api')
@@ -328,10 +336,16 @@ class ShopRefresh:
                 if exc.code in ('RATE_LIMITED', 'RESTING'):
                     self.slowdowns, self.clean = self.slowdowns + 1, 0
                     if self.slowdowns > MAX_SLOWDOWNS:
+                        self.stats['shop_said_slow_down'] = True
                         raise Stop('rate_limited', f'{what}: the shop kept asking us to slow down '
                                                    f'({exc.code}); stopped after {MAX_SLOWDOWNS} pauses') from None
+                    asked = getattr(exc, 'retry_after', None) or 0.0
+                    if asked > BACKOFF_MAX_S:   # honoured by not asking again in this run
+                        self.stats['shop_said_slow_down'] = True
+                        raise Stop('rate_limited', f'{what}: the shop asked us to wait {round(asked)} s '
+                                                   '(Retry-After); it is not asked again in this run') from None
                     pause = min(BACKOFF_MAX_S, BACKOFF_S * 2 ** (self.slowdowns - 1))
-                    pause = max(pause, rest_left(self.shop.origin + '/', self.web._clock()))
+                    pause = max(pause, asked, rest_left(self.shop.origin + '/', self.web._clock()))
                     self.sleep(pause)
                     continue
                 if exc.code == 'BOT_CHALLENGE':
@@ -704,8 +718,19 @@ def catalogue_web(**overrides) -> SafeWeb:
 def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'daily', max_pages: int | None = None,
                 now=lambda: datetime.now(timezone.utc), sleep=time.sleep,
                 emit: Callable[[dict], None] | None = None) -> list[dict]:
-    """Refresh the shops in parallel (one thread per shop; pacing is per host). One report per shop."""
+    """Refresh the shops in parallel (one thread per shop; pacing is per host). One report per shop.
+
+    The Shopify shops share one lane instead: read one after another, smallest previous file first, so
+    the runner asks Shopify's shared edge about once every SHOPIFY_INTERVAL_S in all. When a Shopify shop
+    ends ``rate_limited``, the edge is limiting this address: the shops left in the lane are not asked in
+    this run and keep their previous file (reported ``rate_limited``)."""
     reports, lock = [], threading.Lock()
+
+    def report(result):
+        with lock:
+            reports.append(result)
+            if emit:
+                emit(result)
 
     def one(shop):
         try:
@@ -715,11 +740,36 @@ def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'dail
             return dict(shop_id=shop.shop_id, status='failed', rows=0, priced=0, seconds=0.0,
                         reason=f'{type(exc).__name__} in the refresh')
 
-    with ThreadPoolExecutor(max_workers=max(1, len(shops))) as pool:
-        for fut in as_completed([pool.submit(one, s) for s in shops]):
-            report = fut.result()
-            with lock:
-                reports.append(report)
-                if emit:
-                    emit(report)
+    def size(shop):
+        try:
+            return (Path(cache_dir) / f'{shop.shop_id}.json').stat().st_size
+        except OSError:
+            return 0
+
+    lane = sorted((s for s in shops if s.platform == 'shopify' and not s.feed_url), key=size)
+    others = [s for s in shops if s not in lane]
+
+    def shopify_lane():
+        limited_by = None
+        for n, shop in enumerate(lane):
+            if limited_by is not None:
+                report(dict(shop_id=shop.shop_id, status='rate_limited', rows=0, priced=0, seconds=0.0,
+                            mode=mode, requests=0,
+                            reason=f'not asked: Shopify kept asking this address to slow down (at {limited_by}); '
+                                   'the previous file is kept'))
+                continue
+            if n:   # the edge does not tell shops apart: the next shop's first request keeps the pace too
+                sleep(SHOPIFY_INTERVAL_S)
+            result = one(shop)
+            report(result)
+            if result.get('shop_said_slow_down'):   # not a busy limit in the shared ledger
+                limited_by = shop.shop_id
+
+    with ThreadPoolExecutor(max_workers=max(1, len(others) + 1)) as pool:
+        futures = [pool.submit(one, s) for s in others]
+        lane_done = pool.submit(shopify_lane) if lane else None
+        for fut in as_completed(futures):
+            report(fut.result())
+        if lane_done is not None:
+            lane_done.result()
     return reports
