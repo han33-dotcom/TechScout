@@ -25,7 +25,7 @@ import argparse
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import sys
 from urllib.parse import urlsplit
@@ -147,6 +147,11 @@ def fact_check(url: str, *, page_price: str | None, page_stock: str | None, leba
             'page_stock': page_stock, 'lebanese_shop': lebanese_shop}
 
 
+def _is_absolute(path: str) -> bool:
+    """Absolute on either Windows or POSIX, whatever machine validates it."""
+    return PureWindowsPath(path).is_absolute() or PurePosixPath(path).is_absolute() or bool(PureWindowsPath(path).drive)
+
+
 def _optional_text(value) -> bool:
     return value is None or (isinstance(value, str) and value.strip() != '')
 
@@ -214,7 +219,7 @@ def validate(capture) -> list[str]:
     if not isinstance(links, list) or not all(is_http_url(u) for u in links):
         errors.append('links: must be a list of http(s) URLs')
     shot = capture.get('screenshot')
-    if shot is not None and (not isinstance(shot, str) or not shot.strip() or Path(shot).is_absolute()):
+    if shot is not None and (not isinstance(shot, str) or not shot.strip() or _is_absolute(shot)):
         errors.append('screenshot: must be a relative path or null')
     checks = capture.get('fact_checks')
     if not isinstance(checks, list):

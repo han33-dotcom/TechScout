@@ -93,7 +93,10 @@ class FormatTests(unittest.TestCase):
             self.assertIn(field, errors)
 
     def test_screenshot_relative_path_only(self):
-        self.assertTrue(cap.validate(capture(screenshot='C:/Users/someone/shot.png')))
+        for absolute in ('C:/Users/someone/shot.png', 'C:\\shots\\a.png', '/home/someone/shot.png', '\\shot.png'):
+            with self.subTest(screenshot=absolute):
+                self.assertTrue(cap.validate(capture(screenshot=absolute)))
+        self.assertEqual(cap.validate(capture(screenshot='screenshots/E01-chatgpt.jpg')), [])
         self.assertEqual(cap.validate(capture(screenshot=None)), [])
 
 
