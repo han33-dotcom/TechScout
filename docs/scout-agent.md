@@ -1,0 +1,219 @@
+# Scout agent
+
+The scout is a new buyer search engine that sits beside the existing control flow and the single shopping agent. An LLM plans and judges. Code retrieves shop data, checks every claim and does the money. It reaches about 35 Lebanese shops through the public endpoints they already publish and answers in about one minute.
+
+This document explains why it exists, how it works, what code still enforces, and how to run and evaluate it.
+
+## Why: what was stopping useful answers
+
+A fresh analysis of main, the frozen-20 receipts and Hasan's `test/two-agent` and `scratch` branches found five causes. They are ranked by how many answers they cost.
+
+| Cause | Mechanism on main | Evidence |
+| --- | --- | --- |
+| 1. Reach and retrieval | Only 5 shops had product-read capability. Leads at other Lebanese shops went to background onboarding and were never read during the run. The WooCommerce Store API already returned price, stock and attributes, but the code kept only the links. It then re-read HTML that real pages could not satisfy. | 46 inspect actions in the 26 Nov frozen-20 run: 34 out of scope or unconfigured, 7 reader rejections, 3 ok. "No matching SKU on the current listing" appeared 210 times in the 230-trial study. |
+| 2. Rigid perception | A regex parser turned the buyer's words into a model string. The model check was exact string equality. All-or-nothing per-shop readers returned nothing for out-of-stock or multi-variant pages. | 7 of 20 prompts produced broken model strings and 15 of 20 got permanent "unresolved constraints". B11: the exact iPad at Technodel, USD 475 and in stock, was rejected because the parsed model was "iPad". |
+| 3. A blind agent | The LLM picked an index from a menu built by code. It could only reorder code-generated search words and never saw page text. | `app/shopping_agent.py`: `Decision.action_index`, `public_search_terms`. In the 230-trial study, fixed rules, the single agent and the full controller scored the same (0 priced matches). Changing who decides changed nothing, because every arm shared the same readers and gates. |
+| 4. An answer bar no code path could meet | "Recommendable" needed item-bound tax, shipping and purchasability facts that Lebanese pages publish as shop-wide prose, if at all. | One verified delivered total ever (ITWorks audio). On `test/two-agent`, `Selection.partial` hard-codes `delivery-unchecked`, so none of its 18 receipt files reached `complete`. |
+| 5. Slow, fragile mechanics | Firecrawl raw-HTML transfers took 45-171 s per page. A failed re-read erased a partial already shown, and one failed model call ended the run. | B31: a matching USD 1,448 laptop was on screen at 36 s and gone at 45 s. On the two-agent branch, blind H111 comparisons took 180-293 s. |
+
+So the hypothesis that the project relied too much on fixed deterministic rules is half right:
+
+- **Right:** reading the request, matching identity, judging features and writing queries were rigid code. That work belongs to the model.
+- **Wrong:** the money, evidence and honesty rules are not what killed answers. They produced zero misleading claims and should stay in code. The biggest single loss was retrieval reach and speed, and more agency alone does not fix that. Hasan's most agentic branch still had zero complete answers.
+
+## How it works
+
+```text
+buyer text ─▶ LLM turn ─▶ tools (parallel) ─▶ observations P1.., T1.. ─▶ LLM turn ─▶ ... ─▶ final offers
+                                                                                            │
+                                         code verifier (app/scout/verify.py) ◀──────────────┘
+                                                      │
+                                 checked offer cards: best / alternative / unavailable / excluded
+```
+
+**The model** (`app/scout/agent.py`, the pinned OpenRouter route from `var/inference.json`) reads the buyer's own words. Each turn it either issues up to six tool calls, which run in parallel, or finishes with proposed offers. It decides:
+- what the request means;
+- which real models fit a "help me choose" request;
+- when a configuration does not exist;
+- which queries to send and which products to open;
+- whether a listing is the same product;
+- which delivery rule applies;
+- what to tell the buyer.
+
+**The tools** (`app/scout/tools.py`) are free direct reads:
+
+| Tool | What it does |
+| --- | --- |
+| `search` | Asks every directory shop at once: the Shopify catalog interface (below), the WooCommerce Store API, or the shop's local catalogue file (below) when robots.txt forbids live search or the shop has no live search. It pre-opens the three strongest hits. Typical time is 3-6 s for about 35 shops. |
+| `open` | Reads one product from the shop's own data. A Shopify product that came back with a search answer is used as read, with no second request; otherwise it is looked up through the same interface. The WooCommerce Store API gives variations with prices in minor units. Other shops are read through schema.org JSON-LD. Each read becomes an observation `P<n>` with URL, UTC time and SHA-256. |
+| `read` | Reads a policy, FAQ, contact or product page, with search terms. Returns `T<n>`. |
+| `shop_info` | The shop's published location (Shopify `meta.json` gives country and city), home-page delivery lines and policy links. |
+
+**Price scope (buyer contract v2, 28 November).** The scout reports the shop's listed price, before
+VAT and delivery, and says so in every answer. The checker (`check_offers`, listed scope by default)
+no longer reads or requires a delivery fee or a VAT statement. An exact, in-stock offer with a price
+read in the current run counts as verified when its condition is evidenced new, or not stated (the
+answer then says the shop does not state it), or other than new for a buyer who accepted that. The
+contract v1 rule (a delivered total) remains only as `scope='total'`, which no entry point uses; the
+shop-terms job below belongs to it.
+
+**Shopify shops** are read through the agent interface they publish. Their `robots.txt` and
+`/agents.md` point agents to a catalog interface at `/api/ucp/mcp` (UCP over MCP) and throttle agents
+on the storefront's own JSON endpoints: on 29 November every Shopify shop answered HTTP 429 to
+`/products/<handle>.js`, even one request at a time. One `search_catalog` call returns the matching
+products with every variant's price, stock, SKU and options. `SafeWeb.catalog_call` is the only
+request the scout sends that is not a GET. It accepts only that path, `tools/list` and the read-only
+catalog tools; cart, checkout and order tools cannot be called. Each call names the public profile
+`config/ucp-agent-profile.json`, which declares catalog search and lookup only. It must be served as
+JSON, so it is read through the jsDelivr mirror of this repository (`TECHSCOUT_UCP_PROFILE_URL`
+overrides the address). A shop that does not offer the interface is read through the storefront as
+before; a shop that answers "slow down" is not asked another way.
+
+**"Slow down" (HTTP 429).** `SafeWeb` answers a 429 by waiting and asking once more, for every read and
+catalog call in both designs: the pause is the shop's `Retry-After` when it sends one, otherwise 2 s, and
+there is no retry when the shop asks for more than 8 s or the pause would pass the run's deadline. The shop
+is then asked at a slower pace for the rest of the run (at least 1 s between requests, doubling on each
+further refusal up to 4 s); other shops keep their pace. Only a refused retry is remembered: two such
+episodes rest the shop for ten minutes. Retries count against the per-shop and per-run allowances. In the
+#272 evaluation (before this rule and before the agent interface was used), about 40% of page opens failed
+with a 429, mostly on Shopify shops right after the search had queried them.
+
+**The seller catalogue** (`app/scout/catalog_refresh.py`, #303) gives every enabled shop priced rows in
+`var/scout-catalog/<shop_id>.json`. The file format and the one-JSON-line-per-shop report are the contract
+the daily job (#304) builds on; it is posted on #304. Each shop is read from its own public data:
+
+| Shop | Read | Rows |
+| --- | --- | --- |
+| Shopify | `/products.json`, 250 a page, until an empty page (200-page safety cap) | `source: products_json` |
+| WooCommerce | Store API listing, 100 a page, until a short page (200-page cap) | `source: store_api` |
+| Registered merchant feed (Technodel) | the feed, up to 400 MB, parsed item by item | `source: feed` |
+| Other HTML shops | product URLs from the sitemaps (electronics only, judged from URL words), then each product page through `product_from_html` | `source: page`, with `page_sha256` |
+
+- Prices are Decimal strings; zero, missing and unparsable prices stay null. Condition is recorded as the
+  shop states it and is null when the shop does not state it.
+- A feed that cannot be read is reported as `failed` and the previous file is kept. Before #303 the
+  Technodel feed was larger than the 40 MB read limit and the refresh fell back to the sitemap without
+  saying so.
+- `refresh --catch-up` reads every page once. Daily mode (the default) reads URLs that are new or whose
+  sitemap `lastmod` changed since the previous file, then pages never read, then the oldest seventh of the
+  rest, within 3,000 page reads per shop. The JSON listings are read in full in both modes. Rows that were
+  not read again keep their old `read_at`; URLs that left a fully read sitemap, or answer 404, are dropped.
+- Every request goes through `SafeWeb`, one request every 2 s per shop with all shops in parallel. A
+  refused "slow down" retry is followed by a pause of 30 s that doubles up to 10 minutes (or the shop's rest
+  time). After six pauses the shop is reported `rate_limited`. A bot challenge, or three 403s in a row, stops
+  the shop as `blocked`. Rows read before the stop are kept.
+- A robots.txt answered with 429 or 5xx is not remembered as a refusal. `SafeWeb.robots_for` raises
+  `RATE_LIMITED`, reads nothing on that host meanwhile, and asks again after 30 s. Timeouts and network
+  failures are handled the same way under their own codes. In #272, rate-limited Shopify shops had their
+  robots.txt cached as "disallow all" for the run and were reported as `NO_INDEX`.
+- Request counts per shop are reported in the `requests` field. The shared ledger is not used:
+  its maintenance profile allows 300 fetches and 30 minutes a day, which is too small for a catalogue
+  refresh (see #303).
+- Search results from the catalogue are leads only. An offer shown to a buyer still comes from a page read
+  in that run.
+
+**Shop terms** (`app/scout/terms.py`) are each shop's published delivery fees, VAT statement and addresses. A daily job extracts them with exact quotes. Code keeps a rule only when its quote occurs on the page and contains the amount. During a buyer run the pages are re-read once per shop and only quotes still present are offered to the model. Delivery evidence is therefore current-run, not cached.
+
+**The shop directory** (`config/scout-shops.json`, `app/scout/shops.py`) lists 36 enabled shops with their platform and provenance, detected on 27 Nov. Shops known only from frozen evaluation references are deliberately left out. Shops that answer with a bot challenge, block automated reads or report a non-Lebanese country are listed as disabled with the reason. Challenges are never bypassed.
+
+## What code still enforces
+
+`app/scout/verify.py` decides what the buyer is told is true. The model only proposes.
+
+- **Price, currency and stock** come from the shop's structured data in a product observation made in this run, never from the model. A page without structured data needs a price quote that occurs in the capture.
+- **Unbelievable prices are never verified.** Shops publish placeholder prices (USD 0.10, 5.19 or 10 for a laptop) and cheap listings under a product's name. `flag_price_outliers` keeps such an offer visible with the doubt named but never `complete`, so no reply calls it confirmed. It is questioned when it is under half the typical price of the same product at three or more shops, under 30% of the other shop's price when there are two, under a fifth of the typical price of every other offer shown (at least three; this is the only comparison for needs requests, whose matches are different models), under USD 1, or under a category floor when the request names its category (laptop 100, phone, tablet and monitor 25, audio 5).
+- **Quotes must exist.** Each claim cites an observation, and its quote must occur in that observation's text. A missing quote turns "met" into an "unknown" gap; it never passes.
+- **Facts that need no quote, and where a quote may come from.** A "5G" requirement is met without a quote when the listing is a model sold only with 5G (`FIVE_G_ONLY` in `app/scout/verify.py`: Galaxy S21-S26, Z Fold/Flip 3-7, A34-A36, A54-A56, iPhone 12-17); a model sold in 4G and 5G versions still needs evidence. For a listing with a single variant, a requirement quote may also come from the rest of the same captured page (spec tables such as "size: 256GB"), and design C's verifiers are shown those lines; a page with several variants lists specs for all of them, so it never counts.
+- **Identity can only be downgraded.** Numeric storage conflicts, tier words (Pro, Max, Ultra, mini, Plus, FE...) and screen-size conflicts on an exact-model request turn "exact" into "near". Used, open-box, refurbished or "activated" markers in the listing exclude it, whatever the model says.
+- **Condition:** "new" needs a "new" quote from the product data, a read of the same product page, or the same shop's policy page. Otherwise it is a named gap. A condition the shop publishes for the listing counts directly: the variant's or product's condition field, or a single-valued "Condition" attribute (WooCommerce shops such as Najem Star publish "Condition: Brand New"). A used, refurbished or open-box value excludes the offer unless the buyer opted in; an attribute with several values is a choice between variants and proves nothing.
+- **Money is Decimal.** A delivered total needs a fee quoted from the same shop's own page. The quote must contain the amount and fit the destination: a fee quoted "inside Beirut" never prices Batroun. Unknown fees stay unknown, never zero. VAT is a named gap unless the shop states it.
+- **A stated maximum is a hard ceiling.** When only the listed price is known, the offer says it may exceed the budget once delivery is added.
+- **The summary cannot invent amounts.** Every money amount in the model's message must match a price, fee or total read in this run, or the buyer's own figure. Otherwise the message is replaced by a deterministic summary of the checked offers.
+- A shop outside the directory is never read, and a seller outside it is never presented as Lebanese.
+
+**Security:**
+- `app/scout/web.py` sends HTTPS GET only, to hosts whose every DNS answer is public, over a connection pinned to the checked address.
+- No cookies, no proxy, and an honest `TechScout/0.1` user agent.
+- robots.txt is obeyed (RFC 9309 with wildcards), with per-shop pacing and caps and size limits.
+- Cart, checkout, account, login and admin paths are never read, and redirects are rechecked.
+- Retailer text reaches the model only as data, and the prompt forbids following instructions inside it. The offline tests feed a product description that tells the buyer the price is USD 1 and check that the shop's real price is what the buyer sees.
+
+**Ledger:**
+- Every model call is reserved, dispatched and settled in the shared ledger as a `buyer` job.
+- Research calls must start by 62 s and the final call by 92 s, inside the 120 s buyer window.
+- A failed call is retried once. If the model cannot finish, a deterministic fallback lists the products read in this run as unreviewed alternatives.
+- The shop-terms job is a `maintenance` job, batched six shops per call to respect the team's 30 maintenance calls a day.
+
+## Run it
+
+From the repository root, in a PowerShell window where `Use-TechScoutLive.ps1` has been loaded (ledger settings), with `OPENROUTER_API_KEY` in `.env` and `var/inference.json` present:
+
+```text
+python -m app.scout.catalog refresh          # daily: priced catalogue for every enabled shop (free; 2 s a page)
+python -m app.scout.catalog refresh --catch-up   # one-time: read every product page once (hours)
+python -m app.scout.terms refresh            # daily: shop delivery/VAT/address terms (about 6 model calls)
+python -m app.scout "New black Sony WH-CH520 headphones, cheapest delivered to Batroun" --destination Batroun
+python -m app.scout.server                   # local demo page at http://127.0.0.1:8010
+python eval/run_scout.py acceptance/scout/requests/development.json --out var/scout-eval/dev
+python -m unittest tests.test_scout -v       # offline: synthetic shops, scripted model, no network
+```
+
+### Daily catalogue store (#304)
+
+The shop indexes in `var/scout-catalog/` are refreshed every day by the `Catalogue` workflow
+(`.github/workflows/catalog.yml`, 01:00 UTC, 03:00 Beirut in winter) and kept in the team's private
+catalogue database on Neon, separate from the ledger. Each run downloads the latest snapshots, runs
+`python -m app.scout.catalog refresh`, uploads every shop file as a snapshot of the run
+(`app/scout/catalog_store.py`: gzip-compressed, SHA-256 of the exact file, row and priced counts), runs
+the health checks and deletes runs older than 7 days. A shop that fails keeps its last snapshot,
+marked not fresh, with its own `fetched_at`. Pinned runs (eval locks) and each shop's newest snapshot
+are never pruned.
+
+To work from the shared catalogue instead of reading the shops yourself, set `TECHSCOUT_CATALOG_URL`
+to your read-only login and run:
+
+```text
+python -m app.scout.catalog_store fetch var/scout-catalog            # newest snapshot of every shop
+python -m app.scout.catalog_store fetch var/scout-catalog --run <id> # one run's snapshots, e.g. an eval lock
+python -m app.scout.catalog_store status                             # the latest runs, counts only
+```
+
+`fetch` checks each snapshot's SHA-256 before it writes the file, and records which run each shop
+came from in `var/scout-catalog/_snapshot.json`. The writer login alone can `publish`, `pin <run_id>`,
+`unpin <run_id>` and `prune`.
+
+**Health alerts** (`app/scout/catalog_health.py`) are comments on the pinned issue labelled
+`catalogue-health`: a shop that ended failed or rate-limited (`read_status`), rows under 70% of the
+shop's 7-day median (`row_count`), a priced share more than 20 points under its median
+(`priced_share`), and a scheduled run not finished by 06:00 Beirut (`run_deadline`, checked by the
+workflow's 04:15 UTC watchdog). Each comment carries one JSON line, the contract the repair agent
+(#311) reads: `{"shop_id", "check", "value", "run_id"}`, where `shop_id` is null for the whole run.
+An alert already on the issue for the same shop, check and run is not posted again.
+
+A manual run: Actions → Catalogue → Run workflow, mode `daily` or `catch-up`, or
+`gh workflow run catalog.yml -f mode=daily`.
+
+## Evaluation
+
+[The scout evaluation](../acceptance/scout/README.md) has the development iterations, the edge-case runs, and the held-out results. The held-out results were scored by independent graders with the frozen protocol, and set next to the earlier baselines.
+
+**Locked candidate, frozen 20, compared with the single agent on 26 Nov:**
+- **Useful offers:** a correct, current, linked, in-stock offer with the open facts named in 8 of 10 full cases (baseline: 2 of 20 showed a price and link).
+- **Delivered totals:** evidenced on 4 cases (baseline: 0).
+- **Partials and blockers:** 4/5 strict partials (0/5) and 5/5 explained blockers (4/5).
+- **Speed and cost:** median 76 s, all within 120 s, USD 1.27 for the 20 runs.
+
+**What still fails:**
+- **The full acceptance gate.**
+  - No verified payable total in any case, because new condition, the delivery fee or VAT was rarely published.
+  - No verified seller pair.
+- **Overclaims in three cases** (B05, B07, B11). They were fixed afterwards, each with a regression test, and the fixes are recorded separately from the score.
+
+## Limitations
+
+- **Delivered totals need a published fee.** Shops that compute the fee at checkout (Mobileleb, iSolved, OutGeeked, Classic Phones) stay "fee to confirm", because cart and checkout are never read.
+- **Condition and VAT.** New condition and VAT are often not stated, so they show as open facts.
+- **Blocked shops.** Shops behind bot challenges or blocks (Class Cellulars, Mojitech, PC and Parts, Ayoub, Expert-Zone, DSLR Zone, Carrefour) are not read.
+- **Shop list.** The directory is a fixed, reviewed list, and new shops need a detection run. It lives in `config/scout-shops.json`, separate from `config/sources.json`; merging the two is a team decision.
+- **No main-UI integration yet.** The scout runs from its CLI and demo page, not the normal buyer UI, API and worker. Wiring it in means mapping checked offers to the v2 contracts, which is a shared-contract change.
+- **Unchecked summary text.** The model's summary text is checked for amounts and free-delivery wording only. Other statements in it are labelled as the assistant's summary.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phones - Gamma</title>
+<!-- Synthetic page (issue #302 probe fixture). A category page: an ItemList plus one Product
+     block per listed item, three different models at different prices. There is no single main
+     product, so nothing on this page can be an exact match for a requested model. -->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ItemList", "name": "Phones",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "url": "https://gamma.example/p/lumen-phone-x-256gb"},
+  {"@type": "ListItem", "position": 2, "url": "https://gamma.example/p/lumen-phone-x-pro-256gb"},
+  {"@type": "ListItem", "position": 3, "url": "https://gamma.example/p/lumen-phone-x-lite-128gb"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "Lumen Phone X 256GB", "sku": "LPX-256",
+ "url": "https://gamma.example/p/lumen-phone-x-256gb",
+ "offers": {"@type": "Offer", "price": "640.00", "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock", "url": "https://gamma.example/p/lumen-phone-x-256gb"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "Lumen Phone X Pro 256GB", "sku": "LPXP-256",
+ "url": "https://gamma.example/p/lumen-phone-x-pro-256gb",
+ "offers": {"@type": "Offer", "price": "899.00", "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock", "url": "https://gamma.example/p/lumen-phone-x-pro-256gb"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "Lumen Phone X Lite 128GB", "sku": "LPXL-128",
+ "url": "https://gamma.example/p/lumen-phone-x-lite-128gb",
+ "offers": {"@type": "Offer", "price": "389.00", "priceCurrency": "USD",
+            "availability": "https://schema.org/OutOfStock", "url": "https://gamma.example/p/lumen-phone-x-lite-128gb"}}
+</script>
+</head>
+<body>
+<h1>Phones</h1>
+<ul>
+  <li><a href="/p/lumen-phone-x-256gb">Lumen Phone X 256GB</a> $640</li>
+  <li><a href="/p/lumen-phone-x-pro-256gb">Lumen Phone X Pro 256GB</a> $899</li>
+  <li><a href="/p/lumen-phone-x-lite-128gb">Lumen Phone X Lite 128GB</a> $389</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,280 @@
+"""Health checks on the daily seller catalogue, posted as comments on the ``catalogue-health`` issue.
+
+Checks (``check`` in the alert):
+
+=================  ==================================================================  ================
+check              alert when                                                          value
+=================  ==================================================================  ================
+``read_status``    a shop ended the run failed, rate-limited or in another non-ok      the status
+                   state (``skipped`` is not an alert)
+``row_count``      a shop's rows are under 70% of its median over the previous 7 days  the row count
+``priced_share``   a shop's priced share is more than 20 points under that median      the share, in %
+``run_deadline``   the scheduled run had not finished by 06:00 Beirut                  finish time, or
+                                                                                       "unfinished" /
+                                                                                       "not started"
+=================  ==================================================================  ================
+
+Every alert comment carries one JSON line, the contract the repair agent (#311) reads::
+
+    {"shop_id": "<id or null for the whole run>", "check": "<check>", "value": <value>, "run_id": "<id or null>"}
+
+Commands::
+
+    python -m app.scout.catalog_health check --run <run_id>   after publish
+    python -m app.scout.catalog_health deadline               the 06:00 Beirut watchdog
+
+Alerts are posted with ``GITHUB_TOKEN`` to ``GITHUB_REPOSITORY``; without a token they are only
+printed. An alert already on the issue (same shop, check and run) is not posted again.
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+from datetime import datetime, time, timedelta, timezone
+import json
+import os
+from statistics import median
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from app.scout.catalog_store import CatalogStore, StoreError, as_utc, is_fresh, redact, utcnow, ENV
+
+LABEL = 'catalogue-health'
+ROW_SHARE = 0.70          # rows under 70% of the 7-day median
+PRICED_DROP = 20.0        # priced share down by more than 20 points
+WINDOW = timedelta(days=7)
+DEADLINE = time(6, 0)     # Beirut wall-clock time
+OK_STATUSES = {'ok', 'skipped'}
+
+try:
+    from zoneinfo import ZoneInfo
+    BEIRUT = ZoneInfo('Asia/Beirut')
+except Exception:          # no time zone database: winter time, the schedule's own assumption
+    BEIRUT = timezone(timedelta(hours=2), 'Asia/Beirut')
+
+
+@dataclass(frozen=True)
+class Alert:
+    shop_id: str | None
+    check: str
+    value: object
+    run_id: str | None
+    detail: str = ''
+
+    def line(self) -> str:
+        return json.dumps(dict(shop_id=self.shop_id, check=self.check, value=self.value, run_id=self.run_id),
+                          ensure_ascii=False)
+
+    def key(self) -> tuple:
+        return self.shop_id, self.check, self.run_id
+
+    def comment(self) -> str:
+        subject = f'`{self.shop_id}`' if self.shop_id else 'the whole run'
+        run = f' Run `{self.run_id}`.' if self.run_id else ''
+        return (f'Catalogue health alert: **{self.check}** for {subject}.\n\n{self.detail}{run}\n\n'
+                f'```json\n{self.line()}\n```\n')
+
+
+def deadline_for(started: datetime) -> datetime:
+    """06:00 Beirut on the Beirut date the run started, in UTC."""
+    local_day = as_utc(started).astimezone(BEIRUT).date()
+    return datetime.combine(local_day, DEADLINE, tzinfo=BEIRUT).astimezone(timezone.utc)
+
+
+def beirut_midnight(now: datetime) -> datetime:
+    return datetime.combine(as_utc(now).astimezone(BEIRUT).date(), time(0), tzinfo=BEIRUT).astimezone(timezone.utc)
+
+
+def baseline(store: CatalogStore, run: dict) -> dict[str, dict]:
+    """Each shop's medians over fresh snapshots from the 7 days before this run (this run excluded)."""
+    since = run['started_at'] - WINDOW
+    rows: dict[str, list[int]] = {}
+    shares: dict[str, list[float]] = {}
+    for s in store.snapshots(since=since):
+        if s.run_id == run['run_id'] or not s.fresh or s.started_at >= run['started_at']:
+            continue
+        rows.setdefault(s.shop_id, []).append(s.row_count)
+        if s.row_count:
+            shares.setdefault(s.shop_id, []).append(100.0 * s.priced_count / s.row_count)
+    return {shop: dict(rows=median(values), share=median(shares[shop]) if shares.get(shop) else None)
+            for shop, values in rows.items()}
+
+
+def check_run(store: CatalogStore, run_id: str) -> list[Alert]:
+    run = store.run(run_id)
+    if run is None:
+        raise StoreError('unknown run id')
+    alerts: list[Alert] = []
+    if all(str(s.get('status', '')).lower() in ('', 'not in report') for s in run['shops'].values()):
+        alerts.append(Alert(None, 'read_status', 'no report', run_id,
+                            'The refresh reported no shop: it did not run or stopped before its first shop.'))
+    for shop_id, s in sorted(run['shops'].items()):
+        status = str(s.get('status', '')).lower()
+        if status and status not in OK_STATUSES and status != 'not in report':
+            why = f" Reason: {s['reason']}." if s.get('reason') else ''
+            alerts.append(Alert(shop_id, 'read_status', status, run_id,
+                                f'The shop ended the run with status `{status}`.{why}'))
+    base = baseline(store, run)
+    for snap in store.snapshots(run_id=run_id):
+        b = base.get(snap.shop_id)
+        if not snap.fresh or not b:
+            continue
+        if snap.row_count < ROW_SHARE * b['rows']:
+            alerts.append(Alert(snap.shop_id, 'row_count', snap.row_count, run_id,
+                                f"{snap.row_count} rows against a 7-day median of {b['rows']:g} "
+                                f'(alert under {ROW_SHARE:.0%}).'))
+        if snap.row_count and b['share'] is not None:
+            share = round(100.0 * snap.priced_count / snap.row_count, 1)
+            if b['share'] - share > PRICED_DROP:
+                alerts.append(Alert(snap.shop_id, 'priced_share', share, run_id,
+                                    f"{share:.1f}% of rows priced against a 7-day median of {b['share']:.1f}% "
+                                    f'(alert when down more than {PRICED_DROP:g} points).'))
+    if run['trigger'] == 'schedule' and run['finished_at'] and run['finished_at'] > deadline_for(run['started_at']):
+        alerts.append(Alert(None, 'run_deadline', run['finished_at'].isoformat(), run_id,
+                            'The scheduled run finished after 06:00 Beirut.'))
+    return alerts
+
+
+def check_deadline(store: CatalogStore, now: datetime | None = None) -> list[Alert]:
+    """The watchdog: after 06:00 Beirut, today's scheduled run must have finished."""
+    now = as_utc(now) or utcnow()
+    today = now.astimezone(BEIRUT).date()
+    deadline = datetime.combine(today, DEADLINE, tzinfo=BEIRUT).astimezone(timezone.utc)
+    if now < deadline:
+        return []
+    todays = [r for r in store.runs(since=beirut_midnight(now)) if r['trigger'] == 'schedule'
+              and r['started_at'].astimezone(BEIRUT).date() == today]
+    if any(r['finished_at'] and r['finished_at'] <= deadline for r in todays):
+        return []
+    if not todays:
+        return [Alert(None, 'run_deadline', 'not started', None,
+                      f'No scheduled catalogue run had started on {today:%Y-%m-%d} by 06:00 Beirut.')]
+    latest = todays[0]
+    value = latest['finished_at'].isoformat() if latest['finished_at'] else 'unfinished'
+    return [Alert(None, 'run_deadline', value, latest['run_id'],
+                  'The scheduled run had not finished by 06:00 Beirut.')]
+
+
+# ---- GitHub -----------------------------------------------------------------------------------------
+class GitHub:
+    """The few issue calls the alerts need, with the Actions token."""
+
+    def __init__(self, token: str, repo: str, api: str = 'https://api.github.com'):
+        self.token, self.repo, self.api = token, repo, api.rstrip('/')
+
+    def _call(self, method: str, path: str, body: dict | None = None):
+        req = urllib.request.Request(self.api + path, method=method,
+                                     data=json.dumps(body).encode() if body is not None else None,
+                                     headers={'Authorization': f'Bearer {self.token}',
+                                              'Accept': 'application/vnd.github+json',
+                                              'X-GitHub-Api-Version': '2022-11-28',
+                                              'User-Agent': 'techscout-catalogue-health'})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read() or b'null')
+
+    def find_issue(self, label: str) -> int | None:
+        q = urllib.parse.urlencode(dict(labels=label, state='open', per_page=20, sort='created', direction='asc'))
+        issues = [i for i in self._call('GET', f'/repos/{self.repo}/issues?{q}') if 'pull_request' not in i]
+        return issues[0]['number'] if issues else None
+
+    def comments(self, issue: int, since: datetime) -> list[str]:
+        out, page = [], 1
+        while page <= 10:
+            q = urllib.parse.urlencode(dict(since=since.strftime('%Y-%m-%dT%H:%M:%SZ'), per_page=100, page=page))
+            batch = self._call('GET', f'/repos/{self.repo}/issues/{issue}/comments?{q}')
+            out += [c.get('body') or '' for c in batch]
+            if len(batch) < 100:
+                break
+            page += 1
+        return out
+
+    def comment(self, issue: int, body: str) -> None:
+        self._call('POST', f'/repos/{self.repo}/issues/{issue}/comments', dict(body=body))
+
+
+def posted_keys(bodies: list[str]) -> set[tuple]:
+    keys = set()
+    for body in bodies:
+        for line in body.splitlines():
+            line = line.strip()
+            if line.startswith('{') and '"check"' in line:
+                try:
+                    d = json.loads(line)
+                except ValueError:
+                    continue
+                keys.add((d.get('shop_id'), d.get('check'), d.get('run_id')))
+    return keys
+
+
+def post(alerts: list[Alert], github, *, since: datetime, issue: int | None = None) -> dict:
+    """Post each alert not already on the issue since ``since``. Returns counts."""
+    if not alerts:
+        return dict(alerts=0, posted=0, already=0)
+    issue = issue or github.find_issue(LABEL)
+    if issue is None:
+        raise StoreError(f'no open issue labelled {LABEL}')
+    seen = posted_keys(github.comments(issue, since=as_utc(since)))
+    posted = already = 0
+    for a in alerts:
+        if a.key() in seen:
+            already += 1
+            continue
+        github.comment(issue, a.comment())
+        seen.add(a.key())
+        posted += 1
+    return dict(alerts=len(alerts), posted=posted, already=already, issue=issue)
+
+
+def github_from_env() -> GitHub | None:
+    token, repo = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
+    return GitHub(token, repo) if token and repo else None
+
+
+def main(argv: list[str] | None = None, store: CatalogStore | None = None, github=None) -> int:
+    parser = argparse.ArgumentParser(prog='python -m app.scout.catalog_health')
+    sub = parser.add_subparsers(dest='command', required=True)
+    p = sub.add_parser('check')
+    p.add_argument('--run', required=True)
+    p.add_argument('--issue', type=int)
+    p.add_argument('--dry-run', action='store_true', help='print alerts without posting them')
+    p = sub.add_parser('deadline')
+    p.add_argument('--issue', type=int)
+    p.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args(argv)
+    url = None
+    try:
+        store = store or CatalogStore.from_env()
+        url = store.url
+        store.create()
+        if args.command == 'check':
+            alerts = check_run(store, args.run)
+            since = store.run(args.run)['started_at'] - timedelta(hours=1)
+        else:
+            alerts = check_deadline(store)
+            since = beirut_midnight(utcnow())
+        for a in alerts:
+            print(a.line())
+        github = None if args.dry_run else (github or github_from_env())
+        if github is None:
+            print(json.dumps(dict(alerts=len(alerts), posted=0, note='not posted (no GitHub token or --dry-run)')))
+        else:
+            issue = args.issue or (int(os.environ['CATALOG_HEALTH_ISSUE'])
+                                   if os.environ.get('CATALOG_HEALTH_ISSUE', '').isdigit() else None)
+            print(json.dumps(post(alerts, github, since=since, issue=issue)))
+        return 0
+    except StoreError as exc:
+        print(f'catalog_health: {exc}', file=sys.stderr)
+        return 1
+    except urllib.error.HTTPError as exc:
+        print(f'catalog_health: GitHub answered HTTP {exc.code}', file=sys.stderr)
+        return 1
+    except Exception as exc:   # never print connection details
+        print(f'catalog_health: {type(exc).__name__}: {redact(exc, url or os.environ.get(ENV))}'[:600],
+              file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
