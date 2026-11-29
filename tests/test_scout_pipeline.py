@@ -20,6 +20,7 @@ from app.scout.pipeline import SCOPE_NOTE, Plan, ScoutPipeline, listed_message
 from app.scout.verify import check_offers
 from app.scout.web import SafeWeb
 
+from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout import ALPHA, BETA, GAMMA, NOW, PUBLIC, handler, web
 from tests.test_scout import SHOPS, final, product_obs
 from tests.test_scout_contract import listing, unstated_claim
