@@ -154,5 +154,17 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": false,
+   "reason": "refresh budget, 79614 rows, 2629 priced, 96 priced in our categories (minimum 30)",
+   "rows": 79614,
+   "priced": 2629,
+   "priced_in_categories": 96,
+   "status": "budget",
+   "checked_at": "2026-11-29T22:37:39Z",
+   "catalog_run": "20261129T201344Z-358a42"
+  }
  }
 }

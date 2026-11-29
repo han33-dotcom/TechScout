@@ -204,5 +204,17 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 394 rows, 393 priced, 127 priced in our categories (minimum 30)",
+   "rows": 394,
+   "priced": 393,
+   "priced_in_categories": 127,
+   "status": "ok",
+   "checked_at": "2026-11-29T22:37:38Z",
+   "catalog_run": "20261129T201344Z-358a42"
+  }
  }
 }
