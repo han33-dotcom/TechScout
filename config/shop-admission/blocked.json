@@ -1,0 +1,9 @@
+{
+  "purpose": "Hosts that may never join config/scout-shops.json through the admission contract (app/scout/admission.py, #310). Removing an entry needs a team decision on a shop-review issue.",
+  "blocked": [
+    {"host": "onesouqlb.com", "reason": "One Souq is a price-comparison site and the benchmark we are compared with, not a shop"},
+    {"host": "olx.com.lb", "reason": "classifieds site"},
+    {"host": "dubizzle.com.lb", "reason": "classifieds site"},
+    {"host": "hicart.com", "reason": "the shop's own meta.json reports a Dubai merchant (see config/scout-shops.json)"}
+  ]
+}
