@@ -154,6 +154,11 @@ class FakeLedger:
             raise BudgetDenied('An explicit accounting URL and project are required')
         return self.job
 
+    def record(self, section, key):
+        if section != 'jobs' or key not in [j for j, _, _ in self.opened if not self.deny_open]:
+            raise KeyError(key)
+        return dict(kind='maintenance')
+
 
 class FakeGitHub:
     def __init__(self, comments=(), pulls=()):
@@ -474,7 +479,7 @@ class Flow(RepairCase):
         path.write_text(REGISTRY, encoding='utf-8')
         self.assertTrue(repair.check_fixture(fixture, shop_dir.load(path)))
         # Ledger: one maintenance job; its shop reads and both model calls were reserved in it.
-        self.assertEqual(self.ledger.opened, [(f'repair:chally:read_status:{self.run_id}:20261130', 'maintenance',
+        self.assertEqual(self.ledger.opened, [(f'repair:chally:read_status:{self.run_id}:20261130:a1', 'maintenance',
                                                repair.ENVELOPE)])
         kinds = [k for k, _ in self.job.reserved]
         self.assertEqual(kinds.count('model'), 2)
@@ -677,7 +682,8 @@ class SharedLedger(RepairCase):
         self.addCleanup(migrate, url, 'base')
         storage = Storage(url, Path(self.tmp) / 'evidence')
         self.addCleanup(storage.engine.dispose)
-        self.real = Ledger(storage, 'test-campaign', fixture=True, clock=lambda: NOW)
+        self.now = NOW
+        self.real = Ledger(storage, 'test-campaign', fixture=True, clock=lambda: self.now)
         self.real.provision()
 
     def test_calls_and_reads_are_one_maintenance_job(self):
@@ -686,7 +692,7 @@ class SharedLedger(RepairCase):
         out = r.handle(self.alert())
         self.assertEqual(out.status, 'pr_opened', out.reason)
         snap = self.real.snapshot()
-        jid = f'repair:chally:read_status:{self.run_id}:20261130'
+        jid = f'repair:chally:read_status:{self.run_id}:20261130:a1'
         self.assertEqual(snap['jobs'][jid]['kind'], 'maintenance')
         self.assertEqual(snap['jobs'][jid]['envelope'], dict(repair.ENVELOPE))
         attempts = [a for a in snap['attempts'].values() if a['job'] == jid]
@@ -705,6 +711,59 @@ class SharedLedger(RepairCase):
         self.assertEqual(len(self.provider.seen), 2)
         self.assertEqual(len(out.calls), 2)
         self.assertEqual((self.github.posted, self.github.created), ([], []))
+
+    def retrying(self, steps):
+        r = self.repairer(steps)
+        r.ledger_factory, r.clock = (lambda: self.real), (lambda: self.now)
+        return r
+
+    def later(self, seconds=repair.ENVELOPE['seconds'] + 60):
+        self.now += timedelta(seconds=seconds)
+
+    def job_attempts(self, jid):
+        return [a for a in self.real.snapshot()['attempts'].values() if a['job'] == jid]
+
+    def test_a_retry_after_the_envelope_time_gets_its_own_job(self):
+        from app.accounting import SHOP_LIMITS, Charge
+        r = self.retrying(['timeout', DISABLE])
+        first = r.handle(self.alert())
+        self.assertEqual(first.status, 'model_failed')          # after its robots.txt read was booked
+        self.assertEqual(first.job, f'repair:chally:read_status:{self.run_id}:20261130:a1')
+        self.later()
+        # The first job's 300 s have run out: it cannot book another request.
+        with self.assertRaisesRegex(BudgetDenied, 'envelope exhausted'):
+            self.real.reserve(first.job, 'retrieval', Charge(Decimal(0)), repair.READ_SECONDS, source='chally',
+                              limits=SHOP_LIMITS)
+        second = r.handle(self.alert())
+        self.assertEqual(second.status, 'pr_opened', second.reason)
+        self.assertEqual(second.job, f'repair:chally:read_status:{self.run_id}:20261130:a2')
+        attempts = self.job_attempts(second.job)
+        self.assertEqual(sorted(a['kind'] for a in attempts), ['model', 'retrieval'])
+        self.assertTrue(all(a['status'] == 'completed' for a in attempts))
+        self.assertEqual(len(self.job_attempts(first.job)), 1)
+
+    def test_attempts_per_alert_are_capped_each_utc_day(self):
+        r = self.retrying([])           # every model call times out after the shop reads
+        jobs = []
+        for _ in range(repair.MAX_ATTEMPTS):
+            out = r.handle(self.alert())
+            self.assertEqual(out.status, 'model_failed', out.reason)
+            jobs.append(out.job)
+            self.later()
+        self.assertEqual(jobs, [f'repair:chally:read_status:{self.run_id}:20261130:a{n}'
+                                for n in range(1, repair.MAX_ATTEMPTS + 1)])
+        seen, asked = len(self.shops.seen), len(self.provider.seen)
+        refused = r.handle(self.alert())
+        self.assertEqual(refused.status, 'budget_denied')
+        self.assertIn(f'already had {repair.MAX_ATTEMPTS} repair attempts today', refused.reason)
+        self.assertIsNone(refused.job)
+        self.assertEqual((len(self.shops.seen), len(self.provider.seen)), (seen, asked))
+        self.assertEqual(sorted(j for j in self.real.snapshot()['jobs'] if j.startswith('repair:')), jobs)
+        # Another alert of the same shop has its own attempts, and a new UTC day starts again at a1.
+        self.assertEqual(r.handle(self.alert(check='row_count', value=0)).job,
+                         f'repair:chally:row_count:{self.run_id}:20261130:a1')
+        self.now = NOW + timedelta(days=1)
+        self.assertEqual(r.handle(self.alert()).job, f'repair:chally:read_status:{self.run_id}:20261201:a1')
 
 
 # ---- fixtures: reduced captures replayed offline ----------------------------------------------------------

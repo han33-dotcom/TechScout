@@ -24,8 +24,9 @@ The model proposes; code decides:
   allowed by the robots.txt read in this run, a feed must have been read in this run;
 * retailer text reaches the model only as labelled data, and nothing the model writes is executed.
 
-Every shop request and model call is booked in the shared ledger under one ``maintenance`` job with a
-small envelope (``ENVELOPE``). While an evaluation lock is active the agent does nothing.
+Every shop request and model call is booked in the shared ledger under one ``maintenance`` job per
+repair attempt, with a small envelope (``ENVELOPE``); an alert gets at most ``MAX_ATTEMPTS`` attempts per
+UTC day. While an evaluation lock is active the agent does nothing.
 """
 from __future__ import annotations
 
@@ -76,9 +77,10 @@ CHECKS = {
 }
 EDITABLE = ('platform', 'feed_url', 'search_url', 'enabled', 'notes')
 DEFAULTS = dict(platform='unknown', feed_url=None, search_url=None, enabled=True, notes='')
-# One maintenance job per alert per UTC day. "calls" counts every external call: model calls and shop
-# requests (robots.txt included), so 3 model calls + 9 shop requests.
+# One maintenance job per repair attempt. "calls" counts every external call: model calls and shop
+# requests (robots.txt included), so 3 model calls + 9 shop requests. "seconds" runs from the job's start.
 ENVELOPE = {'calls': 12, 'seconds': 300, 'usd': '0.50'}
+MAX_ATTEMPTS = 3          # repair attempts (maintenance jobs) per alert per UTC day, dry runs included
 MAX_TURNS = 3             # model calls per alert
 MAX_PAGES = 8             # shop requests per alert besides robots.txt (SafeWeb per-host and run cap)
 MAX_READS_PER_TURN = 2    # pages the model may ask for in one turn
@@ -246,9 +248,29 @@ def already_handled(alert: Alert, github, issue: int | None, *, now: datetime, g
 
 
 # ---- ledger -----------------------------------------------------------------------------------------
-def job_id(alert: Alert, now: datetime) -> str:
-    """A new UTC day needs a new maintenance job (app.accounting); a re-run the same day resumes this one."""
-    return f'repair:{alert.shop_id}:{alert.check}:{alert.run_id or "norun"}:{as_utc(now):%Y%m%d}'
+def job_id(alert: Alert, now: datetime, attempt: int = 1) -> str:
+    """One maintenance job per repair attempt. The ledger keeps a job's first start time and runs the
+    envelope's 300 s from it, so a retry reopening an earlier job could not make even one request. A new
+    UTC day needs new jobs anyway (app.accounting)."""
+    return f'repair:{alert.shop_id}:{alert.check}:{alert.run_id or "norun"}:{as_utc(now):%Y%m%d}:a{int(attempt)}'
+
+
+def job_exists(ledger, jid: str) -> bool:
+    try:
+        ledger.record('jobs', jid)
+    except KeyError:
+        return False
+    return True
+
+
+def next_job_id(ledger, alert: Alert, now: datetime) -> str | None:
+    """Today's first attempt number with no ledger job yet; None once MAX_ATTEMPTS jobs exist. An attempt
+    counts as soon as its job is opened, whatever happens after."""
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        jid = job_id(alert, now, attempt)
+        if not job_exists(ledger, jid):
+            return jid
+    return None
 
 
 class LedgerReads:
@@ -1015,9 +1037,14 @@ class Repairer:
         if reserve is not None and reserve > Decimal(ENVELOPE['usd']):
             return Outcome(alert, 'budget_denied', f'one model call would reserve USD {reserve}, above the repair '
                                                    f"envelope of USD {ENVELOPE['usd']}")
-        jid = job_id(alert, now)
+        jid = None
         try:
-            job = self._ledger().open_job(jid, 'maintenance', envelope=dict(ENVELOPE))
+            ledger = self._ledger()
+            jid = next_job_id(ledger, alert, now)
+            if jid is None:
+                return Outcome(alert, 'budget_denied', f'this alert already had {MAX_ATTEMPTS} repair attempts today '
+                                                       '(UTC); it can run again tomorrow')
+            job = ledger.open_job(jid, 'maintenance', envelope=dict(ENVELOPE))
         except BudgetDenied as exc:
             return Outcome(alert, 'budget_denied', f'the shared ledger refused the repair job: {exc}', job=jid)
         except Exception as exc:  # noqa: BLE001 - no ledger, no work

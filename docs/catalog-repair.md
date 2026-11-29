@@ -82,18 +82,24 @@ failed the checks, a failed fixture test, or running out of turns.
 a suggestion in a text block. It is never applied or committed.
 
 **When the model or ledger fails**, nothing is posted, and the workflow summary says why. Run it again
-by hand with `workflow_dispatch`.
+by hand with `workflow_dispatch` (at most 3 attempts per alert per UTC day, see Budget).
 
 ## Budget
 
-Every model call and shop request is booked in the shared ledger (`app/accounting.py`). They go under one
-`maintenance` job per alert per UTC day, `repair:<shop>:<check>:<run>:<YYYYMMDD>`, with this envelope:
+Every model call and shop request is booked in the shared ledger (`app/accounting.py`). Each repair
+attempt has its own `maintenance` job, `repair:<shop>:<check>:<run>:<YYYYMMDD>:a<N>`, with this envelope:
 
 | Limit | Value |
 | --- | --- |
 | External calls | 12 (3 model calls, 8 page requests and robots.txt) |
-| Time | 300 s |
+| Time | 300 s from the attempt's start |
 | Spend | USD 0.50 |
+
+An alert gets at most 3 attempts (`a1` to `a3`) per UTC day; dry runs count. An attempt counts as soon as
+its job is opened, even if it then fails. A retry gets a fresh job because the ledger runs a job's 300 s
+from its first start: reopening an earlier attempt's job would refuse even the first request. A 4th
+attempt the same day is refused before anything is read, and the summary says it can run again the next
+day.
 
 The team's maintenance allowance applies on top: 30 paid calls and USD 3 a day, on at most 14 days.
 
