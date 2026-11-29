@@ -1,0 +1,183 @@
+{
+ "contract": 1,
+ "shop_id": "lebanon_stores",
+ "name": "Lebanon Stores",
+ "origin": "https://www.lebanonstores.com",
+ "provenance": "two-agent-dev",
+ "provenance_key": null,
+ "provenance_url": null,
+ "checked_at": "2026-11-29T22:00:56Z",
+ "pages": [
+  {
+   "url": "https://www.lebanonstores.com/",
+   "sha256": "8cc3e77915ca2f21851bafebcaf75eabcb0304b3c3141afa4f8b9cbe73c2bf15",
+   "read_at": "2026-11-29T22:01:04Z"
+  },
+  {
+   "url": "https://www.lebanonstores.com/contact-us",
+   "sha256": "279d056d42ef7005afaa5c6c2f6a2d04a66db835c8851f83d790f424ba1a851d",
+   "read_at": "2026-11-29T22:01:06Z"
+  },
+  {
+   "url": "https://www.lebanonstores.com/terms",
+   "sha256": "45a4cf03ded33b3d2cd8ae0c1e425aff87505fd1d224f792efcb4cd9f7818f4b",
+   "read_at": "2026-11-29T22:01:08Z"
+  }
+ ],
+ "detected": {
+  "platform": "html",
+  "robots": "allow",
+  "hint": "magento"
+ },
+ "robots": {
+  "listing_url": "https://www.lebanonstores.com/shop-1/a4tech-h230-wireless-bluetooth-53-headset-55h-playback-enc-mic-usb-c-fast-charge",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://www.lebanonstores.com/",
+    "quote": "+961-78856689",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://www.lebanonstores.com/",
+    "quote": "Building, 3rd Floor – Company Offices Facing Assir Sawas Bechara El Khoury, Beirut Downtown Beirut, Lebanon)",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://www.lebanonstores.com/contact-us",
+    "quote": "+961-78856689",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://www.lebanonstores.com/contact-us",
+    "quote": "Building, 3rd Floor – Company Offices Facing Assir Sawas Bechara El Khoury, Beirut Downtown Beirut, Lebanon)",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://www.lebanonstores.com/terms",
+    "quote": "+961 71 343 844",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://www.lebanonstores.com/terms",
+    "quote": "Building, 3rd Floor – Company Offices Facing Assir Sawas Bechara El Khoury, Beirut Downtown Beirut, Lebanon)",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://www.lebanonstores.com/shop-1/msi-modern-15-h-laptop-intel-core-9-270h-32gb-ddr4-1tb-nvme-156-fhd-touch-display-classic-black",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://www.lebanonstores.com/shop-1/bose-quietcomfort-ultra-earbuds-2nd-gen-premium-noise-cancelling-true-wireless-earbuds-with-immersive-audio",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://www.lebanonstores.com/shop-1/hyperx-cloud-jet-dual-wireless-gaming-headset-40mm-drivers-24ghz-bluetooth-53-swivel-to-mute-mic",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://www.lebanonstores.com/",
+    "quote": "confirm availability and delivery. Lebanon Store Home Consoles",
+    "where": "text"
+   },
+   {
+    "url": "https://www.lebanonstores.com/contact-us",
+    "quote": "confirm availability and delivery. Lebanon Store Home Consoles",
+    "where": "text"
+   },
+   {
+    "url": "https://www.lebanonstores.com/terms",
+    "quote": "confirm availability and delivery. Lebanon Store Home Consoles",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "sitemap",
+  "counted": 638,
+  "in_categories": 262,
+  "sample": [
+   {
+    "url": "https://www.lebanonstores.com/shop-1/msi-modern-15-h-laptop-intel-core-9-270h-32gb-ddr4-1tb-nvme-156-fhd-touch-display-classic-black",
+    "title": "MSI Modern 15 H Laptop – Core 9 270H, 32GB RAM, 1TB..."
+   },
+   {
+    "url": "https://www.lebanonstores.com/shop-1/bose-quietcomfort-ultra-earbuds-2nd-gen-premium-noise-cancelling-true-wireless-earbuds-with-immersive-audio",
+    "title": "Bose QuietComfort Ultra Earbuds 2nd Gen | Premium Noise Cancelling Ear"
+   },
+   {
+    "url": "https://www.lebanonstores.com/shop-1/hyperx-cloud-jet-dual-wireless-gaming-headset-40mm-drivers-24ghz-bluetooth-53-swivel-to-mute-mic",
+    "title": "HyperX Cloud Jet Dual Wireless Gaming Headset | 2.4GHz + Bluetooth"
+   }
+  ],
+  "readable_sample": 3
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "html (sitemap)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "262 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

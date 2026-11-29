@@ -1,0 +1,183 @@
+{
+ "contract": 1,
+ "shop_id": "safa",
+ "name": "Safa Computers",
+ "origin": "https://safalb.com",
+ "provenance": "two-agent-dev",
+ "provenance_key": null,
+ "provenance_url": null,
+ "checked_at": "2026-11-29T22:00:57Z",
+ "pages": [
+  {
+   "url": "https://safalb.com/",
+   "sha256": "67fff35dd26646cf62c0a088b83f59373aaf0905d1e2a4c5c3fbe0f2c333b6c8",
+   "read_at": "2026-11-29T22:01:05Z"
+  },
+  {
+   "url": "https://safalb.com/contact-us",
+   "sha256": "cb99f3ccd6717197bfe2313765b054a064087db958ea18273bde44c87a75d6ff",
+   "read_at": "2026-11-29T22:01:07Z"
+  },
+  {
+   "url": "https://safalb.com/about-us",
+   "sha256": "4c6c88f4a28897e47ed50da0f6bdae067d596f49b3985c182d24254a0568ca57",
+   "read_at": "2026-11-29T22:01:09Z"
+  },
+  {
+   "url": "https://safalb.com/terms",
+   "sha256": "89cc720be2f2a29022338603a5b64c79e47d01c0d1d09b156371f67c0c3b3bd8",
+   "read_at": "2026-11-29T22:01:11Z"
+  },
+  {
+   "url": "https://safalb.com/return-policy",
+   "sha256": "b20513c30ac44839e74720307db14eadab34a753359b56a65ba92d9b0a86d8f8",
+   "read_at": "2026-11-29T22:01:13Z"
+  }
+ ],
+ "detected": {
+  "platform": "html",
+  "robots": "allow",
+  "hint": "custom"
+ },
+ "robots": {
+  "listing_url": "https://safalb.com/product-8-channel-uhf-wireless-microphone-for-smartphone-dslr-pc-etc-608",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://safalb.com/",
+    "quote": "+961 81 8 55555",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://safalb.com/",
+    "quote": "ivered across Lebanon. Explore products Ask our team 1,954 products listed 2 Beirut stores Local after-sales support ✓ Need help choosing? Talk to a real local",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://safalb.com/contact-us",
+    "quote": "+961 81 8 55555",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://safalb.com/about-us",
+    "quote": "+961 81 8 55555",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://safalb.com/terms",
+    "quote": "+961 81 8 55555",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://safalb.com/return-policy",
+    "quote": "+961 81 8 55555",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://safalb.com/product-lavalier-i18-wireless-2-microphone-for-type-c-phone-586",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://safalb.com/product-8-channel-uhf-wireless-microphone-for-smartphone-dslr-pc-etc-608",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://safalb.com/product-wiwu-eb311-3-5mm-audio-jack-stereo-earbuds-1199",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://safalb.com/",
+    "quote": "essentials—all at Safa Computers. Delivered across Lebanon. Explore products Ask",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "sitemap",
+  "counted": 474,
+  "in_categories": 108,
+  "sample": [
+   {
+    "url": "https://safalb.com/product-lavalier-i18-wireless-2-microphone-for-type-c-phone-586",
+    "title": "Lavalier i18 Wireless 2 Microphone for Type-C Phone | Safa Computers"
+   },
+   {
+    "url": "https://safalb.com/product-8-channel-uhf-wireless-microphone-for-smartphone-dslr-pc-etc-608",
+    "title": "8 Channel UHF Wireless Microphone for Smartphone, DSLR, PC etc. | Safa Computers"
+   },
+   {
+    "url": "https://safalb.com/product-wiwu-eb311-3-5mm-audio-jack-stereo-earbuds-1199",
+    "title": "WiWu EB311 3.5mm Audio Jack Stereo Earbuds | Safa Computers"
+   }
+  ],
+  "readable_sample": 3
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "html (sitemap)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "108 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}
