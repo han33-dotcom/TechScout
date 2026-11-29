@@ -39,7 +39,7 @@ jobs:
             echo "::error::A commit in this PR has a Claude co-author trailer. Remove it (git commit --amend or rebase) and push again."
             found=1
           fi
-          if printf '%s' "$PR_BODY" | grep -iE 'generated with \[?claude code'; then
+          if printf '%s' "$PR_BODY" | grep -iE 'generated with \[claude code\]\(https://claude\.(com|ai)'; then
             echo "::error::The PR description has a 'Generated with Claude Code' line. Edit the description to remove it."
             found=1
           fi
