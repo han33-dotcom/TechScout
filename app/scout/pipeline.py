@@ -33,7 +33,7 @@ from app.scout.agent import (RunResult, _final_phase, _spend, _usage, fallback_f
 from app.scout.language import detect, t
 from app.scout.catalog import ShopSearch
 from app.scout.evidence import Evidence, normalize
-from app.scout.tools import Tools
+from app.scout.tools import Tools, catalog_record, catalogue_fields, with_catalogue_note
 from app.scout.verify import USED, CheckedOffer, OfferClaim, Requirement, check_offers
 from app.scout.web import SafeWeb
 
@@ -403,6 +403,7 @@ class ScoutPipeline:
                     # The orchestrator's words introduce the answer; the checked cards below stay authoritative.
                     text = message.rstrip() + '\n\n' + t('checked_listings', lang) + '\n' + text
         text = link_note + text + unchecked_note(tools.unchecked, {c.url.split('?')[0] for c in cards}, lang)
+        text = with_catalogue_note(text, tools.searches, tools.shops, lang)
         if tools.unchecked:
             ctx.warnings.append(f'{len(tools.unchecked)} listing(s) could not be re-checked: the shop asked us to slow down.')
         status = 'impossible' if plan.status == 'impossible' else (
@@ -458,6 +459,7 @@ class ScoutPipeline:
             tools.searches.append(dict(query=q, seconds=report.seconds, local_s=report.local_s,
                                        slowest_live=list(report.slowest), shops_asked=report.shops_asked,
                                        shops_answered=report.shops_answered, failed=dict(report.failures),
+                                       **catalogue_fields(report),
                                        top=[dict(shop=h.shop_id, title=h.title[:80],
                                                  price=None if h.price is None else format(h.price, 'f'), url=h.url)
                                             for h in report.hits[:12]]))
@@ -628,7 +630,8 @@ class ScoutPipeline:
         return RunResult(ctx.run_id, ctx.request, status, message, question, cards,
                          [j.model_dump() for j in judgements], ctx.stages, ctx.tools.calls, ctx.calls,
                          self.web.requests, round(self.clock() - ctx.start, 1), spend, fallback, ctx.warnings,
-                         observations=snapshot(ctx.evidence, ctx.final), searches=ctx.tools.searches)
+                         observations=snapshot(ctx.evidence, ctx.final), searches=ctx.tools.searches,
+                         catalog=catalog_record(self.search))
 
 
 def unchecked_note(unchecked: list[dict], shown_urls: set[str], lang: str = 'en') -> str:
