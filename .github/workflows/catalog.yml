@@ -1,0 +1,84 @@
+name: Catalogue
+
+# The daily seller catalogue (#304). 01:00 UTC is 03:00 Beirut in winter (04:00 in summer).
+# 04:15 UTC runs the watchdog that alerts when the scheduled run had not finished by 06:00 Beirut.
+# Logs and the job summary show counts only: never catalogue rows or the connection string.
+on:
+  schedule:
+    - cron: '0 1 * * *'
+    - cron: '15 4 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'daily, or catch-up for the slow full pass'
+        type: choice
+        options: [daily, catch-up]
+        default: daily
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: catalogue-refresh
+      cancel-in-progress: false
+    env:
+      TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      GITHUB_TOKEN: ${{ github.token }}
+      MODE: ${{ inputs.mode || 'daily' }}
+      TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Start the run
+        id: begin
+        run: echo "run_id=$(python -m app.scout.catalog_store begin --mode "$MODE" --trigger "$TRIGGER")" >> "$GITHUB_OUTPUT"
+      - name: Download the latest snapshots
+        run: python -m app.scout.catalog_store fetch var/scout-catalog
+      - name: Refresh the shops
+        # A shop that fails keeps its last snapshot; the report says which shops were read.
+        timeout-minutes: ${{ inputs.mode == 'catch-up' && 320 || 150 }}
+        continue-on-error: true
+        run: |
+          flag=""
+          if [ "$MODE" = "catch-up" ]; then flag="--catch-up"; fi
+          mkdir -p var
+          python -m app.scout.catalog refresh $flag > var/catalog-report.jsonl
+      - name: Publish the snapshots
+        if: always() && steps.begin.outcome == 'success'
+        run: >-
+          python -m app.scout.catalog_store publish var/scout-catalog
+          --run "${{ steps.begin.outputs.run_id }}" --report var/catalog-report.jsonl
+          --summary "$GITHUB_STEP_SUMMARY"
+      - name: Health checks
+        if: always() && steps.begin.outcome == 'success'
+        run: python -m app.scout.catalog_health check --run "${{ steps.begin.outputs.run_id }}"
+      - name: Prune old runs
+        if: always() && steps.begin.outcome == 'success'
+        run: python -m app.scout.catalog_store prune
+
+  deadline:
+    if: github.event.schedule == '15 4 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Was the scheduled run finished by 06:00 Beirut?
+        run: python -m app.scout.catalog_health deadline
