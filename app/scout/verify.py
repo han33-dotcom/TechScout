@@ -255,6 +255,23 @@ def identity_conflicts(request_text: str, offer_text: str, kind: str, descriptio
     return problems
 
 
+# Models sold only with 5G, so a "5G" requirement needs no quote once the listing is that model. Kept short
+# and certain; a model sold in 4G and 5G versions (Redmi Note 14 Pro, Galaxy A16) still needs evidence.
+FIVE_G_ONLY = re.compile(r'\b(galaxy\s+(s2[1-6]|z\s?(fold|flip)\s?[3-7]|a3[4-6]|a5[4-6])|iphone\s?1[2-7])(?!\d)',
+                         re.IGNORECASE)
+CONNECTIVITY_FILLER = {'5g', 'connectivity', 'support', 'supported', 'network', 'model', 'version', 'with'}
+
+
+def implied_5g(requirement: str, offer_text: str) -> bool:
+    """A requirement that only asks for 5G (or names the model plus 5G) is met by a listing of a 5G-only model."""
+    words = set(re.findall(r'[a-z0-9]+', (requirement or '').lower()))
+    if '5g' not in words or not FIVE_G_ONLY.search(offer_text or ''):
+        return False
+    rest = words - CONNECTIVITY_FILLER
+    listed = set(re.findall(r'[a-z0-9]+', (offer_text or '').lower()))
+    return rest <= listed
+
+
 def _variant(obs: Observation, variant_id: str):
     product = obs.product
     if product is None:
@@ -310,6 +327,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             own_text = ' | '.join(str(x) for x in (product.title, variant.title, *variant.options.values(), variant.sku,
                                                    published_condition, product.description) if x)
             own_values = [*variant.options.values(), *variant.title.split('/'), published_condition]
+            page_specs = (obs.meta or {}).get('page_text') or '' if len(product.variants) <= 1 else ''
             description = product.description or ''
             evidence_rows = [dict(obs=obs.obs_id, url=product.url, read=product.endpoint, source=product.source,
                                   observed_at=obs.observed_at.isoformat(timespec='seconds'), sha256=obs.sha256)]
@@ -325,7 +343,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             available, title, vtitle, url = None, obs.meta.get('title', ''), '', obs.url
             offer_text = title
             own_text = obs.text
-            own_values, description = [], ''
+            own_values, description, page_specs = [], '', ''
             evidence_rows = [dict(obs=obs.obs_id, url=obs.url, read=obs.url, source='page text quote',
                                   observed_at=obs.observed_at.isoformat(timespec='seconds'), sha256=obs.sha256)]
         key = (url, vtitle)
@@ -374,7 +392,14 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             # Listed scope: a quote from the product itself must be in the chosen variant's own text
             # (title, its options, SKU, description), not in a sibling variant's.
             quoted_in = own_text if listed and src.obs_id == obs.obs_id else src.text
-            if status == 'met' and not (r.quote and contains_quote(quoted_in, r.quote) and bound):
+            if listed and src.obs_id == obs.obs_id and page_specs:
+                quoted_in = quoted_in + ' | ' + page_specs   # the same capture's own page (single-variant only)
+            if status != 'met' and implied_5g(r.requirement, offer_text):
+                status, r = 'met', r.model_copy(update=dict(quote=None))
+                implied = True
+            else:
+                implied = False
+            if status == 'met' and not implied and not (r.quote and contains_quote(quoted_in, r.quote) and bound):
                 status = 'unknown'
             deadline = bool(DEADLINE.search(r.requirement))
             if deadline and status == 'met':
@@ -389,8 +414,11 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
                 gaps.append(f'not confirmed: {r.requirement}')
             if status == 'unmet':
                 unmet.append(r.requirement)
-            reqs.append(dict(requirement=r.requirement, status=status, quote=r.quote if status == 'met' else None,
-                             obs=src.obs_id if status == 'met' else None, covered_elsewhere=bool(covered)))
+            reqs.append(dict(requirement=r.requirement, status=status,
+                             quote=('implied: this model is only sold with 5G' if implied else r.quote)
+                             if status == 'met' else None,
+                             obs=None if implied else (src.obs_id if status == 'met' else None),
+                             covered_elsewhere=bool(covered)))
         identity_gaps = [r['requirement'] for r in reqs if r['status'] == 'unknown'
                          and IDENTITY_WORDS.search(r['requirement'])]
         if identity == 'exact' and identity_gaps:

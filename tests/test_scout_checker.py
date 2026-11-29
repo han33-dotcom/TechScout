@@ -9,7 +9,7 @@
 from decimal import Decimal
 import unittest
 
-from app.scout.evidence import Evidence
+from app.scout.evidence import Evidence, product_text
 from app.scout.storefronts import Product, Variant
 from app.scout.verify import check_offers, identity_conflicts, says_new, storage_values, tier_words
 from tests.test_scout import NOW, SHOPS, claim, final, page_obs, product_obs
@@ -108,6 +108,65 @@ class DescribedMemoryTests(unittest.TestCase):
         offer = check_offers(final([claim(p.obs_id, condition_quote='Brand New')]), ev, SHOPS, REQ)[0]
         self.assertEqual((offer.identity, offer.tier, offer.complete), ('exact', 'best', True))
 
+
+
+def phone(title, *, variants=None):
+    variants = variants or [Variant('41', title, {}, Decimal('400.00'), currency='USD', available=True)]
+    return Product('alpha', 'Alpha Shop', 'html', '4', title, 'https://alpha.example/p/phone', 'schema_org_jsonld',
+                   'https://alpha.example/p/phone', 'h' * 64, NOW, variants=variants)
+
+
+A56 = dict(text='How much is a new Samsung Galaxy A56 5G with 256 GB?')
+
+
+def req(requirement, status='unknown', quote=None):
+    return dict(requirement=requirement, status=status, evidence_obs=None, quote=quote)
+
+
+class VariantEvidenceTests(unittest.TestCase):
+    """#272 E01: the Galaxy A56 is only sold with 5G, and the listing's spec table names 256 GB."""
+
+    def check(self, title, requirements, page_text=None, variants=None, request=A56):
+        ev = Evidence()
+        product = phone(title, variants=variants)
+        p = ev.add('P', kind='product', url=product.url, shop_id=product.shop_id, observed_at=NOW, sha256='h' * 64,
+                   text=product_text(product), product=product, meta=dict(page_text=page_text) if page_text else {})
+        reqs = [dict(r, evidence_obs=p.obs_id) for r in requirements]
+        return check_offers(final([claim(p.obs_id, variant_id=product.variants[-1].variant_id, condition='unknown',
+                                         condition_quote=None, requirements=reqs)]), ev, SHOPS, request)[0]
+
+    def test_5g_is_implied_for_a_5g_only_model(self):
+        for requirement in ('5G', '5G connectivity', 'Samsung Galaxy A56 5G'):
+            offer = self.check('Samsung Galaxy A56 256GB', [req(requirement)])
+            self.assertEqual((offer.identity, offer.complete), ('exact', True), requirement)
+            self.assertNotIn(f'not confirmed: {requirement}', offer.gaps)
+
+    def test_a_model_sold_in_4g_and_5g_still_needs_evidence(self):
+        offer = self.check('Xiaomi Redmi Note 14 Pro 8GB 256GB', [req('5G')],
+                           request=dict(text='Redmi Note 14 Pro 5G 8/256 GB'))
+        self.assertIn('not confirmed: 5G', offer.gaps)
+        self.assertEqual(offer.identity, 'near')
+
+    def test_a_spec_line_on_the_same_page_proves_a_requirement(self):
+        page = '\n'.join(['Home | Phones', 'Samsung Galaxy A56', 'size: 256GB', 'Modem: Integrated 5G (Sub-6)'])
+        offer = self.check('Samsung Galaxy A56', [req('256 GB storage', 'met', 'size: 256GB')], page_text=page)
+        self.assertEqual((offer.identity, offer.complete), ('exact', True))
+
+    def test_page_text_is_not_used_when_the_listing_has_several_variants(self):
+        page = '\n'.join(['size: 128GB', 'size: 256GB', 'cover glass'])
+        variants = [Variant('41', 'Graphite', {'Colour': 'Graphite'}, Decimal('350'), currency='USD', available=True),
+                    Variant('42', 'Pink', {'Colour': 'Pink'}, Decimal('400'), currency='USD', available=True)]
+        offer = self.check('Samsung Galaxy A56', [req('256 GB storage', 'met', 'size: 256GB')], page_text=page,
+                           variants=variants)
+        self.assertIn('not confirmed: 256 GB storage', offer.gaps)
+
+    def test_spec_lines_pick_the_lines_that_mention_a_requirement(self):
+        from app.scout.pipeline import spec_lines
+        page = '\n'.join(['Home', 'Phones', 'Storage & Memory', 'size: 256GB', 'Modem: Integrated 5G (Sub-6)',
+                          'Colour: Graphite'])
+        self.assertEqual(spec_lines(page, ['256 GB storage', '5G']), ['size: 256GB', 'Modem: Integrated 5G (Sub-6)'])
+        self.assertEqual(spec_lines(None, ['5G']), [])
+        self.assertEqual(spec_lines(page, ['new condition']), [])
 
 if __name__ == '__main__':
     unittest.main()
