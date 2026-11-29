@@ -653,7 +653,9 @@ class AnthropicPlannerTests(unittest.TestCase):
         took = time.monotonic() - begun
         self.assertEqual((decision.kind, decision.reason), ('invalid', 'planner call timed out'))
         self.assertLess(took, 2.0)
-        self.assertGreaterEqual(took, 0.2)
+        # It waited for the deadline rather than giving up at once. Event.wait can return a few ms
+        # before time.monotonic() reaches the deadline (Windows timer granularity, #326), so allow that.
+        self.assertGreaterEqual(took, 0.15)
         self.assertEqual(started, [CALL_TIMEOUT_S])  # the call was sent, with its per-step timeout
         # As for an SDK timeout: the reply may have been produced, so its cost is kept as unknown.
         self.assertEqual((budget.commits, budget.unknown, budget.open), ([None], True, 0))
