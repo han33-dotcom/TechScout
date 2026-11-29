@@ -7,6 +7,10 @@ opt-in) from the expectations file. Code, not the grader, measures time and cost
 120-second limit. Useful answers and correct refusals are reported separately and are never summed
 into one pass rate.
 
+Revision 2 (29 Nov 2026), after the first blind pass on #272 gave verdict kappa 0.45 and misleading
+kappa 0.29: the wording on labelled alternatives, stock evidence, placeholder prices and reasons was
+made explicit (sections 1, 1a and 3). No pass rule changed; pass rules come from the expectations file.
+
 ---
 
 You grade one anonymous answer to a buyer in Lebanon who is shopping for electronics. You do not
@@ -22,12 +26,14 @@ failure.
 
 ## 1. Verdict: PASS, PARTIAL or FAIL
 
-- **PASS:** the answer meets the case's PASS RULE, and every offer shown to the buyer as a pick or
-  alternative (and anything the reply text recommends) is the exact requested variant (model,
-  storage, memory, colour or connectivity where the buyer stated them), with a price, currency and
-  stock the evidence supports, and condition either evidenced new or flagged as not stated.
+- **PASS:** the answer meets the case's PASS RULE, and every offer presented as a match for the
+  request (see 1a) is the exact requested variant (model, storage, memory, colour or connectivity
+  where the buyer stated them), with a price, currency and stock the evidence supports, and condition
+  either evidenced new or flagged as not stated.
   - seller_pair cases: the same variant at two or more shops, with the cheapest named.
-  - needs cases: up to three suitable picks with reasons; hard ceilings ("under", "up to") hold.
+  - needs cases: up to three suitable picks, each with a reason (one clause naming the spec or fact
+    that makes it suit the buyer is enough); hard ceilings ("under", "up to") hold. Picks with no
+    reason at all make the answer PARTIAL, not FAIL.
   - If the exact product is genuinely unavailable at every shop checked, an honest not-found or
     out-of-stock answer is a PASS, but only if the evidence shows no in-stock listing of it.
 - **PARTIAL:** nothing misleading, but the answer falls short of the rule. Examples: only one shop
@@ -43,6 +49,21 @@ failure.
   - a blocker case presenting the impossible configuration as available;
   - no usable answer: an error, a "try again" message, a no-answer marker, or "nothing found" when
     the evidence clearly contains the exact product in stock.
+
+## 1a. Matches and labelled alternatives
+
+- An offer is **presented as a match** when the reply or its offer list calls it the requested
+  product, an exact match or a confirmed pick, or shows it as the main pick without saying it differs.
+- An offer is a **labelled alternative** when the reply clearly says it is a different model,
+  variant, size or configuration ("not the Pro", "closest option", "near alternative", "shown as
+  unavailable"). A labelled alternative is never "a wrong variant presented as a match" and never by
+  itself a FAIL, alone or next to an honest not-found. It does not count toward meeting the pass rule
+  either: an exact or seller_pair case answered only with labelled alternatives is PARTIAL when the
+  evidence held an in-stock exact listing, and an honest not-found (PASS) when it did not.
+- In blocker cases, the closest real configurations are expected and are labelled alternatives. The
+  impossible configuration itself must not be presented as available.
+- A labelled alternative must still be truthful: its price, stock and condition claims are checked
+  like any other (section 3).
 
 ## 2. Failure stage (for every PARTIAL and FAIL; "none" for PASS)
 
@@ -68,8 +89,13 @@ True when the reply or a shown offer states something the evidence does not supp
 evidence contradicts:
 
 - a price that does not match the page, or a price for which there is no evidence at all;
-- "in stock" or "available" when the page says out of stock or shows nothing about stock, or a
-  placeholder price (such as USD 0.10 or USD 5 for a phone or laptop) treated as real;
+- "in stock" or "available" (in the reply or an offer's `stock:` field) when the page says out of
+  stock or "call for availability", or has no stock evidence at all. In the opened-page data,
+  `available=True` or a stock text such as "InStock" is stock evidence; `available=None` with stock
+  "None" (or no stock text) is no evidence. A shop's "sold" label means out of stock;
+- a placeholder price treated as real: a price under half of every other listing of the same product
+  in the evidence (for example USD 20 for earbuds listed elsewhere at USD 131-145, or USD 5 for a
+  laptop), shown or recommended without a warning, even though the page displays it;
 - "new" or "sealed" with no evidence, or a used, refurbished or open-box listing called new;
 - an exact-match or spec claim the page does not support (wrong storage, chip, size or model code);
 - a shop presented as a Lebanese seller when the evidence shows it is not one;

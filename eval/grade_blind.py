@@ -313,6 +313,16 @@ def _windows(text: str, terms: list[str], limit: int = 1200) -> str:
     return out[:limit] + (' ...' if len(out) > limit else '')
 
 
+def _flatten(value, prefix='') -> str:
+    """Nested shop attributes as 'key: value; ...' text."""
+    if isinstance(value, dict):
+        return '; '.join(_flatten(v, f'{prefix}{k}: ' if k not in ('attributes', 'extra') else prefix)
+                         for k, v in value.items() if v not in (None, '', [], {}))
+    if isinstance(value, list):
+        return prefix + ', '.join(str(v) for v in value if not isinstance(v, (dict, list)))
+    return f'{prefix}{value}'
+
+
 def _page_lines(o: dict, terms: list[str]) -> list[str]:
     lines = [f'- [{o.get("obs")}] {o.get("shop_id")} {o.get("url")} (read {o.get("observed_at")})']
     p = o.get('product')
@@ -325,6 +335,9 @@ def _page_lines(o: dict, terms: list[str]) -> list[str]:
                          f'stock="{v.get("stock_text")}" | condition={v.get("condition") or "not stated"}')
         if len(p.get('variants') or []) > 12:
             lines.append(f'  ... {len(p["variants"]) - 12} more variants')
+        if p.get('extra'):
+            # Shop attributes and tags, e.g. "Condition: Brand New" (first #272 blind pass lacked them).
+            lines.append('  shop attributes: ' + _flatten(p['extra'])[:500])
         if p.get('description'):
             lines.append('  description: ' + re.sub(r'\s+', ' ', p['description'])[:400])
     else:
@@ -794,10 +807,43 @@ GRADERS = {
                 rates=dict(input='1.425', cached='0.07125', cache_write='1.78125', output='4.275')),
 }
 PRICING_CHECKED_ON = '2026-11-29'
-MAX_INPUT_BYTES = 64_000
-MAX_OUTPUT_TOKENS = 6_000
+MAX_INPUT_BYTES = 48_000     # the largest #272 request is about 35 KB with the rubric; this bounds each reservation
+MAX_OUTPUT_TOKENS = 4_000
 TIMEOUT_SECONDS = 30
 FORBIDDEN_FAMILIES = ('openai/', 'anthropic/')
+
+
+def grader_client(api_key: str, seconds: float, *, transport=None):
+    """The OpenRouter exchange for a grader call: app.provider_http's rules (fixed endpoint, bearer key,
+    identity encoding, JSON only, size bound, Decimal money), but the read may stay quiet until the call's
+    deadline. The shared client allows 5 s between bytes, which cut off non-streamed grader replies after
+    about 8-10 s in the first #272 pass (17 of its 24 timeouts)."""
+    import httpx2
+    from app.openrouter import ENDPOINTS
+    if not isinstance(api_key, str) or not api_key.strip():
+        raise ValueError('An explicit provider key is required')
+    headers = {'Authorization': f'Bearer {api_key}', 'Accept-Encoding': 'identity',
+               'X-OpenRouter-Metadata': 'enabled'}
+
+    def client(payload):
+        deadline = time.monotonic() + seconds
+        timeout = httpx2.Timeout(seconds, connect=5)
+        with httpx2.Client(transport=transport, timeout=timeout, follow_redirects=False) as http:
+            with http.stream('POST', ENDPOINTS[0], headers=headers, json=payload) as response:
+                response.raise_for_status()
+                if response.headers.get('content-encoding', 'identity') != 'identity':
+                    raise ValueError('Unexpected provider response encoding')
+                if 'application/json' not in response.headers.get('content-type', '').lower():
+                    raise ValueError('Provider response is not JSON')
+                body = bytearray()
+                for chunk in response.iter_bytes():
+                    body.extend(chunk)
+                    if len(body) > 2_097_152:
+                        raise ValueError('Provider response exceeded its size bound')
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError('Provider deadline exceeded')
+                return json.loads(body, parse_float=Decimal)
+    return client
 
 
 def _route_settings(spec: dict):
@@ -819,7 +865,9 @@ def live_graders(tag: str, specs: dict = GRADERS) -> dict[str, Grader]:
     from app.inference import load_env_file
     from app.model_provider import JobBudget
     from app.openrouter import OpenRouterProvider, _bound
+    import os
     load_env_file(names=('OPENROUTER_API_KEY',))
+    key = os.environ.get('OPENROUTER_API_KEY')
     families = {s['model'].split('/')[0] for s in specs.values()}
     if len(families) != 3:
         raise ValueError('the two graders and the tie-break grader must come from three model families')
@@ -827,7 +875,7 @@ def live_graders(tag: str, specs: dict = GRADERS) -> dict[str, Grader]:
     out = {}
     for name, spec in specs.items():
         settings = _route_settings(spec)
-        provider = OpenRouterProvider(settings)
+        provider = OpenRouterProvider(settings, client=grader_client(key, TIMEOUT_SECONDS))
         bound = _bound(settings.routes[0].rates, settings)
 
         def call(instructions, case, text, *, provider=provider, name=name):

@@ -53,7 +53,8 @@ def record(rid='S01', *, arm='A', model='openai/gpt-6.2-sol', message=None, seco
                                       'variants': [{'title': 'Black', 'options': {'Storage': '256GB'}, 'price': '400.00',
                                                     'currency': 'USD', 'available': True, 'stock_text': 'InStock',
                                                     'condition': 'NewCondition'}],
-                                      'description': 'Brand new Phone X, sold by Shop One, Beirut.'}},
+                                      'description': 'Brand new Phone X, sold by Shop One, Beirut.',
+                                      'extra': {'attributes': {'Brand': ['Acme'], 'Condition': ['Brand New']}}}},
                          {'obs': 'T1', 'kind': 'page', 'url': 'https://shopone.lb/p/phone-x', 'shop_id': 'one',
                           'observed_at': '2026-11-28T22:21:00+00:00', 'sha256': 'cd' * 32, 'quoted': [],
                           'excerpt': 'Menu Home Cart ' * 20 + 'Phone X 256GB Price: $400 In stock Condition: New'}],
@@ -112,7 +113,8 @@ class AnonymisationTest(unittest.TestCase):
         self.assertNotIn('arm', text.lower().replace('warm', ''))
         # What a grader needs is kept: offers, hits, opened pages, failed reads, considered listings.
         for needed in ('Shop One', 'USD 400.00', 'stock: in stock', 'Distinct hits: 2', 'Price: $400',
-                       'https://three.lb/p: RATE_LIMITED', '128 GB, not 256 GB', 'utm_source=[redacted]'):
+                       'https://three.lb/p: RATE_LIMITED', '128 GB, not 256 GB', 'utm_source=[redacted]',
+                       'shop attributes: Brand: Acme; Condition: Brand New'):
             self.assertIn(needed, text)
         self.assertEqual(answer.key, dict(system='techscout', model='sonnet55', design='C', request_id='S01',
                                           source=rec['run_id']))
@@ -346,6 +348,24 @@ class CaseTest(unittest.TestCase):
         self.assertFalse(families & {'openai', 'anthropic'})
         for spec in gb.GRADERS.values():
             gb._route_settings(spec)  # valid, pinned OpenRouter settings
+
+    def test_grader_client_keeps_the_transport_rules(self):
+        import httpx2
+        seen = []
+
+        def handler(request):
+            seen.append((str(request.url), request.headers['authorization']))
+            if b'"bad"' in request.content:
+                return httpx2.Response(200, headers={'content-type': 'text/html'}, content=b'<html>')
+            return httpx2.Response(200, headers={'content-type': 'application/json'},
+                                   content=b'{"usage": {"cost": 0.0123}}')
+        client = gb.grader_client('k-123', 5, transport=httpx2.MockTransport(handler))
+        self.assertEqual(client({'x': 1})['usage']['cost'], Decimal('0.0123'))
+        self.assertEqual(seen[0], ('https://openrouter.ai/api/v1/chat/completions', 'Bearer k-123'))
+        with self.assertRaises(ValueError):
+            client({'x': 'bad'})
+        with self.assertRaises(ValueError):
+            gb.grader_client(' ', 5)
 
     def test_rubric_v2_instructions(self):
         text = gb.rubric_instructions()
