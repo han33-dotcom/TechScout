@@ -192,7 +192,8 @@ def limits() -> dict:
 
 def live_shops(root: Path = ROOT) -> list[str]:
     from app.scout import shops
-    return sorted(s.shop_id for s in shops.load(root / REGISTRY) if s.enabled)
+    # A shop on trial (#310) is read by the catalogue but not searched for buyers, so it is not live.
+    return sorted(s.shop_id for s in shops.load(root / REGISTRY) if s.enabled and not getattr(s, 'trial', False))
 
 
 def iso(value) -> str | None:

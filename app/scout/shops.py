@@ -36,6 +36,10 @@ class Shop:
     currency: str | None = None
     notes: str = ''
     enabled: bool = True
+    # A shop admitted by the contract (#310) starts on trial: its catalogue is read, but buyers' searches
+    # skip it and the evaluation lock does not count it as live, until its first full read and live
+    # spot-check pass and a PR sets this to false.
+    trial: bool = False
 
     @property
     def host(self) -> str:
@@ -51,6 +55,8 @@ def load(path: Path | str = DEFAULT_PATH) -> list[Shop]:
             raise ValueError(f'{shop.shop_id}: origin must be https://host without a trailing slash')
         if shop.platform not in PLATFORMS:
             raise ValueError(f'{shop.shop_id}: unknown platform {shop.platform}')
+        if not isinstance(shop.trial, bool) or not isinstance(shop.enabled, bool):
+            raise ValueError(f'{shop.shop_id}: trial and enabled must be true or false')
         if shop.shop_id in seen:
             raise ValueError(f'duplicate shop id {shop.shop_id}')
         seen.add(shop.shop_id)
