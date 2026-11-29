@@ -1,0 +1,373 @@
+{
+ "sol62 A": {
+  "n": 20,
+  "original": {
+   "PASS": 16,
+   "PARTIAL": 3,
+   "FAIL": 1
+  },
+  "blind": {
+   "PASS": 18,
+   "PARTIAL": 1,
+   "FAIL": 1
+  },
+  "original_misleading": 0,
+  "blind_misleading": 0,
+  "verdict_agreement": 90.0,
+  "verdict_kappa": 0.63,
+  "changed": [
+   {
+    "id": "E02",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E04",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   }
+  ]
+ },
+ "sol62 B": {
+  "n": 20,
+  "original": {
+   "PASS": 5,
+   "PARTIAL": 11,
+   "FAIL": 4
+  },
+  "blind": {
+   "PASS": 7,
+   "PARTIAL": 7,
+   "FAIL": 6
+  },
+  "original_misleading": 2,
+  "blind_misleading": 5,
+  "verdict_agreement": 50.0,
+  "verdict_kappa": 0.242,
+  "changed": [
+   {
+    "id": "E07",
+    "original": "PASS",
+    "blind": "FAIL",
+    "original_misleading": false,
+    "blind_misleading": true
+   },
+   {
+    "id": "E10",
+    "original": "PASS",
+    "blind": "FAIL",
+    "original_misleading": false,
+    "blind_misleading": true
+   },
+   {
+    "id": "E12",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E13",
+    "original": "FAIL",
+    "blind": "PARTIAL",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E14",
+    "original": "PARTIAL",
+    "blind": "FAIL",
+    "original_misleading": false,
+    "blind_misleading": true
+   },
+   {
+    "id": "E15",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E16",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E17",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E19",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E20",
+    "original": "PASS",
+    "blind": "PARTIAL",
+    "original_misleading": false,
+    "blind_misleading": false
+   }
+  ]
+ },
+ "sol62 C": {
+  "n": 20,
+  "original": {
+   "PASS": 11,
+   "PARTIAL": 8,
+   "FAIL": 1
+  },
+  "blind": {
+   "PASS": 12,
+   "PARTIAL": 5,
+   "FAIL": 3
+  },
+  "original_misleading": 0,
+  "blind_misleading": 2,
+  "verdict_agreement": 75.0,
+  "verdict_kappa": 0.556,
+  "changed": [
+   {
+    "id": "E01",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E07",
+    "original": "PASS",
+    "blind": "FAIL",
+    "original_misleading": false,
+    "blind_misleading": true
+   },
+   {
+    "id": "E09",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E14",
+    "original": "PASS",
+    "blind": "FAIL",
+    "original_misleading": false,
+    "blind_misleading": true
+   },
+   {
+    "id": "E18",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   }
+  ]
+ },
+ "sonnet55 A": {
+  "n": 20,
+  "original": {
+   "PASS": 7,
+   "PARTIAL": 11,
+   "FAIL": 2
+  },
+  "blind": {
+   "PASS": 10,
+   "PARTIAL": 9,
+   "FAIL": 1
+  },
+  "original_misleading": 0,
+  "blind_misleading": 0,
+  "verdict_agreement": 80.0,
+  "verdict_kappa": 0.651,
+  "changed": [
+   {
+    "id": "E02",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E05",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E10",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E13",
+    "original": "FAIL",
+    "blind": "PARTIAL",
+    "original_misleading": false,
+    "blind_misleading": false
+   }
+  ]
+ },
+ "sonnet55 B": {
+  "n": 20,
+  "original": {
+   "PASS": 7,
+   "PARTIAL": 9,
+   "FAIL": 4
+  },
+  "blind": {
+   "PASS": 5,
+   "PARTIAL": 9,
+   "FAIL": 6
+  },
+  "original_misleading": 4,
+  "blind_misleading": 4,
+  "verdict_agreement": 70.0,
+  "verdict_kappa": 0.538,
+  "changed": [
+   {
+    "id": "E05",
+    "original": "PASS",
+    "blind": "PARTIAL",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E10",
+    "original": "PASS",
+    "blind": "FAIL",
+    "original_misleading": false,
+    "blind_misleading": true
+   },
+   {
+    "id": "E11",
+    "original": "FAIL",
+    "blind": "FAIL",
+    "original_misleading": true,
+    "blind_misleading": false
+   },
+   {
+    "id": "E13",
+    "original": "FAIL",
+    "blind": "FAIL",
+    "original_misleading": true,
+    "blind_misleading": false
+   },
+   {
+    "id": "E15",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E16",
+    "original": "PASS",
+    "blind": "FAIL",
+    "original_misleading": false,
+    "blind_misleading": true
+   },
+   {
+    "id": "E19",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E20",
+    "original": "PASS",
+    "blind": "PARTIAL",
+    "original_misleading": false,
+    "blind_misleading": false
+   }
+  ]
+ },
+ "sonnet55 C": {
+  "n": 20,
+  "original": {
+   "PASS": 7,
+   "PARTIAL": 7,
+   "FAIL": 6
+  },
+  "blind": {
+   "PASS": 10,
+   "PARTIAL": 4,
+   "FAIL": 6
+  },
+  "original_misleading": 2,
+  "blind_misleading": 2,
+  "verdict_agreement": 65.0,
+  "verdict_kappa": 0.474,
+  "changed": [
+   {
+    "id": "E01",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E05",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E06",
+    "original": "PASS",
+    "blind": "PARTIAL",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E09",
+    "original": "FAIL",
+    "blind": "PASS",
+    "original_misleading": true,
+    "blind_misleading": false
+   },
+   {
+    "id": "E14",
+    "original": "PASS",
+    "blind": "FAIL",
+    "original_misleading": false,
+    "blind_misleading": true
+   },
+   {
+    "id": "E18",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   },
+   {
+    "id": "E19",
+    "original": "PARTIAL",
+    "blind": "PASS",
+    "original_misleading": false,
+    "blind_misleading": false
+   }
+  ]
+ },
+ "all": {
+  "n": 120,
+  "verdict_agreement": 71.7,
+  "verdict_kappa": 0.546
+ }
+}
