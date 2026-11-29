@@ -269,10 +269,12 @@ class MerchantFeedTests(unittest.TestCase):
         self.assertEqual([(h.url, h.price, h.available) for h in hits],
                          [('https://feedshop.example/p/sony-wh-ch520', Decimal('42.00'), True)])
 
-    def test_an_unreadable_feed_falls_back_to_the_sitemap(self):
+    def test_an_unreadable_feed_is_reported_not_replaced(self):
+        # #303: a registered feed that fails is reported as failed; it is not silently replaced by the sitemap.
         report, hits = self.refresh(500)
-        self.assertEqual((report['status'], report['rows']), ('ok', 1))
-        self.assertEqual([(h.url, h.price) for h in hits], [('https://feedshop.example/product/sony-wh-ch520-black', None)])
+        self.assertEqual((report['status'], report['rows']), ('failed', 0))
+        self.assertIn('merchant feed', report['reason'])
+        self.assertEqual(hits, [])
 
 
 if __name__ == '__main__':

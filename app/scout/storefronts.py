@@ -169,24 +169,27 @@ class Shopify:
         data = _json(self.web.get(url, accept='json', deadline=deadline))
         return [p for p in (data or {}).get('products') or [] if isinstance(p, dict)]
 
-    def catalog_hits(self, raw: list[dict]) -> list[dict]:
-        """Index rows built from /products.json (title, tags, variants) for the local catalog."""
+    def catalog_hits(self, raw: list[dict], read_at: str | None = None) -> list[dict]:
+        """Catalogue rows built from /products.json (title, tags, variants, prices in the shop's currency)."""
         rows = []
         for p in raw:
             variants = [v for v in p.get('variants') or [] if isinstance(v, dict)]
             prices = [money(v.get('price')) for v in variants if money(v.get('price')) is not None]
+            price = _s(min(prices)) if prices else None
+            names = [str(o.get('name') if isinstance(o, dict) else o) for o in p.get('options') or []]
             rows.append(dict(
                 shop_id=self.shop.shop_id, shop_name=self.shop.name, platform='shopify',
                 title=str(p.get('title', ''))[:240], url=f"{self.shop.origin}/products/{p.get('handle')}",
-                vendor=p.get('vendor'), product_type=p.get('product_type'),
+                vendor=p.get('vendor') or None, product_type=p.get('product_type') or None,
                 tags=[str(t) for t in (p.get('tags') or [])][:30] if isinstance(p.get('tags'), list)
                 else str(p.get('tags') or '')[:300],
                 variant_titles=[str(v.get('title', ''))[:80] for v in variants][:30],
                 skus=[str(v.get('sku') or '')[:60] for v in variants if v.get('sku')][:30],
-                price_min=_s(min(prices)) if prices else None,
+                price_min=price, price=price,
                 available=any(v.get('available') for v in variants) if variants and
                 any('available' in v for v in variants) else None,
-                currency=self._currency))
+                currency=self._currency, condition=_option_condition(names, variants),
+                source='products_json', read_at=read_at, page_sha256=None))
         return rows
 
     def product(self, url: str, deadline=None) -> Product:
@@ -321,6 +324,15 @@ class ShopifyCatalog:
                        extra={'tags': tags} if tags else {})
 
 
+def _option_condition(names: list[str], variants: list[dict]) -> str | None:
+    """The condition a product's "Condition" option states, as published; several values are joined with " | "."""
+    for i, name in enumerate(names[:3], start=1):
+        if 'condition' in name.lower():
+            values = sorted({str(v.get(f'option{i}')).strip() for v in variants if v.get(f'option{i}')})
+            return ' | '.join(values)[:80] or None
+    return None
+
+
 def _shopify_handle(url: str) -> str | None:
     m = re.search(r'/products/([A-Za-z0-9%._~-]+)', urlsplit(url).path)
     if not m:
@@ -388,6 +400,47 @@ class WooCommerce:
                        extra={'attributes': attrs} if attrs else {})
 
 
+    def catalog_page(self, page_no: int, *, per_page: int = 100, deadline=None) -> tuple[list[dict], Page]:
+        """One page of the Store API product listing (all published products, newest first)."""
+        url = f'{self.shop.origin}{self.BASE}?per_page={int(per_page)}&page={int(page_no)}&orderby=date&order=desc'
+        page = self.web.get(url, accept='json', deadline=deadline)
+        data = _json(page)
+        return ([p for p in data if isinstance(p, dict)] if isinstance(data, list) else []), page
+
+    def catalog_rows(self, raw: list[dict], read_at: str | None = None) -> list[dict]:
+        """Catalogue rows from Store API listing entries. A variable product's price is its lowest variation's."""
+        rows = []
+        for p in raw:
+            if not p.get('permalink'):
+                continue
+            prices = p.get('prices') or {}
+            unit = prices.get('currency_minor_unit')
+            span = prices.get('price_range') if isinstance(prices.get('price_range'), dict) else {}
+            low = span.get('min_amount')
+            price = _s(money(low, unit) if low not in (None, '') else money(prices.get('price'), unit))
+            stock = _woo_variant(p, {})
+            condition = None
+            for a in p.get('attributes') or []:
+                if isinstance(a, dict) and 'condition' in str(a.get('name', '')).lower():
+                    terms = sorted({_unescape(t.get('name', '')) for t in a.get('terms') or [] if isinstance(t, dict)})
+                    condition = ' | '.join(t for t in terms if t)[:80] or None
+            categories = [_unescape(c.get('name', '')) for c in p.get('categories') or [] if isinstance(c, dict)]
+            brands = [_unescape(b.get('name', '')) for b in p.get('brands') or [] if isinstance(b, dict)]
+            variant_titles = [' / '.join(str(x.get('value', '')) for x in v.get('attributes') or []
+                                         if isinstance(x, dict))[:80]
+                              for v in p.get('variations') or [] if isinstance(v, dict)][:30]
+            rows.append(dict(
+                shop_id=self.shop.shop_id, shop_name=self.shop.name, platform='woocommerce',
+                title=_unescape(p.get('name', ''))[:240], url=p['permalink'],
+                vendor=brands[0] if brands else None, product_type=' > '.join(categories)[:200] or None,
+                tags=[_unescape(t.get('name', ''))[:40] for t in p.get('tags') or [] if isinstance(t, dict)][:30],
+                variant_titles=[v for v in variant_titles if v], skus=[str(p['sku'])[:60]] if p.get('sku') else [],
+                price_min=price, price=price, available=stock.available,
+                currency=prices.get('currency_code') or getattr(self.shop, 'currency', None),
+                condition=condition, source='store_api', read_at=read_at, page_sha256=None))
+        return rows
+
+
 def _woo_variant(p: dict, opts: dict) -> Variant:
     prices = p.get('prices') or {}
     stock = p.get('stock_availability') or {}
@@ -417,30 +470,49 @@ def _unescape(text: str) -> str:
 G = '{http://base.google.com/ns/1.0}'
 
 
-def parse_merchant_feed(body: bytes, shop) -> list[dict]:
+def parse_merchant_feed(body: bytes, shop, read_at: str | None = None) -> list[dict]:
+    """Rows from a Google Shopping (RSS 2.0) merchant feed, parsed item by item: feeds run to hundreds of MB.
+
+    Raises FetchError('BAD_FEED') when the body is not readable XML, so a broken feed is reported, never
+    mistaken for an empty catalogue."""
+    import io
     rows = []
     try:
-        root = ET.fromstring(body)
+        for _, item in ET.iterparse(io.BytesIO(body), events=('end',)):
+            if item.tag != 'item':
+                continue
+            row = _feed_row(item, shop, read_at)
+            if row:
+                rows.append(row)
+            item.clear()
     except ET.ParseError:
-        return rows
-    for item in root.iter('item'):
-        def g(name):
-            node = item.find(G + name)
-            return (node.text or '').strip() if node is not None and node.text else None
-        title = (item.findtext('title') or '').strip()
-        link = (item.findtext('link') or '').strip()
-        if not title or not link.startswith('https://'):
-            continue
-        price_text = g('sale_price') or g('price') or ''
-        m = re.match(r'\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*([A-Z]{3})?', price_text)
-        rows.append(dict(shop_id=shop.shop_id, shop_name=shop.name, platform='merchant_feed', title=title[:240],
-                         url=link, vendor=g('brand'), product_type=g('product_type') or g('google_product_category'),
-                         tags=[], variant_titles=[], skus=[s for s in (g('mpn'), g('gtin'), g('id')) if s],
-                         price_min=_s(money(m.group(1))) if m else None, currency=(m.group(2) if m else None),
-                         available=(g('availability') or '').lower().replace('_', ' ') == 'in stock'
-                         if g('availability') else None,
-                         condition=g('condition'), description=strip_html(item.findtext('description'), 400)))
+        raise FetchError('BAD_FEED', 'the merchant feed is not readable XML') from None
     return rows
+
+
+FEED_PRICE = re.compile(r'\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*([A-Z]{3})?')
+
+
+def _feed_row(item, shop, read_at):
+    def g(name):
+        node = item.find(G + name)
+        return (node.text or '').strip() if node is not None and node.text else None
+    title = (item.findtext('title') or g('title') or '').strip()
+    link = (item.findtext('link') or g('link') or '').strip()
+    if not title or not link.startswith('https://'):
+        return None
+    m = FEED_PRICE.match(g('sale_price') or g('price') or '')
+    price = _s(money(m.group(1))) if m else None
+    availability = (g('availability') or '').lower().replace('_', ' ')
+    return dict(shop_id=shop.shop_id, shop_name=shop.name, platform='merchant_feed', title=title[:240],
+                url=link, vendor=g('brand'), product_type=g('product_type') or g('google_product_category'),
+                tags=[], variant_titles=[], skus=[s for s in (g('mpn'), g('gtin'), g('id')) if s],
+                price_min=price, price=price, currency=(m.group(2) if m and m.group(2) else None),
+                available=(None if not availability or availability in ('preorder', 'backorder')
+                           else availability == 'in stock'),
+                condition=g('condition'),
+                description=strip_html(item.findtext('description') or g('description'), 400),
+                source='feed', read_at=read_at, page_sha256=None)
 
 
 # ------------------------------------------------------------------------------------------
