@@ -80,9 +80,23 @@ def main(argv=None) -> int:
     p.add_argument('--run-id', default=None)
     p.add_argument('--no-ledger', action='store_true', help='development only: skip the shared ledger')
     p.add_argument('--turns', type=int, default=7)
+    p.add_argument('--catalog-run', default=None, help='search this catalogue run (fetched into var/scout-catalog)')
+    p.add_argument('--live-first', action='store_true', help='the earlier live-first search, for comparison')
     args = p.parse_args(argv)
+    from app.scout.catalog import ShopSearch
+    from app.scout.web import SafeWeb
+    web = SafeWeb()
+    search = ShopSearch(web, catalog_first=not args.live_first)
+    try:
+        snapshot = search.ensure_snapshot(args.catalog_run)
+    except RuntimeError as exc:
+        print(f'scout: {exc}', file=sys.stderr)
+        return 1
+    if snapshot['action'] != 'kept':
+        print(f"catalogue: {snapshot['action']} ({snapshot.get('reason')}{', ' + snapshot['error'] if snapshot.get('error') else ''})",
+              file=sys.stderr)
     provider = make_provider()
-    agent = ScoutAgent(provider, budget_factory=None if args.no_ledger else ledger_budget,
+    agent = ScoutAgent(provider, web=web, search=search, budget_factory=None if args.no_ledger else ledger_budget,
                        config=RunConfig(max_turns=args.turns))
     agent.data_bytes = data_allowance(provider)
     request = dict(text=args.text, mode=args.mode, destination=args.destination, category=args.category,
