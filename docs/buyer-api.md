@@ -84,7 +84,8 @@ passes its evaluation it will be connected through this worker:
 python -m app.run_worker --controller <module:function>
 ```
 
-Until then, searches submitted from the buyer workspace stay queued.
+Until then, the buyer workspace does not submit searches: its form links to the scout demo page. A
+search queued through the API directly stays queued.
 
 ## React and validation
 

@@ -503,7 +503,10 @@ class DemoServerTests(unittest.TestCase):
         self.assertEqual(refused.status_code, 403)
         self.assertEqual(client.post('/api/runs', json=dict(text='sony headphones')).status_code, 403)  # no Origin
         self.assertEqual(client.post('/api/runs', json=dict(text='x' * 1501), headers=same).status_code, 422)
-        first = client.post('/api/runs', json=dict(text='sony headphones', destination='Beirut'), headers=same)
+        # Contract v2: listed prices only, so the page sends no delivery city or pickup mode.
+        self.assertEqual(client.post('/api/runs', json=dict(text='sony headphones', destination='Beirut'),
+                                     headers=same).status_code, 422)
+        first = client.post('/api/runs', json=dict(text='sony headphones'), headers=same)
         self.assertEqual(first.status_code, 200)
         busy = client.post('/api/runs', json=dict(text='another search'), headers=same)
         self.assertEqual(busy.status_code, 429)
