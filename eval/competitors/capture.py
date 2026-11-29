@@ -149,7 +149,7 @@ def fact_check(url: str, *, page_price: str | None, page_stock: str | None, leba
 
 def _is_absolute(path: str) -> bool:
     """Absolute on either Windows or POSIX, whatever machine validates it."""
-    return PureWindowsPath(path).is_absolute() or PurePosixPath(path).is_absolute() or bool(PureWindowsPath(path).drive)
+    return bool(PureWindowsPath(path).anchor) or PurePosixPath(path).is_absolute()
 
 
 def _optional_text(value) -> bool:
