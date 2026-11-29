@@ -29,6 +29,24 @@ from app.scout.web import FetchError, SafeWeb
 
 check_total = partial(check_offers, scope='total')   # contract v1 rule: delivered total, fee and VAT
 
+def isolate_catalogue_cache():
+    """setUpModule for tests that build a ShopSearch without cache_dir: give it an empty folder.
+
+    The default is the checkout's real var/scout-catalog. After a live read there, a real shop whose id
+    matches a synthetic one ('gamma') is searched in its catalogue and the expected answers change (#326).
+    """
+    import tempfile
+    from pathlib import Path
+    from unittest import mock
+    folder = tempfile.TemporaryDirectory()
+    unittest.addModuleCleanup(folder.cleanup)
+    patch = mock.patch.dict(ShopSearch.__init__.__kwdefaults__, cache_dir=Path(folder.name))
+    patch.start()
+    unittest.addModuleCleanup(patch.stop)
+
+
+setUpModule = isolate_catalogue_cache
+
 PUBLIC = '93.184.216.34'
 NOW = datetime(2026, 11, 28, 10, 0, tzinfo=timezone.utc)
 

@@ -22,7 +22,8 @@ anything secret. ``decide`` re-derives every check from that record: a quote cou
 check's pattern, and the stored verdict is never trusted. Shop pages are data: they are matched against fixed
 patterns, so no text on a page can change the contract or the decision.
 
-``ci`` is the CI check: for every shop a pull request adds to the registry it requires a passing evidence
+``ci`` is the CI check: for every shop a pull request adds to the registry, or turns back on after it was
+disabled, it requires a passing evidence
 record, ``"trial": true``, and (with ``--live``) that every quote still occurs on the page it came from. A shop
 whose ``trial`` flag is turned off needs a passing first read and spot-check in its record.
 
@@ -625,7 +626,9 @@ def ci_check(before: list[dict], after: list[dict], *, folder: Path = EVIDENCE_D
         except ValueError as exc:
             problems.append(f'{sid}: {exc}')
             continue
-        if prior is None:
+        # A disabled shop that is turned back on returns through the contract like a new one (#348).
+        returning = prior is not None and prior.get('enabled') is False and entry.get('enabled', True) is not False
+        if prior is None or returning:
             if record is None:
                 problems.append(f'{sid}: added without an evidence record in config/shop-admission/{sid}.json')
                 continue

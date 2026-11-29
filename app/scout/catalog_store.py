@@ -47,6 +47,8 @@ from sqlalchemy import (JSON, Boolean, Column, DateTime, ForeignKey, Integer, La
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.dialects.postgresql import JSONB
 
+from app.scout.catalog_refresh import replace_with_retry
+
 ENV = 'TECHSCOUT_CATALOG_URL'
 SCHEMA = 'catalog'
 RETENTION_DAYS = 7
@@ -403,8 +405,15 @@ class CatalogStore:
         for s in checked:
             target = folder / f'{s.shop_id}.json'
             tmp = target.with_suffix('.json.part')
-            tmp.write_bytes(s.body)
-            os.replace(tmp, target)
+            try:
+                tmp.write_bytes(s.body)
+                replace_with_retry(tmp, target)
+            except BaseException:
+                try:
+                    tmp.unlink()
+                except OSError:
+                    pass
+                raise
         manifest = dict(fetched_by='catalog_store', written_at=utcnow().isoformat(), run_id=run_id,
                         shops={s.shop_id: dict(run_id=s.run_id, sha256=s.sha256, rows=s.row_count,
                                                priced=s.priced_count, fresh=s.fresh,

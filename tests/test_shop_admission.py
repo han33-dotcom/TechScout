@@ -312,6 +312,17 @@ class CiCheckTests(Base):
                                 approved=waive_all)
         self.assertTrue(any('not_blocked' in p for p in problems), problems)
 
+    def test_a_disabled_shop_turned_back_on_goes_through_the_contract(self):
+        self.base = self.base + [dict(self.entry, enabled=False, trial=None, notes='403 on 2026-11-27')]
+        back = [self.base[0], self.entry]
+        problems = self.check(back)
+        self.assertTrue(any('without an evidence record' in p for p in problems), problems)
+        adm.write_record(self.collect(Site()), self.folder)
+        self.assertEqual([], self.check(back))
+        problems = self.check([self.base[0], dict(self.entry, trial=False)])
+        self.assertTrue(any('"trial": true' in p for p in problems), problems)
+        self.assertEqual([], self.check([self.base[0], dict(self.entry, enabled=False, notes='still 403')]))
+
     def test_record_paths_cannot_escape_the_folder(self):
         with self.assertRaises(ValueError):
             adm.record_path('../secrets')

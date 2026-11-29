@@ -406,5 +406,57 @@ class CommandGuardTests(RefreshCase):
         self.assertEqual(sum(a['status'] == 'booked' for a in attempts), 5)
 
 
+class LockedTargetTests(RefreshCase):
+    """#345: on Windows os.replace raises PermissionError while another process has the target open."""
+
+    def setUp(self):
+        super().setUp()
+        self.real_replace = os.replace
+        self.attempts = 0
+        self.pauses = []
+        patcher = mock.patch.object(cr.time, 'sleep', side_effect=self.pauses.append)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def locked_for(self, n, error=PermissionError):
+        def replace(src, dst):
+            self.attempts += 1
+            if n is None or self.attempts <= n:
+                raise error(13, 'Access is denied')
+            return self.real_replace(src, dst)
+        return mock.patch.object(cr.os, 'replace', side_effect=replace)
+
+    def save(self):
+        shop = cr.ShopRefresh(self.web(Shops(1)), SHOP, cache_dir=self.dir, mode='daily', now=self.advance,
+                              sleep=self.clock.sleep)
+        shop._write([dict(url='https://pagey.test/p/1')])
+
+    def leftovers(self):
+        return sorted(p.name for p in self.dir.iterdir() if p.name != 'pagey.json')
+
+    def test_a_target_locked_for_the_first_two_attempts_is_saved(self):
+        with self.locked_for(2):
+            self.save()
+        self.assertEqual(self.attempts, 3)
+        self.assertEqual(len(self.pauses), 2)
+        self.assertEqual(self.file()['rows'], [dict(url='https://pagey.test/p/1')])
+        self.assertEqual(self.leftovers(), [])
+
+    def test_a_target_that_stays_locked_raises_after_about_two_seconds_and_leaves_no_temp_file(self):
+        with self.locked_for(None), self.assertRaises(PermissionError):
+            self.save()
+        self.assertEqual(self.attempts, len(cr.REPLACE_BACKOFF) + 1)
+        self.assertAlmostEqual(sum(self.pauses), 2.0, delta=0.5)
+        self.assertFalse((self.dir / 'pagey.json').exists())
+        self.assertEqual(self.leftovers(), [])
+
+    def test_other_errors_are_not_retried(self):
+        with self.locked_for(None, error=FileNotFoundError), self.assertRaises(FileNotFoundError):
+            self.save()
+        self.assertEqual(self.attempts, 1)
+        self.assertEqual(self.pauses, [])
+        self.assertEqual(self.leftovers(), [])
+
+
 if __name__ == '__main__':
     unittest.main()

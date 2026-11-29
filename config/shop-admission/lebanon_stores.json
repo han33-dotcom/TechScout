@@ -1,0 +1,365 @@
+{
+ "contract": 1,
+ "shop_id": "lebanon_stores",
+ "name": "Lebanon Stores",
+ "origin": "https://www.lebanonstores.com",
+ "provenance": "two-agent-dev",
+ "provenance_key": null,
+ "provenance_url": null,
+ "checked_at": "2026-11-29T22:00:56Z",
+ "pages": [
+  {
+   "url": "https://www.lebanonstores.com/",
+   "sha256": "8cc3e77915ca2f21851bafebcaf75eabcb0304b3c3141afa4f8b9cbe73c2bf15",
+   "read_at": "2026-11-29T22:01:04Z"
+  },
+  {
+   "url": "https://www.lebanonstores.com/contact-us",
+   "sha256": "279d056d42ef7005afaa5c6c2f6a2d04a66db835c8851f83d790f424ba1a851d",
+   "read_at": "2026-11-29T22:01:06Z"
+  },
+  {
+   "url": "https://www.lebanonstores.com/terms",
+   "sha256": "45a4cf03ded33b3d2cd8ae0c1e425aff87505fd1d224f792efcb4cd9f7818f4b",
+   "read_at": "2026-11-29T22:01:08Z"
+  }
+ ],
+ "detected": {
+  "platform": "html",
+  "robots": "allow",
+  "hint": "magento"
+ },
+ "robots": {
+  "listing_url": "https://www.lebanonstores.com/shop-1/a4tech-h230-wireless-bluetooth-53-headset-55h-playback-enc-mic-usb-c-fast-charge",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://www.lebanonstores.com/",
+    "quote": "+961-78856689",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://www.lebanonstores.com/",
+    "quote": "Building, 3rd Floor – Company Offices Facing Assir Sawas Bechara El Khoury, Beirut Downtown Beirut, Lebanon)",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://www.lebanonstores.com/contact-us",
+    "quote": "+961-78856689",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://www.lebanonstores.com/contact-us",
+    "quote": "Building, 3rd Floor – Company Offices Facing Assir Sawas Bechara El Khoury, Beirut Downtown Beirut, Lebanon)",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://www.lebanonstores.com/terms",
+    "quote": "+961 71 343 844",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://www.lebanonstores.com/terms",
+    "quote": "Building, 3rd Floor – Company Offices Facing Assir Sawas Bechara El Khoury, Beirut Downtown Beirut, Lebanon)",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://www.lebanonstores.com/shop-1/msi-modern-15-h-laptop-intel-core-9-270h-32gb-ddr4-1tb-nvme-156-fhd-touch-display-classic-black",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://www.lebanonstores.com/shop-1/bose-quietcomfort-ultra-earbuds-2nd-gen-premium-noise-cancelling-true-wireless-earbuds-with-immersive-audio",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://www.lebanonstores.com/shop-1/hyperx-cloud-jet-dual-wireless-gaming-headset-40mm-drivers-24ghz-bluetooth-53-swivel-to-mute-mic",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://www.lebanonstores.com/",
+    "quote": "confirm availability and delivery. Lebanon Store Home Consoles",
+    "where": "text"
+   },
+   {
+    "url": "https://www.lebanonstores.com/contact-us",
+    "quote": "confirm availability and delivery. Lebanon Store Home Consoles",
+    "where": "text"
+   },
+   {
+    "url": "https://www.lebanonstores.com/terms",
+    "quote": "confirm availability and delivery. Lebanon Store Home Consoles",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "sitemap",
+  "counted": 638,
+  "in_categories": 262,
+  "sample": [
+   {
+    "url": "https://www.lebanonstores.com/shop-1/msi-modern-15-h-laptop-intel-core-9-270h-32gb-ddr4-1tb-nvme-156-fhd-touch-display-classic-black",
+    "title": "MSI Modern 15 H Laptop – Core 9 270H, 32GB RAM, 1TB..."
+   },
+   {
+    "url": "https://www.lebanonstores.com/shop-1/bose-quietcomfort-ultra-earbuds-2nd-gen-premium-noise-cancelling-true-wireless-earbuds-with-immersive-audio",
+    "title": "Bose QuietComfort Ultra Earbuds 2nd Gen | Premium Noise Cancelling Ear"
+   },
+   {
+    "url": "https://www.lebanonstores.com/shop-1/hyperx-cloud-jet-dual-wireless-gaming-headset-40mm-drivers-24ghz-bluetooth-53-swivel-to-mute-mic",
+    "title": "HyperX Cloud Jet Dual Wireless Gaming Headset | 2.4GHz + Bluetooth"
+   }
+  ],
+  "readable_sample": 3
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "html (sitemap)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "262 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 638 rows, 636 priced, 315 priced in our categories (minimum 30)",
+   "rows": 638,
+   "priced": 636,
+   "priced_in_categories": 315,
+   "status": "ok",
+   "checked_at": "2026-11-29T22:35:31Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-29T22:36:35Z",
+   "results": [
+    {
+     "url": "https://www.lebanonstores.com/shop-1/windows-11-home-oem-license-sticker-genuine-coa-label-64-bit-lifetime-activation-for-new-pcs-laptops",
+     "catalogue_price": "12.00",
+     "live_price": "12.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/asus-prime-trx40-pro-motherboard",
+     "catalogue_price": "559.00",
+     "live_price": "559.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/maxtor-ap-12-high-performance-silicone-thermal-pad-148w-m-k-85-45-05mm-greythe-maxtor-ap-12-thermal-pad-is-a-high-performance-silicone-thermal-interface-designed-to-transfer-heat-efficiently-from-electronic-components-to-compatible-heatsink",
+     "catalogue_price": "5.00",
+     "live_price": "5.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/msi-mag-coreliquid-a15-360-argb-aio-cpu-liquid-cooler-360mm-radiator-triple-120mm-pwm-fans-lga-1851-ready-uni-bracket-intel-amd-support-black",
+     "catalogue_price": "88.00",
+     "live_price": "88.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/hp-omen-slim-16-an0010nia-16-2k-165hz-gaming-laptop-intel-core-ultra-7-255h-rtx-5060-8gb-16gb-ddr5-1tb-nvme-ssd-shadow-black",
+     "catalogue_price": "1330.00",
+     "live_price": "1330.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/asus-dual-geforce-rtx-5070-oc-edition-12gb-gddr7-graphics-card-axial-tech-dual-fans-nvidia-blackwell-dlss-4-dual-bios-2572mhz-oc-boost-6144-cuda-cores-988-tops-ai-power",
+     "catalogue_price": "990.00",
+     "live_price": "990.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/asus-rog-ally-x-gaming-handheld-pc-amd-ryzen-ai-z2-extreme-24gb-ram-1tb-ssd-7-fhd-120hz-touchscreen",
+     "catalogue_price": "1050.00",
+     "live_price": "1050.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/attack-shark-l90-foldable-rgb-ultra-light-tri-mode-gaming-headset-white-edition-wireless-wired-for-pc-ps5-ps4-switch-xbox",
+     "catalogue_price": "29.99",
+     "live_price": "29.99",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/havit-h628bt-headphone",
+     "catalogue_price": "17.00",
+     "live_price": "17.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/sony-playstation-vr-headset-used-without-moves-fully-functional-with-accessories",
+     "catalogue_price": "50.00",
+     "live_price": "50.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/asus-rog-strix-xg27acms-27-wqhd-gaming-monitor-320hz-oc-03ms-fast-ips-g-sync-compatible-hdr400-black",
+     "catalogue_price": "450.00",
+     "live_price": "450.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/arzopa-z3fc-161-25k-qhd-180hz-portable-gaming-monitor-usb-c-mini-hdmi",
+     "catalogue_price": "140.00",
+     "live_price": "140.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/msi-mag-275qf-e20-27-2k-qhd-200hz-gaming-monitor-05ms-rapid-ips",
+     "catalogue_price": "210.00",
+     "live_price": "210.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/hori-nintendo-switch-split-pad-compact-light-gray-yellow",
+     "catalogue_price": "65.00",
+     "live_price": "65.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/nb-north-bayou-f160-dual-gas-spring-monitor-arm-2-17-27-inch-2-9kg-per-arm-vesa-75-100-gunmetal-grey",
+     "catalogue_price": "39.99",
+     "live_price": "39.99",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/acer-nitro-v-15-anv15-52-92dd-gaming-laptop-intel-core-i9-13900h-16gb-ddr4-512gb-nvme-ssd-rtx-5060-8gb-156-fhd-165hz-display-black",
+     "catalogue_price": "1290.00",
+     "live_price": "1290.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-ideapad-slim-3-laptop-core-i5-13420h-153-wuxga-ips-16ddr5",
+     "catalogue_price": "680.00",
+     "live_price": "680.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/hyperx-cloud-2-pro-gaming-headset-white-pink",
+     "catalogue_price": "68.00",
+     "live_price": "68.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/kotion-each-g4100-rgb-gaming-headset-white-surround-sound-noise-cancelling-mic-multi-platform-support",
+     "catalogue_price": "18.00",
+     "live_price": "18.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/gamenote-h2033d-gaming-headphones-2033-havit",
+     "catalogue_price": "42.00",
+     "live_price": "42.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
+  }
+ }
+}

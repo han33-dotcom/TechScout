@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 from sqlalchemy import text, update
 
@@ -124,6 +125,29 @@ class PublishFetch(StoreCase):
         pinned = self.folder('pinned')
         self.store.fetch(pinned, run_id=first)
         self.assertEqual(len(json.loads((pinned / 'alpha.json').read_text(encoding='utf-8'))['rows']), 4)
+
+    def test_fetch_retries_a_briefly_locked_file_and_cleans_up_when_it_stays_locked(self):   # #345
+        self.daily(T0, {'alpha': (3, 3)})
+        real, attempts = os.replace, []
+
+        def locked(n):
+            def replace(src, dst):
+                attempts.append(dst)
+                if n is None or len(attempts) <= n:
+                    raise PermissionError(13, 'Access is denied')
+                return real(src, dst)
+            return mock.patch.object(os, 'replace', side_effect=replace)
+
+        out = self.folder('out')
+        with mock.patch('time.sleep'), locked(2):
+            self.store.fetch(out)
+        self.assertEqual(len(attempts), 3)
+        self.assertEqual(sorted(p.name for p in out.iterdir()), ['_snapshot.json', 'alpha.json'])
+        attempts.clear()
+        stuck = self.folder('stuck')
+        with mock.patch('time.sleep'), locked(None), self.assertRaises(PermissionError):
+            self.store.fetch(stuck)
+        self.assertEqual(list(stuck.iterdir()), [])
 
     def test_fetch_refuses_a_snapshot_that_does_not_match_its_hash(self):
         run_id = self.daily(T0, {'alpha': (3, 3)})

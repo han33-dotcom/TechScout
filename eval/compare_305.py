@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -37,7 +38,10 @@ def reports(folder: Path) -> dict[str, dict]:
 
 
 def url_key(url: str) -> str:
-    return (url or '').split('?')[0].split('#')[0].rstrip('/').lower()
+    """One key per product page: without query, fragment, trailing slash, scheme or ``www.`` (a shop's live
+    search can answer with ``www.`` while its catalogue rows have none)."""
+    key = (url or '').split('?')[0].split('#')[0].rstrip('/').lower()
+    return re.sub(r'^https?://(www\.)?', '', key)
 
 
 def found(rec: dict) -> dict:
