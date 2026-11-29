@@ -501,12 +501,33 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
     # fee still to confirm, established-new first, ranked by price. Totals and listed prices are never
     # ranked against each other (buyer contract: only comparable totals are ranked).
     if listed:
+        flag_price_outliers(out)
         out.sort(key=lambda o: (order[o.tier], not o.complete, o.price if o.price is not None else Decimal('1e9')))
         return out
     out.sort(key=lambda o: (order[o.tier], o.total is None,
                             (o.total if o.total is not None else Decimal('1e9')),
                             o.condition != 'new', o.price if o.price is not None else Decimal('1e9')))
     return out
+
+
+OUTLIER_SHARE = Decimal('0.5')   # a matching offer under half the typical price of the others is questioned
+
+
+def flag_price_outliers(offers: list[CheckedOffer]) -> None:
+    """A listing far cheaper than the same product at the other shops is usually a copy, an accessory or
+    a different item under the same name. It stays visible, with the doubt named, and is not counted as
+    verified. Needs at least three priced matches, so one cheap shop among two is never judged."""
+    matches = [o for o in offers if o.tier == 'best' and o.identity == 'exact' and o.price is not None
+               and (o.currency or '').upper() == 'USD']
+    if len(matches) < 3:
+        return
+    for offer in matches:
+        others = sorted(o.price for o in matches if o is not offer)
+        middle = others[len(others) // 2] if len(others) % 2 else (others[len(others) // 2 - 1] + others[len(others) // 2]) / 2
+        if offer.price < middle * OUTLIER_SHARE:
+            offer.complete = False
+            offer.gaps.append(f'the price is far below the other shops (typically USD {middle.quantize(Decimal("0.01"))}); '
+                              'check that it is the genuine product')
 
 
 def region_mismatch(quote: str, destination: str) -> str | None:

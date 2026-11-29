@@ -89,3 +89,12 @@ The pipeline code in this folder's pull request differs from the measured versio
 - A model call that fails in the ledger or the network is recorded in the report instead of ending the run.
 
 These changes were checked with offline tests and four live trial runs, not with a new comparison.
+
+Later changes that affect every design (29 November), also not part of the measured comparison:
+
+- The checker is stricter about proof of new condition and about "+" models (PR #279).
+- Shopify shops are read through the agent interface they publish, which ended the "slow down"
+  refusals seen in the second half of the comparison and cut a search to about 23 shop requests.
+- A matching listing priced under half the typical price at the other shops is questioned, not verified.
+- The pipeline can let one model call pick which listings to open (`--arm E`). On three development
+  requests it matched the lowest known price 3 of 3 times against 2 of 3 without it; too few to conclude.

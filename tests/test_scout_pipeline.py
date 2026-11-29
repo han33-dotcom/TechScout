@@ -245,6 +245,35 @@ class PipelineTests(unittest.TestCase):
         self.assertIn('Alpha Shop', text)
         self.assertNotIn('Confirmed offers', text)
 
+    def test_proof_of_another_requirement_does_not_prove_the_buyers_requirement(self):
+        def substituted(data):
+            out = judge(data)
+            for item in out['items']:   # same count, but about something else than "black"
+                item['requirements'] = [dict(requirement='new condition', status='met', evidence_obs=item['obs'],
+                                             quote='Brand New')]
+            return out
+        result = pipeline(RoleProvider(Plan=PLAN, Judgements=substituted)).run(dict(REQ))
+        alpha = next(o for o in result.offers if o.shop_id == 'alpha')
+        self.assertEqual([(r['requirement'], r['status']) for r in alpha.requirements], [('black', 'unknown')])
+        self.assertFalse(alpha.complete)
+
+    def test_verifiers_judge_against_the_linked_listing(self):
+        plan = dict(PLAN, kind='link', link='https://alpha.example/products/sony-ch520')
+        provider = RoleProvider(Plan=plan, Judgements=judge)
+        pipeline(provider).run(dict(text='Is this a good deal? https://alpha.example/products/sony-ch520'))
+        seen = [data for name, data in provider.seen if name == 'Judgements']
+        self.assertTrue(seen)
+        self.assertTrue(all(d['linked_product']['title'] == 'Sony WH-CH520 Wireless Headphones' for d in seen))
+
+    def test_the_picking_step_chooses_leads_and_code_takes_over_when_it_picks_nothing(self):
+        provider = RoleProvider(Plan=PLAN, Picks=dict(indexes=[0]), Judgements=judge)
+        result = pipeline(provider, picker='agent').run(dict(REQ))
+        self.assertEqual([c['role'] for c in result.model_calls], ['planner', 'search_agent', 'verifier'])
+        self.assertEqual(len([o for o in result.offers]), 1)   # only the picked listing was opened and judged
+        nothing = RoleProvider(Plan=PLAN, Picks=dict(indexes=[]), Judgements=judge)
+        result = pipeline(nothing, picker='agent').run(dict(REQ))
+        self.assertEqual({o.shop_id for o in result.offers}, {'alpha', 'beta'})   # code ranking opened both
+
     def test_second_round_only_when_nothing_matched(self):
         plans = [dict(PLAN, queries=['zzzz qqqq']), dict(PLAN)]
         provider = RoleProvider(Plan=lambda data: plans.pop(0), Judgements=judge)

@@ -8,6 +8,7 @@ Arms (buyer-flow designs, all on the same tools and the same deterministic check
     B  the pipeline: one planner agent, code fan-out, parallel verifier agents (app.scout.pipeline)
     C  the team: an orchestrator agent directing a search agent and verifier agents
     D  arm B, searching the local full catalog (var/scout-catalog-full) instead of live shop search
+    E  arm B with one extra model call that picks which search leads to open
 
 Runs are sequential (one buyer ledger job each). With several arms, each request runs on every arm
 back to back, in a rotating order, and reports go to <out>/<arm>/<id>.json. Each report is the full
@@ -58,7 +59,8 @@ def build(arm: str, providers: dict, scope: str, weights=None):
         agent.data_bytes = data_allowance(providers['loop'])
         return agent
     return ScoutPipeline(providers['planner'], providers['verifier'], orchestrator='llm' if arm == 'C' else 'code',
-                         web=web, search=search, budget_factory=pipeline_budget)
+                         web=web, search=search, budget_factory=pipeline_budget,
+                         picker='agent' if arm == 'E' else 'code')
 
 
 def pipeline_budget(run_id: str):
@@ -92,7 +94,7 @@ def main(argv=None) -> int:
     p.add_argument('--out', required=True)
     p.add_argument('--ids', nargs='*')
     p.add_argument('--gap', type=float, default=3.0, help='seconds between runs')
-    p.add_argument('--arm', nargs='*', default=['A'], choices=['A', 'B', 'C', 'D'])
+    p.add_argument('--arm', nargs='*', default=['A'], choices=['A', 'B', 'C', 'D', 'E'])
     p.add_argument('--scope', default='listed', choices=['listed', 'total'],
                    help='listed = buyer contract v2, the listed price before VAT and delivery (the default; arms B, '
                         'C and D always use it). total = the contract v1 rule, for reproducing earlier results')
@@ -128,6 +130,11 @@ def main(argv=None) -> int:
             row = summary_row(arm, req, result)
             rows.append(row)
             print(json.dumps(row, ensure_ascii=False), flush=True)
+            if any(c['status'] == 'insufficient_credits' for c in result.model_calls):
+                # Every further call would be refused and booked as uncertain spend in the shared ledger.
+                print(json.dumps(dict(stopped='the model provider reports insufficient credits; no more runs')), flush=True)
+                (out / 'summary.json').write_text(json.dumps(rows, indent=1), encoding='utf-8')
+                return 2
             time.sleep(args.gap)
     (out / 'summary.json').write_text(json.dumps(rows, indent=1), encoding='utf-8')
     return 0
