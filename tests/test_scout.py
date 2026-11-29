@@ -551,3 +551,39 @@ class TermsAndIndexTests(unittest.TestCase):
         hits = search.search('ipad a16 128gb').hits
         self.assertEqual([h.url for h in hits], ['https://shop.example/product/apple-ipad-a16-128gb-md4a4'])
         self.assertIsNone(hits[0].price)  # index rows are leads: the agent must open the page for facts
+
+
+class ClarifyTests(unittest.TestCase):
+    """#272 E11: a needs request with no use and no budget is answered with a question, not with picks."""
+
+    def agent(self, steps):
+        w = web()
+        return ScoutAgent(ScriptedProvider(steps), web=w, search=ShopSearch(w, [ALPHA, BETA, GAMMA]),
+                          config=RunConfig(max_turns=5))
+
+    def test_a_question_for_a_vague_needs_request_is_not_shown_with_picks(self):
+        question = 'What will you use it for, and what is your budget?'
+        fin = dict(status='clarify', request_kind='needs', message='Here are three options...',
+                   offers=[claim('P1')], question=question, budget_max_usd=None)
+        result = self.agent([
+            step('search', [dict(tool='search', query='sony wh-ch520', shop_ids=['alpha'])]),
+            step('open', [dict(tool='open', url='https://alpha.example/products/sony-ch520')]),
+            step('done', final_=fin)]).run(dict(text='I want nice headphones.'))
+        self.assertEqual((result.status, result.question, result.message, result.offers),
+                         ('clarify', question, question, []))
+
+    def test_a_clarify_about_an_exact_product_keeps_the_offers_found(self):
+        fin = dict(status='clarify', request_kind='exact', message='Alpha Shop has it at USD 42.',
+                   offers=[claim('P1')], question='Which colour do you want?', budget_max_usd=None)
+        result = self.agent([
+            step('open', [dict(tool='open', url='https://alpha.example/products/sony-ch520')]),
+            step('done', final_=fin)]).run(dict(REQ))
+        self.assertTrue(result.offers)
+
+    def test_both_designs_are_told_to_ask_when_a_needs_request_has_no_use_or_budget(self):
+        from app.scout.agent import PROMPT as SYSTEM
+        from app.scout.pipeline import ORCH_PROMPT, PLAN_PROMPT
+        for prompt in (SYSTEM, ORCH_PROMPT, PLAN_PROMPT):
+            flat = ' '.join(prompt.split())
+            self.assertIn('neither what it is for nor a budget', flat)
+            self.assertIn('is never clarified', flat)

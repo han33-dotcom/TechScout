@@ -20,6 +20,7 @@ from collections import Counter
 from decimal import Decimal
 from concurrent.futures import ThreadPoolExecutor, wait
 from types import SimpleNamespace
+import re
 import time
 import uuid
 from typing import Literal
@@ -29,20 +30,20 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.scout.agent import (RunResult, _final_phase, _spend, _usage, fallback_final, snapshot,
                              unsupported_amounts)
+from app.scout.language import detect, t
 from app.scout.catalog import ShopSearch
 from app.scout.evidence import Evidence, normalize
 from app.scout.tools import Tools
 from app.scout.verify import USED, CheckedOffer, OfferClaim, Requirement, check_offers
 from app.scout.web import SafeWeb
 
-PROMPT_VERSION = 'scout-pipeline-1'
+PROMPT_VERSION = 'scout-pipeline-4'
 SCOPE_NOTE = "Prices are the shops' listed prices, before delivery and VAT. You buy on the shop's own site."
 RESEARCH_UNTIL_S = 60.0   # the ledger refuses a 25 s research call that starts later than 65 s
 SECOND_ROUND_UNTIL_S = 40.0
 TEAM_SECOND_ROUND_UNTIL_S = 25.0   # the team needs three more model calls before it can verify again
 VERIFY_STAGGER_S = 1.5    # verifier calls start this far apart (see _verify)
 OPEN_WAIT_S = 10.0        # listings not read by then are skipped and counted as late
-RETRY_PAUSE_S = 2.5       # pause before the single retry of a listing whose shop answered "slow down"
 
 
 class _M(BaseModel):
@@ -108,12 +109,16 @@ QUERY_RULES = ("A shop's search box returns nothing when the query has a word it
 
 _PLAN_FIELDS = """- status: "search" normally. "impossible" when the requested configuration does not exist (a model never made
   with that size, chip, memory or feature): explain why and still plan a search for the closest real
-  alternatives. "clarify" only when you cannot tell which product is wanted: put one question in explanation.
+  alternatives. "clarify" when you cannot tell which product is wanted, or when a "needs" request states
+  neither what it is for nor a budget and the answer would change which models fit ("a nice phone", "a good
+  monitor"): put one short question in explanation, asking what it is for and the budget. A request that
+  states a use or a budget ("for photo editing, around $1,000", "for my commute, under $80") is never
+  clarified: search with sensible defaults.
   "out_of_scope" when the request is not about buying a phone, laptop, tablet, monitor, or headphones or earbuds.
 - kind: "exact" (a named model), "needs" (a described need) or "link" (the buyer pasted a product URL: copy it
   to link).
 - explanation: for impossible, the reason in one to three plain sentences; for clarify, the question; for
-  out_of_scope, one sentence. Otherwise an empty string.
+  out_of_scope, one sentence. Otherwise an empty string. Write every sentence for the buyer in the buyer's own language and style: Arabic script when they wrote in Arabic, Lebanese Arabizi (Arabic in Latin letters, e.g. "shu a7san wa7ad") when they wrote in Arabizi, otherwise English. Shop names, product titles and prices stay as published.
 - requirements: the buyer's hard requirements each offer must prove, as short phrases (colour, storage, RAM,
   screen size, connectivity, a feature). Max 6. Do not list condition, price, stock or delivery here.
 - budget_max_usd: the buyer's hard maximum in US dollars as a plain number ("800"), however it is worded
@@ -179,14 +184,46 @@ Copy quotes exactly. Never use your own product knowledge as a quote."""
 
 REVIEW_PROMPT = f"""You are the orchestrator of TechScout's shopping team. Your agents searched Lebanese shops and
 checked listings; the checked offer cards are below (tier best = matches the request, alternative = close
-alternatives, unavailable = out of stock; "gaps" are what is still unconfirmed).
+alternatives, unavailable = out of stock, over_budget = the real product above the buyer's maximum; "gaps" are
+what is still unconfirmed).
+- When no card is the exact product the buyer asked for, say so in the first sentence, before any alternative.
+- When the request cannot be met (its budget or configuration does not exist), say so plainly and quote the
+  lowest real prices on the cards, including over_budget cards.
+- Never suggest used, refurbished or open-box items unless the buyer said they accept them.
 - If the cards answer the buyer, or "may_search_again" is false: action "finish" and write "message" for the
-  buyer in plain language, at most 10 lines: the best options with shop and listed price, what is confirmed and
+  buyer in plain language, at most 10 lines (Write every sentence for the buyer in the buyer's own language and style: Arabic script when they wrote in Arabic, Lebanese Arabizi (Arabic in Latin letters, e.g. "shu a7san wa7ad") when they wrote in Arabizi, otherwise English. Shop names, product titles and prices stay as published.): the best options with shop and listed price, what is confirmed and
   what is still open for each, and one suggestion. Mention only prices that are on the cards. Say once that
   prices are listed prices before delivery and VAT. Leave search_brief empty.
 - If nothing suitable was found and "may_search_again" is true: action "search_again" with a new search_brief
   (other model names, codes or wording); still write a short "message" in case the second search fails.
 {SECURITY}"""
+
+
+SPEC_WORD = re.compile(r'[a-z]*\d[\w.]*|wi-?fi|cellular|bluetooth|oled|ips|anc|noise|rtx|ssd|ram|ddr\d?|'
+                       r'hdmi|usb-?c|ip\d{2}|ipx\d', re.IGNORECASE)
+
+
+def spec_lines(page_text: str | None, requirements, limit: int = 1500) -> list[str]:
+    """Lines of the listing's own captured page that mention a requirement's figures or spec words ("size:
+    256GB", "Modem: Integrated 5G"). Only for single-variant listings: a page offering several variants
+    lists specs for all of them. A quote from these lines is checked against the same capture."""
+    if not page_text:
+        return []
+    words = {w.lower() for r in requirements for w in SPEC_WORD.findall(r or '')}
+    if not words:
+        return []
+    out, size = [], 0
+    for line in page_text.splitlines():
+        line = line.strip()
+        if not line or len(line) > 200 or line in out:
+            continue
+        low = line.lower()
+        if any(w in low for w in words):
+            out.append(line)
+            size += len(line)
+            if size > limit or len(out) >= 25:
+                break
+    return out
 
 
 class ScoutPipeline:
@@ -222,6 +259,7 @@ class ScoutPipeline:
                               budget=budget, job=job, calls=[], stages=[], warnings=[],
                               final=SimpleNamespace(offers=[]))
         req = {k: request.get(k) for k in ('text', 'mode', 'destination') if request.get(k)}
+        lang = detect(request.get('text'))   # the language of every line code writes for the buyer
 
         def elapsed():
             return round(self.clock() - start, 1)
@@ -245,12 +283,11 @@ class ScoutPipeline:
         else:
             plan = self._call(ctx, 'planner', PLAN_PROMPT, dict(request=req), Plan, self.planner, retry=True)
         if plan is None:
-            return self._result(ctx, 'no_match', 'The assistant could not read the request in time. Please try again.',
-                                [], [], True)
+            return self._result(ctx, 'no_match', t('could_not_read', lang), [], [], True)
         stage('plan', status=plan.status, kind=plan.kind, queries=list(plan.queries),
               requirements=list(plan.requirements), **(dict(brief=brief) if team else {}))
         if plan.status in ('clarify', 'out_of_scope'):
-            return self._result(ctx, plan.status, plan.explanation or 'Please describe the product you want.', [], [],
+            return self._result(ctx, plan.status, plan.explanation or t('describe', lang), [], [],
                                 False, question=plan.explanation if plan.status == 'clarify' else None)
 
         # A pasted link is opened first, so the queries can name the real product and variant.
@@ -258,8 +295,7 @@ class ScoutPipeline:
         if plan.link:
             got = self._open(tools, [plan.link], stage)
             if not got:   # said plainly: the buyer asked about that listing
-                link_note = ('I could not read the listing you linked in this search, so its price and stock are '
-                             'not checked here.\n')
+                link_note = t('link_unread', lang) + '\n'
                 ctx.warnings.append('The linked listing could not be read.')
             if got:
                 linked = ctx.linked = dict(shop=got[0].get('shop'), title=got[0].get('title'),
@@ -277,7 +313,7 @@ class ScoutPipeline:
                 queries = list(again.queries)
                 plan = plan.model_copy(update=dict(kind='link', queries=queries))
         if not queries and not link_urls:
-            return self._result(ctx, 'no_match', plan.explanation or 'No search could be planned for this request.',
+            return self._result(ctx, 'no_match', plan.explanation or t('no_plan', lang),
                                 [], [], plan.status != 'impossible')
 
         # 2-4. Search, open, verify; one more round when nothing matched and time allows.
@@ -319,6 +355,7 @@ class ScoutPipeline:
                 if job is not None and elapsed() > 50:
                     _final_phase(job)
                 shown = [c.public() for c in cards if c.tier != 'rejected'][:8]
+                shown += [dict(c.public(), tier='over_budget') for c in over_budget(cards)]
                 brief_cards = [{k: c[k] for k in ('tier', 'shop', 'title', 'variant', 'price', 'currency', 'in_stock',
                                                   'condition', 'identity', 'gaps', 'complete')} for c in shown]
                 review = self._call(ctx, 'orchestrator', REVIEW_PROMPT,
@@ -350,22 +387,22 @@ class ScoutPipeline:
             ctx.final = fallback_final(request, evidence, tools.leads).model_copy(
                 update=dict(budget_max_usd=plan.budget_max_usd))
             cards = check_offers(ctx.final, evidence, tools.shops, request, scope='listed')
-            text = ('The assistant could not finish its review in time. These related listings were read in this run; '
-                    'check the exact model and options before buying.\n' + listed_message(plan, cards, self._reach(tools)))
+            text = t('fallback_related', lang) + '\n' + listed_message(plan, cards, self._reach(tools), lang)
             ctx.warnings.append('No listing was reviewed by a verification agent; the answer is a fallback.')
         else:
-            text = listed_message(plan, cards, self._reach(tools))
-            text += unreviewed_note(tools.unreviewed)
+            text = listed_message(plan, cards, self._reach(tools), lang)
+            text += unreviewed_note(tools.unreviewed, lang)
             if tools.unreviewed:
                 ctx.warnings.append(f'{len(tools.unreviewed)} listing(s) were read but not reviewed in time.')
             if team and message:
-                bad = unsupported_amounts(message, [c for c in cards if c.tier != 'rejected'], request)
+                bad = unsupported_amounts(message, [c for c in cards if c.tier != 'rejected'] + over_budget(cards),
+                                          request)
                 if bad:
                     ctx.warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
                 else:
                     # The orchestrator's words introduce the answer; the checked cards below stay authoritative.
-                    text = message.rstrip() + '\n\nChecked listings:\n' + text
-        text = link_note + text + unchecked_note(tools.unchecked, {c.url.split('?')[0] for c in cards})
+                    text = message.rstrip() + '\n\n' + t('checked_listings', lang) + '\n' + text
+        text = link_note + text + unchecked_note(tools.unchecked, {c.url.split('?')[0] for c in cards}, lang)
         if tools.unchecked:
             ctx.warnings.append(f'{len(tools.unchecked)} listing(s) could not be re-checked: the shop asked us to slow down.')
         status = 'impossible' if plan.status == 'impossible' else (
@@ -492,23 +529,21 @@ class ScoutPipeline:
         done, _ = wait(futures, timeout=OPEN_WAIT_S)   # one slow shop page never holds the others back
         pool.shutdown(wait=False, cancel_futures=True)
         results = {u: f.result()['result'] for u, f in zip(urls, futures) if f in done}
-        # A shop that answers "slow down" (HTTP 429) is given a pause and asked once more, never hammered.
+        # A shop that answered "slow down" (HTTP 429) was already given a pause and asked once more by SafeWeb.
         slowed = [u for u, r in results.items() if r.get('error') == 'RATE_LIMITED']
-        if slowed and len(slowed) <= 4:   # many shops refusing at once is not a blip: leave them alone
-            self.sleep(RETRY_PAUSE_S)
-            pool = ThreadPoolExecutor(max_workers=min(4, len(slowed)))
-            again = [pool.submit(tools.run_one, dict(tool='open', url=u)) for u in slowed]
-            done, _ = wait(again, timeout=10)
-            pool.shutdown(wait=False, cancel_futures=True)
-            results.update({u: f.result()['result'] for u, f in zip(slowed, again) if f in done})
         products = [r for r in results.values() if r.get('kind') == 'product']
+        for r in products:   # the rest of the captured page (spec tables), kept for the verifiers' excerpt
+            obs = tools.evidence.get(r.get('obs'))
+            page_text = (obs.meta or {}).get('page_text') if obs is not None else None
+            if page_text and len(r.get('variants') or []) <= 1:
+                r['_page_text'] = page_text
         for u, r in results.items():
             if r.get('error') in ('RATE_LIMITED', 'RESTING') and u in tools.hits:
                 s, h = tools.hits[u]
                 if s >= 0.8 and h.price is not None and not USED.search(h.title):
                     tools.unchecked.append(dict(shop=h.shop_name, title=h.title[:90], url=h.url, via=h.via,
                                                 price=format(h.price, 'f'), currency=h.currency))
-        stage('open', asked=len(urls), opened=len(products), slowed_then_retried=len(slowed),
+        stage('open', asked=len(urls), opened=len(products), slowed=len(slowed),
               unreadable=[f"{urlsplit(u).hostname}: {r.get('error') or r.get('kind')}"
                           for u, r in results.items() if r.get('kind') != 'product'],
               late=len(urls) - len(results))
@@ -524,6 +559,9 @@ class ScoutPipeline:
                                                       'condition') if v.get(k) not in (None, '', {})}
                                for v in (p.get('variants') or [])[:10]]
             row['description'] = (p.get('description') or '')[:1200]
+            specs = spec_lines(p.get('_page_text'), plan.requirements)
+            if specs:
+                row['page_specs'] = specs
             listings.append(row)
         groups = [listings[i:i + self.batch] for i in range(0, len(listings), self.batch)]
         context = dict(linked_product=ctx.linked) if getattr(ctx, 'linked', None) else {}
@@ -593,7 +631,7 @@ class ScoutPipeline:
                          observations=snapshot(ctx.evidence, ctx.final), searches=ctx.tools.searches)
 
 
-def unchecked_note(unchecked: list[dict], shown_urls: set[str]) -> str:
+def unchecked_note(unchecked: list[dict], shown_urls: set[str], lang: str = 'en') -> str:
     """Leads from shops that asked us to slow down: named separately, never as checked offers."""
     seen, lines = set(), []
     for lead in unchecked:
@@ -604,19 +642,26 @@ def unchecked_note(unchecked: list[dict], shown_urls: set[str]) -> str:
         lines.append(f"- {lead['shop']}: {lead['title']} - {lead['currency'] or ''} {lead['price']}".rstrip())
     if not lines:
         return ''
-    return ('\nNot checked in this search (the shop asked us to slow down). These listings appeared in the search '
-            'results; the product match, price and stock are unconfirmed:\n' + '\n'.join(lines[:4]))
+    return '\n' + t('unchecked', lang) + '\n' + '\n'.join(lines[:4])
 
 
-def unreviewed_note(unreviewed: list[dict]) -> str:
+def unreviewed_note(unreviewed: list[dict], lang: str = 'en') -> str:
     """Listings read in this run that no verifier judged: named separately, never as matches."""
     if not unreviewed:
         return ''
     lines = [f"- {x['shop']}: {x['title']}" + (f" - from USD {x['price']}" if x['price'] else '') for x in unreviewed[:4]]
-    return ('\nRead but not reviewed in time, so whether they match your request is unconfirmed:\n' + '\n'.join(lines))
+    return '\n' + t('unreviewed', lang) + '\n' + '\n'.join(lines)
 
 
-def listed_message(plan, cards: list[CheckedOffer], reach) -> str:
+def over_budget(cards: list[CheckedOffer]) -> list[CheckedOffer]:
+    """Listings refused only because they cost more than the buyer's maximum: the real prices of what was
+    asked for, quoted when nothing fits the budget. Cheapest first, at most three."""
+    out = [c for c in cards if c.tier == 'rejected' and c.price is not None and c.downgrades
+           and all(d.startswith('over the stated maximum') for d in c.downgrades)]
+    return sorted(out, key=lambda c: c.price)[:3]
+
+
+def listed_message(plan, cards: list[CheckedOffer], reach, lang: str = 'en') -> str:
     """The buyer's answer, written by code from the checked cards only."""
     lines = []
     if plan.status == 'impossible' and plan.explanation:
@@ -637,27 +682,32 @@ def listed_message(plan, cards: list[CheckedOffer], reach) -> str:
     alternatives = [c for c in cards if c.tier == 'alternative']
     unavailable = [c for c in cards if c.tier == 'unavailable']
     if confirmed:
-        lines.append('Confirmed offers (the product you asked for, new, in stock):')
+        lines.append(t('confirmed', lang))
         lines += [row(c, False) for c in confirmed[:4]]
     if unstated:
-        lines.append("In stock at the listed price. I couldn't verify these are new; the shop doesn't say:")
+        lines.append(t('unstated_header', lang))
         lines += [row(c, False) for c in unstated[:4]]
     if other_condition:
-        lines.append('Not new, as you accepted (the condition is the shop\'s own wording):')
+        lines.append(t('other_condition', lang))
         lines += [row(c, False) + f' [{c.condition.replace("_", " ")}]' for c in other_condition[:4]]
     if open_matches:
-        lines.append('Matching offers with something still to confirm:')
+        lines.append(t('open_matches', lang))
         lines += [row(c) for c in open_matches[:4]]
+    exact_request = getattr(plan, 'kind', None) in ('exact', 'link') and plan.status != 'impossible'
+    if exact_request and not (confirmed or unstated or other_condition or open_matches) and (alternatives or unavailable):
+        lines.append(t('exact_not_found', lang))
     if alternatives:
-        lines.append('Closest real alternatives:' if plan.status == 'impossible' else 'Close alternatives:')
+        lines.append(t('alternatives_impossible' if plan.status == 'impossible' else 'alternatives', lang))
         lines += [row(c) for c in alternatives[:4]]
     if unavailable:
-        lines.append('Checked but out of stock: ' + '; '.join(f'{c.shop} ({amount(c)})' for c in unavailable[:4]))
+        lines.append(t('unavailable', lang, items='; '.join(f'{c.shop} ({amount(c)})' for c in unavailable[:4])))
+    pricier = over_budget(cards)
+    if pricier and not (confirmed or unstated or other_condition or open_matches or alternatives):
+        lines.append(t('over_budget', lang, items='; '.join(f'{c.shop}: {c.title[:70]} ({amount(c)})' for c in pricier)))
     if not (confirmed or unstated or other_condition or open_matches or alternatives):
         answered, total = reach if isinstance(reach, tuple) else (reach, reach)
-        where = (f'the {total} shops searched' if answered >= total
-                 else f'the {answered} of {total} shops that answered the search')
-        lines.append(f'No matching offer is in stock at {where}.' if unavailable
-                     else f'No matching offer was found at {where}.')
-    lines.append(SCOPE_NOTE)
+        where = (t('where_all', lang, total=total) if answered >= total
+                 else t('where_some', lang, answered=answered, total=total))
+        lines.append(t('no_stock_at' if unavailable else 'none_found_at', lang, where=where))
+    lines.append(SCOPE_NOTE if lang == 'en' else t('scope_pipeline', lang))
     return '\n'.join(lines)

@@ -140,7 +140,49 @@ class PriceOutlierTests(unittest.TestCase):
 
     def test_ordinary_price_differences_and_small_sets_are_left_alone(self):
         self.assertTrue(all(o.complete for o in self.offers(['85.00', '99.00', '115.00', '70.00']).values()))
-        self.assertTrue(all(o.complete for o in self.offers(['85.00', '12.50']).values()))   # two offers: no judgement
+        self.assertTrue(all(o.complete for o in self.offers(['85.00', '60.00']).values()))   # two offers, a real gap
+
+    def test_with_two_shops_a_price_under_a_third_of_the_other_is_questioned(self):
+        out = self.offers(['137.20', '20.00'])   # #272 E18: a Buds3 Pro listing at USD 20 beside USD 137.20
+        self.assertFalse(out['20.00'].complete)
+        self.assertTrue(any('far below the other shop' in g for g in out['20.00'].gaps))
+        self.assertTrue(out['137.20'].complete)
+
+    def test_a_placeholder_price_under_one_dollar_is_never_verified(self):
+        out = self.offers(['0.10'])
+        self.assertFalse(out['0.10'].complete)
+        self.assertTrue(any('not a believable price' in g for g in out['0.10'].gaps))
+
+    def offers_of(self, rows, request, kind='needs'):
+        ev = Evidence()
+        claims = []
+        for n, (title, price, identity) in enumerate(rows):
+            obs = product_obs(ev, listing(Variant('11', 'Black', {'Color': 'Black'}, Decimal(price), currency='USD',
+                                                  available=True), title=title, url_tail=f'q{n}'))
+            claims.append(unstated_claim(obs.obs_id, identity=identity))
+        return {str(o.price): o for o in check_offers(final(claims, kind=kind), ev, SHOPS, request)}
+
+    def test_a_needs_request_compares_every_offer_shown(self):
+        # #272 E09: RTX 4060 laptops near USD 1,000 and two listings at USD 5.19 and 10.
+        rows = [(f'Gaming Laptop {n} RTX 4060', price, 'exact')
+                for n, price in enumerate(['998.00', '1069.00', '1199.00', '1200.00', '5.19', '10.00'])]
+        out = self.offers_of(rows, dict(text='New gaming laptop with an RTX 4060, up to $1,200.'))
+        for cheap in ('5.19', '10.00'):
+            self.assertFalse(out[cheap].complete, cheap)
+            self.assertTrue(any('far below every other offer' in g for g in out[cheap].gaps), cheap)
+        self.assertTrue(all(not any('far below' in g for g in out[p].gaps) for p in ('998.00', '1069.00')))
+
+    def test_cheap_but_believable_offers_in_a_needs_request_are_left_alone(self):
+        rows = [(f'Wireless Earbuds {n}', price, 'exact') for n, price in enumerate(['15.00', '25.00', '34.00', '44.00'])]
+        out = self.offers_of(rows, dict(text='Wireless earbuds for the gym under $50', category='audio'))
+        self.assertTrue(all(not any('far below' in g or 'believable' in g for g in o.gaps) for o in out.values()))
+
+    def test_a_category_floor_applies_when_the_request_names_its_category(self):
+        rows = [('Gaming Laptop RTX 4060', '40.00', 'exact')]
+        flagged = self.offers_of(rows, dict(text='Gaming Laptop RTX 4060', category='laptop'), 'exact')['40.00']
+        self.assertTrue(any('not a believable price' in g for g in flagged.gaps))
+        plain = self.offers_of(rows, dict(text='Gaming Laptop RTX 4060'), 'exact')['40.00']
+        self.assertFalse(any('not a believable price' in g for g in plain.gaps))
 
 
 class EvidenceBindingTests(unittest.TestCase):

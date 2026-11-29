@@ -28,13 +28,14 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.scout.catalog import ShopSearch, score
+from app.scout.language import detect, has_scope_note, t
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools
 from app.scout.verify import (CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
                               currency_amounts)
 from app.scout.web import SafeWeb
 
-PROMPT_VERSION = 'scout-2'
+PROMPT_VERSION = 'scout-4'
 MAX_DATA_BYTES = 88_000
 
 
@@ -112,14 +113,17 @@ PROPOSING OFFERS (final.offers, best first, max 8)
 Copy quotes exactly as they appear in the observation text (short is fine). Never invent a price, fee,
 stock state or address: code checks every quote and takes prices and stock from the shop data.
 
-final.message: a short, plain answer for the buyer (max ~12 lines): the best options (2-4 shops when
+final.message: a short, plain answer for the buyer (max ~12 lines; Write every sentence for the buyer in the buyer's own language and style: Arabic script when they wrote in Arabic, Lebanese Arabizi (Arabic in Latin letters, e.g. "shu a7san wa7ad") when they wrote in Arabizi, otherwise English. Shop names, product titles and prices stay as published.): the best options (2-4 shops when
 available) with shop and price, what is confirmed, what is not (delivery fee, new condition, branch
 stock...), and one suggestion. Mention a price, fee or total only for an offer you include in final.offers
 (include the checked-but-excluded ones you mention; they are shown as excluded), exactly as observed. For pickup,
 online stock is not branch stock: say which store address you found and that branch stock is unconfirmed. status: "offers" when you propose
-offers, "no_match" when nothing suitable was found (explain what you checked), "clarify" only when a
-missing detail would change the answer and no sensible default exists (put the question in
-final.question; still include any offers you found), "impossible" as described above.
+offers, "no_match" when nothing suitable was found (explain what you checked), "clarify" when a missing
+detail would change the answer and no sensible default exists (put one short question in final.question),
+"impossible" as described above. Decide this BEFORE searching: a "needs" request that states neither what it
+is for nor a budget ("a nice phone", "a good monitor") gets status "clarify" at once, asking what it is for and
+the budget, with no searches and no offers. A request that states a use or a budget ("for photo editing,
+around $1,000", "for my commute, under $80") is never clarified: search with sensible defaults.
 request_kind: "exact", "needs" or "link". budget_max_usd: the buyer's hard maximum if stated, else null.
 """
 
@@ -300,10 +304,13 @@ class ScoutAgent:
         bad = unsupported_amounts(message, offers, request, evidence)
         if bad:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
-            message = deterministic_message(final, offers)
+            message = deterministic_message(final, offers, detect(request.get('text')))
         if self.scope == 'listed':
-            message = with_contract_notes(message, offers)
+            message = with_contract_notes(message, offers, detect(request.get('text')))
         status = final.status
+        if status == 'clarify' and final.request_kind == 'needs' and final.question:
+            # Asking comes first: picks made before the buyer answers are not shown alongside the question.
+            offers, message = [], final.question
         if status == 'offers' and not any(o.tier in ('best', 'alternative') for o in offers):
             status = 'no_match' if not offers else 'checked_unavailable'
         spend = _spend(model_calls)
@@ -499,36 +506,34 @@ def unsupported_amounts(message: str, offers: list[CheckedOffer], request: dict,
 SCOPE_NOTE = 'Prices are the listed prices, before VAT and delivery.'
 
 
-def with_contract_notes(message: str, offers: list[CheckedOffer]) -> str:
+def with_contract_notes(message: str, offers: list[CheckedOffer], lang: str = 'en') -> str:
     """The two statements buyer contract v2 requires, added by code so they never depend on the model:
     which matching offers have no stated condition, and that prices are before VAT and delivery."""
     unstated = list(dict.fromkeys(o.shop for o in offers if o.tier == 'best' and o.condition == 'unknown'))
     if unstated:
-        message = (message.rstrip() + "\nI couldn't verify these are new; the shop doesn't say: "
-                   + ', '.join(unstated[:5]) + '.')
-    low = message.lower()
-    if not ('before' in low and 'vat' in low and 'delivery' in low):
-        message = message.rstrip() + '\n' + SCOPE_NOTE
+        message = message.rstrip() + '\n' + t('unstated', lang, shops=', '.join(unstated[:5]))
+    if not has_scope_note(message, lang):
+        message = message.rstrip() + '\n' + t('scope', lang)
     return message
 
 
-def deterministic_message(final: Final, offers: list[CheckedOffer]) -> str:
+def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en') -> str:
     best = [o for o in offers if o.tier in ('best', 'alternative')]
     if not best:
-        return ('No suitable offer could be confirmed at the shops checked. '
-                + (final.question or ''))
+        return (t('none_confirmed', lang) + ' ' + (final.question or '')).rstrip()
     lines = []
     for o in best[:3]:
         amount = (f'USD {o.total} delivered' if o.total is not None
                   else f'{o.currency or ""} {o.price} listed' if o.price is not None else 'price not published')
         lines.append(f'- {o.shop}: {o.title} {("(" + o.variant + ")") if o.variant else ""} - {amount}'
-                     + (f'. Open questions: {"; ".join(o.gaps[:3])}' if o.gaps else ''))
-    return 'Checked offers:\n' + '\n'.join(lines)
+                     + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:3])}' if o.gaps else ''))
+    return t('checked_offers', lang) + '\n' + '\n'.join(lines)
 
 
 def fallback_final(request: dict, evidence: Evidence, leads: list[dict] | None = None) -> Final:
     """When the model cannot finish: list related products read in this run, labelled unconfirmed."""
     text = request.get('text', '')
+    lang = detect(text)
     offers = []
     # Products the agent itself chose to open (or search pre-opened for it), best text match first.
     ranked = sorted(evidence.products(), key=lambda o: -score(text, o.product.title))
@@ -544,14 +549,12 @@ def fallback_final(request: dict, evidence: Evidence, leads: list[dict] | None =
                                  delivery_quote=None, delivery_fee_usd=None, free_delivery_over_usd=None,
                                  vat_quote=None, price_quote=None))
     if offers:
-        message = ('The assistant could not finish its review in time. These related listings were read in this '
-                   'run; check the exact model and options before buying.')
+        message = t('fallback_related', lang)
     elif leads:
         names = '; '.join(f"{x['shop']}: {x['title']}" for x in leads[:5])
-        message = ('The assistant could not finish its review in time, so nothing below has been checked. '
-                   f'Its searches found these leads (price, stock and fit unverified): {names}.')
+        message = t('fallback_leads', lang, names=names)
     else:
-        message = 'The assistant could not finish its review in time and has no checked listing to show.'
+        message = t('fallback_none', lang)
     return Final(status='offers' if offers else 'no_match', request_kind='exact', message=message,
                  offers=offers, question=None, budget_max_usd=None)
 

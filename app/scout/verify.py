@@ -255,6 +255,40 @@ def identity_conflicts(request_text: str, offer_text: str, kind: str, descriptio
     return problems
 
 
+CONDITION_ATTRIBUTE = re.compile(r'^\s*(?:item\s+|product\s+)?(?:condition|الحالة|حالة\s+المنتج)\s*$', re.IGNORECASE)
+
+
+def attribute_condition(product) -> str | None:
+    """The condition a shop states in the product's own structured attributes (WooCommerce "Condition:
+    Brand New"), when it names exactly one. Several values ("New", "Used") are a choice between variants and
+    prove nothing about the one offered; the variant's own options decide those."""
+    attrs = (getattr(product, 'extra', None) or {}).get('attributes') or {}
+    for name, values in attrs.items():
+        if not isinstance(name, str) or not CONDITION_ATTRIBUTE.match(name):
+            continue
+        values = [v for v in (values if isinstance(values, list) else [values]) if isinstance(v, str) and v.strip()]
+        if len(values) == 1:
+            return values[0].strip()
+    return None
+
+
+# Models sold only with 5G, so a "5G" requirement needs no quote once the listing is that model. Kept short
+# and certain; a model sold in 4G and 5G versions (Redmi Note 14 Pro, Galaxy A16) still needs evidence.
+FIVE_G_ONLY = re.compile(r'\b(galaxy\s+(s2[1-6]|z\s?(fold|flip)\s?[3-7]|a3[4-6]|a5[4-6])|iphone\s?1[2-7])(?!\d)',
+                         re.IGNORECASE)
+CONNECTIVITY_FILLER = {'5g', 'connectivity', 'support', 'supported', 'network', 'model', 'version', 'with'}
+
+
+def implied_5g(requirement: str, offer_text: str) -> bool:
+    """A requirement that only asks for 5G (or names the model plus 5G) is met by a listing of a 5G-only model."""
+    words = set(re.findall(r'[a-z0-9]+', (requirement or '').lower()))
+    if '5g' not in words or not FIVE_G_ONLY.search(offer_text or ''):
+        return False
+    rest = words - CONNECTIVITY_FILLER
+    listed = set(re.findall(r'[a-z0-9]+', (offer_text or '').lower()))
+    return rest <= listed
+
+
 def _variant(obs: Observation, variant_id: str):
     product = obs.product
     if product is None:
@@ -299,7 +333,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
                 continue
             product = obs.product
             price, currency, available = variant.price, variant.currency, variant.available
-            published_condition = variant.condition or product.condition or ''
+            published_condition = variant.condition or product.condition or attribute_condition(product) or ''
             stock_text = variant.stock_text
             preorder = preorder_marker(product, variant, evidence, obs)
             if preorder and available:
@@ -310,6 +344,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             own_text = ' | '.join(str(x) for x in (product.title, variant.title, *variant.options.values(), variant.sku,
                                                    published_condition, product.description) if x)
             own_values = [*variant.options.values(), *variant.title.split('/'), published_condition]
+            page_specs = (obs.meta or {}).get('page_text') or '' if len(product.variants) <= 1 else ''
             description = product.description or ''
             evidence_rows = [dict(obs=obs.obs_id, url=product.url, read=product.endpoint, source=product.source,
                                   observed_at=obs.observed_at.isoformat(timespec='seconds'), sha256=obs.sha256)]
@@ -325,7 +360,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             available, title, vtitle, url = None, obs.meta.get('title', ''), '', obs.url
             offer_text = title
             own_text = obs.text
-            own_values, description = [], ''
+            own_values, description, page_specs = [], '', ''
             evidence_rows = [dict(obs=obs.obs_id, url=obs.url, read=obs.url, source='page text quote',
                                   observed_at=obs.observed_at.isoformat(timespec='seconds'), sha256=obs.sha256)]
         key = (url, vtitle)
@@ -347,7 +382,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
         if marker:
             condition = 'refurbished' if 'refurb' in marker.group(0).lower() else 'used'
             downgrades.append(f'listing says "{marker.group(0)}"')
-        elif published.startswith('new') or published in ('brand new', 'sealed'):
+        elif published.startswith(('new', 'جديد')) or published in ('brand new', 'sealed'):
             condition = 'new'
         elif listed and published:
             condition, condition_conflict = 'unknown', True
@@ -374,7 +409,14 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             # Listed scope: a quote from the product itself must be in the chosen variant's own text
             # (title, its options, SKU, description), not in a sibling variant's.
             quoted_in = own_text if listed and src.obs_id == obs.obs_id else src.text
-            if status == 'met' and not (r.quote and contains_quote(quoted_in, r.quote) and bound):
+            if listed and src.obs_id == obs.obs_id and page_specs:
+                quoted_in = quoted_in + ' | ' + page_specs   # the same capture's own page (single-variant only)
+            if status != 'met' and implied_5g(r.requirement, offer_text):
+                status, r = 'met', r.model_copy(update=dict(quote=None))
+                implied = True
+            else:
+                implied = False
+            if status == 'met' and not implied and not (r.quote and contains_quote(quoted_in, r.quote) and bound):
                 status = 'unknown'
             deadline = bool(DEADLINE.search(r.requirement))
             if deadline and status == 'met':
@@ -389,8 +431,11 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
                 gaps.append(f'not confirmed: {r.requirement}')
             if status == 'unmet':
                 unmet.append(r.requirement)
-            reqs.append(dict(requirement=r.requirement, status=status, quote=r.quote if status == 'met' else None,
-                             obs=src.obs_id if status == 'met' else None, covered_elsewhere=bool(covered)))
+            reqs.append(dict(requirement=r.requirement, status=status,
+                             quote=('implied: this model is only sold with 5G' if implied else r.quote)
+                             if status == 'met' else None,
+                             obs=None if implied else (src.obs_id if status == 'met' else None),
+                             covered_elsewhere=bool(covered)))
         identity_gaps = [r['requirement'] for r in reqs if r['status'] == 'unknown'
                          and IDENTITY_WORDS.search(r['requirement'])]
         if identity == 'exact' and identity_gaps:
@@ -501,7 +546,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
     # fee still to confirm, established-new first, ranked by price. Totals and listed prices are never
     # ranked against each other (buyer contract: only comparable totals are ranked).
     if listed:
-        flag_price_outliers(out)
+        flag_price_outliers(out, request.get('category'), same_product=final.request_kind != 'needs')
         out.sort(key=lambda o: (order[o.tier], not o.complete, o.price if o.price is not None else Decimal('1e9')))
         return out
     out.sort(key=lambda o: (order[o.tier], o.total is None,
@@ -510,24 +555,56 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
     return out
 
 
-OUTLIER_SHARE = Decimal('0.5')   # a matching offer under half the typical price of the others is questioned
+OUTLIER_SHARE = Decimal('0.5')    # a matching offer under half the typical price of the other matches
+PAIR_SHARE = Decimal('0.3')       # with one other match only, under 30% of it
+RUN_SHARE = Decimal('0.2')        # any offer under a fifth of the typical price of every other offer shown
+ABSOLUTE_FLOOR = Decimal('1')     # USD; a price under this is a placeholder, whatever the product
+# Lowest believable new price per category (USD), used only when the request names its category.
+CATEGORY_FLOOR = {'laptop': Decimal('100'), 'phone': Decimal('25'), 'tablet': Decimal('25'),
+                  'monitor': Decimal('25'), 'audio': Decimal('5')}
 
 
-def flag_price_outliers(offers: list[CheckedOffer]) -> None:
-    """A listing far cheaper than the same product at the other shops is usually a copy, an accessory or
-    a different item under the same name. It stays visible, with the doubt named, and is not counted as
-    verified. Needs at least three priced matches, so one cheap shop among two is never judged."""
-    matches = [o for o in offers if o.tier == 'best' and o.identity == 'exact' and o.price is not None
-               and (o.currency or '').upper() == 'USD']
-    if len(matches) < 3:
-        return
+def _median(values: list[Decimal]) -> Decimal:
+    v = sorted(values)
+    return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+
+
+def _doubt(offer: 'CheckedOffer', reason: str) -> None:
+    offer.complete = False
+    if reason not in offer.gaps:
+        offer.gaps.append(reason)
+
+
+def flag_price_outliers(offers: list[CheckedOffer], category: str | None = None, *, same_product: bool = True) -> None:
+    """A listing priced far below what it should cost is usually a placeholder (USD 0.10, 5.19), an accessory,
+    a deposit or a different item under the same name. It stays visible with the doubt named and is never
+    counted as verified, so a reply cannot present it as confirmed. The comparisons use only prices read in
+    this run:
+    - the same product at other shops (not for needs requests, whose matches are different models): under half the typical price when there are three or more matches,
+      or under 30% of the other one when there are two;
+    - every other priced offer shown for the request (needs requests compare different models): under a fifth
+      of their typical price, with at least three others to compare;
+    - an absolute floor of USD 1, and a per-category floor when the request names its category."""
+    priced = [o for o in offers if o.tier in ('best', 'alternative') and o.price is not None
+              and (o.currency or '').upper() == 'USD']
+    matches = [o for o in priced if o.tier == 'best' and o.identity == 'exact'] if same_product else []
     for offer in matches:
-        others = sorted(o.price for o in matches if o is not offer)
-        middle = others[len(others) // 2] if len(others) % 2 else (others[len(others) // 2 - 1] + others[len(others) // 2]) / 2
-        if offer.price < middle * OUTLIER_SHARE:
-            offer.complete = False
-            offer.gaps.append(f'the price is far below the other shops (typically USD {middle.quantize(Decimal("0.01"))}); '
-                              'check that it is the genuine product')
+        others = [o.price for o in matches if o is not offer]
+        if len(others) >= 2 and offer.price < _median(others) * OUTLIER_SHARE:
+            _doubt(offer, f'the price is far below the other shops (typically USD {_median(others).quantize(Decimal("0.01"))}); '
+                          'check that it is the genuine product')
+        elif len(others) == 1 and offer.price < others[0] * PAIR_SHARE:
+            _doubt(offer, f'the price is far below the other shop (USD {others[0].quantize(Decimal("0.01"))}); '
+                          'check that it is the genuine product')
+    for offer in priced:
+        others = [o.price for o in priced if o is not offer]
+        if len(others) >= 3 and offer.price < _median(others) * RUN_SHARE:
+            _doubt(offer, f'the price is far below every other offer found (typically USD '
+                          f'{_median(others).quantize(Decimal("0.01"))}); it may be a placeholder or a different item')
+    floor = CATEGORY_FLOOR.get((category or '').lower())
+    for offer in priced:
+        if offer.price < ABSOLUTE_FLOOR or (floor is not None and offer.price < floor):
+            _doubt(offer, f'USD {offer.price} is not a believable price for this product; it may be a placeholder')
 
 
 def region_mismatch(quote: str, destination: str) -> str | None:

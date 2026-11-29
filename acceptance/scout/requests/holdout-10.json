@@ -1,0 +1,15 @@
+{
+  "purpose": "Held-out evaluation requests for the scout (inputs only; grading expectations are in holdout-10-expectations.json and must not be shown to the agent). Written on 29 November 2026 before any fix from the #272 evaluation landed (issue #281), and not based on its failure cases. Scope as eval-20: listed prices before VAT and delivery; an unstated condition is a caveat, not a failure.",
+  "requests": [
+    {"id": "H01", "text": "adesh ha2 el Samsung Galaxy S25 Ultra 256 jdid?", "category": "phone"},
+    {"id": "H02", "text": "Used or open box is fine. What's the cheapest iPhone 13 with 128 GB?", "category": "phone"},
+    {"id": "H03", "text": "Price of a new Lenovo IdeaPad Slim 3 15IRH10 with a Core i7-13620H?", "category": "laptop"},
+    {"id": "H04", "text": "I edit videos for YouTube. I need a new laptop around $1,500.", "category": "laptop"},
+    {"id": "H05", "text": "Compare shops for the new iPad Air 11-inch M4, Wi-Fi, 128 GB. Which is cheapest?", "category": "tablet"},
+    {"id": "H06", "text": "Find me a new iPad mini with a 13-inch screen.", "category": "tablet"},
+    {"id": "H07", "text": "How much is the new ASUS TUF Gaming VG249QM1A monitor?", "category": "monitor"},
+    {"id": "H08", "text": "بدي شاشة جديدة ٢٤ إنش للشغل من البيت، أقل من ١٥٠ دولار", "category": "monitor"},
+    {"id": "H09", "text": "New noise-cancelling over-ear headphones for flights, up to $300.", "category": "audio"},
+    {"id": "H10", "text": "I want good headphones.", "category": "audio"}
+  ]
+}
