@@ -36,6 +36,7 @@ from app.scout import robots as robots_rules
 
 USER_AGENT = 'TechScout/0.1 (+https://github.com/han33-dotcom/TechScout)'
 MAX_BYTES = 3 * 1024 * 1024
+FEED_MAX_BYTES = 400 * 1024 * 1024   # the largest single read allowed when a caller raises the limit (a merchant feed)
 MAX_REDIRECTS = 4
 CONNECT_TIMEOUT_S = 6.0
 READ_TIMEOUT_S = 12.0
@@ -125,6 +126,10 @@ RETRY_AFTER_MAX_S = 8.0
 SLOWED_INTERVAL_S = 1.0
 SLOWED_INTERVAL_MAX_S = 4.0
 _SLOWED: dict[str, list[float]] = {}   # host -> [episodes, last episode at, rest until]
+# robots.txt failures that pass: the host is not read meanwhile, and robots.txt is asked again later.
+ROBOTS_TRANSIENT = frozenset({'RATE_LIMITED', 'HTTP_5XX', 'RESTING', 'TIMEOUT', 'NETWORK', 'DEADLINE', 'DNS'})
+ROBOTS_RETRY_S = 30.0
+ROBOTS_LATER = "the shop's robots.txt could not be read just now (slow down, server error or no answer); it is asked again later"
 _SLOWED_LOCK = threading.Lock()
 
 
@@ -136,6 +141,13 @@ def resting(url: str, now: float) -> bool:
     with _SLOWED_LOCK:
         state = _SLOWED.get(_slow_key(url))
         return bool(state and state[2] > now)
+
+
+def rest_left(url: str, now: float) -> float:
+    """Seconds until a resting host may be asked again (0 when it is not resting)."""
+    with _SLOWED_LOCK:
+        state = _SLOWED.get(_slow_key(url))
+        return max(0.0, state[2] - now) if state else 0.0
 
 
 def retry_after_s(value: str | None, now_wall: datetime) -> float | None:
@@ -174,6 +186,8 @@ class _HostState:
     interval: float | None = None   # a slower pace for this host after it said "slow down" in this run
     robots: robots_rules.Robots | None = None
     robots_lock: threading.Lock = field(default_factory=threading.Lock)
+    robots_retry_at: float = float('-inf')   # robots.txt failed for a passing reason: not asked again before this
+    robots_error: str | None = None
 
 
 class SafeWeb:
@@ -197,15 +211,17 @@ class SafeWeb:
 
     # ---- public API -------------------------------------------------------------------
     def get(self, url: str, *, accept: str = 'any', deadline: float | None = None,
-            timeout: float | None = None) -> Page:
-        """GET ``url`` (following checked redirects). Raises FetchError."""
+            timeout: float | None = None, max_bytes: int | None = None) -> Page:
+        """GET ``url`` (following checked redirects). Raises FetchError. ``max_bytes`` raises the body limit
+        for one read (a merchant feed), never above FEED_MAX_BYTES."""
         self._check_url(url)
         if self.obey_robots and not self.robots_for(url, deadline=deadline).allows(url):
             raise FetchError('ROBOTS', "the shop's robots.txt does not allow this page")
         chain = [url]
         started = self._clock()
         while True:
-            page_or_next = self._fetch(chain[-1], accept, deadline, started, url, read_timeout=timeout)
+            page_or_next = self._fetch(chain[-1], accept, deadline, started, url, read_timeout=timeout,
+                                       max_bytes=min(max_bytes, FEED_MAX_BYTES) if max_bytes else None)
             if isinstance(page_or_next, Page):
                 return page_or_next
             target = page_or_next
@@ -220,27 +236,53 @@ class SafeWeb:
             chain.append(target)
 
     def robots_for(self, url: str, *, deadline: float | None = None) -> robots_rules.Robots:
+        """The host's robots.txt rules, read once per run.
+
+        A missing file (4xx other than 429) allows everything. A robots.txt that answers 429 or 5xx, or that
+        cannot be asked because the shop is resting after "slow down", is not remembered as a refusal: this
+        raises ``RATE_LIMITED`` (nothing on the host is read meanwhile) and robots.txt is asked again after
+        ROBOTS_RETRY_S. A timeout or network failure is handled the same way under its own code. Any other
+        failure (an off-site redirect, a bot challenge) disallows the host for the run, as RFC 9309 asks."""
         host = _host(url)
         state = self._hosts[host]
         with state.robots_lock:
-            if state.robots is None:
-                robots_url = f'https://{host}/robots.txt'
-                try:
-                    page = self._once(robots_url, 'any', deadline, self._clock(), robots_url,
+            if state.robots is not None:
+                return state.robots
+            if state.robots_retry_at > self._clock():
+                raise FetchError(state.robots_error or 'RATE_LIMITED', ROBOTS_LATER)
+            robots_url = f'https://{host}/robots.txt'
+            try:
+                page = self._once(robots_url, 'any', deadline, self._clock(), robots_url,
+                                  allow_status=True, count_robots=False)
+                if isinstance(page, str):  # redirected robots.txt: one more checked hop on the same site
+                    self._check_url(page)
+                    if not same_site(robots_url, page):
+                        raise FetchError('OFF_SITE', 'robots.txt redirected to a different website')
+                    page = self._once(page, 'any', deadline, self._clock(), robots_url,
                                       allow_status=True, count_robots=False)
-                    if isinstance(page, str):  # redirected robots.txt: one more checked hop on the same site
-                        self._check_url(page)
-                        if not same_site(robots_url, page):
-                            raise FetchError('OFF_SITE', 'robots.txt redirected to a different website')
-                        page = self._once(page, 'any', deadline, self._clock(), robots_url,
-                                          allow_status=True, count_robots=False)
-                    status = page.status if isinstance(page, Page) else None
-                    text = page.text() if isinstance(page, Page) else None
-                    state.robots = robots_rules.from_response(status, text)
-                except FetchError as exc:
-                    state.robots = (robots_rules.ALLOW_ALL if exc.code == 'HTTP_4XX'
-                                    else robots_rules.DISALLOW_ALL)
+                status = page.status if isinstance(page, Page) else None
+                text = page.text() if isinstance(page, Page) else None
+                state.robots = robots_rules.from_response(status, text)
+            except FetchError as exc:
+                if exc.code == 'HTTP_4XX':
+                    state.robots = robots_rules.ALLOW_ALL
+                elif exc.code in ROBOTS_TRANSIENT:
+                    later = ROBOTS_RETRY_S
+                    if isinstance(exc, _SlowDown) and exc.retry_in:
+                        later = max(later, exc.retry_in)
+                    with _SLOWED_LOCK:
+                        rest = (_SLOWED.get(host) or [0, 0, 0.0])[2]
+                    state.robots_retry_at = max(self._clock() + later, rest)
+                    state.robots_error = 'RATE_LIMITED' if exc.code in ('RATE_LIMITED', 'HTTP_5XX', 'RESTING') \
+                        else exc.code
+                    raise FetchError(state.robots_error, ROBOTS_LATER) from None
+                else:
+                    state.robots = robots_rules.DISALLOW_ALL
             return state.robots
+
+    def host_requests(self, url: str) -> int:
+        """Requests charged to this host in this run (robots.txt is not charged)."""
+        return self._hosts[_host(url)].used
 
     # ---- internals --------------------------------------------------------------------
     def _check_url(self, url: str) -> None:
@@ -374,7 +416,7 @@ class SafeWeb:
 
     def _once(self, url: str, accept: str, deadline: float | None, started: float, original: str, *,
               allow_status: bool = False, count_robots: bool = True, read_timeout: float | None = None,
-              post: bytes | None = None) -> Page | str:
+              post: bytes | None = None, max_bytes: int | None = None) -> Page | str:
         host = _host(url)
         if resting(url, self._clock()):
             raise FetchError('RESTING', 'the shop asked us to slow down; it is not asked again for a while')
@@ -406,7 +448,8 @@ class SafeWeb:
                         raise FetchError('REDIRECTS', 'redirect without a location')
                     return urljoin(url, location)
                 # A hard wall-clock limit for the whole body: a shop trickling bytes cannot stall a run.
-                body = self._read(response, min(deadline, t0 + timeout + 2) if deadline else t0 + timeout + 2)
+                body = self._read(response, min(deadline, t0 + timeout + 2) if deadline else t0 + timeout + 2,
+                                  max_bytes)
             finally:
                 response.close()
         except httpx2.TimeoutException:
@@ -427,6 +470,8 @@ class SafeWeb:
                 raise FetchError('HTTP_4XX', f'the shop answered {status}')
             if status >= 500:
                 raise FetchError('HTTP_5XX', f'the shop answered {status}')
+        if allow_status and status == 429:   # robots.txt said "slow down": paced, and asked again later
+            raise self._slowed(host, response, deadline)
         if allow_status and 400 <= status < 500:
             raise FetchError('HTTP_4XX', f'the shop answered {status}')
         if allow_status and status >= 500:
@@ -437,11 +482,11 @@ class SafeWeb:
         return Page(original, url, status, content_type, body, hashlib.sha256(body).hexdigest(),
                     self._wall(), round((self._clock() - started) * 1000))
 
-    def _read(self, response: httpx2.Response, deadline: float | None) -> bytes:
-        chunks, size = [], 0
+    def _read(self, response: httpx2.Response, deadline: float | None, max_bytes: int | None = None) -> bytes:
+        chunks, size, limit = [], 0, max(self.max_bytes, max_bytes or 0)
         for chunk in response.iter_bytes():
             size += len(chunk)
-            if size > self.max_bytes:
+            if size > limit:
                 raise FetchError('TOO_LARGE', 'the page is larger than the read limit')
             if deadline is not None and self._clock() > deadline:
                 raise FetchError('DEADLINE', 'no time left for this read')

@@ -44,7 +44,7 @@ buyer text ─▶ LLM turn ─▶ tools (parallel) ─▶ observations P1.., T1.
 
 | Tool | What it does |
 | --- | --- |
-| `search` | Asks every directory shop at once: the Shopify catalog interface (below), the WooCommerce Store API, or a local index built from the shop's sitemap or `/products.json` when robots.txt forbids live search. It pre-opens the three strongest hits. Typical time is 3-6 s for about 35 shops. |
+| `search` | Asks every directory shop at once: the Shopify catalog interface (below), the WooCommerce Store API, or the shop's local catalogue file (below) when robots.txt forbids live search or the shop has no live search. It pre-opens the three strongest hits. Typical time is 3-6 s for about 35 shops. |
 | `open` | Reads one product from the shop's own data. A Shopify product that came back with a search answer is used as read, with no second request; otherwise it is looked up through the same interface. The WooCommerce Store API gives variations with prices in minor units. Other shops are read through schema.org JSON-LD. Each read becomes an observation `P<n>` with URL, UTC time and SHA-256. |
 | `read` | Reads a policy, FAQ, contact or product page, with search terms. Returns `T<n>`. |
 | `shop_info` | The shop's published location (Shopify `meta.json` gives country and city), home-page delivery lines and policy links. |
@@ -77,6 +77,40 @@ further refusal up to 4 s); other shops keep their pace. Only a refused retry is
 episodes rest the shop for ten minutes. Retries count against the per-shop and per-run allowances. In the
 #272 evaluation (before this rule and before the agent interface was used), about 40% of page opens failed
 with a 429, mostly on Shopify shops right after the search had queried them.
+
+**The seller catalogue** (`app/scout/catalog_refresh.py`, #303) gives every enabled shop priced rows in
+`var/scout-catalog/<shop_id>.json`. The file format and the one-JSON-line-per-shop report are the contract
+the daily job (#304) builds on; it is posted on #304. Each shop is read from its own public data:
+
+| Shop | Read | Rows |
+| --- | --- | --- |
+| Shopify | `/products.json`, 250 a page, until an empty page (200-page safety cap) | `source: products_json` |
+| WooCommerce | Store API listing, 100 a page, until a short page (200-page cap) | `source: store_api` |
+| Registered merchant feed (Technodel) | the feed, up to 400 MB, parsed item by item | `source: feed` |
+| Other HTML shops | product URLs from the sitemaps (electronics only, judged from URL words), then each product page through `product_from_html` | `source: page`, with `page_sha256` |
+
+- Prices are Decimal strings; zero, missing and unparsable prices stay null. Condition is recorded as the
+  shop states it and is null when the shop does not state it.
+- A feed that cannot be read is reported as `failed` and the previous file is kept. Before #303 the
+  Technodel feed was larger than the 40 MB read limit and the refresh fell back to the sitemap without
+  saying so.
+- `refresh --catch-up` reads every page once. Daily mode (the default) reads URLs that are new or whose
+  sitemap `lastmod` changed since the previous file, then pages never read, then the oldest seventh of the
+  rest, within 3,000 page reads per shop. The JSON listings are read in full in both modes. Rows that were
+  not read again keep their old `read_at`; URLs that left a fully read sitemap, or answer 404, are dropped.
+- Every request goes through `SafeWeb`, one request every 2 s per shop with all shops in parallel. A
+  refused "slow down" retry is followed by a pause of 30 s that doubles up to 10 minutes (or the shop's rest
+  time). After six pauses the shop is reported `rate_limited`. A bot challenge, or three 403s in a row, stops
+  the shop as `blocked`. Rows read before the stop are kept.
+- A robots.txt answered with 429 or 5xx is not remembered as a refusal. `SafeWeb.robots_for` raises
+  `RATE_LIMITED`, reads nothing on that host meanwhile, and asks again after 30 s. Timeouts and network
+  failures are handled the same way under their own codes. In #272, rate-limited Shopify shops had their
+  robots.txt cached as "disallow all" for the run and were reported as `NO_INDEX`.
+- Request counts per shop are reported in the `requests` field. The shared ledger is not used:
+  its maintenance profile allows 300 fetches and 30 minutes a day, which is too small for a catalogue
+  refresh (see #303).
+- Search results from the catalogue are leads only. An offer shown to a buyer still comes from a page read
+  in that run.
 
 **Shop terms** (`app/scout/terms.py`) are each shop's published delivery fees, VAT statement and addresses. A daily job extracts them with exact quotes. Code keeps a rule only when its quote occurs on the page and contains the amount. During a buyer run the pages are re-read once per shop and only quotes still present are offered to the model. Delivery evidence is therefore current-run, not cached.
 
@@ -115,7 +149,8 @@ with a 429, mostly on Shopify shops right after the search had queried them.
 From the repository root, in a PowerShell window where `Use-TechScoutLive.ps1` has been loaded (ledger settings), with `OPENROUTER_API_KEY` in `.env` and `var/inference.json` present:
 
 ```text
-python -m app.scout.catalog refresh          # daily: sitemap and /products.json indexes (free, about 3 min)
+python -m app.scout.catalog refresh          # daily: priced catalogue for every enabled shop (free; 2 s a page)
+python -m app.scout.catalog refresh --catch-up   # one-time: read every product page once (hours)
 python -m app.scout.terms refresh            # daily: shop delivery/VAT/address terms (about 6 model calls)
 python -m app.scout "New black Sony WH-CH520 headphones, cheapest delivered to Batroun" --destination Batroun
 python -m app.scout.server                   # local demo page at http://127.0.0.1:8010

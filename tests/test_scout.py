@@ -166,9 +166,11 @@ class SafeWebTests(unittest.TestCase):
         self.assertEqual(ctx.exception.code, 'HOST_CAP')
 
     def test_unreachable_robots_blocks_the_host(self):
+        # A robots.txt answering 5xx blocks the host for now, reported as RATE_LIMITED (asked again later),
+        # never remembered as a refusal (#303).
         with self.assertRaises(FetchError) as ctx:
             web().get('https://down.example/item')
-        self.assertEqual(ctx.exception.code, 'ROBOTS')
+        self.assertEqual(ctx.exception.code, 'RATE_LIMITED')
 
 
 class StorefrontTests(unittest.TestCase):
@@ -537,6 +539,9 @@ class TermsAndIndexTests(unittest.TestCase):
                 return httpx2.Response(200, text='<urlset><url><loc>https://shop.example/product/apple-ipad-a16-128gb-md4a4</loc></url>'
                                        '<url><loc>https://shop.example/category/tablets</loc></url></urlset>',
                                        headers={'content-type': 'application/xml'})
+            if path == '/product/apple-ipad-a16-128gb-md4a4':   # a page with no product data: kept as a lead
+                return httpx2.Response(200, text='<html><head><title>iPad</title></head><body>' + 'x' * 3000
+                                       + '</body></html>', headers={'content-type': 'text/html'})
             return httpx2.Response(404)
         w = SafeWeb(transport=httpx2.MockTransport(sitemap_handler), resolver=lambda h, p: [PUBLIC],
                     sleep=lambda s: None, min_interval_s=0)

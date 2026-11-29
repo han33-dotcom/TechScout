@@ -4,9 +4,10 @@
 
 * Shopify shops whose robots.txt allows ``/search/suggest.json`` and WooCommerce shops
   (Store API search) are asked live, so prices and stock are current.
-* Shopify shops that disallow search (Abed Tahan, JAK Computer) and shops that publish a
-  merchant feed (Technodel) are searched in a local index built from their public catalog
-  (``/products.json`` or the feed). ``refresh`` rebuilds that index; run it daily.
+* Shopify shops that disallow search (Abed Tahan, JAK Computer), shops that publish a merchant
+  feed (Technodel) and other HTML shops are searched in a local index built from their public
+  catalog. ``refresh`` (``app.scout.catalog_refresh``) builds a priced catalogue for every enabled
+  shop; the daily job runs it.
 
 Search results are leads. The agent must open a product (current-run read) before it can
 claim a price or stock state.
@@ -28,7 +29,8 @@ import threading
 import time
 
 from app.scout import shops as shop_dir
-from app.scout.storefronts import NOT_OFFERED, Hit, Shopify, ShopifyCatalog, WooCommerce, money, parse_merchant_feed
+from app.scout.catalog_refresh import MODES, ShopRefresh, catalogue_web, refresh_all, slug_title  # noqa: F401
+from app.scout.storefronts import NOT_OFFERED, Hit, Shopify, ShopifyCatalog, WooCommerce, money
 from app.scout.web import FetchError, SafeWeb
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -344,36 +346,10 @@ class ShopSearch:
     def index(self, shop) -> list[dict]:
         return load_index(self.cache_dir / f'{shop.shop_id}.json').rows
 
-    def refresh(self, shop, *, max_pages: int = 30) -> dict:
-        """Rebuild one shop's local index from its public catalog. Returns a small report."""
-        started = time.monotonic()
-        rows: list[dict] = []
-        if shop.platform == 'shopify':
-            client = Shopify(self.web, shop)
-            client.currency()
-            for page_no in range(1, max_pages + 1):
-                raw = client.catalog_page(page_no)
-                if not raw:
-                    break
-                rows.extend(client.catalog_hits(raw))
-        elif shop.feed_url or shop.platform == 'html':
-            if shop.feed_url:   # a merchant feed carries titles, prices and stock; a sitemap only URLs
-                try:
-                    rows = parse_merchant_feed(self.web.get(shop.feed_url, accept='xml', timeout=90).body, shop)
-                except FetchError:
-                    rows = []
-            if not rows and shop.platform == 'html':
-                rows = self._sitemap_rows(shop)
-            if not rows:
-                return dict(shop_id=shop.shop_id, status='skipped', reason='no readable feed or product sitemap')
-        else:
-            return dict(shop_id=shop.shop_id, status='skipped', reason='no public catalog to index')
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
-        payload = dict(shop_id=shop.shop_id, origin=shop.origin, fetched_at=self.now().isoformat(),
-                       rows=rows)
-        (self.cache_dir / f'{shop.shop_id}.json').write_text(json.dumps(payload, ensure_ascii=False),
-                                                              encoding='utf-8')
-        return dict(shop_id=shop.shop_id, status='ok', rows=len(rows), seconds=round(time.monotonic() - started, 1))
+    def refresh(self, shop, *, mode: str = 'daily', max_pages: int | None = None) -> dict:
+        """Refresh one shop's catalogue file (see app.scout.catalog_refresh). Returns its report line."""
+        return ShopRefresh(self.web, shop, cache_dir=self.cache_dir, mode=mode, now=self.now,
+                           sleep=self.web._sleep, max_pages=max_pages).run()
 
     def stale(self, shop) -> bool:
         path = self.cache_dir / f'{shop.shop_id}.json'
@@ -390,68 +366,36 @@ class ShopSearch:
             return not self.web.robots_for(shop.origin + '/').allows(shop.origin + '/search/suggest.json?q=x')
         return shop.platform == 'html' or bool(shop.feed_url)
 
-    def _sitemap_rows(self, shop, *, max_files: int = 12, max_rows: int = 40_000) -> list[dict]:
-        """Product URLs from the shop's sitemaps (robots.txt obeyed); titles come from the URL slug.
 
-        These rows carry no price or stock: they only let the agent find a product page, which it
-        then opens live for current facts."""
-        robots = self.web.robots_for(shop.origin + '/')
-        queue = list(robots.sitemaps) or [shop.origin + '/sitemap.xml']
-        queue = [u for u in queue if u.startswith(shop.origin) or u.startswith(shop.origin.replace('://www.', '://'))]
-        seen, rows, files = set(), [], 0
-        while queue and files < max_files and len(rows) < max_rows:
-            url = queue.pop(0)
-            if url in seen:
-                continue
-            seen.add(url)
-            try:
-                page = self.web.get(url, accept='xml', timeout=60)
-            except FetchError:
-                continue
-            files += 1
-            text = page.text()
-            locs = SITEMAP_LOC.findall(text)
-            if '<sitemapindex' in text[:2000].lower():
-                children = sorted(locs, key=lambda u: (0 if 'product' in u.lower() else 1, u))
-                queue.extend(children[:max_files])
-                continue
-            for loc in locs:
-                loc = loc.strip().replace('&amp;', '&')
-                if PRODUCT_PATH.search(loc) and not NOT_PRODUCT.search(loc):
-                    rows.append(dict(shop_id=shop.shop_id, shop_name=shop.name, platform='sitemap',
-                                     title=slug_title(loc), url=loc, vendor=None, product_type=None, tags=[],
-                                     variant_titles=[], skus=[], price_min=None, available=None,
-                                     currency=shop.currency))
-        return rows[:max_rows]
-
-
-SITEMAP_LOC = re.compile(r'<loc>\s*([^<\s]+)\s*</loc>', re.IGNORECASE)
-PRODUCT_PATH = re.compile(r'/(product|products|p|item|shop)/[^/?#]+|-\d{3,}\.html$|/[^/]+-[^/]+-[^/]+\.html$',
-                          re.IGNORECASE)
-NOT_PRODUCT = re.compile(r'/(category|categories|collections|tag|blog|news|page|brand|brands)/', re.IGNORECASE)
-
-
-def slug_title(url: str) -> str:
-    slug = url.rstrip('/').rsplit('/', 1)[-1].split('?')[0]
-    slug = re.sub(r'\.html?$', '', slug)
-    from urllib.parse import unquote
-    words = re.split(r'[-_+]+', unquote(slug))
-    return ' '.join(w for w in words if w)[:240]
+USAGE = ('usage: python -m app.scout.catalog refresh [--catch-up] [--max-pages N] [shop_id ...]'
+         ' | search <words>')
 
 
 def main(argv: list[str]) -> int:
+    if argv and argv[0] == 'refresh':
+        args, mode, max_pages, wanted = list(argv[1:]), 'daily', None, set()
+        while args:
+            arg = args.pop(0)
+            if arg == '--catch-up':
+                mode = 'catch-up'
+            elif arg == '--max-pages' and args and args[0].isdigit():
+                max_pages = int(args.pop(0))
+            elif arg.startswith('-'):
+                print(USAGE, file=sys.stderr)
+                return 2
+            else:
+                wanted.add(arg)
+        shops = [s for s in shop_dir.load() if s.enabled and (not wanted or s.shop_id in wanted)]
+        if wanted - {s.shop_id for s in shops}:
+            print(f'unknown or disabled shops: {sorted(wanted - {s.shop_id for s in shops})}', file=sys.stderr)
+            return 2
+
+        def emit(report):
+            print(json.dumps(report, ensure_ascii=False), flush=True)
+        refresh_all(catalogue_web(), shops, cache_dir=CACHE_DIR, mode=mode, max_pages=max_pages, emit=emit)
+        return 0
     web = SafeWeb(min_interval_s=0.6, per_host_cap=60, run_cap=2000, max_bytes=40 * 1024 * 1024)
     search = ShopSearch(web)
-    if argv and argv[0] == 'refresh':
-        wanted = set(argv[1:])
-        for shop in search.shops:
-            if (wanted and shop.shop_id not in wanted) or not search.needs_index(shop):
-                continue
-            try:
-                print(json.dumps(search.refresh(shop)))
-            except FetchError as exc:
-                print(json.dumps(dict(shop_id=shop.shop_id, status='failed', error=exc.code)))
-        return 0
     if argv and argv[0] == 'search':
         report = search.search(' '.join(argv[1:]))
         print(f'{len(report.hits)} hits from {report.shops_answered}/{report.shops_asked} shops in '
@@ -459,7 +403,7 @@ def main(argv: list[str]) -> int:
         for h in report.hits[:25]:
             print(f'  {h.shop_name:22} {str(h.price):>9} {h.currency or "":3} {str(h.available):5} {h.title[:70]}')
         return 0
-    print('usage: python -m app.scout.catalog refresh [shop_id ...] | search <words>')
+    print(USAGE)
     return 2
 
 
