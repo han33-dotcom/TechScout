@@ -501,7 +501,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
     # fee still to confirm, established-new first, ranked by price. Totals and listed prices are never
     # ranked against each other (buyer contract: only comparable totals are ranked).
     if listed:
-        flag_price_outliers(out)
+        flag_price_outliers(out, request.get('category'), same_product=final.request_kind != 'needs')
         out.sort(key=lambda o: (order[o.tier], not o.complete, o.price if o.price is not None else Decimal('1e9')))
         return out
     out.sort(key=lambda o: (order[o.tier], o.total is None,
@@ -510,24 +510,56 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
     return out
 
 
-OUTLIER_SHARE = Decimal('0.5')   # a matching offer under half the typical price of the others is questioned
+OUTLIER_SHARE = Decimal('0.5')    # a matching offer under half the typical price of the other matches
+PAIR_SHARE = Decimal('0.3')       # with one other match only, under 30% of it
+RUN_SHARE = Decimal('0.2')        # any offer under a fifth of the typical price of every other offer shown
+ABSOLUTE_FLOOR = Decimal('1')     # USD; a price under this is a placeholder, whatever the product
+# Lowest believable new price per category (USD), used only when the request names its category.
+CATEGORY_FLOOR = {'laptop': Decimal('100'), 'phone': Decimal('25'), 'tablet': Decimal('25'),
+                  'monitor': Decimal('25'), 'audio': Decimal('5')}
 
 
-def flag_price_outliers(offers: list[CheckedOffer]) -> None:
-    """A listing far cheaper than the same product at the other shops is usually a copy, an accessory or
-    a different item under the same name. It stays visible, with the doubt named, and is not counted as
-    verified. Needs at least three priced matches, so one cheap shop among two is never judged."""
-    matches = [o for o in offers if o.tier == 'best' and o.identity == 'exact' and o.price is not None
-               and (o.currency or '').upper() == 'USD']
-    if len(matches) < 3:
-        return
+def _median(values: list[Decimal]) -> Decimal:
+    v = sorted(values)
+    return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+
+
+def _doubt(offer: 'CheckedOffer', reason: str) -> None:
+    offer.complete = False
+    if reason not in offer.gaps:
+        offer.gaps.append(reason)
+
+
+def flag_price_outliers(offers: list[CheckedOffer], category: str | None = None, *, same_product: bool = True) -> None:
+    """A listing priced far below what it should cost is usually a placeholder (USD 0.10, 5.19), an accessory,
+    a deposit or a different item under the same name. It stays visible with the doubt named and is never
+    counted as verified, so a reply cannot present it as confirmed. The comparisons use only prices read in
+    this run:
+    - the same product at other shops (not for needs requests, whose matches are different models): under half the typical price when there are three or more matches,
+      or under 30% of the other one when there are two;
+    - every other priced offer shown for the request (needs requests compare different models): under a fifth
+      of their typical price, with at least three others to compare;
+    - an absolute floor of USD 1, and a per-category floor when the request names its category."""
+    priced = [o for o in offers if o.tier in ('best', 'alternative') and o.price is not None
+              and (o.currency or '').upper() == 'USD']
+    matches = [o for o in priced if o.tier == 'best' and o.identity == 'exact'] if same_product else []
     for offer in matches:
-        others = sorted(o.price for o in matches if o is not offer)
-        middle = others[len(others) // 2] if len(others) % 2 else (others[len(others) // 2 - 1] + others[len(others) // 2]) / 2
-        if offer.price < middle * OUTLIER_SHARE:
-            offer.complete = False
-            offer.gaps.append(f'the price is far below the other shops (typically USD {middle.quantize(Decimal("0.01"))}); '
-                              'check that it is the genuine product')
+        others = [o.price for o in matches if o is not offer]
+        if len(others) >= 2 and offer.price < _median(others) * OUTLIER_SHARE:
+            _doubt(offer, f'the price is far below the other shops (typically USD {_median(others).quantize(Decimal("0.01"))}); '
+                          'check that it is the genuine product')
+        elif len(others) == 1 and offer.price < others[0] * PAIR_SHARE:
+            _doubt(offer, f'the price is far below the other shop (USD {others[0].quantize(Decimal("0.01"))}); '
+                          'check that it is the genuine product')
+    for offer in priced:
+        others = [o.price for o in priced if o is not offer]
+        if len(others) >= 3 and offer.price < _median(others) * RUN_SHARE:
+            _doubt(offer, f'the price is far below every other offer found (typically USD '
+                          f'{_median(others).quantize(Decimal("0.01"))}); it may be a placeholder or a different item')
+    floor = CATEGORY_FLOOR.get((category or '').lower())
+    for offer in priced:
+        if offer.price < ABSOLUTE_FLOOR or (floor is not None and offer.price < floor):
+            _doubt(offer, f'USD {offer.price} is not a believable price for this product; it may be a placeholder')
 
 
 def region_mismatch(quote: str, destination: str) -> str | None:
