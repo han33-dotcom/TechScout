@@ -164,7 +164,7 @@ describe('comparison evidence boundaries',()=>{
  it('sends conversational refinement without replacing the original intent or hard maximum',async()=>{
   const w=data();w.current.request.budget={maximum:{amount:'1200',currency:'USD'}};
   const transport={start:vi.fn().mockResolvedValue(w.current),read:vi.fn().mockResolvedValue(w),cancel:vi.fn(),clarify:vi.fn(),refine:vi.fn().mockResolvedValue(w)};
-  render(<App transport={transport}/>);fireEvent.click(screen.getByText(/Study & everyday/));fireEvent.click(screen.getByRole('button',{name:/Find my options/}));await screen.findByText('1 verified model option');
+  render(<App transport={transport} searchEnabled/>);fireEvent.click(screen.getByText(/Study & everyday/));fireEvent.click(screen.getByRole('button',{name:/Find my options/}));await screen.findByText('1 verified model option');
   fireEvent.change(screen.getByLabelText('What would you like to change?'),{target:{value:'Prefer a longer warranty'}});fireEvent.click(screen.getByRole('button',{name:'Refine comparison'}));
   expect(transport.refine).toHaveBeenCalledWith(w.current.run,expect.objectContaining({revision:w.current.request.revision+1,intent:w.current.request.intent,budget:{target:null,maximum:{amount:'1200',currency:'USD'}},refinement_note:'Prefer a longer warranty'}));
  });
