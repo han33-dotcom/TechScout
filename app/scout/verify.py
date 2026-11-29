@@ -205,21 +205,95 @@ def storage_values(text: str) -> set[int]:
 
 
 def tier_words(text: str) -> set[str]:
-    text = PAIR_GB.sub(' ', (text or '').lower())       # "8+256GB" is memory and storage
-    text = re.sub(r'(?<=[a-z0-9])\+', ' plus ', text)   # "Pro+", "S24+", "FE+" name the plus model
-    words = set(re.findall(r'[a-z]+', text))
-    return {w for w in TIER_WORDS if w in words}
+    text = PAIR_GB.sub(' ', text or '')                     # "8+256GB" is memory and storage
+    text = re.sub(r'(?<=[A-Za-z0-9])\+', ' plus ', text)    # "Pro+", "S24+", "FE+" name the plus model
+    words = set()
+    for m in re.finditer(r'[A-Za-z]+', text):
+        word = m.group().lower()
+        if word in TIER_WORDS and (word != 'max' or max_is_tier(text, m.start(), m.end())):
+            words.add(word)
+    return words
+
+
+# Words after which "max" is a budget or a plain adjective, not a model name ("my max", "budget max").
+NOT_A_MODEL_WORD = {
+    'a', 'an', 'the', 'my', 'our', 'your', 'his', 'her', 'their', 'at', 'is', 'are', 'be', 'was', 'and', 'or',
+    'but', 'with', 'without', 'to', 'for', 'of', 'up', 'on', 'in', 'as', 'by', 'than', 'that', 'this', 'it',
+    'its', 'me', 'i', 'we', 'you', 'so', 'just', 'only', 'not', 'no', 'also', 'absolute', 'around', 'about',
+    'approx', 'approximately', 'budget', 'price', 'prices', 'priced', 'cost', 'costs', 'spend', 'pay', 'paying',
+    'total', 'usd', 'dollar', 'dollars', 'lbp', 'lira', 'should', 'would', 'will', 'can', 'could', 'must',
+    'go', 'going', 'per', 'each', 'ma', 'w', 'aw', 'ya3ne', 'yaane', 'tops', 'limit',
+}
+
+
+def max_is_tier(text: str, start: int, end: int) -> bool:
+    """Whether the "max" at text[start:end] names a model tier ("Pro Max", "AirPods Max", "iPhone 16 Max").
+
+    It must follow a model word in the same phrase: never after punctuation (", max $800"), an amount
+    or currency ("$750 max", "800$ max"), a storage figure or a function word ("my max", "budget max").
+    A lower-case "max" right before an amount or "budget" is a ceiling ("pro max $1300" is ambiguous and
+    read as a ceiling); "Max" written with a capital after a model word stays the model name, so a page
+    title such as "iPhone 17 Pro Max $1,199" keeps its tier."""
+    before = text[:start].rstrip(' \t-')
+    prev = re.search(r'([A-Za-z0-9$]+)$', before)
+    if not prev or prev.end() != len(before):
+        return False   # start of text, or right after punctuation
+    token = prev.group(1).lower()
+    if token in NOT_A_MODEL_WORD or '$' in token or re.fullmatch(r'\d+(?:\.\d+)?\s?(?:gb|tb|mb)|\d{3,}', token):
+        return False
+    if any(a[3] == len(before[-30:]) for a in currency_amounts(before[-30:])):
+        return False   # "750 dollars max", "USD 800 max"
+    if text[start] == 'M':
+        return True
+    after = text[end:end + 40]
+    if re.match(r'\s*(?:budget|price|limit|spend|pay)', after, re.IGNORECASE):
+        return False
+    rest = re.sub(r'^\s*(?:(?:of|is|at)\s+|[:=]\s*)?', '', after)
+    amounts = currency_amounts(rest)
+    if amounts and amounts[0][2] == 0:
+        return False
+    bare = re.match(r'\d{1,3}(?:,\d{3})+|\d{3,}', rest)
+    return not (bare and not UNIT_AFTER.match(rest[bare.end():]))
+
+
+_EASTERN_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٬٫', '01234567890123456789,.')
+_ARABIC_DOLLAR = re.compile(r'(?:دولارات|دولاراً|دولارا|دولار)(?!\w)')
+# Leading ceilings beyond BUDGET_WORDS: Arabic, Arabizi and "don't want to pay more than".
+BUDGET_LEAD = re.compile(
+    r'(?:\b(?:ta7t|ta7et|ta7at|tahet|taht)\b'
+    r'|\b(?:a2al|a2all|a2el|aqal)\s+(?:men|min|mn|mel)\b'
+    r'|\b(?:la7ad|la7ed|lahad|la\s7ad|la\s?ghayet)\b'
+    r'|تحت(?!\w)|(?:أقل|اقل|أقلّ)\s+(?:من|مِن)(?!\w)|(?:لحد|لغاية)(?!\w)'
+    r'|(?:ك?حد|الحد)\s+(?:أقصى|اقصى|الأقصى|الاقصى)(?!\w)|(?:ب?ميزانيتي|ب?ميزانية)(?!\w)'
+    r'|(?:\b(?:ma|mish|mesh|msh|mush|mosh|bala)\b|(?<!\w)(?:ما|مش|لا|مو|بلا)(?!\w))(?:\s+\S+){0,3}?\s+'
+    r'(?:aktar|akthar|aktr|akter|ekter|أكتر|أكثر|اكتر|اكثر)\s+(?:men|min|mn|من)(?!\w)'
+    r"|\b(?:don'?t|do not|won'?t|will not|not|never|cannot|can'?t)\b(?:\s+\S+){0,3}?\s+(?:more|over)\s+than\b)",
+    re.IGNORECASE)
+# Ceilings written after the amount: "$750 max", "800$ max", "750 dollars maximum", "٧٠٠ دولار كحد أقصى".
+BUDGET_TRAIL = re.compile(
+    r'\s?(?:max(?:imum)?|at (?:the )?most|or (?:less|under|below)|tops|aw a2al+|ك?حد\s+(?:أقصى|اقصى)|'
+    r'(?:أو|او)\s+(?:أقل|اقل))(?!\w)', re.IGNORECASE)
 
 
 def hard_budget(text: str) -> Decimal | None:
-    """A stated maximum ("at most $60", "under 800 USD", "budget is $1,000"). The number must carry a
-    currency marker, so "Pro Max 256GB", "within 3 days" or "up to 1TB" never become a budget."""
-    for m in BUDGET_WORDS.finditer(text or ''):
-        tail = (text or '')[m.end():m.end() + 30]
-        amounts = [a for a in currency_amounts(tail) if a[1] == 'USD' and a[2] <= 6]
-        if amounts and not UNIT_AFTER.match(tail[amounts[0][3]:]):
-            return amounts[0][0]
-    return None
+    """A stated maximum ("at most $60", "under 800 USD", "budget is $1,000", "$750 max", "800$ max",
+    "تحت 100 دولار", "ma baddi edfa3 aktar men 700$"). The number must carry a currency marker, so
+    "Pro Max 256GB", "within 3 days" or "up to 1TB" never become a budget, and a "max" that names a
+    model tier is not a budget word."""
+    text = _ARABIC_DOLLAR.sub('USD', (text or '').translate(_EASTERN_DIGITS))
+    found = []
+    for rx in (BUDGET_WORDS, BUDGET_LEAD):
+        for m in rx.finditer(text):
+            if m.group().lower() == 'max' and max_is_tier(text, m.start(), m.end()):
+                continue
+            tail = text[m.end():m.end() + 30]
+            amounts = [a for a in currency_amounts(tail) if a[1] == 'USD' and a[2] <= 6]
+            if amounts and not UNIT_AFTER.match(tail[amounts[0][3]:]):
+                found.append((m.start(), amounts[0][0]))
+    for amount, cur, start, end in currency_amounts(text):
+        if cur == 'USD' and BUDGET_TRAIL.match(text, end):
+            found.append((start, amount))
+    return min(found)[1] if found else None
 
 
 def identity_conflicts(request_text: str, offer_text: str, kind: str, description: str = '') -> list[str]:

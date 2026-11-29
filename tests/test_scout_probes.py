@@ -36,7 +36,6 @@ def page(name: str, url: str):
     return SimpleNamespace(text=lambda: html, final_url=url, sha256='p' * 64, observed_at=NOW)
 
 
-@unittest.skip(PENDING)
 class BudgetProbeTests(unittest.TestCase):
     def test_probe_budgets(self):
         for probe in PROBES:
@@ -50,7 +49,6 @@ class BudgetProbeTests(unittest.TestCase):
                 self.assertEqual(hard_budget(text), Decimal(want) if want else None)
 
 
-@unittest.skip(PENDING)
 class ProMaxProbeTests(unittest.TestCase):
     def test_max_next_to_an_amount_is_not_the_pro_max_tier(self):
         p05 = next(p for p in PROBES if p['id'] == 'P05')
@@ -63,7 +61,6 @@ class ProMaxProbeTests(unittest.TestCase):
         self.assertTrue(identity_conflicts(p04['text'], 'Apple iPhone 17 Pro 256GB', 'exact'))
 
 
-@unittest.skip(PENDING)
 class PageProbeTests(unittest.TestCase):
     def test_related_product_linking_to_another_site_is_dropped(self):
         product, _ = product_from_html(page('related-products.html', 'https://gamma.example/p/lumen-phone-x-256gb'), GAMMA)
