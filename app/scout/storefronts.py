@@ -18,7 +18,7 @@ from decimal import Decimal, InvalidOperation
 import json
 import os
 import re
-from urllib.parse import quote_plus, urlsplit
+from urllib.parse import quote_plus, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 from app.scout import pages
@@ -446,9 +446,97 @@ def parse_merchant_feed(body: bytes, shop) -> list[dict]:
 # ------------------------------------------------------------------------------------------
 # Any product page: schema.org JSON-LD, OpenGraph and visible text
 # ------------------------------------------------------------------------------------------
+PRODUCT_TYPES = ('Product', 'ProductGroup', 'IndividualProduct')
+CANONICAL = re.compile(r'<link\b[^>]*\brel=["\']?canonical\b[^>]*>', re.IGNORECASE)
+HREF = re.compile(r'\bhref=["\']?([^"\'\s>]+)', re.IGNORECASE)
+TITLE_SUFFIX = re.compile(r'\s+[-|–—:]\s+[^-|–—:]*$')   # "Phone X 256GB - Gamma" -> "Phone X 256GB"
+
+
+def _site(url: str) -> str:
+    host = (urlsplit(url or '').hostname or '').lower()
+    return host[4:] if host.startswith('www.') else host
+
+
+def _same_site(url: str, page_url: str) -> bool:
+    a, b = _site(url), _site(page_url)
+    return bool(a) and (a == b or a.endswith('.' + b) or b.endswith('.' + a))
+
+
+def _url_key(url: str, base: str) -> str:
+    parts = urlsplit(urljoin(base, url.strip()))
+    return _site(parts.geturl()) + (parts.path.rstrip('/') or '/')
+
+
+def _name_key(text: str) -> str:
+    return ' '.join(re.findall(r'[a-z0-9]+', str(text or '').lower()))
+
+
+def _product_groups(jsonld: list[dict]) -> list[list[dict]]:
+    """Each top-level schema.org product with its ``hasVariant`` children. Products that declare the same
+    ``productGroupID`` or ``isVariantOf`` are one group (variants published as separate blocks)."""
+    groups, by_parent = [], {}
+    for item in jsonld:
+        kinds = item.get('@type') if isinstance(item.get('@type'), list) else [item.get('@type')]
+        if not any(k in PRODUCT_TYPES for k in kinds if isinstance(k, str)):
+            continue
+        members = [item] + [v for v in item.get('hasVariant') or [] if isinstance(v, dict)]
+        parent = item.get('isVariantOf')
+        parent = parent.get('@id') or parent.get('name') if isinstance(parent, dict) else parent
+        parent = str(item.get('productGroupID') or item.get('inProductGroupWithID') or parent or '').strip()
+        if parent and parent in by_parent:
+            by_parent[parent].extend(members)
+            continue
+        groups.append(members)
+        if parent:
+            by_parent[parent] = members
+    return groups
+
+
+def _main_group(groups: list[list[dict]], parsed: pages.ParsedPage, html: str, page_url: str) -> list[dict] | None:
+    """The page's own product: the group whose URL is the page's (final URL, canonical or ``og:url``), else
+    the group whose name is the page's title. None when several products remain and none is clearly the
+    page's own, as on a category or search page."""
+    if len(groups) <= 1:
+        return groups[0] if groups else None
+    if len({_name_key(g[0].get('name')) for g in groups}) == 1:
+        return [member for g in groups for member in g]   # the same product published twice (two plugins)
+    page_urls = {_url_key(page_url, page_url)}
+    for tag in CANONICAL.findall(html or ''):
+        href = HREF.search(tag)
+        if href:
+            page_urls.add(_url_key(href.group(1), page_url))
+    if parsed.meta.get('og:url'):
+        page_urls.add(_url_key(parsed.meta['og:url'], page_url))
+
+    def urls(group):
+        for member in group:
+            for u in [member.get('url'), member.get('@id')] + [o.get('url') for o in pages.offers_of(member)]:
+                if isinstance(u, str) and u.strip() and not u.startswith('#'):
+                    yield _url_key(u.split('#')[0], page_url)
+
+    chosen = [g for g in groups if any(u in page_urls for u in urls(g))]
+    if not chosen:
+        titles = {_name_key(t) for t in (parsed.title, TITLE_SUFFIX.sub('', parsed.title or ''),
+                                         parsed.meta.get('og:title', '')) if _name_key(t)}
+        chosen = [g for g in groups if _name_key(g[0].get('name')) in titles]
+    if not chosen:
+        return None
+    return [member for g in chosen for member in g]
+
+
 def product_from_html(page: Page, shop) -> tuple[Product | None, pages.ParsedPage]:
-    parsed = pages.parse_html(page.text(), page.final_url)
-    found = pages.jsonld_products(parsed.jsonld)
+    """The page's own product from schema.org JSON-LD (else OpenGraph price tags).
+
+    Only the main product counts: related or listed products on the page are not merged into it, offers
+    whose URL is on another site are dropped, and a page with several products and no clear main one
+    (a category or search page) returns no product, so none of its cards can stand as an exact match.
+    A ProductGroup keeps all its ``hasVariant`` variants."""
+    html = page.text()
+    parsed = pages.parse_html(html, page.final_url)
+    groups = _product_groups(parsed.jsonld)
+    found = _main_group(groups, parsed, html, page.final_url) or []
+    if groups and not found:
+        return None, parsed
     variants, title, condition, vendor = [], parsed.title, None, None
     long_text = ''
     for item in found:
@@ -459,6 +547,9 @@ def product_from_html(page: Page, shop) -> tuple[Product | None, pages.ParsedPag
         brand = item.get('brand')
         vendor = vendor or (brand.get('name') if isinstance(brand, dict) else (str(brand) if brand else None))
         for i, offer in enumerate(pages.offers_of(item)):
+            link = offer.get('url') if isinstance(offer.get('url'), str) and offer['url'].strip() else item.get('url')
+            if isinstance(link, str) and link.strip() and not _same_site(urljoin(page.final_url, link), page.final_url):
+                continue   # an offer on another site is not this shop's offer
             availability = pages.schema_value(offer.get('availability'))
             cond = pages.schema_value(offer.get('itemCondition') or item.get('itemCondition')) or None
             variants.append(Variant(
