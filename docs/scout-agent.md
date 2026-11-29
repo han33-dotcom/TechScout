@@ -158,6 +158,41 @@ python eval/run_scout.py acceptance/scout/requests/development.json --out var/sc
 python -m unittest tests.test_scout -v       # offline: synthetic shops, scripted model, no network
 ```
 
+### Daily catalogue store (#304)
+
+The shop indexes in `var/scout-catalog/` are refreshed every day by the `Catalogue` workflow
+(`.github/workflows/catalog.yml`, 01:00 UTC, 03:00 Beirut in winter) and kept in the team's private
+catalogue database on Neon, separate from the ledger. Each run downloads the latest snapshots, runs
+`python -m app.scout.catalog refresh`, uploads every shop file as a snapshot of the run
+(`app/scout/catalog_store.py`: gzip-compressed, SHA-256 of the exact file, row and priced counts), runs
+the health checks and deletes runs older than 7 days. A shop that fails keeps its last snapshot,
+marked not fresh, with its own `fetched_at`. Pinned runs (eval locks) and each shop's newest snapshot
+are never pruned.
+
+To work from the shared catalogue instead of reading the shops yourself, set `TECHSCOUT_CATALOG_URL`
+to your read-only login and run:
+
+```text
+python -m app.scout.catalog_store fetch var/scout-catalog            # newest snapshot of every shop
+python -m app.scout.catalog_store fetch var/scout-catalog --run <id> # one run's snapshots, e.g. an eval lock
+python -m app.scout.catalog_store status                             # the latest runs, counts only
+```
+
+`fetch` checks each snapshot's SHA-256 before it writes the file, and records which run each shop
+came from in `var/scout-catalog/_snapshot.json`. The writer login alone can `publish`, `pin <run_id>`,
+`unpin <run_id>` and `prune`.
+
+**Health alerts** (`app/scout/catalog_health.py`) are comments on the pinned issue labelled
+`catalogue-health`: a shop that ended failed or rate-limited (`read_status`), rows under 70% of the
+shop's 7-day median (`row_count`), a priced share more than 20 points under its median
+(`priced_share`), and a scheduled run not finished by 06:00 Beirut (`run_deadline`, checked by the
+workflow's 04:15 UTC watchdog). Each comment carries one JSON line, the contract the repair agent
+(#311) reads: `{"shop_id", "check", "value", "run_id"}`, where `shop_id` is null for the whole run.
+An alert already on the issue for the same shop, check and run is not posted again.
+
+A manual run: Actions → Catalogue → Run workflow, mode `daily` or `catch-up`, or
+`gh workflow run catalog.yml -f mode=daily`.
+
 ## Evaluation
 
 [The scout evaluation](../acceptance/scout/README.md) has the development iterations, the edge-case runs, and the held-out results. The held-out results were scored by independent graders with the frozen protocol, and set next to the earlier baselines.
