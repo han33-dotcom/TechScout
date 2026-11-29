@@ -1,0 +1,518 @@
+"""Store the daily seller catalogue in the team's private catalogue database (Neon Postgres).
+
+``python -m app.scout.catalog refresh`` writes one file per shop to ``var/scout-catalog/``. This
+module uploads those files as snapshots under one run, downloads the latest snapshots back into the
+same file format, pins runs for evaluation locks and prunes old runs.
+
+Tables (schema ``catalog``, created idempotently):
+
+* ``catalog_runs``: one row per run, with start and finish times (UTC), mode, trigger and each
+  shop's read status and counts.
+* ``catalog_snapshots``: one shop file per run, gzip-compressed, with its row counts and the
+  SHA-256 of the exact file bytes.
+
+The connection string comes from ``TECHSCOUT_CATALOG_URL`` (the writer login in the daily job, a
+read-only login for developers). It is never printed: errors are reported with it removed.
+
+Commands::
+
+    begin --mode daily|catch-up --trigger schedule|manual     prints a new run id
+    publish <folder> --report <jsonl> [--run ID] [--test]      uploads every shop file
+    fetch <folder> [--run ID]                                  writes the latest verified files
+    pin <run_id> [--note TEXT] | unpin <run_id>                keeps a run past retention
+    prune [--days 7]                                           deletes old, unpinned runs
+    discard <run_id>                                           deletes a run marked as a test
+    status                                                     the latest runs, counts only
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import sys
+
+from sqlalchemy import (JSON, Boolean, Column, DateTime, ForeignKey, Integer, LargeBinary, MetaData, String,
+                        Table, Text, create_engine, delete, func, select, update)
+from sqlalchemy.dialects.postgresql import JSONB
+
+ENV = 'TECHSCOUT_CATALOG_URL'
+SCHEMA = 'catalog'
+RETENTION_DAYS = 7
+MANIFEST = '_snapshot.json'   # written by fetch; files starting with "_" are not shop files
+MODES = ('daily', 'catch-up')
+TRIGGERS = ('schedule', 'manual')
+
+metadata = MetaData(schema=SCHEMA)
+JSONType = JSON().with_variant(JSONB(), 'postgresql')
+
+RUNS = Table(
+    'catalog_runs', metadata,
+    Column('run_id', String(40), primary_key=True),
+    Column('started_at', DateTime(timezone=True), nullable=False),
+    Column('finished_at', DateTime(timezone=True)),
+    Column('mode', String(16), nullable=False),
+    Column('trigger', String(16), nullable=False),
+    Column('test', Boolean, nullable=False, default=False),
+    Column('pinned', Boolean, nullable=False, default=False),
+    Column('pin_note', Text),
+    Column('shops', JSONType),      # {shop_id: {status, rows, priced, seconds, reason, published, error}}
+    Column('errors', JSONType),     # run-level problems: unreadable report lines, files that failed to load
+)
+
+SNAPS = Table(
+    'catalog_snapshots', metadata,
+    Column('run_id', String(40), ForeignKey(f'{SCHEMA}.catalog_runs.run_id', ondelete='CASCADE'),
+           primary_key=True),
+    Column('shop_id', String(80), primary_key=True),
+    Column('origin', Text),
+    Column('fetched_at', DateTime(timezone=True)),
+    Column('fresh', Boolean, nullable=False),    # the shop was read in this run (report status ok)
+    Column('row_count', Integer, nullable=False),
+    Column('priced_count', Integer, nullable=False),
+    Column('sha256', String(64), nullable=False),
+    Column('size', Integer, nullable=False),     # uncompressed bytes
+    Column('data', LargeBinary, nullable=False),  # gzip of the exact file bytes
+)
+
+
+class StoreError(Exception):
+    pass
+
+
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def as_utc(value: datetime | None) -> datetime | None:
+    """SQLite hands back naive datetimes; everything stored is UTC."""
+    if value is None:
+        return None
+    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+
+
+def parse_time(text) -> datetime | None:
+    try:
+        value = datetime.fromisoformat(str(text).replace('Z', '+00:00'))
+    except (TypeError, ValueError):
+        return None
+    return as_utc(value) if value.tzinfo else None   # a naive time has no known zone; store nothing
+
+
+def sqlalchemy_url(url: str) -> str:
+    """Neon hands out ``postgresql://`` (or ``postgres://``); SQLAlchemy needs the psycopg driver named."""
+    for prefix in ('postgres://', 'postgresql://'):
+        if url.startswith(prefix):
+            return 'postgresql+psycopg://' + url[len(prefix):]
+    return url
+
+
+def redact(text: str, url: str | None) -> str:
+    """Remove the connection string and its password from an error message."""
+    text = str(text)
+    if not url:
+        return text
+    secrets_ = {url, sqlalchemy_url(url)}
+    try:
+        from sqlalchemy.engine import make_url
+        password = make_url(sqlalchemy_url(url)).password
+        if password:
+            secrets_.add(str(password))
+    except Exception:
+        pass
+    for s in sorted(secrets_, key=len, reverse=True):
+        if s:
+            text = text.replace(s, '***')
+    return text
+
+
+def new_run_id(now: datetime) -> str:
+    return now.strftime('%Y%m%dT%H%M%SZ') + '-' + secrets.token_hex(3)
+
+
+def count_rows(rows: list) -> tuple[int, int]:
+    """Rows and priced rows: a non-null ``price`` (the H3a contract), or ``price_min`` in older files."""
+    def priced(r) -> bool:
+        if not isinstance(r, dict):
+            return False
+        return r.get('price' if 'price' in r else 'price_min') not in (None, '')
+    return len(rows), sum(1 for r in rows if priced(r))
+
+
+@dataclass
+class ShopFile:
+    shop_id: str
+    origin: str | None
+    fetched_at: datetime | None
+    rows: int
+    priced: int
+    body: bytes
+
+    @property
+    def sha256(self) -> str:
+        return hashlib.sha256(self.body).hexdigest()
+
+
+def read_shop_file(path: Path) -> ShopFile:
+    body = path.read_bytes()
+    payload = json.loads(body.decode('utf-8'))
+    if not isinstance(payload, dict) or not isinstance(payload.get('rows', []), list):
+        raise ValueError('not a catalogue file')
+    shop_id = str(payload.get('shop_id') or path.stem)
+    if shop_id != path.stem:
+        raise ValueError('shop_id does not match the file name')
+    rows, priced = count_rows(payload.get('rows') or [])
+    return ShopFile(shop_id, payload.get('origin'), parse_time(payload.get('fetched_at')), rows, priced, body)
+
+
+def shop_files(folder: Path) -> list[Path]:
+    return sorted(p for p in Path(folder).glob('*.json') if not p.name.startswith(('_', '.')))
+
+
+def read_report(path: Path | None) -> tuple[dict[str, dict], list[str]]:
+    """The refresh report: one JSON object per shop per line. Other lines are counted as errors."""
+    report: dict[str, dict] = {}
+    errors: list[str] = []
+    if path is None or not Path(path).is_file():
+        return report, (['no refresh report'] if path is not None else [])
+    for n, line in enumerate(Path(path).read_text(encoding='utf-8').splitlines(), 1):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            errors.append(f'report line {n} is not JSON')
+            continue
+        if not isinstance(entry, dict) or not entry.get('shop_id'):
+            errors.append(f'report line {n} has no shop_id')
+            continue
+        keep = {k: entry[k] for k in ('status', 'rows', 'priced', 'seconds', 'reason', 'error') if k in entry}
+        for k in ('reason', 'error'):
+            if k in keep:
+                keep[k] = str(keep[k])[:300]
+        report[str(entry['shop_id'])] = keep
+    return report, errors
+
+
+def is_fresh(entry: dict | None) -> bool:
+    return bool(entry) and str(entry.get('status', '')).lower() == 'ok'
+
+
+@dataclass
+class Snapshot:
+    run_id: str
+    shop_id: str
+    origin: str | None
+    fetched_at: datetime | None
+    fresh: bool
+    row_count: int
+    priced_count: int
+    sha256: str
+    started_at: datetime | None = None
+    body: bytes | None = field(default=None, repr=False)
+
+
+class CatalogStore:
+    def __init__(self, url: str, *, echo: bool = False):
+        self.url = url
+        kwargs = {}
+        if url.startswith('sqlite'):
+            # SQLite has no schemas: the tables live in the main database there.
+            kwargs['execution_options'] = {'schema_translate_map': {SCHEMA: None}}
+        else:
+            kwargs['pool_pre_ping'] = True
+        self.engine = create_engine(sqlalchemy_url(url), future=True, echo=echo, **kwargs)
+        self.sqlite = self.engine.dialect.name == 'sqlite'
+
+    @classmethod
+    def from_env(cls) -> 'CatalogStore':
+        url = os.environ.get(ENV, '').strip()
+        if not url:
+            raise StoreError(f'{ENV} is not set')
+        return cls(url)
+
+    def create(self) -> None:
+        metadata.create_all(self.engine, checkfirst=True)
+
+    # ---- runs -------------------------------------------------------------------------------------
+    def begin(self, *, mode: str, trigger: str, test: bool = False, now: datetime | None = None) -> str:
+        if mode not in MODES:
+            raise StoreError(f'mode must be one of {MODES}')
+        if trigger not in TRIGGERS:
+            raise StoreError(f'trigger must be one of {TRIGGERS}')
+        now = as_utc(now) or utcnow()
+        run_id = new_run_id(now)
+        with self.engine.begin() as db:
+            db.execute(RUNS.insert().values(run_id=run_id, started_at=now, mode=mode, trigger=trigger,
+                                            test=test, pinned=False, shops={}, errors=[]))
+        return run_id
+
+    def run(self, run_id: str) -> dict | None:
+        with self.engine.connect() as db:
+            row = db.execute(select(RUNS).where(RUNS.c.run_id == run_id)).mappings().first()
+        return self._run(row) if row else None
+
+    def runs(self, *, since: datetime | None = None, include_test: bool = False, limit: int | None = None
+             ) -> list[dict]:
+        query = select(RUNS).order_by(RUNS.c.started_at.desc())
+        if since is not None:
+            query = query.where(RUNS.c.started_at >= since)
+        if not include_test:
+            query = query.where(RUNS.c.test.is_(False))
+        if limit:
+            query = query.limit(limit)
+        with self.engine.connect() as db:
+            return [self._run(r) for r in db.execute(query).mappings()]
+
+    @staticmethod
+    def _run(row) -> dict:
+        out = dict(row)
+        out['started_at'] = as_utc(out['started_at'])
+        out['finished_at'] = as_utc(out['finished_at'])
+        out['shops'] = out.get('shops') or {}
+        out['errors'] = out.get('errors') or []
+        return out
+
+    def publish(self, folder: Path, *, report: dict[str, dict] | None = None, report_errors: list[str] = (),
+                run_id: str | None = None, mode: str = 'daily', trigger: str = 'manual', test: bool = False,
+                now: datetime | None = None) -> dict:
+        """Upload every shop file in ``folder`` as a snapshot of one run and finish that run.
+
+        A file whose shop the refresh report does not call ``ok`` is still uploaded (it holds the
+        last good catalogue, with its own ``fetched_at``) but is marked not fresh."""
+        report = dict(report or {})
+        if run_id is None:
+            run_id = self.begin(mode=mode, trigger=trigger, test=test, now=now)
+        current = self.run(run_id)
+        if current is None:
+            raise StoreError('unknown run id')
+        if current['finished_at'] is not None:
+            raise StoreError('run already finished')
+        errors = list(report_errors)
+        shops: dict[str, dict] = {k: dict(v, published=False) for k, v in report.items()}
+        values = []
+        for path in shop_files(Path(folder)):
+            try:
+                f = read_shop_file(path)
+            except (OSError, ValueError) as exc:
+                errors.append(f'{path.name}: {type(exc).__name__}')
+                shops.setdefault(path.stem, {})['error'] = 'unreadable file'
+                continue
+            entry = shops.setdefault(f.shop_id, {'status': 'not in report'})
+            entry.update(published=True, file_rows=f.rows, file_priced=f.priced)
+            values.append(dict(run_id=run_id, shop_id=f.shop_id, origin=f.origin, fetched_at=f.fetched_at,
+                               fresh=is_fresh(report.get(f.shop_id)), row_count=f.rows, priced_count=f.priced,
+                               sha256=f.sha256, size=len(f.body), data=gzip.compress(f.body, mtime=0)))
+        finished = as_utc(now) or utcnow()
+        with self.engine.begin() as db:
+            for v in values:
+                db.execute(SNAPS.insert().values(**v))
+            db.execute(update(RUNS).where(RUNS.c.run_id == run_id)
+                       .values(finished_at=finished, shops=shops, errors=errors))
+        return dict(run_id=run_id, shops=len(shops), published=len(values),
+                    fresh=sum(1 for v in values if v['fresh']), rows=sum(v['row_count'] for v in values),
+                    priced=sum(v['priced_count'] for v in values), errors=len(errors))
+
+    # ---- snapshots ---------------------------------------------------------------------------------
+    def snapshots(self, *, run_id: str | None = None, shop_id: str | None = None, since: datetime | None = None,
+                  with_data: bool = False, include_test: bool = False) -> list[Snapshot]:
+        cols = [SNAPS.c.run_id, SNAPS.c.shop_id, SNAPS.c.origin, SNAPS.c.fetched_at,
+                SNAPS.c.fresh, SNAPS.c.row_count, SNAPS.c.priced_count, SNAPS.c.sha256,
+                RUNS.c.started_at]
+        if with_data:
+            cols.append(SNAPS.c.data)
+        query = (select(*cols).join(RUNS, RUNS.c.run_id == SNAPS.c.run_id)
+                 .where(RUNS.c.finished_at.is_not(None)).order_by(RUNS.c.started_at.desc()))
+        if run_id is not None:
+            query = query.where(SNAPS.c.run_id == run_id)
+        elif not include_test:
+            query = query.where(RUNS.c.test.is_(False))
+        if shop_id is not None:
+            query = query.where(SNAPS.c.shop_id == shop_id)
+        if since is not None:
+            query = query.where(RUNS.c.started_at >= since)
+        out = []
+        with self.engine.connect() as db:
+            for r in db.execute(query).mappings():
+                out.append(Snapshot(r['run_id'], r['shop_id'], r['origin'], as_utc(r['fetched_at']), r['fresh'],
+                                    r['row_count'], r['priced_count'], r['sha256'], as_utc(r['started_at']),
+                                    gzip.decompress(r['data']) if with_data else None))
+        return out
+
+    def latest(self, *, run_id: str | None = None) -> list[Snapshot]:
+        """The newest snapshot of every shop (finished, non-test runs), or every snapshot of one run."""
+        if run_id is not None:
+            if self.run(run_id) is None:
+                raise StoreError('unknown run id')
+            return self.snapshots(run_id=run_id, with_data=True)
+        out = []
+        for shop_id, rid in sorted(self._newest().items()):
+            out.extend(self.snapshots(run_id=rid, shop_id=shop_id, with_data=True))
+        return out
+
+    def _newest(self) -> dict[str, str]:
+        """shop_id -> the run id of its newest snapshot (finished, non-test runs)."""
+        newest: dict[str, tuple] = {}
+        for s in self.snapshots():
+            key = (s.started_at, s.run_id)
+            if s.shop_id not in newest or key > newest[s.shop_id]:
+                newest[s.shop_id] = key
+        return {shop_id: key[1] for shop_id, key in newest.items()}
+
+    def fetch(self, folder: Path, *, run_id: str | None = None) -> dict:
+        """Write the latest snapshot of every shop to ``folder`` after checking its SHA-256."""
+        folder = Path(folder)
+        chosen = self.latest(run_id=run_id)
+        checked = []
+        for s in chosen:
+            if hashlib.sha256(s.body).hexdigest() != s.sha256:
+                raise StoreError(f'snapshot {s.run_id}/{s.shop_id} does not match its SHA-256')
+            checked.append(s)
+        folder.mkdir(parents=True, exist_ok=True)
+        for s in checked:
+            target = folder / f'{s.shop_id}.json'
+            tmp = target.with_suffix('.json.part')
+            tmp.write_bytes(s.body)
+            os.replace(tmp, target)
+        manifest = dict(fetched_by='catalog_store', written_at=utcnow().isoformat(), run_id=run_id,
+                        shops={s.shop_id: dict(run_id=s.run_id, sha256=s.sha256, rows=s.row_count,
+                                               priced=s.priced_count, fresh=s.fresh,
+                                               fetched_at=s.fetched_at.isoformat() if s.fetched_at else None)
+                               for s in checked})
+        (folder / MANIFEST).write_text(json.dumps(manifest, indent=1), encoding='utf-8')
+        return dict(shops=len(checked), rows=sum(s.row_count for s in checked),
+                    priced=sum(s.priced_count for s in checked), runs=len({s.run_id for s in checked}))
+
+    # ---- retention ---------------------------------------------------------------------------------
+    def pin(self, run_id: str, note: str | None = None, *, pinned: bool = True) -> None:
+        with self.engine.begin() as db:
+            done = db.execute(update(RUNS).where(RUNS.c.run_id == run_id)
+                              .values(pinned=pinned, pin_note=note if pinned else None)).rowcount
+        if not done:
+            raise StoreError('unknown run id')
+
+    def prune(self, *, days: int = RETENTION_DAYS, now: datetime | None = None) -> dict:
+        """Delete runs that started more than ``days`` ago, keeping pinned runs and, for every shop, the
+        run that holds its newest snapshot (so ``fetch`` never comes back empty)."""
+        cutoff = (as_utc(now) or utcnow()) - timedelta(days=days)
+        keep = set(self._newest().values())
+        with self.engine.begin() as db:
+            old = [r for r in db.execute(select(RUNS.c.run_id, RUNS.c.pinned, RUNS.c.started_at)).mappings()
+                   if as_utc(r['started_at']) < cutoff and not r['pinned'] and r['run_id'] not in keep]
+            ids = [r['run_id'] for r in old]
+            removed = 0
+            if ids:
+                removed = db.execute(delete(SNAPS).where(SNAPS.c.run_id.in_(ids))).rowcount
+                db.execute(delete(RUNS).where(RUNS.c.run_id.in_(ids)))
+        return dict(runs_deleted=len(ids), snapshots_deleted=removed, kept_as_latest=len(keep))
+
+    def discard(self, run_id: str) -> None:
+        """Delete a run marked as a test, with its snapshots. Real runs are only removed by ``prune``."""
+        current = self.run(run_id)
+        if current is None:
+            raise StoreError('unknown run id')
+        if not current['test']:
+            raise StoreError('only runs marked as a test can be discarded')
+        with self.engine.begin() as db:
+            db.execute(delete(SNAPS).where(SNAPS.c.run_id == run_id))
+            db.execute(delete(RUNS).where(RUNS.c.run_id == run_id))
+
+
+# ---- command line -----------------------------------------------------------------------------------
+def summary_markdown(run: dict) -> str:
+    """Counts only: shop ids, statuses and row numbers. Never rows, URLs or reasons with links."""
+    lines = [f"### Catalogue run `{run['run_id']}`", '',
+             f"Mode {run['mode']}, trigger {run['trigger']}, started {run['started_at']:%Y-%m-%d %H:%M} UTC, "
+             f"finished {run['finished_at']:%H:%M} UTC." if run['finished_at'] else 'Not finished.', '',
+             '| Shop | Status | Rows | Priced | Uploaded |', '| --- | --- | ---: | ---: | --- |']
+    for shop_id, s in sorted(run['shops'].items()):
+        lines.append(f"| {shop_id} | {s.get('status', '?')} | {s.get('file_rows', s.get('rows', ''))} | "
+                     f"{s.get('file_priced', s.get('priced', ''))} | {'yes' if s.get('published') else 'no'} |")
+    if run['errors']:
+        lines += ['', f"{len(run['errors'])} run errors (see the run record)."]
+    return '\n'.join(lines) + '\n'
+
+
+def main(argv: list[str] | None = None, store: CatalogStore | None = None) -> int:
+    parser = argparse.ArgumentParser(prog='python -m app.scout.catalog_store', description=__doc__.split('\n')[0])
+    sub = parser.add_subparsers(dest='command', required=True)
+    p = sub.add_parser('begin')
+    p.add_argument('--mode', choices=MODES, default='daily')
+    p.add_argument('--trigger', choices=TRIGGERS, default='manual')
+    p.add_argument('--test', action='store_true')
+    p = sub.add_parser('publish')
+    p.add_argument('folder', type=Path)
+    p.add_argument('--report', type=Path)
+    p.add_argument('--run')
+    p.add_argument('--mode', choices=MODES, default='daily')
+    p.add_argument('--trigger', choices=TRIGGERS, default='manual')
+    p.add_argument('--test', action='store_true')
+    p.add_argument('--summary', type=Path, help='append a Markdown table of counts (for $GITHUB_STEP_SUMMARY)')
+    p = sub.add_parser('fetch')
+    p.add_argument('folder', type=Path)
+    p.add_argument('--run')
+    p = sub.add_parser('pin')
+    p.add_argument('run_id')
+    p.add_argument('--note')
+    p = sub.add_parser('unpin')
+    p.add_argument('run_id')
+    p = sub.add_parser('prune')
+    p.add_argument('--days', type=int, default=RETENTION_DAYS)
+    p = sub.add_parser('discard')
+    p.add_argument('run_id')
+    p = sub.add_parser('status')
+    p.add_argument('--limit', type=int, default=5)
+    args = parser.parse_args(argv)
+    url = None
+    try:
+        store = store or CatalogStore.from_env()
+        url = store.url
+        store.create()
+        if args.command == 'begin':
+            print(store.begin(mode=args.mode, trigger=args.trigger, test=args.test))
+        elif args.command == 'publish':
+            report, errors = read_report(args.report)
+            result = store.publish(args.folder, report=report, report_errors=errors, run_id=args.run,
+                                   mode=args.mode, trigger=args.trigger, test=args.test)
+            print(json.dumps(result))
+            if args.summary:
+                with open(args.summary, 'a', encoding='utf-8') as out:
+                    out.write(summary_markdown(store.run(result['run_id'])))
+        elif args.command == 'fetch':
+            print(json.dumps(store.fetch(args.folder, run_id=args.run)))
+        elif args.command == 'pin':
+            store.pin(args.run_id, args.note)
+            print(json.dumps(dict(pinned=args.run_id)))
+        elif args.command == 'unpin':
+            store.pin(args.run_id, pinned=False)
+            print(json.dumps(dict(unpinned=args.run_id)))
+        elif args.command == 'prune':
+            print(json.dumps(store.prune(days=args.days)))
+        elif args.command == 'discard':
+            store.discard(args.run_id)
+            print(json.dumps(dict(discarded=args.run_id)))
+        elif args.command == 'status':
+            for r in store.runs(limit=args.limit):
+                print(json.dumps(dict(run_id=r['run_id'], mode=r['mode'], trigger=r['trigger'],
+                                      started_at=r['started_at'].isoformat(),
+                                      finished_at=r['finished_at'].isoformat() if r['finished_at'] else None,
+                                      pinned=r['pinned'], shops=len(r['shops']),
+                                      ok=sum(1 for s in r['shops'].values() if is_fresh(s)))))
+        return 0
+    except StoreError as exc:
+        print(f'catalog_store: {exc}', file=sys.stderr)
+        return 1
+    except Exception as exc:   # a database error can quote connection details; never print them
+        print(f'catalog_store: {type(exc).__name__}: {redact(exc, url or os.environ.get(ENV))}'[:600],
+              file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,379 @@
+"""The catalogue store and its health alerts, offline: SQLite, synthetic shop files, a fake GitHub."""
+from datetime import datetime, timedelta, timezone
+import contextlib
+import gzip
+import io
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+
+from sqlalchemy import text, update
+
+from app.scout import catalog_health as health
+from app.scout import catalog_store as cs
+
+T0 = datetime(2026, 11, 20, 1, 0, tzinfo=timezone.utc)   # 03:00 Beirut
+
+
+def shop_file(folder: Path, shop_id: str, rows: int, priced: int, fetched: datetime = T0) -> Path:
+    data = [dict(shop_id=shop_id, title=f'Item {i}', url=f'https://{shop_id}.test/p/{i}',
+                 price_min=f'{100 + i}.50' if i < priced else None) for i in range(rows)]
+    path = folder / f'{shop_id}.json'
+    path.write_text(json.dumps(dict(shop_id=shop_id, origin=f'https://{shop_id}.test', fetched_at=fetched.isoformat(),
+                                    mode='daily', rows=data), ensure_ascii=False), encoding='utf-8')
+    return path
+
+
+class FakeGitHub:
+    def __init__(self, issue=7):
+        self.issue = issue
+        self.posted: list[tuple[int, str]] = []
+
+    def find_issue(self, label):
+        assert label == 'catalogue-health'
+        return self.issue
+
+    def comments(self, issue, since):
+        return [body for n, body in self.posted if n == issue]
+
+    def comment(self, issue, body):
+        self.posted.append((issue, body))
+
+
+class StoreCase(unittest.TestCase):
+    url = None
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.store = cs.CatalogStore(self.url or f'sqlite:///{self.dir / "catalog.db"}')
+        self.store.create()
+        self.store.create()   # idempotent
+
+    def tearDown(self):
+        if self.store.engine.dialect.name == 'postgresql':
+            cs.metadata.drop_all(self.store.engine)
+        self.store.engine.dispose()
+        self.tmp.cleanup()
+
+    def folder(self, name='in') -> Path:
+        path = self.dir / name
+        path.mkdir(exist_ok=True)
+        return path
+
+    def daily(self, when: datetime, shops: dict[str, tuple[int, int]], status=None, trigger='schedule',
+              minutes=40) -> str:
+        folder = self.folder(f'run-{when:%Y%m%d%H%M}')
+        for shop_id, (rows, priced) in shops.items():
+            shop_file(folder, shop_id, rows, priced, when)
+        status = status or {}
+        report = {s: dict(status=status.get(s, 'ok'), rows=r, priced=p) for s, (r, p) in shops.items()}
+        run_id = self.store.begin(mode='daily', trigger=trigger, now=when)
+        self.store.publish(folder, report=report, run_id=run_id, now=when + timedelta(minutes=minutes))
+        return run_id
+
+
+class PublishFetch(StoreCase):
+    def test_round_trip_is_byte_identical_and_recorded(self):
+        src = self.folder()
+        a = shop_file(src, 'alpha', 5, 3)
+        shop_file(src, 'beta', 2, 2)
+        (src / '_snapshot.json').write_text('{}', encoding='utf-8')   # not a shop file
+        report = self.dir / 'report.jsonl'
+        report.write_text('\n'.join([json.dumps(dict(shop_id='alpha', status='ok', rows=5, priced=3, seconds=1.0)),
+                                     'progress text', json.dumps(dict(shop_id='beta', status='rate_limited',
+                                                                      reason='429 on robots.txt')),
+                                     json.dumps(dict(shop_id='gamma', status='failed', error='TIMEOUT'))]),
+                          encoding='utf-8')
+        entries, errors = cs.read_report(report)
+        result = self.store.publish(src, report=entries, report_errors=errors, now=T0)
+        self.assertEqual(result['published'], 2)
+        self.assertEqual(result['fresh'], 1)
+        self.assertEqual((result['rows'], result['priced']), (7, 5))
+        run = self.store.run(result['run_id'])
+        self.assertIsNotNone(run['finished_at'])
+        self.assertEqual(run['shops']['gamma'], dict(status='failed', error='TIMEOUT', published=False))
+        self.assertEqual(run['shops']['beta']['status'], 'rate_limited')
+        self.assertTrue(run['shops']['beta']['published'])
+        self.assertEqual(run['errors'], ['report line 2 is not JSON'])
+        self.assertEqual(run['started_at'].tzinfo, timezone.utc)
+
+        out = self.folder('out')
+        fetched = self.store.fetch(out)
+        self.assertEqual(fetched['shops'], 2)
+        self.assertEqual((out / 'alpha.json').read_bytes(), a.read_bytes())
+        manifest = json.loads((out / '_snapshot.json').read_text(encoding='utf-8'))
+        self.assertEqual(manifest['shops']['alpha']['run_id'], result['run_id'])
+        self.assertFalse(manifest['shops']['beta']['fresh'])
+        self.assertEqual(manifest['shops']['alpha']['sha256'], cs.read_shop_file(a).sha256)
+
+    def test_fetch_takes_each_shops_newest_snapshot_and_skips_test_runs(self):
+        first = self.daily(T0, {'alpha': (4, 4), 'beta': (3, 3)})
+        second = self.daily(T0 + timedelta(days=1), {'alpha': (6, 6)})
+        test_folder = self.folder('test')
+        shop_file(test_folder, 'alpha', 1, 1)
+        self.store.publish(test_folder, test=True, now=T0 + timedelta(days=2))
+        out = self.folder('out')
+        self.store.fetch(out)
+        manifest = json.loads((out / '_snapshot.json').read_text(encoding='utf-8'))['shops']
+        self.assertEqual(manifest['alpha']['run_id'], second)
+        self.assertEqual(manifest['alpha']['rows'], 6)
+        self.assertEqual(manifest['beta']['run_id'], first)
+        pinned = self.folder('pinned')
+        self.store.fetch(pinned, run_id=first)
+        self.assertEqual(len(json.loads((pinned / 'alpha.json').read_text(encoding='utf-8'))['rows']), 4)
+
+    def test_fetch_refuses_a_snapshot_that_does_not_match_its_hash(self):
+        run_id = self.daily(T0, {'alpha': (3, 3)})
+        with self.store.engine.begin() as db:
+            db.execute(update(cs.SNAPS).where(cs.SNAPS.c.run_id == run_id)
+                       .values(data=gzip.compress(b'{"shop_id": "alpha", "rows": []}')))
+        out = self.folder('out')
+        with self.assertRaises(cs.StoreError):
+            self.store.fetch(out)
+        self.assertFalse((out / 'alpha.json').exists())
+
+    def test_priced_follows_the_price_key_of_the_h3a_contract(self):
+        rows = [dict(price='10.00', price_min='10.00'), dict(price=None, price_min='5.00'), dict(price_min='3.00'),
+                dict(price_min=None), dict(price=''), 'junk']
+        self.assertEqual(cs.count_rows(rows), (6, 2))
+
+    def test_a_finished_run_cannot_be_published_twice(self):
+        run_id = self.daily(T0, {'alpha': (1, 1)})
+        with self.assertRaises(cs.StoreError):
+            self.store.publish(self.folder(), run_id=run_id)
+
+    def test_a_file_named_for_another_shop_is_an_error_not_a_snapshot(self):
+        src = self.folder()
+        shop_file(src, 'alpha', 2, 2).rename(src / 'beta.json')
+        result = self.store.publish(src, report={}, now=T0)
+        self.assertEqual(result['published'], 0)
+        self.assertEqual(self.store.run(result['run_id'])['errors'], ['beta.json: ValueError'])
+
+
+class Retention(StoreCase):
+    def test_prune_keeps_recent_pinned_and_newest_per_shop(self):
+        old = self.daily(T0 - timedelta(days=10), {'alpha': (1, 1), 'beta': (1, 1)})
+        pinned = self.daily(T0 - timedelta(days=9), {'alpha': (2, 2)})
+        only_beta_older = self.daily(T0 - timedelta(days=8), {'gamma': (1, 1)})
+        recent = self.daily(T0, {'alpha': (3, 3)})
+        self.store.pin(pinned, 'eval lock 289')
+        result = self.store.prune(now=T0 + timedelta(hours=1))
+        remaining = {r['run_id'] for r in self.store.runs()}
+        # "old" still holds beta's newest snapshot; gamma's only snapshot is in its run.
+        self.assertEqual(remaining, {old, pinned, only_beta_older, recent})
+        self.assertEqual(result['runs_deleted'], 0)
+        later = self.daily(T0 + timedelta(days=1), {'beta': (1, 1), 'gamma': (1, 1)})
+        self.store.prune(now=T0 + timedelta(days=1, hours=1))
+        self.assertEqual({r['run_id'] for r in self.store.runs()}, {pinned, recent, later})
+        self.assertEqual(self.store.run(pinned)['pin_note'], 'eval lock 289')
+        self.store.pin(pinned, pinned=False)
+        self.store.prune(now=T0 + timedelta(days=1, hours=1))
+        self.assertIsNone(self.store.run(pinned))
+
+    def test_only_test_runs_can_be_discarded(self):
+        real = self.daily(T0, {'alpha': (1, 1)})
+        with self.assertRaises(cs.StoreError):
+            self.store.discard(real)
+        folder = self.folder('test')
+        shop_file(folder, 'alpha', 1, 1)
+        test_run = self.store.publish(folder, test=True)['run_id']
+        self.store.discard(test_run)
+        self.assertIsNone(self.store.run(test_run))
+        self.assertEqual(self.store.snapshots(run_id=test_run), [])
+        with self.assertRaises(cs.StoreError):
+            self.store.pin('nope')
+
+
+class HealthChecks(StoreCase):
+    def history(self, days=7, shops=None):
+        shops = shops or {'alpha': (100, 90), 'beta': (50, 50)}
+        for d in range(days, 0, -1):
+            self.daily(T0 - timedelta(days=d), shops)
+
+    def test_a_healthy_run_has_no_alerts(self):
+        self.history()
+        run_id = self.daily(T0, {'alpha': (98, 88), 'beta': (50, 49)})
+        self.assertEqual(health.check_run(self.store, run_id), [])
+
+    def test_row_count_priced_share_and_read_status(self):
+        self.history()
+        run_id = self.daily(T0, {'alpha': (69, 69), 'beta': (50, 30), 'gamma': (3, 3)},
+                            status={'gamma': 'rate_limited'})
+        alerts = {(a.shop_id, a.check): a for a in health.check_run(self.store, run_id)}
+        self.assertEqual(set(alerts), {('alpha', 'row_count'), ('beta', 'priced_share'), ('gamma', 'read_status')})
+        self.assertEqual(alerts['alpha', 'row_count'].value, 69)
+        self.assertEqual(alerts['beta', 'priced_share'].value, 60.0)
+        self.assertEqual(alerts['gamma', 'read_status'].value, 'rate_limited')
+        line = json.loads(alerts['alpha', 'row_count'].line())
+        self.assertEqual(line, dict(shop_id='alpha', check='row_count', value=69, run_id=run_id))
+
+    def test_exactly_seventy_percent_and_twenty_points_do_not_alert(self):
+        self.history()
+        run_id = self.daily(T0, {'alpha': (70, 49), 'beta': (50, 39)})   # alpha: 70% rows, 20 points; beta: 22 points
+        alerts = health.check_run(self.store, run_id)
+        self.assertEqual([(a.shop_id, a.check) for a in alerts], [('beta', 'priced_share')])
+        run_id = self.daily(T0 + timedelta(hours=1), {'beta': (50, 41)}, trigger='manual')
+        self.assertEqual(health.check_run(self.store, run_id), [])
+
+    def test_a_failed_shop_is_not_also_judged_on_its_old_file(self):
+        self.history()
+        run_id = self.daily(T0, {'alpha': (10, 1)}, status={'alpha': 'failed'})
+        alerts = health.check_run(self.store, run_id)
+        self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts], [('alpha', 'read_status', 'failed')])
+
+    def test_history_older_than_seven_days_is_not_the_baseline(self):
+        self.daily(T0 - timedelta(days=8), {'alpha': (1000, 1000)})
+        self.daily(T0 - timedelta(days=1), {'alpha': (100, 100)})
+        run_id = self.daily(T0, {'alpha': (90, 90)})
+        self.assertEqual(health.check_run(self.store, run_id), [])
+
+    def test_no_report_is_one_run_alert(self):
+        folder = self.folder()
+        shop_file(folder, 'alpha', 1, 1)
+        run_id = self.store.publish(folder, report={}, report_errors=['no refresh report'], now=T0)['run_id']
+        alerts = health.check_run(self.store, run_id)
+        self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts], [(None, 'read_status', 'no report')])
+
+    def test_scheduled_run_finishing_after_six_beirut(self):
+        late = self.daily(T0, {'alpha': (1, 1)}, minutes=181)   # 01:00 UTC + 3 h 01 min = 06:01 Beirut
+        alerts = health.check_run(self.store, late)
+        self.assertEqual([(a.shop_id, a.check) for a in alerts], [(None, 'run_deadline')])
+        manual = self.daily(T0 + timedelta(hours=2), {'alpha': (1, 1)}, trigger='manual', minutes=300)
+        self.assertEqual(health.check_run(self.store, manual), [])
+
+    def test_summer_deadline_follows_beirut_time(self):
+        summer = datetime(2027, 7, 1, 1, 0, tzinfo=timezone.utc)   # 04:00 Beirut (UTC+3)
+        self.assertEqual(health.deadline_for(summer), datetime(2027, 7, 1, 3, 0, tzinfo=timezone.utc))
+        self.assertEqual(health.deadline_for(T0), datetime(2026, 11, 20, 4, 0, tzinfo=timezone.utc))
+
+    def test_watchdog(self):
+        before = T0 + timedelta(hours=2, minutes=59)
+        self.assertEqual(health.check_deadline(self.store, before), [])
+        after = T0 + timedelta(hours=3, minutes=15)
+        [alert] = health.check_deadline(self.store, after)
+        self.assertEqual((alert.shop_id, alert.check, alert.value, alert.run_id),
+                         (None, 'run_deadline', 'not started', None))
+        run_id = self.store.begin(mode='daily', trigger='schedule', now=T0)
+        [alert] = health.check_deadline(self.store, after)
+        self.assertEqual((alert.value, alert.run_id), ('unfinished', run_id))
+        self.store.publish(self.folder(), report={}, run_id=run_id, now=T0 + timedelta(minutes=30))
+        self.assertEqual(health.check_deadline(self.store, after), [])
+        # the next day has no scheduled run yet
+        self.assertEqual(len(health.check_deadline(self.store, after + timedelta(days=1))), 1)
+
+
+class Alerts(StoreCase):
+    def test_comments_carry_the_json_line_and_are_not_repeated(self):
+        alerts = [health.Alert('alpha', 'row_count', 12, 'R1', '12 rows.'),
+                  health.Alert(None, 'run_deadline', 'unfinished', 'R1', 'Late.')]
+        github = FakeGitHub()
+        self.assertEqual(health.post(alerts, github, since=T0)['posted'], 2)
+        self.assertEqual(health.post(alerts, github, since=T0), dict(alerts=2, posted=0, already=2, issue=7))
+        body = github.posted[0][1]
+        lines = [json.loads(l) for l in body.splitlines() if l.startswith('{')]
+        self.assertEqual(lines, [dict(shop_id='alpha', check='row_count', value=12, run_id='R1')])
+        self.assertEqual(health.post([], github, since=T0)['posted'], 0)
+
+    def test_check_command_posts_for_a_run(self):
+        for d in range(3, 0, -1):
+            self.daily(T0 - timedelta(days=d), {'alpha': (100, 100)})
+        run_id = self.daily(T0, {'alpha': (10, 10)})
+        github = FakeGitHub()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(health.main(['check', '--run', run_id], store=self.store, github=github), 0)
+        self.assertEqual(len(github.posted), 1)
+        self.assertIn('"check": "row_count"', github.posted[0][1])
+        self.assertNotIn('https://', out.getvalue())
+
+
+class CommandLine(StoreCase):
+    def run_cli(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = cs.main(argv, store=self.store)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_publish_fetch_and_summary_show_counts_only(self):
+        src = self.folder()
+        shop_file(src, 'alpha', 3, 2)
+        report = self.dir / 'r.jsonl'
+        report.write_text(json.dumps(dict(shop_id='alpha', status='ok', rows=3, priced=2)), encoding='utf-8')
+        summary = self.dir / 'summary.md'
+        code, out, _ = self.run_cli(['publish', str(src), '--report', str(report), '--summary', str(summary)])
+        self.assertEqual(code, 0)
+        run_id = json.loads(out)['run_id']
+        table = summary.read_text(encoding='utf-8')
+        self.assertIn('| alpha | ok | 3 | 2 | yes |', table)
+        self.assertNotIn('https://', table + out)
+        code, out, _ = self.run_cli(['fetch', str(self.dir / 'out')])
+        self.assertEqual((code, json.loads(out)['shops']), (0, 1))
+        self.assertEqual(self.run_cli(['pin', run_id])[0], 0)
+        self.assertTrue(self.store.run(run_id)['pinned'])
+        self.assertEqual(self.run_cli(['unpin', run_id])[0], 0)
+        code, out, _ = self.run_cli(['status'])
+        self.assertEqual(json.loads(out.splitlines()[0])['ok'], 1)
+        self.assertEqual(self.run_cli(['discard', run_id])[0], 1)
+
+    def test_errors_never_print_the_connection_string(self):
+        url = 'postgresql://catalog_writer:s3cret-pass@ep-x.eu-central-1.aws.neon.tech/neondb?sslmode=require'
+        message = f'could not connect to {cs.sqlalchemy_url(url)} with password s3cret-pass'
+        self.assertNotIn('s3cret-pass', cs.redact(message, url))
+        self.assertNotIn('catalog_writer:', cs.redact(message, url))
+
+        class Broken(cs.CatalogStore):
+            def create(self):
+                raise RuntimeError(f'connection to {url} failed: s3cret-pass')
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(cs.main(['status'], store=Broken(url)), 1)
+        self.assertNotIn('s3cret-pass', err.getvalue())
+        self.assertIn('RuntimeError', err.getvalue())
+
+    def test_missing_url_is_reported(self):
+        old = os.environ.pop(cs.ENV, None)
+        try:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertEqual(cs.main(['status']), 1)
+            self.assertIn('TECHSCOUT_CATALOG_URL is not set', err.getvalue())
+        finally:
+            if old is not None:
+                os.environ[cs.ENV] = old
+
+
+class Workflow(unittest.TestCase):
+    def test_schedule_inputs_and_secret_handling(self):
+        text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
+        self.assertIn("cron: '0 1 * * *'", text_)
+        self.assertIn('workflow_dispatch', text_)
+        self.assertIn('options: [daily, catch-up]', text_)
+        self.assertIn('python-version: "3.11"', text_)
+        self.assertEqual(text_.count('${{ secrets.TECHSCOUT_CATALOG_URL }}'), 2)   # only as env values
+        for step in ('catalog_store fetch', 'catalog refresh', 'catalog_store publish', 'catalog_health check',
+                     'catalog_store prune'):
+            self.assertIn(step, text_)
+        self.assertLess(text_.index('catalog_store fetch'), text_.index('catalog refresh'))
+        self.assertNotIn('echo "$TECHSCOUT_CATALOG_URL', text_)
+
+
+@unittest.skipUnless(os.environ.get('TEST_DATABASE_URL', '').startswith('postgresql'),
+                     'TEST_DATABASE_URL (disposable Postgres, as in CI) not set')
+class PostgresStore(PublishFetch, Retention):
+    """The same store tests on the disposable CI Postgres, in its own ``catalog`` schema."""
+    url = os.environ.get('TEST_DATABASE_URL')
+
+    def setUp(self):
+        from sqlalchemy import create_engine
+        engine = create_engine(self.url)
+        with engine.begin() as db:
+            db.execute(text('CREATE SCHEMA IF NOT EXISTS catalog'))
+        engine.dispose()
+        super().setUp()
+
+
+if __name__ == '__main__':
+    unittest.main()
