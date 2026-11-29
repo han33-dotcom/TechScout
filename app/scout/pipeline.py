@@ -20,6 +20,7 @@ from collections import Counter
 from decimal import Decimal
 from concurrent.futures import ThreadPoolExecutor, wait
 from types import SimpleNamespace
+import re
 import time
 import uuid
 from typing import Literal
@@ -186,6 +187,33 @@ alternatives, unavailable = out of stock; "gaps" are what is still unconfirmed).
 - If nothing suitable was found and "may_search_again" is true: action "search_again" with a new search_brief
   (other model names, codes or wording); still write a short "message" in case the second search fails.
 {SECURITY}"""
+
+
+SPEC_WORD = re.compile(r'[a-z]*\d[\w.]*|wi-?fi|cellular|bluetooth|oled|ips|anc|noise|rtx|ssd|ram|ddr\d?|'
+                       r'hdmi|usb-?c|ip\d{2}|ipx\d', re.IGNORECASE)
+
+
+def spec_lines(page_text: str | None, requirements, limit: int = 1500) -> list[str]:
+    """Lines of the listing's own captured page that mention a requirement's figures or spec words ("size:
+    256GB", "Modem: Integrated 5G"). Only for single-variant listings: a page offering several variants
+    lists specs for all of them. A quote from these lines is checked against the same capture."""
+    if not page_text:
+        return []
+    words = {w.lower() for r in requirements for w in SPEC_WORD.findall(r or '')}
+    if not words:
+        return []
+    out, size = [], 0
+    for line in page_text.splitlines():
+        line = line.strip()
+        if not line or len(line) > 200 or line in out:
+            continue
+        low = line.lower()
+        if any(w in low for w in words):
+            out.append(line)
+            size += len(line)
+            if size > limit or len(out) >= 25:
+                break
+    return out
 
 
 class ScoutPipeline:
@@ -494,6 +522,11 @@ class ScoutPipeline:
         # A shop that answered "slow down" (HTTP 429) was already given a pause and asked once more by SafeWeb.
         slowed = [u for u, r in results.items() if r.get('error') == 'RATE_LIMITED']
         products = [r for r in results.values() if r.get('kind') == 'product']
+        for r in products:   # the rest of the captured page (spec tables), kept for the verifiers' excerpt
+            obs = tools.evidence.get(r.get('obs'))
+            page_text = (obs.meta or {}).get('page_text') if obs is not None else None
+            if page_text and len(r.get('variants') or []) <= 1:
+                r['_page_text'] = page_text
         for u, r in results.items():
             if r.get('error') in ('RATE_LIMITED', 'RESTING') and u in tools.hits:
                 s, h = tools.hits[u]
@@ -516,6 +549,9 @@ class ScoutPipeline:
                                                       'condition') if v.get(k) not in (None, '', {})}
                                for v in (p.get('variants') or [])[:10]]
             row['description'] = (p.get('description') or '')[:1200]
+            specs = spec_lines(p.get('_page_text'), plan.requirements)
+            if specs:
+                row['page_specs'] = specs
             listings.append(row)
         groups = [listings[i:i + self.batch] for i in range(0, len(listings), self.batch)]
         context = dict(linked_product=ctx.linked) if getattr(ctx, 'linked', None) else {}
