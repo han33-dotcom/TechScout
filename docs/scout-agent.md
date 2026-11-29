@@ -44,7 +44,7 @@ buyer text ─▶ LLM turn ─▶ tools (parallel) ─▶ observations P1.., T1.
 
 | Tool | What it does |
 | --- | --- |
-| `search` | Asks every directory shop at once: the Shopify catalog interface (below), the WooCommerce Store API, or the shop's local catalogue file (below) when robots.txt forbids live search or the shop has no live search. It pre-opens the three strongest hits. Typical time is 3-6 s for about 35 shops. |
+| `search` | Searches every directory shop at once, catalogue-first (#305, below): a shop with a fresh daily-catalogue snapshot is searched in that file with no request; the others are asked live through the Shopify catalog interface (below) or the WooCommerce Store API, or searched in their older catalogue file when robots.txt forbids live search or the shop has no live search. It pre-opens the three strongest hits. Typical time is 3-6 s for about 35 shops when they are asked live. |
 | `open` | Reads one product from the shop's own data. A Shopify product that came back with a search answer is used as read, with no second request; otherwise it is looked up through the same interface. The WooCommerce Store API gives variations with prices in minor units. Other shops are read through schema.org JSON-LD. Each read becomes an observation `P<n>` with URL, UTC time and SHA-256. |
 | `read` | Reads a policy, FAQ, contact or product page, with search terms. Returns `T<n>`. |
 | `shop_info` | The shop's published location (Shopify `meta.json` gives country and city), home-page delivery lines and policy links. |
@@ -111,6 +111,35 @@ the daily job (#304) builds on; it is posted on #304. Each shop is read from its
   refresh (see #303).
 - Search results from the catalogue are leads only. An offer shown to a buyer still comes from a page read
   in that run.
+
+**Catalogue-first search** (#305, `ShopSearch` in `app/scout/catalog.py`). Buyer searches use the daily
+catalogue first, which removes the query-time request bursts behind the #272 rate limits and makes
+sitemap-only shops searchable by their real titles:
+
+- A shop whose snapshot in `var/scout-catalog/` is at most 36 hours old (its `fetched_at`, from
+  `_snapshot.json` or the file itself) is searched in that file, with no request to the shop.
+  `TECHSCOUT_CATALOG_MAX_AGE_HOURS` overrides the 36 hours, for example for an evaluation window.
+- A shop whose snapshot is missing or older is asked live, as before. A shop with no live search keeps its
+  older file. Each search's diagnostics list them (`searched_live`, `older_catalogue`, with `missing` or
+  `stale`) and the buyer's answer says so: "Searched live: no fresh catalogue for X." (one generic line
+  when no shop had a fresh catalogue).
+- Catalogue and live hits are ranked by the same `rank` (word weights and accessory penalty), so one
+  ordering covers both.
+- Shops still on their same-day admission trial (`trial: true` in the directory, #310) are not searched
+  and are not offered to the agent.
+- At the start of a run, `python -m app.scout` and `eval/run_scout.py` call `ShopSearch.ensure_snapshot`:
+  with `TECHSCOUT_CATALOG_URL` set, the latest snapshot is fetched (`catalog_store fetch`, hash-checked)
+  when the local folder is empty, its newest shop snapshot is over 36 h old, or the local copy was
+  fetched over 20 h ago. `--catalog-run <id>` puts that run in place instead and stops the run if it
+  cannot. A folder fetched as a pinned run (`fetch --run`, as `eval/run_289.py` does) is never replaced
+  by the latest behind an evaluation's back; fetch the latest by hand to leave it. Without a login, or
+  when the fetch fails, the run goes on with what is there and the rest is asked live.
+- Every run record has `catalog`: the catalogue run id (the pinned run, or the run most shop files came
+  from), each shop's snapshot run, age in hours, SHA-256 and how it was searched, the shops without a
+  fresh snapshot, the shops skipped on trial and what `ensure_snapshot` did.
+- `--search live` (`eval/run_scout.py`) or `--live-first` (`python -m app.scout`) is the earlier
+  live-first search. `eval/compare_305.py <live> <catalogue>` compares two report folders request by
+  request: shops and products found as leads and shown as offers, and what catalogue-first lost.
 
 **Shop terms** (`app/scout/terms.py`) are each shop's published delivery fees, VAT statement and addresses. A daily job extracts them with exact quotes. Code keeps a rule only when its quote occurs on the page and contains the amount. During a buyer run the pages are re-read once per shop and only quotes still present are offered to the model. Delivery evidence is therefore current-run, not cached.
 
