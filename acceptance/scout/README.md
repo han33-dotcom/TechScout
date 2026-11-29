@@ -25,6 +25,12 @@ used, refurbished or open-box offers count only when the buyer opts in. The scou
 it from issue #273 on (`tests/test_scout_contract.py`). No score under contract v2 is recorded on
 this page; that is issue #272.
 
+**Every evaluation commits its full run records with its results** (issue #301). A results page
+lands together with the complete run report of every scored run (compressed if large), the
+material the graders read and their raw verdicts, scanned for keys, database URLs and personal
+data first. Summaries alone are not enough: anyone must be able to re-grade the runs from the
+repository. Example: [eval-20/runs/](eval-20/runs/).
+
 ## Development requests
 
 Eight development requests ([inputs](requests/development.json)) cover several kinds of request:
