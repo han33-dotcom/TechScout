@@ -255,6 +255,23 @@ def identity_conflicts(request_text: str, offer_text: str, kind: str, descriptio
     return problems
 
 
+CONDITION_ATTRIBUTE = re.compile(r'^\s*(?:item\s+|product\s+)?(?:condition|الحالة|حالة\s+المنتج)\s*$', re.IGNORECASE)
+
+
+def attribute_condition(product) -> str | None:
+    """The condition a shop states in the product's own structured attributes (WooCommerce "Condition:
+    Brand New"), when it names exactly one. Several values ("New", "Used") are a choice between variants and
+    prove nothing about the one offered; the variant's own options decide those."""
+    attrs = (getattr(product, 'extra', None) or {}).get('attributes') or {}
+    for name, values in attrs.items():
+        if not isinstance(name, str) or not CONDITION_ATTRIBUTE.match(name):
+            continue
+        values = [v for v in (values if isinstance(values, list) else [values]) if isinstance(v, str) and v.strip()]
+        if len(values) == 1:
+            return values[0].strip()
+    return None
+
+
 def _variant(obs: Observation, variant_id: str):
     product = obs.product
     if product is None:
@@ -299,7 +316,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
                 continue
             product = obs.product
             price, currency, available = variant.price, variant.currency, variant.available
-            published_condition = variant.condition or product.condition or ''
+            published_condition = variant.condition or product.condition or attribute_condition(product) or ''
             stock_text = variant.stock_text
             preorder = preorder_marker(product, variant, evidence, obs)
             if preorder and available:
@@ -347,7 +364,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
         if marker:
             condition = 'refurbished' if 'refurb' in marker.group(0).lower() else 'used'
             downgrades.append(f'listing says "{marker.group(0)}"')
-        elif published.startswith('new') or published in ('brand new', 'sealed'):
+        elif published.startswith(('new', 'جديد')) or published in ('brand new', 'sealed'):
             condition = 'new'
         elif listed and published:
             condition, condition_conflict = 'unknown', True

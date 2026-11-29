@@ -109,5 +109,47 @@ class DescribedMemoryTests(unittest.TestCase):
         self.assertEqual((offer.identity, offer.tier, offer.complete), ('exact', 'best', True))
 
 
+
+def woo_phone(attributes):
+    v = Variant('31', 'iPhone 16 Pro 256GB White Titanium', {}, Decimal('1255.00'), currency='USD', available=True)
+    return Product('alpha', 'Alpha Shop', 'woocommerce', '3', 'Apple iPhone 16 Pro 256GB White Titanium',
+                   'https://alpha.example/product/iphone-16-pro', 'woo_store_api', 'https://alpha.example/wp-json/x',
+                   'h' * 64, NOW, variants=[v], extra={'attributes': attributes})
+
+
+PHONE = dict(text='New iPhone 16 Pro 256 GB White Titanium')
+
+
+class ConditionAttributeTests(unittest.TestCase):
+    """#272 E04/E05: Najem Star states "Condition: Brand New" in its WooCommerce attributes."""
+
+    def check(self, attributes, **claimed):
+        ev = Evidence()
+        p = product_obs(ev, woo_phone(attributes))
+        return check_offers(final([claim(p.obs_id, **(claimed or dict(condition='unknown', condition_quote=None)))]),
+                            ev, SHOPS, PHONE)[0]
+
+    def test_a_single_condition_attribute_proves_new(self):
+        for attrs in ({'Brand': ['Apple'], 'Condition': ['Brand New']}, {'Condition': 'New'}, {'الحالة': ['جديد']}):
+            self.assertEqual(self.check(attrs).condition, 'new', attrs)
+        offer = self.check({'Brand': ['Apple'], 'Condition': ['Brand New']})
+        self.assertEqual((offer.condition, offer.complete), ('new', True))
+        self.assertNotIn(UNSTATED, offer.gaps)
+
+    def test_a_used_condition_attribute_blocks_the_offer_without_opt_in(self):
+        offer = self.check({'Condition': ['Used - Like New']})
+        self.assertEqual(offer.condition, 'used')
+        self.assertNotEqual(offer.tier, 'best')
+
+    def test_several_condition_values_prove_nothing(self):
+        offer = self.check({'Condition': ['New', 'Used']})
+        self.assertEqual(offer.condition, 'unknown')
+        self.assertIn(UNSTATED, offer.gaps)
+
+    def test_other_attributes_are_not_read_as_condition(self):
+        offer = self.check({'Colour': ['New Silver'], 'Brand': ['Apple']})
+        self.assertEqual(offer.condition, 'unknown')
+
+
 if __name__ == '__main__':
     unittest.main()
