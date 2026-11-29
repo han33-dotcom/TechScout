@@ -8,12 +8,15 @@ From the repository root, with WebMall's Docker shops running (see docs/benchmar
     python -m eval.webmall.run score --tasks <task_sets.json> --out var/webmall  # after every run
 
 ``run`` makes paid model calls: each scout run is one buyer job in the shared ledger, exactly as in
-``eval/run_scout.py``. It first runs the probe and refuses to start if a shop cannot be read. A run whose
-report exists is never repeated, so re-running the command resumes. ``--local`` overrides the shop
-origins (default ``http://localhost:8081`` .. ``8084``, WebMall's ``.env.example``).
+``eval/run_scout.py``. It first runs the probe and refuses to start if a shop cannot be read. A finished
+run is never repeated, so re-running the command resumes. An interrupted attempt (see ``interrupted_by``)
+is not an answer: it is kept as ``<design>/<task>.interrupted.json``, never scored, and run again on
+resume. ``--local`` overrides the shop origins (default ``http://localhost:8081`` .. ``8084``, WebMall's
+``.env.example``).
 
 The answers in the task file are read only by ``score``, which refuses while any in-scope report is
-missing (``--allow-missing`` to look at a partial run, clearly labelled).
+missing or interrupted (``--allow-missing`` to look at a partial run, clearly labelled, with those
+attempts left out and counted).
 """
 from __future__ import annotations
 
@@ -37,6 +40,39 @@ from eval.webmall.tasks import SEARCH_GROUPS, load_gold, load_requests  # noqa: 
 
 ARMS = ('A', 'C')
 STORE_SEARCH_PROBE = '/wp-json/wc/store/v1/products?search=x'
+
+# ---- which attempts are answers ------------------------------------------------------------------
+# A report is scored as the buyer would have seen it whenever the scout handled the failure itself: model
+# timeouts, rate limits, provider outages and malformed or refused replies are retried by the scout and
+# then answered or covered by its fallback. Re-running those until they succeed would let luck pick the
+# answer. Two kinds of model-call outcome mean the attempt measured the harness instead of the scout:
+STOP_RUN = {   # the provider account or the shared ledger refuses every later call until a person acts
+    'insufficient_credits': 'the model provider reports insufficient credits',
+    'access_denied': 'the model provider refused the key',
+    'budget_denied': 'the shared ledger refused a reservation',
+}
+CALL_ERROR = 'error:'   # a call failed before reaching the model (design C records the ledger or network
+                        # exception; the same failure crashes a design A run, which writes no report)
+
+
+def interrupted_by(report: dict) -> str | None:
+    """The model-call status that makes this attempt an interruption instead of an answer, else None."""
+    statuses = [str(c.get('status') or '') for c in report.get('model_calls') or []]
+    return (next((s for s in statuses if s in STOP_RUN), None)
+            or next((s for s in statuses if s.startswith(CALL_ERROR)), None))
+
+
+def report_path(out: Path, arm: str, task_id: str, *, interrupted: bool = False) -> Path:
+    return out / arm / (f'{task_id}.interrupted.json' if interrupted else f'{task_id}.json')
+
+
+def _load(path: Path) -> dict | None:
+    """A report, or None when it is missing or unreadable (cut off mid-write)."""
+    try:
+        report = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    return report if isinstance(report, dict) else None
 
 
 # ---- building one run ------------------------------------------------------------------------
@@ -131,11 +167,13 @@ def run_all(tasks, out: Path, bridge: BridgeTransport, providers: dict, budgets:
     cache_dir.mkdir(parents=True, exist_ok=True)
     steps = [s for s in plan(tasks, arms) if not ids or s[0] in ids]
     for task_id, arm in steps:
-        folder = out / arm
-        folder.mkdir(parents=True, exist_ok=True)
-        path = folder / f'{task_id}.json'
+        (out / arm).mkdir(parents=True, exist_ok=True)
+        path, held = report_path(out, arm, task_id), report_path(out, arm, task_id, interrupted=True)
         if path.exists():
-            continue   # a finished run is a result; it is never repeated
+            earlier = _load(path)
+            if earlier is not None and not interrupted_by(earlier):
+                continue   # a finished run is a result; it is never repeated
+            path.replace(held)   # cut off mid-write, or an interruption saved as a result: set aside, re-run
         task = by_id[task_id]
         request = dict(task.request(), run_id=f'webmall-{task_id.lower()}-{arm.lower()}-{stamp()}')
         runner = build(arm, providers, bridge, cache_dir, budgets=budgets)
@@ -149,18 +187,29 @@ def run_all(tasks, out: Path, bridge: BridgeTransport, providers: dict, budgets:
         report = dict(result.public(), arm=arm, scope='listed',
                       webmall=dict(id=task.id, category=task.category, group=task.group,
                                    category_name=task.category_name, our_categories=task.our_categories))
-        path.write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
-        row = dict(arm=arm, id=task_id, status=result.status, seconds=result.seconds,
-                   calls=len(result.model_calls), usd=result.spend.get('settled_usd'),
+        reason = interrupted_by(report)
+        _write(held if reason else path, report)
+        row = dict(arm=arm, id=task_id, status='interrupted' if reason else result.status,
+                   seconds=result.seconds, calls=len(result.model_calls), usd=result.spend.get('settled_usd'),
                    uncertain=result.spend.get('uncertain_usd'), shop_requests=result.retailer_requests,
                    offers=len([o for o in result.offers if o.tier in sc.RULES['shown']]))
+        if reason:
+            row.update(reason=reason, scout_status=result.status)
         _append(out / 'rows.jsonl', row)
         log(json.dumps(row, ensure_ascii=False))
-        if any(c.get('status') == 'insufficient_credits' for c in result.model_calls):
-            log(json.dumps(dict(stopped='the model provider reports insufficient credits; no more runs')))
+        if reason in STOP_RUN:
+            log(json.dumps(dict(stopped=f'{STOP_RUN[reason]}; no more runs. Fix it, then run the same command '
+                                        'again: the interrupted run is tried again')))
             return 2
         sleep(gap)
     return 0
+
+
+def _write(path: Path, report: dict) -> None:
+    """Write via a temporary file, so a report is never left half-written."""
+    tmp = path.with_name(path.name + '.tmp')
+    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
+    tmp.replace(path)
 
 
 def _append(path: Path, row: dict) -> None:
@@ -170,30 +219,52 @@ def _append(path: Path, row: dict) -> None:
 
 # ---- scoring (after the run) ----------------------------------------------------------------------
 def score_reports(tasks, gold: dict, out: Path, *, arms=ARMS, rule='shown', allow_missing=False) -> dict:
+    """Score the finished reports. Missing and interrupted attempts are never scored: without
+    ``allow_missing`` any of them stops the scoring; with it they are left out and counted."""
     in_scope = [t for t in tasks if t.in_scope]
-    missing = [f'{a}/{t.id}' for a in arms for t in in_scope if not (out / a / f'{t.id}.json').exists()]
-    if missing and not allow_missing:
-        raise SystemExit(f'refusing to score: {len(missing)} in-scope reports are missing (first: {missing[0]}); '
-                         'the answers are read only after every run has finished')
-    summary = dict(rule=rule, partial=bool(missing), missing=len(missing), designs={})
-    for arm in arms:
-        rows, ours = [], []
+    reports, missing, interrupted, rerun = {}, [], [], []
+    for a in arms:
         for t in in_scope:
-            path = out / arm / f'{t.id}.json'
-            report = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-            if not report and allow_missing:
+            report = _load(report_path(out, a, t.id))
+            held = report_path(out, a, t.id, interrupted=True).exists()
+            if report is not None and interrupted_by(report):   # an interruption saved as a result
+                report, held = None, True
+            if report is None:
+                missing.append(f'{a}/{t.id}')
+                interrupted += [f'{a}/{t.id}'] if held else []
+                continue
+            reports[(a, t.id)] = report
+            rerun += [f'{a}/{t.id}'] if held else []
+    if missing and not allow_missing:
+        raise SystemExit(f'refusing to score: {len(missing)} in-scope reports are missing, {len(interrupted)} of '
+                         f'them interrupted (first: {missing[0]}); run the same command again to finish them; '
+                         'the answers are read only after every run has finished')
+    summary = dict(rule=rule, partial=bool(missing), missing=len(missing), interrupted_excluded=len(interrupted),
+                   rerun_after_interruption=len(rerun), designs={})
+    for arm in arms:
+        rows, ours, degraded = [], [], 0
+        for t in in_scope:
+            report = reports.get((arm, t.id))
+            if report is None:   # only with allow_missing
                 continue
             row = dict(group=t.group, category_name=t.category_name,
                        gold={sc.normalize(u) for u in gold.get(t.id, [])}, model=sc.submitted(report, rule))
             rows.append(row)
             if t.our_categories:
                 ours.append(row)
-        summary['designs'][arm] = dict(all=sc.aggregate(rows), our_categories=sc.aggregate(ours))
+            degraded += any(c.get('status') != 'completed' for c in report.get('model_calls') or [])
+        summary['designs'][arm] = dict(all=sc.aggregate(rows), our_categories=sc.aggregate(ours),
+                                       scored=len(rows), runs_with_failed_model_calls=degraded)
     return summary
 
 
 def print_table(summary: dict, log=print) -> None:
-    log(f"Rule: {summary['rule']}" + ('   PARTIAL RUN' if summary['partial'] else ''))
+    log(f"Rule: {summary['rule']}" + (f"   PARTIAL RUN: {summary['missing']} reports left out, "
+                                      f"{summary['interrupted_excluded']} of them interrupted"
+                                      if summary['partial'] else ''))
+    if summary['rerun_after_interruption']:
+        log(f"{summary['rerun_after_interruption']} runs were run again after an interruption; "
+            'only the finished attempt is scored.')
     log(f"{'Task group':26} " + ' '.join(f'{name[:24]:>24}' for name in
                                          [f'TechScout {a}' for a in summary['designs']] + list(sc.PUBLISHED)))
     for group in SEARCH_GROUPS:

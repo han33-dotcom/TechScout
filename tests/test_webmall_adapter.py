@@ -12,6 +12,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 import httpx2
 
@@ -274,6 +275,129 @@ class EndToEndTests(unittest.TestCase):
         report = json.loads(json.dumps(result.public(), default=str))
         gold = {sc.normalize(u) for u in TASK_SETS[0]['tasks'][0]['correct_answer']['answers']}
         self.assertEqual(sc.task_scores(gold, sc.submitted(report)), (1, 1.0, 1.0))
+
+
+SPECIFIC, SUBSTITUTE = 'Webmall_Find_Specific_Product_Task1', 'Webmall_Find_Substitutes_Task1'
+
+
+def scripted_result(*call_statuses, status='offers'):
+    """A finished scout run whose model calls ended with these statuses (the fields run_all reads)."""
+    calls = [dict(turn=n + 1, attempt=1, status=s) for n, s in enumerate(call_statuses)]
+    return SimpleNamespace(status=status, seconds=1.0, model_calls=calls, spend={}, retailer_requests=0, offers=[],
+                           public=lambda: dict(status=status, offers=[], model_calls=calls))
+
+
+class ScriptedRunner:
+    def __init__(self, results):
+        self.results, self.ran = list(results), []
+
+    def run(self, request):
+        self.ran.append(request['id'])
+        return self.results.pop(0)
+
+
+class ResumeTests(unittest.TestCase):
+    """Interrupted attempts are kept apart, run again on resume, and never scored (review on #343)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        (root / 'task_sets.json').write_text(json.dumps(TASK_SETS), encoding='utf-8')
+        self.tasks = load_requests(root / 'task_sets.json')
+        self.gold = load_gold(root / 'task_sets.json')
+        self.out = root / 'out'
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_once(self, *results):
+        runner, logs = ScriptedRunner(results), []
+        with mock.patch.object(wm_run, 'build', lambda *a, **k: runner):
+            code = wm_run.run_all(self.tasks, self.out, None, {}, {}, arms=('A',), sleep=lambda s: None,
+                                  stamp=lambda: 'T', log=logs.append)
+        return code, runner.ran, logs
+
+    def files(self):
+        return sorted(p.name for p in (self.out / 'A').glob('*.json'))
+
+    def score(self, **kw):
+        return wm_run.score_reports(self.tasks, self.gold, self.out, arms=('A',), **kw)
+
+    def test_a_credit_interrupted_attempt_is_run_again_after_a_top_up(self):
+        code, ran, logs = self.run_once(scripted_result('completed', 'insufficient_credits'))
+        self.assertEqual((code, ran), (2, [SPECIFIC]))   # stops: every later call would be refused
+        self.assertEqual(self.files(), [f'{SPECIFIC}.interrupted.json'])
+        self.assertIn('insufficient credits', logs[-1])
+        row = json.loads((self.out / 'rows.jsonl').read_text(encoding='utf-8').splitlines()[-1])
+        self.assertEqual((row['status'], row['reason'], row['scout_status']),
+                         ('interrupted', 'insufficient_credits', 'offers'))
+        with self.assertRaises(SystemExit) as caught:
+            self.score()
+        self.assertIn('2 in-scope reports are missing, 1 of them interrupted', str(caught.exception))
+
+        code, ran, _ = self.run_once(scripted_result('completed'), scripted_result('completed'))
+        self.assertEqual((code, ran), (0, [SPECIFIC, SUBSTITUTE]))   # the interrupted task is run again
+        self.assertEqual(self.files(), [f'{SPECIFIC}.interrupted.json', f'{SPECIFIC}.json', f'{SUBSTITUTE}.json'])
+        self.assertEqual(self.run_once()[:2], (0, []))   # finished runs are never repeated
+        summary = self.score()
+        self.assertEqual((summary['partial'], summary['interrupted_excluded'], summary['rerun_after_interruption']),
+                         (False, 0, 1))
+        self.assertEqual(summary['designs']['A']['scored'], 2)
+
+    def test_a_refused_key_or_ledger_reservation_also_stops_the_run(self):
+        for status in ('access_denied', 'budget_denied'):
+            with self.subTest(status=status):
+                code, ran, _ = self.run_once(scripted_result(status, status='no_match'))
+                self.assertEqual((code, ran), (2, [SPECIFIC]))
+                self.assertEqual(self.files(), [f'{SPECIFIC}.interrupted.json'])
+                (self.out / 'A' / f'{SPECIFIC}.interrupted.json').unlink()
+
+    def test_failures_the_scout_handles_itself_are_scored_answers(self):
+        handled = ('timeout', 'rate_limited', 'provider_unavailable', 'malformed_response', 'input_too_large')
+        code, ran, _ = self.run_once(scripted_result(*handled, status='no_match'), scripted_result('completed'))
+        self.assertEqual((code, ran), (0, [SPECIFIC, SUBSTITUTE]))
+        self.assertEqual(self.files(), [f'{SPECIFIC}.json', f'{SUBSTITUTE}.json'])
+        design = self.score()['designs']['A']
+        self.assertEqual((design['scored'], design['runs_with_failed_model_calls']), (2, 1))
+        self.assertEqual(design['all']['groups']['Specific Product Search']['cr'], 0.0)   # an empty answer fails
+
+    def test_a_call_error_is_interrupted_without_stopping_and_left_out_of_a_partial_score(self):
+        code, ran, _ = self.run_once(scripted_result('error:OperationalError'), scripted_result('completed'))
+        self.assertEqual((code, ran), (0, [SPECIFIC, SUBSTITUTE]))   # like a crashed design A run
+        self.assertEqual(self.files(), [f'{SPECIFIC}.interrupted.json', f'{SUBSTITUTE}.json'])
+        summary = self.score(allow_missing=True)
+        self.assertEqual((summary['partial'], summary['missing'], summary['interrupted_excluded']), (True, 1, 1))
+        self.assertEqual(summary['designs']['A']['scored'], 1)
+        self.assertNotIn('Specific Product Search', summary['designs']['A']['all']['groups'])
+        logs = []
+        wm_run.print_table(summary, log=logs.append)
+        self.assertIn('PARTIAL RUN: 1 reports left out, 1 of them interrupted', logs[0])
+
+    def test_reports_saved_by_the_old_adapter_or_cut_off_are_set_aside_and_run_again(self):
+        folder = self.out / 'A'
+        folder.mkdir(parents=True)
+        old = dict(status='no_match', offers=[], model_calls=[dict(status='insufficient_credits')])
+        (folder / f'{SPECIFIC}.json').write_text(json.dumps(old), encoding='utf-8')
+        (folder / f'{SUBSTITUTE}.json').write_text('{"status": "off', encoding='utf-8')   # cut off mid-write
+        summary = self.score(allow_missing=True)
+        self.assertEqual((summary['missing'], summary['interrupted_excluded'], summary['designs']['A']['scored']),
+                         (2, 1, 0))
+        code, ran, _ = self.run_once(scripted_result('completed'), scripted_result('completed'))
+        self.assertEqual((code, ran), (0, [SPECIFIC, SUBSTITUTE]))
+        self.assertEqual(self.files(), [f'{SPECIFIC}.interrupted.json', f'{SPECIFIC}.json',
+                                        f'{SUBSTITUTE}.interrupted.json', f'{SUBSTITUTE}.json'])
+        self.assertEqual(self.score()['rerun_after_interruption'], 2)
+
+    def test_the_scout_agent_reports_credit_failures_in_the_shape_run_all_checks(self):
+        """Design A with a provider that is out of credit, through the real build() and bridge."""
+        logs = []
+        code = wm_run.run_all(self.tasks, self.out, make_bridge(), dict(loop=ScriptedProvider(['insufficient_credits'])),
+                              {}, arms=('A',), ids=[SPECIFIC], sleep=lambda s: None, log=logs.append)
+        self.assertEqual(code, 2)
+        self.assertEqual(self.files(), [f'{SPECIFIC}.interrupted.json'])
+        report = json.loads((self.out / 'A' / f'{SPECIFIC}.interrupted.json').read_text(encoding='utf-8'))
+        self.assertEqual(report['model_calls'][0]['status'], 'insufficient_credits')
+        self.assertTrue(report['fallback'])
 
 
 if __name__ == '__main__':

@@ -732,8 +732,19 @@ The following decisions were fixed before any run:
 
   The 24 cart, checkout and end-to-end tasks are not attempted, because TechScout never adds to a cart
   or checks out (SafeWeb refuses those paths).
-- **Runs:** 67 tasks x 2 designs = 134 runs, one attempt each. A run that crashed without writing a
-  report may be re-run, and is listed.
+- **Runs:** 67 tasks x 2 designs = 134 runs, one scored attempt each. An attempt that did not test the
+  scout is run again, and every attempt stays listed in `rows.jsonl`. That covers three cases:
+  - the run crashed without writing a report;
+  - the model provider or the shared ledger refused service (no credit, key refused, ledger reservation
+    refused). The command then stops, because every later call would be refused too;
+  - a model call failed before it reached the model (design C records the ledger or network error that
+    crashes a design A run).
+
+  Such an attempt is saved as `<design>/<task>.interrupted.json`, never as a result, and is never scored.
+  Model timeouts, rate limits, provider outages and malformed or refused replies are different: the scout
+  handles them itself (it retries, then answers or falls back), and re-running them until they succeed
+  would let luck pick the answer. Those reports are scored as the buyer would have seen them, and the
+  score file counts them (`runs_with_failed_model_calls`).
 - **What counts as the scout's answer:**
   - Headline (`shown`): the URLs of the offers in tier best or alternative, which are the picks the buyer
     is shown.
@@ -745,7 +756,7 @@ The following decisions were fixed before any run:
 - **Secondary breakdown:** a rough keyword rule marks the tasks that fall in our five categories. The
   rule was written from our scope before the task texts were read, and it marks 14 of the 67.
 - **Answers:** the expected answers in WebMall's task file are read only by `score`, which refuses to run
-  while any report is missing.
+  while any report is missing or interrupted.
 
 ### Feasibility: possible without changing Hasan's files
 
@@ -778,7 +789,10 @@ real one does: absolute local permalinks and escaped slashes. They check:
 - the bridge, its refusals, and that SafeWeb's rules still apply;
 - the task loader (no answers reach the agent);
 - WebMall's metrics;
-- a full design-A run with a scripted model, scored against WebMall-style gold.
+- a full design-A run with a scripted model, scored against WebMall-style gold;
+- resuming: an attempt interrupted by missing credit, a refused key or ledger reservation, or a call
+  error is kept apart, run again by the next `run` and never scored; reports cut off mid-write or saved
+  by the first version of the adapter are set aside the same way.
 
 ### What is still unknown until the shops run
 
@@ -916,12 +930,14 @@ credits as #289.
    $env:TECHSCOUT_INFERENCE_CONFIG = 'var/inference-sol62.json'
    .venv/Scripts/python.exe -m eval.webmall.run run --tasks var/webmall/task_sets.json --out var/webmall-smoke --ids Webmall_Find_Specific_Product_Task1 Webmall_Find_Cheapest_Offer_Task1
    ```
-6. **Full run, 2-2.5 h.** Keep the machine awake. Re-running the same command resumes; a finished run is
-   never repeated:
+6. **Full run, 2-2.5 h.** Keep the machine awake. Re-running the same command resumes: a finished run is
+   never repeated, and an interrupted one is tried again. If the command stops with exit code 2 (no
+   credit, key refused or ledger reservation refused), fix that first, then run it again:
    ```powershell
    .venv/Scripts/python.exe -m eval.webmall.run run --tasks var/webmall/task_sets.json --out var/webmall 2>&1 | Tee-Object -FilePath var/webmall/console.log
    ```
-7. **Score, only after all 134 reports exist:**
+7. **Score, only after all 134 runs have finished** (`score` refuses, and counts the missing and
+   interrupted ones, until then):
    ```powershell
    .venv/Scripts/python.exe -m eval.webmall.run score --tasks var/webmall/task_sets.json --out var/webmall
    .venv/Scripts/python.exe -m eval.webmall.run score --tasks var/webmall/task_sets.json --out var/webmall --rule best
