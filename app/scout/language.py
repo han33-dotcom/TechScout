@@ -1,0 +1,186 @@
+"""The buyer's language for the lines code writes itself (#287).
+
+The model answers in the buyer's language when it writes the summary. Code writes the answer when the
+summary is replaced (it named an unverified amount), when the pipeline's template writes it, and on every
+fallback. Those fixed lines come from this table in English, Arabic or Arabizi (Lebanese Arabic in Latin
+letters), chosen from the request text. Shop titles and the checker's per-offer details stay as published.
+"""
+from __future__ import annotations
+
+import re
+
+ARABIC_LETTER = re.compile(r'[؀-ۿ]')
+# A digit inside a Latin word stands for an Arabic letter in Arabizi (3 = ع, 2 = ء, 7 = ح, 5 = خ): "ha2o", "3a".
+# Product codes are not Arabizi: "5G", "M3", "S24", "2TB", "5GHz", "3rd", "PS5" never count.
+ARABIZI_DIGIT_WORD = re.compile(
+    r'\b[a-z]+[2357][a-z]+\b'                       # se3er, a7san, ha2o
+    r'|\b[a-z]{2,}[2357]\b(?<!ps5)'                 # la2, wa2 (not one-letter chip names such as M3)
+    r'|\b[2357](?!(?:gb|tb|mb|ghz|hz|mp|mm|th|nd|rd|st|pin|way|ds)\b)[a-z]{2,}\b',   # 3al, 7ada, 2adesh
+    re.IGNORECASE)
+ARABIZI_WORDS = {
+    'baddi', 'badde', 'bade', 'bedde', 'adesh', 'adde', 'addeh', 'addesh', 'shu', 'chou', 'shou', 'jdid', 'jdide',
+    'jdide', 'kif', 'keef', 'hek', 'hayda', 'hayde', 'fi', 'fe', 'ma', 'mish', 'mesh', 'kteer', 'ktir', 'mni7',
+    'w', 'aw', 'la', 'ya', 'yalla', 'se3er', 'sa3er', 'si3er',
+    'mosta3mal', 'mesta3mal', 'ma3', 'men', 'mn', 'ana', 'enta', 'inta', 'hiye', 'huwe', 'bas', 'kamen',
+}
+ENGLISH_HINTS = {'the', 'and', 'with', 'for', 'what', 'how', 'much', 'price', 'need', 'want', 'is', 'are', 'new',
+                 'find', 'me', 'compare', 'cheapest', 'which', 'under', 'around', 'up', 'to'}
+
+
+def detect(text: str | None) -> str:
+    """'ar' for Arabic script, 'arabizi' for Lebanese Arabic in Latin letters, else 'en'."""
+    text = text or ''
+    letters = [c for c in text if c.isalpha()]
+    if letters and sum(1 for c in letters if ARABIC_LETTER.match(c)) * 2 >= len(letters):
+        return 'ar'
+    words = re.findall(r'[a-z0-9]+', text.lower())
+    if not words:
+        return 'en'
+    arabizi = sum(1 for w in words if w in ARABIZI_WORDS) + 2 * len(ARABIZI_DIGIT_WORD.findall(text))
+    english = sum(1 for w in words if w in ENGLISH_HINTS)
+    return 'arabizi' if arabizi >= 2 and arabizi > english else 'en'
+
+
+TEXT = {
+    'scope': {
+        'en': 'Prices are the listed prices, before VAT and delivery.',
+        'ar': 'الأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.',
+        'arabizi': 'Hayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.',
+    },
+    'scope_pipeline': {
+        'en': "Prices are the shops' listed prices, before delivery and VAT. You buy on the shop's own site.",
+        'ar': 'الأسعار هي الأسعار المعلنة في المتاجر، قبل التوصيل والضريبة. الشراء يتم على موقع المتجر نفسه.',
+        'arabizi': 'Hayde l as3ar l ma3rouda bel mahallet, abel el delivery wel TVA. Btechtere 3a site el mahal nafso.',
+    },
+    'unstated': {
+        'en': "I couldn't verify these are new; the shop doesn't say: {shops}.",
+        'ar': 'لم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: {shops}.',
+        'arabizi': "Ma 2deret et2akkad enno jdid, el mahal ma byezkor: {shops}.",
+    },
+    'none_confirmed': {
+        'en': 'No suitable offer could be confirmed at the shops checked.',
+        'ar': 'لم أتمكن من تأكيد أي عرض مناسب في المتاجر التي تحققت منها.',
+        'arabizi': 'Ma 2deret akked ay 3ard mnese bel mahallet li checkayton.',
+    },
+    'checked_offers': {'en': 'Checked offers:', 'ar': 'العروض التي تحققت منها:', 'arabizi': 'El 3rud li checkayton:'},
+    'open_questions': {'en': 'Open questions', 'ar': 'ما زال غير مؤكد', 'arabizi': 'Ba3d mesh makkad'},
+    'fallback_related': {
+        'en': ('The assistant could not finish its review in time. These related listings were read in this run; '
+               'check the exact model and options before buying.'),
+        'ar': ('لم يتمكن المساعد من إنهاء المراجعة في الوقت المحدد. هذه منتجات قريبة قرأها في هذا البحث؛ '
+               'تحقق من الموديل والخيارات بالضبط قبل الشراء.'),
+        'arabizi': ("Ma la72a2t khallis el muraj3a 3al wa2t. Hawde listings 2arib 2reton bhal ba7s; "
+                    "t2akkad mn el model wel options abel ma techtere."),
+    },
+    'fallback_leads': {
+        'en': ('The assistant could not finish its review in time, so nothing below has been checked. '
+               'Its searches found these leads (price, stock and fit unverified): {names}.'),
+        'ar': ('لم يتمكن المساعد من إنهاء المراجعة في الوقت المحدد، لذلك لم يتم التحقق من أي شيء أدناه. '
+               'وجد البحث هذه النتائج (السعر والتوفر والمطابقة غير مؤكدة): {names}.'),
+        'arabizi': ("Ma la72a2t khallis el muraj3a 3al wa2t, fa wala shi ta7t mchakkak fi. "
+                    "El ba7s la2a hawde (el se3er, el stock w iza bimechou mesh makkadin): {names}."),
+    },
+    'fallback_none': {
+        'en': 'The assistant could not finish its review in time and has no checked listing to show.',
+        'ar': 'لم يتمكن المساعد من إنهاء المراجعة في الوقت المحدد وليس لديه أي منتج تم التحقق منه.',
+        'arabizi': 'Ma la72a2t khallis el muraj3a 3al wa2t, w ma fi wala listing mchakkak fi.',
+    },
+    'could_not_read': {
+        'en': 'The assistant could not read the request in time. Please try again.',
+        'ar': 'لم يتمكن المساعد من قراءة الطلب في الوقت المحدد. يرجى المحاولة مرة أخرى.',
+        'arabizi': 'Ma 2deret e2ra talabak 3al wa2t. Jarreb kamen marra.',
+    },
+    'no_plan': {
+        'en': 'No search could be planned for this request.',
+        'ar': 'لم يكن بالإمكان تخطيط بحث لهذا الطلب.',
+        'arabizi': 'Ma 2deret khatet ba7s la hal talab.',
+    },
+    'describe': {
+        'en': 'Please describe the product you want.',
+        'ar': 'يرجى وصف المنتج الذي تريده.',
+        'arabizi': 'Khabberne shu el product li baddak yeh.',
+    },
+    'link_unread': {
+        'en': 'I could not read the listing you linked in this search, so its price and stock are not checked here.',
+        'ar': 'لم أتمكن من قراءة المنتج الذي أرسلت رابطه في هذا البحث، لذلك لم يتم التحقق من سعره وتوفره هنا.',
+        'arabizi': 'Ma 2deret e2ra el listing li ba3atlo link, fa se3ro wel stock taba3o mesh mchakkakin hon.',
+    },
+    'confirmed': {
+        'en': 'Confirmed offers (the product you asked for, new, in stock):',
+        'ar': 'عروض مؤكدة (المنتج الذي طلبته، جديد، ومتوفر):',
+        'arabizi': '3rud makkade (el product li talabto, jdid, w mawjoud):',
+    },
+    'unstated_header': {
+        'en': "In stock at the listed price. I couldn't verify these are new; the shop doesn't say:",
+        'ar': 'متوفرة بالسعر المعلن. لم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك:',
+        'arabizi': "Mawjoude bel se3er l ma3rud. Ma 2deret et2akkad enna jdide, el mahal ma byezkor:",
+    },
+    'other_condition': {
+        'en': "Not new, as you accepted (the condition is the shop's own wording):",
+        'ar': 'ليست جديدة، كما قبلت (الحالة كما يصفها المتجر):',
+        'arabizi': "Mesh jdide, metel ma 2belet (el 7ale metel ma katbe el mahal):",
+    },
+    'open_matches': {
+        'en': 'Matching offers with something still to confirm:',
+        'ar': 'عروض مطابقة ما زال فيها شيء يحتاج إلى تأكيد:',
+        'arabizi': '3rud bimechou bas ba3d fi shi lezem yet2akkad:',
+    },
+    'alternatives_impossible': {
+        'en': 'Closest real alternatives:', 'ar': 'أقرب البدائل الموجودة فعلاً:', 'arabizi': 'A2rab badayel mawjoude:'},
+    'alternatives': {'en': 'Close alternatives:', 'ar': 'بدائل قريبة:', 'arabizi': 'Badayel 2rib:'},
+    'unavailable': {
+        'en': 'Checked but out of stock: {items}',
+        'ar': 'تم التحقق لكنها غير متوفرة: {items}',
+        'arabizi': 'Checkayton bas mesh mawjoudin: {items}',
+    },
+    'where_all': {
+        'en': 'the {total} shops searched', 'ar': '{total} متجراً تم البحث فيها',
+        'arabizi': 'el {total} mahal li ba7atet fihon'},
+    'where_some': {
+        'en': 'the {answered} of {total} shops that answered the search',
+        'ar': '{answered} من أصل {total} متجراً ردّت على البحث',
+        'arabizi': 'el {answered} men {total} mahal li jawabo 3al ba7s'},
+    'no_stock_at': {
+        'en': 'No matching offer is in stock at {where}.',
+        'ar': 'لا يوجد عرض مطابق متوفر في {where}.',
+        'arabizi': 'Ma fi 3ard bimechi mawjoud b {where}.',
+    },
+    'none_found_at': {
+        'en': 'No matching offer was found at {where}.',
+        'ar': 'لم يتم العثور على عرض مطابق في {where}.',
+        'arabizi': 'Ma l2et 3ard bimechi b {where}.',
+    },
+    'checked_listings': {'en': 'Checked listings:', 'ar': 'المنتجات التي تحققت منها:',
+                         'arabizi': 'El listings li checkayton:'},
+    'unchecked': {
+        'en': ('Not checked in this search (the shop asked us to slow down). These listings appeared in the search '
+               'results; the product match, price and stock are unconfirmed:'),
+        'ar': ('لم يتم التحقق منها في هذا البحث (طلب المتجر التمهل). ظهرت هذه المنتجات في نتائج البحث؛ '
+               'المطابقة والسعر والتوفر غير مؤكدة:'),
+        'arabizi': ("Ma checkayton bhal ba7s (el mahal talab nkhaffef). Hawde tal3o bel nata2ej; "
+                    "iza bimechou, el se3er wel stock mesh makkadin:"),
+    },
+    'unreviewed': {
+        'en': 'Read but not reviewed in time, so whether they match your request is unconfirmed:',
+        'ar': 'تمت قراءتها لكن لم تتم مراجعتها في الوقت المحدد، لذلك مطابقتها لطلبك غير مؤكدة:',
+        'arabizi': "2reton bas ma la72a2t raje3on 3al wa2t, fa iza bimechou ma3 talabak mesh makkad:",
+    },
+}
+
+
+def t(key: str, lang: str = 'en', **values) -> str:
+    """The fixed line ``key`` in ``lang`` (English when unknown), with ``values`` filled in."""
+    table = TEXT[key]
+    return table.get(lang, table['en']).format(**values)
+
+
+def has_scope_note(message: str, lang: str) -> bool:
+    """Whether a message already says that prices are before VAT and delivery, in its own language."""
+    low = (message or '').lower()
+    if 'before' in low and 'vat' in low and 'delivery' in low:
+        return True
+    if lang == 'ar':
+        return 'قبل' in message and 'الضريبة' in message and 'التوصيل' in message
+    if lang == 'arabizi':
+        return 'abel' in low and ('tva' in low or 'vat' in low) and 'delivery' in low
+    return False
