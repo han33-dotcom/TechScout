@@ -1,0 +1,160 @@
+{
+ "contract": 1,
+ "shop_id": "expert_mobile",
+ "name": "Expert Mobile",
+ "origin": "https://expertmobilelb.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/62-expert-mobile",
+ "checked_at": "2026-11-29T19:42:28Z",
+ "pages": [
+  {
+   "url": "https://expertmobilelb.com/",
+   "sha256": "3d9e893b3619724e76caad2b04f340b81c57d26fe6b535fe2dce5229501cf459",
+   "read_at": "2026-11-29T19:42:42Z"
+  },
+  {
+   "url": "https://expertmobilelb.com/en/about",
+   "sha256": "3bb3df68d2e0dc94d13c3478f6c506cda712b0b8d8aa70b4806f13be032f340c",
+   "read_at": "2026-11-29T19:42:44Z"
+  }
+ ],
+ "detected": {
+  "platform": "html",
+  "robots": "allow",
+  "hint": "magento"
+ },
+ "robots": {
+  "listing_url": "https://expertmobilelb.com/ar/product/acefast-ear-clip-open-wearable-stereo-earbuds",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://expertmobilelb.com/",
+    "quote": "wa.me/96171222828",
+    "where": "raw"
+   },
+   {
+    "kind": "phone",
+    "url": "https://expertmobilelb.com/en/about",
+    "quote": "wa.me/96171222828",
+    "where": "raw"
+   },
+   {
+    "kind": "address",
+    "url": "https://expertmobilelb.com/en/about",
+    "quote": "or fitting out a home. Visit us on Corniche el Mazraa Street in Al-Nuwairi, Beirut, or shop online for delivery across Lebanon.",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://expertmobilelb.com/ar/product/nokia-6310-phone",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://expertmobilelb.com/en/product/memo-phone-cooler-ak03",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://expertmobilelb.com/en/product/belkin-soundform-rhythm-true-wireless-earbuds-earphones-white",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://expertmobilelb.com/",
+    "quote": "All rights reserved. Delivery 0-3 days Beirut · Factory sealed New",
+    "where": "text"
+   },
+   {
+    "url": "https://expertmobilelb.com/en/about",
+    "quote": "Street in Al-Nuwairi, Beirut, or shop online for delivery across Lebanon.",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "sitemap",
+  "counted": 160,
+  "in_categories": 80,
+  "sample": [
+   {
+    "url": "https://expertmobilelb.com/ar/product/nokia-6310-phone",
+    "title": "نوكيا 6310 (2024) هاتف بشريحتين | إكسبرت موبايل — Expert Mobile"
+   },
+   {
+    "url": "https://expertmobilelb.com/en/product/memo-phone-cooler-ak03",
+    "title": "Memo AK03 Phone Cooling Fan | Expert Mobile"
+   },
+   {
+    "url": "https://expertmobilelb.com/en/product/belkin-soundform-rhythm-true-wireless-earbuds-earphones-white",
+    "title": "Belkin SoundForm Rhythm Wireless Earbuds - White — Expert Mobile"
+   }
+  ],
+  "readable_sample": 3
+ },
+ "errors": [
+  "https://expertmobilelb.com/en/policies/shipping: HTTP_4XX",
+  "https://expertmobilelb.com/en/policies/returns: HTTP_4XX",
+  "https://expertmobilelb.com/en/policies/privacy: HTTP_4XX",
+  "https://expertmobilelb.com/en/policies/terms: HTTP_4XX"
+ ],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "html (sitemap)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "80 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

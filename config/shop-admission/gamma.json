@@ -1,0 +1,192 @@
+{
+ "contract": 1,
+ "shop_id": "gamma",
+ "name": "Gamma",
+ "origin": "https://gammalb.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/21-gamma",
+ "checked_at": "2026-11-29T19:41:58Z",
+ "pages": [
+  {
+   "url": "https://gammalb.com/",
+   "sha256": "46c235c3acf6343ed9077cb4f2bf61766d18e27cfe3e1124ab7a52cde34dcc6a",
+   "read_at": "2026-11-29T19:42:06Z"
+  },
+  {
+   "url": "https://gammalb.com/contact-us/",
+   "sha256": "cf0719a6ee69c480d1c969749416d5bd10a88d47041cc8907e909d88e6ab477a",
+   "read_at": "2026-11-29T19:42:08Z"
+  },
+  {
+   "url": "https://gammalb.com/about-gamma-computers-lebanon/",
+   "sha256": "d0cf5f6e008e525e896edd56f25f89fac676d96e261d1728989fd5fbbf7dc435",
+   "read_at": "2026-11-29T19:42:10Z"
+  },
+  {
+   "url": "https://gammalb.com/privacy-policy/",
+   "sha256": "c6d3b7de8c72103a2503a212dc4ded2e14ac5ed4afa7038244e4eae5749fcd05",
+   "read_at": "2026-11-29T19:42:14Z"
+  }
+ ],
+ "detected": {
+  "platform": "woocommerce",
+  "robots": "allow",
+  "currency": "USD"
+ },
+ "robots": {
+  "listing_url": "https://gammalb.com/wp-json/wc/store/v1/products?per_page=100&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://gammalb.com/",
+    "quote": "+961 3 821 162",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://gammalb.com/",
+    "quote": "and complete technology solutions. 1997 Established 29+ Years of Experience Jounieh Lebanon Instagram Facebook Quick Links Home About Us Our Services Shop Prod",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://gammalb.com/contact-us/",
+    "quote": "+961 3 821 162",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://gammalb.com/contact-us/",
+    "quote": "Contact Gamma Computers Lebanon | Jounieh Computer Store Skip to navigation Skip to main content DELIVERY ALL OVER LE",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://gammalb.com/about-gamma-computers-lebanon/",
+    "quote": "+961 3 821 162",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://gammalb.com/about-gamma-computers-lebanon/",
+    "quote": "and complete technology solutions. 1997 Established 29+ Years of Experience Jounieh Lebanon Instagram Facebook Quick Links Home About Us Our Services Shop Prod",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://gammalb.com/wp-json/wc/store/v1/products?per_page=100&page=1",
+    "quote": "\"currency_code\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://gammalb.com/",
+    "quote": "Skip to main content DELIVERY ALL OVER LEBANON Newsletter Contact Us",
+    "where": "text"
+   },
+   {
+    "url": "https://gammalb.com/contact-us/",
+    "quote": "Skip to main content DELIVERY ALL OVER LEBANON Newsletter Contact Us",
+    "where": "text"
+   },
+   {
+    "url": "https://gammalb.com/about-gamma-computers-lebanon/",
+    "quote": "Skip to main content DELIVERY ALL OVER LEBANON Newsletter Contact Us",
+    "where": "text"
+   },
+   {
+    "url": "https://gammalb.com/privacy-policy/",
+    "quote": "Skip to main content DELIVERY ALL OVER LEBANON Newsletter Contact Us",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "store_api",
+  "counted": 100,
+  "in_categories": 44,
+  "sample": [
+   {
+    "url": "https://gammalb.com/product/lenovo-thinkpad-yoga-x390-i7-8650u-16gb-256gb-used/",
+    "title": "Lenovo ThinkPad Yoga X390 i7-8650U, 16GB, 256GB, Used"
+   },
+   {
+    "url": "https://gammalb.com/product/lenovo-thinkpad-t14-i7-1265u-16gb-256gb-used/",
+    "title": "Lenovo ThinkPad E14 i7-1265U, 16GB, 256GB, Used"
+   },
+   {
+    "url": "https://gammalb.com/product/lenovo-thinkpad-x1-carbon-g8-i5-10510u-8gb-256gb-used/",
+    "title": "Lenovo ThinkPad X1 Carbon G8 i5-10510U, 8GB, 256GB, Used"
+   },
+   {
+    "url": "https://gammalb.com/product/lenovo-thinkpad-x1-carbon-g8-i7-10610u-16gb-256gb-used/",
+    "title": "Lenovo ThinkPad X1 Carbon G8 i7-10610U, 16GB, 256GB, Used"
+   },
+   {
+    "url": "https://gammalb.com/product/lenovo-thinkbook-14-g2-i5-1135g7-8gb-256gb-14-used/",
+    "title": "Lenovo Thinkbook 14 G2 i5-1135G7, 8GB, 256GB, 14&#8243;, Used"
+   }
+  ],
+  "readable_sample": 0
+ },
+ "errors": [
+  "https://gammalb.com/about-us/: HTTP_4XX",
+  "https://gammalb.com/terms-conditions/: HTTP_4XX"
+ ],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "woocommerce (store_api)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "44 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

@@ -175,6 +175,21 @@ TEXT = {
         'ar': 'تمت قراءتها لكن لم تتم مراجعتها في الوقت المحدد، لذلك مطابقتها لطلبك غير مؤكدة:',
         'arabizi': "2reton bas ma la72a2t raje3on 3al wa2t, fa iza bimechou ma3 talabak mesh makkad:",
     },
+    'searched_live': {
+        'en': 'Searched live: no fresh catalogue for {shops}.',
+        'ar': 'تم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: {shops}.',
+        'arabizi': 'Fattashna direct 3al site, ma fi catalogue jdid la: {shops}.',
+    },
+    'no_catalogue': {
+        'en': 'Searched live: no fresh catalogue was available.',
+        'ar': 'تم البحث مباشرة في مواقع المتاجر لعدم توفر فهرس حديث.',
+        'arabizi': 'Fattashna direct 3al sites, ma kan fi catalogue jdid.',
+    },
+    'older_catalogue': {
+        'en': 'Searched in an older catalogue (no fresh one, and the shop has no live search): {shops}.',
+        'ar': 'تم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): {shops}.',
+        'arabizi': 'Fattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): {shops}.',
+    },
 }
 
 
