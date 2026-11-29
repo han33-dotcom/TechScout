@@ -28,7 +28,7 @@ import threading
 import time
 
 from app.scout import shops as shop_dir
-from app.scout.storefronts import Hit, Shopify, WooCommerce, money, parse_merchant_feed
+from app.scout.storefronts import NOT_OFFERED, Hit, Shopify, ShopifyCatalog, WooCommerce, money, parse_merchant_feed
 from app.scout.web import FetchError, SafeWeb
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -198,6 +198,7 @@ class SearchReport:
     seconds: float
     local_s: float = 0.0                     # time spent in local index and catalog lookups
     slowest: tuple = ()                      # the slowest live shops: (shop_id, seconds)
+    products: tuple = ()                     # full products a shop returned with its search answer (read now)
 
 
 class ShopSearch:
@@ -208,6 +209,7 @@ class ShopSearch:
         # file there is searched locally instead of through its live search endpoint.
         self.local_dir = Path(local_dir) if local_dir else None
         self.weights = weights   # how distinctive each word is; built by warm() or passed in
+        self.agent_interface = True   # read Shopify shops through their published agent interface
         self.web = web
         self.shops = [s for s in (shops if shops is not None else shop_dir.load()) if s.enabled]
         self.cache_dir, self.now, self.workers = Path(cache_dir), now, workers
@@ -231,11 +233,12 @@ class ShopSearch:
         local = [s for s in chosen if self.is_local(s)]
         live = [s for s in chosen if not self.is_local(s)]
         took: dict[str, float] = {}
+        read: list = []   # products that came back with a shop's search answer
 
         def timed(shop):
             t0 = time.monotonic()
             try:
-                return self._one(shop, query, per_shop, deadline)
+                return self._one(shop, query, per_shop, deadline, read)
             finally:
                 took[shop.shop_id] = round(time.monotonic() - t0, 2)
         pool = ThreadPoolExecutor(max_workers=max(1, min(len(live), 2 * self.workers)))
@@ -276,7 +279,7 @@ class ShopSearch:
         kept = sorted((firsts + rest)[:limit], key=lambda h: -strength(h))
         slowest = tuple(sorted(took.items(), key=lambda x: -x[1])[:3])
         return SearchReport(kept, len(chosen), answered, failures, round(time.monotonic() - started, 2),
-                            local_s, slowest)
+                            local_s, slowest, tuple(read))
 
     def is_local(self, shop) -> bool:
         """True when this shop is searched in local data (a full catalog or a sitemap index), with no request."""
@@ -299,9 +302,19 @@ class ShopSearch:
         """How well a listing title matches a query, on one scale for live and local results."""
         return score(query, title, weight=self.weights)
 
-    def _one(self, shop, query: str, per_shop: int, deadline) -> list[Hit]:
+    def _one(self, shop, query: str, per_shop: int, deadline, read: list | None = None) -> list[Hit]:
         if self.local_dir is not None and (self.local_dir / f'{shop.shop_id}.json').is_file():
             return self._indexed(shop, query, per_shop, self.local_dir)
+        if shop.platform == 'shopify' and self.agent_interface:
+            # The interface Shopify shops publish for agents: one call, products with price and stock.
+            try:
+                hits, products = ShopifyCatalog(self.web, shop).search(query, limit=per_shop, deadline=deadline)
+                if read is not None:
+                    read.extend(products)
+                return hits
+            except FetchError as exc:
+                if exc.code not in NOT_OFFERED:
+                    raise   # refused, resting or too slow: the storefront is not asked instead
         if shop.platform == 'shopify':
             client = Shopify(self.web, shop)
             if self.web.robots_for(shop.origin + '/').allows(shop.origin + '/search/suggest.json?q=x'):
