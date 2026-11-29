@@ -146,8 +146,51 @@ TOKEN = re.compile(r'[a-z0-9]+(?:\.[0-9]+)?')
 STOP = {'the', 'a', 'an', 'and', 'or', 'for', 'with', 'new', 'of', 'in', 'to', 'by', 'gb', 'inch'}
 
 
+# "256 GB" and "256GB" are one word ("256gb"), however a shop or buyer spaces the unit.
+UNIT_GAP = re.compile(r'(\d)\s+(gb|tb|mb)\b')
+
+
 def tokens(text: str) -> list[str]:
-    return TOKEN.findall((text or '').lower())
+    return TOKEN.findall(UNIT_GAP.sub(r'\1\2', (text or '').lower()))
+
+
+def is_code(part: str) -> bool:
+    """A model-code shaped string: letters and digits, at least four characters ("whch520", "wh1000xm5")."""
+    return len(part) >= 4 and any(c.isdigit() for c in part) and any(c.isalpha() for c in part)
+
+
+def glued_pairs(q: list[str]) -> list[tuple[int, str]]:
+    """Neighbouring query words that form a model code when written together ("wh" + "1000xm5")."""
+    return [(i, q[i] + q[i + 1]) for i in range(len(q) - 1) if is_code(q[i] + q[i + 1])]
+
+
+def word_runs(title_tokens: list[str], longest: int = 3) -> set[str]:
+    """Neighbouring title words written together ("wh", "1000xm5" -> "wh1000xm5"), whole words only."""
+    return {''.join(title_tokens[i:i + n]) for n in range(1, longest + 1)
+            for i in range(len(title_tokens) - n + 1)}
+
+
+def matched_words(q: list[str], words: set[str], joined: str, title_tokens: list[str]) -> list[bool]:
+    """Which query words a title has: as a word, inside the title written without spaces or hyphens
+    (four characters or more), or as part of a model code split differently ("WH-1000XM5" / "WH1000XM5").
+    A split code matches whole title words only, so "iPhone 16" does not match "iPhone 16e"."""
+    hit = [t in words or (len(t) >= 4 and t in joined) for t in q]
+    pairs = glued_pairs(q)
+    if pairs:
+        runs = word_runs(title_tokens)
+        for i, glued in pairs:
+            if glued in runs:
+                hit[i] = hit[i + 1] = True
+    return hit
+
+
+# Words that make a listing a different model or condition from the one asked for ("iPhone 16 Pro Max",
+# "used"). Among equally good matches, a listing with fewer of them the buyer did not ask for comes first.
+VARIANT = {'pro', 'max', 'plus', 'ultra', 'mini', 'lite', 'fe', 'air', 'used', 'refurbished', 'open', 'box'}
+
+
+def tie_break(q: list[str], words: set[str]) -> tuple[int, int]:
+    return (len((words & VARIANT) - set(q)), len(words))
 
 
 ACCESSORY = {'case', 'cover', 'protector', 'glass', 'tempered', 'film', 'charger', 'cable', 'adapter', 'strap',
@@ -193,13 +236,14 @@ def score(query: str, title: str, extra: str = '', weight=None) -> float:
     q = [t for t in tokens(query) if t not in STOP] or tokens(query)
     if not q:
         return 0.0
-    words, more = set(tokens(title)), set(tokens(extra))
-    joined = ''.join(tokens(title))
+    title_tokens = tokens(title)
+    words, more = set(title_tokens), set(tokens(extra))
+    joined = ''.join(title_tokens)
     got = total = 0.0
-    for t in q:
+    for t, hit in zip(q, matched_words(q, words, joined, title_tokens)):
         w = weight(t) if weight else 1.0
         total += w
-        if t in words or (len(t) >= 4 and t in joined):
+        if hit:
             got += w
         elif t in more:
             got += 0.5 * w
@@ -217,6 +261,7 @@ class PreparedIndex:
         self.rows = rows
         self.fetched_at: datetime | None = None   # when the shop was read (the file's ``fetched_at``)
         self.title_words: list[set[str]] = []
+        self.title_tokens: list[list[str]] = []
         self.joined: list[str] = []
         self.more_words: list[set[str]] = []
         self.lookup: dict[str, list[int]] = defaultdict(list)
@@ -226,6 +271,7 @@ class PreparedIndex:
                           + ' ' + str(r.get('vendor') or ''))
             words = set(title)
             self.title_words.append(words)
+            self.title_tokens.append(title)
             self.joined.append(''.join(title))
             self.more_words.append(set(more))
             for w in words | set(more):
@@ -237,6 +283,21 @@ class PreparedIndex:
         for word in self.vocabulary:
             self._starts.append(at)
             at += len(word) + 1
+        # Every title written without spaces or hyphens, in one string: "whch520" finds "Sony WH-CH520".
+        self._titles = '\n'.join(self.joined)
+        self._title_starts, at = [], 0
+        for j in self.joined:
+            self._title_starts.append(at)
+            at += len(j) + 1
+
+    def titles_containing(self, part: str) -> list[int]:
+        """Rows whose joined title contains ``part`` (a model code the query writes without separators)."""
+        out, pos = [], self._titles.find(part)
+        while pos >= 0:
+            i = bisect_right(self._title_starts, pos) - 1
+            out.append(i)
+            pos = self._titles.find(part, self._title_starts[i] + len(self.joined[i]) + 1)
+        return out
 
     def containing(self, part: str) -> list[str]:
         """Index words that contain ``part`` (a partial model code such as "ls27cg55")."""
@@ -261,21 +322,26 @@ class PreparedIndex:
                 for word in self.containing(t):
                     if word != t:
                         candidates.update(self.lookup[word])
+            if is_code(t):   # "whch520" is in no title word, only in "Sony WH-CH520" written together
+                candidates.update(self.titles_containing(t))
+        for _, glued in glued_pairs(q):   # "wh 1000xm5" -> titles with "wh1000xm5"
+            candidates.update(self.titles_containing(glued))
         scored = []
         for i in candidates:
             words, joined, more = self.title_words[i], self.joined[i], self.more_words[i]
             got = 0.0
-            for t, w in zip(q, weights):
-                if t in words or (len(t) >= 4 and t in joined):
+            for t, w, hit in zip(q, weights, matched_words(q, words, joined, self.title_tokens[i])):
+                if hit:
                     got += w
                 elif t in more or (len(t) >= 4 and any(t in m for m in more)):
                     got += 0.5 * w
             extra = (words & ACCESSORY) - wanted
             penalty = 1.0 if not extra else (0.35 if 'for' in words or 'compatible' in words or len(extra) >= 2
                                              else 0.6)
-            scored.append((got / total * penalty, self.rows[i]))
-        scored.sort(key=lambda x: -x[0])
-        return scored[:k]
+            scored.append((got / total * penalty, tie_break(q, words), i))
+        # Equal matches: the listing closest to what was asked ("iPhone 16" before "iPhone 16 Pro Max").
+        scored.sort(key=lambda x: (-x[0], x[1], x[2]))
+        return [(s, self.rows[i]) for s, _, i in scored[:k]]
 
 
 _INDEXES: dict[str, tuple[float, PreparedIndex]] = {}   # index file path -> (mtime, prepared index)
@@ -506,8 +572,13 @@ class ShopSearch:
                 failures[shop.shop_id] = type(exc).__name__
         def strength(h):   # an index row matched through its SKU or variant title keeps that match
             return max(self.rank(query, h.title), h.match)
+        asked = [t for t in tokens(query) if t not in STOP] or tokens(query)
+
+        def unasked_variant(h):   # equal matches: "iPhone 16" before "iPhone 16 Pro Max" or "used"
+            return tie_break(asked, set(tokens(h.title)))[0]
         ranked = sorted((h for h in results if strength(h) > 0),
-                        key=lambda h: (-strength(h), h.available is False, h.price if h.price is not None else Decimal('1e9')))
+                        key=lambda h: (-strength(h), h.available is False, unasked_variant(h),
+                                       h.price if h.price is not None else Decimal('1e9')))
         # Every shop keeps its best hit before the list is cut, so shops whose index has no price survive.
         firsts, rest, seen_shops = [], [], set()
         for h in ranked:

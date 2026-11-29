@@ -125,6 +125,11 @@ sitemap-only shops searchable by their real titles:
   when no shop had a fresh catalogue).
 - Catalogue and live hits are ranked by the same `rank` (word weights and accessory penalty), so one
   ordering covers both.
+- Matching treats a model code the same with or without hyphens or spaces ("WHCH520" and "WH-CH520",
+  "WH-1000XM5" and "WH1000XM5"), but only across whole title words, so "iPhone 16" does not match "iPhone 16e".
+  Storage is one word however it is spaced ("256 GB" and "256GB"). Among equally good matches, a listing
+  with fewer Pro, Max, Plus, used or open-box words the buyer did not ask for comes first, so a shop's
+  plain "iPhone 16" is not pushed out by its variants (#305).
 - Shops still on their same-day admission trial (`trial: true` in the directory, #310) are not searched
   and are not offered to the agent.
 - At the start of a run, `python -m app.scout` and `eval/run_scout.py` call `ShopSearch.ensure_snapshot`:
