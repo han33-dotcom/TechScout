@@ -1,0 +1,158 @@
+{
+ "contract": 1,
+ "shop_id": "antoine_online",
+ "name": "AntoineOnline.com: Online Shopping for Books, Stationery, T…",
+ "origin": "https://www.antoineonline.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/190-antoineonline-com-online-shopping-for-books-stationery-t",
+ "checked_at": "2026-11-29T19:46:32Z",
+ "pages": [
+  {
+   "url": "https://www.antoineonline.com/",
+   "sha256": "a11419f713a49a9c30cb4b724a7e330920ca785b0031536c065f2ed414a81bdf",
+   "read_at": "2026-11-29T19:46:44Z"
+  },
+  {
+   "url": "https://www.antoineonline.com/intr/en/store-locator",
+   "sha256": "0a9542b21da7e0218eb2066a97c576558e73e7e7cd24f67136b8aa2490a13825",
+   "read_at": "2026-11-29T19:46:46Z"
+  },
+  {
+   "url": "https://www.antoineonline.com/intr/en/store-locator/",
+   "sha256": "3432d40edc8d28859a58cdfce79b68d5d4d60457d68fd596b82ef7a44aceeeea",
+   "read_at": "2026-11-29T19:46:48Z"
+  },
+  {
+   "url": "https://www.antoineonline.com/intr/en/contact",
+   "sha256": "95cea637c7714ae9c6192769ccd13f0b1af580adf475199424b46d90c9557745",
+   "read_at": "2026-11-29T19:46:51Z"
+  },
+  {
+   "url": "https://www.antoineonline.com/intr/en/privacypolicy/",
+   "sha256": "fbd5e6e55877eb6179a6b3a1e54f8088b8a2f45df74f00b270bf6e2734d730f4",
+   "read_at": "2026-11-29T19:46:54Z"
+  },
+  {
+   "url": "https://www.antoineonline.com/intr/en/termsandconditions/",
+   "sha256": "3ec483f23f35252959f97247b137043b7b12c43c1b077528d7cc6e5c4a17184b",
+   "read_at": "2026-11-29T19:46:58Z"
+  }
+ ],
+ "detected": {
+  "platform": "html",
+  "robots": "allow",
+  "hint": "magento"
+ },
+ "robots": {
+  "listing_url": "https://www.antoineonline.com/intr/ar/books/computingandinformationtechnology/operatingsystems/operatingsystems-microsoft-windows.html",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://www.antoineonline.com/intr/en/termsandconditions/",
+    "quote": "+961 70 903718",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://www.antoineonline.com/intr/fr/p/TWIST%20EARPHONE%20WINDER%20-%20AQUA%20%20%20TURQUOISE/8058093946523",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://www.antoineonline.com/intr/fr/p/EARPHONES%20MUSIC%20SOUND%20EGG-CAPSULE%20ANIMALI/8018080419010",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://www.antoineonline.com/intr/fr/p/A4TECH%20HEADSET%20STEREO%20HS-28/4711421795463",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://www.antoineonline.com/intr/en/termsandconditions/",
+    "quote": "must be allowed for a delivery in Lebanon, and an average of four",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "sitemap",
+  "counted": 79614,
+  "in_categories": 396,
+  "sample": [
+   {
+    "url": "https://www.antoineonline.com/intr/fr/p/TWIST%20EARPHONE%20WINDER%20-%20AQUA%20%20%20TURQUOISE/8058093946523",
+    "title": "Twist Earphone Winder - Aqua & Turquoise"
+   },
+   {
+    "url": "https://www.antoineonline.com/intr/fr/p/EARPHONES%20MUSIC%20SOUND%20EGG-CAPSULE%20ANIMALI/8018080419010",
+    "title": "Earphones Music Sound Egg-capsule Animali"
+   },
+   {
+    "url": "https://www.antoineonline.com/intr/fr/p/A4TECH%20HEADSET%20STEREO%20HS-28/4711421795463",
+    "title": "A4tech Headset Stereo Hs-28"
+   }
+  ],
+  "readable_sample": 3
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "html (sitemap)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "396 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

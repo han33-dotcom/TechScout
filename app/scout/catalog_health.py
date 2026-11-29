@@ -148,6 +148,8 @@ def check_deadline(store: CatalogStore, now: datetime | None = None) -> list[Ale
               and r['started_at'].astimezone(BEIRUT).date() == today]
     if any(r['finished_at'] and r['finished_at'] <= deadline for r in todays):
         return []
+    if store.locks_between(beirut_midnight(now), now):   # an evaluation window skipped the run (#324)
+        return []
     if not todays:
         return [Alert(None, 'run_deadline', 'not started', None,
                       f'No scheduled catalogue run had started on {today:%Y-%m-%d} by 06:00 Beirut.')]

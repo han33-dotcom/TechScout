@@ -83,6 +83,7 @@ class Tools:
         self.searches.append(dict(query=query, seconds=report.seconds, local_s=report.local_s,
                                   slowest_live=list(report.slowest), shops_asked=report.shops_asked,
                                   shops_answered=report.shops_answered, failed=dict(report.failures),
+                                  **catalogue_fields(report),
                                   top=[dict(shop=h.shop_id, title=h.title[:80], price=_money(h.price), url=h.url)
                                        for h in hits]))
         with self._terms_lock:
@@ -91,6 +92,7 @@ class Tools:
                     self.leads.append(dict(shop=h.shop_name, title=h.title[:100], url=h.url))
         out = dict(query=query, shops_answered=report.shops_answered, shops_asked=report.shops_asked,
                    failed_shops=sorted(report.failures), seconds=report.seconds,
+                   **({'searched_live': sorted(live)} if (live := live_without_catalogue(report)) else {}),
                    hits=[dict(shop=h.shop_name, title=h.title, price=_money(h.price), cur=h.currency,
                               in_stock=h.available, url=h.url) for h in hits],
                    note='Leads only. The best matches are already opened below (details); open others if needed.')
@@ -278,6 +280,58 @@ class _Anon:
         self.shop_id = (urlsplit(url).hostname or 'unknown')
         self.name = self.shop_id
         self.platform = 'html'
+
+
+def live_without_catalogue(report) -> dict[str, str]:
+    """Shops this search asked live because they had no fresh catalogue snapshot: shop_id -> reason."""
+    no_fresh = getattr(report, 'no_fresh', None) or {}
+    sources = getattr(report, 'sources', None) or {}
+    return {k: v for k, v in no_fresh.items() if sources.get(k) == 'live'}
+
+
+def catalogue_fields(report) -> dict:
+    """The catalogue part of a search's diagnostics (#305): how many shops were searched in the daily
+    catalogue, which were asked live for want of a fresh snapshot, and which had only an older file."""
+    no_fresh = getattr(report, 'no_fresh', None) or {}
+    sources = getattr(report, 'sources', None) or {}
+    return dict(catalogue_shops=sum(1 for v in sources.values() if v == 'catalog'),
+                searched_live=live_without_catalogue(report),
+                older_catalogue={k: v for k, v in no_fresh.items() if sources.get(k) == 'index' and v == 'stale'})
+
+
+def catalogue_note(searches: list[dict], shops: dict, lang: str = 'en') -> str:
+    """The buyer-facing line naming shops searched without a fresh catalogue in this run ('' if none)."""
+    from app.scout.language import t
+
+    def names(key):
+        ids = list(dict.fromkeys(i for s in searches for i in (s.get(key) or {})))
+        shown = [getattr(shops.get(i), 'name', i) for i in ids[:6]]
+        return ', '.join(shown) + (f' (+{len(ids) - 6})' if len(ids) > 6 else '') if ids else ''
+    lines = []
+    live, older = names('searched_live'), names('older_catalogue')
+    if (live or older) and not any(s.get('catalogue_shops') for s in searches):
+        return t('no_catalogue', lang)   # no shop had a fresh catalogue: one line, not the whole directory
+    if live:
+        lines.append(t('searched_live', lang, shops=live))
+    if older:
+        lines.append(t('older_catalogue', lang, shops=older))
+    return '\n'.join(lines)
+
+
+def with_catalogue_note(message: str, searches: list[dict], shops: dict, lang: str = 'en') -> str:
+    note = catalogue_note(searches, shops, lang)
+    return message.rstrip() + '\n' + note if note else message
+
+
+def catalog_record(search) -> dict | None:
+    """The catalogue run id and per-shop snapshot ages for a run record (None for a search without one)."""
+    record = getattr(search, 'catalog_record', None)
+    if record is None:
+        return None
+    try:
+        return record()
+    except Exception as exc:  # noqa: BLE001 - a record problem never sinks the buyer's answer
+        return dict(error=type(exc).__name__)
 
 
 def _now():

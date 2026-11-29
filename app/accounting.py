@@ -50,8 +50,33 @@ LIMITS = {
     'maintenance': (300, 30, 1_800_000, '3', None),
     'maintenance:international': (100, 10, 900_000, '1', None),
     'buyer': (40, 40, None, '1', 40),
+    # Seller catalogue page reads (#324): retrieval only, never paid, no time cap.
+    'catalogue': (15_000, 0, None, '0', 15_000),              # per UTC day, daily refreshes (~10,000)
+    'catalogue:catch-up': (100_000, 0, None, '0', 100_000),   # once, all catch-up passes (~50,000-80,000)
 }
 KINDS = {'model', 'search', 'retrieval', 'embedding', 'work', 'worker'}
+
+# Accounting policy versions (the storage format stays version 2, see ledger_storage):
+#   2  jobs, attempts and scopes stored as rows
+#   3  catalogue jobs; their page reads are "booked" attempts (one entry per request, settled at
+#      booking), counted by every client's per-shop limits. Older clients still count them.
+POLICY_VERSION = 3
+
+
+@dataclass(frozen=True)
+class ShopLimits:
+    """Standard per-shop workload limits for catalogue reads, shared with every ledger-booked read of that shop."""
+    requests_per_minute: int = 45
+    concurrency: int = 2
+    max_requests_per_run: int = 100_000
+
+
+SHOP_LIMITS = ShopLimits()
+BOOK_MAX = 50   # requests booked in one transaction
+
+
+def catalogue_scope(job):
+    return 'catalogue:catch-up' if job['catch_up'] else 'catalogue:' + job['day']
 
 
 def check_source_workload(attempts, source, limits, job_id, now):
@@ -81,12 +106,12 @@ class Ledger:
         return cls(Storage(url), project)
 
     @contextmanager
-    def _transaction(self, *, initializing=False, readonly=False, job_id=None, token=None):
+    def _transaction(self, *, initializing=False, readonly=False, job_id=None, token=None, scopes=()):
         with self.storage.transaction() as db:
             pipelined = db.dialect.driver == 'psycopg' and Pipeline.is_supported()
             prefetched = []
             if pipelined:
-                header, now, prefetched = read_postgres_transaction(db, readonly, job_id, token)
+                header, now, prefetched = read_postgres_transaction(db, readonly, job_id, token, scopes)
             else:
                 query = select(accounting_state.c.payload).where(accounting_state.c.id == 1)
                 if db.dialect.name == 'postgresql':
@@ -151,6 +176,90 @@ class Ledger:
                     jobs[job_id]['envelope'] = envelope
         return Job(self, job_id)
 
+    # ---- catalogue page reads (policy 3) ---------------------------------------------------------
+    def open_catalogue(self, job_id, *, catch_up=False):
+        """One job per shop per catalogue run. Daily runs count against the UTC day they started on."""
+        if not isinstance(job_id, str) or not job_id.strip() or type(catch_up) is not bool:
+            raise ValueError('A stable job ID and an explicit catch-up flag are required')
+        with self._transaction(job_id=job_id) as (state, now):
+            jobs = state['jobs']
+            if job_id in jobs:
+                job = jobs[job_id]
+                if job['kind'] != 'catalogue' or job.get('catch_up') != catch_up:
+                    raise BudgetDenied('A job cannot reset its scope on resume')
+            else:
+                day = datetime.fromtimestamp(now, timezone.utc).date().isoformat()
+                job = jobs[job_id] = dict(kind='catalogue', international=False, day=day, started=now,
+                                          cancelled=False, final=False, catch_up=catch_up, booked=0,
+                                          policy=POLICY_VERSION)
+            scope = catalogue_scope(job)
+        return CatalogueJob(self, job_id, scope)
+
+    def book(self, job_id, source, count=1, seconds=30, *, limits=SHOP_LIMITS, scopes=()):
+        """Book ``count`` page reads of one shop in one transaction; returns one entry token per read.
+
+        A booked read is settled at booking: it keeps its full fetch and time bound (like an uncertain
+        attempt) and has no owner to dispatch or complete. It counts in every client's per-minute and
+        per-run shop limits, and in the project and catalogue scopes. It holds no concurrency slot: one
+        shop's catalogue reads are sequential, and in-flight reads of other jobs still limit it.
+        Unused bookings are returned with ``release_booked``."""
+        if type(count) is not int or not 1 <= count <= BOOK_MAX or not isinstance(source, str) or not source:
+            raise ValueError('Book between 1 and BOOK_MAX reads of one named shop')
+        if type(seconds) not in (int, float) or not math.isfinite(seconds) or not 0 < seconds <= 120:
+            raise ValueError('Attempts require a positive timeout of at most 120 seconds')
+        one = [1, 0, math.ceil(seconds * 1000), '0', 1]
+        values = [count, 0, one[2] * count, '0', count]
+        with self._transaction(job_id=job_id, scopes=scopes) as (state, now):
+            job = state['jobs'][job_id]
+            if job['kind'] != 'catalogue':
+                raise ValueError('Only catalogue jobs book page reads')
+            if state['blocked'] or job['cancelled']:
+                raise BudgetDenied('Project or job is stopped')
+            attempts = state['attempts']
+            live, recent = attempts.source_window(source, now)
+            if (live >= limits.concurrency or recent + count > limits.requests_per_minute
+                    or job['booked'] + count > limits.max_requests_per_run):
+                raise BudgetDenied('Shared source workload limit')
+            keys = [('project', 'project'), (catalogue_scope(job), 'catalogue:catch-up' if job['catch_up'] else 'catalogue')]
+            for key, profile in keys:
+                used = state['scopes'].setdefault(key, [0, 0, 0, '0', 0])
+                cap = list(LIMITS[profile])
+                if profile == 'project':
+                    cap[3] = '499'
+                for i, bound in enumerate(cap):
+                    if bound is not None and Decimal(str(used[i])) + Decimal(str(values[i])) > Decimal(str(bound)):
+                        raise BudgetDenied(f'{key} exhausted: {("fetches", "paid calls", "active time", "spend", "calls")[i]}')
+            for key, _ in keys:
+                self._add(state['scopes'][key], values)
+            job['booked'] += count
+            tokens = []
+            for _ in range(count):
+                token = uuid.uuid4().hex
+                attempts.insert_new(token, dict(
+                    job=job_id, kind='retrieval', source=source, created=now, expires=now + seconds,
+                    status='booked', owner=None, scopes=[key for key, _ in keys], values=list(one),
+                    background=True, fees={k: '0' for k in ('provider', 'gateway', 'payment', 'byok')}))
+                tokens.append(token)
+        return tokens
+
+    def release_booked(self, job_id, tokens, *, scopes=()):
+        """Return bookings that were never used (one transaction); their scopes are refunded."""
+        tokens = list(tokens)
+        if not tokens:
+            return 0
+        released = 0
+        with self._transaction(job_id=job_id, scopes=scopes) as (state, _):
+            job = state['jobs'][job_id]
+            for attempt in state['attempts'].matching(entries.c.key.in_(tokens)):
+                if attempt['job'] != job_id or attempt['status'] != 'booked':
+                    continue
+                for key in attempt['scopes']:
+                    self._add(state['scopes'][key], attempt['values'], -1)
+                attempt['status'] = 'released'
+                job['booked'] -= 1
+                released += 1
+        return released
+
     def _scope_keys(self, job_id, job, international):
         keys = [('project', 'project')]
         if job['kind'] == 'buyer':
@@ -180,6 +289,8 @@ class Ledger:
             job = state['jobs'][job_id]
             if state['blocked'] or job['cancelled']:
                 raise BudgetDenied('Project or job is stopped')
+            if job['kind'] == 'catalogue':
+                raise BudgetDenied('Catalogue jobs book their page reads with book()')
             if international and not job['international']:
                 raise BudgetDenied('International work requires opt-in')
             if job['kind'] == 'buyer' and now + seconds > job['started'] + (120 if job['final'] else 90):
@@ -371,6 +482,18 @@ class Job:
 
     def source_budget(self, registry_path, *, international=False):
         return SourceBudget(self, registry_path, international)
+
+
+class CatalogueJob:
+    """One shop's reads in one catalogue run."""
+    def __init__(self, ledger, job_id, scope):
+        self.ledger, self.run_id, self.scope = ledger, job_id, scope
+
+    def book(self, source, count=1, seconds=30, *, limits=SHOP_LIMITS):
+        return self.ledger.book(self.run_id, source, count, seconds, limits=limits, scopes=(self.scope,))
+
+    def release(self, tokens):
+        return self.ledger.release_booked(self.run_id, tokens, scopes=(self.scope,))
 
 
 class SourceBudget:

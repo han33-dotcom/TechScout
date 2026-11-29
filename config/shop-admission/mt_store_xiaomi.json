@@ -1,0 +1,208 @@
+{
+ "contract": 1,
+ "shop_id": "mt_store_xiaomi",
+ "name": "MT Store (Xiaomi)",
+ "origin": "https://mtstorelb.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/79-mt-store-xiaomi",
+ "checked_at": "2026-11-29T19:42:20Z",
+ "pages": [
+  {
+   "url": "https://mtstorelb.com/",
+   "sha256": "45b0a351eb5ef0f29a3a00996df1093bf3c9fe736d51a6b1d9686100ae0417b4",
+   "read_at": "2026-11-29T19:42:28Z"
+  },
+  {
+   "url": "https://mtstorelb.com/policies/delivery",
+   "sha256": "02babbe5e6eb2640268126149bf5a26fe52be494f35a34cea6fe40bd8120ebe6",
+   "read_at": "2026-11-29T19:42:30Z"
+  },
+  {
+   "url": "https://mtstorelb.com/policies/warranty",
+   "sha256": "f3dbe2218d9a08e00dea17d017d8946e3d9d710260d311a78431ed66841fb5f9",
+   "read_at": "2026-11-29T19:42:32Z"
+  },
+  {
+   "url": "https://mtstorelb.com/contact",
+   "sha256": "b44ee3a135d7dfac453ea683c69b0deb4c8b48819867fa754394c496ee67093e",
+   "read_at": "2026-11-29T19:42:34Z"
+  },
+  {
+   "url": "https://mtstorelb.com/policies/returns",
+   "sha256": "0cb57b2cc1869ef5caa209a4ac75cd1d57eee1fbff05da78b054acc32e9ed783",
+   "read_at": "2026-11-29T19:42:36Z"
+  },
+  {
+   "url": "https://mtstorelb.com/policies/exchange",
+   "sha256": "08c3550a3ee11312be54675c178bb25a3684fadf8f79856707c7433526902340",
+   "read_at": "2026-11-29T19:42:38Z"
+  },
+  {
+   "url": "https://mtstorelb.com/about",
+   "sha256": "9a9f1c810c067cd1c8d08bd6c158ce36d2c9bce38182e3e6ec2021321146e5c9",
+   "read_at": "2026-11-29T19:42:40Z"
+  }
+ ],
+ "detected": {
+  "platform": "html",
+  "robots": "allow",
+  "hint": "magento"
+ },
+ "robots": {
+  "listing_url": "https://mtstorelb.com/product/85-samsung-mini-led",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://mtstorelb.com/",
+    "quote": "wa.me/96176847000",
+    "where": "raw"
+   },
+   {
+    "kind": "phone",
+    "url": "https://mtstorelb.com/policies/delivery",
+    "quote": "+961 76 847 000",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://mtstorelb.com/policies/delivery",
+    "quote": "questions Delivery Returns Exchange Warranty Delivery Info We deliver across Beirut, Matn, and Jabal Lebanon — all orders are cash on delivery. You order Online",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://mtstorelb.com/policies/warranty",
+    "quote": "+961 76 847 000",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://mtstorelb.com/contact",
+    "quote": "+961 76 847 000",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://mtstorelb.com/policies/returns",
+    "quote": "+961 76 847 000",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://mtstorelb.com/product/xiaomi-redmi-buds-6-play",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://mtstorelb.com/product/samsung-galaxy-a37-12256",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://mtstorelb.com/product/samsung-galaxy-tab-s10-lite-109-6128",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://mtstorelb.com/",
+    "quote": "Skip to content Cash on delivery · everywhere in Lebanon Learn more New Phones",
+    "where": "text"
+   },
+   {
+    "url": "https://mtstorelb.com/policies/delivery",
+    "quote": "Delivery Info | MT Store Lebanon MT STORE Merry Christmas",
+    "where": "text"
+   },
+   {
+    "url": "https://mtstorelb.com/policies/warranty",
+    "quote": "Skip to content Cash on delivery · everywhere in Lebanon Learn more New Phones",
+    "where": "text"
+   },
+   {
+    "url": "https://mtstorelb.com/contact",
+    "quote": "Skip to content Cash on delivery · everywhere in Lebanon Learn more New Phones",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "sitemap",
+  "counted": 394,
+  "in_categories": 126,
+  "sample": [
+   {
+    "url": "https://mtstorelb.com/product/xiaomi-redmi-buds-6-play",
+    "title": "Xiaomi Redmi Buds 6 Play | Buy in Lebanon | MT Store Lebanon"
+   },
+   {
+    "url": "https://mtstorelb.com/product/samsung-galaxy-a37-12256",
+    "title": "Samsung Galaxy A37 12/256 | Buy in Lebanon | MT Store Lebanon"
+   },
+   {
+    "url": "https://mtstorelb.com/product/samsung-galaxy-tab-s10-lite-109-6128",
+    "title": "Samsung Galaxy Tab S10 Lite 10.9\" 6/128 | Buy in Lebanon | MT Store Lebanon"
+   }
+  ],
+  "readable_sample": 3
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "html (sitemap)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "126 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

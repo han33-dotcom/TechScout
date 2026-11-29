@@ -54,6 +54,10 @@ ACTION_QUERY = re.compile(r'(^|&)(add-to-cart|add_to_cart|wc-ajax|remove_item|cu
                           r'removed_item|apply_coupon)=', re.IGNORECASE)
 
 
+# Refusals from a request booker (the shared ledger), not from the shop.
+LEDGER_CODES = frozenset({'BUDGET', 'LEDGER', 'LEDGER_BUSY', 'EVAL_LOCK'})
+
+
 class FetchError(Exception):
     """A refused or failed read. ``code`` is one of a fixed set; ``reason`` is fixed wording."""
 
@@ -199,11 +203,16 @@ class SafeWeb:
                  wall_clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
                  sleep: Callable[[float], None] = time.sleep,
                  min_interval_s: float = 0.35, per_host_cap: int = 40, run_cap: int = 220,
-                 obey_robots: bool = True, max_bytes: int = MAX_BYTES):
+                 obey_robots: bool = True, max_bytes: int = MAX_BYTES,
+                 booker: Callable[[str], None] | None = None):
         self._transport, self._resolver = transport, resolver
         self._clock, self._wall, self._sleep = clock, wall_clock, sleep
         self.min_interval_s, self.per_host_cap, self.run_cap = min_interval_s, per_host_cap, run_cap
         self.obey_robots, self.max_bytes = obey_robots, max_bytes
+        # Called with the host's root URL before every request (robots.txt included) once the run's caps
+        # allow it; it may wait, and refuses with a FetchError in LEDGER_CODES. The catalogue books each
+        # request in the shared ledger this way (#324).
+        self.booker = booker
         self._hosts: dict[str, _HostState] = defaultdict(_HostState)
         self._lock = threading.Lock()
         self.requests = 0
@@ -264,6 +273,8 @@ class SafeWeb:
                 text = page.text() if isinstance(page, Page) else None
                 state.robots = robots_rules.from_response(status, text)
             except FetchError as exc:
+                if exc.code in LEDGER_CODES:   # not an answer from the shop: nothing is remembered
+                    raise
                 if exc.code == 'HTTP_4XX':
                     state.robots = robots_rules.ALLOW_ALL
                 elif exc.code in ROBOTS_TRANSIENT:
@@ -337,6 +348,8 @@ class SafeWeb:
             if deadline is not None and now + wait >= deadline:
                 raise FetchError('DEADLINE', 'no time left for this read')
             state.next_at = max(now, state.next_at) + delay
+        if self.booker is not None:
+            self.booker(f'https://{host}/')
         if wait:
             self._sleep(wait)
 

@@ -10,6 +10,8 @@ Tables (schema ``catalog``, created idempotently):
   shop's read status and counts.
 * ``catalog_snapshots``: one shop file per run, gzip-compressed, with its row counts and the
   SHA-256 of the exact file bytes.
+* ``catalog_eval_locks``: evaluation windows (#324). While one is active, ``catalog refresh`` and
+  ``publish`` refuse to run (exit 3) and the Catalogue workflow skips. At most one is active.
 
 The connection string comes from ``TECHSCOUT_CATALOG_URL`` (the writer login in the daily job, a
 read-only login for developers). It is never printed: errors are reported with it removed.
@@ -23,6 +25,9 @@ Commands::
     prune [--days 7]                                           deletes old, unpinned runs
     discard <run_id>                                           deletes a run marked as a test
     status                                                     the latest runs, counts only
+    eval-lock start --issue N --catalog-run RUN_ID             starts an evaluation window, pins the run
+    eval-lock end --issue N                                    ends it
+    eval-lock status                                           one JSON line; exit 0 unlocked, 3 locked
 """
 from __future__ import annotations
 
@@ -38,7 +43,8 @@ import secrets
 import sys
 
 from sqlalchemy import (JSON, Boolean, Column, DateTime, ForeignKey, Integer, LargeBinary, MetaData, String,
-                        Table, Text, create_engine, delete, func, select, update)
+                        Table, Text, create_engine, delete, func, inspect, select, update)
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.dialects.postgresql import JSONB
 
 ENV = 'TECHSCOUT_CATALOG_URL'
@@ -47,6 +53,7 @@ RETENTION_DAYS = 7
 MANIFEST = '_snapshot.json'   # written by fetch; files starting with "_" are not shop files
 MODES = ('daily', 'catch-up')
 TRIGGERS = ('schedule', 'manual')
+LOCKED_EXIT = 3   # eval-lock status, publish and catalog refresh exit with this while a lock is active
 
 metadata = MetaData(schema=SCHEMA)
 JSONType = JSON().with_variant(JSONB(), 'postgresql')
@@ -81,8 +88,22 @@ SNAPS = Table(
 )
 
 
+LOCKS = Table(
+    'catalog_eval_locks', metadata,
+    Column('issue', Integer, primary_key=True),
+    Column('started_at', DateTime(timezone=True), primary_key=True),
+    Column('catalog_run', String(40), nullable=False),
+    Column('ended_at', DateTime(timezone=True)),
+    Column('active', Boolean, unique=True),   # True while active, NULL once ended: at most one active lock
+)
+
+
 class StoreError(Exception):
     pass
+
+
+class EvalLocked(StoreError):
+    """An evaluation lock is active."""
 
 
 def utcnow() -> datetime:
@@ -287,6 +308,10 @@ class CatalogStore:
         A file whose shop the refresh report does not call ``ok`` is still uploaded (it holds the
         last good catalogue, with its own ``fetched_at``) but is marked not fresh."""
         report = dict(report or {})
+        lock = self.active_lock()
+        if lock:
+            raise EvalLocked(f"evaluation lock #{lock['issue']} is active since {lock['since']}; publishing is "
+                             'refused until `eval-lock end`')
         if run_id is None:
             run_id = self.begin(mode=mode, trigger=trigger, test=test, now=now)
         current = self.run(run_id)
@@ -389,6 +414,68 @@ class CatalogStore:
         return dict(shops=len(checked), rows=sum(s.row_count for s in checked),
                     priced=sum(s.priced_count for s in checked), runs=len({s.run_id for s in checked}))
 
+    # ---- evaluation locks (#324) -------------------------------------------------------------------
+    @staticmethod
+    def _lock(row) -> dict:
+        return dict(active=row['ended_at'] is None, issue=row['issue'], catalog_run=row['catalog_run'],
+                    since=as_utc(row['started_at']).isoformat(),
+                    ended=as_utc(row['ended_at']).isoformat() if row['ended_at'] else None)
+
+    def active_lock(self) -> dict | None:
+        """The active lock ({active, issue, catalog_run, since}), or None. A database without the table has
+        never been locked."""
+        with self.engine.connect() as db:
+            if not inspect(db).has_table(LOCKS.name, schema=None if self.sqlite else SCHEMA):
+                return None
+            row = db.execute(select(LOCKS).where(LOCKS.c.ended_at.is_(None))).mappings().first()
+        if row is None:
+            return None
+        lock = self._lock(row)
+        lock.pop('ended')
+        return lock
+
+    def lock_start(self, issue: int, catalog_run: str, *, now: datetime | None = None) -> dict:
+        """Start an evaluation window on a finished, non-test catalogue run and pin that run.
+        Repeating the same start is a no-op; any other start while a lock is active is refused."""
+        if type(issue) is not int or issue < 1:
+            raise StoreError('the issue must be a positive number')
+        current = self.active_lock()
+        if current:
+            if (current['issue'], current['catalog_run']) == (issue, catalog_run):
+                return current
+            raise StoreError(f"evaluation lock #{current['issue']} is already active since {current['since']}")
+        run = self.run(catalog_run)
+        if run is None:
+            raise StoreError('unknown catalogue run id')
+        if run['finished_at'] is None or run['test']:
+            raise StoreError('an evaluation locks a finished, non-test catalogue run')
+        self.pin(catalog_run, f'evaluation lock #{issue}')
+        try:
+            with self.engine.begin() as db:
+                db.execute(LOCKS.insert().values(issue=issue, started_at=as_utc(now) or utcnow(),
+                                                 catalog_run=catalog_run, ended_at=None, active=True))
+        except IntegrityError:
+            raise StoreError('another evaluation lock started at the same time') from None
+        return self.active_lock()
+
+    def lock_end(self, issue: int, *, now: datetime | None = None) -> dict:
+        """End the active lock of this issue. The catalogue run stays pinned."""
+        current = self.active_lock()
+        if not current or current['issue'] != issue:
+            raise StoreError(f'no active evaluation lock for #{issue}')
+        with self.engine.begin() as db:
+            db.execute(update(LOCKS).where(LOCKS.c.issue == issue, LOCKS.c.ended_at.is_(None))
+                       .values(ended_at=as_utc(now) or utcnow(), active=None))
+        return dict(active=False, issue=None, catalog_run=None, since=None)
+
+    def locks_between(self, start: datetime, end: datetime) -> list[dict]:
+        """Locks that were active at some time in [start, end] (the health watchdog excuses them)."""
+        with self.engine.connect() as db:
+            if not inspect(db).has_table(LOCKS.name, schema=None if self.sqlite else SCHEMA):
+                return []
+            rows = db.execute(select(LOCKS).where(LOCKS.c.started_at <= end)).mappings().all()
+        return [self._lock(r) for r in rows if r['ended_at'] is None or as_utc(r['ended_at']) >= as_utc(start)]
+
     # ---- retention ---------------------------------------------------------------------------------
     def pin(self, run_id: str, note: str | None = None, *, pinned: bool = True) -> None:
         with self.engine.begin() as db:
@@ -468,13 +555,30 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None) -> in
     p.add_argument('run_id')
     p = sub.add_parser('status')
     p.add_argument('--limit', type=int, default=5)
+    p = sub.add_parser('eval-lock', help='evaluation windows: no catalogue runs while one is active')
+    lock_sub = p.add_subparsers(dest='lock_command', required=True)
+    q = lock_sub.add_parser('start')
+    q.add_argument('--issue', type=int, required=True)
+    q.add_argument('--catalog-run', required=True)
+    q = lock_sub.add_parser('end')
+    q.add_argument('--issue', type=int, required=True)
+    lock_sub.add_parser('status')
     args = parser.parse_args(argv)
     url = None
     try:
         store = store or CatalogStore.from_env()
         url = store.url
+        if args.command == 'eval-lock' and args.lock_command == 'status':
+            lock = store.active_lock()   # reading needs no table rights: developers have read-only logins
+            print(json.dumps(lock or dict(active=False, issue=None, catalog_run=None, since=None)))
+            return LOCKED_EXIT if lock else 0
         store.create()
-        if args.command == 'begin':
+        if args.command == 'eval-lock':
+            if args.lock_command == 'start':
+                print(json.dumps(store.lock_start(args.issue, args.catalog_run)))
+            else:
+                print(json.dumps(store.lock_end(args.issue)))
+        elif args.command == 'begin':
             print(store.begin(mode=args.mode, trigger=args.trigger, test=args.test))
         elif args.command == 'publish':
             report, errors = read_report(args.report)
@@ -505,6 +609,9 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None) -> in
                                       pinned=r['pinned'], shops=len(r['shops']),
                                       ok=sum(1 for s in r['shops'].values() if is_fresh(s)))))
         return 0
+    except EvalLocked as exc:
+        print(f'catalog_store: {exc}', file=sys.stderr)
+        return LOCKED_EXIT
     except StoreError as exc:
         print(f'catalog_store: {exc}', file=sys.stderr)
         return 1

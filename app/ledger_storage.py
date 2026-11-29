@@ -18,7 +18,7 @@ def row_values(section, key, value):
     return result
 
 
-def read_postgres_transaction(db, readonly, job_id, token):
+def read_postgres_transaction(db, readonly, job_id, token, scopes=()):
     """Queue reads in order. At READ COMMITTED each statement after the lock sees the winning writer."""
     pg = db.connection.driver_connection
     with pg.pipeline():
@@ -40,8 +40,8 @@ def read_postgres_transaction(db, readonly, job_id, token):
         elif job_id is not None:
             records = pg.execute("""
                 SELECT section, key, payload FROM accounting_entries
-                WHERE (section='jobs' AND key=%s) OR (section='scopes' AND key IN ('project', %s))
-            """, (job_id, 'buyer:' + job_id))
+                WHERE (section='jobs' AND key=%s) OR (section='scopes' AND key = ANY(%s))
+            """, (job_id, ['project', 'buyer:' + job_id, *scopes]))
     row = header.fetchone()
     return row[0] if row else None, clock.fetchone()[0], records.fetchall() if records else []
 
@@ -84,14 +84,23 @@ class Records(MutableMapping):
         condition = entries.c.job_id.startswith(job_id, autoescape=True) if prefix else entries.c.job_id == job_id
         return self.matching(condition)
 
+    def _shop_counts(self, source, *conditions):
+        # One indexed count per condition (status/expiry, creation time, job), each then filtered to the shop.
+        # A single OR across them made PostgreSQL scan every entry; with a catalogue pass that is ~80,000 rows.
+        shop = or_(entries.c.source == source, entries.c.payload['landing_source'].as_string() == source)
+        counts = [select(func.count()).select_from(entries).where(
+            entries.c.section == self.section, condition, shop, entries.c.status != 'released').scalar_subquery()
+            for condition in conditions]
+        return self.db.execute(select(*counts)).one()
+
     def source_counts(self, source, job_id, now):
         active = entries.c.status.in_(('held', 'sent')) & (entries.c.expires > now)
-        recent = entries.c.created > now - 60
-        in_job = entries.c.job_id == job_id
-        shop = or_(entries.c.source == source, entries.c.payload['landing_source'].as_string() == source)
-        query = select(func.count().filter(active), func.count().filter(recent), func.count().filter(in_job)).where(
-            entries.c.section == self.section, shop, entries.c.status != 'released', or_(active, recent, in_job))
-        return self.db.execute(query).one()
+        return self._shop_counts(source, active, entries.c.created > now - 60, entries.c.job_id == job_id)
+
+    def source_window(self, source, now):
+        """In-flight and last-minute reads of one shop by every job, without counting a job's history."""
+        active = entries.c.status.in_(('held', 'sent')) & (entries.c.expires > now)
+        return self._shop_counts(source, active, entries.c.created > now - 60)
 
     def boolean_field(self, key, name):
         query = select(entries.c.payload[name].as_boolean()).where(entries.c.section == self.section, entries.c.key == key)

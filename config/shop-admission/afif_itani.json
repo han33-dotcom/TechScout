@@ -1,0 +1,199 @@
+{
+ "contract": 1,
+ "shop_id": "afif_itani",
+ "name": "Afif Itani",
+ "origin": "https://afifitani.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/42-afif-itani",
+ "checked_at": "2026-11-29T19:41:58Z",
+ "pages": [
+  {
+   "url": "https://afifitani.com/",
+   "sha256": "daf94e034ba3d392ecbcf45c20cb0312af12058f26430aaf11d83b083e3048bb",
+   "read_at": "2026-11-29T19:42:06Z"
+  },
+  {
+   "url": "https://afifitani.com/contact-grill/",
+   "sha256": "65eaa3d2e2e17aab26986be07452911926a5e17ed66d38d3ef6e4d20d8a64b0a",
+   "read_at": "2026-11-29T19:42:08Z"
+  },
+  {
+   "url": "https://afifitani.com/about-us/",
+   "sha256": "b7155430154bd33661c06ff527b72bebe0ce642c66c077bab5a00cd2e26b6f67",
+   "read_at": "2026-11-29T19:42:10Z"
+  },
+  {
+   "url": "https://afifitani.com/contact-us/",
+   "sha256": "a3ef3488f5b10a27fcd4c93aa7c410de1506870e65085e5b30ff09e502169e14",
+   "read_at": "2026-11-29T19:42:12Z"
+  },
+  {
+   "url": "https://afifitani.com/privacy-policy/",
+   "sha256": "98adc8ebef58d589a20e41c43c7c1018d8808a777190f10d0f47bd32821b72cb",
+   "read_at": "2026-11-29T19:42:14Z"
+  },
+  {
+   "url": "https://afifitani.com/return-policy/",
+   "sha256": "a5e19aee7df2acf6a62823f5ac80ffc12371ed6b0dc429f50db81216701a4c96",
+   "read_at": "2026-11-29T19:42:16Z"
+  }
+ ],
+ "detected": {
+  "platform": "woocommerce",
+  "robots": "allow",
+  "currency": "USD"
+ },
+ "robots": {
+  "listing_url": "https://afifitani.com/wp-json/wc/store/v1/products?per_page=100&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://afifitani.com/",
+    "quote": "+961-1-651674",
+    "where": "raw"
+   },
+   {
+    "kind": "phone",
+    "url": "https://afifitani.com/contact-grill/",
+    "quote": "+961-1-651674",
+    "where": "raw"
+   },
+   {
+    "kind": "phone",
+    "url": "https://afifitani.com/about-us/",
+    "quote": "+961-1-651674",
+    "where": "raw"
+   },
+   {
+    "kind": "phone",
+    "url": "https://afifitani.com/contact-us/",
+    "quote": "+961-1-651674",
+    "where": "raw"
+   },
+   {
+    "kind": "phone",
+    "url": "https://afifitani.com/privacy-policy/",
+    "quote": "+961-1-651674",
+    "where": "raw"
+   },
+   {
+    "kind": "phone",
+    "url": "https://afifitani.com/return-policy/",
+    "quote": "+961-1-651674",
+    "where": "raw"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://afifitani.com/wp-json/wc/store/v1/products?per_page=100&page=1",
+    "quote": "\"currency_code\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://afifitani.com/",
+    "quote": "Appliances & Electronics Lebanon PAY CASH UPON DELIVERY Dismiss Skip to content",
+    "where": "text"
+   },
+   {
+    "url": "https://afifitani.com/about-us/",
+    "quote": "Appliances & Electronics Lebanon | Afif Itani & Sons PAY CASH UPON DELIVERY Dismiss Skip to content",
+    "where": "text"
+   },
+   {
+    "url": "https://afifitani.com/contact-us/",
+    "quote": "- Afif Itani & Sons Lebanon Best In Home Appliance 1 PAY CASH UPON DELIVERY Dismiss Skip to content",
+    "where": "text"
+   },
+   {
+    "url": "https://afifitani.com/privacy-policy/",
+    "quote": "- Afif Itani & Sons Lebanon 1 PAY CASH UPON DELIVERY Dismiss Skip to content",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "store_api",
+  "counted": 800,
+  "in_categories": 30,
+  "sample": [
+   {
+    "url": "https://afifitani.com/samsung-monitor-28inch-4k-uhd-ls28bg702emxue/",
+    "title": "SAMSUNG MONITOR 28INCH 4k uhd LS28BG702EMXUE"
+   },
+   {
+    "url": "https://afifitani.com/samsung-monitor-27inch-silver-smart-5k-ls27c902pamxue/",
+    "title": "SAMSUNG MONITOR 27INCH SILVER smart 5k LS27C902PAMXUE"
+   },
+   {
+    "url": "https://afifitani.com/samsung-monitor-27inch-curved-qhd-2k-ls27bg650emxue/",
+    "title": "SAMSUNG MONITOR 27INCH CURVED qhd 2k LS27BG650EMXUE"
+   },
+   {
+    "url": "https://afifitani.com/samsung-monitor-27inch-ls27bg402emxue/",
+    "title": "SAMSUNG MONITOR 27INCH LS27BG402EMXUE"
+   },
+   {
+    "url": "https://afifitani.com/samsung-monitor-27inch-curved-qhd-2k-ls27cg552emxue/",
+    "title": "SAMSUNG MONITOR 27INCH CURVED qhd 2k LS27CG552EMXUE"
+   }
+  ],
+  "readable_sample": 0
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "woocommerce (store_api)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "30 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

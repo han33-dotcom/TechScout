@@ -2,7 +2,9 @@ name: Catalogue
 
 # The daily seller catalogue (#304). 01:00 UTC is 03:00 Beirut in winter (04:00 in summer).
 # 04:15 UTC runs the watchdog that alerts when the scheduled run had not finished by 06:00 Beirut.
-# Logs and the job summary show counts only: never catalogue rows or the connection string.
+# Logs and the job summary show counts only: never catalogue rows or connection strings.
+# Every shop request is booked in the shared ledger (#324). While an evaluation lock is active
+# (`catalog_store eval-lock`), both jobs skip cleanly: no run, no failure, no health alert.
 on:
   schedule:
     - cron: '0 1 * * *'
@@ -29,6 +31,8 @@ jobs:
       cancel-in-progress: false
     env:
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      TECHSCOUT_ACCOUNTING_URL: ${{ secrets.TECHSCOUT_ACCOUNTING_URL }}
+      TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
       GITHUB_TOKEN: ${{ github.token }}
       MODE: ${{ inputs.mode || 'daily' }}
       TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
@@ -39,31 +43,70 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Is an evaluation lock active?
+        id: lock
+        run: |
+          set +e
+          python -m app.scout.catalog_store eval-lock status
+          code=$?
+          set -e
+          if [ "$code" -eq 3 ]; then
+            echo "locked=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::An evaluation lock is active; this catalogue run is skipped."
+            echo "Skipped: an evaluation lock is active (catalog_store eval-lock status)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then exit "$code"; fi
+          echo "locked=false" >> "$GITHUB_OUTPUT"
+      - name: Are the ledger settings present?
+        # Every shop request is booked in the shared ledger: without it nothing is read (fail-closed).
+        # Stopping here starts no catalogue run, so no health check runs and no alert is raised.
+        if: steps.lock.outputs.locked == 'false'
+        run: |
+          if [ -z "$TECHSCOUT_ACCOUNTING_URL" ] || [ -z "$TECHSCOUT_ACCOUNTING_PROJECT" ]; then
+            echo "Stopped: ledger secrets missing. Set the TECHSCOUT_ACCOUNTING_URL secret and the TECHSCOUT_ACCOUNTING_PROJECT variable." >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Ledger secrets missing: set the TECHSCOUT_ACCOUNTING_URL secret and the TECHSCOUT_ACCOUNTING_PROJECT variable."
+            exit 1
+          fi
       - name: Start the run
         id: begin
+        if: steps.lock.outputs.locked == 'false'
         run: echo "run_id=$(python -m app.scout.catalog_store begin --mode "$MODE" --trigger "$TRIGGER")" >> "$GITHUB_OUTPUT"
       - name: Download the latest snapshots
+        if: steps.lock.outputs.locked == 'false'
         run: python -m app.scout.catalog_store fetch var/scout-catalog
       - name: Refresh the shops
         # A shop that fails keeps its last snapshot; the report says which shops were read.
+        if: steps.lock.outputs.locked == 'false'
         timeout-minutes: ${{ inputs.mode == 'catch-up' && 320 || 150 }}
         continue-on-error: true
         run: |
           flag=""
           if [ "$MODE" = "catch-up" ]; then flag="--catch-up"; fi
           mkdir -p var
-          python -m app.scout.catalog refresh $flag > var/catalog-report.jsonl
+          python -m app.scout.catalog refresh $flag --run "${{ steps.begin.outputs.run_id }}" > var/catalog-report.jsonl
       - name: Publish the snapshots
+        id: publish
         if: always() && steps.begin.outcome == 'success'
-        run: >-
-          python -m app.scout.catalog_store publish var/scout-catalog
-          --run "${{ steps.begin.outputs.run_id }}" --report var/catalog-report.jsonl
-          --summary "$GITHUB_STEP_SUMMARY"
+        # Exit 3: an evaluation lock started during the run. Nothing is published; that is not a failure.
+        run: |
+          set +e
+          python -m app.scout.catalog_store publish var/scout-catalog \
+            --run "${{ steps.begin.outputs.run_id }}" --report var/catalog-report.jsonl \
+            --summary "$GITHUB_STEP_SUMMARY"
+          code=$?
+          set -e
+          if [ "$code" -eq 3 ]; then
+            echo "locked=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::An evaluation lock started during the run; nothing was published."
+            exit 0
+          fi
+          exit "$code"
       - name: Health checks
-        if: always() && steps.begin.outcome == 'success'
+        if: always() && steps.begin.outcome == 'success' && steps.publish.outputs.locked != 'true'
         run: python -m app.scout.catalog_health check --run "${{ steps.begin.outputs.run_id }}"
       - name: Prune old runs
-        if: always() && steps.begin.outcome == 'success'
+        if: always() && steps.begin.outcome == 'success' && steps.publish.outputs.locked != 'true'
         run: python -m app.scout.catalog_store prune
 
   deadline:
@@ -73,6 +116,7 @@ jobs:
     env:
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
       GITHUB_TOKEN: ${{ github.token }}
+      LEDGER_SET: ${{ secrets.TECHSCOUT_ACCOUNTING_URL != '' && (vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT) != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -80,5 +124,8 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: python -m pip install -r requirements.txt
+      # The watchdog also excuses a lock that was active earlier today (catalog_health deadline).
       - name: Was the scheduled run finished by 06:00 Beirut?
+        # Without the ledger settings no run could start; that is reported by the refresh job, not alerted.
+        if: env.LEDGER_SET == 'true'
         run: python -m app.scout.catalog_health deadline

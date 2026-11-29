@@ -437,6 +437,8 @@ accounting_entries = Table(
     Index('ix_accounting_entries_job', 'job_id'),
     Index('ix_accounting_entries_status_expires', 'status', 'expires'),
     Index('ix_accounting_entries_source_created', 'source', 'created'),
+    # Last-minute shop counts look reads up by time across all shops (catalogue bookings, #324).
+    Index('ix_accounting_entries_created', 'created'),
 )
 
 # Automatic retailer onboarding (app.onboarding, issue #99). The guard row serializes
