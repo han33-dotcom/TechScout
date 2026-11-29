@@ -1,0 +1,165 @@
+{
+ "contract": 1,
+ "shop_id": "primeleb",
+ "name": "PrimeLeb",
+ "origin": "https://primeleb.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/30-primeleb",
+ "checked_at": "2026-11-29T19:41:57Z",
+ "pages": [
+  {
+   "url": "https://primeleb.com/",
+   "sha256": "d908e7503729c861cd88a7a90d33076b1cd5d9ddbf53bfe0d3619799e7534370",
+   "read_at": "2026-11-29T19:42:05Z"
+  },
+  {
+   "url": "https://primeleb.com/about",
+   "sha256": "f28c364b3b435d820fd2814832b2df33979d2a90f0dfdf543c340fbd2a26713e",
+   "read_at": "2026-11-29T19:42:07Z"
+  },
+  {
+   "url": "https://primeleb.com/contact",
+   "sha256": "3b4ab03f61930a7fb97a3518c8e4f7aba6a36102832e46d00c8022e47d97a7db",
+   "read_at": "2026-11-29T19:42:09Z"
+  }
+ ],
+ "detected": {
+  "platform": "html",
+  "robots": "allow",
+  "hint": "magento"
+ },
+ "robots": {
+  "listing_url": "https://primeleb.com/product/69551858100049",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://primeleb.com/",
+    "quote": "+961 76 411 722",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://primeleb.com/about",
+    "quote": "+961 76 411 722",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://primeleb.com/contact",
+    "quote": "+961 76 411 722",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://primeleb.com/product/logitech-combo-touch-ipad-pro-12-9-inch-5th-generation",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://primeleb.com/product/cepter-ultra-27-full-hd-240hz-gaming-monitor-model-c27ultra",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://primeleb.com/product/marshall-minor-iii-true-wireless-in-ear-headphones-black",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://primeleb.com/",
+    "quote": "Home & Electronics in Lebanon $5 delivery all over Lebanon. Free delivery on orders",
+    "where": "text"
+   },
+   {
+    "url": "https://primeleb.com/about",
+    "quote": "About Us | PrimeLeb $5 delivery all over Lebanon. Free delivery on orders",
+    "where": "text"
+   },
+   {
+    "url": "https://primeleb.com/contact",
+    "quote": "Contact Us | PrimeLeb $5 delivery all over Lebanon. Free delivery on orders",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "sitemap",
+  "counted": 247,
+  "in_categories": 127,
+  "sample": [
+   {
+    "url": "https://primeleb.com/product/logitech-combo-touch-ipad-pro-12-9-inch-5th-generation",
+    "title": "Logitech Combo Touch iPad Pro 12.9-inch (5th Generation) | PrimeLeb"
+   },
+   {
+    "url": "https://primeleb.com/product/cepter-ultra-27-full-hd-240hz-gaming-monitor-model-c27ultra",
+    "title": "Cepter Ultra 27\" Full HD 240hz gaming monitor | PrimeLeb"
+   },
+   {
+    "url": "https://primeleb.com/product/marshall-minor-iii-true-wireless-in-ear-headphones-black",
+    "title": "Marshall Minor III True Wireless In-Ear Headphones, Black | PrimeLeb"
+   }
+  ],
+  "readable_sample": 3
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "html (sitemap)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "127 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

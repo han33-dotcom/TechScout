@@ -1,0 +1,209 @@
+{
+ "contract": 1,
+ "shop_id": "as_store",
+ "name": "AS Store",
+ "origin": "https://store.as.com.lb",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/9-as-store",
+ "checked_at": "2026-11-29T19:41:57Z",
+ "pages": [
+  {
+   "url": "https://store.as.com.lb/",
+   "sha256": "e196cf3230fdbdb05f20e1805b48c03d380440c38bb988f0b32bedb236ba3e48",
+   "read_at": "2026-11-29T19:42:05Z"
+  },
+  {
+   "url": "https://store.as.com.lb/pages/contact",
+   "sha256": "2efcf82899c0c726e199f9af381cba8fde8949ddcfc03e0744dbe90a806c9148",
+   "read_at": "2026-11-29T19:42:07Z"
+  },
+  {
+   "url": "https://store.as.com.lb/pages/shipping",
+   "sha256": "80583ca8a12e0ad93b0e7bb49edacd660f8d4045454cef0272a1f843e99122d6",
+   "read_at": "2026-11-29T19:42:09Z"
+  },
+  {
+   "url": "https://store.as.com.lb/pages/about",
+   "sha256": "dc605e70b6655a0cba30ff1429e55c81296e6d3946841d3058d909d421faed96",
+   "read_at": "2026-11-29T19:42:11Z"
+  },
+  {
+   "url": "https://store.as.com.lb/faq",
+   "sha256": "e085a497733c33ead45ee11e92b40a4ea73b6e492922985e366778f366fdd445",
+   "read_at": "2026-11-29T19:42:13Z"
+  },
+  {
+   "url": "https://store.as.com.lb/pages/terms",
+   "sha256": "6d6c01a0e1ff963647c9748b76abcac125c384674aa9123fdc9840c7ce41a0f2",
+   "read_at": "2026-11-29T19:42:15Z"
+  }
+ ],
+ "detected": {
+  "platform": "html",
+  "robots": "allow",
+  "hint": "custom"
+ },
+ "robots": {
+  "listing_url": "https://store.as.com.lb/product/air2u-wireless-mobile-eyes-hd",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "domain",
+    "url": "https://store.as.com.lb/",
+    "quote": "store.as.com.lb",
+    "where": "url"
+   },
+   {
+    "kind": "phone",
+    "url": "https://store.as.com.lb/",
+    "quote": "+961 70 123 923",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://store.as.com.lb/",
+    "quote": "2027 From everyone at AS Store. Shop Christmas gifts Visit us in Kferhata, Zgharta, North Lebanon . Open Monday to Friday 9:00 AM to 5:00 PM, and Saturday 9:0",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://store.as.com.lb/pages/contact",
+    "quote": "+961 70 123 923",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://store.as.com.lb/pages/contact",
+    "quote": "on WhatsApp Phone +961 70 123 923 Email orders@as.com.lb Address Kferhata, Zgharta, North Lebanon Opening hours Monday to Friday : 9:00 AM to 5:00 PM Saturday",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://store.as.com.lb/pages/shipping",
+    "quote": "+961 70 123 923",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://store.as.com.lb/pages/shipping",
+    "quote": "Returning a product is free. You bring it back to us in person at Kferhata, Zgharta, North Lebanon , so there is nothing to pay to make the return, and nothing",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://store.as.com.lb/product/promate-takt-over-ear-wireless-headphones-midnight",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://store.as.com.lb/product/hollyland-lark-m2-wireless-microphone-for-iphone-compact-apple-audio-kit",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   },
+   {
+    "url": "https://store.as.com.lb/product/apple-iphone-18-pro-max-512gb-blue-mjxw4",
+    "quote": "\"priceCurrency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://store.as.com.lb/pages/shipping",
+    "quote": "August 26, 2026 AS Store delivers across Lebanon. This page explains",
+    "where": "text"
+   },
+   {
+    "url": "https://store.as.com.lb/pages/about",
+    "quote": "Delivered nationwide Fast delivery to your door anywhere in Lebanon, carefully packed and",
+    "where": "text"
+   },
+   {
+    "url": "https://store.as.com.lb/faq",
+    "quote": "2008. Visit AS Company → Delivery Does AS Store deliver across Lebanon? Yes — AS Store delivers",
+    "where": "text"
+   },
+   {
+    "url": "https://store.as.com.lb/pages/terms",
+    "quote": "to your account. 7 . Delivery We deliver across Lebanon, normally within 2–5",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "sitemap",
+  "counted": 239,
+  "in_categories": 160,
+  "sample": [
+   {
+    "url": "https://store.as.com.lb/product/promate-takt-over-ear-wireless-headphones-midnight",
+    "title": "Promate Takt Over-Ear Wireless Headphones (Midnight) | AS Store"
+   },
+   {
+    "url": "https://store.as.com.lb/product/hollyland-lark-m2-wireless-microphone-for-iphone-compact-apple-audio-kit",
+    "title": "Hollyland Lark M2 Wireless Microphone for iPhone – Compact Apple Audio Kit | AS Store"
+   },
+   {
+    "url": "https://store.as.com.lb/product/apple-iphone-18-pro-max-512gb-blue-mjxw4",
+    "title": "Apple iPhone 18 Pro Max 512GB Blue – MJXW4 | AS Store"
+   }
+  ],
+  "readable_sample": 3
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, domain, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "html (sitemap)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "160 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

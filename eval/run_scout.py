@@ -2,6 +2,8 @@
 
     python eval/run_scout.py acceptance/scout/requests/development.json --out var/scout-eval/dev [--ids D01 D03]
     python eval/run_scout.py <requests.json> --out <dir> --arm A B C D
+    python eval/run_scout.py <requests.json> --out <dir> --search live      # live-first, for comparison (#305)
+    python eval/run_scout.py <requests.json> --out <dir> --catalog-run <id> # an eval lock's pinned catalogue run
 
 Arms (buyer-flow designs, all on the same tools and the same deterministic checker):
     A  the single agent loop (app.scout.agent)
@@ -9,6 +11,12 @@ Arms (buyer-flow designs, all on the same tools and the same deterministic check
     C  the team: an orchestrator agent directing a search agent and verifier agents
     D  arm B, searching the local full catalog (var/scout-catalog-full) instead of live shop search
     E  arm B with one extra model call that picks which search leads to open
+
+Search is catalogue-first (#305): shops with a fresh snapshot in var/scout-catalog are searched there and
+the rest are asked live. Before the first run the local catalogue is brought up to date with
+``catalog_store fetch`` (the latest when the local copy is missing or stale, or the ``--catalog-run`` given).
+``--search live`` is the earlier live-first search. Every report records the catalogue run id and each
+shop's snapshot age (``catalog``).
 
 Runs are sequential (one buyer ledger job each). With several arms, each request runs on every arm
 back to back, in a rotating order, and reports go to <out>/<arm>/<id>.json. Each report is the full
@@ -50,9 +58,11 @@ def load_requests(path: Path) -> list[dict]:
     raise ValueError('unknown request file format')
 
 
-def build(arm: str, providers: dict, scope: str, weights=None):
+def build(arm: str, providers: dict, scope: str, weights=None, *, catalog_first: bool = True, snapshot=None):
     web = SafeWeb()
-    search = ShopSearch(web, local_dir=LOCAL_CATALOG if arm == 'D' else None, weights=weights)
+    search = ShopSearch(web, local_dir=LOCAL_CATALOG if arm == 'D' else None, weights=weights,
+                        catalog_first=catalog_first)
+    search.snapshot_status = snapshot
     if arm == 'A':
         agent = ScoutAgent(providers['loop'], web=web, search=search, budget_factory=ledger_budget,
                            config=RunConfig(), scope=scope)
@@ -98,6 +108,11 @@ def main(argv=None) -> int:
     p.add_argument('--scope', default='listed', choices=['listed', 'total'],
                    help='listed = buyer contract v2, the listed price before VAT and delivery (the default; arms B, '
                         'C and D always use it). total = the contract v1 rule, for reproducing earlier results')
+    p.add_argument('--search', default='catalogue', choices=['catalogue', 'live'],
+                   help='catalogue = the daily catalogue first, live only without a fresh snapshot (the default); '
+                        'live = the earlier live-first search, for the comparison on #305')
+    p.add_argument('--catalog-run', default=None,
+                   help='put this catalogue run in var/scout-catalog before the first run (an evaluation lock)')
     args = p.parse_args(argv)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -105,8 +120,15 @@ def main(argv=None) -> int:
     if set(args.arm) - {'A'}:
         # Small allowances keep each call's ledger reservation small; 26 s leaves room for the ledger steps.
         providers.update(planner=make_provider(20_000, 1_200, 22), verifier=make_provider(28_000, 1_800, 26))
-    warm = ShopSearch(SafeWeb(), local_dir=LOCAL_CATALOG if 'D' in args.arm else None)
-    print(json.dumps(dict(arms=args.arm, scope=args.scope, indexes_loaded=warm.warm())), flush=True)
+    catalog_first = args.search == 'catalogue'
+    warm = ShopSearch(SafeWeb(), local_dir=LOCAL_CATALOG if 'D' in args.arm else None, catalog_first=catalog_first)
+    try:
+        snapshot = warm.ensure_snapshot(args.catalog_run)
+    except RuntimeError as exc:   # a pinned run that cannot be put in place: no run on another catalogue
+        print(json.dumps(dict(stopped=str(exc))), flush=True)
+        return 1
+    print(json.dumps(dict(arms=args.arm, scope=args.scope, search=args.search, catalogue=snapshot,
+                          indexes_loaded=warm.warm())), flush=True)
     rows = []
     wanted = [r for r in load_requests(Path(args.requests)) if not args.ids or r['id'] in args.ids]
     for n, req in enumerate(wanted):
@@ -115,7 +137,7 @@ def main(argv=None) -> int:
             folder = out / arm if len(args.arm) > 1 else out
             folder.mkdir(parents=True, exist_ok=True)
             stamp = time.strftime('%Y%m%dT%H%M%S', time.gmtime())
-            runner = build(arm, providers, args.scope, warm.weights)
+            runner = build(arm, providers, args.scope, warm.weights, catalog_first=catalog_first, snapshot=snapshot)
             request = dict(req, run_id=f"scout-{req['id'].lower()}-{arm.lower()}-{stamp}")
             try:
                 result = runner.run(request)
@@ -124,7 +146,7 @@ def main(argv=None) -> int:
                 rows.append(row)
                 print(json.dumps(row, ensure_ascii=False), flush=True)
                 continue
-            report = dict(result.public(), arm=arm, scope='listed' if arm != 'A' else args.scope)
+            report = dict(result.public(), arm=arm, scope='listed' if arm != 'A' else args.scope, search=args.search)
             (folder / f"{req['id']}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str),
                                                       encoding='utf-8')
             row = summary_row(arm, req, result)
