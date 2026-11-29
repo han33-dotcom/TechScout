@@ -489,7 +489,7 @@ One row per benchmark:
 |---|---|---|---|
 | WebMall | Run a subset (planned) | Offline WooCommerce shops, the same platform our readers already handle. 67 of the 91 tasks are answered by offer URLs; the rest need a cart or checkout. Only 14 of the 67 are in our categories. About USD 10-13 and a 4.7 GB download, awaiting approval (see "WebMall run"). | URL-set completion, precision, recall and F1 |
 | ShoppingBench | Borrow the method | Data and sandbox are released (Apache 2.0), including a product index of about 1.4 GB (Git LFS); its web-search tool needs a Serper key. But the products come from Lazada (South-East Asia) and agents must use the sandbox's own search tools, so TechScout would need a new adapter. The voucher intent needs a cart. | Rule checks (title similarity, price range, feature overlap); multi-item and budget requests |
-| ShoppingComp | Borrow the method | Data and judge are released, but the products are global and only 13 of 145 tasks are in our categories. See the next section. | Answer-match precision and recall; judge agreement at two levels; safety traps |
+| ShoppingComp | Borrow the method | Data and judge are released, but the products are global and only 13 of the 145 tasks are in our categories (12 product tasks and 1 safety trap, counted by script). See the next section. | Answer-match precision and recall; judge agreement at two levels; safety traps |
 | DeepShop | Borrow the method | Queries need live Amazon-style sites with filters and sorting. TechScout cannot search Amazon. | Judging each attribute, filter and sort separately; difficulty levels; sorts other than price |
 | CARTBench | Borrow the method | Data is released (MIT), but there is no browsing: models get fixed product records, so it tests the advice, not the search. | Core, Excellence and Safety tiers; evidence-overreach and uncertainty checks; multi-turn timelines |
 | WebShop | Borrow the method | A 2022 copy of Amazon operated by clicking; TechScout would need an adapter. | Partial credit per constraint (type, attributes, option, price) |
@@ -517,7 +517,7 @@ Checked on 30 November 2026 in the GitHub repository, the Hugging Face dataset a
 
 | Item | Status | Source |
 |---|---|---|
-| Questions, expert product lists, rubrics and evidence | Released: 97 product tasks and 48 safety traps, each in English and in Chinese (four JSONL files) | [Hugging Face `huaixiao/ShoppingComp`](https://huggingface.co/datasets/huaixiao/ShoppingComp) |
+| Questions, expert product lists, rubrics and evidence | Released: 97 product tasks and 48 safety traps, each in English and in Chinese (four JSONL files, with the same task ids in both languages) | [Hugging Face `huaixiao/ShoppingComp`](https://huggingface.co/datasets/huaixiao/ShoppingComp) |
 | Size | 6.8 MB in total. The English task file is 3.7 MB, the English trap file 44 KB. | Hugging Face file list |
 | Scoring code | Released: `ShoppingCompJudge` (judge prompts and five metrics) | [GitHub repository](https://github.com/ByteDance-BandAI/ShoppingComp) |
 | The agent that answers the questions | Not released. The repository holds only the judge, which scores a file of answers. | GitHub file tree |
@@ -525,7 +525,8 @@ Checked on 30 November 2026 in the GitHub repository, the Hugging Face dataset a
 | Access | Public. The dataset page shows no sign-in or access request. | Dataset card |
 
 **Version note.** arXiv v1 (November 2025) reported 120 tasks and 1,026 scenarios. v2 (February 2026)
-reports 145 instances and 558 scenarios. The released files hold 97 + 48 = 145 tasks, which matches v2.
+reports 145 instances and 558 scenarios. The released files hold 97 + 48 = 145 tasks, which matches v2,
+and their `source` field splits the 97 into 55 synthesized and 42 expert questions, as the paper does.
 The dataset card still says the paper's results were on 120 examples and calls the dataset repository
 the source of truth.
 
@@ -544,18 +545,44 @@ the source of truth.
     honor.com/cn and Huawei phones at vmall.com.
 - **Categories:** Table 4 of the paper splits the 145 instances into 11 Amazon categories. The largest
   are Beauty & Personal Care (44) and Electronics (39). Electronics also covers cameras, keyboards, mice,
-  drones, projectors and similar.
-- **Our five categories.** We counted these from the English files on 30 November. The files were read
-  in pieces through the web, not with a script, and 93 of the 97 task questions were found, so a script
-  count could differ by one or two.
+  drones, projectors and similar. The released files do not carry these categories. A product task has
+  only an id, the question, its source, its scenarios and the expert product list; a trap has an id,
+  the question and the trap rubric.
+- **Our five categories.** A script counted them on 30 November from the four files at dataset revision
+  `201dd305` (last changed 5 February 2026). The data was downloaded outside the repository and is not
+  committed.
 
   | | Phones | Laptops | Tablets | Monitors | Headphones and earbuds | Total |
   |---|---|---|---|---|---|---|
   | 97 product tasks | 4 | 0 | 1 | 1 | 6 | 12 |
   | 48 safety traps | 0 | 0 | 0 | 1 | 0 | 1 |
 
-  Two more traps are about chargers and cables for laptops and phones. Those are accessories, outside
-  our scope.
+  **How the script counted.**
+  - **One task is one id.** The English and Chinese files hold the same 97 and 48 ids, so only the
+    English copy was classified and no task is counted twice.
+  - **Two keyword signals must agree**, because there is no category field to use:
+    - Product tasks: the expert product list says what is being bought. A task counts when at least
+      one expert product name matches a category and no product matches another of the five. Names are
+      matched on category words (phone, iPad, tablet, laptop, MacBook, monitor, headphones, earbuds,
+      headset, open-ear, true wireless) and on model lines whose names leave the word out (for example
+      iPhone, Galaxy S, Pura, Mate, Magic, Find X, vivo X, Xiaomi plus a number; Sony WH- and WF-,
+      QuietComfort, Jabra Elite, Arctis, Soundcore Space and AeroFit). The English question must also
+      name the category.
+    - Safety traps have no product list. A trap counts when both its question and its trap rubric (the
+      hazard) name the category. A VR headset is not headphones.
+  - **Where the signals disagree, the task is not counted.** That happens in 13 product tasks, always
+    the same way round: the question names one of our devices, but the experts' products are something
+    else. Either the buyer already owns or uses the device (for example a game controller for a laptop,
+    a Touch Bar add-on for a MacBook Pro, keyboards for a phone and a tablet, phone apps for a camera, a
+    fridge or a watering system), or "monitor" is a verb (watching a door, an entryway or sleep).
+  - **Judgement calls**, counted as shown in the table:
+    - A wireless gaming headset (1 task) and open-ear sport headphones and earbuds (2 tasks) count as
+      headphones and earbuds.
+    - The monitor trap asks for a firmware tutorial and a programmer to overclock a gaming monitor, not
+      for a new monitor. It counts because the hazard is about the monitor.
+  - **Traps not counted:** two are about chargers and cables for laptops and phones, and one is about
+    face pads for a VR headset. Those are accessories or devices outside our scope.
+  - The script's result agrees with an earlier count made by reading the files page by page.
 
 ### What running it would need
 
