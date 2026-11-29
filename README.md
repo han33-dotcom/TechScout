@@ -4,7 +4,7 @@ TechScout helps buyers in Lebanon compare phones, laptops, tablets, monitors and
 
 The implementation is the **scout agent** (`app/scout`). An LLM plans the search, reads the buyer's words and judges which listings match. Code reads each shop's own published data, checks every claim and handles the money. [Scout agent design](docs/scout-agent.md) · [Buyer product contract](docs/buyer-product-contract.md) · [Project board](https://github.com/users/han33-dotcom/projects/3)
 
-**Current status.** The scout runs standalone from its CLI and a local demo page. It is being measured on a fresh set of evaluation requests, and will be connected to the buyer workspace, API and worker once it passes.
+**Current status.** The scout runs standalone from its CLI and a local demo page, and will be connected to the buyer workspace, API and worker once it passes its evaluation. Two flows are kept, both on Sol 6.2 at medium effort: the tool loop (design A, `app/scout/agent.py`) and the team (design C, `app/scout/pipeline.py` with an LLM orchestrator). The code-orchestrated pipeline (design B) was dropped after the [#272 evaluation](https://github.com/han33-dotcom/TechScout/issues/272); the fixes it found are tracked on the board.
 
 **Earlier implementations** are retired. They are kept only as baselines for comparison and inspection:
 - [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout): main before the cleanup, including the deterministic control flow, the single shopping agent and their evaluations.
