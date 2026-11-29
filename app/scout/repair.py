@@ -198,17 +198,26 @@ class RepairGitHub(GitHub):
     def get_comment(self, comment_id: int) -> dict:
         return self._comment(self._call('GET', f'/repos/{self.repo}/issues/comments/{int(comment_id)}'))
 
+    @staticmethod
+    def _pull(p: dict) -> dict:
+        return dict(number=p.get('number'), head=(p.get('head') or {}).get('ref') or '', state=p.get('state'),
+                    url=p.get('html_url'), merged=bool(p.get('merged_at')), closed_at=p.get('closed_at'))
+
     def pulls(self) -> list[dict]:
         out = []
         for page in (1, 2, 3):
             q = urllib.parse.urlencode(dict(state='all', per_page=100, page=page, sort='created', direction='desc'))
             batch = self._call('GET', f'/repos/{self.repo}/pulls?{q}')
-            out += [dict(number=p.get('number'), head=(p.get('head') or {}).get('ref') or '', state=p.get('state'),
-                         url=p.get('html_url'), merged=bool(p.get('merged_at')), closed_at=p.get('closed_at'))
-                    for p in batch]
+            out += [self._pull(p) for p in batch]
             if len(batch) < 100:
                 break
         return out
+
+    def pulls_from(self, branch: str) -> list[dict]:
+        """Every pull request, open or closed, whose head is this repository's ``branch``."""
+        owner = self.repo.split('/', 1)[0]
+        q = urllib.parse.urlencode(dict(state='all', head=f'{owner}:{branch}', per_page=10))
+        return [self._pull(p) for p in self._call('GET', f'/repos/{self.repo}/pulls?{q}')]
 
     def create_pull(self, *, title: str, body: str, head: str, base: str) -> dict:
         pr = self._call('POST', f'/repos/{self.repo}/pulls',
@@ -221,10 +230,12 @@ def github_from_env() -> RepairGitHub | None:
     return RepairGitHub(token, repo) if token and repo else None
 
 
-def already_handled(alert: Alert, github, issue: int | None, *, now: datetime, git=None) -> str | None:
-    """Why this alert needs no new work: a PR or branch for it, an open repair of the same shop and check,
-    one a person rejected (closed unmerged) in the last REJECTED_DAYS, or a repair comment already on the
-    issue. None when it is new."""
+def already_handled(alert: Alert, github, issue: int | None, *, now: datetime) -> str | None:
+    """Why this alert needs no new work: a PR for it, an open repair of the same shop and check, one a
+    person rejected (closed unmerged) in the last REJECTED_DAYS, or a repair comment already on the issue.
+    None when it is new. A pushed repair branch with no pull request is not a reason to skip: an attempt
+    pushed it and then could not open the pull request, so ``Repairer.recover_branch`` deletes it and the
+    repair runs again."""
     prefix = f'repair/{alert.shop_id}-{alert.check}-'
     for pr in github.pulls():
         if pr['head'] == alert.branch:
@@ -237,8 +248,6 @@ def already_handled(alert: Alert, github, issue: int | None, *, now: datetime, g
         if not pr.get('merged') and closed and now - closed < timedelta(days=REJECTED_DAYS):
             return (f"pull request #{pr['number']} for this shop's {alert.check} was closed unmerged on "
                     f'{closed:%Y-%m-%d}; not proposed again for {REJECTED_DAYS} days')
-    if git is not None and git('ls-remote', '--heads', 'origin', alert.branch).strip():
-        return 'the repair branch already exists'
     if issue is not None:
         marker = alert.marker()
         for c in github.comment_records(issue, since=now - timedelta(days=30)):
@@ -1025,10 +1034,39 @@ class Repairer:
                 return Outcome(alert, 'skipped', f'the evaluation lock could not be checked ({type(exc).__name__})')
             if lock:
                 return Outcome(alert, 'skipped', f"evaluation lock #{lock.get('issue')} is active; no repairs until it ends")
+        replaced = False
         if self.github is not None and not self.dry_run:
-            why = already_handled(alert, self.github, self.issue, now=now, git=self.git)
+            why = already_handled(alert, self.github, self.issue, now=now)
             if why:
                 return Outcome(alert, 'skipped', why)
+            try:
+                why, replaced = self.recover_branch(alert)
+            except RepairError as exc:
+                return Outcome(alert, 'failed', 'an earlier attempt left the repair branch without a pull request, '
+                                                f'and it could not be deleted ({exc})')
+            if why:
+                return Outcome(alert, 'skipped', why)
+        out = self._diagnose(alert, entry, text, now)
+        if replaced:
+            out.reason = (f'{out.reason}; the repair branch an earlier attempt pushed without a pull request '
+                          'was deleted first')
+        return out
+
+    def recover_branch(self, alert: Alert) -> tuple[str | None, bool]:
+        """The alert's repair branch on the remote, if any. With a pull request from it (``pulls`` lists
+        only the latest ones), the alert is handled. Without one, an earlier attempt pushed it and could
+        not open the pull request: it is this repair's own branch, so it is deleted and the repair runs
+        again. Returns a reason to skip, and whether a branch was deleted."""
+        if self.git is None or not self.git('ls-remote', '--heads', 'origin', alert.branch).strip():
+            return None, False
+        found = self.github.pulls_from(alert.branch)
+        if found:
+            return f"pull request #{found[0]['number']} already handles this alert", False
+        self.git('push', 'origin', '--delete', alert.branch)
+        return None, True
+
+    def _diagnose(self, alert: Alert, entry: dict, text: str, now: datetime) -> Outcome:
+        """Read the shop, ask the model, check its answer; then comment or open a pull request."""
         try:
             provider = self.provider_factory()
         except Exception as exc:  # noqa: BLE001 - InferenceUnavailable, ProviderUnavailable: nothing was sent
@@ -1151,7 +1189,10 @@ class Repairer:
             git('add', '-A', '--', REGISTRY.as_posix(), FIXTURES.as_posix())
             git('commit', '-m', title, '-m', f'Catalogue health alert {alert.line()}')
             git('push', 'origin', alert.branch)
-            pr = self.github.create_pull(title=title, body=body, head=alert.branch, base=start)
+            try:
+                pr = self.github.create_pull(title=title, body=body, head=alert.branch, base=start)
+            except Exception as exc:  # noqa: BLE001 - reported by HTTP status or type only
+                return self._not_opened(alert, out, body, exc)
             out.url, out.body = pr['url'], body
             return out, True
 
@@ -1173,6 +1214,31 @@ class Repairer:
             return replace(result, status='failed',
                            reason=f'{result.reason}; then {stuck}, so the working tree may not be clean')
         return result
+
+    def _not_opened(self, alert: Alert, out: Outcome, body: str, exc: Exception) -> tuple[Outcome, bool]:
+        """The branch is pushed, but creating its pull request failed. If GitHub shows a pull request from
+        the branch after all, it is kept. If GitHub answered with an error and shows none, the failure is
+        confirmed: the pushed branch is deleted, so a later attempt is not skipped because of it. When the
+        outcome is unknown (no answer, or the lookup failed) the branch is kept; the next attempt finds it
+        without a pull request and replaces it (``recover_branch``)."""
+        what = f'HTTP {exc.code}' if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
+        try:
+            found = self.github.pulls_from(alert.branch)
+        except Exception:  # noqa: BLE001 - unknown, so the branch stays
+            found = None
+        if found:
+            out.url, out.body = found[0]['url'], body
+            return out, True
+        if found is not None and isinstance(exc, urllib.error.HTTPError):
+            try:
+                self.git('push', 'origin', '--delete', alert.branch)
+            except RepairError:
+                return replace(out, status='failed', reason=f'GitHub refused the pull request ({what}) and the pushed '
+                               'branch could not be deleted; the next attempt deletes it and starts again'), False
+            return replace(out, status='failed', reason=f'GitHub refused the pull request ({what}); the pushed branch '
+                           'was deleted, so the alert can be retried'), False
+        return replace(out, status='failed', reason=f'the pull request was not confirmed ({what}); the pushed branch '
+                       'was kept, and the next attempt replaces it if no pull request exists'), False
 
     def _leave_branch(self, branch: str, start: str, base_commit: str, restore: Callable[[], None], *,
                       keep: bool) -> None:

@@ -22,6 +22,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest import mock
+import urllib.error
 
 import httpx2
 from pydantic import ValidationError
@@ -179,9 +180,14 @@ class FakeGitHub:
     def pulls(self):
         return self.pulls_
 
+    def pulls_from(self, branch):
+        return [p for p in self.pulls_ if p['head'] == branch]
+
     def create_pull(self, *, title, body, head, base):
         self.created.append(dict(title=title, body=body, head=head, base=base))
-        return dict(number=400, url='https://github.com/example/repo/pull/400')
+        pr = dict(number=400, url='https://github.com/example/repo/pull/400')
+        self.pulls_.append(dict(pr, head=head, state='open'))
+        return pr
 
     def comment(self, issue, body):
         self.posted.append((issue, body))
@@ -365,8 +371,6 @@ class Dedupe(unittest.TestCase):
         for kw, expected in cases:
             with self.subTest(expected=expected):
                 self.assertIn(expected, repair.already_handled(self.alert, FakeGitHub(**kw), 318, now=NOW))
-        self.assertIn('branch already exists', repair.already_handled(
-            self.alert, FakeGitHub(), 318, now=NOW, git=FakeGit(Path('.'), remote={self.alert.branch})))
 
     def test_new_alerts_pass(self):
         github = FakeGitHub(pulls=[dict(number=8, head='repair/alpha-row_count-r1', state='closed', url='u',
@@ -374,7 +378,7 @@ class Dedupe(unittest.TestCase):
                                    dict(number=7, head='repair/alpha-row_count-r0', state='closed', url='u',
                                         merged=False, closed_at='2026-11-20T09:00:00Z'),
                                    dict(number=9, head='repair/alpha-priced_share-r2', state='open', url='u')])
-        self.assertIsNone(repair.already_handled(self.alert, github, 318, now=NOW, git=FakeGit(Path('.'))))
+        self.assertIsNone(repair.already_handled(self.alert, github, 318, now=NOW))
 
 
 # ---- code checks on a proposal -------------------------------------------------------------------------
@@ -678,6 +682,93 @@ class Skips(RepairCase):
         github = FakeGitHub(pulls=[dict(number=12, head=alert.branch, state='open', url='u')])
         self.assertSkipped(alert, 'pull request #12 already handles this alert', github=github)
 
+    def test_a_pushed_branch_with_an_older_pull_request(self):
+        # pulls() lists only the latest pull requests; the branch's own lookup finds an older one.
+        alert = self.alert()
+        github = FakeGitHub()
+        github.pulls_from = lambda branch: [dict(number=99, head=branch, state='closed', url='u')]
+        self.assertSkipped(alert, 'pull request #99 already handles this alert', github=github,
+                           git=FakeGit(self.root, remote={alert.branch}))
+        self.assertNotIn('push', self.git.names())
+
+
+# ---- a pushed branch whose pull request was not opened ---------------------------------------------------
+def refused(code=403):
+    return urllib.error.HTTPError('https://api.github.com/repos/example/repo/pulls', code, 'refused', {}, None)
+
+
+class PullRequestFailures(RepairCase):
+    def test_a_refused_pull_request_deletes_the_pushed_branch(self):
+        alert = self.alert()
+        r = self.repairer([DISABLE])
+        self.github.create_pull = mock.Mock(side_effect=refused(403))
+        out = r.handle(alert)
+        self.assertEqual((out.status, out.reason), ('failed', 'GitHub refused the pull request (HTTP 403); the '
+                                                              'pushed branch was deleted, so the alert can be retried'))
+        pushed = self.git.commands.index(('push', 'origin', alert.branch))
+        self.assertEqual(self.git.commands[pushed + 1], ('push', 'origin', '--delete', alert.branch))
+        self.assertEqual(self.git.remote, set())
+        self.assertEqual(self.git.names()[-3:], ['checkout', 'reset', 'branch'])
+        self.assertEqual(self.registry_text(), REGISTRY)
+        self.assertIn('the pushed branch was deleted', repair.summary_markdown([out]))
+        self.assertIsNone(repair.already_handled(alert, self.github, 318, now=NOW))
+
+    def test_a_refused_pull_request_whose_branch_cannot_be_deleted(self):
+        alert = self.alert()
+        r = self.repairer([DISABLE], git=FakeGit(self.root, fail=[('push', 'origin', '--delete')]))
+        self.github.create_pull = mock.Mock(side_effect=refused(422))
+        out = r.handle(alert)
+        self.assertEqual(out.status, 'failed')
+        self.assertIn('(HTTP 422) and the pushed branch could not be deleted; the next attempt deletes it', out.reason)
+        self.assertEqual(self.git.remote, {alert.branch})
+
+    def test_an_unconfirmed_pull_request_keeps_the_branch_and_the_next_attempt_replaces_it(self):
+        alert = self.alert()
+        r = self.repairer([DISABLE, DISABLE])
+        self.github.create_pull = mock.Mock(side_effect=TimeoutError())
+        first = r.handle(alert)
+        self.assertEqual(first.status, 'failed')
+        self.assertIn('not confirmed (TimeoutError); the pushed branch was kept', first.reason)
+        self.assertEqual(self.git.remote, {alert.branch})
+        self.assertNotIn(('push', 'origin', '--delete', alert.branch), self.git.commands)
+        self.assertEqual(self.git.names()[-3:], ['checkout', 'reset', 'branch'])   # the local branch goes
+        # The branch has no pull request, so it does not count as handled: the next attempt replaces it.
+        self.assertIsNone(repair.already_handled(alert, self.github, 318, now=NOW))
+        del self.github.create_pull
+        second = r.handle(alert)
+        self.assertEqual(second.status, 'pr_opened', second.reason)
+        self.assertIn('pushed without a pull request was deleted first', second.reason)
+        pushes = [i for i, c in enumerate(self.git.commands) if c == ('push', 'origin', alert.branch)]
+        deleted = self.git.commands.index(('push', 'origin', '--delete', alert.branch))
+        self.assertEqual(len(pushes), 2)
+        self.assertTrue(pushes[0] < deleted < pushes[1])
+        self.assertEqual(self.github.created[-1]['head'], alert.branch)
+        self.assertEqual([j for j, _, _ in self.ledger.opened],
+                         [f'repair:chally:read_status:{self.run_id}:20261130:a{n}' for n in (1, 2)])
+
+    def test_a_pull_request_found_after_an_error_is_kept(self):
+        # GitHub opened the pull request but its answer was lost.
+        alert = self.alert()
+        r = self.repairer([DISABLE])
+
+        def lost(**kw):
+            FakeGitHub.create_pull(self.github, **kw)
+            raise TimeoutError()
+        self.github.create_pull = lost
+        out = r.handle(alert)
+        self.assertEqual((out.status, out.url), ('pr_opened', 'https://github.com/example/repo/pull/400'))
+        self.assertNotIn(('push', 'origin', '--delete', alert.branch), self.git.commands)
+        self.assertEqual(self.git.names()[-1], 'checkout')
+
+    def test_a_branch_that_cannot_be_replaced_is_reported(self):
+        alert = self.alert()
+        r = self.repairer([DISABLE], git=FakeGit(self.root, remote={alert.branch},
+                                                 fail=[('push', 'origin', '--delete')]))
+        out = r.handle(alert)
+        self.assertEqual(out.status, 'failed')
+        self.assertIn('left the repair branch without a pull request, and it could not be deleted', out.reason)
+        self.assertEqual((self.ledger.opened, self.provider.seen), ([], []))
+
 
 # ---- real git in a temporary repository ---------------------------------------------------------------------
 @unittest.skipIf(shutil.which('git') is None, 'git is not installed')
@@ -730,6 +821,16 @@ class RealGit(RepairCase):
         self.assertEqual(self.run_git('rev-parse', '--abbrev-ref', 'HEAD').strip(), 'main')
         self.assertEqual(self.run_git('status', '--porcelain'), '')
         self.assertEqual(self.registry_text(), REGISTRY)
+
+    def test_a_refused_pull_request_removes_the_pushed_branch(self):
+        alert = self.alert()
+        r = self.repairer([DISABLE], git=repair.git_runner(self.root))
+        self.github.create_pull = mock.Mock(side_effect=refused(403))
+        out = r.handle(alert)
+        self.assertEqual(out.status, 'failed')
+        self.assertIn('the pushed branch was deleted', out.reason)
+        self.assertEqual(self.run_git('ls-remote', '--heads', 'origin', alert.branch), '')
+        self.assertBackOnBase()
 
 
 # ---- the shared ledger ------------------------------------------------------------------------------------
@@ -898,6 +999,9 @@ class Client(unittest.TestCase):
         self.assertEqual(sent[-1][2]['draft'], False)
         self.assertEqual(gh.get_comment(9)['issue'], 318)
         self.assertEqual(gh.pulls(), [])
+        self.assertEqual(gh.pulls_from('repair/x-row_count-r1'), [])
+        self.assertIn('head=example%3Arepair%2Fx-row_count-r1', sent[-1][1])
+        self.assertIn('state=all', sent[-1][1])
         self.assertEqual(gh.comment_records(318, NOW), [])
         self.assertTrue(all('/merge' not in path for _, path, _ in sent))
         self.assertFalse(any('merge' in name for name in dir(repair.RepairGitHub)))

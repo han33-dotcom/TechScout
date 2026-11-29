@@ -26,7 +26,8 @@ triggers stay off until the repository variable `CATALOG_REPAIR_ENABLED` is `tru
 
 The agent skips:
 - whole-run alerts (`run_deadline`, or `shop_id` null), unknown shops and shops already disabled;
-- an alert that already has a repair pull request or branch, or a repair comment on the issue;
+- an alert that already has a repair pull request (open or closed) or a repair comment on the issue. A
+  pushed repair branch with no pull request does not count: see "Pushed but no pull request" below;
 - a shop and check that already have an open repair pull request from an earlier run, or one a person
   closed unmerged in the last 7 days.
 
@@ -62,6 +63,17 @@ wrote: `git checkout --force <base branch>`, `git reset --hard <base commit>`, a
 branch is deleted. This matters when the commit succeeded but the push failed: the index is left at the
 repair commit, and a plain checkout would refuse, leaving a dirty tree that blocks the later alerts of
 the scan. If the cleanup itself fails, the outcome says so.
+
+**Pushed but no pull request.** If the push works but GitHub does not open the pull request (it refuses,
+or Actions may not create pull requests), the agent first asks GitHub for a pull request from the branch:
+- one exists after all (the answer was lost): it is kept and reported as opened;
+- GitHub answered with an error and there is none: the failure is confirmed, so the pushed branch is
+  deleted (`git push origin --delete`) and the workflow summary says so. The alert can be retried;
+- the outcome is unknown (no answer, or the lookup failed): the branch is kept.
+
+A later attempt that finds the alert's repair branch on the remote looks up pull requests from it. If
+there is one, the alert is handled. If there is none, the branch is the repair's own leftover: it is
+deleted, the repair runs again, and the summary notes the deletion.
 
 ## What it can and cannot change
 
