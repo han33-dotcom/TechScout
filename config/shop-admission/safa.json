@@ -179,5 +179,187 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 474 rows, 474 priced, 108 priced in our categories (minimum 30)",
+   "rows": 474,
+   "priced": 474,
+   "priced_in_categories": 108,
+   "status": "ok",
+   "checked_at": "2026-11-29T22:35:30Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-29T22:36:36Z",
+   "results": [
+    {
+     "url": "https://safalb.com/product-xiaomi-a27q-gaming-monitor-1783",
+     "catalogue_price": "140.00",
+     "live_price": "140.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-lenovo-thinkcenter-m720q-tiny-desktop-pc-intel-i3-8th-gen-8gb-ram-256gb-ssd-1827",
+     "catalogue_price": "160.00",
+     "live_price": "160.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-dell-precision-5530-15-6-4k-touchscreen-laptop-core-i7-8850h-16gb-ram-512gb-ssd-nvidia-quadro-p1000-934",
+     "catalogue_price": "500.00",
+     "live_price": "500.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-hp-250-g9-15-6-fhd-laptop-intel-core-i5-1235u-16gb-ram-ssd-512gb-949",
+     "catalogue_price": "465.00",
+     "live_price": "465.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-acer-aspire-lite-al16-52p-16-laptop-intel-core-i5-1334u-8gb-ram-512gb-ssd-947",
+     "catalogue_price": "450.00",
+     "live_price": "450.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-hp-elitebook-840-g10-14-laptop-i5-1345u-16gb-ram-256gb-ssd-intel-iris-xe-graphics-1844",
+     "catalogue_price": "650.00",
+     "live_price": "650.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-oteeto-tab-11-pro-10-1-inch-display-tablet-862",
+     "catalogue_price": "71.00",
+     "live_price": "71.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-hp-elitebook-850-g6-15-6-laptop-core-i5-8th-gen-16gb-ram-256gb-ssd-1346",
+     "catalogue_price": "330.00",
+     "live_price": "330.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-dell-optiplex-7020-mff-desktop-pc-intel-core-i5-14th-gen-16gb-ram-512gb-ssd-1977",
+     "catalogue_price": "600.00",
+     "live_price": "600.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-lg-27-ultragear-fhd-165hz-gaming-monitor-27gq50f-b-650",
+     "catalogue_price": "180.00",
+     "live_price": "180.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-dell-latitude-5500-15-6-laptop-core-i5-8th-gen-16gb-ram-256gb-ssd-1581",
+     "catalogue_price": "280.00",
+     "live_price": "280.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-acer-aspire-7-a715-59g-58a8-15-6-notebook-full-hd-intel-core-i5-12450h-16gb-ram-512gb-ssd-nvidia-gef-1752",
+     "catalogue_price": "790.00",
+     "live_price": "790.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-dell-latitude-3590-15-6-laptop-core-i5-7th-gen-8gb-ram-256gb-ssd-1863",
+     "catalogue_price": "200.00",
+     "live_price": "200.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-lenovo-v15-g4-iru-15-6-laptop-intel-core-i5-13420h-8gb-ram-512gb-nvme-ssd-intel-uhd-graphics-870",
+     "catalogue_price": "600.00",
+     "live_price": "600.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-blackview-mp100-pro-mini-pc-intel-i5-12450h-16gb-ram-512gb-ssd-1982",
+     "catalogue_price": "499.00",
+     "live_price": "499.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-wiwu-airbuds-3-true-wireless-stereo-earbuds-1224",
+     "catalogue_price": "25.00",
+     "live_price": "25.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-dell-xps-9520-15-6-laptop-intel-core-i9-12900hk-32gb-ram-1tb-ssd-rtx-3050ti-4gb-1870",
+     "catalogue_price": "1999.00",
+     "live_price": "1999.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-acer-nitro-5-an515-58-73rs-15-6-fhd-144hz-gaming-laptop-core-i7-12650h-16gb-ram-512gb-nvme-rtx-4050-640",
+     "catalogue_price": "1020.00",
+     "live_price": "1020.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-hp-zbook-firefly-14-g8-mobile-workstation-14-laptop-core-i7-11th-gen-16gb-ram-256gb-ssd-1669",
+     "catalogue_price": "390.00",
+     "live_price": "390.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://safalb.com/product-hp-eliteone-800-g2-23-fhd-all-in-one-pc-intel-core-i5-6th-gen-8gb-ram-256gb-ssd-1426",
+     "catalogue_price": "250.00",
+     "live_price": "250.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    }
+   ]
+  }
  }
 }
