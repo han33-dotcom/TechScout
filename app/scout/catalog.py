@@ -195,19 +195,32 @@ def tie_break(q: list[str], words: set[str]) -> tuple[int, int]:
 
 ACCESSORY = {'case', 'cover', 'protector', 'glass', 'tempered', 'film', 'charger', 'cable', 'adapter', 'strap',
              'band', 'holder', 'stand', 'mount', 'skin', 'sleeve', 'pouch', 'tips', 'lens', 'replacement',
-             'battery', 'pen', 'stylus', 'keyboard', 'folio', 'wallet', 'magsafe', 'dock', 'hub', 'compatible'}
+             'battery', 'pen', 'stylus', 'keyboard', 'folio', 'wallet', 'magsafe', 'dock', 'hub', 'compatible',
+             # plurals and the grips and armour sold "for iPhone 17 Pro Max" (#305 final check)
+             'cases', 'covers', 'protectors', 'chargers', 'cables', 'adapters', 'straps', 'bands', 'skins',
+             'armor', 'armour', 'grip', 'kickstand', 'bumper'}
+
+
+def accessory_factor(wanted: set[str], title_tokens: list[str], asked: list[str]) -> float:
+    """1.0 for a device listing; less for cases, chargers and the like the buyer did not ask for.
+
+    A listing is also treated as an accessory when "for" comes before the first asked word in its title
+    ("TELESIN Grip for iPhone 17 Pro Max"), unless the buyer wrote "for" too."""
+    words = set(title_tokens)
+    extra = (words & ACCESSORY) - wanted
+    if extra:
+        return 0.35 if 'for' in words or 'compatible' in words or len(extra) >= 2 else 0.6
+    if 'for' in words and 'for' not in wanted:
+        first = min((title_tokens.index(t) for t in asked if t in words), default=None)
+        if first is not None and title_tokens.index('for') < first:
+            return 0.6
+    return 1.0
 
 
 def accessory_penalty(query: str, title: str) -> float:
     """Listings for cases, chargers and the like rank below the device unless the buyer asked for one."""
-    words = set(tokens(title))
-    wanted = set(tokens(query))
-    extra = (words & ACCESSORY) - wanted
-    if not extra:
-        return 1.0
-    if 'for' in words or 'compatible' in words or len(extra) >= 2:
-        return 0.35
-    return 0.6
+    asked = [t for t in tokens(query) if t not in STOP] or tokens(query)
+    return accessory_factor(set(tokens(query)), tokens(title), asked)
 
 
 class WordWeights:
@@ -335,9 +348,7 @@ class PreparedIndex:
                     got += w
                 elif t in more or (len(t) >= 4 and any(t in m for m in more)):
                     got += 0.5 * w
-            extra = (words & ACCESSORY) - wanted
-            penalty = 1.0 if not extra else (0.35 if 'for' in words or 'compatible' in words or len(extra) >= 2
-                                             else 0.6)
+            penalty = accessory_factor(wanted, self.title_tokens[i], q)
             scored.append((got / total * penalty, tie_break(q, words), i))
         # Equal matches: the listing closest to what was asked ("iPhone 16" before "iPhone 16 Pro Max").
         scored.sort(key=lambda x: (-x[0], x[1], x[2]))
