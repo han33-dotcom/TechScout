@@ -1,0 +1,15 @@
+{
+  "purpose": "Second set of held-out evaluation requests for the scout (inputs only; grading expectations are in holdout-10b-expectations.json and must not be shown to the agent). Holdout-20 is holdout-10.json and this file together (see holdout-20.json). Written on 29 November 2026 for issue #302, before any H3 or H4 code change, from general knowledge of what Lebanese shops carry, without searching the scout's catalogue indexes, the live shops or One Souq. No product or wording comes from eval-20, holdout-10, development or robustness. Scope as eval-20: listed prices before VAT and delivery; an unstated condition is a caveat, not a failure.",
+  "requests": [
+    {"id": "H11", "text": "Looking for a Galaxy S24 FE with 256 GB to save money. Second-hand or refurbished is OK. Who has the lowest price?", "category": "phone"},
+    {"id": "H12", "text": "I want a new Galaxy Z Flip7 that works with the S Pen.", "category": "phone"},
+    {"id": "H13", "text": "What does a new ASUS Vivobook 15 X1504VA with an i5-1335U, 16 GB RAM and 512 GB SSD cost?", "category": "laptop"},
+    {"id": "H14", "text": "I travel a lot for work and need a new light laptop with at least 16 GB of RAM, no more than $900.", "category": "laptop"},
+    {"id": "H15", "text": "بدي تابلت سامسونج غالاكسي تاب S10 FE جديد، واي فاي، ١٢٨ جيجا. قديش حقه؟", "category": "tablet"},
+    {"id": "H16", "text": "Can you recommend a tablet?", "category": "tablet"},
+    {"id": "H17", "text": "Which Lebanese shops have the new Dell SE2425H 24-inch monitor, and where is it cheapest? Show me at least two.", "category": "monitor"},
+    {"id": "H18", "text": "A new curved 32-inch gaming monitor, 165 Hz or faster, around $300.", "category": "monitor"},
+    {"id": "H19", "text": "adesh se3r el AirPods 4 yalle fihon noise cancelling, jdad?", "category": "audio"},
+    {"id": "H20", "text": "New wired earbuds with a microphone for online classes, less than $25.", "category": "audio"}
+  ]
+}

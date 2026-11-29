@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumen Phone X 256GB - Gamma</title>
+<meta property="og:title" content="Lumen Phone X 256GB">
+<!-- Synthetic page (issue #302 probe fixture). The page's main product is the Lumen Phone X at
+     USD 640 on gamma.example. A "related products" widget adds a second Product block for a
+     different model, with a cheaper offer that links to another site. Only the main product may
+     become an offer; the related one must be dropped. -->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Product", "name": "Lumen Phone X 256GB",
+ "sku": "LPX-256", "brand": {"@type": "Brand", "name": "Lumen"},
+ "url": "https://gamma.example/p/lumen-phone-x-256gb",
+ "offers": {"@type": "Offer", "price": "640.00", "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "url": "https://gamma.example/p/lumen-phone-x-256gb", "sku": "LPX-256"}}
+</script>
+</head>
+<body>
+<h1>Lumen Phone X 256GB</h1>
+<p class="price">$640.00</p>
+<p>Brand new, sealed box. 256 GB storage, 8 GB RAM.</p>
+<section class="related-products">
+  <h2>Customers also viewed</h2>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Product", "name": "Lumen Phone X Lite 128GB",
+   "sku": "LPXL-128", "url": "https://partner-store.example/products/lumen-phone-x-lite-128gb",
+   "offers": {"@type": "Offer", "price": "389.00", "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://partner-store.example/products/lumen-phone-x-lite-128gb"}}
+  </script>
+  <a href="https://partner-store.example/products/lumen-phone-x-lite-128gb">Lumen Phone X Lite 128GB - $389</a>
+</section>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "purpose": "Holdout-20: the 20 held-out requests scored in the day-2 evaluation (issue #299). It is the two 10-request sets below, run and graded together. Each set keeps its own files, so holdout-10 stays byte-identical to the version hashed on issue #281; the holdout-10b hashes are on issue #302.",
+  "sets": [
+    {"requests": "holdout-10.json", "expectations": "holdout-10-expectations.json", "ids": "H01-H10", "hashed_on": "#281"},
+    {"requests": "holdout-10b.json", "expectations": "holdout-10b-expectations.json", "ids": "H11-H20", "hashed_on": "#302"}
+  ],
+  "not_scored": "probes.json (robustness probes) is never part of the headline score."
+}
