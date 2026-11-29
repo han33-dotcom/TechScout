@@ -1,0 +1,199 @@
+{
+ "contract": 1,
+ "shop_id": "beirutic",
+ "name": "Beirutic",
+ "origin": "https://beirutic.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/97-beirutic",
+ "checked_at": "2026-11-29T19:41:58Z",
+ "pages": [
+  {
+   "url": "https://beirutic.com/",
+   "sha256": "4d78a29465228d4b090539b2926fed39e5fd9869c7367829db812b920260054f",
+   "read_at": "2026-11-29T19:42:04Z"
+  },
+  {
+   "url": "https://beirutic.com/about/",
+   "sha256": "f92521ce3e1d83814b3c8114c86f140cfd6b9e6ae88798e66457705d019741a9",
+   "read_at": "2026-11-29T19:42:06Z"
+  },
+  {
+   "url": "https://beirutic.com/terms-conditions/",
+   "sha256": "7cc7a7037ffe4367e4e2b3c7115ef8ac071982f2d81dfee797239ba672685574",
+   "read_at": "2026-11-29T19:42:08Z"
+  },
+  {
+   "url": "https://beirutic.com/privacy-policy-2/",
+   "sha256": "927205caf87d98af6adc4e56252a5e35bd1ec1605990b506c1908a7122ed056a",
+   "read_at": "2026-11-29T19:42:10Z"
+  },
+  {
+   "url": "https://beirutic.com/refund-policy/",
+   "sha256": "c0938534b96cfa22561b779a14393e54378bf199d797245dcb17c38074101f5e",
+   "read_at": "2026-11-29T19:42:12Z"
+  },
+  {
+   "url": "https://beirutic.com/terms-of-service/",
+   "sha256": "4174cdc2b250292c8975fc65699bda1516af03db83a15a823e593321b29a25ca",
+   "read_at": "2026-11-29T19:42:14Z"
+  },
+  {
+   "url": "https://beirutic.com/shipping-policy/",
+   "sha256": "c6e6fee12e3e2c2941401327af5184f46c495a4caee3da4dcbd72d45df54ab08",
+   "read_at": "2026-11-29T19:42:16Z"
+  }
+ ],
+ "detected": {
+  "platform": "woocommerce",
+  "robots": "allow",
+  "currency": "USD"
+ },
+ "robots": {
+  "listing_url": "https://beirutic.com/wp-json/wc/store/v1/products?per_page=100&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://beirutic.com/",
+    "quote": "+961 71 65 94 65",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://beirutic.com/about/",
+    "quote": "+961 71 65 94 65",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://beirutic.com/terms-conditions/",
+    "quote": "+961 71 65 94 65",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://beirutic.com/privacy-policy-2/",
+    "quote": "+961 71 65 94 65",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://beirutic.com/refund-policy/",
+    "quote": "+961 71 65 94 65",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://beirutic.com/terms-of-service/",
+    "quote": "+961 71 65 94 65",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://beirutic.com/wp-json/wc/store/v1/products?per_page=100&page=1",
+    "quote": "\"currency_code\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://beirutic.com/",
+    "quote": "convenient flat-rate delivery for just $7 to any location in Lebanon. No matter where you",
+    "where": "text"
+   },
+   {
+    "url": "https://beirutic.com/about/",
+    "quote": "convenient flat-rate delivery for just $7 to any location in Lebanon. No matter where you",
+    "where": "text"
+   },
+   {
+    "url": "https://beirutic.com/shipping-policy/",
+    "quote": "your products to be delivered in Lebanon, we deliver all over Lebanon, with a fast delivery",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "store_api",
+  "counted": 400,
+  "in_categories": 63,
+  "sample": [
+   {
+    "url": "https://beirutic.com/product/apple-ipad-pro-m2-12-9-256gb/",
+    "title": "Apple iPad Pro M2 12.9&#8243;- 256GB"
+   },
+   {
+    "url": "https://beirutic.com/product/apple-ipad-pro-m2-12-9-128gb/",
+    "title": "Apple iPad Pro M2 12.9&#8243;- 128GB"
+   },
+   {
+    "url": "https://beirutic.com/product/apple-ipad-pro-m4-13-256gb/",
+    "title": "Apple iPad Pro M4 13&#8243;- 256GB"
+   },
+   {
+    "url": "https://beirutic.com/product/apple-ipad-pro-m4-11-256gb/",
+    "title": "Apple iPad Pro M4 11&#8243;- 256GB"
+   },
+   {
+    "url": "https://beirutic.com/product/apple-ipad-air-m2-13-256gb/",
+    "title": "Apple iPad Air M2 13&#8243;- 256GB"
+   }
+  ],
+  "readable_sample": 0
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "woocommerce (store_api)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "63 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}
