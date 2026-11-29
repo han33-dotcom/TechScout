@@ -129,6 +129,77 @@ and per-job request caps apply across API and ingestion processes using the same
 registry limits; the SourceGate still revalidates endpoint admission and network
 safety. A busy source is refused rather than silently bypassed.
 
+## Catalogue page reads (policy 3, #324)
+
+Accounting policy 3 (`POLICY_VERSION` in `app/accounting.py`) books every seller catalogue request in
+this ledger. The storage format stays version 2: no table or header change. Revision 0013 adds an
+index on `accounting_entries.created`. Dedicated ledgers get the same index from
+`python -m app.accounting_admin initialize`. Rerun it once on an existing ledger; it creates only
+missing indexes. Without the index the ledger still works, but last-minute shop counts get slower
+as catalogue entries grow.
+
+- **Jobs.** `catalog refresh --run ID` opens one job per shop per run, `catalogue:<run>:<shop_id>`,
+  through `Ledger.open_catalogue(job_id, catch_up=...)`. Catalogue jobs cannot `reserve()`.
+- **Entries.** Every request (robots.txt, sitemaps, listing and product pages, redirects) needs one
+  `accounting_entries` row with status `booked` before it is sent. `book()` books a block of up to 50
+  reads of one shop in a single transaction. The refresh books 10 at a time, about 20 s of reading,
+  and returns unused bookings with `release_booked()`. A booked read has no owner and needs no
+  settlement. Like an uncertain attempt, it keeps its whole fetch count and time bound.
+- **Budgets.** The catalogue is never paid and has no active-time cap. Catalogue reads also count
+  in the project scope.
+
+  | Scope | Fetches (calls) | Sized for |
+  | --- | ---: | --- |
+  | `catalogue:<UTC day>` | 15,000 | daily runs of about 10,000 reads; a run counts on the day it started |
+  | `catalogue:catch-up` | 100,000, once | the one-time catch-up of about 50,000-80,000 reads |
+
+  The maintenance budget (300 fetches and 30 minutes a day) stays reserved for the shop-terms job.
+- **Per-shop limits across traffic.** Every client counts booked reads in its per-minute and per-run
+  source limits. A read counts for a shop when its `source` is the scout shop ID (or its landing
+  shop is). Catalogue bookings in turn count every client's in-flight and last-minute reads of the
+  same shop. The standard limits are `SHOP_LIMITS`: 45 a minute, 2 in flight from other jobs and
+  100,000 a run. The catalogue reads one page every 2 s per shop, which uses at most 40 of them.
+  A busy limit is waited out for up to 2 minutes and then reported `rate_limited`. An exhausted
+  budget stops the shop with status `budget` and keeps what it read. If the ledger cannot be
+  reached, nothing is sent.
+- **Not yet counted.** Scout runs book their model calls only; their shop reads are not in the
+  ledger yet. When they are, booking them under the same shop ID makes the limits hold for scout
+  traffic too. `SafeWeb(booker=...)` is the hook for that. During an evaluation no catalogue
+  reads take place (see the evaluation lock), so the two never compete for the ledger then.
+- **Older clients.** A client without policy 3 never opens catalogue jobs, and its `recover()` leaves
+  `booked` entries alone. It still counts them in its per-minute and per-run shop limits, because
+  those counts include every status except `released`.
+- **Cost.** Each entry is about 1.4 KB including indexes: 80,000 entries took 109 MB on a test
+  Postgres. That is about 70-110 MB for the catch-up and 14-21 MB a day, inside Neon's 1 GB.
+  - *Measured on a local Postgres 18 with 80,000 entries:* a block takes 12-17 ms of database
+    time.
+  - *Estimated for the hosted ledger:* a block is four round trips of about 60-70 ms each (measured
+    to Neon eu-central-1). The header lock is held for three of them, about 0.2 s every 20 s per shop.
+    That is about 30 ms per request.
+  - The booking happens while the request waits for its 2-second pacing slot, so it barely slows the
+    refresh. Each report line gives `ledger_ms_per_request`.
+
+## Evaluation lock (#324)
+
+While an evaluation runs, no catalogue run competes with scout runs for the ledger, and the
+evaluated catalogue snapshot stays fixed. The lock lives in the catalogue database (schema
+`catalog`, table `catalog_eval_locks`). Only one lock can be active at a time.
+
+```text
+python -m app.scout.catalog_store eval-lock start --issue <n> --catalog-run <run_id>   # also pins the run
+python -m app.scout.catalog_store eval-lock status   # {"active", "issue", "catalog_run", "since"}; exit 0 none, 3 active
+python -m app.scout.catalog_store eval-lock end --issue <n>   # the run stays pinned
+```
+
+- **Who obeys it.** While a lock is active:
+  - `catalog refresh` and `catalog_store publish` exit 3 with a message.
+  - A refresh that is already running checks again every minute and stops its shops with status
+    `stopped`, keeping what it read.
+  - The Catalogue workflow checks first and skips cleanly; the deadline watchdog does not alert.
+  - `catalog refresh` refuses to start when it cannot check the lock (exit 2).
+- **Errors.** `start` needs a finished, non-test catalogue run. Starting a second lock is refused,
+  and repeating the same `start` is a no-op. Errors exit 1.
+
 ## Role execution and integration
 
 `research(job, clients, request)` dispatches one to three independent role clients.

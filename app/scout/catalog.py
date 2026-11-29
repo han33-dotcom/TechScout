@@ -29,7 +29,8 @@ import threading
 import time
 
 from app.scout import shops as shop_dir
-from app.scout.catalog_refresh import MODES, ShopRefresh, catalogue_web, refresh_all, slug_title  # noqa: F401
+from app.scout.catalog_refresh import (MODES, LedgerBooking, ShopRefresh, catalogue_web, refresh_all,  # noqa: F401
+                                       slug_title)
 from app.scout.storefronts import NOT_OFFERED, Hit, Shopify, ShopifyCatalog, WooCommerce, money
 from app.scout.web import FetchError, SafeWeb
 
@@ -367,19 +368,41 @@ class ShopSearch:
         return shop.platform == 'html' or bool(shop.feed_url)
 
 
-USAGE = ('usage: python -m app.scout.catalog refresh [--catch-up] [--max-pages N] [shop_id ...]'
+USAGE = ('usage: python -m app.scout.catalog refresh [--catch-up] [--max-pages N] [--run ID] [shop_id ...]'
          ' | search <words>')
+LOCKED_EXIT = 3   # an evaluation lock is active (the same code as catalog_store eval-lock status)
+
+
+def active_eval_lock() -> dict | None:
+    """The active evaluation lock in the catalogue database, or None. Raises when it cannot be checked."""
+    from app.scout.catalog_store import CatalogStore
+    store = CatalogStore.from_env()
+    try:
+        return store.active_lock()
+    finally:
+        store.engine.dispose()
+
+
+def open_ledger():
+    from app.accounting import Ledger
+    return Ledger.configured()
+
+
+def refresh_run_id() -> str:
+    return 'local-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 
 
 def main(argv: list[str]) -> int:
     if argv and argv[0] == 'refresh':
-        args, mode, max_pages, wanted = list(argv[1:]), 'daily', None, set()
+        args, mode, max_pages, wanted, run_id = list(argv[1:]), 'daily', None, set(), None
         while args:
             arg = args.pop(0)
             if arg == '--catch-up':
                 mode = 'catch-up'
             elif arg == '--max-pages' and args and args[0].isdigit():
                 max_pages = int(args.pop(0))
+            elif arg == '--run' and args and re.fullmatch(r'[A-Za-z0-9_.-]{1,60}', args[0]):
+                run_id = args.pop(0)
             elif arg.startswith('-'):
                 print(USAGE, file=sys.stderr)
                 return 2
@@ -390,9 +413,35 @@ def main(argv: list[str]) -> int:
             print(f'unknown or disabled shops: {sorted(wanted - {s.shop_id for s in shops})}', file=sys.stderr)
             return 2
 
+        # No catalogue reads during an evaluation (#324): the lock is checked first and again while reading.
+        try:
+            lock = active_eval_lock()
+        except Exception as exc:  # noqa: BLE001 - never print connection details
+            print(f'catalog refresh: the evaluation lock could not be checked ({type(exc).__name__}); '
+                  'nothing was read', file=sys.stderr)
+            return 2
+        if lock:
+            print(f"catalog refresh: evaluation lock #{lock['issue']} is active since {lock['since']} "
+                  f"(catalogue run {lock['catalog_run']}); refused until `catalog_store eval-lock end`",
+                  file=sys.stderr)
+            return LOCKED_EXIT
+        from app.accounting import BudgetDenied
+        try:
+            ledger = open_ledger()
+        except BudgetDenied as exc:
+            print(f'catalog refresh: every request is booked in the shared ledger: {exc}', file=sys.stderr)
+            return 2
+        booking = LedgerBooking(ledger, run_id or refresh_run_id(), shops, catch_up=mode == 'catch-up',
+                                lock_check=active_eval_lock)
+
         def emit(report):
+            report = {**report, **booking.finish(report['shop_id'])}
             print(json.dumps(report, ensure_ascii=False), flush=True)
-        refresh_all(catalogue_web(), shops, cache_dir=CACHE_DIR, mode=mode, max_pages=max_pages, emit=emit)
+        try:
+            refresh_all(catalogue_web(booker=booking), shops, cache_dir=CACHE_DIR, mode=mode, max_pages=max_pages,
+                        emit=emit)
+        finally:
+            booking.close()
         return 0
     web = SafeWeb(min_interval_s=0.6, per_host_cap=60, run_cap=2000, max_bytes=40 * 1024 * 1024)
     search = ShopSearch(web)
