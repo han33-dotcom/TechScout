@@ -98,5 +98,31 @@ class BroadQueryTests(unittest.TestCase):
         self.assertIn('Pro Max', [h for h in report.hits if h.shop_id == 'alpha'][0].title)
 
 
+class AccessoryTests(unittest.TestCase):
+    PHONE = row('Apple iPhone 17 Pro Max 256GB', 'https://alpha.example/p/phone', '1450.00')
+    EXTRAS = [row(t, f'https://alpha.example/p/x{i}', p) for i, (t, p) in enumerate([
+        ('Camera Armor For iPhone 17/17 Pro Max', '5.00'), ('ZAGG Cases Luxe Snap Apple iPhone 17 Pro Max', '12.00'),
+        ('TELESIN Master Grip for iPhone 17 Pro Max', '113.00'), ('SKINARMA Myst for Apple iPhone 17 Pro Max', '24.00')])]
+
+    def test_cheap_accessories_do_not_rank_above_the_phone(self):
+        for title in [r['title'] for r in self.EXTRAS]:
+            with self.subTest(title=title):
+                self.assertLess(score('iPhone 17 Pro Max', title), score('iPhone 17 Pro Max', self.PHONE['title']))
+        found = [r['url'] for _, r in PreparedIndex(self.EXTRAS + [self.PHONE]).best('iPhone 17 Pro Max', 6)]
+        self.assertEqual(found[0], self.PHONE['url'])
+
+    def test_a_shops_first_hit_is_the_phone_not_a_five_dollar_case(self):
+        folder = Folder(self).add('alpha', self.EXTRAS + [self.PHONE], age_h=2).add('gamma', [CH520], age_h=2)
+        report = search_in(folder, [ALPHA, GAMMA]).search('iPhone 17 Pro Max')
+        self.assertEqual(report.hits[0].url, self.PHONE['url'])
+
+    def test_an_asked_for_accessory_still_ranks_first(self):
+        found = [r['url'] for _, r in PreparedIndex(self.EXTRAS + [self.PHONE]).best('iPhone 17 Pro Max grip', 1)]
+        self.assertEqual(found, ['https://alpha.example/p/x2'])
+
+    def test_for_after_the_model_is_not_an_accessory(self):
+        self.assertEqual(score('Vivobook 15', 'ASUS Vivobook 15 laptop for students'), 1.0)
+
+
 if __name__ == '__main__':
     unittest.main()
