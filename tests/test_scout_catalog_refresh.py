@@ -342,10 +342,47 @@ class SitemapShopTests(Harness):
         self.assertEqual((report['status'], report['priced']), ('ok', 3))
         self.assertIn(cr.BACKOFF_S, self.clock.slept)   # SafeWeb's one retry was refused, then the shop rested
 
+    def test_scattered_slow_downs_over_a_long_pass_do_not_stop_the_shop(self):
+        products = {f'/product/galaxy-a{i:02d}-128gb': (None, jsonld_page(f'Galaxy A{i:02d}', '100.00'))
+                    for i in range(9)}
+        base, refused = self.handler(products), {}
+
+        def handler(request):
+            path = request.url.path
+            if path in ('/product/galaxy-a00-128gb', '/product/galaxy-a04-128gb', '/product/galaxy-a08-128gb') \
+                    and refused.get(path, 0) < 2:
+                refused[path] = refused.get(path, 0) + 1
+                return httpx2.Response(429, text='slow down')
+            return base(request)
+        with mock.patch.object(cr, 'MAX_SLOWDOWNS', 1), mock.patch.object(cr, 'CALM_AFTER', 3):
+            report = self.refresh(self.web(handler), self.SHOP, mode='catch-up')
+        self.assertEqual((report['status'], report['priced']), ('ok', 9))
+
     def test_a_shop_that_keeps_saying_slow_down_is_rate_limited(self):
         products = {f'/product/galaxy-a{i:02d}-128gb': (None, 429) for i in range(3)}
         report = self.refresh(self.web(self.handler(products)), self.SHOP, mode='catch-up')
         self.assertEqual(report['status'], 'rate_limited')
+
+    def test_sitemap_index_entities_are_decoded(self):
+        # 961souq lists its children as "?section=products&#38;page=2": undecoded, '#' cut every URL short.
+        def handler(request):
+            path, query = request.url.path, request.url.query.decode()
+            if path == '/robots.txt':
+                return httpx2.Response(200, text=ALLOW + 'Sitemap: https://pagey.example/sitemap.xml\n')
+            if path == '/sitemap.xml' and not query:
+                return httpx2.Response(200, text='<sitemapindex>' + ''.join(
+                    f'<sitemap><loc>https://pagey.example/sitemap.xml?section=products&#38;page={n}</loc></sitemap>'
+                    for n in (1, 2)) + '</sitemapindex>')
+            if path == '/sitemap.xml':
+                n = request.url.params.get('page')
+                return httpx2.Response(200, text=f'<urlset><url><loc>https://pagey.example/products/pixel-{n}</loc>'
+                                                 f'</url></urlset>')
+            if path.startswith('/products/pixel-'):
+                return httpx2.Response(200, text=jsonld_page('Google Pixel ' + path[-1], '500.00'),
+                                       headers={'content-type': 'text/html'})
+            return httpx2.Response(404)
+        report = self.refresh(self.web(handler), self.SHOP, mode='catch-up')
+        self.assertEqual((report['status'], report['rows'], report['priced'], report['sitemap_files']), ('ok', 2, 2, 3))
 
     def test_no_sitemap_is_skipped(self):
         def handler(request):

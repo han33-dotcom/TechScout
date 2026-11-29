@@ -26,6 +26,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import gzip
+import html
 import json
 import math
 import os
@@ -47,12 +48,13 @@ WOO_MAX_PAGES = 200              # 100 products a page
 WOO_PER_PAGE = 100
 DAILY_MAX_PAGES = 3000           # page reads per shop in one daily run (about 100 min at 2 s)
 REVISIT_SHARE = 1 / 7            # daily: re-read about a seventh of the known pages, oldest first
-SITEMAP_MAX_FILES = 80
+SITEMAP_MAX_FILES = 300          # 961souq alone lists 82 product sitemaps
 SITEMAP_MAX_URLS = 80_000
 SITEMAP_MAX_BYTES = 60 * 1024 * 1024
 BACKOFF_S = 30.0                 # first pause after a refused "slow down" retry; doubles, up to BACKOFF_MAX_S
 BACKOFF_MAX_S = 600.0
-MAX_SLOWDOWNS = 6                # refused retries before a shop is reported rate_limited
+MAX_SLOWDOWNS = 6                # refused retries before a shop is reported rate_limited ...
+CALM_AFTER = 100                 # ... counted again from zero after this many clean reads in a row
 MAX_FORBIDDEN = 3                # 403s in a row before a shop is reported blocked
 MAX_ERRORS_IN_A_ROW = 25         # failed page reads in a row before a shop is reported failed
 
@@ -154,7 +156,7 @@ class ShopRefresh:
         self.now, self.sleep = now, sleep
         self.max_pages = max_pages if max_pages is not None else (None if mode == 'catch-up' else DAILY_MAX_PAGES)
         self.path = self.cache_dir / f'{shop.shop_id}.json'
-        self.slowdowns = self.forbidden = 0
+        self.slowdowns = self.forbidden = self.clean = 0
         self.stats: dict = {}
 
     # The previous file is the state daily mode starts from (H3b puts yesterday's snapshot there).
@@ -208,11 +210,13 @@ class ShopRefresh:
         while True:
             try:
                 result = read()
-                self.forbidden = 0
+                self.forbidden, self.clean = 0, self.clean + 1
+                if self.clean >= CALM_AFTER:
+                    self.slowdowns = 0
                 return result
             except FetchError as exc:
                 if exc.code in ('RATE_LIMITED', 'RESTING'):
-                    self.slowdowns += 1
+                    self.slowdowns, self.clean = self.slowdowns + 1, 0
                     if self.slowdowns > MAX_SLOWDOWNS:
                         raise Stop('rate_limited', f'{what}: the shop kept asking us to slow down '
                                                    f'({exc.code}); stopped after {MAX_SLOWDOWNS} pauses') from None
@@ -322,7 +326,8 @@ class ShopRefresh:
                 loc = SITEMAP_LOC.search(block)
                 if loc:
                     mod = SITEMAP_LASTMOD.search(block)
-                    entries.append((loc.group(1).strip().replace('&amp;', '&'), mod.group(1) if mod else None))
+                    # Entities such as &#38; must be decoded: left as is, '#' would cut the URL short.
+                    entries.append((html.unescape(loc.group(1).strip()), mod.group(1) if mod else None))
             if '<sitemapindex' in text[:4000].lower():
                 children = [u for u, _ in entries if u.startswith(self.shop.origin) or u.startswith(bare)]
                 products = [u for u in children if 'product' in u.lower()]
