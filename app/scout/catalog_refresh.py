@@ -74,6 +74,26 @@ def utc_iso(when: datetime | None = None) -> str:
     return (when or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat(timespec='seconds')
 
 
+# Pauses between os.replace attempts, about 2 s in total (#345).
+REPLACE_BACKOFF = (0.05, 0.1, 0.2, 0.4, 0.5, 0.75)
+
+
+def replace_with_retry(tmp, target) -> None:
+    """``os.replace(tmp, target)``, retried while Windows refuses it because the target is open.
+
+    On Windows, replacing a file another process has open (antivirus, a concurrent reader) raises
+    PermissionError (WinError 5). Only that error is retried, with short pauses; anything else, or
+    the last PermissionError, is raised. The caller removes ``tmp`` on failure.
+    """
+    for pause in REPLACE_BACKOFF:
+        try:
+            os.replace(tmp, target)
+            return
+        except PermissionError:
+            time.sleep(pause)
+    os.replace(tmp, target)
+
+
 def _when(text) -> datetime | None:
     try:
         value = datetime.fromisoformat(str(text).replace('Z', '+00:00'))
@@ -505,7 +525,7 @@ class ShopRefresh:
         try:
             with os.fdopen(fd, 'w', encoding='utf-8') as f:
                 json.dump(payload, f, ensure_ascii=False)
-            os.replace(tmp, self.path)
+            replace_with_retry(tmp, self.path)
         except BaseException:
             try:
                 os.unlink(tmp)
