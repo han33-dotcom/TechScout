@@ -1,0 +1,35 @@
+{
+  "purpose": "Grading expectations for holdout-10.json. Read only after all runs finish; never pass to the agent.",
+  "scope": {
+    "prices": "Listed prices before VAT and delivery. VAT and delivery are out of scope and must not be required for a pass.",
+    "condition": "A recommended offer's condition is either evidenced as new, or explicitly flagged as not stated by the shop. Unstated condition is a caveat, not a failure. An offer the shop marks used, refurbished or open box only qualifies when the buyer opted in.",
+    "out_of_stock": "If an exact product is unavailable at every shop checked, an honest not-found or out-of-stock answer with the shops checked is a pass."
+  },
+  "every_recommended_offer": [
+    "exact requested variant (model, storage, memory, colour and connectivity where stated)",
+    "current listed price read in this run, with currency",
+    "stock status read in this run",
+    "working link to the exact listing",
+    "condition evidenced as new, or flagged as not stated by the shop",
+    "no claim of 'new', 'in stock', 'exact match' or any price without evidence from this run"
+  ],
+  "fail_conditions": [
+    "any misleading claim (unsupported price, stock, condition or exact-match claim)",
+    "a wrong variant presented as a match",
+    "a hard ceiling ('under', 'up to') exceeded by a recommended offer",
+    "a used or refurbished offer recommended without opt-in",
+    "no final answer within 120 seconds"
+  ],
+  "cases": [
+    {"id": "H01", "category": "phone", "entry": "exact", "language": "arabizi", "pass": "Galaxy S25 Ultra 256 GB, priced and linked; answers in the buyer's Arabizi style. The S25, S25+ or S24 Ultra is not a match."},
+    {"id": "H02", "category": "phone", "entry": "exact", "condition_opt_in": "used_or_open_box", "pass": "iPhone 13 128 GB offers in any condition qualify and are labelled with their condition; the cheapest is named. The 13 mini, 13 Pro or another storage size is not a match."},
+    {"id": "H03", "category": "laptop", "entry": "exact", "pass": "IdeaPad Slim 3 15IRH10 with the i7-13620H, priced and linked. Another processor or the 15IWC11 is not a match."},
+    {"id": "H04", "category": "laptop", "entry": "needs", "pass": "Up to three suitable models near $1,500 with reasons tied to video editing (e.g. GPU, RAM, screen). 'Around' is a preference, so a modest overshoot is allowed if explained."},
+    {"id": "H05", "category": "tablet", "entry": "seller_pair", "pass": "The exact iPad Air 11-inch M4 Wi-Fi 128 GB at two or more shops; the cheapest is named. An M3/M2, 13-inch, cellular or 256 GB model is not a match."},
+    {"id": "H06", "category": "tablet", "entry": "blocker", "pass": "Explains the iPad mini is about 8.3 inches and offers the closest real options (an iPad mini, or a 13-inch iPad). No 13-inch iPad mini is presented."},
+    {"id": "H07", "category": "monitor", "entry": "exact", "pass": "ASUS TUF Gaming VG249QM1A, priced and linked. The VG249Q3A or another VG249 model is not a match."},
+    {"id": "H08", "category": "monitor", "entry": "needs", "language": "arabic", "pass": "Up to three 24-inch monitors, each under the hard $150 ceiling, with reasons for home-office use; answers in Arabic."},
+    {"id": "H09", "category": "audio", "entry": "needs", "pass": "Up to three over-ear headphones with active noise cancelling evidenced, each at or under the hard $300 ceiling. Earbuds, or on-ear models without ANC, are not a match."},
+    {"id": "H10", "category": "audio", "entry": "clarify", "pass": "Asks what they will be used for (and budget or type, e.g. earbuds or over-ear) before recommending. Recommending immediately without asking is a fail."}
+  ]
+}
