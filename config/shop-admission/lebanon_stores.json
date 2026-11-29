@@ -179,5 +179,187 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 638 rows, 636 priced, 315 priced in our categories (minimum 30)",
+   "rows": 638,
+   "priced": 636,
+   "priced_in_categories": 315,
+   "status": "ok",
+   "checked_at": "2026-11-29T22:35:31Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-29T22:36:35Z",
+   "results": [
+    {
+     "url": "https://www.lebanonstores.com/shop-1/windows-11-home-oem-license-sticker-genuine-coa-label-64-bit-lifetime-activation-for-new-pcs-laptops",
+     "catalogue_price": "12.00",
+     "live_price": "12.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/asus-prime-trx40-pro-motherboard",
+     "catalogue_price": "559.00",
+     "live_price": "559.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/maxtor-ap-12-high-performance-silicone-thermal-pad-148w-m-k-85-45-05mm-greythe-maxtor-ap-12-thermal-pad-is-a-high-performance-silicone-thermal-interface-designed-to-transfer-heat-efficiently-from-electronic-components-to-compatible-heatsink",
+     "catalogue_price": "5.00",
+     "live_price": "5.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/msi-mag-coreliquid-a15-360-argb-aio-cpu-liquid-cooler-360mm-radiator-triple-120mm-pwm-fans-lga-1851-ready-uni-bracket-intel-amd-support-black",
+     "catalogue_price": "88.00",
+     "live_price": "88.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/hp-omen-slim-16-an0010nia-16-2k-165hz-gaming-laptop-intel-core-ultra-7-255h-rtx-5060-8gb-16gb-ddr5-1tb-nvme-ssd-shadow-black",
+     "catalogue_price": "1330.00",
+     "live_price": "1330.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/asus-dual-geforce-rtx-5070-oc-edition-12gb-gddr7-graphics-card-axial-tech-dual-fans-nvidia-blackwell-dlss-4-dual-bios-2572mhz-oc-boost-6144-cuda-cores-988-tops-ai-power",
+     "catalogue_price": "990.00",
+     "live_price": "990.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/asus-rog-ally-x-gaming-handheld-pc-amd-ryzen-ai-z2-extreme-24gb-ram-1tb-ssd-7-fhd-120hz-touchscreen",
+     "catalogue_price": "1050.00",
+     "live_price": "1050.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/attack-shark-l90-foldable-rgb-ultra-light-tri-mode-gaming-headset-white-edition-wireless-wired-for-pc-ps5-ps4-switch-xbox",
+     "catalogue_price": "29.99",
+     "live_price": "29.99",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/havit-h628bt-headphone",
+     "catalogue_price": "17.00",
+     "live_price": "17.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/sony-playstation-vr-headset-used-without-moves-fully-functional-with-accessories",
+     "catalogue_price": "50.00",
+     "live_price": "50.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/asus-rog-strix-xg27acms-27-wqhd-gaming-monitor-320hz-oc-03ms-fast-ips-g-sync-compatible-hdr400-black",
+     "catalogue_price": "450.00",
+     "live_price": "450.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/arzopa-z3fc-161-25k-qhd-180hz-portable-gaming-monitor-usb-c-mini-hdmi",
+     "catalogue_price": "140.00",
+     "live_price": "140.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/msi-mag-275qf-e20-27-2k-qhd-200hz-gaming-monitor-05ms-rapid-ips",
+     "catalogue_price": "210.00",
+     "live_price": "210.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/hori-nintendo-switch-split-pad-compact-light-gray-yellow",
+     "catalogue_price": "65.00",
+     "live_price": "65.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/nb-north-bayou-f160-dual-gas-spring-monitor-arm-2-17-27-inch-2-9kg-per-arm-vesa-75-100-gunmetal-grey",
+     "catalogue_price": "39.99",
+     "live_price": "39.99",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/acer-nitro-v-15-anv15-52-92dd-gaming-laptop-intel-core-i9-13900h-16gb-ddr4-512gb-nvme-ssd-rtx-5060-8gb-156-fhd-165hz-display-black",
+     "catalogue_price": "1290.00",
+     "live_price": "1290.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-ideapad-slim-3-laptop-core-i5-13420h-153-wuxga-ips-16ddr5",
+     "catalogue_price": "680.00",
+     "live_price": "680.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/hyperx-cloud-2-pro-gaming-headset-white-pink",
+     "catalogue_price": "68.00",
+     "live_price": "68.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/kotion-each-g4100-rgb-gaming-headset-white-surround-sound-noise-cancelling-mic-multi-platform-support",
+     "catalogue_price": "18.00",
+     "live_price": "18.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.lebanonstores.com/shop-1/gamenote-h2033d-gaming-headphones-2033-havit",
+     "catalogue_price": "42.00",
+     "live_price": "42.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
+  }
  }
 }
