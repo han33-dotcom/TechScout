@@ -453,9 +453,14 @@ class OutputTests(Harness):
         def route(request):
             return handlers.get(request.url.host, lambda r: httpx2.Response(404))(request)
         lines = []
+        booker = mock.MagicMock()   # ledger bookings are covered in test_catalogue_ledger
+        booker.finish.return_value = {}
         with mock.patch('app.scout.catalog.shop_dir.load', return_value=shops), \
                 mock.patch('app.scout.catalog.CACHE_DIR', self.dir), \
-                mock.patch('app.scout.catalog.catalogue_web', lambda: self.web(route)), \
+                mock.patch('app.scout.catalog.active_eval_lock', lambda: None), \
+                mock.patch('app.scout.catalog.open_ledger', lambda: None), \
+                mock.patch('app.scout.catalog.LedgerBooking', lambda *a, **k: booker), \
+                mock.patch('app.scout.catalog.catalogue_web', lambda booker: self.web(route, booker=booker)), \
                 mock.patch('builtins.print', lambda *a, **k: lines.append(a[0])):
             self.assertEqual(catalog_main(['refresh', '--catch-up']), 0)
         reports = {r['shop_id']: r for r in map(json.loads, lines)}

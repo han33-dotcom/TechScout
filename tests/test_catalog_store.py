@@ -345,7 +345,90 @@ class CommandLine(StoreCase):
                 os.environ[cs.ENV] = old
 
 
+class EvalLocks(StoreCase):
+    """The evaluation window (#324): no catalogue runs or publishing while a lock is active."""
+
+    def run_cli(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = cs.main(argv, store=self.store)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_start_status_end_and_exit_codes(self):
+        run_id = self.daily(T0, {'alpha': (3, 2)})
+        code, out, _ = self.run_cli(['eval-lock', 'status'])
+        self.assertEqual((code, json.loads(out)), (0, dict(active=False, issue=None, catalog_run=None, since=None)))
+        code, out, _ = self.run_cli(['eval-lock', 'start', '--issue', '289', '--catalog-run', run_id])
+        self.assertEqual(code, 0)
+        self.assertTrue(self.store.run(run_id)['pinned'])
+        self.assertEqual(self.store.run(run_id)['pin_note'], 'evaluation lock #289')
+        code, out, _ = self.run_cli(['eval-lock', 'status'])
+        self.assertEqual(code, 3)
+        self.assertEqual(out.count('\n'), 1)
+        status = json.loads(out)
+        self.assertEqual((status['active'], status['issue'], status['catalog_run']), (True, 289, run_id))
+        self.assertIsNotNone(datetime.fromisoformat(status['since']).tzinfo)
+        self.assertEqual(set(status), {'active', 'issue', 'catalog_run', 'since'})
+        # The same start again is a no-op; another issue cannot start a second window.
+        self.assertEqual(self.run_cli(['eval-lock', 'start', '--issue', '289', '--catalog-run', run_id])[0], 0)
+        code, _, err = self.run_cli(['eval-lock', 'start', '--issue', '300', '--catalog-run', run_id])
+        self.assertEqual(code, 1)
+        self.assertIn('#289 is already active', err)
+        self.assertEqual(self.run_cli(['eval-lock', 'end', '--issue', '300'])[0], 1)
+        code, out, _ = self.run_cli(['eval-lock', 'end', '--issue', '289'])
+        self.assertEqual((code, json.loads(out)['active']), (0, False))
+        self.assertEqual(self.run_cli(['eval-lock', 'status'])[0], 0)
+        self.assertTrue(self.store.run(run_id)['pinned'])   # the evaluated snapshot stays kept
+        # A later window for the same issue works too.
+        self.assertEqual(self.run_cli(['eval-lock', 'start', '--issue', '289', '--catalog-run', run_id])[0], 0)
+        self.assertEqual(self.run_cli(['eval-lock', 'status'])[0], 3)
+
+    def test_start_needs_a_finished_real_run(self):
+        self.assertEqual(self.run_cli(['eval-lock', 'start', '--issue', '1', '--catalog-run', 'nope'])[0], 1)
+        open_run = self.store.begin(mode='daily', trigger='manual', now=T0)
+        self.assertEqual(self.run_cli(['eval-lock', 'start', '--issue', '1', '--catalog-run', open_run])[0], 1)
+        self.assertIsNone(self.store.active_lock())
+
+    def test_publish_is_refused_while_locked(self):
+        run_id = self.daily(T0, {'alpha': (3, 2)})
+        self.store.lock_start(289, run_id, now=T0 + timedelta(hours=1))
+        src = self.folder('new')
+        shop_file(src, 'alpha', 5, 5)
+        code, _, err = self.run_cli(['publish', str(src)])
+        self.assertEqual(code, 3)
+        self.assertIn('evaluation lock #289', err)
+        self.assertEqual(len(self.store.runs()), 1)   # nothing new was recorded
+        self.store.lock_end(289)
+        self.assertEqual(self.run_cli(['publish', str(src)])[0], 0)
+
+    def test_a_database_that_was_never_locked_reads_as_unlocked(self):
+        cs.LOCKS.drop(self.store.engine.execution_options(
+            schema_translate_map={cs.SCHEMA: None} if self.store.sqlite else {}))
+        self.assertIsNone(self.store.active_lock())
+        self.assertEqual(self.store.locks_between(T0, T0 + timedelta(days=1)), [])
+
+    def test_the_watchdog_does_not_alert_for_a_run_skipped_by_a_lock(self):
+        run_id = self.daily(T0 - timedelta(days=1), {'alpha': (3, 2)})
+        after = T0 + timedelta(hours=3, minutes=15)
+        self.assertEqual(len(health.check_deadline(self.store, after)), 1)
+        self.store.lock_start(289, run_id, now=T0 - timedelta(hours=2))
+        self.assertEqual(health.check_deadline(self.store, after), [])
+        self.store.lock_end(289, now=T0 + timedelta(minutes=30))   # ended after the 01:00 UTC start: still excused
+        self.assertEqual(health.check_deadline(self.store, after), [])
+        self.assertEqual(len(health.check_deadline(self.store, after + timedelta(days=1))), 1)
+
+
 class Workflow(unittest.TestCase):
+    def test_eval_lock_skips_the_run_cleanly(self):
+        text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
+        self.assertLess(text_.index('eval-lock status'), text_.index('catalog_store begin'))
+        self.assertIn('"$code" -eq 3', text_)
+        self.assertIn('--run "${{ steps.begin.outputs.run_id }}" > var/catalog-report.jsonl', text_)
+        self.assertEqual(text_.count('${{ secrets.TECHSCOUT_ACCOUNTING_URL }}'), 1)
+        for step in ('Start the run', 'Download the latest snapshots', 'Refresh the shops'):
+            block = text_[text_.index(step):]
+            self.assertIn("if: steps.lock.outputs.locked == 'false'", block.split('- name:')[0] + block[:400])
+
     def test_schedule_inputs_and_secret_handling(self):
         text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
         self.assertIn("cron: '0 1 * * *'", text_)
@@ -362,7 +445,7 @@ class Workflow(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get('TEST_DATABASE_URL', '').startswith('postgresql'),
                      'TEST_DATABASE_URL (disposable Postgres, as in CI) not set')
-class PostgresStore(PublishFetch, Retention):
+class PostgresStore(PublishFetch, Retention, EvalLocks):
     """The same store tests on the disposable CI Postgres, in its own ``catalog`` schema."""
     url = os.environ.get('TEST_DATABASE_URL')
 

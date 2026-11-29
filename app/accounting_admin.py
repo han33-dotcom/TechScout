@@ -6,7 +6,7 @@ from decimal import Decimal
 from sqlalchemy import insert, inspect, select, text
 
 from app.accounting import BudgetDenied, Ledger, LIMITS, money
-from app.storage import accounting_state
+from app.storage import accounting_entries as entries, accounting_state
 from app.ledger_storage import migrate_rows
 
 
@@ -25,6 +25,8 @@ def initialize(ledger):
             migrate_rows(db, expected_project=ledger.project)
         except ValueError as exc:
             raise BudgetDenied(str(exc)) from exc
+        for index in entries.indexes:   # indexes added after a dedicated ledger was created (0013)
+            index.create(db, checkfirst=True)
     ledger.provision()
 
 

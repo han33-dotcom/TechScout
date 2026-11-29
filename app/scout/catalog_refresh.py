@@ -15,7 +15,11 @@ Catch-up mode reads every page once. Daily mode (the default) reads the URLs tha
 oldest first, within a per-shop page budget. The JSON listings (Shopify, Store API, feed) are cheap and are
 read in full in both modes.
 
-Every request goes through ``SafeWeb``: robots.txt, public addresses only, one request every 2 s per shop,
+Save-as-it-goes: a sitemap shop's file is written every ``SAVE_EVERY`` page reads, so a stopped or killed
+run keeps what it read. A catch-up pass is recorded in the file (``catch_up: {started, complete}``); until
+it is complete, the next run (catch-up or daily) reads only the pages not read since the pass started.
+
+Every request is booked in the shared ledger before it is sent (``LedgerBooking``, #324) and goes through ``SafeWeb``: robots.txt, public addresses only, one request every 2 s per shop,
 the shop's crawl delay, and its "slow down" answers. A shop that keeps saying "slow down" is backed off and
 finally reported ``rate_limited``; a shop that answers with a bot challenge or keeps refusing (403) is
 stopped and reported ``blocked``. Catalogue rows are leads for search: an offer shown to a buyer still comes
@@ -39,7 +43,7 @@ from typing import Callable
 from urllib.parse import unquote, urlsplit
 
 from app.scout.storefronts import Shopify, WooCommerce, parse_merchant_feed, product_from_html
-from app.scout.web import FEED_MAX_BYTES, FetchError, SafeWeb, rest_left
+from app.scout.web import FEED_MAX_BYTES, LEDGER_CODES, FetchError, SafeWeb, rest_left
 
 MODES = ('catch-up', 'daily')
 PAGE_INTERVAL_S = 2.0            # one request every 2 s per shop (approved for the catch-up pass)
@@ -57,10 +61,33 @@ MAX_SLOWDOWNS = 6                # refused retries before a shop is reported rat
 CALM_AFTER = 100                 # ... counted again from zero after this many clean reads in a row
 MAX_FORBIDDEN = 3                # 403s in a row before a shop is reported blocked
 MAX_ERRORS_IN_A_ROW = 25         # failed page reads in a row before a shop is reported failed
+SAVE_EVERY = 200                 # sitemap shops: write the shop's file after this many page reads
+BOOK_BLOCK = 10                  # requests booked in the ledger per transaction (about 20 s of reading)
+BOOK_SECONDS = 60                # time bound booked per request (the longest read timeout)
+LEDGER_WAIT_S = 120.0            # wait this long for a busy shop limit in the ledger before giving up
+LEDGER_RETRY_S = 5.0
+LOCK_CHECK_S = 60.0              # how often a running refresh asks whether an evaluation lock started
+LEDGER_STATUS = {'BUDGET': 'budget', 'LEDGER': 'failed', 'LEDGER_BUSY': 'rate_limited', 'EVAL_LOCK': 'stopped'}
 
 
 def utc_iso(when: datetime | None = None) -> str:
     return (when or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat(timespec='seconds')
+
+
+def _when(text) -> datetime | None:
+    try:
+        value = datetime.fromisoformat(str(text).replace('Z', '+00:00'))
+    except (TypeError, ValueError):
+        return None
+    return value if value.tzinfo else None
+
+
+def read_since(row: dict | None, started: datetime | None) -> bool:
+    """Whether this row's page was read at or after ``started`` (the start of a catch-up pass)."""
+    if not row or started is None:
+        return False
+    when = _when(row.get('read_at'))
+    return when is not None and when >= started
 
 
 # ---- which sitemap URLs are electronics product pages ---------------------------------------
@@ -158,14 +185,34 @@ class ShopRefresh:
         self.path = self.cache_dir / f'{shop.shop_id}.json'
         self.slowdowns = self.forbidden = self.clean = 0
         self.stats: dict = {}
+        self.catch_up: dict | None = None   # the catch-up pass this run belongs to, written to the file
 
     # The previous file is the state daily mode starts from (H3b puts yesterday's snapshot there).
     def previous(self) -> list[dict]:
+        rows = self._previous_file().get('rows', [])
+        return [r for r in rows if isinstance(r, dict) and r.get('url')] if isinstance(rows, list) else []
+
+    def _previous_file(self) -> dict:
         try:
-            rows = json.loads(self.path.read_text(encoding='utf-8')).get('rows', [])
-        except (OSError, ValueError, AttributeError):
-            return []
-        return [r for r in rows if isinstance(r, dict) and r.get('url')]
+            payload = json.loads(self.path.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return {}
+        return payload if isinstance(payload, dict) else {}
+
+    def _pass(self) -> datetime | None:
+        """Pick up the catch-up pass: a catch-up run continues an unfinished one or starts a new one; a daily
+        run continues an unfinished one. Returns the pass start while it is unfinished."""
+        old = self._previous_file().get('catch_up')
+        old = old if isinstance(old, dict) and _when(old.get('started')) else None
+        unfinished = old is not None and not old.get('complete')
+        if self.mode == 'catch-up':
+            self.catch_up = dict(old) if unfinished else dict(started=utc_iso(self.now()), complete=False)
+        else:
+            self.catch_up = dict(old) if old else None
+        if self.catch_up and not self.catch_up.get('complete'):
+            self.stats['resumed'] = unfinished
+            return _when(self.catch_up['started'])
+        return None
 
     def run(self) -> dict:
         started = time.monotonic()
@@ -232,6 +279,8 @@ class ShopRefresh:
                         raise Stop('blocked', f'{what}: the shop refused {MAX_FORBIDDEN} reads in a row (403)') from None
                 if exc.code in ('RUN_CAP', 'HOST_CAP'):
                     raise Stop('failed', f'{what}: {exc.reason}') from None
+                if exc.code in LEDGER_CODES:
+                    raise Stop(LEDGER_STATUS[exc.code], f'{what}: {exc.reason}') from None
                 raise
 
     # ---- Shopify /products.json and the WooCommerce Store API ----------------------------------
@@ -342,10 +391,21 @@ class ShopRefresh:
         self.stats.update(sitemap_files=files, not_electronics=dropped)
         return found, complete
 
-    def plan(self, entries: dict[str, str | None], previous: dict[str, dict]) -> list[str]:
-        """Which URLs to read now: all of them in catch-up mode; new, changed and a seventh revisit daily."""
+    def plan(self, entries: dict[str, str | None], previous: dict[str, dict],
+             started: datetime | None = None) -> list[str]:
+        """Which URLs to read now: all of them in catch-up mode; new, changed and a seventh revisit daily.
+
+        While a catch-up pass that started at ``started`` is unfinished, pages read since then are not read
+        again: catch-up reads the rest, and daily reads new and changed pages, then the rest of the pass."""
         if self.mode == 'catch-up':
-            order = list(entries)
+            order = [u for u in entries if not read_since(previous.get(u), started)]
+        elif started is not None:
+            fresh = [u for u in entries if u not in previous]
+            changed = [u for u in entries if u in previous and entries[u] and previous[u].get('lastmod') != entries[u]]
+            first = set(fresh) | set(changed)
+            rest = [u for u in entries if u not in first and not read_since(previous.get(u), started)]
+            rest.sort(key=lambda u: previous[u].get('read_at') or '')
+            order = fresh + changed + rest
         else:
             fresh, changed, unread, known = [], [], [], []
             for url, mod in entries.items():
@@ -368,12 +428,14 @@ class ShopRefresh:
         if not entries:
             return None, 'no readable feed or product sitemap'
         previous = {r['url']: r for r in self.previous()}
-        todo = self.plan(entries, previous)
+        started = self._pass()
+        todo = self.plan(entries, previous, started)
         rows = {url: previous.get(url) or sitemap_row(self.shop, url, mod) for url, mod in entries.items()}
         if not complete:   # a partial sitemap walk does not prove a product is gone
             for url, row in previous.items():
                 rows.setdefault(url, row)
         read = errors = gone = 0
+        unreadable: set[str] = set()   # robots or the URL rules forbid it: done for this pass
         try:
             for url in todo:
                 try:
@@ -384,6 +446,7 @@ class ShopRefresh:
                         gone += 1
                         continue
                     if exc.code in ('ROBOTS', 'DENIED_PATH', 'OFF_SITE', 'BAD_URL'):
+                        unreadable.add(url)
                         continue
                     errors += 1
                     if errors >= MAX_ERRORS_IN_A_ROW:
@@ -398,11 +461,24 @@ class ShopRefresh:
                 else:   # no product data on the page: kept as a lead, marked as read so it is not re-read daily
                     rows[url] = dict(sitemap_row(self.shop, url, mod), read_at=utc_iso(page.observed_at),
                                      page_sha256=page.sha256)
+                if read % SAVE_EVERY == 0:   # save as it goes: a stopped run keeps what it read
+                    self._write(list(rows.values()), partial=True)
+                    self.stats['saves'] = self.stats.get('saves', 0) + 1
         except Stop as stop:
             stop.rows = list(rows.values())
             self.stats.update(read=read, planned=len(todo), gone=gone)
             raise
+        except BaseException:   # interrupted (Ctrl+C, the job being stopped): keep what was read, then stop
+            self.stats.update(read=read, planned=len(todo), gone=gone)
+            self._write(list(rows.values()), partial=True)
+            raise
         self.stats.update(read=read, planned=len(todo), gone=gone)
+        if started is not None:
+            left_in_pass = sum(1 for u in entries if u in rows and u not in unreadable
+                               and not read_since(rows[u], started))
+            self.stats['catch_up_left'] = left_in_pass
+            if not left_in_pass and complete:
+                self.catch_up.update(complete=True, finished=utc_iso(self.now()))
         left = len(todo) - read
         note = None
         if self.mode == 'daily' and self.max_pages is not None and len(todo) == self.max_pages:
@@ -411,13 +487,20 @@ class ShopRefresh:
             note = ((note + '; ') if note else '') + 'the sitemap walk stopped at its cap; earlier rows were kept'
         if left and not note:
             note = f'{left} planned pages could not be read'
+        if self.stats.get('catch_up_left'):
+            note = ((note + '; ') if note else '') + (f"catch-up pass unfinished: {self.stats['catch_up_left']} "
+                                                      'pages left for the next run')
         return list(rows.values()), note
 
     # ---- output ---------------------------------------------------------------------------------
-    def _write(self, rows: list[dict]) -> None:
+    def _write(self, rows: list[dict], *, partial: bool = False) -> None:
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         payload = dict(shop_id=self.shop.shop_id, origin=self.shop.origin, fetched_at=utc_iso(self.now()),
                        mode=self.mode, rows=rows)
+        if self.catch_up is not None:
+            payload['catch_up'] = dict(self.catch_up)
+        if partial:
+            payload['partial'] = True   # written mid-run; the run's report says how it ended
         fd, tmp = tempfile.mkstemp(dir=self.cache_dir, prefix=f'.{self.shop.shop_id}.', suffix='.tmp')
         try:
             with os.fdopen(fd, 'w', encoding='utf-8') as f:
@@ -438,6 +521,112 @@ def _dedupe(rows: list[dict]) -> list[dict]:
             seen.add(r['url'])
             out.append(r)
     return out
+
+
+# ---- the shared ledger -----------------------------------------------------------------------
+def _site(url: str) -> str:
+    host = (urlsplit(url).hostname or '').lower()
+    return host[4:] if host.startswith('www.') else host
+
+
+class _ShopBooking:
+    def __init__(self, shop):
+        self.shop, self.lock, self.job = shop, threading.Lock(), None
+        self.tokens: list[str] = []
+        self.booked = self.used = self.bookings = self.released = 0
+        self.ms = 0.0
+
+
+class LedgerBooking:
+    """Books every catalogue request in the shared ledger before SafeWeb sends it (#324, option B).
+
+    One ledger job per shop per run (``catalogue:<run>:<shop_id>``), in the ``catalogue`` scope of the UTC
+    day (daily) or the one-time ``catalogue:catch-up`` scope. Requests are booked ``block`` at a time, one
+    ledger entry each, so a shop reading one page every 2 s takes the ledger lock about every 20 s. A shop
+    limit that is busy (other clients' reads of the same shop) is waited out for up to LEDGER_WAIT_S; an
+    exhausted budget stops the shop (status ``budget``) and keeps what it read. Every LOCK_CHECK_S the
+    evaluation lock is asked again; a lock that started stops the refresh (status ``stopped``)."""
+
+    def __init__(self, ledger, run_id: str, shops: list, *, catch_up: bool, block: int = BOOK_BLOCK,
+                 seconds: float = BOOK_SECONDS, lock_check: Callable[[], dict | None] | None = None,
+                 clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep,
+                 wait_s: float = LEDGER_WAIT_S, limits=None):
+        from app.accounting import SHOP_LIMITS
+        self.ledger, self.run_id, self.catch_up, self.block, self.seconds = ledger, run_id, catch_up, block, seconds
+        self.lock_check, self.clock, self.sleep, self.wait_s = lock_check, clock, sleep, wait_s
+        self.limits = limits or SHOP_LIMITS
+        self.shops = {_site(s.origin): _ShopBooking(s) for s in shops}
+        self._lock_lock, self._lock_checked, self._locked = threading.Lock(), float('-inf'), None
+
+    def __call__(self, url: str) -> None:
+        entry = self.shops.get(_site(url))
+        if entry is None:
+            raise FetchError('LEDGER', 'this host is not a shop of this catalogue run; nothing was booked')
+        with entry.lock:
+            if not entry.tokens:
+                self._refill(entry)
+            entry.tokens.pop()
+            entry.used += 1
+
+    def _check_lock(self) -> None:
+        if self.lock_check is None:
+            return
+        with self._lock_lock:
+            if self._locked is None and self.clock() - self._lock_checked >= LOCK_CHECK_S:
+                self._lock_checked = self.clock()
+                try:
+                    self._locked = self.lock_check() or None
+                except Exception as exc:  # noqa: BLE001 - an unknown lock state stops reading
+                    raise FetchError('LEDGER', f'the evaluation lock could not be checked ({type(exc).__name__})') from None
+            if self._locked:
+                raise FetchError('EVAL_LOCK', f"evaluation lock #{self._locked.get('issue')} started; "
+                                              'the catalogue stops until it ends')
+
+    def _refill(self, entry: _ShopBooking) -> None:
+        from app.accounting import BudgetDenied
+        self._check_lock()
+        give_up = self.clock() + self.wait_s
+        while True:
+            started = time.perf_counter()
+            try:
+                if entry.job is None:
+                    entry.job = self.ledger.open_catalogue(f'catalogue:{self.run_id}:{entry.shop.shop_id}',
+                                                           catch_up=self.catch_up)
+                tokens = entry.job.book(entry.shop.shop_id, self.block, self.seconds, limits=self.limits)
+            except BudgetDenied as exc:
+                if 'workload' not in str(exc):
+                    raise FetchError('BUDGET', f'the shared ledger refused the read: {exc}') from None
+                if self.clock() >= give_up:
+                    raise FetchError('LEDGER_BUSY', "the shop's shared request limit stayed busy") from None
+                self.sleep(LEDGER_RETRY_S)
+                continue
+            except Exception as exc:  # noqa: BLE001 - no booking, no request
+                raise FetchError('LEDGER', f'the shared ledger could not be reached ({type(exc).__name__})') from None
+            finally:
+                entry.ms += (time.perf_counter() - started) * 1000
+            entry.tokens.extend(tokens)
+            entry.booked += len(tokens)
+            entry.bookings += 1
+            return
+
+    def finish(self, shop_id: str) -> dict:
+        """Return the shop's unused bookings; the counts for its report line."""
+        entry = next((e for e in self.shops.values() if e.shop.shop_id == shop_id), None)
+        if entry is None:
+            return {}
+        with entry.lock:
+            if entry.tokens and entry.job is not None:
+                try:
+                    entry.released += entry.job.release(entry.tokens)
+                except Exception:  # noqa: BLE001 - unreleased bookings stay counted, which is conservative
+                    pass
+                entry.tokens = []
+            return dict(ledger_booked=entry.booked - entry.released, ledger_bookings=entry.bookings,
+                        ledger_ms_per_request=round(entry.ms / entry.used, 1) if entry.used else None)
+
+    def close(self) -> None:
+        for entry in self.shops.values():
+            self.finish(entry.shop.shop_id)
 
 
 # ---- all shops -------------------------------------------------------------------------------
