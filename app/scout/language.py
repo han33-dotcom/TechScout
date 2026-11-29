@@ -150,6 +150,16 @@ TEXT = {
         'ar': 'لم يتم العثور على عرض مطابق في {where}.',
         'arabizi': 'Ma l2et 3ard bimechi b {where}.',
     },
+    'exact_not_found': {
+        'en': "I couldn't confirm the exact product you asked for at the shops checked.",
+        'ar': 'لم أتمكن من تأكيد المنتج الذي طلبته بالضبط في المتاجر التي تحققت منها.',
+        'arabizi': "Ma 2deret akked el product li talabto bel zabet bel mahallet li checkayton.",
+    },
+    'over_budget': {
+        'en': 'Nothing fits your maximum; the lowest real listed prices found are: {items}',
+        'ar': 'لا شيء ضمن الحد الأقصى الذي حددته؛ أقل الأسعار المعلنة الفعلية التي وجدتها: {items}',
+        'arabizi': 'Ma fi shi b2alb el budget; a2al as3ar 7a2i2iye l2eton: {items}',
+    },
     'checked_listings': {'en': 'Checked listings:', 'ar': 'المنتجات التي تحققت منها:',
                          'arabizi': 'El listings li checkayton:'},
     'unchecked': {

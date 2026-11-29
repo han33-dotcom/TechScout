@@ -36,7 +36,7 @@ from app.scout.tools import Tools
 from app.scout.verify import USED, CheckedOffer, OfferClaim, Requirement, check_offers
 from app.scout.web import SafeWeb
 
-PROMPT_VERSION = 'scout-pipeline-3'
+PROMPT_VERSION = 'scout-pipeline-4'
 SCOPE_NOTE = "Prices are the shops' listed prices, before delivery and VAT. You buy on the shop's own site."
 RESEARCH_UNTIL_S = 60.0   # the ledger refuses a 25 s research call that starts later than 65 s
 SECOND_ROUND_UNTIL_S = 40.0
@@ -184,7 +184,12 @@ Copy quotes exactly. Never use your own product knowledge as a quote."""
 
 REVIEW_PROMPT = f"""You are the orchestrator of TechScout's shopping team. Your agents searched Lebanese shops and
 checked listings; the checked offer cards are below (tier best = matches the request, alternative = close
-alternatives, unavailable = out of stock; "gaps" are what is still unconfirmed).
+alternatives, unavailable = out of stock, over_budget = the real product above the buyer's maximum; "gaps" are
+what is still unconfirmed).
+- When no card is the exact product the buyer asked for, say so in the first sentence, before any alternative.
+- When the request cannot be met (its budget or configuration does not exist), say so plainly and quote the
+  lowest real prices on the cards, including over_budget cards.
+- Never suggest used, refurbished or open-box items unless the buyer said they accept them.
 - If the cards answer the buyer, or "may_search_again" is false: action "finish" and write "message" for the
   buyer in plain language, at most 10 lines (Write every sentence for the buyer in the buyer's own language and style: Arabic script when they wrote in Arabic, Lebanese Arabizi (Arabic in Latin letters, e.g. "shu a7san wa7ad") when they wrote in Arabizi, otherwise English. Shop names, product titles and prices stay as published.): the best options with shop and listed price, what is confirmed and
   what is still open for each, and one suggestion. Mention only prices that are on the cards. Say once that
@@ -323,6 +328,7 @@ class ScoutPipeline:
                 if job is not None and elapsed() > 50:
                     _final_phase(job)
                 shown = [c.public() for c in cards if c.tier != 'rejected'][:8]
+                shown += [dict(c.public(), tier='over_budget') for c in over_budget(cards)]
                 brief_cards = [{k: c[k] for k in ('tier', 'shop', 'title', 'variant', 'price', 'currency', 'in_stock',
                                                   'condition', 'identity', 'gaps', 'complete')} for c in shown]
                 review = self._call(ctx, 'orchestrator', REVIEW_PROMPT,
@@ -362,7 +368,8 @@ class ScoutPipeline:
             if tools.unreviewed:
                 ctx.warnings.append(f'{len(tools.unreviewed)} listing(s) were read but not reviewed in time.')
             if team and message:
-                bad = unsupported_amounts(message, [c for c in cards if c.tier != 'rejected'], request)
+                bad = unsupported_amounts(message, [c for c in cards if c.tier != 'rejected'] + over_budget(cards),
+                                          request)
                 if bad:
                     ctx.warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
                 else:
@@ -618,6 +625,14 @@ def unreviewed_note(unreviewed: list[dict], lang: str = 'en') -> str:
     return '\n' + t('unreviewed', lang) + '\n' + '\n'.join(lines)
 
 
+def over_budget(cards: list[CheckedOffer]) -> list[CheckedOffer]:
+    """Listings refused only because they cost more than the buyer's maximum: the real prices of what was
+    asked for, quoted when nothing fits the budget. Cheapest first, at most three."""
+    out = [c for c in cards if c.tier == 'rejected' and c.price is not None and c.downgrades
+           and all(d.startswith('over the stated maximum') for d in c.downgrades)]
+    return sorted(out, key=lambda c: c.price)[:3]
+
+
 def listed_message(plan, cards: list[CheckedOffer], reach, lang: str = 'en') -> str:
     """The buyer's answer, written by code from the checked cards only."""
     lines = []
@@ -650,11 +665,17 @@ def listed_message(plan, cards: list[CheckedOffer], reach, lang: str = 'en') -> 
     if open_matches:
         lines.append(t('open_matches', lang))
         lines += [row(c) for c in open_matches[:4]]
+    exact_request = getattr(plan, 'kind', None) in ('exact', 'link') and plan.status != 'impossible'
+    if exact_request and not (confirmed or unstated or other_condition or open_matches) and (alternatives or unavailable):
+        lines.append(t('exact_not_found', lang))
     if alternatives:
         lines.append(t('alternatives_impossible' if plan.status == 'impossible' else 'alternatives', lang))
         lines += [row(c) for c in alternatives[:4]]
     if unavailable:
         lines.append(t('unavailable', lang, items='; '.join(f'{c.shop} ({amount(c)})' for c in unavailable[:4])))
+    pricier = over_budget(cards)
+    if pricier and not (confirmed or unstated or other_condition or open_matches or alternatives):
+        lines.append(t('over_budget', lang, items='; '.join(f'{c.shop}: {c.title[:70]} ({amount(c)})' for c in pricier)))
     if not (confirmed or unstated or other_condition or open_matches or alternatives):
         answered, total = reach if isinstance(reach, tuple) else (reach, reach)
         where = (t('where_all', lang, total=total) if answered >= total

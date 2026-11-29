@@ -140,7 +140,11 @@ class PipelineTests(unittest.TestCase):
         result = pipeline(RoleProvider(Plan=plan, Judgements=judge)).run(request)
         alpha = next(o for o in result.offers if o.shop_id == 'alpha')
         self.assertEqual(alpha.tier, 'rejected')
-        self.assertNotIn('Alpha Shop', result.message)
+        # Never presented as fitting the budget: only named as the real price above the buyer's maximum.
+        self.assertNotIn('Confirmed offers', result.message)
+        over = [line for line in result.message.splitlines() if 'Alpha Shop' in line]
+        self.assertEqual(len(over), 1)
+        self.assertTrue(over[0].startswith('Nothing fits your maximum'))
 
     def test_no_verifier_answer_means_an_honest_fallback(self):
         result = pipeline(RoleProvider(Plan=PLAN, Judgements='timeout')).run(dict(REQ))
