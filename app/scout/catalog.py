@@ -1,13 +1,18 @@
-"""Search many Lebanese shops at once, and keep a local index for shops that forbid live search.
+"""Search many Lebanese shops at once: the daily catalogue first, a live request only when it must.
 
-``ShopSearch.search(query)`` asks every enabled shop in parallel:
+``ShopSearch.search(query)`` searches every enabled shop (catalogue-first, #305):
 
-* Shopify shops whose robots.txt allows ``/search/suggest.json`` and WooCommerce shops
-  (Store API search) are asked live, so prices and stock are current.
-* Shopify shops that disallow search (Abed Tahan, JAK Computer), shops that publish a merchant
-  feed (Technodel) and other HTML shops are searched in a local index built from their public
-  catalog. ``refresh`` (``app.scout.catalog_refresh``) builds a priced catalogue for every enabled
-  shop; the daily job runs it.
+* A shop with a fresh snapshot in the local catalogue (``var/scout-catalog/<shop_id>.json``, written
+  by ``catalog_store fetch``; at most ``CATALOG_MAX_AGE`` old) is searched in that file, with no request.
+* A shop whose snapshot is missing or older than that is asked live, as before: the Shopify catalog
+  interface or ``/search/suggest.json``, or the WooCommerce Store API. Shops without live search (a
+  merchant feed, HTML shops, Shopify shops whose robots.txt forbids search) keep their older catalogue
+  file. Every search report says which shops had no fresh catalogue, and the buyer's answer says so.
+* Shops still on their same-day admission trial (``trial: true`` in the directory) are not searched.
+
+``ensure_snapshot`` brings the local catalogue up to date at the start of a run (or puts a pinned
+catalogue run in place for an evaluation lock). ``catalog_record`` is what every run record keeps:
+the catalogue run id and each shop's snapshot age.
 
 Search results are leads. The agent must open a product (current-run read) before it can
 claim a price or stock state.
@@ -17,11 +22,12 @@ from __future__ import annotations
 from bisect import bisect_right
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, wait
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -37,6 +43,103 @@ from app.scout.web import FetchError, SafeWeb
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / 'var' / 'scout-catalog'
 INDEX_MAX_AGE = timedelta(days=2)
+CATALOG_MAX_AGE = timedelta(hours=36)   # an older shop snapshot is not trusted for search: the shop is asked live
+MAX_AGE_ENV = 'TECHSCOUT_CATALOG_MAX_AGE_HOURS'   # overrides CATALOG_MAX_AGE (hours), e.g. for an evaluation window
+REFETCH_AFTER = timedelta(hours=20)     # a local copy of the latest catalogue older than this is fetched again
+MANIFEST = '_snapshot.json'             # catalog_store.MANIFEST, written by ``catalog_store fetch``
+LIVE_REASONS = ('missing', 'stale')
+
+
+def catalog_max_age() -> timedelta:
+    raw = os.environ.get(MAX_AGE_ENV, '').strip()
+    try:
+        hours = float(raw) if raw else None
+    except ValueError:
+        hours = None
+    return timedelta(hours=hours) if hours and hours > 0 else CATALOG_MAX_AGE
+
+
+def _parse_time(value) -> datetime | None:
+    if not value:
+        return None
+    try:
+        when = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return (when if when.tzinfo else when.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+
+
+class CatalogFolder:
+    """What a local catalogue folder holds: the manifest ``catalog_store fetch`` wrote (when there is one)
+    and, for every shop file, the catalogue run it came from and when the shop was read (``fetched_at``,
+    UTC). A folder written by a local ``catalog refresh`` has no manifest; each file's own ``fetched_at``
+    is read then."""
+
+    def __init__(self, folder: Path):
+        self.folder = Path(folder)
+        self.manifest: dict | None = None
+        path = self.folder / MANIFEST
+        if path.is_file():
+            try:
+                loaded = json.loads(path.read_text(encoding='utf-8'))
+                self.manifest = loaded if isinstance(loaded, dict) else None
+            except (OSError, ValueError):
+                self.manifest = None
+        listed = (self.manifest or {}).get('shops') or {}
+        self.shops: dict[str, dict] = {}
+        files = sorted(p for p in self.folder.glob('*.json') if not p.name.startswith(('_', '.'))) \
+            if self.folder.is_dir() else []
+        for p in files:
+            entry = listed.get(p.stem) if isinstance(listed.get(p.stem), dict) else None
+            if entry is not None:
+                self.shops[p.stem] = dict(run_id=entry.get('run_id'), sha256=entry.get('sha256'),
+                                          fetched_at=_parse_time(entry.get('fetched_at')))
+            else:
+                self.shops[p.stem] = dict(run_id=None, sha256=None, fetched_at=load_index(p).fetched_at)
+
+    @property
+    def pinned_run(self) -> str | None:
+        """The catalogue run this folder was fetched as (``fetch --run``), or None for "the latest"."""
+        return (self.manifest or {}).get('run_id') or None
+
+    @property
+    def written_at(self) -> datetime | None:
+        return _parse_time((self.manifest or {}).get('written_at'))
+
+    def run_ids(self) -> list[str]:
+        return sorted({s['run_id'] for s in self.shops.values() if s['run_id']})
+
+    def run_id(self) -> str | None:
+        """The catalogue run id to record: the pinned run, else the run most shop files came from."""
+        if self.pinned_run:
+            return self.pinned_run
+        counts: dict[str, int] = defaultdict(int)
+        for s in self.shops.values():
+            if s['run_id']:
+                counts[s['run_id']] += 1
+        return max(counts, key=lambda r: (counts[r], r)) if counts else None
+
+    def age(self, shop_id: str, now: datetime) -> timedelta | None:
+        entry = self.shops.get(shop_id)
+        if not entry or entry['fetched_at'] is None:
+            return None
+        return now - entry['fetched_at']
+
+    def newest(self) -> datetime | None:
+        times = [s['fetched_at'] for s in self.shops.values() if s['fetched_at'] is not None]
+        return max(times) if times else None
+
+
+def store_fetch(folder: Path, run_id: str | None) -> dict:
+    """``catalog_store fetch``: the latest verified snapshot of every shop, or one run's, into ``folder``."""
+    from app.scout.catalog_store import ENV, CatalogStore
+    if not os.environ.get(ENV, '').strip():
+        raise LookupError(f'{ENV} is not set')
+    store = CatalogStore.from_env()
+    try:
+        return store.fetch(folder, run_id=run_id)
+    finally:
+        store.engine.dispose()
 SEARCH_SECONDS = 9.0  # shops that have not answered by then are reported as SLOW and skipped
 LOCAL_SEARCH_SECONDS = 4.0  # the same limit when most shops are searched in a local catalog
 TOKEN = re.compile(r'[a-z0-9]+(?:\.[0-9]+)?')
@@ -112,6 +215,7 @@ class PreparedIndex:
 
     def __init__(self, rows: list[dict]):
         self.rows = rows
+        self.fetched_at: datetime | None = None   # when the shop was read (the file's ``fetched_at``)
         self.title_words: list[set[str]] = []
         self.joined: list[str] = []
         self.more_words: list[set[str]] = []
@@ -186,8 +290,11 @@ def load_index(path: Path) -> PreparedIndex:
         cached = _INDEXES.get(key)
         if cached and cached[0] == mtime:
             return cached[1]
-        rows = json.loads(path.read_text(encoding='utf-8')).get('rows', []) if mtime else []
+        payload = json.loads(path.read_text(encoding='utf-8')) if mtime else {}
+        payload = payload if isinstance(payload, dict) else {}
+        rows = payload.get('rows') if isinstance(payload.get('rows'), list) else []
         prepared = PreparedIndex(rows)
+        prepared.fetched_at = _parse_time(payload.get('fetched_at'))
         _INDEXES[key] = (mtime, prepared)
         return prepared
 
@@ -202,23 +309,143 @@ class SearchReport:
     local_s: float = 0.0                     # time spent in local index and catalog lookups
     slowest: tuple = ()                      # the slowest live shops: (shop_id, seconds)
     products: tuple = ()                     # full products a shop returned with its search answer (read now)
+    sources: dict = field(default_factory=dict)    # shop_id -> 'catalog' | 'live' | 'index' | 'local'
+    no_fresh: dict = field(default_factory=dict)   # shop_id -> 'missing' | 'stale': no fresh catalogue snapshot
 
 
 class ShopSearch:
     def __init__(self, web: SafeWeb, shops: list | None = None, *, cache_dir: Path = CACHE_DIR,
                  now=lambda: datetime.now(timezone.utc), workers: int = 12, local_dir: Path | None = None,
-                 weights: 'WordWeights | None' = None):
+                 weights: 'WordWeights | None' = None, catalog_first: bool = True,
+                 max_age: timedelta | None = None):
         # local_dir: a folder of full shop catalogs (title, price, stock per product). A shop that has a
-        # file there is searched locally instead of through its live search endpoint.
+        # file there is searched locally instead of through its live search endpoint, whatever its age.
+        # catalog_first: a shop with a fresh snapshot in cache_dir (the daily catalogue) is searched there;
+        # False is the earlier live-first search, kept for the live-first vs catalogue-first comparison.
         self.local_dir = Path(local_dir) if local_dir else None
         self.weights = weights   # how distinctive each word is; built by warm() or passed in
         self.agent_interface = True   # read Shopify shops through their published agent interface
         self.web = web
-        self.shops = [s for s in (shops if shops is not None else shop_dir.load()) if s.enabled]
+        listed = [s for s in (shops if shops is not None else shop_dir.load()) if s.enabled]
+        # Shops still on their same-day admission trial (#310) are not searched for buyers yet.
+        self.trial_skipped = sorted(s.shop_id for s in listed if getattr(s, 'trial', False))
+        self.shops = [s for s in listed if not getattr(s, 'trial', False)]
         self.cache_dir, self.now, self.workers = Path(cache_dir), now, workers
+        self.catalog_first = catalog_first
+        self.max_age = max_age   # None: CATALOG_MAX_AGE, or TECHSCOUT_CATALOG_MAX_AGE_HOURS when set
+        self.snapshot_status: dict | None = None   # what ensure_snapshot did at the start of the run
+        self._folder: tuple | None = None          # (folder signature, CatalogFolder)
+        self._folder_lock = threading.Lock()
         self._index: dict[str, list[dict]] = {}
 
-    # ---- live + indexed search -------------------------------------------------------------
+    # ---- the local catalogue snapshot ------------------------------------------------------
+    def _signature(self) -> tuple:
+        if not self.cache_dir.is_dir():
+            return ()
+        out = []
+        for p in self.cache_dir.glob('*.json'):
+            try:
+                out.append((p.name, p.stat().st_mtime))
+            except OSError:   # replaced while listed
+                continue
+        return tuple(sorted(out))
+
+    def catalog(self) -> CatalogFolder:
+        """The local catalogue folder as it is now (re-read only when a file in it changes)."""
+        sig = self._signature()
+        with self._folder_lock:
+            if self._folder is None or self._folder[0] != sig:
+                self._folder = (sig, CatalogFolder(self.cache_dir))
+            return self._folder[1]
+
+    def allowed_age(self) -> timedelta:
+        return self.max_age or catalog_max_age()
+
+    def freshness(self, shop, folder: CatalogFolder | None = None) -> str | None:
+        """None when the shop has a fresh catalogue snapshot; else 'missing' or 'stale'."""
+        folder = folder or self.catalog()
+        if shop.shop_id not in folder.shops:
+            return 'missing'
+        age = folder.age(shop.shop_id, self.now())
+        if age is None or age > self.allowed_age():
+            return 'stale'   # an unknown read time is not trusted either
+        return None
+
+    def source(self, shop, folder: CatalogFolder | None = None) -> str:
+        """How this shop is searched: 'local' (local_dir), 'catalog' (fresh daily catalogue), 'live' (a
+        request to the shop now) or 'index' (its catalogue file however old: it has no live search)."""
+        if self.local_dir is not None and (self.local_dir / f'{shop.shop_id}.json').is_file():
+            return 'local'
+        if self.catalog_first and self.freshness(shop, folder) is None:
+            return 'catalog'
+        if shop.platform not in ('shopify', 'woocommerce') and (shop.platform in ('merchant_feed', 'html')
+                                                                or bool(shop.feed_url)):
+            return 'index'
+        return 'live'
+
+    def ensure_snapshot(self, run_id: str | None = None, *, fetch=store_fetch) -> dict:
+        """Bring the local catalogue up to date at the start of a run, with ``catalog_store fetch``.
+
+        With ``run_id`` (an evaluation lock's pinned run), that run is put in place unless it already is;
+        a failure raises, because the run must not go ahead on another catalogue. Without it, the latest
+        snapshot is fetched when the folder is empty, its newest shop snapshot is older than the allowed
+        age, or the local copy of the latest catalogue was fetched over ``REFETCH_AFTER`` ago. A folder
+        holding a pinned run is kept as it is (an evaluation fetched it). A failed fetch of the latest is
+        reported and the run goes on: shops without a fresh snapshot are asked live."""
+        folder, now = self.catalog(), self.now()
+        need = None
+        if run_id:
+            if folder.pinned_run != run_id or not folder.shops:
+                need = f'catalogue run {run_id} requested'
+        elif folder.pinned_run:
+            pass   # fetched for an evaluation lock: never replaced by the latest behind its back
+        elif not folder.shops:
+            need = 'no local catalogue'
+        else:
+            newest = folder.newest()
+            if newest is None or now - newest > self.allowed_age():
+                need = 'the local catalogue is older than the allowed age'
+            elif folder.manifest is not None and (folder.written_at is None
+                                                  or now - folder.written_at > REFETCH_AFTER):
+                need = 'the local copy of the latest catalogue is over a day old'
+        if need is None:
+            status = dict(action='kept', run_id=folder.run_id(), pinned=bool(folder.pinned_run))
+        else:
+            try:
+                result = fetch(self.cache_dir, run_id)
+                status = dict(action='fetched', reason=need, run_id=run_id or self.catalog().run_id(),
+                              **{k: v for k, v in (result or {}).items() if k in ('shops', 'rows', 'priced', 'runs')})
+            except Exception as exc:  # noqa: BLE001 - a database error can quote connection details
+                from app.scout.catalog_store import StoreError
+                said = str(exc)[:200] if isinstance(exc, (LookupError, StoreError)) else type(exc).__name__
+                if run_id:
+                    raise RuntimeError(f'catalogue run {run_id} could not be fetched: {said}') from None
+                status = dict(action='failed', reason=need, error=said, run_id=folder.run_id())
+        self.snapshot_status = status
+        return status
+
+    def catalog_record(self) -> dict:
+        """For every run record: the catalogue run, and each shop's snapshot age and how it is searched."""
+        folder, now = self.catalog(), self.now()
+        shops = {}
+        for s in self.shops:
+            entry = folder.shops.get(s.shop_id)
+            age = folder.age(s.shop_id, now)
+            shops[s.shop_id] = dict(run_id=entry['run_id'] if entry else None,
+                                    age_hours=None if age is None else round(age.total_seconds() / 3600, 1),
+                                    sha256=entry['sha256'] if entry else None, search=self.source(s, folder))
+        try:
+            where = self.cache_dir.resolve().relative_to(ROOT).as_posix()
+        except ValueError:
+            where = self.cache_dir.name   # no local user paths in records
+        return dict(catalog_first=self.catalog_first, folder=where, run_id=folder.run_id(),
+                    pinned_run=folder.pinned_run, runs=folder.run_ids(),
+                    max_age_hours=round(self.allowed_age().total_seconds() / 3600, 1),
+                    at=now.astimezone(timezone.utc).isoformat(timespec='seconds'), shops=shops,
+                    no_fresh=sorted(s.shop_id for s in self.shops if self.catalog_first and self.freshness(s, folder)),
+                    trial_skipped=list(self.trial_skipped), snapshot=self.snapshot_status)
+
+    # ---- catalogue-first + live search -----------------------------------------------------
     def search(self, query: str, *, category: str | None = None, shop_ids: list[str] | None = None,
                per_shop: int = 6, limit: int = 40, deadline: float | None = None) -> SearchReport:
         started = time.monotonic()
@@ -231,17 +458,24 @@ class ShopSearch:
         # With local catalogs only a few shops are still asked live: they get a shorter wait.
         limit_s = SEARCH_SECONDS if self.local_dir is None else LOCAL_SEARCH_SECONDS
         wait_s = limit_s if deadline is None else max(1.0, min(limit_s, deadline - time.monotonic()))
+        folder = self.catalog()   # read once: every shop in this search is judged on the same snapshot
+        sources = {s.shop_id: self.source(s, folder) for s in chosen}
+        no_fresh = {}
+        if self.catalog_first:
+            for s in chosen:
+                if sources[s.shop_id] in ('live', 'index'):
+                    no_fresh[s.shop_id] = self.freshness(s, folder) or 'stale'
         # Shops searched in local data are looked up in this thread, so a slow live shop can never
         # delay or drop them; only shops that need a live request go to the pool.
-        local = [s for s in chosen if self.is_local(s)]
-        live = [s for s in chosen if not self.is_local(s)]
+        local = [s for s in chosen if sources[s.shop_id] != 'live']
+        live = [s for s in chosen if sources[s.shop_id] == 'live']
         took: dict[str, float] = {}
         read: list = []   # products that came back with a shop's search answer
 
         def timed(shop):
             t0 = time.monotonic()
             try:
-                return self._one(shop, query, per_shop, deadline, read)
+                return self._one(shop, query, per_shop, deadline, read, 'live')
             finally:
                 took[shop.shop_id] = round(time.monotonic() - t0, 2)
         pool = ThreadPoolExecutor(max_workers=max(1, min(len(live), 2 * self.workers)))
@@ -249,14 +483,14 @@ class ShopSearch:
         t_local = time.monotonic()
         for shop in local:
             try:
-                results.extend(self._one(shop, query, per_shop, deadline))
+                results.extend(self._one(shop, query, per_shop, deadline, None, sources[shop.shop_id]))
                 answered += 1
             except FetchError as exc:
                 failures[shop.shop_id] = exc.code
             except Exception as exc:  # noqa: BLE001 - one shop never sinks the search
                 failures[shop.shop_id] = type(exc).__name__
         local_s = round(time.monotonic() - t_local, 2)
-        done, late = wait(futures, timeout=max(0.1, wait_s - (time.monotonic() - started)))
+        done, late = wait(futures, timeout=max(0.1, wait_s - (time.monotonic() - started))) if futures else (set(), set())
         pool.shutdown(wait=False, cancel_futures=True)  # a slow shop is dropped, never waited for
         for fut in late:
             failures[futures[fut].shop_id] = 'SLOW'
@@ -282,14 +516,11 @@ class ShopSearch:
         kept = sorted((firsts + rest)[:limit], key=lambda h: -strength(h))
         slowest = tuple(sorted(took.items(), key=lambda x: -x[1])[:3])
         return SearchReport(kept, len(chosen), answered, failures, round(time.monotonic() - started, 2),
-                            local_s, slowest, tuple(read))
+                            local_s, slowest, tuple(read), sources, no_fresh)
 
     def is_local(self, shop) -> bool:
-        """True when this shop is searched in local data (a full catalog or a sitemap index), with no request."""
-        if self.local_dir is not None and (self.local_dir / f'{shop.shop_id}.json').is_file():
-            return True
-        return shop.platform not in ('shopify', 'woocommerce') and (shop.platform in ('merchant_feed', 'html')
-                                                                    or bool(shop.feed_url))
+        """True when this shop is searched in local data (a catalogue or index file), with no request."""
+        return self.source(shop) != 'live'
 
     def warm(self) -> int:
         """Load every local index now, so the first buyer search neither pays for it nor drops shops as slow."""
@@ -305,9 +536,13 @@ class ShopSearch:
         """How well a listing title matches a query, on one scale for live and local results."""
         return score(query, title, weight=self.weights)
 
-    def _one(self, shop, query: str, per_shop: int, deadline, read: list | None = None) -> list[Hit]:
-        if self.local_dir is not None and (self.local_dir / f'{shop.shop_id}.json').is_file():
+    def _one(self, shop, query: str, per_shop: int, deadline, read: list | None = None,
+             source: str | None = None) -> list[Hit]:
+        source = source or self.source(shop)
+        if source == 'local':
             return self._indexed(shop, query, per_shop, self.local_dir)
+        if source == 'catalog':
+            return self._indexed(shop, query, per_shop, self.cache_dir)
         if shop.platform == 'shopify' and self.agent_interface:
             # The interface Shopify shops publish for agents: one call, products with price and stock.
             try:
