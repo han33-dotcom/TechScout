@@ -102,7 +102,7 @@ class ProviderTests(unittest.TestCase):
             start = time.monotonic()
             result = OpenAIProvider(config,client=client).generate('answer',{},Answer,
                 budget=JobBudget(self.ledger.open_job(str(cancel))),cancelled=stop.is_set)
-            self.assertLess(time.monotonic()-start,1)
+            self.assertLess(time.monotonic()-start,1.5)  # well under the 2 s reply; 1 s failed under load (#326)
             self.assertEqual(result.status,'cancelled' if cancel else 'timeout')
             before = self.ledger.snapshot()['attempts']
             release.set()
