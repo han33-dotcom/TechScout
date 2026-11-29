@@ -4,6 +4,9 @@ Locked run: see `run-lock.json` (commit `1ca209d`). 120 runs = 20 requests x 3 d
 (Sol 6.2 medium, Sonnet 5.5 medium), run on 28-29 November 2026. Per-run summaries are in `rows.jsonl`
 and the graded verdicts in `grades.json` (rubric in `rubric.md`). Graded after all runs finished.
 
+Full records: the 120 run reports are in [runs/](runs/) (how to read them: [runs/README.md](runs/README.md)),
+and the per-request grading dossiers the graders read are in [dossiers/](dossiers/).
+
 ## Totals
 
 | Model | Design | PASS | PARTIAL | FAIL | Misleading | Spend USD | Median s |
