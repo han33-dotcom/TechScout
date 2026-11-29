@@ -42,7 +42,6 @@ SECOND_ROUND_UNTIL_S = 40.0
 TEAM_SECOND_ROUND_UNTIL_S = 25.0   # the team needs three more model calls before it can verify again
 VERIFY_STAGGER_S = 1.5    # verifier calls start this far apart (see _verify)
 OPEN_WAIT_S = 10.0        # listings not read by then are skipped and counted as late
-RETRY_PAUSE_S = 2.5       # pause before the single retry of a listing whose shop answered "slow down"
 
 
 class _M(BaseModel):
@@ -492,15 +491,8 @@ class ScoutPipeline:
         done, _ = wait(futures, timeout=OPEN_WAIT_S)   # one slow shop page never holds the others back
         pool.shutdown(wait=False, cancel_futures=True)
         results = {u: f.result()['result'] for u, f in zip(urls, futures) if f in done}
-        # A shop that answers "slow down" (HTTP 429) is given a pause and asked once more, never hammered.
+        # A shop that answered "slow down" (HTTP 429) was already given a pause and asked once more by SafeWeb.
         slowed = [u for u, r in results.items() if r.get('error') == 'RATE_LIMITED']
-        if slowed and len(slowed) <= 4:   # many shops refusing at once is not a blip: leave them alone
-            self.sleep(RETRY_PAUSE_S)
-            pool = ThreadPoolExecutor(max_workers=min(4, len(slowed)))
-            again = [pool.submit(tools.run_one, dict(tool='open', url=u)) for u in slowed]
-            done, _ = wait(again, timeout=10)
-            pool.shutdown(wait=False, cancel_futures=True)
-            results.update({u: f.result()['result'] for u, f in zip(slowed, again) if f in done})
         products = [r for r in results.values() if r.get('kind') == 'product']
         for u, r in results.items():
             if r.get('error') in ('RATE_LIMITED', 'RESTING') and u in tools.hits:
@@ -508,7 +500,7 @@ class ScoutPipeline:
                 if s >= 0.8 and h.price is not None and not USED.search(h.title):
                     tools.unchecked.append(dict(shop=h.shop_name, title=h.title[:90], url=h.url, via=h.via,
                                                 price=format(h.price, 'f'), currency=h.currency))
-        stage('open', asked=len(urls), opened=len(products), slowed_then_retried=len(slowed),
+        stage('open', asked=len(urls), opened=len(products), slowed=len(slowed),
               unreadable=[f"{urlsplit(u).hostname}: {r.get('error') or r.get('kind')}"
                           for u, r in results.items() if r.get('kind') != 'product'],
               late=len(urls) - len(results))

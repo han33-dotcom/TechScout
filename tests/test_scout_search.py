@@ -5,6 +5,7 @@
   counted as searched.
 - A shop that answers HTTP 429 twice is left alone for a while.
 """
+from datetime import timedelta
 from decimal import Decimal
 import json
 from pathlib import Path
@@ -119,6 +120,69 @@ class SlowDownTests(unittest.TestCase):
         self.now['t'] += web_module.SLOWDOWN_REST_S + 1
         self.status['code'] = 200
         self.assertEqual(self.ask(), 'OK')
+
+    def test_a_refusal_is_retried_once_after_the_pause_the_shop_asks_for(self):
+        pauses = []
+        codes = iter([429, 200])
+
+        def handler(request):
+            self.sent.append(request.url.path)
+            return httpx2.Response(next(codes), text='{}', headers={'content-type': 'application/json',
+                                                                      'retry-after': '3'})
+        web = SafeWeb(transport=httpx2.MockTransport(handler), resolver=lambda h, p: [PUBLIC], sleep=pauses.append,
+                      min_interval_s=0, obey_robots=False, wall_clock=lambda: NOW, clock=lambda: self.now['t'])
+        web.get('https://slow.example/products/a.js', accept='json')
+        self.assertEqual(len(self.sent), 2)
+        self.assertIn(3.0, pauses)                       # the shop's Retry-After, not a guess
+        self.assertNotIn('slow.example', web_module._SLOWED)   # an answered retry is not remembered
+
+    def test_without_retry_after_the_default_pause_is_used_and_the_host_is_paced_slower(self):
+        pauses = []
+        codes = iter([429])
+
+        def handler(request):
+            self.sent.append(request.url.path)
+            return httpx2.Response(next(codes, 200), text='{}', headers={'content-type': 'application/json'})
+        web = SafeWeb(transport=httpx2.MockTransport(handler), resolver=lambda h, p: [PUBLIC], sleep=pauses.append,
+                      min_interval_s=0, obey_robots=False, wall_clock=lambda: NOW, clock=lambda: self.now['t'])
+        web.get('https://slow.example/products/a.js', accept='json')
+        self.assertEqual(pauses, [web_module.RETRY_PAUSE_S])
+        web.get('https://slow.example/products/b.js', accept='json')
+        self.assertEqual(pauses[-1], web_module.RETRY_PAUSE_S + web_module.SLOWED_INTERVAL_S)   # slower from now on
+        pauses.clear()
+        web.get('https://other.example/products/c.js', accept='json')
+        self.assertEqual(pauses, [])                     # other shops keep their pace
+
+    def test_a_long_retry_after_is_respected_by_not_asking_again(self):
+        def handler(request):
+            self.sent.append(request.url.path)
+            return httpx2.Response(429, text='{}', headers={'content-type': 'application/json', 'retry-after': '120'})
+        web = SafeWeb(transport=httpx2.MockTransport(handler), resolver=lambda h, p: [PUBLIC], sleep=lambda s: None,
+                      min_interval_s=0, obey_robots=False, wall_clock=lambda: NOW, clock=lambda: self.now['t'])
+        with self.assertRaises(FetchError) as caught:
+            web.get('https://slow.example/products/a.js', accept='json')
+        self.assertEqual((caught.exception.code, len(self.sent)), ('RATE_LIMITED', 1))
+
+    def test_no_retry_when_the_pause_would_pass_the_deadline(self):
+        with self.assertRaises(FetchError) as caught:
+            self.web.get('https://slow.example/products/a.js', accept='json', deadline=self.now['t'] + 2.5)
+        self.assertEqual((caught.exception.code, len(self.sent)), ('RATE_LIMITED', 1))
+
+    def test_a_retry_counts_against_the_shop_allowance(self):
+        web = SafeWeb(transport=httpx2.MockTransport(lambda r: (self.sent.append(1), httpx2.Response(
+                          429, text='{}', headers={'content-type': 'application/json'}))[1]),
+                      resolver=lambda h, p: [PUBLIC], sleep=lambda s: None, min_interval_s=0, obey_robots=False,
+                      per_host_cap=1, wall_clock=lambda: NOW, clock=lambda: self.now['t'])
+        with self.assertRaises(FetchError) as caught:
+            web.get('https://slow.example/products/a.js', accept='json')
+        self.assertEqual((caught.exception.code, len(self.sent)), ('HOST_CAP', 1))
+
+    def test_retry_after_parsing(self):
+        self.assertEqual(web_module.retry_after_s('5', NOW), 5.0)
+        self.assertIsNone(web_module.retry_after_s('soon', NOW))
+        self.assertIsNone(web_module.retry_after_s(None, NOW))
+        later = (NOW + timedelta(seconds=4)).strftime('%a, %d %b %Y %H:%M:%S GMT')
+        self.assertAlmostEqual(web_module.retry_after_s(later, NOW), 4.0, delta=1.0)
 
     def test_one_refusal_then_success_does_not_rest_the_shop(self):
         self.assertEqual(self.ask(), 'RATE_LIMITED')

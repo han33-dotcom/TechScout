@@ -61,6 +61,14 @@ class FetchError(Exception):
         self.code, self.reason = code, reason
 
 
+class _SlowDown(FetchError):
+    """HTTP 429 from a shop. ``retry_in`` is the pause before the one retry, or None when there is no retry."""
+
+    def __init__(self, retry_in: float | None):
+        super().__init__('RATE_LIMITED', 'the shop asked us to slow down')
+        self.retry_in = retry_in
+
+
 @dataclass(frozen=True)
 class Page:
     url: str
@@ -108,6 +116,14 @@ CATALOG_PATH = '/api/ucp/mcp'                       # the agent interface Shopif
 CATALOG_TOOLS = frozenset({'search_catalog', 'lookup_catalog', 'get_product'})   # read-only tools
 SLOWDOWN_REST_S = 600.0
 SLOWDOWN_EPISODE_S = 5.0
+# Within a run, a "slow down" is answered by waiting and asking once more: the shop's Retry-After when it sends
+# one (a longer wait than RETRY_AFTER_MAX_S is respected by not asking again), otherwise RETRY_PAUSE_S. Only a
+# refusal of that retry counts as an episode above. The host is also asked at a slower pace for the rest of the
+# run: at least SLOWED_INTERVAL_S between requests, doubling on each further refusal up to SLOWED_INTERVAL_MAX_S.
+RETRY_PAUSE_S = 2.0
+RETRY_AFTER_MAX_S = 8.0
+SLOWED_INTERVAL_S = 1.0
+SLOWED_INTERVAL_MAX_S = 4.0
 _SLOWED: dict[str, list[float]] = {}   # host -> [episodes, last episode at, rest until]
 _SLOWED_LOCK = threading.Lock()
 
@@ -120,6 +136,23 @@ def resting(url: str, now: float) -> bool:
     with _SLOWED_LOCK:
         state = _SLOWED.get(_slow_key(url))
         return bool(state and state[2] > now)
+
+
+def retry_after_s(value: str | None, now_wall: datetime) -> float | None:
+    """Seconds asked for by a Retry-After header (delta-seconds or an HTTP date), or None when absent or unusable."""
+    if not value:
+        return None
+    value = value.strip()
+    if value.isdigit():
+        return float(value)
+    try:
+        from email.utils import parsedate_to_datetime
+        when = parsedate_to_datetime(value)
+    except (TypeError, ValueError, IndexError):
+        return None
+    if when is None or when.tzinfo is None:
+        return None
+    return max(0.0, (when - now_wall).total_seconds())
 
 
 def _note_slowdown(url: str, now: float) -> None:
@@ -138,6 +171,7 @@ class _HostState:
     lock: threading.Lock = field(default_factory=threading.Lock)
     next_at: float = 0.0
     used: int = 0
+    interval: float | None = None   # a slower pace for this host after it said "slow down" in this run
     robots: robots_rules.Robots | None = None
     robots_lock: threading.Lock = field(default_factory=threading.Lock)
 
@@ -171,7 +205,7 @@ class SafeWeb:
         chain = [url]
         started = self._clock()
         while True:
-            page_or_next = self._once(chain[-1], accept, deadline, started, url, read_timeout=timeout)
+            page_or_next = self._fetch(chain[-1], accept, deadline, started, url, read_timeout=timeout)
             if isinstance(page_or_next, Page):
                 return page_or_next
             target = page_or_next
@@ -254,7 +288,7 @@ class SafeWeb:
             if count:  # robots.txt is paced like any request but not charged to the shop's allowance
                 state.used += 1
             now = self._clock()
-            delay = self.min_interval_s
+            delay = max(self.min_interval_s, state.interval or 0.0)
             if state.robots is not None and state.robots.crawl_delay:
                 delay = max(delay, min(state.robots.crawl_delay, 5.0))
             wait = max(0.0, state.next_at - now)
@@ -293,7 +327,7 @@ class SafeWeb:
             raise FetchError('DENIED', 'only tools/list and read-only catalog tools are called')
         body = json.dumps(dict(jsonrpc='2.0', id=1, method=method, **({'params': params} if params else {})),
                           ensure_ascii=False).encode('utf-8')
-        page = self._once(url, 'json', deadline, self._clock(), url, read_timeout=timeout, post=body)
+        page = self._fetch(url, 'json', deadline, self._clock(), url, read_timeout=timeout, post=body)
         if not isinstance(page, Page):
             raise FetchError('REDIRECTS', 'the agent endpoint redirected; redirects are not followed for calls')
         text = page.text()
@@ -309,6 +343,34 @@ class SafeWeb:
             message = json.dumps(error if error is not None else answer, ensure_ascii=False)[:400]
             raise FetchError('CATALOG_ERROR', f'the agent endpoint refused the call ({page.status}): {message}')
         return dict(result=answer.get('result'), observed_at=page.observed_at, sha256=page.sha256, url=url)
+
+    def _fetch(self, url: str, accept: str, deadline: float | None, started: float, original: str,
+               **kw) -> Page | str:
+        """One read, asked once more after a pause when the shop says "slow down". A refused retry, or a
+        "slow down" with no time or permission to retry, is remembered (see _note_slowdown) and raised."""
+        try:
+            return self._once(url, accept, deadline, started, original, **kw)
+        except _SlowDown as first:
+            if first.retry_in is None:
+                _note_slowdown(url, self._clock())
+                raise FetchError(first.code, first.reason) from None
+        try:
+            return self._once(url, accept, deadline, started, original, **kw)   # _pace waits out the pause
+        except _SlowDown as again:
+            _note_slowdown(url, self._clock())
+            raise FetchError(again.code, again.reason) from None
+
+    def _slowed(self, host: str, response: httpx2.Response, deadline: float | None) -> _SlowDown:
+        """Record a 429 for this run's pacing and decide whether one retry is allowed, and after what pause."""
+        state, now = self._hosts[host], self._clock()
+        asked = retry_after_s(response.headers.get('retry-after'), self._wall())
+        pause = RETRY_PAUSE_S if asked is None else asked
+        with state.lock:
+            state.interval = min(SLOWED_INTERVAL_MAX_S, max(SLOWED_INTERVAL_S, (state.interval or 0.0) * 2))
+            state.next_at = max(state.next_at, now + min(pause, SLOWDOWN_REST_S))
+        if pause > RETRY_AFTER_MAX_S or (deadline is not None and now + pause + 1.0 >= deadline):
+            return _SlowDown(None)
+        return _SlowDown(pause)
 
     def _once(self, url: str, accept: str, deadline: float | None, started: float, original: str, *,
               allow_status: bool = False, count_robots: bool = True, read_timeout: float | None = None,
@@ -360,8 +422,7 @@ class SafeWeb:
         entry['bytes'] = len(body)
         if not allow_status:
             if status == 429:
-                _note_slowdown(url, self._clock())
-                raise FetchError('RATE_LIMITED', 'the shop asked us to slow down')
+                raise self._slowed(host, response, deadline)
             if 400 <= status < 500 and post is None:   # a refused catalog call explains itself in its JSON body
                 raise FetchError('HTTP_4XX', f'the shop answered {status}')
             if status >= 500:
