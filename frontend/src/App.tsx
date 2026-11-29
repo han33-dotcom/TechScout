@@ -31,16 +31,21 @@ const endings = { complete: 'Your search is complete', partial: 'Some checks cou
 export function DemoNotice() {
   return <p className="notice demo-notice" role="note">Live searches run on the scout demo page while the scout is being connected to this workspace. Start it with <code>python -m app.scout.server</code> and open <a href={demoPage} target="_blank" rel="noopener noreferrer">{new URL(demoPage).host}</a>. Your saved searches and account stay here.</p>;
 }
+/**
+ * While searches run on the demo page, only the buyer's words reach it (demoLink), so the category,
+ * budget, condition, specification, fulfillment, city and payment controls are hidden rather than
+ * silently dropped, and the buyer is asked to write those requirements in the search box.
+ */
 export function RequestForm({ draft, setDraft, onSubmit, busy, refining, searchEnabled = true }: { draft: Draft; setDraft: (d: Draft) => void; onSubmit: (e: FormEvent) => void; busy: boolean; refining: boolean; searchEnabled?: boolean }) {
   const field = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft({ ...draft, [key]: value });
   return <form onSubmit={onSubmit} className="request-form">
-    <div className="category-row" aria-label="Product category">{Object.entries(categories).map(([key, label]) => <button key={key} type="button" aria-pressed={draft.category === key} onClick={() => setDraft({ ...draft, category: key as Draft['category'], spec: '' })}>{label}</button>)}</div>
+    {searchEnabled && <div className="category-row" aria-label="Product category">{Object.entries(categories).map(([key, label]) => <button key={key} type="button" aria-pressed={draft.category === key} onClick={() => setDraft({ ...draft, category: key as Draft['category'], spec: '' })}>{label}</button>)}</div>}
     <label className="input-label" htmlFor="request">What are you looking for?</label>
-    <div className="search-box"><textarea id="request" dir="auto" maxLength={4000} required value={draft.text} onChange={e => field('text', e.target.value)} placeholder="A light laptop for university, around $1,000…" />{searchEnabled
+    <div className="search-box"><textarea id="request" dir="auto" maxLength={4000} required value={draft.text} onChange={e => field('text', e.target.value)} aria-describedby={searchEnabled ? undefined : 'request-hint'} placeholder={searchEnabled ? 'A light laptop for university, around $1,000…' : 'Sony WH-CH520, under $60, new…'} />{searchEnabled
       ? <button className="primary" disabled={busy} type="submit">{busy ? 'Updating…' : refining ? 'Update search' : 'Find my options'} <span aria-hidden="true">↗</span></button>
       : <a className="primary demo-link" href={demoLink(draft.text)} target="_blank" rel="noopener noreferrer">Search on the demo page <span aria-hidden="true">↗</span></a>}</div>
-    {!searchEnabled && <DemoNotice />}
-    <div className="form-options"><label>Search for <select value={draft.kind} onChange={e => field('kind', e.target.value as Draft['kind'])}><option value="needs">My needs</option><option value="exact_model">An exact model</option></select></label><span className="muted">Product links are recognized automatically.</span></div>
+    {!searchEnabled && <><p className="demo-hint" id="request-hint">Write your budget, condition and must-have specs in your own words, for example “Sony WH-CH520, under $60, new”. “Under” or “up to” sets a hard price ceiling.</p><DemoNotice /></>}
+    {searchEnabled && <><div className="form-options"><label>Search for <select value={draft.kind} onChange={e => field('kind', e.target.value as Draft['kind'])}><option value="needs">My needs</option><option value="exact_model">An exact model</option></select></label><span className="muted">Product links are recognized automatically.</span></div>
     <details className="filters" open><summary>Your requirements <span>Editable at any time</span></summary><div className="filter-grid">
       <label>Target budget · {draft.currency}<input inputMode="decimal" placeholder="Around…" value={draft.target} onChange={e => field('target', e.target.value)} /></label>
       <label>Hard maximum · {draft.currency}<input inputMode="decimal" placeholder="Optional ceiling" value={draft.maximum} onChange={e => field('maximum', e.target.value)} /></label>
@@ -51,7 +56,7 @@ export function RequestForm({ draft, setDraft, onSubmit, busy, refining, searchE
       <label>Fulfillment<select value={draft.mode} onChange={e => setDraft({ ...draft, mode: e.target.value as Draft['mode'], branch: '' })}><option value="any">Delivery or pickup</option><option value="delivery">Delivery</option><option value="pickup">Pickup</option></select></label>
       {draft.mode === 'pickup' && <label>Pickup branch code (optional)<input value={draft.branch} placeholder="Branch code from the retailer" onChange={e => field('branch', e.target.value)} /></label>}
       <label>Payment<select value={draft.payment} onChange={e => field('payment', e.target.value as Draft['payment'])}><option value="">No preference</option><option value="cash">Cash</option><option value="card">Card</option></select></label>
-    </div><p className="muted">A target is a preference. Only a hard maximum is a price ceiling. Your original wording is kept for interpretation.</p></details>
+    </div><p className="muted">A target is a preference. Only a hard maximum is a price ceiling. Your original wording is kept for interpretation.</p></details></>}
   </form>;
 }
 export function Progress({ snapshot, busy, cancel, clarify, searchEnabled = true }: { snapshot: RunSnapshot; busy: boolean; cancel: () => void; clarify: (answer: string) => void; searchEnabled?: boolean }) {
@@ -139,10 +144,10 @@ export default function App({ transport = api, historyTransport = api, accountTr
       : <section className="panel"><h2>Saved locations</h2><p>{account === undefined ? 'Checking your account…' : 'Sign in to manage saved locations.'}</p>{account === null && <button className="primary" onClick={() => go('account')}>Sign in or create account</button>}</section>}
   </main>{mobileNav}</>;
   return <>{header}
-    <main><section className="hero"><span className="eyebrow">LESS GUESSWORK. BETTER CHOICES.</span><h1>Find the right tech.<br/><span>Know what you’re buying.</span></h1><p>Tell us what matters. Compare configurations and the prices Lebanese shops list, each checked against the shop’s own page.</p></section>
+    <main><section className="hero"><span className="eyebrow">LESS GUESSWORK. BETTER CHOICES.</span><h1>Find the right tech.<br/><span>Compare verified prices from Lebanese retailers.</span></h1><p>Tell us what matters. Prices are the shops’ listed prices, before VAT and delivery, each checked against the shop’s own page.</p></section>
       <History api={historyTransport} onDeleted={state.forget} onRecheck={searchEnabled ? request=>{setDirty(false);setValidation('');void state.startFresh({...request,market_scope:domesticScope,request_id:crypto.randomUUID(),revision:1});} : undefined}/>
       <section className="panel request-panel" aria-label="Your search"><RequestForm draft={draft} setDraft={edit} onSubmit={submit} busy={state.busy} refining={!!state.workspace} searchEnabled={searchEnabled} />{validation && <p role="alert" className="error">{validation}</p>}</section>
-      {!state.workspace && <div className="examples"><span>Try an example</span>{examples.map(example => <button key={example.label} onClick={() => edit(example.draft)}>{example.label} ↗</button>)}<small>These examples have preset requirements. General language interpretation happens during research.</small></div>}
+      {!state.workspace && <div className="examples"><span>Try an example</span>{examples.map(example => <button key={example.label} onClick={() => edit(example.draft)}>{example.label} ↗</button>)}<small>{searchEnabled ? 'These examples have preset requirements. General language interpretation happens during research.' : 'Examples fill in the search box. Only the words in the box reach the demo page.'}</small></div>}
       {state.error && <div role="alert" className="error panel"><p>{state.error}</p>{state.workspace && <button disabled={state.busy} onClick={() => void state.recover()}>Check latest status</button>}</div>}
       {state.workspace && <><Progress snapshot={state.workspace.current} busy={state.busy} cancel={() => void state.cancel()} clarify={answer => void state.clarify(answer)} searchEnabled={searchEnabled} />{renderResults ? renderResults(state.workspace) : <Comparison workspace={state.workspace}/>}
         <Destination api={accountTransport} runId={state.workspace.current.run.run_id} status={state.workspace.current.status} refresh={destinationRefresh} onChoose={chooseAddress} />

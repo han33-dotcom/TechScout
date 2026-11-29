@@ -118,11 +118,31 @@ describe('stopgap while the scout runs on its own demo page',()=>{
   fireEvent.submit(container.querySelector('form.request-form')!);
   expect(transport.start).not.toHaveBeenCalled();expect(transport.refine).not.toHaveBeenCalled();
  });
+ it('hides the requirement controls the demo link cannot carry and asks for them in words',()=>{
+  const {container}=render(<App transport={api()}/>);
+  for(const label of [/Hard maximum/,/Target budget/,/Budget currency/,/^Condition/,/^Fulfillment/,/^Payment/,/City in Lebanon/,/Minimum RAM/,/Search for/]) expect(screen.queryByLabelText(label)).toBeNull();
+  expect(container.querySelector('.category-row')).toBeNull();expect(screen.queryByRole('button',{name:'Laptops'})).toBeNull();
+  const box=screen.getByLabelText('What are you looking for?');
+  expect(document.getElementById(box.getAttribute('aria-describedby')!)!.textContent).toContain('Write your budget, condition and must-have specs in your own words');
+  fireEvent.change(box,{target:{value:'Sony WH-CH520, under $60, new'}});
+  expect((screen.getByRole('link',{name:/Search on the demo page/}) as HTMLAnchorElement).href).toBe('http://127.0.0.1:8010/#q=Sony%20WH-CH520%2C%20under%20%2460%2C%20new');
+  // An example's preset requirements cannot reach the demo page, so the examples say only their words do.
+  expect(screen.getByText(/Only the words in the box reach the demo page/)).toBeTruthy();
+ });
+ it('keeps the requirement controls when a search worker serves the workspace',()=>{
+  const {container}=render(<App transport={api()} searchEnabled/>);
+  for(const label of [/Hard maximum/,/Target budget/,/^Condition/,/^Fulfillment/,/^Payment/,/City in Lebanon/,/Minimum RAM/,/Search for/]) expect(screen.getByLabelText(label)).toBeTruthy();
+  expect(container.querySelector('.category-row')).toBeTruthy();
+  expect(screen.queryByText(/in your own words/)).toBeNull();
+ });
  it('describes listed prices before VAT and delivery, not a full or delivered cost',()=>{
-  render(<App transport={api()}/>);
+  const {container}=render(<App transport={api()}/>);
+  expect(screen.getByRole('heading',{level:1}).textContent).toBe('Find the right tech.Compare verified prices from Lebanese retailers.');
+  // The disclaimer sits in the hero itself, so it stays visible after a chat opens and the promise grid goes.
+  expect(container.querySelector('.hero p')!.textContent).toBe('Tell us what matters. Prices are the shops’ listed prices, before VAT and delivery, each checked against the shop’s own page.');
   const text=document.body.textContent??'';
   expect(text).toContain('before VAT and delivery');
-  expect(text).not.toMatch(/full cost|sticker price|missing costs|delivered/i);
+  expect(text).not.toMatch(/full cost|sticker price|missing costs|delivered|Know what you’re buying/i);
  });
  it('says a saved queued search will not start and keeps the cancel button',()=>{
   render(<Progress snapshot={snap('queued')} busy={false} cancel={vi.fn()} clarify={vi.fn()} searchEnabled={false}/>);

@@ -29,3 +29,4 @@
 
 /* Stopgap while the scout runs on its own demo page (#313). */
 .demo-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--accent);border-radius:8px;padding:10px 16px;font-weight:600}.demo-link:hover{background:var(--accent-hover);color:white}.demo-notice{margin:14px 0 0;background:var(--subtle);border-color:var(--border)}.demo-notice code{font-size:12px;overflow-wrap:anywhere}.demo-notice a{font-weight:600}
+.demo-hint{margin:12px 0 0;font-size:13px}.hero h1 span{font-size:.55em;letter-spacing:-.6px}
