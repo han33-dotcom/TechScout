@@ -35,7 +35,7 @@ from app.scout.tools import Tools
 from app.scout.verify import USED, CheckedOffer, OfferClaim, Requirement, check_offers
 from app.scout.web import SafeWeb
 
-PROMPT_VERSION = 'scout-pipeline-1'
+PROMPT_VERSION = 'scout-pipeline-2'
 SCOPE_NOTE = "Prices are the shops' listed prices, before delivery and VAT. You buy on the shop's own site."
 RESEARCH_UNTIL_S = 60.0   # the ledger refuses a 25 s research call that starts later than 65 s
 SECOND_ROUND_UNTIL_S = 40.0
@@ -108,7 +108,11 @@ QUERY_RULES = ("A shop's search box returns nothing when the query has a word it
 
 _PLAN_FIELDS = """- status: "search" normally. "impossible" when the requested configuration does not exist (a model never made
   with that size, chip, memory or feature): explain why and still plan a search for the closest real
-  alternatives. "clarify" only when you cannot tell which product is wanted: put one question in explanation.
+  alternatives. "clarify" when you cannot tell which product is wanted, or when a "needs" request states
+  neither what it is for nor a budget and the answer would change which models fit ("a nice phone", "a good
+  monitor"): put one short question in explanation, asking what it is for and the budget. A request that
+  states a use or a budget ("for photo editing, around $1,000", "for my commute, under $80") is never
+  clarified: search with sensible defaults.
   "out_of_scope" when the request is not about buying a phone, laptop, tablet, monitor, or headphones or earbuds.
 - kind: "exact" (a named model), "needs" (a described need) or "link" (the buyer pasted a product URL: copy it
   to link).

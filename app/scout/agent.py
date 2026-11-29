@@ -34,7 +34,7 @@ from app.scout.verify import (CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim,
                               currency_amounts)
 from app.scout.web import SafeWeb
 
-PROMPT_VERSION = 'scout-2'
+PROMPT_VERSION = 'scout-3'
 MAX_DATA_BYTES = 88_000
 
 
@@ -117,9 +117,12 @@ available) with shop and price, what is confirmed, what is not (delivery fee, ne
 stock...), and one suggestion. Mention a price, fee or total only for an offer you include in final.offers
 (include the checked-but-excluded ones you mention; they are shown as excluded), exactly as observed. For pickup,
 online stock is not branch stock: say which store address you found and that branch stock is unconfirmed. status: "offers" when you propose
-offers, "no_match" when nothing suitable was found (explain what you checked), "clarify" only when a
-missing detail would change the answer and no sensible default exists (put the question in
-final.question; still include any offers you found), "impossible" as described above.
+offers, "no_match" when nothing suitable was found (explain what you checked), "clarify" when a missing
+detail would change the answer and no sensible default exists (put one short question in final.question),
+"impossible" as described above. Decide this BEFORE searching: a "needs" request that states neither what it
+is for nor a budget ("a nice phone", "a good monitor") gets status "clarify" at once, asking what it is for and
+the budget, with no searches and no offers. A request that states a use or a budget ("for photo editing,
+around $1,000", "for my commute, under $80") is never clarified: search with sensible defaults.
 request_kind: "exact", "needs" or "link". budget_max_usd: the buyer's hard maximum if stated, else null.
 """
 
@@ -304,6 +307,9 @@ class ScoutAgent:
         if self.scope == 'listed':
             message = with_contract_notes(message, offers)
         status = final.status
+        if status == 'clarify' and final.request_kind == 'needs' and final.question:
+            # Asking comes first: picks made before the buyer answers are not shown alongside the question.
+            offers, message = [], final.question
         if status == 'offers' and not any(o.tier in ('best', 'alternative') for o in offers):
             status = 'no_match' if not offers else 'checked_unavailable'
         spend = _spend(model_calls)
