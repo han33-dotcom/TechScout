@@ -389,6 +389,19 @@ class EvalLocks(StoreCase):
         self.assertEqual(self.run_cli(['eval-lock', 'start', '--issue', '1', '--catalog-run', open_run])[0], 1)
         self.assertIsNone(self.store.active_lock())
 
+    def test_fetch_run_downloads_the_pinned_run_not_the_latest(self):
+        locked = self.daily(T0, {'alpha': (3, 2), 'beta': (2, 1)})
+        self.store.lock_start(289, locked)
+        self.store.lock_end(289)
+        self.daily(T0 + timedelta(days=1), {'alpha': (9, 9)})   # a newer run after the lock
+        out_dir = self.dir / 'locked'
+        code, out, _ = self.run_cli(['fetch', str(out_dir), '--run', locked])
+        self.assertEqual((code, json.loads(out)['shops'], json.loads(out)['runs']), (0, 2, 1))
+        self.assertEqual(len(json.loads((out_dir / 'alpha.json').read_text(encoding='utf-8'))['rows']), 3)
+        manifest = json.loads((out_dir / cs.MANIFEST).read_text(encoding='utf-8'))
+        self.assertEqual({s['run_id'] for s in manifest['shops'].values()}, {locked})
+        self.assertEqual(self.run_cli(['fetch', str(self.dir / 'x'), '--run', 'nope'])[0], 1)
+
     def test_publish_is_refused_while_locked(self):
         run_id = self.daily(T0, {'alpha': (3, 2)})
         self.store.lock_start(289, run_id, now=T0 + timedelta(hours=1))
@@ -425,6 +438,10 @@ class Workflow(unittest.TestCase):
         self.assertIn('"$code" -eq 3', text_)
         self.assertIn('--run "${{ steps.begin.outputs.run_id }}" > var/catalog-report.jsonl', text_)
         self.assertEqual(text_.count('${{ secrets.TECHSCOUT_ACCOUNTING_URL }}'), 1)
+        self.assertIn('vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT', text_)
+        self.assertIn('ledger secrets missing', text_)
+        self.assertLess(text_.index('ledger secrets missing'), text_.index('catalog_store begin'))
+        self.assertIn("if: env.LEDGER_SET == 'true'", text_)
         for step in ('Start the run', 'Download the latest snapshots', 'Refresh the shops'):
             block = text_[text_.index(step):]
             self.assertIn("if: steps.lock.outputs.locked == 'false'", block.split('- name:')[0] + block[:400])
