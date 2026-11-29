@@ -36,7 +36,7 @@ docker compose up --build --wait
 docker compose exec app python -m app.storage load-fixtures
 ```
 
-Open the [buyer workspace](http://127.0.0.1:8000/) or check [database health](http://127.0.0.1:8000/health). No search controller is installed until the scout is integrated, so submitted searches stay queued. [Local development and recovery](docs/local-development.md)
+Open the [buyer workspace](http://127.0.0.1:8000/) or check [database health](http://127.0.0.1:8000/health). No search controller is installed until the scout is integrated, so the workspace form links to the scout demo page instead of queuing a search. [Local development and recovery](docs/local-development.md)
 
 ## Project guides
 

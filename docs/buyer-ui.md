@@ -2,6 +2,8 @@
 
 The React workspace uses the owned [buyer API](buyer-api.md) to submit, poll, clarify, cancel and refine a shopping request. An edit creates a new revision while preserving untouched constraints. Previous results remain available as history.
 
+**Until the scout is integrated (#313).** No worker runs searches, so the form does not submit: its button opens the scout demo page (`python -m app.scout.server`, http://127.0.0.1:8010) with the buyer's words, and recheck and refinement are hidden. History, export and accounts work as described below. `App` takes `searchEnabled` to restore the search flow once a worker is connected.
+
 ## What the buyer sees
 
 - Progress and source status for the current revision. A source check records coverage. Each verified offer also needs its own current-run receipts.
