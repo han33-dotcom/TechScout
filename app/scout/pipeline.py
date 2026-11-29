@@ -36,7 +36,7 @@ from app.scout.tools import Tools
 from app.scout.verify import USED, CheckedOffer, OfferClaim, Requirement, check_offers
 from app.scout.web import SafeWeb
 
-PROMPT_VERSION = 'scout-pipeline-2'
+PROMPT_VERSION = 'scout-pipeline-3'
 SCOPE_NOTE = "Prices are the shops' listed prices, before delivery and VAT. You buy on the shop's own site."
 RESEARCH_UNTIL_S = 60.0   # the ledger refuses a 25 s research call that starts later than 65 s
 SECOND_ROUND_UNTIL_S = 40.0

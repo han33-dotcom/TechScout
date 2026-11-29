@@ -35,7 +35,7 @@ from app.scout.verify import (CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim,
                               currency_amounts)
 from app.scout.web import SafeWeb
 
-PROMPT_VERSION = 'scout-3'
+PROMPT_VERSION = 'scout-4'
 MAX_DATA_BYTES = 88_000
 
 
