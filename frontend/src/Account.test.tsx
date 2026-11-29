@@ -205,7 +205,7 @@ describe('same-chat round trip', () => {
     const api = accounts(true);
     render(<App transport={chats()} accountTransport={api} />);
     await screen.findByText('Book-Local and Book-Other');
-    fireEvent.click(screen.getByRole('button', { name: 'Account' }));
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Account' })).getByRole('button', { name: 'Account' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
     fireEvent.click(screen.getByRole('button', { name: 'Sign out and clear searches' }));
     expect(await screen.findByRole('button', { name: /Find my options/ })).toBeTruthy();
