@@ -56,6 +56,13 @@ workflow skips cleanly. The agent also checks the lock itself, and does nothing 
    spend. It ends with a hidden marker used to skip duplicates. If the test fails, nothing is pushed and
    the diagnosis is posted instead.
 
+**Cleanup.** A repair only starts from a clean working tree (no changes, no untracked files), and it
+records the commit it started from. Unless its pull request opened, it then discards everything it
+wrote: `git checkout --force <base branch>`, `git reset --hard <base commit>`, and the local repair
+branch is deleted. This matters when the commit succeeded but the push failed: the index is left at the
+repair commit, and a plain checkout would refuse, leaving a dirty tree that blocks the later alerts of
+the scan. If the cleanup itself fails, the outcome says so.
+
 ## What it can and cannot change
 
 | Field | Allowed change | Code check |

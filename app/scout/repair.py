@@ -1117,22 +1117,25 @@ class Repairer:
                                'not run (dry run)', fixture_rel, self.issue)[1]
             return out
         git, registry, fixture_path = self.git, self.root / REGISTRY, self.root / fixture_rel
+        # A clean tree (no untracked files either) is what makes the cleanup below safe: it discards only
+        # what this repair wrote.
         if git('status', '--porcelain').strip():
             return replace(out, status='failed', reason='the working tree is not clean')
         start = git('rev-parse', '--abbrev-ref', 'HEAD').strip()
         if not start or start == 'HEAD':
             return replace(out, status='failed', reason='run from a branch, not a detached HEAD')
+        base_commit = git('rev-parse', 'HEAD').strip()
         # An earlier repair fixture of the same shop is superseded by this capture (it would contradict it).
         superseded = {p: p.read_bytes() for p, f in load_fixtures(self.root) if f.get('shop_id') == alert.shop_id}
-        git('checkout', '-b', alert.branch)
-        pushed = False
 
         def restore():
             registry.write_bytes(text.encode('utf-8'))
             fixture_path.unlink(missing_ok=True)
             for path, data in superseded.items():
                 path.write_bytes(data)
-        try:
+
+        def attempt() -> tuple[Outcome, bool]:
+            """Patch, test, commit, push and open the pull request; True once the pull request is open."""
             registry.write_bytes(new_text.encode('utf-8'))
             for path in superseded:
                 path.unlink()
@@ -1142,24 +1145,49 @@ class Repairer:
             if not ok:
                 restore()
                 why = f'the offline fixture test failed ({report})'
-                return replace(self._comment(alert, entry, step, evidence, why, base), changes=changes)
+                return replace(self._comment(alert, entry, step, evidence, why, base), changes=changes), False
             title, body = pr_text(alert, entry, changes, step, evidence, base['calls'], base['job'], report,
                                   fixture_rel, self.issue)
             git('add', '-A', '--', REGISTRY.as_posix(), FIXTURES.as_posix())
             git('commit', '-m', title, '-m', f'Catalogue health alert {alert.line()}')
             git('push', 'origin', alert.branch)
-            pushed = True
             pr = self.github.create_pull(title=title, body=body, head=alert.branch, base=start)
             out.url, out.body = pr['url'], body
-            return out
+            return out, True
+
+        try:
+            git('checkout', '-b', alert.branch)
         except RepairError as exc:
             return replace(out, status='failed', reason=str(exc))
+        result, opened, stuck = None, False, None
+        try:
+            result, opened = attempt()
+        except RepairError as exc:
+            result = replace(out, status='failed', reason=str(exc))
         finally:
-            if not pushed:
-                restore()
+            try:
+                self._leave_branch(alert.branch, start, base_commit, restore, keep=opened)
+            except RepairError as exc:
+                stuck = str(exc)
+        if stuck:
+            return replace(result, status='failed',
+                           reason=f'{result.reason}; then {stuck}, so the working tree may not be clean')
+        return result
+
+    def _leave_branch(self, branch: str, start: str, base_commit: str, restore: Callable[[], None], *,
+                      keep: bool) -> None:
+        """Return to the branch the run started from. A branch with an open pull request is kept. Otherwise
+        the repair's files, index and local branch are discarded: a commit that was never pushed leaves the
+        index at the repair commit, which a plain checkout refuses to leave. Only what this repair wrote
+        is lost, since it started from a clean tree."""
+        git = self.git
+        if keep:
             git('checkout', start)
-            if not pushed:
-                git('branch', '-D', alert.branch)
+            return
+        restore()
+        git('checkout', '--force', start)
+        git('reset', '--hard', base_commit)
+        git('branch', '-D', branch)
 
 
 # ---- command line ------------------------------------------------------------------------------------

@@ -16,6 +16,8 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -186,15 +188,25 @@ class FakeGitHub:
 
 
 class FakeGit:
-    def __init__(self, root: Path, *, fail: str | None = None, remote=()):
-        self.root, self.fail, self.remote = root, fail, set(remote)
+    """Records every git call. ``fail`` names commands that fail: a command name or a tuple prefix of its
+    arguments, or a list of these. Pushes add and delete branches of the fake remote."""
+
+    def __init__(self, root: Path, *, fail=None, remote=()):
+        fails = [] if fail is None else fail if isinstance(fail, list) else [fail]
+        self.root, self.remote = root, set(remote)
+        self.fail = [(f,) if isinstance(f, str) else tuple(f) for f in fails]
         self.commands: list[tuple] = []
         self.committed: dict[str, str] = {}
 
     def __call__(self, *args):
         self.commands.append(args)
-        if args[0] == self.fail:
+        if any(args[:len(f)] == f for f in self.fail):
             raise repair.RepairError(f'git {args[0]} failed')
+        if args[0] == 'push':
+            if '--delete' in args:
+                self.remote.discard(args[-1])
+            else:
+                self.remote.add(args[-1])
         if args[0] == 'rev-parse':
             return 'main\n'
         if args[0] == 'ls-remote':
@@ -455,7 +467,8 @@ class Flow(RepairCase):
         for text in ('Co-Authored-By', 'Generated with', 'evil.example'):
             self.assertNotIn(text.lower(), pr['body'].lower())
         names = self.git.names()
-        self.assertEqual(names[:4], ['ls-remote', 'status', 'rev-parse', 'checkout'])
+        self.assertEqual(names[:5], ['ls-remote', 'status', 'rev-parse', 'rev-parse', 'checkout'])
+        self.assertIn(('rev-parse', 'HEAD'), self.git.commands)          # the base commit, for cleanup
         self.assertEqual(names[-4:], ['add', 'commit', 'push', 'checkout'])
         self.assertIn(('push', 'origin', pr['head']), self.git.commands)
         self.assertNotIn('merge', ' '.join(' '.join(c) for c in self.git.commands))
@@ -568,8 +581,15 @@ class Flow(RepairCase):
         out = r.handle(self.alert())
         self.assertEqual((out.status, out.reason), ('failed', 'git push failed'))
         self.assertEqual(self.github.created, [])
-        self.assertEqual(self.git.names()[-2:], ['checkout', 'branch'])
+        self.assertEqual(self.git.commands[-3:], [('checkout', '--force', 'main'), ('reset', '--hard', 'main'),
+                                                  ('branch', '-D', self.alert().branch)])
         self.assertEqual(self.registry_text(), REGISTRY)
+
+    def test_a_failed_cleanup_is_reported(self):
+        r = self.repairer([DISABLE], git=FakeGit(self.root, fail=['push', 'reset']))
+        out = r.handle(self.alert())
+        self.assertEqual((out.status, out.reason),
+                         ('failed', 'git push failed; then git reset failed, so the working tree may not be clean'))
 
     def test_dry_run_writes_nothing(self):
         r = self.repairer([DISABLE], dry_run=True)
@@ -657,6 +677,59 @@ class Skips(RepairCase):
         alert = self.alert()
         github = FakeGitHub(pulls=[dict(number=12, head=alert.branch, state='open', url='u')])
         self.assertSkipped(alert, 'pull request #12 already handles this alert', github=github)
+
+
+# ---- real git in a temporary repository ---------------------------------------------------------------------
+@unittest.skipIf(shutil.which('git') is None, 'git is not installed')
+class RealGit(RepairCase):
+    """Branch cleanup with real git, since FakeGit does not model the index. The remote is a bare
+    repository in the temporary folder; nothing leaves it."""
+
+    def setUp(self):
+        super().setUp()
+        self.remote = Path(self.tmp) / 'remote.git'
+        self.run_git('init', '-q', '--bare', str(self.remote), cwd=self.tmp)
+        self.run_git('init', '-q', '-b', 'main')
+        # A throwaway repository: keep the developer's own git settings out of it.
+        for key, value in (('user.name', 'Repair Test'), ('user.email', 'repair-test@example.invalid'),
+                           ('core.autocrlf', 'false'), ('commit.gpgsign', 'false')):
+            self.run_git('config', key, value)
+        self.run_git('add', '-A')
+        self.run_git('commit', '-q', '-m', 'Synthetic registry')
+        self.run_git('remote', 'add', 'origin', str(self.remote))
+        self.run_git('push', '-q', 'origin', 'main')
+        self.base = self.run_git('rev-parse', 'HEAD').strip()
+
+    def run_git(self, *args, cwd=None) -> str:
+        done = subprocess.run(['git', *args], cwd=cwd or self.root, capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, f'git {args[0]}: {done.stderr}')
+        return done.stdout
+
+    def assertBackOnBase(self):
+        self.assertEqual(self.run_git('rev-parse', '--abbrev-ref', 'HEAD').strip(), 'main')
+        self.assertEqual(self.run_git('rev-parse', 'HEAD').strip(), self.base)
+        self.assertEqual(self.run_git('status', '--porcelain'), '')
+        self.assertEqual(self.run_git('branch', '--list', 'repair/*'), '')
+        self.assertEqual(self.registry_text(), REGISTRY)
+
+    def test_a_failed_push_leaves_a_clean_tree_for_the_next_alert(self):
+        r = self.repairer([DISABLE, DISABLE], git=repair.git_runner(self.root))
+        # Reads (ls-remote) still reach the remote; the push goes to a repository that does not exist.
+        self.run_git('remote', 'set-url', '--push', 'origin', str(Path(self.tmp) / 'missing.git'))
+        out = r.handle(self.alert())
+        self.assertEqual((out.status, out.reason), ('failed', 'git push failed'))
+        self.assertBackOnBase()
+        self.assertEqual(self.run_git('ls-remote', '--heads', 'origin', 'repair/*'), '')
+        # The next alert of the same scan starts from the clean tree and opens its pull request.
+        self.run_git('remote', 'set-url', '--push', 'origin', str(self.remote))
+        nxt = self.alert(check='row_count', value=0)
+        out = r.handle(nxt)
+        self.assertEqual(out.status, 'pr_opened', out.reason)
+        self.assertEqual(self.github.created[-1]['head'], nxt.branch)
+        self.assertTrue(self.run_git('ls-remote', '--heads', 'origin', nxt.branch).strip())
+        self.assertEqual(self.run_git('rev-parse', '--abbrev-ref', 'HEAD').strip(), 'main')
+        self.assertEqual(self.run_git('status', '--porcelain'), '')
+        self.assertEqual(self.registry_text(), REGISTRY)
 
 
 # ---- the shared ledger ------------------------------------------------------------------------------------
