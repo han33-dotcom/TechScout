@@ -1,0 +1,12 @@
+{
+  "purpose": "Robustness probes for the checker fixes in issue #306 (H4). Live requests that exercise how budgets and the 'Max' tier are read. Written for issue #302 before any H3 or H4 code change. Never part of the headline score: report them separately. 'expect' is what the scout must read from the request, not a grading rule for the answer; the offline fixtures for the same fixes are in tests/fixtures/scout-probes/.",
+  "requests": [
+    {"id": "P01", "text": "New laptop for programming, max $800.", "category": "laptop", "probe": "budget marker before the amount", "expect": {"hard_budget_usd": "800"}},
+    {"id": "P02", "text": "New phone with a good camera, $750 max.", "category": "phone", "probe": "budget marker after a $-prefixed amount", "expect": {"hard_budget_usd": "750"}},
+    {"id": "P03", "text": "New tablet for drawing with a pen, 600$ max.", "category": "tablet", "probe": "currency sign after the amount, marker after it", "expect": {"hard_budget_usd": "600"}},
+    {"id": "P04", "text": "How much is a new iPhone 17 Pro Max with 256 GB?", "category": "phone", "probe": "a real 'Pro Max' model name, no budget", "expect": {"hard_budget_usd": null, "max_is_model_tier": true}},
+    {"id": "P05", "text": "New iPhone 17 Pro with 256 GB, max $1,300.", "category": "phone", "probe": "'max' next to an amount is a budget, not the Pro Max tier", "expect": {"hard_budget_usd": "1300", "max_is_model_tier": false, "pro_max_listing_is_exact": false}},
+    {"id": "P06", "text": "بدي لابتوب جديد للجامعة، ما بدي إدفع أكتر من ٧٠٠ دولار", "category": "laptop", "probe": "Arabic budget ('I don't want to pay more than 700 dollars'), Arabic-Indic digits", "expect": {"hard_budget_usd": "700"}},
+    {"id": "P07", "text": "baddi sma3at bluetooth jdide, ma baddi edfa3 aktar men 80$", "category": "audio", "probe": "Arabizi budget ('I don't want to pay more than 80$')", "expect": {"hard_budget_usd": "80"}}
+  ]
+}
