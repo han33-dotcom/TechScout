@@ -18,6 +18,7 @@ from app.scout.storefronts import _woo_variant, money, product_from_html
 from app.scout.verify import check_offers, hard_budget
 
 from app.scout.web import FetchError, SafeWeb
+from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout import (GAMMA, NOW, PUBLIC, REQ, SHOPS, claim, final, make_product, page_obs,
                               product_obs)
 

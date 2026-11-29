@@ -17,6 +17,7 @@ from app.scout.storefronts import ShopifyCatalog
 from app.scout.tools import Tools
 from app.scout.verify import check_offers
 from app.scout.web import FetchError, SafeWeb
+from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout import ALPHA, NOW, PUBLIC, claim, final, handler
 
 PRODUCT = dict(
