@@ -18,6 +18,7 @@ from app.scout import web as web_module
 from app.scout.catalog import PreparedIndex, ShopSearch, WordWeights, score
 from app.scout.shops import Shop
 from app.scout.web import FetchError, SafeWeb
+from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout import ALPHA, NOW, PUBLIC, web
 
 ROWS = [dict(title=t, url=f'https://alpha.example/products/{n}', price_min=p, currency='USD', available=True,

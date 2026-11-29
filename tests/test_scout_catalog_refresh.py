@@ -384,6 +384,25 @@ class SitemapShopTests(Harness):
         report = self.refresh(self.web(handler), self.SHOP, mode='catch-up')
         self.assertEqual((report['status'], report['rows'], report['priced'], report['sitemap_files']), ('ok', 2, 2, 3))
 
+    def test_shop_1_and_root_product_urls_are_read(self):
+        # Lebanon Stores lists /shop-1/<slug> (its categories share the prefix); Safa lists /product-<slug>-<id>.
+        products = {
+            '/shop-1/msi-mag-276qe27-27-inch-wqhd-gaming-monitor': (None, jsonld_page('MSI MAG 276QE27', '195.00')),
+            '/shop-1/havit-h2002d-gaming-headset-red': (None, jsonld_page('Havit H2002D headset', '37.00')),
+            '/product-lg-27up850-w-27-inch-uhd-4k-ips-monitor-1620': (None, jsonld_page('LG 27UP850-W', '290.00')),
+            '/shop-1/consoles': (None, '<html>category</html>'),
+            '/shop-1/laptops-computers': (None, '<html>category</html>'),
+            '/shop-1/laptops-computers/laptops': (None, '<html>category</html>'),
+            '/shop-1/.b/havit': (None, '<html>brand</html>'),
+            '/product-category-laptops': (None, '<html>category</html>'),
+        }
+        report = self.refresh(self.web(self.handler(products)), self.SHOP, mode='catch-up')
+        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 3, 3))
+        read = {p for p in self.seen if p in products}
+        self.assertEqual(read, {'/shop-1/msi-mag-276qe27-27-inch-wqhd-gaming-monitor',
+                                '/shop-1/havit-h2002d-gaming-headset-red',
+                                '/product-lg-27up850-w-27-inch-uhd-4k-ips-monitor-1620'})
+
     def test_no_sitemap_is_skipped(self):
         def handler(request):
             return httpx2.Response(200, text=ALLOW) if request.url.path == '/robots.txt' else httpx2.Response(404)
@@ -493,6 +512,47 @@ class ElectronicsFilterTests(unittest.TestCase):
                 'https://s.lb/product/dyson-v15-detect-vacuum', 'https://s.lb/product/anker-usb-c-charger-20w']
         self.assertEqual([u for u in keep if not cr.is_electronics_url(u)], [])
         self.assertEqual([u for u in drop if cr.is_electronics_url(u)], [])
+
+    def test_a_devices_own_spec_line_does_not_drop_it(self):
+        # Seen on Martix (#348): laptops list RAM and SSD, monitors and headsets USB-C, earbuds their battery
+        # and charging case. The part or accessory with the same words is still dropped.
+        keep = ['https://s.lb/products/lenovo-ideapad-slim-3-15irh10-intel-core-i7-13620h-16gb-ddr5-ram-512gb-ssd',
+                'https://s.lb/products/hp-14-ep1063cl-core-3-100u-12gb-512gb-ssd-14-fhd',
+                'https://s.lb/products/dell-inspiron-7720-i7-1355u-16gb-1tb-hdd-512gb-nvme',
+                'https://s.lb/products/asus-rog-strix-xg259cms-gaming-monitor-usb-c-dp-alt-mode',
+                'https://s.lb/products/razer-kraken-v3-x-wired-usb-gaming-headset',
+                'https://s.lb/products/hoco-w65-wireless-headphones-45-hour-battery',
+                'https://s.lb/products/hyperx-cloud-iii-wired-gaming-headset-memory-foam',
+                'https://s.lb/products/anc-true-wireless-earbuds-with-charging-case']
+        drop = ['https://s.lb/products/crucial-ddr5-laptop-ram-16gb-4800mhz',
+                'https://s.lb/products/lexar-ddr5-so-dimm-16gb-laptop-ram-5600mt-s',
+                'https://s.lb/products/kingston-16gb-sodimm-laptop-memory',
+                'https://s.lb/products/crucial-p510-1tb-nvme-ssd-for-desktop-laptop',
+                'https://s.lb/products/original-cell-battery-dg06xl-for-hp-omen-series',
+                'https://s.lb/products/iphone-15-pro-max-battery',
+                'https://s.lb/products/sandisk-dual-drive-usb-type-c-128gb-for-smartphones-tablets',
+                'https://s.lb/products/ugreen-usb-c-docking-station-dual-4k-display',
+                'https://s.lb/products/msi-pro-b650m-p-motherboard-amd-ryzen-ddr5-memory',
+                'https://s.lb/products/gaming-laptop-cooling-pad-usb',
+                'https://s.lb/products/philips-512gb-usb-3-0-flash-drive',
+                'https://s.lb/products/iphone-15-case-with-charging-case',
+                'https://s.lb/products/case-charging-case-airpods-pro',
+                'https://s.lb/products/samsung-galaxy-s24-ultra-case']
+        self.assertEqual([u for u in keep if not cr.is_electronics_url(u)], [])
+        self.assertEqual([u for u in drop if cr.is_electronics_url(u)], [])
+
+    def test_product_url_patterns(self):
+        product = ['https://www.lebanonstores.com/shop-1/msi-mag-276qe27-27-inch-wqhd-gaming-monitor',
+                   'https://www.lebanonstores.com/shop-1/jump-force-ps4',
+                   'https://safalb.com/product-lg-27up850-w-27-inch-uhd-4k-ips-monitor-1620',
+                   'https://safalb.com/product-wiwu-soundmaster-headset-hp-200-1832/']
+        other = ['https://www.lebanonstores.com/shop-1/consoles', 'https://www.lebanonstores.com/shop-1/laptops-computers',
+                 'https://www.lebanonstores.com/shop-1/consoles/playstation-5', 'https://www.lebanonstores.com/shop-1/.b/havit',
+                 'https://www.lebanonstores.com/shop-by-brand', 'https://safalb.com/subcategory-pos-all-in-one-pc-16',
+                 'https://safalb.com/brand-hp-1', 'https://safalb.com/product-category-laptops',
+                 'https://s.lb/blog/product-review-iphone-15-2024', 'https://s.lb/shop-2', 'https://s.lb/myshop-1/a-b-c']
+        self.assertEqual([u for u in product if not cr.PRODUCT_PATH.search(u)], [])
+        self.assertEqual([u for u in other if cr.PRODUCT_PATH.search(u)], [])
 
 
 if __name__ == '__main__':

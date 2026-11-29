@@ -269,9 +269,14 @@ class CompareTests(unittest.TestCase):
         live = rec([('alpha', 'https://a/1'), ('beta', 'https://b/1')], [('alpha', 'https://a/1'), ('beta', 'https://b/1')])
         cat = rec([('alpha', 'https://a/1?x=1')], [('alpha', 'https://a/1'), ('beta', 'https://b/1')], dict(gamma='stale'))
         row = compare_305.compare(live, cat)
-        self.assertEqual((row['lost_offer_shops'], row['lost_offer_products']), (['beta'], ['https://b/1']))
+        self.assertEqual((row['lost_offer_shops'], row['lost_offer_products']), (['beta'], ['b/1']))
         self.assertEqual((row['lost_lead_shops'], row['search_lost_products']), ([], []))
         self.assertEqual((row['catalog_run'], row['searched_live']), (RUN, ['gamma']))
+
+    def test_www_and_scheme_do_not_make_a_product_lost(self):
+        from eval import compare_305
+        self.assertEqual(compare_305.url_key('https://www.Shop.example/products/x/?v=1'),
+                         compare_305.url_key('http://shop.example/products/x'))
 
 
 if __name__ == '__main__':

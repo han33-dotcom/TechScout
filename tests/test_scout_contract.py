@@ -19,6 +19,7 @@ from app.scout.shops import Shop
 from app.scout.storefronts import Product, Variant, product_from_html
 from app.scout.verify import accepts_used, check_offers
 from app.scout.web import SafeWeb
+from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout import (ALPHA, BETA, GAMMA, NOW, PUBLIC, SHOPS, ScriptedProvider, claim, final, product_obs,
                               step, web)
 

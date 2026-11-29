@@ -74,6 +74,26 @@ def utc_iso(when: datetime | None = None) -> str:
     return (when or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat(timespec='seconds')
 
 
+# Pauses between os.replace attempts, about 2 s in total (#345).
+REPLACE_BACKOFF = (0.05, 0.1, 0.2, 0.4, 0.5, 0.75)
+
+
+def replace_with_retry(tmp, target) -> None:
+    """``os.replace(tmp, target)``, retried while Windows refuses it because the target is open.
+
+    On Windows, replacing a file another process has open (antivirus, a concurrent reader) raises
+    PermissionError (WinError 5). Only that error is retried, with short pauses; anything else, or
+    the last PermissionError, is raised. The caller removes ``tmp`` on failure.
+    """
+    for pause in REPLACE_BACKOFF:
+        try:
+            os.replace(tmp, target)
+            return
+        except PermissionError:
+            time.sleep(pause)
+    os.replace(tmp, target)
+
+
 def _when(text) -> datetime | None:
     try:
         value = datetime.fromisoformat(str(text).replace('Z', '+00:00'))
@@ -94,8 +114,14 @@ def read_since(row: dict | None, started: datetime | None) -> bool:
 SITEMAP_URL = re.compile(r'<(?:url|sitemap)>(.*?)</(?:url|sitemap)>', re.IGNORECASE | re.DOTALL)
 SITEMAP_LOC = re.compile(r'<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)\s*(?:\]\]>)?\s*</loc>', re.IGNORECASE)
 SITEMAP_LASTMOD = re.compile(r'<lastmod>\s*([^<\s]+)\s*</lastmod>', re.IGNORECASE)
-PRODUCT_PATH = re.compile(r'/(product|products|p|item|shop)/[^/?#]+|-\d{3,}\.html$|/[^/]+-[^/]+-[^/]+\.html$',
-                          re.IGNORECASE)
+PRODUCT_PATH = re.compile(
+    r'/(product|products|p|item|shop)/[^/?#]+|-\d{3,}\.html$|/[^/]+-[^/]+-[^/]+\.html$'
+    # Lebanon Stores: /shop-1/<slug>. Its categories share the prefix with one- or two-word slugs
+    # (/shop-1/consoles, /shop-1/laptops-computers) or a deeper path, so a product slug has three words or more.
+    r'|/shop-\d+/[^/?#.]+-[^/?#]+-[^/?#]+/?(?:[?#]|$)'
+    # Safa: /product-<slug>-<id> at the site root.
+    r'|^https?://[^/]+/product-[^/?#]+-\d+/?(?:[?#]|$)',
+    re.IGNORECASE)
 NOT_PRODUCT = re.compile(r'/(category|categories|collections|tag|blog|news|page|brand|brands)/', re.IGNORECASE)
 WORD = re.compile(r'[a-z]+|[0-9]+')
 DEVICE_WORDS = frozenset('''
@@ -116,6 +142,40 @@ straps holder stand mount skin sleeve pouch bag bags backpack ink toner cartridg
 mouse mice keyboard keyboards router routers hdd ssd ram memory flash usb hub dock ups battery batteries
 powerbank camera cameras lens tv tvs speaker speakers watch watches band bands pen stylus
 '''.split())
+# Accessory words that are also a device's own spec line: "16gb ddr5 ram 512gb ssd" on a laptop, "usb-c" on a
+# monitor or headset, "30h battery" on earbuds. They do not drop a URL that names the device before them (#348).
+SPEC_WORDS = frozenset('ram ssd hdd memory usb battery'.split())
+AUDIO_WORDS = frozenset('''
+headphone headphones headset headsets earbuds earbud earphone earphones airpods buds freebuds
+'''.split())
+COMPUTE_WORDS = frozenset('intel amd ryzen core celeron pentium snapdragon rtx gtx radeon'.split())
+# ... unless the URL is a part or an accessory after all: a RAM stick, a drive, a dock, a power bank, a cooler.
+PART_WORDS = frozenset('''
+motherboard motherboards dimm sodimm docking station cpu processor drive drives connector lamp lightbar
+cooler cooling thermal kit bank replacement splitter mixer
+'''.split())
+
+
+def _spec_line(words: list[str], vetoes: set[str]) -> bool:
+    """Whether the accessory words that would drop this URL are only the spec line of the device it names.
+
+    Every veto must be a spec word, the URL must name no part, a device word (or a brand with a processor
+    word) must come before the first spec word, and no spec word may follow a computer or phone word directly
+    ("laptop ram", "laptop memory" are parts; "headset memory foam" is not). "usb" may stand anywhere ("usb
+    gaming headset"); "battery" is a spec only for headphones and earbuds."""
+    if not vetoes or not vetoes <= SPEC_WORDS or set(words) & PART_WORDS:
+        return False
+    if 'battery' in vetoes and not set(words) & AUDIO_WORDS:
+        return False
+    first_device = next((i for i, w in enumerate(words) if w in DEVICE_WORDS), None)
+    if first_device is None and set(words) & BRAND_WORDS:
+        first_device = next((i for i, w in enumerate(words) if w in COMPUTE_WORDS), None)
+    if first_device is None:
+        return False
+    for i, w in enumerate(words):
+        if w in vetoes and w != 'usb' and (i < first_device or words[i - 1] in DEVICE_WORDS - AUDIO_WORDS):
+            return False
+    return True
 
 
 def is_electronics_url(url: str) -> bool:
@@ -124,7 +184,10 @@ def is_electronics_url(url: str) -> bool:
     Judged from the URL words only, before any page is read. A URL with too few words to judge (a numeric
     id, an Arabic slug) is kept: an unknown is read, not dropped."""
     words = WORD.findall(unquote(urlsplit(url).path).lower())
-    if set(words) & NOT_TARGET_WORDS:
+    vetoes = set(words) & NOT_TARGET_WORDS
+    if 'case' in vetoes and all(i and words[i - 1] == 'charging' for i, w in enumerate(words) if w == 'case'):
+        vetoes.discard('case')   # earbuds "with charging case"
+    if vetoes and not _spec_line(words, vetoes):
         return False
     if set(words) & (DEVICE_WORDS | BRAND_WORDS):
         return True
@@ -505,7 +568,7 @@ class ShopRefresh:
         try:
             with os.fdopen(fd, 'w', encoding='utf-8') as f:
                 json.dump(payload, f, ensure_ascii=False)
-            os.replace(tmp, self.path)
+            replace_with_retry(tmp, self.path)
         except BaseException:
             try:
                 os.unlink(tmp)
