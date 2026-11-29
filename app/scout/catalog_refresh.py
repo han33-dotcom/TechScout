@@ -15,6 +15,11 @@ Catch-up mode reads every page once. Daily mode (the default) reads the URLs tha
 oldest first, within a per-shop page budget. The JSON listings (Shopify, Store API, feed) are cheap and are
 read in full in both modes.
 
+Only priced listings are kept (#348). A listing with no price or a zero price ("call for price", "call for
+availability") is left out and counted in the report as ``no_price``. A sitemap shop's file also lists those
+pages under ``no_price``, so they are not read again unless their sitemap ``lastmod`` changes. Sitemap URLs that
+have not been read yet stay as URL-only rows until their page is read.
+
 Save-as-it-goes: a sitemap shop's file is written every ``SAVE_EVERY`` page reads, so a stopped or killed
 run keeps what it read. A catch-up pass is recorded in the file (``catch_up: {started, complete}``); until
 it is complete, the next run (catch-up or daily) reads only the pages not read since the pass started.
@@ -249,6 +254,7 @@ class ShopRefresh:
         self.slowdowns = self.forbidden = self.clean = 0
         self.stats: dict = {}
         self.catch_up: dict | None = None   # the catch-up pass this run belongs to, written to the file
+        self.no_price: dict | None = None   # sitemap shops: url -> {lastmod, read_at} of pages with no price
 
     # The previous file is the state daily mode starts from (H3b puts yesterday's snapshot there).
     def previous(self) -> list[dict]:
@@ -313,6 +319,15 @@ class ShopRefresh:
         if shop.platform in ('html', 'merchant_feed'):
             return self._sitemap_shop()
         return None, f'no public catalogue to read for platform {shop.platform}'
+
+    def _no_price(self, previous: dict[str, dict]) -> dict[str, dict]:
+        """Pages read before that published no price: the previous file's ``no_price`` list, plus rows of older
+        files that were read and still had no price (moved out of the catalogue on this run)."""
+        saved = self._previous_file().get('no_price')
+        out = {u: dict(v) for u, v in saved.items() if isinstance(v, dict)} if isinstance(saved, dict) else {}
+        out.update({url: dict(lastmod=r.get('lastmod'), read_at=r.get('read_at')) for url, r in previous.items()
+                    if r.get('read_at') and r.get('price') is None})
+        return out
 
     # ---- reads with back-off -------------------------------------------------------------------
     def _get(self, what: str, read: Callable):
@@ -379,14 +394,21 @@ class ShopRefresh:
                 break
         if not complete:
             note = f'stopped at the {cap}-page safety cap; the catalogue may be longer'
-        return _dedupe(rows), note
+        return self._priced(_dedupe(rows)), note
+
+    def _priced(self, rows: list[dict]) -> list[dict]:
+        """Only listings with a price stay in the catalogue; "call for price" items (price 0 or none) are
+        counted in the report and left out."""
+        kept = [r for r in rows if r.get('price') is not None]
+        self.stats['no_price'] = len(rows) - len(kept)
+        return kept
 
     def _partial(self, rows: list[dict], stop: Stop) -> Stop:
         """A listing that stopped part way keeps what it read plus the previous rows it did not reach."""
         if rows:
             seen = {r['url'] for r in rows}
-            stop.rows = _dedupe(rows + [r for r in self.previous() if r['url'] not in seen])
-            self.stats['carried'] = len(stop.rows) - len(_dedupe(rows))
+            stop.rows = self._priced(_dedupe(rows + [r for r in self.previous() if r['url'] not in seen]))
+            self.stats['carried'] = len(stop.rows) - len(self._priced(_dedupe(rows)))
         return stop
 
     # ---- merchant feed -------------------------------------------------------------------------
@@ -398,9 +420,10 @@ class ShopRefresh:
         except FetchError as exc:
             raise Stop('failed', f'the registered merchant feed could not be read ({exc.code}: {exc.reason}); '
                                  f'the previous file is kept') from None
+        rows = self._priced(_dedupe(rows))
         if not rows:
             raise Stop('failed', 'the registered merchant feed has no usable items; the previous file is kept')
-        return _dedupe(rows)
+        return rows
 
     # ---- sitemap shops: product URLs, then product pages ----------------------------------------
     def sitemap_entries(self) -> tuple[dict[str, str | None], bool]:
@@ -491,9 +514,18 @@ class ShopRefresh:
         if not entries:
             return None, 'no readable feed or product sitemap'
         previous = {r['url']: r for r in self.previous()}
+        no_price = self._no_price(previous)
+        for url in no_price:
+            previous.pop(url, None)
+        # A page read before with no price is not read again unless its sitemap lastmod changes.
+        live = {u: m for u, m in entries.items()
+                if u not in no_price or (m and no_price[u].get('lastmod') != m)}
+        if complete:   # a product gone from a complete sitemap is forgotten
+            no_price = {u: v for u, v in no_price.items() if u in entries}
+        self.no_price = no_price
         started = self._pass()
-        todo = self.plan(entries, previous, started)
-        rows = {url: previous.get(url) or sitemap_row(self.shop, url, mod) for url, mod in entries.items()}
+        todo = self.plan(live, previous, started)
+        rows = {url: previous.get(url) or sitemap_row(self.shop, url, mod) for url, mod in live.items()}
         if not complete:   # a partial sitemap walk does not prove a product is gone
             for url, row in previous.items():
                 rows.setdefault(url, row)
@@ -506,6 +538,7 @@ class ShopRefresh:
                 except FetchError as exc:
                     if exc.code == 'HTTP_4XX' and ('404' in exc.reason or '410' in exc.reason):
                         rows.pop(url, None)
+                        no_price.pop(url, None)
                         gone += 1
                         continue
                     if exc.code in ('ROBOTS', 'DENIED_PATH', 'OFF_SITE', 'BAD_URL'):
@@ -519,11 +552,13 @@ class ShopRefresh:
                 read += 1
                 product, _ = product_from_html(page, self.shop)
                 mod = entries.get(url)
-                if product is not None:
-                    rows[url] = page_row(self.shop, url, mod, page, product)
-                else:   # no product data on the page: kept as a lead, marked as read so it is not re-read daily
-                    rows[url] = dict(sitemap_row(self.shop, url, mod), read_at=utc_iso(page.observed_at),
-                                     page_sha256=page.sha256)
+                row = page_row(self.shop, url, mod, page, product) if product is not None else None
+                if row is not None and row['price'] is not None:
+                    rows[url] = row
+                    no_price.pop(url, None)
+                else:   # no price on the page ("call for price", no product data): out of the catalogue
+                    rows.pop(url, None)
+                    no_price[url] = dict(lastmod=mod, read_at=utc_iso(page.observed_at))
                 if read % SAVE_EVERY == 0:   # save as it goes: a stopped run keeps what it read
                     self._write(list(rows.values()), partial=True)
                     self.stats['saves'] = self.stats.get('saves', 0) + 1
@@ -535,7 +570,7 @@ class ShopRefresh:
             self.stats.update(read=read, planned=len(todo), gone=gone)
             self._write(list(rows.values()), partial=True)
             raise
-        self.stats.update(read=read, planned=len(todo), gone=gone)
+        self.stats.update(read=read, planned=len(todo), gone=gone, no_price=len(no_price))
         if started is not None:
             left_in_pass = sum(1 for u in entries if u in rows and u not in unreadable
                                and not read_since(rows[u], started))
@@ -562,6 +597,8 @@ class ShopRefresh:
                        mode=self.mode, rows=rows)
         if self.catch_up is not None:
             payload['catch_up'] = dict(self.catch_up)
+        if self.no_price is not None:
+            payload['no_price'] = self.no_price   # sitemap shops: pages read with no price, not read again
         if partial:
             payload['partial'] = True   # written mid-run; the run's report says how it ended
         fd, tmp = tempfile.mkstemp(dir=self.cache_dir, prefix=f'.{self.shop.shop_id}.', suffix='.tmp')
