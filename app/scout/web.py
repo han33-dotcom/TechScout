@@ -19,6 +19,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import hashlib
+import json
 import ipaddress
 import re
 import socket
@@ -103,6 +104,8 @@ class _Pinned(httpcore2.NetworkBackend):
 # Several 429s within a few seconds are one episode (parallel requests hit the same limiter). A second
 # episode within the memory window rests the whole host for SLOWDOWN_REST_S: nothing is sent there. A
 # later success does not clear the memory; it expires with time.
+CATALOG_PATH = '/api/ucp/mcp'                       # the agent interface Shopify shops publish
+CATALOG_TOOLS = frozenset({'search_catalog', 'lookup_catalog', 'get_product'})   # read-only tools
 SLOWDOWN_REST_S = 600.0
 SLOWDOWN_EPISODE_S = 5.0
 _SLOWED: dict[str, list[float]] = {}   # host -> [episodes, last episode at, rest until]
@@ -270,8 +273,46 @@ class SafeWeb:
                                                    network_backend=_Pinned(address))
         return transport
 
+    def catalog_call(self, url: str, method: str, params: dict | None = None, *, deadline: float | None = None,
+                     timeout: float | None = None) -> dict:
+        """One read-only call to a shop's published agent interface (UCP over MCP, JSON-RPC by POST).
+
+        This is the only non-GET request the scout sends. It is limited to the path the shops publish for
+        agents (``/api/ucp/mcp``), to listing the tools and to the catalog tools that only read: no cart,
+        checkout, order or account tool can be called. Address pinning, pacing, the per-run allowance and
+        the "slow down" memory apply as for any read. Redirects are not followed."""
+        self._check_url(url)
+        if urlsplit(url).path.rstrip('/') != CATALOG_PATH:
+            raise FetchError('BAD_URL', 'only the published agent endpoint accepts a catalog call')
+        if self.obey_robots and not self.robots_for(url, deadline=deadline).allows(url):
+            raise FetchError('ROBOTS', "the shop's robots.txt does not allow its agent endpoint")
+        if method == 'tools/call':
+            if (params or {}).get('name') not in CATALOG_TOOLS:
+                raise FetchError('DENIED', 'only read-only catalog tools are called')
+        elif method != 'tools/list':
+            raise FetchError('DENIED', 'only tools/list and read-only catalog tools are called')
+        body = json.dumps(dict(jsonrpc='2.0', id=1, method=method, **({'params': params} if params else {})),
+                          ensure_ascii=False).encode('utf-8')
+        page = self._once(url, 'json', deadline, self._clock(), url, read_timeout=timeout, post=body)
+        if not isinstance(page, Page):
+            raise FetchError('REDIRECTS', 'the agent endpoint redirected; redirects are not followed for calls')
+        text = page.text()
+        if page.content_type == 'text/event-stream':   # one JSON-RPC message sent as a server event
+            lines = [line[5:].strip() for line in text.splitlines() if line.startswith('data:')]
+            text = lines[-1] if lines else ''
+        try:
+            answer = json.loads(text)
+        except ValueError:
+            raise FetchError('BAD_ANSWER', 'the agent endpoint did not answer with JSON') from None
+        if not isinstance(answer, dict) or 'error' in answer or page.status >= 400:
+            error = answer.get('error') if isinstance(answer, dict) else None
+            message = json.dumps(error if error is not None else answer, ensure_ascii=False)[:400]
+            raise FetchError('CATALOG_ERROR', f'the agent endpoint refused the call ({page.status}): {message}')
+        return dict(result=answer.get('result'), observed_at=page.observed_at, sha256=page.sha256, url=url)
+
     def _once(self, url: str, accept: str, deadline: float | None, started: float, original: str, *,
-              allow_status: bool = False, count_robots: bool = True, read_timeout: float | None = None) -> Page | str:
+              allow_status: bool = False, count_robots: bool = True, read_timeout: float | None = None,
+              post: bytes | None = None) -> Page | str:
         host = _host(url)
         if resting(url, self._clock()):
             raise FetchError('RESTING', 'the shop asked us to slow down; it is not asked again for a while')
@@ -283,8 +324,11 @@ class SafeWeb:
         if deadline is not None:
             timeout = max(0.5, min(timeout, deadline - self._clock()))
         headers = {'User-Agent': USER_AGENT, 'Accept-Encoding': 'gzip', 'Accept': _accept(accept)}
-        request = httpx2.Request('GET', url, headers=headers, extensions={'timeout': httpx2.Timeout(
-            timeout, connect=min(CONNECT_TIMEOUT_S, timeout)).as_dict()})
+        if post is not None:   # only catalog_call sends a body
+            headers.update({'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream'})
+        request = httpx2.Request('POST' if post is not None else 'GET', url, headers=headers, content=post,
+                                 extensions={'timeout': httpx2.Timeout(
+                                     timeout, connect=min(CONNECT_TIMEOUT_S, timeout)).as_dict()})
         t0 = self._clock()
         entry = dict(host=host, path=urlsplit(url).path[:120], status=None, ms=None, bytes=0)
         self.log.append(entry)
@@ -318,7 +362,7 @@ class SafeWeb:
             if status == 429:
                 _note_slowdown(url, self._clock())
                 raise FetchError('RATE_LIMITED', 'the shop asked us to slow down')
-            if 400 <= status < 500:
+            if 400 <= status < 500 and post is None:   # a refused catalog call explains itself in its JSON body
                 raise FetchError('HTTP_4XX', f'the shop answered {status}')
             if status >= 500:
                 raise FetchError('HTTP_5XX', f'the shop answered {status}')

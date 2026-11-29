@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 from app.scout import pages
 from app.scout.catalog import ShopSearch
 from app.scout.evidence import Evidence, product_text
-from app.scout.storefronts import Shopify, WooCommerce, product_from_html
+from app.scout.storefronts import NOT_OFFERED, Shopify, ShopifyCatalog, WooCommerce, product_from_html
 from app.scout.terms import live_terms
 from app.scout.web import FetchError, SafeWeb
 
@@ -43,6 +43,7 @@ class Tools:
         self.leads: list[dict] = []          # search leads, kept for an honest fallback answer
         self.attach_terms = True             # False in the listed-price scope: delivery terms are not read
         self.searches: list[dict] = []       # per search: shops asked, answered and failed, top hits (diagnostics)
+        self.read_products: dict[str, object] = {}   # products a shop returned with a search answer in this run
 
     # ---- dispatch ----------------------------------------------------------------------------
     def run_many(self, calls: list[dict]) -> list[dict]:
@@ -78,6 +79,7 @@ class Tools:
             return dict(error='empty_query', reason='write a short product query, e.g. "galaxy s24 ultra 256"')
         report = self.search_engine.search(query, shop_ids=shop_ids, deadline=self.deadline)
         hits = report.hits[:15]
+        self.remember(report.products)
         self.searches.append(dict(query=query, seconds=report.seconds, local_s=report.local_s,
                                   slowest_live=list(report.slowest), shops_asked=report.shops_asked,
                                   shops_answered=report.shops_answered, failed=dict(report.failures),
@@ -142,11 +144,25 @@ class Tools:
             raise FetchError('SHOP_DISABLED', f'{shop.name} is disabled in the directory: {shop.notes[:120]}')
         return shop
 
+    def remember(self, products) -> None:
+        """Keep products a shop returned with its search answer: opening one needs no second request."""
+        for product in products or ():
+            self.read_products.setdefault(product.url.split('?')[0], product)
+
     def open(self, url: str) -> dict:
         shop = self._check_scope(url)
-        product, page_parsed = None, False
-        if shop is not None and shop.platform == 'shopify' and '/products/' in url:
-            product = Shopify(self.web, shop).product(url, deadline=self.deadline)
+        product, page_parsed = self.read_products.get(url.split('?')[0]), False
+        if product is not None:
+            pass   # already read from the shop in this run
+        elif shop is not None and shop.platform == 'shopify' and '/products/' in url:
+            if self.search_engine.agent_interface:
+                try:
+                    product = ShopifyCatalog(self.web, shop).product(url, deadline=self.deadline)
+                except FetchError as exc:
+                    if exc.code not in NOT_OFFERED + ('NOT_PRODUCT',):
+                        raise
+            if product is None:
+                product = Shopify(self.web, shop).product(url, deadline=self.deadline)
         elif shop is not None and shop.platform == 'woocommerce':
             try:
                 product = WooCommerce(self.web, shop).product(url, deadline=self.deadline)

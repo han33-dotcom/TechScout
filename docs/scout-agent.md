@@ -44,8 +44,8 @@ buyer text ─▶ LLM turn ─▶ tools (parallel) ─▶ observations P1.., T1.
 
 | Tool | What it does |
 | --- | --- |
-| `search` | Asks every directory shop at once: Shopify `/search/suggest.json`, the WooCommerce Store API, or a local index built from the shop's sitemap or `/products.json` when robots.txt forbids live search. It pre-opens the three strongest hits. Typical time is 3-6 s for about 35 shops. |
-| `open` | Reads one product from the shop's own data. Shopify `/products/<handle>.js` gives every variant's price in cents, stock, options and SKU. The WooCommerce Store API gives variations with prices in minor units. Other shops are read through schema.org JSON-LD. Each read becomes an observation `P<n>` with URL, UTC time and SHA-256. |
+| `search` | Asks every directory shop at once: the Shopify catalog interface (below), the WooCommerce Store API, or a local index built from the shop's sitemap or `/products.json` when robots.txt forbids live search. It pre-opens the three strongest hits. Typical time is 3-6 s for about 35 shops. |
+| `open` | Reads one product from the shop's own data. A Shopify product that came back with a search answer is used as read, with no second request; otherwise it is looked up through the same interface. The WooCommerce Store API gives variations with prices in minor units. Other shops are read through schema.org JSON-LD. Each read becomes an observation `P<n>` with URL, UTC time and SHA-256. |
 | `read` | Reads a policy, FAQ, contact or product page, with search terms. Returns `T<n>`. |
 | `shop_info` | The shop's published location (Shopify `meta.json` gives country and city), home-page delivery lines and policy links. |
 
@@ -56,6 +56,18 @@ read in the current run counts as verified when its condition is evidenced new, 
 answer then says the shop does not state it), or other than new for a buyer who accepted that. The
 contract v1 rule (a delivered total) remains only as `scope='total'`, which no entry point uses; the
 shop-terms job below belongs to it.
+
+**Shopify shops** are read through the agent interface they publish. Their `robots.txt` and
+`/agents.md` point agents to a catalog interface at `/api/ucp/mcp` (UCP over MCP) and throttle agents
+on the storefront's own JSON endpoints: on 29 November every Shopify shop answered HTTP 429 to
+`/products/<handle>.js`, even one request at a time. One `search_catalog` call returns the matching
+products with every variant's price, stock, SKU and options. `SafeWeb.catalog_call` is the only
+request the scout sends that is not a GET. It accepts only that path, `tools/list` and the read-only
+catalog tools; cart, checkout and order tools cannot be called. Each call names the public profile
+`config/ucp-agent-profile.json`, which declares catalog search and lookup only. It must be served as
+JSON, so it is read through the jsDelivr mirror of this repository (`TECHSCOUT_UCP_PROFILE_URL`
+overrides the address). A shop that does not offer the interface is read through the storefront as
+before; a shop that answers "slow down" is not asked another way.
 
 **Shop terms** (`app/scout/terms.py`) are each shop's published delivery fees, VAT statement and addresses. A daily job extracts them with exact quotes. Code keeps a rule only when its quote occurs on the page and contains the amount. During a buyer run the pages are re-read once per shop and only quotes still present are offered to the model. Delivery evidence is therefore current-run, not cached.
 
