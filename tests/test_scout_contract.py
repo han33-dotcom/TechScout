@@ -120,6 +120,29 @@ class ConditionTests(unittest.TestCase):
             self.assertTrue(accepts_used(text), text)
 
 
+class PriceOutlierTests(unittest.TestCase):
+    def offers(self, prices):
+        ev = Evidence()
+        claims = []
+        for n, price in enumerate(prices):
+            obs = product_obs(ev, listing(Variant('11', 'Black', {'Color': 'Black'}, Decimal(price), currency='USD',
+                                                  available=True), url_tail=f'p{n}'))
+            claims.append(unstated_claim(obs.obs_id))
+        return {str(o.price): o for o in check_offers(final(claims), ev, SHOPS, REQ)}
+
+    def test_a_listing_far_below_the_other_shops_is_questioned_not_verified(self):
+        out = self.offers(['85.00', '90.00', '99.00', '12.50'])
+        cheap = out['12.50']
+        self.assertFalse(cheap.complete)
+        self.assertTrue(any('far below the other shops' in g for g in cheap.gaps))
+        self.assertEqual(cheap.tier, 'best')   # still shown, with the doubt named
+        self.assertTrue(all(out[p].complete for p in ('85.00', '90.00', '99.00')))
+
+    def test_ordinary_price_differences_and_small_sets_are_left_alone(self):
+        self.assertTrue(all(o.complete for o in self.offers(['85.00', '99.00', '115.00', '70.00']).values()))
+        self.assertTrue(all(o.complete for o in self.offers(['85.00', '12.50']).values()))   # two offers: no judgement
+
+
 class EvidenceBindingTests(unittest.TestCase):
     def test_a_quote_from_another_product_of_the_same_shop_proves_nothing(self):
         ev = Evidence()

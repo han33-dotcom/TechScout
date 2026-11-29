@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 import json
+import os
 import re
 from urllib.parse import quote_plus, urlsplit
 import xml.etree.ElementTree as ET
@@ -219,6 +220,104 @@ class Shopify:
                        f'{self.shop.origin}/products/{handle}', 'shopify_product_js', endpoint, page.sha256,
                        page.observed_at, vendor=p.get('vendor'), product_type=p.get('type'),
                        description=strip_html(p.get('description')), variants=variants,
+                       extra={'tags': tags} if tags else {})
+
+
+# ------------------------------------------------------------------------------------------
+# Shopify's published agent interface (UCP catalog over MCP)
+# ------------------------------------------------------------------------------------------
+# Shopify shops publish /agents.md and a catalog interface for agents at /api/ucp/mcp, and throttle
+# agents on the storefront's own JSON endpoints. One search_catalog call returns the matching products
+# with every variant's price, stock, SKU and options, so no second read is needed. Each call names a
+# public profile that declares what this agent does (catalog search and lookup only).
+AGENT_PROFILE_URL = os.environ.get('TECHSCOUT_UCP_PROFILE_URL') or (
+    'https://cdn.jsdelivr.net/gh/han33-dotcom/TechScout@5ddf35f/config/ucp-agent-profile.json')
+NOT_OFFERED = ('HTTP_4XX', 'CATALOG_ERROR', 'BAD_ANSWER', 'ROBOTS', 'REDIRECTS')   # fall back to the storefront
+
+
+class ShopifyCatalog:
+    platform = 'shopify'
+
+    def __init__(self, web: SafeWeb, shop, profile_url: str | None = None):
+        self.web, self.shop = web, shop
+        self.endpoint = shop.origin + '/api/ucp/mcp'
+        self.profile_url = profile_url or AGENT_PROFILE_URL
+
+    def search(self, query: str, *, limit: int = 6, deadline=None) -> tuple[list[Hit], list[Product]]:
+        """Products matching the query, read from the shop in this call: (search hits, full products)."""
+        arguments = dict(meta={'ucp-agent': {'profile': self.profile_url}},
+                         catalog=dict(query=query[:200], context=dict(address_country='LB'),
+                                      pagination=dict(limit=max(1, min(limit, 10)))))
+        answer = self.web.catalog_call(self.endpoint, 'tools/call', dict(name='search_catalog', arguments=arguments),
+                                       deadline=deadline)
+        result = answer.get('result') or {}
+        data = result.get('structuredContent')
+        if not isinstance(data, dict) or 'products' not in data:
+            texts = [c.get('text') for c in result.get('content') or [] if isinstance(c, dict) and c.get('type') == 'text']
+            try:
+                data = json.loads(texts[0]) if texts else {}
+            except ValueError:
+                data = {}
+        if result.get('isError') or not isinstance(data, dict) or not isinstance(data.get('products'), list):
+            raise FetchError('CATALOG_ERROR', 'the shop\'s catalog interface did not return products')
+        read_as = f'{self.endpoint} (search_catalog: {query[:80]})'
+        hits, products = [], []
+        for raw in data['products']:
+            product = self._product(raw, read_as, answer)
+            if product is None:
+                continue
+            prices = [v.price for v in product.variants if v.price is not None]
+            stock = [v.available for v in product.variants]
+            hits.append(Hit(self.shop.shop_id, self.shop.name, product.title[:200], product.url,
+                            min(prices) if prices else None, product.variants[0].currency if product.variants else None,
+                            True if any(stock) else (False if stock and all(s is False for s in stock) else None),
+                            'shopify_catalog'))
+            products.append(product)
+        return hits, products
+
+    def product(self, url: str, deadline=None) -> Product:
+        """One product by its page address: found through the catalog search, matched on its handle."""
+        handle = _shopify_handle(url)
+        if not handle:
+            raise FetchError('NOT_PRODUCT', 'not a Shopify product URL')
+        _, products = self.search(handle.replace('-', ' ')[:120], limit=6, deadline=deadline)
+        for product in products:
+            if _shopify_handle(product.url) == handle:
+                return product
+        raise FetchError('NOT_PRODUCT', 'the catalog search did not return this product')
+
+    def _product(self, raw, read_as: str, answer: dict) -> Product | None:
+        if not isinstance(raw, dict) or not raw.get('url') or not isinstance(raw.get('variants'), list):
+            return None
+        url = str(raw['url']).split('?')[0]
+        def bare(host):
+            return (host or '').lower().removeprefix('www.')
+        if bare(urlsplit(url).hostname) not in (bare(urlsplit(self.shop.origin).hostname), bare(self.shop.host)):
+            return None   # a listing on another site is not this shop's offer
+        variants = []
+        for v in raw['variants']:
+            if not isinstance(v, dict):
+                continue
+            vid = str(v.get('id', '')).rsplit('/', 1)[-1]
+            options = {str(o.get('name')): str(o.get('label')) for o in v.get('options') or []
+                       if isinstance(o, dict) and o.get('name') and o.get('label') is not None}
+            price, listed = v.get('price') or {}, v.get('list_price') or {}
+            available = (v.get('availability') or {}).get('available')
+            variants.append(Variant(
+                variant_id=vid, title=str(v.get('title', ''))[:160], options=options,
+                price=money(price.get('amount'), 2), compare_at=money(listed.get('amount'), 2),
+                currency=price.get('currency') or getattr(self.shop, 'currency', None),
+                available=available if isinstance(available, bool) else None,
+                sku=(str(v['sku'])[:80] if v.get('sku') else None), url=f'{url}?variant={vid}' if vid else url,
+                condition=next((val for key, val in options.items() if 'condition' in key.lower()), None)))
+        if not variants:
+            return None
+        description = raw.get('description') or {}
+        text = description.get('plain') or description.get('html') if isinstance(description, dict) else str(description)
+        tags = [str(t)[:40] for t in (raw.get('tags') or [])][:20] if isinstance(raw.get('tags'), list) else []
+        return Product(self.shop.shop_id, self.shop.name, 'shopify', str(raw.get('id', '')).rsplit('/', 1)[-1],
+                       str(raw.get('title', ''))[:240], url, 'shopify_catalog', read_as, answer['sha256'],
+                       answer['observed_at'], description=strip_html(text), variants=variants,
                        extra={'tags': tags} if tags else {})
 
 
