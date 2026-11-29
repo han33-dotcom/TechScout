@@ -4,15 +4,19 @@ One page: the buyer types a request, picks a design (A, the tool loop, or C, the
 agents work live (what they searched, which products they opened) and gets checked offer cards with
 the shop's listed price, before VAT and delivery, and every open question. When the scout asks a
 clarifying question, the buyer answers on the page and a new search starts from the buyer's own words
-in both turns. It binds to 127.0.0.1, runs one search at a time, accepts only same-origin JSON, and the
-page renders all retailer text as plain text (never as HTML).
+in both turns. The question stays out of that text, so an answer must make sense on its own: a bare
+"yes" or "the first one" is refused with a request for a full answer. It binds to 127.0.0.1, runs one
+search at a time, accepts only same-origin JSON, and the page renders all retailer text as plain text
+(never as HTML).
 """
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 import json
+import re
 import threading
 import time
+import unicodedata
 import uuid
 from typing import Literal
 
@@ -24,6 +28,7 @@ from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provide
 from app.scout.agent import RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
 from app.scout.pipeline import ScoutPipeline
+from app.scout.verify import currency_amounts
 from app.scout.web import SafeWeb
 
 HOST, PORT = '127.0.0.1', 8010
@@ -48,6 +53,75 @@ def buyer_text(turns: list[dict]) -> str:
     refurbished opt-in from the whole request text, so words from the question ("Pro Max", "used") would
     be taken as the buyer's."""
     return '\n'.join(t['text'] for t in turns if t['role'] == 'buyer')
+
+
+# Words that carry no meaning without the question they answer, in English, French, Arabizi and Arabic:
+# yes and no, hedges, polite words, pronouns and pointers at the question's options ("the first", "the
+# bigger one"). Budget words ("under", "up to", "below") and condition words ("new", "used") are not here.
+VAGUE_WORDS = '''
+yes yess yeah yea yeh ya yah yep yup ye sure surely ok okk okay okey oki okie kk alright aight fine good
+great cool nice perfect right correct true exactly agreed absolutely definitely certainly course indeed
+totally obviously no noo nope nah na not never nothing maybe perhaps possibly probably might may could would should
+can will guess think suppose so idk dunno unsure depends whatever matter mind care dont doesnt do does
+did am is are was be been please pls plz thanks thank thx ty sorry hi hello hey oh ah um uh hmm
+i me my mine you your yours we us our it its they them their he she this that thats these those the an
+one ones some any anything something all both either neither none each every other another same which
+what whichever first second third fourth fifth last former latter previous next top bottom option options
+choice number go ahead proceed continue take get pick choose want need like prefer id ill im ive and or
+but then just only too also as well very much more less bigger smaller larger cheaper pricier better
+best cheapest biggest smallest largest newer older newest latest lighter heavier faster expensive for to
+with of on two three four five six seven eight nine ten
+oui non daccord merci bien sur peut etre
+eh ee ey aa aywa aiwa aywe ayweh akid akeed tab3an tabaan ma3leh ma3lesh maalesh ma3lich mashi meshi
+machi tayeb tayyeb tayb tamam tmm mni7 mnih mne7 kwayes mumkin momken yemken ymkn bala khalas yalla la
+la2 laa lae la2a mesh mish msh mech mich mechkle mechkleh mishkle moshkle moshkleh mushkila fi ma mafi
+hayda haida haydi hayde hayk heik hek awwal awal tene tane tani tenye akher ekher arkhas ar5as akbar
+asghar a7san ahsan afdal wa7ad wahad wa7de tnen tnein kellon kello kel kil shi chi baddi bade badde ana
+enta inta ba3ref b3rf ba3rif ya3ni yaani 3adi aadi adi inshallah nshalla inshalla shukran mersi law lw
+samaht smht bas kamen aw nafs nafso
+نعم لا اي إي ايه إيه أيوه ايوه ايوا اه آه أكيد اكيد طبعا طبعاً بالتأكيد ماشي طيب تمام اوكي أوكي اوك
+حسنا حسناً منيح مليح جيد كويس صح صحيح ممكن يمكن ربما بلكي معليش معلش عادي مش ما في مشكلة مشكل فارقة
+بتفرق يفرق يهم هيدا هيدي هيدول هذا هذه هذي ذلك تلك هو هي هم انا أنا الاول الأول الاولى الأولى أول اول
+الثاني التاني الثانية التانية تاني الاخير الأخير الاخيرة الأخيرة الارخص الأرخص الاغلى الأغلى الاكبر
+الأكبر الاصغر الأصغر الاحسن الأحسن احسن أحسن الافضل الأفضل افضل أفضل واحد وحدة اثنين اتنين تنين الاثنين
+الاتنين التنين كلهم الكل كل أي شي شيء اشي بدي بدنا خلص يلا يللا تفضل شكرا شكراً من فضلك لو سمحت ان إن
+شاء الله انشالله إنشالله نفس نفسه او أو بس كمان
+'''
+
+
+def fold(text: str) -> str:
+    """Lower case without accents, apostrophes or tatweel; Arabic without diacritics or hamza seats, with
+    one alef, yeh and heh ("أكيد" and "اكيد", "sûr" and "sur", "la'a" and "laa" read the same)."""
+    text = ''.join(c for c in unicodedata.normalize('NFKD', text) if unicodedata.category(c) != 'Mn').lower()
+    text = text.replace('\u0671', '\u0627').replace('\u0649', '\u064a').replace('\u0629', '\u0647')
+    return re.sub("['\u2019`\u0640]", '', text)
+
+
+VAGUE = frozenset(fold(VAGUE_WORDS).split())
+NUMBER = re.compile(r'\d+(?:st|nd|rd|th|k)?')
+
+
+def vague(word: str) -> bool:
+    """A folded word that means nothing without the question: one of VAGUE_WORDS (also stretched, as in
+    "yesss" or "laaa"), a single letter, or a number ("2", "2nd", "٢")."""
+    return (len(word) == 1 or NUMBER.fullmatch(word) is not None
+            or word in VAGUE or re.sub(r'(.)\1{2,}', r'\1', word) in VAGUE)
+
+
+def stands_alone(answer: str) -> bool:
+    """Whether an answer to the scout's question makes sense without the question.
+
+    The scout and its checker read only the buyer's turns, so "yes" to "Would used headphones be
+    acceptable?" would reach them as "<request>\\nyes" and the used opt-in would be lost. An answer stands
+    alone when it states an amount with its currency ("$40", "60 dollars") or has at least one word that
+    is not in VAGUE_WORDS and is not a single letter or a bare number."""
+    if currency_amounts(answer):
+        return True
+    return any(not vague(word) for word in re.findall(r'\w+', fold(answer)))
+
+
+VAGUE_ANSWER = ('Answer in words that make sense on their own: the new search reads your first message and '
+                'this answer, not the question. For example "Used is fine, up to $40" or "Only new, in black".')
 
 
 def team_budget(run_id: str):
@@ -165,6 +239,8 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                     raise HTTPException(409, 'Only a search that finished with a question can take an answer.')
                 if not text:
                     raise HTTPException(422, 'Type your answer.')
+                if not stands_alone(text):
+                    raise HTTPException(422, VAGUE_ANSWER)
                 question = answered.get('question') or answered.get('message') or ''
                 turns = [*earlier['turns'], dict(role='assistant', text=question), dict(role='buyer', text=text)]
                 design = body.design or earlier['design']
@@ -236,7 +312,7 @@ button,input,textarea,select{font:inherit;color:inherit}:focus-visible{outline:3
 .tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 main{max-width:980px;margin:0 auto;padding:28px 16px 60px}
 .eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:700;color:var(--muted)}
-h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.3px;line-height:1.2;margin:10px 0 8px}.sub{color:var(--muted);margin:0 0 6px;max-width:700px}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.3px;line-height:1.2;margin:10px 0 8px}h1 span{display:block;color:var(--muted);font-size:.55em;letter-spacing:-.4px;margin-top:4px}.sub{color:var(--muted);margin:0 0 6px;max-width:700px}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-top:16px}
 .input-label{font-size:14px;font-weight:700;display:block;margin-bottom:8px}
 textarea{width:100%;min-height:80px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);resize:vertical}
@@ -270,8 +346,8 @@ a{color:var(--accent)}.foot{font-size:12px;color:var(--muted);margin-top:16px}
 <div class="tools"><span>Scout demo · Lebanese shops</span><label>Appearance <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
 <main>
 <span class="eyebrow">LIVE SEARCH · LISTED PRICES</span>
-<h1>Find the right tech.</h1>
-<p class="sub">Finds current offers at Lebanese shops and checks each one against the shop's own page in the same search. Prices are as listed, before VAT and delivery. You buy on the shop's own site.</p>
+<h1>Find the right tech.<span>Compare verified prices from Lebanese retailers.</span></h1>
+<p class="sub">Prices are the shops' listed prices, before VAT and delivery. Each offer is checked against the shop's own page in the same search, and you buy on the shop's own site.</p>
 <form id="f" class="panel" aria-label="Your search"><label class="input-label" for="text">What are you looking for?</label>
 <textarea id="text" dir="auto" placeholder="e.g. New black Sony WH-CH520 headphones under $60" required maxlength="1500"></textarea>
 <div class="row"><fieldset><legend>Design</legend>
@@ -333,9 +409,9 @@ async function poll(id){let j;try{const r=await fetch('/api/runs/'+id);j=await r
   if(j.error){$('answer').appendChild(el('div','panel bad-panel',j.error))}else{render(j.result,{live:true,runId:id,design:j.design})}}}
 function replyForm(r,ctx){const f=el('form','panel reply');f.setAttribute('aria-label','Answer the question');
  if(r.question&&r.question!==r.message)f.appendChild(el('div','q',r.question));const lab=el('label','input-label','Your answer');lab.htmlFor='reply';f.appendChild(lab);
- const inp=el('input');inp.type='text';inp.id='reply';inp.maxLength=1500;inp.required=true;inp.autocomplete='off';inp.dir='auto';f.appendChild(inp);
+ const inp=el('input');inp.type='text';inp.id='reply';inp.maxLength=1500;inp.required=true;inp.autocomplete='off';inp.dir='auto';inp.placeholder="Answer in a full sentence, e.g. 'Used is fine, up to $40'";inp.setAttribute('aria-describedby','reply-help');f.appendChild(inp);
  const row=el('div','row');const b=el('button','','Answer and search again');b.type='submit';const s=el('span','ev');s.setAttribute('role','status');row.appendChild(b);row.appendChild(s);f.appendChild(row);
- f.appendChild(el('p','ev','The new search reads your first message and this answer.'));
+ const help=el('p','ev','The new search reads your first message and this answer, not the question, so write an answer that makes sense on its own. A bare "yes" or "the first one" is not enough.');help.id='reply-help';f.appendChild(help);
  f.addEventListener('submit',ev=>{ev.preventDefault();if(!inp.value.trim())return;b.disabled=true;s.textContent='Starting...';start({text:inp.value,follows:ctx.runId,design:ctx.design},m=>{s.textContent=m;b.disabled=false})});
  setTimeout(()=>inp.focus(),0);return f}
 function render(r,ctx){const box=$('answer');const p=el('div','panel');

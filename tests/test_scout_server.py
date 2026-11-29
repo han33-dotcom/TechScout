@@ -195,6 +195,51 @@ class DemoPageTests(unittest.TestCase):
         self.assertEqual(buyer_text([dict(role='buyer', text='x'), dict(role='assistant', text='used?'),
                                      dict(role='buyer', text='y')]), 'x\ny')
 
+    def test_an_answer_that_needs_the_question_is_refused(self):
+        # The question stays out of the request text, so "yes" would reach the scout as "sony headphones\nyes".
+        client, seen = self.scripted(['clarify', 'no_match'])
+        asked = client.post('/api/runs', json=dict(text='sony headphones'), headers=SAME).json()['run_id']
+        wait(client, asked)
+        for text in ('yes', 'No.', 'ok', 'sure', 'maybe', 'yesss', 'that one', 'the first', 'the bigger one', '2',
+                     'eh', 'la2', 'akid', 'ma3leh', 'mesh mechkle', 'نعم', 'لا', 'اي', 'أكيد', 'ماشي', 'الأول', '👍'):
+            refused = client.post('/api/runs', json=dict(text=text, follows=asked), headers=SAME)
+            self.assertEqual(refused.status_code, 422, text)
+            self.assertIn('make sense on their own', refused.json()['detail'], text)
+        self.assertEqual(len(seen), 1)            # nothing reached the scout
+        accepted = client.post('/api/runs', json=dict(text='Only new, in black', follows=asked), headers=SAME)
+        self.assertEqual(accepted.status_code, 200)
+        wait(client, accepted.json()['run_id'])
+        self.assertEqual(seen[-1]['text'], 'sony headphones\nOnly new, in black')
+        self.assertNotIn(QUESTION, seen[-1]['text'])
+
+    def test_answers_that_stand_alone(self):
+        for text in ('black', 'CAD', 'Used is fine', 'Used is fine, up to $40', '$60', '60 dollars', 'under 500',
+                     'for work', 'bass', '16GB RAM', 'not used', 'mosta3mal mesh mechkle', 'مستعمل عادي', 'جديد بس'):
+            self.assertTrue(server.stands_alone(text), text)
+        for text in ('yes please', 'yes I think the first one would be fine', 'doesn\'t matter', 'option b', 'bien sûr',
+                     'إن شاء الله', 'شكراً', 'هيدا', '١', '?'):
+            self.assertFalse(server.stands_alone(text), text)
+
+    def test_a_full_sentence_used_opt_in_reaches_the_checker(self):
+        plans = [dict(status='clarify', kind='exact', explanation=QUESTION, search_brief='', requirements=[], link=None),
+                 dict(status='search', kind='exact', explanation='', search_brief='Sony WH-CH520',
+                      requirements=[], link=None)]
+        team = RoleProvider(OrchPlan=lambda d: plans.pop(0), Queries=dict(queries=['sony wh-ch520']),
+                            Picks=dict(indexes=[0, 1, 7]), Judgements=judge,
+                            Review=dict(action='finish', search_brief='', message='Beta Store has a used pair.'))
+        client = self.client(providers=dict(planner=team, verifier=team), web_factory=shops)
+        first = client.post('/api/runs', json=dict(text='sony headphones', design='C'), headers=SAME).json()['run_id']
+        self.assertEqual(wait(client, first)['result']['status'], 'clarify')
+        self.assertEqual(client.post('/api/runs', json=dict(text='yes', follows=first), headers=SAME).status_code, 422)
+        reply = client.post('/api/runs', json=dict(text='Used is fine, up to $40', follows=first), headers=SAME)
+        self.assertEqual(reply.status_code, 200)
+        result = wait(client, reply.json()['run_id'])['result']
+        self.assertEqual(result['request']['text'], 'sony headphones\nUsed is fine, up to $40')
+        # The used listing qualifies with its own label (without the opt-in it is rejected, see above), and the
+        # answer's ceiling holds: the new USD 42 pair is over "up to $40".
+        self.assertEqual([(o['shop_id'], o['tier'], o['condition'], o['price']) for o in result['offers']],
+                         [('beta', 'best', 'used', '30.00'), ('alpha', 'rejected', 'new', '42.00')])
+
     def test_foreign_host_and_origin_are_refused_for_answers_too(self):
         client, seen = self.scripted(['clarify'])
         asked = client.post('/api/runs', json=dict(text='sony headphones'), headers=SAME).json()['run_id']
@@ -210,7 +255,10 @@ class DemoPageTests(unittest.TestCase):
     def test_page_uses_the_workspace_brand_and_the_listed_price_scope(self):
         page = self.client().get('/').text
         for token in ('--accent:#315ef5', '--bg:#14161b', 'prefers-color-scheme:dark', 'M20 34L44 19L35 43L29 35Z',
-                      'name="design" value="A" checked', 'name="design" value="C"', 'before VAT and delivery'):
+                      'name="design" value="A" checked', 'name="design" value="C"',
+                      '<h1>Find the right tech.<span>Compare verified prices from Lebanese retailers.</span></h1>',
+                      "Prices are the shops' listed prices, before VAT and delivery.",
+                      "Answer in a full sentence, e.g. 'Used is fine, up to $40'"):
             self.assertIn(token, page)
         for retired in ('delivered', 'Pickup', 'pickup', 'delivery fee', 'Batroun', 'id="mode"', 'id="dest"'):
             self.assertNotIn(retired, page)
