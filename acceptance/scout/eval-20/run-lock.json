@@ -1,0 +1,122 @@
+{
+ "locked_at": "2026-11-28T22:20:35+00:00",
+ "candidate_commit": "1ca209dc62aa4be1d224e550d1a4a511c64fe16a",
+ "working_tree_clean_for_app_config_eval": true,
+ "model": "see models: the same designs, limits and requests run on each model",
+ "prompts": {
+  "agent": "scout-2",
+  "terms": "scout-terms-1",
+  "pipeline": "scout-pipeline-1"
+ },
+ "limits": {
+  "max_turns": 7,
+  "research_until_s": 62.0,
+  "final_by_s": 92.0,
+  "search_seconds": 9.0,
+  "ledger": "shared buyer job per run (120 s window, USD 1 cap)"
+ },
+ "shop_directory": {
+  "path": "config/scout-shops.json",
+  "sha256": "9ea2786bd585bb2332d0ed00b2ca770915c79eeafe7b8fca006bc164db1deb28"
+ },
+ "catalog_indexes": {
+  "abed_tahan": {
+   "fetched_at": "2026-11-28T19:32:41.458032+00:00",
+   "rows": 7500
+  },
+  "compuline": {
+   "fetched_at": "2026-11-28T19:34:31.923538+00:00",
+   "rows": 5750
+  },
+  "itpromax": {
+   "fetched_at": "2026-11-28T19:34:19.648449+00:00",
+   "rows": 14293
+  },
+  "itworks": {
+   "fetched_at": "2026-11-28T19:34:16.192992+00:00",
+   "rows": 18441
+  },
+  "jak_computer": {
+   "fetched_at": "2026-11-28T19:32:49.576775+00:00",
+   "rows": 2297
+  },
+  "lebtech": {
+   "fetched_at": "2026-11-28T19:34:33.559314+00:00",
+   "rows": 1325
+  },
+  "martix": {
+   "fetched_at": "2026-11-28T19:34:26.196447+00:00",
+   "rows": 18011
+  },
+  "microcity": {
+   "fetched_at": "2026-11-28T19:33:52.251157+00:00",
+   "rows": 1046
+  },
+  "souq_961": {
+   "fetched_at": "2026-11-28T19:33:50.863638+00:00",
+   "rows": 27500
+  },
+  "technodel": {
+   "fetched_at": "2026-11-28T19:33:13.523919+00:00",
+   "rows": 13549
+  }
+ },
+ "shop_terms": {},
+ "inputs": {
+  "acceptance/scout/requests/eval-20.json": "cef966a47f5c85cb4769b56589db8763b7e9e33fec54b58670550759f5e41f06"
+ },
+ "order": [
+  "E01-E20 in file order"
+ ],
+ "rule": "Run on this commit with no code, prompt, directory or index change. The expectations file is read only after all 120 runs have finished.",
+ "issue": 272,
+ "models": {
+  "sol62": {
+   "config": "var/inference-sol62.json",
+   "model": "openai/gpt-6.2-sol",
+   "serving_provider": "openai",
+   "effort": "medium",
+   "rates": {
+    "input": "2.0000000",
+    "cached": "0.1000000",
+    "cache_write": "2.5000000",
+    "output": "10.0000000",
+    "request": "0"
+   },
+   "pricing_checked_on": "2026-11-28",
+   "fallback": "disabled"
+  },
+  "sonnet55": {
+   "config": "var/inference-sonnet55.json",
+   "model": "anthropic/claude-sonnet-5.5",
+   "serving_provider": "anthropic",
+   "effort": "medium",
+   "rates": {
+    "input": "2.0000000",
+    "cached": "0.1000000",
+    "cache_write": "2.5000000",
+    "output": "10.0000000",
+    "request": "0"
+   },
+   "pricing_checked_on": "2026-11-28",
+   "fallback": "disabled"
+  }
+ },
+ "expectations": {
+  "acceptance/scout/requests/eval-20-expectations.json": "921548cfa031ae599f7c1e6471690a89a3131831118bf8b104e7f7f925c934d2"
+ },
+ "combined": {
+  "main": "81bfa67 (PR #269 merged)",
+  "fix/scout-shared-checker": "2b4f9b2 (PR #279, checker fixes)",
+  "ahmad/scout-pipeline": "6ab8eae (PR #278, designs B and C; not merged)",
+  "test/scout-eval-20": "d686663 (PR #270, the 20 requests with E19 replaced)"
+ },
+ "designs": {
+  "A": "single tool loop (app.scout.agent)",
+  "B": "pipeline, code orchestrates and writes",
+  "C": "team, LLM orchestrator and search agent"
+ },
+ "runs": "one run per request, design and model (120 runs). Each request runs all six model and design combinations back to back before the next request; the model order alternates and the design order rotates from request to request.",
+ "scope": "listed (buyer contract v2: listed prices before VAT and delivery)",
+ "smoke_test": "development request D08 on A, B and C with each model, before this lock; not scored"
+}
