@@ -182,15 +182,16 @@ class PipelineTests(unittest.TestCase):
                 if seen['n'] == 1:
                     return httpx2.Response(429, text='slow down')
             return handler(request)
-        w = SafeWeb(transport=httpx2.MockTransport(flaky), resolver=lambda h, p: [PUBLIC], sleep=lambda s: None,
+        w = SafeWeb(transport=httpx2.MockTransport(flaky), resolver=lambda h, p: [PUBLIC], sleep=pauses.append,
                     min_interval_s=0, wall_clock=lambda: NOW)
         p = ScoutPipeline(RoleProvider(Plan=PLAN, Judgements=judge), web=w, search=ShopSearch(w, [ALPHA, BETA, GAMMA]))
-        p.sleep = pauses.append
+        p.sleep = lambda s: None
         result = p.run(dict(REQ))
-        self.assertEqual((seen['n'], len(pauses)), (2, 1))   # one pause, one retry, no more
+        self.assertEqual(seen['n'], 2)   # one pause, one retry, no more (SafeWeb does both)
+        self.assertTrue(any(s > 0 for s in pauses))
         self.assertEqual([(o.shop_id, o.complete) for o in result.offers if o.tier == 'best'], [('alpha', True)])
         opened = next(s for s in result.turns if s['stage'] == 'open')
-        self.assertEqual(opened['slowed_then_retried'], 1)
+        self.assertEqual(opened['slowed'], 0)   # the retry was answered
 
     def test_a_shop_that_keeps_saying_slow_down_is_left_alone_and_named_as_unchecked(self):
         self.addCleanup(web_module._SLOWED.clear)
@@ -219,10 +220,10 @@ class PipelineTests(unittest.TestCase):
         # A second refusal later rests the shop: after it, nothing at all is sent there for ten minutes.
         now['t'] += 30
         run_once()
-        self.assertEqual(seen['n'], 3)   # one more ask; its retry was not sent
+        self.assertEqual(seen['n'], 4)   # asked and retried once more; that refusal is the second episode
         now['t'] += 30
         again = run_once()
-        self.assertEqual(seen['n'], 3)
+        self.assertEqual(seen['n'], 4)
         # The answer says how many shops actually answered instead of claiming all were searched.
         self.assertIn('1 of 3 shops that answered', again.message)
 

@@ -69,6 +69,15 @@ JSON, so it is read through the jsDelivr mirror of this repository (`TECHSCOUT_U
 overrides the address). A shop that does not offer the interface is read through the storefront as
 before; a shop that answers "slow down" is not asked another way.
 
+**"Slow down" (HTTP 429).** `SafeWeb` answers a 429 by waiting and asking once more, for every read and
+catalog call in both designs: the pause is the shop's `Retry-After` when it sends one, otherwise 2 s, and
+there is no retry when the shop asks for more than 8 s or the pause would pass the run's deadline. The shop
+is then asked at a slower pace for the rest of the run (at least 1 s between requests, doubling on each
+further refusal up to 4 s); other shops keep their pace. Only a refused retry is remembered: two such
+episodes rest the shop for ten minutes. Retries count against the per-shop and per-run allowances. In the
+#272 evaluation (before this rule and before the agent interface was used), about 40% of page opens failed
+with a 429, mostly on Shopify shops right after the search had queried them.
+
 **Shop terms** (`app/scout/terms.py`) are each shop's published delivery fees, VAT statement and addresses. A daily job extracts them with exact quotes. Code keeps a rule only when its quote occurs on the page and contains the amount. During a buyer run the pages are re-read once per shop and only quotes still present are offered to the model. Delivery evidence is therefore current-run, not cached.
 
 **The shop directory** (`config/scout-shops.json`, `app/scout/shops.py`) lists 36 enabled shops with their platform and provenance, detected on 27 Nov. Shops known only from frozen evaluation references are deliberately left out. Shops that answer with a bot challenge, block automated reads or report a non-Lebanese country are listed as disabled with the reason. Challenges are never bypassed.
