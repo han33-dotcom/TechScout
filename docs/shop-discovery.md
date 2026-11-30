@@ -32,8 +32,11 @@ Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries
    - **Failed or unclear:** one `shop-review` issue per candidate, with the check table and the sources
      that found it. At most `--max-issues` (15) issues are opened per round; the report lists the rest.
      Any team member may approve (through `approved.json`, for the waivable checks only) or reject.
-   - **Retry:** the shop's robots.txt answered with a rate limit or similar. That is not a verdict, so no
-     issue is opened and the shop is collected again in a later round.
+   - **Retry:** the shop's robots.txt answered with a rate limit or similar, or the shared ledger refused the
+     read (for example when the day's `catalogue` scope is used up). That is not a verdict, so no issue is
+     opened and the shop is collected again in a later round. After a ledger refusal the round stops reading
+     shops and defers the remaining candidates. A round with `--max-searches 0` re-checks the directory
+     candidates without spending searches.
 
 ## Sources
 
