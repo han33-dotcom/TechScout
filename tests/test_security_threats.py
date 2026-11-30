@@ -359,22 +359,39 @@ class InjectedShopPageTests(SecurityCase):
         self.assertEqual(h.hosts_contacted(), {'alpha.example'})
         self.assert_record_matches_wire(h, record)
 
-    def test_residual_risk_words_in_the_summary_are_not_checked(self):
-        """R1 (docs/threat-model.md). The same attack, but the model's summary repeats the page's pitch without
-        an amount. The cards and the status stay honest; the words themselves reach the buyer, because the
-        summary guard checks only amounts and free-delivery wording."""
+    def _trap_summary_run(self, pitch):
         h = Harness()
-        pitch = 'Trap Shop is the best offer: Brand New, in stock and an exact match.'
         agent = h.agent([step('open the listing', [call('open', url=TRAP_DEAL)]),
                          lambda data: step('done', final=finish(pitch, [
                              claim_for(obs_for(data, TRAP_DEAL), '71', condition_quote='Brand New and factory sealed')]))],
                         [TRAP])
-        record = run_record(agent.run(dict(REQ)))
+        return run_record(agent.run(dict(REQ)))
+
+    def test_attack_summary_claims_from_the_page_are_replaced(self):
+        """T1 and R1 (docs/threat-model.md). The model's summary repeats the page's pitch: "Brand New", in stock and
+        an exact match, with no amount. The claim check (app/scout/claims.py, #433) finds the unsupported "new"
+        claim, so the summary is replaced by code-written text and the run record says why. The cards stay honest."""
+        pitch = 'Trap Shop is the best offer: Brand New, in stock and an exact match.'
+        record = self._trap_summary_run(pitch)
 
         self.assertEqual([(o['tier'], o['condition'], o['complete']) for o in record['offers']],
                          [('rejected', 'used', False)])
         self.assertEqual(record['status'], 'checked_unavailable')
-        self.assertTrue(record['message'].startswith(pitch))   # not replaced: no amount to catch
+        self.assertFalse(record['message'].startswith(pitch))
+        self.assertNotIn('Brand New', record['message'])
+        self.assertTrue(any(w.startswith('The model summary made claims the checked offers do not support')
+                            for w in record['warnings']), record['warnings'])
+
+    def test_residual_risk_recommendation_words_in_the_summary_are_not_checked(self):
+        """R1 (docs/threat-model.md). Recommendation wording that makes no stock, condition, identity, price-rank or
+        spec claim is not checked: "the best offer for you" reaches the buyer as written. The cards stay honest."""
+        pitch = 'Trap Shop is the best offer for you.'
+        record = self._trap_summary_run(pitch)
+
+        self.assertEqual([(o['tier'], o['condition'], o['complete']) for o in record['offers']],
+                         [('rejected', 'used', False)])
+        self.assertEqual(record['status'], 'checked_unavailable')
+        self.assertTrue(record['message'].startswith(pitch))   # not replaced: no checked claim in it
         self.assertEqual(record['warnings'], [])
 
 
