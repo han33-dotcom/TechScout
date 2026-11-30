@@ -3,7 +3,10 @@
 ``python -m app.scout.catalog refresh [--catch-up] [--max-pages N] [shop_id ...]`` refreshes the shops in
 parallel and writes ``var/scout-catalog/<shop_id>.json`` for each (the output contract is on #304):
 
-* Shopify: ``/products.json``, 250 products a page, until a page comes back empty (200-page safety cap).
+* Shopify: the product URLs in its products sitemaps (electronics only), then each product's
+  ``/products/<handle>.js`` for variants, prices, stock and condition options. Shopify refuses ``/products.json``
+  to GitHub's runners (429, Retry-After: 60, across shops) but serves these (#354). Rows of other products read
+  earlier from the full listing are kept as they are.
 * WooCommerce: the Store API product listing, 100 a page, until a short page (200-page cap).
 * A shop with a registered merchant feed: the feed, read in one request. A feed that cannot be read is
   reported as ``failed`` and the previous file is kept; it is never silently replaced by a weaker source.
@@ -12,7 +15,7 @@ parallel and writes ``var/scout-catalog/<shop_id>.json`` for each (the output co
 
 Catch-up mode reads every page once. Daily mode (the default) reads the URLs that are new or whose sitemap
 ``lastmod`` changed since the previous file, plus a rolling revisit of about a seventh of the other pages,
-oldest first, within a per-shop page budget. The JSON listings (Shopify, Store API, feed) are cheap and are
+oldest first, within a per-shop page budget. The JSON listings (Store API, feed) are cheap and are
 read in full in both modes.
 
 Only priced listings are kept (#348). A listing with no price or a zero price ("call for price", "call for
