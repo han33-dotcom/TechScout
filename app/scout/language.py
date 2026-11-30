@@ -128,6 +128,20 @@ TEXT = {
     'alternatives_impossible': {
         'en': 'Closest real alternatives:', 'ar': 'أقرب البدائل الموجودة فعلاً:', 'arabizi': 'A2rab badayel mawjoude:'},
     'alternatives': {'en': 'Close alternatives:', 'ar': 'بدائل قريبة:', 'arabizi': 'Badayel 2rib:'},
+    'needs_picks': {
+        'en': 'Top picks for your needs (up to three):',
+        'ar': 'أفضل الخيارات لاحتياجاتك (ثلاثة كحد أقصى):',
+        'arabizi': 'A7san el khiyarat la 7ajtak (la 7ad tlete):',
+    },
+    'why_pick': {'en': 'Why', 'ar': 'السبب', 'arabizi': 'Lesh'},
+    'more_options': {
+        'en': 'Other options (not among the top picks):', 'ar': 'خيارات أخرى (ليست من أفضل الخيارات):',
+        'arabizi': 'Khiyarat tenye (mesh men a7san el khiyarat):'},
+    'around_overshoot': {
+        'en': '{shop}: {title} is USD {price}, USD {over} above your budget of around USD {budget}.',
+        'ar': '{shop}: {title} سعره USD {price}، أي أعلى بـ USD {over} من ميزانيتك التقريبية USD {budget}.',
+        'arabizi': '{shop}: {title} se3ro USD {price}, ya3ne USD {over} aktar men budget-ak ta2riban USD {budget}.',
+    },
     'unavailable': {
         'en': 'Checked but out of stock: {items}',
         'ar': 'تم التحقق لكنها غير متوفرة: {items}',
