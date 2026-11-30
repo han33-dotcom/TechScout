@@ -586,10 +586,12 @@ class CommandTests(unittest.TestCase):
                 re.compile(entry['pattern'])
                 self.assertIn(entry['source'], disc.SOURCE_LABELS)
 
-    def test_the_workflow_is_manual_only_and_skips_during_an_eval_lock(self):
+    def test_the_workflow_runs_weekly_outside_catalogue_hours_and_skips_during_an_eval_lock(self):
         text = (ROOT / '.github' / 'workflows' / 'shop-discovery.yml').read_text(encoding='utf-8')
         self.assertIn('workflow_dispatch', text)
-        self.assertNotIn('schedule:', text)
+        self.assertIn("cron: '0 9 * * 1'", text)
+        self.assertFalse(disc.in_catalogue_hours(datetime(2026, 12, 7, 9, 0, tzinfo=timezone.utc)))
+        self.assertIn("MODE: ${{ inputs.mode || 'live' }}", text)   # a scheduled run has no inputs
         self.assertIn('eval-lock status', text)
         self.assertIn('BRAVE_SEARCH_API_KEY', text)
         self.assertNotIn('echo "$BRAVE', text)

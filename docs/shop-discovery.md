@@ -94,8 +94,9 @@ python -m app.scout.discovery --live [--max-searches 40] [--serp-max 12] [--max-
   optionally `SERPAPI_API_KEY` with `SERPAPI_USD_PER_SEARCH`. It also needs a `gh` login, used to list
   `shop-review` and `shop-suggestion` issues and to open the PR and issues. With `--no-publish` it only
   writes the report.
-- The **workflow** (`Shop discovery`) is manual-dispatch only until one supervised live round has been
-  reviewed on #434; the weekly schedule is added after that. It uses the repository's secrets and
+- The **workflow** (`Shop discovery`) runs weekly on Mondays at 09:00 UTC as a live round with the default
+  limits. It was added after the supervised live round of 30 Nov 2026 (results on #434). It can also be
+  dispatched by hand, as a dry run or a live round. It uses the repository's secrets and
   variables, uploads the report as an artifact and writes counts to the job summary. A pull request opened
   with the workflow's own token does not start CI by GitHub's rule. A team member starts the
   `shop-admission` check by closing and reopening the PR.
