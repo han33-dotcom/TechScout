@@ -801,7 +801,20 @@ class Collector:
             first = f"{origin}{WOO_PRODUCTS}?category={chosen[0]['id']}&per_page=100&page=1"
             if self._listing_robots(record, robots, first):
                 products['source'] = 'store_api_categories'
-                self._woo_listing(record, origin, [f"category={c['id']}&" for c in chosen], stop_when_met=True)
+                seen: set[str] = set()
+                self._woo_listing(record, origin, [f"category={c['id']}&" for c in chosen], stop_when_met=True,
+                                  seen=seen)
+                if record.get('incomplete') or product_rule(products['by_category'])['passed']:
+                    return
+                # The matching categories were read in full but do not meet the rule: devices may be filed under
+                # other names, so the full listing is read too (each product still counts once).
+                full = f'{origin}{WOO_PRODUCTS}?per_page=100&page=1'
+                if not self._listing_robots(record, robots, full):
+                    return
+                products['store_categories']['outcome'] = 'used; rule not met, full listing read too'
+                products['source'] = 'store_api_categories+store_api'
+                products['complete'] = False
+                self._woo_listing(record, origin, [''], stop_when_met=True, seen=seen)
                 return
             products['store_categories']['outcome'] = 'category listing disallowed by robots.txt'
         first = f'{origin}{WOO_PRODUCTS}?per_page=100&page=1'
@@ -848,10 +861,12 @@ class Collector:
                                                   else 'not a category list')
         return chosen
 
-    def _woo_listing(self, record: dict, origin: str, queries: list[str], *, stop_when_met: bool) -> None:
+    def _woo_listing(self, record: dict, origin: str, queries: list[str], *, stop_when_met: bool,
+                     seen: set[str] | None = None) -> None:
         """Read Store API listing pages for each query in turn (100 products a page, at most
         ``WOO_LISTING_PAGES`` pages in all). A product listed under two categories counts once."""
-        products, seen, reads = record['products'], set(), 0
+        products, reads = record['products'], 0
+        seen = set() if seen is None else seen
         for query in queries:
             for n in range(1, WOO_LISTING_PAGES + 1):
                 if stop_when_met and product_rule(products['by_category'])['passed']:

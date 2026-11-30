@@ -755,6 +755,21 @@ class WooCategoryTests(Base):
         self.assertEqual(3, record['products']['listing_pages'])
         self.assertEqual('pass', self.decide(record)['checks']['products']['state'])
 
+    def test_reads_the_full_listing_when_the_matching_categories_fall_short(self):
+        """#470 review: the categories named like ours hold too few devices, the rest are filed under another name;
+        the full listing is read too, and a product seen in both counts once."""
+        o = self.O
+        heads = [woo_item(o, i, f'Sony WH-CH520 headphones {i}', 'Headphones') for i in range(6)]
+        gadgets = [woo_item(o, 100 + i, f'JBL Tune 520BT wireless headphones {i}', 'Gadgets') for i in range(12)]
+        site = WooShop(o, cats=[(1, 'Headphones', heads), (2, 'Gadgets', gadgets + heads[:2])])
+        record = self.collect_shop(site)
+        products = record['products']
+        self.assertEqual('store_api_categories+store_api', products['source'])
+        self.assertEqual('used; rule not met, full listing read too', products['store_categories']['outcome'])
+        self.assertIn('/wp-json/wc/store/v1/products?per_page=100&page=1', site.requests)
+        self.assertEqual(18, products['by_category']['audio'])          # 6 + 12, the shared two counted once
+        self.assertEqual('pass', self.decide(record)['checks']['products']['state'])
+
     def test_falls_back_to_the_full_listing_when_categories_404(self):
         site = self.shop(categories=404)
         record = self.collect_shop(site)
