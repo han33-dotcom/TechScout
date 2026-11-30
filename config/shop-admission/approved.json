@@ -1,4 +1,30 @@
 {
   "purpose": "The team's decisions on shop-review exceptions (#310). An entry waives the named checks (lebanese, currency, delivery, products, own_stock) for one shop; it names the shop-review issue and the team member who approved it there. Robots, platform, duplicate, blocked and evaluation checks cannot be waived.",
-  "approved": []
+  "approved": [
+    {
+      "shop_id": "adkom",
+      "checks": [
+        "delivery"
+      ],
+      "issue": 335,
+      "approved_by": "Ahmad860187"
+    },
+    {
+      "shop_id": "drs_vision",
+      "checks": [
+        "products"
+      ],
+      "issue": 337,
+      "approved_by": "Ahmad860187"
+    },
+    {
+      "shop_id": "mobile_x",
+      "checks": [
+        "products",
+        "delivery"
+      ],
+      "issue": 338,
+      "approved_by": "Ahmad860187"
+    }
+  ]
 }
