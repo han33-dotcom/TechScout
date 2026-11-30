@@ -175,6 +175,22 @@ TEXT = {
         'ar': 'تمت قراءتها لكن لم تتم مراجعتها في الوقت المحدد، لذلك مطابقتها لطلبك غير مؤكدة:',
         'arabizi': "2reton bas ma la72a2t raje3on 3al wa2t, fa iza bimechou ma3 talabak mesh makkad:",
     },
+    # Offers from a seller outside the shop directory (a buyer's link, #368/#438). Code always writes this line
+    # above them, so the label never depends on the model; they are never the recommendation.
+    'buyer_listing': {
+        'en': ("Your link, from a seller TechScout has not reviewed (not a recommendation: its merchant, location "
+               "and stock have not been checked):"),
+        'ar': ('الرابط الذي أرسلته، من بائع لم يراجعه TechScout (ليس توصية: لم يتم التحقق من التاجر وموقعه '
+               'وتوفر المنتج):'),
+        'arabizi': ("El link li ba3atto, men bayya3 TechScout ma raja3o (mesh tawsiye: ma t2akkadna mn el tajer, "
+                    "wen mawjoud w iza el stock 7a2i2i):"),
+    },
+    # Appended to a buyer-link row (#438) when the page read in this run showed the item out of stock.
+    'buyer_listing_out_of_stock': {
+        'en': 'out of stock on its page',
+        'ar': 'غير متوفر حسب صفحته',
+        'arabizi': 'mesh mawjoud 7asab el page',
+    },
     'searched_live': {
         'en': 'Searched live: no fresh catalogue for {shops}.',
         'ar': 'تم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: {shops}.',
