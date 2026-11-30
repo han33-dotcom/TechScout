@@ -51,7 +51,7 @@ LIMITS = {
     'maintenance:international': (100, 10, 900_000, '1', None),
     'buyer': (40, 40, None, '1', 40),
     # Seller catalogue page reads (#324): retrieval only, never paid, no time cap.
-    'catalogue': (15_000, 0, None, '0', 15_000),              # per UTC day, daily refreshes (~10,000)
+    'catalogue': (25_000, 0, None, '0', 25_000),              # per UTC day, daily refreshes (~10,000; heavy days more, #354)
     'catalogue:catch-up': (100_000, 0, None, '0', 100_000),   # once, all catch-up passes (~50,000-80,000)
 }
 KINDS = {'model', 'search', 'retrieval', 'embedding', 'work', 'worker'}
