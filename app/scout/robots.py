@@ -5,15 +5,26 @@ storefronts use (Shopify's defaults, for example ``Disallow: /*search*``), so th
 module matches them itself. The longest matching rule wins and Allow wins a tie.
 A missing file (4xx) allows everything; an unreachable one (5xx, network error)
 allows nothing, as the RFC requires.
+
+Matching never uses a backtracking regular expression: a hostile ``Disallow: /*a*a*a*a*a*X``
+would otherwise take minutes against a long path, and a run's deadline cannot interrupt a
+regular expression (#437). A rule is split at its ``*`` into literal pieces, and each piece is
+found once, at its leftmost position after the previous one. With ``*`` as the only wildcard,
+the leftmost choice is always safe, so the work grows with the path and rule lengths only.
+A path or rule beyond the length caps is not matched at all: the page is treated as
+disallowed.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-import re
+from functools import lru_cache
 from urllib.parse import unquote, urlsplit
 
 PRODUCT_TOKEN = 'techscout'
 MAX_ROBOTS_BYTES = 500_000
+# Longer than any URL the reader accepts (2048 characters), so real rules and paths never reach them.
+MAX_RULE_CHARS = 2048
+MAX_PATH_CHARS = 4096
 
 
 @dataclass(frozen=True)
@@ -25,22 +36,45 @@ class Rule:
         return len(self.pattern)
 
     def matches(self, path: str) -> bool:
-        return _compile(self.pattern).match(path) is not None
+        return _matches(self.pattern, path)
 
 
-_CACHE: dict[str, re.Pattern] = {}
+@lru_cache(maxsize=4096)
+def _pieces(pattern: str) -> tuple[tuple[str, ...], bool]:
+    """The literal pieces between the ``*`` of a rule, and whether a final ``$`` anchors it to the path's end.
+    A ``$`` anywhere else is an ordinary character, as before."""
+    anchored = pattern.endswith('$')
+    body = pattern[:-1] if anchored else pattern
+    return tuple(body.split('*')), anchored
 
 
-def _compile(pattern: str) -> re.Pattern:
-    compiled = _CACHE.get(pattern)
-    if compiled is None:
-        anchored = pattern.endswith('$')
-        body = pattern[:-1] if anchored else pattern
-        regex = ''.join('.*' if ch == '*' else re.escape(ch) for ch in body)
-        compiled = re.compile(regex + ('$' if anchored else ''), re.DOTALL)
-        if len(_CACHE) < 4096:
-            _CACHE[pattern] = compiled
-    return compiled
+def _matches(pattern: str, path: str) -> bool:
+    """RFC 9309 matching of one rule against a path, in time linear in their lengths.
+
+    ``pieces[0]`` must start the path; every later piece is looked for at its leftmost position after the
+    previous one (any skipped text is what a ``*`` covers). Choosing the leftmost position never loses a match,
+    because it leaves the most path for the pieces that follow. An anchored rule also needs its last piece to end
+    the path, without overlapping the pieces before it."""
+    pieces, anchored = _pieces(pattern)
+    first = pieces[0]
+    if not path.startswith(first):
+        return False
+    if len(pieces) == 1:
+        return path == first if anchored else True
+    last = pieces[-1]
+    end = len(path) - len(last) if anchored else len(path)
+    if anchored and (end < len(first) or not path.endswith(last)):
+        return False
+    pos = len(first)
+    middle = pieces[1:-1] if anchored else pieces[1:]
+    for piece in middle:
+        if not piece:
+            continue
+        found = path.find(piece, pos, end)
+        if found < 0:
+            return False
+        pos = found + len(piece)
+    return True
 
 
 @dataclass(frozen=True)
@@ -56,8 +90,12 @@ class Robots:
             return False
         parts = urlsplit(url)
         path = unquote(parts.path or '/') + (f'?{unquote(parts.query)}' if parts.query else '')
+        if len(path) > MAX_PATH_CHARS:
+            return False   # too long to vouch for: treated as disallowed (#437)
         best: Rule | None = None
         for rule in self.rules:
+            if len(rule.pattern) > MAX_RULE_CHARS:
+                return False   # a rule too long to match safely: no page of the host is vouched for (#437)
             if not rule.pattern or not rule.matches(path):
                 continue
             if best is None or rule.length() > best.length() or (rule.length() == best.length() and rule.allow):

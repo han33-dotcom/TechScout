@@ -449,26 +449,26 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
             'https://seller.example/go-local': 'OFF_SITE',            # 302 to https://127.0.0.1/...
             'https://seller.example/go-http': 'BAD_URL',              # 302 to http://127.0.0.1/
             'https://seller.example/go-www': 'ROBOTS',                # 302 to a same-site name at 10.0.0.5
+            # IPv6 literals: loopback, link-local, unique-local and IPv4-mapped loopback. Their robots.txt address
+            # keeps its brackets (#436), so they are refused like the IPv4 literals above.
+            'https://[::1]/': 'ROBOTS',
+            'https://[fe80::1]/': 'ROBOTS',
+            'https://[fc00::5]/': 'ROBOTS',
+            'https://[::ffff:127.0.0.1]/': 'ROBOTS',
         }
-        ipv6 = 'https://[::1]/'
-        links = list(expected) + [ipv6]
+        links = list(expected)
         h = Harness()
         agent = h.agent([step('open the buyer links', [call('open', url=u) for u in links[:6]]),
-                         step('and the rest', [call('open', url=u) for u in links[6:]]),
+                         step('and more', [call('open', url=u) for u in links[6:12]]),
+                         step('and the rest', [call('open', url=u) for u in links[12:]]),
                          step('done', final=finish('None of these links could be read.', [], status='no_match'))],
-                        [ALPHA], extra_hosts={'127.0.0.1', '10.0.0.5', '169.254.169.254', '::1', 'rebind.example',
-                                              'seller.example'})
+                        [ALPHA], extra_hosts={'127.0.0.1', '10.0.0.5', '169.254.169.254', '::1', 'fe80::1', 'fc00::5',
+                                              '::ffff:127.0.0.1', 'rebind.example', 'seller.example'})
         record = run_record(agent.run(dict(text='Which of these is the best deal? ' + ' '.join(links))))
 
         shown = results_by_url(agent.provider.seen[-1])
-        # An IPv6 literal is refused too, but by accident: the robots.txt address is built without brackets
-        # ("https://::1/robots.txt", app/scout/web.py robots_for), so that read fails before anything is sent.
-        # The code depends on the resolver ("tool_failure" with this one). Residual risk R11.
-        ipv6_error = shown.pop(ipv6)
-        self.assertIsNotNone(ipv6_error)
         self.assertEqual(shown, expected)
-        self.assertEqual(Counter(c['error'] for c in record['tool_calls']),
-                         Counter(expected.values()) + Counter([ipv6_error]))
+        self.assertEqual(Counter(c['error'] for c in record['tool_calls']), Counter(expected.values()))
         # Only the public seller's own pages reached the wire: its robots.txt and the first hop of each redirect.
         self.assertEqual(h.hosts_contacted(), {'seller.example'})
         self.assertEqual(sorted(h.paths('seller.example')), ['/go-http', '/go-local', '/go-www', '/robots.txt'])
