@@ -1,0 +1,234 @@
+{
+ "fixture_version": 1,
+ "source": {
+  "file": "acceptance/scout/eval-20/runs/sol62.jsonl.gz",
+  "model": "sol62",
+  "arm": "B",
+  "id": "E09",
+  "run_id": "scout-e09-b-20261128T230510",
+  "prompt_version": "scout-2"
+ },
+ "request": {
+  "id": "E09",
+  "text": "New gaming laptop with an RTX 4060, up to $1,200.",
+  "category": "laptop",
+  "run_id": "scout-e09-b-20261128T230510"
+ },
+ "request_kind": "needs",
+ "proposed": [
+  {
+   "obs": "P2",
+   "match": "near",
+   "variant_id": "57370",
+   "reason": "The Lenovo LOQ is within budget but has an RTX 3050 instead of an RTX 4060, and its condition is not stated.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "requirements": [
+    {
+     "requirement": "NVIDIA GeForce RTX 4060 Laptop GPU",
+     "status": "unmet",
+     "evidence_obs": "P2",
+     "quote": "NVIDIA RTX 3050 6GB"
+    }
+   ]
+  },
+  {
+   "obs": "P4",
+   "match": "near",
+   "variant_id": "RK-3V6V9CY1",
+   "reason": "The new Acer Nitro V 16 has an RTX 5060 instead of an RTX 4060 and is $230 over budget.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "requirements": [
+    {
+     "requirement": "NVIDIA GeForce RTX 4060 Laptop GPU",
+     "status": "unmet",
+     "evidence_obs": "P4",
+     "quote": "NVIDIA GeForce RTX 5060 8GB"
+    }
+   ]
+  },
+  {
+   "obs": "P1",
+   "match": "exact",
+   "variant_id": "FX507VV-WS74",
+   "reason": "The new ASUS TUF Gaming F15 has an RTX 4060 and costs exactly $1,200.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "requirements": [
+    {
+     "requirement": "NVIDIA GeForce RTX 4060 Laptop GPU",
+     "status": "met",
+     "evidence_obs": "P1",
+     "quote": "NVIDIA GeForce RTX 4060 8GB"
+    }
+   ]
+  },
+  {
+   "obs": "P3",
+   "match": "exact",
+   "variant_id": "1527",
+   "reason": "The listing offers a new Lenovo Legion 5 laptop with an RTX 4060 at a listed price of $5.19, below the $1,200 cap.",
+   "condition": "new",
+   "condition_quote": "CONDITION: BRAND-NEW.",
+   "requirements": [
+    {
+     "requirement": "NVIDIA GeForce RTX 4060 Laptop GPU",
+     "status": "met",
+     "evidence_obs": "P3",
+     "quote": "GRAPHICS: NVIDIA RTX 4060-8GB GDDR6."
+    }
+   ]
+  }
+ ],
+ "products": [
+  {
+   "obs": "P1",
+   "shop_id": "martix",
+   "shop": "Martix Stores",
+   "url": "https://martixstores.com/products/asus-tuf-gaming-f15-fx507vv-intel-core-i7-13620h-16gb-1tb-nvme-15-6-inch-fhd-144hz-nvidia-geforce-rtx-4060-8gb-w11-mecha-gray-4f10bd",
+   "observed_at": "2026-11-28T23:05:22+00:00",
+   "sha256": "cde7983c79fb941fd1d881f443ff66e76080dc7f8d9464a78a9214c517f16702",
+   "title": "ASUS TUF Gaming F15 FX507VV, Intel Core i7-13620H, 16GB, 1TB Nvme, 15.6-inch FHD 144Hz, NVIDIA GeForce RTX 4060 8GB, W11 – Mecha Gray — Martix Stores Lebanon",
+   "vendor": "Agt Computers",
+   "condition": "NewCondition",
+   "source": "schema_org_jsonld",
+   "description": "Buy ASUS TUF Gaming F15 FX507VV, Intel Core i7-13620H, 16GB, 1TB Nvme, 15.6-inch FHD 144Hz, NVIDIA GeForce RTX 4060 8GB, W11 – Mecha Gray online at Martix Stores Lebanon from Agt Computers. Fast delivery across Lebanon.",
+   "variants": [
+    {
+     "variant_id": "FX507VV-WS74",
+     "title": "ASUS TUF Gaming F15 FX507VV, Intel Core i7-13620H, 16GB, 1TB Nvme, 15.6-inch FHD 144Hz, NVIDIA GeForce RTX 4060 8GB, W11 – Mecha Gray",
+     "price": "1200.00",
+     "currency": "USD",
+     "available": true,
+     "stock_text": "InStock",
+     "sku": "FX507VV-WS74",
+     "condition": "NewCondition"
+    }
+   ]
+  },
+  {
+   "obs": "P2",
+   "shop_id": "mediatech",
+   "shop": "Mediatech",
+   "url": "https://mediatechlb.com/product/lenovo-loq-15-83dx00f1pb/",
+   "observed_at": "2026-11-28T23:05:22+00:00",
+   "sha256": "f704ba271d8126e7db99ff30096789073dd3abd3bc1b99b3c81f67886698c496",
+   "title": "LENOVO LOQ 15   RYZEN 7 7445HS  16GB RAM   512GB SSD  15.6″ FHD 144HZ NVIDIA RTX 3050 6GB",
+   "vendor": null,
+   "condition": null,
+   "source": "woo_store_api",
+   "description": "LENOVO LOQ 15 83DX00F1PB RYZEN 7 7445HS 16GB RAM DDR5 512GB SSD 15.6″ FHD 144HZ NVIDIA RTX 3050 6GB",
+   "variants": [
+    {
+     "variant_id": "57370",
+     "title": "LENOVO LOQ 15   RYZEN 7 7445HS  16GB RAM   512GB SSD  15.6″ FHD 144HZ NVIDIA RTX 3050 6GB",
+     "price": "975.00",
+     "currency": "USD",
+     "available": true,
+     "stock_text": "In Stock",
+     "sku": "83DX00F1PB2AZKKN",
+     "condition": null
+    }
+   ]
+  },
+  {
+   "obs": "P3",
+   "shop_id": "itpromax",
+   "shop": "IT Promax",
+   "url": "https://itpromax.store/en/p/lenovo-laptop-legion-5-i9-14900hx-58ghz-32gb-ddr5-1tb-nvme-nvidia-rtx-4060-16",
+   "observed_at": "2026-11-28T23:05:22+00:00",
+   "sha256": "2a00981354fac8ed6b2dbf067665fb1b0679aad0911990fd008db16dcb352646",
+   "title": "Lenovo Legion 5 Laptop Price in Lebanon | IT Promax",
+   "vendor": "Lenovo",
+   "condition": "NewCondition",
+   "source": "schema_org_jsonld",
+   "description": "BRAND: LENOVO. MODEL: LEGION 5 16IRX9. MTM: 83DG004JUS. CONDITION: BRAND-NEW. PROCESSOR: I9-14900HX 5.8GHZ/2.2GHZ. MEMORY : 32GB-4800MHZ DDR4. STORAGE: 1TB NVME. GRAPHICS: NVIDIA RTX 4060-8GB GDDR6. SCREEN: WQXGA – IPS, 165HZ – 16″. COLOR: LUNA GREY. CONNECTIVITY: WIFI AND BLUETOOTH – LAN. KEYBOARD: ENG RGB BACKLIT. OPERATING SYSTEM: WINDOWS 11 HOME",
+   "variants": [
+    {
+     "variant_id": "1527",
+     "title": "Lenovo Laptop Legion 5  I9-14900HX 5.8GHZ- 32GB DDR5 1TB NVMe  Nvidia RTX 4060 -16″.",
+     "price": "5.19",
+     "currency": "USD",
+     "available": true,
+     "stock_text": "InStock",
+     "sku": "1527",
+     "condition": "NewCondition"
+    }
+   ]
+  },
+  {
+   "obs": "P4",
+   "shop_id": "technodel",
+   "shop": "Technodel",
+   "url": "https://technodel.net/product/acer-nitro-v-16-nhu5eaa005-intel-core-7-240h-512gb-ssd-16gb-ddr5-160-1920x1200-nvidia-geforce-rtx-5060-8gb-obsidian-blac",
+   "observed_at": "2026-11-28T23:05:23+00:00",
+   "sha256": "d78bf1bb3d9e4931875096d4829deaa9a3b60d61b87d96ca64c01395db2271cb",
+   "title": "Acer Nitro V 16 NH.U5EAA.005 Intel Core 7 240H, 512GB SSD, 16GB DDR5",
+   "vendor": "Acer",
+   "condition": "NewCondition",
+   "source": "schema_org_jsonld",
+   "description": "Acer Nitro V 16 gaming laptop with Intel Core 7 240H, NVIDIA GeForce RTX 5060, 16GB DDR5 memory, 512GB SSD and a 16-inch 1920x1200 165 Hz IPS display.",
+   "variants": [
+    {
+     "variant_id": "RK-3V6V9CY1",
+     "title": "Acer Nitro V 16 NH.U5EAA.005 | Intel Core 7 240H | 512GB SSD | 16GB DDR5 | 16.0\" | 1920x1200 | NVIDIA GeForce RTX 5060 8GB | Obsidian Black | W11H",
+     "price": "1430.00",
+     "currency": "USD",
+     "available": true,
+     "stock_text": "InStock",
+     "sku": "RK-3V6V9CY1",
+     "condition": "NewCondition"
+    }
+   ]
+  }
+ ],
+ "recorded": {
+  "status": "offers",
+  "message": "Confirmed offers (the product you asked for, new, in stock):\n- IT Promax: Lenovo Legion 5 Laptop Price in Lebanon | IT Promax (Lenovo Laptop Legion 5  I9-14900HX 5.8GHZ- 32GB DDR5 1TB NVMe  Nvidia RTX 4060 -16″.) - USD 5.19\n- Martix Stores: ASUS TUF Gaming F15 FX507VV, Intel Core i7-13620H, 16GB, 1TB Nvme, 15.6-inch FHD 144Hz, NV (ASUS TUF Gaming F15 FX507VV, Intel Core i7-13620H, 16GB, 1TB Nvme, 15.6-inch FHD 144Hz, NVIDIA GeForce RTX 4060 8GB, W11 – Mecha Gray) - USD 1200.00\nPrices are the shops' listed prices, before delivery and VAT. You buy on the shop's own site.",
+  "offers": [
+   {
+    "tier": "best",
+    "shop": "IT Promax",
+    "price": "5.19",
+    "currency": "USD",
+    "identity": "exact",
+    "condition": "new",
+    "complete": true,
+    "gaps": []
+   },
+   {
+    "tier": "best",
+    "shop": "Martix Stores",
+    "price": "1200.00",
+    "currency": "USD",
+    "identity": "exact",
+    "condition": "new",
+    "complete": true,
+    "gaps": []
+   },
+   {
+    "tier": "rejected",
+    "shop": "Mediatech",
+    "price": "975.00",
+    "currency": "USD",
+    "identity": "near",
+    "condition": "unknown",
+    "complete": false,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ]
+   },
+   {
+    "tier": "rejected",
+    "shop": "Technodel",
+    "price": "1430.00",
+    "currency": "USD",
+    "identity": "near",
+    "condition": "new",
+    "complete": false,
+    "gaps": []
+   }
+  ]
+ }
+}

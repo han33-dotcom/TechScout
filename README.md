@@ -1,3 +1,5 @@
+**Graders: start here → [GRADING.md](GRADING.md)** (EECE 503P, Application path)
+
 # TechScout
 
 TechScout helps buyers in Lebanon compare phones, laptops, tablets, monitors and audio products from Lebanese sellers. A buyer can name a model, paste a listing or describe what they need. TechScout answers with the matching offers, their current listed prices (before VAT and delivery) and links to the exact listings. The buyer completes the purchase on the retailer's site.
