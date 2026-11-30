@@ -49,7 +49,7 @@ python eval/grade_blind.py grade --runs acceptance/scout/eval-289/runs/sol62.jso
 python eval/tables_289.py acceptance/scout/eval-289/grades/grades.json --out acceptance/scout/eval-289/grades
 ```
 
-The only code change was to add `rules-baseline` to the capture systems the A1 validator accepts
+The only code change was to add `rules-baseline` to the capture systems the #309 validator accepts
 (`eval/competitors/capture.py`). Before that, `grade_blind.py` refused the #383 captures. The run-sheet
 arm rotation is unchanged.
 

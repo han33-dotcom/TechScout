@@ -8,7 +8,17 @@ Grading is blind and done afterwards (#309). The expectations files are read onl
 
 Nothing in this folder exists before day 2 except this README. The lock writes `run-lock.json`, and the
 records step writes `runs/`. The #384 live-check protocol (`live-check/README.md`) was added beside it
-before the records, and the #382 manual baseline writes `manual/`.
+before the records.
+
+**After the runs (added 30 Nov).** The baselines on the same 40 requests are in
+[`competitors/`](competitors/run-log.md) (One Souq search, One Souq Ask AI, ChatGPT search and Claude web
+search, #307) and [`rules-baseline/`](rules-baseline/) (#383). All arms were graded blind in one pool in
+[`grades/`](grades/README.md) (#460); the per-arm holdout-20 results with Wilson 95% intervals are in
+[`grades/tables.md`](grades/tables.md#holdout-20-fresh-the-headline). eval-20 is contaminated and is
+reported only for context. A and C within the grader margin on holdout-20; second pass pending (#308).
+A manual-search arm (#382) was planned to write `manual/`, but it was dropped before any search was made
+and the folder was never created
+([reason](https://github.com/han33-dotcom/TechScout/issues/382#issuecomment-7284792778)).
 
 ## Before you start
 
@@ -138,7 +148,7 @@ When all 80 reports exist, the runner calls `catalog_store eval-lock end --issue
   delete a report to get a second try.
 - **A run with no report** (the process crashed, provider or ledger outage, machine restart) may be
   re-run. `rows.jsonl` is append-only, so the crash row stays on record. List every re-run in the results
-  (#289, H7).
+  (#289, #308).
 - **Insufficient credits** stops the runner with exit code 2. Top up and re-run the command.
 - **Refused to start** (`refusing to start: ...`): fix the cause, don't work around it. If HEAD moved,
   return to the lock commit (`git switch eval/289-day2`). If a file changed, restore it. If the eval-lock
@@ -178,7 +188,7 @@ python -m app.scout.catalog_store eval-lock status
 ```
 
 If it is still active (for example, `eval-lock end` failed after the last run), end it by hand with the
-command above. Unpin the catalogue run only after grading and the report (H7), because the pin keeps the
+command above. Unpin the catalogue run only after grading and the report (#308), because the pin keeps the
 snapshot past the 7-day retention.
 
-Only after this, read the expectations and grade (#309 / H6 blind pool).
+Only after this, read the expectations and grade (#309 blind pool, with the #307 captures).

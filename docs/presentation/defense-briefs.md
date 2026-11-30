@@ -47,9 +47,11 @@ Keep each brief short enough to say in two minutes. Every claim links to a file,
 
 ### What would change my conclusion
 
-- A misleading answer on holdout-20 whose false claim passed `check_offers` `TODO(#308)`: the checker
+- A misleading answer on holdout-20 whose false claim passed `check_offers`. Misleading answers were
+  observed (A H03, C H14, C H20); whether their claims passed the checker is `TODO(#308)`. If so: the checker
   would have a second hole like #283, and "code decides" would not be enough on its own.
-- The rules-only baseline within about 20 points of the scout `TODO(#383)`: the value would be the
+- The rules-only baseline within about 20 points of the scout (not observed: 0 PASS of 20 on holdout-20,
+  against 15 and 17): the value would be the
   catalogue, not the agent.
 
 ---
@@ -64,7 +66,7 @@ Keep each brief short enough to say in two minutes. Every claim links to a file,
 - Catalogue repair agent ([#311], PRs [#344], [#360], [#399]; [doc](../catalog-repair.md)).
 - Benchmark review and the WebMall adapter ([#312], PR [#343]; [doc](../benchmarks.md)).
 - UI stopgap and two-turn demo page ([#313], PR [#342]).
-- Blind grading ([#309], PR [#332]): planned on your track (A1 in [#299]); the PR was opened from
+- Blind grading ([#309], PR [#332]): planned on your track in [#299]; the PR was opened from
   Hasan's account, so state your part `TODO(Ahmad)`.
 - Open: threat model [#390], engineering bonus [#393].
 - Earlier pipeline: safe source gate, OpenRouter adapter, held-out protocol, accounts, delivery quotes
