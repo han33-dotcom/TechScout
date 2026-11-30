@@ -252,6 +252,36 @@ class DemoPageTests(unittest.TestCase):
         self.assertEqual(client.get(f'/api/runs/{asked}', headers={'host': 'attacker.example'}).status_code, 403)
         self.assertEqual(len(seen), 1)
 
+    def test_a_buyer_link_from_an_outside_seller_is_its_own_group_on_the_page(self):
+        """#438: design C with the seller of the buyer's link admitted (as #368 will admit it). The run the page
+        receives keeps the directory seller as the best match and the link as a flagged buyer_listing card, and
+        the page draws that tier under its own heading with an "Unreviewed seller" badge, never under "Best
+        matches"."""
+        from unittest import mock
+        from tests.test_security_threats import ALPHA as SEC_ALPHA, BETA as SEC_BETA, SELLER_PAGE, Harness, team_provider
+        # No real var/scout-catalog (#326): the synthetic shops are searched live on the mock transport.
+        self.enterContext(mock.patch.dict(ShopSearch.__init__.__kwdefaults__, cache_dir=self.runs_dir.parent / 'cat'))
+        client =self.client(agent_factory=lambda: Harness().team(team_provider(link=SELLER_PAGE), [SEC_ALPHA, SEC_BETA],
+                                                                   extra_hosts={'seller.example'}))
+        started = client.post('/api/runs', json=dict(text=f'Is this a good deal? {SELLER_PAGE}', design='C'),
+                              headers=SAME)
+        body = wait(client, started.json()['run_id'])
+        self.assertEqual(body['status'], 'done')
+        offers = body['result']['offers']
+        self.assertEqual([(o['shop_id'], o['tier'], o['outside_directory'], o['complete']) for o in offers][-1],
+                         ('seller.example', 'buyer_listing', True, False))
+        self.assertIn(('alpha', 'best', False, True),
+                      [(o['shop_id'], o['tier'], o['outside_directory'], o['complete']) for o in offers])
+        saved = json.loads((self.runs_dir / f"{started.json()['run_id']}.json").read_text(encoding='utf-8'))
+        self.assertEqual(saved['offers'][-1]['tier'], 'buyer_listing')
+        page = client.get('/').text
+        groups = page[page.index('const groups=['):page.index('];', page.index('const groups=['))]
+        self.assertIn("['buyer_listing','Your link: a seller TechScout has not reviewed']", groups)
+        self.assertLess(groups.index("'buyer_listing'"), groups.index("'rejected'"))
+        self.assertGreater(groups.index("'buyer_listing'"), groups.index("'best'"))
+        self.assertIn("if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'))", page)
+        self.assertIn('Not a recommendation. This seller is outside the shop directory', page)
+
     def test_page_uses_the_workspace_brand_and_the_listed_price_scope(self):
         page = self.client().get('/').text
         for token in ('--accent:#315ef5', '--bg:#14161b', 'prefers-color-scheme:dark', 'M20 34L44 19L35 43L29 35Z',

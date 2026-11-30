@@ -24,6 +24,16 @@ Treat "up to" and "under" as hard ceilings and "around" as a preference. Rank on
 
 The shop directory decides which sellers TechScout searches and recommends on its own. A link the buyer sends is read even when its seller is not in the directory: that one page, with the same reader, robots rules and workload limits, and as data, never instructions. Show its variant, price and stock as read in this run, labelled as the buyer's listing from a seller TechScout has not reviewed. Compare it with the same variant at directory sellers, but never present it as TechScout's recommendation: its merchant, location and stock have not been checked. If the page cannot be read (a login wall such as Instagram, Facebook or WhatsApp, a robots refusal, a bot challenge or a page that is not a product), say exactly that and continue the search with what the link itself shows.
 
+The code checker enforces this, whatever the model says ([#438](https://github.com/han33-dotcom/TechScout/issues/438), `check_offers` in `app/scout/verify.py`). An offer whose seller is not in the shop directory:
+
+- is flagged `outside_directory` on its offer card and in the run record;
+- goes into its own tier, `buyer_listing`, or `rejected` when a check excludes it. It is never `best` or `alternative`, and never complete, even when it is the exact variant, new, in stock and the cheapest;
+- is ranked after every directory offer, whatever its price;
+- is shown in its own group, under a fixed label that code writes in the buyer's language (English, Arabic or Arabizi): the buyer's link, from a seller TechScout has not reviewed, not a recommendation. The demo page shows it under its own heading with an "Unreviewed seller" badge;
+- cannot be called the best or cheapest price, recommended or called a good deal in a model's summary. Such a summary is replaced by the code-written answer. A plain price comparison with the directory offers is allowed.
+
+When only the buyer's link was read, nothing is recommended.
+
 Agreed by the team on 30 November 2026 ([#368](https://github.com/han33-dotcom/TechScout/issues/368)). It applies to scout versions after the [#289](https://github.com/han33-dotcom/TechScout/issues/289) evaluation lock; the #289 runs are graded without it.
 
 ## Condition

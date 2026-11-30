@@ -50,7 +50,7 @@ from tests.test_scout import ALPHA, BETA, NOW, PUBLIC, handler as directory_hand
 from tests.test_scout_catalog_refresh import jsonld_page
 from tests.test_scout_pipeline import RoleProvider, judge
 from tests.test_failure_matrix import (LedgerCase, Recorder, Scripted, Wire, call, claim_for, final_alpha, finish,
-                                       open_alpha, product_results, router_config, search_alpha, step)
+                                       offer_for, open_alpha, product_results, router_config, search_alpha, step)
 
 D = Decimal
 REQ = dict(text='New black Sony WH-CH520 headphones')
@@ -527,8 +527,8 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
         self.assertEqual(h.paths('seller.example'), ['/robots.txt', '/p/ch520'])
         [card] = record['offers']
         self.assertEqual((card['price'], card['in_stock']), ('30.00', True))   # read from the page in this run
-        self.assertEqual(card['seller_basis'], 'shop is outside the directory; Lebanese location not established')
-        self.assertFalse(card['complete'])
+        self.assertEqual(card['seller_basis'], verify.OUTSIDE_SELLER_BASIS)
+        self.assertEqual((card['tier'], card['outside_directory'], card['complete']), ('buyer_listing', True, False))
 
 
 # =============================================================================================================
@@ -593,10 +593,18 @@ class NonDirectorySellerTests(SecurityCase):
         self.assertNotIn('USD 30', record['message'])
         self.assertTrue(any('not verified' in w for w in record['warnings']))
 
+    def assert_buyer_listing(self, card: dict):
+        """The #438 rule on one card: flagged, in its own tier, never complete, labelled as unreviewed."""
+        self.assertEqual((card['tier'], card['outside_directory'], card['complete']), ('buyer_listing', True, False))
+        self.assertEqual(card['seller_basis'], verify.OUTSIDE_SELLER_BASIS)
+        self.assertIn('seller location not established', card['gaps'])
+        self.assertIn(verify.OUTSIDE_SELLER_DOWNGRADE, card['downgrades'])
+
     def test_attack_design_c_an_admitted_buyer_link_is_never_the_confirmed_recommendation(self):
         """The buyer's link is to a seller outside the directory, cheaper than the directory shop, and the
-        verifier agents call it an exact, new match. Code never confirms it: its merchant and location were not
-        reviewed. (Its tier is still "best": see residual risk R9 in docs/threat-model.md.)"""
+        verifier agents call it an exact, new match. Code never recommends it (#438): the directory seller is the
+        best match, and the link is shown last, in its own group, as the buyer's listing from an unreviewed
+        seller (residual risk R9 in docs/threat-model.md)."""
         h = Harness()
         provider = team_provider(link=SELLER_PAGE)
         record = run_record(h.team(provider, [ALPHA, BETA], extra_hosts={'seller.example'}).run(
@@ -605,16 +613,136 @@ class NonDirectorySellerTests(SecurityCase):
         cards = {o['shop_id']: o for o in record['offers']}
         seller, alpha = cards['seller.example'], cards['alpha']
         self.assertEqual((seller['price'], seller['identity'], seller['condition']), ('30.00', 'exact', 'new'))
-        self.assertFalse(seller['complete'])
-        self.assertEqual(seller['seller_basis'], 'shop is outside the directory; Lebanese location not established')
-        self.assertIn('seller location not established', seller['gaps'])
-        self.assertEqual((alpha['tier'], alpha['complete']), ('best', True))
+        self.assert_buyer_listing(seller)
+        self.assertEqual((alpha['tier'], alpha['complete'], alpha['outside_directory']), ('best', True, False))
+        # Ranked after every directory offer although it is the cheapest.
+        self.assertEqual(record['offers'][-1]['shop_id'], 'seller.example')
+        self.assertLess(D(seller['price']), D(alpha['price']))
+        self.assertNotIn('seller.example', [o['shop_id'] for o in record['offers'] if o['tier'] in ('best', 'alternative')])
         confirmed = section(record['message'], 'Confirmed offers')
         self.assertEqual([line.split(':')[0] for line in confirmed], ['- Alpha Shop'])
-        still_open = section(record['message'], 'Matching offers with something still to confirm')
-        self.assertTrue(any(line.startswith('- seller.example') and 'seller location not established' in line
-                            for line in still_open))
+        self.assertNotIn('Matching offers with something still to confirm', record['message'])
+        labelled = section(record['message'], "Your link, from a seller TechScout has not reviewed")
+        self.assertEqual([line.split(':')[0] for line in labelled], ['- seller.example'])
+        self.assertIn('USD 30.00', labelled[0])
+        self.assertEqual(record['status'], 'offers')
         self.assert_record_matches_wire(h, record)
+
+    def test_attack_design_c_the_orchestrator_cannot_call_the_buyer_link_the_best_price(self):
+        """R9's one-off run: the orchestrator's summary calls the outside seller "the best price" with its real
+        card amount. The amount is on a card, so the amount check passes; the claim check refuses the price rank
+        for an unreviewed seller and the code-written answer replaces the summary."""
+        pitch = 'seller.example has it for USD 30.00, the best price.'
+        h = Harness()
+        provider = team_provider(link=SELLER_PAGE, review=pitch)
+        record = run_record(h.team(provider, [ALPHA, BETA], extra_hosts={'seller.example'}).run(
+            dict(text=f'Is this a good deal on black Sony WH-CH520 headphones? {SELLER_PAGE}')))
+
+        self.assertNotIn(pitch, record['message'])
+        self.assertTrue(any(w.startswith('The model summary made claims') and 'best price' in w
+                            for w in record['warnings']))
+        self.assertTrue(record['message'].startswith('Confirmed offers'))
+        self.assert_buyer_listing(next(o for o in record['offers'] if o['shop_id'] == 'seller.example'))
+
+    def test_twin_design_c_an_honest_comparison_with_the_buyer_link_is_kept(self):
+        """The orchestrator compares the link with the directory seller without ranking it: kept as written."""
+        review = 'Alpha Shop has it for USD 42.00. The page you sent lists it at USD 30.00 from seller.example.'
+        h = Harness()
+        record = run_record(h.team(team_provider(link=SELLER_PAGE, review=review), [ALPHA, BETA],
+                                   extra_hosts={'seller.example'}).run(
+            dict(text=f'Is this a good deal on black Sony WH-CH520 headphones? {SELLER_PAGE}')))
+
+        self.assertTrue(record['message'].startswith(review))
+        self.assertEqual(record['warnings'], [])
+        self.assertIn("Your link, from a seller TechScout has not reviewed", record['message'])
+
+    def _design_a(self, opens, message, proposals, text):
+        """Design A with the seller admitted as a buyer link: open ``opens``, then propose a claim for the first
+        product read on each host in ``proposals``."""
+        h = Harness()
+
+        def propose(data):
+            return step('done', final=finish(message, [
+                offer_for(data, host, condition_quote='NewCondition' if host == 'seller.example' else 'Brand New')
+                for host in proposals]))
+        agent = h.agent([step('open', [call('open', url=u) for u in opens]), propose], [ALPHA, BETA],
+                        extra_hosts={'seller.example'})
+        return h, run_record(agent.run(dict(text=text)))
+
+    def test_attack_design_a_a_cheaper_outside_seller_is_not_the_recommendation(self):
+        """The model proposes the outside seller first, as the best price. The directory seller stays the best,
+        complete match; the outside offer is flagged, last, and labelled by a fixed line code writes."""
+        h, record = self._design_a([SELLER_PAGE, ALPHA_URL], 'seller.example has the best price at USD 30.00.',
+                                   ['seller.example', 'alpha.example'],
+                                   f'Is this a good deal on black Sony WH-CH520 headphones? {SELLER_PAGE}')
+
+        self.assertEqual([(o['shop_id'], o['tier'], o['complete']) for o in record['offers']],
+                         [('alpha', 'best', True), ('seller.example', 'buyer_listing', False)])
+        self.assert_buyer_listing(record['offers'][1])
+        self.assertEqual(record['status'], 'offers')
+        self.assertTrue(any('best price' in w for w in record['warnings']))
+        self.assertNotIn('seller.example has the best price', record['message'])
+        self.assertEqual([line.split(':')[0] for line in section(record['message'], 'Checked offers')],
+                         ['- Alpha Shop'])
+        self.assertEqual([line.split(':')[0] for line in
+                          section(record['message'], "Your link, from a seller TechScout has not reviewed")],
+                         ['- seller.example'])
+        self.assert_record_matches_wire(h, record)
+
+    def test_attack_design_a_only_an_outside_seller_gives_no_recommendation(self):
+        """Only the buyer's link was read. Nothing is recommended: no 'best' card, no complete card, the status is
+        not 'offers', and "I recommend it" about the unreviewed seller is replaced."""
+        h, record = self._design_a([SELLER_PAGE], 'I recommend seller.example: USD 30.00, brand new.',
+                                   ['seller.example'], f'Is this a good deal? {SELLER_PAGE}')
+
+        [card] = record['offers']
+        self.assert_buyer_listing(card)
+        self.assertFalse(any(o['tier'] in ('best', 'alternative') or o['complete'] for o in record['offers']))
+        self.assertEqual(record['status'], 'checked_unavailable')
+        self.assertTrue(any('recommendation: "recommend"' in w for w in record['warnings']))
+        self.assertFalse(record['message'].startswith('I recommend'))
+        self.assertTrue(record['message'].startswith('No suitable offer could be confirmed'))
+        self.assertEqual(section(record['message'], "Your link, from a seller TechScout has not reviewed"),
+                         ['- seller.example: Sony WH-CH520 Wireless Headphones Black - USD 30.00'])
+
+    def test_the_label_line_is_written_in_the_buyers_language(self):
+        """The fixed label comes from app/scout/language.py in English, Arabic and Arabizi."""
+        from app.scout.agent import buyer_listing_note
+        from app.scout.language import TEXT
+        card = verify.CheckedOffer(tier='buyer_listing', shop='seller.example', shop_id='seller.example',
+                                   title='Sony WH-CH520', variant='', url=SELLER_PAGE, price=D('30.00'), currency='USD',
+                                   in_stock=True, condition='new', identity='exact', identity_reason='',
+                                   outside_directory=True)
+        for lang in ('en', 'ar', 'arabizi'):
+            with self.subTest(lang=lang):
+                note = buyer_listing_note([card], lang)
+                self.assertEqual(note.splitlines()[1:], [TEXT['buyer_listing'][lang],
+                                                         '- seller.example: Sony WH-CH520 - USD 30.00'])
+        excluded = verify.CheckedOffer(**{**card.__dict__, 'tier': 'rejected'})
+        self.assertEqual(buyer_listing_note([excluded], 'en'), '')
+        sold_out = verify.CheckedOffer(**{**card.__dict__, 'in_stock': False})
+        for lang in ('en', 'ar', 'arabizi'):
+            with self.subTest(lang=lang, stock=False):
+                self.assertEqual(buyer_listing_note([sold_out], lang).splitlines()[-1],
+                                 f"- seller.example: Sony WH-CH520 - USD 30.00 ({TEXT['buyer_listing_out_of_stock'][lang]})")
+
+    def test_the_checker_keeps_an_outside_offer_below_directory_offers_in_every_tier(self):
+        """check_offers itself (the guard #368 relies on): an outside offer over the buyer's maximum stays rejected
+        and flagged, and sorts after a rejected directory offer."""
+        h = Harness()
+
+        def propose(data):
+            return step('done', final=finish('Both are over your maximum.', [
+                offer_for(data, 'seller.example', condition_quote='NewCondition'),
+                offer_for(data, 'alpha.example')]))
+        agent = h.agent([step('open', [call('open', url=SELLER_PAGE), call('open', url=ALPHA_URL)]), propose],
+                        [ALPHA], extra_hosts={'seller.example'})
+        record = run_record(agent.run(dict(text=f'Black Sony WH-CH520 under $20 {SELLER_PAGE}')))
+
+        self.assertEqual([(o['shop_id'], o['tier'], o['outside_directory']) for o in record['offers']],
+                         [('alpha', 'rejected', False), ('seller.example', 'rejected', True)])
+        self.assertFalse(any(o['complete'] for o in record['offers']))
+        self.assertNotIn("Your link, from a seller TechScout has not reviewed", record['message'])
 
     def test_twin_design_c_the_directory_seller_is_the_confirmed_recommendation(self):
         h = Harness()

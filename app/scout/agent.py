@@ -32,7 +32,7 @@ from app.scout.claims import unsupported_claims
 from app.scout.language import detect, has_scope_note, t
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
-from app.scout.verify import (CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
+from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
                               currency_amounts)
 from app.scout.web import SafeWeb
 
@@ -314,6 +314,7 @@ class ScoutAgent:
             message = deterministic_message(final, offers, detect(request.get('text')))
         if self.scope == 'listed':
             message = with_contract_notes(message, offers, detect(request.get('text')))
+        message += buyer_listing_note(offers, detect(request.get('text')))
         message = with_catalogue_note(message, tools.searches, shops, detect(request.get('text')))
         status = final.status
         if status == 'clarify' and final.request_kind == 'needs' and final.question:
@@ -524,6 +525,22 @@ def with_contract_notes(message: str, offers: list[CheckedOffer], lang: str = 'e
     if not has_scope_note(message, lang):
         message = message.rstrip() + '\n' + t('scope', lang)
     return message
+
+
+def buyer_listing_note(offers: list[CheckedOffer], lang: str = 'en') -> str:
+    """Offers from sellers outside the shop directory (a buyer's link, #368), under a fixed label written by code
+    in the buyer's language (#438): the buyer's listing from a seller TechScout has not reviewed, never the
+    recommendation. Empty when there are none or all of them were excluded."""
+    shown = [o for o in offers if o.outside_directory and o.tier == BUYER_LISTING]
+    if not shown:
+        return ''
+    lines = []
+    for o in shown[:3]:
+        variant = f' ({o.variant})' if o.variant and o.variant not in ('Default Title', o.title) else ''
+        amount = f'{o.currency or ""} {o.price}'.strip() if o.price is not None else 'no price published'
+        stock = f" ({t('buyer_listing_out_of_stock', lang)})" if o.in_stock is False else ''
+        lines.append(f'- {o.shop}: {o.title[:90]}{variant} - {amount}{stock}')
+    return '\n' + t('buyer_listing', lang) + '\n' + '\n'.join(lines)
 
 
 def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en') -> str:
