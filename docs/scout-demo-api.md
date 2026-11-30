@@ -14,14 +14,15 @@ The same run is shown as screenshots in [architecture.md](architecture.md#the-bu
 
 | Rule | Detail | Refusal |
 | --- | --- | --- |
-| Bound to loopback | The server listens on `127.0.0.1:8010` only. | |
-| Host check | `Host` must be `127.0.0.1:8010` or `localhost:8010`, which stops DNS rebinding. | `403 {"detail": "unknown host"}` |
-| Same origin for POST | `Origin` must be `http://127.0.0.1:8010` or `http://localhost:8010`, or absent with `Sec-Fetch-Site: same-origin`. | `403 {"detail": "cross-origin request refused"}` |
+| Bound to loopback | The server listens on `127.0.0.1:8010` only, unless it is [hosted](hosted-demo.md). | |
+| Host check | `Host` must be `127.0.0.1:8010` or `localhost:8010`, which stops DNS rebinding. A hosted server also accepts the host of `TECHSCOUT_DEMO_ORIGIN`. | `403 {"detail": "unknown host"}` |
+| Passcode (hosted only) | With `TECHSCOUT_DEMO_PASSCODE` set, every request needs it as the HTTP Basic password; the browser asks once. Off loopback the server refuses to start without it. | `401 {"detail": "passcode required"}` |
+| Same origin for POST | `Origin` must be `http://127.0.0.1:8010` or `http://localhost:8010` (or the hosted `TECHSCOUT_DEMO_ORIGIN`), or absent with `Sec-Fetch-Site: same-origin`. | `403 {"detail": "cross-origin request refused"}` |
 | One search at a time | A new run is refused while one is queued or running. | `429 {"detail": "A search is already running; wait for it to finish."}` |
 | Strict bodies | Unknown fields are refused (`extra='forbid'`). The page sends no delivery city or pickup mode: prices are listed prices, before VAT and delivery. | `422` with the validation detail |
 | Response headers | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, a `Content-Security-Policy` that allows only this origin. | |
 
-There is no authentication: the server is a single-user local demo. OpenAPI and its docs pages are off
+There are no user accounts: locally the server is a single-user demo, and the [hosted demo](hosted-demo.md) adds one shared passcode. OpenAPI and its docs pages are off
 (`docs_url=None`, `openapi_url=None`).
 
 ## Endpoints

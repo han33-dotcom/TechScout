@@ -294,5 +294,116 @@ class DemoPageTests(unittest.TestCase):
             self.assertNotIn(retired, page)
 
 
+def basic(password, user='grader'):
+    import base64
+    return 'Basic ' + base64.b64encode(f'{user}:{password}'.encode('utf-8')).decode('ascii')
+
+
+class FakeCatalog:
+    """Stands in for ShopSearch.ensure_snapshot: records each check and returns the next status."""
+
+    def __init__(self, statuses, calls):
+        self.statuses, self.calls = statuses, calls
+
+    def ensure_snapshot(self):
+        self.calls.append('check')
+        return self.statuses.pop(0) if self.statuses else dict(action='kept')
+
+
+class HostedDemoTests(unittest.TestCase):
+    """The hosted demo (#331, #396): public origin, passcode, catalogue refresh and start-up settings."""
+    PASSCODE = 'grader-passcode-2026'
+    ORIGIN = 'https://demo.example.org'
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+
+    def client(self, statuses=('clarify',), seen=None, **kwargs):
+        queue = list(statuses)
+        seen = [] if seen is None else seen
+        app = create_app(budget_factory=None, team_budget_factory=None, runs_dir=self.tmp / 'runs',
+                         allowed_hosts=('127.0.0.1:8010',), public_origin=self.ORIGIN,
+                         agent_factory=lambda: Scripted(queue, seen), **kwargs)
+        return TestClient(app, base_url=self.ORIGIN)
+
+    def test_public_origin_is_accepted_and_others_still_refused(self):
+        client = self.client()
+        self.assertEqual(client.get('/').status_code, 200)
+        ok = client.post('/api/runs', json=dict(text='sony headphones'), headers={'origin': self.ORIGIN})
+        self.assertEqual(ok.status_code, 200)
+        wait(client, ok.json()['run_id'])
+        self.assertEqual(client.post('/api/runs', json=dict(text='sony headphones'),
+                                     headers={'origin': 'http://demo.example.org'}).status_code, 403)
+        self.assertEqual(client.get('/', headers={'host': 'attacker.example'}).status_code, 403)
+
+    def test_passcode_is_required_on_every_route(self):
+        seen = []
+        client = self.client(seen=seen, passcode=self.PASSCODE)
+        for path in ('/', '/api/saved', '/api/runs/scout-x'):
+            refused = client.get(path)
+            self.assertEqual(refused.status_code, 401, path)
+            self.assertTrue(refused.headers['www-authenticate'].startswith('Basic '))
+        for wrong in (basic('wrong-passcode-123'), 'Bearer ' + self.PASSCODE, 'Basic not-base64!'):
+            self.assertEqual(client.get('/', headers={'authorization': wrong}).status_code, 401)
+        self.assertEqual(client.post('/api/runs', json=dict(text='sony headphones'),
+                                     headers={'origin': self.ORIGIN}).status_code, 401)
+        self.assertEqual(seen, [])
+        auth = {'authorization': basic(self.PASSCODE)}
+        self.assertEqual(client.get('/', headers=auth).status_code, 200)
+        run = client.post('/api/runs', json=dict(text='sony headphones'), headers=dict(auth, origin=self.ORIGIN))
+        self.assertEqual(run.status_code, 200)
+        client.headers.update(auth)
+        wait(client, run.json()['run_id'])
+        self.assertEqual(len(seen), 1)
+
+    def test_catalogue_is_checked_at_start_up_and_before_each_search(self):
+        calls = []
+        client = self.client(statuses=['done', 'done'], refresh_catalog=True,
+                             catalog_factory=lambda: FakeCatalog([dict(action='fetched')], calls))
+        for text in ('sony headphones', 'dell monitor'):
+            run = client.post('/api/runs', json=dict(text=text), headers={'origin': self.ORIGIN}).json()['run_id']
+            wait(client, run)
+        self.assertEqual(calls, ['check', 'check', 'check'])   # start-up, then one per search
+
+    def test_no_catalogue_check_without_a_catalogue_store(self):
+        calls = []
+        client = self.client(statuses=['done'], catalog_factory=lambda: FakeCatalog([], calls))
+        wait(client, client.post('/api/runs', json=dict(text='sony headphones'),
+                                 headers={'origin': self.ORIGIN}).json()['run_id'])
+        self.assertEqual(calls, [])
+
+    def test_settings_keep_the_local_demo_and_refuse_an_open_public_server(self):
+        local = server.settings({})
+        self.assertEqual((local['host'], local['port'], local['passcode'], local['public_origin']),
+                         ('127.0.0.1', 8010, None, None))
+        self.assertFalse(local['refresh_catalog'])
+        public = {'TECHSCOUT_DEMO_BIND': '0.0.0.0', 'PORT': '8080'}
+        with self.assertRaises(SystemExit):
+            server.settings(public)   # no passcode
+        with self.assertRaises(SystemExit):
+            server.settings(dict(public, TECHSCOUT_DEMO_PASSCODE=self.PASSCODE))   # no public origin
+        with self.assertRaises(SystemExit):
+            server.settings(dict(public, TECHSCOUT_DEMO_PASSCODE='short', TECHSCOUT_DEMO_ORIGIN=self.ORIGIN))
+        hosted = server.settings(dict(public, TECHSCOUT_DEMO_PASSCODE=self.PASSCODE,
+                                      TECHSCOUT_DEMO_ORIGIN=self.ORIGIN + '/', TECHSCOUT_CATALOG_URL='postgresql://x'))
+        self.assertEqual((hosted['host'], hosted['port'], hosted['public_origin']), ('0.0.0.0', 8080, self.ORIGIN))
+        self.assertTrue(hosted['refresh_catalog'])
+        for bad in ('demo.example.org', 'https://a.example/path', 'https://user@a.example', 'ftp://a.example'):
+            with self.assertRaises(ValueError, msg=bad):
+                server.public_origin_parts(bad)
+
+    def test_inference_secret_is_written_to_a_runtime_file(self):
+        environ = {}
+        self.assertIsNone(server.write_inference(environ, self.tmp))
+        environ = {'TECHSCOUT_INFERENCE_JSON': '{"route": "example/model"}'}
+        path = server.write_inference(environ, self.tmp)
+        self.assertEqual(json.loads(path.read_text(encoding='utf-8')), {'route': 'example/model'})
+        self.assertEqual(environ['TECHSCOUT_INFERENCE_CONFIG'], str(path))
+        with self.assertRaises(ValueError):
+            server.write_inference({'TECHSCOUT_INFERENCE_JSON': 'not json'}, self.tmp)
+
+
 if __name__ == '__main__':
     unittest.main()
