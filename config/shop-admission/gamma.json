@@ -199,6 +199,167 @@
    "status": "ok",
    "checked_at": "2026-11-30T09:44:14Z",
    "catalog_run": "20261130T093917Z-74e7e7"
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 17,
+   "matched": 17,
+   "reason": "17 of 17 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-30T13:09:11Z",
+   "results": [
+    {
+     "url": "https://gammalb.com/product/keyboard-toshiba-u200/",
+     "catalogue_price": "20.00",
+     "live_price": "20.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/keyboard-hp-pavilion-dv5000/",
+     "catalogue_price": "20.00",
+     "live_price": "20.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/hp-27m-27%e2%80%b3-ultra-slim-led-monitor/",
+     "error": "NOT_PRODUCT",
+     "match": false
+    },
+    {
+     "url": "https://gammalb.com/product/fanshine-mini-ups-for-router-8800mah/",
+     "catalogue_price": "18.00",
+     "live_price": "18.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/hp-pavilion-23-q151-all-in-one-i7-touch-white/",
+     "catalogue_price": "650.00",
+     "live_price": "650.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/battery-hp-6535-compatible/",
+     "catalogue_price": "25.00",
+     "live_price": "25.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/keyboard-hp-presario-2100/",
+     "catalogue_price": "20.00",
+     "live_price": "20.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/urban-factory-17-laptop-bag/",
+     "catalogue_price": "18.00",
+     "live_price": "18.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/battery-dell-latitude-e5450-compatible/",
+     "catalogue_price": "40.00",
+     "live_price": "40.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/logitech-mk220-wireless-keyboard-and-mouse/",
+     "error": "TIMEOUT",
+     "match": false
+    },
+    {
+     "url": "https://gammalb.com/product/hp-e233-elitedisplay-23-led-monitor/",
+     "catalogue_price": "120.00",
+     "live_price": "120.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/lcd-for-laptop-14-1-20-pins/",
+     "catalogue_price": "40.00",
+     "live_price": "40.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/ssd-kingston-msata-3-256gb/",
+     "catalogue_price": "80.00",
+     "live_price": "80.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/battery-hp-dv5-5000-compatible/",
+     "catalogue_price": "25.00",
+     "live_price": "25.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/lenovo-m920z-all-in-one/",
+     "catalogue_price": "390.00",
+     "live_price": "390.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/lenovo-thinkbook-14-g3-acl-ryzen-7/",
+     "catalogue_price": "520.00",
+     "live_price": "520.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/ronc-cdr-50-blanc-cd/",
+     "catalogue_price": "8.00",
+     "live_price": "8.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/battery-toshiba-pa3634u-compatible/",
+     "catalogue_price": "22.00",
+     "live_price": "22.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gammalb.com/product/viewpoint-barcode-reader-gs-10t-1d-2d-with-stand/",
+     "error": "TIMEOUT",
+     "match": false
+    },
+    {
+     "url": "https://gammalb.com/product/hinges-hp-envy-15-ed10-series/",
+     "catalogue_price": "40.00",
+     "live_price": "40.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
   }
  }
 }
