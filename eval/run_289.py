@@ -47,7 +47,9 @@ ALL_DESIGNS = ('A', 'B', 'C')
 # Each run is a new process, so a shop's "slow down" is not remembered across runs: pause longer.
 GAP_S = 10.0
 STOP_CREDITS = 2   # eval/run_scout.py exit code when the provider reports insufficient credits
-SECRET_PATTERNS = (re.compile(r'sk-[A-Za-z0-9_-]{20,}'), re.compile(r'postgres(?:ql)?(?:\+\w+)?://', re.I),
+# The sk- pattern needs a leading boundary: product URL slugs such as ".../hard-disk-<model>" contain "sk-"
+# after a letter and are not keys (17 such false positives in the #289 records).
+SECRET_PATTERNS = (re.compile(r'(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}'), re.compile(r'postgres(?:ql)?(?:\+\w+)?://', re.I),
                    re.compile(r'Bearer\s+[A-Za-z0-9._-]{20,}'))
 
 
