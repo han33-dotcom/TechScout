@@ -1,0 +1,198 @@
+# Grading guide: start here
+
+This is the single starting point for the EECE 503P grading agent and the professor. It maps each of
+the 13 rubric criteria to the files, commands and run records that meet its 1, 3 and 5 descriptions,
+and says what can be checked without our credentials.
+
+**Status of this guide: skeleton, filled in as the work lands.** A row marked **TODO** names the
+issue that will produce its evidence. Nothing is claimed here without a committed file, command or
+trace behind it. The final check against both course PDFs is [#398](https://github.com/han33-dotcom/TechScout/issues/398);
+the tracking issue for this file is [#379](https://github.com/han33-dotcom/TechScout/issues/379),
+under the epic [#378](https://github.com/han33-dotcom/TechScout/issues/378).
+
+| | |
+| --- | --- |
+| **Path** | Application |
+| **Project** | TechScout: compares electronics offers (phones, laptops, tablets, monitors, headphones and earbuds) from Lebanese sellers for buyers in Lebanon |
+| **Team** | Hasan ([`han33-dotcom`](https://github.com/han33-dotcom)), Ahmad ([`Ahmad860187`](https://github.com/Ahmad860187)), Mohammad ([`MohamadNasrallah`](https://github.com/MohamadNasrallah)) |
+| **Submission version** | **TODO** tag to be created in [#394](https://github.com/han33-dotcom/TechScout/issues/394) (for example `v1.0-course`). Every number in the report cites it. |
+| **Approved scope** | Lebanese sellers only; prices compared as listed, **before VAT and delivery**; **no checkout**, payment, reservation or retailer account. The buyer buys on the retailer's site. ([buyer product contract v2](docs/buyer-product-contract.md), [`AGENTS.md`](AGENTS.md#product-and-evidence-rules)) |
+| **System under test** | The scout agent in [`app/scout`](app/scout): an LLM plans the search and judges matches; code reads the shops' own data and decides what is true. [Design](docs/scout-agent.md) |
+
+How to read the criterion tables: the level wording is quoted from the matching [G] issue. Where the
+issue does not quote level 1, the row gives our short reading of it, marked *(reading)*, to be
+checked against the rubric PDF in #398. A criterion scores 5 only when its 1, 3 and 5 rows are all met.
+
+## First ten minutes
+
+Following the grading slides: who needs this, what to try, where it fails.
+
+1. **Who needs this.**
+   - User and task: a buyer in Lebanon looking for the exact variant of a phone, laptop, tablet, monitor
+     or headphones at the lowest listed price from a seller that serves Lebanon
+     ([README](README.md#techscout), [buyer product contract v2](docs/buyer-product-contract.md)).
+   - Current practice, its cost and the decision TechScout changes: **TODO**
+     [#380](https://github.com/han33-dotcom/TechScout/issues/380) (`docs/grading/user-and-workflow.md`).
+2. **What to try.**
+   - Representative case: **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396)
+     (`docs/demo.md`: three ready inputs with expected final state, hosted URL, video timestamps).
+   - Until then, a committed example: development request D08, "iPhone 16 128 GB"
+     ([input](acceptance/scout/requests/development.json), [run report](acceptance/scout/development/D08.json),
+     [what it answered](acceptance/scout/README.md#development-requests)). It needs keys to rerun
+     (see [Credentials](#what-runs-offline-and-what-needs-credentials)).
+   - Its baseline: **TODO** [#382](https://github.com/han33-dotcom/TechScout/issues/382) (manual search)
+     and [#383](https://github.com/han33-dotcom/TechScout/issues/383) (rules only).
+3. **Where it fails.**
+   - Difficult case: placeholder prices accepted as confirmed in the #272 evaluation (IT Promax USD 5.19
+     laptop, Martix USD 20 Galaxy Buds3 Pro), listed under "judged wrong" in
+     [#272 failures by stage](acceptance/scout/eval-20/results.md#failures-by-stage-partial-and-fail-67-runs).
+     Fixed in [#283](https://github.com/han33-dotcom/TechScout/issues/283), with the regression test
+     `tests/test_scout_contract.py` `test_a_placeholder_price_under_one_dollar_is_never_verified`.
+   - Its annotated trace, observed outcome and replay before and after the fix: **TODO**
+     [#387](https://github.com/han33-dotcom/TechScout/issues/387) (`docs/grading/traces.md`).
+
+## Deliverables
+
+| Deliverable | Location | Status |
+| --- | --- | --- |
+| Full repository | this repository at the submission tag ([#394](https://github.com/han33-dotcom/TechScout/issues/394)) | tag **TODO** #394 |
+| Setup instructions | [README: Run the scout](README.md#run-the-scout), [CONTRIBUTING: Setup and tests](CONTRIBUTING.md#setup-and-tests), [local development](docs/local-development.md); `REPRODUCE.md` | `REPRODUCE.md` **TODO** #394 |
+| Evaluation suite | request sets in [`acceptance/scout/requests/`](acceptance/scout/requests/) (inputs; expectations files are kept separate), rubric [v2](acceptance/scout/rubric-v2.md), runners [`eval/run_scout.py`](eval/run_scout.py), [`eval/lock_289.py`](eval/lock_289.py), [`eval/run_289.py`](eval/run_289.py), blind grader [`eval/grade_blind.py`](eval/grade_blind.py), competitor capture [`eval/competitors/`](eval/competitors/README.md) | exists; #289 results **TODO** [#308](https://github.com/han33-dotcom/TechScout/issues/308) |
+| Tests and results | [`tests/`](tests/) (offline, synthetic shops, scripted model), CI [`ci.yml`](.github/workflows/ci.yml); evaluation results [#272](acceptance/scout/eval-20/results.md), [blind re-grade](acceptance/scout/eval-20/regrade-blind/README.md) | exists; #289 **TODO** #308 |
+| Traces and metrics | [#272 run records](acceptance/scout/eval-20/runs/README.md) (turns, tool calls, model calls with tokens and USD, observations); trace viewer and walkthroughs; cost and latency analysis | records exist; viewer **TODO** [#387](https://github.com/han33-dotcom/TechScout/issues/387); metrics **TODO** [#388](https://github.com/han33-dotcom/TechScout/issues/388) |
+| Failure analysis | `docs/failure-matrix.md`; `docs/grading/error-analysis.md` | **TODO** [#389](https://github.com/han33-dotcom/TechScout/issues/389), [#391](https://github.com/han33-dotcom/TechScout/issues/391) |
+| Security analysis | `docs/threat-model.md`; existing controls in [scout design: security](docs/scout-agent.md#what-code-still-enforces) | **TODO** [#390](https://github.com/han33-dotcom/TechScout/issues/390) |
+| Path-specific report | `docs/report.md` | **TODO** [#395](https://github.com/han33-dotcom/TechScout/issues/395) |
+| Poster, presentation and demo | `docs/demo.md`, recording, poster | **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396), [#397](https://github.com/han33-dotcom/TechScout/issues/397) |
+| Architecture and API documentation | `docs/architecture.md`; today: [scout agent design](docs/scout-agent.md), [buyer API](docs/buyer-api.md) (infrastructure kept for integration) | **TODO** [#392](https://github.com/han33-dotcom/TechScout/issues/392) |
+| Engineering bonus evidence | `docs/grading/engineering-bonus.md` | **TODO** [#393](https://github.com/han33-dotcom/TechScout/issues/393) |
+
+## What runs offline and what needs credentials
+
+| Check | Offline, no keys | Needs credentials | Offline route |
+| --- | --- | --- | --- |
+| Unit and end-to-end tests (synthetic shops, scripted model) | `python -m unittest discover -s tests -v` (Python 3.11) | none | — |
+| Postgres test pass, as in CI | needs a local Postgres (`TEST_DATABASE_URL`), no secret keys | — | the SQLite pass above; CI runs both on every PR |
+| Reading run records, grades and results | the `*.jsonl.gz` records and JSON grades are committed ([how to read them](acceptance/scout/eval-20/runs/README.md#reading-them)) | none | — |
+| Trace viewer | `eval/trace_view.py` **TODO** [#387](https://github.com/han33-dotcom/TechScout/issues/387) | none | — |
+| Recompute the main results tables | **TODO** [#394](https://github.com/han33-dotcom/TechScout/issues/394) (offline replay, tolerance 0) | none | — |
+| A Failure Matrix row end to end | **TODO** [#389](https://github.com/han33-dotcom/TechScout/issues/389), [#394](https://github.com/han33-dotcom/TechScout/issues/394) | none | — |
+| Live scout run (CLI or demo page) | — | `OPENROUTER_API_KEY`, `var/inference.json`, shared ledger settings ([OpenRouter](docs/openrouter.md), [ledger](docs/shared-accounting.md)) | committed run records; hosted demo **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396) |
+| Fetch the shared catalogue snapshot | — | `TECHSCOUT_CATALOG_URL` (read-only login) | without it the scout searches shops live; the pinned snapshot hashes are in each run lock |
+| Blind grading (`eval/grade_blind.py`) | — | `OPENROUTER_API_KEY` and ledger | committed grades, verdicts and grader calls ([files](acceptance/scout/eval-20/regrade-blind/README.md#files)) |
+| Live rerun of the main test | — | as for a live run | expected range from [#388](https://github.com/han33-dotcom/TechScout/issues/388), **TODO** #394 |
+
+## Criteria
+
+### 1. User and workflow
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | names a user and a specific task | [README](README.md#techscout) (buyers in Lebanon comparing electronics from Lebanese sellers); [buyer product contract v2](docs/buyer-product-contract.md) (exact item, listed price, link) | exists |
+| 3 | traces one real or documented case through the current workflow and identifies the delay, cost or risk | `docs/grading/user-and-workflow.md`: one hand search on a development request, with sites, minutes, prices and what was missed | **TODO** [#380](https://github.com/han33-dotcom/TechScout/issues/380) |
+| 5 | uses representative records, observations or published evidence to establish who faces the problem and how often it matters | price spread across shops from the pinned catalogue snapshot (script in `eval/`), two or more published sources | **TODO** [#380](https://github.com/han33-dotcom/TechScout/issues/380) |
+
+### 2. Success and user value
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | names an outcome the user values | [buyer product contract v2](docs/buyer-product-contract.md): the item the buyer meant, at the lowest verified listed price, with a link ([compare the item](docs/buyer-product-contract.md#compare-the-item-the-buyer-meant), [verify before recommending](docs/buyer-product-contract.md#verify-before-recommending)) | exists |
+| 3 | defines a task acceptance test and explains the consequences of an incorrect or incomplete result | per-answer test today: [rubric v2 verdict](acceptance/scout/rubric-v2.md#1-verdict-pass-partial-or-fail) and [misleading](acceptance/scout/rubric-v2.md#3-misleading-true-or-false); consequences table and threshold in `docs/grading/acceptance-threshold.md` | partial; **TODO** [#381](https://github.com/han33-dotcom/TechScout/issues/381) |
+| 5 | applies a justified threshold to fresh cases and shows when the user can accept the result and when review is necessary | threshold applied to holdout-20, accept-or-review rule tied to answer fields | **TODO** [#381](https://github.com/han33-dotcom/TechScout/issues/381) (needs [#308](https://github.com/han33-dotcom/TechScout/issues/308), [#384](https://github.com/han33-dotcom/TechScout/issues/384)) |
+
+### 3. Agentic design
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* describes what the agent decides and which tools it uses | [scout design: how it works](docs/scout-agent.md#how-it-works) (model decisions, tool table, verifier) | exists |
+| 3 | explains why rules alone struggle, and separates agent decisions, deterministic checks and human authority | why rules struggled before the scout: [scout design: why](docs/scout-agent.md#why-what-was-stopping-useful-answers); code checks: [what code still enforces](docs/scout-agent.md#what-code-still-enforces); human authority (shop admission through CI, the eval lock): [admission contract](config/shop-admission/README.md#the-contract), [evaluation lock](docs/shared-accounting.md#evaluation-lock-324). Full boundary table in `docs/grading/agentic-design.md`; rules-only failures from the rules baseline | partial; **TODO** [#385](https://github.com/han33-dotcom/TechScout/issues/385), [#383](https://github.com/han33-dotcom/TechScout/issues/383) |
+| 5 | tests a simpler design on the same cases, traces a decision that changed an outcome and justifies the chosen boundary | simpler design on the same 20 requests: code-orchestrated pipeline B against A and C in [#272 totals](acceptance/scout/eval-20/results.md#totals) and the [blind re-grade](acceptance/scout/eval-20/regrade-blind/summary.md); earlier [buyer-flow comparison](acceptance/scout/flow-comparison/results.md#decision-by-the-rules-fixed-beforehand). Rules-only arm, traced decision and boundary justification still to come | partial; **TODO** [#385](https://github.com/han33-dotcom/TechScout/issues/385), [#383](https://github.com/han33-dotcom/TechScout/issues/383), [#308](https://github.com/han33-dotcom/TechScout/issues/308) |
+
+### 4. Baseline and test design
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* names a baseline and the test cases | request sets: [development](acceptance/scout/requests/development.json), [eval-20](acceptance/scout/requests/eval-20.json), [holdout-20 plan](acceptance/scout/eval-289/README.md); earlier baselines kept at [`baseline/pre-scout`](https://github.com/han33-dotcom/TechScout/tree/baseline/pre-scout) | exists |
+| 3 | runs a credible baseline on the same tasks, inputs and metrics, and documents data provenance and selection | same-task comparison of designs in [#272](acceptance/scout/eval-20/results.md#totals); request provenance and coverage in [benchmarks: our 40 requests](docs/benchmarks.md#how-our-40-requests-map-onto-these-benchmarks); competitor arms prepared in [`eval/competitors/`](eval/competitors/README.md#protocol-per-arm-as-dry-run). Manual-search and rules-only baselines on holdout-20 still to run | partial; **TODO** [#382](https://github.com/han33-dotcom/TechScout/issues/382), [#383](https://github.com/han33-dotcom/TechScout/issues/383), [#307](https://github.com/han33-dotcom/TechScout/issues/307) |
+| 5 | protects final cases from tuning, and checks for biased case selection or unequal access, tools or budgets | protection that exists: the run lock ([`eval/lock_289.py`](eval/lock_289.py), [#272 lock](acceptance/scout/eval-20/run-lock.json)), the catalogue eval-lock guard ([doc](docs/shared-accounting.md#evaluation-lock-324); tests `tests/test_catalogue_ledger.py` `test_refresh_is_refused_while_an_evaluation_lock_is_active`), the admission contract refusing shops known from evaluation material (`tests/test_shop_admission.py` `test_duplicates_blocked_hosts_and_evaluation_names_fail`), and the recorded contamination of earlier sets ([corrections](acceptance/scout/README.md#corrections-and-current-rule-28-november)). Equal-access and selection-bias check still to write | partial; **TODO** [#382](https://github.com/han33-dotcom/TechScout/issues/382), [#307](https://github.com/han33-dotcom/TechScout/issues/307) |
+
+### 5. Task completion
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* reports task outcomes | [#272 totals](acceptance/scout/eval-20/results.md#totals): PASS, PARTIAL, FAIL and misleading per design and model, 120 runs | exists |
+| 3 | checks final task state on representative cases and reports successes, failures and the total attempted | #272: 120 runs, every verdict in [grades.json](acceptance/scout/eval-20/grades.json), blind re-grade with two graders and agreement in [summary](acceptance/scout/eval-20/regrade-blind/summary.md#agreement-between-g1-and-g2-120-answers-graded-by-both). eval-20 is not fresh: see [corrections](acceptance/scout/README.md#corrections-and-current-rule-28-november). Fresh holdout-20 results from #289 | partial; **TODO** [#308](https://github.com/han33-dotcom/TechScout/issues/308) |
+| 5 | independently verifies final state on fresh cases, compares the outcome with the baseline and quantifies uncertainty where it matters | live check of recommended offers, comparison with baselines, Wilson intervals and a paired test | **TODO** [#384](https://github.com/han33-dotcom/TechScout/issues/384) |
+
+### 6. Tools, state and interface
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | shows a tool call and the interface a user sees | tool table in [scout design](docs/scout-agent.md#how-it-works); every tool call is in the run records (`tool_calls`, [record keys](acceptance/scout/eval-20/runs/README.md#files)); demo page [`app/scout/server.py`](app/scout/server.py) (`python -m app.scout.server`, needs keys), tested offline in `tests/test_scout_server.py` | exists |
+| 3 | documents component contracts, validation and error behaviour, and explains state or memory scope where used | behaviour described in [scout design](docs/scout-agent.md#how-it-works) (HTTP 429 handling, catalogue-first search, freshness limit); contract document checked against the code, with state and memory scope, in `docs/grading/tool-contracts.md` | partial; **TODO** [#386](https://github.com/han33-dotcom/TechScout/issues/386) |
+| 5 | tests a malformed response or stale state at a real interface, and verifies the user sees a correct result or a recoverable error | malformed model output and stale catalogue tests through the demo server | **TODO** [#386](https://github.com/han33-dotcom/TechScout/issues/386) |
+
+### 7. Traces and diagnosis
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* records traces of runs | [#272 run records](acceptance/scout/eval-20/runs/README.md): request, turns, tool calls, model calls with tokens and USD, retailer requests, observations with URL, UTC time and SHA-256 | exists |
+| 3 | connects the request, model decisions, tool calls and final state in success and failure traces | `eval/trace_view.py` and `docs/grading/traces.md` (one success and one failure walkthrough) | **TODO** [#387](https://github.com/han33-dotcom/TechScout/issues/387) |
+| 5 | uses trace evidence to locate a specific fault, then replays or retests it and shows what changed | placeholder price fault from #272, fixed in [#283](https://github.com/han33-dotcom/TechScout/issues/283) (regression test `tests/test_scout_contract.py` `test_a_placeholder_price_under_one_dollar_is_never_verified` exists); trace quotes and before/after replay still to write | **TODO** [#387](https://github.com/han33-dotcom/TechScout/issues/387) |
+
+### 8. Operating constraint and cost
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* names the operating constraint | 120 s buyer window and model-call deadlines ([scout design: ledger](docs/scout-agent.md#what-code-still-enforces)); per-shop pacing and HTTP 429 rule ([how it works](docs/scout-agent.md#how-it-works)); spend limits ([shared ledger: fixed limits](docs/shared-accounting.md#fixed-limits)) | exists |
+| 3 | measures the constraint under stated conditions, and reports latency, usage and cost per successful task where applicable | measured today: spend and median seconds per arm ([#272 totals](acceptance/scout/eval-20/results.md#totals), [blind summary](acceptance/scout/eval-20/regrade-blind/summary.md)), about 40% of page opens rate-limited ([failures by stage](acceptance/scout/eval-20/results.md#failures-by-stage-partial-and-fail-67-runs)). USD per PASS, p90 latency and usage per arm still to compute | partial; **TODO** [#388](https://github.com/han33-dotcom/TechScout/issues/388) |
+| 5 | varies the limiting condition, counts failed attempts in cost, and explains where cost, latency or reliability changes the recommendation | three levels of one condition on development requests, three runs each, under `acceptance/scout/constraint/` | **TODO** [#388](https://github.com/han33-dotcom/TechScout/issues/388) |
+
+### 9. Failure handling
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* identifies realistic failures and how the system responds | [#272 failures by stage](acceptance/scout/eval-20/results.md#failures-by-stage-partial-and-fail-67-runs); retry-once and deterministic fallback ([scout design: ledger](docs/scout-agent.md#what-code-still-enforces)); [edge cases and bad input](acceptance/scout/README.md#edge-cases-bad-input-and-attacks) | exists |
+| 3 | tests the failure end to end, and records expected and actual behaviour, retries or fallback, and the user-visible result | **Failure Matrix**, `docs/failure-matrix.md`, each row with an offline end-to-end test. Existing related tests: `tests/test_scout_pipeline.py` `test_no_verifier_answer_means_an_honest_fallback`, `tests/test_model_provider.py` `test_cancel_and_timeout_discard_late_result` | **TODO** [#389](https://github.com/han33-dotcom/TechScout/issues/389) |
+| 5 | tests a harder variation of that failure, and verifies final state, safe recovery and prevention of unintended side effects | provider timeout after partial success with exactly-once ledger bookings; catalogue refresh killed mid-shop | **TODO** [#389](https://github.com/han33-dotcom/TechScout/issues/389) |
+
+### 10. Security and human control
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* names the protected actions and the controls | [scout design: security](docs/scout-agent.md#what-code-still-enforces) (HTTPS GET only, public addresses only, robots.txt, no cart or checkout paths, shop text as data); [buyer links outside the directory](docs/buyer-product-contract.md#a-link-to-a-seller-outside-the-directory) | exists |
+| 3 | links a threat model to an implemented control, and tests unauthorized input or a missing approval using safe fixtures | controls already tested offline: `tests/test_scout.py` `test_private_addresses_are_refused`, `test_out_of_directory_hosts_are_not_read`; `tests/test_scout_pipeline.py` `test_shop_text_cannot_change_price_or_instructions`; `tests/test_shop_admission.py` `test_instructions_on_a_page_change_nothing`; adversarial fixtures in [`tests/fixtures/stores/adversarial/`](tests/fixtures/stores/adversarial/); live injection request R03 in [edge cases](acceptance/scout/README.md#edge-cases-bad-input-and-attacks). Threat model linking them: `docs/threat-model.md` | partial; **TODO** [#390](https://github.com/han33-dotcom/TechScout/issues/390) |
+| 5 | verifies from traces and final state that the protected action stayed blocked, tests legitimate access and records residual risk | trace-level assertions, positive twins, residual risk; buyer-link cases after [#368](https://github.com/han33-dotcom/TechScout/issues/368) | **TODO** [#390](https://github.com/han33-dotcom/TechScout/issues/390), [#368](https://github.com/han33-dotcom/TechScout/issues/368) |
+
+### 11. Error analysis and regression
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* lists the failures found | [#272 failures by stage](acceptance/scout/eval-20/results.md#failures-by-stage-partial-and-fail-67-runs) and [request-level problems](acceptance/scout/eval-20/results.md#request-level-problems-found) | exists |
+| 3 | groups failures by consequence, and uses records to distinguish agent mistakes from tool or data faults | #272 groups by stage only (for example "found, not opened" from shop rate limits, "judged wrong" from placeholder prices). Grouping by consequence and fault for #289: `docs/grading/error-analysis.md` | partial; **TODO** [#391](https://github.com/han33-dotcom/TechScout/issues/391) |
+| 5 | tests a likely cause or fix on additional cases, reruns a regression test and reports remaining failure frequency or severity | earlier example, under contract v1: [found by the held-out run and fixed afterwards](acceptance/scout/README.md#found-by-the-held-out-run-and-fixed-afterwards) with regression tests in `tests/test_scout_review.py` and a labelled post-fix rerun. For #289: a Group 1 fix from [#365](https://github.com/han33-dotcom/TechScout/issues/365) tested on new cases | **TODO** [#391](https://github.com/han33-dotcom/TechScout/issues/391), [#365](https://github.com/han33-dotcom/TechScout/issues/365) |
+
+### 12. Engineering quality
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* the code is organised, tested and runs from documented commands | [`app/scout/`](app/scout) by responsibility (agent, pipeline, tools, verify, web, catalogue, server); offline suite in [`tests/`](tests/); CI [`ci.yml`](.github/workflows/ci.yml) runs it on SQLite and Postgres, checks the frontend and builds the Docker image | exists |
+| 3 | separates responsibilities and configuration, and documents interfaces, dependencies and the user's route through the task | today: [scout design](docs/scout-agent.md), configuration in [`config/inference.example.json`](config/inference.example.json) and [OpenRouter configuration](docs/openrouter.md#configuration), [ledger configuration](docs/shared-accounting.md#configuration-and-ownership), [catalogue repair agent](docs/catalog-repair.md). Architecture, API and user route: `docs/architecture.md` | partial; **TODO** [#392](https://github.com/han33-dotcom/TechScout/issues/392) |
+| 5 | shows how a targeted test detects a broken contract, and demonstrates that valid workflows still complete after a change | broken-contract demonstration on a throwaway branch, recorded in `docs/architecture.md` | **TODO** [#392](https://github.com/han33-dotcom/TechScout/issues/392) |
+
+### 13. Reproducibility and report
+
+| Level | Rubric | Evidence | Status |
+| --- | --- | --- | --- |
+| 1 | *(reading)* setup and test instructions | [README: Run the scout](README.md#run-the-scout), [CONTRIBUTING: Setup and tests](CONTRIBUTING.md#setup-and-tests) | exists |
+| 3 | links a version, inputs, configuration, test command, traces and results to the main claim | for #272: locked commit and hashes in [run-lock.json](acceptance/scout/eval-20/run-lock.json), [records](acceptance/scout/eval-20/runs/README.md), [rubric](acceptance/scout/eval-20/rubric.md), [grades](acceptance/scout/eval-20/grades.json), [results](acceptance/scout/eval-20/results.md). Submission tag, `REPRODUCE.md` and the report's main claim still to come | partial; **TODO** [#394](https://github.com/han33-dotcom/TechScout/issues/394), [#395](https://github.com/han33-dotcom/TechScout/issues/395) |
+| 5 | an independent reviewer reruns the main test and a failure case, and the results match the report within a justified tolerance | offline replay, offline failure case, recorded independent rerun | **TODO** [#394](https://github.com/han33-dotcom/TechScout/issues/394) |
+
+## Beyond the 13 criteria
+
+| Item | Evidence | Status |
+| --- | --- | --- |
+| Engineering bonus (practices with demonstrated impact) | `docs/grading/engineering-bonus.md` | **TODO** [#393](https://github.com/han33-dotcom/TechScout/issues/393) |
+| Fresh case for the professor, demo access | `docs/demo.md`, hosted build, recording | **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396) |
+| Team effort and individual contributions | report section in `docs/report.md`; member briefs | **TODO** [#395](https://github.com/han33-dotcom/TechScout/issues/395), [#397](https://github.com/han33-dotcom/TechScout/issues/397) |
+| Mock grading against both PDFs | `docs/grading/mock-review/` | **TODO** [#398](https://github.com/han33-dotcom/TechScout/issues/398) |
