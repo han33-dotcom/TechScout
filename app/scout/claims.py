@@ -5,11 +5,17 @@ words. ``app.scout.agent.unsupported_amounts`` already checks money and free-del
 checks the other facts a summary can state about an offer:
 
 * stock: "in stock", "available now", "متوفر";
-* condition: "brand new", "sealed", "it is new", "جديد";
+* condition: "brand new", "it is new", "جديد"; "sealed", "unopened" or "مختوم" also needs sealed wording on
+  that offer's own listing, since it says more than "new" (#476);
 * identity: "exact match", "exactly the model you asked for", "the same model";
 * price rank: "the cheapest", "lowest price", "cheaper than";
 * specs and variant: a storage, RAM or screen figure, another unit figure (Hz, mAh, MP, W, nits, GHz)
-  or a model tier word (Pro, Max, Plus, Ultra...) said of an offer;
+  or a model tier word (Pro, Max, Plus, Ultra...) said of an offer; an OS edition ("Windows 11 Pro") is not a
+  tier;
+* connectivity and named features (#476): "Wi-Fi", "cellular", "LTE", "5G", "Wi-Fi version" (Wi-Fi only),
+  "microphone", "ANC" or "noise cancelling", in English and Arabic, need the offer's own title, variant, met
+  requirement quotes or description (features also its single-variant page text), or a Samsung tablet model
+  code whose last digit says Wi-Fi only (0) or cellular (5-8); a 5G claim is also met by a 5G-only model;
 * the recommendation, for a seller outside the shop directory (#438): "the best price", "the cheapest",
   "I recommend", "the best offer" or "go with" said of the buyer's listing from an unreviewed seller. Such an
   offer is never the recommendation, so a price rank or a recommendation about it is never supported.
@@ -23,7 +29,7 @@ asked for ("you asked for 512GB") is not said of an offer.
 
 The check only removes: when a claim is unsupported, the caller replaces the summary with the
 deterministic one built from the checked cards. It never edits the model's words. English is checked in
-full; Arabic and Arabizi wording is checked for stock, "new" and "cheapest".
+full; Arabic and Arabizi wording is checked for stock, "new", "sealed", "cheapest", Wi-Fi and features.
 """
 from __future__ import annotations
 
@@ -31,7 +37,8 @@ from decimal import Decimal
 import re
 
 from app.scout.evidence import Evidence
-from app.scout.verify import GB, NEW_MARKETING, CheckedOffer, max_is_tier, storage_values, tier_words
+from app.scout.verify import (FIVE_G_ONLY, GB, NEW_MARKETING, CheckedOffer, max_is_tier, storage_values,
+                              tier_words)
 
 SHOWN = ('best', 'alternative')
 
@@ -40,7 +47,7 @@ STOCK = re.compile(r"(\bin[- ]stock\b|\bavailable (?:now|today|to (?:order|buy)|
                    r"\b(?:is|are|it's|they're)\s+(?:currently\s+|still\s+|both\s+|all\s+)?available\b(?!\s+(?:in|on|with)\b)|"
                    r"\bready to ship\b|\bships? (?:today|immediately)\b|"
                    r"(?<!غير )(?<!مش )متو[فا]ر(?:ة|ين)?|\bm[ie]tw?a?ff?ar\w*|\bmawjou?d\w*)", re.IGNORECASE)
-NEW = re.compile(r"(\bbrand[- ]new\b|\bfactory[- ]sealed\b|\bsealed\b|\bnew in (?:the )?box\b|\bunopened\b|"
+NEW = re.compile(r"(\bbrand[- ]new\b|\bnew in (?:the )?box\b|"
                  r"\bcondition\s*[:=-]?\s*new\b|\bnew condition\b|"
                  r"\b(?:is|are|it's|they're|be|listed as|sold as|marked(?: as)?)\s+(?:also\s+|both\s+|all\s+)?new\b|"
                  r"\b(?:has|have|sells?|offers?)\s+(?:it|them|one)\s+new\b|"
@@ -82,6 +89,27 @@ INCH = re.compile(r'(?<![\d.])(\d{1,2}(?:\.\d)?)\s?(?:-?\s?inch(?:es)?\b|in\b(?!
 TIER = re.compile(r"(?<![A-Za-z])(Pro|PRO|Max|MAX|Plus|PLUS|Ultra|ULTRA|Mini|MINI|mini|Lite|LITE|FE|Air|AIR|Edge|EDGE)"
                   r"(?![A-Za-z])|(?<=[A-Za-z0-9])\+(?![\d+])")
 
+# "Sealed" says more than "new": it needs sealed wording on that offer's own page (#476).
+SEALED = re.compile(r"(\bfactory[- ]sealed\b|\bsealed\b|\bunopened\b|مختوم(?:ة)?|\bmakhtoum\w*)", re.IGNORECASE)
+SEAL_DENIED = re.compile(r"(\bnot\b|\bno\b|\bnever\b|n't\b|\bbroken\b|\bopened\b|غير|مش)[^.!?\n]{0,15}$", re.IGNORECASE)
+# Connectivity and named features said of an offer (#476). A "Wi-Fi version" says Wi-Fi only.
+WIFI_ONLY = re.compile(r"(\bwi-?fi[- ]only\b|\bwi-?fi\s+(?:version|model|variant|edition)\b|"
+                       r"(?:نسخة|موديل|إصدار|اصدار)\s+(?:ال)?(?:واي\s?فاي|wi-?fi)|(?:واي\s?فاي|wi-?fi)\s+فقط)",
+                       re.IGNORECASE)
+WIFI = re.compile(r"(\bwi-?fi\b|\bwlan\b|واي\s?فاي)", re.IGNORECASE)
+CELLULAR = re.compile(r"(\bcellular\b|\blte\b|\b4g\b|\b5g\b|خلوي|\bsim\b)", re.IGNORECASE)
+CELLULAR_CLAIM = re.compile(r"(\bcellular\b|\blte\b|\b4g\b|خلوي)", re.IGNORECASE)
+FIVE_G = re.compile(r"\b5g\b", re.IGNORECASE)
+# Samsung tablet model codes: the last digit is 0 for Wi-Fi only and 5-8 for LTE or 5G (SM-X210, SM-T505).
+SAMSUNG_TAB = re.compile(r"\bSM-?[XTP]\d{2}(\d)[A-Z]{0,3}\b", re.IGNORECASE)
+FEATURES = {
+    'microphone': re.compile(r"(\bmic(?:rophones?|s)?\b|ميكروفون|مايك)", re.IGNORECASE),
+    'noise cancelling': re.compile(r"(\banc\b|\b(?:active\s+)?noise[- ]cancel\w*|(?:عزل|إلغاء|الغاء)\s+(?:ال)?ضوضاء)",
+                                   re.IGNORECASE),
+}
+# An operating-system edition ("Windows 11 Pro") is not a device tier (#476).
+OS_EDITION = re.compile(r"\bwindows\s*(?:\d{1,2}\s*)?$", re.IGNORECASE)
+
 
 # ---- what each offer is known to be ----------------------------------------------------------
 class _Facts:
@@ -100,6 +128,24 @@ class _Facts:
         in_description = storage_values(described)
         if in_description and in_description <= (self.gb | storage_values(request_text)):
             self.gb |= in_description
+        # Sealed wording, connectivity and named features (#476): the listing's own text and description;
+        # features also from the same capture's page text (a single-variant page's spec table).
+        page = ''
+        if obs is not None and obs.product is not None and len(obs.product.variants) <= 1:
+            page = (obs.meta or {}).get('page_text') or ''
+        skus = ''
+        if obs is not None and obs.product is not None:
+            skus = ' '.join(v.sku or '' for v in obs.product.variants if v.title == offer.variant)
+        self.listing = f'{own} | {described} | {skus}'
+        self.sealed = any(not SEAL_DENIED.search(text[max(0, m.start() - 30):m.start()])
+                          for text in (self.listing, page) for m in SEALED.finditer(text))
+        codes = {m.group(1) for m in SAMSUNG_TAB.finditer(self.listing)}
+        self.wifi_only = codes == {'0'} or (not codes and bool(WIFI.search(self.listing))
+                                            and not CELLULAR.search(self.listing))
+        self.wifi = bool(WIFI.search(self.listing)) or '0' in codes
+        self.cellular = bool(CELLULAR.search(self.listing)) or bool(codes - {'0'})
+        self.five_g = bool(FIVE_G.search(self.listing)) or bool(FIVE_G_ONLY.search(f'{offer.title} {offer.variant}'))
+        self.features = {name for name, rx in FEATURES.items() if rx.search(self.listing) or rx.search(page)}
         # Screen size and other unit figures may also come from the listing's own description.
         self.inch = {float(x) for x in INCH.findall(own + ' | ' + described)}
         self.units = {(Decimal(n).normalize(), u.lower()) for n, u in UNIT.findall(own + ' | ' + described)}
@@ -202,6 +248,7 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
 
             check(STOCK, lambda o: o.in_stock is True, 'stock')
             check(NEW, lambda o: o.condition == 'new', 'condition')
+            check(SEALED, lambda o: o.condition == 'new' and facts[id(o)].sealed, 'condition')
             check(EXACT, lambda o: o.identity == 'exact', 'identity')
             for m in CHEAPEST.finditer(clause):
                 if _hedged(clause, m.start(), m.end()):
@@ -267,6 +314,27 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
             continue   # a capital at the start of a clause is ordinary English ("Plus, ...")
         if word == 'max' and not max_is_tier(clause, m.start(), m.end()):
             continue
+        if OS_EDITION.search(clause[:m.start()]):
+            continue   # "Windows 11 Pro" is the operating system's edition, not the device's tier
         if not holds(lambda o: word in f(o).tiers):
             problems.append(f'spec: "{m.group(0)}"')
+
+    def stated(m) -> bool:
+        return not (_hedged(clause, m.start(), m.end()) or re.search(r'\bwithout\b|بدون', clause[:m.start()], re.I))
+
+    only = [m for m in WIFI_ONLY.finditer(clause) if stated(m)]
+    for m in only:
+        if not holds(lambda o: f(o).wifi_only):
+            problems.append(f'connectivity: "{m.group(0)}"')
+    for rx, test in ((WIFI, lambda o: f(o).wifi), (CELLULAR_CLAIM, lambda o: f(o).cellular),
+                     (FIVE_G, lambda o: f(o).five_g)):
+        for m in rx.finditer(clause):
+            if not stated(m) or any(a.start() <= m.start() < a.end() for a in only):
+                continue
+            if not holds(test):
+                problems.append(f'connectivity: "{m.group(0)}"')
+    for name, rx in FEATURES.items():
+        for m in rx.finditer(clause):
+            if stated(m) and not holds(lambda o: name in f(o).features):
+                problems.append(f'feature: "{m.group(0)}"')
     return problems
