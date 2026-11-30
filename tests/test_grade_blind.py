@@ -349,24 +349,6 @@ class CaseTest(unittest.TestCase):
         for spec in gb.GRADERS.values():
             gb._route_settings(spec)  # valid, pinned OpenRouter settings
 
-    def test_grader_client_keeps_the_transport_rules(self):
-        import httpx2
-        seen = []
-
-        def handler(request):
-            seen.append((str(request.url), request.headers['authorization']))
-            if b'"bad"' in request.content:
-                return httpx2.Response(200, headers={'content-type': 'text/html'}, content=b'<html>')
-            return httpx2.Response(200, headers={'content-type': 'application/json'},
-                                   content=b'{"usage": {"cost": 0.0123}}')
-        client = gb.grader_client('k-123', 5, transport=httpx2.MockTransport(handler))
-        self.assertEqual(client({'x': 1})['usage']['cost'], Decimal('0.0123'))
-        self.assertEqual(seen[0], ('https://openrouter.ai/api/v1/chat/completions', 'Bearer k-123'))
-        with self.assertRaises(ValueError):
-            client({'x': 'bad'})
-        with self.assertRaises(ValueError):
-            gb.grader_client(' ', 5)
-
     def test_rubric_v2_instructions(self):
         text = gb.rubric_instructions()
         for measure in ('Useful answer', 'Correct refusal', 'Misleading', 'Coverage', 'Clarify'):

@@ -154,6 +154,18 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(len(count),2)
         self.assertEqual(self.ledger.snapshot()['scopes']['project'][3],'0.02')
 
+    def test_a_timed_out_search_keeps_its_reservation_uncertain(self):
+        from functools import partial
+        from unittest.mock import patch
+        from app import provider_http
+        from test_provider_http import Quiet
+        provider = Tavily('synthetic',usd_per_credit=Decimal('.01'),transport=Quiet(3))
+        with patch('app.discovery.post_json',partial(provider_http.post_json,seconds=.3)):
+            report = Discovery(provider,self.directory,self.gate).discover(request(),self.job)
+        self.assertEqual(report.search_error,'TimeoutError')
+        statuses = [a['status'] for a in self.ledger.snapshot()['attempts'].values()]
+        self.assertEqual(statuses,['uncertain'])  # the provider may still charge for it
+
     def test_malformed_oversized_and_unsafe_provider_results(self):
         for raw in ({'results':[]}, {'results':[{}],'usage':{'credits':1}}):
             provider = Tavily('synthetic',usd_per_credit=Decimal('.01'),
