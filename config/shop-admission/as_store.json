@@ -216,6 +216,176 @@
    "status": "ok",
    "checked_at": "2026-11-29T22:37:36Z",
    "catalog_run": "20261129T201344Z-358a42"
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-30T01:33:10Z",
+   "results": [
+    {
+     "url": "https://store.as.com.lb/product/hifuture-fly-buds-4-ai-tws-earbuds-pink",
+     "catalogue_price": "37.00",
+     "live_price": "37.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/lenovo-16-laptop-eco-topload-t210",
+     "catalogue_price": "15.00",
+     "live_price": "15.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/samsung-essential-s3-monitor-32-fhd-curved-100hz",
+     "catalogue_price": "214.00",
+     "live_price": "214.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/huawei-managed-switch-l3-48-ports10-100-1000base-t-ports-380w-poe-4-10ge-sfp-ports-built-in-ac-power-2",
+     "catalogue_price": "720.00",
+     "live_price": "720.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/hp-series-7-pro-monitor-727pq-27-qhd-165hz",
+     "catalogue_price": "440.00",
+     "live_price": "440.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/rapoo-h120-wired-headset-7-best-powerful-audio-upgrades",
+     "catalogue_price": "14.00",
+     "live_price": "14.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/lenovo-ideapad-slim-3x-snapdragon-x-x1-26-100-256gb-16gb-ddr5-15-3-inch-touch",
+     "catalogue_price": "605.00",
+     "live_price": "605.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/lenovo-thinksystem-st45-v3-amd-epyc-4124p-16gb-ddr5-tower-server-2tb-nvme-no-os-black-1-year-warranty",
+     "catalogue_price": "2365.00",
+     "live_price": "2365.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/innoview-23-8-large-portable-monitor-fhd-144hz",
+     "catalogue_price": "303.00",
+     "live_price": "303.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/macbook-pro-m5-max-7-ultimate-pro-creator-features-2",
+     "catalogue_price": "3940.00",
+     "live_price": "3940.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/apple-macbook-neo-mhfe4ll-a-a18-pro-6-core-cpu-8gb-512gb-13-6-citrus-touch-id-copy",
+     "catalogue_price": "860.00",
+     "live_price": "860.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/msi-claw-a1m-038lb-gaming-console",
+     "catalogue_price": "740.00",
+     "live_price": "740.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/huawei-wireless-access-controller-manage-aps-128-10-x-10-100-1000base-t-ports-2-x-10-ge-sfp-ports",
+     "catalogue_price": "360.00",
+     "live_price": "360.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/mars-argb-wireless-2-4ghz-stereo-gaming-headset-white",
+     "catalogue_price": "52.00",
+     "live_price": "52.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/asus-rog-strix-g16-ultra-9-275hx-1tb-16gb-ddr5-16-0-inch",
+     "catalogue_price": "2420.00",
+     "live_price": "2420.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/apple-white-pencil-1st-generation",
+     "catalogue_price": "90.00",
+     "live_price": "90.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/veikk-vk1060-drawing-tablet-10-x-6-inch-graphics-tablet-black",
+     "catalogue_price": "77.00",
+     "live_price": "77.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/lenovo-titanium-gen-2-1100w-power-supply",
+     "catalogue_price": "330.00",
+     "live_price": "330.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/verbatim-stereo-headset-with-in-line-remote-mic",
+     "catalogue_price": "15.00",
+     "live_price": "15.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://store.as.com.lb/product/huawei-multi-service-gateway-number-of-managed-aps-32-maximum-user-200-switching-capacity-8gbps-packet-forwarding-rate-upload-300-kpps-download-420-kpps-egress-bandwidth-1gbps-1-x-10-100-1000base-t-port-wlan-4-x-10-100-1000base-t-ports-lan-poe",
+     "catalogue_price": "210.00",
+     "live_price": "210.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
   }
  }
 }

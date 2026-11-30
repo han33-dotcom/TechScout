@@ -215,6 +215,176 @@
    "status": "ok",
    "checked_at": "2026-11-29T22:37:38Z",
    "catalog_run": "20261129T201344Z-358a42"
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-30T01:36:18Z",
+   "results": [
+    {
+     "url": "https://mtstorelb.com/product/samsung-travel-charge-45w",
+     "catalogue_price": "40.00",
+     "live_price": "40.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/xiaomi-cordless-hair-straightener-brush",
+     "catalogue_price": "75.00",
+     "live_price": "75.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/xiaomi-dust-mite-vacuum-cleaner-2-pro-eu",
+     "catalogue_price": "125.00",
+     "live_price": "125.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/xiaomi-sound-party-ns7-gl",
+     "catalogue_price": "125.00",
+     "live_price": "125.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/samsung-32l-solo-microwave-oven-ceramic-interior-power-defrost-ms32dg4504atsg",
+     "catalogue_price": "169.00",
+     "live_price": "169.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/xiaomi-redmi-a7-pro-464",
+     "catalogue_price": "140.00",
+     "live_price": "140.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/xiaomi-massage-gun-2",
+     "catalogue_price": "103.00",
+     "live_price": "103.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/samsung-galaxy-a26-8256",
+     "catalogue_price": "320.00",
+     "live_price": "320.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/hoco-hair-dryer-hp19",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/xiaomi-electric-scooter-5-pro",
+     "catalogue_price": "570.00",
+     "live_price": "570.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/xiaomi-redmi-buds-8-lite",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/tecno-power-bank-30000mah",
+     "catalogue_price": "35.00",
+     "live_price": "35.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/samsung-sound-bar-hw-b750f",
+     "catalogue_price": "220.00",
+     "live_price": "220.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/samsung-top-mout-freezer-rt53dg7a60s9iq",
+     "catalogue_price": "1029.00",
+     "live_price": "1029.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/eagle-steroeo-bass-earphones-lightning",
+     "catalogue_price": "10.00",
+     "live_price": "10.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/samsung-galaxy-s25-fe-8256-ta-45wsmart-tag",
+     "catalogue_price": "660.00",
+     "live_price": "660.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/samsung-mx-st50b-sound-tower-240w",
+     "catalogue_price": "489.00",
+     "live_price": "489.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/samsung-4-doors-rf48a4010b4lv",
+     "catalogue_price": "1320.00",
+     "live_price": "1320.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/samsung-galaxy-buds-4",
+     "catalogue_price": "130.00",
+     "live_price": "130.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mtstorelb.com/product/doogee-a9-vip-edition-tablet-464",
+     "catalogue_price": "100.00",
+     "live_price": "100.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
   }
  }
 }

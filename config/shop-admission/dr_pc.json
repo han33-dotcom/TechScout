@@ -206,6 +206,173 @@
    "status": "ok",
    "checked_at": "2026-11-29T22:37:35Z",
    "catalog_run": "20261129T201344Z-358a42"
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 19,
+   "matched": 19,
+   "reason": "19 of 19 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-30T01:32:09Z",
+   "results": [
+    {
+     "url": "https://drpcsales.com/product/adapter-for-lenovo-20v-usb/",
+     "catalogue_price": "18.00",
+     "live_price": "18.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/lenovo-ideapad-pro-5-16iah10-ultra7/",
+     "catalogue_price": "1120.00",
+     "live_price": "1120.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/lenovo-thinkpad-p15v-workstation-i7-quadro-p620/",
+     "catalogue_price": "800.00",
+     "live_price": "800.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/lenovo-thinkpad-x1-carbon-g10-i7/",
+     "catalogue_price": "1130.00",
+     "live_price": "1130.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/hp-s01-pf1016-pc-core-i3-sff/",
+     "catalogue_price": "435.00",
+     "live_price": "435.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/ssd-western-digital-green-480gb-2-5-sata/",
+     "catalogue_price": "88.00",
+     "live_price": "88.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/asus-prime-z790-p-d4/",
+     "catalogue_price": "230.00",
+     "live_price": "230.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/lenovo-yoga-6-13are05-ryzen-5-4500u-8gb-512gb/",
+     "catalogue_price": "500.00",
+     "live_price": "500.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/notebook-hard-disk-wd-500gb-black-2-5%e2%80%b3-sata/",
+     "error": "NOT_PRODUCT",
+     "match": false
+    },
+    {
+     "url": "https://drpcsales.com/product/lenovo-yoga-7-14itl5-2-in-1-i7/",
+     "catalogue_price": "750.00",
+     "live_price": "750.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/msi-b760m-bomber-matx-motherboard-with-intel-12th-13th-14th-gen-support-ddr5/",
+     "catalogue_price": "125.00",
+     "live_price": "125.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/hp-v28-28-4k-led-monitor/",
+     "catalogue_price": "350.00",
+     "live_price": "350.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/lenovo-g27-20-27-gaming-monitor/",
+     "catalogue_price": "290.00",
+     "live_price": "290.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/macbook-pro-a1502-cto-2015/",
+     "catalogue_price": "320.00",
+     "live_price": "320.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/hp-rp2-pos-14-j1900/",
+     "catalogue_price": "650.00",
+     "live_price": "650.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/motorola-symbol-ds3478-wireless-rugged-2d-1d-barcode-scanner/",
+     "catalogue_price": "180.00",
+     "live_price": "180.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/lenovo-yoga-c940-14iil-i7-1065g7-81q900b7us/",
+     "catalogue_price": "700.00",
+     "live_price": "700.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/asus-vivobook-go-14-l410k-wb02-cb/",
+     "catalogue_price": "200.00",
+     "live_price": "200.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/hp-rp2-rp7-customer-display-2-lines/",
+     "catalogue_price": "100.00",
+     "live_price": "100.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drpcsales.com/product/lenovo-thinkpad-l14-g1-i5-10310u-used/",
+     "catalogue_price": "280.00",
+     "live_price": "280.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
   }
  }
 }
