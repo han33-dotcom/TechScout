@@ -1,13 +1,14 @@
 """The #384 live-check draw and its fixed statistics, on synthetic #289-shaped records (gamma.example
 shops, made-up offers). Offline; the real records are never read."""
+import contextlib
 import csv
 import gzip
 import importlib.util
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location('live_check_sample', ROOT / 'eval' / 'live_check_sample.py')
@@ -123,11 +124,20 @@ class WriteTest(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             lc.write_sample(self.records, out)
 
-    def test_refuses_before_the_manual_baseline_is_done(self):
-        with mock.patch.object(lc, 'manual_done', return_value=19):
-            code = lc.main(['draw', '--records', str(self.records), '--out', str(self.dir / 'x')])
+    def test_refuses_without_records(self):
+        code = lc.main(['draw', '--records', str(self.dir / 'missing.jsonl.gz'), '--out', str(self.dir / 'x')])
         self.assertEqual(code, 2)
         self.assertFalse((self.dir / 'x').exists())
+
+    def test_draws_without_any_manual_baseline(self):
+        # Amendment 1 (#384): #382 was closed before any search, so the draw no longer waits for it.
+        out = self.dir / 'lc'
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = lc.main(['draw', '--records', str(self.records), '--out', str(out)])
+        self.assertEqual(code, 0)
+        self.assertTrue((out / 'checklist.csv').exists())
+        self.assertFalse(hasattr(lc, 'manual_done'))
+        self.assertNotIn('eval-289/manual', (ROOT / 'eval' / 'live_check_sample.py').read_text(encoding='utf-8'))
 
 
 class RulesTest(unittest.TestCase):

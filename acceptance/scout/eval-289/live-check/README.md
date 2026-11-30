@@ -12,11 +12,39 @@ Nothing below changes after the sample is drawn; a later correction would be a n
 
 Written without opening the eval-20 or holdout-20 expectations, any #289 run output or any grade.
 
+## Amendment history
+
+- **Original, 30 November 2026.** Merged in #417, merge commit
+  `eb1e96b8b13ad52196b33d20080963a097e30b39`. This file's SHA-256 at that commit was
+  `6746bfc2954d73b47cc10206f391d0d46930d97771e528396c55cfa1f2979f6f`, and
+  `eval/live_check_sample.py` was `3ff0a45c7d5bbfb2c68b13c804192c98f95fbe167889267c5e9a97c6ce544fdf`
+  (both posted on #384).
+- **Amendment 1, 30 November 2026,** before the sample was drawn. See below.
+
+### Amendment 1 (30 Nov)
+
+**Reason.** The #382 manual baseline was closed as not needed on 30 November, before any manual search
+was made: `acceptance/scout/eval-289/manual/` was never created. The rubric asks for "the current
+practice or a simple alternative", and the AI-assistant, One Souq and rules-only arms cover it (closing
+comment on #382). The live check waited for #382 only so that the manual searcher stayed blind to
+TechScout's answers. With no manual search, it no longer waits.
+
+**What changed.**
+- `eval/live_check_sample.py draw` no longer refuses to run until 20 manual records exist. It still
+  refuses until the #289 records file exists, and still never redraws.
+- **Comparison arms** (section 5): A, C, rules-only (#383) and each #307 arm (One Souq search, One Souq
+  AI, ChatGPT, Claude). The **best baseline** is the best of ChatGPT, Claude and One Souq (#307) and
+  rules-only (#383), by PASS count on holdout-20.
+- **The same-person limitation is gone** (section 8): no one searched by hand, so the live check does not
+  share a person with a baseline.
+
+**Unchanged.** The frame, the draw (seed 384, 20 per design), the two passes, the outcome categories and
+their precedence, the drift rule and the statistics (Wilson, exact McNemar, paired bootstrap, the claim
+rule and its tie rule).
+
 ## 1. When and who
 
-- **Who:** Hasan. He also did the #382 manual baseline; see section 8.
-- **After the #382 baseline is finished**, so he stays blind to TechScout's answers while searching by
-  hand. `eval/live_check_sample.py draw` refuses to run until the baseline has all 20 records.
+- **Who:** Hasan.
 - **After the #289 run records are committed** (`acceptance/scout/eval-289/runs/sol62.jsonl.gz`).
 - **Within 48 hours of the #289 runs**, by **2 December 2026, 14:00 UTC**. Each check has its UTC time.
   A check after the window is kept and flagged.
@@ -110,13 +138,13 @@ confirmable, each with a **Wilson 95% interval** (`wilson()`, z = 1.96). Also by
 `alternative`). The wrong-accept rate for #381's T4 (offers the accept-or-review rule classifies accept
 that the live check finds wrong) is reported the same way.
 
-**Task level on holdout-20.** Per arm: A, C, manual (#382), rules (#383) and each #307 arm (One Souq
-search, One Souq AI, ChatGPT, Claude): PASS, PARTIAL, FAIL and misleading from the final blind grade,
+**Task level on holdout-20.** Per arm: A, C, rules-only (#383) and each #307 arm (One Souq search, One
+Souq AI, ChatGPT, Claude): PASS, PARTIAL, FAIL and misleading from the final blind grade,
 over 20 attempted, with Wilson 95% intervals on the PASS rate. A request an arm did not answer, or whose
 answer is ungraded, counts as a non-PASS in its denominator of 20.
 
 **Paired comparison.** Between the design chosen in #308 and the **best baseline**, the baseline arm with
-the most PASS on holdout-20 (if several tie, each tied arm, and a claim must hold against every one).
+the most PASS on holdout-20 among ChatGPT, Claude and One Souq (#307) and rules-only (#383) (if several tie, each tied arm, and a claim must hold against every one).
 Per request, PASS or not for each arm:
 
 - **Primary: exact McNemar test**, two-sided, on the discordant requests (b = design PASS and baseline
@@ -152,11 +180,6 @@ opens each sampled URL once, as a visitor, under the robots and workload rules i
 
 ## 8. Limitations
 
-- **Same person as the #382 baseline.** The issue preferred someone else when possible; the owner of both
-  is Hasan (recorded on #384). The order (baseline first, enforced by the tool) keeps the baseline blind,
-  but the live check is not independent of the baseline searcher. It is mostly mechanical: price, stock,
-  condition and variant are read off the page in pass 1 before the claims are seen, and compared by the
-  rules above.
 - **Time since the run.** Up to 48 hours pass between a run and its check; the drift rule separates what it
   can, and stock changes cannot be dated.
 - **Sample size.** 20 offers per design gives Wilson intervals of up to about ±20 percentage points; the intervals
