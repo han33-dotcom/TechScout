@@ -1,0 +1,979 @@
+{
+ "issue": 289,
+ "locked_at": "2026-11-30T13:54:55+00:00",
+ "candidate_commit": "6a14f7cb046d4e298905a5a75e7437318c7587c5",
+ "working_tree_clean": true,
+ "prompts": {
+  "agent": "scout-4",
+  "pipeline": "scout-pipeline-4",
+  "terms": "scout-terms-1"
+ },
+ "limits": {
+  "max_turns": 7,
+  "research_until_s": 62.0,
+  "final_by_s": 92.0,
+  "call_seconds": 25,
+  "search_seconds": 9.0,
+  "search": "catalogue-first (#305): a shop with a fresh snapshot is searched there, others live",
+  "ledger": "shared buyer job per run (120 s window, USD 1 cap)"
+ },
+ "models": {
+  "sol62": {
+   "config": "var/inference-sol62.json",
+   "model": "openai/gpt-6.2-sol",
+   "serving_provider": "openai",
+   "effort": "medium",
+   "rates": {
+    "input": "2.0000000",
+    "cached": "0.1000000",
+    "cache_write": "2.5000000",
+    "output": "10.0000000",
+    "request": "0"
+   },
+   "pricing_checked_on": "2026-11-28",
+   "data_collection": "deny",
+   "fallback": "disabled"
+  }
+ },
+ "designs": {
+  "A": "single tool loop (app.scout.agent)",
+  "C": "team, LLM orchestrator and search agent"
+ },
+ "scope": "listed (buyer contract v2: listed prices before VAT and delivery)",
+ "inputs": {
+  "acceptance/scout/requests/eval-20.json": {
+   "sha256": "7a4b908e2087f9e827184012b9dead031b95975ce3f03e174554ad23d57ab05c",
+   "sha256_crlf": "393be3bf06ad180b1d96b0d3c7fc36657396d6c7bf9201d02556afae1ffaca25",
+   "git_blob": "de3bc52f7e7f60b545e0a33809a01fc583c6c048"
+  },
+  "acceptance/scout/requests/holdout-10.json": {
+   "sha256": "d84f47dc580da4d2e757449044db9e0eb100493a3f9f09e078ffbc7c3a74a7bc",
+   "sha256_crlf": "cd2383ced0bd6abddf431ae30f6b04c9cafad82a74b7b3caedca88a8ff507065",
+   "git_blob": "16898a0cd38abf867175a49a82060058835ebf57"
+  },
+  "acceptance/scout/requests/holdout-10b.json": {
+   "sha256": "dbe30dbd16ec3b90461cc45c79cea66bc4e7c4ac285cc9ac0245f4e2466eebe6",
+   "sha256_crlf": "8abc05a6a6bdcbe6ea841459632961d9e217b0b038493865e9e2368572f89f28",
+   "git_blob": "af2c2f5a54167e7db274fecbcc3506036f9a7d8c"
+  },
+  "acceptance/scout/requests/holdout-20.json": {
+   "sha256": "6ff13b2587c634c2c787fa915837959e0bf3759eb38b52523d61a6458b6f473d",
+   "sha256_crlf": "0185995dbed4eca241d9a03c6c950e6b6aaf7f8fbbe5e3a05a1dd4737935bbbe",
+   "git_blob": "5e836c9f8e2262840c1736426e44fae7fbdfae11"
+  }
+ },
+ "expectations": {
+  "acceptance/scout/requests/eval-20-expectations.json": {
+   "sha256": "0ffb488731d2bad5d1acd0c309847e019cac1c7c75f5c4ce7f7c9cded0538763",
+   "sha256_crlf": "a4ed924b985f28378e8ea52ff62f0bf83ffe97af7ffdaa495dcd9c629c70c0fb",
+   "git_blob": "c4884848ec72fdae2cb89457c3adb079343c8201"
+  },
+  "acceptance/scout/requests/holdout-10-expectations.json": {
+   "sha256": "60f5a0cad8b11bfe2c4ddde3c559dae5b55d3208a47d988a77d71e6e2794dd88",
+   "sha256_crlf": "07d15beb598c524ebb248ed72c68dcd41f294f52a31caa97e7d53f6d3b5e649d",
+   "git_blob": "a88ae4e872ffad841965f41145eb20320188f2e9"
+  },
+  "acceptance/scout/requests/holdout-10b-expectations.json": {
+   "sha256": "cef2fa59f16803cd487ab7551f8b108d2679bad8f73351899e1f1ac728000c4e",
+   "sha256_crlf": "0265a56f2a54a0d271baec6881d25a0069f4098aea8690bf4bbc72616ca79d70",
+   "git_blob": "ac4c6158428d17d833dfed82718459b6d3156ab0"
+  }
+ },
+ "published": {
+  "acceptance/scout/requests/eval-20.json": {
+   "sha256": "393be3bf06ad180b1d96b0d3c7fc36657396d6c7bf9201d02556afae1ffaca25",
+   "git_blob": "de3bc52f7e7f60b545e0a33809a01fc583c6c048",
+   "issue": "#281"
+  },
+  "acceptance/scout/requests/eval-20-expectations.json": {
+   "sha256": "a4ed924b985f28378e8ea52ff62f0bf83ffe97af7ffdaa495dcd9c629c70c0fb",
+   "git_blob": "c4884848ec72fdae2cb89457c3adb079343c8201",
+   "issue": "#281"
+  },
+  "acceptance/scout/requests/holdout-10.json": {
+   "sha256": "cd2383ced0bd6abddf431ae30f6b04c9cafad82a74b7b3caedca88a8ff507065",
+   "git_blob": "16898a0cd38abf867175a49a82060058835ebf57",
+   "issue": "#281"
+  },
+  "acceptance/scout/requests/holdout-10-expectations.json": {
+   "sha256": "07d15beb598c524ebb248ed72c68dcd41f294f52a31caa97e7d53f6d3b5e649d",
+   "git_blob": "a88ae4e872ffad841965f41145eb20320188f2e9",
+   "issue": "#281"
+  },
+  "acceptance/scout/requests/holdout-10b.json": {
+   "sha256": "dbe30dbd16ec3b90461cc45c79cea66bc4e7c4ac285cc9ac0245f4e2466eebe6",
+   "git_blob": "af2c2f5a54167e7db274fecbcc3506036f9a7d8c",
+   "issue": "#302"
+  },
+  "acceptance/scout/requests/holdout-10b-expectations.json": {
+   "sha256": "cef2fa59f16803cd487ab7551f8b108d2679bad8f73351899e1f1ac728000c4e",
+   "git_blob": "ac4c6158428d17d833dfed82718459b6d3156ab0",
+   "issue": "#302"
+  },
+  "acceptance/scout/requests/holdout-20.json": {
+   "sha256": "6ff13b2587c634c2c787fa915837959e0bf3759eb38b52523d61a6458b6f473d",
+   "git_blob": "5e836c9f8e2262840c1736426e44fae7fbdfae11",
+   "issue": "#302"
+  }
+ },
+ "shop_directory": {
+  "path": "config/scout-shops.json",
+  "sha256": "88f967912c1eb5750f952990d969adb6e79f293c7e0c63acd5bc521d40740469"
+ },
+ "shops_live": [
+  "abed_tahan",
+  "afif_itani",
+  "as_store",
+  "beirutic",
+  "beytech",
+  "classic_phones",
+  "compuline",
+  "compuone",
+  "corex",
+  "dr_pc",
+  "electroslab",
+  "expert_mobile",
+  "gamma",
+  "ifixlb",
+  "isolvedit",
+  "istore_plus",
+  "istyle_lebanon",
+  "itpromax",
+  "itworks",
+  "jak_computer",
+  "karizma",
+  "kaystore",
+  "lebanon_stores",
+  "m2",
+  "macrotronics",
+  "martix",
+  "mediatech",
+  "microcity",
+  "mobileleb",
+  "mt_store_xiaomi",
+  "najem_star",
+  "outgeeked",
+  "phonefinity",
+  "primeleb",
+  "safa",
+  "sbeity",
+  "souq_961",
+  "tech_zone",
+  "technodel",
+  "wincell",
+  "zaytoun"
+ ],
+ "shop_flags": {
+  "trial": [
+   "antoine_online",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "hamdan_electronics",
+   "laptops_king",
+   "lordcell",
+   "phonehub"
+  ],
+  "nightly_refresh_off": [
+   "tech_zone"
+  ],
+  "disabled": [
+   "amhaz",
+   "ayoub_computers",
+   "carrefour_lb",
+   "class_cellulars",
+   "dslr_zone",
+   "expert_zone",
+   "gcs",
+   "hicart",
+   "lebtech",
+   "mojitech",
+   "pcandparts",
+   "syscom"
+  ]
+ },
+ "catalogue": {
+  "run_id": "20261130T105604Z-20de33",
+  "mode": "daily",
+  "trigger": "schedule",
+  "started_at": "2026-11-30T10:56:04.857391+00:00",
+  "finished_at": "2026-11-30T11:11:58.721757+00:00",
+  "pinned_before_lock": false,
+  "folder": "var/scout-catalog",
+  "shops": {
+   "abed_tahan": {
+    "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+    "rows": 8726,
+    "priced": 8726,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:33+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "afif_itani": {
+    "sha256": "10c7aa78ed9e4fe63351c73488b46230f5dbcf4ef29942399f6a73b51e006037",
+    "rows": 1954,
+    "priced": 1954,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:57:52+00:00",
+    "age_hours_at_lock": 3.0
+   },
+   "antoine_online": {
+    "sha256": "488952068ce4a9105a766df163a613c1fb6a0187e039afae4477b58f0224b842",
+    "rows": 79660,
+    "priced": 2945,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:43+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "as_store": {
+    "sha256": "c0bb2857bed1b3f0571a2fbbc74cac5f7ef4f9936ea37a16d62180b99be49098",
+    "rows": 378,
+    "priced": 378,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:10:28+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "beirutic": {
+    "sha256": "2cd5ff9c6dd6a9ede3ecfaf8bbcaab43b7ddee93d4cb6581fd1fffcfd40b08f0",
+    "rows": 2143,
+    "priced": 2143,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:57:55+00:00",
+    "age_hours_at_lock": 3.0
+   },
+   "beytech": {
+    "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+    "rows": 12050,
+    "priced": 12050,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:02:28+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "classic_phones": {
+    "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+    "rows": 3768,
+    "priced": 3767,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:50+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "compuline": {
+    "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+    "rows": 378,
+    "priced": 378,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:59:11+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "compuone": {
+    "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+    "rows": 778,
+    "priced": 778,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:57:31+00:00",
+    "age_hours_at_lock": 3.0
+   },
+   "corex": {
+    "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+    "rows": 1501,
+    "priced": 1501,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:02:48+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "dr_pc": {
+    "sha256": "f61b446fa8ccf7a1ef9d729493a1e779d5f5041522ddc96f6a9adf9ef84e6f59",
+    "rows": 700,
+    "priced": 700,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:57:33+00:00",
+    "age_hours_at_lock": 3.0
+   },
+   "electroslab": {
+    "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+    "rows": 2539,
+    "priced": 2538,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:10:19+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "expert_mobile": {
+    "sha256": "8a6fbff6cf2a43b7c3f3aa9a87fbdf3cb6a1870e363df8134d38e33d9e813f27",
+    "rows": 160,
+    "priced": 160,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:58:04+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "gadget_lb": {
+    "sha256": "b7ff11e94f9041665774a06f565af957b033da5c58129713f2e11783fc4a9a68",
+    "rows": 918,
+    "priced": 425,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:38+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "gamers_stop_lb": {
+    "sha256": "7bcc119dcaae7dea6598e98a1b8c7a07b9cec5a214fdf01cea325417943a897a",
+    "rows": 260,
+    "priced": 260,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:06:14+00:00",
+    "age_hours_at_lock": 2.8
+   },
+   "gamma": {
+    "sha256": "eb8de2f9eb909e4e53d4d2681eeffe3574ba6819c91d1e77c1266cf48de7f148",
+    "rows": 1245,
+    "priced": 1245,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:58:07+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "hamdan_electronics": {
+    "sha256": "0a589239db7cfacb77becdeab030b6cbdb3b100356ec8b1f84f033253ea12cd6",
+    "rows": 257,
+    "priced": 257,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:06:04+00:00",
+    "age_hours_at_lock": 2.8
+   },
+   "ifixlb": {
+    "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+    "rows": 1233,
+    "priced": 1233,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:57:43+00:00",
+    "age_hours_at_lock": 3.0
+   },
+   "isolvedit": {
+    "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+    "rows": 2169,
+    "priced": 2169,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:35+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "istore_plus": {
+    "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+    "rows": 1087,
+    "priced": 1087,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:11:20+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "istyle_lebanon": {
+    "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+    "rows": 1319,
+    "priced": 1319,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:10:37+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "itpromax": {
+    "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+    "rows": 3272,
+    "priced": 3272,
+    "fresh": false,
+    "fetched_at": "2026-11-30T02:05:20+00:00",
+    "age_hours_at_lock": 11.8
+   },
+   "itworks": {
+    "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+    "rows": 2905,
+    "priced": 2905,
+    "fresh": false,
+    "fetched_at": "2026-11-30T02:00:39+00:00",
+    "age_hours_at_lock": 11.9
+   },
+   "jak_computer": {
+    "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+    "rows": 2294,
+    "priced": 2294,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:32+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "karizma": {
+    "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+    "rows": 761,
+    "priced": 761,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:34+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "kaystore": {
+    "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+    "rows": 8927,
+    "priced": 8927,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:00:11+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "laptops_king": {
+    "sha256": "bdc5cfe8c2928daae1ac0e2c5b4617ad42e8cee148fb75684c5b74778a3e99ec",
+    "rows": 633,
+    "priced": 427,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:34+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "lebanon_stores": {
+    "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+    "rows": 637,
+    "priced": 637,
+    "fresh": false,
+    "fetched_at": "2026-11-30T01:47:28+00:00",
+    "age_hours_at_lock": 12.1
+   },
+   "lebtech": {
+    "sha256": "9664854a11a049f812b172bfec9623a18dadc120c0e8e7e7d28f991c51561911",
+    "rows": 1127,
+    "priced": 0,
+    "fresh": false,
+    "fetched_at": "2026-11-29T21:25:15+00:00",
+    "age_hours_at_lock": 16.5
+   },
+   "lordcell": {
+    "sha256": "81bfcbc498ebf375263865fc97e1a10ca202ed0c3a06b6f29e6309dafc4d531e",
+    "rows": 924,
+    "priced": 415,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:31+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "m2": {
+    "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+    "rows": 1499,
+    "priced": 1499,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:58:04+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "macrotronics": {
+    "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+    "rows": 3348,
+    "priced": 3348,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:32+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "martix": {
+    "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+    "rows": 1676,
+    "priced": 1676,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:05:52+00:00",
+    "age_hours_at_lock": 2.8
+   },
+   "mediatech": {
+    "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+    "rows": 2145,
+    "priced": 2145,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:59:23+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "microcity": {
+    "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+    "rows": 1007,
+    "priced": 1007,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:02:14+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "mobileleb": {
+    "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+    "rows": 10197,
+    "priced": 9722,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:36+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "mt_store_xiaomi": {
+    "sha256": "693df833646d02de778b1d290ddbfb8f20f9e28a19da54bf3820605a89e8049b",
+    "rows": 397,
+    "priced": 397,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:59:18+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "najem_star": {
+    "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+    "rows": 10548,
+    "priced": 10548,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:03:37+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "outgeeked": {
+    "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+    "rows": 4993,
+    "priced": 4993,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:33+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "phonehub": {
+    "sha256": "00981733707d8df293684e9d3bcc6e26d08e85eb7b2eaf352e501c49cf1b7382",
+    "rows": 166,
+    "priced": 166,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:02:53+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "primeleb": {
+    "sha256": "44eff469b9f072e16bb3f2d763a21c9c7cd019402c8d18402f8ebf8b8e381185",
+    "rows": 256,
+    "priced": 256,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:58:44+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "safa": {
+    "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+    "rows": 474,
+    "priced": 474,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:59:28+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "sbeity": {
+    "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+    "rows": 1040,
+    "priced": 1040,
+    "fresh": true,
+    "fetched_at": "2026-11-30T10:58:03+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "souq_961": {
+    "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+    "rows": 2524,
+    "priced": 2523,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:31+00:00",
+    "age_hours_at_lock": 2.7
+   },
+   "tech_zone": {
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "rows": 3768,
+    "priced": 2513,
+    "fresh": false,
+    "fetched_at": "2026-11-29T19:03:33+00:00",
+    "age_hours_at_lock": 18.9
+   },
+   "technodel": {
+    "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+    "rows": 12396,
+    "priced": 12396,
+    "fresh": false,
+    "fetched_at": "2026-11-30T01:46:48+00:00",
+    "age_hours_at_lock": 12.1
+   },
+   "wincell": {
+    "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+    "rows": 453,
+    "priced": 453,
+    "fresh": true,
+    "fetched_at": "2026-11-30T11:00:55+00:00",
+    "age_hours_at_lock": 2.9
+   },
+   "zaytoun": {
+    "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+    "rows": 22199,
+    "priced": 3499,
+    "fresh": false,
+    "fetched_at": "2026-11-30T11:11:35+00:00",
+    "age_hours_at_lock": 2.7
+   }
+  },
+  "rows": 223789,
+  "coverage": 0.976,
+  "min_coverage": 0.9,
+  "live_without_snapshot": [
+   "phonefinity"
+  ],
+  "snapshot_not_live": [
+   "antoine_online",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "hamdan_electronics",
+   "laptops_king",
+   "lebtech",
+   "lordcell",
+   "phonehub"
+  ],
+  "max_age_hours": 36.0,
+  "search_max_age_hours": 44.0,
+  "window_hours": 8,
+  "stale_at_lock": [],
+  "fresh_only_by_window": [],
+  "selected_by": "run id",
+  "skipped_partial_runs": []
+ },
+ "catalogue_runs_in_progress": [],
+ "runs": 80,
+ "order": [
+  {
+   "n": 1,
+   "set": "eval-20",
+   "id": "E01",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 2,
+   "set": "eval-20",
+   "id": "E02",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 3,
+   "set": "eval-20",
+   "id": "E03",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 4,
+   "set": "eval-20",
+   "id": "E04",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 5,
+   "set": "eval-20",
+   "id": "E05",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 6,
+   "set": "eval-20",
+   "id": "E06",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 7,
+   "set": "eval-20",
+   "id": "E07",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 8,
+   "set": "eval-20",
+   "id": "E08",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 9,
+   "set": "eval-20",
+   "id": "E09",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 10,
+   "set": "eval-20",
+   "id": "E10",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 11,
+   "set": "eval-20",
+   "id": "E11",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 12,
+   "set": "eval-20",
+   "id": "E12",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 13,
+   "set": "eval-20",
+   "id": "E13",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 14,
+   "set": "eval-20",
+   "id": "E14",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 15,
+   "set": "eval-20",
+   "id": "E15",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 16,
+   "set": "eval-20",
+   "id": "E16",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 17,
+   "set": "eval-20",
+   "id": "E17",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 18,
+   "set": "eval-20",
+   "id": "E18",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 19,
+   "set": "eval-20",
+   "id": "E19",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 20,
+   "set": "eval-20",
+   "id": "E20",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 21,
+   "set": "holdout-10",
+   "id": "H01",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 22,
+   "set": "holdout-10",
+   "id": "H02",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 23,
+   "set": "holdout-10",
+   "id": "H03",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 24,
+   "set": "holdout-10",
+   "id": "H04",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 25,
+   "set": "holdout-10",
+   "id": "H05",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 26,
+   "set": "holdout-10",
+   "id": "H06",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 27,
+   "set": "holdout-10",
+   "id": "H07",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 28,
+   "set": "holdout-10",
+   "id": "H08",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 29,
+   "set": "holdout-10",
+   "id": "H09",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 30,
+   "set": "holdout-10",
+   "id": "H10",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 31,
+   "set": "holdout-10b",
+   "id": "H11",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 32,
+   "set": "holdout-10b",
+   "id": "H12",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 33,
+   "set": "holdout-10b",
+   "id": "H13",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 34,
+   "set": "holdout-10b",
+   "id": "H14",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 35,
+   "set": "holdout-10b",
+   "id": "H15",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 36,
+   "set": "holdout-10b",
+   "id": "H16",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 37,
+   "set": "holdout-10b",
+   "id": "H17",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 38,
+   "set": "holdout-10b",
+   "id": "H18",
+   "designs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "n": 39,
+   "set": "holdout-10b",
+   "id": "H19",
+   "designs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "n": 40,
+   "set": "holdout-10b",
+   "id": "H20",
+   "designs": [
+    "C",
+    "A"
+   ]
+  }
+ ],
+ "order_rule": "eval-20 E01-E20 then holdout-20 (holdout-10 H01-H10, holdout-10b H11-H20), in file order. Each request runs designs A and C back to back on sol62; the design order alternates from one request to the next (A first on odd n).",
+ "rule": "Run on this commit with no code, prompt, shop directory or catalogue change and no catalogue run or shop addition until all 80 runs finish. The expectations files are read only after that.",
+ "smoke_test": "development request D08 on A and C with sol62, on the locked commit and the pinned catalogue, before the first scored run; not scored"
+}
