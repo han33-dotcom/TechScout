@@ -203,7 +203,7 @@ python -m unittest tests.test_scout -v       # offline: synthetic shops, scripte
 ### Daily catalogue store (#304)
 
 The shop indexes in `var/scout-catalog/` are refreshed every day by the `Catalogue` workflow
-(`.github/workflows/catalog.yml`, 01:00 UTC, 03:00 Beirut in winter) and kept in the team's private
+(`.github/workflows/catalog.yml`, 01:17 UTC, 03:17 Beirut in winter) and kept in the team's private
 catalogue database on Neon, separate from the ledger. Each run downloads the latest snapshots, runs
 `python -m app.scout.catalog refresh`, uploads every shop file as a snapshot of the run
 (`app/scout/catalog_store.py`: gzip-compressed, SHA-256 of the exact file, row and priced counts), runs

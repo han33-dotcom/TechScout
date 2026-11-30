@@ -494,7 +494,7 @@ class Workflow(unittest.TestCase):
 
     def test_schedule_inputs_and_secret_handling(self):
         text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
-        self.assertIn("cron: '0 1 * * *'", text_)
+        self.assertIn("cron: '17 1 * * *'", text_)
         self.assertIn('workflow_dispatch', text_)
         self.assertIn('options: [daily, catch-up]', text_)
         self.assertIn('python-version: "3.11"', text_)
