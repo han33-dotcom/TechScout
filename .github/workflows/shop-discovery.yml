@@ -4,10 +4,13 @@ name: Shop discovery
 # directories, team suggestions and searches, and runs each one through the admission contract
 # (app/scout/admission.py). Shops that pass are proposed on trial in a pull request; failed and unclear ones
 # get shop-review issues. Paid searches are booked in the shared ledger (weekly cap of 100).
-# Manual dispatch only until one supervised live round has been reviewed; the weekly schedule is added then.
+# Weekly on Mondays at 09:00 UTC (11:00 Beirut), well clear of the catalogue's run hours (00:50-02:45 UTC),
+# after the supervised live round of 30 Nov 2026 (#434). A scheduled round is live with the default limits.
 # While an evaluation lock is active (`catalog_store eval-lock`), the run skips cleanly.
 # Logs and the summary show counts only: never keys or connection strings.
 on:
+  schedule:
+    - cron: '0 9 * * 1'
   workflow_dispatch:
     inputs:
       mode:
@@ -22,7 +25,7 @@ on:
         description: 'candidates read through the admission contract'
         default: '40'
 
-run-name: ${{ format('Shop discovery ({0})', inputs.mode) }}
+run-name: ${{ format('Shop discovery ({0})', inputs.mode || 'weekly, live') }}
 
 permissions:
   contents: write
@@ -37,9 +40,9 @@ jobs:
       group: shop-discovery
       cancel-in-progress: false
     env:
-      MODE: ${{ inputs.mode }}
-      MAX_SEARCHES: ${{ inputs.max_searches }}
-      MAX_COLLECT: ${{ inputs.max_collect }}
+      MODE: ${{ inputs.mode || 'live' }}
+      MAX_SEARCHES: ${{ inputs.max_searches || '60' }}
+      MAX_COLLECT: ${{ inputs.max_collect || '40' }}
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
       TECHSCOUT_ACCOUNTING_URL: ${{ secrets.TECHSCOUT_ACCOUNTING_URL }}
       TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
@@ -72,7 +75,7 @@ jobs:
           echo "locked=false" >> "$GITHUB_OUTPUT"
       - name: Are the ledger and search settings present?
         # Every paid search and shop read is booked in the shared ledger: without it nothing is sent (fail-closed).
-        if: steps.lock.outputs.locked == 'false' && inputs.mode == 'live'
+        if: steps.lock.outputs.locked == 'false' && env.MODE == 'live'
         run: |
           missing=""
           for name in TECHSCOUT_ACCOUNTING_URL TECHSCOUT_ACCOUNTING_PROJECT BRAVE_SEARCH_API_KEY BRAVE_USD_PER_SEARCH; do

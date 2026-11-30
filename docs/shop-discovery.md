@@ -32,8 +32,11 @@ Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries
    - **Failed or unclear:** one `shop-review` issue per candidate, with the check table and the sources
      that found it. At most `--max-issues` (15) issues are opened per round; the report lists the rest.
      Any team member may approve (through `approved.json`, for the waivable checks only) or reject.
-   - **Retry:** the shop's robots.txt answered with a rate limit or similar. That is not a verdict, so no
-     issue is opened and the shop is collected again in a later round.
+   - **Retry:** the shop's robots.txt answered with a rate limit or similar, or the shared ledger refused the
+     read (for example when the day's `catalogue` scope is used up). That is not a verdict, so no issue is
+     opened and the shop is collected again in a later round. After a ledger refusal the round stops reading
+     shops and defers the remaining candidates. A round with `--max-searches 0` re-checks the directory
+     candidates without spending searches.
 
 ## Sources
 
@@ -94,8 +97,9 @@ python -m app.scout.discovery --live [--max-searches 40] [--serp-max 12] [--max-
   optionally `SERPAPI_API_KEY` with `SERPAPI_USD_PER_SEARCH`. It also needs a `gh` login, used to list
   `shop-review` and `shop-suggestion` issues and to open the PR and issues. With `--no-publish` it only
   writes the report.
-- The **workflow** (`Shop discovery`) is manual-dispatch only until one supervised live round has been
-  reviewed on #434; the weekly schedule is added after that. It uses the repository's secrets and
+- The **workflow** (`Shop discovery`) runs weekly on Mondays at 09:00 UTC as a live round with the default
+  limits. It was added after the supervised live round of 30 Nov 2026 (results on #434). It can also be
+  dispatched by hand, as a dry run or a live round. It uses the repository's secrets and
   variables, uploads the report as an artifact and writes counts to the job summary. A pull request opened
   with the workflow's own token does not start CI by GitHub's rule. A team member starts the
   `shop-admission` check by closing and reopening the PR.
