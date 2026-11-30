@@ -1,0 +1,119 @@
+{
+ "replay_of": {
+  "file": "acceptance/scout/eval-20/runs/sol62.jsonl.gz",
+  "model": "sol62",
+  "arm": "B",
+  "id": "E09",
+  "run_id": "scout-e09-b-20261128T230510",
+  "prompt_version": "scout-2"
+ },
+ "checker_commit": "24505613a0d6ba6881c5b7992c86b2521411f4a8",
+ "checker_module": "app/scout/verify.py",
+ "request": {
+  "id": "E09",
+  "text": "New gaming laptop with an RTX 4060, up to $1,200.",
+  "category": "laptop",
+  "run_id": "scout-e09-b-20261128T230510"
+ },
+ "request_kind": "needs",
+ "pages_read": [
+  {
+   "recorded_obs": "P1",
+   "replay_obs": "P1",
+   "url": "https://martix.replay.test/products/asus-tuf-gaming-f15-fx507vv-intel-core-i7-13620h-16gb-1tb-nvme-15-6-inch-fhd-144hz-nvidia-geforce-rtx-4060-8gb-w11-mecha-gray-4f10bd",
+   "price": [
+    "1200.00"
+   ],
+   "recorded_price": [
+    "1200.00"
+   ]
+  },
+  {
+   "recorded_obs": "P2",
+   "replay_obs": "P2",
+   "url": "https://mediatech.replay.test/product/lenovo-loq-15-83dx00f1pb/",
+   "price": [
+    "975.00"
+   ],
+   "recorded_price": [
+    "975.00"
+   ]
+  },
+  {
+   "recorded_obs": "P3",
+   "replay_obs": "P3",
+   "url": "https://itpromax.replay.test/en/p/lenovo-laptop-legion-5-i9-14900hx-58ghz-32gb-ddr5-1tb-nvme-nvidia-rtx-4060-16",
+   "price": [
+    "5.19"
+   ],
+   "recorded_price": [
+    "5.19"
+   ]
+  },
+  {
+   "recorded_obs": "P4",
+   "replay_obs": "P4",
+   "url": "https://technodel.replay.test/product/acer-nitro-v-16-nhu5eaa005-intel-core-7-240h-512gb-ssd-16gb-ddr5-160-1920x1200-nvidia-geforce-rtx-5060-8gb-obsidian-blac",
+   "price": [
+    "1430.00"
+   ],
+   "recorded_price": [
+    "1430.00"
+   ]
+  }
+ ],
+ "claims_not_checked": [],
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Martix Stores",
+   "price": "1200.00",
+   "currency": "USD",
+   "identity": "exact",
+   "condition": "new",
+   "complete": true,
+   "gaps": []
+  },
+  {
+   "tier": "best",
+   "shop": "IT Promax",
+   "price": "5.19",
+   "currency": "USD",
+   "identity": "exact",
+   "condition": "new",
+   "complete": false,
+   "gaps": [
+    "USD 5.19 is not a believable price for this product; it may be a placeholder"
+   ]
+  },
+  {
+   "tier": "rejected",
+   "shop": "Mediatech",
+   "price": "975.00",
+   "currency": "USD",
+   "identity": "near",
+   "condition": "unknown",
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ]
+  },
+  {
+   "tier": "rejected",
+   "shop": "Technodel",
+   "price": "1430.00",
+   "currency": "USD",
+   "identity": "near",
+   "condition": "new",
+   "complete": false,
+   "gaps": []
+  }
+ ],
+ "verified": [
+  "Martix Stores USD 1200.00"
+ ],
+ "recorded_verified": [
+  "IT Promax USD 5.19",
+  "Martix Stores USD 1200.00"
+ ]
+}

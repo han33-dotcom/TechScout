@@ -1,0 +1,155 @@
+{
+ "replay_of": {
+  "file": "acceptance/scout/eval-20/runs/sol62.jsonl.gz",
+  "model": "sol62",
+  "arm": "B",
+  "id": "E18",
+  "run_id": "scout-e18-b-20261128T235409",
+  "prompt_version": "scout-2"
+ },
+ "checker_commit": "716bbd2da3099dd7d845220552202751356d23e6",
+ "checker_module": "app/scout/verify.py",
+ "request": {
+  "id": "E18",
+  "text": "How much are the new Samsung Galaxy Buds3 Pro?",
+  "category": "audio",
+  "run_id": "scout-e18-b-20261128T235409"
+ },
+ "request_kind": "exact",
+ "pages_read": [
+  {
+   "recorded_obs": "P1",
+   "replay_obs": "P1",
+   "url": "https://itpromax.replay.test/en/p/samsung-galaxy-buds-3-fe",
+   "price": [
+    "80.00"
+   ],
+   "recorded_price": [
+    "80.00"
+   ]
+  },
+  {
+   "recorded_obs": "P2",
+   "replay_obs": "P2",
+   "url": "https://kaystore.replay.test/product/samsung-galaxy-buds3-pro/",
+   "price": [
+    "131.00"
+   ],
+   "recorded_price": [
+    "131.00"
+   ]
+  },
+  {
+   "recorded_obs": "P3",
+   "replay_obs": "P3",
+   "url": "https://itworks.replay.test/products/samsung-galaxy-buds3-pro",
+   "price": [
+    "137.20"
+   ],
+   "recorded_price": [
+    "137.20"
+   ]
+  },
+  {
+   "recorded_obs": "P4",
+   "replay_obs": "P4",
+   "url": "https://technodel.replay.test/product/samsung-galaxy-buds-4-pro-2",
+   "price": [
+    "150.00"
+   ],
+   "recorded_price": [
+    "150.00"
+   ]
+  },
+  {
+   "recorded_obs": "P5",
+   "replay_obs": "P5",
+   "url": "https://martix.replay.test/products/samsung-galaxy-buds3-pro-true-wireless-earbuds",
+   "price": [
+    "20.00"
+   ],
+   "recorded_price": [
+    "20.00"
+   ]
+  },
+  {
+   "recorded_obs": "P6",
+   "replay_obs": "P6",
+   "url": "https://souq-961.replay.test/products/soundcore-by-anker-liberty-3-pro-true-wireless-noise-cancelling-earbuds",
+   "price": [
+    "90.00"
+   ],
+   "recorded_price": [
+    "90.00"
+   ]
+  }
+ ],
+ "claims_not_checked": [
+  "P6: judged a different product"
+ ],
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "KAYSTORE",
+   "price": "131.00",
+   "currency": "USD",
+   "identity": "exact",
+   "condition": "unknown",
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ]
+  },
+  {
+   "tier": "best",
+   "shop": "ITWorks Lebanon",
+   "price": "137.20",
+   "currency": "USD",
+   "identity": "exact",
+   "condition": "new",
+   "complete": true,
+   "gaps": []
+  },
+  {
+   "tier": "best",
+   "shop": "Martix Stores",
+   "price": "20.00",
+   "currency": "USD",
+   "identity": "exact",
+   "condition": "new",
+   "complete": false,
+   "gaps": [
+    "the price is far below the other shops (typically USD 134.10); check that it is the genuine product"
+   ]
+  },
+  {
+   "tier": "alternative",
+   "shop": "IT Promax",
+   "price": "80.00",
+   "currency": "USD",
+   "identity": "near",
+   "condition": "new",
+   "complete": false,
+   "gaps": []
+  },
+  {
+   "tier": "alternative",
+   "shop": "Technodel",
+   "price": "150.00",
+   "currency": "USD",
+   "identity": "near",
+   "condition": "new",
+   "complete": false,
+   "gaps": []
+  }
+ ],
+ "verified": [
+  "KAYSTORE USD 131.00",
+  "ITWorks Lebanon USD 137.20"
+ ],
+ "recorded_verified": [
+  "Martix Stores USD 20.00",
+  "KAYSTORE USD 131.00",
+  "ITWorks Lebanon USD 137.20"
+ ]
+}
