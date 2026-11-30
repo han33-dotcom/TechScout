@@ -283,7 +283,7 @@ class FakeCatalog:
 class HostedDemoTests(unittest.TestCase):
     """The hosted demo (#331, #396): public origin, passcode, catalogue refresh and start-up settings."""
     PASSCODE = 'grader-passcode-2026'
-    ORIGIN = 'https://techscout-demo.fly.dev'
+    ORIGIN = 'https://demo.example.org'
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -305,7 +305,7 @@ class HostedDemoTests(unittest.TestCase):
         self.assertEqual(ok.status_code, 200)
         wait(client, ok.json()['run_id'])
         self.assertEqual(client.post('/api/runs', json=dict(text='sony headphones'),
-                                     headers={'origin': 'http://techscout-demo.fly.dev'}).status_code, 403)
+                                     headers={'origin': 'http://demo.example.org'}).status_code, 403)
         self.assertEqual(client.get('/', headers={'host': 'attacker.example'}).status_code, 403)
 
     def test_passcode_is_required_on_every_route(self):
@@ -360,7 +360,7 @@ class HostedDemoTests(unittest.TestCase):
                                       TECHSCOUT_DEMO_ORIGIN=self.ORIGIN + '/', TECHSCOUT_CATALOG_URL='postgresql://x'))
         self.assertEqual((hosted['host'], hosted['port'], hosted['public_origin']), ('0.0.0.0', 8080, self.ORIGIN))
         self.assertTrue(hosted['refresh_catalog'])
-        for bad in ('techscout-demo.fly.dev', 'https://a.example/path', 'https://user@a.example', 'ftp://a.example'):
+        for bad in ('demo.example.org', 'https://a.example/path', 'https://user@a.example', 'ftp://a.example'):
             with self.assertRaises(ValueError, msg=bad):
                 server.public_origin_parts(bad)
 

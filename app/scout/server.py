@@ -510,7 +510,7 @@ def public_origin_parts(origin: str) -> str:
     parts = urlsplit(origin.strip())
     if (parts.scheme not in ('http', 'https') or not parts.netloc or parts.path not in ('', '/')
             or parts.query or parts.fragment or '@' in parts.netloc):
-        raise ValueError(f'{ORIGIN_ENV} must be an origin such as https://techscout-demo.fly.dev')
+        raise ValueError(f'{ORIGIN_ENV} must be an origin such as https://demo.example.org')
     return f'{parts.scheme}://{parts.netloc.lower()}'
 
 
