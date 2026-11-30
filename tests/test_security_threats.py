@@ -720,6 +720,11 @@ class NonDirectorySellerTests(SecurityCase):
                                                          '- seller.example: Sony WH-CH520 - USD 30.00'])
         excluded = verify.CheckedOffer(**{**card.__dict__, 'tier': 'rejected'})
         self.assertEqual(buyer_listing_note([excluded], 'en'), '')
+        sold_out = verify.CheckedOffer(**{**card.__dict__, 'in_stock': False})
+        for lang in ('en', 'ar', 'arabizi'):
+            with self.subTest(lang=lang, stock=False):
+                self.assertEqual(buyer_listing_note([sold_out], lang).splitlines()[-1],
+                                 f"- seller.example: Sony WH-CH520 - USD 30.00 ({TEXT['buyer_listing_out_of_stock'][lang]})")
 
     def test_the_checker_keeps_an_outside_offer_below_directory_offers_in_every_tier(self):
         """check_offers itself (the guard #368 relies on): an outside offer over the buyer's maximum stays rejected

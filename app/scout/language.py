@@ -185,6 +185,12 @@ TEXT = {
         'arabizi': ("El link li ba3atto, men bayya3 TechScout ma raja3o (mesh tawsiye: ma t2akkadna mn el tajer, "
                     "wen mawjoud w iza el stock 7a2i2i):"),
     },
+    # Appended to a buyer-link row (#438) when the page read in this run showed the item out of stock.
+    'buyer_listing_out_of_stock': {
+        'en': 'out of stock on its page',
+        'ar': 'غير متوفر حسب صفحته',
+        'arabizi': 'mesh mawjoud 7asab el page',
+    },
     'searched_live': {
         'en': 'Searched live: no fresh catalogue for {shops}.',
         'ar': 'تم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: {shops}.',

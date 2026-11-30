@@ -538,7 +538,8 @@ def buyer_listing_note(offers: list[CheckedOffer], lang: str = 'en') -> str:
     for o in shown[:3]:
         variant = f' ({o.variant})' if o.variant and o.variant not in ('Default Title', o.title) else ''
         amount = f'{o.currency or ""} {o.price}'.strip() if o.price is not None else 'no price published'
-        lines.append(f'- {o.shop}: {o.title[:90]}{variant} - {amount}')
+        stock = f" ({t('buyer_listing_out_of_stock', lang)})" if o.in_stock is False else ''
+        lines.append(f'- {o.shop}: {o.title[:90]}{variant} - {amount}{stock}')
     return '\n' + t('buyer_listing', lang) + '\n' + '\n'.join(lines)
 
 
