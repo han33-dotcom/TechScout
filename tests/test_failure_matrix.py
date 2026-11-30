@@ -755,7 +755,7 @@ class RefreshKilledMidShop(LedgerCase):
         report, errors = cs.read_report(lines)
         published = self.store.publish(self.cache, report=report, report_errors=errors, run_id=store_run,
                                        now=self.wall)
-        alerts = health.check_run(self.store, store_run)
+        alerts = health.check_run(self.store, store_run, directory=[PAGEY, STEADY])   # as main() loads it
         return SimpleNamespace(run=store_run, report=report, raw=raw, alerts=alerts, killed=killed, published=published,
                                web=w, booking=booking)
 
@@ -826,17 +826,19 @@ class RefreshKilledMidShop(LedgerCase):
         self.assertEqual(len(fetched['rows']), 12)
         self.assertEqual(len(self.store.snapshots(shop_id='pagey')), 3)
 
-    @unittest.expectedFailure
     def test_health_check_reports_the_shop_killed_mid_refresh(self):
         """V2b. The killed shop has no report line (the process died before writing it), so publish records
-        it as "not in report", and check_run raises no alert for it while the other shop reported ok.
-        Expected: a read_status alert for the killed shop. Actual: none (#408, under #365)."""
+        it as "not in report". The health check raises a read_status alert for it, with value "not in report",
+        while the other shop reported ok (#408, under #365)."""
         self.nightly('n1', SitemapShop('pagey.example', 12), SitemapShop('steady.example', 4))
         self.wall = START + timedelta(days=1)
         killed = self.nightly('n2', SitemapShop('pagey.example', 12, kill_after=7), SitemapShop('steady.example', 4))
         self.assertTrue(killed.killed)
         self.assertEqual(self.store.run(killed.run)['shops']['pagey']['status'], 'not in report')
-        self.assertIn(('pagey', 'read_status'), {(a.shop_id, a.check) for a in killed.alerts})
+        self.assertEqual([(a.shop_id, a.check, a.value) for a in killed.alerts],
+                         [('pagey', 'read_status', 'not in report')])
+        self.assertEqual(json.loads(killed.alerts[0].line()),
+                         dict(shop_id='pagey', check='read_status', value='not in report', run_id=killed.run))
 
     def test_a_hard_kill_keeps_the_last_periodic_save_and_over_books_at_most_one_block(self):
         """V2d. The process is killed outright (SIGKILL after a step timeout): no exception handler, no

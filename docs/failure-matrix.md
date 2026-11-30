@@ -20,8 +20,9 @@ python -m unittest discover -s tests -p test_failure_matrix.py -v
 ```
 
 **Actual behaviour** below is what the tests observed on `main` at 87384f7 (30 Nov 2026), not what the design
-intends. Two tests fail on purpose: they are `expectedFailure` and marked **failing** here, with an issue
-under #365. No scout code was changed for this matrix: the #289 evaluation lock was active.
+intends. Two tests failed on purpose: they were `expectedFailure` and marked **failing** here, with an issue
+under #365. No scout code was changed for this matrix: the #289 evaluation lock was active. V2b has since
+been fixed (#408) and passes; its row shows the behaviour after the fix.
 
 Amounts in the tests are synthetic:
 
@@ -55,7 +56,7 @@ Test names are methods of `tests/test_failure_matrix.py` (class in brackets).
 | F10a | Stale catalogue snapshot | The shop's catalogue file is 40 h old (limit 36 h) and lists USD 99. | Ask the shop live, and say so. Show only the price read in this run. | `searched_live: {alpha: stale}`. Live requests were sent. The offer is USD 42.00. "99" is not in the reply. | Live search instead of the catalogue. | Alpha, USD 42.00, plus "Searched live: no fresh catalogue was available." (one generic line, because no shop had a fresh file) | The run record names the stale shop. | `test_stale_snapshot_is_searched_live_and_said_so` (StaleCatalogueRow) | pass |
 | F10b | Fresh snapshot, out-of-date price | The file is 5 h old, but its price (USD 99) has since changed to USD 42. | Catalogue rows are leads only. The offer comes from the page read in this run. | Searched in the catalogue (no live search). The product page was read live. The offer is USD 42.00. "99" is not in the reply. | — | Alpha, USD 42.00, verified. | — | `test_a_fresh_snapshot_with_an_old_price_never_reaches_the_buyer` (StaleCatalogueRow) | pass |
 | F11 | Run deadline reached | Each model call takes 50 s, so the run passes the 92 s final-call limit after pages were read. | No call starts after the limit. Answer from what was read, labelled not reviewed. | 2 model calls, at 0 s and 50 s. None was started at 100 s. Fallback: the products read are listed as `near`, never `best`, with no zero price. | The deterministic fallback. | "The assistant could not finish its review in time. These related listings were read…" | — | `test_run_deadline_ends_research_and_answers_from_what_was_read` (ModelFailureRows) | pass |
-| F12 | Catalogue refresh stopped mid-way | See V2 below: killed by SIGINT, by SIGKILL, or during the file write. | See V2. | See V2a, V2c and V2d (pass) and V2b (failing). | Save-as-it-goes (#324), then resume on the next run. | — (buyers keep searching the last files) | See V2. | V2 tests (RefreshKilledMidShop) | pass, except V2b |
+| F12 | Catalogue refresh stopped mid-way | See V2 below: killed by SIGINT, by SIGKILL, or during the file write. | See V2. | See V2a to V2d (all pass; V2b since #408). | Save-as-it-goes (#324), then resume on the next run. | — (buyers keep searching the last files) | See V2. | V2 tests (RefreshKilledMidShop) | pass |
 
 ## Harder variation 1: the provider times out after partial success
 
@@ -83,7 +84,7 @@ bookings, shop files and store snapshots, and health alerts.
 | # | Scenario | Expected | Actual (from the test) | Final state verified | Test | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | V2a | Night 2 (prices changed) is interrupted (SIGINT) after 7 of pagey's 12 pages. Night 3 restarts. | Each request is booked once. Each listing is stored once. The last good snapshot stays readable. The restart reads only what is left, and the health check is clean once it finishes. | Night 2: 10 requests sent, and 10 booked before sending. Unused bookings were returned. The file on disk is whole, marked `partial`, with 12 unique rows. It was published not fresh, and night 1's snapshot is byte-identical (same SHA-256). Night 3: the catch-up resumed (`resumed: true`) and read only the 5 remaining pages. The snapshot is fresh with 12 unique rows at the new prices. No alerts. `fetch` gives 12 rows. Over the three nights, pagey's bookings were 14, 10 and 7, matching the requests sent. | Ledger per job; the files on disk; store snapshots for each run; `fetch` output; `check_run` alerts. | `test_killed_refresh_recovers_with_each_listing_once_and_the_last_good_snapshot_readable` | pass |
-| V2b | As in V2a: the killed shop wrote no report line, while the other shop reported `ok`. | The health check raises a `read_status` alert for the killed shop. | `publish` records pagey as `not in report` and publishes its partial file as not fresh. `check_run` raises **no alert**: it skips `not in report`, and its size checks skip snapshots that are not fresh. A "no report" alert is raised only when no shop at all reported. The workflow step still fails visibly, but no alert reaches the `catalogue-health` issue or the repair agent. | Store run record; `check_run` output. | `test_health_check_reports_the_shop_killed_mid_refresh` | **failing** (#408) |
+| V2b | As in V2a: the killed shop wrote no report line, while the other shop reported `ok`. | The health check raises a `read_status` alert for the killed shop. | `publish` records pagey as `not in report` and publishes its partial file as not fresh. `check_run` raises one alert, `{"shop_id": "pagey", "check": "read_status", "value": "not in report"}`, and none for steady. Before #408 it raised none. Shops the nightly run does not read (disabled, `nightly_refresh: false`, or no longer in the directory) do not alert; budget and lock stops keep their own status. The repair agent skips the alert as a run problem. | Store run record; `check_run` output. | `test_health_check_reports_the_shop_killed_mid_refresh` | pass (fixed in #408) |
 | V2c | The kill lands while pagey's file is being replaced (inside `replace_with_retry`). | The previous file stays whole. No temporary file is left. The store keeps the old content. | pagey's file is byte-identical to night 1's. No `.tmp` file is left. Only the two shop files are published, and pagey's snapshot is night 1's bytes, not fresh. | The files on disk; store snapshot. | `test_a_kill_during_the_file_write_leaves_the_previous_file_whole` | pass |
 | V2d | A hard kill (SIGKILL after a step timeout): no exception handler, no final save, and unused bookings are not returned. | The disk holds the last periodic save. The restart reads what that save did not hold. Each listing is stored once. The ledger never holds fewer bookings than requests sent, and holds at most one unused block more. | The file is the save after 5 pages, so pages 6-8 were lost. 11 requests were sent and 20 booked: 9 unused, under one block of 10. The restart read 7 pages. All 12 rows are stored once, at the new prices, and there are no alerts. | Files; ledger per job; store snapshot; alerts. | `test_a_hard_kill_keeps_the_last_periodic_save_and_over_books_at_most_one_block` | pass |
 
@@ -121,8 +122,8 @@ bookings, shop files and store snapshots, and health alerts.
 
 | Issue | Row | Group | Summary |
 | --- | --- | --- | --- |
-| #408 | V2b | 2 (operations; the buyer is not misled) | The health check raises no alert for a shop killed mid-refresh while other shops reported. |
+| #408 | V2b | 2 (operations; the buyer is not misled) | The health check raised no alert for a shop killed mid-refresh while other shops reported. Fixed: `read_status` with value `not in report`. |
 | #409 | V1e | 2 (politeness and speed; the answer is right) | `open` re-reads a product that the search already pre-opened in the same run. |
 
 Both are filed under #365. Neither gives a buyer a wrong or unsupported answer, so neither is Group 1.
-They are fixed after the #289 evaluation lock ends. Each fix removes its `expectedFailure`.
+They are fixed after the #289 evaluation lock ends. Each fix removes its `expectedFailure`; #408's has been removed.

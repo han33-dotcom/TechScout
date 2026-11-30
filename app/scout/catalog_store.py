@@ -57,6 +57,7 @@ MANIFEST = '_snapshot.json'   # written by fetch; files starting with "_" are no
 MODES = ('daily', 'catch-up')
 TRIGGERS = ('schedule', 'manual')
 ABANDONED = 'abandoned: '   # the run-level error that marks a run closed by `abandon`
+NOT_IN_REPORT = 'not in report'   # a published shop file with no refresh report line (#408)
 LOCKED_EXIT = 3   # eval-lock status, publish and catalog refresh exit with this while a lock is active
 
 metadata = MetaData(schema=SCHEMA)
@@ -338,7 +339,7 @@ class CatalogStore:
                 errors.append(f'{path.name}: {type(exc).__name__}')
                 shops.setdefault(path.stem, {})['error'] = 'unreadable file'
                 continue
-            entry = shops.setdefault(f.shop_id, {'status': 'not in report'})
+            entry = shops.setdefault(f.shop_id, {'status': NOT_IN_REPORT})
             entry.update(published=True, file_rows=f.rows, file_priced=f.priced)
             values.append(dict(run_id=run_id, shop_id=f.shop_id, origin=f.origin, fetched_at=f.fetched_at,
                                fresh=is_fresh(report.get(f.shop_id)), row_count=f.rows, priced_count=f.priced,
