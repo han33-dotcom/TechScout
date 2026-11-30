@@ -24,6 +24,7 @@ Commands::
     pin <run_id> [--note TEXT] | unpin <run_id>                keeps a run past retention
     prune [--days 7]                                           deletes old, unpinned runs
     discard <run_id>                                           deletes a run marked as a test
+    abandon <run_id> --reason TEXT                             closes an unfinished run that published nothing
     status                                                     the latest runs, counts only
     eval-lock start --issue N --catalog-run RUN_ID             starts an evaluation window, pins the run
     eval-lock end --issue N                                    ends it
@@ -55,6 +56,7 @@ RETENTION_DAYS = 7
 MANIFEST = '_snapshot.json'   # written by fetch; files starting with "_" are not shop files
 MODES = ('daily', 'catch-up')
 TRIGGERS = ('schedule', 'manual')
+ABANDONED = 'abandoned: '   # the run-level error that marks a run closed by `abandon`
 LOCKED_EXIT = 3   # eval-lock status, publish and catalog refresh exit with this while a lock is active
 
 metadata = MetaData(schema=SCHEMA)
@@ -225,6 +227,11 @@ def read_report(path: Path | None) -> tuple[dict[str, dict], list[str]]:
 
 def is_fresh(entry: dict | None) -> bool:
     return bool(entry) and str(entry.get('status', '')).lower() == 'ok'
+
+
+def is_abandoned(run: dict) -> bool:
+    """A run closed by ``abandon``: its process died before publishing anything."""
+    return any(isinstance(e, str) and e.startswith(ABANDONED) for e in run.get('errors') or [])
 
 
 @dataclass
@@ -458,6 +465,8 @@ class CatalogStore:
             raise StoreError('unknown catalogue run id')
         if run['finished_at'] is None or run['test']:
             raise StoreError('an evaluation locks a finished, non-test catalogue run')
+        if is_abandoned(run):
+            raise StoreError('an abandoned catalogue run cannot be locked')
         self.pin(catalog_run, f'evaluation lock #{issue}')
         try:
             with self.engine.begin() as db:
@@ -519,6 +528,35 @@ class CatalogStore:
             db.execute(delete(SNAPS).where(SNAPS.c.run_id == run_id))
             db.execute(delete(RUNS).where(RUNS.c.run_id == run_id))
 
+    def abandon(self, run_id: str, reason: str, *, now: datetime | None = None) -> dict:
+        """Close a real run whose process died before publishing (#310): it gets a finish time and the
+        reason in its errors, and nothing is published. Only an unfinished, unpinned, non-test run with no
+        snapshots qualifies, so a run that published anything keeps its record untouched. The row stays
+        for the audit; an abandoned run is never the latest catalogue (it has no snapshots) nor locked."""
+        reason = ' '.join((reason or '').split())
+        if reason.lower().startswith(ABANDONED):
+            reason = reason[len(ABANDONED):].strip()
+        if not reason:
+            raise StoreError('abandoning a run needs a reason')
+        with self.engine.begin() as db:
+            row = db.execute(select(RUNS).where(RUNS.c.run_id == run_id).with_for_update()).mappings().first()
+            if row is None:
+                raise StoreError('unknown run id')
+            current = self._run(row)
+            if current['test']:
+                raise StoreError('a test run is discarded, not abandoned')
+            if current['finished_at'] is not None:
+                raise StoreError('run already finished')
+            if current['pinned']:
+                raise StoreError('a pinned run cannot be abandoned')
+            if db.execute(select(SNAPS.c.shop_id).where(SNAPS.c.run_id == run_id).limit(1)).first():
+                raise StoreError('the run has published snapshots; it cannot be abandoned')
+            finished = as_utc(now) or utcnow()
+            errors = list(current['errors']) + [f'{ABANDONED}{reason}'[:500]]
+            db.execute(update(RUNS).where(RUNS.c.run_id == run_id, RUNS.c.finished_at.is_(None))
+                       .values(finished_at=finished, errors=errors))
+        return dict(abandoned=run_id, finished_at=finished.isoformat(), reason=reason)
+
 
 # ---- command line -----------------------------------------------------------------------------------
 def summary_markdown(run: dict) -> str:
@@ -562,6 +600,9 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None) -> in
     p.add_argument('--days', type=int, default=RETENTION_DAYS)
     p = sub.add_parser('discard')
     p.add_argument('run_id')
+    p = sub.add_parser('abandon')
+    p.add_argument('run_id')
+    p.add_argument('--reason', required=True)
     p = sub.add_parser('status')
     p.add_argument('--limit', type=int, default=5)
     p = sub.add_parser('eval-lock', help='evaluation windows: no catalogue runs while one is active')
@@ -610,6 +651,8 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None) -> in
         elif args.command == 'discard':
             store.discard(args.run_id)
             print(json.dumps(dict(discarded=args.run_id)))
+        elif args.command == 'abandon':
+            print(json.dumps(store.abandon(args.run_id, args.reason)))
         elif args.command == 'status':
             for r in store.runs(limit=args.limit):
                 print(json.dumps(dict(run_id=r['run_id'], mode=r['mode'], trigger=r['trigger'],
