@@ -48,8 +48,9 @@ Following the grading slides: who needs this, what to try, where it fails.
      [#272 failures by stage](acceptance/scout/eval-20/results.md#failures-by-stage-partial-and-fail-67-runs).
      Fixed in [#283](https://github.com/han33-dotcom/TechScout/issues/283), with the regression test
      `tests/test_scout_contract.py` `test_a_placeholder_price_under_one_dollar_is_never_verified`.
-   - Its annotated trace, observed outcome and replay before and after the fix: **TODO**
-     [#387](https://github.com/han33-dotcom/TechScout/issues/387) (`docs/grading/traces.md`).
+   - Its annotated trace, observed outcome and replay before and after the fix:
+     [traces: locating the fault](docs/grading/traces.md#locating-the-fault-from-the-trace) and
+     [replay results](docs/grading/traces.md#results-committed-in-replay-387) (#387).
 
 ## Deliverables
 
@@ -59,7 +60,7 @@ Following the grading slides: who needs this, what to try, where it fails.
 | Setup instructions | [README: Run the scout](README.md#run-the-scout), [CONTRIBUTING: Setup and tests](CONTRIBUTING.md#setup-and-tests), [local development](docs/local-development.md); `REPRODUCE.md` | `REPRODUCE.md` **TODO** #394 |
 | Evaluation suite | request sets in [`acceptance/scout/requests/`](acceptance/scout/requests/) (inputs; expectations files are kept separate), rubric [v2](acceptance/scout/rubric-v2.md), runners [`eval/run_scout.py`](eval/run_scout.py), [`eval/lock_289.py`](eval/lock_289.py), [`eval/run_289.py`](eval/run_289.py), blind grader [`eval/grade_blind.py`](eval/grade_blind.py), competitor capture [`eval/competitors/`](eval/competitors/README.md) | exists; #289 results **TODO** [#308](https://github.com/han33-dotcom/TechScout/issues/308) |
 | Tests and results | [`tests/`](tests/) (offline, synthetic shops, scripted model), CI [`ci.yml`](.github/workflows/ci.yml); evaluation results [#272](acceptance/scout/eval-20/results.md), [blind re-grade](acceptance/scout/eval-20/regrade-blind/README.md) | exists; #289 **TODO** #308 |
-| Traces and metrics | [#272 run records](acceptance/scout/eval-20/runs/README.md) (turns, tool calls, model calls with tokens and USD, observations); trace viewer and walkthroughs; cost and latency analysis | records exist; viewer **TODO** [#387](https://github.com/han33-dotcom/TechScout/issues/387); metrics **TODO** [#388](https://github.com/han33-dotcom/TechScout/issues/388) |
+| Traces and metrics | [#272 run records](acceptance/scout/eval-20/runs/README.md) (turns, tool calls, model calls with tokens and USD, observations); trace viewer [`eval/trace_view.py`](eval/trace_view.py) and [walkthroughs](docs/grading/traces.md); cost and latency analysis | records, viewer and walkthroughs exist (#387); metrics **TODO** [#388](https://github.com/han33-dotcom/TechScout/issues/388) |
 | Failure analysis | `docs/failure-matrix.md`; `docs/grading/error-analysis.md` | **TODO** [#389](https://github.com/han33-dotcom/TechScout/issues/389), [#391](https://github.com/han33-dotcom/TechScout/issues/391) |
 | Security analysis | `docs/threat-model.md`; existing controls in [scout design: security](docs/scout-agent.md#what-code-still-enforces) | **TODO** [#390](https://github.com/han33-dotcom/TechScout/issues/390) |
 | Path-specific report | `docs/report.md` | **TODO** [#395](https://github.com/han33-dotcom/TechScout/issues/395) |
@@ -74,7 +75,8 @@ Following the grading slides: who needs this, what to try, where it fails.
 | Unit and end-to-end tests (synthetic shops, scripted model) | `python -m unittest discover -s tests -v` (Python 3.11) | none | — |
 | Postgres test pass, as in CI | needs a local Postgres (`TEST_DATABASE_URL`), no secret keys | — | the SQLite pass above; CI runs both on every PR |
 | Reading run records, grades and results | the `*.jsonl.gz` records and JSON grades are committed ([how to read them](acceptance/scout/eval-20/runs/README.md#reading-them)) | none | — |
-| Trace viewer | `eval/trace_view.py` **TODO** [#387](https://github.com/han33-dotcom/TechScout/issues/387) | none | — |
+| Trace viewer | `python eval/trace_view.py acceptance/scout/eval-20/runs/sol62.jsonl.gz B E09` ([`eval/trace_view.py`](eval/trace_view.py)) | none | — |
+| Replay a fault before and after its fix | `python eval/replay_387.py run tests/fixtures/replay_387/sol62-B-E09.json --code <checkout>` ([how](docs/grading/traces.md#replay-before-and-after-the-fix)) | none | — |
 | Recompute the main results tables | **TODO** [#394](https://github.com/han33-dotcom/TechScout/issues/394) (offline replay, tolerance 0) | none | — |
 | A Failure Matrix row end to end | **TODO** [#389](https://github.com/han33-dotcom/TechScout/issues/389), [#394](https://github.com/han33-dotcom/TechScout/issues/394) | none | — |
 | Live scout run (CLI or demo page) | — | `OPENROUTER_API_KEY`, `var/inference.json`, shared ledger settings ([OpenRouter](docs/openrouter.md), [ledger](docs/shared-accounting.md)) | committed run records; hosted demo **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396) |
@@ -137,8 +139,8 @@ Following the grading slides: who needs this, what to try, where it fails.
 | Level | Rubric | Evidence | Status |
 | --- | --- | --- | --- |
 | 1 | *(reading)* records traces of runs | [#272 run records](acceptance/scout/eval-20/runs/README.md): request, turns, tool calls, model calls with tokens and USD, retailer requests, observations with URL, UTC time and SHA-256 | exists |
-| 3 | connects the request, model decisions, tool calls and final state in success and failure traces | `eval/trace_view.py` and `docs/grading/traces.md` (one success and one failure walkthrough) | **TODO** [#387](https://github.com/han33-dotcom/TechScout/issues/387) |
-| 5 | uses trace evidence to locate a specific fault, then replays or retests it and shows what changed | placeholder price fault from #272, fixed in [#283](https://github.com/han33-dotcom/TechScout/issues/283) (regression test `tests/test_scout_contract.py` `test_a_placeholder_price_under_one_dollar_is_never_verified` exists); trace quotes and before/after replay still to write | **TODO** [#387](https://github.com/han33-dotcom/TechScout/issues/387) |
+| 3 | connects the request, model decisions, tool calls and final state in success and failure traces | viewer [`eval/trace_view.py`](eval/trace_view.py) (tests `tests/test_trace_view.py`); [success trace](docs/grading/traces.md#success-trace-design-a-agent-loop-sol-62-e09-graded-pass) and [failure trace](docs/grading/traces.md#failure-trace-design-b-pipeline-sol-62-e09-graded-fail-misleading), E09 designs A and B, full renders in [`docs/grading/traces/`](docs/grading/traces/) | exists ([#387](https://github.com/han33-dotcom/TechScout/issues/387)) |
+| 5 | uses trace evidence to locate a specific fault, then replays or retests it and shows what changed | placeholder price fault from #272 (IT Promax USD 5.19 laptop verified as confirmed), fixed in [#283](https://github.com/han33-dotcom/TechScout/issues/283): [fault located from the trace lines](docs/grading/traces.md#locating-the-fault-from-the-trace); offline replay through a synthetic shop at `1ca209d` (run commit), `716bbd2` (before #283), `2450561` (#283) and main, verified before and flagged after, with outputs in [`docs/grading/replay-387/`](docs/grading/replay-387/) ([results](docs/grading/traces.md#results-committed-in-replay-387)); replay regression tests in `tests/test_trace_view.py` | exists ([#387](https://github.com/han33-dotcom/TechScout/issues/387)); optional second example from [#365](https://github.com/han33-dotcom/TechScout/issues/365) not yet |
 
 ### 8. Operating constraint and cost
 
