@@ -1,6 +1,6 @@
 """Write the run lock for the issue #289 evaluation before any of its requests is run.
 
-    python eval/lock_289.py --catalog-run <run_id>                 # dry run: print the lock, change nothing
+    python eval/lock_289.py --catalog-run latest                   # dry run: print the lock, change nothing
     python eval/lock_289.py --catalog-run <run_id> --commit-lock   # pin, start the eval-lock, write the file
 
 Designs A (tool loop) and C (team) on Sol 6.2 at medium effort, over eval-20 and holdout-20 (holdout-10 plus
@@ -69,6 +69,11 @@ PUBLISHED = {
 }
 # Paths that must not change between the lock and the last run (the lock folder itself may: lock and records).
 WATCHED = ('app', 'config', 'eval', REQUESTS_DIR)
+# The scout searches a shop's catalogue snapshot only while it is younger than the catalogue age limit (36 h by
+# default) and asks the shop live after that. Over the run window, a shop near the limit would switch from
+# catalogue to live search part-way through the 80 runs, so the runner raises the limit by this many hours
+# (TECHSCOUT_CATALOG_MAX_AGE_HOURS) and the lock lists any shop that only counts as fresh because of it.
+WINDOW_HOURS = 8
 EVAL_LOCK_ACTIVE = 3   # `catalog_store eval-lock status` exit code while a lock is active (0 = none)
 DESIGN_NAMES = {'A': 'single tool loop (app.scout.agent)', 'C': 'team, LLM orchestrator and search agent'}
 
@@ -187,7 +192,33 @@ def limits() -> dict:
     cfg = agent.RunConfig
     return dict(max_turns=cfg.max_turns, research_until_s=cfg.research_until_s, final_by_s=cfg.final_by_s,
                 call_seconds=cfg.call_seconds, search_seconds=SEARCH_SECONDS,
+                search='catalogue-first (#305): a shop with a fresh snapshot is searched there, others live',
                 ledger='shared buyer job per run (120 s window, USD 1 cap)')
+
+
+def registry_flags(root: Path = ROOT) -> dict:
+    """Directory flags that change how shops are read or searched during the runs."""
+    from app.scout import shops
+    listed = shops.load(root / REGISTRY)
+    return dict(trial=sorted(s.shop_id for s in listed if s.enabled and getattr(s, 'trial', False)),
+                nightly_refresh_off=sorted(s.shop_id for s in listed
+                                           if s.enabled and not getattr(s, 'nightly_refresh', True)),
+                disabled=sorted(s.shop_id for s in listed if not s.enabled))
+
+
+def default_max_age_hours() -> float:
+    from app.scout.catalog import CATALOG_MAX_AGE
+    return CATALOG_MAX_AGE.total_seconds() / 3600
+
+
+def resolve_run(store, spec: str) -> str:
+    """``latest`` is the newest finished, non-test catalogue run; anything else is a run id."""
+    if spec != 'latest':
+        return spec
+    for run in store.runs(limit=50):
+        if run.get('finished_at') is not None and not run.get('test'):
+            return run['run_id']
+    raise LockError('the catalogue store has no finished run')
 
 
 def live_shops(root: Path = ROOT) -> list[str]:
@@ -200,7 +231,7 @@ def iso(value) -> str | None:
     return value.isoformat() if value is not None else None
 
 
-def catalogue_section(store, run_id: str, live: list[str]) -> dict:
+def catalogue_section(store, run_id: str, live: list[str], now: datetime | None = None) -> dict:
     """The catalogue run and each shop's snapshot, read from the catalogue store (read only)."""
     run = store.run(run_id)
     if run is None:
@@ -212,13 +243,24 @@ def catalogue_section(store, run_id: str, live: list[str]) -> dict:
     snaps = sorted(store.snapshots(run_id=run_id), key=lambda s: s.shop_id)
     if not snaps:
         raise LockError(f'catalogue run {run_id} has no snapshots')
+    now = now or datetime.now(timezone.utc)
+    limit = default_max_age_hours()
+    window_limit = limit + WINDOW_HOURS
+
+    def age(s):
+        return None if s.fetched_at is None else round((now - s.fetched_at).total_seconds() / 3600, 1)
+
     shops = {s.shop_id: dict(sha256=s.sha256, rows=s.row_count, priced=s.priced_count, fresh=s.fresh,
-                             fetched_at=iso(s.fetched_at)) for s in snaps}
+                             fetched_at=iso(s.fetched_at), age_hours_at_lock=age(s)) for s in snaps}
+    ages = {k: v['age_hours_at_lock'] for k, v in shops.items() if k in live}
     return dict(run_id=run_id, mode=run.get('mode'), trigger=run.get('trigger'), started_at=iso(run.get('started_at')),
                 finished_at=iso(run.get('finished_at')), pinned_before_lock=bool(run.get('pinned')),
                 folder=CATALOG_DIR, shops=shops, rows=sum(s.row_count for s in snaps),
                 live_without_snapshot=[s for s in live if s not in shops],
-                snapshot_not_live=[s for s in shops if s not in live])
+                snapshot_not_live=[s for s in shops if s not in live],
+                max_age_hours=limit, search_max_age_hours=window_limit, window_hours=WINDOW_HOURS,
+                stale_at_lock=sorted(k for k, a in ages.items() if a is None or a > window_limit),
+                fresh_only_by_window=sorted(k for k, a in ages.items() if a is not None and limit < a <= window_limit))
 
 
 def build_lock(catalog_run: str, store, *, root: Path = ROOT, git=run_git, now: datetime | None = None) -> dict:
@@ -228,9 +270,10 @@ def build_lock(catalog_run: str, store, *, root: Path = ROOT, git=run_git, now: 
         raise LockError('; '.join(problems))
     live = live_shops(root)
     order = locked_order(root)
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     return dict(
         issue=ISSUE,
-        locked_at=(now or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat(timespec='seconds'),
+        locked_at=now.isoformat(timespec='seconds'),
         candidate_commit=git('rev-parse', 'HEAD')[1],
         working_tree_clean=not dirty_paths(git),
         prompts=prompt_versions(),
@@ -243,7 +286,8 @@ def build_lock(catalog_run: str, store, *, root: Path = ROOT, git=run_git, now: 
         published={p: dict(sha256=sha, git_blob=blob, issue=f'#{issue}') for p, (sha, blob, issue) in PUBLISHED.items()},
         shop_directory=dict(path=REGISTRY, sha256=registry_sha(root)),
         shops_live=live,
-        catalogue=catalogue_section(store, catalog_run, live),
+        shop_flags=registry_flags(root),
+        catalogue=catalogue_section(store, resolve_run(store, catalog_run), live, now),
         runs=len(order) * len(DESIGNS),
         order=order,
         order_rule=('eval-20 E01-E20 then holdout-20 (holdout-10 H01-H10, holdout-10b H11-H20), in file order. Each '
@@ -299,7 +343,8 @@ def commit_lock(lock: dict, *, root: Path = ROOT, git=run_git, cli=catalog_cli) 
 
 def main(argv=None, *, store=None, git=run_git, cli=catalog_cli, root: Path = ROOT) -> int:
     p = argparse.ArgumentParser(prog='python eval/lock_289.py', description=__doc__.split('\n')[0])
-    p.add_argument('--catalog-run', required=True, help='the catalogue run to pin (see catalog_store status)')
+    p.add_argument('--catalog-run', required=True,
+                   help='the catalogue run to pin, or "latest" for the newest finished, non-test run')
     mode = p.add_mutually_exclusive_group()
     mode.add_argument('--dry-run', action='store_true', help='print the lock only (the default)')
     mode.add_argument('--commit-lock', action='store_true', help='pin the run, start the eval-lock, write the lock')
