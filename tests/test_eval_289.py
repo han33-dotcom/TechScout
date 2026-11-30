@@ -545,6 +545,31 @@ class RecordsTests(TempRoot):
         self.assertNotIn('s3cr3t', str(caught.exception))
         self.assertFalse((self.root / 'out-records' / 'sol62.jsonl.gz').exists())
 
+    def test_sk_inside_a_url_slug_is_not_a_secret(self):
+        tail = 'samsung-t7-portable-ssd-1tb-usb'   # 20+ slug characters after "sk-"
+        for text in (f'https://shop.example/products/hard-disk-{tail}', f'desk-{tail}', f'Disk-{tail}',
+                     f'x9sk-{tail}'):
+            self.assertEqual(rn.scan(text, {}), [], text)
+
+    def test_a_key_shaped_sk_value_is_still_flagged(self):
+        key = 'sk-' + 'or-v1-' + 'a1B2c3D4' * 4
+        for text in (key, f'"{key}"', f"'{key}'", f'token {key}', f'OPENROUTER_API_KEY={key}', f'/{key}',
+                     f'-{key}'):
+            self.assertTrue(rn.scan(text, {}), text)
+
+    def test_an_environment_secret_is_flagged_even_inside_a_slug(self):
+        secret = 'disk-' + 'z9Y8x7W6' * 3
+        hits = rn.scan(f'https://shop.example/products/hard-{secret}', {'OPENROUTER_API_KEY': secret})
+        self.assertEqual(hits, ['OPENROUTER_API_KEY'])
+
+    def test_a_url_slug_with_sk_does_not_stop_the_copy(self):
+        path = rn.report_path(self.root / rn.SMOKE_OUT, 'sol62', 'A', 'D08')
+        path.write_text(json.dumps(dict(url='https://shop.example/p/hard-disk-samsung-t7-portable-ssd-1tb')),
+                        encoding='utf-8')
+        with redirect_stdout(io.StringIO()):
+            rn.cmd_records(self.args(), root=self.root, environ={})
+        self.assertTrue((self.root / 'out-records' / 'sol62.jsonl.gz').exists())
+
     def test_smoke_records_never_go_to_the_scored_folder_and_missing_runs_need_allow_partial(self):
         with self.assertRaises(rn.RunError):
             rn.cmd_records(self.args(dest=rn.RECORDS), root=self.root, environ={})
