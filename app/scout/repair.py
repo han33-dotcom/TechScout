@@ -22,7 +22,10 @@ The model proposes; code decides:
   a shop are admission decisions for the team (AGENTS.md, shop directory);
 * a platform must equal the platform detected in this run, a URL must be on the shop's own site and
   allowed by the robots.txt read in this run, a feed must have been read in this run;
-* retailer text reaches the model only as labelled data, and nothing the model writes is executed.
+* retailer text reaches the model only as labelled data, and nothing the model writes is executed;
+* a shop whose catalogue read succeeded in the last ``RECENT_OK_DAYS`` days and that now refuses this
+  runner's reads (HTTP 401, 403, 429, rate limiting, a bot challenge) is never disabled: it most likely
+  refuses GitHub's datacenter addresses only. When it refuses (nearly) every read, the model is not asked.
 
 Every shop request and model call is booked in the shared ledger under one ``maintenance`` job per
 repair attempt, with a small envelope (``ENVELOPE``); an alert gets at most ``MAX_ATTEMPTS`` attempts per
@@ -65,7 +68,7 @@ ALERT_AUTHOR = 'github-actions[bot]'
 ALERT_PREFIX = 'Catalogue health alert:'
 REPAIR_PREFIX = 'Catalogue repair:'
 MARKER = 'catalog-repair'
-PROMPT_VERSION = 'repair-1'
+PROMPT_VERSION = 'repair-2'
 
 CHECKS = {
     'read_status': 'the shop ended the catalogue run failed, rate-limited or in another non-ok state '
@@ -90,6 +93,18 @@ EXCERPT = 1200            # characters of page text shown to the model per page
 DATA_LIMIT = 20_000       # bytes of JSON data per model call
 HISTORY_DAYS = 7
 REJECTED_DAYS = 7         # a repair a person closed unmerged is not proposed again for a week
+# Shops that refuse only this runner (docs/catalog-repair.md, "Shops that refuse only GitHub"). A shop whose
+# catalogue read succeeded this recently and that now refuses the repair's reads is never disabled.
+RECENT_OK_DAYS = 14
+REFUSED_SHARE = 0.8       # "all or nearly all" of the repair's own reads were refused
+REFUSAL_STATUSES = frozenset({401, 403, 429})
+READ_FAILURES = frozenset({'failed', 'rate_limited', 'blocked'})   # read_status values about a failed read
+# The catalogue's own wording for a refused read (catalog_refresh.Stop reasons and SafeWeb FetchError reasons).
+REFUSAL_TEXT = re.compile(r'answered (?:401|403|429)\b|\((?:401|403|429)\)|\bRATE_LIMITED\b|\bRESTING\b|'
+                          r'\bBOT_CHALLENGE\b|bot challenge|slow down', re.IGNORECASE)
+# Reads our own rules stopped before the shop could answer: they show nothing about the shop.
+NOT_SENT = frozenset({'ROBOTS', 'DENIED_PATH', 'HOST_CAP', 'RUN_CAP', 'BAD_URL', 'DEADLINE'}) | LEDGER_CODES
+RUNNER_REFUSAL = 'refused_from_runner'   # the outcome action of that case
 SHOP_ID = re.compile(r'^[a-z0-9][a-z0-9_-]{0,79}$')
 RUN_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9-]{0,39}$')
 DETECT_MARKERS = ('cdn.shopify.com', 'mage/', 'magento', 'woocommerce')   # what shops.detect looks for
@@ -389,31 +404,45 @@ def reduce_body(path: str, content_type: str, body: bytes) -> str:
     return '<html><body>' + ' '.join(m for m in DETECT_MARKERS if m in text) + '</body></html>'
 
 
+def _logged_status(web: SafeWeb, before: int, path: str) -> dict:
+    """``{'status': n}`` for the HTTP status of the last request SafeWeb sent since log entry ``before``,
+    or ``{}`` when it sent none or got no status. A robots.txt request made on the way to another page is
+    not that page's answer."""
+    entries = [e for e in web.log[before:] if path == '/robots.txt' or e.get('path') != '/robots.txt']
+    status = entries[-1].get('status') if entries else None
+    return dict(status=status) if isinstance(status, int) else {}
+
+
 class RecordingWeb:
-    """The two SafeWeb calls ``shops.detect`` makes, recording each answer for the evidence and fixture."""
+    """The two SafeWeb calls ``shops.detect`` makes, recording each answer for the evidence and fixture.
+    A refused read keeps its HTTP status next to its code, so a 403 or 429 is told apart from a 404."""
 
     def __init__(self, web: SafeWeb, evidence: Evidence, after: Callable[[], None] = lambda: None):
         self.web, self.evidence, self.after = web, evidence, after
 
     def robots_for(self, url: str, **kw):
+        before = len(self.web.log)
         try:
             robots = self.web.robots_for(url, **kw)
         except FetchError as exc:
-            self.evidence.robots = dict(error=exc.code)
+            self.evidence.robots = dict(error=exc.code, **_logged_status(self.web, before, '/robots.txt'))
             raise
         finally:
             self.after()
         self.evidence.robots_rules = robots
         self.evidence.robots = dict(rules=[[r.allow, r.pattern] for r in robots.rules],
-                                    disallow_all=robots.disallow_all, crawl_delay=robots.crawl_delay)
+                                    disallow_all=robots.disallow_all, crawl_delay=robots.crawl_delay,
+                                    **_logged_status(self.web, before, '/robots.txt'))
         return robots
 
     def get(self, url: str, **kw):
         path = _path(url)
+        before = len(self.web.log)
         try:
             page = self.web.get(url, **kw)
         except FetchError as exc:
-            self.evidence.responses.append(dict(path=path, error=exc.code))
+            self.evidence.responses.append(dict(path=path, error=exc.code,
+                                                **_logged_status(self.web, before, urlsplit(url).path)))
             raise
         finally:
             self.after()
@@ -445,9 +474,7 @@ def read_page(web: SafeWeb, url: str, evidence: Evidence, *, reason: str,
         page = web.get(url)
     except FetchError as exc:
         entry['code'] = exc.code
-        logged = web.log[before:]
-        if logged and isinstance(logged[-1].get('status'), int):
-            entry['status'] = logged[-1]['status']
+        entry.update(_logged_status(web, before, urlsplit(url).path))
     else:
         entry.update(status=page.status, content_type=page.content_type,
                      excerpt=excerpt(page.final_url, page.content_type, page.body))
@@ -514,6 +541,144 @@ def gather(web: SafeWeb, entry: dict, evidence: Evidence, samples: list[dict], a
             read_page(web, url, evidence, reason='a listed product of the alerted run', after=after)
 
 
+# ---- shops that refuse only this runner ----------------------------------------------------------------
+# The repair runs on GitHub's servers. Some shops refuse those shared datacenter addresses (HTTP 403, 429,
+# a bot challenge) while they serve a team PC normally. Such a shop is not broken and must not be disabled.
+def _refused(status, code) -> bool:
+    """The shop refused the read: HTTP 401, 403 or 429, rate limiting or a bot challenge. A 404, a server
+    error, a timeout or a read that our own rules stopped is not a refusal."""
+    if code == 'BOT_CHALLENGE':
+        return True
+    if isinstance(status, int):
+        return status in REFUSAL_STATUSES
+    return code in ('RATE_LIMITED', 'RESTING')   # "slow down" while no request was sent (RESTING)
+
+
+def probes(evidence: Evidence) -> list[dict]:
+    """Every read of the shop in this repair (robots.txt, the detection probes, the pages) with its HTTP
+    status, its fixed-wording code and whether the shop refused it."""
+    out = []
+    robots = evidence.robots
+    if robots is not None:
+        status, code = robots.get('status'), robots.get('error')
+        if code is None and robots.get('disallow_all') and isinstance(status, int) and 200 <= status < 300:
+            # SafeWeb answered 2xx but could not use it as robots.txt: a challenge page (the only other
+            # cause is a robots.txt over the read limit).
+            code = 'BOT_CHALLENGE'
+        out.append(dict(path='/robots.txt', status=status, code=code, robots=True))
+    out += [dict(path=r['path'], status=r.get('status'), code=r.get('error'), robots=False)
+            for r in evidence.responses]
+    out += [dict(path=_path(p['url']), status=p.get('status'), code=p.get('code'), robots=False)
+            for p in evidence.pages]
+    for p in out:
+        p['refused'] = _refused(p['status'], p['code'])
+    return out
+
+
+@dataclass(frozen=True)
+class Refusal:
+    """How the shop answered this repair's reads."""
+    refused: int
+    counted: int
+    succeeded: int
+    kinds: tuple[str, ...] = ()
+
+    @property
+    def nearly_all(self) -> bool:
+        """All or nearly all counted reads were refused, and none read a page."""
+        return self.refused > 0 and self.succeeded == 0 and self.refused >= REFUSED_SHARE * self.counted
+
+
+def refusal_of(evidence: Evidence) -> Refusal:
+    """Counts the reads the shop answered. A robots.txt it answered normally is left out: address blocks
+    often spare robots.txt, so its answer shows neither way whether pages can be read. Reads our own rules
+    stopped (robots.txt rules, request caps, the ledger) never reached the shop and are left out too."""
+    counted = [p for p in probes(evidence) if p['refused'] or not (p['robots'] or p['code'] in NOT_SENT)]
+    refused = [p for p in counted if p['refused']]
+    succeeded = [p for p in counted if not p['refused'] and isinstance(p['status'], int)
+                 and 200 <= p['status'] < 300 and p['code'] in (None, 'TOO_LARGE')]
+    kinds = ('bot challenge' if p['code'] == 'BOT_CHALLENGE' else
+             f"HTTP {p['status']}" if isinstance(p['status'], int) else 'rate limiting' for p in refused)
+    return Refusal(len(refused), len(counted), len(succeeded), tuple(dict.fromkeys(kinds)))
+
+
+def run_refusal(facts: dict) -> bool:
+    """The alerted run's own record shows the shop refusing the catalogue's reads."""
+    shop = (facts.get('alerted_run') or {}).get('shop') or {}
+    status = str(shop.get('status') or '').lower()
+    return status in ('rate_limited', 'blocked') or (
+        status not in ('', 'ok', 'skipped') and bool(REFUSAL_TEXT.search(str(shop.get('reason') or ''))))
+
+
+def read_failure(alert: Alert, facts: dict) -> bool:
+    """The alert is about the shop failing to be read: a failed, rate-limited, blocked or HTTP-4xx-type read
+    status, or a row or price drop that the alerted run records as a refusal."""
+    if alert.check == 'read_status':
+        value = str(alert.value or '').strip().lower().replace('-', '_')
+        return value in READ_FAILURES or value.startswith('http_4') or value in {str(s) for s in REFUSAL_STATUSES}
+    if alert.check in ('row_count', 'priced_share'):
+        return run_refusal(facts)
+    return False
+
+
+def last_good_read(store: CatalogStore | None, alert: Alert, now: datetime) -> dict | None:
+    """The shop's newest successful catalogue read (status ok, rows > 0) in a run other than the alerted one
+    that started in the last RECENT_OK_DAYS days; None when there is none. Failed runs in between do not
+    reset it: a shop refused every night from GitHub keeps its protection until its last good read is
+    RECENT_OK_DAYS old."""
+    if store is None or alert.shop_id is None:
+        return None
+    for r in store.runs(since=now - timedelta(days=RECENT_OK_DAYS), limit=60):   # newest first
+        if r['run_id'] == alert.run_id:
+            continue
+        s = r['shops'].get(alert.shop_id) or {}
+        rows = s.get('rows', s.get('file_rows'))
+        if str(s.get('status', '')).lower() != 'ok' or isinstance(rows, bool) or not isinstance(rows, int) \
+                or rows <= 0:
+            continue
+        priced = s.get('priced')
+        return dict(run_id=r['run_id'], started_at=as_utc(r['started_at']).strftime('%Y-%m-%d %H:%M UTC'),
+                    mode=r['mode'], trigger=r['trigger'], rows=rows,
+                    priced=priced if isinstance(priced, int) and not isinstance(priced, bool) else None)
+    return None
+
+
+def disables(changes: list) -> bool:
+    """The proposal stops reading the shop (enabled false or platform blocked)."""
+    return any((c.name == 'enabled' and str(c.value).strip().lower() == 'false')
+               or (c.name == 'platform' and str(c.value).strip().lower() == 'blocked') for c in changes)
+
+
+def _refused_what(refusal: Refusal, facts: dict, *, short: bool) -> str:
+    if refusal.refused:
+        if short:
+            return f"refused {refusal.refused} of {refusal.counted} reads ({', '.join(refusal.kinds)})"
+        share = ('every read' if refusal.refused == refusal.counted
+                 else f'{refusal.refused} of the {refusal.counted} reads')
+        return f"refused {share} this repair made from GitHub's servers ({', '.join(refusal.kinds)})"
+    status = clean_text(((facts.get('alerted_run') or {}).get('shop') or {}).get('status'), 40)
+    return f"refused the alerted catalogue run's reads (status {status})"
+
+
+def runner_reason(refusal: Refusal, good: dict, facts: dict) -> str:
+    """One line for the outcome and the workflow summary."""
+    return (f"the shop refuses only this runner: it {_refused_what(refusal, facts, short=True)}, but run "
+            f"{good['run_id']} read it ok on {good['started_at'][:10]} ({good['rows']} rows); it must not be "
+            'disabled')
+
+
+def runner_diagnosis(refusal: Refusal, good: dict, facts: dict) -> str:
+    """The diagnosis code writes for a shop that refuses only this runner (never the model's text)."""
+    priced = f", {good['priced']} priced" if good.get('priced') is not None else ''
+    return (f"The shop {_refused_what(refusal, facts, short=False)}, but its catalogue read succeeded in run "
+            f"{good['run_id']} started {good['started_at']} ({good['rows']} rows{priced}; {good['mode']} run, "
+            f"trigger {good['trigger']}). A shop that read fine that recently and now refuses this runner most "
+            "likely blocks or throttles datacenter addresses, such as GitHub's shared runners. It must not be "
+            'disabled. Read it from another address (a team PC or a self-hosted runner) or with the approach '
+            "in #354 (slower pacing, or Shopify's agent interface). Never bypass the shop's protection: no "
+            'browser imitation and no rotating addresses.')
+
+
 # ---- the model session -------------------------------------------------------------------------------
 class Change(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -563,8 +728,11 @@ ACTIONS (one per turn, in "action"):
 
 Prefer no_safe_fix to a guess. One failed or rate-limited night is usually transient: disable a shop
 only when the evidence shows a lasting block (a bot challenge, robots.txt disallowing us, HTTP 403 on
-every page). Put the URLs and facts from the data that support your answer in "evidence". Use empty
-lists and null for fields that do not apply to your action."""
+every page). This job runs on GitHub's servers, which some shops refuse while serving other addresses:
+when "catalogue.last_successful_read" is set (a successful read in the last {RECENT_OK_DAYS} days), refusals
+(HTTP 401, 403 or 429, rate limiting, a bot challenge) are not a lasting block, so never disable the shop.
+Put the URLs and facts from the data that support your answer in "evidence". Use empty lists and null
+for fields that do not apply to your action."""
 
 
 def _sanitize_url(url: object, origin: str) -> str | None:
@@ -877,15 +1045,20 @@ class Outcome:
                     usd_settled=str(sum(known, Decimal(0))), usd_uncertain_calls=len(unknown), job=self.job)
 
 
+def _probe_line(p: dict) -> str:
+    status = f"HTTP {p['status']}" if isinstance(p.get('status'), int) else None
+    detail = ', '.join(x for x in (p.get('code'), status) if x)
+    result = (f'refused ({detail})' if p['refused'] else f'not read ({detail})' if p.get('code')
+              else status or 'no status recorded')
+    return f"- `GET {p['path'][:120]}`: {result}"
+
+
 def _evidence_lines(evidence: Evidence, cited: list[str], origin: str) -> list[str]:
     detected = evidence.detected or {}
     out = [f"- Detected platform in this run: `{detected.get('platform')}`"
            + (f" (hint `{detected['hint']}`)" if detected.get('hint') else '')
            + (f"; robots.txt {detected['robots']}" if detected.get('robots') not in (None, 'allow') else '')]
-    for r in evidence.responses:
-        out.append(f"- `GET {r['path'][:120]}`: " + (f"refused ({r['error']})" if 'error' in r else f"HTTP {r['status']}"))
-    for p in evidence.pages:
-        out.append(f"- `GET {_path(p['url'])[:120]}`: " + (f"refused ({p['code']})" if p.get('code') else f"HTTP {p['status']}"))
+    out += [_probe_line(p) for p in probes(evidence)]
     read = evidence.urls()
     for item in cited[:6]:
         if item.startswith('http'):
@@ -1097,15 +1270,27 @@ class Repairer:
         except Exception as exc:  # noqa: BLE001 - the database text can quote connection details
             facts, samples = dict(note=f'the catalogue database could not be read ({type(exc).__name__})'), []
         try:
+            good = last_good_read(self.store, alert, now)
+        except Exception:  # noqa: BLE001 - unknown: the usual path applies
+            good = None
+        facts['last_successful_read'] = good
+        try:
             gather(web, entry, evidence, samples, alert, after=reads.settle)
             if reads.refused:   # detection would read a ledger refusal as a blocked shop: stop instead
                 return Outcome(alert, 'budget_denied', 'the shared ledger refused a shop read', job=jid,
                                reads=reads.booked)
-            step, calls, status = session(provider, budget, alert, entry, facts, samples, evidence, web,
-                                          after=reads.settle)
+            refusal = refusal_of(evidence)
+            if good and refusal.nearly_all and read_failure(alert, facts):
+                # The shop refuses only this runner: no model call, only the shop reads are booked.
+                step, calls, status = None, [], RUNNER_REFUSAL
+            else:
+                step, calls, status = session(provider, budget, alert, entry, facts, samples, evidence, web,
+                                              after=reads.settle)
         finally:
             reads.settle()
         base = dict(job=jid, reads=reads.booked, calls=calls)
+        if status == RUNNER_REFUSAL:
+            return self._runner_refusal(alert, entry, evidence, refusal, good, facts, base)
         if reads.refused and step is None:
             return Outcome(alert, 'budget_denied', 'the shared ledger refused a shop read', **base)
         if status == 'budget_denied':
@@ -1121,6 +1306,10 @@ class Repairer:
         if step.action == 'adapter_issue':
             return self._comment(alert, entry, step, evidence, 'the problem is in the catalogue reader code, '
                                  'which this job does not change', base)
+        if disables(step.changes) and good:
+            refusal = refusal_of(evidence)   # again: the model may have read more pages
+            if refusal.refused or run_refusal(facts):
+                return self._runner_refusal(alert, entry, evidence, refusal, good, facts, base, proposed=True)
         changes, problems = validate_changes(entry, step.changes, evidence, alert, f'{now:%Y-%m-%d}')
         if not problems:
             try:
@@ -1133,6 +1322,21 @@ class Repairer:
             out.problems = problems
             return out
         return self._pull_request(alert, entry, text, new_text, changes, step, evidence, base)
+
+    def _runner_refusal(self, alert, entry, evidence, refusal, good, facts, base, *, proposed=False) -> Outcome:
+        """A shop that read successfully in the last RECENT_OK_DAYS days and now refuses this runner: a
+        diagnosis written by code on the alert issue, never a disable. ``proposed``: the model asked to
+        disable it and code refused."""
+        step = RepairStep(action='no_safe_fix', diagnosis=runner_diagnosis(refusal, good, facts)[:1200],
+                          read_urls=[], changes=[], adapter_note=None, evidence=[])
+        core = runner_reason(refusal, good, facts)
+        why = (f'the agent proposed disabling the shop, which code refused: {core}' if proposed
+               else f'{core}; decided by code before any model call')
+        out = self._comment(alert, entry, step, evidence, why, base)
+        out.action = RUNNER_REFUSAL
+        if proposed:
+            out.problems = [core]
+        return out
 
     def _comment(self, alert, entry, step, evidence, why, base) -> Outcome:
         body = comment_text(alert, entry, step, evidence, base['calls'], base['job'], why)
