@@ -1,0 +1,227 @@
+{
+ "per_pass": {
+  "A1": {
+   "PASS": 17,
+   "PARTIAL": 2,
+   "FAIL": 1,
+   "graded": 20,
+   "ungraded": 0,
+   "misleading": 1,
+   "useful_answer": 14,
+   "correct_refusal": 4
+  },
+  "A2": {
+   "PASS": 16,
+   "PARTIAL": 2,
+   "FAIL": 2,
+   "graded": 20,
+   "ungraded": 0,
+   "misleading": 2,
+   "useful_answer": 14,
+   "correct_refusal": 4
+  },
+  "C1": {
+   "PASS": 15,
+   "PARTIAL": 3,
+   "FAIL": 2,
+   "graded": 20,
+   "ungraded": 0,
+   "misleading": 2,
+   "useful_answer": 14,
+   "correct_refusal": 4
+  },
+  "C2": {
+   "PASS": 14,
+   "PARTIAL": 4,
+   "FAIL": 2,
+   "graded": 20,
+   "ungraded": 0,
+   "misleading": 2,
+   "useful_answer": 12,
+   "correct_refusal": 4
+  }
+ },
+ "combined": {
+  "A": {
+   "PASS": 33,
+   "PARTIAL": 4,
+   "FAIL": 3,
+   "graded": 40,
+   "ungraded": 0,
+   "misleading": 3,
+   "useful_answer": 28,
+   "correct_refusal": 8
+  },
+  "C": {
+   "PASS": 29,
+   "PARTIAL": 7,
+   "FAIL": 4,
+   "graded": 40,
+   "ungraded": 0,
+   "misleading": 4,
+   "useful_answer": 26,
+   "correct_refusal": 8
+  }
+ },
+ "agreement": {
+  "A": {
+   "both_graded": 20,
+   "same_verdict": 16,
+   "same_pass_or_not": 17,
+   "changed": {
+    "H03": "FAIL -> PASS",
+    "H04": "PASS -> PARTIAL",
+    "H05": "PASS -> FAIL",
+    "H18": "PARTIAL -> FAIL"
+   }
+  },
+  "C": {
+   "both_graded": 20,
+   "same_verdict": 16,
+   "same_pass_or_not": 19,
+   "changed": {
+    "H02": "PARTIAL -> FAIL",
+    "H14": "FAIL -> PARTIAL",
+    "H15": "PASS -> FAIL",
+    "H20": "FAIL -> PARTIAL"
+   }
+  }
+ },
+ "paired": {
+  "pass 1": {
+   "pairs": 20,
+   "both_pass": 12,
+   "neither": 0,
+   "a_only": 5,
+   "c_only": 3,
+   "a_minus_c": 2,
+   "mcnemar_exact_p": 0.7266,
+   "a_only_ids": [
+    "H02 (pass 1)",
+    "H04 (pass 1)",
+    "H11 (pass 1)",
+    "H14 (pass 1)",
+    "H20 (pass 1)"
+   ],
+   "c_only_ids": [
+    "H03 (pass 1)",
+    "H08 (pass 1)",
+    "H18 (pass 1)"
+   ]
+  },
+  "pass 2": {
+   "pairs": 20,
+   "both_pass": 11,
+   "neither": 1,
+   "a_only": 5,
+   "c_only": 3,
+   "a_minus_c": 2,
+   "mcnemar_exact_p": 0.7266,
+   "a_only_ids": [
+    "H02 (pass 2)",
+    "H11 (pass 2)",
+    "H14 (pass 2)",
+    "H15 (pass 2)",
+    "H20 (pass 2)"
+   ],
+   "c_only_ids": [
+    "H05 (pass 2)",
+    "H08 (pass 2)",
+    "H18 (pass 2)"
+   ]
+  },
+  "both passes": {
+   "pairs": 40,
+   "both_pass": 23,
+   "neither": 1,
+   "a_only": 10,
+   "c_only": 6,
+   "a_minus_c": 4,
+   "mcnemar_exact_p": 0.4545,
+   "a_only_ids": [
+    "H02 (pass 1)",
+    "H04 (pass 1)",
+    "H11 (pass 1)",
+    "H14 (pass 1)",
+    "H20 (pass 1)",
+    "H02 (pass 2)",
+    "H11 (pass 2)",
+    "H14 (pass 2)",
+    "H15 (pass 2)",
+    "H20 (pass 2)"
+   ],
+   "c_only_ids": [
+    "H03 (pass 1)",
+    "H08 (pass 1)",
+    "H18 (pass 1)",
+    "H05 (pass 2)",
+    "H08 (pass 2)",
+    "H18 (pass 2)"
+   ]
+  }
+ },
+ "cost_latency": {
+  "A1": {
+   "runs": 20,
+   "usd": "1.6586362",
+   "usd_per_run": "0.0829",
+   "seconds_mean": 38.9,
+   "seconds_median": 41.4,
+   "seconds_max": 62.3,
+   "statuses": {
+    "offers": 13,
+    "checked_unavailable": 3,
+    "impossible": 2,
+    "clarify": 2
+   }
+  },
+  "C1": {
+   "runs": 20,
+   "usd": "0.9996060",
+   "usd_per_run": "0.0500",
+   "seconds_mean": 45.0,
+   "seconds_median": 48.5,
+   "seconds_max": 54.6,
+   "statuses": {
+    "offers": 15,
+    "impossible": 2,
+    "clarify": 2,
+    "checked_unavailable": 1
+   }
+  },
+  "A2": {
+   "runs": 20,
+   "usd": "1.6999238",
+   "usd_per_run": "0.0850",
+   "seconds_mean": 38.9,
+   "seconds_median": 39.9,
+   "seconds_max": 64.9,
+   "statuses": {
+    "offers": 14,
+    "impossible": 2,
+    "clarify": 2,
+    "checked_unavailable": 2
+   }
+  },
+  "C2": {
+   "runs": 20,
+   "usd": "1.0209860",
+   "usd_per_run": "0.0510",
+   "seconds_mean": 45.0,
+   "seconds_median": 48.0,
+   "seconds_max": 60.8,
+   "statuses": {
+    "offers": 14,
+    "impossible": 2,
+    "clarify": 2,
+    "checked_unavailable": 2
+   }
+  }
+ },
+ "lead": {
+  "pass1": 2,
+  "pass2": 2,
+  "pass2_direction": "holds",
+  "combined": 4
+ }
+}
