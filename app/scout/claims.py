@@ -9,7 +9,10 @@ checks the other facts a summary can state about an offer:
 * identity: "exact match", "exactly the model you asked for", "the same model";
 * price rank: "the cheapest", "lowest price", "cheaper than";
 * specs and variant: a storage, RAM or screen figure, another unit figure (Hz, mAh, MP, W, nits, GHz)
-  or a model tier word (Pro, Max, Plus, Ultra...) said of an offer.
+  or a model tier word (Pro, Max, Plus, Ultra...) said of an offer;
+* the recommendation, for a seller outside the shop directory (#438): "the best price", "the cheapest",
+  "I recommend", "the best offer" or "go with" said of the buyer's listing from an unreviewed seller. Such an
+  offer is never the recommendation, so a price rank or a recommendation about it is never supported.
 
 Each claim is bound to the offers it is about: the shops named in the same clause or sentence, else the
 shops named in the sentence before ("Alpha has it. It is in stock."). A claim that names no shop must hold
@@ -49,6 +52,11 @@ EXACT = re.compile(r"(\bexact(?:ly)?[- ](?:match(?:es|ing)?|model|one|product|it
                    r"نفس\s+(?:الموديل|الطراز|المنتج)|مطابق(?:ة)?)", re.IGNORECASE)
 CHEAPEST = re.compile(r"(\bcheapest\b|\blowest[- ](?:price[ds]?|priced?|cost)\b|\blowest\s+(?:listed\s+)?price\b|"
                       r"\bleast expensive\b|\bbest price\b|(?:ال)?[أا]رخص|\bar5as\b|\barkha[s9]\b)", re.IGNORECASE)
+# Recommendation wording. Checked only against offers from sellers outside the shop directory (#438); for a
+# directory shop it is not a checked claim (residual risk R1 in docs/threat-model.md).
+RECOMMEND = re.compile(r"(\brecommend\w*|\bbest (?:offer|deal|option|choice|buy|bet|pick|value)\b|\btop pick\b|"
+                       r"\bgo (?:with|for)\b|\bworth (?:it|buying)\b|\bgood deal\b|\bgreat deal\b|"
+                       r"(?:أنصح|ننصح|أفضل\s+عرض|افضل\s+عرض)|\bansa7\w*|\ba7san\s+(?:3ard|offer|deal)\b)", re.IGNORECASE)
 CHEAPER_THAN = re.compile(r"\b(?:cheaper|less expensive|lower[- ]priced)\s+than\b", re.IGNORECASE)
 # Words that make a statement a denial, a doubt or advice to check, not a claim.
 HEDGE = re.compile(r"(\bnot\b|n't\b|\bno\b|\bnever\b|\bcannot\b|\bunable\b|\bunclear\b|\bunknown\b|\bunconfirmed\b|"
@@ -147,8 +155,8 @@ def _holds(groups: list[list[CheckedOffer]] | None, shown: list[CheckedOffer], e
 
 def _cheapest(offer: CheckedOffer, offers: list[CheckedOffer]) -> bool:
     """The offer has the lowest USD price among the shown offers of its tier, or among all shown offers."""
-    if offer.price is None or (offer.currency or '').upper() != 'USD':
-        return False
+    if offer.price is None or (offer.currency or '').upper() != 'USD' or offer.outside_directory:
+        return False   # an unreviewed seller's listing is never "the best price" (#438)
     priced = [o for o in offers if o.tier in SHOWN and o.price is not None and (o.currency or '').upper() == 'USD']
     same_tier = [o.price for o in priced if o.tier == offer.tier]
     return offer.price <= min([o.price for o in priced] or [offer.price]) or (
@@ -201,13 +209,18 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
                 if not _holds(groups, [o for o in shown if _usd(o) is not None], False,
                               lambda o: _cheapest(o, offers)):
                     bad.append(f'price rank: "{m.group(0).strip()}"')
+            for m in RECOMMEND.finditer(clause):
+                if _hedged(clause, m.start(), m.end()):
+                    continue
+                if not _holds(groups, shown, everyone, lambda o: not o.outside_directory, offers):
+                    bad.append(f'recommendation: "{m.group(0).strip()}"')
             for m in CHEAPER_THAN.finditer(clause):
                 if _hedged(clause, m.start(), m.end()):
                     continue
                 before = [o for g in _group([n for n in named if n[0] < m.start()], offers) for o in g]
                 after = [o for g in _group([n for n in named if n[0] > m.end()], offers) for o in g]
                 if before and after and not all(_usd(a) is not None and _usd(b) is not None and _usd(a) < _usd(b)
-                                                for a in before for b in after):
+                                                and not a.outside_directory for a in before for b in after):
                     bad.append(f'price rank: "{m.group(0).strip()}"')
             if ADVICE.search(clause):
                 continue   # a figure in advice or about the request is not said of an offer

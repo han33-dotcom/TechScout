@@ -28,8 +28,8 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.scout.agent import (CLAIMS_WARNING, RunResult, _final_phase, _spend, _usage, fallback_final, snapshot,
-                             unsupported_amounts)
+from app.scout.agent import (CLAIMS_WARNING, RunResult, _final_phase, _spend, _usage, buyer_listing_note,
+                             fallback_final, snapshot, unsupported_amounts)
 from app.scout.claims import unsupported_claims
 from app.scout.language import detect, t
 from app.scout.catalog import ShopSearch
@@ -185,8 +185,10 @@ Copy quotes exactly. Never use your own product knowledge as a quote."""
 
 REVIEW_PROMPT = f"""You are the orchestrator of TechScout's shopping team. Your agents searched Lebanese shops and
 checked listings; the checked offer cards are below (tier best = matches the request, alternative = close
-alternatives, unavailable = out of stock, over_budget = the real product above the buyer's maximum; "gaps" are
-what is still unconfirmed).
+alternatives, unavailable = out of stock, over_budget = the real product above the buyer's maximum, buyer_listing =
+the buyer's own link from a seller TechScout has not reviewed; "gaps" are what is still unconfirmed).
+- A buyer_listing card is never the recommendation: never call it the best, cheapest or recommended offer. You may
+  compare its price with the other cards; code labels it for the buyer.
 - When no card is the exact product the buyer asked for, say so in the first sentence, before any alternative.
 - When the request cannot be met (its budget or configuration does not exist), say so plainly and quote the
   lowest real prices on the cards, including over_budget cards.
@@ -358,7 +360,8 @@ class ScoutPipeline:
                 shown = [c.public() for c in cards if c.tier != 'rejected'][:8]
                 shown += [dict(c.public(), tier='over_budget') for c in over_budget(cards)]
                 brief_cards = [{k: c[k] for k in ('tier', 'shop', 'title', 'variant', 'price', 'currency', 'in_stock',
-                                                  'condition', 'identity', 'gaps', 'complete')} for c in shown]
+                                                  'condition', 'identity', 'gaps', 'complete', 'outside_directory')}
+                               for c in shown]
                 review = self._call(ctx, 'orchestrator', REVIEW_PROMPT,
                                     dict(request=req, note=plan.explanation, cards=brief_cards,
                                          queries_tried=tried, may_search_again=may_again), Review, self.planner)
@@ -716,5 +719,10 @@ def listed_message(plan, cards: list[CheckedOffer], reach, lang: str = 'en') -> 
         where = (t('where_all', lang, total=total) if answered >= total
                  else t('where_some', lang, answered=answered, total=total))
         lines.append(t('no_stock_at' if unavailable else 'none_found_at', lang, where=where))
+    # The buyer's listing from a seller outside the directory (#438): its own labelled group after every directory
+    # offer and after the "nothing found" line, never one of the matches above.
+    outside = buyer_listing_note(cards, lang)
+    if outside:
+        lines.append(outside.lstrip('\n'))
     lines.append(SCOPE_NOTE if lang == 'en' else t('scope_pipeline', lang))
     return '\n'.join(lines)
