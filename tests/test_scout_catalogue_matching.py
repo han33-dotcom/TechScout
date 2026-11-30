@@ -120,6 +120,13 @@ class AccessoryTests(unittest.TestCase):
         found = [r['url'] for _, r in PreparedIndex(self.EXTRAS + [self.PHONE]).best('iPhone 17 Pro Max grip', 1)]
         self.assertEqual(found, ['https://alpha.example/p/x2'])
 
+    def test_battery_life_in_a_device_title_is_not_an_accessory(self):
+        title = 'Sony WH-1000XM5 (Wireless Noise Canceling Headphones, 30-Hour Battery, Voice Control)'
+        self.assertEqual(score('WH1000XM5', title), 1.0)
+        self.assertEqual(score('Galaxy S25', 'Samsung Galaxy S25 128GB, all-day battery life'), 1.0)
+        # A battery sold for a phone still ranks below the phone.
+        self.assertLess(score('iPhone 13', 'Replacement Battery for iPhone 13'), 0.5)
+
     def test_for_after_the_model_is_not_an_accessory(self):
         self.assertEqual(score('Vivobook 15', 'ASUS Vivobook 15 laptop for students'), 1.0)
 
