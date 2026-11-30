@@ -31,6 +31,10 @@ import sys
 from urllib.parse import urlencode, urlsplit
 
 SYSTEMS = ('onesouq-search', 'onesouq-ask-ai', 'chatgpt-search', 'claude-web-search')
+# The #382 manual-search baseline uses the same format. It is not a run-sheet arm, so the arm rotation
+# above is unchanged; the validator accepts it (eval/manual_baseline.py writes these captures).
+MANUAL_SYSTEM = 'manual-search'
+CAPTURE_SYSTEMS = SYSTEMS + (MANUAL_SYSTEM,)
 FOLLOW_UP = 'Please just give me your best recommendation based on what I asked.'
 FOLLOW_UP_MARK = f'[Follow-up sent: "{FOLLOW_UP}"]'
 # A reply_text that starts with this records an arm that gave no answer (block, CAPTCHA, sign-in wall,
@@ -195,8 +199,8 @@ def validate(capture) -> list[str]:
         return errors
     if not isinstance(capture.get('request_id'), str) or not capture.get('request_id', '').strip():
         errors.append('request_id: must be a non-empty string')
-    if capture.get('system') not in SYSTEMS:
-        errors.append(f'system: must be one of {SYSTEMS}')
+    if capture.get('system') not in CAPTURE_SYSTEMS:
+        errors.append(f'system: must be one of {CAPTURE_SYSTEMS}')
     if not is_utc_iso(capture.get('captured_at')):
         errors.append('captured_at: must be an ISO timestamp in UTC')
     reply = capture.get('reply_text')
