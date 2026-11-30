@@ -56,6 +56,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.accounting import SHOP_LIMITS, BudgetDenied, Charge
 from app.scout import shops as shop_dir
 from app.scout.catalog_health import LABEL, GitHub
+from app.scout.catalog_refresh import LEDGER_STATUS
 from app.scout.catalog_store import ENV as CATALOG_ENV, CatalogStore, as_utc, parse_time, redact, utcnow
 from app.scout.pages import jsonld_products, offers_of, parse_html
 from app.scout.web import LEDGER_CODES, FetchError, SafeWeb, same_site
@@ -103,6 +104,12 @@ READ_FAILURES = frozenset({'failed', 'rate_limited', 'blocked'})   # read_status
 # The catalogue's own wording for a refused read (catalog_refresh.Stop reasons and SafeWeb FetchError reasons).
 REFUSAL_TEXT = re.compile(r'answered (?:401|403|429)\b|\((?:401|403|429)\)|\bRATE_LIMITED\b|\bRESTING\b|'
                           r'\bBOT_CHALLENGE\b|bot challenge|slow down', re.IGNORECASE)
+# The shared ledger refused the catalogue's reads (its catalogue allowance ran out): catalog_refresh ends the
+# shop with status "budget" and this wording in its reason. Our own limit, not a shop problem.
+LEDGER_STOP_STATUS = LEDGER_STATUS['BUDGET']
+LEDGER_STOP_TEXT = re.compile(r'\bshared ledger refused the read\b', re.IGNORECASE)
+LEDGER_STOP_REASON = ("the shared ledger's catalogue allowance ran out during the alerted run (our own limit, "
+                      'not a shop problem)')
 # Reads our own rules stopped before the shop could answer: they show nothing about the shop.
 NOT_SENT = frozenset({'ROBOTS', 'DENIED_PATH', 'HOST_CAP', 'RUN_CAP', 'BAD_URL', 'DEADLINE'}) | LEDGER_CODES
 RUNNER_REFUSAL = 'refused_from_runner'   # the outcome action of that case
@@ -620,6 +627,35 @@ def read_failure(alert: Alert, facts: dict) -> bool:
     if alert.check in ('row_count', 'priced_share'):
         return run_refusal(facts)
     return False
+
+
+# ---- alerts our own ledger caused ------------------------------------------------------------------------
+def alerted_shop(store: CatalogStore | None, alert: Alert) -> dict | None:
+    """The shop's record in the alerted run (status, counts, our reader's reason), read as catalogue_facts
+    reads it; None without a store, a run id or that run."""
+    if store is None or not alert.run_id or alert.shop_id is None:
+        return None
+    run = store.run(alert.run_id)
+    return (run['shops'].get(alert.shop_id) or {}) if run is not None else None
+
+
+def ledger_stopped(alert: Alert, store: CatalogStore | None) -> bool:
+    """The alert comes from the shared ledger refusing the catalogue's reads, not from the shop: a
+    ``read_status`` alert whose value is ``budget``, or a read status, row or price share alert whose
+    alerted run records the shop with status ``budget`` or a reason saying the ledger refused the read.
+    Run data that cannot be read leaves the alert to the usual path."""
+    if alert.check == 'read_status' and str(alert.value or '').strip().lower() == LEDGER_STOP_STATUS:
+        return True
+    if alert.check not in ('read_status', 'row_count', 'priced_share'):
+        return False
+    try:
+        shop = alerted_shop(store, alert)
+    except Exception:  # noqa: BLE001 - unknown: the usual path applies
+        return False
+    if not shop:
+        return False
+    status = str(shop.get('status') or '').strip().lower()
+    return status == LEDGER_STOP_STATUS or bool(LEDGER_STOP_TEXT.search(str(shop.get('reason') or '')))
 
 
 def last_good_read(store: CatalogStore | None, alert: Alert, now: datetime) -> dict | None:
@@ -1187,18 +1223,35 @@ class Repairer:
         text = (self.root / REGISTRY).read_bytes().decode('utf-8')
         return text, json.loads(text)['shops']
 
-    def handle(self, alert: Alert) -> Outcome:
-        now = self.clock()
+    def _entry(self, alert: Alert) -> tuple[str, dict | None]:
+        text, entries = self.registry()
+        return text, next((e for e in entries if e.get('shop_id') == alert.shop_id), None)
+
+    def quick_skip(self, alert: Alert) -> Outcome | None:
+        """The skips decided from the alert, the registry and the alerted run alone, with no GitHub call,
+        ledger job, shop read or model call: whole-run and run deadline alerts, unknown or disabled shops,
+        and alerts the shared ledger's catalogue allowance caused. ``scan`` drops these before its cap."""
         if alert.shop_id is None:
             return Outcome(alert, 'skipped', 'a whole-run alert is not a shop registry problem')
-        text, entries = self.registry()
-        entry = next((e for e in entries if e.get('shop_id') == alert.shop_id), None)
+        _, entry = self._entry(alert)
         if entry is None:
             return Outcome(alert, 'skipped', 'the shop is not in config/scout-shops.json')
         if entry.get('enabled', True) is False:
             return Outcome(alert, 'skipped', 'the shop is already disabled')
         if alert.check == 'run_deadline':
             return Outcome(alert, 'skipped', 'a run deadline alert is not a shop registry problem')
+        if ledger_stopped(alert, self.store):
+            return Outcome(alert, 'skipped', LEDGER_STOP_REASON)
+        return None
+
+    def handle(self, alert: Alert) -> Outcome:
+        now = self.clock()
+        early = self.quick_skip(alert)
+        if early is not None:
+            return early
+        text, entry = self._entry(alert)
+        if entry is None:   # the registry changed in between
+            return Outcome(alert, 'skipped', 'the shop is not in config/scout-shops.json')
         if self.store is None and not (self.no_catalogue and self.dry_run):
             return Outcome(alert, 'skipped', 'no catalogue database: the evaluation lock state is unknown')
         if self.store is not None:
@@ -1486,6 +1539,25 @@ def handle_safely(repairer: Repairer, alert: Alert) -> Outcome:
         return Outcome(alert, 'failed', f'unexpected {type(exc).__name__}')
 
 
+def scan_plan(repairer: Repairer, alerts: list[Alert], limit: int) -> list[Alert | Outcome]:
+    """The alerts of one scan in issue order: those ``quick_skip`` settles become their skipped outcome and
+    do not count towards ``limit``; at most ``limit`` others are kept for handling, the rest wait for a later
+    scan. A quick skip that fails leaves the alert to ``handle_safely``, which reports the failure."""
+    plan: list[Alert | Outcome] = []
+    left = max(0, limit)
+    for alert in alerts:
+        try:
+            early = repairer.quick_skip(alert)
+        except Exception:  # noqa: BLE001 - handled (and reported) like any other alert
+            early = None
+        if early is not None:
+            plan.append(early)
+        elif left > 0:
+            plan.append(alert)
+            left -= 1
+    return plan
+
+
 def summary_markdown(outcomes: list[Outcome]) -> str:
     lines = ['### Catalogue repair', '', '| Shop | Check | Run | Outcome | Reason |', '| --- | --- | --- | --- | --- |']
     for o in outcomes:
@@ -1543,7 +1615,8 @@ def main(argv: list[str] | None = None, *, repairer: Repairer | None = None, git
                 print('catalog_repair: scanning needs GITHUB_TOKEN, GITHUB_REPOSITORY and the catalogue-health issue',
                       file=sys.stderr)
                 return 1
-            alerts = alerts_on_issue(github, issue, since - timedelta(minutes=10))[:max(0, args.max)]
+            # Alerts skipped without any call do not use one of the scan's --max slots.
+            alerts = scan_plan(repairer, alerts_on_issue(github, issue, since - timedelta(minutes=10)), args.max)
         elif args.command == 'comment':
             if github is None or issue is None:
                 print('catalog_repair: reading a comment needs GITHUB_TOKEN, GITHUB_REPOSITORY and the issue',
@@ -1564,7 +1637,7 @@ def main(argv: list[str] | None = None, *, repairer: Repairer | None = None, git
                         and any(a.key() == alert.key() for a in alerts_on_issue(
                             github, issue, utcnow() - timedelta(days=HISTORY_DAYS + 1))))
             alerts = [replace(alert, source='issue' if on_issue else 'manual')]
-        outcomes = [handle_safely(repairer, a) for a in alerts]
+        outcomes = [a if isinstance(a, Outcome) else handle_safely(repairer, a) for a in alerts]
         for o in outcomes:
             print(json.dumps(o.public(), ensure_ascii=False))
             if o.status == 'dry_run' and o.body:
