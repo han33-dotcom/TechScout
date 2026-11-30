@@ -10,10 +10,11 @@ from decimal import Decimal
 import math
 from hashlib import sha256
 import os
+import time
 import uuid
 
 from psycopg import Pipeline
-from sqlalchemy import select, update, func
+from sqlalchemy import event, exc, select, update, func
 
 from app.ledger_storage import entries, materialize, read_postgres_transaction, read_state, save_state
 from app.storage import Storage, accounting_state
@@ -88,6 +89,41 @@ def check_source_workload(attempts, source, limits, job_id, now):
         raise BudgetDenied('Shared source workload limit')
 
 
+IDLE_PING_S = 30.0  # a pooled ledger connection idle this long is pinged before use
+
+
+def ping_after_idle(engine, idle_s=IDLE_PING_S, clock=time.monotonic):
+    """Replace a pooled connection that died while idle before a transaction uses it.
+
+    Neon suspends an idle compute and drops its connections; the next booking on such a
+    connection failed with "the connection is lost". Only connections idle for ``idle_s``
+    are pinged, so busy bookings pay no extra round trip. A failed ping makes the pool
+    discard the connection and open a new one (SQLAlchemy's DisconnectionError contract).
+    """
+    if getattr(engine, '_ledger_idle_ping', False):
+        return
+    engine._ledger_idle_ping = True
+
+    @event.listens_for(engine, 'checkin')
+    def _checked_in(dbapi_connection, record):
+        record.info['ledger_idle_since'] = clock()
+
+    @event.listens_for(engine, 'checkout')
+    def _checked_out(dbapi_connection, record, proxy):
+        since = record.info.pop('ledger_idle_since', None)
+        if since is None or clock() - since < idle_s:
+            return
+        try:
+            cursor = dbapi_connection.cursor()
+            try:
+                cursor.execute('SELECT 1')
+            finally:
+                cursor.close()
+            dbapi_connection.rollback()  # leave no implicit transaction open
+        except Exception as error:  # noqa: BLE001 - any failed ping means a dead connection
+            raise exc.DisconnectionError(f'idle ledger connection is gone ({type(error).__name__})') from error
+
+
 class Ledger:
     def __init__(self, storage: Storage, project: str, *, fixture=False, clock=None):
         if not project or not project.strip():
@@ -95,6 +131,7 @@ class Ledger:
         if not fixture and (storage.engine.dialect.name != 'postgresql' or clock is not None):
             raise ValueError('Operational accounting requires the central PostgreSQL database clock')
         self.storage, self.project, self.clock = storage, project, clock
+        ping_after_idle(storage.engine)
 
     @classmethod
     def configured(cls):
