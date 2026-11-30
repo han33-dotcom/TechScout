@@ -198,7 +198,7 @@ Following the grading slides: who needs this, what to try, where it fails.
 
 | Item | Evidence | Status |
 | --- | --- | --- |
-| Engineering bonus (practices with demonstrated impact) | `docs/grading/engineering-bonus.md` | **TODO** [#393](https://github.com/han33-dotcom/TechScout/issues/393) |
+| Engineering bonus (practices with demonstrated impact) | `docs/grading/engineering-bonus.md`. Candidate evidence: the [weekly shop discovery agent](docs/shop-discovery.md). It proposes shops, the code-checked admission contract decides and the team reviews exceptions. Its paid searches are capped in the shared ledger (`discovery:<ISO week>`, 100 a week). Its first supervised round (#434) exposed a bug: a ledger refusal was scored as a shop verdict (fixed in #456) | **TODO** [#393](https://github.com/han33-dotcom/TechScout/issues/393) |
 | Fresh case for the professor, demo access | `docs/demo.md`, hosted build, recording | **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396) |
 | Team effort and individual contributions | [report: team effort](docs/report.md#team-effort); [defense briefs](docs/presentation/defense-briefs.md) | outline exists; hours and contributions to confirm **TODO** [#395](https://github.com/han33-dotcom/TechScout/issues/395), [#397](https://github.com/han33-dotcom/TechScout/issues/397) |
 | Mock grading against both PDFs | `docs/grading/mock-review/` | **TODO** [#398](https://github.com/han33-dotcom/TechScout/issues/398) |
