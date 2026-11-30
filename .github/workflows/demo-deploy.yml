@@ -1,0 +1,103 @@
+name: Deploy demo
+
+# Deploys the hosted scout demo (https://18-199-4-148.sslip.io, #331, #396) from main.
+# Rules (docs/hosted-demo.md#deploying-from-github):
+# - Automatic only after CI passes on a push to main that changes what the demo runs.
+# - A file ops/aws-demo/FROZEN on main stops automatic deploys (presentation, grading, evaluation lock);
+#   manual runs still go, so a fix or rollback is always possible.
+# - Manual run ("Run workflow"): deploys main, or rolls back to an earlier image with image_tag.
+# - AWS access is a short-lived OIDC token for the role below, trusted only for this repository's
+#   `demo` environment. No AWS keys are stored in GitHub. The role can push the demo image and run the
+#   deploy script on the demo server, nothing else.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 'Roll back to this earlier image tag (a short commit id); leave empty to deploy main'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: demo-deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-central-1
+  AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+  DEMO_URL: https://18-199-4-148.sslip.io
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: demo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || 'main' }}
+          fetch-depth: 2
+
+      - name: Should this deploy?
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -f ops/aws-demo/FROZEN ]; then
+            echo "::notice::Automatic demo deploys are frozen: $(head -c 300 ops/aws-demo/FROZEN)"
+            echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Only a change to what the demo runs triggers a deploy.
+          if git diff --name-only HEAD~1 HEAD | grep -qE '^(app/|config/|requirements\.txt|Dockerfile|ops/aws-demo/)'; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No change to the demo's code or configuration in this commit; not deploying."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: steps.gate.outputs.go == 'true'
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: demo-deploy-${{ github.run_id }}
+
+      - name: Build and push the image
+        if: steps.gate.outputs.go == 'true' && inputs.image_tag == ''
+        run: python3 ops/aws-demo/deploy.py push
+
+      - name: Release on the demo server
+        if: steps.gate.outputs.go == 'true'
+        env:
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: |
+          if [ -n "$IMAGE_TAG" ]; then
+            case "$IMAGE_TAG" in *[!a-zA-Z0-9._-]*) echo "bad image_tag" >&2; exit 1;; esac
+            account=$(aws sts get-caller-identity --query Account --output text)
+            python3 ops/aws-demo/deploy.py release --image "$account.dkr.ecr.$AWS_REGION.amazonaws.com/techscout-demo:$IMAGE_TAG"
+          else
+            python3 ops/aws-demo/deploy.py release --image "$(cat var/.last-image)"
+          fi
+
+      - name: Check the live page
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          # The page must answer over HTTPS with a valid certificate and ask for the passcode (401).
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$DEMO_URL/" || true)
+            [ "$code" = 401 ] && { echo "demo is up at $DEMO_URL"; exit 0; }
+            sleep 6
+          done
+          echo "::error::the demo did not come back (last HTTP status $code)"; exit 1
