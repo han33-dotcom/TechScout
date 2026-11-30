@@ -779,6 +779,14 @@ class WooCategoryTests(Base):
         self.assertEqual('store_api', record['products']['source'])
         self.assertEqual(30 + 20 + 3, record['products']['in_categories'])
 
+    def test_a_category_list_that_times_out_is_incomplete_not_a_full_listing_read(self):
+        site = self.shop()
+        record = self.collect_shop(site, failing_get(make_web(site), 'products/categories', 'TIMEOUT'))
+        self.assertIn('category list answered TIMEOUT', record['incomplete'])
+        self.assertFalse([r for r in site.requests if 'per_page=100' in r])
+        checks = self.decide(record)['checks']
+        self.assertEqual(['unclear'] * 3, [checks[k]['state'] for k in ('platform', 'robots', 'products')])
+
     def test_a_later_deadline_leaves_platform_and_robots_settled(self):
         site = self.shop(categories=404)   # the full listing: page 1 holds only cables
         record = self.collect_shop(site, failing_get(make_web(site), 'products?per_page=100&page=2', 'DEADLINE'))

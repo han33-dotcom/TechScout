@@ -795,6 +795,8 @@ class Collector:
         none of ours."""
         products = record['products']
         chosen = self._woo_categories(record, origin, robots)
+        if record.get('incomplete'):
+            return
         if chosen:
             first = f"{origin}{WOO_PRODUCTS}?category={chosen[0]['id']}&per_page=100&page=1"
             if self._listing_robots(record, robots, first):
@@ -823,6 +825,9 @@ class Collector:
             code = getattr(exc, 'code', 'JSON')
             record['errors'].append(f'Store API categories: {code}')
             note['outcome'] = f'unreadable ({code})'
+            if code in TRANSIENT:
+                # A slow or busy shop would only be slower on its full listing: collect again later.
+                record['incomplete'] = f'the Store API category list answered {code}; collect again later'
             return []
         chosen = []
         for c in raw if isinstance(raw, list) else []:
