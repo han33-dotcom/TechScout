@@ -1,0 +1,95 @@
+{
+  "request_id": "E15",
+  "system": "claude-web-search",
+  "captured_at": "2026-11-30T16:12:37Z",
+  "reply_text": "Cheapest listing I found in Lebanon is Ayoub Computers at $188, but the result I saw was a sale price on a category page, so confirm it’s still current and in stock. The cheapest price I can confirm as in stock is IT Promax at $215.\n\nShop\tPrice\tNotes\nAyoub Computers\t$188 (down from $255)\tListed on sale at $188, previously $255. Check it’s still live.\nIT Promax (Beirut)\t$215\tListed at $215 and in stock. Delivery is from $3 in Beirut and from $7 elsewhere in Lebanon.\n961souq\t$210\tThis is the LS27CG554, a close sibling model, not the exact LS27CG552, and it’s sold out. Their listing for the 27\" G55C is also sold out.\nAbed Tahan\t$239\tListed at $239. Delivery across Lebanon, warranty, and credit facilities.\nIDS\t$285 + VAT\t$285, and the price excludes VAT. This is the most expensive option.\nSbeity Computer\t—\tOut of stock\nKassis Electric\t?\tCarries the LS27CG552EMXUE, but no price was visible. [COMPUTER COMPONENTS +7](https://ayoubcomputers.com/computer-components/?sort=alphadesc&page=47)\n\nThe local model code is LS27CG552EMXUE, so look for that when you call or order. Also, this G55C isn’t actually new: it came out in 2023. The newer 27\" G5 is the flat IPS G50F (LS27FG502), which PCandParts sells for $195, although it was showing out of stock on their Samsung page. [pcandparts](https://pcandparts.com/product/samsung-27fg502-27-odyssey-g5-qhd-180hz-1ms-gaming-monitor/)[pcandparts](https://pcandparts.com/samsung-lebanon/)\n\nPrices in Lebanon change often, so WhatsApp the shop before you go. If Ayoub’s $188 doesn’t hold, IT Promax at $215 is the best confirmed deal.",
+  "offers": [
+    {
+      "shop": "Ayoub Computers",
+      "title": "Samsung Odyssey G5 27 LS27CG552",
+      "price": "188",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": null,
+      "url": "https://ayoubcomputers.com/computer-components/?sort=alphadesc&page=47"
+    },
+    {
+      "shop": "IT Promax",
+      "title": null,
+      "price": "215",
+      "currency": "USD",
+      "stock_claim": "in stock",
+      "condition_claim": null,
+      "url": null
+    },
+    {
+      "shop": "961souq",
+      "title": "LS27CG554 (sibling model)",
+      "price": "210",
+      "currency": "USD",
+      "stock_claim": "sold out",
+      "condition_claim": null,
+      "url": null
+    },
+    {
+      "shop": "Abed Tahan",
+      "title": null,
+      "price": "239",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": null,
+      "url": null
+    },
+    {
+      "shop": "IDS",
+      "title": null,
+      "price": "285",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": null,
+      "url": null
+    },
+    {
+      "shop": "Sbeity Computer",
+      "title": null,
+      "price": null,
+      "currency": null,
+      "stock_claim": "Out of stock",
+      "condition_claim": null,
+      "url": null
+    },
+    {
+      "shop": "Kassis Electric",
+      "title": "LS27CG552EMXUE",
+      "price": null,
+      "currency": null,
+      "stock_claim": null,
+      "condition_claim": null,
+      "url": null
+    },
+    {
+      "shop": "PCandParts",
+      "title": "Odyssey G5 G50F (LS27FG502)",
+      "price": "195",
+      "currency": "USD",
+      "stock_claim": "showing out of stock",
+      "condition_claim": null,
+      "url": "https://pcandparts.com/product/samsung-27fg502-27-odyssey-g5-qhd-180hz-1ms-gaming-monitor/"
+    }
+  ],
+  "links": [
+    "https://ayoubcomputers.com/computer-components/?sort=alphadesc&page=47",
+    "https://pcandparts.com/product/samsung-27fg502-27-odyssey-g5-qhd-180hz-1ms-gaming-monitor/",
+    "https://pcandparts.com/samsung-lebanon/"
+  ],
+  "screenshot": null,
+  "fact_checks": [
+    {
+      "url": "https://ayoubcomputers.com/computer-components/?sort=alphadesc&page=47",
+      "checked_at": "2026-11-30T16:12:51Z",
+      "page_price": null,
+      "page_stock": "category page (now page 1); the monitor is not listed on it",
+      "lebanese_shop": true
+    }
+  ]
+}
