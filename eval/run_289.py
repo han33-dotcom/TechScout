@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from eval import lock_289 as lk  # noqa: E402
+from app.scout.catalog import MAX_AGE_ENV  # noqa: E402
 
 OUT = 'var/scout-eval/289'
 SMOKE_OUT = 'var/scout-eval/289-smoke'
@@ -166,7 +167,7 @@ def fetch_snapshot(lock: dict, folder: Path, cli=lk.catalog_cli, now=None) -> di
 
 # ---- running -------------------------------------------------------------------------------------------
 def run_step(step: dict, designs: list[str], requests: Path, out: Path, *, gap: float = GAP_S,
-             spawn=subprocess.run, root: Path = lk.ROOT) -> tuple[int, list[dict]]:
+             spawn=subprocess.run, root: Path = lk.ROOT, pinned: dict | None = None) -> tuple[int, list[dict]]:
     """Run one request on the given designs back to back with one model (one eval/run_scout.py process)."""
     model = step['model']
     # run_scout.py writes <out>/<arm>/<id>.json for several arms, but <out>/<id>.json for one.
@@ -175,6 +176,11 @@ def run_step(step: dict, designs: list[str], requests: Path, out: Path, *, gap: 
                PYTHONIOENCODING='utf-8')
     cmd = [sys.executable, str(root / 'eval' / 'run_scout.py'), str(requests), '--out', str(target),
            '--ids', step['id'], '--arm', *designs, '--gap', str(gap)]
+    if pinned:
+        # Every process checks that the folder still holds the locked catalogue run (it refuses to run on
+        # another one), and searches with the window's age limit so no shop changes search mode mid-way.
+        cmd += ['--catalog-run', pinned['run_id']]
+        env[MAX_AGE_ENV] = str(pinned['search_max_age_hours'])
     done = spawn(cmd, cwd=root, env=env, capture_output=True, text=True, encoding='utf-8')
     if done.stderr:
         logs = out / 'logs'
@@ -190,7 +196,7 @@ def run_step(step: dict, designs: list[str], requests: Path, out: Path, *, gap: 
 
 
 def execute(steps: list[dict], requests_for: dict, out: Path, *, gap: float = GAP_S, spawn=subprocess.run,
-            sleep=time.sleep) -> int:
+            sleep=time.sleep, pinned: dict | None = None) -> int:
     """Run every step's missing designs; returns 0, or STOP_CREDITS when the provider is out of credits."""
     out.mkdir(parents=True, exist_ok=True)
     rows_file = out / 'rows.jsonl'
@@ -198,7 +204,7 @@ def execute(steps: list[dict], requests_for: dict, out: Path, *, gap: float = GA
         todo = [d for d in step['designs'] if not report_path(out, step['model'], d, step['id']).exists()]
         if not todo:
             continue
-        code, rows = run_step(step, todo, requests_for[step['set']], out, gap=gap, spawn=spawn)
+        code, rows = run_step(step, todo, requests_for[step['set']], out, gap=gap, spawn=spawn, pinned=pinned)
         with rows_file.open('a', encoding='utf-8') as f:
             for row in rows:
                 row['at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
@@ -270,10 +276,18 @@ def cmd_run(args, *, git=lk.run_git, cli=lk.catalog_cli, spawn=subprocess.run, s
         requests_for = {name: Path(req) for name, req, _ in lk.SETS}
         out = root / (args.out or OUT)
         emit(dict(catalogue=fetch_snapshot(lock, root / lk.CATALOG_DIR, cli)))
+        pinned = dict(run_id=lock['catalogue']['run_id'],
+                      search_max_age_hours=lock['catalogue'].get('search_max_age_hours',
+                                                                 lk.default_max_age_hours() + lk.WINDOW_HOURS))
+        since = (datetime.now(timezone.utc) - datetime.fromisoformat(lock['locked_at'])).total_seconds() / 3600
+        if since > lk.WINDOW_HOURS:
+            emit(dict(warning=f'{since:.1f} h since the lock, past its {lk.WINDOW_HOURS} h window: shops may now '
+                              'count as stale and be searched live; record this with the results'))
     steps = plan(order, models)
     emit(dict(start=len(steps), runs=sum(len(s['designs']) for s in steps), out=str(out), smoke=args.smoke,
               already_done=sum(len(s['designs']) for s in steps) - len(missing(out, steps))))
-    code = execute(steps, requests_for, out, gap=args.gap, spawn=spawn, sleep=sleep)
+    code = execute(steps, requests_for, out, gap=args.gap, spawn=spawn, sleep=sleep,
+                   pinned=None if args.smoke else pinned)
     left = missing(out, steps)
     (out / 'summary.json').write_text(json.dumps(summary(out, steps), indent=1), encoding='utf-8')
     if left:
