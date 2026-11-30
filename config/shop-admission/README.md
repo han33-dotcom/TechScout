@@ -50,8 +50,16 @@ How a product is counted:
 
 `collect` reads the whole listing (Shopify up to 2,500 products, WooCommerce up to 2,000) and records
 `by_category` (priced counts), `unpriced_in_categories`, and up to 25 priced items per category (URL, title,
-price, the shop's category names). Sitemap shops are judged from their product URLs, then up to 40 product
-pages are read in turn across the categories that could count until the rule holds. **`decide` recounts the
+price, the shop's category names). On WooCommerce it first reads the Store API category list
+(`/wp-json/wc/store/v1/products/categories`, if robots.txt allows it) and, when some of the shop's category
+names name one of ours by the rule above ("Wireless earbuds", "Headphones", "Tablets"), reads only those
+categories, largest first, and stops once the product rule holds (`source: store_api_categories`; the
+categories used are in `products.store_categories`). It reads the full listing (`source: store_api`) when that
+endpoint is missing, disallowed or names none of ours; a timeout there leaves the record incomplete rather than
+falling back to the slower full listing (#466: an accessories shop builds each page of 100 products
+in about 17 s). Once one listing page has been read, `platform` and `robots` are settled: a later timeout or
+"slow down" leaves only `products` unclear, and only while the rule is not yet met (the same holds for Shopify
+pages). Sitemap shops are judged from their product URLs, then up to 40 product pages are read in turn across the categories that could count until the rule holds. **`decide` recounts the
 rule from the recorded items**, never from a stored number, so a record edited to claim more products fails;
 with `--live`, CI also re-reads five recorded products. Records collected under contract 1 list no items, so
 their `products` check is `unclear` until they are collected again (`recheck`).
