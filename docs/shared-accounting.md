@@ -179,6 +179,23 @@ as catalogue entries grow.
   - The booking happens while the request waits for its 2-second pacing slot, so it barely slows the
     refresh. Each report line gives `ledger_ms_per_request`.
 
+## Shop discovery searches (#434)
+
+The weekly [shop discovery agent](shop-discovery.md) books every paid search before sending it. It opens a
+`discovery` job per round (`open_job(id, 'discovery')`) and reserves each search as a `search` call with
+its configured cost (`BRAVE_USD_PER_SEARCH`, `SERPAPI_USD_PER_SEARCH`). The call counts in the project
+scope and in a weekly scope, `discovery:<ISO week>` (for example `discovery:2026-W49`):
+
+| Scope | Paid calls | Spend | All calls |
+| --- | ---: | ---: | ---: |
+| `discovery:<ISO week>` | 100 | $1 | 100 |
+
+Searches on a free plan (cost 0) count as calls, not paid calls, so the weekly cap of 100 covers both
+engines. A discovery job cannot carry into the next ISO week under the same ID. A search that fails after
+it was sent keeps its full bound (`uncertain`). The candidates' shop reads for the admission contract are
+booked like catalogue reads, in that day's `catalogue` scope with the standard per-shop limits.
+This is part of policy 3; the stored format does not change.
+
 ## Evaluation lock (#324)
 
 While an evaluation runs, no catalogue run competes with scout runs for the ledger, and the

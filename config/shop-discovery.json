@@ -1,0 +1,70 @@
+{
+  "purpose": "Sources and queries for the weekly shop discovery agent (app/scout/discovery.py, #434). Candidates found here only reach config/scout-shops.json by passing the admission contract in app/scout/admission.py. Directory pages are read through SafeWeb (robots.txt obeyed); each pattern keeps only a host or address and a name.",
+  "directories": [
+    {
+      "source": "onesouq",
+      "url": "https://onesouqlb.com/stores",
+      "pattern": "href=\"/store/[0-9]+-[a-z0-9-]+\">\\s*<span[^>]*>(?:(?!</a>).){0,800}?</span>\\s*<span><b>(?P<name>[^<]{1,80})</b><small>[^<]*?\\s(?P<host>[a-z0-9-]+(?:\\.[a-z0-9-]+)+)\\s*</small>",
+      "notes": "One Souq's store list names each store's own domain next to its name (checked 30 Nov 2026). Store links go through /go.php, which robots.txt disallows, so they are never followed."
+    },
+    {
+      "source": "lebtech",
+      "url": "https://lebtechlb.com/shops",
+      "pattern": "\"name\":\"(?P<name>[^\"]{1,80})\",\"logoShop\":\\{\"url\":\"(?P<url>https://[^\"]{4,200})\"",
+      "notes": "PriceTeq's Lebanese site (priceteq.com/shops redirects here); about 220 shops with their own addresses in the page data (checked 30 Nov 2026). robots.txt allows /shops; crawl-delay 10 s is kept by reading one page."
+    },
+    {
+      "source": "mobolist",
+      "url": null,
+      "enabled": false,
+      "pattern": "",
+      "notes": "mobolist.com redirects to mobolist.net, a phone specification site; no store list was found on 30 Nov 2026. Add its store page and pattern here once one is reviewed."
+    },
+    {
+      "source": "brand",
+      "url": null,
+      "enabled": false,
+      "pattern": "",
+      "notes": "Brand 'where to buy' and authorised-reseller pages for Lebanon (Apple, Samsung, Lenovo, HP and similar). Add one entry per reviewed page: its URL, a pattern with a url or host group and a name group, and enabled true. None was reviewed by 30 Nov 2026."
+    }
+  ],
+  "certificate_logs": {
+    "notes": "crt.sh's robots.txt disallows every path (checked 30 Nov 2026), so SafeWeb refuses these reads and the round reports the source as refused by robots.txt.",
+    "patterns": ["%shop%.lb", "%store%.lb", "%mobile%.lb", "%phone%.lb", "%tech%.lb", "%laptop%.lb", "%computer%.lb", "%electronic%.lb"]
+  },
+  "not_shops": [
+    "facebook.com", "instagram.com", "tiktok.com", "youtube.com", "twitter.com", "x.com", "linkedin.com", "pinterest.com",
+    "reddit.com", "wikipedia.org", "google.com", "goo.gl", "g.page", "wa.me", "whatsapp.com", "t.me", "linktr.ee",
+    "apple.com", "samsung.com", "lenovo.com", "hp.com", "dell.com", "asus.com", "xiaomi.com", "mi.com", "huawei.com",
+    "amazon.com", "amazon.ae", "aliexpress.com", "ebay.com", "noon.com", "temu.com", "shein.com", "ubuy.com", "ubuy.com.lb",
+    "olx.com.lb", "dubizzle.com.lb", "onesouqlb.com", "lebtechlb.com", "priceteq.com", "mobolist.net", "mobolist.com",
+    "gsmarena.com", "yellowpages.com.lb", "tripadvisor.com", "foursquare.com", "waze.com"
+  ],
+  "queries": {
+    "categories": {
+      "en": ["mobile phones", "laptops", "tablets", "monitors", "headphones"],
+      "ar": ["هواتف", "لابتوب", "تابلت", "شاشات كمبيوتر", "سماعات"],
+      "arabizi": ["telefonet", "laptopet", "tablet", "shashet", "sammaat"]
+    },
+    "cities": {
+      "en": ["Beirut", "Tripoli", "Saida", "Jounieh", "Zahle", "Tyre", "Byblos", "Nabatieh"],
+      "ar": ["بيروت", "طرابلس", "صيدا", "جونية", "زحلة", "صور", "جبيل", "النبطية"],
+      "arabizi": ["beirut", "tripoli", "saida", "jounieh", "zahle"]
+    },
+    "web": {
+      "en": ["{category} shop {city} Lebanon", "buy {category} online {city} Lebanon delivery"],
+      "ar": ["محل {category} {city} لبنان", "شراء {category} اونلاين توصيل {city}"],
+      "arabizi": ["mahal {category} {city} lebnen", "{category} delivery {city} lebnen"]
+    },
+    "maps": {
+      "queries": ["electronics store", "mobile phone shop", "computer store", "laptop store"],
+      "places": ["@33.8938,35.5018,13z", "@34.4367,35.8497,13z", "@33.5571,35.3729,13z", "@33.9808,35.6178,13z",
+                 "@33.8463,35.9020,13z", "@33.3772,35.4836,13z", "@33.2705,35.2038,13z"]
+    },
+    "google": {
+      "en": ["laptop shop Lebanon online delivery", "mobile phone online store Lebanon", "headphones earbuds shop Lebanon"],
+      "ar": ["متجر الكترونيات اونلاين لبنان"],
+      "arabizi": ["mahal telefonet online lebnen"]
+    }
+  }
+}

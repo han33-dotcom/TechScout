@@ -1,0 +1,118 @@
+name: Shop discovery
+
+# The weekly shop discovery agent (#434, docs/shop-discovery.md). It finds candidate Lebanese shops from
+# directories, team suggestions and searches, and runs each one through the admission contract
+# (app/scout/admission.py). Shops that pass are proposed on trial in a pull request; failed and unclear ones
+# get shop-review issues. Paid searches are booked in the shared ledger (weekly cap of 100).
+# Manual dispatch only until one supervised live round has been reviewed; the weekly schedule is added then.
+# While an evaluation lock is active (`catalog_store eval-lock`), the run skips cleanly.
+# Logs and the summary show counts only: never keys or connection strings.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run (no paid search, no shop read, no GitHub change) or live'
+        type: choice
+        options: [dry-run, live]
+        default: dry-run
+      max_searches:
+        description: 'paid searches in this round (the ledger caps the week at 100)'
+        default: '60'
+      max_collect:
+        description: 'candidates read through the admission contract'
+        default: '40'
+
+run-name: ${{ format('Shop discovery ({0})', inputs.mode) }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    concurrency:
+      group: shop-discovery
+      cancel-in-progress: false
+    env:
+      MODE: ${{ inputs.mode }}
+      MAX_SEARCHES: ${{ inputs.max_searches }}
+      MAX_COLLECT: ${{ inputs.max_collect }}
+      TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      TECHSCOUT_ACCOUNTING_URL: ${{ secrets.TECHSCOUT_ACCOUNTING_URL }}
+      TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
+      BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
+      BRAVE_USD_PER_SEARCH: ${{ vars.BRAVE_USD_PER_SEARCH }}
+      SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+      SERPAPI_USD_PER_SEARCH: ${{ vars.SERPAPI_USD_PER_SEARCH }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Is an evaluation lock active?
+        id: lock
+        run: |
+          set +e
+          python -m app.scout.catalog_store eval-lock status
+          code=$?
+          set -e
+          if [ "$code" -eq 3 ]; then
+            echo "locked=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::An evaluation lock is active; this discovery round is skipped."
+            echo "Skipped: an evaluation lock is active (catalog_store eval-lock status)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then exit "$code"; fi
+          echo "locked=false" >> "$GITHUB_OUTPUT"
+      - name: Are the ledger and search settings present?
+        # Every paid search and shop read is booked in the shared ledger: without it nothing is sent (fail-closed).
+        if: steps.lock.outputs.locked == 'false' && inputs.mode == 'live'
+        run: |
+          missing=""
+          for name in TECHSCOUT_ACCOUNTING_URL TECHSCOUT_ACCOUNTING_PROJECT BRAVE_SEARCH_API_KEY BRAVE_USD_PER_SEARCH; do
+            if [ -z "${!name}" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "Stopped: settings missing:$missing" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Settings missing:$missing"
+            exit 1
+          fi
+      - name: Run the round
+        if: steps.lock.outputs.locked == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p var
+          python -m app.scout.discovery --"$MODE" --max-searches "$MAX_SEARCHES" --max-collect "$MAX_COLLECT" \
+            --repo "$GITHUB_REPOSITORY" --report var/discovery-report.json
+      - name: Summary
+        if: always() && steps.lock.outputs.locked == 'false'
+        run: |
+          if [ -f var/discovery-report.json ]; then
+            python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open('var/discovery-report.json', encoding='utf-8'))
+          print(f"## Shop discovery ({r['mode']}, {r['day']}, {r['week']})")
+          print(f"- Searches: {r['searches']}")
+          print(f"- SerpAPI searches left before the round: {r['serpapi_searches_left']}")
+          print(f"- Candidates by source: {r['candidates_by_source']}")
+          print(f"- Skipped as known: {r['skipped']}; deferred to a later round: {len(r['deferred'])}")
+          print(f"- Checked by the contract: {r['checked']}; outcomes: {r['outcomes']}")
+          print(f"- Errors: {len(r['errors'])}")
+          pub = r.get('published') or {}
+          if pub:
+              print(f"- Pull request: {pub.get('pr')}; shop-review issues: {len(pub.get('issues', []))}")
+          EOF
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.lock.outputs.locked == 'false'
+        with:
+          name: discovery-report
+          path: var/discovery-report.json
+          if-no-files-found: ignore
