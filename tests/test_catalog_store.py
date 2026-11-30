@@ -14,6 +14,7 @@ from sqlalchemy import text, update
 
 from app.scout import catalog_health as health
 from app.scout import catalog_store as cs
+from app.scout.shops import Shop
 
 T0 = datetime(2026, 11, 20, 1, 0, tzinfo=timezone.utc)   # 03:00 Beirut
 
@@ -370,6 +371,82 @@ class HealthChecks(StoreCase):
         alerts = health.check_run(self.store, run_id)
         self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts], [(None, 'read_status', 'no report')])
 
+    def directory(self, *ids, **flags):
+        """Synthetic shop directory entries: flags = {shop_id: dict(enabled=..., nightly_refresh=..., trial=...)}."""
+        return [Shop(i, i.title(), f'https://{i}.test', provenance='test', **flags.get(i, {})) for i in ids]
+
+    def killed_run(self, shops, report, missing_file=()):
+        """A run whose refresh was killed: files for ``shops`` (except ``missing_file``), report lines for
+        ``report`` only, published as catalog.yml does with ``if: always()``."""
+        folder = self.folder('killed')
+        for shop_id in shops:
+            if shop_id not in missing_file:
+                shop_file(folder, shop_id, 10, 10, T0)
+        run_id = self.store.begin(mode='daily', trigger='schedule', now=T0)
+        self.store.publish(folder, report={s: dict(status=st, rows=10, priced=10) for s, st in report.items()},
+                           run_id=run_id, now=T0 + timedelta(minutes=40))
+        return run_id
+
+    def test_a_shop_killed_mid_refresh_is_a_read_status_alert(self):   # #408, failure matrix V2b
+        run_id = self.killed_run(['alpha', 'beta'], {'alpha': 'ok'})
+        self.assertEqual(self.store.run(run_id)['shops']['beta']['status'], 'not in report')
+        for directory in (None, self.directory('alpha', 'beta')):
+            alerts = health.check_run(self.store, run_id, directory=directory)
+            self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
+                             [('beta', 'read_status', 'not in report')])
+            self.assertEqual(json.loads(alerts[0].line()),
+                             dict(shop_id='beta', check='read_status', value='not in report', run_id=run_id))
+            self.assertIn('killed or cut short', alerts[0].detail)
+            self.assertIn('not fresh', alerts[0].detail)
+
+    def test_a_live_shop_with_no_file_and_no_report_line_alerts(self):
+        # killed before its first save, with no earlier snapshot to carry: the run has no entry for it at all
+        run_id = self.killed_run(['alpha', 'fresh_shop'], {'alpha': 'ok'}, missing_file={'fresh_shop'})
+        self.assertNotIn('fresh_shop', self.store.run(run_id)['shops'])
+        self.assertEqual(health.check_run(self.store, run_id), [])   # without the directory it cannot be known
+        alerts = health.check_run(self.store, run_id, directory=self.directory('alpha', 'fresh_shop'))
+        self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
+                         [('fresh_shop', 'read_status', 'not in report')])
+        self.assertIn('published no file', alerts[0].detail)
+
+    def test_shops_the_nightly_run_does_not_read_raise_no_unreported_alert(self):
+        # nightly_refresh false and disabled shops carry a file but no report line if the refresh died before
+        # writing their "skipped" line; a shop no longer in the directory carries its last file. None alerts.
+        # A trial shop is read nightly, so it does alert.
+        run_id = self.killed_run(['alpha', 'walled', 'off', 'retired', 'newbie'], {'alpha': 'ok'})
+        directory = self.directory('alpha', 'walled', 'off', 'newbie', 'never_read',
+                                   walled=dict(nightly_refresh=False), off=dict(enabled=False),
+                                   never_read=dict(enabled=False), newbie=dict(trial=True))
+        alerts = health.check_run(self.store, run_id, directory=directory)
+        self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
+                         [('newbie', 'read_status', 'not in report')])
+
+    def test_budget_and_lock_stops_keep_their_own_status(self):
+        # a budget or evaluation-lock stop writes its own report line: never "not in report"
+        run_id = self.killed_run(['alpha', 'beta', 'gamma'], {'alpha': 'ok', 'beta': 'budget', 'gamma': 'stopped'})
+        alerts = health.check_run(self.store, run_id, directory=self.directory('alpha', 'beta', 'gamma'))
+        self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
+                         [('beta', 'read_status', 'budget'), ('gamma', 'read_status', 'stopped')])
+
+    def test_no_report_at_all_stays_one_run_alert(self):
+        run_id = self.killed_run(['alpha', 'beta'], {})
+        alerts = health.check_run(self.store, run_id, directory=self.directory('alpha', 'beta', 'gamma'))
+        self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts], [(None, 'read_status', 'no report')])
+
+    def test_check_command_loads_the_directory(self):
+        run_id = self.killed_run(['alpha', 'beta'], {'alpha': 'ok'})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), \
+                mock.patch.object(health.shop_dir, 'load', return_value=self.directory('alpha')):
+            self.assertEqual(health.main(['check', '--run', run_id, '--dry-run'], store=self.store), 0)
+        self.assertNotIn('"beta"', out.getvalue())   # beta is not a live shop in this directory
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err), \
+                mock.patch.object(health.shop_dir, 'load', side_effect=ValueError('broken directory')):
+            self.assertEqual(health.main(['check', '--run', run_id, '--dry-run'], store=self.store), 0)
+        self.assertIn('"shop_id": "beta", "check": "read_status", "value": "not in report"', out.getvalue())
+        self.assertIn('could not be read', err.getvalue())
+
     def test_scheduled_run_finishing_after_six_beirut(self):
         late = self.daily(T0, {'alpha': (1, 1)}, minutes=181)   # 01:00 UTC + 3 h 01 min = 06:01 Beirut
         alerts = health.check_run(self.store, late)
@@ -433,7 +510,9 @@ class Alerts(StoreCase):
         github = FakeGitHub()
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            self.assertEqual(health.main(['check', '--run', run_id], store=self.store, github=github), 0)
+            alpha = Shop('alpha', 'Alpha', 'https://alpha.test', provenance='test')
+            self.assertEqual(health.main(['check', '--run', run_id], store=self.store, github=github,
+                                         directory=[alpha]), 0)
         self.assertEqual(len(github.posted), 1)
         self.assertIn('"check": "row_count"', github.posted[0][1])
         self.assertNotIn('https://', out.getvalue())
