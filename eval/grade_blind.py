@@ -813,39 +813,6 @@ TIMEOUT_SECONDS = 30
 FORBIDDEN_FAMILIES = ('openai/', 'anthropic/')
 
 
-def grader_client(api_key: str, seconds: float, *, transport=None):
-    """The OpenRouter exchange for a grader call: app.provider_http's rules (fixed endpoint, bearer key,
-    identity encoding, JSON only, size bound, Decimal money), but the read may stay quiet until the call's
-    deadline. The shared client allows 5 s between bytes, which cut off non-streamed grader replies after
-    about 8-10 s in the first #272 pass (17 of its 24 timeouts)."""
-    import httpx2
-    from app.openrouter import ENDPOINTS
-    if not isinstance(api_key, str) or not api_key.strip():
-        raise ValueError('An explicit provider key is required')
-    headers = {'Authorization': f'Bearer {api_key}', 'Accept-Encoding': 'identity',
-               'X-OpenRouter-Metadata': 'enabled'}
-
-    def client(payload):
-        deadline = time.monotonic() + seconds
-        timeout = httpx2.Timeout(seconds, connect=5)
-        with httpx2.Client(transport=transport, timeout=timeout, follow_redirects=False) as http:
-            with http.stream('POST', ENDPOINTS[0], headers=headers, json=payload) as response:
-                response.raise_for_status()
-                if response.headers.get('content-encoding', 'identity') != 'identity':
-                    raise ValueError('Unexpected provider response encoding')
-                if 'application/json' not in response.headers.get('content-type', '').lower():
-                    raise ValueError('Provider response is not JSON')
-                body = bytearray()
-                for chunk in response.iter_bytes():
-                    body.extend(chunk)
-                    if len(body) > 2_097_152:
-                        raise ValueError('Provider response exceeded its size bound')
-                    if time.monotonic() >= deadline:
-                        raise TimeoutError('Provider deadline exceeded')
-                return json.loads(body, parse_float=Decimal)
-    return client
-
-
 def _route_settings(spec: dict):
     from app.openrouter import OpenRouterConfig
     if spec['model'].startswith(FORBIDDEN_FAMILIES):
@@ -875,7 +842,7 @@ def live_graders(tag: str, specs: dict = GRADERS) -> dict[str, Grader]:
     out = {}
     for name, spec in specs.items():
         settings = _route_settings(spec)
-        provider = OpenRouterProvider(settings, client=grader_client(key, TIMEOUT_SECONDS))
+        provider = OpenRouterProvider(settings, api_key=key)  # the shared client waits to the deadline (#341)
         bound = _bound(settings.routes[0].rates, settings)
 
         def call(instructions, case, text, *, provider=provider, name=name):
