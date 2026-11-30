@@ -1,16 +1,16 @@
 name: Catalogue
 
-# The daily seller catalogue (#304). 01:17 UTC is 03:17 Beirut in winter (04:17 in summer); off the hour
-# because GitHub delays or drops schedules on the hour (#325). '17 9 30 11 *' is a one-off proving run on
-# 30 November (#325) and is removed once it has run.
+# The daily seller catalogue (#304). An outside timer (ops/catalog-timer, #372) dispatches the run at 01:17 UTC
+# (03:17 Beirut in winter, 04:17 in summer) with trigger 'timer', because GitHub delays or drops `schedule`
+# events under load (#325). GitHub's own cron at 01:47 UTC is the backup. Both are automatic runs (recorded
+# with trigger 'schedule'); an automatic run skips cleanly when today's automatic run already exists.
 # 04:15 UTC runs the watchdog that alerts when the scheduled run had not finished by 06:00 Beirut.
 # Logs and the job summary show counts only: never catalogue rows or connection strings.
 # Every shop request is booked in the shared ledger (#324). While an evaluation lock is active
 # (`catalog_store eval-lock`), both jobs skip cleanly: no run, no failure, no health alert.
 on:
   schedule:
-    - cron: '17 1 * * *'
-    - cron: '17 9 30 11 *'
+    - cron: '47 1 * * *'
     - cron: '15 4 * * *'
   workflow_dispatch:
     inputs:
@@ -19,6 +19,13 @@ on:
         type: choice
         options: [daily, catch-up]
         default: daily
+      trigger:
+        description: 'manual, or timer when the outside timer starts the nightly run (counts as automatic)'
+        type: choice
+        options: [manual, timer]
+        default: manual
+
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Catalogue ({0}, {1})', inputs.trigger, inputs.mode) || 'Catalogue' }}
 
 permissions:
   contents: read
@@ -26,7 +33,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 1 * * *' || github.event.schedule == '17 9 30 11 *'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '47 1 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:
@@ -38,7 +45,8 @@ jobs:
       TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
       GITHUB_TOKEN: ${{ github.token }}
       MODE: ${{ inputs.mode || 'daily' }}
-      TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
+      # The outside timer's run is automatic like GitHub's cron: the health checks and watchdog count it.
+      TRIGGER: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') && 'schedule' || 'manual' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,10 +69,28 @@ jobs:
           fi
           if [ "$code" -ne 0 ]; then exit "$code"; fi
           echo "locked=false" >> "$GITHUB_OUTPUT"
+      - name: Has today's automatic run already started?
+        # The timer and the backup cron both start automatic runs; the later one skips cleanly. Manual runs always go.
+        id: once
+        if: steps.lock.outputs.locked == 'false'
+        run: |
+          if [ "$TRIGGER" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          set +e
+          python -m app.scout.catalog_health automatic-today
+          code=$?
+          set -e
+          if [ "$code" -eq 4 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Today's automatic catalogue run already exists; this run is skipped."
+            echo "Skipped: today's automatic run already exists (catalog_health automatic-today)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then exit "$code"; fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
       - name: Are the ledger settings present?
         # Every shop request is booked in the shared ledger: without it nothing is read (fail-closed).
         # Stopping here starts no catalogue run, so no health check runs and no alert is raised.
-        if: steps.lock.outputs.locked == 'false'
+        if: steps.once.outputs.go == 'true'
         run: |
           if [ -z "$TECHSCOUT_ACCOUNTING_URL" ] || [ -z "$TECHSCOUT_ACCOUNTING_PROJECT" ]; then
             echo "Stopped: ledger secrets missing. Set the TECHSCOUT_ACCOUNTING_URL secret and the TECHSCOUT_ACCOUNTING_PROJECT variable." >> "$GITHUB_STEP_SUMMARY"
@@ -73,14 +99,14 @@ jobs:
           fi
       - name: Start the run
         id: begin
-        if: steps.lock.outputs.locked == 'false'
+        if: steps.once.outputs.go == 'true'
         run: echo "run_id=$(python -m app.scout.catalog_store begin --mode "$MODE" --trigger "$TRIGGER")" >> "$GITHUB_OUTPUT"
       - name: Download the latest snapshots
-        if: steps.lock.outputs.locked == 'false'
+        if: steps.once.outputs.go == 'true'
         run: python -m app.scout.catalog_store fetch var/scout-catalog
       - name: Refresh the shops
         # A shop that fails keeps its last snapshot; the report says which shops were read.
-        if: steps.lock.outputs.locked == 'false'
+        if: steps.once.outputs.go == 'true'
         timeout-minutes: ${{ inputs.mode == 'catch-up' && 320 || 150 }}
         continue-on-error: true
         run: |
