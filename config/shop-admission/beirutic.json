@@ -195,5 +195,187 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 2143 rows, 2143 priced, 213 priced in our categories (minimum 30)",
+   "rows": 2143,
+   "priced": 2143,
+   "priced_in_categories": 213,
+   "status": "ok",
+   "checked_at": "2026-11-29T22:37:36Z",
+   "catalog_run": "20261129T201344Z-358a42"
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-30T01:34:12Z",
+   "results": [
+    {
+     "url": "https://beirutic.com/product/tefal-trattoria-grillpan-26x26cm/",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/joseph-joseph-uno-salad-bowl-servers-set-copy/",
+     "catalogue_price": "75.00",
+     "live_price": "75.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/logitech-pro-x-wireless-lightspeed-g-headset-usb-981-000907-black/",
+     "catalogue_price": "315.00",
+     "live_price": "315.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/russell-hobbs-classic-citrus-press/",
+     "catalogue_price": "40.00",
+     "live_price": "40.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/bissell-crosswave-multi-surface-brushroll/",
+     "catalogue_price": "29.00",
+     "live_price": "29.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/pyrex-208ph00-round-dish-26x23-lid-copy/",
+     "catalogue_price": "18.00",
+     "live_price": "18.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/fakir-harvey-hair-straightener-black/",
+     "catalogue_price": "33.00",
+     "live_price": "33.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/tefal-fresh-kitchen-santoku-knives-12-cm/",
+     "catalogue_price": "13.00",
+     "live_price": "13.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/hoco-j86-powermaster-power-bank-white/",
+     "catalogue_price": "42.00",
+     "live_price": "42.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/electrolux-air-fryer-2/",
+     "catalogue_price": "119.00",
+     "live_price": "119.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/braun-12810010-is1014vi-iron/",
+     "catalogue_price": "134.00",
+     "live_price": "134.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/apple-iphone-16-pro-1-tb/",
+     "catalogue_price": "1830.00",
+     "live_price": "1830.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/apple-iphone-14-pro-256-gb-1-sim/",
+     "catalogue_price": "1015.00",
+     "live_price": "1015.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/tefal-senator-vf-0-50l-red-silver/",
+     "catalogue_price": "23.00",
+     "live_price": "23.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/hoco-j89-tacker-power-bank-black/",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/tefal-squeeze-drinking-bottle-0-6l-pink/",
+     "catalogue_price": "6.00",
+     "live_price": "6.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/hoco-hc9-dazzling-pulse-wireless-speaker-grey/",
+     "catalogue_price": "36.00",
+     "live_price": "36.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/lg-9kg-dryer-white/",
+     "catalogue_price": "891.00",
+     "live_price": "891.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/samsung-power-adapter-45w-black/",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://beirutic.com/product/tefal-silence-force-multi-cyclonic/",
+     "catalogue_price": "317.00",
+     "live_price": "317.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
+  }
  }
 }
