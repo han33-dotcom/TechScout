@@ -27,8 +27,9 @@ ALLOWED = {
     'OPENROUTER_API_KEY', 'TECHSCOUT_INFERENCE_JSON', 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT',
     'TECHSCOUT_CATALOG_URL', 'TECHSCOUT_DEMO_PASSCODE', 'TECHSCOUT_CATALOG_MAX_AGE_HOURS',
 }
-# Without the ledger login every search is refused (fail-closed), so it is required too.
-REQUIRED = {'OPENROUTER_API_KEY', 'TECHSCOUT_DEMO_PASSCODE', 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT'}
+# Without the ledger login every search is refused (fail-closed); a deploy without it only proves the page.
+LEDGER = {'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT'}
+REQUIRED = {'OPENROUTER_API_KEY', 'TECHSCOUT_DEMO_PASSCODE'} | LEDGER
 
 
 def aws(profile: str | None, *args: str, capture: bool = True) -> str:
@@ -58,8 +59,11 @@ def read_secrets(path: Path) -> dict[str, str]:
             raise SystemExit(f'{path.name} line {number}: {name} must be a single line without tabs')
         values[name] = value
     missing = REQUIRED - values.keys()
-    if missing:
+    if missing - LEDGER:
         raise SystemExit(f'missing from {path.name}: {sorted(missing)}')
+    if missing:
+        print(f'warning: {sorted(missing)} not set: the page starts, but every search is refused until they are',
+              file=sys.stderr)
     if len(values['TECHSCOUT_DEMO_PASSCODE']) < 12:
         raise SystemExit('TECHSCOUT_DEMO_PASSCODE must be at least 12 characters')
     return values
