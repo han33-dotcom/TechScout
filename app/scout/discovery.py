@@ -44,7 +44,7 @@ from typing import Callable, Iterable
 from urllib.parse import quote, urlsplit
 
 from app.scout import admission as adm
-from app.scout.web import FetchError, SafeWeb
+from app.scout.web import LEDGER_CODES, FetchError, SafeWeb
 
 ROOT = adm.ROOT
 CONFIG_PATH = ROOT / 'config' / 'shop-discovery.json'
@@ -517,11 +517,19 @@ def shop_id_for(cand: Candidate, taken: set[str]) -> str:
     return shop_id
 
 
+def ledger_refused(record: dict) -> bool:
+    """The shared ledger (not the shop) refused a read: the contract then sees robots.txt as unreadable,
+    but the shop was never asked, so that is no verdict on it (#434, 30 Nov round)."""
+    codes = {str((record.get('detected') or {}).get('robots', ''))}
+    codes |= {str(e).split(': ', 1)[-1].split()[0] for e in record.get('errors') or [] if ': ' in str(e)}
+    return bool(codes & LEDGER_CODES)
+
+
 def outcome_of(record: dict, decision: dict) -> str:
     if decision['passed']:
         return 'passed'
-    if record.get('incomplete'):
-        return 'retry'          # rate-limited or resting: not a verdict, collect again next round
+    if record.get('incomplete') or ledger_refused(record):
+        return 'retry'          # rate-limited, resting or refused by the ledger: collect again in a later round
     return 'failed' if decision['failed'] else 'review'
 
 
@@ -561,6 +569,8 @@ def admit(candidates: list[Candidate], collector, *, today: str, registry: list[
         if outcome != 'retry':
             known.add(cand, f'checked in this round ({outcome})')
         results.append(dict(candidate=cand, record=record, outcome=outcome, shop_id=shop_id))
+        if ledger_refused(record):
+            break               # the ledger's budget does not come back within a round: stop reading shops
     return results
 
 
@@ -680,6 +690,10 @@ def discover(config: dict, *, mode: str, today: str, sources: dict, engines: dic
     if mode == 'live' and make_collector is not None and chosen:
         rnd.results = admit(chosen, make_collector(chosen), today=today, registry=registry or [],
                             blocked=blocked or [], eval_text=eval_text, known=known, skipped=rnd.skipped)
+        if rnd.results and ledger_refused(rnd.results[-1]['record']):
+            done = {r['candidate'].host for r in rnd.results} | {h for h, _ in rnd.skipped}
+            rnd.deferred = [c for c in chosen if c.host not in done] + rnd.deferred
+            rnd.notes.append('the shared ledger refused shop reads; the remaining candidates wait for a later round')
     elif mode != 'live':
         rnd.deferred = fresh      # a dry run reads no shop: every new candidate waits for a live round
     return rnd
