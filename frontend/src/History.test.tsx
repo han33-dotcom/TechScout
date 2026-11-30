@@ -34,7 +34,7 @@ describe('private session history',()=>{
   it('rechecks domestic offers with a new identity and the saved product requirements',async()=>{
     const api=history(),w=workspace();
     const transport:Transport={start:vi.fn().mockImplementation(async(request:ShoppingRequest)=>({...w.current,request,run:{...w.current.run,request_id:request.request_id,request_revision:1,run_id:'fresh-run'},recommendations:[],uncertain:[]})),read:vi.fn(),cancel:vi.fn(),clarify:vi.fn(),refine:vi.fn()};
-    render(<App transport={transport} historyTransport={api}/>);await open();
+    render(<App transport={transport} historyTransport={api} searchEnabled/>);await open();
     fireEvent.click(screen.getByRole('button',{name:'Recheck these requirements'}));
     await waitFor(()=>expect(transport.start).toHaveBeenCalledTimes(1));
     const request=vi.mocked(transport.start).mock.calls[0][0];
@@ -42,6 +42,14 @@ describe('private session history',()=>{
     expect(w.current.request.market_scope?.include_international).toBe(true);
     expect(request).toEqual({...w.current.request,market_scope:{include_international:false,international_markets:[]},request_id:request.request_id,revision:1});
     expect(transport.refine).not.toHaveBeenCalled();
+  });
+  it('offers no recheck while searches run on the scout demo page',async()=>{
+    const api=history(),transport:Transport={start:vi.fn(),read:vi.fn(),cancel:vi.fn(),clarify:vi.fn(),refine:vi.fn()};
+    render(<App transport={transport} historyTransport={api}/>);await open();
+    expect(screen.queryByRole('button',{name:'Recheck these requirements'})).toBeNull();
+    expect(screen.getByText(/To search again, use the scout demo page/)).toBeTruthy();
+    expect(screen.getByRole('button',{name:'Export comparison'})).toBeTruthy();
+    expect(transport.start).not.toHaveBeenCalled();
   });
   it('requires explicit deletion confirmation and clears the matching workspace',async()=>{
     const api=history(),deleted=vi.fn();render(<History api={api} onRecheck={vi.fn()} onDeleted={deleted}/>);await open();

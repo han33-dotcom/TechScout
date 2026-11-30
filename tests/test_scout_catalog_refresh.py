@@ -108,7 +108,7 @@ class ShopifyTests(Harness):
 
     def test_products_json_is_paged_past_the_old_30_page_cap_until_empty(self):
         report = self.refresh(self.web(self.handler(35)), self.SHOP)
-        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 71, 70))
+        self.assertEqual((report['status'], report['rows'], report['priced'], report['no_price']), ('ok', 70, 70, 1))
         self.assertIn('/products.json?limit=250&page=36', self.seen)
         data = self.file('shopy')
         self.assertEqual((data['shop_id'], data['origin'], data['mode']), ('shopy', 'https://shopy.example', 'daily'))
@@ -120,14 +120,13 @@ class ShopifyTests(Harness):
         self.assertEqual(row['condition'], 'New | Used')   # as published, never collapsed to "new"
         self.assertTrue(row['read_at'].endswith('+00:00'))
         self.assertIsNone(row['page_sha256'])
-        free = next(r for r in data['rows'] if r['title'] == 'Call for price phone')
-        self.assertIsNone(free['price'])   # a zero price is unknown, never a price of zero
-        self.assertIsNone(free['condition'])
+        # A zero price is "call for price": unknown, never a price of zero, and left out of the catalogue.
+        self.assertFalse([r for r in data['rows'] if r['title'] == 'Call for price phone'])
 
     def test_the_200_page_safety_cap_is_reported(self):
         with mock.patch.object(cr, 'SHOPIFY_MAX_PAGES', 3):
             report = self.refresh(self.web(self.handler(10)), self.SHOP)
-        self.assertEqual((report['status'], report['rows']), ('ok', 7))
+        self.assertEqual((report['status'], report['rows']), ('ok', 6))
         self.assertIn('safety cap', report['reason'])
         self.assertEqual(cr.SHOPIFY_MAX_PAGES, 200)
 
@@ -257,7 +256,7 @@ class WooTests(Harness):
     def test_store_api_listing_is_paged_with_minor_units_ranges_and_unknowns(self):
         with mock.patch.object(cr, 'WOO_PER_PAGE', 2):
             report = self.refresh(self.web(self.handler), self.SHOP, mode='catch-up')
-        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 3, 2))
+        self.assertEqual((report['status'], report['rows'], report['priced'], report['no_price']), ('ok', 2, 2, 1))
         self.assertEqual(sum('/wp-json/wc/store/v1/products' in p for p in self.seen), 2)   # stops at a short page
         rows = {r['url']: r for r in self.file('woo')['rows']}
         slim = rows['https://woo.example/product/ideapad-slim-3/']
@@ -265,8 +264,7 @@ class WooTests(Harness):
                          ('Lenovo IdeaPad Slim 3 & bag', '549.00', 'Brand New', 'Laptops', 'store_api'))
         self.assertEqual(rows['https://woo.example/product/iphone-15/']['price'], '650.00')   # lowest variation
         self.assertEqual(rows['https://woo.example/product/iphone-15/']['variant_titles'], ['128GB'])
-        tab = rows['https://woo.example/product/tab-s9/']
-        self.assertEqual((tab['price'], tab['available'], tab['condition']), (None, None, None))
+        self.assertNotIn('https://woo.example/product/tab-s9/', rows)   # price 0: left out
         self.assertEqual(self.file('woo')['mode'], 'catch-up')
 
 
@@ -298,7 +296,7 @@ class FeedTests(Harness):
         body = self.feed(60)
         web = self.web(self.handler(200, body), max_bytes=len(body) // 4)
         report = self.refresh(web, self.SHOP)
-        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 61, 60))
+        self.assertEqual((report['status'], report['rows'], report['priced'], report['no_price']), ('ok', 60, 60, 1))
         row = self.file('feedy')['rows'][0]
         self.assertEqual((row['price'], row['currency'], row['available'], row['condition'], row['source']),
                          ('999.00', 'USD', True, 'new', 'feed'))
@@ -358,13 +356,12 @@ class SitemapShopTests(Harness):
 
     def test_catch_up_reads_every_electronics_product_page_for_price_stock_and_condition(self):
         report = self.refresh(self.web(self.handler(self.catalogue())), self.SHOP, mode='catch-up')
-        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 4, 3))
+        self.assertEqual((report['status'], report['rows'], report['priced'], report['no_price']), ('ok', 3, 3, 1))
         self.assertEqual(report['not_electronics'], 2)
         self.assertNotIn('/page-sitemap.xml', self.seen)   # product sitemaps only
         self.assertNotIn('/product/iphone-15-silicone-case', self.seen)
         rows = {r['url'].rsplit('/', 1)[-1]: r for r in self.file('pagey')['rows']}
-        self.assertEqual(set(rows), {'apple-iphone-15-128gb', 'dell-s2721ds-monitor', 'sony-wh-1000xm5-refurbished',
-                                     'asus-vivobook-15'})
+        self.assertEqual(set(rows), {'apple-iphone-15-128gb', 'dell-s2721ds-monitor', 'sony-wh-1000xm5-refurbished'})
         iphone = rows['apple-iphone-15-128gb']
         self.assertTrue(ROW_KEYS <= set(iphone))
         self.assertEqual((iphone['title'], iphone['price'], iphone['available'], iphone['currency'], iphone['source']),
@@ -373,8 +370,39 @@ class SitemapShopTests(Harness):
         self.assertEqual(len(iphone['page_sha256']), 64)
         self.assertEqual(rows['dell-s2721ds-monitor']['available'], False)
         self.assertIn('Refurbished', rows['sony-wh-1000xm5-refurbished']['condition'])
-        lead = rows['asus-vivobook-15']   # a page with no product data stays a lead, with nothing invented
-        self.assertEqual((lead['source'], lead['price'], lead['available']), ('sitemap', None, None))
+        # A page with no price is left out of the catalogue and remembered so it is not read again.
+        self.assertEqual(list(self.file('pagey')['no_price']), ['https://pagey.example/product/asus-vivobook-15'])
+
+    def test_pages_without_a_price_are_dropped_and_not_read_again(self):
+        call = '<html><head><title>MSI monitor</title></head><body>Call for availability' + 'x' * 3000 + '</body></html>'
+        products = {'/product/msi-mag-322urdf-monitor': ('2026-11-01', call),
+                    '/product/galaxy-a15-128gb': ('2026-11-01', jsonld_page('Galaxy A15', '150.00'))}
+        report = self.refresh(self.web(self.handler(products)), self.SHOP, mode='catch-up')
+        self.assertEqual((report['rows'], report['priced'], report['no_price']), (1, 1, 1))
+        for _ in range(8):   # daily runs: the priced page is revisited, the "call for price" page is not
+            self.seen.clear()
+            self.refresh(self.web(self.handler(products)), self.SHOP)
+            self.assertNotIn('/product/msi-mag-322urdf-monitor', self.seen)
+        products['/product/msi-mag-322urdf-monitor'] = ('2026-11-28', jsonld_page('MSI MAG 322URDF', '455.10'))
+        self.seen.clear()
+        report = self.refresh(self.web(self.handler(products)), self.SHOP)   # its lastmod changed: read again
+        self.assertIn('/product/msi-mag-322urdf-monitor', self.seen)
+        self.assertEqual((report['rows'], report['priced'], report['no_price']), (2, 2, 0))
+        del products['/product/msi-mag-322urdf-monitor']
+        self.refresh(self.web(self.handler(products)), self.SHOP)
+        self.assertEqual(self.file('pagey')['no_price'], {})
+
+    def test_unpriced_rows_of_an_older_file_move_out_without_a_read(self):
+        old = dict(cr.sitemap_row(self.SHOP, 'https://pagey.example/product/jbl-tune-520bt', '2026-11-01'),
+                   read_at='2026-11-20T10:00:00+00:00')
+        unread = cr.sitemap_row(self.SHOP, 'https://pagey.example/product/galaxy-a15-128gb', '2026-11-01')
+        (self.dir / 'pagey.json').write_text(json.dumps(dict(shop_id='pagey', rows=[old, unread])), encoding='utf-8')
+        products = {'/product/jbl-tune-520bt': ('2026-11-01', jsonld_page('JBL Tune 520BT', '49.00')),
+                    '/product/galaxy-a15-128gb': ('2026-11-01', jsonld_page('Galaxy A15', '150.00'))}
+        report = self.refresh(self.web(self.handler(products)), self.SHOP)
+        self.assertNotIn('/product/jbl-tune-520bt', self.seen)
+        self.assertIn('/product/galaxy-a15-128gb', self.seen)   # never read: still read
+        self.assertEqual((report['rows'], report['priced'], report['no_price']), (1, 1, 1))
 
     def test_daily_reads_new_and_changed_pages_plus_a_seventh_revisit(self):
         products = {f'/product/galaxy-a{i:02d}-128gb': ('2026-11-01', jsonld_page(f'Galaxy A{i:02d}', f'{100 + i}.00'))
