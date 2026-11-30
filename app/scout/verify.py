@@ -68,7 +68,7 @@ class Final(_M):
 # ---- what the buyer sees -------------------------------------------------------------------
 # The tier of an offer from a seller outside the shop directory that would otherwise be shown (#438).
 BUYER_LISTING = 'buyer_listing'
-OUTSIDE_SELLER_BASIS = ("the buyer's listing from a seller TechScout has not reviewed: outside the shop directory, "
+OUTSIDE_SELLER_BASIS = ("the buyer's listing from a seller TechScout has not reviewed: outside the directory, "
                         'Lebanese location not established')
 OUTSIDE_SELLER_DOWNGRADE = "seller outside the shop directory: shown as the buyer's listing, never as the recommendation"
 TIER_ORDER = {'best': 0, 'alternative': 1, 'unavailable': 2, BUYER_LISTING: 3, 'rejected': 4}
