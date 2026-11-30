@@ -1,4 +1,4 @@
-**Graders: start here → [GRADING.md](GRADING.md)** (EECE 503P, Application path)
+**Graders: start here → [GRADING.md](GRADING.md)** (EECE 503P, Application path) · [Course report](docs/report.md)
 
 # TechScout
 

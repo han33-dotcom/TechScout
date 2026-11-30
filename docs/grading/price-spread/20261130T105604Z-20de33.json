@@ -1,0 +1,384 @@
+{
+ "run_id": "20261130T105604Z-20de33",
+ "shops": [
+  "abed_tahan",
+  "afif_itani",
+  "antoine_online",
+  "as_store",
+  "beirutic",
+  "beytech",
+  "classic_phones",
+  "compuline",
+  "compuone",
+  "corex",
+  "dr_pc",
+  "electroslab",
+  "expert_mobile",
+  "gadget_lb",
+  "gamers_stop_lb",
+  "gamma",
+  "hamdan_electronics",
+  "ifixlb",
+  "isolvedit",
+  "istore_plus",
+  "istyle_lebanon",
+  "itpromax",
+  "itworks",
+  "jak_computer",
+  "karizma",
+  "kaystore",
+  "laptops_king",
+  "lebanon_stores",
+  "lordcell",
+  "m2",
+  "macrotronics",
+  "martix",
+  "mediatech",
+  "microcity",
+  "mobileleb",
+  "mt_store_xiaomi",
+  "najem_star",
+  "outgeeked",
+  "phonehub",
+  "primeleb",
+  "safa",
+  "sbeity",
+  "souq_961",
+  "tech_zone",
+  "technodel",
+  "wincell",
+  "zaytoun"
+ ],
+ "rows": 222662,
+ "kept": 2778,
+ "dropped": {
+  "part, accessory or no category": 3755,
+  "outside our categories": 87885,
+  "no identity key": 6146,
+  "below the category price floor": 333,
+  "used, refurbished, open box or activated": 1067,
+  "not shown in stock": 21725,
+  "no price": 98356,
+  "variants name another storage size": 617
+ },
+ "largest_shops": [
+  {
+   "shop_id": "souq_961",
+   "matchable_listings": 351
+  },
+  {
+   "shop_id": "technodel",
+   "matchable_listings": 248
+  },
+  {
+   "shop_id": "itworks",
+   "matchable_listings": 182
+  }
+ ],
+ "categories": {
+  "phone": {
+   "products": 64,
+   "shop_prices": 166,
+   "median_shops": "2.0",
+   "ratio_median": "1.078",
+   "ratio_p75": "1.133",
+   "ratio_p90": "1.188",
+   "gap_usd_median": "85.00",
+   "gap_usd_p75": "150.00",
+   "gap_usd_p90": "220.00",
+   "gap_usd_max": "585.73",
+   "share_gap_ge_5pct": "66%",
+   "share_gap_ge_10pct": "36%",
+   "share_gap_ge_50usd": "59%",
+   "cheapest_not_top3": "54/64 (84%)",
+   "cheapest_not_top3_when_a_top3_shop_lists_it": "21/31 (68%)",
+   "category_top3": [
+    "abed_tahan",
+    "beirutic",
+    "technodel"
+   ],
+   "cheapest_not_category_top3": "54/64 (84%)",
+   "prices_set_aside_as_outliers": 0
+  },
+  "laptop": {
+   "products": 102,
+   "shop_prices": 236,
+   "median_shops": "2.0",
+   "ratio_median": "1.058",
+   "ratio_p75": "1.110",
+   "ratio_p90": "1.151",
+   "gap_usd_median": "50.00",
+   "gap_usd_p75": "148.50",
+   "gap_usd_p90": "247.50",
+   "gap_usd_max": "837.06",
+   "share_gap_ge_5pct": "52%",
+   "share_gap_ge_10pct": "36%",
+   "share_gap_ge_50usd": "53%",
+   "cheapest_not_top3": "61/102 (60%)",
+   "cheapest_not_top3_when_a_top3_shop_lists_it": "19/60 (32%)",
+   "category_top3": [
+    "dr_pc",
+    "macrotronics",
+    "souq_961"
+   ],
+   "cheapest_not_category_top3": "50/102 (49%)",
+   "prices_set_aside_as_outliers": 0
+  },
+  "tablet": {
+   "products": 25,
+   "shop_prices": 75,
+   "median_shops": "3.0",
+   "ratio_median": "1.043",
+   "ratio_p75": "1.083",
+   "ratio_p90": "1.254",
+   "gap_usd_median": "19.00",
+   "gap_usd_p75": "40.00",
+   "gap_usd_p90": "209.52",
+   "gap_usd_max": "368.78",
+   "share_gap_ge_5pct": "44%",
+   "share_gap_ge_10pct": "24%",
+   "share_gap_ge_50usd": "24%",
+   "cheapest_not_top3": "20/25 (80%)",
+   "cheapest_not_top3_when_a_top3_shop_lists_it": "15/20 (75%)",
+   "category_top3": [
+    "abed_tahan",
+    "beirutic",
+    "technodel"
+   ],
+   "cheapest_not_category_top3": "13/25 (52%)",
+   "prices_set_aside_as_outliers": 0
+  },
+  "monitor": {
+   "products": 176,
+   "shop_prices": 539,
+   "median_shops": "3.0",
+   "ratio_median": "1.092",
+   "ratio_p75": "1.174",
+   "ratio_p90": "1.333",
+   "gap_usd_median": "19.00",
+   "gap_usd_p75": "51.00",
+   "gap_usd_p90": "100.00",
+   "gap_usd_max": "365.87",
+   "share_gap_ge_5pct": "65%",
+   "share_gap_ge_10pct": "48%",
+   "share_gap_ge_50usd": "26%",
+   "cheapest_not_top3": "100/176 (57%)",
+   "cheapest_not_top3_when_a_top3_shop_lists_it": "35/111 (32%)",
+   "category_top3": [
+    "outgeeked",
+    "souq_961",
+    "technodel"
+   ],
+   "cheapest_not_category_top3": "93/176 (53%)",
+   "prices_set_aside_as_outliers": 1
+  },
+  "audio": {
+   "products": 71,
+   "shop_prices": 274,
+   "median_shops": "2.0",
+   "ratio_median": "1.165",
+   "ratio_p75": "1.337",
+   "ratio_p90": "1.667",
+   "gap_usd_median": "11.00",
+   "gap_usd_p75": "35.00",
+   "gap_usd_p90": "71.66",
+   "gap_usd_max": "204.00",
+   "share_gap_ge_5pct": "73%",
+   "share_gap_ge_10pct": "69%",
+   "share_gap_ge_50usd": "17%",
+   "cheapest_not_top3": "55/71 (77%)",
+   "cheapest_not_top3_when_a_top3_shop_lists_it": "25/41 (61%)",
+   "category_top3": [
+    "beytech",
+    "itpromax",
+    "souq_961"
+   ],
+   "cheapest_not_category_top3": "53/71 (75%)",
+   "prices_set_aside_as_outliers": 14
+  },
+  "all": {
+   "products": 438,
+   "shop_prices": 1290,
+   "median_shops": "2.0",
+   "ratio_median": "1.088",
+   "ratio_p75": "1.167",
+   "ratio_p90": "1.333",
+   "gap_usd_median": "23.30",
+   "gap_usd_p75": "85.00",
+   "gap_usd_p90": "177.75",
+   "gap_usd_max": "837.06",
+   "share_gap_ge_5pct": "62%",
+   "share_gap_ge_10pct": "45%",
+   "share_gap_ge_50usd": "35%",
+   "cheapest_not_top3": "290/438 (66%)",
+   "cheapest_not_top3_when_a_top3_shop_lists_it": "115/263 (44%)",
+   "category_top3": [
+    "itworks",
+    "souq_961",
+    "technodel"
+   ],
+   "cheapest_not_category_top3": "290/438 (66%)",
+   "prices_set_aside_as_outliers": 15
+  }
+ },
+ "examples": {
+  "phone": [
+   {
+    "product": "Apple iPhone 18 Pro 1TB (eSIM Only)",
+    "shops": {
+     "technodel": "2415.00",
+     "mt_store_xiaomi": "2500.00"
+    },
+    "gap_usd": "85.00",
+    "ratio": "1.035"
+   },
+   {
+    "product": "Apple iPhone 18 Pro Max 256GB eSim",
+    "shops": {
+     "najem_star": "1650.00",
+     "technodel": "1733.00",
+     "mt_store_xiaomi": "1735.00"
+    },
+    "gap_usd": "85.00",
+    "ratio": "1.052"
+   },
+   {
+    "product": "iPhone 17 Pro 256GB - Cosmic Orange Tech+",
+    "shops": {
+     "souq_961": "1350.00",
+     "mt_store_xiaomi": "1400.00",
+     "abed_tahan": "1415.00",
+     "itpromax": "1435.00"
+    },
+    "gap_usd": "85.00",
+    "ratio": "1.063"
+   }
+  ],
+  "laptop": [
+   {
+    "product": "Lenovo ThinkPad P14s G6 21QLX004US | Lebanon | 961Souq",
+    "shops": {
+     "itworks": "2400.00",
+     "jak_computer": "2400.00",
+     "abed_tahan": "2450.00",
+     "souq_961": "2450.00"
+    },
+    "gap_usd": "50.00",
+    "ratio": "1.021"
+   },
+   {
+    "product": "Lenovo ThinkPad X9 14 Gen 1 - 21QAX004US - Core™ Ultra 7 268V - Intel® Arc™ 140V",
+    "shops": {
+     "jak_computer": "1800.00",
+     "abed_tahan": "1850.00"
+    },
+    "gap_usd": "50.00",
+    "ratio": "1.028"
+   },
+   {
+    "product": "ASUS Vivobook 18 M1807HA-MS78 | Lebanon | 961Souq",
+    "shops": {
+     "macrotronics": "1199.00",
+     "technodel": "1201.02",
+     "souq_961": "1250.00"
+    },
+    "gap_usd": "51.00",
+    "ratio": "1.043"
+   }
+  ],
+  "tablet": [
+   {
+    "product": "iPad (A16) 11'' 128GB - Blue",
+    "shops": {
+     "najem_star": "440.00",
+     "abed_tahan": "445.00",
+     "mobileleb": "458.00"
+    },
+    "gap_usd": "18.00",
+    "ratio": "1.041"
+   },
+   {
+    "product": "Apple iPad Pro 11\" M5 Wi-Fi 256GB",
+    "shops": {
+     "abed_tahan": "1115.00",
+     "mobileleb": "1115.00",
+     "technodel": "1134.00"
+    },
+    "gap_usd": "19.00",
+    "ratio": "1.017"
+   },
+   {
+    "product": "Samsung Galaxy Tab A11 Wifi 4GB 64GB",
+    "shops": {
+     "najem_star": "135.00",
+     "mobileleb": "142.00",
+     "itworks": "155.82"
+    },
+    "gap_usd": "20.82",
+    "ratio": "1.154"
+   }
+  ],
+  "monitor": [
+   {
+    "product": "ASUS TUF Gaming VG27AQM5A 27\" QHD 300Hz Gaming Monitor",
+    "shops": {
+     "souq_961": "270.00",
+     "gadget_lb": "289.00",
+     "lordcell": "289.00"
+    },
+    "gap_usd": "19.00",
+    "ratio": "1.070"
+   },
+   {
+    "product": "ASUS VG258QR 24.5\" FHD 165Hz Gaming Monitor",
+    "shops": {
+     "souq_961": "250.00",
+     "gadget_lb": "269.00",
+     "lordcell": "269.00"
+    },
+    "gap_usd": "19.00",
+    "ratio": "1.076"
+   },
+   {
+    "product": "AppoStars AP-1536 18.5\" Full HD Touch Monitor – HDMI, VGA",
+    "shops": {
+     "sbeity": "210.00",
+     "isolvedit": "229.00"
+    },
+    "gap_usd": "19.00",
+    "ratio": "1.090"
+   }
+  ],
+  "audio": [
+   {
+    "product": "JBL LIVE 670NC WHT Wireless OverEar Headphones CS0638-FO0042282",
+    "shops": {
+     "jak_computer": "100.00",
+     "technodel": "111.00"
+    },
+    "gap_usd": "11.00",
+    "ratio": "1.110"
+   },
+   {
+    "product": "LENOVO THINKPAD X1 HEADPHONE 4XD0U47635",
+    "shops": {
+     "jak_computer": "100.00",
+     "technodel": "111.00"
+    },
+    "gap_usd": "11.00",
+    "ratio": "1.110"
+   },
+   {
+    "product": "Porodo (PDX414) | Wired Gaming Headphones",
+    "shops": {
+     "outgeeked": "12.00",
+     "najem_star": "20.00",
+     "mobileleb": "21.00",
+     "m2": "24.00"
+    },
+    "gap_usd": "12.00",
+    "ratio": "2.000"
+   }
+  ]
+ }
+}
