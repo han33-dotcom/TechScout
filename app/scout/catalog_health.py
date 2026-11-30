@@ -22,6 +22,9 @@ Commands::
 
     python -m app.scout.catalog_health check --run <run_id>   after publish
     python -m app.scout.catalog_health deadline               the 06:00 Beirut watchdog
+    python -m app.scout.catalog_health automatic-today        exit 4 when today's automatic run exists
+
+An automatic run has trigger ``schedule``: GitHub's cron or the outside timer (#372).
 
 Alerts are posted with ``GITHUB_TOKEN`` to ``GITHUB_REPOSITORY``; without a token they are only
 printed. An alert already on the issue (same shop, check and run) is not posted again.
@@ -47,6 +50,7 @@ PRICED_DROP = 20.0        # priced share down by more than 20 points
 WINDOW = timedelta(days=7)
 DEADLINE = time(6, 0)     # Beirut wall-clock time
 OK_STATUSES = {'ok', 'skipped'}
+ALREADY_RAN_EXIT = 4      # `automatic-today`: today's automatic run already exists
 
 try:
     from zoneinfo import ZoneInfo
@@ -131,10 +135,25 @@ def check_run(store: CatalogStore, run_id: str) -> list[Alert]:
                 alerts.append(Alert(snap.shop_id, 'priced_share', share, run_id,
                                     f"{share:.1f}% of rows priced against a 7-day median of {b['share']:.1f}% "
                                     f'(alert when down more than {PRICED_DROP:g} points).'))
-    if run['trigger'] == 'schedule' and run['finished_at'] and run['finished_at'] > deadline_for(run['started_at']):
+    # A scheduled run started after 06:00 Beirut (a late or proving run) is the watchdog's business, not an alert
+    # of its own: the watchdog has already reported that day's missing run.
+    deadline = deadline_for(run['started_at'])
+    if (run['trigger'] == 'schedule' and run['finished_at'] and run['finished_at'] > deadline
+            and run['started_at'] < deadline):
         alerts.append(Alert(None, 'run_deadline', run['finished_at'].isoformat(), run_id,
                             'The scheduled run finished after 06:00 Beirut.'))
     return alerts
+
+
+def automatic_run_today(store: CatalogStore, now: datetime | None = None) -> dict | None:
+    """Today's (Beirut date) automatic run, started or finished, or None.
+
+    The outside timer (#372) and GitHub's backup cron both start automatic runs; the second one skips."""
+    now = as_utc(now) or utcnow()
+    today = now.astimezone(BEIRUT).date()
+    todays = [r for r in store.runs(since=beirut_midnight(now)) if r['trigger'] == 'schedule'
+              and r['started_at'].astimezone(BEIRUT).date() == today]
+    return todays[-1] if todays else None   # runs() lists newest first: the day's first run
 
 
 def check_deadline(store: CatalogStore, now: datetime | None = None) -> list[Alert]:
@@ -244,12 +263,19 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None, githu
     p = sub.add_parser('deadline')
     p.add_argument('--issue', type=int)
     p.add_argument('--dry-run', action='store_true')
+    sub.add_parser('automatic-today', help=f'exit {ALREADY_RAN_EXIT} when today\'s automatic run already exists')
     args = parser.parse_args(argv)
     url = None
     try:
         store = store or CatalogStore.from_env()
         url = store.url
         store.create()
+        if args.command == 'automatic-today':
+            run = automatic_run_today(store)
+            print(json.dumps(dict(run_id=run['run_id'], started_at=run['started_at'].isoformat(),
+                                  finished_at=run['finished_at'].isoformat() if run['finished_at'] else None)
+                             if run else dict(run_id=None)))
+            return ALREADY_RAN_EXIT if run else 0
         if args.command == 'check':
             alerts = check_run(store, args.run)
             since = store.run(args.run)['started_at'] - timedelta(hours=1)

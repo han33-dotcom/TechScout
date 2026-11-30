@@ -289,6 +289,22 @@ class HealthChecks(StoreCase):
         self.assertEqual([(a.shop_id, a.check) for a in alerts], [(None, 'run_deadline')])
         manual = self.daily(T0 + timedelta(hours=2), {'alpha': (1, 1)}, trigger='manual', minutes=300)
         self.assertEqual(health.check_run(self.store, manual), [])
+        # A scheduled run started after 06:00 Beirut (a late or proving run) is left to the watchdog.
+        afternoon = self.daily(T0 + timedelta(hours=13), {'alpha': (1, 1)}, minutes=150)
+        self.assertEqual(health.check_run(self.store, afternoon), [])
+
+    def test_automatic_run_today(self):
+        now = T0 + timedelta(hours=1)
+        self.assertIsNone(health.automatic_run_today(self.store, now))
+        self.daily(T0 - timedelta(days=1), {'alpha': (1, 1)})                      # yesterday's
+        self.daily(T0 - timedelta(minutes=30), {'alpha': (1, 1)}, trigger='manual')  # today, but manual
+        self.assertIsNone(health.automatic_run_today(self.store, now))
+        started = self.store.begin(mode='daily', trigger='schedule', now=T0)        # started, not finished
+        self.assertEqual(health.automatic_run_today(self.store, now)['run_id'], started)
+        later = self.daily(T0 + timedelta(minutes=30), {'alpha': (1, 1)})
+        self.assertEqual(health.automatic_run_today(self.store, now + timedelta(hours=2))['run_id'], started)
+        self.assertNotEqual(later, started)
+        self.assertIsNone(health.automatic_run_today(self.store, T0 + timedelta(days=1)))
 
     def test_summer_deadline_follows_beirut_time(self):
         summer = datetime(2027, 7, 1, 1, 0, tzinfo=timezone.utc)   # 04:00 Beirut (UTC+3)
@@ -391,6 +407,25 @@ class CommandLine(StoreCase):
                 os.environ[cs.ENV] = old
 
 
+class AutomaticToday(StoreCase):
+    def run_cli(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = health.main(argv, store=self.store)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_guard_exit_codes(self):
+        now = datetime.now(timezone.utc)
+        code, out, _ = self.run_cli(['automatic-today'])
+        self.assertEqual((code, json.loads(out)['run_id']), (0, None))
+        self.store.begin(mode='daily', trigger='manual', now=now)
+        self.assertEqual(self.run_cli(['automatic-today'])[0], 0)
+        run_id = self.store.begin(mode='daily', trigger='schedule', now=now)
+        code, out, _ = self.run_cli(['automatic-today'])
+        self.assertEqual((code, json.loads(out)['run_id']), (health.ALREADY_RAN_EXIT, run_id))
+        self.assertNotIn('://', out)
+
+
 class EvalLocks(StoreCase):
     """The evaluation window (#324): no catalogue runs or publishing while a lock is active."""
 
@@ -477,7 +512,24 @@ class EvalLocks(StoreCase):
         self.assertEqual(len(health.check_deadline(self.store, after + timedelta(days=1))), 1)
 
 
+def trigger_for(event_name: str, trigger_input: str | None) -> str:
+    """The workflow's TRIGGER expression, evaluated the way Actions does for these operands."""
+    return 'schedule' if (event_name == 'schedule' or trigger_input == 'timer') else 'manual'
+
+
 class Workflow(unittest.TestCase):
+    def test_trigger_mapping(self):
+        text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
+        self.assertIn("TRIGGER: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') "
+                      "&& 'schedule' || 'manual' }}", text_)
+        self.assertEqual(trigger_for('schedule', None), 'schedule')            # GitHub's backup cron
+        self.assertEqual(trigger_for('workflow_dispatch', 'timer'), 'schedule')  # the outside timer
+        self.assertEqual(trigger_for('workflow_dispatch', 'manual'), 'manual')
+        self.assertEqual(trigger_for('workflow_dispatch', None), 'manual')
+        # Every reader of the trigger knows only 'schedule' and 'manual': no third value to handle.
+        self.assertEqual(cs.TRIGGERS, ('schedule', 'manual'))
+
+
     def test_eval_lock_skips_the_run_cleanly(self):
         text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
         self.assertLess(text_.index('eval-lock status'), text_.index('catalog_store begin'))
@@ -490,11 +542,27 @@ class Workflow(unittest.TestCase):
         self.assertIn("if: env.LEDGER_SET == 'true'", text_)
         for step in ('Start the run', 'Download the latest snapshots', 'Refresh the shops'):
             block = text_[text_.index(step):]
-            self.assertIn("if: steps.lock.outputs.locked == 'false'", block.split('- name:')[0] + block[:400])
+            self.assertIn("if: steps.once.outputs.go == 'true'", block.split('- name:')[0] + block[:400])
+        guard = text_[text_.index("Has today's automatic run already started?"):]
+        guard = guard[:guard.index('- name:')]
+        self.assertIn("if: steps.lock.outputs.locked == 'false'", guard)   # a locked run never reaches it
+        self.assertIn('catalog_health automatic-today', guard)
+        self.assertIn('"$code" -eq 4', guard)
+        self.assertIn('if [ "$TRIGGER" != "schedule" ]; then echo "go=true"', guard)   # manual runs always go
+        self.assertLess(text_.index('eval-lock status'), text_.index('catalog_health automatic-today'))
+        self.assertLess(text_.index('catalog_health automatic-today'), text_.index('catalog_store begin'))
+        self.assertIn('group: catalogue-refresh', text_)
+        self.assertIn('cancel-in-progress: false', text_)
 
     def test_schedule_inputs_and_secret_handling(self):
         text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
-        self.assertIn("cron: '17 1 * * *'", text_)
+        self.assertIn("cron: '47 1 * * *'", text_)       # backup to the outside timer at 01:17 UTC (#372)
+        self.assertIn("cron: '15 4 * * *'", text_)
+        self.assertNotIn("'17 9 30 11 *'", text_)
+        self.assertIn("github.event.schedule == '47 1 * * *'", text_)
+        self.assertIn('options: [manual, timer]', text_)
+        # The Worker (ops/catalog-timer) finds its run by this run-name: "Catalogue (timer, daily)".
+        self.assertIn("format('Catalogue ({0}, {1})', inputs.trigger, inputs.mode)", text_)
         self.assertIn('workflow_dispatch', text_)
         self.assertIn('options: [daily, catch-up]', text_)
         self.assertIn('python-version: "3.11"', text_)
