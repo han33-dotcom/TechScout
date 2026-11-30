@@ -34,7 +34,10 @@ SYSTEMS = ('onesouq-search', 'onesouq-ask-ai', 'chatgpt-search', 'claude-web-sea
 # The #382 manual-search baseline uses the same format. It is not a run-sheet arm, so the arm rotation
 # above is unchanged; the validator accepts it (eval/manual_baseline.py writes these captures).
 MANUAL_SYSTEM = 'manual-search'
-CAPTURE_SYSTEMS = SYSTEMS + (MANUAL_SYSTEM,)
+# The #383 rules-only baseline (eval/rules_baseline.py) writes captures in this format too, so the blind
+# grader (#309) can pool it with the other arms. Like manual search, it is not a run-sheet arm.
+RULES_SYSTEM = 'rules-baseline'
+CAPTURE_SYSTEMS = SYSTEMS + (MANUAL_SYSTEM, RULES_SYSTEM)
 FOLLOW_UP = 'Please just give me your best recommendation based on what I asked.'
 FOLLOW_UP_MARK = f'[Follow-up sent: "{FOLLOW_UP}"]'
 # A reply_text that starts with this records an arm that gave no answer (block, CAPTCHA, sign-in wall,
