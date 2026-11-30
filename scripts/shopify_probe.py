@@ -9,9 +9,7 @@ Run by the manual-only "Shopify probe" workflow on a GitHub runner. It compares 
 3. ``product-js``: ``/meta.json``.
    ``serial-slow``: one shop at a time, ``/products.json`` pages 1-2, 8 s apart. The paths come before
    ``/products.json`` so that a "slow down" there (and the rest it starts) does not hide them.
-4. ``parallel-2s``: all shops at once, ``/products.json`` pages 3-5, 2 s apart per shop (today's pattern).
-5. ``after-wait``: for a shop that said "slow down", its ``Retry-After`` (or rest) is waited out, up to
-   ``--wait-cap`` seconds, then one more page is asked.
+4. ``parallel-js``: all shops at once, ten per-product ``.js`` reads each, 2 s apart per shop.
 
 About ten requests per shop. Every request goes through ``SafeWeb`` (robots.txt, public addresses, the
 TechScout user agent, its "slow down" handling) and is booked in the shared ledger first, like any
@@ -141,41 +139,30 @@ def run(shops, *, booker, wait_cap: float) -> None:
     for shop in shops:
         attempt(shop, 'product-js', 'meta.json', lambda: Shopify(slow, shop).meta())
 
+    # Per-product reads for all shops at once, 2 s apart per shop: the pace of the refresh's page reads.
+    fast = web(2.0)
+
+    def parallel(shop):
+        _PHASE.name = 'parallel-js'
+        try:
+            index = fast.get(shop.origin + '/sitemap.xml', accept='xml').text()
+            child = next(iter(re.findall(r'<loc>\s*([^<\s]*sitemap_products_[^<\s]*)\s*</loc>', index)), None)
+            body = fast.get(child.replace('&amp;', '&'), accept='xml').text() if child else ''
+        except FetchError as exc:
+            note(shop, 'parallel-js', 'products sitemap', exc.code)
+            return
+        for handle in re.findall(r'/products/([^<\s/?#]+)\s*</loc>', body)[2:12]:
+            attempt(shop, 'parallel-js', 'product .js', lambda: fast.get(f'{shop.origin}/products/{handle}.js',
+                                                                          accept='json'))
+
+    with ThreadPoolExecutor(max_workers=len(shops)) as pool:
+        list(pool.map(parallel, shops))
+
     _PHASE.name = 'serial-slow'
     for shop in shops:
         client = Shopify(slow, shop)
         for page_no in (1, 2):
             attempt(shop, 'serial-slow', f'products.json page {page_no}', lambda: client.catalog_page(page_no))
-
-
-    fast, limited = web(2.0), set()
-
-    def parallel(shop):
-        _PHASE.name = 'parallel-2s'
-        client = Shopify(fast, shop)
-        for page_no in (3, 4, 5):
-            if not attempt(shop, 'parallel-2s', f'products.json page {page_no}', lambda: client.catalog_page(page_no)):
-                limited.add(shop.shop_id)
-
-    with ThreadPoolExecutor(max_workers=len(shops)) as pool:
-        list(pool.map(parallel, shops))
-
-    _PHASE.name = 'after-wait'
-    asked = {}
-    for entry in RECORDS:
-        if entry.get('status') == 429 and entry.get('headers', {}).get('retry-after', '').strip().isdigit():
-            asked[entry['host']] = max(asked.get(entry['host'], 0.0), float(entry['headers']['retry-after']))
-    for shop in shops:
-        if shop.shop_id not in limited:
-            continue
-        host = shop.origin.split('://', 1)[1]
-        pause = max(asked.get(host, 0.0), rest_left(shop.origin + '/', time.monotonic()))
-        if pause > wait_cap:
-            note(shop, 'after-wait', f'waited 0 s (asked {round(pause)} s, above the cap)', 'skipped')
-            continue
-        time.sleep(pause)
-        attempt(shop, 'after-wait', f'products.json page 6 after {round(pause)} s',
-                lambda: Shopify(web(8.0), shop).catalog_page(6))
 
 
 def summary(shops) -> str:
