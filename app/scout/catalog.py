@@ -199,6 +199,7 @@ ACCESSORY = {'case', 'cover', 'protector', 'glass', 'tempered', 'film', 'charger
              # plurals and the grips and armour sold "for iPhone 17 Pro Max" (#305 final check)
              'cases', 'covers', 'protectors', 'chargers', 'cables', 'adapters', 'straps', 'bands', 'skins',
              'armor', 'armour', 'grip', 'kickstand', 'bumper'}
+BATTERY_SPEC = {'hour', 'hours', 'hr', 'hrs', 'life'}   # "30-hour battery", "battery life": a device spec
 
 
 def accessory_factor(wanted: set[str], title_tokens: list[str], asked: list[str]) -> float:
@@ -208,6 +209,8 @@ def accessory_factor(wanted: set[str], title_tokens: list[str], asked: list[str]
     ("TELESIN Grip for iPhone 17 Pro Max"), unless the buyer wrote "for" too."""
     words = set(title_tokens)
     extra = (words & ACCESSORY) - wanted
+    if words & BATTERY_SPEC:   # "30-Hour Battery" describes the headphones, it is not a battery for sale
+        extra.discard('battery')
     if extra:
         return 0.35 if 'for' in words or 'compatible' in words or len(extra) >= 2 else 0.6
     if 'for' in words and 'for' not in wanted:
