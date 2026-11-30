@@ -1083,7 +1083,7 @@ def _title_key(text: str) -> str:
 
 def reverify(record: dict, web: SafeWeb) -> list[str]:
     """Re-read every page a quote came from and say which quotes no longer occur there; then re-read a few of
-    the recorded priced products and say which no longer show their title (the product count is not taken on
+    the recorded priced products and say which no longer show their title or a positive price (the count is not taken on
     trust, #402)."""
     problems, bodies = [], {}
 
@@ -1107,15 +1107,32 @@ def reverify(record: dict, web: SafeWeb) -> list[str]:
             haystack = body if where == 'raw' else visible_text(body)
             if str(item.get('quote', '')) not in haystack:
                 problems.append(f'{group} quote no longer on {url}')
+    from types import SimpleNamespace
+    from app.scout.storefronts import product_from_html
+    shop = SimpleNamespace(shop_id=str(record.get('shop_id') or ''), name=str(record.get('name') or ''),
+                           platform='html', origin=str(record.get('origin') or ''))
     items = [i for i in ((record.get('products') or {}).get('items') or []) if isinstance(i, dict) and i.get('url')]
     rng = random.Random(str(record.get('shop_id')))
     for item in rng.sample(items, min(REVERIFY_ITEMS, len(items))):
-        body = body_of(item['url'])
-        if body is None:
+        url = item['url']
+        try:
+            page = web.get(url, accept='any')
+        except FetchError as exc:
+            problems.append(f'{url}: {exc.code}')
             continue
+        body = page.text()
         title = _title_key(item.get('title'))[:40]
         if title and title not in _title_key(visible_text(body)):
-            problems.append(f"listed product no longer on {item['url']}")
+            problems.append(f'listed product no longer on {url}')
+            continue
+        # The rule counts priced products (#402), so the product must still publish a positive price.
+        try:
+            product, _ = product_from_html(page, shop)
+        except Exception:  # noqa: BLE001 - an unreadable page is reported, never trusted
+            product = None
+        prices = [v.price for v in (product.variants if product else []) if v.price is not None and v.price > 0]
+        if not prices:
+            problems.append(f'listed product no longer priced on {url}')
     return problems
 
 
