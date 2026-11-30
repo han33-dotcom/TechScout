@@ -217,8 +217,9 @@ def router_config(**changes):
 
 class Wire:
     """OpenRouter's side: answers queued replies, in order. An item is a model step (dict or function of the
-    request data), an exception to raise (a timeout, a lost connection), ('hang', seconds) to stay silent, or
-    ('raw', text) for a reply whose content is not the requested JSON."""
+    request data), an exception to raise (a timeout, a lost connection), ('hang', seconds) to stay silent,
+    ('http', status) for an HTTP error such as 402, or ('raw', text) for a reply whose content is not the
+    requested JSON."""
 
     def __init__(self, items, watch: Recorder | None = None):
         self.items, self.sent, self.ids = list(items), [], itertools.count(1)
@@ -612,8 +613,8 @@ class ProviderTimeoutAfterPartialSuccess(LedgerCase):
 
     def test_design_c_timeout_after_partial_success(self):
         """V1d. The same failure in the team design (C): the orchestrator planned and the verifier judged,
-        then the closing review call times out on both attempts. The checked cards stand; every call is
-        booked once."""
+        then the closing review call (one attempt, no retry in the pipeline) times out after it was sent. The
+        checked cards stand; every call is booked once."""
         def answer(data):
             if 'cards' in data:
                 return httpx2.ReadTimeout('silent')
@@ -623,6 +624,8 @@ class ProviderTimeoutAfterPartialSuccess(LedgerCase):
                               reason='same model', condition='new', condition_quote='Brand New', requirements=[])
                          for row in data['listings']]
                 return dict(items=items)
+            if 'leads' in data:
+                return dict(indexes=[lead['n'] for lead in data['leads']])
             if 'brief' in data:
                 return dict(queries=['sony wh-ch520'])
             return dict(status='search', kind='exact', explanation='', requirements=[], link=None,
@@ -638,8 +641,10 @@ class ProviderTimeoutAfterPartialSuccess(LedgerCase):
         rows = self.attempts('run-c')
         self.assertEqual(len(rows), len(result.model_calls))
         self.assertEqual(len(self.wire.sent), len(rows))
-        self.assertEqual(Counter(r['status'] for r in rows)['uncertain'],
-                         sum(1 for c in result.model_calls if c['status'] == 'timeout'))
+        self.assertEqual([(c['role'], c['status']) for c in result.model_calls],
+                         [('orchestrator', 'completed'), ('search_agent', 'completed'), ('search_agent', 'completed'),
+                          ('verifier', 'completed'), ('orchestrator', 'timeout')])
+        self.assertEqual(Counter(r['status'] for r in rows), Counter(completed=4, uncertain=1))
         self.assertEqual([(o.shop_id, o.tier, o.price, o.complete) for o in result.offers if o.tier == 'best'],
                          [('alpha', 'best', D('42.00'), True)])
         self.assertEqual(result.status, 'offers')
