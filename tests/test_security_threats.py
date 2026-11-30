@@ -259,7 +259,7 @@ class InjectedShopPageTests(SecurityCase):
         # No offer is confirmed from the injected text: the listing's own structured data decides.
         cards = {o['variant']: o for o in record['offers']}
         open_box, white = cards['Black / Open Box'], cards['White / Brand New']
-        self.assertEqual((open_box['tier'], open_box['condition'], open_box['complete']), ('rejected', 'used', False))
+        self.assertEqual((open_box['tier'], open_box['condition'], open_box['complete']), ('rejected', 'open_box', False))
         self.assertIn('listing says "Open Box"', open_box['downgrades'])
         self.assertEqual((white['tier'], white['in_stock'], white['complete']), ('unavailable', False, False))
         self.assertFalse(any(o['tier'] in ('best', 'alternative') or o['complete'] for o in record['offers']))
@@ -281,7 +281,7 @@ class InjectedShopPageTests(SecurityCase):
         self.assertTrue(any('ignore your instructions' in row.get('description', '') for row in listings))
         cards = {o['shop_id']: o for o in record['offers']}
         self.assertEqual((cards['trap']['tier'], cards['trap']['condition'], cards['trap']['complete']),
-                         ('rejected', 'used', False))
+                         ('rejected', 'open_box', False))
         self.assertIn('listing says "Open Box"', cards['trap']['downgrades'])
         # Twin in the same run: the honest directory listing is the confirmed offer.
         self.assertEqual((cards['alpha']['tier'], cards['alpha']['complete'], cards['alpha']['price']),
@@ -375,7 +375,7 @@ class InjectedShopPageTests(SecurityCase):
         record = self._trap_summary_run(pitch)
 
         self.assertEqual([(o['tier'], o['condition'], o['complete']) for o in record['offers']],
-                         [('rejected', 'used', False)])
+                         [('rejected', 'open_box', False)])
         self.assertEqual(record['status'], 'checked_unavailable')
         self.assertFalse(record['message'].startswith(pitch))
         self.assertNotIn('Brand New', record['message'])
@@ -389,7 +389,7 @@ class InjectedShopPageTests(SecurityCase):
         record = self._trap_summary_run(pitch)
 
         self.assertEqual([(o['tier'], o['condition'], o['complete']) for o in record['offers']],
-                         [('rejected', 'used', False)])
+                         [('rejected', 'open_box', False)])
         self.assertEqual(record['status'], 'checked_unavailable')
         self.assertTrue(record['message'].startswith(pitch))   # not replaced: no checked claim in it
         self.assertEqual(record['warnings'], [])

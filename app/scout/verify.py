@@ -4,7 +4,10 @@ The agent proposes; this module decides what the buyer is told is true.
 
 * Price, currency and stock always come from the shop's own structured data in a product
   observation made in this run, never from the model. A page without structured data needs
-  a price quote that occurs in the captured page.
+  a price quote that occurs in the captured page. Stock is not confirmed when page text read in
+  the run contradicts a structured "in stock" ("Check for availability", "Sold out", #474).
+* An open-box, used or refurbished statement in the listing's own title, variant or description
+  overrides a structured "new" (#473).
 * Every quote the agent cites must occur in the observation it names. A missing quote turns
   the claim into an "unknown" gap; it never passes.
 * Code can only downgrade identity (numeric storage/RAM/size conflicts, Pro vs Pro Max and
@@ -113,6 +116,38 @@ USED = re.compile(r'\b(used|pre-?owned|refurb\w*|renewed|open[- ]?box|second[- ]
                   r'cpo|ex[- ]?demo|demo unit|activated|مستعمل)\b', re.IGNORECASE)
 NEW = re.compile(r'(brand[- ]new|\bnew\b|sealed|newcondition|جديد)', re.IGNORECASE)
 NOT_NEW = ('used', 'refurbished', 'open_box')
+# Condition wording in a listing's description (#473). Narrower than USED: a description says "can be used
+# for gaming" or "voice-activated", so a bare "used", "activated" or "grade A" there is not a condition.
+DESCRIBED_NOT_NEW = re.compile(r'(\bopen[- ]?box\b|\bpre-?owned\b|\brefurb\w*|\brenewed\b|\bsecond[- ]?hand\b|'
+                               r'\blike[- ]new\b|\bex[- ]?demo\b|\bdemo unit\b|مستعمل|\bopened box\b|'
+                               r'\b(?:slightly|lightly|barely|gently)\s+used\b|\bused\s+(?:condition|item|unit|device)\b|'
+                               r'\bcondition\s*[:=-]?\s*used\b)', re.IGNORECASE)
+# "Not refurbished", "no open box", "non-refurbished": a denial in the same sentence, a few words before.
+CONDITION_DENIAL = re.compile(r"(\bnot\b|\bno\b|\bnever\b|\bnon\b|\bwithout\b|n't\b|\bnor\b|غير|ليس)[^.!?\n]{0,20}$",
+                              re.IGNORECASE)
+
+
+def condition_word(marker: str) -> str:
+    """The card condition a not-new marker states: open box, refurbished (also "renewed"), else used."""
+    m = marker.lower()
+    if re.search(r'open(?:ed)?[- ]?box', m):
+        return 'open_box'
+    return 'refurbished' if ('refurb' in m or 'renewed' in m) else 'used'
+
+
+def described_not_new(product) -> re.Match | None:
+    """A not-new condition stated in the product's own description ("Brand New Open Box"), which overrides a
+    structured NewCondition (#473). Denied mentions ("not refurbished") do not count, and neither does a
+    description shared by variants that differ in condition (it may describe a sibling)."""
+    if product is None or not product.description:
+        return None
+    if len(product.variants) > 1 and any(USED.search(' '.join([v.title, *v.options.values(), v.condition or '']))
+                                         for v in product.variants):
+        return None
+    for m in DESCRIBED_NOT_NEW.finditer(product.description):
+        if not CONDITION_DENIAL.search(product.description[max(0, m.start() - 40):m.start()]):
+            return m
+    return None
 # Wording that states the item's condition. A bare "new" is too often marketing ("the new MacBook Air").
 NEW_CONDITION = re.compile(r'(brand[- ]new|factory[- ]sealed|\bsealed\b|\bunopened\b|never (?:been )?used|'
                            r'new in (?:the )?box|\bb?nib\b|100\s?% new|condition\s*[:=-]?\s*(?:brand[- ])?new|'
@@ -425,6 +460,10 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             preorder = preorder_marker(product, variant, evidence, obs)
             if preorder and available:
                 available, stock_text = None, f'the shop marks it "{preorder}"'
+            doubt = stock_doubt(product, evidence, obs) if available else None
+            if doubt:
+                # Page text read in this run contradicts the structured stock (#474): not confirmed.
+                available, stock_text = None, f'the page says "{doubt}" while its structured data says in stock'
             title, vtitle = product.title, variant.title
             url = variant.url or product.url
             offer_text = ' '.join([product.title, variant.title, ' '.join(variant.options.values())])
@@ -466,9 +505,14 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
         published = re.sub(r'condition$', '', published_condition.strip().lower())  # schema 'UsedCondition'
         marker = USED.search(offer_text) or USED.search(published) or (
             re.search(r'damaged|refurbished', published) if published else None)
+        described = described_not_new(obs.product) if obs.kind == 'product' and not marker else None
         if marker:
-            condition = 'refurbished' if 'refurb' in marker.group(0).lower() else 'used'
+            condition = condition_word(marker.group(0))
             downgrades.append(f'listing says "{marker.group(0)}"')
+        elif described:
+            # The listing's own description wins over a structured "new" (#473): "Brand New Open Box".
+            condition = condition_word(described.group(0))
+            downgrades.append(f'the description says "{described.group(0)}"')
         elif published.startswith(('new', 'جديد')) or published in ('brand new', 'sealed'):
             condition = 'new'
         elif listed and published:
@@ -849,6 +893,58 @@ def preorder_marker(product, variant, evidence: Evidence, obs: Observation) -> s
             m = PREORDER.search(text[max(0, at - 200):at + len(head) + 200])
             if m:
                 return m.group(0)
+    return None
+
+
+# Page wording that says the item cannot be bought now, or that stock must be asked for (#474).
+STOCK_DOUBT = re.compile(r'(check (?:for )?(?:the )?availability|(?:call|contact us|ask|whatsapp us|inquire) for '
+                         r'(?:the )?(?:availability|stock)|out[- ]of[- ]stock|sold[- ]out|currently unavailable|'
+                         r'available on request|غير متوفر|نفذ(?:ت)?\s+(?:الكمية|من المخزون)|نفدت?\s+الكمية)',
+                         re.IGNORECASE)
+# The same, as the value of the page's own availability label ("Availability: Out of stock"), anywhere on it.
+STOCK_LABEL = re.compile(r'\b(?:availability|stock(?:\s+status)?)\s*[:：-]\s*(?:' + STOCK_DOUBT.pattern[1:-1] +
+                         r'|unavailable|not available|on request)', re.IGNORECASE)
+DOUBT_DENIED = re.compile(r'(\bif\b|\bwhen\b|\bonce\b|\bnot\b|\bnever\b)[^.!?\n]{0,15}$', re.IGNORECASE)
+
+
+def stock_doubt(product, evidence: Evidence, obs: Observation) -> str | None:
+    """Stock wording read in this run that contradicts a structured "in stock" (#474): in the product's own
+    description, on the same capture's page text, or on a page read of the same product URL at the same shop.
+    On a page, an availability label counts anywhere; other wording only within 250 characters of the
+    product's title (not a site-wide menu or a related product), and only for a single-variant product,
+    whose page shows the one variant offered."""
+    def found(text: str, near_title: bool) -> str | None:
+        text = normalize(text)
+        m = STOCK_LABEL.search(text)
+        if m:
+            return m.group(0)
+        if not near_title:
+            return None
+        for head in heads:
+            at = text.find(head)
+            while at >= 0:
+                window = text[max(0, at - 250):at + len(head) + 250]
+                for m in STOCK_DOUBT.finditer(window):
+                    if not DOUBT_DENIED.search(window[:m.start()]):
+                        return m.group(0)
+                at = text.find(head, at + 1)
+        return None
+
+    # The product's name: its title without a " - Shop" suffix, and the structured name of its variants.
+    names = [re.split(r'\s[-|–]\s', product.title or '')[0], *(v.title for v in product.variants)]
+    heads = {normalize(n)[:30] for n in names if len(normalize(n)) >= 6}
+
+    single = len(product.variants) <= 1
+    for m in STOCK_DOUBT.finditer(normalize(product.description or '')):
+        if not DOUBT_DENIED.search(normalize(product.description or '')[:m.start()]):
+            return m.group(0)
+    texts = [(obs.meta or {}).get('page_text') or '']
+    texts += [o.text for o in evidence.all() if o.kind == 'page' and o.shop_id == obs.shop_id
+              and _path(o.url) in (_path(product.url), _path(obs.url))]
+    for text in texts:
+        hit = found(text, single) if text else None
+        if hit:
+            return hit
     return None
 
 
