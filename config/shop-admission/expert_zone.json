@@ -6,17 +6,12 @@
  "provenance": "directory-seed",
  "provenance_key": null,
  "provenance_url": null,
- "checked_at": "2026-11-30T20:26:19Z",
+ "checked_at": "2026-11-29T22:00:56Z",
  "pages": [
   {
    "url": "https://ezonelb.com/",
-   "sha256": "4f50d96b38a7f37f0f7c209925558223ea9117328af23507a48207b5df0f2be6",
-   "read_at": "2026-11-30T20:26:26Z"
-  },
-  {
-   "url": "https://ezonelb.com/contact-us/",
-   "sha256": "4cd5469fd0f28742c93078f617c0a269aacded9cf621f548a7281365a309e060",
-   "read_at": "2026-11-30T20:26:27Z"
+   "sha256": "dd5703187f8f27d06d4bbf16f1fd696a437fa9be613f068bd267b33262bb69fb",
+   "read_at": "2026-11-29T22:01:02Z"
   }
  ],
  "detected": {
@@ -42,18 +37,6 @@
     "url": "https://ezonelb.com/",
     "quote": "ain Branch +961 1 657 725 +961 70 184 056 +961 76 821 812 Bechara El Khoury, Beirut, Lebanon Mount Lebanon Sfeir Branch +961 76 989 130 +961 76 989 130 Sfeir, N",
     "where": "text"
-   },
-   {
-    "kind": "phone",
-    "url": "https://ezonelb.com/contact-us/",
-    "quote": "+961 1 657 725",
-    "where": "text"
-   },
-   {
-    "kind": "address",
-    "url": "https://ezonelb.com/contact-us/",
-    "quote": "sk Accessories Monitor Arms Mouse Pads Wrist Rests Products search Our Store Beirut, Lebanon Free standard shipping all over Beirut Delivery Outside Beirut depe",
-    "where": "text"
    }
   ],
   "currency": [
@@ -76,13 +59,7 @@
     "where": "raw"
    }
   ],
-  "delivery": [
-   {
-    "url": "https://ezonelb.com/contact-us/",
-    "quote": "Products search Our Store Beirut, Lebanon Free standard shipping all over Beirut Delivery Outside Beirut depends on the location",
-    "where": "text"
-   }
-  ],
+  "delivery": [],
   "marketplace": []
  },
  "products": {
@@ -118,8 +95,8 @@
     "reason": "prices in USD"
    },
    "delivery": {
-    "state": "pass",
-    "reason": "delivery or pickup in Lebanon is stated"
+    "state": "unclear",
+    "reason": "no statement of delivery or pickup in Lebanon on the pages read"
    },
    "platform": {
     "state": "pass",
@@ -138,8 +115,8 @@
     "reason": "no marketplace or classifieds markers on the pages read"
    },
    "not_duplicate": {
-    "state": "fail",
-    "reason": "already in the directory as expert_zone"
+    "state": "pass",
+    "reason": "host, id and name are new"
    },
    "not_blocked": {
     "state": "pass",
@@ -150,9 +127,9 @@
     "reason": "not named in the evaluation requests or expectations"
    }
   },
-  "failed": [
-   "not_duplicate"
-  ],
-  "unclear": []
+  "failed": [],
+  "unclear": [
+   "delivery"
+  ]
  }
 }
