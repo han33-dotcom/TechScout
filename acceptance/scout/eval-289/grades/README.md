@@ -104,6 +104,10 @@ to the key that day. Every call was reserved and settled in the shared ledger as
   format. Its verdicts are mostly FAIL for substantive reasons too: for example, a USD 0.33 stationery
   notebook for a USD 1,500 laptop request (H04), a used iPhone without opt-in (H02), and English
   "No offer" replies to Arabizi requests. Treat its misleading count as an upper bound.
+- **Page text was cut at 400 characters.** These dossiers showed only the opening of each page
+  description and no SKU. Across this grading and the [second pass](../second-pass/), four holdout
+  answers were flagged misleading for claims that the run's own page supported further down. This worked against TechScout. The grades stand as scored. Later grading shows
+  the passages a claim rests on and the SKU ([#478](https://github.com/han33-dotcom/TechScout/issues/478)).
 - **Single pass.** Each answer was graded once by each grader. The #272 re-grade (#309) measured how
   much the blind grade moves against human grades (verdict kappa 0.546).
 - **Ask AI denominators** are 18 on holdout-20 and 20 on eval-20.

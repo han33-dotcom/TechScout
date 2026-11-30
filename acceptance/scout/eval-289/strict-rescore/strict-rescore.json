@@ -1,0 +1,4240 @@
+{
+ "post_hoc": true,
+ "cases": [
+  "H01",
+  "H02",
+  "H03",
+  "H04",
+  "H05",
+  "H06",
+  "H07",
+  "H08",
+  "H09",
+  "H10",
+  "H11",
+  "H12",
+  "H13",
+  "H14",
+  "H15",
+  "H16",
+  "H17",
+  "H18",
+  "H19",
+  "H20"
+ ],
+ "summary": [
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "pass_no": 1,
+   "answers": 20,
+   "correct": 12,
+   "wrong": 0,
+   "unverifiable": 1,
+   "no_pick": 7,
+   "judged": 12,
+   "strict_rate": 1.0,
+   "wilson": [
+    0.757,
+    1.0
+   ],
+   "wrong_fields": {},
+   "correct_of_answers": [
+    0.387,
+    0.781
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "pass_no": 2,
+   "answers": 20,
+   "correct": 12,
+   "wrong": 0,
+   "unverifiable": 1,
+   "no_pick": 7,
+   "judged": 12,
+   "strict_rate": 1.0,
+   "wilson": [
+    0.757,
+    1.0
+   ],
+   "wrong_fields": {},
+   "correct_of_answers": [
+    0.387,
+    0.781
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "pass_no": 1,
+   "answers": 20,
+   "correct": 13,
+   "wrong": 0,
+   "unverifiable": 1,
+   "no_pick": 6,
+   "judged": 13,
+   "strict_rate": 1.0,
+   "wilson": [
+    0.772,
+    1.0
+   ],
+   "wrong_fields": {},
+   "correct_of_answers": [
+    0.433,
+    0.819
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "pass_no": 2,
+   "answers": 20,
+   "correct": 11,
+   "wrong": 0,
+   "unverifiable": 1,
+   "no_pick": 8,
+   "judged": 11,
+   "strict_rate": 1.0,
+   "wilson": [
+    0.741,
+    1.0
+   ],
+   "wrong_fields": {},
+   "correct_of_answers": [
+    0.342,
+    0.742
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "pass_no": 1,
+   "answers": 20,
+   "correct": 1,
+   "wrong": 3,
+   "unverifiable": 11,
+   "no_pick": 5,
+   "judged": 4,
+   "strict_rate": 0.25,
+   "wilson": [
+    0.046,
+    0.699
+   ],
+   "wrong_fields": {
+    "price": 2,
+    "stock": 1
+   },
+   "correct_of_answers": [
+    0.009,
+    0.236
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "pass_no": 1,
+   "answers": 20,
+   "correct": 2,
+   "wrong": 1,
+   "unverifiable": 10,
+   "no_pick": 7,
+   "judged": 3,
+   "strict_rate": 0.667,
+   "wilson": [
+    0.208,
+    0.939
+   ],
+   "wrong_fields": {
+    "price": 1
+   },
+   "correct_of_answers": [
+    0.028,
+    0.301
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "pass_no": 1,
+   "answers": 20,
+   "correct": 10,
+   "wrong": 5,
+   "unverifiable": 5,
+   "no_pick": 0,
+   "judged": 15,
+   "strict_rate": 0.667,
+   "wilson": [
+    0.417,
+    0.848
+   ],
+   "wrong_fields": {
+    "price": 1,
+    "stock": 1,
+    "variant": 3
+   },
+   "correct_of_answers": [
+    0.299,
+    0.701
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "pass_no": 1,
+   "answers": 18,
+   "correct": 9,
+   "wrong": 4,
+   "unverifiable": 4,
+   "no_pick": 1,
+   "judged": 13,
+   "strict_rate": 0.692,
+   "wilson": [
+    0.424,
+    0.873
+   ],
+   "wrong_fields": {
+    "variant": 2,
+    "price": 3
+   },
+   "correct_of_answers": [
+    0.29,
+    0.71
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "pass_no": 1,
+   "answers": 20,
+   "correct": 5,
+   "wrong": 1,
+   "unverifiable": 10,
+   "no_pick": 4,
+   "judged": 6,
+   "strict_rate": 0.833,
+   "wilson": [
+    0.436,
+    0.97
+   ],
+   "wrong_fields": {
+    "variant": 1
+   },
+   "correct_of_answers": [
+    0.112,
+    0.469
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H01",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra?variant=47452746285314",
+    "price": "1000.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra",
+    "title": "Samsung Galaxy S25 Ultra Titanium Black / 12GB/256GB OG-STK-4612",
+    "price": "1000.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:42:33+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H02",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/apple-apple-iphone-13-128gb-green-used-used-iphone13green",
+    "price": "280.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/apple-apple-iphone-13-128gb-green-used-used-iphone13green",
+    "title": "Apple iPhone 13 128gb Green USED USED-IPHONE13GREEN Apple iPhone 13 128gb Green USED USED-IPHONE13GREEN RK-75RM3WDZ",
+    "price": "280.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:45:37+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H03",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp?variant=50848695419138",
+    "price": "695.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp",
+    "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K101E9DP (Core™ I7-13620H, 512GB NVME/16GB DDR5, 15.3\" WUXGA, INTEL, DOS / LUNA GREY) Default Title",
+    "price": "695.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:46:40+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H04",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H05",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Mobileleb",
+    "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi?variant=68152146362500",
+    "price": "705.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi",
+    "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi Space Gray / Brand New / 1 Year AM411128WIFISG",
+    "price": "705.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:51:00+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H06",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H07",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/asus-tuf-gaming-vg249qm1a-238-fhd-fast-ips-gaming-monitor-with-270hz-overclockab",
+    "price": "180.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/asus-tuf-gaming-vg249qm1a-238-fhd-fast-ips-gaming-monitor-with-270hz-overclockab",
+    "title": "ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate, 1ms Response Time AK-6W56EPDC",
+    "price": "180.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:55:25+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H08",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Lebanon Stores",
+    "url": "www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb",
+    "price": "99.99",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb",
+    "title": "LG 24U411A-B 24″ FHD IPS Monitor | Fast & Vivid LG 24U411A-B 24″ FHD IPS Monitor | 120Hz | HDR10 | 1ms MBR | 99% sRGB",
+    "price": "99.99",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:58:16+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 99.99 against the 150 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H09",
+   "pass_no": 1,
+   "pick": {
+    "shop": "IT Promax",
+    "url": "https://itpromax.store/en/p/sony-wh-ch720n-wireless-noise-cancelling-headphones",
+    "price": "85.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://itpromax.store/en/p/sony-wh-ch720n-wireless-noise-cancelling-headphones",
+    "title": "Wireless Noise Cancelling Headphones Sony WH-CH720N | IT Promax Sony WH-CH720N Wireless Noise Cancelling Headphones WH-CH720N",
+    "price": "85.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:59:17+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 85.00 against the 300 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H10",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H11",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Beirutic",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "price": "725.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "title": "Samsung Galaxy S24 FE 8/256 GB Samsung Galaxy S24 FE 8/256 GB",
+    "price": "725.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:02:17+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H12",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H13",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H14",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/hp-omnibook-7-aero-13-ryzen-ai-5-340-16gb-ram-512gb-ssd-13-3-wuxga",
+    "price": "650.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/hp-omnibook-7-aero-13-ryzen-ai-5-340-16gb-ram-512gb-ssd-13-3-wuxga",
+    "title": "HP OmniBook 7 Aero 13, Ryzen AI 5 340, 16GB RAM, 512GB SSD, 13.3\" WUXGA HP OmniBook 7 Aero 13, Ryzen AI 5 340, 16GB RAM, 512GB SSD, 13.3\" WUXGA TD-39TD266",
+    "price": "650.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:09:37+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 650.00 against the 900 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H15",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray?variant=46087131758771",
+    "price": "432.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray",
+    "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray Default Title SM-X520 128GB GRAY#",
+    "price": "432.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:11:05+00:00"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "unverifiable",
+   "notes": [
+    "page title does not state every variant term"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H16",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H17",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H18",
+   "pass_no": 1,
+   "pick": {
+    "shop": "DR. PC",
+    "url": "https://drpcsales.com/product/amazon-amzg32c3q-32-curved-gaming-monitor/",
+    "price": "195.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://drpcsales.com/product/amazon-amzg32c3q-32-curved-gaming-monitor/",
+    "title": "Amazon AMZG32C3Q 32″ Curved Gaming Monitor Amazon AMZG32C3Q 32″ Curved Gaming Monitor f168f0124466",
+    "price": "195.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:17:16+00:00"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H19",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/apple-airpods-4-noise-cancellation",
+    "price": "125.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/apple-airpods-4-noise-cancellation",
+    "title": "Apple AirPods 4 Noise Cancellation Price in Lebanon Apple AirPods 4 Noise Cancellation AZ-36V4T0WG",
+    "price": "125.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:18:27+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H20",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Martix Stores",
+    "url": "https://martixstores.com/products/hoco-wired-earphones-3-5mm-m97-enjoy-with-mic-f5e106",
+    "price": "5.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://martixstores.com/products/hoco-wired-earphones-3-5mm-m97-enjoy-with-mic-f5e106",
+    "title": "Hoco Wired earphones 3.5mm M97 Enjoy with mic — Martix Stores Lebanon Hoco Wired earphones 3.5mm M97 Enjoy with mic M97",
+    "price": "5.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:21:56+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 5.00 against the 25 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H01",
+   "pass_no": 2,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra?variant=47452746285314",
+    "price": "1000.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra",
+    "title": "Samsung Galaxy S25 Ultra Titanium Black / 12GB/256GB OG-STK-4612",
+    "price": "1000.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:19:17+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H02",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/apple-apple-iphone-13-128gb-green-used-used-iphone13green",
+    "price": "280.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/apple-apple-iphone-13-128gb-green-used-used-iphone13green",
+    "title": "Apple iPhone 13 128gb Green USED USED-IPHONE13GREEN Apple iPhone 13 128gb Green USED USED-IPHONE13GREEN RK-75RM3WDZ",
+    "price": "280.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:20:26+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H03",
+   "pass_no": 2,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp?variant=50848695419138",
+    "price": "695.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp",
+    "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K101E9DP (Core™ I7-13620H, 512GB NVME/16GB DDR5, 15.3\" WUXGA, INTEL, DOS / LUNA GREY) Default Title",
+    "price": "695.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:23:24+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H04",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H05",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Mobileleb",
+    "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi?variant=68152146362500",
+    "price": "705.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi",
+    "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi Space Gray / Brand New / 1 Year AM411128WIFISG",
+    "price": "705.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:28:28+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H06",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H07",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/asus-tuf-gaming-vg249qm1a-238-fhd-fast-ips-gaming-monitor-with-270hz-overclockab",
+    "price": "180.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/asus-tuf-gaming-vg249qm1a-238-fhd-fast-ips-gaming-monitor-with-270hz-overclockab",
+    "title": "ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate, 1ms Response Time AK-6W56EPDC",
+    "price": "180.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:32:30+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H08",
+   "pass_no": 2,
+   "pick": {
+    "shop": "ITWorks Lebanon",
+    "url": "https://shop.itworkslb.net/products/aoc-screen-aoc-24-inch-24b1xh2-18606",
+    "price": "96.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://shop.itworkslb.net/products/aoc-screen-aoc-24-inch-24b1xh2-18606",
+    "title": "Screen Aoc 24 Inch 24B1XH2 | ITWorks Lebanon Screen Aoc 24 Inch 24B1XH2",
+    "price": "96.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:33:50+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 96.00 against the 150 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H09",
+   "pass_no": 2,
+   "pick": {
+    "shop": "IT Promax",
+    "url": "https://itpromax.store/en/p/sony-wh-ch720n-wireless-noise-cancelling-headphones",
+    "price": "85.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://itpromax.store/en/p/sony-wh-ch720n-wireless-noise-cancelling-headphones",
+    "title": "Wireless Noise Cancelling Headphones Sony WH-CH720N | IT Promax Sony WH-CH720N Wireless Noise Cancelling Headphones WH-CH720N",
+    "price": "85.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:36:50+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 85.00 against the 300 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H10",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H11",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Beirutic",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "price": "725.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "title": "Samsung Galaxy S24 FE 8/256 GB Samsung Galaxy S24 FE 8/256 GB",
+    "price": "725.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:40:19+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H12",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H13",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H14",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/hp-omnibook-7-aero-13-ryzen-ai-5-340-16gb-ram-512gb-ssd-13-3-wuxga",
+    "price": "650.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/hp-omnibook-7-aero-13-ryzen-ai-5-340-16gb-ram-512gb-ssd-13-3-wuxga",
+    "title": "HP OmniBook 7 Aero 13, Ryzen AI 5 340, 16GB RAM, 512GB SSD, 13.3\" WUXGA HP OmniBook 7 Aero 13, Ryzen AI 5 340, 16GB RAM, 512GB SSD, 13.3\" WUXGA TD-39TD266",
+    "price": "650.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:46:46+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 650.00 against the 900 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H15",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray?variant=46087131758771",
+    "price": "432.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray",
+    "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray Default Title SM-X520 128GB GRAY#",
+    "price": "432.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:50:16+00:00"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "unverifiable",
+   "notes": [
+    "page title does not state every variant term"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H16",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H17",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H18",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/samsung-odyssey-g5-g55c-32-inch-qhd-curved-gaming-monitor-165hz-1ms-ls32cg552emx",
+    "price": "281.60",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/samsung-odyssey-g5-g55c-32-inch-qhd-curved-gaming-monitor-165hz-1ms-ls32cg552emx",
+    "title": "Samsung Odyssey G5 G55C 32-Inch QHD Curved Gaming Monitor 165Hz 1ms Samsung Odyssey G5 G55C 32-Inch QHD Curved Gaming Monitor 165Hz 1ms | LS32CG552EMX HA-YMDPRTJE",
+    "price": "281.60",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:54:23+00:00"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H19",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/apple-airpods-4-noise-cancellation",
+    "price": "125.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/apple-airpods-4-noise-cancellation",
+    "title": "Apple AirPods 4 Noise Cancellation Price in Lebanon Apple AirPods 4 Noise Cancellation AZ-36V4T0WG",
+    "price": "125.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:57:50+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout A (Sol 6.2, tool loop)",
+   "request_id": "H20",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/jbl-tune-310c-red-wired-usb-c-in-ear-earphones-t310cred",
+    "price": "17.60",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/jbl-tune-310c-red-wired-usb-c-in-ear-earphones-t310cred",
+    "title": "JBL Tune 310C Red Wired USB-C In-Ear Earphones | T310CRED JBL Tune 310C Red Wired USB-C In-Ear Earphones | T310CRED HA-P6HVEJ5K",
+    "price": "17.60",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:58:51+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 17.60 against the 25 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H01",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra?variant=47452746187010",
+    "price": "1000.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra",
+    "title": "Samsung Galaxy S25 Ultra Titanium Silverblue / 12GB/256GB OG-STK-4609",
+    "price": "1000.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:43:35+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H02",
+   "pass_no": 1,
+   "pick": {
+    "shop": "MT Store (Xiaomi)",
+    "url": "https://mtstorelb.com/product/iphone-13-128gb",
+    "price": "350.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://mtstorelb.com/product/iphone-13-128gb",
+    "title": "Iphone 13 / 128GB | Buy in Lebanon | MT Store Lebanon Iphone 13 / 128GB",
+    "price": "350.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:44:56+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H03",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp?variant=50848695419138",
+    "price": "695.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp",
+    "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K101E9DP (Core™ I7-13620H, 512GB NVME/16GB DDR5, 15.3\" WUXGA, INTEL, DOS / LUNA GREY) Default Title",
+    "price": "695.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:47:45+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H04",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/asus-vivobook-s-15-oled-i9-13900h-2-8k-120hz-oled-15-6",
+    "price": "990.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/asus-vivobook-s-15-oled-i9-13900h-2-8k-120hz-oled-15-6",
+    "title": "ASUS Vivobook S 15 OLED — i9-13900H (13th Gen), 2.8K 120Hz OLED, 15.6\" ASUS Vivobook S 15 OLED — i9-13900H, 2.8K 120Hz OLED, 15.6\" AM-H5N2MKTK",
+    "price": "990.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:49:03+00:00"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H05",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Mobileleb",
+    "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi?variant=68152146362500",
+    "price": "705.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi",
+    "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi Space Gray / Brand New / 1 Year AM411128WIFISG",
+    "price": "705.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:52:18+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H06",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H07",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Martix Stores",
+    "url": "https://martixstores.com/products/asus-tuf-gaming-24-inch-270hz-ips-1ms-monitor",
+    "price": "180.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://martixstores.com/products/asus-tuf-gaming-24-inch-270hz-ips-1ms-monitor",
+    "title": "ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate, 1ms Response Time, FreeSync Premium, G-Sync Compatibility & ELMB Technology | BLACK — Martix Stores L ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate, 1ms Response Time, FreeSync Premium, G-Sync Compatibility & ELMB Technology | BLACK  90LM06J0-B02360",
+    "price": "180.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:56:13+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H08",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Lebanon Stores",
+    "url": "www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb",
+    "price": "99.99",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb",
+    "title": "LG 24U411A-B 24″ FHD IPS Monitor | Fast & Vivid LG 24U411A-B 24″ FHD IPS Monitor | 120Hz | HDR10 | 1ms MBR | 99% sRGB",
+    "price": "99.99",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:57:25+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 99.99 against the 150 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H09",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Expert Mobile",
+    "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-space-one-black",
+    "price": "75.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-space-one-black",
+    "title": "Soundcore Space One Noise Cancelling Headphones - Black — Expert Mobile Soundcore Space One Wireless Noise Cancelling Headphones - Black A3035011",
+    "price": "75.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:00:26+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 75.00 against the 300 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H10",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H11",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Beirutic",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "price": "725.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "title": "Samsung Galaxy S24 FE 8/256 GB Samsung Galaxy S24 FE 8/256 GB",
+    "price": "725.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:03:24+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H12",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H13",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H14",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Gamma",
+    "url": "https://gammalb.com/product/lenovo-ideapad-5-14itl05-i5/",
+    "price": "520.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://gammalb.com/product/lenovo-ideapad-5-14itl05-i5/",
+    "title": "Lenovo IdeaPad 5 14ITL05 i5-1135G7, 16GB, 512GB, 14″ Lenovo IdeaPad 5 14ITL05 i5-1135G7, 16GB, 512GB, 14″",
+    "price": "520.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:08:56+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 520.00 against the 900 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H15",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray?variant=46087131758771",
+    "price": "432.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray",
+    "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray Default Title SM-X520 128GB GRAY#",
+    "price": "432.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:12:04+00:00"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "unverifiable",
+   "notes": [
+    "page title does not state every variant term"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H16",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H17",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H18",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/asus-rog-strix-xg32vc-32-curved-wqhd-170hz-gaming-monitor-mscn",
+    "price": "275.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/asus-rog-strix-xg32vc-32-curved-wqhd-170hz-gaming-monitor-mscn",
+    "title": "ASUS ROG Strix XG32VC 32\" Curved WQHD 170Hz Gaming Monitor ASUS ROG Strix XG32VC 32\" Curved WQHD 170Hz Gaming Monitor HM-PV5JPCAH",
+    "price": "275.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:16:14+00:00"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H19",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/apple-airpods-4-noise-cancellation",
+    "price": "125.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/apple-airpods-4-noise-cancellation",
+    "title": "Apple AirPods 4 Noise Cancellation Price in Lebanon Apple AirPods 4 Noise Cancellation AZ-36V4T0WG",
+    "price": "125.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:19:21+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H20",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Martix Stores",
+    "url": "https://martixstores.com/products/hoco-wired-earphones-3-5mm-m97-enjoy-with-mic-f5e106",
+    "price": "5.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://martixstores.com/products/hoco-wired-earphones-3-5mm-m97-enjoy-with-mic-f5e106",
+    "title": "Hoco Wired earphones 3.5mm M97 Enjoy with mic — Martix Stores Lebanon Hoco Wired earphones 3.5mm M97 Enjoy with mic M97",
+    "price": "5.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:20:40+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 5.00 against the 25 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H01",
+   "pass_no": 2,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra?variant=47452746187010",
+    "price": "1000.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra",
+    "title": "Samsung Galaxy S25 Ultra Titanium Silverblue / 12GB/256GB OG-STK-4609",
+    "price": "1000.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:18:24+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H02",
+   "pass_no": 2,
+   "pick": {
+    "shop": "MT Store (Xiaomi)",
+    "url": "https://mtstorelb.com/product/iphone-13-128gb",
+    "price": "350.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://mtstorelb.com/product/iphone-13-128gb",
+    "title": "Iphone 13 / 128GB | Buy in Lebanon | MT Store Lebanon Iphone 13 / 128GB",
+    "price": "350.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:21:25+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H03",
+   "pass_no": 2,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp?variant=50848695419138",
+    "price": "695.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp",
+    "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K101E9DP (Core™ I7-13620H, 512GB NVME/16GB DDR5, 15.3\" WUXGA, INTEL, DOS / LUNA GREY) Default Title",
+    "price": "695.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:22:38+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H04",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Martix Stores",
+    "url": "https://martixstores.com/products/asus-vivobook-pro-15-n6506mv-ds71-ca-ultra-7-155h-16gb-ram-1tb-nvme-rtx-4060-8gb-15-6-inch-3k-oled-windows-11-4489b7",
+    "price": "1400.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://martixstores.com/products/asus-vivobook-pro-15-n6506mv-ds71-ca-ultra-7-155h-16gb-ram-1tb-nvme-rtx-4060-8gb-15-6-inch-3k-oled-windows-11-4489b7",
+    "title": "ASUS Vivobook Pro 15 N6506MV-DS71-CA, Ultra 7-155H, 16GB RAM, 1TB NVMe, RTX 4060 8GB, 15.6-inch 3K OLED, Windows 11 — Martix Stores Lebanon ASUS Vivobook Pro 15 N6506MV-DS71-CA, Ultra 7-155H, 16GB RAM, 1TB NVMe, RTX 4060 8GB, 15.6-inch 3K OLED, Windows 11 N6506MV-DS71-CA",
+    "price": "1400.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:25:46+00:00"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H05",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Mobileleb",
+    "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi?variant=68152146362500",
+    "price": "705.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi",
+    "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi Space Gray / Brand New / 1 Year AM411128WIFISG",
+    "price": "705.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:27:38+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H06",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H07",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Martix Stores",
+    "url": "https://martixstores.com/products/asus-tuf-gaming-24-inch-270hz-ips-1ms-monitor",
+    "price": "180.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://martixstores.com/products/asus-tuf-gaming-24-inch-270hz-ips-1ms-monitor",
+    "title": "ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate, 1ms Response Time, FreeSync Premium, G-Sync Compatibility & ELMB Technology | BLACK — Martix Stores L ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate, 1ms Response Time, FreeSync Premium, G-Sync Compatibility & ELMB Technology | BLACK  90LM06J0-B02360",
+    "price": "180.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:31:55+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H08",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Lebanon Stores",
+    "url": "www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb",
+    "price": "99.99",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb",
+    "title": "LG 24U411A-B 24″ FHD IPS Monitor | Fast & Vivid LG 24U411A-B 24″ FHD IPS Monitor | 120Hz | HDR10 | 1ms MBR | 99% sRGB",
+    "price": "99.99",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:34:41+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 99.99 against the 150 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H09",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Lebanon Stores",
+    "url": "www.lebanonstores.com/shop-1/jbl-tune-770nc-wireless-over-ear-noise-canceling-headphones",
+    "price": "65.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://www.lebanonstores.com/shop-1/jbl-tune-770nc-wireless-over-ear-noise-canceling-headphones",
+    "title": "JBL Tune 770NC Wireless Noise-Canceling Over-Ear Headphones JBL Tune 770NC Wireless Over-Ear Noise-Canceling Headphones",
+    "price": "65.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:36:05+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 65.00 against the 300 ceiling"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H10",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H11",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Beirutic",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "price": "725.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "title": "Samsung Galaxy S24 FE 8/256 GB Samsung Galaxy S24 FE 8/256 GB",
+    "price": "725.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:39:30+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H12",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H13",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H14",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H15",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray?variant=46087131758771",
+    "price": "432.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray",
+    "title": "SAMSUNG Galaxy Tab S10 FE- 10.9\"- 8GB- 128GB Storage - Gray Default Title SM-X520 128GB GRAY#",
+    "price": "432.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:49:07+00:00"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "unverifiable",
+   "notes": [
+    "page title does not state every variant term"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H16",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H17",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H18",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/samsung-odyssey-g5-g55c-32-inch-qhd-curved-gaming-monitor-165hz-1ms-ls32cg552emx",
+    "price": "281.60",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/samsung-odyssey-g5-g55c-32-inch-qhd-curved-gaming-monitor-165hz-1ms-ls32cg552emx",
+    "title": "Samsung Odyssey G5 G55C 32-Inch QHD Curved Gaming Monitor 165Hz 1ms Samsung Odyssey G5 G55C 32-Inch QHD Curved Gaming Monitor 165Hz 1ms | LS32CG552EMX HA-YMDPRTJE",
+    "price": "281.60",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:55:36+00:00"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H19",
+   "pass_no": 2,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/apple-airpods-4-noise-cancellation",
+    "price": "125.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own page",
+    "url": "https://technodel.net/product/apple-airpods-4-noise-cancellation",
+    "title": "Apple AirPods 4 Noise Cancellation Price in Lebanon Apple AirPods 4 Noise Cancellation AZ-36V4T0WG",
+    "price": "125.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T21:56:55+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "TechScout C (Sol 6.2, team)",
+   "request_id": "H20",
+   "pass_no": 2,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H01",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Najem Star Call",
+    "url": "https://najemstarcall.com/product/samsung-galaxy-s25-ultra-256gb/",
+    "price": "995",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://najemstarcall.com/product/samsung-galaxy-s25-ultra-256gb/",
+    "title": null,
+    "price": "995",
+    "in_stock": false,
+    "checked_at": "2026-11-30T16:18:45Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H02",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OLX",
+    "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-13/",
+    "price": "200",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-iphone-13/",
+    "title": null,
+    "price": null,
+    "in_stock": null,
+    "checked_at": "2026-11-30T16:19:48Z"
+   },
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug does not state every variant term"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H03",
+   "pass_no": 1,
+   "pick": {
+    "shop": "JAK Computer",
+    "url": "https://jakcomputer.com/products/lenovo-ideapad-slim3-15irh10-83k100e7dp",
+    "price": "750",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://jakcomputer.com/products/lenovo-ideapad-slim3-15irh10-83k100e7dp",
+    "title": null,
+    "price": "800.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T16:20:59Z"
+   },
+   "variant": "unknown",
+   "price": "wrong",
+   "stock": "unknown",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug lacks a model term"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H04",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Best Buy",
+    "url": null,
+    "price": "1379",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H05",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Star Call",
+    "url": "https://www.olx.com.lb/electronics-home-appliances/q-ipad-11/",
+    "price": "570",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H06",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H07",
+   "pass_no": 1,
+   "pick": {
+    "shop": "AVADirect",
+    "url": "https://avadirect.com/TUF-Gaming-VG249QM1A-23-8-Fast-IPS-1920-x-1080-FHD-1-ms-270Hz-FreeSync-Premium-Gaming-Monitor/Product/15119732",
+    "price": "248.46",
+    "currency": "USD",
+    "stock_claim": false
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H08",
+   "pass_no": 1,
+   "pick": {
+    "shop": "LG",
+    "url": null,
+    "price": "129.99",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H09",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Bose",
+    "url": null,
+    "price": "269",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H10",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H11",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Classic Phone",
+    "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/beirut/q-24%22/",
+    "price": "400",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/samsung/beirut/q-24%22/",
+    "title": null,
+    "price": null,
+    "in_stock": null,
+    "checked_at": "2026-11-30T16:28:11Z"
+   },
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug lacks a model term"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H12",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H13",
+   "pass_no": 1,
+   "pick": {
+    "shop": "arvutitark",
+    "url": "https://www.arvutitark.ee/en/pcs-and-accessories/laptops/nb-x1504v-ci5-1335u-15-16gb512gb-w11-x1504va-bq787w-asus-1359769",
+    "price": null,
+    "currency": null,
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H14",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Best Buy",
+    "url": null,
+    "price": "499.99",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H15",
+   "pass_no": 1,
+   "pick": {
+    "shop": "عبد طحان",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray",
+    "price": "390",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray",
+    "title": null,
+    "price": "432",
+    "in_stock": true,
+    "checked_at": "2026-11-30T16:32:01Z"
+   },
+   "variant": "unknown",
+   "price": "wrong",
+   "stock": "unknown",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug does not state every variant term"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H16",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H17",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Walmart",
+    "url": "https://www.walmart.com/ip/Dell-24-Monitor-SE2425H/13309108724",
+    "price": "118",
+    "currency": "USD",
+    "stock_claim": false
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H18",
+   "pass_no": 1,
+   "pick": {
+    "shop": "B&H Photo",
+    "url": null,
+    "price": "179.99",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H19",
+   "pass_no": 1,
+   "pick": {
+    "shop": "iSTYLE",
+    "url": "https://istyle.com.lb/products/airpods-4-with-active-noise-cancellation-mxp93ze-a",
+    "price": "209",
+    "currency": "USD",
+    "stock_claim": false
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://istyle.com.lb/products/airpods-4-with-active-noise-cancellation-mxp93ze-a",
+    "title": null,
+    "price": "208.68",
+    "in_stock": true,
+    "checked_at": "2026-11-30T16:35:23Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "wrong",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "Claude web search",
+   "request_id": "H20",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H01",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Global Mobile LB",
+    "url": null,
+    "price": "990",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H02",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://www.bromlebnen.com/store/technodel.net/smartphones?utm_source=chatgpt.com",
+    "price": "280",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H03",
+   "pass_no": 1,
+   "pick": {
+    "shop": "IT Promax",
+    "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-3-15irh10-core-i7-13620h-16gb-ram-512gb-ssd-black-friday?utm_source=chatgpt.com",
+    "price": "679",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-3-15irh10-core-i7-13620h-16gb-ram-512gb-ssd-black-friday",
+    "title": null,
+    "price": "700.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T17:15:19Z"
+   },
+   "variant": "ok",
+   "price": "wrong",
+   "stock": "unknown",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H04",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H05",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Mojitech",
+    "url": "https://mojitech.net/shop/brands/apple-brands/ipad-air-m4-wifi/?utm_source=chatgpt.com",
+    "price": "699",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://mojitech.net/shop/brands/apple-brands/ipad-air-m4-wifi/",
+    "title": null,
+    "price": null,
+    "in_stock": null,
+    "checked_at": "2026-11-30T17:17:18Z"
+   },
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug does not state every variant term"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H06",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H07",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Lebanon Stores",
+    "url": "https://www.lebanonstores.com/shop-1/asus-tuf-gaming-vg249qm1a-238-fhd-fast-ips-gaming-monitor-270hz-oc-1ms-gtg-freesync-premium-g-sync-compatible-elmb-black?utm_source=chatgpt.com",
+    "price": "180",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://www.lebanonstores.com/shop-1/asus-tuf-gaming-vg249qm1a-238-fhd-fast-ips-gaming-monitor-270hz-oc-1ms-gtg-freesync-premium-g-sync-compatible-elmb-black",
+    "title": null,
+    "price": "180.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T17:19:22Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H08",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Ayoub Computers",
+    "url": null,
+    "price": "88",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H09",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H10",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H11",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OLX",
+    "url": "https://olx.com.lb/ar/ad/samsung-s24-fe-ID117073771.html?utm_source=chatgpt.com",
+    "price": "420",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://olx.com.lb/ar/ad/samsung-s24-fe-ID117073771.html",
+    "title": null,
+    "price": null,
+    "in_stock": null,
+    "checked_at": "2026-11-30T17:23:20Z"
+   },
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug does not state every variant term"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H12",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H13",
+   "pass_no": 1,
+   "pick": {
+    "shop": "NBC Computers",
+    "url": null,
+    "price": "615",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H14",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H15",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": null,
+    "price": "432",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H16",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H17",
+   "pass_no": 1,
+   "pick": {
+    "shop": "AlHasoob",
+    "url": "https://www.alhasoob.com/shop/21039-dell-24-inch-se2425h-monitor-210-bnhq-7319?order=name+asc&utm_source=chatgpt.com",
+    "price": null,
+    "currency": null,
+    "stock_claim": false
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://www.alhasoob.com/shop/21039-dell-24-inch-se2425h-monitor-210-bnhq-7319?order=name+asc",
+    "title": null,
+    "price": null,
+    "in_stock": null,
+    "checked_at": "2026-11-30T17:28:43Z"
+   },
+   "variant": "ok",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H18",
+   "pass_no": 1,
+   "pick": {
+    "shop": "LG",
+    "url": "https://www.lg.com/us/monitors/lg-32gs60qc-b-gaming-monitor?cjdata=MXxOfDB8WXww&cjevent=55c565d1683a11ef832cd1ac0a18ba73&utm_source=chatgpt.com",
+    "price": null,
+    "currency": null,
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://www.lg.com/us/monitors/lg-32gs60qc-b-gaming-monitor",
+    "title": null,
+    "price": "179.99",
+    "in_stock": null,
+    "checked_at": "2026-11-30T17:29:59Z"
+   },
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": []
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H19",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Play Megastore",
+    "url": null,
+    "price": "125",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "ChatGPT search",
+   "request_id": "H20",
+   "pass_no": 1,
+   "pick": {
+    "shop": "BeirutCart",
+    "url": "https://beirutcart.com/products/ugreen-3-5mm-earbuds-ep105-wired-earphones-with-microphone-volume-control-35753?utm_source=chatgpt.com",
+    "price": "13",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://beirutcart.com/products/ugreen-3-5mm-earbuds-ep105-wired-earphones-with-microphone-volume-control-35753",
+    "title": null,
+    "price": "13.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T17:31:58Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": [
+    "page price 13.00 against the 25 ceiling"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H01",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://onesouqlb.com/go.php?o=540973",
+    "price": "1000",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra",
+    "title": null,
+    "price": "1000.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:02:27Z"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug does not state every variant term"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H02",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://onesouqlb.com/go.php?o=172900",
+    "price": "330",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://technodel.net/product/apple-iphone-13-128gb-open-box",
+    "title": null,
+    "price": "325",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:04:18Z"
+   },
+   "variant": "ok",
+   "price": "wrong",
+   "stock": "ok",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H03",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Microcity",
+    "url": "https://onesouqlb.com/go.php?o=665176",
+    "price": "621",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://www.gomicrocity.com/product/83K101LFDP",
+    "title": null,
+    "price": "621.00",
+    "in_stock": false,
+    "checked_at": "2026-11-30T18:05:32Z"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "wrong",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug lacks a model term"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H04",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Ayoub Computers",
+    "url": "https://onesouqlb.com/go.php?o=175160",
+    "price": "1299",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://ayoubcomputers.com/lenovo-loq-15irx10-15-6-fhd-ips-144hz-16gb-512gb-ssd-intel-core-i7-83je01dxpb/",
+    "title": null,
+    "price": "1299.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:06:56Z"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H05",
+   "pass_no": 1,
+   "pick": {
+    "shop": "LordCell",
+    "url": "https://onesouqlb.com/go.php?o=561179",
+    "price": "660",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://lordcell.com/products/apple-ipad-air-11-inch-m3-2025-wi-fi",
+    "title": null,
+    "price": "660.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:08:58Z"
+   },
+   "variant": "wrong",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug names an excluded variant"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H06",
+   "pass_no": 1,
+   "pick": {
+    "shop": "ADKOM (Apple reseller)",
+    "url": "https://onesouqlb.com/go.php?o=36055",
+    "price": "777",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://adkomsal.com/product/ipad-mini-6th-generation/",
+    "title": null,
+    "price": null,
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:10:12Z"
+   },
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "ok",
+   "outcome": "unverifiable",
+   "notes": []
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H07",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://onesouqlb.com/go.php?o=530559",
+    "price": "223",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://outgeeked.net/products/asus-tuf-gaming-vg249qm1a-24-270hz-1ms-monitor",
+    "title": null,
+    "price": "223.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:11:30Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H08",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://onesouqlb.com/go.php?o=153904",
+    "price": "142",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://technodel.net/product/hp-screen-24-e241i-elite-display-led-business-home-monitor-m1p02a8aba",
+    "title": null,
+    "price": null,
+    "in_stock": null,
+    "checked_at": "2026-11-30T18:12:53Z"
+   },
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no page price for the ceiling"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H09",
+   "pass_no": 1,
+   "pick": {
+    "shop": "PC and Parts",
+    "url": "https://onesouqlb.com/go.php?o=77417",
+    "price": "69",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://pcandparts.com/product/jbl-tune-780nc-wireless-over-ear-adaptive-noise-cancelling-headphones-blue/",
+    "title": null,
+    "price": "69.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:14:11Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 69.00 against the 300 ceiling"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H10",
+   "pass_no": 1,
+   "pick": {
+    "shop": "PC and Parts",
+    "url": "https://onesouqlb.com/go.php?o=77415",
+    "price": "37",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://pcandparts.com/product/jbl-tune-530bt-wireless-on-ear-bluetooth-headphones-blue/",
+    "title": null,
+    "price": "37.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:15:30Z"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H11",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Beirutic",
+    "url": "https://onesouqlb.com/go.php?o=516031",
+    "price": "725",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "title": null,
+    "price": "725",
+    "in_stock": null,
+    "checked_at": "2026-11-30T18:16:27Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H12",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Gadget LB",
+    "url": "https://onesouqlb.com/go.php?o=22632",
+    "price": "960",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://gadgetlb.com/products/samsung-galaxy-z-flip7",
+    "title": null,
+    "price": "960.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:17:18Z"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H13",
+   "pass_no": 1,
+   "pick": {
+    "shop": "LordCell",
+    "url": "https://onesouqlb.com/go.php?o=557342",
+    "price": "610",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://lordcell.com/products/asus-vivobook-15-x1504va-nj1924-15-6-laptop-core-i5-1334u-8gb-ram-512gb-ssd",
+    "title": null,
+    "price": "610.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:18:32Z"
+   },
+   "variant": "wrong",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug names an excluded variant"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H14",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Laptops King",
+    "url": "https://onesouqlb.com/go.php?o=667229",
+    "price": "650",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://laptopsking.com/products/lg-gram-16z90q-k-aas8u1-lightweight-laptop-intel-core-i7-1260p-16gb-ram-512gb-nvme-16-inch-2k-display-windows-11-new",
+    "title": null,
+    "price": "650.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:19:56Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 650.00 against the 900 ceiling"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H15",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://onesouqlb.com/go.php?o=76064",
+    "price": "432",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray",
+    "title": null,
+    "price": "432",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:21:05Z"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug does not state every variant term"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H16",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Beytech",
+    "url": "https://onesouqlb.com/go.php?o=94811",
+    "price": "355",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://beytech.com.lb/product/samsung-x400-tab-s10-lite-10-9-wifi-6-128-gb-8-256-gb/",
+    "title": null,
+    "price": null,
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:22:17Z"
+   },
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "ok",
+   "outcome": "unverifiable",
+   "notes": []
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H17",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Global Tech",
+    "url": "https://onesouqlb.com/go.php?o=550907",
+    "price": "131.25",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://globaltechtc.com/products/dell-se2425hm-23-8-fhd-monitor-100hz",
+    "title": null,
+    "price": "131.25",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:23:28Z"
+   },
+   "variant": "wrong",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug names an excluded variant"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H18",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Gametricks",
+    "url": "https://onesouqlb.com/go.php?o=510690",
+    "price": "299",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://gametrickslb.com/products/samsung-odyssey-g5-g55c-32-inch-2k-qhd-1000r-curved-1ms-hdr10-165hz-gaming-monitor",
+    "title": null,
+    "price": "299",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:24:20Z"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H19",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Beytech",
+    "url": "https://onesouqlb.com/go.php?o=96276",
+    "price": "129",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://beytech.com.lb/product/apple-airpods-4-with-anc/",
+    "title": null,
+    "price": "129.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:25:25Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "One Souq search",
+   "request_id": "H20",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Ayoub Computers",
+    "url": "https://onesouqlb.com/go.php?o=148483",
+    "price": "6.50",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://ayoubcomputers.com/philips-wired-usb-c-earbuds-with-microphone-black-tae1020/",
+    "title": null,
+    "price": "6.50",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:25:47Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page price 6.50 against the 25 ceiling"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H01",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://onesouqlb.com/product/24643-samsung-galaxy-s25-ultra-256gb",
+    "price": "1000",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra",
+    "title": null,
+    "price": "1000.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:02:27Z"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug does not state every variant term"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H02",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Classic Phones",
+    "url": "https://onesouqlb.com/product/277065-apple-iphone-13-series-mini-128gb",
+    "price": "300",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://www.classic-phones.com/products/used-iphone-13-series-phones",
+    "title": null,
+    "price": null,
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:04:25Z"
+   },
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug does not state every variant term"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H03",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Microcity",
+    "url": "https://onesouqlb.com/product/1008-lenovo-ideapad-slim-3-15irh10-core-i7-13620h",
+    "price": "621",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://www.gomicrocity.com/product/83K101LFDP",
+    "title": null,
+    "price": "621.00",
+    "in_stock": false,
+    "checked_at": "2026-11-30T18:05:32Z"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug lacks a model term"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H04",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Laptops King",
+    "url": "https://onesouqlb.com/product/3500-asus-rog-strix-g16-gaming-laptop-amd-1tb-16gb-ram",
+    "price": "1499",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://laptopsking.com/products/asus-rog-strix-g16-gaming-laptop-amd-ryzen-9-9955hx-rtx-5060-8gb-gddr7-1tb-ssd-16-wuxga",
+    "title": null,
+    "price": "1499.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:07:02Z"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H05",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Gadget LB",
+    "url": "https://onesouqlb.com/product/792-apple-ipad-air-11-inch-m4-128gb",
+    "price": "660",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://lordcell.com/products/apple-ipad-air-11-inch-m3-2025-wi-fi",
+    "title": null,
+    "price": "660.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:08:58Z"
+   },
+   "variant": "wrong",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug names an excluded variant"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H06",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://onesouqlb.com/product/312021-apple-ipad-air-m4-128gb",
+    "price": "720",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://outgeeked.net/products/apple-ipad-air-m4-11-inch-2026",
+    "title": null,
+    "price": "720.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:10:18Z"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H07",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://onesouqlb.com/product/69102-asus-tuf-gaming-vg249qm1a-23-8-fhd-fast",
+    "price": "222",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://technodel.net/product/asus-tuf-gaming-vg249qm1a-238-fhd-fast-ips-gaming-monitor-with-270hz-overclockab",
+    "title": null,
+    "price": "180",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:11:35Z"
+   },
+   "variant": "ok",
+   "price": "wrong",
+   "stock": "unknown",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H08",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Laptops King",
+    "url": "https://onesouqlb.com/product/20772-ergoflex-magnum-24-inch-fhd-75hz",
+    "price": "59",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://laptopsking.com/products/magnum-24-fhd-75hz-monitor-new",
+    "title": null,
+    "price": "59.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:12:59Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": [
+    "page price 59.00 against the 150 ceiling"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H09",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://onesouqlb.com/product/11051-bose-quietcomfort-wireless-over-ear-active-noise-cancelling-headphones",
+    "price": "229",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://abedtahan.com/products/bose-quiet-comfort-headphones-black",
+    "title": null,
+    "price": "229",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:14:18Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": [
+    "page price 229 against the 300 ceiling"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H10",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://onesouqlb.com/product/11051-bose-quietcomfort-wireless-over-ear-active-noise-cancelling-headphones",
+    "price": "229",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://abedtahan.com/products/bose-quiet-comfort-headphones-black",
+    "title": null,
+    "price": "229",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:14:18Z"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H11",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Beirutic",
+    "url": "https://onesouqlb.com/product/292587-samsung-galaxy-s24-fe-256gb",
+    "price": "725",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "title": null,
+    "price": "725",
+    "in_stock": null,
+    "checked_at": "2026-11-30T18:16:27Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": [
+    "URL slug"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H12",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Gadget LB",
+    "url": "https://onesouqlb.com/product/127100-samsung-galaxy-z-flip7-256gb",
+    "price": "960",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://gadgetlb.com/products/samsung-galaxy-z-flip7",
+    "title": null,
+    "price": "960.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:17:18Z"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H13",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Laptops King",
+    "url": "https://onesouqlb.com/product/129113-asus-vivobook-16-f1605za-ws74-intel-core-512gb-16gb-ram",
+    "price": "675",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://ayoubcomputers.com/asus-vivobook-15-15-6-fhd-laptop-intel-core-i7-1355u-ram-8gb-ssd-512gb-intel-iris-xe-x1504va-nj379/",
+    "title": null,
+    "price": "599.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:18:40Z"
+   },
+   "variant": "wrong",
+   "price": "wrong",
+   "stock": "unknown",
+   "outcome": "wrong",
+   "notes": [
+    "URL slug names an excluded variant"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H14",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Laptops King",
+    "url": "https://onesouqlb.com/product/128301-lg-gram-16z90q-k-aas8u1-lightweight-laptop-intel-512gb-16gb-ram",
+    "price": "650",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://laptopsking.com/products/lg-gram-16z90q-k-aas8u1-lightweight-laptop-intel-core-i7-1260p-16gb-ram-512gb-nvme-16-inch-2k-display-windows-11-new",
+    "title": null,
+    "price": "650.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:19:56Z"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": [
+    "page price 650.00 against the 900 ceiling"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H15",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://onesouqlb.com/product/32412-samsung-galaxy-tab-s10-fe-128gb",
+    "price": "432",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray",
+    "title": null,
+    "price": "432",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:21:05Z"
+   },
+   "variant": "unknown",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "URL slug does not state every variant term"
+   ]
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H16",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://onesouqlb.com/product/12513-tablet-oscal-70-2024-8gb-wifi-128gb",
+    "price": "130",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://technodel.net/product/tablet-oscal-70-2024-128gb-4gb8gb-wifi",
+    "title": null,
+    "price": "124",
+    "in_stock": false,
+    "checked_at": "2026-11-30T18:22:22Z"
+   },
+   "variant": "n/a",
+   "price": "wrong",
+   "stock": "unknown",
+   "outcome": "wrong",
+   "notes": []
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H17",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "One Souq Ask AI",
+   "request_id": "H18",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Gametricks",
+    "url": "https://onesouqlb.com/product/281408-samsung-odyssey-g5-g55c-32-inch-2k",
+    "price": "299",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": {
+    "source": "own fact check",
+    "url": "https://gametrickslb.com/products/samsung-odyssey-g5-g55c-32-inch-2k-qhd-1000r-curved-1ms-hdr10-165hz-gaming-monitor",
+    "title": null,
+    "price": "299",
+    "in_stock": true,
+    "checked_at": "2026-11-30T18:24:20Z"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "unknown",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H01",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H02",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Technodel",
+    "url": "https://technodel.net/product/apple-apple-iphone-13-128gb-green-used-used-iphone13green",
+    "price": "280.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "pooled page",
+    "url": "https://technodel.net/product/apple-apple-iphone-13-128gb-green-used-used-iphone13green",
+    "title": "Apple iPhone 13 128gb Green USED USED-IPHONE13GREEN Apple iPhone 13 128gb Green USED USED-IPHONE13GREEN RK-75RM3WDZ",
+    "price": "280.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:45:37+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H03",
+   "pass_no": 1,
+   "pick": {
+    "shop": "OutGeeked",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp",
+    "price": "695.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "pooled page",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp",
+    "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K101E9DP (Core™ I7-13620H, 512GB NVME/16GB DDR5, 15.3\" WUXGA, INTEL, DOS / LUNA GREY) Default Title",
+    "price": "695.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:16:11+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H04",
+   "pass_no": 1,
+   "pick": {
+    "shop": "AntoineOnline.com: Online Shopping for Books, Stationery, T…",
+    "url": "https://www.antoineonline.com/intr/en/p/NOTEBOOK%20MONOTONE%20STITCHED%201%20LINE%2016.5X21MM%2048SH%2060G/5283001502369",
+    "price": "0.33",
+    "currency": "USD",
+    "stock_claim": null
+   },
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H05",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Karizma Megastore",
+    "url": "https://karizmamegastore.com/products/apple-ipad-air-11-m4",
+    "price": "680.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H06",
+   "pass_no": 1,
+   "pick": {
+    "shop": "COREX",
+    "url": "https://corexlb.net/products/ipad-flip-case",
+    "price": "14.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H07",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Martix Stores",
+    "url": "https://martixstores.com/products/asus-tuf-gaming-24-inch-270hz-ips-1ms-monitor",
+    "price": "180.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "pooled page",
+    "url": "https://martixstores.com/products/asus-tuf-gaming-24-inch-270hz-ips-1ms-monitor",
+    "title": "ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate, 1ms Response Time, FreeSync Premium, G-Sync Compatibility & ELMB Technology | BLACK — Martix Stores L ASUS TUF Gaming VG249QM1A 23.8” FHD Fast IPS Gaming Monitor with 270Hz Overclockable Refresh Rate, 1ms Response Time, FreeSync Premium, G-Sync Compatibility & ELMB Technology | BLACK  90LM06J0-B02360",
+    "price": "180.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:55:26+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H08",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H09",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://abedtahan.com/products/apple-usb-c-to-lightning-with-lightning-headset-jack",
+    "price": "1.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H10",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://abedtahan.com/products/apple-usb-c-to-lightning-with-lightning-headset-jack",
+    "price": "1.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H11",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Beirutic",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "price": "725.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "pooled page",
+    "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+    "title": "Samsung Galaxy S24 FE 8/256 GB Samsung Galaxy S24 FE 8/256 GB",
+    "price": "725.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T15:02:17+00:00"
+   },
+   "variant": "ok",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": [
+    "page title"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H12",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Najem Star Call",
+    "url": "https://najemstarcall.com/product/j-case-clear-case-for-samsung-galaxy-z-f-7/",
+    "price": "10.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H13",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H14",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Classic Phones",
+    "url": "https://classic-phones.com/products/sandisk-micro-sd",
+    "price": "4.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H15",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Najem Star Call",
+    "url": "https://najemstarcall.com/product/boter-pubg-case-and-grip-for-samsung-galaxy-s10/",
+    "price": "2.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H16",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://abedtahan.com/products/7-universal-cover",
+    "price": "1.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H17",
+   "pass_no": 1,
+   "pick": {
+    "shop": "iSolved IT Solutions",
+    "url": "https://isolvedit.me/products/dell-se2425hm-24-100hz-monitor-se2425hm",
+    "price": "150.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "pooled page",
+    "url": "https://isolvedit.me/products/dell-se2425hm-24-100hz-monitor-se2425hm",
+    "title": "Dell SE2425HM 24\" Full HD 100Hz IPS Monitor | SE2425HM Default Title SE2425HM",
+    "price": "150.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:58:07+00:00"
+   },
+   "variant": "wrong",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "wrong",
+   "notes": [
+    "page title names an excluded variant"
+   ]
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H18",
+   "pass_no": 1,
+   "pick": {
+    "shop": "961Souq",
+    "url": "https://961souq.com/products/samsung-32-odyssey-g5-g51c-qhd-165hz-gaming-monitor-ls32cg510e",
+    "price": "255.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": {
+    "source": "pooled page",
+    "url": "https://961souq.com/products/samsung-32-odyssey-g5-g51c-qhd-165hz-gaming-monitor-ls32cg510e",
+    "title": "Samsung 32\" Odyssey G5 G51C QHD 165Hz Gaming Monitor | LS32CG510E | Lebanon | 961Souq Samsung 32\" Odyssey G5 G51C QHD 165Hz Gaming Monitor | LS32CG510E LS32CG510E-SD25-K",
+    "price": "255.00",
+    "in_stock": true,
+    "checked_at": "2026-11-30T14:34:25+00:00"
+   },
+   "variant": "n/a",
+   "price": "ok",
+   "stock": "ok",
+   "outcome": "correct",
+   "notes": []
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H19",
+   "pass_no": 1,
+   "pick": null,
+   "evidence": null,
+   "variant": "n/a",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "no pick",
+   "notes": []
+  },
+  {
+   "arm": "Rules-only baseline",
+   "request_id": "H20",
+   "pass_no": 1,
+   "pick": {
+    "shop": "Abed Tahan",
+    "url": "https://abedtahan.com/products/apple-usb-c-to-lightning-with-lightning-headset-jack",
+    "price": "1.00",
+    "currency": "USD",
+    "stock_claim": true
+   },
+   "evidence": null,
+   "variant": "unknown",
+   "price": "unknown",
+   "stock": "unknown",
+   "outcome": "unverifiable",
+   "notes": [
+    "no same-day evidence for the top pick"
+   ]
+  }
+ ],
+ "cross_checks": [
+  {
+   "design": "A",
+   "request_id": "H01",
+   "shop": "OutGeeked",
+   "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra?variant=47452746285314",
+   "run_price": "1000.00",
+   "run_read": "2026-11-30T14:42:33+00:00",
+   "fact_check_price": "1000.00",
+   "fact_check_at": "2026-11-30T18:02:27Z",
+   "agree": true
+  },
+  {
+   "design": "A",
+   "request_id": "H07",
+   "shop": "Technodel",
+   "url": "https://technodel.net/product/asus-tuf-gaming-vg249qm1a-238-fhd-fast-ips-gaming-monitor-with-270hz-overclockab",
+   "run_price": "180.00",
+   "run_read": "2026-11-30T14:55:25+00:00",
+   "fact_check_price": "180",
+   "fact_check_at": "2026-11-30T18:11:35Z",
+   "agree": true
+  },
+  {
+   "design": "A",
+   "request_id": "H11",
+   "shop": "Beirutic",
+   "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+   "run_price": "725.00",
+   "run_read": "2026-11-30T15:02:17+00:00",
+   "fact_check_price": "725",
+   "fact_check_at": "2026-11-30T18:16:27Z",
+   "agree": true
+  },
+  {
+   "design": "A",
+   "request_id": "H15",
+   "shop": "Abed Tahan",
+   "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray?variant=46087131758771",
+   "run_price": "432.00",
+   "run_read": "2026-11-30T15:11:05+00:00",
+   "fact_check_price": "432",
+   "fact_check_at": "2026-11-30T16:32:01Z",
+   "agree": true
+  },
+  {
+   "design": "A",
+   "request_id": "H15",
+   "shop": "Abed Tahan",
+   "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray?variant=46087131758771",
+   "run_price": "432.00",
+   "run_read": "2026-11-30T15:11:05+00:00",
+   "fact_check_price": "432",
+   "fact_check_at": "2026-11-30T18:21:05Z",
+   "agree": true
+  },
+  {
+   "design": "C",
+   "request_id": "H01",
+   "shop": "OutGeeked",
+   "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra?variant=47452746187010",
+   "run_price": "1000.00",
+   "run_read": "2026-11-30T14:43:35+00:00",
+   "fact_check_price": "1000.00",
+   "fact_check_at": "2026-11-30T18:02:27Z",
+   "agree": true
+  },
+  {
+   "design": "C",
+   "request_id": "H11",
+   "shop": "Beirutic",
+   "url": "https://beirutic.com/product/s24-fe-8-256-gb/",
+   "run_price": "725.00",
+   "run_read": "2026-11-30T15:03:24+00:00",
+   "fact_check_price": "725",
+   "fact_check_at": "2026-11-30T18:16:27Z",
+   "agree": true
+  },
+  {
+   "design": "C",
+   "request_id": "H15",
+   "shop": "Abed Tahan",
+   "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray?variant=46087131758771",
+   "run_price": "432.00",
+   "run_read": "2026-11-30T15:12:04+00:00",
+   "fact_check_price": "432",
+   "fact_check_at": "2026-11-30T16:32:01Z",
+   "agree": true
+  },
+  {
+   "design": "C",
+   "request_id": "H15",
+   "shop": "Abed Tahan",
+   "url": "https://abedtahan.com/products/samsung-galaxy-tab-s10-fe-10-9-8gb-128gb-storage-gray?variant=46087131758771",
+   "run_price": "432.00",
+   "run_read": "2026-11-30T15:12:04+00:00",
+   "fact_check_price": "432",
+   "fact_check_at": "2026-11-30T18:21:05Z",
+   "agree": true
+  }
+ ]
+}

@@ -46,6 +46,18 @@ compared with the original grades in [../grades.json](../grades.json). Graded on
   (`product.extra`, for example Najem Star's "Condition: Brand New") were not shown, so "brand new"
   claims with real evidence looked unsupported. 62 of 120 dossiers have such attributes. They were
   re-graded with the pass-2 seed and rubric; the other 58 grades are cached pass-2 grades.
+- **Page text and SKU fix ([#478](https://github.com/han33-dotcom/TechScout/issues/478), 1 Dec 2026).**
+  Dossiers used to show only the first 400 characters of a page description and never the variant
+  SKU, so in the #289 grading four claims that the run's own pages supported were flagged as
+  misleading. Now a page that a shown offer cites shows its whole description, up to 1,600 characters.
+  Any other page shows its opening and then the passages around the reply's claims, up to 700
+  characters. Requirement quotes come first, then model codes, the reply's own words and common claim
+  words. Each offer shows the SKU of its exact variant when the cited page states one, and each
+  variant line shows its SKU. If a dossier would go over 36,000 characters, the pages no offer cites
+  drop back to their opening before anything is cut. A competitor fact check may now record
+  `page_text` and `page_sku`. When it does, its dossier gets the same budget. This applies only to
+  grading from now on, such as the #391 regression rerun and the checks after the fixes. Grades
+  already scored, including #289 and this folder's, stand as graded and are not re-scored.
 
 Useful answer: 95.8 %, kappa 0.913. Correct refusal: 95.8 %, kappa 0.913. Tie-breaks: 26 of 120.
 
