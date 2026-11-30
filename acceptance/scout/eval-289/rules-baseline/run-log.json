@@ -1,0 +1,1054 @@
+[
+  {
+    "request_id": "E01",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 2,
+      "priced": 2,
+      "in_stock_or_unknown": 2,
+      "condition_ok": 2,
+      "within_budget": 2
+    },
+    "brands": [
+      "samsung"
+    ],
+    "lines": [
+      "galaxy"
+    ],
+    "models": [
+      "a56",
+      "5g",
+      "256gb"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "gadget_lb",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g"
+    }
+  },
+  {
+    "request_id": "E02",
+    "reason": "no listing matched",
+    "counts": {
+      "matched": 0,
+      "priced": 0,
+      "in_stock_or_unknown": 0,
+      "condition_ok": 0,
+      "within_budget": 0
+    },
+    "brands": [
+      "redmi",
+      "xiaomi"
+    ],
+    "lines": [],
+    "models": [
+      "14",
+      "8",
+      "256gb"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": null
+  },
+  {
+    "request_id": "E03",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 12141,
+      "priced": 12016,
+      "in_stock_or_unknown": 10663,
+      "condition_ok": 10526,
+      "within_budget": 9442
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": "phone",
+    "budget": {
+      "amount": "300",
+      "currency": "USD",
+      "kind": "strict",
+      "text": "under $300"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "m2",
+      "url": "https://www.m2.com.lb/shop/phones-wearables/smartphone-accessories-phones-wearables/smartphone-accessories-smartphone-accessories-phones-wearables/pro-glass-iphone-8-8-screen-protector/"
+    }
+  },
+  {
+    "request_id": "E04",
+    "reason": "no listing matched",
+    "counts": {
+      "matched": 0,
+      "priced": 0,
+      "in_stock_or_unknown": 0,
+      "condition_ok": 0,
+      "within_budget": 0
+    },
+    "brands": [
+      "apple"
+    ],
+    "lines": [
+      "iphone"
+    ],
+    "models": [
+      "16",
+      "256",
+      "ha2o"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": null
+  },
+  {
+    "request_id": "E05",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 21,
+      "priced": 21,
+      "in_stock_or_unknown": 8,
+      "condition_ok": 8,
+      "within_budget": 8
+    },
+    "brands": [
+      "apple"
+    ],
+    "lines": [
+      "iphone"
+    ],
+    "models": [
+      "16",
+      "1tb"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "beytech",
+      "url": "https://beytech.com.lb/product/apple-iphone-16-pro/"
+    }
+  },
+  {
+    "request_id": "E06",
+    "reason": "no listing matched",
+    "counts": {
+      "matched": 0,
+      "priced": 0,
+      "in_stock_or_unknown": 0,
+      "condition_ok": 0,
+      "within_budget": 0
+    },
+    "brands": [
+      "samsung"
+    ],
+    "lines": [
+      "galaxy"
+    ],
+    "models": [
+      "s23",
+      "128gb"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": true,
+    "offer": null
+  },
+  {
+    "request_id": "E07",
+    "reason": "matches were out of stock",
+    "counts": {
+      "matched": 3,
+      "priced": 3,
+      "in_stock_or_unknown": 0,
+      "condition_ok": 0,
+      "within_budget": 0
+    },
+    "brands": [
+      "apple"
+    ],
+    "lines": [
+      "macbook"
+    ],
+    "models": [
+      "13",
+      "m4",
+      "16gb",
+      "256gb"
+    ],
+    "category": "laptop",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": null
+  },
+  {
+    "request_id": "E08",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 12400,
+      "priced": 11855,
+      "in_stock_or_unknown": 9404,
+      "condition_ok": 8484,
+      "within_budget": 8484
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": "laptop",
+    "budget": {
+      "amount": "600",
+      "currency": "USD",
+      "kind": "preference",
+      "text": "around $600"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "antoine_online",
+      "url": "https://www.antoineonline.com/intr/en/p/NOTEBOOK%20MONOTONE%20STITCHED%201%20LINE%2016.5X21MM%2048SH%2060G/5283001502369"
+    }
+  },
+  {
+    "request_id": "E09",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 89,
+      "priced": 80,
+      "in_stock_or_unknown": 19,
+      "condition_ok": 19,
+      "within_budget": 12
+    },
+    "brands": [],
+    "lines": [],
+    "models": [
+      "4060"
+    ],
+    "category": "laptop",
+    "budget": {
+      "amount": "1200",
+      "currency": "USD",
+      "kind": "inclusive",
+      "text": "up to $1,200"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "itpromax",
+      "url": "https://itpromax.store/en/p/lenovo-laptop-legion-5-i9-14900hx-58ghz-32gb-ddr5-1tb-nvme-nvidia-rtx-4060-16"
+    }
+  },
+  {
+    "request_id": "E10",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 1,
+      "priced": 1,
+      "in_stock_or_unknown": 1,
+      "condition_ok": 1,
+      "within_budget": 1
+    },
+    "brands": [
+      "apple"
+    ],
+    "lines": [
+      "macbook"
+    ],
+    "models": [
+      "m3",
+      "64gb"
+    ],
+    "category": "laptop",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "classic_phones",
+      "url": "https://classic-phones.com/products/apple-macbook-pros"
+    }
+  },
+  {
+    "request_id": "E11",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 12400,
+      "priced": 11855,
+      "in_stock_or_unknown": 9404,
+      "condition_ok": 8484,
+      "within_budget": 8484
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": "laptop",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "antoine_online",
+      "url": "https://www.antoineonline.com/intr/en/p/NOTEBOOK%20MONOTONE%20STITCHED%201%20LINE%2016.5X21MM%2048SH%2060G/5283001502369"
+    }
+  },
+  {
+    "request_id": "E12",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 18,
+      "priced": 18,
+      "in_stock_or_unknown": 16,
+      "condition_ok": 16,
+      "within_budget": 16
+    },
+    "brands": [
+      "apple"
+    ],
+    "lines": [
+      "ipad"
+    ],
+    "models": [
+      "a16",
+      "11",
+      "128gb"
+    ],
+    "category": "tablet",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "mediatech",
+      "url": "https://mediatechlb.com/product/apple-ipad-md4a4-11-inch-a16-wi-fi-128gb-blue-lebanon/"
+    }
+  },
+  {
+    "request_id": "E13",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 204,
+      "priced": 200,
+      "in_stock_or_unknown": 152,
+      "condition_ok": 150,
+      "within_budget": 150
+    },
+    "brands": [],
+    "lines": [],
+    "models": [
+      "m2"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "electroslab",
+      "url": "https://electroslab.com/products/usb-2-0-mini-micro-sd-tf-m2-memory-card-reader"
+    }
+  },
+  {
+    "request_id": "E14",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 1841,
+      "priced": 1718,
+      "in_stock_or_unknown": 1423,
+      "condition_ok": 1401,
+      "within_budget": 1401
+    },
+    "brands": [],
+    "lines": [],
+    "models": [
+      "8"
+    ],
+    "category": "tablet",
+    "budget": {
+      "amount": "200",
+      "currency": "USD",
+      "kind": "preference",
+      "text": "around $200"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "electroslab",
+      "url": "https://electroslab.com/products/10-pin-female-11mm-tall-stackable-header-connector"
+    }
+  },
+  {
+    "request_id": "E15",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 3,
+      "priced": 3,
+      "in_stock_or_unknown": 2,
+      "condition_ok": 2,
+      "within_budget": 2
+    },
+    "brands": [
+      "samsung"
+    ],
+    "lines": [],
+    "models": [
+      "g5",
+      "27",
+      "ls27cg552"
+    ],
+    "category": "monitor",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "lordcell",
+      "url": "https://lordcell.com/products/samsung-27-odyssey-g5-g55c-qhd-165hz-curved-gaming-monitor"
+    }
+  },
+  {
+    "request_id": "E16",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 8,
+      "priced": 6,
+      "in_stock_or_unknown": 6,
+      "condition_ok": 6,
+      "within_budget": 4
+    },
+    "brands": [],
+    "lines": [],
+    "models": [
+      "27",
+      "1440p"
+    ],
+    "category": "monitor",
+    "budget": {
+      "amount": "250",
+      "currency": "USD",
+      "kind": "strict",
+      "text": "under $250"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "gamers_stop_lb",
+      "url": "https://www.gamers-stop.com/products/koorui-g2722p-27-inch-2k-200hz-qhd-2560-x-1440p-fast-ips-screen-1ms-response-time-hdr-400-gaming-monitor"
+    }
+  },
+  {
+    "request_id": "E17",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 86,
+      "priced": 76,
+      "in_stock_or_unknown": 66,
+      "condition_ok": 64,
+      "within_budget": 4
+    },
+    "brands": [],
+    "lines": [],
+    "models": [
+      "32",
+      "4k"
+    ],
+    "category": "monitor",
+    "budget": {
+      "amount": "150",
+      "currency": "USD",
+      "kind": "strict",
+      "text": "under $150"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "technodel",
+      "url": "https://technodel.net/product/cable-hdmi-15m-4k-boxed-1"
+    }
+  },
+  {
+    "request_id": "E18",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 33,
+      "priced": 30,
+      "in_stock_or_unknown": 23,
+      "condition_ok": 22,
+      "within_budget": 22
+    },
+    "brands": [
+      "samsung"
+    ],
+    "lines": [
+      "galaxy"
+    ],
+    "models": [
+      "buds3"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "classic_phones",
+      "url": "https://classic-phones.com/products/silicone-case-galaxy-buds2-budspro-buds-live-pink"
+    }
+  },
+  {
+    "request_id": "E19",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 20,
+      "priced": 19,
+      "in_stock_or_unknown": 14,
+      "condition_ok": 14,
+      "within_budget": 14
+    },
+    "brands": [
+      "jbl"
+    ],
+    "lines": [],
+    "models": [
+      "520bt"
+    ],
+    "category": "audio",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "classic_phones",
+      "url": "https://classic-phones.com/products/jbl-tune-520bt-black"
+    }
+  },
+  {
+    "request_id": "E20",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 7725,
+      "priced": 7536,
+      "in_stock_or_unknown": 6477,
+      "condition_ok": 6406,
+      "within_budget": 3877
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": "audio",
+    "budget": {
+      "amount": "50",
+      "currency": "USD",
+      "kind": "strict",
+      "text": "under $50"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "abed_tahan",
+      "url": "https://abedtahan.com/products/apple-usb-c-to-lightning-with-lightning-headset-jack"
+    }
+  },
+  {
+    "request_id": "H01",
+    "reason": "no listing matched",
+    "counts": {
+      "matched": 0,
+      "priced": 0,
+      "in_stock_or_unknown": 0,
+      "condition_ok": 0,
+      "within_budget": 0
+    },
+    "brands": [
+      "samsung"
+    ],
+    "lines": [
+      "galaxy"
+    ],
+    "models": [
+      "ha2",
+      "s25",
+      "256"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": null
+  },
+  {
+    "request_id": "H02",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 22,
+      "priced": 21,
+      "in_stock_or_unknown": 12,
+      "condition_ok": 12,
+      "within_budget": 12
+    },
+    "brands": [
+      "apple"
+    ],
+    "lines": [
+      "iphone"
+    ],
+    "models": [
+      "13",
+      "128gb"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": true,
+    "offer": {
+      "shop_id": "technodel",
+      "url": "https://technodel.net/product/apple-apple-iphone-13-128gb-green-used-used-iphone13green"
+    }
+  },
+  {
+    "request_id": "H03",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 28,
+      "priced": 24,
+      "in_stock_or_unknown": 20,
+      "condition_ok": 20,
+      "within_budget": 20
+    },
+    "brands": [
+      "lenovo"
+    ],
+    "lines": [
+      "ideapad"
+    ],
+    "models": [
+      "3",
+      "15irh10",
+      "i7",
+      "13620h"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "outgeeked",
+      "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp"
+    }
+  },
+  {
+    "request_id": "H04",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 12400,
+      "priced": 11855,
+      "in_stock_or_unknown": 9404,
+      "condition_ok": 8484,
+      "within_budget": 8484
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": "laptop",
+    "budget": {
+      "amount": "1500",
+      "currency": "USD",
+      "kind": "preference",
+      "text": "around $1,500"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "antoine_online",
+      "url": "https://www.antoineonline.com/intr/en/p/NOTEBOOK%20MONOTONE%20STITCHED%201%20LINE%2016.5X21MM%2048SH%2060G/5283001502369"
+    }
+  },
+  {
+    "request_id": "H05",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 23,
+      "priced": 23,
+      "in_stock_or_unknown": 18,
+      "condition_ok": 18,
+      "within_budget": 18
+    },
+    "brands": [
+      "apple"
+    ],
+    "lines": [
+      "ipad"
+    ],
+    "models": [
+      "11",
+      "m4",
+      "128gb"
+    ],
+    "category": "tablet",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "karizma",
+      "url": "https://karizmamegastore.com/products/apple-ipad-air-11-m4"
+    }
+  },
+  {
+    "request_id": "H06",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 245,
+      "priced": 238,
+      "in_stock_or_unknown": 140,
+      "condition_ok": 136,
+      "within_budget": 136
+    },
+    "brands": [
+      "apple"
+    ],
+    "lines": [
+      "ipad"
+    ],
+    "models": [
+      "13"
+    ],
+    "category": "tablet",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "corex",
+      "url": "https://corexlb.net/products/ipad-flip-case"
+    }
+  },
+  {
+    "request_id": "H07",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 4,
+      "priced": 4,
+      "in_stock_or_unknown": 4,
+      "condition_ok": 4,
+      "within_budget": 4
+    },
+    "brands": [
+      "asus"
+    ],
+    "lines": [
+      "tuf"
+    ],
+    "models": [
+      "vg249qm1a"
+    ],
+    "category": "monitor",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "martix",
+      "url": "https://martixstores.com/products/asus-tuf-gaming-24-inch-270hz-ips-1ms-monitor"
+    }
+  },
+  {
+    "request_id": "H08",
+    "reason": "no brand, model or category word could be read",
+    "counts": {
+      "matched": 0,
+      "priced": 0,
+      "in_stock_or_unknown": 0,
+      "condition_ok": 0,
+      "within_budget": 0
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": null
+  },
+  {
+    "request_id": "H09",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 7725,
+      "priced": 7536,
+      "in_stock_or_unknown": 6477,
+      "condition_ok": 6406,
+      "within_budget": 6181
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": "audio",
+    "budget": {
+      "amount": "300",
+      "currency": "USD",
+      "kind": "inclusive",
+      "text": "up to $300"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "abed_tahan",
+      "url": "https://abedtahan.com/products/apple-usb-c-to-lightning-with-lightning-headset-jack"
+    }
+  },
+  {
+    "request_id": "H10",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 7725,
+      "priced": 7536,
+      "in_stock_or_unknown": 6477,
+      "condition_ok": 6406,
+      "within_budget": 6406
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": "audio",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "abed_tahan",
+      "url": "https://abedtahan.com/products/apple-usb-c-to-lightning-with-lightning-headset-jack"
+    }
+  },
+  {
+    "request_id": "H11",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 12,
+      "priced": 9,
+      "in_stock_or_unknown": 6,
+      "condition_ok": 6,
+      "within_budget": 6
+    },
+    "brands": [
+      "samsung"
+    ],
+    "lines": [
+      "galaxy"
+    ],
+    "models": [
+      "s24",
+      "256gb"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": true,
+    "offer": {
+      "shop_id": "beirutic",
+      "url": "https://beirutic.com/product/s24-fe-8-256-gb/"
+    }
+  },
+  {
+    "request_id": "H12",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 30,
+      "priced": 28,
+      "in_stock_or_unknown": 18,
+      "condition_ok": 18,
+      "within_budget": 18
+    },
+    "brands": [
+      "samsung"
+    ],
+    "lines": [
+      "galaxy"
+    ],
+    "models": [
+      "flip7"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "najem_star",
+      "url": "https://najemstarcall.com/product/j-case-clear-case-for-samsung-galaxy-z-f-7/"
+    }
+  },
+  {
+    "request_id": "H13",
+    "reason": "no listing matched",
+    "counts": {
+      "matched": 0,
+      "priced": 0,
+      "in_stock_or_unknown": 0,
+      "condition_ok": 0,
+      "within_budget": 0
+    },
+    "brands": [
+      "asus"
+    ],
+    "lines": [
+      "vivobook"
+    ],
+    "models": [
+      "15",
+      "x1504va",
+      "i5",
+      "1335u",
+      "16gb",
+      "512gb"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": null
+  },
+  {
+    "request_id": "H14",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 3529,
+      "priced": 3081,
+      "in_stock_or_unknown": 2371,
+      "condition_ok": 2139,
+      "within_budget": 928
+    },
+    "brands": [],
+    "lines": [],
+    "models": [
+      "16gb"
+    ],
+    "category": "laptop",
+    "budget": {
+      "amount": "900",
+      "currency": "USD",
+      "kind": "inclusive",
+      "text": "no more than $900"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "classic_phones",
+      "url": "https://classic-phones.com/products/sandisk-micro-sd"
+    }
+  },
+  {
+    "request_id": "H15",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 134,
+      "priced": 128,
+      "in_stock_or_unknown": 91,
+      "condition_ok": 91,
+      "within_budget": 91
+    },
+    "brands": [],
+    "lines": [],
+    "models": [
+      "s10"
+    ],
+    "category": null,
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "najem_star",
+      "url": "https://najemstarcall.com/product/boter-pubg-case-and-grip-for-samsung-galaxy-s10/"
+    }
+  },
+  {
+    "request_id": "H16",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 3963,
+      "priced": 3901,
+      "in_stock_or_unknown": 2963,
+      "condition_ok": 2921,
+      "within_budget": 2921
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": "tablet",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "abed_tahan",
+      "url": "https://abedtahan.com/products/7-universal-cover"
+    }
+  },
+  {
+    "request_id": "H17",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 2,
+      "priced": 2,
+      "in_stock_or_unknown": 1,
+      "condition_ok": 1,
+      "within_budget": 1
+    },
+    "brands": [
+      "dell"
+    ],
+    "lines": [],
+    "models": [
+      "se2425h",
+      "24"
+    ],
+    "category": "monitor",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "isolvedit",
+      "url": "https://isolvedit.me/products/dell-se2425hm-24-100hz-monitor-se2425hm"
+    }
+  },
+  {
+    "request_id": "H18",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 33,
+      "priced": 31,
+      "in_stock_or_unknown": 26,
+      "condition_ok": 22,
+      "within_budget": 22
+    },
+    "brands": [],
+    "lines": [],
+    "models": [
+      "32",
+      "165hz"
+    ],
+    "category": "monitor",
+    "budget": {
+      "amount": "300",
+      "currency": "USD",
+      "kind": "preference",
+      "text": "around $300"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "souq_961",
+      "url": "https://961souq.com/products/samsung-32-odyssey-g5-g51c-qhd-165hz-gaming-monitor-ls32cg510e"
+    }
+  },
+  {
+    "request_id": "H19",
+    "reason": "no listing matched",
+    "counts": {
+      "matched": 0,
+      "priced": 0,
+      "in_stock_or_unknown": 0,
+      "condition_ok": 0,
+      "within_budget": 0
+    },
+    "brands": [
+      "apple"
+    ],
+    "lines": [
+      "airpods"
+    ],
+    "models": [
+      "se3r",
+      "4"
+    ],
+    "category": "audio",
+    "budget": null,
+    "allow_not_new": false,
+    "offer": null
+  },
+  {
+    "request_id": "H20",
+    "reason": "cheapest match",
+    "counts": {
+      "matched": 7725,
+      "priced": 7536,
+      "in_stock_or_unknown": 6477,
+      "condition_ok": 6406,
+      "within_budget": 2020
+    },
+    "brands": [],
+    "lines": [],
+    "models": [],
+    "category": "audio",
+    "budget": {
+      "amount": "25",
+      "currency": "USD",
+      "kind": "strict",
+      "text": "less than $25"
+    },
+    "allow_not_new": false,
+    "offer": {
+      "shop_id": "abed_tahan",
+      "url": "https://abedtahan.com/products/apple-usb-c-to-lightning-with-lightning-headset-jack"
+    }
+  }
+]
