@@ -1,0 +1,207 @@
+{
+ "contract": 1,
+ "shop_id": "lordcell",
+ "name": "LordCell",
+ "origin": "https://lordcell.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/93-lordcell",
+ "checked_at": "2026-11-30T10:41:38Z",
+ "pages": [
+  {
+   "url": "https://lordcell.com/",
+   "sha256": "cfdbba87fe1e7485c8388a3ebd9b31befea8b4327ac0037ca7fd3fed79e7f30a",
+   "read_at": "2026-11-30T10:41:42Z"
+  },
+  {
+   "url": "https://lordcell.com/policies/shipping-policy",
+   "sha256": "15cc66758924b8aa821ca2632985ddc219391992f15727a921b185b8a9db2ed8",
+   "read_at": "2026-11-30T10:41:43Z"
+  },
+  {
+   "url": "https://lordcell.com/pages/contact",
+   "sha256": "46b5305ec6673288a4c52ae33bc4bdbe7e68790e59180b0d39160f81b5e70e82",
+   "read_at": "2026-11-30T10:41:45Z"
+  },
+  {
+   "url": "https://lordcell.com/pages/faq",
+   "sha256": "4de25dadfec86ee3dbf60ae6f2ad196918e26f29460f1b7f3b8f84fbe3300d97",
+   "read_at": "2026-11-30T10:41:47Z"
+  },
+  {
+   "url": "https://lordcell.com/pages/shipping-delivery",
+   "sha256": "82a8aeea7a939b7bfbe62c07b3e9a46a4e4f741c4ff37816d802c186fac0f22a",
+   "read_at": "2026-11-30T10:41:49Z"
+  },
+  {
+   "url": "https://lordcell.com/pages/terms-of-service",
+   "sha256": "7c1da79db9a3e5b30d28392cd4e59c667e84ebbc40ab1f53395f5efb77026e29",
+   "read_at": "2026-11-30T10:41:51Z"
+  },
+  {
+   "url": "https://lordcell.com/pages/privacy-policy",
+   "sha256": "229b7f2a7c00948a2a6186e9a935be6fb757214686ef20e83667263c2d5217a5",
+   "read_at": "2026-11-30T10:41:53Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "JBEIL",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://lordcell.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://lordcell.com/",
+    "quote": "+961 79 433 989",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://lordcell.com/policies/shipping-policy",
+    "quote": "+961 79 433 989",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://lordcell.com/policies/shipping-policy",
+    "quote": "ower bank Smart watch Gaming Shipping policy We deliver all across Lebanon . Beirut & Mount Lebanon: 1–2 business days. Other regions: 2–4 business days. Delive",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://lordcell.com/pages/contact",
+    "quote": "+961 79 433 989",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://lordcell.com/pages/faq",
+    "quote": "+961 79 433 989",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://lordcell.com/pages/faq",
+    "quote": "ship the same day (Monday to Saturday). Delivery takes 1–2 business days in Beirut & Mount Lebanon and 2–4 business days in other regions. Delivery is a flat $",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://lordcell.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://lordcell.com/",
+    "quote": "Laptops & Electronics in Lebanon Skip to content Free delivery on qualifying orders",
+    "where": "text"
+   },
+   {
+    "url": "https://lordcell.com/policies/shipping-policy",
+    "quote": "bank Smart watch Gaming Shipping policy We deliver all across Lebanon . Beirut & Mount Lebanon: 1–2",
+    "where": "text"
+   },
+   {
+    "url": "https://lordcell.com/pages/faq",
+    "quote": "(Monday to Saturday). Delivery takes 1–2 business days in Beirut & Mount Lebanon and 2–4 business days",
+    "where": "text"
+   },
+   {
+    "url": "https://lordcell.com/pages/shipping-delivery",
+    "quote": "Gaming Home Shipping & Delivery Shipping & Delivery We deliver all across Lebanon . Beirut & Mount Lebanon:",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 250,
+  "in_categories": 30,
+  "sample": [
+   {
+    "url": "https://lordcell.com/products/p02-360-rotation-gimbal-stabilizer-with-auto-face-tracking",
+    "title": "P02 360° Rotation Gimbal Stabilizer with Auto Face Tracking"
+   },
+   {
+    "url": "https://lordcell.com/products/plokama-u20-pro-rgb-phone-clip-led-selfie-ring-light",
+    "title": "Plokama U20 PRO RGB Phone Clip LED Selfie Ring Light"
+   },
+   {
+    "url": "https://lordcell.com/products/hoco-ea8-open-ear-clip-on-wireless-earbuds-bt-5-4-white",
+    "title": "HOCO EA8 Open-Ear Clip-On Wireless Earbuds BT 5.4 - White"
+   },
+   {
+    "url": "https://lordcell.com/products/honor-choice-earbuds-x7-lite-anc-wireless-earbuds-white",
+    "title": "HONOR CHOICE Earbuds X7 Lite ANC Wireless Earbuds - White"
+   },
+   {
+    "url": "https://lordcell.com/products/msi-mag-271qp-qd-oled-x28-26-5-wqhd-280hz-gaming-monitor",
+    "title": "MSI MAG 271QP QD-OLED X28 – 26.5” WQHD 280Hz Gaming Monitor"
+   }
+  ],
+  "readable_sample": 0
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "30 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "contract": 1,
+ "shop_id": "gadget_lb",
+ "name": "Gadget LB",
+ "origin": "https://gadgetlb.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/5-gadget-lb",
+ "checked_at": "2026-11-30T10:40:07Z",
+ "pages": [
+  {
+   "url": "https://gadgetlb.com/",
+   "sha256": "70149bf7a8f17a26098784c48f274da54a32592ceaff5ab03986cec00e2741fb",
+   "read_at": "2026-11-30T10:40:11Z"
+  },
+  {
+   "url": "https://gadgetlb.com/policies/shipping-policy",
+   "sha256": "eeb19e0ad06cd746306cc8ddcdb77fd133d1ff576ca5e9d4ea097033f6c7af3b",
+   "read_at": "2026-11-30T10:40:13Z"
+  },
+  {
+   "url": "https://gadgetlb.com/pages/contact-us",
+   "sha256": "4274af14a8e226652854ef263e3d4a4270f213fcb776988a490cd58856d0879c",
+   "read_at": "2026-11-30T10:40:17Z"
+  },
+  {
+   "url": "https://gadgetlb.com/pages/about-us",
+   "sha256": "1027e4a0419097e938428ebf96e676e9904d3a6d97bc0bda7a25d9bdf2e43881",
+   "read_at": "2026-11-30T10:40:19Z"
+  },
+  {
+   "url": "https://gadgetlb.com/policies/privacy-policy",
+   "sha256": "650b6d01619bc4f5ba5d96baed595a8cc25352665aa634d7386f480d0edb3c6e",
+   "read_at": "2026-11-30T10:40:21Z"
+  },
+  {
+   "url": "https://gadgetlb.com/policies/refund-policy",
+   "sha256": "ebc48ae0c32aadee4cb952783d50442a4746d0a923ed5d0917bcec6f8752bb3b",
+   "read_at": "2026-11-30T10:40:23Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "Byblos",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://gadgetlb.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://gadgetlb.com/",
+    "quote": "+961 71 615 087",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://gadgetlb.com/",
+    "quote": "WhatsApp +961 71 615 087 Chat on WhatsApp Email Us info@gadgetlb.com Address Jbeil–Jounieh Highway Jounieh, Lebanon Pay Your Way Multiple secure and convenient",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://gadgetlb.com/policies/shipping-policy",
+    "quote": "+961 71 615 087",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://gadgetlb.com/policies/shipping-policy",
+    "quote": "Business Desktops Instagram Shipping policy We deliver all across Lebanon . Beirut & Mount Lebanon: 1–2 business days. Other regions: 2–4 business days. Delive",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://gadgetlb.com/pages/contact-us",
+    "quote": "+961 71 615 087",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://gadgetlb.com/pages/contact-us",
+    "quote": "ssist you. Phone & WhatsApp +961 71 615 087 Email info@gadgetlb.com Location Jbeil–Jounieh Highway, Jounieh, Lebanon Payment Methods We accept: • Cash on Deliv",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://gadgetlb.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://gadgetlb.com/",
+    "quote": "Desktops Instagram Fast delivery across Lebanon iPhones You Want. Delivered.",
+    "where": "text"
+   },
+   {
+    "url": "https://gadgetlb.com/policies/shipping-policy",
+    "quote": "Business Desktops Instagram Shipping policy We deliver all across Lebanon . Beirut & Mount Lebanon: 1–2",
+    "where": "text"
+   },
+   {
+    "url": "https://gadgetlb.com/pages/contact-us",
+    "quote": "Jbeil–Jounieh Highway, Jounieh, Lebanon Payment Methods We accept: • Cash on Delivery • Whish Money • OMT",
+    "where": "text"
+   },
+   {
+    "url": "https://gadgetlb.com/pages/about-us",
+    "quote": "With Gadget LB? Fast Delivery Delivery across Lebanon within 1–4 business",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 500,
+  "in_categories": 58,
+  "sample": [
+   {
+    "url": "https://gadgetlb.com/products/poco-x8-5g",
+    "title": "POCO X8 5G"
+   },
+   {
+    "url": "https://gadgetlb.com/products/amazon-kindle-paperwhite-12th-gen-2024-7-inch-16gb-black",
+    "title": "Amazon Kindle Paperwhite (12th Gen, 2024) 7-inch 16GB - Black"
+   },
+   {
+    "url": "https://gadgetlb.com/products/amazon-kindle-11th-gen-2024-6-inch-e-reader-16gb",
+    "title": "Amazon Kindle 11th Gen (2024) 6-inch E-Reader 16GB"
+   },
+   {
+    "url": "https://gadgetlb.com/products/alienware-aw920h-tri-mode-wireless-gaming-headset-lunar-light",
+    "title": "Alienware AW920H Tri-Mode Wireless Gaming Headset - Lunar Light"
+   },
+   {
+    "url": "https://gadgetlb.com/products/lenovo-yoga-active-noise-cancellation-wireless-headphones-mica",
+    "title": "Lenovo Yoga Active Noise Cancellation Wireless Headphones - Mica"
+   }
+  ],
+  "readable_sample": 0
+ },
+ "errors": [
+  "https://gadgetlb.com/pages/contact: HTTP_4XX"
+ ],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "58 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}
