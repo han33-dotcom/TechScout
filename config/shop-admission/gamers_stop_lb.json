@@ -1,0 +1,189 @@
+{
+ "contract": 1,
+ "shop_id": "gamers_stop_lb",
+ "name": "Gamers Stop LB",
+ "origin": "https://www.gamers-stop.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/40-gamers-stop-lb",
+ "checked_at": "2026-11-30T10:38:39Z",
+ "pages": [
+  {
+   "url": "https://www.gamers-stop.com/",
+   "sha256": "eb024070a44c31965c5e68eae6b4d370500a4b3c4a3c05f3eb7263133e1edb47",
+   "read_at": "2026-11-30T10:38:43Z"
+  },
+  {
+   "url": "https://www.gamers-stop.com/policies/shipping-policy",
+   "sha256": "6d35a2476b15963f16ef76735106cb57ee850c3c2d453117ed03274392377b31",
+   "read_at": "2026-11-30T10:38:44Z"
+  },
+  {
+   "url": "https://www.gamers-stop.com/pages/about-us",
+   "sha256": "73b92f2fc5084155c347038e8398940f4821aa4d02e4626910ae731fa3f72251",
+   "read_at": "2026-11-30T10:38:48Z"
+  },
+  {
+   "url": "https://www.gamers-stop.com/pages/contact-us",
+   "sha256": "7a8c60959fd11c3fa13943a05b64418d1df801364ede305625ba48100db844e3",
+   "read_at": "2026-11-30T10:38:51Z"
+  },
+  {
+   "url": "https://www.gamers-stop.com/policies/terms-of-service",
+   "sha256": "75e7f3853d153b330dbed75d3f97a65c5c8ea9624bbea0c480869c481066a8ae",
+   "read_at": "2026-11-30T10:38:53Z"
+  },
+  {
+   "url": "https://www.gamers-stop.com/policies/refund-policy",
+   "sha256": "a458fd94e422a93d59e135d9112c684463d9a6e74ab98b4889bb574c0080e71b",
+   "read_at": "2026-11-30T10:38:54Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "Bayrut",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://www.gamers-stop.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://www.gamers-stop.com/",
+    "quote": "+96176760108",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://www.gamers-stop.com/",
+    "quote": "ce From $ 14 Choose options Quick view Store Address Mohammad Ali Beyhum St. Beirut, Lebanon Monday -Saturday: 10AM - 7PM Sunday: Closed Get directions Informat",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://www.gamers-stop.com/policies/shipping-policy",
+    "quote": "+96176760108",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://www.gamers-stop.com/pages/about-us",
+    "quote": "+96176760108",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://www.gamers-stop.com/pages/contact-us",
+    "quote": "+96176760108",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://www.gamers-stop.com/pages/contact-us",
+    "quote": "upport@gamers-stop.com Our Store Address: Mohammad Ali Beyhum Street, Barbir Beirut, Lebanon Subscribe to our newsletter A short sentence describing what someon",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://www.gamers-stop.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://www.gamers-stop.com/policies/shipping-policy",
+    "quote": "Nintendo Xbox Other Shipping policy We deliver to all areas of Lebanon. Delivery Procedure",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 250,
+  "in_categories": 31,
+  "sample": [
+   {
+    "url": "https://www.gamers-stop.com/products/p07-wireless-controller-with-dual-vibration-6-axis-gyro-rgb-modes-macro-m1-m2-turbo-boost-for-ps3-ps4-nintedno-switch-pc-mobile-phones-white",
+    "title": "P07 Wireless Controller with Dual Vibration/6-Axis Gyro/RGB Modes/Macro M1,M2/Turbo Boost for PS3/PS4/Nintedno Switch/PC"
+   },
+   {
+    "url": "https://www.gamers-stop.com/products/gamertek-pivot-core-dual-monitor-arm-black",
+    "title": "GamerTek Pivot Core Dual Monitor Arm – Black"
+   },
+   {
+    "url": "https://www.gamers-stop.com/products/moxom-mx-wl91-anc-wireless-headphone",
+    "title": "Moxom MX-WL91 ANC Wireless Headphone"
+   },
+   {
+    "url": "https://www.gamers-stop.com/products/moxom-mx-wl85-wireless-stereo",
+    "title": "MOXOM MX-WL85 Wireless Stereo"
+   },
+   {
+    "url": "https://www.gamers-stop.com/products/moxom-air-light-wireless-headphones-mx-wl84",
+    "title": "Moxom Air Light Wireless Headphones MX-WL84"
+   }
+  ],
+  "readable_sample": 0
+ },
+ "errors": [
+  "https://www.gamers-stop.com/pages/contact: HTTP_4XX"
+ ],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "31 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

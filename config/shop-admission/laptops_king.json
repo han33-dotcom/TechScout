@@ -1,0 +1,182 @@
+{
+ "contract": 1,
+ "shop_id": "laptops_king",
+ "name": "Laptops King",
+ "origin": "https://laptopsking.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/14-laptops-king",
+ "checked_at": "2026-11-30T10:30:44Z",
+ "pages": [
+  {
+   "url": "https://laptopsking.com/",
+   "sha256": "7bf9b866ff930dc0f0a4475bba9c8a25e1fff71b05ff1f900f28d3907d0730d4",
+   "read_at": "2026-11-30T10:31:13Z"
+  },
+  {
+   "url": "https://laptopsking.com/policies/shipping-policy",
+   "sha256": "d5c8c418da1e8cf1264a084b5c6875a6ba1e04672ee8df5d21a42dc169368c70",
+   "read_at": "2026-11-30T10:31:14Z"
+  },
+  {
+   "url": "https://laptopsking.com/pages/contact",
+   "sha256": "9f9bebaef36a45f2a692eb1493c383a928436c01a510fdb1dc627db6aeb54a31",
+   "read_at": "2026-11-30T10:31:17Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "Jib jannine",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://laptopsking.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://laptopsking.com/",
+    "quote": "+961 71 330 103",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://laptopsking.com/",
+    "quote": "is your go-to laptop and computer store in Lebanon, located in Joub Jannine, Bekaa. We offer new, open-box, and selected-condition laptops, gaming laptops, des",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://laptopsking.com/policies/shipping-policy",
+    "quote": "+961 71 330 103",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://laptopsking.com/policies/shipping-policy",
+    "quote": "ake choosing the right device easier. 📍 Location: Joub Jannine, Main Street, Bekaa, Lebanon 📞 Phone / WhatsApp: +961 71 330 103 Laptops Laptops Gaming Laptops",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://laptopsking.com/pages/contact",
+    "quote": "+961 71 330 103",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://laptopsking.com/pages/contact",
+    "quote": "hotmail.com 1 / of 6 Visit our Store Joub Jannine, Main street Joub Jannine, Bekaa 1803 Directions Lebanon’s Trusted Tech Destination Your trusted destination",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://laptopsking.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://laptopsking.com/",
+    "quote": "in Cart Free 24-hour delivery All over Lebanon By our own delivery",
+    "where": "text"
+   },
+   {
+    "url": "https://laptopsking.com/policies/shipping-policy",
+    "quote": "Shipping policy – Laptops King | Lebanon Skip to content Your",
+    "where": "text"
+   },
+   {
+    "url": "https://laptopsking.com/pages/contact",
+    "quote": "in Cart Free 24-hour delivery All over Lebanon By our own delivery",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 250,
+  "in_categories": 166,
+  "sample": [
+   {
+    "url": "https://laptopsking.com/products/lenovo-legion-pro-32ud-10-31-5-inch-oled-4k-uhd-240hz-gaming-monitor-new-open-box",
+    "title": "Lenovo Legion Pro 32UD-10 31.5-inch OLED 4K UHD 240Hz Gaming Monitor (New Open Box)"
+   },
+   {
+    "url": "https://laptopsking.com/products/lenovo-ideapad-slim-3-15iru8-82x700hrax-intel-core-i3-1315u-8gb-ddr5-on-board-256gb-nvme-15-6-inch-fhd-new",
+    "title": "Lenovo IdeaPad Slim 3 15IRU8 82X700HRAX Intel Core i3-1315U 8GB DDR5 On Board 256GB NVMe 15.6-inch FHD (New)"
+   },
+   {
+    "url": "https://laptopsking.com/products/lenovo-thinkpad-e14-gen-7-21u20032gp-intel-core-ultra-7-258v-32gb-ddr5-on-board-512gb-nvme-14-inch-wuxga-1920x1200-intel-arc-graphics-140v-new",
+    "title": "Lenovo ThinkPad E14 Gen 7 21U20032GP Intel Core Ultra 7 258V 32GB DDR5 On Board 512GB NVMe 14-inch WUXGA (1920x1200) Int"
+   },
+   {
+    "url": "https://laptopsking.com/products/lenovo-thinkpad-e16-gen-3-22ay0013gr-intel-core-ultra-7-258v-32gb-ddr5-on-board-512gb-nvme-16-inch-wuxga-1920x1200-intel-arc-graphics-140v-new",
+    "title": "Lenovo ThinkPad E16 Gen 3 22AY0013GR Intel Core Ultra 7 258V 32GB DDR5 On Board 512GB NVMe 16-inch WUXGA (1920x1200) Int"
+   },
+   {
+    "url": "https://laptopsking.com/products/acer-predator-helios-neo-16s-ai-phn16s-71-98rf-intel-core-ultra-9-275hx-32gb-ddr5-1tb-nvme-16-inch-oled-2560x1600-240hz-nvidia-geforce-rtx-5070-ti-12gb-new",
+    "title": "Acer Predator Helios Neo 16S AI PHN16S-71-98RF Intel Core Ultra 9 275HX 32GB DDR5 1TB NVMe 16-inch OLED (2560x1600) 240H"
+   }
+  ],
+  "readable_sample": 0
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "166 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}
