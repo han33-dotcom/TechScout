@@ -6,7 +6,9 @@ Checks (``check`` in the alert):
 check              alert when                                                          value
 =================  ==================================================================  ================
 ``read_status``    a shop ended the run failed, rate-limited or in another non-ok      the status
-                   state (``skipped`` is not an alert)
+                   state (``skipped`` is not an alert), or a live shop wrote no        (``not in
+                   report line: the refresh was killed or cut short before it          report``)
+                   finished that shop (#408)
 ``row_count``      a shop's priced rows are under 70% of their median over the         the priced row
                    previous 7 days (unpriced rows are not counted, #375)               count
 ``priced_share``   a shop's priced share is more than 20 points under that median      the share, in %
@@ -19,6 +21,14 @@ Only a shop read this run (status ``ok``, a fresh snapshot) is judged on size an
 skipped by the nightly run (``nightly_refresh: false``, #364), stopped by its budget (``budget``) or by
 the evaluation lock (``stopped``), or failed carries an earlier file or a partial read: it raises at most
 ``read_status``, and the baseline uses fresh snapshots only.
+
+A shop with no report line (``not in report``, or no entry at all) was not finished by the refresh: a step
+timeout or a cancelled job killed it mid-shop, and its partial or earlier file was published not fresh. Each
+such shop raises ``read_status`` with value ``not in report``, unless the directory says the nightly run
+does not read it (disabled, ``nightly_refresh: false``) or it is not in the directory any more. Trial shops
+are read nightly and do alert. A budget or evaluation-lock stop writes its own report line (``budget``,
+``stopped``) and is not this case. When no shop reported at all, the one whole-run ``no report`` alert
+stands for them all.
 
 The size check counts priced rows because unpriced listings come and go with the reader: since #356 the
 catalogue drops them, which shrank some shops' rows by half with no fewer priced products (#375).
@@ -51,7 +61,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from app.scout.catalog_store import CatalogStore, StoreError, as_utc, is_fresh, redact, utcnow, ENV
+from app.scout import shops as shop_dir
+from app.scout.catalog_store import CatalogStore, NOT_IN_REPORT, StoreError, as_utc, redact, utcnow, ENV
 
 LABEL = 'catalogue-health'
 ROW_SHARE = 0.70          # priced rows under 70% of the 7-day median
@@ -116,17 +127,50 @@ def baseline(store: CatalogStore, run: dict) -> dict[str, dict]:
             for shop, values in priced.items()}
 
 
-def check_run(store: CatalogStore, run_id: str) -> list[Alert]:
+def nightly_shops(directory: list) -> set[str]:
+    """The shop ids the nightly refresh reads: enabled, with ``nightly_refresh`` on (trial shops included)."""
+    return {s.shop_id for s in directory
+            if getattr(s, 'enabled', True) and getattr(s, 'nightly_refresh', True)}
+
+
+def unreported(run: dict, directory: list | None) -> dict[str, str]:
+    """The shops this run should have reported and did not, with why: {shop_id: detail}.
+
+    Without a directory, every shop the run recorded with no report line. With one, only the shops the
+    nightly refresh reads, and also those the run has no entry for at all (killed before their first save)."""
+    def silent(entry: dict) -> bool:
+        return str(entry.get('status', '')).lower() in ('', NOT_IN_REPORT)
+    live = None if directory is None else nightly_shops(directory)
+    out = {}
+    for shop_id, s in run['shops'].items():
+        if silent(s) and (live is None or shop_id in live):
+            held = ' Its partial or earlier file was published, not fresh.' if s.get('published') else ''
+            out[shop_id] = f'The shop wrote no report line: the refresh was killed or cut short in this shop.{held}'
+    for shop_id in sorted((live or set()) - set(run['shops'])):
+        out[shop_id] = ('The shop wrote no report line and published no file: the refresh was killed or cut '
+                        'short before it saved anything for this shop.')
+    return out
+
+
+def check_run(store: CatalogStore, run_id: str, *, directory: list | None = None) -> list[Alert]:
+    """The run's alerts. ``directory`` is the shop directory (``shops.load()``); the command passes it so that
+    a live shop with no report line is told apart from a skipped or retired one (#408)."""
     run = store.run(run_id)
     if run is None:
         raise StoreError('unknown run id')
     alerts: list[Alert] = []
-    if all(str(s.get('status', '')).lower() in ('', 'not in report') for s in run['shops'].values()):
+    no_report = all(str(s.get('status', '')).lower() in ('', NOT_IN_REPORT) for s in run['shops'].values())
+    if no_report:
         alerts.append(Alert(None, 'read_status', 'no report', run_id,
                             'The refresh reported no shop: it did not run or stopped before its first shop.'))
-    for shop_id, s in sorted(run['shops'].items()):
+    silent = {} if no_report else unreported(run, directory)
+    for shop_id in sorted(set(run['shops']) | set(silent)):
+        if shop_id in silent:
+            alerts.append(Alert(shop_id, 'read_status', NOT_IN_REPORT, run_id, silent[shop_id]))
+            continue
+        s = run['shops'][shop_id]
         status = str(s.get('status', '')).lower()
-        if status and status not in OK_STATUSES and status != 'not in report':
+        if status and status not in OK_STATUSES and status != NOT_IN_REPORT:
             why = f" Reason: {s['reason']}." if s.get('reason') else ''
             alerts.append(Alert(shop_id, 'read_status', status, run_id,
                                 f'The shop ended the run with status `{status}`.{why}'))
@@ -263,7 +307,18 @@ def github_from_env() -> GitHub | None:
     return GitHub(token, repo) if token and repo else None
 
 
-def main(argv: list[str] | None = None, store: CatalogStore | None = None, github=None) -> int:
+def load_directory() -> list | None:
+    """The shop directory, or None when it cannot be read: every unreported shop then alerts (#408)."""
+    try:
+        return shop_dir.load()
+    except (OSError, ValueError, TypeError) as exc:
+        print(f'catalog_health: the shop directory could not be read ({type(exc).__name__}); every shop '
+              'without a report line is alerted', file=sys.stderr)
+        return None
+
+
+def main(argv: list[str] | None = None, store: CatalogStore | None = None, github=None,
+         directory: list | None = None) -> int:
     parser = argparse.ArgumentParser(prog='python -m app.scout.catalog_health')
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('check')
@@ -287,7 +342,8 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None, githu
                              if run else dict(run_id=None)))
             return ALREADY_RAN_EXIT if run else 0
         if args.command == 'check':
-            alerts = check_run(store, args.run)
+            directory = directory if directory is not None else load_directory()
+            alerts = check_run(store, args.run, directory=directory)
             since = store.run(args.run)['started_at'] - timedelta(hours=1)
         else:
             alerts = check_deadline(store)
