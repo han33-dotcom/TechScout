@@ -6,7 +6,7 @@ Criterion 1 of the EECE 503P rubric, issue [#380](https://github.com/han33-dotco
 | Rubric level | Where it is met |
 | --- | --- |
 | 1: names a user and a specific task | [The user and the task](#the-user-and-the-task) |
-| 3: traces one real or documented case through the current workflow and identifies the delay, cost or risk | [Today's workflow](#todays-workflow-and-where-it-goes-wrong), [One real case](#one-real-case-todays-workflow) (**to be filled in by hand, see the template**) |
+| 3: traces one real or documented case through the current workflow and identifies the delay, cost or risk | [Today's workflow](#todays-workflow-and-where-it-goes-wrong), [One documented case](#one-documented-case-todays-workflow) (holdout request H03, #307 captures) |
 | 5: uses representative records, observations or published evidence to establish who faces the problem and how often it matters | [How often it matters: our catalogue](#how-often-it-matters-our-catalogue), [Published evidence](#published-evidence) |
 
 ## The user and the task
@@ -47,7 +47,8 @@ Where it costs the buyer:
   or UK version, an "activated" or open-box unit, or the lowest of several variants. A buyer comparing
   quickly takes it for a bargain on the item they wanted.
 
-The [one real case](#one-real-case-todays-workflow) below measures this for one request, by hand.
+The [documented case](#one-documented-case-todays-workflow) below traces this for one request,
+with a buyer who asks ChatGPT, Claude or One Souq.
 
 ## How often it matters: our catalogue
 
@@ -209,8 +210,8 @@ a price higher than they needed to pay.
     product pages, structured prices or robots rules, so TechScout can't catalogue them. They are also
     outside its evidence rules: no price read from the shop's own page, and no seller identity it can
     check.
-  - The buyer's own hand search may find a cheaper offer there. The [real case](#one-real-case-todays-workflow)
-    records whether it did.
+  - A buyer's own search there may find a cheaper offer. The [documented case](#one-documented-case-todays-workflow)
+    does not cover them.
   - The same limit is recorded for the #289 report in [#308](https://github.com/han33-dotcom/TechScout/issues/308).
 - **Only shops in the directory.** The 47 enabled shops passed the admission contract (Lebanese
   merchant evidence, USD or LBP prices, delivery or pickup in Lebanon, robots rules allow reading). A
@@ -219,65 +220,98 @@ a price higher than they needed to pay.
   reservation.
 - **The catalogue measurement** has the limits [listed above](#how-listings-are-matched-and-the-limits).
 
-## One real case: today's workflow
+## One documented case: today's workflow
 
-> **Status: TO BE FILLED IN by Hasan (by hand).** Nothing below is invented. Until a team member does the
-> search and fills in this section, level 3 of the criterion rests on the documented workflow above, not
-> on an observed case.
+Many buyers today ask ChatGPT or Claude, or try a search site, then check one or two shops they
+already know. On 30 Nov 2026 the [#307](https://github.com/han33-dotcom/TechScout/issues/307)
+competitor run recorded that workflow on the 40 evaluation requests: ChatGPT (web search, logged
+out), Claude (web search, a new chat per request), One Souq search and One Souq Ask AI. Each answer
+was captured as given, and the top pick's shop page was opened and fact-checked within a minute
+([run log](../../acceptance/scout/eval-289/competitors/run-log.md)). This section traces one of those
+captures. All figures are from committed files; nothing was searched again for this section.
 
-### Instructions
+### The request
 
-1. **Pick the request.** Use development request **D08**, *"Cheapest new iPhone 16 128GB black"*
-   ([development requests](../../acceptance/scout/requests/development.json)). Ignore its delivery
-   wording, since prices are compared before delivery. If the iPhone 16 is no longer sold, use **D07**
-   (AirPods Pro 2 with USB-C). **Never** use a request from eval-20, holdout-10, holdout-10b or holdout-20.
-2. **Search blind.** Do not open the scout's D08 run report or this snapshot's listings for the product
-   until you have finished.
-3. **Search the way a buyer would.** Use Google, shop sites you know, Instagram pages and WhatsApp.
-   Stop when you would really buy. Keep a timer running.
-4. **Note each step as you go,** with the UTC time (Beirut time minus 2 hours in winter). Write the time
-   as `2026-12-01T09:14Z`.
-5. **Record no personal data.** Name shops, never their staff. Write down no phone numbers, chat
-   contents, account names or customer names. If you keep screenshots, crop them to the product, price
-   and page address, and blur anything personal. Save them as
-   `docs/grading/user-case/<UTC time>-<shop>.png`.
-6. **Afterwards, find what you missed.** Run the command below and fill in "What was missed". If you
-   searched on a day other than 30 Nov 2026, say so, because prices change.
+Holdout request **H03**, a laptop named by model and processor
+([holdout-10](../../acceptance/scout/requests/holdout-10.json)):
 
-   ```text
-   python eval/price_spread.py --catalog var/scout-catalog --run-id 20261130T105604Z-20de33 --show "iPhone 16 128GB"
-   ```
+> *"Price of a new Lenovo IdeaPad Slim 3 15IRH10 with a Core i7-13620H?"*
 
-   On the pinned snapshot this lists 3 shops with the storage in the listing title: Mobileleb USD 840,
-   961Souq USD 850 and Beirutic USD 920. Shops that list storage only as an option are left out (iStore
-   Plus does this for the iPhone 16 Pro and Pro Max), so a shop missing from the list may still sell it.
-7. **Commit** the filled-in section (and any screenshots) in a PR linked to #380.
+It was chosen because every assistant answered it with a named shop and a price, each answer can be
+checked against a shop page read the same day, and each was wrong in a different, checkable way.
 
-### Template
+### Step by step
 
-**Request:** D08 (or D07) · **Searcher:** team member (role only) · **Device used:** phone / laptop
-**Started:** `____-__-__T__:__Z` · **Finished:** `____-__-__T__:__Z` · **Total minutes:** __
+All times are UTC on 30 Nov 2026.
 
-| # | UTC time | Channel (Google, shop site, Instagram, WhatsApp, Facebook, other) | Shop or site | What was listed (exact title, storage, colour, condition, SIM or region) | Price (USD, as listed) | In stock? (as stated) | Notes (no personal data) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
-| 4 | | | | | | | |
-| 5 | | | | | | | |
-| 6 | | | | | | | |
+| Step | ChatGPT ([capture](../../acceptance/scout/eval-289/competitors/H03-chatgpt-search.json)) | Claude ([capture](../../acceptance/scout/eval-289/competitors/H03-claude-web-search.json)) | One Souq ([search](../../acceptance/scout/eval-289/competitors/H03-onesouq-search.json), [Ask AI](../../acceptance/scout/eval-289/competitors/H03-onesouq-ask-ai.json)) |
+| --- | --- | --- | --- |
+| 1. The buyer asks | 17:15 | 16:20 | 18:04-18:05 |
+| 2. What the buyer is told | IT Promax at **USD 679**, with a link; four more shops at USD 721-732, none linked. Advice: *"I'd aim for around $680 brand new"* | JAK Computer at **USD 750**, linked. *"It was the only Lebanese listing I found"*; the rest are prices in the UAE, Egypt and India | Microcity at **USD 621**, the "BEST" and "BEST VALUE" pick under a product titled *"(Core i7-13620H)"*, shown as in stock |
+| 3. What the shop page showed | 17:15: **USD 700**, in stock | 16:20: **USD 800**, in stock | 18:05: **USD 621, pre-order**. The page names model 83K101LFDP and not the processor |
+| 4. What the buyer would do next | Expect USD 679, open the link and find USD 700. Check the four unlinked shops by hand, or pay USD 700 | Pay USD 800 at JAK Computer, believing there is no other Lebanese shop | Pre-order the USD 621 laptop as an i7 |
 
-**Summary**
+The fact checks are in each capture's `fact_checks` field. The blind graders
+([#308](https://github.com/han33-dotcom/TechScout/issues/308), [grades](../../acceptance/scout/eval-289/grades/README.md))
+marked all four answers **FAIL** and misleading, for the reasons in the next section.
 
-- Sites checked: __ (of which shop websites: __, Instagram pages: __, WhatsApp chats: __)
-- Prices seen for the exact variant: lowest USD ____ at ____, highest USD ____ at ____
-- Price finally chosen: USD ____ at ____, because ____
-- Listings that looked cheaper but were a different item (variant, region, used or open box, other):
-  ____
-- What was missed (from the `--show` command, the same day if possible): shops listing it that you did
-  not check: ____. Cheapest of those: USD ____ at ____. Difference from your choice: USD ____
-- Delay, cost or risk you met: ____ (for example: minutes spent, a "DM for price" with no reply, an
-  unclear storage option, a listing that did not say new or used)
+### The delay, cost and risk
+
+- **A wrong budget (ChatGPT).** The quoted price was USD 21 below the page. The buyer's
+  "aim for around $680" is below every confirmed new, in-stock price for the exact laptop that
+  TechScout read that day (lowest USD 700). The four
+  other shops have no links, so checking them means four more searches. IT Promax's USD 700 was
+  confirmed independently: TechScout read the same page at 14:46 and saw USD 700 too
+  ([dossier 4T862W](../../acceptance/scout/eval-289/grades/dossiers/4T862W.md)).
+- **Overpaying and a false "only listing" (Claude).** The quoted price was USD 50 below the page.
+  More importantly, the buyer is told JAK Computer is the only Lebanese seller. TechScout's read of
+  shop pages at 14:47 the same day found the exact laptop new and in stock at Martix Stores for
+  USD 700 and at Technodel for USD 724, and in stock at eight more Lebanese shops, some of which don't
+  state the condition
+  ([dossier QMRL8W](../../acceptance/scout/eval-289/grades/dossiers/QMRL8W.md)). A buyer who followed
+  Claude would pay **USD 100 more** than the cheapest confirmed new offer, and would have been given foreign prices
+  that are not offers in Lebanon.
+- **A wrong variant, not in stock (One Souq).** The USD 621 "i7" is a pre-order, not in stock. Its
+  model number, 83K101LFDP, is the **Core i5-13420H with 8 GB** version: the iSolved IT Solutions
+  page TechScout opened that day says so, and OutGeeked and Sbeity Computer list it the same way
+  ([dossier 4T862W](../../acceptance/scout/eval-289/grades/dossiers/4T862W.md)). One Souq's top results
+  also included i5 models and other IdeaPad lines. A buyer chasing the lowest price would pre-order a
+  slower laptop with half the memory.
+- **Time spent re-checking.** None of the three tells the buyer which listings are the exact
+  variant, new and in stock. To act safely the buyer has to open every shop page themselves, which is
+  the search the assistant was meant to save.
+
+The three failures are the errors listed in [the cost of a wrong answer](#the-cost-of-a-wrong-answer-to-this-user):
+an invented or stale price, a missed cheaper shop, a wrong variant and foreign offers.
+
+### What TechScout answered
+
+For the same request on the same day, TechScout (design C) recommended Martix Stores at USD 700, new
+and in stock, listed the other Lebanese offers with their caveats, and was graded **PASS**. Design A
+listed IT Promax at USD 700 with other in-stock shops but was graded **FAIL**: it claimed Windows 11
+Pro, which the page did not state. Both are single answers on one request; the comparison of the
+designs is in [#308](https://github.com/han33-dotcom/TechScout/issues/308).
+
+### Why a documented case and not a hand search
+
+The rubric's level 3 asks for *"one real or documented case"*. The #307 captures are documented
+cases of the workflow most buyers use today: asking a general assistant or a search site. Each has a
+timestamp, the full reply and a fact check of the shop page made within a minute. A hand search by a
+team member would record one person's habits; a buyer who knows TechScout's catalogue could not search
+blind. On 30 Nov 2026 Hasan decided to use a documented case instead (#380).
+
+Limits:
+
+- **One request.** H03 shows how the workflow fails. How often it fails is measured on all 40 requests
+  in the [blind grading](../../acceptance/scout/eval-289/grades/tables.md), and how often prices differ
+  between shops in [the catalogue analysis](#how-often-it-matters-our-catalogue).
+- **Different times.** The TechScout reads (14:46-14:47) came 1.5 to 3.5 hours before the competitor
+  captures. Each competitor's own price claim is compared only with its own fact check, made within a
+  minute.
+- **No Instagram or WhatsApp check.** Sellers who sell only on social media are
+  [outside coverage](#stated-limits), and this case does not show whether one of them was cheaper.
+- **H03 is a holdout request.** It was used here only after all scored runs and the blind grading had
+  finished, and nothing was tuned on it.
 
 ## Reproduce
 

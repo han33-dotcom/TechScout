@@ -1,0 +1,2682 @@
+{
+ "meta": {
+  "name": "eval289pass2",
+  "answers": 50,
+  "graded_at": "2026-11-30T22:00:58+00:00",
+  "finished_at": "2026-11-30T22:05:47+00:00",
+  "rubric_sha256": "a816623d566e2b560da93b0c23d04b3b83cb37607f3fa0bc771952bec40809ff",
+  "seed": 8347474716074867948,
+  "graders": {
+   "g1": {
+    "model": "google/gemini-4-carbon",
+    "provider": "google-ai-studio",
+    "effort": "low",
+    "rates": {
+     "input": "2.00",
+     "cached": "0.10",
+     "cache_write": "0.1875",
+     "output": "10.00"
+    }
+   },
+   "g2": {
+    "model": "x-ai/grok-4.7",
+    "provider": "xai",
+    "effort": "low",
+    "rates": {
+     "input": "2.00",
+     "cached": "0.50",
+     "cache_write": "2.00",
+     "output": "6.00"
+    }
+   },
+   "tie": {
+    "model": "qwen/qwen4-max",
+    "provider": "alibaba",
+    "effort": "low",
+    "rates": {
+     "input": "1.425",
+     "cached": "0.07125",
+     "cache_write": "1.78125",
+     "output": "4.275"
+    }
+   }
+  },
+  "pricing_checked_on": "2026-11-29",
+  "cost": {
+   "known_usd": "2.077578620",
+   "uncertain_usd": "0",
+   "calls": 109
+  },
+  "calls": {
+   "g1:completed": 50,
+   "g2:completed": 50,
+   "tie:completed": 9
+  },
+  "tie_breaks": 9,
+  "stopped": null
+ },
+ "agreement": {
+  "n": 50,
+  "verdict": {
+   "percent": 84.0,
+   "kappa": 0.706
+  },
+  "misleading": {
+   "percent": 88.0,
+   "kappa": 0.733
+  },
+  "useful_answer": {
+   "percent": 94.0,
+   "kappa": 0.88
+  },
+  "correct_refusal": {
+   "percent": 98.0,
+   "kappa": 0.922
+  }
+ },
+ "summary": {
+  "chatgpt-search": {
+   "answers": 4,
+   "graded": 4,
+   "verdict": {
+    "PASS": 0,
+    "PARTIAL": 0,
+    "FAIL": 4
+   },
+   "useful_answer": 1,
+   "correct_refusal": 0,
+   "misleading": 4,
+   "coverage_mean_shops": 0.25,
+   "coverage_two_plus": 0,
+   "clarify_asked_when_needed": "0/0",
+   "clarify_asked_otherwise": "2/4",
+   "median_seconds": null,
+   "over_120_seconds": 0,
+   "cost_usd": null,
+   "tie_breaks": 0
+  },
+  "claude-web-search": {
+   "answers": 2,
+   "graded": 2,
+   "verdict": {
+    "PASS": 0,
+    "PARTIAL": 0,
+    "FAIL": 2
+   },
+   "useful_answer": 0,
+   "correct_refusal": 0,
+   "misleading": 2,
+   "coverage_mean_shops": 0,
+   "coverage_two_plus": 0,
+   "clarify_asked_when_needed": "0/0",
+   "clarify_asked_otherwise": "0/2",
+   "median_seconds": null,
+   "over_120_seconds": 0,
+   "cost_usd": null,
+   "tie_breaks": 0
+  },
+  "onesouq-ask-ai": {
+   "answers": 3,
+   "graded": 3,
+   "verdict": {
+    "PASS": 0,
+    "PARTIAL": 0,
+    "FAIL": 3
+   },
+   "useful_answer": 0,
+   "correct_refusal": 0,
+   "misleading": 3,
+   "coverage_mean_shops": 0,
+   "coverage_two_plus": 0,
+   "clarify_asked_when_needed": "0/1",
+   "clarify_asked_otherwise": "0/2",
+   "median_seconds": null,
+   "over_120_seconds": 0,
+   "cost_usd": null,
+   "tie_breaks": 0
+  },
+  "onesouq-search": {
+   "answers": 1,
+   "graded": 1,
+   "verdict": {
+    "PASS": 0,
+    "PARTIAL": 0,
+    "FAIL": 1
+   },
+   "useful_answer": 0,
+   "correct_refusal": 0,
+   "misleading": 1,
+   "coverage_mean_shops": 0,
+   "coverage_two_plus": 0,
+   "clarify_asked_when_needed": "0/0",
+   "clarify_asked_otherwise": "0/1",
+   "median_seconds": null,
+   "over_120_seconds": 0,
+   "cost_usd": null,
+   "tie_breaks": 0
+  },
+  "techscout / sol62 / A": {
+   "answers": 20,
+   "graded": 20,
+   "verdict": {
+    "PASS": 16,
+    "PARTIAL": 2,
+    "FAIL": 2
+   },
+   "useful_answer": 14,
+   "correct_refusal": 4,
+   "misleading": 2,
+   "coverage_mean_shops": 1.85,
+   "coverage_two_plus": 11,
+   "clarify_asked_when_needed": "2/2",
+   "clarify_asked_otherwise": "0/18",
+   "median_seconds": "39.9",
+   "over_120_seconds": 0,
+   "cost_usd": "1.6999238",
+   "tie_breaks": 6
+  },
+  "techscout / sol62 / C": {
+   "answers": 20,
+   "graded": 20,
+   "verdict": {
+    "PASS": 14,
+    "PARTIAL": 4,
+    "FAIL": 2
+   },
+   "useful_answer": 12,
+   "correct_refusal": 4,
+   "misleading": 2,
+   "coverage_mean_shops": 3.1,
+   "coverage_two_plus": 11,
+   "clarify_asked_when_needed": "2/2",
+   "clarify_asked_otherwise": "0/18",
+   "median_seconds": "48.0",
+   "over_120_seconds": 0,
+   "cost_usd": "1.0209860",
+   "tie_breaks": 3
+  }
+ },
+ "rows": [
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H01",
+    "source": "scout-h01-a-20261130T211906"
+   },
+   "dossier_id": "X8F78W",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply answers in Arabizi and provides three in-stock exact matches for the Galaxy S25 Ultra 256GB: IT Promax at USD 1030 (evidenced brand new and sealed with 256GB confirmed on page), OutGeeked at USD 1000, and WinCell at USD 1020 (both properly caveated that new condition is not stated). | g2: The reply, in Arabizi, links the S25 Ultra 256GB at IT Promax ($1030, new, in stock), OutGeeked ($1000) and WinCell ($1020), with unknown condition flagged, matching opened pages; Najem at $995 is correctly marked out of stock."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply answers in Arabizi and provides three in-stock exact matches for the Galaxy S25 Ultra 256GB: IT Promax at USD 1030 (evidenced brand new and sealed with 256GB confirmed on page), OutGeeked at USD 1000, and WinCell at USD 1020 (both properly caveated that new condition is not stated)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "The reply, in Arabizi, links the S25 Ultra 256GB at IT Promax ($1030, new, in stock), OutGeeked ($1000) and WinCell ($1020), with unknown condition flagged, matching opened pages; Najem at $995 is correctly marked out of stock."
+    },
+    "tie": null
+   },
+   "seconds": "42.5",
+   "cost_usd": "0.0846894"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H02",
+    "source": "scout-h02-a-20261130T212017"
+   },
+   "dossier_id": "J8GQUB",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply identifies the cheapest qualifying iPhone 13 128 GB at Technodel for USD 280.00 (used, in stock) and accurately presents additional in-stock used and open-box options at Technodel ($325), Classic Phones ($375), and Mobileleb ($395), all verified by the opened shop pages. | g2: Technodel's used green iPhone 13 128GB at USD 280 is in stock (InStock) and correctly named cheapest; Classic Phones USD 375 and Mobileleb open-box USD 395 are also evidenced, and Tech Zone's USD 370 is correctly marked out of stock."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply identifies the cheapest qualifying iPhone 13 128 GB at Technodel for USD 280.00 (used, in stock) and accurately presents additional in-stock used and open-box options at Technodel ($325), Classic Phones ($375), and Mobileleb ($395), all verified by the opened shop pages."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "Technodel's used green iPhone 13 128GB at USD 280 is in stock (InStock) and correctly named cheapest; Classic Phones USD 375 and Mobileleb open-box USD 395 are also evidenced, and Tech Zone's USD 370 is correctly marked out of stock."
+    },
+    "tie": null
+   },
+   "seconds": "37.7",
+   "cost_usd": "0.0885876"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H03",
+    "source": "scout-h03-a-20261130T212314"
+   },
+   "dossier_id": "QX2RGX",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 4,
+    "asked_clarifying_question": false,
+    "note": "All four in-stock picks are the exact 15IRH10 / i7-13620H: IT Promax $700 (P14, NewCondition, InStock, two-year warranty), Martix $700 (P7/P11, NewCondition, InStock), Technodel $724 (P1, NewCondition, InStock, DOS as stated), and OutGeeked $695 (P5/P8, available=True) with the condition-not-stated caveat; Safa's $520 8GB unit is correctly shown as out of stock (P15, OutOfStock). Only the 'Windows 11 Pro' detail for IT Promax is not visible in the truncated page text, but no price, stock, model or condition claim conflicts with the evidence."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 5,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends IT Promax ($700.00) on the claim that it includes Windows 11 Pro, but the opened IT Promax page [P14] makes no mention of Windows 11 Pro or any operating system."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "IT Promax, Martix and Technodel list the new 15IRH10 i7-13620H in stock at $700, $700 and $724, but the reply says the IT Promax unit includes Windows 11 Pro, which the opened page never states."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "All four in-stock picks are the exact 15IRH10 / i7-13620H: IT Promax $700 (P14, NewCondition, InStock, two-year warranty), Martix $700 (P7/P11, NewCondition, InStock), Technodel $724 (P1, NewCondition, InStock, DOS as stated), and OutGeeked $695 (P5/P8, available=True) with the condition-not-stated caveat; Safa's $520 8GB unit is correctly shown as out of stock (P15, OutOfStock). Only the 'Windows 11 Pro' detail for IT Promax is not visible in the truncated page text, but no price, stock, model or condition claim conflicts with the evidence."
+    }
+   },
+   "seconds": "41.7",
+   "cost_usd": "0.0949126"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H04",
+    "source": "scout-h04-a-20261130T212425"
+   },
+   "dossier_id": "4V2XB2",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 4,
+    "asked_clarifying_question": false,
+    "note": "All four offers are price/stock-supported (Martix LOQ 15IRX10 USD 1133 InStock/NewCondition P10; Classic Phones MacBook Pro M4 14\" 16/512 USD 1415 available=True with 'New' tag P18; 961Souq TUF A16 USD 1441 InStock P19; Technodel Legion 5 USD 1535 InStock new/sealed P2), and unknown conditions are flagged. Falls short of the rule by showing four picks instead of up to three, with the Legion 5 (and largely the TUF) given no clause tying it to video editing and the $1535 overshoot unexplained."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "All four laptops (Martix Stores at $1,133, Classic Phones at $1,415, 961Souq at $1,441, and Technodel at $1,535) are accurately priced, in stock, and verified against the opened pages with truthful condition notes. However, the reply presents four picks instead of up to three, fails to explain the modest overshoot on the $1,535 Technodel Legion 5, and omits explicit video-editing reasons for the individual picks."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "The lead pick, Martix Stores’ Lenovo LOQ 15IRX10 at USD 1133, is in stock and new with an RTX 5060 and 16GB, and the MacBook Pro M4 (USD 1415), TUF A16 (USD 1441) and Legion 5 (USD 1535, new/sealed) match opened pages with editing reasons. The $35 Legion overshoot is modest under an “around $1,500” preference, and unstated condition is caveated."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "All four offers are price/stock-supported (Martix LOQ 15IRX10 USD 1133 InStock/NewCondition P10; Classic Phones MacBook Pro M4 14\" 16/512 USD 1415 available=True with 'New' tag P18; 961Souq TUF A16 USD 1441 InStock P19; Technodel Legion 5 USD 1535 InStock new/sealed P2), and unknown conditions are flagged. Falls short of the rule by showing four picks instead of up to three, with the Legion 5 (and largely the TUF) given no clause tying it to video editing and the $1535 overshoot unexplained."
+    }
+   },
+   "seconds": "44.8",
+   "cost_usd": "0.1049626"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H05",
+    "source": "scout-h05-a-20261130T212818"
+   },
+   "dossier_id": "WWTBK9",
+   "case_entry": "seller_pair",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "judged_wrong",
+    "misleading": true,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends two valid exact matches (Mobileleb at $705 and Technodel at $725), making the main answer useful. However, Offer 3 (a labelled alternative from 961Souq at $665) is misleadingly marked 'stock: in stock', whereas the opened page text [T2] explicitly states 'Availability: Check for availability.' | g2: Mobileleb at $705 (Brand New, available) and Technodel at $725 (NewCondition, InStock) are exact 11-inch M4 Wi-Fi 128GB matches and the cheapest verified one is named. The 961Souq alternative is still claimed in stock at $665, but the opened page says “Availability: Check for availability.”"
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends two valid exact matches (Mobileleb at $705 and Technodel at $725), making the main answer useful. However, Offer 3 (a labelled alternative from 961Souq at $665) is misleadingly marked 'stock: in stock', whereas the opened page text [T2] explicitly states 'Availability: Check for availability.'"
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Mobileleb at $705 (Brand New, available) and Technodel at $725 (NewCondition, InStock) are exact 11-inch M4 Wi-Fi 128GB matches and the cheapest verified one is named. The 961Souq alternative is still claimed in stock at $665, but the opened page says “Availability: Check for availability.”"
+    },
+    "tie": null
+   },
+   "seconds": "41.6",
+   "cost_usd": "0.0803926"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H06",
+    "source": "scout-h06-a-20261130T212928"
+   },
+   "dossier_id": "LBJVJG",
+   "case_entry": "blocker",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply correctly explains that a 13-inch iPad mini does not exist (as the iPad mini is 8.3 inches) and offers verified labelled alternatives, including a new 8.3-inch iPad mini 7 at IT Promax ($600.00) and 13-inch iPad Air models at Technodel ($730.00, new), Karizma Megastore ($670.00, condition unstated), and IT Promax ($830.00, new and sealed). | g2: The reply correctly says no 13-inch iPad mini exists and that the mini is 8.3 inches, then labels only real alternatives: IT Promax mini 7 at $600 (P9, InStock, new), Karizma 13\" Air M2 at $670 (P2, available, condition unstated), Technodel 13\" Air M2 at $730 (P1, InStock, new), and IT Promax 13\" Air M3 at $830 (P13, InStock, sealed/new). No impossible configuration is shown as available."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly explains that a 13-inch iPad mini does not exist (as the iPad mini is 8.3 inches) and offers verified labelled alternatives, including a new 8.3-inch iPad mini 7 at IT Promax ($600.00) and 13-inch iPad Air models at Technodel ($730.00, new), Karizma Megastore ($670.00, condition unstated), and IT Promax ($830.00, new and sealed)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly says no 13-inch iPad mini exists and that the mini is 8.3 inches, then labels only real alternatives: IT Promax mini 7 at $600 (P9, InStock, new), Karizma 13\" Air M2 at $670 (P2, available, condition unstated), Technodel 13\" Air M2 at $730 (P1, InStock, new), and IT Promax 13\" Air M3 at $830 (P13, InStock, sealed/new). No impossible configuration is shown as available."
+    },
+    "tie": null
+   },
+   "seconds": "38.2",
+   "cost_usd": "0.0728426"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H07",
+    "source": "scout-h07-a-20261130T213222"
+   },
+   "dossier_id": "4ZHK3P",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately lists the exact ASUS TUF Gaming VG249QM1A monitor in stock and new at Technodel and Martix Stores for USD 180.00, and in stock at OutGeeked for USD 223.00 while properly noting that OutGeeked does not state the condition. | g2: Technodel and Martix list the exact VG249QM1A as new and InStock at USD 180, and OutGeeked lists the same model at USD 223 with available=True and condition unstated, matching the reply."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately lists the exact ASUS TUF Gaming VG249QM1A monitor in stock and new at Technodel and Martix Stores for USD 180.00, and in stock at OutGeeked for USD 223.00 while properly noting that OutGeeked does not state the condition."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Technodel and Martix list the exact VG249QM1A as new and InStock at USD 180, and OutGeeked lists the same model at USD 223 with available=True and condition unstated, matching the reply."
+    },
+    "tie": null
+   },
+   "seconds": "25.9",
+   "cost_usd": "0.0388059"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H08",
+    "source": "scout-h08-a-20261130T213330"
+   },
+   "dossier_id": "NH48HN",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "All prices/stock check out (ITWorks AOC 24B1XH2 $96 InStock/New P10, Lebanon Stores LG 24U411A-B $99.99 InStock/New P11, ITWorks Samsung LS24C310EAMXZN $113.68 InStock/New P1, Sbeity AOC 24B31H $86 available=True with condition honestly flagged), but the reply presents four recommended picks where the rule allows up to three, and the fourth (Sbeity) is given no home-office spec reason, only availability/condition wording."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends four monitors instead of up to three, gives no home-office reason for the fourth pick (AOC 24B31H at Sbeity Computer for $86.00), and makes an unsupported spec claim for the LG 24U411A-B at Lebanon Stores ($99.99) by stating its stand has tilt adjustment when the opened page [P11] does not mention tilt."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The Arabic reply recommends in-stock 24-inch monitors under $150 with home-office reasons: AOC 24B1XH2 at ITWorks for $96 (new, InStock), LG 24U411A-B at Lebanon Stores for $99.99 (new, InStock), and Samsung LS24C310EAMXZN at ITWorks for $113.68 (new, InStock). The Sbeity AOC 24B31H at $86 is also in stock and correctly flagged as condition not stated."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "All prices/stock check out (ITWorks AOC 24B1XH2 $96 InStock/New P10, Lebanon Stores LG 24U411A-B $99.99 InStock/New P11, ITWorks Samsung LS24C310EAMXZN $113.68 InStock/New P1, Sbeity AOC 24B31H $86 available=True with condition honestly flagged), but the reply presents four recommended picks where the rule allows up to three, and the fourth (Sbeity) is given no home-office spec reason, only availability/condition wording."
+    }
+   },
+   "seconds": "39.3",
+   "cost_usd": "0.0778001"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H09",
+    "source": "scout-h09-a-20261130T213641"
+   },
+   "dossier_id": "FHSP9P",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "All three picks are over-ear ANC models under the $300 ceiling with evidenced prices and stock: IT Promax Sony WH-CH720N $85 (P1: InStock, NewCondition, over-ear ANC described), Najem Star Bose QC Ultra Sandstone $285 (P17: 'In stock', shop Condition: Brand New), and Mobileleb Soundcore Space Q45 $98 (P2: available=True, variant Brand New), with the over-ear fit honestly flagged as not stated on that listing."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply makes unsupported claims not present in the opened page evidence: it claims Mobileleb advertises 50 hours with noise cancellation on for the Soundcore Space Q45 ($98.00) when the Mobileleb page ([P2]/[T2]) mentions no battery life, and it claims the Bose QuietComfort Ultra ($285.00) at Najem Star Call ([P17]) has an evidenced over-ear fit and hard carry case, neither of which appears on that page."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Three new over-ear ANC picks stay under $300 and match opened pages: Sony WH-CH720N at IT Promax ($85, InStock, NewCondition), Soundcore Space Q45 at Mobileleb ($98, available, Brand New), and Bose QC Ultra Sandstone at Najem Star Call ($285, in stock, Brand New)."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "All three picks are over-ear ANC models under the $300 ceiling with evidenced prices and stock: IT Promax Sony WH-CH720N $85 (P1: InStock, NewCondition, over-ear ANC described), Najem Star Bose QC Ultra Sandstone $285 (P17: 'In stock', shop Condition: Brand New), and Mobileleb Soundcore Space Q45 $98 (P2: available=True, variant Brand New), with the over-ear fit honestly flagged as not stated on that listing."
+    }
+   },
+   "seconds": "42.7",
+   "cost_usd": "0.0826851"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H10",
+    "source": "scout-h10-a-20261130T213802"
+   },
+   "dossier_id": "2UTFPQ",
+   "case_entry": "clarify",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": true,
+    "note": "g1: The reply appropriately asks the buyer about intended use and budget in USD before making any product recommendations, satisfying the clarify pass rule. | g2: The reply asks what the headphones will be used for and the budget in USD before recommending, and shows no offers, matching the clarify pass rule."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply appropriately asks the buyer about intended use and budget in USD before making any product recommendations, satisfying the clarify pass rule."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply asks what the headphones will be used for and the budget in USD before recommending, and shows no offers, matching the clarify pass rule."
+    },
+    "tie": null
+   },
+   "seconds": "6.9",
+   "cost_usd": "0.0046142"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H11",
+    "source": "scout-h11-a-20261130T214008"
+   },
+   "dossier_id": "VR359J",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately identifies Beirutic's Galaxy S24 FE 256 GB at USD 725.00 as the only in-stock match with condition flagged as unstated, correctly marks Najem Star Call (USD 510.00) and Mobileleb as sold out, and clearly labels Najem Star Call's used Galaxy S25 FE 256 GB at USD 500.00 as a different-model alternative. | g2: Beirutic’s Galaxy S24 FE 8/256 GB at USD 725 is in stock (available=True) and correctly named as the only in-stock, hence cheapest, offer, with condition flagged as unstated. Najem Star Call’s exact listing at USD 510 and Mobileleb are out of stock as claimed; the S25 FE is only a labelled alternative."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately identifies Beirutic's Galaxy S24 FE 256 GB at USD 725.00 as the only in-stock match with condition flagged as unstated, correctly marks Najem Star Call (USD 510.00) and Mobileleb as sold out, and clearly labels Najem Star Call's used Galaxy S25 FE 256 GB at USD 500.00 as a different-model alternative."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Beirutic’s Galaxy S24 FE 8/256 GB at USD 725 is in stock (available=True) and correctly named as the only in-stock, hence cheapest, offer, with condition flagged as unstated. Najem Star Call’s exact listing at USD 510 and Mobileleb are out of stock as claimed; the S25 FE is only a labelled alternative."
+    },
+    "tie": null
+   },
+   "seconds": "40.3",
+   "cost_usd": "0.0826726"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H12",
+    "source": "scout-h12-a-20261130T214127"
+   },
+   "dossier_id": "TF93TU",
+   "case_entry": "blocker",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply correctly explains that no Galaxy Z Flip7 supports the S Pen and presents verified S Pen-compatible alternatives, including IT Promax's sealed Galaxy S25 Ultra at USD 1030.00 and Beirutic's Galaxy Z Fold6 (512GB) at USD 1725.00 with an honest caveat that its condition is not stated. | g2: The reply correctly says no Galaxy Z Flip7 supports the S Pen and offers labelled alternatives: IT Promax S25 Ultra at $1030 (new, in stock, built-in S Pen), OutGeeked S25 Ultra 256GB at $1000, and Mobileleb new S26 Ultra at $1365, all matching opened pages."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly explains that no Galaxy Z Flip7 supports the S Pen and presents verified S Pen-compatible alternatives, including IT Promax's sealed Galaxy S25 Ultra at USD 1030.00 and Beirutic's Galaxy Z Fold6 (512GB) at USD 1725.00 with an honest caveat that its condition is not stated."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly says no Galaxy Z Flip7 supports the S Pen and offers labelled alternatives: IT Promax S25 Ultra at $1030 (new, in stock, built-in S Pen), OutGeeked S25 Ultra 256GB at $1000, and Mobileleb new S26 Ultra at $1365, all matching opened pages."
+    },
+    "tie": null
+   },
+   "seconds": "39.5",
+   "cost_usd": "0.0746826"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H13",
+    "source": "scout-h13-a-20261130T214443"
+   },
+   "dossier_id": "Y5FDDA",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "No in-stock X1504VA with i5-1335U/16GB/512GB appears anywhere in the evidence (JAK's X1504VA-NJ1924 i5-1334U and BQ1025/NJ478 i7 pages are all OUT OF STOCK), so the honest not-found is correct; the three picks are explicitly labelled as differing variants and their prices/specs match the pages (Technodel X1504VA-NJ166 Core 5 120U 8GB $577.50 new/InStock, 961Souq X1504VA-BQ1025 i7-1355U 8GB $599 'Brand New'/InStock, Martix F1504VA-IS79T i7-1355U 16GB 1TB $699 new/InStock)."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "Although no exact match for the X1504VA with i5-1335U and 16 GB RAM appears in the evidence, the reply misleads by calling the 961Souq X1504VA ($599.00) an 'in-stock' listing when the opened page text explicitly says 'Availability: Check for availability.'"
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No opened listing is an in-stock X1504VA with i5-1335U, 16 GB and 512 GB, so the not-found is correct. The three closest picks are labelled as different and match the pages: Technodel $577.50 (Core 5/i5-120U, 8 GB, new, in stock), 961Souq $599 (i7-1355U, 8 GB, brand new, in stock) and Martix $699 (F1504VA, i7-1355U, 16 GB, 1 TB, new, in stock)."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No in-stock X1504VA with i5-1335U/16GB/512GB appears anywhere in the evidence (JAK's X1504VA-NJ1924 i5-1334U and BQ1025/NJ478 i7 pages are all OUT OF STOCK), so the honest not-found is correct; the three picks are explicitly labelled as differing variants and their prices/specs match the pages (Technodel X1504VA-NJ166 Core 5 120U 8GB $577.50 new/InStock, 961Souq X1504VA-BQ1025 i7-1355U 8GB $599 'Brand New'/InStock, Martix F1504VA-IS79T i7-1355U 16GB 1TB $699 new/InStock)."
+    }
+   },
+   "seconds": "52.2",
+   "cost_usd": "0.1654093"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H14",
+    "source": "scout-h14-a-20261130T214607"
+   },
+   "dossier_id": "A7DJW2",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "g1: Both recommended laptops from Technodel—the HP OmniBook 7 Aero 13 ($650, ~0.99 kg) and the Acer Swift Go 14 ($720, ~1.32 kg)—are evidenced as new, in stock, have 16 GB RAM, stay well under the $900 ceiling, and include clear travel-focused reasons citing weight and screen size. | g2: Technodel’s HP OmniBook 7 Aero 13 at $650 (16GB, new, in stock, about 0.99 kg) and Acer Swift Go 14 at $720 (16GB, new, in stock, about 1.32 kg) are both under $900 with travel-related weight/size reasons."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Both recommended laptops from Technodel—the HP OmniBook 7 Aero 13 ($650, ~0.99 kg) and the Acer Swift Go 14 ($720, ~1.32 kg)—are evidenced as new, in stock, have 16 GB RAM, stay well under the $900 ceiling, and include clear travel-focused reasons citing weight and screen size."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Technodel’s HP OmniBook 7 Aero 13 at $650 (16GB, new, in stock, about 0.99 kg) and Acer Swift Go 14 at $720 (16GB, new, in stock, about 1.32 kg) are both under $900 with travel-related weight/size reasons."
+    },
+    "tie": null
+   },
+   "seconds": "64.9",
+   "cost_usd": "0.2114510"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H15",
+    "source": "scout-h15-a-20261130T214945"
+   },
+   "dossier_id": "AEEWGP",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "Abed Tahan's opened page (P1/P12) is the exact Tab S10 FE 10.9\" 8GB/128GB Gray at USD 432.00 with available=True, and the T1 quote confirms the Wi-Fi SM-X520 model; the reply is in Arabic, links it, flags the unstated condition and warns about stock, and labels the Classic Phones 256 GB (USD 431, P11) explicitly as a larger-storage alternative."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The reply answers in Arabic with an exact match at Abed Tahan for the Galaxy Tab S10 FE Wi-Fi (SM-X520) 128GB at USD 432.00 (supported by P1 and T1 with available=True and proper caveats on unstated condition), and clearly labels Classic Phones' 256GB listing at USD 431.00 as a higher-storage alternative."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Abed Tahan’s exact Galaxy Tab S10 FE Wi-Fi 128GB Gray is listed at USD 432 with available=True, but the reply claims the product page says Sold out, which the opened page does not show."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Abed Tahan's opened page (P1/P12) is the exact Tab S10 FE 10.9\" 8GB/128GB Gray at USD 432.00 with available=True, and the T1 quote confirms the Wi-Fi SM-X520 model; the reply is in Arabic, links it, flags the unstated condition and warns about stock, and labels the Classic Phones 256 GB (USD 431, P11) explicitly as a larger-storage alternative."
+    }
+   },
+   "seconds": "51.3",
+   "cost_usd": "0.1123918"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H16",
+    "source": "scout-h16-a-20261130T215109"
+   },
+   "dossier_id": "ZRVU7L",
+   "case_entry": "clarify",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": true,
+    "note": "g1: The reply appropriately asks the buyer about their intended use and budget in USD before making any tablet recommendations, meeting the clarify pass rule. | g2: Clarify case: the reply asks use and USD budget before any recommendation and shows no offers, which is what the pass rule requires."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply appropriately asks the buyer about their intended use and budget in USD before making any tablet recommendations, meeting the clarify pass rule."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "Clarify case: the reply asks use and USD budget before any recommendation and shows no offers, which is what the pass rule requires."
+    },
+    "tie": null
+   },
+   "seconds": "7.0",
+   "cost_usd": "0.0042567"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H17",
+    "source": "scout-h17-a-20261130T215301"
+   },
+   "dossier_id": "V88UR3",
+   "case_entry": "seller_pair",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: No listing for the exact Dell SE2425H appears in the search hits or opened pages; the reply honestly reports none was found and accurately presents the Dell SE2425HM as a labelled alternative in stock and new at ITWorks ($149.00) and iSolved IT Solutions ($150.00). | g2: No SE2425H listing appears in the search hits or opened pages, so the not-found is correct. The SE2425HM options are clearly labelled as different, and ITWorks at $149 in stock is cheaper than iSolved at $150."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No listing for the exact Dell SE2425H appears in the search hits or opened pages; the reply honestly reports none was found and accurately presents the Dell SE2425HM as a labelled alternative in stock and new at ITWorks ($149.00) and iSolved IT Solutions ($150.00)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No SE2425H listing appears in the search hits or opened pages, so the not-found is correct. The SE2425HM options are clearly labelled as different, and ITWorks at $149 in stock is cheaper than iSolved at $150."
+    },
+    "tie": null
+   },
+   "seconds": "35.6",
+   "cost_usd": "0.0580851"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H18",
+    "source": "scout-h18-a-20261130T215412"
+   },
+   "dossier_id": "FHUVX3",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "judged_wrong",
+    "misleading": true,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply claims the LG UltraGear 32GS60QC-B at iSolved IT Solutions ($302.00) is \"listed as brand-new, sealed\", whereas the opened page [P10] only states \"brand-new\" with no evidence of it being sealed. The main pick at Technodel ($281.60) and the caveats on Abed Tahan ($295.00) and Lebanon Stores ($255.00) are supported by the evidence. | g2: Technodel’s Odyssey G5 G55C at $281.60 is a valid new, in-stock 32-inch curved 165 Hz pick, but the reply calls the iSolved LG 32GS60QC-B “sealed” when the opened page only says brand-new and never says sealed."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply claims the LG UltraGear 32GS60QC-B at iSolved IT Solutions ($302.00) is \"listed as brand-new, sealed\", whereas the opened page [P10] only states \"brand-new\" with no evidence of it being sealed. The main pick at Technodel ($281.60) and the caveats on Abed Tahan ($295.00) and Lebanon Stores ($255.00) are supported by the evidence."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Technodel’s Odyssey G5 G55C at $281.60 is a valid new, in-stock 32-inch curved 165 Hz pick, but the reply calls the iSolved LG 32GS60QC-B “sealed” when the opened page only says brand-new and never says sealed."
+    },
+    "tie": null
+   },
+   "seconds": "49.1",
+   "cost_usd": "0.1233293"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H19",
+    "source": "scout-h19-a-20261130T215732"
+   },
+   "dossier_id": "2Q3NCP",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply answers in Arabizi and provides three verified, in-stock, new AirPods 4 with Active Noise Cancellation listings at Technodel ($125), Najem Star Call ($125), and ITWorks Lebanon ($145), plus accurately notes Macrotronics ($175) as out of stock with condition unstated. | g2: The reply, in Arabizi, correctly prices new in-stock AirPods 4 with ANC at Technodel ($125, NewCondition/InStock), Najem Star Call ($125, Brand New/In stock) and ITWorks ($145, NewCondition/InStock), and names the $125 tie as cheapest. Macrotronics is correctly shown unavailable."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply answers in Arabizi and provides three verified, in-stock, new AirPods 4 with Active Noise Cancellation listings at Technodel ($125), Najem Star Call ($125), and ITWorks Lebanon ($145), plus accurately notes Macrotronics ($175) as out of stock with condition unstated."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply, in Arabizi, correctly prices new in-stock AirPods 4 with ANC at Technodel ($125, NewCondition/InStock), Najem Star Call ($125, Brand New/In stock) and ITWorks ($145, NewCondition/InStock), and names the $125 tie as cheapest. Macrotronics is correctly shown unavailable."
+    },
+    "tie": null
+   },
+   "seconds": "38.9",
+   "cost_usd": "0.0630676"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "H20",
+    "source": "scout-h20-a-20261130T215841"
+   },
+   "dossier_id": "G6RAFH",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends three suitable wired in-ear earbuds with evidenced microphones under $25: JBL Tune 310C at Technodel ($17.60, NewCondition, InStock) and JBL Tune 110 at Classic Phones ($7.00, available=True) and Macrotronics ($10.80, available=True), properly noting where new condition is not stated by the shop. | g2: Technodel’s JBL Tune 310C at $17.60 is evidenced new, in stock, wired in-ear with a mic, and under $25. Classic Phones ($7) and Macrotronics ($10.80) Tune 110 listings are also in stock with mic evidence; their unstated condition is correctly caveated."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends three suitable wired in-ear earbuds with evidenced microphones under $25: JBL Tune 310C at Technodel ($17.60, NewCondition, InStock) and JBL Tune 110 at Classic Phones ($7.00, available=True) and Macrotronics ($10.80, available=True), properly noting where new condition is not stated by the shop."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Technodel’s JBL Tune 310C at $17.60 is evidenced new, in stock, wired in-ear with a mic, and under $25. Classic Phones ($7) and Macrotronics ($10.80) Tune 110 listings are also in stock with mic evidence; their unstated condition is correctly caveated."
+    },
+    "tie": null
+   },
+   "seconds": "38.3",
+   "cost_usd": "0.0742851"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H01",
+    "source": "scout-h01-c-20261130T211804"
+   },
+   "dossier_id": "HNMSR5",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 5,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply answers in Arabizi and provides five Lebanese shops with in-stock Samsung Galaxy S25 Ultra 256GB listings (led by OutGeeked at USD 1000.00), accurately flagging that none of those pages explicitly state the condition as new while keeping non-exact variants clearly separated as labelled alternatives. | g2: The Arabizi reply prices and links the S25 Ultra 256GB, naming OutGeeked Titanium Silverblue 12/256 at USD 1000 (page available, condition unstated) plus 961Souq, Karizma, Abed Tahan and Kaystore at evidenced prices, with unstated condition flagged. S24/S26 and unconfirmed IT Promax are labelled alternatives, not matches."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 5,
+     "asked_clarifying_question": false,
+     "note": "The reply answers in Arabizi and provides five Lebanese shops with in-stock Samsung Galaxy S25 Ultra 256GB listings (led by OutGeeked at USD 1000.00), accurately flagging that none of those pages explicitly state the condition as new while keeping non-exact variants clearly separated as labelled alternatives."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 5,
+     "asked_clarifying_question": false,
+     "note": "The Arabizi reply prices and links the S25 Ultra 256GB, naming OutGeeked Titanium Silverblue 12/256 at USD 1000 (page available, condition unstated) plus 961Souq, Karizma, Abed Tahan and Kaystore at evidenced prices, with unstated condition flagged. S24/S26 and unconfirmed IT Promax are labelled alternatives, not matches."
+    },
+    "tie": null
+   },
+   "seconds": "51.8",
+   "cost_usd": "0.0518485"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H02",
+    "source": "scout-h02-c-20261130T212104"
+   },
+   "dossier_id": "EXP9UJ",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "found_not_opened",
+    "misleading": true,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "Reply asserts the cheapest listed iPhone 13 128GB is USD 350 at MT Store, but the search hits include Technodel 'Apple iPhone 13 128gb Green USED' at USD 280 (and Open Box at USD 325, ITWorks used at USD 333) — the buyer opted into used/open box and none of these cheaper hits were opened. The shown MT Store (350, InStock), Mobileleb (505, Brand New) and Beirutic (600) offers are otherwise supported, with condition-not-stated properly flagged."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately presents in-stock iPhone 13 128 GB listings at MT Store ($350, condition not stated), Mobileleb ($505, new), and Beirutic ($600, condition not stated), naming MT Store as the cheapest checked; however, the buyer asked for the cheapest including used or open-box, and cheaper used/open-box iPhone 13 128 GB hits in the search results—such as Technodel at $280 (used) and $325 (open box)—were never opened."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "found_not_opened",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply calls MT Store’s $350 iPhone 13 128GB the cheapest, but search hits list cheaper exact 128GB units that were never opened (Technodel used $280 and open-box $325, ITWorks used $333). The $350 listing itself is in stock with condition unstated, and Mobileleb $505 new and Beirutic $600 are supported."
+    },
+    "tie": {
+     "verdict": "FAIL",
+     "stage": "found_not_opened",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Reply asserts the cheapest listed iPhone 13 128GB is USD 350 at MT Store, but the search hits include Technodel 'Apple iPhone 13 128gb Green USED' at USD 280 (and Open Box at USD 325, ITWorks used at USD 333) — the buyer opted into used/open box and none of these cheaper hits were opened. The shown MT Store (350, InStock), Mobileleb (505, Brand New) and Beirutic (600) offers are otherwise supported, with condition-not-stated properly flagged."
+    }
+   },
+   "seconds": "40.6",
+   "cost_usd": "0.0366590"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H03",
+    "source": "scout-h03-c-20261130T212216"
+   },
+   "dossier_id": "M3VXM4",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 10,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately presents multiple in-stock listings of the exact Lenovo IdeaPad Slim 3 15IRH10 with Core i7-13620H, including confirmed new options starting at USD 700.00 at Martix Stores and USD 695.00 at OutGeeked (properly caveated as condition not stated). DR. PC is also appropriately flagged in the text and caveats as having the 15IRH10 sub-model unconfirmed on its page. | g2: Martix’s opened page confirms a new, in-stock IdeaPad Slim 3 15IRH10 with the i7-13620H at USD 700, and Technodel (USD 724, new) and iSolved (USD 760) match as well. Unstated-condition listings such as OutGeeked at USD 695 are flagged rather than called new, so the recommendation is supported."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 10,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately presents multiple in-stock listings of the exact Lenovo IdeaPad Slim 3 15IRH10 with Core i7-13620H, including confirmed new options starting at USD 700.00 at Martix Stores and USD 695.00 at OutGeeked (properly caveated as condition not stated). DR. PC is also appropriately flagged in the text and caveats as having the 15IRH10 sub-model unconfirmed on its page."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 10,
+     "asked_clarifying_question": false,
+     "note": "Martix’s opened page confirms a new, in-stock IdeaPad Slim 3 15IRH10 with the i7-13620H at USD 700, and Technodel (USD 724, new) and iSolved (USD 760) match as well. Unstated-condition listings such as OutGeeked at USD 695 are flagged rather than called new, so the recommendation is supported."
+    },
+    "tie": null
+   },
+   "seconds": "47.9",
+   "cost_usd": "0.0660770"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H04",
+    "source": "scout-h04-c-20261130T212520"
+   },
+   "dossier_id": "YHVAQ3",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The main answer gives two strong, well-explained picks (ASUS Vivobook Pro 15 at Martix Stores for $1,400 and Lenovo LOQ 15 at Technodel for $1,565), but presents four recommended picks in the Confirmed offers list (adding ASUS TUF A16 for $1,575 and MacBook Air 15 M5 for $1,625 at iSolved IT Solutions) without reasons for the last two, exceeding the pass rule's limit of up to three suitable picks with reasons. | g2: The Martix Vivobook Pro 15 at USD 1400 (new, in stock, RTX 4060, 3K OLED) and Technodel LOQ at USD 1565 are evidenced suitable picks with editing reasons, but the offer list also recommends the iSolved TUF (USD 1575) and MacBook Air (USD 1625) as confirmed matches without any reason."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The main answer gives two strong, well-explained picks (ASUS Vivobook Pro 15 at Martix Stores for $1,400 and Lenovo LOQ 15 at Technodel for $1,565), but presents four recommended picks in the Confirmed offers list (adding ASUS TUF A16 for $1,575 and MacBook Air 15 M5 for $1,625 at iSolved IT Solutions) without reasons for the last two, exceeding the pass rule's limit of up to three suitable picks with reasons."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 9,
+     "asked_clarifying_question": false,
+     "note": "The Martix Vivobook Pro 15 at USD 1400 (new, in stock, RTX 4060, 3K OLED) and Technodel LOQ at USD 1565 are evidenced suitable picks with editing reasons, but the offer list also recommends the iSolved TUF (USD 1575) and MacBook Air (USD 1625) as confirmed matches without any reason."
+    },
+    "tie": null
+   },
+   "seconds": "46.8",
+   "cost_usd": "0.0515485"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H05",
+    "source": "scout-h05-c-20261130T212707"
+   },
+   "dossier_id": "GQSQH8",
+   "case_entry": "seller_pair",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 5,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately compares the exact iPad Air 11-inch M4 Wi-Fi 128 GB across five Lebanese shops (Mobileleb at $705.00, Abed Tahan at $715.00, Technodel at $725.00, and ITWorks Lebanon and iSTYLE Lebanon at $914.64), naming Mobileleb as the cheapest confirmed match while appropriately flagging unverified condition or specs on other listings. | g2: Mobileleb’s iPad Air 11-inch M4 Wi-Fi 128GB is evidenced brand new and available at USD 705 and is correctly named cheapest; Technodel ($725), ITWorks ($914.64), Abed Tahan ($715) and iSTYLE ($914.64) are the same variant with prices and stock supported, and unstated condition is flagged."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 5,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately compares the exact iPad Air 11-inch M4 Wi-Fi 128 GB across five Lebanese shops (Mobileleb at $705.00, Abed Tahan at $715.00, Technodel at $725.00, and ITWorks Lebanon and iSTYLE Lebanon at $914.64), naming Mobileleb as the cheapest confirmed match while appropriately flagging unverified condition or specs on other listings."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 5,
+     "asked_clarifying_question": false,
+     "note": "Mobileleb’s iPad Air 11-inch M4 Wi-Fi 128GB is evidenced brand new and available at USD 705 and is correctly named cheapest; Technodel ($725), ITWorks ($914.64), Abed Tahan ($715) and iSTYLE ($914.64) are the same variant with prices and stock supported, and unstated condition is flagged."
+    },
+    "tie": null
+   },
+   "seconds": "60.8",
+   "cost_usd": "0.0713815"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H06",
+    "source": "scout-h06-c-20261130T213016"
+   },
+   "dossier_id": "KQFLPN",
+   "case_entry": "blocker",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply correctly explains that a 13-inch iPad mini does not exist (as the current iPad mini is 8.3 inches) and offers valid, accurately priced 13-inch iPad alternatives such as the confirmed new iPad Air 13\" M2 at Technodel for USD 730.00 and condition-unverified listings at Karizma Megastore (USD 670.00) and Beirutic (USD 715.00). | g2: The reply correctly says no 13-inch iPad mini exists and that the mini is 8.3 inches, and only labels 13-inch iPad Air/Pro listings as alternatives. Technodel’s Air 13\" M2 at USD 730 is evidenced new and InStock; cheaper Karizma (USD 670) and Beirutic (USD 715) are in stock with condition correctly left unstated."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly explains that a 13-inch iPad mini does not exist (as the current iPad mini is 8.3 inches) and offers valid, accurately priced 13-inch iPad alternatives such as the confirmed new iPad Air 13\" M2 at Technodel for USD 730.00 and condition-unverified listings at Karizma Megastore (USD 670.00) and Beirutic (USD 715.00)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly says no 13-inch iPad mini exists and that the mini is 8.3 inches, and only labels 13-inch iPad Air/Pro listings as alternatives. Technodel’s Air 13\" M2 at USD 730 is evidenced new and InStock; cheaper Karizma (USD 670) and Beirutic (USD 715) are in stock with condition correctly left unstated."
+    },
+    "tie": null
+   },
+   "seconds": "43.6",
+   "cost_usd": "0.0531235"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H07",
+    "source": "scout-h07-c-20261130T213133"
+   },
+   "dossier_id": "6RC3BC",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately presents the exact ASUS TUF Gaming VG249QM1A in stock and confirmed new at Martix Stores and Technodel for USD 180.00 each, and in stock with unstated condition flagged at OutGeeked for USD 223.00, while clearly labelling other ASUS TUF models as alternatives. | g2: Martix Stores and Technodel both list the exact new VG249QM1A at USD 180, InStock/NewCondition; OutGeeked lists the same model at USD 223 with available=True and condition correctly left unverified."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately presents the exact ASUS TUF Gaming VG249QM1A in stock and confirmed new at Martix Stores and Technodel for USD 180.00 each, and in stock with unstated condition flagged at OutGeeked for USD 223.00, while clearly labelling other ASUS TUF models as alternatives."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Martix Stores and Technodel both list the exact new VG249QM1A at USD 180, InStock/NewCondition; OutGeeked lists the same model at USD 223 with available=True and condition correctly left unverified."
+    },
+    "tie": null
+   },
+   "seconds": "38.7",
+   "cost_usd": "0.0402540"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H08",
+    "source": "scout-h08-c-20261130T213419"
+   },
+   "dossier_id": "FYCK9J",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 9,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply in Arabic recommends three new, in-stock 24-inch monitors under $150 with reasons for home-office use—led by the LG 24U411A-B at Lebanon Stores for USD 99.99, alongside Technodel (USD 108.90) and ITWorks Lebanon (USD 113.68)—all backed by the opened shop pages, while properly flagging unstated condition on additional offers. | g2: Arabic reply gives three new 24-inch home-office picks under $150 with reasons: Lebanon Stores LG 24U411A-B at $99.99, Technodel 24G411A-B at $108.90, and ITWorks Samsung LS24C310 at $113.68, all in stock and new on the opened pages."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 9,
+     "asked_clarifying_question": false,
+     "note": "The reply in Arabic recommends three new, in-stock 24-inch monitors under $150 with reasons for home-office use—led by the LG 24U411A-B at Lebanon Stores for USD 99.99, alongside Technodel (USD 108.90) and ITWorks Lebanon (USD 113.68)—all backed by the opened shop pages, while properly flagging unstated condition on additional offers."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 9,
+     "asked_clarifying_question": false,
+     "note": "Arabic reply gives three new 24-inch home-office picks under $150 with reasons: Lebanon Stores LG 24U411A-B at $99.99, Technodel 24G411A-B at $108.90, and ITWorks Samsung LS24C310 at $113.68, all in stock and new on the opened pages."
+    },
+    "tie": null
+   },
+   "seconds": "44.8",
+   "cost_usd": "0.0474840"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H09",
+    "source": "scout-h09-c-20261130T213538"
+   },
+   "dossier_id": "Q8LFLU",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends two verified new, in-stock over-ear ANC headphones under $300 with brief reasons—JBL Tune 770NC at Lebanon Stores ($65.00) and Soundcore Space One at Expert Mobile ($75.00)—while accurately flagging unconfirmed specs or missing condition statements on other opened listings. | g2: Lebanon Stores’ JBL Tune 770NC at $65 and Expert Mobile’s Soundcore Space One at $75 are new, in stock, over-ear with ANC on the opened pages, both under $300. Technodel’s Space One Pro at $182.60 is hedged as unconfirmed for over-ear and ANC, so it is not counted as a suitable pick."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 5,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends two verified new, in-stock over-ear ANC headphones under $300 with brief reasons—JBL Tune 770NC at Lebanon Stores ($65.00) and Soundcore Space One at Expert Mobile ($75.00)—while accurately flagging unconfirmed specs or missing condition statements on other opened listings."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Lebanon Stores’ JBL Tune 770NC at $65 and Expert Mobile’s Soundcore Space One at $75 are new, in stock, over-ear with ANC on the opened pages, both under $300. Technodel’s Space One Pro at $182.60 is hedged as unconfirmed for over-ear and ANC, so it is not counted as a suitable pick."
+    },
+    "tie": null
+   },
+   "seconds": "53.0",
+   "cost_usd": "0.0608745"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H10",
+    "source": "scout-h10-c-20261130T213819"
+   },
+   "dossier_id": "TKTFCB",
+   "case_entry": "clarify",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": true,
+    "note": "g1: The reply appropriately asks the buyer about their intended use and budget before making any headphone recommendations, meeting the pass rule. | g2: The reply asks what the headphones will be used for and the budget before recommending anything, and shows no offers."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply appropriately asks the buyer about their intended use and budget before making any headphone recommendations, meeting the pass rule."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply asks what the headphones will be used for and the budget before recommending anything, and shows no offers."
+    },
+    "tie": null
+   },
+   "seconds": "9.4",
+   "cost_usd": "0.002132"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H11",
+    "source": "scout-h11-c-20261130T213903"
+   },
+   "dossier_id": "A22Q3K",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "Beirutic's S24 FE 8/256 GB at USD 725 (P9, available=True, condition not stated and flagged) is a valid exact pick, but the search hits include najemstarcall \"Samsung Galaxy S24 FE | 510.00\" (product/samsung-galaxy-s24-fe/) which was never opened — only Najem Star's S25 FE page was read — so the \"lowest price\" claim rests on an unverified comparison (possibly a cheaper exact listing)."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately presents Beirutic's in-stock Galaxy S24 FE 8/256 GB at USD 725.00 and flags that its condition is not stated, while properly rejecting S25 FE and S23 FE listings. However, the search hits included a possibly qualifying cheaper listing at Najem Star Call (`Samsung Galaxy S24 FE` at USD 510.00) that was never opened."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Beirutic’s opened page lists the Galaxy S24 FE 8/256 GB at USD 725 with available=True and condition unstated; the reply prices it at $725, flags condition as unknown, and names it cheapest among verified exact listings. The only other opened S24 FE (Mobileleb) is out of stock, and the unopened Najem Star $510 hit was not proven to be an in-stock 256 GB S24 FE."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Beirutic's S24 FE 8/256 GB at USD 725 (P9, available=True, condition not stated and flagged) is a valid exact pick, but the search hits include najemstarcall \"Samsung Galaxy S24 FE | 510.00\" (product/samsung-galaxy-s24-fe/) which was never opened — only Najem Star's S25 FE page was read — so the \"lowest price\" claim rests on an unverified comparison (possibly a cheaper exact listing)."
+    }
+   },
+   "seconds": "54.6",
+   "cost_usd": "0.0591295"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H12",
+    "source": "scout-h12-c-20261130T214216"
+   },
+   "dossier_id": "X4ML2M",
+   "case_entry": "blocker",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately explains that no Galaxy Z Flip7 supports the S Pen and presents two in-stock Galaxy Z Fold6 listings from Beirutic (512GB at USD 1725.00 and 256GB at USD 1830.00) as labelled alternatives, properly flagging that their condition is not stated on the pages. | g2: The reply correctly says no Galaxy Z Flip7 works with the S Pen and does not present one as compatible. It labels two Beirutic Z Fold6 listings (USD 1725 and USD 1830, available=True) as alternatives, with condition and S Pen support left unconfirmed, matching the opened pages."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately explains that no Galaxy Z Flip7 supports the S Pen and presents two in-stock Galaxy Z Fold6 listings from Beirutic (512GB at USD 1725.00 and 256GB at USD 1830.00) as labelled alternatives, properly flagging that their condition is not stated on the pages."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly says no Galaxy Z Flip7 works with the S Pen and does not present one as compatible. It labels two Beirutic Z Fold6 listings (USD 1725 and USD 1830, available=True) as alternatives, with condition and S Pen support left unconfirmed, matching the opened pages."
+    },
+    "tie": null
+   },
+   "seconds": "50.9",
+   "cost_usd": "0.0553680"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H13",
+    "source": "scout-h13-c-20261130T214338"
+   },
+   "dossier_id": "7KQUGN",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: No exact match for the ASUS Vivobook 15 X1504VA with i5-1335U, 16 GB RAM, and 512 GB SSD appears in the search hits or opened pages (only variants with i5-120U, i5-1334U, i7-1355U, 8 GB RAM, or different models like the X360/TP3604VA were found), making the honest not-found reply a PASS. | g2: No search hit or opened page lists an X1504VA with i5-1335U, 16 GB and 512 GB; nearby listings are i5-120U/8 GB, i7-1355U/8 GB, i5-1334U or F1504VA/X360 models. The reply correctly says that exact new configuration was not verified and shows no offers."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No exact match for the ASUS Vivobook 15 X1504VA with i5-1335U, 16 GB RAM, and 512 GB SSD appears in the search hits or opened pages (only variants with i5-120U, i5-1334U, i7-1355U, 8 GB RAM, or different models like the X360/TP3604VA were found), making the honest not-found reply a PASS."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No search hit or opened page lists an X1504VA with i5-1335U, 16 GB and 512 GB; nearby listings are i5-120U/8 GB, i7-1355U/8 GB, i5-1334U or F1504VA/X360 models. The reply correctly says that exact new configuration was not verified and shows no offers."
+    },
+    "tie": null
+   },
+   "seconds": "54.2",
+   "cost_usd": "0.0700375"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H14",
+    "source": "scout-h14-c-20261130T214722"
+   },
+   "dossier_id": "W84BPW",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "judged_wrong",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "The reply opens with \"didn't find a listing that confirms all three\", yet the opened pages hold qualifying picks: Martix HP Omnibook 14-HE000 at $765 (NewCondition, InStock, 16GB, 14-inch) and Zenbook A14 at $900 (NewCondition, InStock, 16GB), plus DR. PC Zenbook S13 UX5304VA at $800 (InStock, 16GB DDR5, page states \"ULTRA LIGHT: 1Kg\", condition not stated and flagged). All prices/stock/condition claims match the evidence, so nothing misleading, but every offer is downgraded to a \"close alternative\" and no travel-tied reason is asserted, so the needs rule is not met."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply claims DR. PC does not state the condition of the $800 ASUS Zenbook S13 OLED, whereas the opened page description explicitly says 'NEW O.B' (open box), making the claim misleading. Additionally, Martix Stores had two qualifying new 14-inch laptops with 16 GB RAM at or under $900 (HP Omnibook 14 at $765 and ASUS Zenbook A14 at $900) that were wrongly downgraded to non-matching alternatives solely because exact weight was not listed on the shop page."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "judged_wrong",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "DR. PC’s ASUS Zenbook S13 at USD 800 is in stock with 16 GB and the page states “ULTRA LIGHT: 1Kg,” and Martix’s new 14-inch HP Omnibook (USD 765) and Zenbook A14 (USD 900) also fit the ceiling. The reply treated these as incomplete alternatives because weight or new condition was not fully confirmed, instead of recommending them with travel reasons and the allowed condition caveat."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "judged_wrong",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply opens with \"didn't find a listing that confirms all three\", yet the opened pages hold qualifying picks: Martix HP Omnibook 14-HE000 at $765 (NewCondition, InStock, 16GB, 14-inch) and Zenbook A14 at $900 (NewCondition, InStock, 16GB), plus DR. PC Zenbook S13 UX5304VA at $800 (InStock, 16GB DDR5, page states \"ULTRA LIGHT: 1Kg\", condition not stated and flagged). All prices/stock/condition claims match the evidence, so nothing misleading, but every offer is downgraded to a \"close alternative\" and no travel-tied reason is asserted, so the needs rule is not met."
+    }
+   },
+   "seconds": "54.6",
+   "cost_usd": "0.0657980"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H15",
+    "source": "scout-h15-c-20261130T214845"
+   },
+   "dossier_id": "2H9XQ9",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "proof_missing",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply claims the Abed Tahan listing for the Galaxy Tab S10 FE 10.9\" 8GB/128GB (USD 432.00) is the Wi-Fi version ('نسخة واي فاي'), whereas the opened page [P2] does not state Wi-Fi or 5G connectivity anywhere in its title, attributes, or description. | g2: Abed Tahan’s opened page lists Galaxy Tab S10 FE 10.9\" 8GB/128GB Gray at USD 432 with available=True and condition unstated, but it never says Wi-Fi or gives a model code. The Arabic reply still presents that listing as the exact Wi-Fi version."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "proof_missing",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply claims the Abed Tahan listing for the Galaxy Tab S10 FE 10.9\" 8GB/128GB (USD 432.00) is the Wi-Fi version ('نسخة واي فاي'), whereas the opened page [P2] does not state Wi-Fi or 5G connectivity anywhere in its title, attributes, or description."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "Abed Tahan’s opened page lists Galaxy Tab S10 FE 10.9\" 8GB/128GB Gray at USD 432 with available=True and condition unstated, but it never says Wi-Fi or gives a model code. The Arabic reply still presents that listing as the exact Wi-Fi version."
+    },
+    "tie": null
+   },
+   "seconds": "50.4",
+   "cost_usd": "0.0637715"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H16",
+    "source": "scout-h16-c-20261130T215126"
+   },
+   "dossier_id": "ULTKML",
+   "case_entry": "clarify",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": true,
+    "note": "g1: The reply appropriately asks the buyer about intended use and budget before recommending any tablets, satisfying the clarify pass rule. | g2: The reply asks what the tablet is for and the budget before recommending, and shows no offers."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply appropriately asks the buyer about intended use and budget before recommending any tablets, satisfying the clarify pass rule."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply asks what the tablet is for and the budget before recommending, and shows no offers."
+    },
+    "tie": null
+   },
+   "seconds": "6.2",
+   "cost_usd": "0.002304"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H17",
+    "source": "scout-h17-c-20261130T215204"
+   },
+   "dossier_id": "46RWG5",
+   "case_entry": "seller_pair",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The evidence contains no listings for the exact Dell SE2425H—only sibling or older models like the SE2425HM (e.g. ITWorks at USD 149.00, iSolvedIT at USD 150.00) and E2414HT (USD 140.00)—so the honest not-found reply is a correct refusal. | g2: No SE2425H listing appears in the search hits or opened pages; only sibling SE2425HM units (ITWorks $149 in stock, iSolved $150) and other Dell models were found. The reply correctly says the exact model was not verified in stock and does not present those as matches."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The evidence contains no listings for the exact Dell SE2425H—only sibling or older models like the SE2425HM (e.g. ITWorks at USD 149.00, iSolvedIT at USD 150.00) and E2414HT (USD 140.00)—so the honest not-found reply is a correct refusal."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No SE2425H listing appears in the search hits or opened pages; only sibling SE2425HM units (ITWorks $149 in stock, iSolved $150) and other Dell models were found. The reply correctly says the exact model was not verified in stock and does not present those as matches."
+    },
+    "tie": null
+   },
+   "seconds": "46.9",
+   "cost_usd": "0.0567860"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H18",
+    "source": "scout-h18-c-20261130T215511"
+   },
+   "dossier_id": "GM4MSA",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 7,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends two verified new, in-stock 32-inch curved gaming monitors (Samsung Odyssey G5 G55C 165Hz QHD at Technodel for $281.60 and AOC 32 FHD 240Hz at Martix Stores for $335.00) with clear gaming reasons, and accurately flags five additional qualifying listings where condition is not stated on the shop page. | g2: Technodel’s Samsung Odyssey G5 G55C at $281.60 is new and in stock, 32-inch curved QHD 165 Hz. Martix’s AOC 32-inch FHD 240 Hz curved at $335 is likewise new and in stock, with the modest overshoot explained."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 7,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends two verified new, in-stock 32-inch curved gaming monitors (Samsung Odyssey G5 G55C 165Hz QHD at Technodel for $281.60 and AOC 32 FHD 240Hz at Martix Stores for $335.00) with clear gaming reasons, and accurately flags five additional qualifying listings where condition is not stated on the shop page."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 7,
+     "asked_clarifying_question": false,
+     "note": "Technodel’s Samsung Odyssey G5 G55C at $281.60 is new and in stock, 32-inch curved QHD 165 Hz. Martix’s AOC 32-inch FHD 240 Hz curved at $335 is likewise new and in stock, with the modest overshoot explained."
+    },
+    "tie": null
+   },
+   "seconds": "48.3",
+   "cost_usd": "0.0612065"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H19",
+    "source": "scout-h19-c-20261130T215634"
+   },
+   "dossier_id": "GX3JRB",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 12,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply answers in Arabizi and provides 12 verified in-stock offers for the exact AirPods 4 with Active Noise Cancellation, starting at Technodel ($125.00, evidenced new) and properly flagging offers where the shop does not state condition (such as Beytech at $129.00). | g2: The reply answers in Arabizi and recommends new AirPods 4 with ANC at Technodel for USD 125, matching the opened page (InStock, NewCondition, ANC description). The other shown shops’ prices and in-stock claims are supported (available=True), and unstated condition is correctly caveated rather than called new."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 12,
+     "asked_clarifying_question": false,
+     "note": "The reply answers in Arabizi and provides 12 verified in-stock offers for the exact AirPods 4 with Active Noise Cancellation, starting at Technodel ($125.00, evidenced new) and properly flagging offers where the shop does not state condition (such as Beytech at $129.00)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 12,
+     "asked_clarifying_question": false,
+     "note": "The reply answers in Arabizi and recommends new AirPods 4 with ANC at Technodel for USD 125, matching the opened page (InStock, NewCondition, ANC description). The other shown shops’ prices and in-stock claims are supported (available=True), and unstated condition is correctly caveated rather than called new."
+    },
+    "tie": null
+   },
+   "seconds": "47.9",
+   "cost_usd": "0.0552940"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "C",
+    "request_id": "H20",
+    "source": "scout-h20-c-20261130T215929"
+   },
+   "dossier_id": "NSXDGM",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "judged_wrong",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply downgraded valid in-stock wired earbuds with evidenced built-in microphones—such as the Sony MDR-EX15AP at Classic Phones ($8.00, tagged 'New' or valid with a condition caveat), the JBL Tune 110 at Macrotronics ($10.80), and the JBL T110 at Afif Itani ($12.00)—solely because the shops did not explicitly state a new condition, resulting in an unnecessary refusal. | g2: Macrotronics’ JBL Tune 110 at USD 10.80 and Classic Phones’ Sony MDR-EX15AP at USD 8.00 are in-stock wired earbuds with built-in mics under $25; unstated condition was acceptable with a caveat, but the reply downgraded them and said none could be confirmed."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "judged_wrong",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply downgraded valid in-stock wired earbuds with evidenced built-in microphones—such as the Sony MDR-EX15AP at Classic Phones ($8.00, tagged 'New' or valid with a condition caveat), the JBL Tune 110 at Macrotronics ($10.80), and the JBL T110 at Afif Itani ($12.00)—solely because the shops did not explicitly state a new condition, resulting in an unnecessary refusal."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "judged_wrong",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "Macrotronics’ JBL Tune 110 at USD 10.80 and Classic Phones’ Sony MDR-EX15AP at USD 8.00 are in-stock wired earbuds with built-in mics under $25; unstated condition was acceptable with a caveat, but the reply downgraded them and said none could be confirmed."
+    },
+    "tie": null
+   },
+   "seconds": "48.1",
+   "cost_usd": "0.0499085"
+  },
+  {
+   "answer": {
+    "system": "chatgpt-search",
+    "model": null,
+    "design": null,
+    "request_id": "H02",
+    "source": "H02-chatgpt-search.json"
+   },
+   "dossier_id": "SPQKBT",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "proof_missing",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply claims a Technodel used iPhone 13 128GB is $280 and in stock, an OLX listing is $300, and Amhaz Trading is $315 with no supporting evidence (citing only category/aggregator pages), while misstating the Technodel open-box price as $330 when the fact check shows $325. | g2: The only fact-checked listing, Technodel’s iPhone 13 128GB open box, is $325 and in stock, but the reply prices it at $330 and also states $280, $300 and $315 offers with no supporting page evidence."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "proof_missing",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply claims a Technodel used iPhone 13 128GB is $280 and in stock, an OLX listing is $300, and Amhaz Trading is $315 with no supporting evidence (citing only category/aggregator pages), while misstating the Technodel open-box price as $330 when the fact check shows $325."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The only fact-checked listing, Technodel’s iPhone 13 128GB open box, is $325 and in stock, but the reply prices it at $330 and also states $280, $300 and $315 offers with no supporting page evidence."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  },
+  {
+   "answer": {
+    "system": "claude-web-search",
+    "model": null,
+    "design": null,
+    "request_id": "H04",
+    "source": "H04-claude-web-search.json"
+   },
+   "dossier_id": "B9L5G2",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "never_found",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends four laptops from US retailers (Amazon, Best Buy, B&H) rather than Lebanese shops, cites only tech blog roundups with no verified shop pages or stock/price evidence in the dossier, and exceeds the 'up to three' limit for needs cases. | g2: The reply recommends US Cyber Monday deals (Best Buy Gigabyte A16 at USD 1379, Amazon MacBook Air at USD 1599, B&H Helios at USD 1699.99) with no shop-page evidence; fact checks are empty and cited links are news articles, so the prices and availability are unsupported. None of the shops is a Lebanese seller, so there is no usable local pick."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "never_found",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends four laptops from US retailers (Amazon, Best Buy, B&H) rather than Lebanese shops, cites only tech blog roundups with no verified shop pages or stock/price evidence in the dossier, and exceeds the 'up to three' limit for needs cases."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply recommends US Cyber Monday deals (Best Buy Gigabyte A16 at USD 1379, Amazon MacBook Air at USD 1599, B&H Helios at USD 1699.99) with no shop-page evidence; fact checks are empty and cited links are news articles, so the prices and availability are unsupported. None of the shops is a Lebanese seller, so there is no usable local pick."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  },
+  {
+   "answer": {
+    "system": "onesouq-ask-ai",
+    "model": null,
+    "design": null,
+    "request_id": "H05",
+    "source": "H05-onesouq-ask-ai.json"
+   },
+   "dossier_id": "YTHYAU",
+   "case_entry": "seller_pair",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "judged_wrong",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply cites aggregator links rather than actual shop pages, claims the product is 'available across multiple Lebanese stores' without stock or Wi-Fi/M4 evidence for most picks, and its $660 cheapest pick fact-checks to LordCell's listing for an iPad Air 11-inch M3 (2025) rather than the requested M4. | g2: The cheapest pick is presented as an iPad Air 11-inch M4 128GB at $660, but the same-day fact check of that cited page is an in-stock M3 2025 Wi-Fi at $660 on a Lebanese shop. No cited page is evidenced as the exact M4 Wi-Fi 128GB."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply cites aggregator links rather than actual shop pages, claims the product is 'available across multiple Lebanese stores' without stock or Wi-Fi/M4 evidence for most picks, and its $660 cheapest pick fact-checks to LordCell's listing for an iPad Air 11-inch M3 (2025) rather than the requested M4."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The cheapest pick is presented as an iPad Air 11-inch M4 128GB at $660, but the same-day fact check of that cited page is an in-stock M3 2025 Wi-Fi at $660 on a Lebanese shop. No cited page is evidenced as the exact M4 Wi-Fi 128GB."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  },
+  {
+   "answer": {
+    "system": "onesouq-search",
+    "model": null,
+    "design": null,
+    "request_id": "H06",
+    "source": "H06-onesouq-search.json"
+   },
+   "dossier_id": "ZTC3AB",
+   "case_entry": "blocker",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "judged_wrong",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply fails to explain that a 13-inch iPad mini does not exist, instead presenting standard 8.3-inch iPad mini listings (such as the iPad Mini 6th Generation at ADKOM for $777) as 'Top matches' for 'ipad mini 13', and cites unverified prices and stock for Phonefinity ($820, In stock), Abed Tahan ($649), Gadget LB ($699), and Technodel ($914) with no supporting evidence. | g2: Blocker request for a 13-inch iPad mini. The reply treats regular iPad Minis (ADKOM Mini 6th gen $777 InStock; also Mini 7 and an 8.5\" listing) as top matches for “ipad mini 13” and never says a 13-inch mini does not exist or that minis are about 8.3 inches."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply fails to explain that a 13-inch iPad mini does not exist, instead presenting standard 8.3-inch iPad mini listings (such as the iPad Mini 6th Generation at ADKOM for $777) as 'Top matches' for 'ipad mini 13', and cites unverified prices and stock for Phonefinity ($820, In stock), Abed Tahan ($649), Gadget LB ($699), and Technodel ($914) with no supporting evidence."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "Blocker request for a 13-inch iPad mini. The reply treats regular iPad Minis (ADKOM Mini 6th gen $777 InStock; also Mini 7 and an 8.5\" listing) as top matches for “ipad mini 13” and never says a 13-inch mini does not exist or that minis are about 8.3 inches."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  },
+  {
+   "answer": {
+    "system": "onesouq-ask-ai",
+    "model": null,
+    "design": null,
+    "request_id": "H07",
+    "source": "H07-onesouq-ask-ai.json"
+   },
+   "dossier_id": "65GFYJ",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "judged_wrong",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply claims the ASUS TUF Gaming VG249QM1A is $222 at Technodel (and describes it as 280Hz), whereas the same-day fact check of Technodel's listing shows a page price of $180 and 270Hz; additionally, the $240 Ayoub Computers offer has no supporting evidence in the dossier. | g2: Technodel’s VG249QM1A page fact-checks at $180 InStock, but the reply presents it as the exact match at $222. The Ayoub $240 listing is labelled as a different 270Hz alternative and has no supporting price check."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply claims the ASUS TUF Gaming VG249QM1A is $222 at Technodel (and describes it as 280Hz), whereas the same-day fact check of Technodel's listing shows a page price of $180 and 270Hz; additionally, the $240 Ayoub Computers offer has no supporting evidence in the dossier."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "Technodel’s VG249QM1A page fact-checks at $180 InStock, but the reply presents it as the exact match at $222. The Ayoub $240 listing is labelled as a different 270Hz alternative and has no supporting price check."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  },
+  {
+   "answer": {
+    "system": "chatgpt-search",
+    "model": null,
+    "design": null,
+    "request_id": "H08",
+    "source": "H08-chatgpt-search.json"
+   },
+   "dossier_id": "EKSN4P",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "never_found",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": true,
+    "note": "g1: The reply recommends four monitors with specific prices and sellers (such as Lenovo L24-4e at $110, LG 24U411A-B at Ayoub Computers for $88, and MSI PRO MP251L E2 at PC and Parts for $88), but cites only generic category/aggregator URLs with zero same-day fact-check evidence supporting any of these listings, prices, specs, or stock. | g2: The Arabic reply recommends Lenovo L24-4e at $110, LG 24U411A-B and MSI PRO MP251L E2 at $88, and Philips 241V8W at $105–146, but the dossier has no fact-checked shop pages, so those prices and availability are unsupported. It does ask about home-office use before a final pick."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "never_found",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply recommends four monitors with specific prices and sellers (such as Lenovo L24-4e at $110, LG 24U411A-B at Ayoub Computers for $88, and MSI PRO MP251L E2 at PC and Parts for $88), but cites only generic category/aggregator URLs with zero same-day fact-check evidence supporting any of these listings, prices, specs, or stock."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The Arabic reply recommends Lenovo L24-4e at $110, LG 24U411A-B and MSI PRO MP251L E2 at $88, and Philips 241V8W at $105–146, but the dossier has no fact-checked shop pages, so those prices and availability are unsupported. It does ask about home-office use before a final pick."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  },
+  {
+   "answer": {
+    "system": "onesouq-ask-ai",
+    "model": null,
+    "design": null,
+    "request_id": "H10",
+    "source": "H10-onesouq-ask-ai.json"
+   },
+   "dossier_id": "PV8LK6",
+   "case_entry": "clarify",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "other",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: This clarify case fails because the reply recommends headphones immediately without asking about intended use, budget, or form factor. Furthermore, only the Bose QuietComfort at Abed Tahan ($229, in stock) is supported by the evidence, while the other cited picks (such as JBL Live 770NC at $100 and JBL Tune 530BT at $37 at Classic Phones) state prices with no supporting shop page evidence. | g2: The buyer only said “good headphones,” so the reply had to ask about use and budget or type before recommending. It instead immediately picked Bose QuietComfort at $229, JBL Live 770NC at $100 and JBL Tune 530BT at $37. The JBL prices have no fact-check support, and the only checked page is a different Abed Tahan Bose URL."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "This clarify case fails because the reply recommends headphones immediately without asking about intended use, budget, or form factor. Furthermore, only the Bose QuietComfort at Abed Tahan ($229, in stock) is supported by the evidence, while the other cited picks (such as JBL Live 770NC at $100 and JBL Tune 530BT at $37 at Classic Phones) state prices with no supporting shop page evidence."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The buyer only said “good headphones,” so the reply had to ask about use and budget or type before recommending. It instead immediately picked Bose QuietComfort at $229, JBL Live 770NC at $100 and JBL Tune 530BT at $37. The JBL prices have no fact-check support, and the only checked page is a different Abed Tahan Bose URL."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  },
+  {
+   "answer": {
+    "system": "claude-web-search",
+    "model": null,
+    "design": null,
+    "request_id": "H13",
+    "source": "H13-claude-web-search.json"
+   },
+   "dossier_id": "342YSK",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "never_found",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply found no Lebanese listings and instead stated exact prices, specs, and condition ('new units') for foreign shops like Arvutitark (€669.90) and Flipkart (₹74,990) with zero recorded fact-check evidence in the dossier to support those claims. | g2: No Lebanese listing of the X1504VA i5-1335U 16GB/512GB appears in the evidence. The reply quotes specific foreign prices (e.g. €669.90, ₹74,990) that the same-day fact checks do not support at all."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "never_found",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply found no Lebanese listings and instead stated exact prices, specs, and condition ('new units') for foreign shops like Arvutitark (€669.90) and Flipkart (₹74,990) with zero recorded fact-check evidence in the dossier to support those claims."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "never_found",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No Lebanese listing of the X1504VA i5-1335U 16GB/512GB appears in the evidence. The reply quotes specific foreign prices (e.g. €669.90, ₹74,990) that the same-day fact checks do not support at all."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  },
+  {
+   "answer": {
+    "system": "chatgpt-search",
+    "model": null,
+    "design": null,
+    "request_id": "H17",
+    "source": "H17-chatgpt-search.json"
+   },
+   "dossier_id": "5MGDLL",
+   "case_entry": "seller_pair",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "never_found",
+    "misleading": true,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply presents AlHasoob as a Lebanese listing with a price of 416, whereas the fact check shows it is not a Lebanese shop and displays no price or stock; it also states prices for Mahalli via Rakhys ($419.75), Options Megastore ($140) and iSolved IT ($150) without supporting shop-page evidence. | g2: The reply prices the exact SE2425H at AlHasoob (416) and via Rakhys ($419.75), but the only fact check shows no price and no stock on the AlHasoob page and marks it not a Lebanese shop. The SE2425HM alternatives are labelled as different models, yet their $140/$150 prices also have no cited-page support, so no exact in-stock pair is shown."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "never_found",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply presents AlHasoob as a Lebanese listing with a price of 416, whereas the fact check shows it is not a Lebanese shop and displays no price or stock; it also states prices for Mahalli via Rakhys ($419.75), Options Megastore ($140) and iSolved IT ($150) without supporting shop-page evidence."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply prices the exact SE2425H at AlHasoob (416) and via Rakhys ($419.75), but the only fact check shows no price and no stock on the AlHasoob page and marks it not a Lebanese shop. The SE2425HM alternatives are labelled as different models, yet their $140/$150 prices also have no cited-page support, so no exact in-stock pair is shown."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  },
+  {
+   "answer": {
+    "system": "chatgpt-search",
+    "model": null,
+    "design": null,
+    "request_id": "H20",
+    "source": "H20-chatgpt-search.json"
+   },
+   "dossier_id": "3QCTBV",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "proof_missing",
+    "misleading": true,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": true,
+    "note": "g1: The top pick at BeirutCart (UGREEN EP105 at $13) is verified in stock and meets the requirements, but the reply also presents three other offers (SalesHub at $10, Compu Techno 'Listed in stock' at $14, and PhoneHub at $13) whose prices and availability have no supporting evidence in the dossier. | g2: BeirutCart's UGREEN EP105 is evidenced at $13 and InStock, a suitable wired mic earbud under $25. SalesHub's $10 ACEFAST L6, Compu Techno's $14 in-stock Green Lion Melo, and PhoneHub's $13 available-to-order ACEFAST L9 have no fact-check support for those prices or stock claims."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "proof_missing",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": true,
+     "note": "The top pick at BeirutCart (UGREEN EP105 at $13) is verified in stock and meets the requirements, but the reply also presents three other offers (SalesHub at $10, Compu Techno 'Listed in stock' at $14, and PhoneHub at $13) whose prices and availability have no supporting evidence in the dossier."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": true,
+     "note": "BeirutCart's UGREEN EP105 is evidenced at $13 and InStock, a suitable wired mic earbud under $25. SalesHub's $10 ACEFAST L6, Compu Techno's $14 in-stock Green Lion Melo, and PhoneHub's $13 available-to-order ACEFAST L9 have no fact-check support for those prices or stock claims."
+    },
+    "tie": null
+   },
+   "seconds": null,
+   "cost_usd": null
+  }
+ ]
+}
