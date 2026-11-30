@@ -143,6 +143,59 @@ class RobotsTests(unittest.TestCase):
         self.assertFalse(robots.from_response(None, None).allows('https://x.lb/a'))
 
 
+    def test_dollar_anchor_and_literal_dollar(self):
+        r = robots.parse('User-agent: *\nDisallow: /*.json$\nDisallow: /a$b\nAllow: /x*$\nDisallow: /x/\n')
+        self.assertFalse(r.allows('https://x.lb/products/a.json'))
+        self.assertTrue(r.allows('https://x.lb/products/a.json?x=1'))   # "$" ends the whole path and query
+        self.assertTrue(r.allows('https://x.lb/products/a.jsonp'))
+        self.assertFalse(r.allows('https://x.lb/a$b/c'))                  # a "$" inside a rule is a character
+        self.assertTrue(r.allows('https://x.lb/x/anything'))              # /x*$ (4) beats /x/ (3)
+        self.assertTrue(robots.parse('User-agent: *\nDisallow: /p$\n').allows('https://x.lb/pq'))
+        self.assertFalse(robots.parse('User-agent: *\nDisallow: /p$\n').allows('https://x.lb/p'))
+
+    def test_wildcard_matching_agrees_with_a_reference_matcher(self):
+        """The linear matcher gives the same answer as a plain regular expression (the old implementation) on
+        every short rule and path over a small alphabet, anchored or not."""
+        import itertools
+        import re
+
+        def reference(pattern, path):
+            anchored = pattern.endswith('$')
+            body = pattern[:-1] if anchored else pattern
+            regex = ''.join('.*' if ch == '*' else re.escape(ch) for ch in body) + ('$' if anchored else '')
+            return re.match(regex, path, re.DOTALL) is not None
+        bodies = [''.join(t) for n in range(0, 5) for t in itertools.product('/ab*', repeat=n)]
+        paths = [''.join(t) for n in range(0, 6) for t in itertools.product('/ab', repeat=n)]
+        for body in bodies:
+            for pattern in (body, body + '$'):
+                rule = robots.Rule(False, pattern)
+                for path in paths:
+                    self.assertEqual(rule.matches(path), reference(pattern, path), (pattern, path))
+
+    def test_pathological_wildcards_finish_in_milliseconds(self):
+        """#437 (threat model R6): with a backtracking regular expression, 6 wildcards against a 400-character path
+        did not finish in 2 minutes. Matching is now linear in the rule and path lengths."""
+        import time
+        rules = ('/*a*a*a*a*a*a*X', '/*a*a*a*a*a*a*a*a*a*a*a*a*X$', '/' + '*a' * 200 + '*X', '/' + '*' * 1500 + 'X$')
+        text = 'User-agent: *\nAllow: /\n' + ''.join(f'Disallow: {r}\n' for r in rules)
+        r = robots.parse(text)
+        paths = ['/' + 'a' * 400, '/' + 'a' * 399 + 'X', '/' + 'ab' * 1000]
+        started = time.perf_counter()
+        answers = [r.allows('https://x.lb' + p) for p in paths]
+        elapsed = time.perf_counter() - started
+        self.assertEqual(answers, [True, False, True])
+        self.assertLess(elapsed, 0.05, f'{elapsed * 1000:.1f} ms')
+
+    def test_over_long_rules_and_paths_are_treated_as_disallowed(self):
+        open_rules = robots.parse('User-agent: *\nAllow: /\n')
+        self.assertTrue(open_rules.allows('https://x.lb/' + 'p' * (robots.MAX_PATH_CHARS - 1)))
+        self.assertFalse(open_rules.allows('https://x.lb/' + 'p' * robots.MAX_PATH_CHARS))
+        long_rule = robots.parse('User-agent: *\nAllow: /\nDisallow: /' + 'z' * robots.MAX_RULE_CHARS + '\n')
+        self.assertFalse(long_rule.allows('https://x.lb/products/phone'))
+        fits = robots.parse('User-agent: *\nAllow: /\nDisallow: /' + 'z' * (robots.MAX_RULE_CHARS - 1) + '\n')
+        self.assertTrue(fits.allows('https://x.lb/products/phone'))
+
+
 class SafeWebTests(unittest.TestCase):
     def test_refuses_unsafe_urls_before_sending(self):
         w = web()
@@ -162,6 +215,52 @@ class SafeWebTests(unittest.TestCase):
         with self.assertRaises(FetchError) as ctx:
             w.get('https://alpha.example/meta.json')
         self.assertEqual(ctx.exception.code, 'NOT_PUBLIC')
+
+    def test_ipv6_literal_hosts_ask_a_bracketed_robots_url(self):
+        """#436 (threat model R11): the robots.txt address of an IPv6 literal host keeps its brackets."""
+        seen = []
+
+        def recorder(request):
+            seen.append(str(request.url))
+            if request.url.path == '/robots.txt':
+                return httpx2.Response(200, text='User-agent: *\nDisallow: /private\n')
+            return httpx2.Response(200, text='<html><body>ok</body></html>', headers={'content-type': 'text/html'})
+        asked = []
+
+        def resolver(host, port):
+            asked.append(host)
+            return [host]   # an IP literal resolves to itself, as getaddrinfo answers
+        w = SafeWeb(transport=httpx2.MockTransport(recorder), resolver=resolver, sleep=lambda s: None,
+                    min_interval_s=0, wall_clock=lambda: NOW)
+        host = '2a00:1450:4001:82b::200e'   # a public (global unicast) IPv6 address
+        page = w.get(f'https://[{host}]/products/phone')
+        self.assertEqual(page.status, 200)
+        self.assertEqual(seen, [f'https://[{host}]/robots.txt', f'https://[{host}]/products/phone'])
+        self.assertEqual(asked, [host, host])
+        with self.assertRaises(FetchError) as ctx:
+            w.get(f'https://[{host}]/private/x')
+        self.assertEqual(ctx.exception.code, 'ROBOTS')
+        self.assertEqual(len(seen), 2)
+
+    def test_internal_and_reserved_literals_are_refused_before_any_request(self):
+        """#436: bracketing the robots address does not weaken the address guard. Every internal or reserved
+        literal, IPv4 or IPv6, is refused before a byte is sent, with a stable code: ROBOTS when robots.txt is
+        obeyed (its read is refused, so the host is disallowed for the run) and NOT_PUBLIC when it is not."""
+        literals = ['127.0.0.1', '10.0.0.5', '169.254.169.254', '[::1]', '[fe80::1]', '[fe80::abcd:1234]',
+                    '[fc00::5]', '[fd12:3456:789a::1]', '[::ffff:127.0.0.1]', '[::ffff:10.0.0.5]',
+                    '[::ffff:169.254.169.254]', '[::ffff:93.184.216.34]', '[::]', '[2001:db8::1]']
+        for obey, code in ((True, 'ROBOTS'), (False, 'NOT_PUBLIC')):
+            for literal in literals:
+                with self.subTest(literal=literal, obey_robots=obey):
+                    seen = []
+                    w = SafeWeb(transport=httpx2.MockTransport(lambda r: seen.append(r) or httpx2.Response(200)),
+                                resolver=lambda h, p: [h], sleep=lambda s: None, min_interval_s=0,
+                                obey_robots=obey)
+                    for _ in range(2):   # the second read meets the remembered refusal
+                        with self.assertRaises(FetchError) as ctx:
+                            w.get(f'https://{literal}/latest/meta-data/')
+                        self.assertEqual(ctx.exception.code, code)
+                    self.assertEqual(seen, [])   # nothing reached the wire
 
     def test_robots_redirect_size_challenge_and_caps(self):
         w = web()

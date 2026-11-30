@@ -141,11 +141,22 @@ text change what the model writes.
    ([`catalog.py:639`](../app/scout/catalog.py#L639), [`tools.py:164`](../app/scout/tools.py#L164)), and
    search records only the code. If a later caller passed the reason on, as `tools.py:68` does for other
    errors, shop text would reach the model as an error message.
-6. **R6. A hostile robots.txt can stall a run.** Each `*` in a rule becomes `.*` in a regular expression
-   ([`robots.py:39`](../app/scout/robots.py#L39)), and matching time grows very fast with the number of
-   wildcards. Measured on a team laptop: 4 wildcards against a 200-character path took 3.9 s; 6 wildcards
-   against 400 characters did not finish in 2 minutes. The run's deadline does not interrupt a regular
-   expression. Only hosts the scout may read are affected (directory shops, and admitted buyer links later).
+6. **R6. A hostile robots.txt can stall a run. Fixed in
+   [#437](https://github.com/han33-dotcom/TechScout/issues/437).** Each `*` in a rule used to become `.*` in
+   a backtracking regular expression: 4 wildcards against a 200-character path took 3.9 s on a team laptop,
+   and 6 against 400 characters did not finish in 2 minutes. Matching now splits a rule at its `*` and finds
+   each literal piece once, at its leftmost place after the previous one
+   ([`robots.py:51`](../app/scout/robots.py#L51)), so the time grows only with the rule and path lengths.
+   RFC 9309 semantics are unchanged: longest rule wins, Allow wins a tie, a final `$` anchors the end. A
+   path over 4096 characters, or a rule over 2048, is treated as disallowed
+   ([`robots.py:93`](../app/scout/robots.py#L93)-[`98`](../app/scout/robots.py#L98)). Measured after the
+   fix: `/*a*a*a*a*a*a*X` against 400 characters in about 0.004 ms. Tests in `tests/test_scout.py`
+   (RobotsTests): `test_pathological_wildcards_finish_in_milliseconds` (four hostile rules, three long paths,
+   under 50 ms in total), `test_wildcard_matching_agrees_with_a_reference_matcher` (same answers as the old
+   regular expression on every short rule and path), `test_dollar_anchor_and_literal_dollar` and
+   `test_over_long_rules_and_paths_are_treated_as_disallowed`. Left open: a robots.txt of up to 500 KB can
+   hold tens of thousands of rules, and each page check goes through all of them. That is linear work, not
+   a stall.
 7. **R7. Secrets live on laptops and in GitHub.** The OpenRouter key is in each laptop's `.env`, the ledger
    URL in the shell environment, and CI secrets in GitHub (`catalog.yml`, `catalog-repair.yml`). A
    compromised laptop or a careless paste would leak them. The ledger limits bound the money at risk. No
@@ -172,11 +183,21 @@ text change what the model writes.
     assistant could not finish its review in time" ([`language.py:67`](../app/scout/language.py#L67)). The
     run record does show `budget_denied` on every refused call. Same as
     [Failure Matrix note 3](failure-matrix.md#notes-and-observations).
-11. **R11. IPv6 literal links are refused by accident.** The robots.txt address is built without brackets
-    (`https://::1/robots.txt`, [`web.py:263`](../app/scout/web.py#L263)), so that read fails before anything
-    is sent, with an error code that depends on the resolver (`tool_failure` in the test). Private IPv4
-    literals are reported as `ROBOTS`, because the robots.txt read is refused first, not as `NOT_PUBLIC`.
-    Diagnostics only: nothing is sent in any of these cases.
+11. **R11. IPv6 literal links were refused by accident. Fixed in
+    [#436](https://github.com/han33-dotcom/TechScout/issues/436).** The robots.txt address was built
+    without brackets (`https://::1/robots.txt`), so that read failed with an error code that depended on the
+    resolver (`tool_failure` in the test). It now keeps them (`https://[::1]/robots.txt`,
+    [`web.py:263`](../app/scout/web.py#L263), [`web.py:527`](../app/scout/web.py#L527)); the ledger booking
+    address uses the same helper. The address guard is unchanged: every IPv6 answer must be global unicast
+    and outside the blocked networks ([`web.py:93`](../app/scout/web.py#L93)). Internal and reserved
+    literals, IPv4 or IPv6 (loopback, link-local, unique-local, IPv4-mapped, documentation, unspecified),
+    are now refused with stable codes before any byte is sent: `ROBOTS` when robots.txt is obeyed (its read
+    is refused, so the host is disallowed for the run, as for private IPv4 literals) and `NOT_PUBLIC` when
+    it is not. Tests: `test_internal_and_reserved_literals_are_refused_before_any_request` and
+    `test_ipv6_literal_hosts_ask_a_bracketed_robots_url` (`tests/test_scout.py`, SafeWebTests), and the layer
+    2 test above, which now pins `ROBOTS` for four IPv6 links. Left open: a public IPv4 address written as an
+    IPv4-mapped IPv6 literal (`[::ffff:93.184.216.34]`) is refused as not public. That is safe, and no shop
+    is listed that way.
 12. **R12. Host names reach DNS before a private answer is refused.** The reader resolves a name, then
     refuses it if any answer is private. No connection is made, but the name itself reaches the DNS
     resolver. Directory hosts only today.
