@@ -305,6 +305,12 @@ class CaptureRejectionTest(unittest.TestCase):
         [answer] = self.load(capture())
         self.assertEqual(answer.key['system'], 'chatgpt-search')
 
+    def test_rules_baseline_capture_loads_and_is_blinded(self):
+        [answer] = self.load(capture(system='rules-baseline'))
+        self.assertEqual(answer.key['system'], 'rules-baseline')
+        text = gb.render(answer, 'd-001')
+        self.assertNotIn('rules-baseline', text)
+
     def test_malformed_captures_are_rejected(self):
         bad = [
             {k: v for k, v in capture().items() if k != 'fact_checks'},              # missing key

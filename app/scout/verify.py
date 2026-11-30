@@ -11,6 +11,9 @@ The agent proposes; this module decides what the buyer is told is true.
   similar tier words, used or refurbished markers). It never upgrades a model judgement.
 * Money is Decimal. A delivery total needs a published fee quoted from the same shop.
   Unknown charges stay unknown, never zero. VAT is reported as a gap unless the shop states it.
+* A seller outside the shop directory (a buyer's link admitted through ``extra_hosts``, #368) is never the
+  recommendation (#438): its offer is flagged ``outside_directory``, goes to its own tier ``buyer_listing``
+  (or ``rejected``), is never complete and is ranked after every directory offer.
 """
 from __future__ import annotations
 
@@ -63,9 +66,17 @@ class Final(_M):
 
 
 # ---- what the buyer sees -------------------------------------------------------------------
+# The tier of an offer from a seller outside the shop directory that would otherwise be shown (#438).
+BUYER_LISTING = 'buyer_listing'
+OUTSIDE_SELLER_BASIS = ("the buyer's listing from a seller TechScout has not reviewed: outside the directory, "
+                        'Lebanese location not established')
+OUTSIDE_SELLER_DOWNGRADE = "seller outside the shop directory: shown as the buyer's listing, never as the recommendation"
+TIER_ORDER = {'best': 0, 'alternative': 1, 'unavailable': 2, BUYER_LISTING: 3, 'rejected': 4}
+
+
 @dataclass
 class CheckedOffer:
-    tier: str                       # best | alternative | unavailable | rejected
+    tier: str                       # best | alternative | unavailable | buyer_listing | rejected
     shop: str
     shop_id: str
     title: str
@@ -88,6 +99,8 @@ class CheckedOffer:
     evidence: list[dict] = field(default_factory=list)
     seller_basis: str = ''
     downgrades: list[str] = field(default_factory=list)
+    outside_directory: bool = False  # the buyer's listing from a seller outside the reviewed shop directory (#438):
+                                     # tier buyer_listing or rejected, never complete, never the recommendation
 
     def public(self) -> dict:
         d = asdict(self)
@@ -571,7 +584,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             seller = (f'{shop.name}: Lebanese shop in the reviewed directory'
                       + (f' (shop metadata: {where})' if where else ''))
         else:
-            seller = 'shop is outside the directory; Lebanese location not established'
+            seller = OUTSIDE_SELLER_BASIS
             gaps.append('seller location not established')
         tier = 'best'
         if identity == 'different' or (condition in NOT_NEW and not used_ok) or unmet:
@@ -609,21 +622,32 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
         # Contract v1 (total scope) also needs new condition, the evidenced delivery fee and the VAT position.
         complete = (verified and mode != 'pickup') if listed else (
             confirmed and mode == 'delivery' and total is not None and vat_ok)
+        outside = shop is None
+        if outside:
+            # Buyer contract, "A link to a seller outside the directory" (#438): whatever the model or the checks
+            # above say, an unreviewed seller's offer is never complete and never in a recommendation tier.
+            complete = False
+            if tier != 'rejected':
+                tier = BUYER_LISTING
+            downgrades.append(OUTSIDE_SELLER_DOWNGRADE)
         out.append(CheckedOffer(
             tier=tier, shop=obs.product.shop_name if obs.product else (shop.name if shop else obs.shop_id or ''),
             shop_id=obs.shop_id or '', title=title, variant=vtitle, url=url, price=price, currency=currency,
             in_stock=available, condition=condition, identity=identity, identity_reason=claim.identity_reason,
             delivery_fee=fee, total=total, total_basis=basis, complete=complete, gaps=_dedupe(gaps),
-            requirements=reqs, evidence=evidence_rows, seller_basis=seller, downgrades=downgrades))
-    order = {'best': 0, 'alternative': 1, 'unavailable': 2, 'rejected': 3}
+            requirements=reqs, evidence=evidence_rows, seller_basis=seller, downgrades=downgrades,
+            outside_directory=outside))
+    order = TIER_ORDER
+    # Offers from sellers outside the directory come after every directory offer, whatever their price (#438).
     # Within a tier: offers with an evidenced delivered total, ranked by total; then listed prices with the
     # fee still to confirm, established-new first, ranked by price. Totals and listed prices are never
     # ranked against each other (buyer contract: only comparable totals are ranked).
     if listed:
         flag_price_outliers(out, request.get('category'), same_product=final.request_kind != 'needs')
-        out.sort(key=lambda o: (order[o.tier], not o.complete, o.price if o.price is not None else Decimal('1e9')))
+        out.sort(key=lambda o: (o.outside_directory, order[o.tier], not o.complete,
+                                o.price if o.price is not None else Decimal('1e9')))
         return out
-    out.sort(key=lambda o: (order[o.tier], o.total is None,
+    out.sort(key=lambda o: (o.outside_directory, order[o.tier], o.total is None,
                             (o.total if o.total is not None else Decimal('1e9')),
                             o.condition != 'new', o.price if o.price is not None else Decimal('1e9')))
     return out

@@ -1,0 +1,76 @@
+{
+  "request_id": "E02",
+  "system": "claude-web-search",
+  "captured_at": "2026-11-30T15:58:52Z",
+  "reply_text": "I’ll look up current Lebanese prices for the Redmi Note 14 Pro 8/256 GB.\n\nThe cheapest new listing I found is Xiaomi Lebanon ShopOnline at $262, with Mobileleb and Najem Star Call close behind at $265. All of these are the 4G version (Helio G100 Ultra chip). I didn’t find any Lebanese shop listing the 5G version in 8/256 GB.\n\nShop\tPrice\tWarranty / extras\tNotes\nXiaomi Lebanon ShopOnline\t$262\t25 months warranty, one screen replacement within 7 months, orders via WhatsApp\tSocial media post, so the price may be out of date\nMobileleb\t$265\t1 year\tMarked down from $299, tax included, delivery within 1–3 days\nNajem Star Call\t$265\t2 years\tGlobal version, but listed as out of stock\nPhonefinity\t$279\t2 years warranty plus 6 months screen insurance\tBlack, blue and purple\n961souq\t$325\tNot stated\tMarked down from $360, Midnight Black, in stock [Xiaomi Lebanon ShopOnline on X: \"📱 Redmi Note 14 Pro 4g ✨ 200MP AI Camera +4](https://x.com/Mievery_Lebanon/status/1969449878251004189)\n\nWhich to pick:\n\nMobileleb is the cheapest shop with a live web listing.\nPhonefinity costs $14 more but adds a second year of warranty and screen insurance. That may be the better deal overall.\nIf used is acceptable, a used Redmi Note 14 Pro is listed on OLX for $200 by Star Call in Mar Elias, Beirut. [olx](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-redmi-note/)\n\nBefore you buy:\n\nSeveral of these pages look months old, and prices in Lebanon change often. Message the shop to confirm the price and stock.\nThe 14 Pro is no longer Xiaomi’s newest model. OLX has a Redmi Note 15 Pro 4G 256GB listed at $310, so for about $45 more you could get the newer phone. [olx](https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-redmi-note/)",
+  "offers": [
+    {
+      "shop": "Xiaomi Lebanon ShopOnline",
+      "title": "Redmi Note 14 Pro 4G 8/256 GB",
+      "price": "262",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": "new",
+      "url": "https://x.com/Mievery_Lebanon/status/1969449878251004189"
+    },
+    {
+      "shop": "Mobileleb",
+      "title": null,
+      "price": "265",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": "new",
+      "url": null
+    },
+    {
+      "shop": "Najem Star Call",
+      "title": null,
+      "price": "265",
+      "currency": "USD",
+      "stock_claim": "listed as out of stock",
+      "condition_claim": null,
+      "url": null
+    },
+    {
+      "shop": "Phonefinity",
+      "title": null,
+      "price": "279",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": null,
+      "url": null
+    },
+    {
+      "shop": "961souq",
+      "title": null,
+      "price": "325",
+      "currency": "USD",
+      "stock_claim": "in stock",
+      "condition_claim": null,
+      "url": null
+    },
+    {
+      "shop": "Star Call",
+      "title": "Redmi Note 14 Pro (OLX listing)",
+      "price": "200",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": "used",
+      "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-redmi-note/"
+    }
+  ],
+  "links": [
+    "https://x.com/Mievery_Lebanon/status/1969449878251004189",
+    "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-redmi-note/"
+  ],
+  "screenshot": null,
+  "fact_checks": [
+    {
+      "url": "https://x.com/Mievery_Lebanon/status/1969449878251004189",
+      "checked_at": "2026-11-30T15:59:09Z",
+      "page_price": "262$ (social media post)",
+      "page_stock": null,
+      "lebanese_shop": null
+    }
+  ]
+}

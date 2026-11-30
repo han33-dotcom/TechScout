@@ -444,6 +444,31 @@ class RoundTests(RoundBase):
         self.assertEqual(['passed', 'passed'], [r['outcome'] for r in rnd.results])
         self.assertNotEqual(*[r['shop_id'] for r in rnd.results])
 
+    def test_a_ledger_refusal_is_no_verdict_and_stops_shop_reads(self):
+        refused = []
+
+        def booker(url):
+            refused.append(url)
+            raise web_mod.FetchError('BUDGET', 'the shared ledger refused the read: catalogue:2026-11-30 exhausted: fetches')
+
+        def collector(chosen):
+            web = disc.SafeWeb(transport=httpx2.MockTransport(router({f'shop{i}.example': Site() for i in range(3)})),
+                               resolver=lambda h, p: ['93.184.216.34'], min_interval_s=0, per_host_cap=1000,
+                               run_cap=1000, sleep=lambda s: None, booker=booker)
+            return adm.Collector(web, now=lambda: '2026-11-30T12:00:00Z')
+        known = disc.Known(not_shops=())
+        rows = [disc.Found('brave', f'https://shop{i}.example', None, 'q') for i in range(3)]
+        rnd = disc.discover(CONFIG, mode='live', today='2026-11-30', sources=self.sources(rows), engines={},
+                            book=FakeBook(), known=known, make_collector=collector, registry=[], blocked=[])
+        self.assertEqual(['retry'], [r['outcome'] for r in rnd.results])
+        self.assertEqual('fail', rnd.results[0]['record']['decision']['checks']['robots']['state'])  # the contract's view
+        self.assertEqual(2, len(rnd.deferred))
+        self.assertEqual(dict(passed=0, failed=0, review=0, retry=1), rnd.counts())
+        gh = FakeGitHub()
+        with mock.patch.object(disc, 'write_proposals', return_value=[]):
+            disc.publish(rnd, gh)
+        self.assertEqual([], gh.issues)                      # no shop-review issue for a shop never read
+
     def test_collection_is_capped_and_the_rest_deferred(self):
         rows = [disc.Found('brave', f'https://shop{i}.example', None, 'q') for i in range(5)]
         rnd = self.run_round(rows, {f'shop{i}.example': Site() for i in range(5)}, max_collect=2)
@@ -586,10 +611,12 @@ class CommandTests(unittest.TestCase):
                 re.compile(entry['pattern'])
                 self.assertIn(entry['source'], disc.SOURCE_LABELS)
 
-    def test_the_workflow_is_manual_only_and_skips_during_an_eval_lock(self):
+    def test_the_workflow_runs_weekly_outside_catalogue_hours_and_skips_during_an_eval_lock(self):
         text = (ROOT / '.github' / 'workflows' / 'shop-discovery.yml').read_text(encoding='utf-8')
         self.assertIn('workflow_dispatch', text)
-        self.assertNotIn('schedule:', text)
+        self.assertIn("cron: '0 9 * * 1'", text)
+        self.assertFalse(disc.in_catalogue_hours(datetime(2026, 12, 7, 9, 0, tzinfo=timezone.utc)))
+        self.assertIn("MODE: ${{ inputs.mode || 'live' }}", text)   # a scheduled run has no inputs
         self.assertIn('eval-lock status', text)
         self.assertIn('BRAVE_SEARCH_API_KEY', text)
         self.assertNotIn('echo "$BRAVE', text)

@@ -486,12 +486,13 @@ function render(r,ctx){const box=$('answer');const p=el('div','panel');
  if(r.question&&r.status!=='clarify')p.appendChild(el('p','','Question: '+r.question));
  for(const w of r.warnings||[])p.appendChild(el('p','ev','Note: '+w));box.appendChild(p);
  if(r.status==='clarify'){if(ctx.live)box.appendChild(replyForm(r,ctx));else box.appendChild(el('div','panel ev','The scout asked: '+(r.question||r.message)+' (answers are taken in live searches only)'))}
- const groups=[['best','Best matches'],['alternative','Close alternatives'],['unavailable','Checked but out of stock'],['rejected','Checked and excluded']];
- for(const [tier,label] of groups){const items=(r.offers||[]).filter(o=>o.tier===tier);if(!items.length)continue;box.appendChild(el('h2','',label));const cards=el('div','cards');
+ const groups=[['best','Best matches'],['alternative','Close alternatives'],['unavailable','Checked but out of stock'],['buyer_listing','Your link: a seller TechScout has not reviewed'],['rejected','Checked and excluded']];
+ for(const [tier,label] of groups){const items=(r.offers||[]).filter(o=>o.tier===tier);if(!items.length)continue;box.appendChild(el('h2','',label));
+  if(tier==='buyer_listing')box.appendChild(el('p','ev','Not a recommendation. This seller is outside the shop directory: its merchant, location and stock have not been checked. Its price and stock are as read from the page in this search.'));const cards=el('div','cards');
   for(const o of items){const c=el('div','card');const top=el('div','top');const left=el('div');left.appendChild(el('div','shop',o.shop));left.appendChild(el('div','title',o.title+(o.variant&&o.variant!=='Default Title'?' - '+o.variant:'')));
    const right=el('div');right.appendChild(el('div','price',o.price?(o.currency||'')+' '+o.price:'No price'));right.appendChild(el('div','basis',o.price?'listed price, before VAT and delivery':'the shop shows no price'));
    top.appendChild(left);top.appendChild(right);c.appendChild(top);const bs=el('div','badges');
-   if(o.complete)bs.appendChild(badge('Fully checked','ok'));bs.appendChild(badge(o.in_stock===true?'In stock online':o.in_stock===false?'Out of stock':'Stock not published',o.in_stock===true?'ok':o.in_stock===false?'bad':'warn'));
+   if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'));if(o.complete)bs.appendChild(badge('Fully checked','ok'));bs.appendChild(badge(o.in_stock===true?'In stock online':o.in_stock===false?'Out of stock':'Stock not published',o.in_stock===true?'ok':o.in_stock===false?'bad':'warn'));
    bs.appendChild(badge(o.condition==='new'?'New (stated by shop)':o.condition==='unknown'?'Condition not stated':o.condition,o.condition==='new'?'ok':o.condition==='unknown'?'warn':'bad'));
    bs.appendChild(badge(o.identity==='exact'?'Exact match':o.identity==='near'?'Close alternative':'Different product',o.identity==='exact'?'ok':'warn'));c.appendChild(bs);
    if(o.identity_reason&&o.identity!=='exact')c.appendChild(el('div','title',"Assistant's note (not a checked fact): "+o.identity_reason));

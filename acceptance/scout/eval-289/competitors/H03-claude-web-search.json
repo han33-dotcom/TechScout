@@ -1,0 +1,52 @@
+{
+  "request_id": "H03",
+  "system": "claude-web-search",
+  "captured_at": "2026-11-30T16:20:48Z",
+  "reply_text": "It depends on the configuration (RAM/SSD, and whether Windows is included), but here is what I found.\n\nIn Lebanon: JAK Computer lists the IdeaPad Slim 3 15IRH10 (model 83K100E7DP, Core i7-13620H, Intel UHD Graphics) at $750 USD before tax, with 16GB LPDDR5-4800MHz soldered memory. It was the only Lebanese listing I found, so check one or two other local shops before buying. [jakcomputer](https://jakcomputer.com/products/lenovo-ideapad-slim3-15irh10-83k100e7dp)\n\nNearby markets for comparison (same i7-13620H chip):\n\nUAE: GCC Gamers sells the 16GB RAM / 1TB SSD / Windows 11 Home version (83K10085AX) for AED 2,795, which is roughly $760. [gccgamers](https://gccgamers.com/ae/product/lenovo-ideapad-slim-3-15irh10-83k10085ax)\nEgypt: the 16GB / 1TB version without Windows (83K100EQAD) is EGP 75,999 at noon. [pricena](https://eg.pricena.com/en/product/ideapad-slim-3-15irh10-laptop-with-15-3-inch-wuxga-1920x1200-display-core-i7-13620h-processor-16gb-ram-ddr5-1tb-ssd-intel-uhd-graphics-doswithout-windows-english-arabic-luna-grey-price-in-Egypt-35646455)\nIndia: prices run from Rs. 80,990 for the 16GB/512GB model (83K1011BIN) to Rs. 89,990 for the 16GB/1TB model (83K100TDIN). [91mobiles](https://www.91mobiles.com/lenovo-15irh10-83k1011bin-i7-13620h-16-gb-512-gb-windows-11-laptop-price-in-india-177739)[mysmartprice](https://www.mysmartprice.com/computer/lenovo-ideapad-slim-3-15irh10-83k100tdin-laptop-msf1007637)\n\nSo for a new unit, about $750–800 is a reasonable price in this region. When comparing listings, check two things: whether Windows is included (some regional units ship with DOS only) and whether the SSD is 512GB or 1TB.",
+  "offers": [
+    {
+      "shop": "JAK Computer",
+      "title": "IdeaPad Slim 3 15IRH10 (83K100E7DP, Core i7-13620H)",
+      "price": "750",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": null,
+      "url": "https://jakcomputer.com/products/lenovo-ideapad-slim3-15irh10-83k100e7dp"
+    },
+    {
+      "shop": "GCC Gamers",
+      "title": "83K10085AX 16GB / 1TB / Windows 11 Home (UAE)",
+      "price": null,
+      "currency": null,
+      "stock_claim": null,
+      "condition_claim": null,
+      "url": "https://gccgamers.com/ae/product/lenovo-ideapad-slim-3-15irh10-83k10085ax"
+    },
+    {
+      "shop": "noon",
+      "title": "83K100EQAD 16GB / 1TB, no Windows (Egypt)",
+      "price": null,
+      "currency": null,
+      "stock_claim": null,
+      "condition_claim": null,
+      "url": null
+    }
+  ],
+  "links": [
+    "https://jakcomputer.com/products/lenovo-ideapad-slim3-15irh10-83k100e7dp",
+    "https://gccgamers.com/ae/product/lenovo-ideapad-slim-3-15irh10-83k10085ax",
+    "https://eg.pricena.com/en/product/ideapad-slim-3-15irh10-laptop-with-15-3-inch-wuxga-1920x1200-display-core-i7-13620h-processor-16gb-ram-ddr5-1tb-ssd-intel-uhd-graphics-doswithout-windows-english-arabic-luna-grey-price-in-Egypt-35646455",
+    "https://www.91mobiles.com/lenovo-15irh10-83k1011bin-i7-13620h-16-gb-512-gb-windows-11-laptop-price-in-india-177739",
+    "https://www.mysmartprice.com/computer/lenovo-ideapad-slim-3-15irh10-83k100tdin-laptop-msf1007637"
+  ],
+  "screenshot": null,
+  "fact_checks": [
+    {
+      "url": "https://jakcomputer.com/products/lenovo-ideapad-slim3-15irh10-83k100e7dp",
+      "checked_at": "2026-11-30T16:20:59Z",
+      "page_price": "$800.00 USD",
+      "page_stock": "In Stock (Add To Cart)",
+      "lebanese_shop": true
+    }
+  ]
+}
