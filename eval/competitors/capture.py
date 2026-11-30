@@ -5,7 +5,11 @@ One JSON file per answer:
     {"request_id", "system", "captured_at" (UTC ISO), "reply_text",
      "offers": [{"shop", "title", "price" (string), "currency", "stock_claim", "condition_claim", "url"}],
      "links": [], "screenshot",
-     "fact_checks": [{"url", "checked_at", "page_price", "page_stock", "lebanese_shop"}]}
+     "fact_checks": [{"url", "checked_at", "page_price", "page_stock", "lebanese_shop",
+                      optional "page_text", optional "page_sku"}]}
+
+A fact check may also record the page's own text and the SKU or model code it shows (#478). The blind
+grader then shows graders the passages a claim rests on, under the same size budget as TechScout's pages.
 
 Commands (offline; nothing here opens a network connection):
 
@@ -49,6 +53,8 @@ CURRENCIES = ('USD', 'LBP')
 CAPTURE_KEYS = ('request_id', 'system', 'captured_at', 'reply_text', 'offers', 'links', 'screenshot', 'fact_checks')
 OFFER_KEYS = ('shop', 'title', 'price', 'currency', 'stock_claim', 'condition_claim', 'url')
 FACT_KEYS = ('url', 'checked_at', 'page_price', 'page_stock', 'lebanese_shop')
+FACT_OPTIONAL_KEYS = ('page_text', 'page_sku')
+PAGE_TEXT_MAX_CHARS = 20_000
 
 URL_RE = re.compile(r'https?://[^\s<>"\'\)\]]+')
 NUMBER_RE = re.compile(r'\d[\d,\s]*(?:\.\d+)?')
@@ -149,9 +155,14 @@ def new_capture(request_id: str, system: str, reply_text: str, *, follow_up_repl
 
 
 def fact_check(url: str, *, page_price: str | None, page_stock: str | None, lebanese_shop: bool | None,
-               checked_at: str | None = None) -> dict:
-    return {'url': url, 'checked_at': checked_at or utc_now(), 'page_price': page_price,
-            'page_stock': page_stock, 'lebanese_shop': lebanese_shop}
+               checked_at: str | None = None, page_text: str | None = None, page_sku: str | None = None) -> dict:
+    check = {'url': url, 'checked_at': checked_at or utc_now(), 'page_price': page_price,
+             'page_stock': page_stock, 'lebanese_shop': lebanese_shop}
+    if page_text:
+        check['page_text'] = page_text
+    if page_sku:
+        check['page_sku'] = page_sku
+    return check
 
 
 def operator_notes(reply: str) -> list[str]:
@@ -177,11 +188,11 @@ def _optional_text(value) -> bool:
     return value is None or (isinstance(value, str) and value.strip() != '')
 
 
-def _check_keys(obj, keys, where: str) -> list[str]:
+def _check_keys(obj, keys, where: str, optional=()) -> list[str]:
     if not isinstance(obj, dict):
         return [f'{where}: not an object']
     errors = [f'{where}: missing {k!r}' for k in keys if k not in obj]
-    errors += [f'{where}: unknown key {k!r}' for k in obj if k not in keys]
+    errors += [f'{where}: unknown key {k!r}' for k in obj if k not in keys and k not in optional]
     return errors
 
 
@@ -251,7 +262,7 @@ def validate(capture) -> list[str]:
         checks = []
     for i, check in enumerate(checks):
         where = f'fact_checks[{i}]'
-        keys = _check_keys(check, FACT_KEYS, where)
+        keys = _check_keys(check, FACT_KEYS, where, FACT_OPTIONAL_KEYS)
         errors += keys
         if keys:
             continue
@@ -265,6 +276,11 @@ def validate(capture) -> list[str]:
             errors.append(f'{where}.page_stock: must be the stock as shown, or null')
         if check['lebanese_shop'] not in (True, False, None):
             errors.append(f'{where}.lebanese_shop: must be true, false or null (unclear)')
+        for key in FACT_OPTIONAL_KEYS:
+            if key in check and not (isinstance(check[key], str) and check[key].strip()):
+                errors.append(f'{where}.{key}: when present, must be the text as shown on the page')
+        if len(check.get('page_text') or '') > PAGE_TEXT_MAX_CHARS:
+            errors.append(f'{where}.page_text: longer than {PAGE_TEXT_MAX_CHARS} characters; keep the product text')
     return errors
 
 
