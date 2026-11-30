@@ -462,8 +462,16 @@ def summarize(rows: list[Row]) -> list[dict]:
         out.append(dict(arm=arm, pass_no=pass_no, answers=len(rs), correct=c['correct'], wrong=c['wrong'],
                         unverifiable=c['unverifiable'], no_pick=c['no pick'], judged=judged,
                         strict_rate=None if not judged else round(c['correct'] / judged, 3),
-                        wilson=w, wrong_fields=dict(wrong_fields)))
+                        wilson=w, wrong_fields=dict(wrong_fields),
+                        # Per request: a correct, checkable top pick, over every answer (unverifiable and
+                        # no pick count as not correct). Uncaptured answers are not in `answers`.
+                        correct_of_answers=wilson(c['correct'], len(rs))))
     return out
+
+
+def _per_request(s: dict) -> str:
+    lo, hi = s['correct_of_answers']
+    return f'{s["correct"]}/{s["answers"]} ({lo:.2f}-{hi:.2f})'
 
 
 def _rate(s: dict) -> str:
@@ -480,13 +488,15 @@ def markdown(summary: list[dict], rows: list[Row], crosses: list[dict]) -> str:
            'records and captures; no model calls.', '',
            'Each arm is judged only on its top pick, against the same-day evidence for that page: variant '
            '(or hard ceiling), price and stock. A claim nobody checked counts neither way. Strict rate = '
-           'correct / (correct + wrong), Wilson 95%.', '',
-           '| Arm | Pass | Answers | Correct | Wrong | Unverifiable | No pick | Strict rate (95% CI) | Wrong fields |',
-           '|---|---:|---:|---:|---:|---:|---:|---|---|']
+           'correct / (correct + wrong), Wilson 95%. "Correct top pick per request" counts the same correct '
+           'answers over every answer graded, so an unverifiable pick or no pick counts as not correct.', '',
+           '| Arm | Pass | Answers | Correct | Wrong | Unverifiable | No pick | Strict rate (95% CI) | '
+           'Correct top pick per request (95% CI) | Wrong fields |',
+           '|---|---:|---:|---:|---:|---:|---:|---|---|---|']
     for s in summary:
         wf = ', '.join(f'{k} {v}' for k, v in sorted(s['wrong_fields'].items())) or '-'
         out.append(f'| {s["arm"]} | {s["pass_no"]} | {s["answers"]} | {s["correct"]} | {s["wrong"]} | '
-                   f'{s["unverifiable"]} | {s["no_pick"]} | {_rate(s)} | {wf} |')
+                   f'{s["unverifiable"]} | {s["no_pick"]} | {_rate(s)} | {_per_request(s)} | {wf} |')
     out += ['', 'Pass 2 is the #471 repeat of A and C (a consistency check, not a fresh test). Competitor and '
             'rules-only arms ran once. One Souq Ask AI has no capture for H19 and H20.', '',
             '## Per answer', '',

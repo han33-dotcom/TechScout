@@ -24,7 +24,10 @@ and the [pre-registered threshold](../../../docs/grading/acceptance-threshold.md
   consistent lead, A's speed and its slightly lower misleading count. C costs about 40% less per run.
 - **Post hoc strict re-score:** judged only on what was checked (each arm's top pick, against the
   same-day evidence), TechScout's top picks were right 12 of 12 (A) and 13 of 13 (C) times. The baselines
-  scored 0.25 to 0.83. TechScout's lead holds, though the intervals overlap for some arms.
+  scored 0.25 to 0.83. TechScout's lead holds, though the intervals overlap for some arms. Counted per
+  request (a secondary post hoc view in section 1), A ends with a correct, checkable top pick on 12 of 20
+  requests and C on 13. One Souq search comes much closer here, at 10 of 20: its top picks are often right,
+  and its rubric failures come from the claims around them.
 - **Shortcomings:** 18 holdout answers across both passes and designs were not clean PASSes. Six new
   fix issues were opened under #365 (#473-#478). Four of the seven misleading flags concern claims the
   run's own page supports, which the grading dossier cut off (#478). This does not change the threshold
@@ -58,6 +61,47 @@ to PASS**. Source: [grades/tables.md](grades/tables.md) and [second-pass/tables.
   denominator, not counted as failures.
 - **Baselines ran once.** Their dossiers hold less evidence (section 6), so their misleading counts are
   upper bounds.
+
+### Secondary view (post hoc): requests that ended with a correct, checkable top pick
+
+**Post hoc; rubric v2 above stays the primary score.** This is a second view that is harder to dispute,
+added on 1 Dec after the grades were read. It asks how many of the holdout requests ended with a top pick
+whose variant (or hard ceiling), price and stock the same-day evidence confirms. An unverifiable pick and
+no pick both count as not correct. It uses the correct count from the strict re-score (section 5), but
+divides by every answer graded rather than by the answers that could be checked.
+
+| Arm | Correct, checkable top pick (Wilson 95%) |
+|---|---|
+| TechScout A, pass 1 / pass 2 | **12/20** (0.39-0.78) / 12/20 (0.39-0.78) |
+| TechScout C, pass 1 / pass 2 | **13/20** (0.43-0.82) / 11/20 (0.34-0.74) |
+| One Souq search | 10/20 (0.30-0.70) |
+| One Souq Ask AI | 9/18 (0.29-0.71) |
+| Rules-only baseline | 5/20 (0.11-0.47) |
+| ChatGPT search | 2/20 (0.03-0.30) |
+| Claude web search | 1/20 (0.01-0.24) |
+
+**On this view One Souq comes much closer:** about 10/20, against A's 12/20, and the intervals overlap.
+The reason is that One Souq's top picks are often right. Its search table lists real Lebanese store
+pages, and the best row's price and stock usually match the page. Its rubric failures come from the
+claims around that pick:
+- other listed offers with no evidence,
+- prices or stock the graders could not support,
+- no reasons for the picks,
+- some wrong variants (3 of its 5 wrong top picks here: an M3 iPad for an M4, an 8 GB Vivobook and an
+  SE2425HM),
+- answering clarify and blocker requests instead of asking or explaining.
+
+The general assistants rarely name a checkable Lebanese listing at all.
+
+Read this view with three limits:
+- **A correct refusal scores zero here.** Some holdout requests have no correct top pick at all: H10 and
+  H16 need a clarifying question, and H06 and H12 need an explanation that the product does not exist as
+  asked. Also, H13 and H17 were honest "not in stock" answers that the rubric passed. So TechScout's
+  ceiling on this view is well below 20.
+- **A pick on a request that needed none still counts.** One Souq search gets 2 of its 10 (H10, H12) and
+  Ask AI 3 of its 9 (H06, H10, H12) on requests where the right answer was a question or an explanation.
+- **For TechScout, price and stock are partly circular**, because the card is built from the page the run
+  read. The #307 fact checks agreed on every TechScout pick they also covered (section 5).
 
 ### eval-20 (CONTAMINATED, context only)
 
