@@ -42,6 +42,10 @@ inspection only. Do not restore or extend them on main.
   to page evidence read in the current run. The model proposes; code decides what is true.
 - **Money and time.** Use Decimal money. Never present an unknown amount as zero or invent a
   price. Keep timestamps timezone-aware and normalized to UTC.
+- **Buyer links.** A product link the buyer sends may be read even when its seller is not in the
+  shop directory: that one page and robots.txt, under the same rules. Label the offer as the
+  buyer's listing from an unreviewed seller and never present it as the recommendation. See the
+  [contract](docs/buyer-product-contract.md).
 - **Retrieval.** Respect the shop directory, robots rules and workload limits. Never bypass bot
   challenges. Public website data may be retrieved without retailer permission.
 - **Shop directory.** A shop joins `config/scout-shops.json` only by passing the admission
