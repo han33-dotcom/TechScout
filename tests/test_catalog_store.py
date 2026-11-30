@@ -224,19 +224,19 @@ class HealthChecks(StoreCase):
 
     def test_row_count_priced_share_and_read_status(self):
         self.history()
-        run_id = self.daily(T0, {'alpha': (69, 69), 'beta': (50, 30), 'gamma': (3, 3)},
+        run_id = self.daily(T0, {'alpha': (62, 62), 'beta': (60, 36), 'gamma': (3, 3)},   # alpha: 62 of 90 priced
                             status={'gamma': 'rate_limited'})
         alerts = {(a.shop_id, a.check): a for a in health.check_run(self.store, run_id)}
         self.assertEqual(set(alerts), {('alpha', 'row_count'), ('beta', 'priced_share'), ('gamma', 'read_status')})
-        self.assertEqual(alerts['alpha', 'row_count'].value, 69)
+        self.assertEqual(alerts['alpha', 'row_count'].value, 62)
         self.assertEqual(alerts['beta', 'priced_share'].value, 60.0)
         self.assertEqual(alerts['gamma', 'read_status'].value, 'rate_limited')
         line = json.loads(alerts['alpha', 'row_count'].line())
-        self.assertEqual(line, dict(shop_id='alpha', check='row_count', value=69, run_id=run_id))
+        self.assertEqual(line, dict(shop_id='alpha', check='row_count', value=62, run_id=run_id))
 
     def test_exactly_seventy_percent_and_twenty_points_do_not_alert(self):
         self.history()
-        run_id = self.daily(T0, {'alpha': (70, 49), 'beta': (50, 39)})   # alpha: 70% rows, 20 points; beta: 22 points
+        run_id = self.daily(T0, {'alpha': (90, 63), 'beta': (50, 39)})   # alpha: 70% priced, 20 points; beta: 22 points
         alerts = health.check_run(self.store, run_id)
         self.assertEqual([(a.shop_id, a.check) for a in alerts], [('beta', 'priced_share')])
         run_id = self.daily(T0 + timedelta(hours=1), {'beta': (50, 41)}, trigger='manual')
@@ -270,6 +270,34 @@ class HealthChecks(StoreCase):
         manifest = json.loads((out / cs.MANIFEST).read_text(encoding='utf-8'))
         self.assertEqual(manifest['shops']['walled']['fetched_at'], read_at.isoformat())
 
+    def test_unpriced_rows_dropping_with_steady_priced_rows_is_no_alert(self):   # #375, after #356
+        self.history(shops={'compuline': (974, 360), 'itworks': (4215, 2700), 'mediatech': (5614, 2143),
+                            'sbeity': (2098, 1040)})
+        run_id = self.daily(T0, {'compuline': (378, 378), 'itworks': (2905, 2905), 'mediatech': (2143, 2143),
+                                 'sbeity': (1040, 1040)})
+        self.assertEqual(health.check_run(self.store, run_id), [])
+
+    def test_a_real_drop_in_priced_rows_still_alerts(self):
+        self.history(shops={'mediatech': (5614, 2143), 'sbeity': (1040, 1040)})
+        run_id = self.daily(T0, {'mediatech': (1400, 1400), 'sbeity': (2098, 700)})   # more rows, fewer priced
+        alerts = {(a.shop_id, a.check): a for a in health.check_run(self.store, run_id)}
+        self.assertEqual(set(alerts), {('mediatech', 'row_count'), ('sbeity', 'row_count'), ('sbeity', 'priced_share')})
+        self.assertEqual(alerts['mediatech', 'row_count'].value, 1400)
+        self.assertEqual(alerts['sbeity', 'row_count'].value, 700)
+        self.assertIn('1400 priced rows (1400 rows in all) against a 7-day median of 2143 priced rows',
+                      alerts['mediatech', 'row_count'].detail)
+        self.assertEqual(json.loads(alerts['mediatech', 'row_count'].line()),
+                         dict(shop_id='mediatech', check='row_count', value=1400, run_id=run_id))
+
+    def test_budget_stopped_and_skipped_reads_raise_no_size_alert(self):
+        self.history(shops={'alpha': (100, 90), 'beta': (50, 50), 'walled': (3768, 2513), 'gamma': (80, 80)})
+        run_id = self.daily(T0, {'alpha': (12, 3), 'beta': (5, 0), 'walled': (40, 1), 'gamma': (80, 80)},
+                            status={'alpha': 'budget', 'beta': 'stopped', 'walled': 'skipped'})
+        alerts = health.check_run(self.store, run_id)
+        # budget and stopped are read_status alerts only; skipped (nightly_refresh false, #364) is none
+        self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
+                         [('alpha', 'read_status', 'budget'), ('beta', 'read_status', 'stopped')])
+
     def test_history_older_than_seven_days_is_not_the_baseline(self):
         self.daily(T0 - timedelta(days=8), {'alpha': (1000, 1000)})
         self.daily(T0 - timedelta(days=1), {'alpha': (100, 100)})
@@ -289,6 +317,22 @@ class HealthChecks(StoreCase):
         self.assertEqual([(a.shop_id, a.check) for a in alerts], [(None, 'run_deadline')])
         manual = self.daily(T0 + timedelta(hours=2), {'alpha': (1, 1)}, trigger='manual', minutes=300)
         self.assertEqual(health.check_run(self.store, manual), [])
+        # A scheduled run started after 06:00 Beirut (a late or proving run) is left to the watchdog.
+        afternoon = self.daily(T0 + timedelta(hours=13), {'alpha': (1, 1)}, minutes=150)
+        self.assertEqual(health.check_run(self.store, afternoon), [])
+
+    def test_automatic_run_today(self):
+        now = T0 + timedelta(hours=1)
+        self.assertIsNone(health.automatic_run_today(self.store, now))
+        self.daily(T0 - timedelta(days=1), {'alpha': (1, 1)})                      # yesterday's
+        self.daily(T0 - timedelta(minutes=30), {'alpha': (1, 1)}, trigger='manual')  # today, but manual
+        self.assertIsNone(health.automatic_run_today(self.store, now))
+        started = self.store.begin(mode='daily', trigger='schedule', now=T0)        # started, not finished
+        self.assertEqual(health.automatic_run_today(self.store, now)['run_id'], started)
+        later = self.daily(T0 + timedelta(minutes=30), {'alpha': (1, 1)})
+        self.assertEqual(health.automatic_run_today(self.store, now + timedelta(hours=2))['run_id'], started)
+        self.assertNotEqual(later, started)
+        self.assertIsNone(health.automatic_run_today(self.store, T0 + timedelta(days=1)))
 
     def test_summer_deadline_follows_beirut_time(self):
         summer = datetime(2027, 7, 1, 1, 0, tzinfo=timezone.utc)   # 04:00 Beirut (UTC+3)
@@ -391,6 +435,25 @@ class CommandLine(StoreCase):
                 os.environ[cs.ENV] = old
 
 
+class AutomaticToday(StoreCase):
+    def run_cli(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = health.main(argv, store=self.store)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_guard_exit_codes(self):
+        now = datetime.now(timezone.utc)
+        code, out, _ = self.run_cli(['automatic-today'])
+        self.assertEqual((code, json.loads(out)['run_id']), (0, None))
+        self.store.begin(mode='daily', trigger='manual', now=now)
+        self.assertEqual(self.run_cli(['automatic-today'])[0], 0)
+        run_id = self.store.begin(mode='daily', trigger='schedule', now=now)
+        code, out, _ = self.run_cli(['automatic-today'])
+        self.assertEqual((code, json.loads(out)['run_id']), (health.ALREADY_RAN_EXIT, run_id))
+        self.assertNotIn('://', out)
+
+
 class EvalLocks(StoreCase):
     """The evaluation window (#324): no catalogue runs or publishing while a lock is active."""
 
@@ -477,7 +540,24 @@ class EvalLocks(StoreCase):
         self.assertEqual(len(health.check_deadline(self.store, after + timedelta(days=1))), 1)
 
 
+def trigger_for(event_name: str, trigger_input: str | None) -> str:
+    """The workflow's TRIGGER expression, evaluated the way Actions does for these operands."""
+    return 'schedule' if (event_name == 'schedule' or trigger_input == 'timer') else 'manual'
+
+
 class Workflow(unittest.TestCase):
+    def test_trigger_mapping(self):
+        text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
+        self.assertIn("TRIGGER: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') "
+                      "&& 'schedule' || 'manual' }}", text_)
+        self.assertEqual(trigger_for('schedule', None), 'schedule')            # GitHub's backup cron
+        self.assertEqual(trigger_for('workflow_dispatch', 'timer'), 'schedule')  # the outside timer
+        self.assertEqual(trigger_for('workflow_dispatch', 'manual'), 'manual')
+        self.assertEqual(trigger_for('workflow_dispatch', None), 'manual')
+        # Every reader of the trigger knows only 'schedule' and 'manual': no third value to handle.
+        self.assertEqual(cs.TRIGGERS, ('schedule', 'manual'))
+
+
     def test_eval_lock_skips_the_run_cleanly(self):
         text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
         self.assertLess(text_.index('eval-lock status'), text_.index('catalog_store begin'))
@@ -490,11 +570,27 @@ class Workflow(unittest.TestCase):
         self.assertIn("if: env.LEDGER_SET == 'true'", text_)
         for step in ('Start the run', 'Download the latest snapshots', 'Refresh the shops'):
             block = text_[text_.index(step):]
-            self.assertIn("if: steps.lock.outputs.locked == 'false'", block.split('- name:')[0] + block[:400])
+            self.assertIn("if: steps.once.outputs.go == 'true'", block.split('- name:')[0] + block[:400])
+        guard = text_[text_.index("Has today's automatic run already started?"):]
+        guard = guard[:guard.index('- name:')]
+        self.assertIn("if: steps.lock.outputs.locked == 'false'", guard)   # a locked run never reaches it
+        self.assertIn('catalog_health automatic-today', guard)
+        self.assertIn('"$code" -eq 4', guard)
+        self.assertIn('if [ "$TRIGGER" != "schedule" ]; then echo "go=true"', guard)   # manual runs always go
+        self.assertLess(text_.index('eval-lock status'), text_.index('catalog_health automatic-today'))
+        self.assertLess(text_.index('catalog_health automatic-today'), text_.index('catalog_store begin'))
+        self.assertIn('group: catalogue-refresh', text_)
+        self.assertIn('cancel-in-progress: false', text_)
 
     def test_schedule_inputs_and_secret_handling(self):
         text_ = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'catalog.yml').read_text(encoding='utf-8')
-        self.assertIn("cron: '17 1 * * *'", text_)
+        self.assertIn("cron: '47 1 * * *'", text_)       # backup to the outside timer at 01:17 UTC (#372)
+        self.assertIn("cron: '15 4 * * *'", text_)
+        self.assertNotIn("'17 9 30 11 *'", text_)
+        self.assertIn("github.event.schedule == '47 1 * * *'", text_)
+        self.assertIn('options: [manual, timer]', text_)
+        # The Worker (ops/catalog-timer) finds its run by this run-name: "Catalogue (timer, daily)".
+        self.assertIn("format('Catalogue ({0}, {1})', inputs.trigger, inputs.mode)", text_)
         self.assertIn('workflow_dispatch', text_)
         self.assertIn('options: [daily, catch-up]', text_)
         self.assertIn('python-version: "3.11"', text_)

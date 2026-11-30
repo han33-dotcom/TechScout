@@ -7,12 +7,21 @@ check              alert when                                                   
 =================  ==================================================================  ================
 ``read_status``    a shop ended the run failed, rate-limited or in another non-ok      the status
                    state (``skipped`` is not an alert)
-``row_count``      a shop's rows are under 70% of its median over the previous 7 days  the row count
+``row_count``      a shop's priced rows are under 70% of their median over the         the priced row
+                   previous 7 days (unpriced rows are not counted, #375)               count
 ``priced_share``   a shop's priced share is more than 20 points under that median      the share, in %
 ``run_deadline``   the scheduled run had not finished by 06:00 Beirut                  finish time, or
                                                                                        "unfinished" /
                                                                                        "not started"
 =================  ==================================================================  ================
+
+Only a shop read this run (status ``ok``, a fresh snapshot) is judged on size and price share. A shop
+skipped by the nightly run (``nightly_refresh: false``, #364), stopped by its budget (``budget``) or by
+the evaluation lock (``stopped``), or failed carries an earlier file or a partial read: it raises at most
+``read_status``, and the baseline uses fresh snapshots only.
+
+The size check counts priced rows because unpriced listings come and go with the reader: since #356 the
+catalogue drops them, which shrank some shops' rows by half with no fewer priced products (#375).
 
 Every alert comment carries one JSON line, the contract the repair agent (#311) reads::
 
@@ -22,6 +31,9 @@ Commands::
 
     python -m app.scout.catalog_health check --run <run_id>   after publish
     python -m app.scout.catalog_health deadline               the 06:00 Beirut watchdog
+    python -m app.scout.catalog_health automatic-today        exit 4 when today's automatic run exists
+
+An automatic run has trigger ``schedule``: GitHub's cron or the outside timer (#372).
 
 Alerts are posted with ``GITHUB_TOKEN`` to ``GITHUB_REPOSITORY``; without a token they are only
 printed. An alert already on the issue (same shop, check and run) is not posted again.
@@ -42,11 +54,12 @@ import urllib.request
 from app.scout.catalog_store import CatalogStore, StoreError, as_utc, is_fresh, redact, utcnow, ENV
 
 LABEL = 'catalogue-health'
-ROW_SHARE = 0.70          # rows under 70% of the 7-day median
+ROW_SHARE = 0.70          # priced rows under 70% of the 7-day median
 PRICED_DROP = 20.0        # priced share down by more than 20 points
 WINDOW = timedelta(days=7)
 DEADLINE = time(6, 0)     # Beirut wall-clock time
 OK_STATUSES = {'ok', 'skipped'}
+ALREADY_RAN_EXIT = 4      # `automatic-today`: today's automatic run already exists
 
 try:
     from zoneinfo import ZoneInfo
@@ -88,18 +101,19 @@ def beirut_midnight(now: datetime) -> datetime:
 
 
 def baseline(store: CatalogStore, run: dict) -> dict[str, dict]:
-    """Each shop's medians over fresh snapshots from the 7 days before this run (this run excluded)."""
+    """Each shop's medians over fresh snapshots from the 7 days before this run (this run excluded):
+    ``priced`` (priced rows) and ``share`` (priced share in %, None without rows)."""
     since = run['started_at'] - WINDOW
-    rows: dict[str, list[int]] = {}
+    priced: dict[str, list[int]] = {}
     shares: dict[str, list[float]] = {}
     for s in store.snapshots(since=since):
         if s.run_id == run['run_id'] or not s.fresh or s.started_at >= run['started_at']:
             continue
-        rows.setdefault(s.shop_id, []).append(s.row_count)
+        priced.setdefault(s.shop_id, []).append(s.priced_count)
         if s.row_count:
             shares.setdefault(s.shop_id, []).append(100.0 * s.priced_count / s.row_count)
-    return {shop: dict(rows=median(values), share=median(shares[shop]) if shares.get(shop) else None)
-            for shop, values in rows.items()}
+    return {shop: dict(priced=median(values), share=median(shares[shop]) if shares.get(shop) else None)
+            for shop, values in priced.items()}
 
 
 def check_run(store: CatalogStore, run_id: str) -> list[Alert]:
@@ -119,22 +133,37 @@ def check_run(store: CatalogStore, run_id: str) -> list[Alert]:
     base = baseline(store, run)
     for snap in store.snapshots(run_id=run_id):
         b = base.get(snap.shop_id)
-        if not snap.fresh or not b:
+        if not snap.fresh or not b:   # not read this run (skipped, budget, stopped, failed): no size alerts
             continue
-        if snap.row_count < ROW_SHARE * b['rows']:
-            alerts.append(Alert(snap.shop_id, 'row_count', snap.row_count, run_id,
-                                f"{snap.row_count} rows against a 7-day median of {b['rows']:g} "
-                                f'(alert under {ROW_SHARE:.0%}).'))
+        if snap.priced_count < ROW_SHARE * b['priced']:
+            alerts.append(Alert(snap.shop_id, 'row_count', snap.priced_count, run_id,
+                                f"{snap.priced_count} priced rows ({snap.row_count} rows in all) against a 7-day "
+                                f"median of {b['priced']:g} priced rows (alert under {ROW_SHARE:.0%})."))
         if snap.row_count and b['share'] is not None:
             share = round(100.0 * snap.priced_count / snap.row_count, 1)
             if b['share'] - share > PRICED_DROP:
                 alerts.append(Alert(snap.shop_id, 'priced_share', share, run_id,
                                     f"{share:.1f}% of rows priced against a 7-day median of {b['share']:.1f}% "
                                     f'(alert when down more than {PRICED_DROP:g} points).'))
-    if run['trigger'] == 'schedule' and run['finished_at'] and run['finished_at'] > deadline_for(run['started_at']):
+    # A scheduled run started after 06:00 Beirut (a late or proving run) is the watchdog's business, not an alert
+    # of its own: the watchdog has already reported that day's missing run.
+    deadline = deadline_for(run['started_at'])
+    if (run['trigger'] == 'schedule' and run['finished_at'] and run['finished_at'] > deadline
+            and run['started_at'] < deadline):
         alerts.append(Alert(None, 'run_deadline', run['finished_at'].isoformat(), run_id,
                             'The scheduled run finished after 06:00 Beirut.'))
     return alerts
+
+
+def automatic_run_today(store: CatalogStore, now: datetime | None = None) -> dict | None:
+    """Today's (Beirut date) automatic run, started or finished, or None.
+
+    The outside timer (#372) and GitHub's backup cron both start automatic runs; the second one skips."""
+    now = as_utc(now) or utcnow()
+    today = now.astimezone(BEIRUT).date()
+    todays = [r for r in store.runs(since=beirut_midnight(now)) if r['trigger'] == 'schedule'
+              and r['started_at'].astimezone(BEIRUT).date() == today]
+    return todays[-1] if todays else None   # runs() lists newest first: the day's first run
 
 
 def check_deadline(store: CatalogStore, now: datetime | None = None) -> list[Alert]:
@@ -244,12 +273,19 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None, githu
     p = sub.add_parser('deadline')
     p.add_argument('--issue', type=int)
     p.add_argument('--dry-run', action='store_true')
+    sub.add_parser('automatic-today', help=f'exit {ALREADY_RAN_EXIT} when today\'s automatic run already exists')
     args = parser.parse_args(argv)
     url = None
     try:
         store = store or CatalogStore.from_env()
         url = store.url
         store.create()
+        if args.command == 'automatic-today':
+            run = automatic_run_today(store)
+            print(json.dumps(dict(run_id=run['run_id'], started_at=run['started_at'].isoformat(),
+                                  finished_at=run['finished_at'].isoformat() if run['finished_at'] else None)
+                             if run else dict(run_id=None)))
+            return ALREADY_RAN_EXIT if run else 0
         if args.command == 'check':
             alerts = check_run(store, args.run)
             since = store.run(args.run)['started_at'] - timedelta(hours=1)

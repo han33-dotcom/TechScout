@@ -163,6 +163,82 @@ class LebaneseEvidenceTests(unittest.TestCase):
         self.assertIsNone(cap.lebanese_verdict(e))
 
 
+class OperatorNoteTests(unittest.TestCase):
+    def test_runner_notes_are_rejected(self):
+        for note in ('[Searched the web, read 4 pages]', '[Query 2 (broadened): https://gamma.example/s?q=x]'):
+            with self.subTest(note=note):
+                errors = cap.validate(capture(reply_text=note + '\n\n' + REPLY))
+                self.assertTrue(any('operator note' in e for e in errors), errors)
+
+    def test_markers_and_markdown_links_are_allowed(self):
+        text = cap.reply_with_follow_up('Which budget?', '[Gamma Store](https://gamma.example/p) has it.\n' + REPLY)
+        self.assertEqual(cap.validate(capture(reply_text=text)), [])
+        blocked = cap.new_capture('D99', 'chatgpt-search', cap.no_answer('captcha', 'challenge page'),
+                                  captured_at=NOW)
+        self.assertEqual(cap.validate(blocked), [])
+
+
+class SheetTests(unittest.TestCase):
+    REQUESTS = [{'id': 'S01', 'category': 'phone', 'text': 'Cheapest new Scout X 128GB?'},
+                {'id': 'S02', 'category': 'audio', 'text': 'بدي سماعات جديدة'},
+                {'id': 'S03', 'category': 'tablet', 'text': 'Can you recommend a tablet?'}]
+    TERMS = {'S01': {'q': 'scout x 128gb', 'sort': 'price_asc'}, 'S02': {'q': 'headphones', 'max': 50},
+             'S03': {'q': 'tablet'}}
+
+    def test_arm_order_rotates(self):
+        self.assertEqual(cap.arm_order(0), list(cap.SYSTEMS))
+        self.assertEqual(cap.arm_order(1)[0], cap.SYSTEMS[1])
+        self.assertEqual(cap.arm_order(4), list(cap.SYSTEMS))
+        firsts = {cap.arm_order(i)[0] for i in range(4)}
+        self.assertEqual(firsts, set(cap.SYSTEMS))
+
+    def test_urls(self):
+        self.assertEqual(cap.onesouq_search_url({'q': 'scout x', 'max': 300, 'sort': 'price_asc'}),
+                         'https://onesouqlb.com/search.php?q=scout+x&max=300&stock=1&sort=price_asc')
+        self.assertEqual(cap.onesouq_ai_url('Under $800?'),
+                         'https://onesouqlb.com/search.php?q=Under+%24800%3F&ai=1')
+
+    def test_sheet_keeps_text_and_marks_clarify(self):
+        sheet = cap.build_sheet(self.REQUESTS, self.TERMS, {'S03'})
+        self.assertIn('Cheapest new Scout X 128GB?', sheet)
+        self.assertIn('بدي سماعات جديدة', sheet)
+        s03 = sheet.split('## 3. S03')[1]
+        self.assertIn('clarify: record the reply and stop', s03)
+        self.assertNotIn(cap.FOLLOW_UP, s03)
+        self.assertIn(cap.FOLLOW_UP, sheet.split('## 1. S01')[1].split('## 2.')[0])
+
+    def test_sheet_refuses_gaps(self):
+        with self.assertRaises(ValueError):
+            cap.build_sheet(self.REQUESTS, {'S01': {'q': 'x'}}, set())
+        with self.assertRaises(ValueError):
+            cap.build_sheet(self.REQUESTS, self.TERMS, {'S09'})
+
+    def test_terms_cover_the_289_requests(self):
+        """Request files only; no expectations file is read."""
+        req_dir = ROOT / 'acceptance' / 'scout' / 'requests'
+        requests = cap.load_request_files([req_dir / f for f in ('eval-20.json', 'holdout-10.json', 'holdout-10b.json')])
+        terms = json.loads((ROOT / 'eval' / 'competitors' / 'onesouq-terms-289.json').read_text(encoding='utf-8'))['terms']
+        self.assertEqual(len(requests), 40)
+        self.assertEqual(sorted(terms), sorted(r['id'] for r in requests))
+        for rid, t in terms.items():
+            self.assertTrue(t['q'].strip(), rid)
+            self.assertLessEqual(set(t), {'q', 'max', 'sort'}, rid)
+        sheet = cap.build_sheet(requests, terms, {'E11', 'H10', 'H16'})
+        self.assertEqual(sheet.count('\n## '), 40)
+
+    def test_dry_run_captures_load_in_the_blind_grader(self):
+        import glob
+        import sys
+        sys.path.insert(0, str(ROOT))
+        from eval import grade_blind
+        reqs = grade_blind.load_requests([ROOT / 'acceptance' / 'scout' / 'requests' / 'development.json'])
+        answers = grade_blind.load_captures(sorted(glob.glob(str(ROOT / 'eval' / 'competitors' / 'dry-run' / '*.json'))),
+                                            reqs)
+        self.assertEqual(len(answers), 8)
+        for a in answers:
+            grade_blind.render(a, 'T1')  # raises if a system name would remain
+
+
 class CommandTests(unittest.TestCase):
     def run_main(self, *argv):
         out = io.StringIO()

@@ -1,0 +1,207 @@
+{
+ "contract": 1,
+ "shop_id": "phonehub",
+ "name": "PhoneHub",
+ "origin": "https://phonehublb.com",
+ "provenance": "One Souq store list, 29 Nov 2026",
+ "provenance_key": "onesouq-2026-11-29",
+ "provenance_url": "https://onesouqlb.com/store/77-phonehub",
+ "checked_at": "2026-11-30T10:37:04Z",
+ "pages": [
+  {
+   "url": "https://phonehublb.com/",
+   "sha256": "f4914da3d455a273aa5e74fe11af93bcc993e440ed4873ccbe3ce85446fc4804",
+   "read_at": "2026-11-30T10:37:09Z"
+  },
+  {
+   "url": "https://phonehublb.com/policies/shipping-policy",
+   "sha256": "bd0dd29cf88df27255fffa8b1961a31c960ee8c3e56aff3ec5df46e0669473fb",
+   "read_at": "2026-11-30T10:37:10Z"
+  },
+  {
+   "url": "https://phonehublb.com/pages/contact",
+   "sha256": "619981ef102be0efc1d5af3aa4906e0425c568c6f835639ead00add6e063d392",
+   "read_at": "2026-11-30T10:37:12Z"
+  },
+  {
+   "url": "https://phonehublb.com/policies/privacy-policy",
+   "sha256": "1ac62138228e0dca81bd103253b9ca9a8fdb36ced8ae4289f07cbb8e624c372e",
+   "read_at": "2026-11-30T10:37:14Z"
+  },
+  {
+   "url": "https://phonehublb.com/policies/refund-policy",
+   "sha256": "17e3a073ff0074e8ec819ae0ee1885c58bf89b3fe943c1689ccb6a85385dd2e9",
+   "read_at": "2026-11-30T10:37:17Z"
+  },
+  {
+   "url": "https://phonehublb.com/policies/terms-of-service",
+   "sha256": "b15ba9fc6b7ecd4ca2b8a6150caf4aa4b31693e072af4531d1d6fad937dd5552",
+   "read_at": "2026-11-30T10:37:18Z"
+  },
+  {
+   "url": "https://phonehublb.com/policies/contact-information",
+   "sha256": "c993bb7613f1d333da4ff01f1fa5c892ee99f36d9326d2b0ae1ef14adfb9b2b4",
+   "read_at": "2026-11-30T10:37:20Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "GB",
+  "city": "Gravesend",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://phonehublb.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://phonehublb.com/",
+    "quote": "+961 71555017",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://phonehublb.com/",
+    "quote": "ases, chargers, audio & more — all month long. Shop the sale Visit our store Hadath, Baabda · Lebanon Get directions Top categories Best seller Studio Lights Sh",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://phonehublb.com/policies/shipping-policy",
+    "quote": "+961 71555017",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://phonehublb.com/policies/shipping-policy",
+    "quote": "you shop with us. 1. Delivery Areas We deliver all over Lebanon, including: Beirut & Greater Beirut Mount Lebanon South Lebanon North Lebanon Bekaa and other a",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://phonehublb.com/pages/contact",
+    "quote": "+961 71 555 017",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://phonehublb.com/pages/contact",
+    "quote": "in minutes during business hours. Chat on WhatsApp Visit Us PhoneHub Lebanon Beirut, Hadath, Main Road, Santa Maria Plaza, Near Hawilo, Lebanon Business Hours M",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://phonehublb.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://phonehublb.com/",
+    "quote": "Skip to content 🚚 Free delivery over $70 ⚡ Same-day delivery in Beirut 📍 Pickup available in",
+    "where": "text"
+   },
+   {
+    "url": "https://phonehublb.com/policies/shipping-policy",
+    "quote": "Skip to content 🚚 Free delivery over $70 ⚡ Same-day delivery in Beirut 📍 Pickup available in",
+    "where": "text"
+   },
+   {
+    "url": "https://phonehublb.com/pages/contact",
+    "quote": "Skip to content 🚚 Free delivery over $70 ⚡ Same-day delivery in Beirut 📍 Pickup available in",
+    "where": "text"
+   },
+   {
+    "url": "https://phonehublb.com/policies/privacy-policy",
+    "quote": "Skip to content 🚚 Free delivery over $70 ⚡ Same-day delivery in Beirut 📍 Pickup available in",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 500,
+  "in_categories": 41,
+  "sample": [
+   {
+    "url": "https://phonehublb.com/products/hoco-ew93-true-wireless-earbuds-bluetooth-6-0",
+    "title": "HOCO EW93 True Wireless Earbuds – Bluetooth 6.0 In-Ear TWS"
+   },
+   {
+    "url": "https://phonehublb.com/products/hoco-ew95-true-wireless-earbuds-bluetooth-6-0",
+    "title": "HOCO EW95 True Wireless Earbuds – Bluetooth 6.0 Half In-Ear TWS"
+   },
+   {
+    "url": "https://phonehublb.com/products/kaku-ksc-1109-true-wireless-earbuds-bluetooth-5-3",
+    "title": "KAKU KSC-1109 True Wireless Earbuds – Bluetooth 5.3 TWS"
+   },
+   {
+    "url": "https://phonehublb.com/products/lito-lt-t12-tws-wireless-earbuds-bluetooth-5-4",
+    "title": "LITO LT-T12 TWS Wireless Earbuds – Bluetooth 5.4, 10mm Drivers"
+   },
+   {
+    "url": "https://phonehublb.com/products/boya-by-v1-wireless-lavalier-mic-lightning-compatible-ios-devices",
+    "title": "BOYA BY-V1 Wireless Lavalier Mic | Lightning Compatible | iOS Devices"
+   }
+  ],
+  "readable_sample": 0
+ },
+ "errors": [],
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "41 products in our categories (minimum 30)"
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, id and name are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

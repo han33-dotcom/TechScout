@@ -203,7 +203,8 @@ python -m unittest tests.test_scout -v       # offline: synthetic shops, scripte
 ### Daily catalogue store (#304)
 
 The shop indexes in `var/scout-catalog/` are refreshed every day by the `Catalogue` workflow
-(`.github/workflows/catalog.yml`, 01:17 UTC, 03:17 Beirut in winter) and kept in the team's private
+(`.github/workflows/catalog.yml`, 01:17 UTC, 03:17 Beirut in winter, started by the outside timer in
+`ops/catalog-timer` with GitHub's cron at 01:47 UTC as a backup, #372) and kept in the team's private
 catalogue database on Neon, separate from the ledger. Each run downloads the latest snapshots, runs
 `python -m app.scout.catalog refresh`, uploads every shop file as a snapshot of the run
 (`app/scout/catalog_store.py`: gzip-compressed, SHA-256 of the exact file, row and priced counts), runs
@@ -225,12 +226,14 @@ came from in `var/scout-catalog/_snapshot.json`. The writer login alone can `pub
 `unpin <run_id>` and `prune`.
 
 **Health alerts** (`app/scout/catalog_health.py`) are comments on the pinned issue labelled
-`catalogue-health`: a shop that ended failed or rate-limited (`read_status`), rows under 70% of the
-shop's 7-day median (`row_count`), a priced share more than 20 points under its median
+`catalogue-health`: a shop that ended failed or rate-limited (`read_status`), priced rows under 70% of
+the shop's 7-day median of priced rows (`row_count`; unpriced rows are not counted, #375), a priced share more than 20 points under its median
 (`priced_share`), and a scheduled run not finished by 06:00 Beirut (`run_deadline`, checked by the
 workflow's 04:15 UTC watchdog). Each comment carries one JSON line, the contract the repair agent
 (#311) reads: `{"shop_id", "check", "value", "run_id"}`, where `shop_id` is null for the whole run.
-An alert already on the issue for the same shop, check and run is not posted again.
+An alert already on the issue for the same shop, check and run is not posted again. Only shops read this
+run (status `ok`) are judged on size and share: a shop skipped by `nightly_refresh: false`, stopped by
+its budget or the evaluation lock, or failed raises at most `read_status`.
 
 A manual run: Actions → Catalogue → Run workflow, mode `daily` or `catch-up`, or
 `gh workflow run catalog.yml -f mode=daily`.
