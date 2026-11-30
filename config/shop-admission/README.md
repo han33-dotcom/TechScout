@@ -45,6 +45,10 @@ freeze is enforced locally and by the team; do not merge additions during a lock
 
 ## Adding a shop
 
+Candidates are found by hand or by the weekly [shop discovery agent](../../docs/shop-discovery.md) (#434), which
+runs these same steps: it calls `collect` and `decide`, proposes passing shops in an on-trial PR and opens a
+`shop-review` issue for each failure.
+
 1. `collect` writes the record. If it passes, add the shop to the registry with `"trial": true` and
    `"provenance"` set to the record's `provenance_key`, in a PR linked to #310. CI re-runs the contract and
    re-reads each quoted page.

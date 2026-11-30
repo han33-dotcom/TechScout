@@ -28,8 +28,9 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.scout.agent import (RunResult, _final_phase, _spend, _usage, fallback_final, snapshot,
+from app.scout.agent import (CLAIMS_WARNING, RunResult, _final_phase, _spend, _usage, fallback_final, snapshot,
                              unsupported_amounts)
+from app.scout.claims import unsupported_claims
 from app.scout.language import detect, t
 from app.scout.catalog import ShopSearch
 from app.scout.evidence import Evidence, normalize
@@ -397,9 +398,12 @@ class ScoutPipeline:
             if team and message:
                 bad = unsupported_amounts(message, [c for c in cards if c.tier != 'rejected'] + over_budget(cards),
                                           request)
+                claims = unsupported_claims(message, cards, request, evidence, tools.shops)
                 if bad:
                     ctx.warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
-                else:
+                if claims:
+                    ctx.warnings.append(CLAIMS_WARNING + '; '.join(claims))
+                if not bad and not claims:
                     # The orchestrator's words introduce the answer; the checked cards below stay authoritative.
                     text = message.rstrip() + '\n\n' + t('checked_listings', lang) + '\n' + text
         text = link_note + text + unchecked_note(tools.unchecked, {c.url.split('?')[0] for c in cards}, lang)

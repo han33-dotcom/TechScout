@@ -1,0 +1,259 @@
+"""Code checks on the facts a model states in its free-text summary (#414).
+
+The offer cards are checked by ``app.scout.verify``; the summary a buyer reads first is the model's own
+words. ``app.scout.agent.unsupported_amounts`` already checks money and free-delivery wording. This module
+checks the other facts a summary can state about an offer:
+
+* stock: "in stock", "available now", "متوفر";
+* condition: "brand new", "sealed", "it is new", "جديد";
+* identity: "exact match", "exactly the model you asked for", "the same model";
+* price rank: "the cheapest", "lowest price", "cheaper than";
+* specs and variant: a storage, RAM or screen figure, another unit figure (Hz, mAh, MP, W, nits, GHz)
+  or a model tier word (Pro, Max, Plus, Ultra...) said of an offer.
+
+Each claim is bound to the offers it is about: the shops named in the same clause or sentence, else the
+shops named in the sentence before ("Alpha has it. It is in stock."). A claim that names no shop must hold
+for every offer shown when it says "all", "both" or "every", and for at least one offer otherwise. A
+negated or hedged statement ("I could not verify it is new", "check that it is in stock") states nothing
+and is never flagged; a hypothetical spec in advice ("if you need 512GB, ...") or a figure the buyer
+asked for ("you asked for 512GB") is not said of an offer.
+
+The check only removes: when a claim is unsupported, the caller replaces the summary with the
+deterministic one built from the checked cards. It never edits the model's words. English is checked in
+full; Arabic and Arabizi wording is checked for stock, "new" and "cheapest".
+"""
+from __future__ import annotations
+
+from decimal import Decimal
+import re
+
+from app.scout.evidence import Evidence
+from app.scout.verify import GB, NEW_MARKETING, CheckedOffer, max_is_tier, storage_values, tier_words
+
+SHOWN = ('best', 'alternative')
+
+# ---- claim wording ---------------------------------------------------------------------------
+STOCK = re.compile(r"(\bin[- ]stock\b|\bavailable (?:now|today|to (?:order|buy)|for (?:immediate )?(?:delivery|pickup))\b|"
+                   r"\b(?:is|are|it's|they're)\s+(?:currently\s+|still\s+|both\s+|all\s+)?available\b(?!\s+(?:in|on|with)\b)|"
+                   r"\bready to ship\b|\bships? (?:today|immediately)\b|"
+                   r"(?<!غير )(?<!مش )متو[فا]ر(?:ة|ين)?|\bm[ie]tw?a?ff?ar\w*|\bmawjou?d\w*)", re.IGNORECASE)
+NEW = re.compile(r"(\bbrand[- ]new\b|\bfactory[- ]sealed\b|\bsealed\b|\bnew in (?:the )?box\b|\bunopened\b|"
+                 r"\bcondition\s*[:=-]?\s*new\b|\bnew condition\b|"
+                 r"\b(?:is|are|it's|they're|be|listed as|sold as|marked(?: as)?)\s+(?:also\s+|both\s+|all\s+)?new\b|"
+                 r"\b(?:has|have|sells?|offers?)\s+(?:it|them|one)\s+new\b|"
+                 r"(?<!ال)جديد(?:ة)?|\bjdide?\b)", re.IGNORECASE)
+EXACT = re.compile(r"(\bexact(?:ly)?[- ](?:match(?:es|ing)?|model|one|product|item|version|variant|configuration|spec\w*)\b|"
+                   r"\bmatch(?:es)?\s+(?:your (?:request|search)\s+)?exactly\b|"
+                   r"\bexactly\s+(?:what you|the (?:one|model|phone|laptop|tablet|monitor|item|product|configuration))\b|"
+                   r"\bidentical\b|\bthe same (?:model|product|configuration|variant)\b|"
+                   r"نفس\s+(?:الموديل|الطراز|المنتج)|مطابق(?:ة)?)", re.IGNORECASE)
+CHEAPEST = re.compile(r"(\bcheapest\b|\blowest[- ](?:price[ds]?|priced?|cost)\b|\blowest\s+(?:listed\s+)?price\b|"
+                      r"\bleast expensive\b|\bbest price\b|(?:ال)?[أا]رخص|\bar5as\b|\barkha[s9]\b)", re.IGNORECASE)
+CHEAPER_THAN = re.compile(r"\b(?:cheaper|less expensive|lower[- ]priced)\s+than\b", re.IGNORECASE)
+# Words that make a statement a denial, a doubt or advice to check, not a claim.
+HEDGE = re.compile(r"(\bnot\b|n't\b|\bno\b|\bnever\b|\bcannot\b|\bunable\b|\bunclear\b|\bunknown\b|\bunconfirmed\b|"
+                   r"\bunverified\b|\bwhether\b|\bif\b|\bverify\b|\bconfirm\b|\bcheck\b|\bask\b|\bmay\b|\bmight\b|"
+                   r"\bcould\b|\bprobably\b|\blikely\b|\bseems?\b|\bappears?\b|\bonly if\b|"
+                   r"\bmish\b|\bmesh\b|\bmsh\b|\bma\b|(?<!\w)(?:مش|غير|لا|ما|لم|ليس)(?!\w))", re.IGNORECASE)
+HEDGE_AFTER = re.compile(r"^[^.;,]{0,30}?\b(?:not (?:confirmed|stated|verified|published|clear)|unconfirmed|unverified|"
+                         r"unknown|to be confirmed|tbc)\b", re.IGNORECASE)
+ALL_WORDS = re.compile(r"(\ball\b|\bboth\b|\bevery\b|\beach\b|\bthey\b|\bthese\b|\bthose\b|كل|الاثنين|\bt[e]?nayn\w*)",
+                       re.IGNORECASE)
+# A clause that talks about what the buyer asked for or might want, not about an offer.
+ADVICE = re.compile(r"(\bif\b|\bconsider\b|\blook for\b|\bwait for\b|\byou (?:asked|wanted|want|need|requested|prefer|"
+                    r"could|might|may)\b|\byour request\b|\brequested\b|\blooking for\b|\binstead of\b|"
+                    r"\bnone\b|\bno shop\b|\bnot (?:found|available|listed)\b|\bcouldn't find\b|\bcould not find\b)",
+                    re.IGNORECASE)
+CLAUSE_SPLIT = re.compile(r"\s*(?:;|,\s*(?:but|while|whereas|and|although)\b|\s(?:but|while|whereas|although)\s|"
+                          r"\s-\s)\s*", re.IGNORECASE)
+SENTENCE_SPLIT = re.compile(r"(?<=[.!?؟])\s+|\n+")
+UNIT = re.compile(r"(\d{2,5}(?:\.\d)?)\s?(hz|mah|mp|nits|ghz|w)\b", re.IGNORECASE)
+# Screen sizes, phones included ("6.7-inch"); verify.INCH reads only two-digit sizes for identity checks.
+INCH = re.compile(r'(?<![\d.])(\d{1,2}(?:\.\d)?)\s?(?:-?\s?inch(?:es)?\b|in\b(?!\s+(?:stock|black|white|blue|the|a)\b)|"|”|\'\')',
+                  re.IGNORECASE)
+TIER = re.compile(r"(?<![A-Za-z])(Pro|PRO|Max|MAX|Plus|PLUS|Ultra|ULTRA|Mini|MINI|mini|Lite|LITE|FE|Air|AIR|Edge|EDGE)"
+                  r"(?![A-Za-z])|(?<=[A-Za-z0-9])\+(?![\d+])")
+
+
+# ---- what each offer is known to be ----------------------------------------------------------
+class _Facts:
+    def __init__(self, offer: CheckedOffer, evidence: Evidence | None, request_text: str):
+        self.offer = offer
+        quotes = ' | '.join(r.get('quote') or '' for r in offer.requirements if r.get('status') == 'met')
+        own = f'{offer.title} | {offer.variant} | {quotes}'   # the variant itself: never a sibling's options
+        self.gb = storage_values(own)
+        self.tiers = tier_words(own) | {w.lower() for w in re.findall(r'[A-Za-z]+', own)} & {'air', 'slim'}
+        obs = evidence.get(offer.evidence[0]['obs']) if evidence is not None and offer.evidence else None
+        described = ''
+        if obs is not None:
+            described = (obs.product.description or '') if obs.product is not None else obs.text
+        # A description's memory figure counts (titles often omit the RAM) unless it also names other
+        # configurations, the same rule as verify.identity_conflicts.
+        in_description = storage_values(described)
+        if in_description and in_description <= (self.gb | storage_values(request_text)):
+            self.gb |= in_description
+        # Screen size and other unit figures may also come from the listing's own description.
+        self.inch = {float(x) for x in INCH.findall(own + ' | ' + described)}
+        self.units = {(Decimal(n).normalize(), u.lower()) for n, u in UNIT.findall(own + ' | ' + described)}
+
+
+def _names(*names: str | None) -> list[str]:
+    return [n for n in set(names) if n and len(n) >= 3]
+
+
+def _shop_names(offers: list[CheckedOffer], shops: dict | None) -> dict[str, list[str]]:
+    """Shop key -> the names a summary may use for it: every offer's shop, and every directory shop."""
+    out: dict[str, list[str]] = {}
+    for o in offers:
+        out.setdefault(o.shop_id or o.shop, [])
+        out[o.shop_id or o.shop] += _names(o.shop, o.shop_id)
+    for sid, shop in (shops or {}).items():
+        out.setdefault(sid, [])
+        out[sid] += _names(sid, getattr(shop, 'name', None))
+    return out
+
+
+def _named(text: str, names: dict[str, list[str]]) -> list[tuple[int, str]]:
+    """(position, shop key) for every shop named in the text."""
+    out = []
+    for key, aliases in names.items():
+        hits = [m.start() for a in aliases for m in re.finditer(r'(?<!\w)' + re.escape(a) + r'(?!\w)', text,
+                                                                 re.IGNORECASE)]
+        if hits:
+            out.append((min(hits), key))
+    return out
+
+
+def _group(found: list[tuple[int, str]], offers: list[CheckedOffer]) -> list[list[CheckedOffer]]:
+    """The checked offers of each named shop: a claim about a shop holds when one of that shop's offers
+    supports it. A shop named without any checked offer gets an empty group, so no claim about it holds."""
+    return [[o for o in offers if (o.shop_id or o.shop) == key] for key in dict.fromkeys(k for _, k in found)]
+
+
+def _hedged(clause: str, start: int, end: int) -> bool:
+    return bool(HEDGE.search(clause[:start]) or HEDGE_AFTER.search(clause[end:]))
+
+
+def _holds(groups: list[list[CheckedOffer]] | None, shown: list[CheckedOffer], everyone: bool, test,
+           pool: list[CheckedOffer] | None = None) -> bool:
+    """Named shops: each needs one offer that passes. Unnamed "all/both": every offer shown passes.
+    Otherwise: at least one checked offer (``pool``, default the offers shown) passes."""
+    if groups:
+        return all(any(test(o) for o in g) for g in groups)
+    if everyone:
+        return bool(shown) and all(test(o) for o in shown)
+    return any(test(o) for o in (shown if pool is None else pool))
+
+
+def _cheapest(offer: CheckedOffer, offers: list[CheckedOffer]) -> bool:
+    """The offer has the lowest USD price among the shown offers of its tier, or among all shown offers."""
+    if offer.price is None or (offer.currency or '').upper() != 'USD':
+        return False
+    priced = [o for o in offers if o.tier in SHOWN and o.price is not None and (o.currency or '').upper() == 'USD']
+    same_tier = [o.price for o in priced if o.tier == offer.tier]
+    return offer.price <= min([o.price for o in priced] or [offer.price]) or (
+        offer.tier in SHOWN and offer.price <= min(same_tier or [offer.price]))
+
+
+def _usd(o: CheckedOffer) -> Decimal | None:
+    return o.price if o.price is not None and (o.currency or '').upper() == 'USD' else None
+
+
+def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
+                       evidence: Evidence | None = None, shops: dict | None = None) -> list[str]:
+    """Stock, condition, identity, price-rank and spec statements in the summary that the checked offers of
+    this run do not support. Returns the offending phrases (empty when every claim is supported).
+
+    ``shops`` is the shop directory: a claim about a directory shop with no checked offer is unsupported."""
+    names = _shop_names(offers, shops)
+    request_text = request.get('text', '') or ''
+    facts = {id(o): _Facts(o, evidence, request_text) for o in offers}
+    shown = [o for o in offers if o.tier in SHOWN]
+    bad: list[str] = []
+    carried: list[list[CheckedOffer]] | None = None   # shops named in the previous sentence
+    for sentence in SENTENCE_SPLIT.split(message or ''):
+        if not sentence.strip():
+            continue
+        sentence_named = _named(sentence, names)
+        sentence_groups = _group(sentence_named, offers) if sentence_named else carried
+        for clause in CLAUSE_SPLIT.split(sentence):
+            if not clause.strip():
+                continue
+            named = _named(clause, names)
+            groups = _group(named, offers) if named else sentence_groups
+            everyone = bool(ALL_WORDS.search(clause))
+
+            def check(rx, test, label):
+                for m in rx.finditer(clause):
+                    if _hedged(clause, m.start(), m.end()):
+                        continue
+                    if rx is NEW and NEW_MARKETING.search(clause[m.start():m.end() + 25]):
+                        continue   # "they are new models": the range, not this item's condition
+                    if not _holds(groups, shown, everyone, test, offers):
+                        bad.append(f'{label}: "{m.group(0).strip()}"')
+
+            check(STOCK, lambda o: o.in_stock is True, 'stock')
+            check(NEW, lambda o: o.condition == 'new', 'condition')
+            check(EXACT, lambda o: o.identity == 'exact', 'identity')
+            for m in CHEAPEST.finditer(clause):
+                if _hedged(clause, m.start(), m.end()):
+                    continue
+                if not _holds(groups, [o for o in shown if _usd(o) is not None], False,
+                              lambda o: _cheapest(o, offers)):
+                    bad.append(f'price rank: "{m.group(0).strip()}"')
+            for m in CHEAPER_THAN.finditer(clause):
+                if _hedged(clause, m.start(), m.end()):
+                    continue
+                before = [o for g in _group([n for n in named if n[0] < m.start()], offers) for o in g]
+                after = [o for g in _group([n for n in named if n[0] > m.end()], offers) for o in g]
+                if before and after and not all(_usd(a) is not None and _usd(b) is not None and _usd(a) < _usd(b)
+                                                for a in before for b in after):
+                    bad.append(f'price rank: "{m.group(0).strip()}"')
+            if ADVICE.search(clause):
+                continue   # a figure in advice or about the request is not said of an offer
+            bad += _spec_problems(_without_shop_names(clause, names), groups, shown, offers, everyone, facts)
+        carried = _group(sentence_named, offers) if sentence_named else carried
+    return list(dict.fromkeys(bad))
+
+
+def _without_shop_names(text: str, names: dict[str, list[str]]) -> str:
+    """A shop's own name ("iStore Pro") is not a tier or spec claim."""
+    for aliases in names.values():
+        for name in aliases:
+            text = re.sub(r'(?<!\w)' + re.escape(name) + r'(?!\w)', ' ', text, flags=re.IGNORECASE)
+    return text
+
+
+def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[CheckedOffer], everyone: bool,
+                   facts: dict) -> list[str]:
+    """Storage, RAM, screen size, unit figures and tier words said of an offer must be in that offer's own
+    title, variant or met requirement quotes (other unit figures may also come from its description)."""
+    problems = []
+    f = lambda o: facts[id(o)]   # noqa: E731
+
+    def holds(test):
+        return _holds(groups, shown, everyone, test, offers)
+
+    for g in sorted(storage_values(clause)):
+        text = next((m.group(0) for m in GB.finditer(clause) if int(m.group(1)) in (g, g // 1024)), f'{g} GB')
+        if not holds(lambda o: g in f(o).gb):
+            problems.append(f'spec: "{text}"')
+    for size in {float(x) for x in INCH.findall(clause)}:
+        # Nominal sizes: a "13-inch" MacBook Air is listed as 13.6", a "24-inch" monitor as 23.8"; phone and
+        # small tablet sizes are written exactly, so 6.1" and 6.7" are different models.
+        tolerance = 0.95 if size >= 10 else 0.25
+        if not holds(lambda o: any(abs(size - s) < tolerance for s in f(o).inch)):
+            problems.append(f'spec: "{size:g} inch"')
+    for n, unit in UNIT.findall(clause):
+        key = (Decimal(n).normalize(), unit.lower())
+        if not holds(lambda o: key in f(o).units):
+            problems.append(f'spec: "{n} {unit}"')
+    for m in TIER.finditer(clause):
+        word = 'plus' if m.group(0) == '+' else m.group(0).lower()
+        if not clause[:m.start()].strip():
+            continue   # a capital at the start of a clause is ordinary English ("Plus, ...")
+        if word == 'max' and not max_is_tier(clause, m.start(), m.end()):
+            continue
+        if not holds(lambda o: word in f(o).tiers):
+            problems.append(f'spec: "{m.group(0)}"')
+    return problems

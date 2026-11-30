@@ -1,0 +1,25 @@
+name: Shop suggestion
+description: Suggest a Lebanese electronics shop for the weekly discovery agent (#434)
+title: "[Shop suggestion] "
+labels: ["shop-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        The weekly shop discovery agent reads open issues with this label and takes only the web addresses
+        from them. Each suggested shop is checked by the admission contract (config/shop-admission/README.md)
+        like any other candidate: shops that pass are proposed on trial in a pull request; others get a
+        shop-review issue. Close this issue once the shop has been checked.
+  - type: input
+    id: website
+    attributes:
+      label: Shop website
+      description: The shop's own site, for example https://example.com.lb
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it sells and how you know it
+      description: Optional. Categories (phones, laptops, tablets, monitors, headphones), city, how you found it.

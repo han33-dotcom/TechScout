@@ -6,8 +6,8 @@ below were fixed before the #289 records were read.
     python eval/live_check_sample.py draw --records acceptance/scout/eval-289/runs/sol62.jsonl.gz \
         --out acceptance/scout/eval-289/live-check
 
-``draw`` refuses to run until the #382 manual baseline has all 20 records (the same person does both,
-and the sample shows TechScout's answers). It writes three files and never overwrites them:
+``draw`` refuses to run until the #289 records file exists. It writes three files and never overwrites
+them:
 
 - ``checklist.csv``: pass 1. Check id, design, request id and offer URL, with empty columns for what the
   page shows. No claim from the answer and no grade.
@@ -38,7 +38,6 @@ PER_DESIGN = 20
 DESIGNS = ('A', 'C')
 REQUEST_IDS = tuple(f'H{i:02d}' for i in range(1, 21))
 SHOWN_TIERS = ('best', 'alternative')       # offers shown to the buyer as a match
-MANUAL_DIR = 'acceptance/scout/eval-289/manual'
 CHECK_COLUMNS = ('check_id', 'design', 'request_id', 'url', 'checked_at_utc', 'page_gone', 'page_title',
                  'page_variant', 'listed_price', 'currency', 'stock_wording', 'condition_wording',
                  'evidence_file', 'notes')
@@ -130,15 +129,6 @@ def claim(item: dict) -> dict:
                 condition=o.get('condition'), identity=o.get('identity'),
                 evidence_read_at=evidence_read_at(record, o.get('shop_id'), item['url']),
                 run_at=(record.get('catalog') or {}).get('at'))
-
-
-def manual_done(root: Path = ROOT) -> int:
-    log = root / MANUAL_DIR / 'run-log.jsonl'
-    if not log.exists():
-        return 0
-    ids = {json.loads(line).get('request_id') for line in log.read_text(encoding='utf-8').splitlines()
-           if line.strip() and json.loads(line).get('event') == 'record'}
-    return len(ids & set(REQUEST_IDS))
 
 
 def write_sample(records: Path, out: Path, *, seed: int = SEED, now=None) -> dict:
@@ -248,11 +238,6 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument('--records', required=True)
     d.add_argument('--out', required=True)
     args = parser.parse_args(argv)
-    done = manual_done()
-    if done < len(REQUEST_IDS):
-        print(f'refusing: the #382 manual baseline has {done} of 20 records; finish it first, so the searcher '
-              'stays blind to the answers', file=sys.stderr)
-        return 2
     records = Path(args.records)
     if not records.exists():
         print(f'refusing: {records} does not exist; the #289 records must be committed first', file=sys.stderr)

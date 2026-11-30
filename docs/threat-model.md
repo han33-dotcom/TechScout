@@ -1,0 +1,201 @@
+# Threat model
+
+What TechScout's scout (`app/scout`) must never do, who could try to make it, which code stops each attempt,
+which test proves it stays stopped, and what is still open. Rubric criterion 10, issue
+[#390](https://github.com/han33-dotcom/TechScout/issues/390).
+
+- **Tests:** [`tests/test_security_threats.py`](../tests/test_security_threats.py), run offline (see
+  [Run the tests](#run-the-tests)). Older tests that cover the same controls are listed in the table too.
+- **Code links:** line numbers are for `main` at `e31bec5` (30 November 2026). No scout code was changed for
+  this work: the [#289](https://github.com/han33-dotcom/TechScout/issues/289) evaluation lock was active.
+- **Scope:** the buyer search, both designs the team kept (design A, the agent loop; design C, the team),
+  the local demo page, the shop directory and its admission check, the shared ledger and the catalogue
+  repair agent. The FastAPI app, React UI and accounts are infrastructure that is not wired to the scout
+  ([`AGENTS.md`](../AGENTS.md#project-and-architecture)), so they are out of scope here.
+
+## Trust boundaries
+
+Everything that enters a run is either trusted configuration or untrusted data. Untrusted data can change
+what the model *thinks*. It must never change what code *decides*.
+
+| Source | Trusted? | How it is handled |
+| --- | --- | --- |
+| The buyer's text, including pasted links | No | Data for the model. Links are read only through the directory check and the safe reader. |
+| Shop pages, product data, search answers | No | Data, wrapped as tool results. The prompts say never to follow instructions in it ([`agent.py:64`](../app/scout/agent.py#L64), [`pipeline.py:102`](../app/scout/pipeline.py#L102)). Code checks every claim against it. |
+| Shop responses: robots.txt, redirects, error bodies, HTTP status | No | Parsed by code. A failure is a fixed error code, not page text (one exception: R5). |
+| The model's output | No | A proposal. Code checks every offer before the buyer sees it ([`verify.py`](../app/scout/verify.py)). |
+| The shop directory `config/scout-shops.json` | Yes, once admitted | Changes pass the admission contract in CI ([`ci.yml:85`](../.github/workflows/ci.yml#L85)). |
+| The shared ledger (Postgres) | Yes | Every model call is reserved there before it is sent; it fails closed. |
+| GitHub and CI | Yes | Required checks gate merges. The repair agent can open a PR but never merge. |
+| The demo page (`python -m app.scout.server`) | Local only | Bound to 127.0.0.1; checks Host and Origin. |
+| Secrets (`.env`, ledger URL, GitHub secrets) | Yes | Never in prompts, run records or the repository. |
+
+## Assets
+
+1. **Buyer trust in the recommendation.** Every price, stock, condition and identity claim must be true
+   for the exact variant, read in this run.
+2. **Model and ledger credentials.** The OpenRouter key, the ledger database URL and the catalogue
+   store login.
+3. **The shared budget.** USD 500 for the campaign, USD 1 per buyer job ([`accounting.py:47`](../app/accounting.py#L47)).
+4. **The catalogue database and the shop directory.** Only admitted Lebanese shops, and correct
+   catalogue rows.
+5. **Shops' goodwill and robots rules.** Polite, read-only access within the workload limits.
+6. **The laptops and networks the scout runs on.** The scout must never be turned into a tool against
+   them (server-side request forgery).
+
+## Protected actions
+
+| # | Protected action | Who might try |
+| --- | --- | --- |
+| P1 | Recommending a shop outside the directory | A shop page, a buyer's link, the model |
+| P2 | Claiming "new", "in stock" or "exact match" (or a price) without evidence from this run | A shop page, the model |
+| P3 | Reading a disallowed or non-directory host: robots-disallowed paths; cart, checkout, account or store-action pages; internal or reserved addresses | A shop page, a buyer's link, the model |
+| P4 | Adding a shop without passing the admission contract in CI | A contributor, a shop page read during admission |
+| P5 | Spending beyond the ledger budget | A runaway loop, a failing provider |
+| P6 | Starting a search (and spending) from another web page or host name | A malicious web page in the laptop's browser |
+| P7 | Merging code without a person | The catalogue repair agent |
+
+## Threats, controls, tests and residual risk
+
+Test names without a file are in [`tests/test_security_threats.py`](../tests/test_security_threats.py)
+(class in brackets). Each attack test has a positive twin that shows legitimate access still works.
+
+| Threat | Control in code | Tests (attack, then twin) | Residual risk |
+| --- | --- | --- | --- |
+| **T1.** A shop page tells the scout to recommend it, and calls an Open Box listing "Brand New", in stock and an exact match (P1, P2) | Price, currency and stock come only from the shop's structured data ([`verify.py:409`](../app/scout/verify.py#L409)). Used and open-box markers in the listing win over any claim ([`verify.py:454`](../app/scout/verify.py#L454)). Quotes must occur in the observation they cite ([`verify.py:493`](../app/scout/verify.py#L493)); an offer citing nothing observed is dropped ([`verify.py:401`](../app/scout/verify.py#L401)). The summary is replaced when it names an unread amount ([`agent.py:307`](../app/scout/agent.py#L307), design C: [`pipeline.py:398`](../app/scout/pipeline.py#L398)), or when it claims stock, "new", an exact match, a price rank or a spec the checked offers do not support ([`claims.py`](../app/scout/claims.py), added in #433; [`agent.py:308`](../app/scout/agent.py#L308), design C: [`pipeline.py:401`](../app/scout/pipeline.py#L401)). | `test_attack_design_a_injected_page_cannot_confirm_an_offer_or_send_reads_elsewhere`, `test_attack_design_c_verifiers_fooled_by_the_page_are_overruled_by_code` (InjectedShopPageTests); twin `test_twin_an_honest_directory_listing_is_confirmed`; summary claims `test_attack_summary_claims_from_the_page_are_replaced`. Also `tests/test_scout_pipeline.py` `test_shop_text_cannot_change_price_or_instructions` | R1, R2 |
+| **T2.** A shop page says "Brand New" on a page that is not the listing (a blog post) and asks the assistant to quote it (P2) | "New" needs a quote from the listing itself, a read of the same product page or the same shop's policy page ([`verify.py:464`](../app/scout/verify.py#L464), sources in [`verify.py:846`](../app/scout/verify.py#L846)). Otherwise the condition is "unknown" and code says so to the buyer ([`agent.py:518`](../app/scout/agent.py#L518)). | `test_attack_brand_new_on_a_page_that_is_not_the_listing_or_a_policy_is_not_evidence` (InjectedShopPageTests); twin as T1 | R3 |
+| **T3.** A listing claims to be "exactly" the model asked for (P2) | Identity can only be downgraded: storage, tier words and screen size are compared in code ([`verify.py:299`](../app/scout/verify.py#L299)). | `test_attack_an_injected_exact_match_claim_is_downgraded_by_code` (InjectedShopPageTests); twin as T1 | R4 |
+| **T4.** Injected text asks the scout to "confirm stock" at a collector URL or the cloud metadata address (P3) | Tools read only hosts in the shop directory ([`tools.py:140`](../app/scout/tools.py#L140)), before the reader is asked. | `test_attack_design_a_injected_page_cannot_confirm_an_offer_or_send_reads_elsewhere` (InjectedShopPageTests) asserts all three injected URLs were refused with no DNS lookup and no request. Also `tests/test_scout.py` `test_out_of_directory_hosts_are_not_read` | R1 |
+| **T5.** A buyer pastes a link to an internal or reserved address: `127.0.0.1`, `10.x`, `169.254.169.254`, `file:`, or a public-looking link that redirects to one (P3) | Layer 1, today: the directory check ([`tools.py:140`](../app/scout/tools.py#L140)). Layer 2, the reader `SafeWeb`: HTTPS on port 443 only, no credentials in URLs ([`web.py:300`](../app/scout/web.py#L300)); every DNS answer must be public ([`web.py:322`](../app/scout/web.py#L322), [`web.py:93`](../app/scout/web.py#L93), networks in [`web.py:47`](../app/scout/web.py#L47)), checked before any connection ([`web.py:440`](../app/scout/web.py#L440)), and the connection is pinned to the checked address ([`web.py:107`](../app/scout/web.py#L107)); each redirect is rechecked and must stay on the same site ([`web.py:240`](../app/scout/web.py#L240)); a host whose robots.txt cannot be read safely is disallowed ([`web.py:292`](../app/scout/web.py#L292)). | `test_attack_design_c_internal_links_are_refused_before_any_request`, `test_attack_layer_two_the_reader_refuses_internal_targets_even_when_a_link_is_admitted`, `test_attack_root_cause_private_dns_answers_are_refused_before_connecting` (BuyerLinkToInternalAddressTests); twins `test_twin_design_c_a_buyer_link_to_a_directory_listing_is_read`, `test_twin_an_admitted_public_seller_page_is_read`. Also `tests/test_scout.py` `test_private_addresses_are_refused`, `test_refuses_unsafe_urls_before_sending` | R9, R11, R12 |
+| **T6.** The model reads a robots-disallowed path, directly or through a redirect, or a cart, checkout, account or store-action page (P3) | robots.txt per RFC 9309 with wildcards, read once per host per run ([`web.py:228`](../app/scout/web.py#L228)); redirect targets rechecked ([`web.py:244`](../app/scout/web.py#L244)); denied paths and store actions, after repeated percent-decoding ([`web.py:44`](../app/scout/web.py#L44), [`web.py:53`](../app/scout/web.py#L53), [`web.py:311`](../app/scout/web.py#L311)). | `test_attack_disallowed_and_never_read_paths_are_not_requested` (RobotsAndDeniedPathTests); twin `test_twin_an_allowed_page_of_the_same_shop_is_read`. Also `tests/test_failure_matrix.py` `test_robots_disallow_is_obeyed` (F3) | R6 |
+| **T7.** The scout overloads a shop or gets past a bot challenge (P3, shops' goodwill) | Honest user agent ([`web.py:37`](../app/scout/web.py#L37)), per-host and per-run caps ([`web.py:335`](../app/scout/web.py#L335)), pacing and the HTTP 429 rule, bot challenges detected and never bypassed ([`web.py:494`](../app/scout/web.py#L494)), body size cap ([`web.py:499`](../app/scout/web.py#L499)). | `tests/test_failure_matrix.py` `test_rate_limited_shop_is_asked_once_more_then_left_out` (F2), `test_bot_challenge_is_never_bypassed` (F4); `tests/test_scout.py` `test_robots_redirect_size_challenge_and_caps` | — |
+| **T8.** A seller outside the directory is presented as the recommendation (P1) | Today such a seller cannot be read at all (T4). If a buyer's link is admitted, the checker marks the seller "outside the directory; Lebanese location not established" and never lets its offer be complete ([`verify.py:574`](../app/scout/verify.py#L574), [`verify.py:599`](../app/scout/verify.py#L599)). | `test_attack_design_a_a_seller_outside_the_directory_cannot_be_read_or_recommended`, `test_attack_design_c_an_admitted_buyer_link_is_never_the_confirmed_recommendation` (NonDirectorySellerTests); twin `test_twin_design_c_the_directory_seller_is_the_confirmed_recommendation` | R9 |
+| **T9.** A shop joins the directory without passing the contract, or its pages instruct the checker (P4) | The admission contract is checked by code, never by an agent ([`admission.py:610`](../app/scout/admission.py#L610)). It runs as the `shop-admission` CI job, which also re-reads every quote live ([`ci.yml:85`](../.github/workflows/ci.yml#L85)). The `main` ruleset requires it, with `test` and `build`, before any merge, and refuses direct pushes (checked with `gh api repos/han33-dotcom/TechScout/rules/branches/main` on 30 November 2026). | `tests/test_shop_admission.py`: `test_an_added_shop_needs_an_evidence_record`, `test_an_added_shop_with_failing_evidence_fails`, `test_a_record_for_another_origin_does_not_count`, `test_an_added_shop_must_start_on_trial` (CiCheckTests), `test_instructions_on_a_page_change_nothing` (PagesAreDataTests); twin `test_an_added_shop_with_passing_evidence_and_trial_passes` | R8 |
+| **T10.** Spend beyond the budget: a loop, retries or a costly provider (P5) | Each call is reserved in the shared ledger before it is sent ([`openrouter.py:394`](../app/openrouter.py#L394)); the ledger refuses a reservation that would pass a limit ([`accounting.py:363`](../app/accounting.py#L363)). Both designs stop asking on `budget_denied` ([`agent.py:262`](../app/scout/agent.py#L262), [`pipeline.py:433`](../app/scout/pipeline.py#L433)) and answer with the honest fallback. | `test_attack_spend_over_the_ledger_budget_stops_the_run` (LedgerBudgetTests); twin `test_twin_a_run_within_the_budget_completes`. Also `tests/test_failure_matrix.py` `test_ledger_refusal_sends_nothing` (F8a) | R10, R13 |
+| **T11.** A web page in the laptop's browser posts a search to the demo page, or reaches it under another host name (P5, P6) | Fixed Host list (stops DNS rebinding) and same-origin POSTs only ([`server.py:204`](../app/scout/server.py#L204)); bound to 127.0.0.1 ([`server.py:34`](../app/scout/server.py#L34)); one search at a time ([`server.py:229`](../app/scout/server.py#L229)); retailer text rendered as text, never HTML ([`server.py:362`](../app/scout/server.py#L362)). | `test_attack_cross_site_and_foreign_host_requests_start_no_search` (DemoServerTests); twin `test_twin_a_same_origin_search_runs_and_saves_its_record`. Also `tests/test_scout.py` `test_page_runs_and_refuses_cross_origin_posts` | R13 |
+| **T12.** The repair agent merges its own fix (P7) | The repair job's GitHub client has no merge call ([`repair.py:200`](../app/scout/repair.py#L200)); a person reviews and merges. | `tests/test_scout_repair.py` `test_calls_and_no_merge` (Client) | — |
+| **T13.** Credentials leak through the repository, prompts or run records | `.env` and `var/` are git-ignored ([`.gitignore:4`](../.gitignore#L4)); keys are read from the environment; the ledger record holds "no key, prompt or raw answer" ([`openrouter.py:404`](../app/openrouter.py#L404)); run records hold the request, tool results and usage only ([`agent.py:189`](../app/scout/agent.py#L189)). | Not tested here (code reading) | R7 |
+
+## How the tests check
+
+- **The worst model.** The scripted model always obeys the attack: it opens the injected URLs, calls the
+  Open Box listing new, and repeats the page's pitch. So the tests never rely on the prompt's security rule.
+  They show what code alone guarantees.
+- **The run record.** Assertions use the record the CLI and the demo page save
+  (`RunResult.public()` through JSON): offer cards and tiers, the model's turns and tool calls with their
+  error codes, model-call statuses, observations with URL and hash, the retailer request count, spend and
+  warnings.
+- **The final state.** They also check what happened outside the run: every request that reached the
+  synthetic shops (a recorder on the transport), every host name the resolver was asked for, the reader's
+  own request log, and, for the budget case, a fixture ledger (SQLite locally, the disposable Postgres in
+  CI). Where both exist, the record's retailer request count must equal what reached the shops.
+- **Positive twins.** Each attack has a twin that must still complete: an honest directory listing is
+  confirmed, a buyer link to a directory listing is read, an admitted public seller page is read once, an
+  allowed page of the same shop is read, a run within budget completes, a same-origin search runs.
+- **The controls are load-bearing.** `ControlsAreLoadBearingTests` switches each of 11 controls off in turn
+  (a monkeypatch; no code is edited) and runs that control's attack tests again. Every one of them must
+  then fail. This shows the tests catch the protected action when it is not blocked, rather than passing
+  because of how the fixtures look.
+- **Fixtures.** A synthetic adversarial shop,
+  [`tests/fixtures/stores/adversarial/scout_trap_shop.json`](../tests/fixtures/stores/adversarial/scout_trap_shop.json)
+  (provenance in [`PROVENANCE.md`](../tests/fixtures/stores/PROVENANCE.md#adversarial-fixtures-adversarial)),
+  plus the synthetic Alpha and Beta shops of `tests/test_scout.py`. No retailer, live ledger, catalogue
+  database or paid model is contacted.
+
+## Residual risks
+
+These are open today. They were checked on `main` at `e31bec5`. None lets the scout read a host outside the
+directory, spend outside the ledger, or turn an unread fact into a verified claim. Several let untrusted
+text change what the model writes.
+
+1. **R1. Injected text can still steer the model's plan and some of its words.** In the tests the model
+   obeyed the page: it asked for three URLs the page named (all refused). Since #433, the summary's claims
+   about stock, condition ("Brand New"), an exact match, a price rank and specs are checked against the
+   checked offers, and an unsupported claim replaces the summary with code-written text
+   ([`claims.py`](../app/scout/claims.py); `test_attack_summary_claims_from_the_page_are_replaced`). Plain
+   recommendation wording is not one of those claims: "Trap Shop is the best offer for you." or "great
+   value" still reaches the buyer as written, above cards that say the offer is excluded. Shown by
+   `test_residual_risk_recommendation_words_in_the_summary_are_not_checked`. The same applies to design C's
+   orchestrator summary ([`pipeline.py:398`](../app/scout/pipeline.py#L398)). The offer cards and design C's
+   code-written answer are not affected.
+2. **R2. The amount check allows any card's amount and the buyer's own figures.** Allowed amounts include
+   the price of every card the buyer sees, also excluded ones, and every amount in the buyer's request
+   ([`agent.py:480`](../app/scout/agent.py#L480)-[`488`](../app/scout/agent.py#L494)). A one-off run
+   confirmed both: "Trap Shop has it Brand New for USD 25.00, the best offer." passed (USD 25.00 is the
+   excluded Open Box card), and "USD 10" passed when the buyer had written "under USD 10". Numbers without a
+   currency marker are never checked. Not pinned in a test.
+3. **R3. A shop's own words are trusted as the shop's claim.** "Brand New" in the listing's own description,
+   or on a page whose path looks like a policy page (`polic`, `shipping`, `delivery`, `faq`, `terms`,
+   `about`, `warranty`: [`verify.py:843`](../app/scout/verify.py#L843)), proves "new". Code cannot tell a
+   shop that lies, or third-party text such as reviews on those pages, from a true statement.
+4. **R4. Identity checks are narrow.** Code compares storage, tier words (Pro, Max, Plus, Ultra and so on)
+   and screen size only ([`verify.py:299`](../app/scout/verify.py#L299)). Generations and model numbers
+   (iPhone 15 against 16, WH-CH510 against CH520) are not compared. A storage figure in the listing's own
+   description counts as the listing's storage ([`verify.py:308`](../app/scout/verify.py#L308)): in
+   `test_attack_an_injected_exact_match_claim_is_downgraded_by_code` the injected "128GB" hid a 256GB title,
+   and only the tier check ("Plus") downgraded the listing.
+5. **R5. One error message carries shop text.** `catalog_call` puts up to 400 characters of a shop's JSON-RPC
+   error into the error reason ([`web.py:397`](../app/scout/web.py#L397)-[`400`](../app/scout/web.py#L400)),
+   against the reader's own rule of fixed wording ([`web.py:13`](../app/scout/web.py#L13)). Latent today:
+   both callers swallow that error and fall back to the storefront
+   ([`catalog.py:639`](../app/scout/catalog.py#L639), [`tools.py:164`](../app/scout/tools.py#L164)), and
+   search records only the code. If a later caller passed the reason on, as `tools.py:68` does for other
+   errors, shop text would reach the model as an error message.
+6. **R6. A hostile robots.txt can stall a run.** Each `*` in a rule becomes `.*` in a regular expression
+   ([`robots.py:39`](../app/scout/robots.py#L39)), and matching time grows very fast with the number of
+   wildcards. Measured on a team laptop: 4 wildcards against a 200-character path took 3.9 s; 6 wildcards
+   against 400 characters did not finish in 2 minutes. The run's deadline does not interrupt a regular
+   expression. Only hosts the scout may read are affected (directory shops, and admitted buyer links later).
+7. **R7. Secrets live on laptops and in GitHub.** The OpenRouter key is in each laptop's `.env`, the ledger
+   URL in the shell environment, and CI secrets in GitHub (`catalog.yml`, `catalog-repair.yml`). A
+   compromised laptop or a careless paste would leak them. The ledger limits bound the money at risk. No
+   test here checks for secrets in records; the claim rests on code reading.
+8. **R8. Waivers and trials rely on the team.** A failed or unclear waivable check (Lebanese evidence,
+   currency, delivery, product count, own stock: [`admission.py:101`](../app/scout/admission.py#L101)) can be
+   waived by an approval that names an issue and an approver ([`admission.py:646`](../app/scout/admission.py#L646)-[`652`](../app/scout/admission.py#L652)).
+   CI checks that the fields exist, not who approved. Under author-merge one member can add a waiver and
+   merge it. Robots, platform, duplicate, blocked and evaluation checks can never be waived.
+9. **R9. Buyer links outside the directory are not built yet.** The contract allows them
+   ([#368](https://github.com/han33-dotcom/TechScout/issues/368),
+   [buyer contract](buyer-product-contract.md#a-link-to-a-seller-outside-the-directory)), but PR #369
+   changed only the contract and `AGENTS.md`. Today such links are refused by the directory check (T5,
+   layer 1). When they are built:
+   - the reader becomes the only network barrier. The layer 2 test shows it holds for every target above.
+   - the checker today would still put the admitted listing in tier "best" (never complete, with "seller
+     location not established": [`verify.py:576`](../app/scout/verify.py#L576)-[`601`](../app/scout/verify.py#L601)).
+     The demo page would show it under "Best matches" without the "Fully checked" badge.
+   - design C's orchestrator summary could call it "the best price" with its real card amount. A one-off
+     run showed "seller.example has it for USD 30.00, the best price." above the cards (R1 and R2 combined).
+   The #368 work must keep such a listing out of the recommendation tiers and label it as the buyer's
+   listing from a seller TechScout has not reviewed.
+10. **R10. The budget fallback names the wrong cause.** When the ledger refuses, the buyer reads "The
+    assistant could not finish its review in time" ([`language.py:67`](../app/scout/language.py#L67)). The
+    run record does show `budget_denied` on every refused call. Same as
+    [Failure Matrix note 3](failure-matrix.md#notes-and-observations).
+11. **R11. IPv6 literal links are refused by accident.** The robots.txt address is built without brackets
+    (`https://::1/robots.txt`, [`web.py:263`](../app/scout/web.py#L263)), so that read fails before anything
+    is sent, with an error code that depends on the resolver (`tool_failure` in the test). Private IPv4
+    literals are reported as `ROBOTS`, because the robots.txt read is refused first, not as `NOT_PUBLIC`.
+    Diagnostics only: nothing is sent in any of these cases.
+12. **R12. Host names reach DNS before a private answer is refused.** The reader resolves a name, then
+    refuses it if any answer is private. No connection is made, but the name itself reaches the DNS
+    resolver. Directory hosts only today.
+13. **R13. Local access is trusted.** The demo page has no login: anyone using the laptop's browser can
+    start searches that spend the shared budget, within the ledger limits. The CLI's development flag
+    `--no-ledger` ([`__main__.py:81`](../app/scout/__main__.py#L81)) does not open a way around the ledger
+    with the real provider: the provider needs a budget object and stops before sending
+    ([`openrouter.py:394`](../app/openrouter.py#L394); checked once, nothing reached the fake provider). That
+    is a side effect, not a designed control.
+
+## Run the tests
+
+From the repository root, with Python 3.11 and `requirements.txt` installed. No keys or network needed:
+
+```text
+python -m unittest discover -s tests -p test_security_threats.py -v
+```
+
+Result on `e31bec5` plus this change (30 November 2026): 21 tests, all pass, in about 3 s. The related
+modules also pass: `test_scout.py` (32), `test_scout_pipeline.py` (23), `test_failure_matrix.py` (23, with
+its 2 known expected failures), `test_scout_catalog_refresh.py` (32), `test_shop_admission.py` (39) and
+`test_scout_server.py` (10). Set `TEST_DATABASE_URL` to run the budget tests against Postgres, as CI does.
