@@ -90,10 +90,13 @@ MIN_CATEGORY_PRODUCTS = MIN_TOTAL_PRODUCTS   # the old name, kept for callers th
 ITEMS_PER_CATEGORY = 25         # priced items kept per category in the record, so CI can recount them
 LISTING_PAGES = 10              # Shopify: up to 2,500 products counted (250 a page)
 WOO_LISTING_PAGES = 20          # WooCommerce Store API: up to 2,000 products counted (100 a page)
+WOO_PRODUCTS = '/wp-json/wc/store/v1/products'
+WOO_CATEGORY_LIMIT = 12         # WooCommerce: the shop's categories of ours read, largest first (#466)
 SITEMAP_PRICE_READS = 40        # sitemap shops: product pages read, at most, to find priced products
 REVERIFY_ITEMS = 5              # CI --live: recorded products re-read to confirm the listing is real
 # A robots.txt or listing that answers "slow down", times out or fails is not evidence either way: the
-# record is marked incomplete and the shop is collected again later, never reported as failing.
+# record is marked incomplete and the shop is collected again later, never reported as failing. Once one
+# listing page was read, platform and robots are settled and only the product count can stay open (#466).
 TRANSIENT = frozenset({'RATE_LIMITED', 'RESTING', 'TIMEOUT', 'DEADLINE', 'NETWORK', 'HTTP_5XX', 'DNS'})
 # Device words that also name other things (a paper notebook, a writing pad, a display stand): they count
 # only next to a brand or an unambiguous device word.
@@ -564,7 +567,7 @@ class Collector:
                       evidence=dict(lebanese=[], currency=[], delivery=[], marketplace=[]),
                       products=dict(source=None, counted=0, in_categories=0, by_category={c: 0 for c in CATEGORIES},
                                     unpriced_in_categories=0, complete=False, items=[], sample=[],
-                                    readable_sample=0),
+                                    readable_sample=0, listing_pages=0),
                       errors=[])
         detected = shop_dir.detect(self.web, origin)
         record['detected'] = {k: v for k, v in detected.items() if k in (
@@ -768,6 +771,8 @@ class Collector:
                     record['incomplete'] = f'products.json answered {exc.code}; collect again later'
                 break
             items = raw.get('products') if isinstance(raw, dict) else None
+            if isinstance(items, list):
+                products['listing_pages'] += 1   # the listing answered: platform and robots are settled
             if not items:
                 products['complete'] = True
                 break
@@ -784,36 +789,99 @@ class Collector:
                 break
 
     def _woocommerce(self, record: dict, origin: str, robots) -> None:
-        first = origin + '/wp-json/wc/store/v1/products?per_page=100&page=1'
+        """The Store API listing. The shop's own categories that name one of ours are read first, and reading
+        stops once the product rule holds (#466: a shop of cables and chargers builds each page of its full
+        listing slowly). The full listing is read when the categories endpoint is missing, disallowed or names
+        none of ours."""
+        products = record['products']
+        chosen = self._woo_categories(record, origin, robots)
+        if chosen:
+            first = f"{origin}{WOO_PRODUCTS}?category={chosen[0]['id']}&per_page=100&page=1"
+            if self._listing_robots(record, robots, first):
+                products['source'] = 'store_api_categories'
+                self._woo_listing(record, origin, [f"category={c['id']}&" for c in chosen], stop_when_met=True)
+                return
+            products['store_categories']['outcome'] = 'category listing disallowed by robots.txt'
+        first = f'{origin}{WOO_PRODUCTS}?per_page=100&page=1'
         if not self._listing_robots(record, robots, first):
             return
-        products = record['products']
         products['source'] = 'store_api'
-        for n in range(1, WOO_LISTING_PAGES + 1):
-            url = f'{origin}/wp-json/wc/store/v1/products?per_page=100&page={n}'
+        self._woo_listing(record, origin, [''], stop_when_met=False)
+
+    def _woo_categories(self, record: dict, origin: str, robots) -> list[dict]:
+        """The shop's Store API categories whose names name one of ours (``shop_category``, the counter's own
+        rule), largest first; recorded in ``products.store_categories``. Empty when the endpoint is missing,
+        disallowed, unreadable or names none of ours."""
+        url = f'{origin}{WOO_PRODUCTS}/categories'
+        note = record['products']['store_categories'] = dict(url=url, outcome=None, used=[])
+        if not robots.allows(url):
+            note['outcome'] = 'disallowed by robots.txt'
+            return []
+        try:
+            raw = json.loads(self.web.get(url, accept='json', timeout=STORE_API_READ_TIMEOUT_S).body)
+        except (FetchError, ValueError) as exc:
+            code = getattr(exc, 'code', 'JSON')
+            record['errors'].append(f'Store API categories: {code}')
+            note['outcome'] = f'unreadable ({code})'
+            return []
+        chosen = []
+        for c in raw if isinstance(raw, list) else []:
+            if not isinstance(c, dict):
+                continue
+            name = html_lib.unescape(str(c.get('name') or '')).strip()[:60]
             try:
-                page = self.web.get(url, accept='json', timeout=STORE_API_READ_TIMEOUT_S)
-                items = json.loads(page.body)
-            except (FetchError, ValueError) as exc:
-                if n == 1:
-                    record['errors'].append(f'Store API page {n}: {getattr(exc, "code", "JSON")}')
-                if getattr(exc, 'code', None) in TRANSIENT and not product_rule(products['by_category'])['passed']:
-                    record['incomplete'] = f'the Store API answered {exc.code}; collect again later'
-                break
-            if not isinstance(items, list) or not items:
-                products['complete'] = True
-                break
-            if n == 1:
-                self._currency(record, url, page.text())
-            for p in items:
-                if not isinstance(p, dict):
-                    continue
-                cats = [c.get('name') for c in p.get('categories') or [] if isinstance(c, dict)]
-                self._count(record, url=str(p.get('permalink') or ''), title=html_lib.unescape(str(p.get('name') or '')),
-                            categories=cats, price=woo_price(p.get('prices')))
-            if len(items) < 100:
-                products['complete'] = True
-                break
+                cid, count = int(c.get('id')), int(c.get('count') or 0)
+            except (TypeError, ValueError):
+                continue
+            cat = shop_category(name)
+            if cat and cid > 0 and count > 0:
+                chosen.append(dict(id=cid, name=name, category=cat, count=count))
+        chosen.sort(key=lambda c: (-c['count'], c['id']))
+        chosen = chosen[:WOO_CATEGORY_LIMIT]
+        note['used'] = chosen
+        note['outcome'] = 'used' if chosen else ('names none of our categories' if isinstance(raw, list)
+                                                  else 'not a category list')
+        return chosen
+
+    def _woo_listing(self, record: dict, origin: str, queries: list[str], *, stop_when_met: bool) -> None:
+        """Read Store API listing pages for each query in turn (100 products a page, at most
+        ``WOO_LISTING_PAGES`` pages in all). A product listed under two categories counts once."""
+        products, seen, reads = record['products'], set(), 0
+        for query in queries:
+            for n in range(1, WOO_LISTING_PAGES + 1):
+                if stop_when_met and product_rule(products['by_category'])['passed']:
+                    return
+                if reads >= WOO_LISTING_PAGES:
+                    return
+                url = f'{origin}{WOO_PRODUCTS}?{query}per_page=100&page={n}'
+                reads += 1
+                try:
+                    page = self.web.get(url, accept='json', timeout=STORE_API_READ_TIMEOUT_S)
+                    items = json.loads(page.body)
+                except (FetchError, ValueError) as exc:
+                    code = getattr(exc, 'code', 'JSON')
+                    record['errors'].append(f"Store API {query.rstrip('&') or 'listing'} page {n}: {code}")
+                    if code in TRANSIENT and not product_rule(products['by_category'])['passed']:
+                        record['incomplete'] = f'the Store API answered {code}; collect again later'
+                    return
+                if not isinstance(items, list):
+                    return
+                products['listing_pages'] += 1   # the listing answered: platform and robots are settled
+                if items and not record['evidence']['currency']:
+                    self._currency(record, url, page.text())
+                for p in items:
+                    if not isinstance(p, dict):
+                        continue
+                    permalink = str(p.get('permalink') or '')
+                    if permalink and permalink in seen:
+                        continue
+                    seen.add(permalink)
+                    cats = [c.get('name') for c in p.get('categories') or [] if isinstance(c, dict)]
+                    self._count(record, url=permalink, title=html_lib.unescape(str(p.get('name') or '')),
+                                categories=cats, price=woo_price(p.get('prices')))
+                if len(items) < 100:
+                    break
+        products['complete'] = True
 
     def _sitemap(self, record: dict, shop_id: str, name: str, origin: str, robots) -> None:
         """Sitemap shops: product URLs from the sitemaps, grouped by the category their words name; then
@@ -908,6 +976,13 @@ def _ok(state: str, reason: str) -> dict:
 
 def _own(items: list, origin: str) -> list[dict]:
     return [i for i in items or [] if isinstance(i, dict) and same_site(str(i.get('url', '')), origin)]
+
+
+def _int(value) -> int:
+    try:
+        return int(value or 0)
+    except (TypeError, ValueError):
+        return 0
 
 
 def currency_code(raw: str) -> str:
@@ -1007,9 +1082,13 @@ def decide(record: dict, *, registry: list[dict], blocked: list[dict], eval_text
         checks['platform'] = _ok('pass', f'{platform} ({products.get("source")})')
 
     robots = record.get('robots') or {}
+    # A listing page that was read settles platform and robots; a later timeout leaves only the count open.
+    listing_read = platform in ('shopify', 'woocommerce') and _int(products.get('listing_pages')) >= 1
     if record.get('incomplete'):
-        for name in ('platform', 'robots', 'products'):
+        for name in ('products',) if listing_read else ('platform', 'robots', 'products'):
             checks[name] = _ok('unclear', str(record['incomplete']))
+    if record.get('incomplete') and not listing_read:
+        pass
     elif robots.get('disallow_all'):
         checks['robots'] = _ok('fail', 'robots.txt disallows everything or could not be read')
     elif robots.get('listing_allowed') is not True:

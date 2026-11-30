@@ -17,7 +17,7 @@ import httpx2
 from app.scout import admission as adm
 from app.scout import shops as shop_dir
 from app.scout import web as web_mod
-from app.scout.web import SafeWeb
+from app.scout.web import FetchError, SafeWeb
 
 PUBLIC = '93.184.216.34'
 ALLOW = 'User-agent: *\nDisallow: /cart\n'
@@ -651,6 +651,174 @@ class ReviewCaseTests(Base):
         verdict = self.decide(record)
         self.assertEqual('pass', verdict['checks']['delivery']['state'])
         self.assertTrue(verdict['passed'], verdict)
+
+
+class WooShop(Generic):
+    """A synthetic WooCommerce shop with a Store API categories endpoint (#466). ``cats``: (id, name, items)
+    per category; the full listing holds every item once. ``categories``: 'ok' (the categories of ``cats``), an
+    HTTP status, or a JSON body to answer instead. ``robots``: robots.txt text, if not the default."""
+
+    def __init__(self, origin, *, cats, categories='ok', robots=None, home=None):
+        home = home or '<html><body><p>Call +961 3 123 456. We deliver all over Lebanon.</p></body></html>'
+        listing, seen = [], set()
+        for _, _, items in cats:
+            for item in items:
+                if item['id'] not in seen:
+                    seen.add(item['id'])
+                    listing.append(item)
+        super().__init__(origin, home=home, woo=listing)
+        self.cats, self.categories, self.robots = cats, categories, robots
+        self.requests: list[str] = []
+
+    def __call__(self, request):
+        path = request.url.path
+        if path == '/robots.txt' and self.robots is not None:
+            self.seen.append(path)
+            return httpx2.Response(200, text=self.robots)
+        if path.startswith('/wp-json/'):
+            self.requests.append(path + ('?' + request.url.query.decode() if request.url.query else ''))
+        if path == '/wp-json/wc/store/v1/products/categories':
+            self.seen.append(path)
+            if isinstance(self.categories, int):
+                return httpx2.Response(self.categories)
+            if self.categories != 'ok':
+                return httpx2.Response(200, json=self.categories)
+            return httpx2.Response(200, json=[dict(id=cid, name=name, slug=name.lower(), parent=0, count=len(items))
+                                              for cid, name, items in self.cats])
+        if path == '/wp-json/wc/store/v1/products' and 'category' in request.url.params:
+            self.seen.append(path)
+            cid = int(request.url.params['category'])
+            items = next(items for c, _, items in self.cats if c == cid)
+            per, page = int(request.url.params.get('per_page', '100')), int(request.url.params.get('page', '1'))
+            return httpx2.Response(200, json=items[(page - 1) * per:page * per])
+        return super().__call__(request)
+
+
+def failing_get(web, fragment, code):
+    """Make ``web.get`` raise ``FetchError(code)`` for URLs containing ``fragment`` (a slow or busy page)."""
+    real_get = web.get
+
+    def get(url, **kw):
+        if fragment in url:
+            raise FetchError(code, 'synthetic failure')
+        return real_get(url, **kw)
+    web.get = get
+    return web
+
+
+class WooCategoryTests(Base):
+    """#466: WooCommerce shops are read through their own categories of ours, and a timeout after a listing page
+    was read leaves only the product count open."""
+
+    O = 'https://acc.example'
+
+    def shop(self, **kw):
+        o = self.O
+        earbuds = [woo_item(o, i, f'JBL Tune Flex earbuds {i}', 'Wireless earbuds') for i in range(30)]
+        heads = [woo_item(o, 100 + i, f'Sony WH-CH520 headphones {i}', 'Headphones') for i in range(20)]
+        tabs = [woo_item(o, 200 + i, f'Lenovo Tab M10 tablet {i}', 'Tablets') for i in range(3)]
+        cables = [woo_item(o, 1000 + i, f'USB-C cable {i}', 'Cables') for i in range(450)]
+        cats = [(244, 'Cables', cables), (251, 'Wireless earbuds', earbuds), (250, 'Headphones', heads),
+                (281, 'Tablets', tabs), (241, 'Phone Accessories &amp; More', [])]
+        return WooShop(o, cats=cats, **kw)
+
+    def collect_shop(self, site, web=None):
+        return adm.Collector(web or make_web(site), now=lambda: '2026-11-30T12:00:00Z').collect(
+            'acc', self.O, name='Acc Shop', provenance='One Souq store list, 29 Nov 2026',
+            provenance_key='onesouq-2026-11-29')
+
+    def test_category_reading_meets_the_rule_with_few_requests(self):
+        site = self.shop()
+        record = self.collect_shop(site)
+        products = record['products']
+        self.assertEqual('store_api_categories', products['source'])
+        self.assertEqual('used', products['store_categories']['outcome'])
+        self.assertEqual([(251, 'audio'), (250, 'audio'), (281, 'tablets')],
+                         [(c['id'], c['category']) for c in products['store_categories']['used']])
+        self.assertEqual(['/wp-json/wc/store/v1/products/categories',      # after detection's per_page=1 read
+                          '/wp-json/wc/store/v1/products?category=251&per_page=100&page=1'], site.requests[1:])
+        self.assertEqual(dict(phones=0, laptops=0, tablets=0, monitors=0, audio=30), products['by_category'])
+        self.assertIn('category=251', record['robots']['listing_url'])
+        verdict = self.decide(record)
+        self.assertTrue(verdict['passed'], verdict)
+        self.assertEqual('pass', verdict['checks']['currency']['state'])
+
+    def test_categories_are_read_in_turn_and_a_product_in_two_counts_once(self):
+        o = self.O
+        shared = [woo_item(o, i, f'AirPods Pro 2 #{i}', 'Earphones') for i in range(8)]
+        more = [woo_item(o, 50 + i, f'Sony WH-1000XM5 headphones {i}', 'Headphones') for i in range(4)]
+        laptops = [woo_item(o, 80 + i, f'Lenovo IdeaPad Slim 3 laptop {i}', 'Laptops') for i in range(5)]
+        site = WooShop(o, cats=[(1, 'Earphones', shared), (2, 'Headphones', shared + more), (3, 'Laptops', laptops)])
+        record = self.collect_shop(site)
+        self.assertEqual(dict(phones=0, laptops=5, tablets=0, monitors=0, audio=12), record['products']['by_category'])
+        self.assertTrue(record['products']['complete'])
+        self.assertEqual(3, record['products']['listing_pages'])
+        self.assertEqual('pass', self.decide(record)['checks']['products']['state'])
+
+    def test_falls_back_to_the_full_listing_when_categories_404(self):
+        site = self.shop(categories=404)
+        record = self.collect_shop(site)
+        self.assertEqual('store_api', record['products']['source'])
+        self.assertEqual('unreadable (HTTP_4XX)', record['products']['store_categories']['outcome'])
+        self.assertIn('/wp-json/wc/store/v1/products?per_page=100&page=6', site.requests)   # all 503 products
+        self.assertTrue(record['products']['complete'])
+        self.assertTrue(self.decide(record)['passed'])
+
+    def test_falls_back_when_categories_are_disallowed_or_name_nothing_of_ours(self):
+        robots = 'User-agent: *\nDisallow: /wp-json/wc/store/v1/products/categories\n'
+        site = self.shop(robots=robots)
+        record = self.collect_shop(site)
+        self.assertEqual('disallowed by robots.txt', record['products']['store_categories']['outcome'])
+        self.assertNotIn('/wp-json/wc/store/v1/products/categories', site.requests)
+        self.assertEqual('store_api', record['products']['source'])
+        self.assertTrue(self.decide(record)['passed'])
+        site = self.shop(categories=[dict(id=7, name='Cables', count=450), dict(id=8, name='Laptop bags', count=3),
+                                     dict(id=9, name='Phone Accessories', count=100)])
+        record = self.collect_shop(site)
+        self.assertEqual('names none of our categories', record['products']['store_categories']['outcome'])
+        self.assertEqual('store_api', record['products']['source'])
+        self.assertEqual(30 + 20 + 3, record['products']['in_categories'])
+
+    def test_a_later_deadline_leaves_platform_and_robots_settled(self):
+        site = self.shop(categories=404)   # the full listing: page 1 holds only cables
+        record = self.collect_shop(site, failing_get(make_web(site), 'products?per_page=100&page=2', 'DEADLINE'))
+        self.assertIn('DEADLINE', record['incomplete'])
+        self.assertEqual(1, record['products']['listing_pages'])
+        checks = self.decide(record)['checks']
+        self.assertEqual('pass', checks['platform']['state'], checks['platform'])
+        self.assertEqual('pass', checks['robots']['state'], checks['robots'])
+        self.assertEqual('unclear', checks['products']['state'])
+        self.assertIn('DEADLINE', checks['products']['reason'])
+
+    def test_a_timeout_before_any_listing_page_still_leaves_everything_open(self):
+        site = self.shop()
+        record = self.collect_shop(site, failing_get(make_web(site), 'per_page=100', 'TIMEOUT'))
+        self.assertEqual(0, record['products']['listing_pages'])
+        checks = self.decide(record)['checks']
+        self.assertEqual(['unclear'] * 3, [checks[k]['state'] for k in ('platform', 'robots', 'products')])
+
+    def test_a_timeout_after_the_rule_holds_changes_nothing(self):
+        o = self.O
+        few = [woo_item(o, i, f'JBL Tune Flex earbuds {i}', 'Earbuds') for i in range(10)]
+        heads = [woo_item(o, 100 + i, f'Sony WH-CH520 headphones {i}', 'Headphones') for i in range(8)]
+        site = WooShop(o, cats=[(1, 'Earbuds', few), (2, 'Headphones', heads),
+                                (3, 'Tablets', [woo_item(o, 200, 'Lenovo Tab M10 tablet', 'Tablets')])])
+        record = self.collect_shop(site, failing_get(make_web(site), 'category=3', 'TIMEOUT'))
+        self.assertNotIn('incomplete', record)
+        self.assertNotIn('category=3', ' '.join(site.requests))   # the rule held after two categories
+        self.assertTrue(self.decide(record)['passed'])
+
+    def test_a_later_shopify_page_that_times_out_leaves_platform_and_robots_settled(self):
+        cables = [dict(title=f'USB-C cable {i}', handle=f'cable-{i}', product_type='Cables', tags=[],
+                       variants=[dict(price='5.00')]) for i in range(250)]
+        site = Site(products=cables + phones(40))
+        web = failing_get(make_web(site), 'products.json?limit=250&page=2', 'RATE_LIMITED')
+        record = adm.Collector(web, now=lambda: '2026-11-29T12:00:00Z').collect(
+            'candidate', self.ORIGIN, name='Candidate Shop', provenance='One Souq store list, 29 Nov 2026')
+        self.assertIn('RATE_LIMITED', record['incomplete'])
+        checks = self.decide(record)['checks']
+        self.assertEqual(('pass', 'pass', 'unclear'),
+                         (checks['platform']['state'], checks['robots']['state'], checks['products']['state']))
 
 
 class CounterTests(unittest.TestCase):
