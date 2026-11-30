@@ -184,8 +184,11 @@ triggers are switched on.
 
 ## 9. Shared spend ledger with hard daily caps
 
-**What it is.** Every paid model call and every shop read is booked in one shared ledger with per-scope daily caps and
-per-shop workload limits ([`docs/shared-accounting.md`](../shared-accounting.md)); a refused booking stops the work.
+**What it is.** Every paid model call, and every shop read made by the catalogue refresh and the admission collector, is
+booked in one shared ledger with per-scope daily caps and per-shop workload limits
+([`docs/shared-accounting.md`](../shared-accounting.md)); a refused booking stops the work. Shop reads made by ordinary
+scout searches (the CLI and the demo page) are not booked yet: they are bounded by the reader's own per-shop and per-run
+limits only, as `docs/shared-accounting.md` says under "Not yet counted".
 
 **Incident.** In proving run `20261129T212434Z-35fe12` the `catalogue:2026-11-29` scope ran out: #318 alerts for
 `antoine_online`, `souq_961` and `zaytoun` read "the shared ledger refused the read: catalogue:2026-11-29 exhausted:
@@ -200,7 +203,9 @@ the required `shop-admission` CI check on PRs that add shops. Failures go to the
 
 **Incident.** **Platza, #339, 29-30 Nov.** Found by the first discovery round from the One Souq store list and checked with
 `python -m app.scout.admission collect`: `own_stock` **fail** (marketplace markers on its own pages, such as inviting sellers
-to list products), `platform` fail, `robots / products` fail. These checks cannot be waived. A team member put it on hold to
+to list products), `platform` fail, `robots / products` fail. The platform and robots failures cannot be waived; `own_stock` and `products` can be waived by
+a team approval naming the shop-review issue (`WAIVABLE` in `app/scout/admission.py`; residual risk R8 in the threat
+model), so keeping a marketplace out is code-enforced only together with the team's decision. A team member put it on hold to
 discuss curated marketplaces; it was rejected on 30 Nov 17:38 and not added. The contract kept a marketplace out of a
 directory meant for shops with their own stock. The `shop-admission` CI job itself has not failed on any PR so far
 (no failed run in `gh run list --status failure`), so we claim the contract, not the CI job.
