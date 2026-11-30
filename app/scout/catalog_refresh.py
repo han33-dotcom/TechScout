@@ -26,9 +26,7 @@ it is complete, the next run (catch-up or daily) reads only the pages not read s
 
 Every request is booked in the shared ledger before it is sent (``LedgerBooking``, #324) and goes through ``SafeWeb``: robots.txt, public addresses only, one request every 2 s per shop,
 the shop's crawl delay, and its "slow down" answers (a ``Retry-After`` is waited out in full, or, above
-BACKOFF_MAX_S, honoured by not asking again in the run). Shopify shops share one edge that counts an
-address's requests across all of them, so they are read one after another in one lane, at one request every
-SHOPIFY_INTERVAL_S (#354). A shop that keeps saying "slow down" is backed off and
+BACKOFF_MAX_S, honoured by not asking again in the run). A shop that keeps saying "slow down" is backed off and
 finally reported ``rate_limited``; a shop that answers with a bot challenge or keeps refusing (403) is
 stopped and reported ``blocked``. Catalogue rows are leads for search: an offer shown to a buyer still comes
 from a page read in that buyer's run.
@@ -47,6 +45,7 @@ import re
 import tempfile
 import threading
 import time
+from types import SimpleNamespace
 from typing import Callable
 from urllib.parse import unquote, urlsplit
 
@@ -65,10 +64,6 @@ SITEMAP_MAX_URLS = 80_000
 SITEMAP_MAX_BYTES = 60 * 1024 * 1024
 BACKOFF_S = 30.0                 # first pause after a refused "slow down" retry; doubles, up to BACKOFF_MAX_S
 BACKOFF_MAX_S = 600.0
-# Shopify serves every shop from one shared edge, which counts the requests from one address across all of
-# them (#354): 13 shops read in parallel at 2 s each were refused from a GitHub runner within seconds. So the
-# Shopify shops are read one after another, in one lane, at one request every SHOPIFY_INTERVAL_S.
-SHOPIFY_INTERVAL_S = 6.0
 MAX_SLOWDOWNS = 6                # refused retries before a shop is reported rate_limited ...
 CALM_AFTER = 100                 # ... counted again from zero after this many clean reads in a row
 MAX_FORBIDDEN = 3                # 403s in a row before a shop is reported blocked
@@ -126,6 +121,7 @@ def read_since(row: dict | None, started: datetime | None) -> bool:
 SITEMAP_URL = re.compile(r'<(?:url|sitemap)>(.*?)</(?:url|sitemap)>', re.IGNORECASE | re.DOTALL)
 SITEMAP_LOC = re.compile(r'<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)\s*(?:\]\]>)?\s*</loc>', re.IGNORECASE)
 SITEMAP_LASTMOD = re.compile(r'<lastmod>\s*([^<\s]+)\s*</lastmod>', re.IGNORECASE)
+SHOPIFY_PRODUCT = re.compile(r'^/products/[^/]+/?$')
 PRODUCT_PATH = re.compile(
     r'/(product|products|p|item|shop)/[^/?#]+|-\d{3,}\.html$|/[^/]+-[^/]+-[^/]+\.html$'
     # Lebanon Stores: /shop-1/<slug>. Its categories share the prefix with one- or two-word slugs
@@ -320,8 +316,7 @@ class ShopRefresh:
         if shop.feed_url:
             return self._feed(), None
         if shop.platform == 'shopify':
-            self.web.pace_host(shop.origin + '/', SHOPIFY_INTERVAL_S)
-            return self._listing('products_json')
+            return self._sitemap_shop(shopify=True)
         if shop.platform == 'woocommerce':
             return self._listing('store_api')
         if shop.platform in ('html', 'merchant_feed'):
@@ -351,12 +346,10 @@ class ShopRefresh:
                 if exc.code in ('RATE_LIMITED', 'RESTING'):
                     self.slowdowns, self.clean = self.slowdowns + 1, 0
                     if self.slowdowns > MAX_SLOWDOWNS:
-                        self.stats['shop_said_slow_down'] = True
                         raise Stop('rate_limited', f'{what}: the shop kept asking us to slow down '
                                                    f'({exc.code}); stopped after {MAX_SLOWDOWNS} pauses') from None
                     asked = getattr(exc, 'retry_after', None) or 0.0
                     if asked > BACKOFF_MAX_S:   # honoured by not asking again in this run
-                        self.stats['shop_said_slow_down'] = True
                         raise Stop('rate_limited', f'{what}: the shop asked us to wait {round(asked)} s '
                                                    '(Retry-After); it is not asked again in this run') from None
                     pause = min(BACKOFF_MAX_S, BACKOFF_S * 2 ** (self.slowdowns - 1))
@@ -443,9 +436,10 @@ class ShopRefresh:
     def sitemap_entries(self) -> tuple[dict[str, str | None], bool]:
         """Electronics product URLs from the shop's sitemaps -> lastmod. Also says whether the walk was complete."""
         robots = self._get('robots.txt', lambda: self.web.robots_for(self.shop.origin + '/'))
-        bare = self.shop.origin.replace('://www.', '://')
-        queue = [u for u in (list(robots.sitemaps) or [self.shop.origin + '/sitemap.xml'])
-                 if u.startswith(self.shop.origin) or u.startswith(bare)]
+        site = _site(self.shop.origin)
+        shopify = self.shop.platform == 'shopify'
+        self.other_urls: set[str] = set()   # product URLs that are not electronics (kept, never read)
+        queue = [u for u in (list(robots.sitemaps) or [self.shop.origin + '/sitemap.xml']) if _site(u) == site]
         seen, found, files, complete, dropped = set(), {}, 0, True, 0
         while queue:
             if files >= SITEMAP_MAX_FILES or len(found) >= SITEMAP_MAX_URLS:
@@ -478,16 +472,21 @@ class ShopRefresh:
                     # Entities such as &#38; must be decoded: left as is, '#' would cut the URL short.
                     entries.append((html.unescape(loc.group(1).strip()), mod.group(1) if mod else None))
             if '<sitemapindex' in text[:4000].lower():
-                children = [u for u, _ in entries if u.startswith(self.shop.origin) or u.startswith(bare)]
+                children = [u for u, _ in entries if _site(u) == site]
                 products = [u for u in children if 'product' in u.lower()]
                 queue.extend(products or children)
                 continue
             for loc, mod in entries:
+                if shopify:   # the listing's own URL form (www or not), so rows match /products.json rows
+                    if _site(loc) != site or not SHOPIFY_PRODUCT.search(urlsplit(loc).path):
+                        continue
+                    loc = self.shop.origin + urlsplit(loc).path.rstrip('/')
                 if PRODUCT_PATH.search(loc) and not NOT_PRODUCT.search(loc):
                     if is_electronics_url(loc):
                         found[loc] = mod
                     else:
                         dropped += 1
+                        self.other_urls.add(loc)
         self.stats.update(sitemap_files=files, not_electronics=dropped)
         return found, complete
 
@@ -501,7 +500,7 @@ class ShopRefresh:
             order = [u for u in entries if not read_since(previous.get(u), started)]
         elif started is not None:
             fresh = [u for u in entries if u not in previous]
-            changed = [u for u in entries if u in previous and entries[u] and previous[u].get('lastmod') != entries[u]]
+            changed = [u for u in entries if u in previous and _changed(previous[u], entries[u])]
             first = set(fresh) | set(changed)
             rest = [u for u in entries if u not in first and not read_since(previous.get(u), started)]
             rest.sort(key=lambda u: previous[u].get('read_at') or '')
@@ -512,7 +511,7 @@ class ShopRefresh:
                 old = previous.get(url)
                 if old is None:
                     fresh.append(url)
-                elif mod and old.get('lastmod') != mod:
+                elif _changed(old, mod):
                     changed.append(url)
                 elif not old.get('read_at'):
                     unread.append(url)
@@ -523,7 +522,21 @@ class ShopRefresh:
             order = fresh + changed + unread + revisit
         return order[:self.max_pages] if self.max_pages is not None else order
 
-    def _sitemap_shop(self) -> tuple[list[dict] | None, str | None]:
+    def _sitemap_shop(self, *, shopify: bool = False) -> tuple[list[dict] | None, str | None]:
+        """Product URLs from the sitemaps, then each planned product read: its HTML page, or for a Shopify
+        shop its ``/products/<handle>.js`` (the reader live search uses), which Shopify serves to an address
+        that it refuses ``/products.json`` (#354)."""
+        if shopify:
+            client = Shopify(self.web, self.shop)
+            self._get('meta.json', lambda: client.currency())
+
+            def read_product(url):
+                product = client.product(url)
+                return SimpleNamespace(observed_at=product.observed_at, sha256=product.sha256), product
+        else:
+            def read_product(url):
+                page = self.web.get(url, accept='html', timeout=30)
+                return page, product_from_html(page, self.shop)[0]
         entries, complete = self.sitemap_entries()
         if not entries:
             return None, 'no readable feed or product sitemap'
@@ -543,19 +556,22 @@ class ShopRefresh:
         if not complete:   # a partial sitemap walk does not prove a product is gone
             for url, row in previous.items():
                 rows.setdefault(url, row)
+        for url in getattr(self, 'other_urls', ()):   # Shopify: rows read from the full listing are kept as they are
+            if shopify and url in previous:
+                rows.setdefault(url, previous[url])
         read = errors = gone = 0
         unreadable: set[str] = set()   # robots or the URL rules forbid it: done for this pass
         try:
             for url in todo:
                 try:
-                    page = self._get('product page', lambda: self.web.get(url, accept='html', timeout=30))
+                    page, product = self._get('product page', lambda: read_product(url))
                 except FetchError as exc:
                     if exc.code == 'HTTP_4XX' and ('404' in exc.reason or '410' in exc.reason):
                         rows.pop(url, None)
                         no_price.pop(url, None)
                         gone += 1
                         continue
-                    if exc.code in ('ROBOTS', 'DENIED_PATH', 'OFF_SITE', 'BAD_URL'):
+                    if exc.code in ('ROBOTS', 'DENIED_PATH', 'OFF_SITE', 'BAD_URL', 'NOT_PRODUCT'):
                         unreadable.add(url)
                         continue
                     errors += 1
@@ -564,9 +580,10 @@ class ShopRefresh:
                     continue
                 errors = 0
                 read += 1
-                product, _ = product_from_html(page, self.shop)
                 mod = entries.get(url)
                 row = page_row(self.shop, url, mod, page, product) if product is not None else None
+                if row is not None and shopify:
+                    row.update(source='product_js', condition=row['condition'] or _variant_condition(product))
                 if row is not None and row['price'] is not None:
                     rows[url] = row
                     no_price.pop(url, None)
@@ -626,6 +643,23 @@ class ShopRefresh:
             except OSError:
                 pass
             raise
+
+
+def _changed(old: dict, lastmod: str | None) -> bool:
+    """Whether the sitemap says a known product changed. A row read from a listing has no lastmod of its
+    own: it changed only if the sitemap's lastmod is newer than the row's read."""
+    if not lastmod or old.get('lastmod') == lastmod:
+        return False
+    if old.get('lastmod') is None and old.get('read_at'):
+        mod, read = _when(lastmod), _when(old['read_at'])
+        return mod is None or read is None or mod > read
+    return True
+
+
+def _variant_condition(product) -> str | None:
+    """The condition values the shop's variants publish (a "Condition" option), as listed, or None."""
+    values = sorted({v.condition.strip() for v in product.variants if v.condition and v.condition.strip()})
+    return ' | '.join(values)[:80] or None
 
 
 def _dedupe(rows: list[dict]) -> list[dict]:
@@ -755,19 +789,8 @@ def catalogue_web(**overrides) -> SafeWeb:
 def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'daily', max_pages: int | None = None,
                 now=lambda: datetime.now(timezone.utc), sleep=time.sleep,
                 emit: Callable[[dict], None] | None = None) -> list[dict]:
-    """Refresh the shops in parallel (one thread per shop; pacing is per host). One report per shop.
-
-    The Shopify shops share one lane instead: read one after another, smallest previous file first, so
-    the runner asks Shopify's shared edge about once every SHOPIFY_INTERVAL_S in all. When a Shopify shop
-    ends ``rate_limited``, the edge is limiting this address: the shops left in the lane are not asked in
-    this run and keep their previous file (reported ``rate_limited``)."""
+    """Refresh the shops in parallel (one thread per shop; pacing is per host). One report per shop."""
     reports, lock = [], threading.Lock()
-
-    def report(result):
-        with lock:
-            reports.append(result)
-            if emit:
-                emit(result)
 
     def one(shop):
         try:
@@ -777,36 +800,11 @@ def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'dail
             return dict(shop_id=shop.shop_id, status='failed', rows=0, priced=0, seconds=0.0,
                         reason=f'{type(exc).__name__} in the refresh')
 
-    def size(shop):
-        try:
-            return (Path(cache_dir) / f'{shop.shop_id}.json').stat().st_size
-        except OSError:
-            return 0
-
-    lane = sorted((s for s in shops if s.platform == 'shopify' and not s.feed_url), key=size)
-    others = [s for s in shops if s not in lane]
-
-    def shopify_lane():
-        limited_by = None
-        for n, shop in enumerate(lane):
-            if limited_by is not None:
-                report(dict(shop_id=shop.shop_id, status='rate_limited', rows=0, priced=0, seconds=0.0,
-                            mode=mode, requests=0,
-                            reason=f'not asked: Shopify kept asking this address to slow down (at {limited_by}); '
-                                   'the previous file is kept'))
-                continue
-            if n:   # the edge does not tell shops apart: the next shop's first request keeps the pace too
-                sleep(SHOPIFY_INTERVAL_S)
-            result = one(shop)
-            report(result)
-            if result.get('shop_said_slow_down'):   # not a busy limit in the shared ledger
-                limited_by = shop.shop_id
-
-    with ThreadPoolExecutor(max_workers=max(1, len(others) + 1)) as pool:
-        futures = [pool.submit(one, s) for s in others]
-        lane_done = pool.submit(shopify_lane) if lane else None
-        for fut in as_completed(futures):
-            report(fut.result())
-        if lane_done is not None:
-            lane_done.result()
+    with ThreadPoolExecutor(max_workers=max(1, len(shops))) as pool:
+        for fut in as_completed([pool.submit(one, s) for s in shops]):
+            report = fut.result()
+            with lock:
+                reports.append(report)
+                if emit:
+                    emit(report)
     return reports
