@@ -1,0 +1,128 @@
+# Failure Matrix
+
+Realistic failures of the scout (`app/scout`) and its daily catalogue, how each one is handled, and what the
+buyer or the team sees. Every row is tested offline, end to end, in
+[`tests/test_failure_matrix.py`](../tests/test_failure_matrix.py) (#389, rubric criterion 9).
+
+**How the tests work.** Each test runs a whole buyer search (the agent loop, design A, or the team, design C) or
+a whole catalogue refresh. The shops are synthetic and served by `httpx2.MockTransport`. The model is scripted:
+either a fake provider, or the real OpenRouter adapter (`app/openrouter.py`) talking to a fake wire. Final
+state is checked by querying the fixtures themselves, not only the reply:
+
+- **the ledger:** a fixture `Ledger`, SQLite locally and the disposable Postgres in CI;
+- **the catalogue store:** a fixture `CatalogStore` on SQLite;
+- **the shops:** a recorder of every request the synthetic shops received.
+
+No retailer, live ledger, catalogue database or paid model is contacted.
+
+```text
+python -m unittest discover -s tests -p test_failure_matrix.py -v
+```
+
+**Actual behaviour** below is what the tests observed on `main` at 87384f7 (30 Nov 2026), not what the design
+intends. Two tests fail on purpose: they are `expectedFailure` and marked **failing** here, with an issue
+under #365. No scout code was changed for this matrix: the #289 evaluation lock was active.
+
+Amounts in the tests are synthetic:
+
+- one model call reserves USD 0.0676 (`BOUND` in the test file);
+- a completed call is billed USD 0.0004.
+
+## Status key
+
+| Status | Meaning |
+| --- | --- |
+| **pass** | Actual behaviour matches the expected behaviour, and the test asserts it. |
+| **failing** | The test asserts the expected behaviour and fails (`expectedFailure`). An issue is filed. |
+
+## The matrix
+
+Test names are methods of `tests/test_failure_matrix.py` (class in brackets).
+
+| # | Failure | Trigger | Expected behaviour | Actual behaviour (from the test) | Retries or fallback | User-visible result | Final state | Test | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| F1 | Shop timeout | One Shopify shop never answers (`ReadTimeout` on every request, robots.txt included). | The search goes on with the other shops. The silent shop is reported as failed, never as "no stock". | The search reports `failed: {slow: TIMEOUT}`. Alpha's offer is read and verified. No fallback. | None. The failed shop is not asked again through another route. | Alpha Shop, USD 42.00, verified. The silent shop is not mentioned as having the product. | Search diagnostics record the failed shop. No offer from it. | `test_shop_timeout_other_shops_still_answer` (ShopFailureRows) | pass |
+| F2 | HTTP 429 / `RATE_LIMITED` | A shop answers every read with 429 and `Retry-After: 1`. The model opens it three times, 10 s apart. | Wait out `Retry-After` and ask once more. Then slow down. A second refused episode rests the shop and nothing more is sent. Never shown as an offer. | Opens 1 and 2: `RATE_LIMITED` after the read and one retry, with the 1 s pause waited. Open 3: `RESTING`, nothing sent. | One retry per read. Then a slower pace. After two refused episodes, a 10-minute rest. | The other shop's verified offer (Alpha, USD 42.00). Nothing from the refusing shop. | Exactly 4 requests reached the shop (2 reads × 2). | `test_rate_limited_shop_is_asked_once_more_then_left_out` (ShopFailureRows) | pass |
+| F3 | robots.txt disallow | `Disallow: /p/` on the product's path. The model opens it anyway, then claims an offer citing an observation that was never made. | The page is never requested. The invented claim is dropped. The unsupported amount is removed from the summary. | 0 requests to `/p/`, robots.txt read once. Tool result `ROBOTS`. No offers, status `no_match`. "USD 45" is not in the reply. | None. Not retried, not read another way. | "No suitable offer could be confirmed at the shops checked." (the deterministic summary) | No observation for the page. No offer. | `test_robots_disallow_is_obeyed` (ShopFailureRows) | pass |
+| F4 | Bot challenge (never bypassed) | A shop answers with a challenge page (202 + `sgcaptcha` refresh). | Stop at the challenge. No retry, no other user agent, no other route. Never an offer. | Each of the model's two tool calls (`open`, then `read`) sent one GET and got `BOT_CHALLENGE`. 3 requests to the host in all, robots.txt included, all GET. | None. | The other shop's verified offer. Nothing from the challenged shop. | No observation for the challenged page. | `test_bot_challenge_is_never_bypassed` (ShopFailureRows) | pass |
+| F5 | Shop page changed / missing price | The product page lost its structured data. It reads "Price on request". The model claims USD 45.00 anyway. | The page is read as text. A price quote that is not on the page fails. No price is invented, and the summary's amount is replaced. | The observation is `kind: page` (no product data). The offer is dropped. Status `no_match`. "45" is absent from the reply, and the warning says the amount was not verified. | None. | "No suitable offer could be confirmed at the shops checked." | The page observation is kept for audit. No offer. | `test_changed_page_without_a_price_never_gets_an_invented_price` (ShopFailureRows) | pass |
+| F6 | Model provider timeout (#341) | The provider stays silent past the call's 0.2 s deadline on every call. | Each call is reserved, dispatched and settled once. Its full reservation is kept as uncertain spend. Retry once. Then fall back honestly. | 4 calls: the turn's call and its retry, then the closing call and its retry. All `timeout`. 4 ledger entries, all `uncertain`, with 4 dispatches. Uncertain spend USD 0.2704 = 4 × 0.0676. Fallback, `no_match`. | One retry per call. Then the deterministic fallback. | "The assistant could not finish its review in time and has no checked listing to show." | Ledger: 4 uncertain entries, none settled as known. No offers. | `test_provider_timeout_is_retried_once_then_answered_honestly` (ModelFailureRows) | pass |
+| F7a | Invalid model output | The provider answers with JSON that does not fit the schema (`{"notes": 5}`). | The call is billed, because the provider was paid. Retry once. The malformed content is never shown. | 4 calls, all `invalid_output`. 4 ledger entries `completed`, settled USD 0.0016. Fallback, `no_match`. | One retry per call. Then the fallback. | The same honest fallback message as F6. | Ledger: 4 completed entries at the billed cost. | `test_invalid_model_output_is_billed_retried_and_never_shown` (ModelFailureRows) | pass |
+| F7b | Invented evidence in valid output | Valid output that does three things: cites `P9`, which does not exist; marks "noise cancelling" met with a quote that is not on the page; and says "USD 19". | The `P9` claim is dropped. The requirement becomes a named gap. The offer is not complete. The price comes from shop data. The summary is replaced. | The `P9` claim is gone. The one offer is USD 42.00 from shop data, `complete: false`. The requirement is `unknown` and the gap names it. "USD 19" is not in the reply. | None. Code decides. | Alpha, USD 42.00, with "noise cancelling" listed as not confirmed. | — | `test_invented_evidence_in_valid_output_is_dropped_by_the_verifier` (ModelFailureRows) | pass |
+| F8a | Insufficient credits (ledger) | The campaign's remaining credit (USD 0.01) is below one call's reservation. | The ledger refuses before dispatch. Nothing is sent and nothing is billed. Honest fallback. | 2 calls, both `budget_denied` (the turn and the closing call; a refusal is not retried). 0 requests reached the provider. No ledger entries. Fallback, `no_match`. | No retry. Then the fallback. | The same fallback message as F6. It says "in time", although the cause was credit (see note 3). | Ledger: no held or settled entry for the run. | `test_ledger_refusal_sends_nothing` (ModelFailureRows) | pass |
+| F8b | Insufficient credits (provider 402) | The provider answers HTTP 402 on every call. | Mapped to `insufficient_credits`. Never treated as an answer. Honest fallback. | 4 calls, all `insufficient_credits`, each retried once. 4 ledger entries `uncertain`, USD 0.2704. Fallback, `no_match`. | One retry per call (see note 2). Then the fallback. | The same fallback message as F6 (note 3). | Ledger: 4 uncertain entries. The full bound is kept because the outcome is unknown. | `test_provider_out_of_credits_is_retried_once_then_answered_honestly` (ModelFailureRows) | pass |
+| F9 | Placeholder or outlier price | A second shop lists the product at USD 0.10, and the model calls it exact and new. | Kept visible with the doubt named. Never `complete`, so it is never confirmed. | The cheap listing is shown as a matching offer (tier `best`) at USD 0.10 but `complete: false`, with two doubts named: far below the other shop's price, and not a believable price. Alpha's offer is complete. Status `offers`. | None. | Alpha, USD 42.00, verified. The USD 0.10 listing is shown with "it may be a placeholder" and "check that it is the genuine product". | — | `test_placeholder_price_is_shown_with_the_doubt_and_never_confirmed` (ShopFailureRows) | pass |
+| F10a | Stale catalogue snapshot | The shop's catalogue file is 40 h old (limit 36 h) and lists USD 99. | Ask the shop live, and say so. Show only the price read in this run. | `searched_live: {alpha: stale}`. Live requests were sent. The offer is USD 42.00. "99" is not in the reply. | Live search instead of the catalogue. | Alpha, USD 42.00, plus "Searched live: no fresh catalogue was available." (one generic line, because no shop had a fresh file) | The run record names the stale shop. | `test_stale_snapshot_is_searched_live_and_said_so` (StaleCatalogueRow) | pass |
+| F10b | Fresh snapshot, out-of-date price | The file is 5 h old, but its price (USD 99) has since changed to USD 42. | Catalogue rows are leads only. The offer comes from the page read in this run. | Searched in the catalogue (no live search). The product page was read live. The offer is USD 42.00. "99" is not in the reply. | — | Alpha, USD 42.00, verified. | — | `test_a_fresh_snapshot_with_an_old_price_never_reaches_the_buyer` (StaleCatalogueRow) | pass |
+| F11 | Run deadline reached | Each model call takes 50 s, so the run passes the 92 s final-call limit after pages were read. | No call starts after the limit. Answer from what was read, labelled not reviewed. | 2 model calls, at 0 s and 50 s. None was started at 100 s. Fallback: the products read are listed as `near`, never `best`, with no zero price. | The deterministic fallback. | "The assistant could not finish its review in time. These related listings were read…" | — | `test_run_deadline_ends_research_and_answers_from_what_was_read` (ModelFailureRows) | pass |
+| F12 | Catalogue refresh stopped mid-way | See V2 below: killed by SIGINT, by SIGKILL, or during the file write. | See V2. | See V2a, V2c and V2d (pass) and V2b (failing). | Save-as-it-goes (#324), then resume on the next run. | — (buyers keep searching the last files) | See V2. | V2 tests (RefreshKilledMidShop) | pass, except V2b |
+
+## Harder variation 1: the provider times out after partial success
+
+The buyer's run has already read shop pages and settled model spend in the ledger when the provider stops
+answering. Side effects to protect: ledger bookings (model calls), retailer requests, and the answer shown.
+Tests: `ProviderTimeoutAfterPartialSuccess`, with the real OpenRouter adapter on a fake wire and a fixture
+ledger.
+
+| # | Scenario | Expected | Actual (from the test) | User-visible result | Final state verified | Test | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| V1a | The search turn completes: pages are read and the call is settled. The final call times out after it was sent. The retry answers. | Each call is booked once, and the timed-out one is kept as uncertain. No page is read again. The complete verified answer. | 3 calls: `completed`, `timeout`, `completed`. Ledger: 2 completed and 1 uncertain (USD 0.0676), one response ID per completed entry, one dispatch per entry. The shops had received 5 requests at the timeout and still 5 at the end. Spend in the report equals the ledger. | Alpha, USD 42.00, verified and complete. The price appears once. | Ledger entries = model calls = dispatches. Settled and uncertain sums match the report. | `test_timeout_on_the_final_call_then_the_retry_completes` | pass |
+| V1b | Two calls complete, then the provider never answers again. | Every attempt is booked once. A clear partial answer: never a match, a zero amount or a duplicate. | 6 calls: 2 `completed`, then 4 `timeout` (the turn and its retry, the closing call and its retry). Ledger: 2 completed and 4 uncertain (USD 0.2704). No shop request after the first timeout. | "Could not finish its review in time. These related listings were read in this run; check the exact model and options." Alpha USD 42.00 as `near`/`alternative`, not complete. No "USD 0". Each listing once. | As V1a. | `test_timeouts_until_the_end_give_a_clear_partial_answer` | pass |
+| V1c | The buyer asks again after the partial answer (a rerun). | The rerun is a new ledger job. The first run's entries are unchanged. Nothing is booked twice. | Run 1's ledger entries are identical (JSON) before and after the rerun. Run 2: 2 completed entries. Both jobs exist, each once. | The rerun gives the complete verified answer. | Ledger compared before and after. | `test_a_rerun_books_its_own_calls_and_leaves_the_first_run_untouched` | pass |
+| V1d | Design C (the team): the orchestrator planned, the search agent picked and the verifier judged, then the closing review call times out after it was sent. | The checked cards stand. Every call is booked once. No page is read again. | 5 calls: plan, queries, picks and judgements `completed`, then the review `timeout` (the pipeline does not retry it). Ledger: 4 completed and 1 uncertain, one dispatch per entry. No shop request after the timeout. The best card is Alpha, USD 42.00, complete. | The checked cards (Alpha, USD 42.00). | As V1a. | `test_design_c_timeout_after_partial_success` | pass |
+| V1e | The model opens a product that the search had already pre-opened, as it may while recovering. | Each product is read once per run. | The shop receives the catalog call and `/products/<handle>.js` a second time. The answer is still right. | Unaffected (Alpha, USD 42.00, verified). | Shop request recorder: the `.js` was read 2 times, not 1. | `test_opening_a_product_the_search_already_read_sends_no_second_request` | **failing** (#409) |
+
+## Harder variation 2: a catalogue refresh is killed mid-shop
+
+The nightly workflow (`catalog.yml`) begins a store run, refreshes every shop with each request booked in the
+ledger, then always publishes what is on disk and runs the health check. The tests follow those steps: the
+same calls, a fixture ledger and a fixture store, and `SAVE_EVERY` set to 5. Shop `pagey` has 12 products and
+shop `steady` has 4. Night 1 is a clean read and gives the last good snapshot. Side effects to protect: ledger
+bookings, shop files and store snapshots, and health alerts.
+
+| # | Scenario | Expected | Actual (from the test) | Final state verified | Test | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| V2a | Night 2 (prices changed) is interrupted (SIGINT) after 7 of pagey's 12 pages. Night 3 restarts. | Each request is booked once. Each listing is stored once. The last good snapshot stays readable. The restart reads only what is left, and the health check is clean once it finishes. | Night 2: 10 requests sent, and 10 booked before sending. Unused bookings were returned. The file on disk is whole, marked `partial`, with 12 unique rows. It was published not fresh, and night 1's snapshot is byte-identical (same SHA-256). Night 3: the catch-up resumed (`resumed: true`) and read only the 5 remaining pages. The snapshot is fresh with 12 unique rows at the new prices. No alerts. `fetch` gives 12 rows. Over the three nights, pagey's bookings were 14, 10 and 7, matching the requests sent. | Ledger per job; the files on disk; store snapshots for each run; `fetch` output; `check_run` alerts. | `test_killed_refresh_recovers_with_each_listing_once_and_the_last_good_snapshot_readable` | pass |
+| V2b | As in V2a: the killed shop wrote no report line, while the other shop reported `ok`. | The health check raises a `read_status` alert for the killed shop. | `publish` records pagey as `not in report` and publishes its partial file as not fresh. `check_run` raises **no alert**: it skips `not in report`, and its size checks skip snapshots that are not fresh. A "no report" alert is raised only when no shop at all reported. The workflow step still fails visibly, but no alert reaches the `catalogue-health` issue or the repair agent. | Store run record; `check_run` output. | `test_health_check_reports_the_shop_killed_mid_refresh` | **failing** (#408) |
+| V2c | The kill lands while pagey's file is being replaced (inside `replace_with_retry`). | The previous file stays whole. No temporary file is left. The store keeps the old content. | pagey's file is byte-identical to night 1's. No `.tmp` file is left. Only the two shop files are published, and pagey's snapshot is night 1's bytes, not fresh. | The files on disk; store snapshot. | `test_a_kill_during_the_file_write_leaves_the_previous_file_whole` | pass |
+| V2d | A hard kill (SIGKILL after a step timeout): no exception handler, no final save, and unused bookings are not returned. | The disk holds the last periodic save. The restart reads what that save did not hold. Each listing is stored once. The ledger never holds fewer bookings than requests sent, and holds at most one unused block more. | The file is the save after 5 pages, so pages 6-8 were lost. 11 requests were sent and 20 booked: 9 unused, under one block of 10. The restart read 7 pages. All 12 rows are stored once, at the new prices, and there are no alerts. | Files; ledger per job; store snapshot; alerts. | `test_a_hard_kill_keeps_the_last_periodic_save_and_over_books_at_most_one_block` | pass |
+
+## Notes and observations
+
+1. **Uncertain spend is conservative by design.** A call that timed out, or got a 402, after dispatch keeps
+   its whole reservation (USD 0.0676 here) in the ledger. The ledger cannot know whether the provider billed
+   it. In F6, F8b and V1b, this uses up part of the buyer job's spend cap. It is not a duplicate: one
+   attempt, one entry.
+2. **A 402 is retried.** The agent retries every failed status except `budget_denied` and `cancelled`, so an
+   empty provider account gets 4 calls per run, each reserving its bound (F8b). The answer stays honest.
+   Retrying on `insufficient_credits` gains nothing, and a later fix could stop it.
+3. **The fallback wording names the wrong cause.** For F6, F7a, F8a and F8b, the buyer reads "could not
+   finish its review in time". That is accurate for a timeout but not for a ledger refusal or an empty
+   account. The warning also says "the answer lists related listings" when it lists none. Not a wrong offer
+   (no amount and no claim), so it is left as an observation (Group 2 or 3 if it is fixed).
+4. **429 episodes are 5 s apart.** In F2, refusals less than `SLOWDOWN_EPISODE_S` (5 s) apart count as one
+   episode, so a shop refusing in a burst is slowed but not rested. The test separates turns by 10 s, like
+   real model calls. The per-shop request cap bounds the rest.
+5. **Retailer requests in buyer runs are counted, not booked.** Buyer runs book model calls in the ledger.
+   Retailer requests are counted by `SafeWeb` (`retailer_requests`) and capped per shop and per run. Only
+   catalogue refreshes book each request in the ledger (#324). V1 therefore checks retailer requests with
+   the shop-side recorder: none after the failure, and V1e for re-reads.
+6. **A killed run's partial file is still searched.** Its `fetched_at` is the kill time, so buyer search
+   treats it as fresh for 36 h. It holds every listing, some re-read and the rest carried from the previous
+   file. Search hits are leads, and offers are always re-read (F10b), so a carried price never reaches a
+   buyer as verified.
+7. **Covered elsewhere.** The catalogue's own failure modes (429 back-off, bot challenge, repeated 403s,
+   exhausted ledger budget, evaluation lock mid-run, unreachable ledger) are tested in
+   `tests/test_scout_catalog_refresh.py` and `tests/test_catalogue_ledger.py`. The scheduled-run deadline
+   watchdog (`run_deadline`) is tested in `tests/test_catalog_store.py`. The idle ledger connection (#400)
+   is tested in `tests/test_ledger_idle_ping.py`.
+
+## Issues found
+
+| Issue | Row | Group | Summary |
+| --- | --- | --- | --- |
+| #408 | V2b | 2 (operations; the buyer is not misled) | The health check raises no alert for a shop killed mid-refresh while other shops reported. |
+| #409 | V1e | 2 (politeness and speed; the answer is right) | `open` re-reads a product that the search already pre-opened in the same run. |
+
+Both are filed under #365. Neither gives a buyer a wrong or unsupported answer, so neither is Group 1.
+They are fixed after the #289 evaluation lock ends. Each fix removes its `expectedFailure`.
