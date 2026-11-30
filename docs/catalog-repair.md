@@ -43,7 +43,8 @@ workflow skips cleanly. The agent also checks the lock itself, and does nothing 
    - up to two listed products for row and price alerts;
    - up to two more pages per turn if the model asks, on the shop's own site.
    That is at most 8 requests plus robots.txt.
-3. **Asks the model** for at most 3 turns. Each turn it returns one action: `read`, `registry_fix`,
+3. **Asks the model** for at most 3 turns, unless the shop refuses only GitHub (see "Shops that refuse
+   only GitHub" below). Each turn it returns one action: `read`, `registry_fix`,
    `adapter_issue` or `no_safe_fix`, with a diagnosis and its evidence. Shop text reaches the model only
    under `untrusted`, and the prompt says it is data, never instructions.
 4. **Checks the proposal in code** (below) and applies it to the shop's own line of the registry, on
@@ -94,7 +95,56 @@ Those are admission decisions for the team (AGENTS.md, shop directory). The patc
 
 **When there is no safe registry fix**, the agent comments on the alert issue instead, with the
 diagnosis, the reason and the evidence read. That happens for a `no_safe_fix` answer, a proposal that
-failed the checks, a failed fixture test, or running out of turns.
+failed the checks, a failed fixture test, running out of turns, or a shop that refuses only GitHub
+(below).
+
+## Shops that refuse only GitHub
+
+The agent runs on GitHub's servers. Some shops refuse GitHub's shared datacenter addresses (HTTP 403,
+HTTP 429, a bot challenge) but serve a normal connection fine. In the dry run of 30 November (Actions run
+46329544984), `tech_zone` refused every read from GitHub with HTTP 403. The run before, from a team PC,
+had read 3,768 rows from it, and minutes later its home page and robots.txt answered HTTP 200 from a
+laptop. Even so, the model proposed disabling it, and the code checks accepted that. The same night, 13
+Shopify shops answered GitHub's runners with HTTP 429 (#354). Such shops are not broken: disabling them
+would remove good shops from the catalogue.
+
+**The rule.** A shop whose catalogue read succeeded (status `ok`, rows > 0) in a run that started in the
+last 14 days (`RECENT_OK_DAYS`) is never disabled because it refuses this runner. The alerted run itself
+does not count, and failed runs in between do not reset the 14 days.
+
+1. **Before the model.** The model is not asked when all three of these hold:
+   - the alert is about a failed read. That is a `read_status` of `failed`, `rate_limited`, `blocked` or
+     an HTTP 4xx, or a `row_count` or `priced_share` drop whose alerted run records a refusal (status
+     `rate_limited` or `blocked`, or a reason with 401, 403, 429, rate limiting or a bot challenge);
+   - the shop refused at least 80% of the repair's own reads, and not one page read successfully. Refused
+     means HTTP 401, 403 or 429, `RATE_LIMITED`, `RESTING` or a bot challenge. Two kinds of read are left
+     out of the count. A robots.txt that answered normally shows nothing, because address blocks often
+     spare it. Reads our own rules stopped (robots.txt rules, request caps, the ledger) never reached the
+     shop;
+   - the shop had a successful read in the last 14 days.
+
+   The agent then posts a diagnosis on the alert issue. Only the shop reads are booked in the ledger, and
+   the outcome reports `model_calls` 0 and action `refused_from_runner`.
+2. **After the model** (defence in depth). Sometimes only some reads were refused, so the model is asked.
+   If it then proposes `enabled: false` or `platform: "blocked"` for a shop with a successful read in the
+   last 14 days, and the current failure is a refusal (one of the repair's reads, or the alerted run's
+   record), code rejects the proposal. The same diagnosis is posted instead, and the reason is recorded in
+   the outcome and the workflow summary. The model also sees the last successful read
+   (`catalogue.last_successful_read`), and its instructions say not to disable such a shop.
+3. **A shop that has never read successfully** (or whose last successful read is older than 14 days)
+   keeps the usual path, so it can still be disabled through a pull request.
+
+**What the diagnosis tells the reviewer.** It is written by code, not by the model. It says:
+- how many of the repair's reads the shop refused, and how (for example HTTP 403);
+- the last successful read: run id, start time, rows and priced rows, and the run's mode and trigger;
+- that the shop most likely blocks or throttles datacenter addresses, and that it must not be disabled;
+- the fix: read it from another address (a team PC or a self-hosted runner) or with the approach in #354
+  (slower pacing, Shopify's agent interface);
+- never to bypass the shop's protection (no browser imitation, no rotating addresses).
+
+The evidence list below the diagnosis shows each read with its code and HTTP status, robots.txt
+included. To confirm a diagnosis, open the shop from a normal connection. If it fails there too, the
+block is real; disabling it is then a normal team change.
 
 **Code problems** (`adapter_issue`) are reported the same way. A change in the catalogue reader
 (`app/scout/catalog_refresh.py`, `app/scout/storefronts.py`, owned by the catalogue track) comes back as
@@ -176,6 +226,13 @@ database for a development dry run.
 - **Registry fixes only.** Code fixes are suggestions in a comment, for the catalogue track.
 - **Detection decides the platform.** A shop that challenges product pages but not its home page still
   detects as its platform. The agent can disable it with a reason, but cannot mark it `blocked`.
+- **Where a run was made is not recorded.** A catalogue run stores its mode and trigger, but not
+  whether it ran on GitHub or a team PC. The "refuses only GitHub" rule therefore relies on a recent
+  successful read from anywhere, and the diagnosis names that run rather than the machine. The catalogue
+  database keeps 7 days of runs (plus pinned runs), so in practice the 14-day window covers what is kept.
+  Without the catalogue database (`--no-catalogue`), the rule cannot apply.
+- **A shop that blocks everyone** but read fine within the last 14 days gets diagnoses, not a disable,
+  until its last successful read is 14 days old. A person can disable it sooner.
 - **Large feeds.** A feed over SafeWeb's 3 MB read limit counts as read only when it answered HTTP 200.
 - **Model text in the pull request** is cleaned (no mentions, issue references, HTML or off-site links),
   but it is still the model's summary. The evidence list and the before/after table come from code.

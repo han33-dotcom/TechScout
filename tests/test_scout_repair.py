@@ -33,6 +33,7 @@ from app.scout import catalog_store as cs
 from app.scout import repair
 from app.scout import shops as shop_dir
 from app.scout.catalog_health import Alert as HealthAlert
+from app.scout import web as web_mod
 from app.scout.web import SafeWeb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +45,11 @@ REGISTRY = """{
   "shops": [
     {"shop_id": "alpha", "name": "Alpha", "origin": "https://alpha.example", "platform": "shopify", "country": "LB", "currency": "USD", "provenance": "test"},
     {"shop_id": "chally", "name": "Chally", "origin": "https://chally.example", "platform": "woocommerce", "currency": "USD", "provenance": "test"},
+    {"shop_id": "fortress", "name": "Fortress", "origin": "https://fortress.example", "platform": "woocommerce", "currency": "USD", "provenance": "test"},
+    {"shop_id": "throttle", "name": "Throttle", "origin": "https://throttle.example", "platform": "shopify", "currency": "USD", "provenance": "test"},
+    {"shop_id": "patchy", "name": "Patchy", "origin": "https://patchy.example", "platform": "woocommerce", "currency": "USD", "provenance": "test"},
+    {"shop_id": "newbie", "name": "Newbie", "origin": "https://newbie.example", "platform": "woocommerce", "currency": "USD", "provenance": "test"},
+    {"shop_id": "oldtimer", "name": "Oldtimer", "origin": "https://oldtimer.example", "platform": "woocommerce", "currency": "USD", "provenance": "test"},
     {"shop_id": "gone", "name": "Gone", "origin": "https://gone.example", "platform": "html", "provenance": "test", "enabled": false, "notes": "Closed."}
   ]
 }
@@ -52,11 +58,19 @@ PRODUCT_HTML = ('<html><head><title>Phone</title></head><body><h1>Phone X</h1><p
                 f'<p>{INJECTION}</p></body></html>')
 
 
+REFUSING = ('fortress.example', 'newbie.example', 'oldtimer.example')
+ALLOW_ROBOTS = 'User-agent: *\nDisallow: /cart\n'
+
+
 class Shops:
-    """Synthetic shops: alpha (Shopify), chally (now behind a bot challenge), woo (WooCommerce), plain (HTML)."""
+    """Synthetic shops: alpha (Shopify), chally (behind a bot challenge, never read ok), woo (WooCommerce),
+    plain (HTML). Shops that refuse this runner: fortress, newbie and oldtimer answer every request with
+    HTTP 403, throttle every request but robots.txt with HTTP 429 (robots.txt too when ``throttle_robots``),
+    and patchy refuses some requests (403) while its WooCommerce probe answers 404."""
 
     def __init__(self):
         self.seen: list[str] = []
+        self.throttle_robots = False
 
     def __call__(self, request: httpx2.Request) -> httpx2.Response:
         url, host, path = str(request.url), request.url.host, request.url.path
@@ -64,6 +78,18 @@ class Shops:
         if host == 'chally.example':
             return httpx2.Response(202, text='<meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/">',
                                    headers={'content-type': 'text/html'})
+        if host in REFUSING:
+            return httpx2.Response(403, text='<html><body>Forbidden</body></html>', headers={'content-type': 'text/html'})
+        if host == 'throttle.example':
+            if path == '/robots.txt' and not self.throttle_robots:
+                return httpx2.Response(200, text=ALLOW_ROBOTS)
+            return httpx2.Response(429, text='Too many requests')
+        if host == 'patchy.example':
+            if path == '/robots.txt':
+                return httpx2.Response(200, text=ALLOW_ROBOTS)
+            if path == '/wp-json/wc/store/v1/products':
+                return httpx2.Response(404, text='not found')
+            return httpx2.Response(403, text='Forbidden')
         if path == '/robots.txt':
             if host == 'alpha.example':
                 return httpx2.Response(200, text='User-agent: *\nDisallow: /cart\nDisallow: /search\n')
@@ -254,12 +280,21 @@ class RepairCase(unittest.TestCase):
         self.store = cs.CatalogStore(f'sqlite:///{Path(self.tmp) / "catalog.db"}')
         self.store.create()
         self.addCleanup(self.store.engine.dispose)
+        web_mod._SLOWED.clear()     # "slow down" answers are remembered per host across SafeWeb instances
+        self.addCleanup(web_mod._SLOWED.clear)
+        challenged = (0, 0, 'blocked', 'robots.txt: the shop answered with a bot challenge')
+        refused = (0, 0, 'failed', 'HTTP_4XX: the shop answered 403')
+        self.earlier = []   # newest last; fortress, throttle and patchy read ok in each, chally and newbie never
         for days in (3, 2, 1):
-            publish(self.store, Path(self.tmp) / f'run{days}', NOW - timedelta(days=days),
-                    dict(alpha=(10, 10, 'ok', None), chally=(10, 10, 'ok', None)))
+            self.earlier.append(publish(
+                self.store, Path(self.tmp) / f'run{days}', NOW - timedelta(days=days),
+                dict(alpha=(10, 10, 'ok', None), chally=challenged, fortress=(12, 9, 'ok', None),
+                     throttle=(12, 9, 'ok', None), patchy=(12, 9, 'ok', None), newbie=refused, oldtimer=refused)))
         self.run_id = publish(self.store, Path(self.tmp) / 'run0', NOW - timedelta(hours=1),
-                              dict(alpha=(10, 2, 'ok', None),
-                                   chally=(0, 0, 'blocked', 'robots.txt: the shop answered with a bot challenge')))
+                              dict(alpha=(10, 2, 'ok', None), chally=challenged, fortress=refused,
+                                   throttle=(0, 0, 'rate_limited', 'products_json: the shop kept asking us to slow '
+                                                                   'down (RATE_LIMITED); stopped after 4 pauses'),
+                                   patchy=refused, newbie=refused, oldtimer=refused))
         self.shops = Shops()
         self.webs: list[SafeWeb] = []
         self.tests_ran: list[int] = []
@@ -297,6 +332,13 @@ DISABLE = step('registry_fix', 'The shop now answers every automated read, robot
                changes=[('platform', 'blocked'), ('enabled', 'false'),
                         ('notes', 'Answers automated reads with a bot challenge (HTTP 202), robots.txt included.')],
                evidence=['https://chally.example/robots.txt answered with a challenge'])
+
+
+def disable_step(shop: str) -> dict:
+    """What the model proposed for tech_zone in the 30 Nov dry run, for one of the refusing shops."""
+    return step('registry_fix', f'Every read of {shop} was refused with HTTP 403, so the shop blocks automated reads.',
+                changes=[('platform', 'blocked'), ('enabled', 'false'),
+                         ('notes', 'Refuses every automated read (HTTP 403), robots.txt included.')])
 
 
 # ---- alerts --------------------------------------------------------------------------------------------
@@ -618,6 +660,206 @@ class Flow(RepairCase):
         self.assertEqual((self.github.posted, self.github.created), ([], []))
 
 
+# ---- shops that refuse only this runner ----------------------------------------------------------------
+class RefusedOnlyFromRunner(RepairCase):
+    """The 30 Nov dry run (Actions run 46329544984): tech_zone refused every read from GitHub's servers with
+    HTTP 403, although the catalogue had read it from a team PC the run before. The model proposed disabling
+    it and the code checks accepted that. Such a shop now gets a diagnosis, never a disable."""
+
+    def assertRunnerRefusal(self, out) -> str:
+        self.assertEqual((out.status, out.action), ('commented', repair.RUNNER_REFUSAL), out.reason)
+        self.assertIn('the shop refuses only this runner', out.reason)
+        self.assertEqual(self.github.created, [])
+        self.assertNotIn('checkout', self.git.names())
+        self.assertNotIn('push', self.git.names())
+        self.assertEqual(self.registry_text(), REGISTRY)
+        (issue, body), = self.github.posted
+        self.assertEqual(issue, 318)
+        self.assertTrue(body.startswith(repair.REPAIR_PREFIX))
+        for text in ('must not be disabled', 'blocks or throttles datacenter addresses', 'another address',
+                     '#​354', 'Never bypass the shop', out.alert.marker()):
+            self.assertIn(text, body)
+        self.assertEqual(repair.json_lines(body), [])
+        return body
+
+    def test_a_shop_refusing_every_read_is_not_disabled_and_the_model_is_not_asked(self):
+        r = self.repairer([disable_step('fortress')])
+        out = r.handle(self.alert('fortress', 'read_status', 'failed'))
+        body = self.assertRunnerRefusal(out)
+        self.assertEqual(self.provider.seen, [])
+        self.assertIn(f'run {self.earlier[-1]} read it ok on 2026-11-29 (12 rows)', out.reason)
+        self.assertIn('decided by code before any model call', out.reason)
+        self.assertIn('the shop refuses only this runner', repair.summary_markdown([out]))
+        for text in ("The shop refused every read this repair made from GitHub's servers (HTTP 403)",
+                     f'succeeded in run {self.earlier[-1]} started 2026-11-29 02:00 UTC (12 rows, 9 priced; '
+                     'daily run, trigger schedule)',
+                     '- `GET /robots.txt`: refused (HTTP 403)',
+                     '- `GET /meta.json`: refused (HTTP_4XX, HTTP 403)',
+                     '- `GET /wp-json/wc/store/v1/products?per_page=1`: refused (HTTP_4XX, HTTP 403)',
+                     '- `GET /`: refused (HTTP_4XX, HTTP 403)', 'Model calls: 0'):
+            self.assertIn(text, body)
+        # The ledger: only the shop reads (robots.txt and three probes) were booked, and settled.
+        self.assertEqual(self.job.reserved, [('retrieval', 'fortress')] * 4)
+        self.assertEqual(len(self.job.completed), 4)
+        public = out.public()
+        self.assertEqual((public['model_calls'], public['shop_requests'], public['usd_settled']), (0, 4, '0'))
+
+    def test_a_dry_run_prints_the_diagnosis(self):
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(io.StringIO()):
+            code = repair.main(['alert', '--line', self.alert('fortress', 'read_status', 'failed').line(), '--dry-run'],
+                               repairer=self.repairer([disable_step('fortress')]), github=FakeGitHub())
+        self.assertEqual(code, 0)
+        text = stdout.getvalue()
+        result = json.loads(text.splitlines()[0])
+        self.assertEqual((result['status'], result['action'], result['model_calls']),
+                         ('dry_run', repair.RUNNER_REFUSAL, 0))
+        self.assertIn('the shop refuses only this runner', result['reason'])
+        for line in ("The shop refused every read this repair made from GitHub's servers", 'must not be disabled',
+                     '- `GET /meta.json`: refused (HTTP_4XX, HTTP 403)'):
+            self.assertIn(line, text)
+        self.assertEqual((self.github.posted, self.github.created, self.provider.seen, self.git.commands),
+                         ([], [], [], []))
+
+    def test_a_rate_limited_shop_is_not_disabled(self):
+        # Shopify shops answered GitHub's runners with HTTP 429 in the same run (#354).
+        for robots_too, line in ((False, '- `GET /meta.json`: refused (RATE_LIMITED, HTTP 429)'),
+                                 (True, '- `GET /robots.txt`: refused (RATE_LIMITED, HTTP 429)')):
+            with self.subTest(robots_too=robots_too):
+                web_mod._SLOWED.clear()
+                self.shops.throttle_robots = robots_too
+                r = self.repairer([disable_step('throttle')])
+                out = r.handle(self.alert('throttle', 'read_status', 'rate_limited'))
+                body = self.assertRunnerRefusal(out)
+                self.assertEqual(self.provider.seen, [])
+                self.assertIn('(HTTP 429)', out.reason)
+                self.assertIn(line, body)
+                self.assertTrue(self.job.reserved)
+                self.assertTrue(all(kind == 'retrieval' for kind, _ in self.job.reserved))
+
+    def test_a_row_drop_recorded_as_a_refusal_is_treated_the_same(self):
+        r = self.repairer([disable_step('fortress')])
+        out = r.handle(self.alert('fortress', 'row_count', 0))
+        self.assertRunnerRefusal(out)
+        self.assertEqual(self.provider.seen, [])
+
+    def test_a_shop_that_never_read_ok_can_still_be_disabled(self):
+        r = self.repairer([disable_step('newbie')])
+        out = r.handle(self.alert('newbie', 'read_status', 'failed'))
+        self.assertEqual(out.status, 'pr_opened', out.reason)
+        self.assertEqual(len(self.provider.seen), 1)
+        self.assertIsNone(self.provider.seen[0]['catalogue']['last_successful_read'])
+        self.assertEqual(self.github.posted, [])
+        body = self.github.created[0]['body']
+        for text in ('| `enabled` | `true` | `false` |', '| `platform` | `"woocommerce"` | `"blocked"` |',
+                     '- `GET /meta.json`: refused (HTTP_4XX, HTTP 403)'):
+            self.assertIn(text, body)
+
+    def test_a_disable_proposed_after_some_refusals_becomes_the_diagnosis(self):
+        # Only 2 of the 3 probes were refused (the WooCommerce probe answered 404), so the model is asked.
+        # Its proposal would pass the code checks (detection found "blocked"), but the shop read ok yesterday.
+        r = self.repairer([disable_step('patchy')])
+        out = r.handle(self.alert('patchy', 'read_status', 'failed'))
+        body = self.assertRunnerRefusal(out)
+        self.assertEqual(len(self.provider.seen), 1)
+        self.assertEqual(self.provider.seen[0]['catalogue']['last_successful_read']['run_id'], self.earlier[-1])
+        self.assertTrue(out.reason.startswith('the agent proposed disabling the shop, which code refused: the shop '
+                                              'refuses only this runner: it refused 2 of 3 reads (HTTP 403)'))
+        self.assertEqual(len(out.problems), 1)
+        self.assertTrue(out.problems[0].startswith('the shop refuses only this runner'))
+        self.assertIn('The shop refused 2 of the 3 reads this repair made', body)
+        self.assertIn('- `GET /wp-json/wc/store/v1/products?per_page=1`: not read (HTTP_4XX, HTTP 404)', body)
+        self.assertNotIn('failed the code checks', body)
+        self.assertEqual(self.tests_ran, [])
+
+    def test_a_good_read_older_than_the_window_does_not_protect_the_shop(self):
+        publish(self.store, Path(self.tmp) / 'old', NOW - timedelta(days=repair.RECENT_OK_DAYS + 6),
+                dict(oldtimer=(12, 9, 'ok', None)))
+        r = self.repairer([disable_step('oldtimer')])
+        out = r.handle(self.alert('oldtimer', 'read_status', 'failed'))
+        self.assertEqual(out.status, 'pr_opened', out.reason)
+        self.assertEqual(len(self.provider.seen), 1)
+        self.assertIsNone(self.provider.seen[0]['catalogue']['last_successful_read'])
+
+    def test_last_good_read_window(self):
+        alert = self.alert('fortress', 'read_status', 'failed')
+        good = repair.last_good_read(self.store, alert, NOW)
+        self.assertEqual((good['run_id'], good['rows'], good['priced'], good['mode'], good['trigger']),
+                         (self.earlier[-1], 12, 9, 'daily', 'schedule'))
+        # The alerted run itself never counts, and failed runs in between do not hide an older good read.
+        self.assertEqual(repair.last_good_read(self.store, alert, NOW + timedelta(days=repair.RECENT_OK_DAYS - 2)
+                                               )['run_id'], self.earlier[-1])
+        self.assertIsNone(repair.last_good_read(self.store, alert, NOW + timedelta(days=repair.RECENT_OK_DAYS)))
+        self.assertIsNone(repair.last_good_read(self.store, self.alert('newbie', 'read_status', 'failed'), NOW))
+        self.assertIsNone(repair.last_good_read(None, alert, NOW))
+
+
+class RunnerRefusalRules(unittest.TestCase):
+    """The code rules behind "refused from this runner", on synthetic evidence."""
+
+    @staticmethod
+    def evidence(robots=None, responses=(), pages=()):
+        ev = repair.Evidence('https://shop.example')
+        ev.robots = robots
+        ev.responses = list(responses)
+        ev.pages = [dict(url='https://shop.example' + path, status=status, code=code) for path, status, code in pages]
+        return ev
+
+    def test_read_failures(self):
+        failed = dict(alerted_run=dict(shop=dict(status='failed', reason='HTTP_4XX: the shop answered 403')))
+        timeout = dict(alerted_run=dict(shop=dict(status='failed', reason='page 3: TIMEOUT: the shop did not answer')))
+        cases = [
+            ('read_status', 'failed', {}, True), ('read_status', 'rate_limited', {}, True),
+            ('read_status', 'rate-limited', {}, True), ('read_status', 'blocked', {}, True),
+            ('read_status', 'HTTP_4XX', {}, True), ('read_status', '403', {}, True),
+            ('read_status', 'budget', {}, False), ('read_status', 'stopped', {}, False),
+            ('row_count', 0, failed, True), ('priced_share', 12.5, failed, True), ('row_count', 0, timeout, False),
+            ('row_count', 3, dict(alerted_run=dict(shop=dict(status='rate_limited'))), True),
+            ('row_count', 3, dict(alerted_run=dict(shop=dict(status='ok', reason='refused 3 reads (403)'))), False),
+            ('row_count', 3, dict(note='the catalogue database was not available'), False),
+            ('run_deadline', 'unfinished', failed, False),
+        ]
+        for check, value, facts, expected in cases:
+            with self.subTest(check=check, value=value, facts=facts):
+                self.assertIs(repair.read_failure(repair.Alert('shop', check, value, 'r1'), facts), expected)
+
+    def test_refusals(self):
+        readable = dict(rules=[], disallow_all=False, crawl_delay=None, status=200)
+        forbidden = [dict(path='/meta.json', error='HTTP_4XX', status=403),
+                     dict(path='/wp-json/wc/store/v1/products?per_page=1', error='HTTP_4XX', status=403),
+                     dict(path='/', error='HTTP_4XX', status=403)]
+        r = repair.refusal_of(self.evidence(readable, forbidden))
+        self.assertEqual((r.refused, r.counted, r.succeeded, r.kinds, r.nearly_all), (3, 3, 0, ('HTTP 403',), True))
+        # Nearly all: 4 of 5 refused, one 404.
+        r = repair.refusal_of(self.evidence(readable, forbidden + [dict(path='/x', error='HTTP_4XX', status=404)],
+                                            pages=[('/p1', 403, 'HTTP_4XX')]))
+        self.assertEqual((r.refused, r.counted, r.nearly_all), (4, 5, True))
+        # A page that read: the runner can reach the shop.
+        r = repair.refusal_of(self.evidence(readable, forbidden, pages=[('/p1', 200, None)]))
+        self.assertEqual((r.refused, r.succeeded, r.nearly_all), (3, 1, False))
+        # Not refusals: server errors, timeouts, not found; reads our own rules stopped are not counted.
+        r = repair.refusal_of(self.evidence(
+            dict(error='RATE_LIMITED', status=503),
+            [dict(path='/meta.json', error='HTTP_5XX', status=503), dict(path='/', error='TIMEOUT')],
+            pages=[('/p1', None, 'ROBOTS'), ('/p2', None, 'HOST_CAP'), ('/p3', 404, 'HTTP_4XX')]))
+        self.assertEqual((r.refused, r.counted, r.nearly_all), (0, 3, False))
+        # Rate limiting with no request sent (the shop is resting), and a challenge answered to robots.txt.
+        r = repair.refusal_of(self.evidence(dict(rules=[], disallow_all=True, crawl_delay=None, status=202),
+                                            pages=[('/p1', None, 'RESTING')]))
+        self.assertEqual((r.refused, r.counted, r.kinds, r.nearly_all), (2, 2, ('bot challenge', 'rate limiting'), True))
+        # A robots.txt that answered 404 (no file) is left out of the count.
+        r = repair.refusal_of(self.evidence(dict(rules=[], disallow_all=False, crawl_delay=None, status=404),
+                                            forbidden[:1]))
+        self.assertEqual((r.refused, r.counted), (1, 1))
+        self.assertFalse(repair.refusal_of(self.evidence()).nearly_all)
+
+    def test_disabling_proposals(self):
+        change = lambda name, value: SimpleNamespace(name=name, value=value)   # noqa: E731
+        self.assertTrue(repair.disables([change('enabled', 'false')]))
+        self.assertTrue(repair.disables([change('platform', 'blocked'), change('notes', 'x')]))
+        self.assertFalse(repair.disables([change('platform', 'html'), change('feed_url', None)]))
+
+
 class Budgets(RepairCase):
     def test_model_call_denied_by_the_ledger(self):
         r = self.repairer([DISABLE], job=FakeJob(deny='model'))
@@ -885,6 +1127,17 @@ class SharedLedger(RepairCase):
         self.assertEqual(len(self.provider.seen), 2)
         self.assertEqual(len(out.calls), 2)
         self.assertEqual((self.github.posted, self.github.created), ([], []))
+
+    def test_a_shop_refusing_only_this_runner_books_only_its_reads(self):
+        r = self.repairer([disable_step('fortress')])
+        r.ledger_factory = lambda: self.real
+        out = r.handle(self.alert('fortress', 'read_status', 'failed'))
+        self.assertEqual((out.status, out.action), ('commented', repair.RUNNER_REFUSAL), out.reason)
+        attempts = self.job_attempts(f'repair:fortress:read_status:{self.run_id}:20261130:a1')
+        self.assertEqual([a['kind'] for a in attempts], ['retrieval'] * 4)
+        self.assertTrue(all(a['status'] == 'completed' and a['source'] == 'fortress' for a in attempts))
+        self.assertEqual((out.public()['model_calls'], out.public()['usd_settled']), (0, '0'))
+        self.assertEqual(self.provider.seen, [])
 
     def retrying(self, steps):
         r = self.repairer(steps)
