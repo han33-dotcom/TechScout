@@ -15,7 +15,7 @@ The `Catalogue repair` workflow (`.github/workflows/catalog-repair.yml`) starts 
 
 | Trigger | When | What it reads |
 | --- | --- | --- |
-| `workflow_run` | The `Catalogue` workflow finished | Alert comments posted on the issue since that run started (`repair scan`), at most 3 per run |
+| `workflow_run` | The `Catalogue` workflow finished | Alert comments posted on the issue since that run started (`repair scan`), at most 3 handled per run (alerts skipped without any call do not count) |
 | `issue_comment` | An alert comment is posted with a token other than `GITHUB_TOKEN` | That comment (`repair comment --id`) |
 | `workflow_dispatch` | By hand, with one alert JSON line | That alert (`repair alert --line`), as a dry run unless `dry_run` is unticked |
 
@@ -27,9 +27,11 @@ triggers stay off until the repository variable `CATALOG_REPAIR_ENABLED` is `tru
 The agent skips:
 - whole-run alerts (`run_deadline`, or `shop_id` null), unknown shops and shops already disabled;
 - alerts caused by our own shared ledger running out of catalogue allowance, not by the shop: a
-  `read_status` of `budget`, or a `row_count` or `priced_share` alert whose alerted run records the shop
-  with status `budget` or a reason saying the ledger refused the read. They are skipped before any
-  ledger job, shop read or model call, so they cost nothing and use none of the day's attempts;
+  `read_status` of `budget`, or a `read_status`, `row_count` or `priced_share` alert whose alerted run
+  records the shop with status `budget` or a reason saying the ledger refused the read. They are skipped
+  before any GitHub call, ledger job, shop read or model call, so they cost nothing and use none of the
+  day's attempts. `repair scan` drops these and the skips above before its cap of 3, so they never take
+  a real alert's place (they are still listed as skipped in the summary);
 - an alert that already has a repair pull request (open or closed) or a repair comment on the issue. A
   pushed repair branch with no pull request does not count: see "Pushed but no pull request" below;
 - a shop and check that already have an open repair pull request from an earlier run, or one a person
