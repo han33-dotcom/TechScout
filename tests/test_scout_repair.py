@@ -934,6 +934,95 @@ class Skips(RepairCase):
         self.assertNotIn('push', self.git.names())
 
 
+# ---- alerts our own ledger caused ------------------------------------------------------------------------
+LEDGER_REFUSED = 'product page: the shared ledger refused the read: catalogue:2026-11-30 exhausted: fetches'
+
+
+class LedgerStops(RepairCase):
+    """Run 20261130T014544Z-94156b: the shared ledger's catalogue allowance for the day ran out mid-run and
+    eight shops ended with status ``budget``. Those alerts are our own limit, not shop problems: they are
+    skipped before any GitHub call, ledger job, shop read or model call."""
+
+    def ledger_run(self, **shops) -> str:
+        return publish(self.store, Path(self.tmp) / 'ledger-run', NOW - timedelta(minutes=30), shops)
+
+    @staticmethod
+    def alert_in(run_id, shop, check, value) -> repair.Alert:
+        return repair.parse_alert(json.dumps(dict(shop_id=shop, check=check, value=value, run_id=run_id)))
+
+    def assertLedgerSkip(self, alert):
+        out = self.repairer([DISABLE]).handle(alert)
+        self.assertEqual((out.status, out.reason), ('skipped', repair.LEDGER_STOP_REASON))
+        self.assertEqual((self.ledger.opened, self.job.reserved, self.provider.seen, self.shops.seen), ([], [], [], []))
+        self.assertEqual((self.github.posted, self.github.created, self.git.commands), ([], [], []))
+        self.assertEqual((out.public()['model_calls'], out.public()['shop_requests'], out.job), (0, 0, None))
+        self.assertEqual(self.registry_text(), REGISTRY)
+
+    def assertUsualPath(self, alert):
+        out = self.repairer([step('no_safe_fix', 'One short night; it usually clears.')]).handle(alert)
+        self.assertEqual(out.status, 'commented', out.reason)
+        self.assertEqual(len(self.ledger.opened), 1)
+        self.assertEqual(len(self.provider.seen), 1)
+        self.assertTrue(self.shops.seen)
+        self.assertEqual(len(self.github.posted), 1)
+        return out
+
+    def test_a_budget_read_status_is_skipped(self):
+        run_id = self.ledger_run(alpha=(10, 4, 'budget', LEDGER_REFUSED))
+        self.assertLedgerSkip(self.alert_in(run_id, 'alpha', 'read_status', 'budget'))
+
+    def test_a_size_alert_of_a_shop_the_ledger_stopped_is_skipped(self):
+        run_id = self.ledger_run(alpha=(10, 2, 'budget', LEDGER_REFUSED),
+                                 fortress=(12, 3, 'failed', 'BUDGET: the shared ledger refused the read: '
+                                                            'project exhausted: fetches'))
+        for alert in (self.alert_in(run_id, 'alpha', 'row_count', 2),          # status budget
+                      self.alert_in(run_id, 'alpha', 'priced_share', 20.0),
+                      self.alert_in(run_id, 'fortress', 'row_count', 3)):      # the ledger's refusal in the reason
+            with self.subTest(shop=alert.shop_id, check=alert.check):
+                self.assertLedgerSkip(alert)
+
+    def test_a_size_alert_with_an_ordinary_reason_takes_the_usual_path(self):
+        # "budget" in our reader's own page-budget note is not a ledger refusal.
+        run_id = self.ledger_run(alpha=(10, 2, 'ok', 'daily page budget of 400 reached; the rest is read on later days'))
+        out = self.assertUsualPath(self.alert_in(run_id, 'alpha', 'row_count', 2))
+        self.assertEqual(self.ledger.opened[0][1], 'maintenance')
+        self.assertNotEqual(out.reason, repair.LEDGER_STOP_REASON)
+
+    def test_a_failed_read_status_is_handled_as_before(self):
+        run_id = self.ledger_run(alpha=(0, 0, 'failed', 'page 1: HTTP_4XX: the shop answered 403'))
+        self.assertUsualPath(self.alert_in(run_id, 'alpha', 'read_status', 'failed'))
+
+    def test_a_read_status_of_any_value_with_the_ledgers_refusal_in_the_reason_is_skipped(self):
+        # A ledger refusal that reached the catalogue's catch-all ends the shop "failed", with the
+        # refusal in the reason.
+        run_id = self.ledger_run(alpha=(0, 0, 'failed', 'BUDGET: the shared ledger refused the read: '
+                                                        'catalogue:2026-11-30 exhausted: fetches'),
+                                 throttle=(3, 3, 'rate_limited', LEDGER_REFUSED))
+        for alert in (self.alert_in(run_id, 'alpha', 'read_status', 'failed'),
+                      self.alert_in(run_id, 'throttle', 'read_status', 'rate_limited')):
+            with self.subTest(shop=alert.shop_id, value=alert.value):
+                self.assertLedgerSkip(alert)
+
+    def test_run_data_that_cannot_be_read_keeps_the_usual_path(self):
+        run_id = self.ledger_run(alpha=(10, 2, 'budget', LEDGER_REFUSED))
+        with mock.patch.object(self.store, 'run', side_effect=RuntimeError('database down')):
+            self.assertUsualPath(self.alert_in(run_id, 'alpha', 'row_count', 2))
+
+    def test_the_rule(self):
+        run_id = self.ledger_run(alpha=(10, 2, 'budget', LEDGER_REFUSED), fortress=(12, 3, 'ok', None))
+        stopped = repair.ledger_stopped
+        self.assertTrue(stopped(self.alert_in(None, 'alpha', 'read_status', 'budget'), None))   # no run data needed
+        self.assertTrue(stopped(self.alert_in(run_id, 'alpha', 'read_status', 'failed'), self.store))   # the run says budget
+        self.assertFalse(stopped(self.alert_in(run_id, 'fortress', 'read_status', 'failed'), self.store))
+        self.assertFalse(stopped(self.alert_in(None, 'alpha', 'read_status', 'failed'), self.store))
+        self.assertFalse(stopped(self.alert_in(run_id, 'fortress', 'row_count', 3), self.store))
+        self.assertFalse(stopped(self.alert_in(None, 'alpha', 'row_count', 2), self.store))      # no run id
+        self.assertFalse(stopped(self.alert_in(run_id, 'alpha', 'row_count', 2), None))         # no database
+        self.assertFalse(stopped(self.alert_in('unknown-run', 'alpha', 'row_count', 2), self.store))
+        self.assertFalse(stopped(self.alert_in(run_id, None, 'run_deadline', 'unfinished'), self.store))
+        self.assertEqual(repair.LEDGER_STOP_STATUS, 'budget')
+
+
 # ---- a pushed branch whose pull request was not opened ---------------------------------------------------
 def refused(code=403):
     return urllib.error.HTTPError('https://api.github.com/repos/example/repo/pulls', code, 'refused', {}, None)
@@ -1295,6 +1384,47 @@ class CommandLine(RepairCase):
         statuses = [json.loads(l)['status'] for l in out.splitlines() if l.startswith('{')]
         self.assertEqual(statuses, ['pr_opened', 'skipped'])
         self.assertIn('[pr_opened](https://github.com/example/repo/pull/400)', summary.read_text(encoding='utf-8'))
+
+    def ledger_alerts(self) -> list[HealthAlert]:
+        """Eight alerts of a run whose shared-ledger allowance ran out (as on 30 Nov)."""
+        stopped = ('fortress', 'throttle', 'patchy', 'newbie', 'oldtimer')
+        run_id = publish(self.store, Path(self.tmp) / 'ledger-run', NOW - timedelta(minutes=30),
+                         {s: (5, 5, 'budget', LEDGER_REFUSED) for s in stopped})
+        return ([HealthAlert(s, 'read_status', 'budget', run_id) for s in stopped]
+                + [HealthAlert(s, 'row_count', 5, run_id) for s in stopped[:3]])
+
+    def test_skipped_alerts_do_not_use_the_scans_slots(self):
+        ledger = self.ledger_alerts()
+        real = [HealthAlert('chally', 'read_status', 'blocked', self.run_id),
+                HealthAlert('alpha', 'read_status', 'failed', self.run_id)]
+        github = FakeGitHub(comments=[alert_comment(a, i) for i, a in enumerate(ledger + real, 1)])
+        summary = Path(self.tmp) / 'summary.md'
+        code, out = self.run_main(['scan', '--since', '2026-11-30T01:00:00Z', '--max', '3', '--summary', str(summary)],
+                                  repairer=self.repairer([DISABLE, step('no_safe_fix')], github=github), github=github)
+        self.assertEqual(code, 0)
+        lines = [json.loads(l) for l in out.splitlines() if l.startswith('{')]
+        self.assertEqual([(l['shop_id'], l['check'], l['status']) for l in lines],
+                         [(a.shop_id, a.check, 'skipped') for a in ledger]
+                         + [('chally', 'read_status', 'pr_opened'), ('alpha', 'read_status', 'commented')])
+        self.assertTrue(all(l['reason'] == repair.LEDGER_STOP_REASON and l['model_calls'] == l['shop_requests'] == 0
+                            and l['job'] is None for l in lines[:8]))
+        self.assertEqual(len(self.ledger.opened), 2)        # one maintenance job per real alert, none for the eight
+        self.assertEqual(len(self.provider.seen), 2)
+        text = summary.read_text(encoding='utf-8')
+        self.assertEqual(text.count('| skipped |'), 8)
+        self.assertIn('[pr_opened](https://github.com/example/repo/pull/400)', text)
+
+    def test_the_cap_still_bounds_the_alerts_handled(self):
+        ledger = self.ledger_alerts()[:1]
+        real = [HealthAlert('chally', 'read_status', 'blocked', self.run_id),
+                HealthAlert('alpha', 'read_status', 'failed', self.run_id)]
+        github = FakeGitHub(comments=[alert_comment(a, i) for i, a in enumerate(ledger + real, 1)])
+        code, out = self.run_main(['scan', '--since', '2026-11-30T01:00:00Z', '--max', '1'],
+                                  repairer=self.repairer([DISABLE], github=github), github=github)
+        self.assertEqual(code, 0)
+        lines = [json.loads(l) for l in out.splitlines() if l.startswith('{')]
+        self.assertEqual([(l['shop_id'], l['status']) for l in lines], [('fortress', 'skipped'), ('chally', 'pr_opened')])
+        self.assertEqual(len(self.ledger.opened), 1)     # alpha waits for a later scan
 
     def test_manual_alert_not_on_the_issue_is_labelled(self):
         code, out = self.run_main(['alert', '--line', self.alert().line()], repairer=self.repairer([DISABLE]),
