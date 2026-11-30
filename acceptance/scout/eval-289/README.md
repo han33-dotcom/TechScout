@@ -34,9 +34,15 @@ Start a branch from current main for the lock and the records:
 git switch -c eval/289-day2 origin/main
 ```
 
-Pin the newest published catalogue run at lock time. `--catalog-run latest` picks the newest finished,
-non-test run. First check that no catalogue run is in progress: the eval-lock must not start while a
-Catalogue workflow run is going.
+Pin the newest published full catalogue run at lock time. The store pins one run, and a run holds only the
+shops it read, so `--catalog-run latest` picks the newest finished, non-test run with snapshots for at least
+90% of the live shops. It skips newer partial runs, such as a manual catch-up of a few new shops, and lists
+them in `catalogue.skipped_partial_runs`. `--commit-lock` refuses a run under 90%.
+
+The eval-lock must not start while any catalogue run is in progress. Check both sources below: the
+workflow list does not show manual runs from someone's PC, but `catalog_store status` does, as rows with
+`"finished_at": null`. The lock lists such runs, started in the last 12 h, in
+`catalogue_runs_in_progress`, and `--commit-lock` refuses while there are any.
 
 ```powershell
 gh run list --workflow catalog.yml --limit 5
@@ -50,7 +56,9 @@ Do a dry run first, and repeat it just before locking, because shops can still b
 prints the lock and pins, locks and writes nothing. Check:
 - `working_tree_clean: true` and the hashes.
 - `shops_live` (trial shops are left out) and `shop_flags` (`trial`, `nightly_refresh_off`, `disabled`).
-- `catalogue.run_id`, which should be the run you expect, and `catalogue.shops` with `age_hours_at_lock`.
+- `catalogue_runs_in_progress` is empty.
+- `catalogue.run_id`, which should be the run you expect, with `catalogue.coverage` of at least 0.9, and
+  `catalogue.shops` with `age_hours_at_lock`.
 - `catalogue.live_without_snapshot`: live shops with no snapshot in this run, which are searched live.
 - `catalogue.stale_at_lock` and `catalogue.fresh_only_by_window`: both are normally empty.
 
