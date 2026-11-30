@@ -919,6 +919,12 @@ class Skips(RepairCase):
         self.assertSkipped(self.alert('nobody'), 'not in config/scout-shops.json')
         self.assertSkipped(self.alert('gone'), 'already disabled')
 
+    def test_a_shop_killed_mid_refresh_is_not_a_registry_problem(self):   # #408
+        out = self.repairer([DISABLE]).quick_skip(self.alert(value='not in report'))
+        self.assertEqual((out.status, out.reason), ('skipped', repair.UNREPORTED_REASON))
+        self.assertSkipped(self.alert(value='not in report'), 'killed or cut short')
+        self.assertEqual(self.registry_text(), REGISTRY)
+
     def test_already_handled(self):
         alert = self.alert()
         github = FakeGitHub(pulls=[dict(number=12, head=alert.branch, state='open', url='u')])

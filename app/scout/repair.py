@@ -57,7 +57,8 @@ from app.accounting import SHOP_LIMITS, BudgetDenied, Charge
 from app.scout import shops as shop_dir
 from app.scout.catalog_health import LABEL, GitHub
 from app.scout.catalog_refresh import LEDGER_STATUS
-from app.scout.catalog_store import ENV as CATALOG_ENV, CatalogStore, as_utc, parse_time, redact, utcnow
+from app.scout.catalog_store import (ENV as CATALOG_ENV, NOT_IN_REPORT, CatalogStore, as_utc, parse_time,
+                                     redact, utcnow)
 from app.scout.pages import jsonld_products, offers_of, parse_html
 from app.scout.web import LEDGER_CODES, FetchError, SafeWeb, same_site
 
@@ -73,7 +74,7 @@ PROMPT_VERSION = 'repair-2'
 
 CHECKS = {
     'read_status': 'the shop ended the catalogue run failed, rate-limited or in another non-ok state '
-                   '(value: that status)',
+                   '(value: that status; "not in report" when the refresh was killed before the shop finished)',
     'row_count': "the shop's priced catalogue rows fell under 70% of its 7-day median of priced rows "
                  '(value: the priced row count; unpriced rows are not counted)',
     'priced_share': "the share of the shop's rows with a price fell more than 20 points under its 7-day "
@@ -112,6 +113,10 @@ LEDGER_STOP_REASON = ("the shared ledger's catalogue allowance ran out during th
                       'not a shop problem)')
 # Reads our own rules stopped before the shop could answer: they show nothing about the shop.
 NOT_SENT = frozenset({'ROBOTS', 'DENIED_PATH', 'HOST_CAP', 'RUN_CAP', 'BAD_URL', 'DEADLINE'}) | LEDGER_CODES
+# A shop the refresh was killed in before it wrote its report line (#408): the step timeout or a cancelled job,
+# a run problem. The shop's registry entry is not at fault, and the restart resumes the shop.
+UNREPORTED_REASON = ('the refresh was killed or cut short before this shop wrote its report line (a run '
+                     'problem: see the workflow run; the next run resumes the shop), not a shop registry problem')
 RUNNER_REFUSAL = 'refused_from_runner'   # the outcome action of that case
 SHOP_ID = re.compile(r'^[a-z0-9][a-z0-9_-]{0,79}$')
 RUN_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9-]{0,39}$')
@@ -1230,7 +1235,8 @@ class Repairer:
     def quick_skip(self, alert: Alert) -> Outcome | None:
         """The skips decided from the alert, the registry and the alerted run alone, with no GitHub call,
         ledger job, shop read or model call: whole-run and run deadline alerts, unknown or disabled shops,
-        and alerts the shared ledger's catalogue allowance caused. ``scan`` drops these before its cap."""
+        alerts the shared ledger's catalogue allowance caused, and shops the refresh was killed in before their
+        report line (``not in report``, #408). ``scan`` drops these before its cap."""
         if alert.shop_id is None:
             return Outcome(alert, 'skipped', 'a whole-run alert is not a shop registry problem')
         _, entry = self._entry(alert)
@@ -1242,6 +1248,8 @@ class Repairer:
             return Outcome(alert, 'skipped', 'a run deadline alert is not a shop registry problem')
         if ledger_stopped(alert, self.store):
             return Outcome(alert, 'skipped', LEDGER_STOP_REASON)
+        if alert.check == 'read_status' and str(alert.value or '').strip().lower() == NOT_IN_REPORT:
+            return Outcome(alert, 'skipped', UNREPORTED_REASON)
         return None
 
     def handle(self, alert: Alert) -> Outcome:

@@ -32,6 +32,9 @@ The agent skips:
   before any GitHub call, ledger job, shop read or model call, so they cost nothing and use none of the
   day's attempts. `repair scan` drops these and the skips above before its cap of 3, so they never take
   a real alert's place (they are still listed as skipped in the summary);
+- a `read_status` of `not in report` (#408): the refresh was killed or cut short before the shop wrote
+  its report line. That is a run problem (step timeout, cancelled job), not a registry problem, and the
+  next run resumes the shop. It is skipped the same way, before any call, with a note saying so;
 - an alert that already has a repair pull request (open or closed) or a repair comment on the issue. A
   pushed repair branch with no pull request does not count: see "Pushed but no pull request" below;
 - a shop and check that already have an open repair pull request from an earlier run, or one a person
