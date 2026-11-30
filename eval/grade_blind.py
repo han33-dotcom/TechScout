@@ -3,7 +3,8 @@
 One pool, one dossier per answer: TechScout run records (the format eval/run_scout.py writes, or the
 #272 `{"model", "arm", "id", "record"}` lines in acceptance/scout/eval-20/runs/) and competitor
 captures (the A1 format, validated by eval/competitors/capture.py). Each dossier holds the buyer's
-request, the reply, the offers shown and the evidence a grader needs. System, model, design, prompt
+request, the reply, the offers shown and the evidence a grader needs, including the page passages a claim
+rests on and the variant's SKU (#478; see the passages() budget below). System, model, design, prompt
 versions, run ids and any wording that names TechScout, ChatGPT, Claude or One Souq are removed.
 Dossiers get random ids and a random order from a seed that is recorded only after grading.
 
@@ -54,6 +55,40 @@ LIMIT_SECONDS = Decimal(120)
 MAX_DOSSIER_CHARS = 36_000
 HITS_SHOWN = 25
 REDACTED = '[redacted]'
+
+# Page text a grader sees (#478). The #289 dossiers cut every description at 400 characters and left out
+# the SKU, so graders flagged claims the run's own pages supported. A page a shown offer rests on now
+# shows its whole description up to CITED_PAGE_CHARS; any other page shows its opening and then the
+# passages around the reply's claims, up to OTHER_PAGE_CHARS. The same budget applies to page text a
+# competitor capture's fact check recorded, so neither side is favoured.
+DESCRIPTION_OPENING = 400
+CITED_PAGE_CHARS = 1600
+OTHER_PAGE_CHARS = 700
+ATTRIBUTE_CHARS = 700
+PASSAGE_RADIUS = 160
+MATCHES_PER_NEEDLE = 2
+# Words a buyer-facing claim is usually about. A page passage around one of these is shown when the
+# budget allows, after the requirement quotes, model codes and the reply's own words.
+CLAIM_PATTERNS = (
+    r'brand[\s-]?new', r'\bnew\b', r'sealed', r'original', r'\bused\b', r'refurb', r'open[\s-]?box',
+    r'condition', r'warrant', r'\bmic(?:rophone)?s?\b', r'\bremote\b', r'wi-?fi', r'cellular', r'\blte\b',
+    r'\b[345]g\b', r'dual[\s-]?sim', r'\besim\b', r'operating system', r'\bwindows\b', r'\bmac\s?os\b',
+    r'\bandroid\b', r'\bios\b', r'\bmodel\b', r'\bsku\b', r'part (?:number|no)', r'\bmpn\b', r'\bram\b',
+    r'storage', r'\bssd\b', r'\b\d+\s?(?:gb|tb)\b', r'\binch|"', r'\bhz\b', r'resolution', r'processor',
+    r'\bcpu\b', r'\bgpu\b', r'battery', r'noise[\s-]?cancel', r'\banc\b', r'bluetooth', r'usb[\s-]?c',
+    r'type[\s-]?c', r'lightning', r'colou?r',
+)
+# Reply words too common to locate a claim.
+STOP_WORDS = frozenset('''
+about above after again also although among another available based because been before being below
+best better between both buyer cannot cheaper could delivery does doing each either even every first
+found from further have having here however into item items just lebanon lebanese less link links listed
+listing listings matches more most much need needs offer offers only other over page pages price priced
+prices really recommend recommended same seller sellers shop shops should shown since some still stock
+such than that their them then there these they this those though through under until very want what
+when where which while with within without would your yours usd lbp vat
+'''.split())
+MODEL_CODE = re.compile(r'\b(?=[A-Za-z0-9-]*\d)(?=[A-Za-z0-9-]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9-]{3,}\b')
 
 # Names of the systems under test, their makers and models. Matched case-insensitively anywhere,
 # URLs included (e.g. utm_source=chatgpt.com, onesouqlb.com/go.php).
@@ -147,15 +182,22 @@ def from_record(record: dict, *, model: str | None = None, design: str | None = 
     message = (record.get('message') or '').strip()
     if record.get('question'):
         message = (message + '\n\n' if message else '') + 'Question to the buyer: ' + record['question'].strip()
-    offers = []
+    offers, quotes, cited = [], [], set()
+    pages = record.get('observations') or []
     for o in record.get('offers') or []:
         if o.get('tier') not in TIERS:
             continue
         stock = {True: 'in stock', False: 'out of stock'}.get(o.get('in_stock'), 'not stated')
+        obs_ids = [e.get('obs') for e in o.get('evidence') or [] if isinstance(e, dict) and e.get('obs')]
+        obs_ids += [r.get('obs') for r in o.get('requirements') or [] if isinstance(r, dict) and r.get('obs')]
+        cited |= set(obs_ids)
+        quotes += [str(r['quote']) for r in o.get('requirements') or []
+                   if isinstance(r, dict) and r.get('obs') and r.get('quote')]
         offers.append(dict(role=TIERS[o['tier']], shop=o.get('shop'), title=o.get('title'), variant=o.get('variant'),
                            price=o.get('price'), currency=o.get('currency'), stock=stock,
                            condition=o.get('condition') or 'not stated', url=o.get('url'),
-                           match=o.get('identity'), caveats=list(o.get('gaps') or [])))
+                           match=o.get('identity'), caveats=list(o.get('gaps') or []),
+                           sku=variant_sku(o, pages, obs_ids)))
     considered = [dict(shop=o.get('shop'), title=o.get('title'), variant=o.get('variant'), price=o.get('price'),
                        currency=o.get('currency'), match=o.get('identity'), reason=o.get('identity_reason'),
                        unmet=list(o.get('downgrades') or []))
@@ -174,9 +216,10 @@ def from_record(record: dict, *, model: str | None = None, design: str | None = 
                         if not t.get('ok') and c.get('url')]
     errors = Counter(t.get('error') for t in tools if not t.get('ok'))
     evidence = dict(kind='run', queries=[s.get('query') for s in record.get('searches') or []],
-                    hits=hits, pages=record.get('observations') or [], considered=considered,
+                    hits=hits, pages=pages, considered=considered,
                     failed_opens=failed_opens, errors=dict(errors),
-                    terms=[t for c in calls for t in c.get('terms') or []])
+                    terms=[t for c in calls for t in c.get('terms') or []],
+                    cited=sorted(cited), claims=claim_needles(message, quotes, request.get('text') or ''))
     spend = record.get('spend') or {}
     cost = None
     if spend.get('settled_usd') is not None:
@@ -215,11 +258,15 @@ def load_captures(paths, requests: dict[str, str]) -> list[Answer]:
 
 
 def from_capture(data: dict, request_text: str, *, source: str) -> Answer:
+    checks = list(data['fact_checks'])
     offers = [dict(role='shown', shop=o['shop'], title=o['title'], variant=None, price=o['price'],
                    currency=o['currency'], stock=o['stock_claim'] or 'not stated',
-                   condition=o['condition_claim'] or 'not stated', url=o['url'], match=None, caveats=[])
+                   condition=o['condition_claim'] or 'not stated', url=o['url'], match=None, caveats=[],
+                   sku=_capture_sku(o['url'], checks))
               for o in data['offers']]
-    evidence = dict(kind='capture', links=list(data['links']), fact_checks=list(data['fact_checks']))
+    claims = [c for o in data['offers'] for c in (o['stock_claim'], o['condition_claim']) if c]
+    evidence = dict(kind='capture', links=list(data['links']), fact_checks=checks,
+                    claims=claim_needles(data['reply_text'], claims, request_text))
     return Answer(key=dict(system=data['system'], model=None, design=None, request_id=data['request_id'],
                            source=source),
                   request_text=request_text, reply=data['reply_text'], offers=offers, evidence=evidence,
@@ -313,6 +360,111 @@ def _windows(text: str, terms: list[str], limit: int = 1200) -> str:
     return out[:limit] + (' ...' if len(out) > limit else '')
 
 
+def _bare_url(url) -> str:
+    return str(url or '').split('#')[0].split('?')[0].rstrip('/').lower()
+
+
+def variant_sku(offer: dict, pages: list[dict], obs_ids: list[str]) -> str | None:
+    """The SKU of the exact variant an offer names, from a page the offer cites; None when not certain."""
+    by_id = {p.get('obs'): p for p in pages if isinstance(p, dict)}
+    for oid in obs_ids:
+        product = (by_id.get(oid) or {}).get('product') or {}
+        variants = [v for v in product.get('variants') or [] if isinstance(v, dict)]
+        pick = ([v for v in variants if offer.get('url') and v.get('url') == offer['url']]
+                or [v for v in variants if offer.get('variant') and v.get('title') == offer['variant']]
+                or (variants if len(variants) == 1 else []))
+        if len(pick) == 1 and pick[0].get('sku'):
+            return str(pick[0]['sku'])
+    return None
+
+
+def _capture_sku(url, checks: list[dict]) -> str | None:
+    for c in checks:
+        if c.get('page_sku') and _bare_url(c.get('url')) == _bare_url(url):
+            return str(c['page_sku'])
+    return None
+
+
+def claim_needles(reply: str, quotes: list[str], request_text: str = '') -> list[str]:
+    """Patterns locating the page text a reply's claims rest on, most specific first: quotes the answer
+    rests on, model codes, the reply's own words, common claim words, then the request's words."""
+    out: list[str] = []
+
+    def add(pattern):
+        if pattern not in out:
+            out.append(pattern)
+
+    for q in quotes:
+        words = re.sub(r'\s+', ' ', str(q)).strip().split(' ')
+        if len(' '.join(words)) >= 3:
+            add(r'\s+'.join(re.escape(w) for w in words))
+    for m in MODEL_CODE.finditer(f'{reply or ""} {request_text or ""}'):
+        code = m.group(0)
+        if len(code) >= 5 and not re.fullmatch(r'\d+(?:gb|tb|mb|mah|hz|w|mm|cm|k)', code, re.I):
+            add(re.escape(code))
+
+    def words(text):
+        for w in re.findall(r"[A-Za-z][A-Za-z-]{3,}", text or ''):
+            w = w.lower().strip('-')
+            if len(w) >= 4 and w not in STOP_WORDS:
+                add(r'\b' + re.escape(w))
+
+    words(reply)
+    for p in CLAIM_PATTERNS:
+        add(p)
+    words(request_text)
+    return out
+
+
+def _snap(text: str, a: int, b: int) -> tuple[int, int]:
+    """Widen a span to whole words."""
+    while a > 0 and not text[a - 1].isspace():
+        a -= 1
+    while b < len(text) and not text[b].isspace():
+        b += 1
+    return a, b
+
+
+def _merged(spans):
+    spans = sorted(spans)
+    out = [list(spans[0])]
+    for a, b in spans[1:]:
+        if a <= out[-1][1] + 1:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
+
+
+def passages(text: str, needles: list[str], limit: int, opening: int = DESCRIPTION_OPENING) -> str:
+    """Page text for a dossier: all of it when it fits in ``limit``; else its opening, then the passages
+    around ``needles`` in priority order until the budget is spent. '...' marks text left out."""
+    text = re.sub(r'\s+', ' ', text or '').strip()
+    if len(text) <= limit:
+        return text
+    spans = [_snap(text, 0, min(opening, len(text)))]
+    used = spans[0][1]
+    for pattern in needles:
+        if limit - used < 60:
+            break
+        try:
+            found = re.finditer(pattern, text, re.I)
+        except re.error:
+            continue
+        for k, m in enumerate(found):
+            if k >= MATCHES_PER_NEEDLE or limit - used < 60:
+                break
+            if m.end() == m.start() or any(a <= m.start() and m.end() <= b for a, b in spans):
+                continue
+            radius = min(PASSAGE_RADIUS, max(0, (limit - used - (m.end() - m.start())) // 2))
+            spans.append(_snap(text, max(0, m.start() - radius), min(len(text), m.end() + radius)))
+            used = sum(b - a for a, b in _merged(spans))
+    parts = []
+    for a, b in _merged(spans):
+        parts.append(('... ' if a > 0 else '') + text[a:b].strip())
+    return ' '.join(parts) + (' ...' if _merged(spans)[-1][1] < len(text) else '')
+
+
 def _flatten(value, prefix='') -> str:
     """Nested shop attributes as 'key: value; ...' text."""
     if isinstance(value, dict):
@@ -323,7 +475,8 @@ def _flatten(value, prefix='') -> str:
     return f'{prefix}{value}'
 
 
-def _page_lines(o: dict, terms: list[str]) -> list[str]:
+def _page_lines(o: dict, terms: list[str], claims: list[str] = (), limit: int = DESCRIPTION_OPENING) -> list[str]:
+    """One opened page; ``limit`` is its description budget (#478)."""
     lines = [f'- [{o.get("obs")}] {o.get("shop_id")} {o.get("url")} (read {o.get("observed_at")})']
     p = o.get('product')
     if p:
@@ -332,14 +485,15 @@ def _page_lines(o: dict, terms: list[str]) -> list[str]:
             opts = ', '.join(f'{k}={val}' for k, val in (v.get('options') or {}).items())
             lines.append(f'  variant: {v.get("title")}{" (" + opts + ")" if opts else ""} | '
                          f'{_money(v.get("currency"), v.get("price"))} | available={v.get("available")} '
-                         f'stock="{v.get("stock_text")}" | condition={v.get("condition") or "not stated"}')
+                         f'stock="{v.get("stock_text")}" | condition={v.get("condition") or "not stated"}'
+                         + (f' | sku={v["sku"]}' if v.get('sku') else ''))
         if len(p.get('variants') or []) > 12:
             lines.append(f'  ... {len(p["variants"]) - 12} more variants')
         if p.get('extra'):
             # Shop attributes and tags, e.g. "Condition: Brand New" (first #272 blind pass lacked them).
-            lines.append('  shop attributes: ' + _flatten(p['extra'])[:500])
+            lines.append('  shop attributes: ' + passages(_flatten(p['extra']), list(claims), ATTRIBUTE_CHARS))
         if p.get('description'):
-            lines.append('  description: ' + re.sub(r'\s+', ' ', p['description'])[:400])
+            lines.append('  description: ' + passages(p['description'], list(claims), limit))
     else:
         quoted = o.get('quoted') or []
         if quoted:
@@ -349,7 +503,24 @@ def _page_lines(o: dict, terms: list[str]) -> list[str]:
 
 
 def render(answer: Answer, dossier_id: str) -> str:
-    """The blind dossier text. Raises if a system name or hidden id would remain in it."""
+    """The blind dossier text. Raises if a system name or hidden id would remain in it.
+
+    A dossier over the size limit first shows only the opening of pages no shown offer rests on, so the
+    pages the answer's claims rest on keep their text; only then is the end cut."""
+    for other in (OTHER_PAGE_CHARS, DESCRIPTION_OPENING):
+        text = _dossier(answer, dossier_id, other)
+        if len(text) <= MAX_DOSSIER_CHARS:
+            break
+    else:
+        text = text[:MAX_DOSSIER_CHARS] + '\n[... evidence cut at the dossier size limit]'
+    text = scrub(text, answer.hidden)
+    found = leaks(text, answer.hidden)
+    if found:
+        raise ValueError(f'dossier {dossier_id} still names {found}')
+    return text + '\n'
+
+
+def _dossier(answer: Answer, dossier_id: str, other_page_chars: int) -> str:
     ev = answer.evidence
     out = [f'# Answer {dossier_id}', '', '## Buyer request', answer.request_text.strip(), '',
            '## Reply shown to the buyer', answer.reply.strip() or '[empty reply]', '', '## Offers shown']
@@ -365,6 +536,8 @@ def render(answer: Answer, dossier_id: str) -> str:
             line += f' | match claimed: {o["match"]}'
         out.append(line)
         out.append(f'   link: {o["url"] or "(none)"}')
+        if o.get('sku'):
+            out.append(f'   SKU on the shop page: {o["sku"]}')
         if o.get('caveats'):
             out.append('   caveats: ' + '; '.join(o['caveats']))
     out += ['', '## Evidence']
@@ -379,7 +552,10 @@ def render(answer: Answer, dossier_id: str) -> str:
         out.append(f'### Shop pages opened ({len(ev["pages"])})')
         if not ev['pages']:
             out.append('(none)')
-        page_lines = [line for o in ev['pages'] for line in _page_lines(o, ev['terms'])]
+        cited, claims = set(ev.get('cited') or ()), ev.get('claims') or []
+        page_lines = [line for o in ev['pages']
+                      for line in _page_lines(o, ev['terms'], claims,
+                                              CITED_PAGE_CHARS if o.get('obs') in cited else other_page_chars)]
         out += page_lines
         if ev['failed_opens'] or ev['errors']:
             out.append('### Page reads that failed')
@@ -405,14 +581,11 @@ def render(answer: Answer, dossier_id: str) -> str:
             lebanese = {True: 'yes', False: 'no', None: 'unclear'}[f['lebanese_shop']]
             out.append(f'- {f["url"]} (checked {f["checked_at"]}) | page price: {f["page_price"] or "not shown"} | '
                        f'page stock: {f["page_stock"] or "not shown"} | Lebanese shop: {lebanese}')
-    text = '\n'.join(out)
-    if len(text) > MAX_DOSSIER_CHARS:
-        text = text[:MAX_DOSSIER_CHARS] + '\n[... evidence cut at the dossier size limit]'
-    text = scrub(text, answer.hidden)
-    found = leaks(text, answer.hidden)
-    if found:
-        raise ValueError(f'dossier {dossier_id} still names {found}')
-    return text + '\n'
+            if f.get('page_sku'):
+                out.append(f'  SKU on the page: {f["page_sku"]}')
+            if f.get('page_text'):
+                out.append('  page text: ' + passages(f['page_text'], ev.get('claims') or [], CITED_PAGE_CHARS))
+    return '\n'.join(out)
 
 
 def dossier_ids(n: int, rng: random.Random) -> list[str]:

@@ -15,7 +15,9 @@ before the records.
 search, #307) and [`rules-baseline/`](rules-baseline/) (#383). All arms were graded blind in one pool in
 [`grades/`](grades/README.md) (#460); the per-arm holdout-20 results with Wilson 95% intervals are in
 [`grades/tables.md`](grades/tables.md#holdout-20-fresh-the-headline). eval-20 is contaminated and is
-reported only for context. A and C within the grader margin on holdout-20; second pass pending (#308).
+reported only for context. A and C were within the grader margin on holdout-20, so the conditional
+[second pass](second-pass/README.md) ran (#471). **The graded report and the design choice (A) are in
+[report.md](report.md) (#308).**
 A manual-search arm (#382) was planned to write `manual/`, but it was dropped before any search was made
 and the folder was never created
 ([reason](https://github.com/han33-dotcom/TechScout/issues/382#issuecomment-7284792778)).

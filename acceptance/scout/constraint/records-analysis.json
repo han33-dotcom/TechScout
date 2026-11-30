@@ -1,0 +1,1126 @@
+{
+ "sources": {
+  "289-pass1": {
+   "note": "#289 scored run, 30 Nov 2026, graded blind in #460",
+   "inputs": {
+    "acceptance/scout/eval-289/runs/sol62.jsonl.gz": "be4fe299f64a6fa1c8a752b0b1abb18840f2a5aacd2cf78903870a41bd45d00d",
+    "acceptance/scout/eval-289/grades/grades.json": "011c30cba9189162a4572d2fcc68a68891ab9e042ab1a5402cf9c9ed6c08308b",
+    "acceptance/scout/eval-289/run-lock.json": "0d71262d57ca38871e3f8e9a78dfe3d7e6c2e971aedd5f2b19fe0e0f284c7cf9"
+   },
+   "lock": {
+    "candidate_commit": "6a14f7cb046d4e298905a5a75e7437318c7587c5",
+    "locked_at": "2026-11-30T13:54:55+00:00",
+    "limits": {
+     "max_turns": 7,
+     "research_until_s": 62.0,
+     "final_by_s": 92.0,
+     "call_seconds": 25,
+     "search_seconds": 9.0,
+     "search": "catalogue-first (#305): a shop with a fresh snapshot is searched there, others live",
+     "ledger": "shared buyer job per run (120 s window, USD 1 cap)"
+    },
+    "prompts": {
+     "agent": "scout-4",
+     "pipeline": "scout-pipeline-4",
+     "terms": "scout-terms-1"
+    },
+    "models": {
+     "sol62": {
+      "model": "openai/gpt-6.2-sol",
+      "serving_provider": "openai",
+      "effort": "medium",
+      "rates": {
+       "input": "2.0000000",
+       "cached": "0.1000000",
+       "cache_write": "2.5000000",
+       "output": "10.0000000",
+       "request": "0"
+      },
+      "fallback": "disabled"
+     }
+    }
+   },
+   "ungraded_runs": 0
+  },
+  "308-pass2": {
+   "note": "#308 repeat at the #289 lock, holdout-20 only, graded blind with the #460 settings",
+   "inputs": {
+    "acceptance/scout/eval-289/second-pass/runs/sol62.jsonl.gz": "bff9ec6a1905b5fa3481ef4f6fb19d8b2d717fc1ac5d76a4c0b308f84dca1605",
+    "acceptance/scout/eval-289/second-pass/grades/grades.json": "d2f2166a59aef56b19718c461972e88f6702090176ec74e7ac70c4aa1bac5c06",
+    "acceptance/scout/eval-289/run-lock.json": "0d71262d57ca38871e3f8e9a78dfe3d7e6c2e971aedd5f2b19fe0e0f284c7cf9"
+   },
+   "lock": {
+    "candidate_commit": "6a14f7cb046d4e298905a5a75e7437318c7587c5",
+    "locked_at": "2026-11-30T13:54:55+00:00",
+    "limits": {
+     "max_turns": 7,
+     "research_until_s": 62.0,
+     "final_by_s": 92.0,
+     "call_seconds": 25,
+     "search_seconds": 9.0,
+     "search": "catalogue-first (#305): a shop with a fresh snapshot is searched there, others live",
+     "ledger": "shared buyer job per run (120 s window, USD 1 cap)"
+    },
+    "prompts": {
+     "agent": "scout-4",
+     "pipeline": "scout-pipeline-4",
+     "terms": "scout-terms-1"
+    },
+    "models": {
+     "sol62": {
+      "model": "openai/gpt-6.2-sol",
+      "serving_provider": "openai",
+      "effort": "medium",
+      "rates": {
+       "input": "2.0000000",
+       "cached": "0.1000000",
+       "cache_write": "2.5000000",
+       "output": "10.0000000",
+       "request": "0"
+      },
+      "fallback": "disabled"
+     }
+    }
+   },
+   "ungraded_runs": 0
+  },
+  "272": {
+   "note": "#272, 28-29 Nov 2026, earlier commit and rubric, eval-20 graded by a grader agent",
+   "inputs": {
+    "acceptance/scout/eval-20/runs/sol62.jsonl.gz": "d0b28687d0c8134675b2300ca1dbe49e6929c0320f4d3c84e3832e4a82acd7f7",
+    "acceptance/scout/eval-20/runs/sonnet55.jsonl.gz": "6e1c1c84f76ef26670d9505ea2d8ea68c50cb2c8fe00fa920328945503e8f063",
+    "acceptance/scout/eval-20/grades.json": "5138d0a836d08859e481303b6965569328be65afeacf0e2745809d6cce430bd3",
+    "acceptance/scout/eval-20/run-lock.json": "5b1c7b0d1cdfa535af21e6684e627c9f1938b7c6c02110df16ab27e61beac55c"
+   },
+   "lock": {
+    "candidate_commit": "1ca209dc62aa4be1d224e550d1a4a511c64fe16a",
+    "locked_at": "2026-11-28T22:20:35+00:00",
+    "limits": {
+     "max_turns": 7,
+     "research_until_s": 62.0,
+     "final_by_s": 92.0,
+     "search_seconds": 9.0,
+     "ledger": "shared buyer job per run (120 s window, USD 1 cap)"
+    },
+    "prompts": {
+     "agent": "scout-2",
+     "terms": "scout-terms-1",
+     "pipeline": "scout-pipeline-1"
+    },
+    "models": {
+     "sol62": {
+      "model": "openai/gpt-6.2-sol",
+      "serving_provider": "openai",
+      "effort": "medium",
+      "rates": {
+       "input": "2.0000000",
+       "cached": "0.1000000",
+       "cache_write": "2.5000000",
+       "output": "10.0000000",
+       "request": "0"
+      },
+      "fallback": "disabled"
+     },
+     "sonnet55": {
+      "model": "anthropic/claude-sonnet-5.5",
+      "serving_provider": "anthropic",
+      "effort": "medium",
+      "rates": {
+       "input": "2.0000000",
+       "cached": "0.1000000",
+       "cache_write": "2.5000000",
+       "output": "10.0000000",
+       "request": "0"
+      },
+      "fallback": "disabled"
+     }
+    }
+   },
+   "ungraded_runs": 0
+  }
+ },
+ "groups": {
+  "289-pass1 | eval-20 | sol62 | A": {
+   "source": "289-pass1",
+   "set": "eval-20",
+   "model": "sol62",
+   "arm": "A",
+   "runs": 20,
+   "verdicts": {
+    "PARTIAL": 1,
+    "PASS": 19
+   },
+   "passes": 19,
+   "statuses": {
+    "clarify": 1,
+    "impossible": 2,
+    "no_match": 2,
+    "offers": 15
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 44.4,
+    "p90_s": 52.5,
+    "max_s": 58.2,
+    "over": {
+     "60": 0,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 67,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 3.35,
+   "input_tokens": 804336,
+   "output_tokens": 32969,
+   "tokens_per_run": 41865,
+   "retailer_requests": 599,
+   "retailer_requests_median": 29.0,
+   "opens": 105,
+   "opens_rate_limited": 15,
+   "opens_rate_limited_share": 0.143,
+   "runs_with_rate_limited_open": 12,
+   "open_errors": {
+    "open:DEADLINE": 10,
+    "open:RATE_LIMITED": 3,
+    "open:RESTING": 2,
+    "read:DEADLINE": 2,
+    "read:RATE_LIMITED": 12
+   },
+   "spend": {
+    "settled_usd": "1.9292639",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0965",
+    "usd_per_pass_settled": "0.1015",
+    "usd_per_pass_upper": "0.1015",
+    "spend_of_non_pass_runs": "0.1227243"
+   }
+  },
+  "289-pass1 | eval-20 | sol62 | C": {
+   "source": "289-pass1",
+   "set": "eval-20",
+   "model": "sol62",
+   "arm": "C",
+   "runs": 20,
+   "verdicts": {
+    "PARTIAL": 5,
+    "PASS": 15
+   },
+   "passes": 15,
+   "statuses": {
+    "checked_unavailable": 3,
+    "clarify": 1,
+    "impossible": 2,
+    "offers": 14
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 49.8,
+    "p90_s": 54.4,
+    "max_s": 58.7,
+    "over": {
+     "60": 0,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 149,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 7.45,
+   "input_tokens": 230130,
+   "output_tokens": 46609,
+   "tokens_per_run": 13837,
+   "retailer_requests": 363,
+   "retailer_requests_median": 18.5,
+   "opens": 215,
+   "opens_rate_limited": 8,
+   "opens_rate_limited_share": 0.037,
+   "runs_with_rate_limited_open": 6,
+   "open_errors": {
+    "open:RATE_LIMITED": 8,
+    "open:TIMEOUT": 1
+   },
+   "spend": {
+    "settled_usd": "1.0266715",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0513",
+    "usd_per_pass_settled": "0.0684",
+    "usd_per_pass_upper": "0.0684",
+    "spend_of_non_pass_runs": "0.2565550"
+   }
+  },
+  "289-pass1 | holdout-20 | sol62 | A": {
+   "source": "289-pass1",
+   "set": "holdout-20",
+   "model": "sol62",
+   "arm": "A",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 1,
+    "PARTIAL": 2,
+    "PASS": 17
+   },
+   "passes": 17,
+   "statuses": {
+    "checked_unavailable": 3,
+    "clarify": 2,
+    "impossible": 2,
+    "offers": 13
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 41.4,
+    "p90_s": 53.1,
+    "max_s": 62.3,
+    "over": {
+     "60": 1,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 61,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 3.05,
+   "input_tokens": 699113,
+   "output_tokens": 28529,
+   "tokens_per_run": 36382,
+   "retailer_requests": 510,
+   "retailer_requests_median": 24.5,
+   "opens": 74,
+   "opens_rate_limited": 13,
+   "opens_rate_limited_share": 0.176,
+   "runs_with_rate_limited_open": 8,
+   "open_errors": {
+    "open:DEADLINE": 3,
+    "open:RATE_LIMITED": 1,
+    "read:DEADLINE": 1,
+    "read:RATE_LIMITED": 12
+   },
+   "spend": {
+    "settled_usd": "1.6586362",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0829",
+    "usd_per_pass_settled": "0.0976",
+    "usd_per_pass_upper": "0.0976",
+    "spend_of_non_pass_runs": "0.2375828"
+   }
+  },
+  "289-pass1 | holdout-20 | sol62 | C": {
+   "source": "289-pass1",
+   "set": "holdout-20",
+   "model": "sol62",
+   "arm": "C",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 2,
+    "PARTIAL": 3,
+    "PASS": 15
+   },
+   "passes": 15,
+   "statuses": {
+    "checked_unavailable": 1,
+    "clarify": 2,
+    "impossible": 2,
+    "offers": 15
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 48.5,
+    "p90_s": 54.2,
+    "max_s": 54.6,
+    "over": {
+     "60": 0,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 142,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 7.1,
+   "input_tokens": 223760,
+   "output_tokens": 45397,
+   "tokens_per_run": 13458,
+   "retailer_requests": 349,
+   "retailer_requests_median": 18.0,
+   "opens": 203,
+   "opens_rate_limited": 9,
+   "opens_rate_limited_share": 0.044,
+   "runs_with_rate_limited_open": 9,
+   "open_errors": {
+    "open:RATE_LIMITED": 9,
+    "open:RESTING": 1
+   },
+   "spend": {
+    "settled_usd": "0.9996060",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0500",
+    "usd_per_pass_settled": "0.0666",
+    "usd_per_pass_upper": "0.0666",
+    "spend_of_non_pass_runs": "0.2619385"
+   }
+  },
+  "308-pass2 | holdout-20 | sol62 | A": {
+   "source": "308-pass2",
+   "set": "holdout-20",
+   "model": "sol62",
+   "arm": "A",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 2,
+    "PARTIAL": 2,
+    "PASS": 16
+   },
+   "passes": 16,
+   "statuses": {
+    "checked_unavailable": 2,
+    "clarify": 2,
+    "impossible": 2,
+    "offers": 14
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 39.9,
+    "p90_s": 51.3,
+    "max_s": 64.9,
+    "over": {
+     "60": 1,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 60,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 3.0,
+   "input_tokens": 700166,
+   "output_tokens": 31167,
+   "tokens_per_run": 36567,
+   "retailer_requests": 495,
+   "retailer_requests_median": 24.0,
+   "opens": 76,
+   "opens_rate_limited": 0,
+   "opens_rate_limited_share": 0.0,
+   "runs_with_rate_limited_open": 0,
+   "open_errors": {},
+   "spend": {
+    "settled_usd": "1.6999238",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0850",
+    "usd_per_pass_settled": "0.1062",
+    "usd_per_pass_upper": "0.1062",
+    "spend_of_non_pass_runs": "0.3864846"
+   }
+  },
+  "308-pass2 | holdout-20 | sol62 | C": {
+   "source": "308-pass2",
+   "set": "holdout-20",
+   "model": "sol62",
+   "arm": "C",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 2,
+    "PARTIAL": 4,
+    "PASS": 14
+   },
+   "passes": 14,
+   "statuses": {
+    "checked_unavailable": 2,
+    "clarify": 2,
+    "impossible": 2,
+    "offers": 14
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 48.0,
+    "p90_s": 54.6,
+    "max_s": 60.8,
+    "over": {
+     "60": 1,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 143,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 7.15,
+   "input_tokens": 226676,
+   "output_tokens": 46835,
+   "tokens_per_run": 13676,
+   "retailer_requests": 349,
+   "retailer_requests_median": 18.0,
+   "opens": 202,
+   "opens_rate_limited": 0,
+   "opens_rate_limited_share": 0.0,
+   "runs_with_rate_limited_open": 0,
+   "open_errors": {
+    "open:HTTP_4XX": 1
+   },
+   "spend": {
+    "settled_usd": "1.0209860",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0510",
+    "usd_per_pass_settled": "0.0729",
+    "usd_per_pass_upper": "0.0729",
+    "spend_of_non_pass_runs": "0.3268150"
+   }
+  },
+  "272 | eval-20 | sol62 | A": {
+   "source": "272",
+   "set": "eval-20",
+   "model": "sol62",
+   "arm": "A",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 1,
+    "PARTIAL": 3,
+    "PASS": 16
+   },
+   "passes": 16,
+   "statuses": {
+    "checked_unavailable": 4,
+    "impossible": 2,
+    "no_match": 2,
+    "offers": 12
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 48.2,
+    "p90_s": 64.4,
+    "max_s": 68.0,
+    "over": {
+     "60": 4,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 85,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 4.25,
+   "input_tokens": 1089657,
+   "output_tokens": 35001,
+   "tokens_per_run": 56233,
+   "retailer_requests": 3497,
+   "retailer_requests_median": 183.0,
+   "opens": 140,
+   "opens_rate_limited": 25,
+   "opens_rate_limited_share": 0.179,
+   "runs_with_rate_limited_open": 12,
+   "open_errors": {
+    "open:HOST_CAP": 1,
+    "open:RATE_LIMITED": 24,
+    "open:RESTING": 12,
+    "open:ROBOTS": 8,
+    "open:RUN_CAP": 2,
+    "read:RATE_LIMITED": 1,
+    "read:RESTING": 6
+   },
+   "spend": {
+    "settled_usd": "2.5834050",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.1292",
+    "usd_per_pass_settled": "0.1615",
+    "usd_per_pass_upper": "0.1615",
+    "spend_of_non_pass_runs": "0.4774205"
+   }
+  },
+  "272 | eval-20 | sol62 | B": {
+   "source": "272",
+   "set": "eval-20",
+   "model": "sol62",
+   "arm": "B",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 4,
+    "PARTIAL": 11,
+    "PASS": 5
+   },
+   "passes": 5,
+   "statuses": {
+    "checked_unavailable": 5,
+    "impossible": 2,
+    "offers": 13
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 24.6,
+    "p90_s": 50.6,
+    "max_s": 55.5,
+    "over": {
+     "60": 0,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 95,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 4.75,
+   "input_tokens": 123914,
+   "output_tokens": 34522,
+   "tokens_per_run": 7922,
+   "retailer_requests": 2304,
+   "retailer_requests_median": 99.5,
+   "opens": 359,
+   "opens_rate_limited": 125,
+   "opens_rate_limited_share": 0.348,
+   "runs_with_rate_limited_open": 19,
+   "open_errors": {
+    "open:RATE_LIMITED": 125,
+    "open:RESTING": 23,
+    "open:ROBOTS": 6
+   },
+   "spend": {
+    "settled_usd": "0.6431040",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0322",
+    "usd_per_pass_settled": "0.1286",
+    "usd_per_pass_upper": "0.1286",
+    "spend_of_non_pass_runs": "0.4984555"
+   }
+  },
+  "272 | eval-20 | sol62 | C": {
+   "source": "272",
+   "set": "eval-20",
+   "model": "sol62",
+   "arm": "C",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 1,
+    "PARTIAL": 8,
+    "PASS": 11
+   },
+   "passes": 11,
+   "statuses": {
+    "checked_unavailable": 4,
+    "impossible": 2,
+    "offers": 14
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 41.2,
+    "p90_s": 46.4,
+    "max_s": 50.1,
+    "over": {
+     "60": 0,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 122,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 6.1,
+   "input_tokens": 145986,
+   "output_tokens": 29958,
+   "tokens_per_run": 8797,
+   "retailer_requests": 2324,
+   "retailer_requests_median": 116.0,
+   "opens": 226,
+   "opens_rate_limited": 67,
+   "opens_rate_limited_share": 0.296,
+   "runs_with_rate_limited_open": 16,
+   "open_errors": {
+    "open:RATE_LIMITED": 67,
+    "open:RESTING": 20,
+    "open:ROBOTS": 7
+   },
+   "spend": {
+    "settled_usd": "0.6461900",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0323",
+    "usd_per_pass_settled": "0.0587",
+    "usd_per_pass_upper": "0.0587",
+    "spend_of_non_pass_runs": "0.2794105"
+   }
+  },
+  "272 | eval-20 | sonnet55 | A": {
+   "source": "272",
+   "set": "eval-20",
+   "model": "sonnet55",
+   "arm": "A",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 2,
+    "PARTIAL": 11,
+    "PASS": 7
+   },
+   "passes": 7,
+   "statuses": {
+    "checked_unavailable": 4,
+    "impossible": 3,
+    "no_match": 1,
+    "offers": 12
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 41.5,
+    "p90_s": 54.2,
+    "max_s": 63.4,
+    "over": {
+     "60": 1,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 77,
+   "failed_model_calls": 1,
+   "model_calls_per_run": 3.85,
+   "input_tokens": 1259094,
+   "output_tokens": 47570,
+   "tokens_per_run": 65333,
+   "retailer_requests": 2641,
+   "retailer_requests_median": 121.0,
+   "opens": 108,
+   "opens_rate_limited": 29,
+   "opens_rate_limited_share": 0.269,
+   "runs_with_rate_limited_open": 14,
+   "open_errors": {
+    "open:RATE_LIMITED": 29,
+    "open:RESTING": 45,
+    "open:ROBOTS": 1,
+    "read:RESTING": 1
+   },
+   "spend": {
+    "settled_usd": "2.993888",
+    "uncertain_usd": "0.2900000",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 1,
+    "settled_per_run": "0.1497",
+    "usd_per_pass_settled": "0.4277",
+    "usd_per_pass_upper": "0.4691",
+    "spend_of_non_pass_runs": "2.030198"
+   }
+  },
+  "272 | eval-20 | sonnet55 | B": {
+   "source": "272",
+   "set": "eval-20",
+   "model": "sonnet55",
+   "arm": "B",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 4,
+    "PARTIAL": 9,
+    "PASS": 7
+   },
+   "passes": 7,
+   "statuses": {
+    "checked_unavailable": 3,
+    "impossible": 3,
+    "no_match": 1,
+    "offers": 13
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 22.6,
+    "p90_s": 39.8,
+    "max_s": 42.8,
+    "over": {
+     "60": 0,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 74,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 3.7,
+   "input_tokens": 173767,
+   "output_tokens": 26418,
+   "tokens_per_run": 10009,
+   "retailer_requests": 2276,
+   "retailer_requests_median": 109.5,
+   "opens": 299,
+   "opens_rate_limited": 122,
+   "opens_rate_limited_share": 0.408,
+   "runs_with_rate_limited_open": 19,
+   "open_errors": {
+    "open:RATE_LIMITED": 122,
+    "open:RESTING": 11,
+    "open:ROBOTS": 11
+   },
+   "spend": {
+    "settled_usd": "0.611714",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0306",
+    "usd_per_pass_settled": "0.0874",
+    "usd_per_pass_upper": "0.0874",
+    "spend_of_non_pass_runs": "0.394554"
+   }
+  },
+  "272 | eval-20 | sonnet55 | C": {
+   "source": "272",
+   "set": "eval-20",
+   "model": "sonnet55",
+   "arm": "C",
+   "runs": 20,
+   "verdicts": {
+    "FAIL": 6,
+    "PARTIAL": 7,
+    "PASS": 7
+   },
+   "passes": 7,
+   "statuses": {
+    "checked_unavailable": 3,
+    "impossible": 2,
+    "no_match": 6,
+    "offers": 9
+   },
+   "fallback_runs": 4,
+   "latency": {
+    "median_s": 36.9,
+    "p90_s": 41.2,
+    "max_s": 41.7,
+    "over": {
+     "60": 0,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 97,
+   "failed_model_calls": 8,
+   "model_calls_per_run": 4.85,
+   "input_tokens": 181998,
+   "output_tokens": 30174,
+   "tokens_per_run": 10609,
+   "retailer_requests": 1888,
+   "retailer_requests_median": 119.5,
+   "opens": 158,
+   "opens_rate_limited": 50,
+   "opens_rate_limited_share": 0.316,
+   "runs_with_rate_limited_open": 12,
+   "open_errors": {
+    "open:RATE_LIMITED": 50,
+    "open:RESTING": 18,
+    "open:ROBOTS": 3
+   },
+   "spend": {
+    "settled_usd": "0.665736",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0333",
+    "usd_per_pass_settled": "0.0951",
+    "usd_per_pass_upper": "0.0951",
+    "spend_of_non_pass_runs": "0.376844"
+   }
+  }
+ },
+ "spread": {
+  "A": {
+   "design": "A",
+   "model": "sol62",
+   "set": "holdout-20",
+   "paired_requests": 20,
+   "passes": [
+    17,
+    16
+   ],
+   "pass_diff": 1,
+   "settled_usd": [
+    "1.6586362",
+    "1.6999238"
+   ],
+   "settled_diff": "0.0412876",
+   "settled_diff_share": 0.025,
+   "median_s": [
+    41.4,
+    39.9
+   ],
+   "p90_s": [
+    53.1,
+    51.3
+   ],
+   "median_diff_s": 1.5,
+   "per_request_abs_seconds": {
+    "median": 2.6,
+    "max": 17.5
+   },
+   "per_request_abs_usd": {
+    "median": "0.0073",
+    "max": "0.0846"
+   },
+   "verdict_changed": 4,
+   "pass_flipped": 3,
+   "changes": {
+    "H03": "FAIL -> PASS",
+    "H04": "PASS -> PARTIAL",
+    "H05": "PASS -> FAIL",
+    "H18": "PARTIAL -> FAIL"
+   }
+  },
+  "C": {
+   "design": "C",
+   "model": "sol62",
+   "set": "holdout-20",
+   "paired_requests": 20,
+   "passes": [
+    15,
+    14
+   ],
+   "pass_diff": 1,
+   "settled_usd": [
+    "0.9996060",
+    "1.0209860"
+   ],
+   "settled_diff": "0.0213800",
+   "settled_diff_share": 0.021,
+   "median_s": [
+    48.5,
+    48.0
+   ],
+   "p90_s": [
+    54.2,
+    54.6
+   ],
+   "median_diff_s": 0.5,
+   "per_request_abs_seconds": {
+    "median": 3.5,
+    "max": 10.9
+   },
+   "per_request_abs_usd": {
+    "median": "0.0013",
+    "max": "0.0257"
+   },
+   "verdict_changed": 4,
+   "pass_flipped": 1,
+   "changes": {
+    "H02": "PARTIAL -> FAIL",
+    "H14": "FAIL -> PARTIAL",
+    "H15": "PASS -> FAIL",
+    "H20": "FAIL -> PARTIAL"
+   }
+  }
+ },
+ "holdout_both_passes": {
+  "A": {
+   "runs": 40,
+   "verdicts": {
+    "FAIL": 3,
+    "PARTIAL": 4,
+    "PASS": 33
+   },
+   "passes": 33,
+   "statuses": {
+    "checked_unavailable": 5,
+    "clarify": 4,
+    "impossible": 4,
+    "offers": 27
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 40.8,
+    "p90_s": 52.2,
+    "max_s": 64.9,
+    "over": {
+     "60": 2,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 121,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 3.02,
+   "input_tokens": 1399279,
+   "output_tokens": 59696,
+   "tokens_per_run": 36474,
+   "retailer_requests": 1005,
+   "retailer_requests_median": 24.0,
+   "opens": 150,
+   "opens_rate_limited": 13,
+   "opens_rate_limited_share": 0.087,
+   "runs_with_rate_limited_open": 8,
+   "open_errors": {
+    "open:DEADLINE": 3,
+    "open:RATE_LIMITED": 1,
+    "read:DEADLINE": 1,
+    "read:RATE_LIMITED": 12
+   },
+   "spend": {
+    "settled_usd": "3.3585600",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0840",
+    "usd_per_pass_settled": "0.1018",
+    "usd_per_pass_upper": "0.1018",
+    "spend_of_non_pass_runs": "0.6240674"
+   }
+  },
+  "C": {
+   "runs": 40,
+   "verdicts": {
+    "FAIL": 4,
+    "PARTIAL": 7,
+    "PASS": 29
+   },
+   "passes": 29,
+   "statuses": {
+    "checked_unavailable": 3,
+    "clarify": 4,
+    "impossible": 4,
+    "offers": 29
+   },
+   "fallback_runs": 0,
+   "latency": {
+    "median_s": 48.2,
+    "p90_s": 54.5,
+    "max_s": 60.8,
+    "over": {
+     "60": 1,
+     "90": 0,
+     "120": 0
+    }
+   },
+   "model_calls": 285,
+   "failed_model_calls": 0,
+   "model_calls_per_run": 7.12,
+   "input_tokens": 450436,
+   "output_tokens": 92232,
+   "tokens_per_run": 13567,
+   "retailer_requests": 698,
+   "retailer_requests_median": 18.0,
+   "opens": 405,
+   "opens_rate_limited": 9,
+   "opens_rate_limited_share": 0.022,
+   "runs_with_rate_limited_open": 9,
+   "open_errors": {
+    "open:HTTP_4XX": 1,
+    "open:RATE_LIMITED": 9,
+    "open:RESTING": 1
+   },
+   "spend": {
+    "settled_usd": "2.0205920",
+    "uncertain_usd": "0",
+    "runs_spend_unknown": 0,
+    "runs_with_uncertain": 0,
+    "settled_per_run": "0.0505",
+    "usd_per_pass_settled": "0.0697",
+    "usd_per_pass_upper": "0.0697",
+    "spend_of_non_pass_runs": "0.5887535"
+   }
+  }
+ },
+ "exposure": {
+  "A": {
+   "runs": 40,
+   "passes": 33,
+   "over_seconds": {
+    "45": {
+     "runs": 9,
+     "passes": 8
+    },
+    "50": {
+     "runs": 6,
+     "passes": 6
+    },
+    "55": {
+     "runs": 3,
+     "passes": 3
+    },
+    "60": {
+     "runs": 2,
+     "passes": 2
+    }
+   },
+   "over_usd": {
+    "0.05": {
+     "runs": 33,
+     "passes": 26
+    },
+    "0.06": {
+     "runs": 30,
+     "passes": 23
+    },
+    "0.08": {
+     "runs": 20,
+     "passes": 16
+    },
+    "0.10": {
+     "runs": 10,
+     "passes": 8
+    },
+    "0.15": {
+     "runs": 5,
+     "passes": 5
+    }
+   }
+  },
+  "C": {
+   "runs": 40,
+   "passes": 29,
+   "over_seconds": {
+    "45": {
+     "runs": 29,
+     "passes": 20
+    },
+    "50": {
+     "runs": 15,
+     "passes": 12
+    },
+    "55": {
+     "runs": 1,
+     "passes": 1
+    },
+    "60": {
+     "runs": 1,
+     "passes": 1
+    }
+   },
+   "over_usd": {
+    "0.05": {
+     "runs": 28,
+     "passes": 20
+    },
+    "0.06": {
+     "runs": 13,
+     "passes": 10
+    },
+    "0.08": {
+     "runs": 0,
+     "passes": 0
+    },
+    "0.10": {
+     "runs": 0,
+     "passes": 0
+    },
+    "0.15": {
+     "runs": 0,
+     "passes": 0
+    }
+   }
+  }
+ },
+ "choice": {
+  "a_over_c_holdout_both": {
+   "extra_usd": "1.3379680",
+   "extra_passes": 4,
+   "usd_per_extra_pass": "0.3345"
+  },
+  "a_over_c_holdout_pass1": {
+   "extra_usd": "0.6590302",
+   "extra_passes": 2,
+   "usd_per_extra_pass": "0.3295"
+  },
+  "a_over_c_holdout_pass2": {
+   "extra_usd": "0.6789378",
+   "extra_passes": 2,
+   "usd_per_extra_pass": "0.3395"
+  }
+ }
+}
