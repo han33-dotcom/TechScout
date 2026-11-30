@@ -195,5 +195,187 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 1961 rows, 1954 priced, 33 priced in our categories (minimum 30)",
+   "rows": 1961,
+   "priced": 1954,
+   "priced_in_categories": 33,
+   "status": "ok",
+   "checked_at": "2026-11-29T22:37:37Z",
+   "catalog_run": "20261129T201344Z-358a42"
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-30T01:35:17Z",
+   "results": [
+    {
+     "url": "https://afifitani.com/vestel-toaster-900w-shavbt2000b/",
+     "catalogue_price": "39.00",
+     "live_price": "39.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/whirlpool-washing-machine-dryer-10kg-7kg-white-ffwdd1071682wbv/",
+     "catalogue_price": "1213.00",
+     "live_price": "1213.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/hisense-fv3n769nai-refrigerator-freezer-six-drawers-nf-silver/",
+     "catalogue_price": "1647.00",
+     "live_price": "1647.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/flora-built-in-electric-oven-60cm-black-glass-flbo4-e5d-67bg/",
+     "catalogue_price": "701.00",
+     "live_price": "701.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/hisense-air-conditioner-9000-inverter-wifi-as-09uw4syrka/",
+     "catalogue_price": "367.00",
+     "live_price": "367.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/boreal-refrigerator-4doors-silver-nf-refrdrm593cgi/",
+     "catalogue_price": "699.00",
+     "live_price": "699.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/kumtel-kmpac-7-portable-air-conditioner-7000btu/",
+     "catalogue_price": "249.00",
+     "live_price": "249.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/hisense-dryer-9kg-titanium-heat-pump-dh3s902bt/",
+     "catalogue_price": "703.00",
+     "live_price": "703.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/silverline-built-in-chimney-hood-90cm-silver-1173-90/",
+     "catalogue_price": "533.00",
+     "live_price": "533.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/kumtel-ironing-rack-mm-690/",
+     "catalogue_price": "45.00",
+     "live_price": "45.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/philips-hair-straightener-ceramic-iontec-keratin-hp8316-03/",
+     "catalogue_price": "45.00",
+     "live_price": "45.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/kumtel-digital-filter-coffee-maker-hfcm02/",
+     "catalogue_price": "150.00",
+     "live_price": "150.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/flora-chimney-hood-90cm-stainless-flwh13-k745-90x/",
+     "catalogue_price": "421.00",
+     "live_price": "421.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/elements-elt70wq8de-qled-70-4k-smart-webos/",
+     "catalogue_price": "494.00",
+     "live_price": "494.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/luxper-hood-60cm-white/",
+     "catalogue_price": "89.00",
+     "live_price": "89.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/g3ferrari-hand-blender-600w-stainless-steel-bar-with-jar-g20031r/",
+     "catalogue_price": "49.00",
+     "live_price": "49.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/olimpic-water-dispenser-silver-bottom-load-olw-903s/",
+     "catalogue_price": "244.00",
+     "live_price": "244.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/samsung-ua65u8000h-tv-led-65-4k-uhd-smart/",
+     "catalogue_price": "534.00",
+     "live_price": "534.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/g3ferrari-electronic-kitchen-scale-g20096/",
+     "catalogue_price": "21.00",
+     "live_price": "21.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://afifitani.com/amica-built-in-electric-oven-60cm-black-ed37618bxtype/",
+     "catalogue_price": "735.00",
+     "live_price": "735.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
+  }
  }
 }

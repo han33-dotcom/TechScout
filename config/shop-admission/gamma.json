@@ -188,5 +188,17 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": false,
+   "reason": "refresh failed, 100 rows, 100 priced, 44 priced in our categories (minimum 30)",
+   "rows": 100,
+   "priced": 100,
+   "priced_in_categories": 44,
+   "status": "failed",
+   "checked_at": "2026-11-29T22:37:35Z",
+   "catalog_run": "20261129T201344Z-358a42"
+  }
  }
 }
