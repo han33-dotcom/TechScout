@@ -150,6 +150,14 @@ sitemap-only shops searchable by their real titles:
 
 **The shop directory** (`config/scout-shops.json`, `app/scout/shops.py`) lists the enabled shops with their platform and provenance, detected on 27 Nov and re-checked on 29 Nov (#310: GCS, Syscom, Lebanon Stores and Safa disabled with the reason, Zaytoun moved to its www host). Shops known only from frozen evaluation references are deliberately left out. New shops join only through the admission contract checked by code in CI ([`config/shop-admission/`](../config/shop-admission/README.md), `app/scout/admission.py`) and start with `"trial": true`: read by the catalogue, skipped by buyer search and not live for an evaluation lock until their first full read and a live spot-check pass. Shops that answer with a bot challenge, block automated reads or report a non-Lebanese country are listed as disabled with the reason. Challenges are never bypassed.
 
+Directory fields that steer reads, besides the platform and URLs:
+
+| Field | Default | Effect |
+| --- | --- | --- |
+| `enabled` | `true` | `false`: the shop is never read, by the catalogue or by buyer search. Turning it back on goes through the admission contract. |
+| `trial` | `false` | `true` (every new shop): the catalogue reads it, buyer search skips it, an evaluation lock does not count it as live. |
+| `nightly_refresh` | `true` | `false`: the nightly catalogue refresh skips the shop entirely: no request, no ledger booking, report status `skipped` (no `read_status` alert; row-count and priced-share checks only look at shops read in the run). Its last published file is uploaded again unchanged with its own `fetched_at`, marked not fresh, so it is never presented as newer than its read time; once it is older than the 36 h freshness limit, buyer search asks the shop live. `catalog refresh <shop_id>` still reads it when named, for a catch-up from a PC. Used for `tech_zone`, whose firewall refuses GitHub's data-centre addresses (#363); we do not route around such a block. |
+
 ## What code still enforces
 
 `app/scout/verify.py` decides what the buyer is told is true. The model only proposes.

@@ -145,6 +145,20 @@ class TrialShopTests(unittest.TestCase):
         self.assertNotIn('newshop', Tools(w, search, Evidence()).shops)
 
 
+class NightlySkipSearchTests(unittest.TestCase):
+    def test_a_shop_the_nightly_run_skips_is_still_searched_live(self):   # #363
+        import dataclasses
+        walled = dataclasses.replace(ALPHA, nightly_refresh=False)
+        folder = Folder(self).add('alpha', [CH520], age_h=40)   # catch-up rows carried over, now stale
+        w = web()
+        search = search_in(folder, [walled], w)
+        self.assertEqual([s.shop_id for s in search.shops], ['alpha'])
+        report = search.search('sony wh-ch520')
+        self.assertGreater(w.requests, 0)
+        self.assertEqual((report.sources, report.no_fresh), (dict(alpha='live'), dict(alpha='stale')))
+        self.assertEqual([h.price for h in report.hits], [Decimal('39.00')])   # the live answer, not the old row
+
+
 class RankingTests(unittest.TestCase):
     def test_catalogue_and_live_hits_are_ranked_on_one_scale(self):
         # The same title from a fresh catalogue (gamma, USD 45) and from a live search (alpha, USD 39): the

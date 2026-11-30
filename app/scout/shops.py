@@ -40,6 +40,11 @@ class Shop:
     # skip it and the evaluation lock does not count it as live, until its first full read and live
     # spot-check pass and a PR sets this to false.
     trial: bool = False
+    # False: the nightly catalogue refresh skips the shop entirely (no request, no ledger booking, no health
+    # alert); its last published rows carry over with their own read time, and buyer search still asks it live
+    # once they are older than the catalogue's freshness limit (#363: a shop whose firewall refuses GitHub's
+    # data-centre addresses). Naming the shop in `catalog refresh <shop_id>` still reads it, e.g. from a PC.
+    nightly_refresh: bool = True
 
     @property
     def host(self) -> str:
@@ -55,8 +60,8 @@ def load(path: Path | str = DEFAULT_PATH) -> list[Shop]:
             raise ValueError(f'{shop.shop_id}: origin must be https://host without a trailing slash')
         if shop.platform not in PLATFORMS:
             raise ValueError(f'{shop.shop_id}: unknown platform {shop.platform}')
-        if not isinstance(shop.trial, bool) or not isinstance(shop.enabled, bool):
-            raise ValueError(f'{shop.shop_id}: trial and enabled must be true or false')
+        if not all(isinstance(v, bool) for v in (shop.trial, shop.enabled, shop.nightly_refresh)):
+            raise ValueError(f'{shop.shop_id}: trial, enabled and nightly_refresh must be true or false')
         if shop.shop_id in seen:
             raise ValueError(f'duplicate shop id {shop.shop_id}')
         seen.add(shop.shop_id)

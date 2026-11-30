@@ -323,6 +323,9 @@ class CiCheckTests(Base):
         self.assertTrue(any('"trial": true' in p for p in problems), problems)
         self.assertEqual([], self.check([self.base[0], dict(self.entry, enabled=False, notes='still 403')]))
 
+    def test_turning_off_the_nightly_refresh_of_a_listed_shop_passes(self):   # #363
+        self.assertEqual([], self.check([dict(self.base[0], nightly_refresh=False)]))
+
     def test_record_paths_cannot_escape_the_folder(self):
         with self.assertRaises(ValueError):
             adm.record_path('../secrets')
@@ -348,6 +351,21 @@ class TrialFlagTests(unittest.TestCase):
         path = self.registry([dict(shop_id='a', name='A', origin='https://a.example', trial='yes')])
         with self.assertRaises(ValueError):
             shop_dir.load(path)
+
+    def test_nightly_refresh_is_loaded_defaults_to_true_and_must_be_a_boolean(self):   # #363
+        path = self.registry([dict(shop_id='a', name='A', origin='https://a.example'),
+                              dict(shop_id='b', name='B', origin='https://b.example', nightly_refresh=False)])
+        by_id = {s.shop_id: s for s in shop_dir.load(path)}
+        self.assertTrue(by_id['a'].nightly_refresh)
+        self.assertFalse(by_id['b'].nightly_refresh)
+        bad = self.registry([dict(shop_id='a', name='A', origin='https://a.example', nightly_refresh='no')])
+        with self.assertRaises(ValueError):
+            shop_dir.load(bad)
+
+    def test_the_directory_skips_tech_zone_nightly_and_keeps_it_live(self):
+        tech_zone = next(s for s in shop_dir.load() if s.shop_id == 'tech_zone')
+        self.assertFalse(tech_zone.nightly_refresh)
+        self.assertTrue(tech_zone.enabled and not tech_zone.trial)
 
     def test_the_lock_does_not_count_trial_shops_as_live(self):
         import importlib.util

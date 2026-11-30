@@ -712,6 +712,28 @@ def refresh_run_id() -> str:
     return 'local-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 
 
+NIGHTLY_OFF_REASON = 'nightly refresh is off for this shop in the directory (nightly_refresh: false, #363)'
+
+
+def refresh_selection(listed: list, wanted: set[str]) -> tuple[list, list]:
+    """The shops a ``catalog refresh`` reads, and the ones it skips without a request.
+
+    Disabled shops are never read. With no shop named, shops with ``nightly_refresh: false`` are skipped:
+    nothing is requested or booked for them, and their last catalogue file is published again unchanged.
+    A shop named on the command line is read even then (a catch-up from a PC)."""
+    enabled = [s for s in listed if s.enabled and (not wanted or s.shop_id in wanted)]
+    if wanted:
+        return enabled, []
+    return ([s for s in enabled if getattr(s, 'nightly_refresh', True)],
+            [s for s in enabled if not getattr(s, 'nightly_refresh', True)])
+
+
+def skipped_report(shop) -> dict:
+    """The report line of a shop the refresh skipped on purpose: status ``skipped`` is not a health alert."""
+    return dict(shop_id=shop.shop_id, status='skipped', reason=NIGHTLY_OFF_REASON, rows=None, priced=None,
+                requests=0)
+
+
 def main(argv: list[str]) -> int:
     if argv and argv[0] == 'refresh':
         args, mode, max_pages, wanted, run_id = list(argv[1:]), 'daily', None, set(), None
@@ -728,7 +750,7 @@ def main(argv: list[str]) -> int:
                 return 2
             else:
                 wanted.add(arg)
-        shops = [s for s in shop_dir.load() if s.enabled and (not wanted or s.shop_id in wanted)]
+        shops, skipped = refresh_selection(shop_dir.load(), wanted)
         if wanted - {s.shop_id for s in shops}:
             print(f'unknown or disabled shops: {sorted(wanted - {s.shop_id for s in shops})}', file=sys.stderr)
             return 2
@@ -757,6 +779,8 @@ def main(argv: list[str]) -> int:
         def emit(report):
             report = {**report, **booking.finish(report['shop_id'])}
             print(json.dumps(report, ensure_ascii=False), flush=True)
+        for shop in skipped:   # no request and no ledger booking: only the report line
+            print(json.dumps(skipped_report(shop), ensure_ascii=False), flush=True)
         try:
             refresh_all(catalogue_web(booker=booking), shops, cache_dir=CACHE_DIR, mode=mode, max_pages=max_pages,
                         emit=emit)

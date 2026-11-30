@@ -406,6 +406,42 @@ class CommandGuardTests(RefreshCase):
         self.assertEqual(sum(a['status'] == 'booked' for a in attempts), 5)
 
 
+class NightlySkipTests(RefreshCase):
+    """#363: a shop with ``nightly_refresh: false`` is skipped by the nightly run: no request, no booking."""
+    WALLED = Shop('walled', 'Walled', 'https://walled.example', platform='woocommerce', currency='USD',
+                  provenance='test', nightly_refresh=False)
+
+    def run_main(self, argv):
+        lines, hosts = [], []
+        shops = Shops(3)
+
+        def handler(request):
+            hosts.append(request.url.host)
+            return shops(request) if request.url.host == 'pagey.example' else httpx2.Response(403)
+        with mock.patch('app.scout.catalog.shop_dir.load', return_value=[SHOP, self.WALLED]),                 mock.patch('app.scout.catalog.CACHE_DIR', self.dir),                 mock.patch('app.scout.catalog.active_eval_lock', lambda: None),                 mock.patch('app.scout.catalog.open_ledger', lambda: self.ledger),                 mock.patch('app.scout.catalog.catalogue_web', lambda booker: self.web(handler, booker)),                 mock.patch('builtins.print', lambda *a, **k: None if k.get('file') else lines.append(str(a[0]))):
+            code = catalog_main(argv)
+        return code, {r['shop_id']: r for r in map(json.loads, lines)}, hosts
+
+    def test_the_nightly_run_sends_and_books_nothing_for_the_shop(self):
+        code, reports, hosts = self.run_main(['refresh', '--run', '20261130T010000Z-abc123'])
+        self.assertEqual(code, 0)
+        self.assertNotIn('walled.example', hosts)
+        self.assertIn('pagey.example', hosts)
+        self.assertEqual(reports['pagey']['status'], 'ok')
+        self.assertEqual(reports['walled']['status'], 'skipped')
+        self.assertEqual(reports['walled']['requests'], 0)
+        self.assertIn('nightly_refresh', reports['walled']['reason'])
+        self.assertEqual(self.ledger.job_attempts('catalogue:20261130T010000Z-abc123:walled'), [])
+        self.assertFalse((self.dir / 'walled.json').exists())
+
+    def test_a_named_shop_is_still_read_for_a_catch_up_from_a_pc(self):
+        code, reports, hosts = self.run_main(['refresh', '--catch-up', '--run', '20261130T020000Z-abc123', 'walled'])
+        self.assertEqual(code, 0)
+        self.assertEqual(set(reports), {'walled'})
+        self.assertIn('walled.example', hosts)
+        self.assertNotIn('pagey.example', hosts)
+
+
 class LockedTargetTests(RefreshCase):
     """#345: on Windows os.replace raises PermissionError while another process has the target open."""
 

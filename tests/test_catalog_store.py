@@ -248,6 +248,28 @@ class HealthChecks(StoreCase):
         alerts = health.check_run(self.store, run_id)
         self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts], [('alpha', 'read_status', 'failed')])
 
+    def test_a_shop_skipped_by_the_nightly_run_carries_over_without_alerts(self):   # #363
+        self.history(shops={'alpha': (100, 90), 'walled': (3768, 2513)})
+        read_at = T0 - timedelta(days=1)
+        folder = self.folder('tonight')
+        shop_file(folder, 'alpha', 99, 90, T0)
+        carried = shop_file(folder, 'walled', 3768, 2513, read_at)   # the last published file, as fetched
+        body = carried.read_bytes()
+        report = dict(alpha=dict(status='ok', rows=99, priced=90),
+                      walled=dict(status='skipped', reason='nightly refresh is off', rows=None, priced=None))
+        run_id = self.store.begin(mode='daily', trigger='schedule', now=T0)
+        self.store.publish(folder, report=report, run_id=run_id, now=T0 + timedelta(minutes=40))
+        self.assertEqual(health.check_run(self.store, run_id), [])
+        [snap] = self.store.snapshots(run_id=run_id, shop_id='walled', with_data=True)
+        self.assertFalse(snap.fresh)
+        self.assertEqual(snap.fetched_at, read_at)   # never newer than its read time
+        self.assertEqual(snap.body, body)
+        self.assertEqual(self.store.run(run_id)['shops']['walled']['status'], 'skipped')
+        out = self.folder('out')
+        self.store.fetch(out)
+        manifest = json.loads((out / cs.MANIFEST).read_text(encoding='utf-8'))
+        self.assertEqual(manifest['shops']['walled']['fetched_at'], read_at.isoformat())
+
     def test_history_older_than_seven_days_is_not_the_baseline(self):
         self.daily(T0 - timedelta(days=8), {'alpha': (1000, 1000)})
         self.daily(T0 - timedelta(days=1), {'alpha': (100, 100)})
