@@ -38,7 +38,8 @@ The validator enforces these rules:
 
 - Exactly these keys, in both the capture and its nested objects.
 - Every timestamp is ISO in UTC.
-- `system` is one of the four arms.
+- `system` is one of the four arms, or `manual-search` for the #382 manual baseline
+  ([protocol](../manual-baseline/README.md)), which uses the same format.
 - `price` is a plain positive amount string such as `"799.00"`, or `null` when the reply gives no
   amount. It is never `"0"` and never a float. A price needs its stated currency (`USD` or `LBP`).
 - `stock_claim` and `condition_claim` hold the claim as the reply states it, or `null`.
