@@ -8,17 +8,30 @@ in both turns. The question stays out of that text, so an answer must make sense
 "yes" or "the first one" is refused with a request for a full answer. It binds to 127.0.0.1, runs one
 search at a time, accepts only same-origin JSON, and the page renders all retailer text as plain text
 (never as HTML).
+
+Hosted (#331, #396): set TECHSCOUT_DEMO_BIND (for example 0.0.0.0), PORT, TECHSCOUT_DEMO_ORIGIN (the public
+https origin) and TECHSCOUT_DEMO_PASSCODE. Off loopback the server refuses to start without both, because
+every search spends money. With TECHSCOUT_CATALOG_URL set, the latest catalogue snapshot is fetched at
+start-up and checked again before each search. TECHSCOUT_INFERENCE_JSON, when set, is written to a runtime
+file and used as the inference configuration.
 """
 from __future__ import annotations
 
+import base64
+import binascii
 from concurrent.futures import ThreadPoolExecutor
+import ipaddress
 import json
+import os
+from pathlib import Path
+import secrets
 import re
 import threading
 import time
 import unicodedata
 import uuid
 from typing import Literal
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -32,6 +45,11 @@ from app.scout.verify import currency_amounts
 from app.scout.web import SafeWeb
 
 HOST, PORT = '127.0.0.1', 8010
+BIND_ENV, PORT_ENV = 'TECHSCOUT_DEMO_BIND', 'PORT'
+ORIGIN_ENV, PASSCODE_ENV = 'TECHSCOUT_DEMO_ORIGIN', 'TECHSCOUT_DEMO_PASSCODE'
+INFERENCE_JSON_ENV = 'TECHSCOUT_INFERENCE_JSON'
+CATALOG_URL_ENV = 'TECHSCOUT_CATALOG_URL'
+MIN_PASSCODE = 12
 # Model allowances per role (input tokens, output tokens, seconds), as eval/run_scout.py sets them: the
 # loop's defaults for design A, and small planner and verifier allowances for design C so each call's
 # ledger reservation stays small.
@@ -149,10 +167,16 @@ def build_runner(design: str, providers: dict, *, budget_factory=ledger_budget, 
 
 def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, team_budget_factory=team_budget,
                agent_factory=None, web_factory=None, runs_dir=RUNS,
-               allowed_hosts=(f'{HOST}:{PORT}', f'localhost:{PORT}')) -> FastAPI:
+               allowed_hosts=(f'{HOST}:{PORT}', f'localhost:{PORT}'), public_origin: str | None = None,
+               passcode: str | None = None, refresh_catalog: bool = False, catalog_factory=None) -> FastAPI:
     """provider: the design A model provider; providers: providers by role ('loop' for design A, 'planner'
     and 'verifier' for design C). Missing ones are made on first use. Tests may pass agent_factory (a
-    runner for every design) or web_factory (a (web, search) pair for each run)."""
+    runner for every design) or web_factory (a (web, search) pair for each run).
+
+    public_origin: the https origin a hosted page is served from; its host joins allowed_hosts.
+    passcode: when set, every request needs it as the HTTP Basic password (any user name).
+    refresh_catalog: fetch the latest catalogue snapshot at start-up and check it before each search
+    (catalog_factory makes the ShopSearch that fetches; tests pass a fake)."""
     app = FastAPI(title='TechScout scout', docs_url=None, redoc_url=None, openapi_url=None)
     runs: dict[str, dict] = {}
     lock = threading.Lock()
@@ -160,6 +184,15 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     state = {'providers': dict(providers or {})}
     if provider is not None:
         state['providers'].setdefault('loop', provider)
+
+    def refresh():
+        """Bring the local catalogue up to date; reload the shop indexes when a new snapshot arrived."""
+        search = catalog_factory() if catalog_factory is not None else ShopSearch(SafeWeb())
+        status = search.ensure_snapshot()
+        state['catalog'] = status
+        if status.get('action') == 'fetched':
+            state.pop('weights', None)
+        return status
 
     def shop_access():
         if web_factory is not None:
@@ -185,6 +218,8 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     def work(run_id: str, request: dict):
         record = runs[run_id]
         try:
+            if refresh_catalog:
+                refresh()   # kept when fresh; a failed fetch is reported and the search asks shops live
             runner = make_runner(record['design'])
             runner.on_event = lambda e: record['events'].append(e)
             record['status'] = 'running'
@@ -199,12 +234,33 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
             record['error'] = f'The search could not run ({type(exc).__name__}). Check the worker setup.'
 
     origins = {f'http://{h}' for h in allowed_hosts}
+    if public_origin:
+        hosted = public_origin_parts(public_origin)
+        allowed_hosts = (*allowed_hosts, urlsplit(hosted).netloc)
+        origins.add(hosted)
+    expected = passcode.encode('utf-8') if passcode else None
+
+    def authorized(header: str | None) -> bool:
+        if expected is None:
+            return True
+        scheme, _, value = (header or '').partition(' ')
+        if scheme.lower() != 'basic':
+            return False
+        try:
+            _, _, given = base64.b64decode(value.strip(), validate=True).decode('utf-8').partition(':')
+        except (binascii.Error, UnicodeDecodeError):
+            return False
+        return secrets.compare_digest(given.encode('utf-8'), expected)
 
     @app.middleware('http')
     async def same_origin(request: Request, call_next):
         # A fixed Host list stops DNS rebinding; POSTs must come from this page itself.
         if request.headers.get('host') not in allowed_hosts:
             return JSONResponse({'detail': 'unknown host'}, status_code=403)
+        if not authorized(request.headers.get('authorization')):
+            return JSONResponse({'detail': 'passcode required'}, status_code=401,
+                                headers={'WWW-Authenticate': 'Basic realm="TechScout demo", charset="UTF-8"',
+                                         'Cache-Control': 'no-store'})
         if request.method == 'POST':
             origin = request.headers.get('origin')
             fetch_site = request.headers.get('sec-fetch-site')
@@ -216,6 +272,15 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         response.headers['Content-Security-Policy'] = ("default-src 'self'; script-src 'unsafe-inline'; "
                                                        "style-src 'unsafe-inline'; img-src 'self' data:")
         return response
+
+    def start_up():
+        refresh()
+        if web_factory is None and agent_factory is None:
+            shop_access()
+
+    if refresh_catalog:
+        # The first search queues behind this, so it neither fetches the catalogue nor loads the indexes.
+        pool.submit(start_up)
 
     @app.get('/', response_class=HTMLResponse)
     def page():
@@ -440,9 +505,62 @@ function render(r,ctx){const box=$('answer');const p=el('div','panel');
 </script></main></body></html>"""
 
 
+def public_origin_parts(origin: str) -> str:
+    """The normalised origin (scheme://host[:port]) of a hosted page, refusing anything else."""
+    parts = urlsplit(origin.strip())
+    if (parts.scheme not in ('http', 'https') or not parts.netloc or parts.path not in ('', '/')
+            or parts.query or parts.fragment or '@' in parts.netloc):
+        raise ValueError(f'{ORIGIN_ENV} must be an origin such as https://techscout-demo.fly.dev')
+    return f'{parts.scheme}://{parts.netloc.lower()}'
+
+
+def is_loopback(host: str) -> bool:
+    if host == 'localhost':
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def write_inference(environ=os.environ, folder: Path = RUNS.parent) -> Path | None:
+    """Write TECHSCOUT_INFERENCE_JSON to a runtime file and point TECHSCOUT_INFERENCE_CONFIG at it."""
+    from app.inference import PATH_VARIABLE
+    raw = environ.get(INFERENCE_JSON_ENV, '').strip()
+    if not raw:
+        return None
+    json.loads(raw)   # refuse a malformed secret at start-up, not at the first search
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / 'inference.runtime.json'
+    path.write_text(raw, encoding='utf-8')
+    environ[PATH_VARIABLE] = str(path)
+    return path
+
+
+def settings(environ=os.environ) -> dict:
+    """Server settings from the environment; loopback defaults keep the local demo unchanged."""
+    host = environ.get(BIND_ENV, '').strip() or HOST
+    port = int(environ.get(PORT_ENV, '').strip() or PORT)
+    passcode = environ.get(PASSCODE_ENV) or None
+    origin = environ.get(ORIGIN_ENV, '').strip() or None
+    if passcode is not None and len(passcode) < MIN_PASSCODE:
+        raise SystemExit(f'{PASSCODE_ENV} must be at least {MIN_PASSCODE} characters')
+    if not is_loopback(host) and passcode is None:
+        raise SystemExit(f'Refusing to listen on {host} without {PASSCODE_ENV}: every search spends money')
+    if not is_loopback(host) and origin is None:
+        raise SystemExit(f'Set {ORIGIN_ENV} to the public https origin when listening on {host}')
+    return dict(host=host, port=port, passcode=passcode,
+                public_origin=public_origin_parts(origin) if origin else None,
+                allowed_hosts=(f'{HOST}:{port}', f'localhost:{port}'),
+                refresh_catalog=bool(environ.get(CATALOG_URL_ENV, '').strip()))
+
+
 def main():
     import uvicorn
-    uvicorn.run(create_app(), host=HOST, port=PORT, log_level='warning')
+    config = settings()
+    write_inference()
+    host, port = config.pop('host'), config.pop('port')
+    uvicorn.run(create_app(**config), host=host, port=port, log_level='warning')
 
 
 if __name__ == '__main__':

@@ -5,7 +5,7 @@
 | What buyers should experience | [Buyer product contract v2](buyer-product-contract.md) |
 | How the scout works | [Architecture](architecture.md) · [Scout agent](scout-agent.md) · [Demo server API](scout-demo-api.md) · [Scout evaluation](../acceptance/scout/README.md) · [Catalogue repair agent](catalog-repair.md) · [Shop discovery](shop-discovery.md) |
 | What to work on | [Project board](https://github.com/users/han33-dotcom/projects/3) · [Team workflow](team-workflow.md) |
-| How to run or contribute | [Quick start](../README.md) · [Contributing](../CONTRIBUTING.md) · [Local development and recovery](local-development.md) |
+| How to run or contribute | [Quick start](../README.md) · [Contributing](../CONTRIBUTING.md) · [Local development and recovery](local-development.md) · [Hosted demo](hosted-demo.md) |
 
 ## Infrastructure reference
 

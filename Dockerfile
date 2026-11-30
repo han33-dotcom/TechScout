@@ -25,6 +25,8 @@ COPY tests ./tests
 COPY --from=frontend /build/frontend/dist ./frontend/dist
 
 RUN useradd --create-home techscout \
+    && mkdir -p /srv/techscout/var \
+    && chown techscout /srv/techscout/var \
     && mkdir -p /var/lib/techscout/evidence \
     && chown techscout /var/lib/techscout/evidence \
     && chmod 700 /var/lib/techscout/evidence
