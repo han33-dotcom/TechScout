@@ -260,7 +260,7 @@ class SafeWeb:
                 return state.robots
             if state.robots_retry_at > self._clock():
                 raise FetchError(state.robots_error or 'RATE_LIMITED', ROBOTS_LATER)
-            robots_url = f'https://{host}/robots.txt'
+            robots_url = f'https://{_netloc(host)}/robots.txt'
             try:
                 page = self._once(robots_url, 'any', deadline, self._clock(), robots_url,
                                   allow_status=True, count_robots=False)
@@ -350,7 +350,7 @@ class SafeWeb:
                 raise FetchError('DEADLINE', 'no time left for this read')
             state.next_at = max(now, state.next_at) + delay
         if self.booker is not None:
-            self.booker(f'https://{host}/')
+            self.booker(f'https://{_netloc(host)}/')
         if wait:
             self._sleep(wait)
 
@@ -522,6 +522,12 @@ def same_site(a: str, b: str) -> bool:
 
 def _host(url: str) -> str:
     return (urlsplit(url).hostname or '').lower()
+
+
+def _netloc(host: str) -> str:
+    """``host`` as it is written in a URL: an IPv6 literal goes in brackets (RFC 3986), so that
+    ``https://[::1]/`` asks ``https://[::1]/robots.txt``, not the malformed ``https://::1/robots.txt`` (#436)."""
+    return f'[{host}]' if ':' in host else host
 
 
 def _accept(kind: str) -> str:
