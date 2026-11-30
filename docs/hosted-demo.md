@@ -62,7 +62,10 @@ Use the virtual-environment Python.
    `C:\Users\<you>\techscout-demo.secrets`, with one `NAME=value` per line:
    `OPENROUTER_API_KEY`, `TECHSCOUT_DEMO_PASSCODE`, `TECHSCOUT_ACCOUNTING_URL`,
    `TECHSCOUT_ACCOUNTING_PROJECT`, `TECHSCOUT_CATALOG_URL` and `TECHSCOUT_INFERENCE_JSON`. A value written as
-   `@inference.json` is read from that file next to it. Then
+   `@inference.json` is read from that file next to it. The demo's `inference.json` uses the graded
+   route from `acceptance/scout/eval-289/run-lock.json` (`openai/gpt-6.2-sol`, effort `medium`); because
+   effort is set, `route.supported_parameters` must include `reasoning`, or every model call returns
+   `unsupported_parameters` without being sent. Then
    `python ops/aws-demo/deploy.py --profile monaqasa secrets C:\Users\<you>\techscout-demo.secrets`.
    Values are never printed.
 2. **Image**: `python ops/aws-demo/deploy.py --profile monaqasa push` builds the Dockerfile and pushes it
@@ -72,6 +75,21 @@ Use the virtual-environment Python.
    Caddy and the demo container.
 4. **Check**: `python ops/aws-demo/deploy.py --profile monaqasa status` shows the containers, recent log
    lines, memory and disk.
+
+## Live check, 1 December 2026
+
+Run from outside against https://18-199-4-148.sslip.io on commit `f03f758`:
+
+| Check | Result |
+| --- | --- |
+| HTTPS | Let's Encrypt certificate, valid until 28 Feb 2027; `http://` redirects to `https://` |
+| Passcode | none or wrong: 401; right: 200 |
+| Cross-site POST | 403 |
+| Without the ledger login | "The search could not run (BudgetDenied)"; nothing sent |
+| Design A, "Sony WH-CH520 headphones under $50" | 3 exact, in-stock offers (USD 31, 39, 42), 17 s, 2 model calls, 15 shop requests, USD 0.0375 |
+| Design C, "A 27 inch monitor for office work, up to $200" | 12 offers, 29 s, 22 shop requests, USD 0.0519 |
+| Catalogue | fetched from the store at start-up (latest run, not pinned) |
+| Shops from the AWS address | 37 requests to 12 shops, none blocked, failed or slow |
 
 ## Checks before the demo
 
