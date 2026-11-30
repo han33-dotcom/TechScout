@@ -1,0 +1,402 @@
+[
+ {
+  "n": 1,
+  "set": "holdout-10",
+  "id": "H01",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 51.8,
+  "usd": "0.0518485"
+ },
+ {
+  "n": 1,
+  "set": "holdout-10",
+  "id": "H01",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 42.5,
+  "usd": "0.0846894"
+ },
+ {
+  "n": 2,
+  "set": "holdout-10",
+  "id": "H02",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 37.7,
+  "usd": "0.0885876"
+ },
+ {
+  "n": 2,
+  "set": "holdout-10",
+  "id": "H02",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 40.6,
+  "usd": "0.0366590"
+ },
+ {
+  "n": 3,
+  "set": "holdout-10",
+  "id": "H03",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 47.9,
+  "usd": "0.0660770"
+ },
+ {
+  "n": 3,
+  "set": "holdout-10",
+  "id": "H03",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 41.7,
+  "usd": "0.0949126"
+ },
+ {
+  "n": 4,
+  "set": "holdout-10",
+  "id": "H04",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 44.8,
+  "usd": "0.1049626"
+ },
+ {
+  "n": 4,
+  "set": "holdout-10",
+  "id": "H04",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 46.8,
+  "usd": "0.0515485"
+ },
+ {
+  "n": 5,
+  "set": "holdout-10",
+  "id": "H05",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 60.8,
+  "usd": "0.0713815"
+ },
+ {
+  "n": 5,
+  "set": "holdout-10",
+  "id": "H05",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 41.6,
+  "usd": "0.0803926"
+ },
+ {
+  "n": 6,
+  "set": "holdout-10",
+  "id": "H06",
+  "model": "sol62",
+  "arm": "A",
+  "status": "impossible",
+  "seconds": 38.2,
+  "usd": "0.0728426"
+ },
+ {
+  "n": 6,
+  "set": "holdout-10",
+  "id": "H06",
+  "model": "sol62",
+  "arm": "C",
+  "status": "impossible",
+  "seconds": 43.6,
+  "usd": "0.0531235"
+ },
+ {
+  "n": 7,
+  "set": "holdout-10",
+  "id": "H07",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 38.7,
+  "usd": "0.0402540"
+ },
+ {
+  "n": 7,
+  "set": "holdout-10",
+  "id": "H07",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 25.9,
+  "usd": "0.0388059"
+ },
+ {
+  "n": 8,
+  "set": "holdout-10",
+  "id": "H08",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 39.3,
+  "usd": "0.0778001"
+ },
+ {
+  "n": 8,
+  "set": "holdout-10",
+  "id": "H08",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 44.8,
+  "usd": "0.0474840"
+ },
+ {
+  "n": 9,
+  "set": "holdout-10",
+  "id": "H09",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 53.0,
+  "usd": "0.0608745"
+ },
+ {
+  "n": 9,
+  "set": "holdout-10",
+  "id": "H09",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 42.7,
+  "usd": "0.0826851"
+ },
+ {
+  "n": 10,
+  "set": "holdout-10",
+  "id": "H10",
+  "model": "sol62",
+  "arm": "A",
+  "status": "clarify",
+  "seconds": 6.9,
+  "usd": "0.0046142"
+ },
+ {
+  "n": 10,
+  "set": "holdout-10",
+  "id": "H10",
+  "model": "sol62",
+  "arm": "C",
+  "status": "clarify",
+  "seconds": 9.4,
+  "usd": "0.002132"
+ },
+ {
+  "n": 11,
+  "set": "holdout-10b",
+  "id": "H11",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 54.6,
+  "usd": "0.0591295"
+ },
+ {
+  "n": 11,
+  "set": "holdout-10b",
+  "id": "H11",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 40.3,
+  "usd": "0.0826726"
+ },
+ {
+  "n": 12,
+  "set": "holdout-10b",
+  "id": "H12",
+  "model": "sol62",
+  "arm": "A",
+  "status": "impossible",
+  "seconds": 39.5,
+  "usd": "0.0746826"
+ },
+ {
+  "n": 12,
+  "set": "holdout-10b",
+  "id": "H12",
+  "model": "sol62",
+  "arm": "C",
+  "status": "impossible",
+  "seconds": 50.9,
+  "usd": "0.0553680"
+ },
+ {
+  "n": 13,
+  "set": "holdout-10b",
+  "id": "H13",
+  "model": "sol62",
+  "arm": "C",
+  "status": "checked_unavailable",
+  "seconds": 54.2,
+  "usd": "0.0700375"
+ },
+ {
+  "n": 13,
+  "set": "holdout-10b",
+  "id": "H13",
+  "model": "sol62",
+  "arm": "A",
+  "status": "checked_unavailable",
+  "seconds": 52.2,
+  "usd": "0.1654093"
+ },
+ {
+  "n": 14,
+  "set": "holdout-10b",
+  "id": "H14",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 64.9,
+  "usd": "0.2114510"
+ },
+ {
+  "n": 14,
+  "set": "holdout-10b",
+  "id": "H14",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 54.6,
+  "usd": "0.0657980"
+ },
+ {
+  "n": 15,
+  "set": "holdout-10b",
+  "id": "H15",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 50.4,
+  "usd": "0.0637715"
+ },
+ {
+  "n": 15,
+  "set": "holdout-10b",
+  "id": "H15",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 51.3,
+  "usd": "0.1123918"
+ },
+ {
+  "n": 16,
+  "set": "holdout-10b",
+  "id": "H16",
+  "model": "sol62",
+  "arm": "A",
+  "status": "clarify",
+  "seconds": 7.0,
+  "usd": "0.0042567"
+ },
+ {
+  "n": 16,
+  "set": "holdout-10b",
+  "id": "H16",
+  "model": "sol62",
+  "arm": "C",
+  "status": "clarify",
+  "seconds": 6.2,
+  "usd": "0.002304"
+ },
+ {
+  "n": 17,
+  "set": "holdout-10b",
+  "id": "H17",
+  "model": "sol62",
+  "arm": "C",
+  "status": "checked_unavailable",
+  "seconds": 46.9,
+  "usd": "0.0567860"
+ },
+ {
+  "n": 17,
+  "set": "holdout-10b",
+  "id": "H17",
+  "model": "sol62",
+  "arm": "A",
+  "status": "checked_unavailable",
+  "seconds": 35.6,
+  "usd": "0.0580851"
+ },
+ {
+  "n": 18,
+  "set": "holdout-10b",
+  "id": "H18",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 49.1,
+  "usd": "0.1233293"
+ },
+ {
+  "n": 18,
+  "set": "holdout-10b",
+  "id": "H18",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 48.3,
+  "usd": "0.0612065"
+ },
+ {
+  "n": 19,
+  "set": "holdout-10b",
+  "id": "H19",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 47.9,
+  "usd": "0.0552940"
+ },
+ {
+  "n": 19,
+  "set": "holdout-10b",
+  "id": "H19",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 38.9,
+  "usd": "0.0630676"
+ },
+ {
+  "n": 20,
+  "set": "holdout-10b",
+  "id": "H20",
+  "model": "sol62",
+  "arm": "A",
+  "status": "offers",
+  "seconds": 38.3,
+  "usd": "0.0742851"
+ },
+ {
+  "n": 20,
+  "set": "holdout-10b",
+  "id": "H20",
+  "model": "sol62",
+  "arm": "C",
+  "status": "offers",
+  "seconds": 48.1,
+  "usd": "0.0499085"
+ }
+]
