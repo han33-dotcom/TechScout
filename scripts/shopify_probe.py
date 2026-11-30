@@ -4,9 +4,11 @@
 
 Run by the manual-only "Shopify probe" workflow on a GitHub runner. It compares reading paths and paces:
 
-1. ``serial-slow``: one shop at a time, ``/products.json`` pages 1-2, 8 s apart.
-2. ``mcp``: one ``search_catalog`` call per shop on the agent interface (``/api/ucp/mcp``).
-3. ``sitemap``: ``/sitemap.xml``, the first products sitemap and two per-product ``.json`` reads, 8 s apart.
+1. ``mcp``: one ``search_catalog`` call per shop on the agent interface (``/api/ucp/mcp``).
+2. ``sitemap``: ``/sitemap.xml``, the first products sitemap, one product ``.json`` and one ``.js``, 8 s apart.
+3. ``product-js``: ``/meta.json``.
+   ``serial-slow``: one shop at a time, ``/products.json`` pages 1-2, 8 s apart. The paths come before
+   ``/products.json`` so that a "slow down" there (and the rest it starts) does not hide them.
 4. ``parallel-2s``: all shops at once, ``/products.json`` pages 3-5, 2 s apart per shop (today's pattern).
 5. ``after-wait``: for a shop that said "slow down", its ``Retry-After`` (or rest) is waited out, up to
    ``--wait-cap`` seconds, then one more page is asked.
@@ -115,12 +117,6 @@ def run(shops, *, booker, wait_cap: float) -> None:
                      '/sitemap_products_1.xml', '/products/x.json', '/meta.json'):
             note(shop, 'robots', path, 'allowed' if robots.allows(shop.origin + path) else 'disallowed')
 
-    _PHASE.name = 'serial-slow'
-    for shop in shops:
-        client = Shopify(slow, shop)
-        for page_no in (1, 2):
-            attempt(shop, 'serial-slow', f'products.json page {page_no}', lambda: client.catalog_page(page_no))
-
     _PHASE.name = 'mcp'
     for shop in shops:
         attempt(shop, 'mcp', 'search_catalog laptop', lambda: ShopifyCatalog(slow, shop).search('laptop', limit=3))
@@ -137,9 +133,20 @@ def run(shops, *, booker, wait_cap: float) -> None:
                 handles.extend(re.findall(r'/products/([^<\s/?#]+)\s*</loc>', body)[:2])
 
         if attempt(shop, 'sitemap', 'sitemap.xml + products sitemap', products_sitemap):
-            for handle in handles:
-                attempt(shop, 'sitemap', 'product .json', lambda: slow.get(
-                    f'{shop.origin}/products/{handle}.json', accept='json'))
+            for handle, ext in zip(handles, ('json', 'js')):
+                attempt(shop, 'sitemap', f'product .{ext}', lambda: slow.get(
+                    f'{shop.origin}/products/{handle}.{ext}', accept='json'))
+
+    _PHASE.name = 'product-js'
+    for shop in shops:
+        attempt(shop, 'product-js', 'meta.json', lambda: Shopify(slow, shop).meta())
+
+    _PHASE.name = 'serial-slow'
+    for shop in shops:
+        client = Shopify(slow, shop)
+        for page_no in (1, 2):
+            attempt(shop, 'serial-slow', f'products.json page {page_no}', lambda: client.catalog_page(page_no))
+
 
     fast, limited = web(2.0), set()
 
