@@ -50,11 +50,14 @@ class FakeStore:
         self.bodies = {s: shop_body(s) for s in shops}
         self.finished, self.test = finished, test
         self.read_at = read_at or {}
+        self.extra_runs, self.extra_snaps = [], {}
 
     def runs(self, limit=None):
-        newest = dict(run_id='run-3', test=False, finished_at=None)            # still running
+        # run-3 was abandoned two days ago (unfinished); run-2 is a test run.
+        abandoned = dict(run_id='run-3', test=False, finished_at=None,
+                         started_at=datetime(2026, 11, 28, 1, tzinfo=timezone.utc))
         tested = dict(run_id='run-2', test=True, finished_at=datetime(2026, 11, 29, 6, tzinfo=timezone.utc))
-        return [newest, tested, self.run('run-1')][:limit]
+        return [abandoned, *self.extra_runs, tested, self.run('run-1')][:limit]
 
     def run(self, run_id):
         if run_id != 'run-1':
@@ -64,8 +67,18 @@ class FakeStore:
                     finished_at=datetime(2026, 11, 29, 5, tzinfo=timezone.utc) if self.finished else None)
 
     def snapshots(self, *, run_id):
+        if run_id in self.extra_snaps:
+            return [Snap(run_id, s, None, datetime(2026, 11, 30, 5, tzinfo=timezone.utc), True, 1, 1, '0' * 64)
+                    for s in self.extra_snaps[run_id]]
         return [Snap(run_id, s, None, self.read_at.get(s, datetime(2026, 11, 29, 3, tzinfo=timezone.utc)), True, 1,
                      1, hashlib.sha256(b).hexdigest()) for s, b in self.bodies.items()]
+
+
+LIVE = ('abed_tahan', 'karizma', 'tech_zone', 'technodel')   # the live shops in make_root's directory
+
+
+def full_store(**kw):
+    return FakeStore(LIVE, **kw)
 
 
 class FakeGit:
@@ -234,10 +247,33 @@ class LockWriterTests(TempRoot):
         return lk.build_lock(run, store or FakeStore(), root=self.root, git=FakeGit(),
                              now=datetime(2026, 11, 30, 6, tzinfo=timezone.utc))
 
-    def test_latest_is_the_newest_finished_non_test_run(self):
-        self.assertEqual(lk.resolve_run(FakeStore(), 'latest'), 'run-1')
-        self.assertEqual(lk.resolve_run(FakeStore(), 'run-7'), 'run-7')
-        self.assertEqual(self.lock_for('latest')['catalogue']['run_id'], 'run-1')
+    def test_latest_is_the_newest_finished_non_test_run_covering_the_live_shops(self):
+        store = full_store()
+        store.extra_runs = [dict(run_id='run-9', test=False, mode='catch-up',
+                                 finished_at=datetime(2026, 11, 30, 5, tzinfo=timezone.utc))]
+        store.extra_snaps = {'run-9': ['karizma']}             # a partial catch-up: 1 of 4 live shops
+        self.assertEqual(lk.resolve_run(store, 'latest', list(LIVE)),
+                         ('run-1', [dict(run_id='run-9', mode='catch-up', coverage=0.25)]))
+        self.assertEqual(lk.resolve_run(store, 'run-7', list(LIVE)), ('run-7', []))
+        cat = self.lock_for('latest', store)['catalogue']
+        self.assertEqual((cat['run_id'], cat['coverage'], cat['selected_by']), ('run-1', 1.0, 'latest'))
+        self.assertEqual(cat['skipped_partial_runs'][0]['run_id'], 'run-9')
+        with self.assertRaises(lk.LockError):
+            lk.resolve_run(FakeStore(), 'latest', list(LIVE))  # run-1 covers only 2 of 4
+
+    def test_commit_lock_refuses_a_partial_run_or_a_catalogue_run_in_progress(self):
+        busy = full_store()
+        busy.extra_runs = [dict(run_id='run-8', test=False, finished_at=None,
+                                started_at=datetime(2026, 11, 30, 5, tzinfo=timezone.utc))]
+        for store in (FakeStore(), busy):
+            cli = FakeCli()
+            lock = self.lock(store)
+            with self.subTest(runs=[r['run_id'] for r in store.extra_runs]), self.assertRaises(lk.LockError):
+                lk.commit_lock(lock, root=self.root, git=FakeGit(), cli=cli)
+            self.assertEqual(cli.calls, [])
+            self.assertFalse((self.root / lk.LOCK_PATH).exists())
+        self.assertEqual(self.lock(busy)['catalogue_runs_in_progress'], ['run-8'])
+        self.assertEqual(self.lock(full_store())['catalogue_runs_in_progress'], [])
 
     def test_shops_near_the_age_limit_are_listed(self):
         def at(hours):
@@ -269,7 +305,7 @@ class LockWriterTests(TempRoot):
     def test_commit_lock_pins_then_starts_the_eval_lock_then_writes(self):
         cli = FakeCli()
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-            code = lk.main(['--catalog-run', 'run-1', '--commit-lock'], store=FakeStore(), git=FakeGit(), cli=cli,
+            code = lk.main(['--catalog-run', 'run-1', '--commit-lock'], store=full_store(), git=FakeGit(), cli=cli,
                            root=self.root)
         self.assertEqual(code, 0)
         self.assertEqual(cli.names(), ['eval-lock status', 'pin', 'eval-lock start'])
@@ -285,7 +321,7 @@ class LockWriterTests(TempRoot):
         for cli, git, calls in cases:
             with self.subTest(calls=calls, dirty=git.dirty), redirect_stdout(io.StringIO()), \
                     redirect_stderr(io.StringIO()):
-                code = lk.main(['--catalog-run', 'run-1', '--commit-lock'], store=FakeStore(), git=git, cli=cli,
+                code = lk.main(['--catalog-run', 'run-1', '--commit-lock'], store=full_store(), git=git, cli=cli,
                                root=self.root)
                 self.assertEqual(code, 1)
                 self.assertEqual(cli.names(), calls)

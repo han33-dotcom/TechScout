@@ -74,6 +74,12 @@ WATCHED = ('app', 'config', 'eval', REQUESTS_DIR)
 # catalogue to live search part-way through the 80 runs, so the runner raises the limit by this many hours
 # (TECHSCOUT_CATALOG_MAX_AGE_HOURS) and the lock lists any shop that only counts as fresh because of it.
 WINDOW_HOURS = 8
+# The lock pins one catalogue run, and the store can only fetch a run's own snapshots. A partial run (a manual
+# catch-up of a few new shops, say) would leave most live shops without a catalogue, so a run is only pinned
+# when it has snapshots for at least this share of the live shops.
+MIN_COVERAGE = 0.9
+# A catalogue run started this recently and not finished is taken to be in progress (an older one was abandoned).
+IN_PROGRESS_HOURS = 12
 EVAL_LOCK_ACTIVE = 3   # `catalog_store eval-lock status` exit code while a lock is active (0 = none)
 DESIGN_NAMES = {'A': 'single tool loop (app.scout.agent)', 'C': 'team, LLM orchestrator and search agent'}
 
@@ -211,14 +217,35 @@ def default_max_age_hours() -> float:
     return CATALOG_MAX_AGE.total_seconds() / 3600
 
 
-def resolve_run(store, spec: str) -> str:
-    """``latest`` is the newest finished, non-test catalogue run; anything else is a run id."""
+def coverage(store, run_id: str, live: list[str]) -> float:
+    have = {s.shop_id for s in store.snapshots(run_id=run_id)}
+    return round(len(have & set(live)) / len(live), 3) if live else 1.0
+
+
+def resolve_run(store, spec: str, live: list[str] | None = None) -> tuple[str, list[dict]]:
+    """``latest`` is the newest finished, non-test catalogue run with snapshots for at least MIN_COVERAGE of
+    the live shops; anything else is a run id. Also returns the newer partial runs it passed over."""
     if spec != 'latest':
-        return spec
+        return spec, []
+    skipped = []
     for run in store.runs(limit=50):
-        if run.get('finished_at') is not None and not run.get('test'):
-            return run['run_id']
-    raise LockError('the catalogue store has no finished run')
+        if run.get('finished_at') is None or run.get('test'):
+            continue
+        share = coverage(store, run['run_id'], live or [])
+        if share >= MIN_COVERAGE:
+            return run['run_id'], skipped
+        skipped.append(dict(run_id=run['run_id'], mode=run.get('mode'), coverage=share))
+    raise LockError(f'no finished catalogue run covers {MIN_COVERAGE:.0%} of the live shops')
+
+
+def runs_in_progress(store, now: datetime) -> list[str]:
+    out = []
+    for run in store.runs(limit=50):
+        started = run.get('started_at')
+        if run.get('finished_at') is None and started is not None \
+                and (now - started).total_seconds() < IN_PROGRESS_HOURS * 3600:
+            out.append(run['run_id'])
+    return out
 
 
 def live_shops(root: Path = ROOT) -> list[str]:
@@ -253,9 +280,11 @@ def catalogue_section(store, run_id: str, live: list[str], now: datetime | None 
     shops = {s.shop_id: dict(sha256=s.sha256, rows=s.row_count, priced=s.priced_count, fresh=s.fresh,
                              fetched_at=iso(s.fetched_at), age_hours_at_lock=age(s)) for s in snaps}
     ages = {k: v['age_hours_at_lock'] for k, v in shops.items() if k in live}
+    covered = len([s for s in live if s in shops])
     return dict(run_id=run_id, mode=run.get('mode'), trigger=run.get('trigger'), started_at=iso(run.get('started_at')),
                 finished_at=iso(run.get('finished_at')), pinned_before_lock=bool(run.get('pinned')),
                 folder=CATALOG_DIR, shops=shops, rows=sum(s.row_count for s in snaps),
+                coverage=round(covered / len(live), 3) if live else 1.0, min_coverage=MIN_COVERAGE,
                 live_without_snapshot=[s for s in live if s not in shops],
                 snapshot_not_live=[s for s in shops if s not in live],
                 max_age_hours=limit, search_max_age_hours=window_limit, window_hours=WINDOW_HOURS,
@@ -271,6 +300,9 @@ def build_lock(catalog_run: str, store, *, root: Path = ROOT, git=run_git, now: 
     live = live_shops(root)
     order = locked_order(root)
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    run_id, skipped = resolve_run(store, catalog_run, live)
+    catalogue = catalogue_section(store, run_id, live, now)
+    catalogue.update(selected_by=catalog_run if catalog_run == 'latest' else 'run id', skipped_partial_runs=skipped)
     return dict(
         issue=ISSUE,
         locked_at=now.isoformat(timespec='seconds'),
@@ -287,7 +319,8 @@ def build_lock(catalog_run: str, store, *, root: Path = ROOT, git=run_git, now: 
         shop_directory=dict(path=REGISTRY, sha256=registry_sha(root)),
         shops_live=live,
         shop_flags=registry_flags(root),
-        catalogue=catalogue_section(store, resolve_run(store, catalog_run), live, now),
+        catalogue=catalogue,
+        catalogue_runs_in_progress=runs_in_progress(store, now),
         runs=len(order) * len(DESIGNS),
         order=order,
         order_rule=('eval-20 E01-E20 then holdout-20 (holdout-10 H01-H10, holdout-10b H11-H20), in file order. Each '
@@ -324,6 +357,12 @@ def commit_lock(lock: dict, *, root: Path = ROOT, git=run_git, cli=catalog_cli) 
     dirty = dirty_paths(git)
     if dirty:
         raise LockError('uncommitted changes: ' + ', '.join(dirty[:8]))
+    if lock['catalogue']['coverage'] < MIN_COVERAGE:
+        raise LockError(f"catalogue run {lock['catalogue']['run_id']} covers {lock['catalogue']['coverage']:.0%} of "
+                        f"the live shops, under {MIN_COVERAGE:.0%}: pin a full run")
+    if lock.get('catalogue_runs_in_progress'):
+        raise LockError('a catalogue run is in progress: ' + ', '.join(lock['catalogue_runs_in_progress'])
+                        + '; wait for it to finish, then dry-run again')
     active, info = eval_lock_status(cli)
     if active is None:
         raise LockError(f'cannot read the eval-lock status: {info.get("error", "")}')
