@@ -162,6 +162,14 @@ class Summary(unittest.TestCase):
         self.assertEqual((s['correct'], s['wrong'], s['judged'], s['strict_rate']), (1, 1, 2, 0.5))
         self.assertEqual(s['wrong_fields'], {'price': 1})
 
+    def test_per_request_view_counts_unverifiable_and_no_pick_as_not_correct(self):
+        rows = [sr.Row('TechScout A (Sol 6.2, tool loop)', f'H0{i}', 1, outcome=o)
+                for i, o in enumerate(('correct', 'wrong', 'unverifiable', 'no pick'), 1)]
+        s = sr.summarize(rows)[0]
+        self.assertEqual(s['correct_of_answers'], sr.wilson(1, 4))
+        lo, hi = sr.wilson(1, 4)
+        self.assertEqual(sr._per_request(s), f'1/4 ({lo:.2f}-{hi:.2f})')
+
 
 @unittest.skipUnless(OUT.exists() and sr.PASS1_RUNS.exists() and sr.PASS2_RUNS.exists(), 'eval-289 files absent')
 class CommittedResult(unittest.TestCase):

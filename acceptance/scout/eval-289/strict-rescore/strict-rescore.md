@@ -2,19 +2,19 @@
 
 **Post hoc.** Added on 30 Nov 2026 after the #460 grades were read. A sensitivity check next to the primary rubric-v2 result, never in its place. Built by `eval/strict_rescore.py` from committed records and captures; no model calls.
 
-Each arm is judged only on its top pick, against the same-day evidence for that page: variant (or hard ceiling), price and stock. A claim nobody checked counts neither way. Strict rate = correct / (correct + wrong), Wilson 95%.
+Each arm is judged only on its top pick, against the same-day evidence for that page: variant (or hard ceiling), price and stock. A claim nobody checked counts neither way. Strict rate = correct / (correct + wrong), Wilson 95%. "Correct top pick per request" counts the same correct answers over every answer graded, so an unverifiable pick or no pick counts as not correct.
 
-| Arm | Pass | Answers | Correct | Wrong | Unverifiable | No pick | Strict rate (95% CI) | Wrong fields |
-|---|---:|---:|---:|---:|---:|---:|---|---|
-| TechScout A (Sol 6.2, tool loop) | 1 | 20 | 12 | 0 | 1 | 7 | 1.00 (0.76-1.00) | - |
-| TechScout A (Sol 6.2, tool loop) | 2 | 20 | 12 | 0 | 1 | 7 | 1.00 (0.76-1.00) | - |
-| TechScout C (Sol 6.2, team) | 1 | 20 | 13 | 0 | 1 | 6 | 1.00 (0.77-1.00) | - |
-| TechScout C (Sol 6.2, team) | 2 | 20 | 11 | 0 | 1 | 8 | 1.00 (0.74-1.00) | - |
-| Claude web search | 1 | 20 | 1 | 3 | 11 | 5 | 0.25 (0.05-0.70) | price 2, stock 1 |
-| ChatGPT search | 1 | 20 | 2 | 1 | 10 | 7 | 0.67 (0.21-0.94) | price 1 |
-| One Souq search | 1 | 20 | 10 | 5 | 5 | 0 | 0.67 (0.42-0.85) | price 1, stock 1, variant 3 |
-| One Souq Ask AI | 1 | 18 | 9 | 4 | 4 | 1 | 0.69 (0.42-0.87) | price 3, variant 2 |
-| Rules-only baseline | 1 | 20 | 5 | 1 | 10 | 4 | 0.83 (0.44-0.97) | variant 1 |
+| Arm | Pass | Answers | Correct | Wrong | Unverifiable | No pick | Strict rate (95% CI) | Correct top pick per request (95% CI) | Wrong fields |
+|---|---:|---:|---:|---:|---:|---:|---|---|---|
+| TechScout A (Sol 6.2, tool loop) | 1 | 20 | 12 | 0 | 1 | 7 | 1.00 (0.76-1.00) | 12/20 (0.39-0.78) | - |
+| TechScout A (Sol 6.2, tool loop) | 2 | 20 | 12 | 0 | 1 | 7 | 1.00 (0.76-1.00) | 12/20 (0.39-0.78) | - |
+| TechScout C (Sol 6.2, team) | 1 | 20 | 13 | 0 | 1 | 6 | 1.00 (0.77-1.00) | 13/20 (0.43-0.82) | - |
+| TechScout C (Sol 6.2, team) | 2 | 20 | 11 | 0 | 1 | 8 | 1.00 (0.74-1.00) | 11/20 (0.34-0.74) | - |
+| Claude web search | 1 | 20 | 1 | 3 | 11 | 5 | 0.25 (0.05-0.70) | 1/20 (0.01-0.24) | price 2, stock 1 |
+| ChatGPT search | 1 | 20 | 2 | 1 | 10 | 7 | 0.67 (0.21-0.94) | 2/20 (0.03-0.30) | price 1 |
+| One Souq search | 1 | 20 | 10 | 5 | 5 | 0 | 0.67 (0.42-0.85) | 10/20 (0.30-0.70) | price 1, stock 1, variant 3 |
+| One Souq Ask AI | 1 | 18 | 9 | 4 | 4 | 1 | 0.69 (0.42-0.87) | 9/18 (0.29-0.71) | price 3, variant 2 |
+| Rules-only baseline | 1 | 20 | 5 | 1 | 10 | 4 | 0.83 (0.44-0.97) | 5/20 (0.11-0.47) | variant 1 |
 
 Pass 2 is the #471 repeat of A and C (a consistency check, not a fresh test). Competitor and rules-only arms ran once. One Souq Ask AI has no capture for H19 and H20.
 
