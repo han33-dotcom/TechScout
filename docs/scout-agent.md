@@ -235,7 +235,10 @@ workflow's 04:15 UTC watchdog). Each comment carries one JSON line, the contract
 (#311) reads: `{"shop_id", "check", "value", "run_id"}`, where `shop_id` is null for the whole run.
 An alert already on the issue for the same shop, check and run is not posted again. Only shops read this
 run (status `ok`) are judged on size and share: a shop skipped by `nightly_refresh: false`, stopped by
-its budget or the evaluation lock, or failed raises at most `read_status`.
+its budget or the evaluation lock, or failed raises at most `read_status`. A live shop the refresh was
+killed in before it wrote its report line (a step timeout or cancelled job) raises `read_status` with
+value `not in report` (#408); shops the nightly run does not read (disabled or `nightly_refresh: false`)
+do not.
 
 A manual run: Actions → Catalogue → Run workflow, mode `daily` or `catch-up`, or
 `gh workflow run catalog.yml -f mode=daily`.
