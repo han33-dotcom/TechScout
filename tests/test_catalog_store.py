@@ -210,6 +210,65 @@ class Retention(StoreCase):
         with self.assertRaises(cs.StoreError):
             self.store.pin('nope')
 
+    def test_abandon_closes_an_unfinished_run_that_published_nothing(self):
+        dead = self.store.begin(mode='catch-up', trigger='manual', now=T0)
+        result = self.store.abandon(dead, '  abandoned: process killed\n when the PC went off ',
+                                    now=T0 + timedelta(hours=2))
+        self.assertEqual(result['abandoned'], dead)
+        run = self.store.run(dead)
+        self.assertEqual(run['finished_at'], T0 + timedelta(hours=2))
+        self.assertEqual(run['errors'], ['abandoned: process killed when the PC went off'])
+        self.assertTrue(cs.is_abandoned(run))
+        self.assertEqual(self.store.snapshots(run_id=dead), [])
+        self.assertFalse(run['pinned'])
+        with self.assertRaises(cs.StoreError):   # once only
+            self.store.abandon(dead, 'again')
+        with self.assertRaises(cs.StoreError):   # never the run an evaluation locks
+            self.store.lock_start(289, dead)
+        self.assertIsNone(self.store.active_lock())
+
+    def test_abandon_refuses_published_pinned_test_unknown_and_reasonless_runs(self):
+        published = self.daily(T0, {'alpha': (1, 1)})
+        with self.assertRaises(cs.StoreError):
+            self.store.abandon(published, 'finished already')
+        pinned = self.store.begin(mode='daily', trigger='manual', now=T0)
+        self.store.pin(pinned, 'kept')
+        with self.assertRaises(cs.StoreError):
+            self.store.abandon(pinned, 'pinned')
+        test_run = self.store.begin(mode='daily', trigger='manual', test=True, now=T0)
+        with self.assertRaises(cs.StoreError):
+            self.store.abandon(test_run, 'a test')
+        with self.assertRaises(cs.StoreError):
+            self.store.abandon('nope', 'unknown')
+        open_run = self.store.begin(mode='daily', trigger='manual', now=T0)
+        with self.assertRaises(cs.StoreError):
+            self.store.abandon(open_run, '   ')
+        for run_id in (pinned, test_run, open_run):
+            self.assertIsNone(self.store.run(run_id)['finished_at'])
+
+    def test_abandon_refuses_a_run_with_snapshots(self):
+        run_id = self.store.begin(mode='daily', trigger='manual', now=T0)
+        when = T0 + timedelta(minutes=5)
+        shop_file(self.folder('partial'), 'alpha', 1, 1, when)
+        with self.store.engine.begin() as db:   # a snapshot row without the run's finish: a publish cut short
+            db.execute(cs.SNAPS.insert().values(run_id=run_id, shop_id='alpha', origin='https://alpha.test',
+                                                fetched_at=when, fresh=True, row_count=1, priced_count=1,
+                                                sha256='0' * 64, size=1, data=b'x'))
+        with self.assertRaises(cs.StoreError):
+            self.store.abandon(run_id, 'published something')
+        self.assertIsNone(self.store.run(run_id)['finished_at'])
+
+    def test_abandon_command_line(self):
+        dead = self.store.begin(mode='catch-up', trigger='manual', now=T0)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cs.main(['abandon', dead, '--reason', 'killed'], store=self.store), 0)
+        self.assertEqual(json.loads(out.getvalue())['abandoned'], dead)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(cs.main(['abandon', dead, '--reason', 'killed'], store=self.store), 1)
+        self.assertIn('already finished', err.getvalue())
+
 
 class HealthChecks(StoreCase):
     def history(self, days=7, shops=None):
