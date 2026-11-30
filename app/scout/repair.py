@@ -73,7 +73,8 @@ PROMPT_VERSION = 'repair-2'
 CHECKS = {
     'read_status': 'the shop ended the catalogue run failed, rate-limited or in another non-ok state '
                    '(value: that status)',
-    'row_count': "the shop's catalogue rows fell under 70% of its 7-day median (value: the row count)",
+    'row_count': "the shop's priced catalogue rows fell under 70% of its 7-day median of priced rows "
+                 '(value: the priced row count; unpriced rows are not counted)',
     'priced_share': "the share of the shop's rows with a price fell more than 20 points under its 7-day "
                     'median (value: the share in %)',
     'run_deadline': 'the whole scheduled run finished late or not at all (not a shop problem)',

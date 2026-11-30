@@ -7,12 +7,21 @@ check              alert when                                                   
 =================  ==================================================================  ================
 ``read_status``    a shop ended the run failed, rate-limited or in another non-ok      the status
                    state (``skipped`` is not an alert)
-``row_count``      a shop's rows are under 70% of its median over the previous 7 days  the row count
+``row_count``      a shop's priced rows are under 70% of their median over the         the priced row
+                   previous 7 days (unpriced rows are not counted, #375)               count
 ``priced_share``   a shop's priced share is more than 20 points under that median      the share, in %
 ``run_deadline``   the scheduled run had not finished by 06:00 Beirut                  finish time, or
                                                                                        "unfinished" /
                                                                                        "not started"
 =================  ==================================================================  ================
+
+Only a shop read this run (status ``ok``, a fresh snapshot) is judged on size and price share. A shop
+skipped by the nightly run (``nightly_refresh: false``, #364), stopped by its budget (``budget``) or by
+the evaluation lock (``stopped``), or failed carries an earlier file or a partial read: it raises at most
+``read_status``, and the baseline uses fresh snapshots only.
+
+The size check counts priced rows because unpriced listings come and go with the reader: since #356 the
+catalogue drops them, which shrank some shops' rows by half with no fewer priced products (#375).
 
 Every alert comment carries one JSON line, the contract the repair agent (#311) reads::
 
@@ -45,7 +54,7 @@ import urllib.request
 from app.scout.catalog_store import CatalogStore, StoreError, as_utc, is_fresh, redact, utcnow, ENV
 
 LABEL = 'catalogue-health'
-ROW_SHARE = 0.70          # rows under 70% of the 7-day median
+ROW_SHARE = 0.70          # priced rows under 70% of the 7-day median
 PRICED_DROP = 20.0        # priced share down by more than 20 points
 WINDOW = timedelta(days=7)
 DEADLINE = time(6, 0)     # Beirut wall-clock time
@@ -92,18 +101,19 @@ def beirut_midnight(now: datetime) -> datetime:
 
 
 def baseline(store: CatalogStore, run: dict) -> dict[str, dict]:
-    """Each shop's medians over fresh snapshots from the 7 days before this run (this run excluded)."""
+    """Each shop's medians over fresh snapshots from the 7 days before this run (this run excluded):
+    ``priced`` (priced rows) and ``share`` (priced share in %, None without rows)."""
     since = run['started_at'] - WINDOW
-    rows: dict[str, list[int]] = {}
+    priced: dict[str, list[int]] = {}
     shares: dict[str, list[float]] = {}
     for s in store.snapshots(since=since):
         if s.run_id == run['run_id'] or not s.fresh or s.started_at >= run['started_at']:
             continue
-        rows.setdefault(s.shop_id, []).append(s.row_count)
+        priced.setdefault(s.shop_id, []).append(s.priced_count)
         if s.row_count:
             shares.setdefault(s.shop_id, []).append(100.0 * s.priced_count / s.row_count)
-    return {shop: dict(rows=median(values), share=median(shares[shop]) if shares.get(shop) else None)
-            for shop, values in rows.items()}
+    return {shop: dict(priced=median(values), share=median(shares[shop]) if shares.get(shop) else None)
+            for shop, values in priced.items()}
 
 
 def check_run(store: CatalogStore, run_id: str) -> list[Alert]:
@@ -123,12 +133,12 @@ def check_run(store: CatalogStore, run_id: str) -> list[Alert]:
     base = baseline(store, run)
     for snap in store.snapshots(run_id=run_id):
         b = base.get(snap.shop_id)
-        if not snap.fresh or not b:
+        if not snap.fresh or not b:   # not read this run (skipped, budget, stopped, failed): no size alerts
             continue
-        if snap.row_count < ROW_SHARE * b['rows']:
-            alerts.append(Alert(snap.shop_id, 'row_count', snap.row_count, run_id,
-                                f"{snap.row_count} rows against a 7-day median of {b['rows']:g} "
-                                f'(alert under {ROW_SHARE:.0%}).'))
+        if snap.priced_count < ROW_SHARE * b['priced']:
+            alerts.append(Alert(snap.shop_id, 'row_count', snap.priced_count, run_id,
+                                f"{snap.priced_count} priced rows ({snap.row_count} rows in all) against a 7-day "
+                                f"median of {b['priced']:g} priced rows (alert under {ROW_SHARE:.0%})."))
         if snap.row_count and b['share'] is not None:
             share = round(100.0 * snap.priced_count / snap.row_count, 1)
             if b['share'] - share > PRICED_DROP:

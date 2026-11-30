@@ -224,19 +224,19 @@ class HealthChecks(StoreCase):
 
     def test_row_count_priced_share_and_read_status(self):
         self.history()
-        run_id = self.daily(T0, {'alpha': (69, 69), 'beta': (50, 30), 'gamma': (3, 3)},
+        run_id = self.daily(T0, {'alpha': (62, 62), 'beta': (60, 36), 'gamma': (3, 3)},   # alpha: 62 of 90 priced
                             status={'gamma': 'rate_limited'})
         alerts = {(a.shop_id, a.check): a for a in health.check_run(self.store, run_id)}
         self.assertEqual(set(alerts), {('alpha', 'row_count'), ('beta', 'priced_share'), ('gamma', 'read_status')})
-        self.assertEqual(alerts['alpha', 'row_count'].value, 69)
+        self.assertEqual(alerts['alpha', 'row_count'].value, 62)
         self.assertEqual(alerts['beta', 'priced_share'].value, 60.0)
         self.assertEqual(alerts['gamma', 'read_status'].value, 'rate_limited')
         line = json.loads(alerts['alpha', 'row_count'].line())
-        self.assertEqual(line, dict(shop_id='alpha', check='row_count', value=69, run_id=run_id))
+        self.assertEqual(line, dict(shop_id='alpha', check='row_count', value=62, run_id=run_id))
 
     def test_exactly_seventy_percent_and_twenty_points_do_not_alert(self):
         self.history()
-        run_id = self.daily(T0, {'alpha': (70, 49), 'beta': (50, 39)})   # alpha: 70% rows, 20 points; beta: 22 points
+        run_id = self.daily(T0, {'alpha': (90, 63), 'beta': (50, 39)})   # alpha: 70% priced, 20 points; beta: 22 points
         alerts = health.check_run(self.store, run_id)
         self.assertEqual([(a.shop_id, a.check) for a in alerts], [('beta', 'priced_share')])
         run_id = self.daily(T0 + timedelta(hours=1), {'beta': (50, 41)}, trigger='manual')
@@ -269,6 +269,34 @@ class HealthChecks(StoreCase):
         self.store.fetch(out)
         manifest = json.loads((out / cs.MANIFEST).read_text(encoding='utf-8'))
         self.assertEqual(manifest['shops']['walled']['fetched_at'], read_at.isoformat())
+
+    def test_unpriced_rows_dropping_with_steady_priced_rows_is_no_alert(self):   # #375, after #356
+        self.history(shops={'compuline': (974, 360), 'itworks': (4215, 2700), 'mediatech': (5614, 2143),
+                            'sbeity': (2098, 1040)})
+        run_id = self.daily(T0, {'compuline': (378, 378), 'itworks': (2905, 2905), 'mediatech': (2143, 2143),
+                                 'sbeity': (1040, 1040)})
+        self.assertEqual(health.check_run(self.store, run_id), [])
+
+    def test_a_real_drop_in_priced_rows_still_alerts(self):
+        self.history(shops={'mediatech': (5614, 2143), 'sbeity': (1040, 1040)})
+        run_id = self.daily(T0, {'mediatech': (1400, 1400), 'sbeity': (2098, 700)})   # more rows, fewer priced
+        alerts = {(a.shop_id, a.check): a for a in health.check_run(self.store, run_id)}
+        self.assertEqual(set(alerts), {('mediatech', 'row_count'), ('sbeity', 'row_count'), ('sbeity', 'priced_share')})
+        self.assertEqual(alerts['mediatech', 'row_count'].value, 1400)
+        self.assertEqual(alerts['sbeity', 'row_count'].value, 700)
+        self.assertIn('1400 priced rows (1400 rows in all) against a 7-day median of 2143 priced rows',
+                      alerts['mediatech', 'row_count'].detail)
+        self.assertEqual(json.loads(alerts['mediatech', 'row_count'].line()),
+                         dict(shop_id='mediatech', check='row_count', value=1400, run_id=run_id))
+
+    def test_budget_stopped_and_skipped_reads_raise_no_size_alert(self):
+        self.history(shops={'alpha': (100, 90), 'beta': (50, 50), 'walled': (3768, 2513), 'gamma': (80, 80)})
+        run_id = self.daily(T0, {'alpha': (12, 3), 'beta': (5, 0), 'walled': (40, 1), 'gamma': (80, 80)},
+                            status={'alpha': 'budget', 'beta': 'stopped', 'walled': 'skipped'})
+        alerts = health.check_run(self.store, run_id)
+        # budget and stopped are read_status alerts only; skipped (nightly_refresh false, #364) is none
+        self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
+                         [('alpha', 'read_status', 'budget'), ('beta', 'read_status', 'stopped')])
 
     def test_history_older_than_seven_days_is_not_the_baseline(self):
         self.daily(T0 - timedelta(days=8), {'alpha': (1000, 1000)})

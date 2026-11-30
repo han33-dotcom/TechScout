@@ -226,12 +226,14 @@ came from in `var/scout-catalog/_snapshot.json`. The writer login alone can `pub
 `unpin <run_id>` and `prune`.
 
 **Health alerts** (`app/scout/catalog_health.py`) are comments on the pinned issue labelled
-`catalogue-health`: a shop that ended failed or rate-limited (`read_status`), rows under 70% of the
-shop's 7-day median (`row_count`), a priced share more than 20 points under its median
+`catalogue-health`: a shop that ended failed or rate-limited (`read_status`), priced rows under 70% of
+the shop's 7-day median of priced rows (`row_count`; unpriced rows are not counted, #375), a priced share more than 20 points under its median
 (`priced_share`), and a scheduled run not finished by 06:00 Beirut (`run_deadline`, checked by the
 workflow's 04:15 UTC watchdog). Each comment carries one JSON line, the contract the repair agent
 (#311) reads: `{"shop_id", "check", "value", "run_id"}`, where `shop_id` is null for the whole run.
-An alert already on the issue for the same shop, check and run is not posted again.
+An alert already on the issue for the same shop, check and run is not posted again. Only shops read this
+run (status `ok`) are judged on size and share: a shop skipped by `nightly_refresh: false`, stopped by
+its budget or the evaluation lock, or failed raises at most `read_status`.
 
 A manual run: Actions → Catalogue → Run workflow, mode `daily` or `catch-up`, or
 `gh workflow run catalog.yml -f mode=daily`.
