@@ -1,0 +1,284 @@
+{
+ "fixture_version": 1,
+ "source": {
+  "file": "acceptance/scout/eval-20/runs/sol62.jsonl.gz",
+  "model": "sol62",
+  "arm": "B",
+  "id": "E18",
+  "run_id": "scout-e18-b-20261128T235409",
+  "prompt_version": "scout-2"
+ },
+ "request": {
+  "id": "E18",
+  "text": "How much are the new Samsung Galaxy Buds3 Pro?",
+  "category": "audio",
+  "run_id": "scout-e18-b-20261128T235409"
+ },
+ "request_kind": "exact",
+ "proposed": [
+  {
+   "obs": "P2",
+   "match": "exact",
+   "variant_id": "114834",
+   "reason": "The requested Galaxy Buds3 Pro are in stock at $131.00 USD, but the listing does not confirm their condition.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "requirements": []
+  },
+  {
+   "obs": "P1",
+   "match": "near",
+   "variant_id": "samsung-galaxy-buds-3-fe",
+   "reason": "The Galaxy Buds 3 FE are a sibling model, not the requested Pro, and are in stock at $80.00 USD.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "requirements": []
+  },
+  {
+   "obs": "P3",
+   "match": "exact",
+   "variant_id": "offer-0",
+   "reason": "The requested Galaxy Buds3 Pro are listed as new and in stock at $137.20 USD.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "requirements": []
+  },
+  {
+   "obs": "P5",
+   "match": "exact",
+   "variant_id": "offer-0",
+   "reason": "The requested Samsung Galaxy Buds3 Pro are listed in stock for $20.00 USD.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "requirements": []
+  },
+  {
+   "obs": "P4",
+   "match": "near",
+   "variant_id": "AZ-Z4VB9CN1",
+   "reason": "This is the Galaxy Buds 4 Pro, a different generation, listed at $150.00 USD.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "requirements": []
+  },
+  {
+   "obs": "P6",
+   "match": "different",
+   "variant_id": null,
+   "reason": "These are Anker Soundcore Liberty 3 Pro earbuds, not Samsung Galaxy Buds3 Pro.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "requirements": []
+  }
+ ],
+ "products": [
+  {
+   "obs": "P1",
+   "shop_id": "itpromax",
+   "shop": "IT Promax",
+   "url": "https://itpromax.store/en/p/samsung-galaxy-buds-3-fe",
+   "observed_at": "2026-11-28T23:54:19+00:00",
+   "sha256": "3cd457a2ca58bba398fff64ed932dd2d6fc699208774fa96a023e12aee6aa32c",
+   "title": "Buy Samsung Galaxy Buds 3 FE Lebanon | IT Promax",
+   "vendor": "Samsung",
+   "condition": "NewCondition",
+   "source": "schema_org_jsonld",
+   "description": "Audio & Video: 6 microphones, 1-way speaker, Ambient Sound, Active Noise Cancellation, 360 Audio, AAC/SBC/SSC codecs. Connectivity: Bluetooth v5.4, A2DP/AVRCP/HFP profiles, Auto Switch. Sensors: Hall, Pressure, Proximity, Touch. Physical Dimensions: Earbud – 21.1 x 18.0 x 33.8 mm, 5 g | Case – 48.7 x 58.9 x 24.4 mm, 41.8 g. Durability: IP54 rated. Battery & Usage: ANC On – Talk: up to 4h, Total Talk: 18h, Music: 6h, Total Music: 24h | ANC Off – Talk: up to 4h, Total Talk: 18h, Music: 8.5h, Total Music: 30h | Earbud: 53 mAh, Case: 515 mAh. Services & Apps: Samsung Find, Bixby Voice Wake-up",
+   "variants": [
+    {
+     "variant_id": "samsung-galaxy-buds-3-fe",
+     "title": "Samsung Galaxy Buds 3 FE",
+     "price": "80.00",
+     "currency": "USD",
+     "available": true,
+     "stock_text": "InStock",
+     "sku": "samsung-galaxy-buds-3-fe",
+     "condition": "NewCondition"
+    }
+   ]
+  },
+  {
+   "obs": "P2",
+   "shop_id": "kaystore",
+   "shop": "KAYSTORE",
+   "url": "https://kaystore.com/product/samsung-galaxy-buds3-pro/",
+   "observed_at": "2026-11-28T23:54:19+00:00",
+   "sha256": "22eaa395c20902bc359f568be769ada6b0fb7448c793981c53d48c0ec06b6d56",
+   "title": "Samsung Galaxy Buds3 Pro",
+   "vendor": null,
+   "condition": null,
+   "source": "woo_store_api",
+   "description": "Meet the new shape of sound, completely redesigned to bring you deeper into your audio than ever before.\nREDESIGNED WITH THE BEST SOUND IN MIND: Keep your Galaxy Buds3 Pro in with a design that delivers long-lasting comfort for an immersive listening experience\nA SLEEK DESIGN MADE TO SHINE: Let your sound shine as much as you do with Buds3 Pro that light up\nAUDIO THAT ADAPTS TO YOUR SURROUNDINGS: Immerse yourself while staying alert to your surroundings thanks to Adaptive Active Noise Cancellation with Galaxy AI; Your Buds will automatically adapt to help you hear what matters\nAUDIO TAILORED TO BEST FIT YOU: Immerse yourself in the best listening experience, no matter how you wear your Galaxy Buds3 Pro; An Adaptive Equalizer for Sound Optimization with Galaxy AI allows you to get the most out of your audio\nSOUND THAT TRANSPORTS YOU: Your favorite content deserves our best and most immersive audio\nTHEY SAY “HOLA,” YOU HEAR “HELLO: Hear translations through your Galaxy Buds during face-to-face conversations using Real-Time Interpreter with Galaxy AI\nYOUR BEST BUDS FOR TRANSLATING CALLS: Hear translations through your Galaxy Buds while using the Samsung Phone app\nTOUCH CONTROLS WITH A PERSONAL TOUCH: Program your Galaxy Buds controls to do what you want — pause, skip, accept calls and more — with Intuitive Touch Control\nDESIGNED FOR DURABILITY: Listen to your Galaxy Buds3 Pro with peace of mind wherever the day takes you thanks to a durable design",
+   "variants": [
+    {
+     "variant_id": "114834",
+     "title": "Samsung Galaxy Buds3 Pro",
+     "price": "131.00",
+     "currency": "USD",
+     "available": true,
+     "stock_text": null,
+     "sku": "BUDS3PRO",
+     "condition": null
+    }
+   ]
+  },
+  {
+   "obs": "P3",
+   "shop_id": "itworks",
+   "shop": "ITWorks Lebanon",
+   "url": "https://shop.itworkslb.net/products/samsung-galaxy-buds3-pro",
+   "observed_at": "2026-11-28T23:54:19+00:00",
+   "sha256": "f4478749ebea62afb27b33d3bcdce99b33beab6a4eb5962f5ddeec880f364391",
+   "title": "Samsung Galaxy Buds3 Pro | ITWorks Lebanon",
+   "vendor": "Samsung",
+   "condition": "NewCondition",
+   "source": "schema_org_jsonld",
+   "description": "Controls with a personal touch Swipe up/down the Blade to adjust the volume Seamlessly switch your sound to your PC Long-lasting battery life, with the charging case, Galaxy provide up to 30 hours of listening time 2 way Speaker",
+   "variants": [
+    {
+     "variant_id": "offer-0",
+     "title": "Samsung Galaxy Buds3 Pro",
+     "price": "137.20",
+     "currency": "USD",
+     "available": true,
+     "stock_text": "InStock",
+     "sku": null,
+     "condition": "NewCondition"
+    }
+   ]
+  },
+  {
+   "obs": "P4",
+   "shop_id": "technodel",
+   "shop": "Technodel",
+   "url": "https://technodel.net/product/samsung-galaxy-buds-4-pro-2",
+   "observed_at": "2026-11-28T23:54:19+00:00",
+   "sha256": "b90be56acba9f3c185b37f7254c42777ec4b6140d1d12d3df663e3b934378d74",
+   "title": "Samsung Galaxy Buds 4 Pro Price in Lebanon | Technodel",
+   "vendor": "Samsung",
+   "condition": "NewCondition",
+   "source": "schema_org_jsonld",
+   "description": "Samsung Galaxy Buds 4 Pro wireless earbuds from Samsung, supplied in new condition. A compact personal audio option for everyday listening.",
+   "variants": [
+    {
+     "variant_id": "AZ-Z4VB9CN1",
+     "title": "Samsung Galaxy Buds 4 Pro",
+     "price": "150.00",
+     "currency": "USD",
+     "available": true,
+     "stock_text": "InStock",
+     "sku": "AZ-Z4VB9CN1",
+     "condition": "NewCondition"
+    }
+   ]
+  },
+  {
+   "obs": "P5",
+   "shop_id": "martix",
+   "shop": "Martix Stores",
+   "url": "https://martixstores.com/products/samsung-galaxy-buds3-pro-true-wireless-earbuds",
+   "observed_at": "2026-11-28T23:54:19+00:00",
+   "sha256": "d0d7cb1e367c396e568f776b1b590b547b9ada37b5ef5d4efb0f104bc452c458",
+   "title": "Samsung Galaxy Buds3 Pro True Wireless Earbuds — Martix Stores Lebanon",
+   "vendor": "Nsouli Services",
+   "condition": "NewCondition",
+   "source": "schema_org_jsonld",
+   "description": "Buy Samsung Galaxy Buds3 Pro True Wireless Earbuds online at Martix Stores Lebanon from Nsouli Services. Fast delivery across Lebanon.",
+   "variants": [
+    {
+     "variant_id": "offer-0",
+     "title": "Samsung Galaxy Buds3 Pro True Wireless Earbuds",
+     "price": "20.00",
+     "currency": "USD",
+     "available": true,
+     "stock_text": "InStock",
+     "sku": null,
+     "condition": "NewCondition"
+    }
+   ]
+  },
+  {
+   "obs": "P6",
+   "shop_id": "souq_961",
+   "shop": "961Souq",
+   "url": "https://961souq.com/products/soundcore-by-anker-liberty-3-pro-true-wireless-noise-cancelling-earbuds",
+   "observed_at": "2026-11-28T23:54:19+00:00",
+   "sha256": "af389b6038e4013195ffc1a7c859465fd7e45e5af9fd16d5923553e504e90c77",
+   "title": "SoundCore By Anker Liberty 3 Pro | Lebanon | 961Souq",
+   "vendor": "Anker",
+   "condition": null,
+   "source": "schema_org_jsonld",
+   "description": "Soundcore Liberty 3 Pro earbuds use ACAA 2.0 coaxial dual drivers and active noise cancellation for detailed true wireless audio.",
+   "variants": [
+    {
+     "variant_id": "A3952-SD23-R",
+     "title": "SoundCore By Anker Liberty 3 Pro",
+     "price": "90.00",
+     "currency": "USD",
+     "available": true,
+     "stock_text": "InStock",
+     "sku": "A3952-SD23-R",
+     "condition": null
+    }
+   ]
+  }
+ ],
+ "recorded": {
+  "status": "offers",
+  "message": "Confirmed offers (the product you asked for, new, in stock):\n- Martix Stores: Samsung Galaxy Buds3 Pro True Wireless Earbuds — Martix Stores Lebanon (Samsung Galaxy Buds3 Pro True Wireless Earbuds) - USD 20.00\n- ITWorks Lebanon: Samsung Galaxy Buds3 Pro | ITWorks Lebanon (Samsung Galaxy Buds3 Pro) - USD 137.20\nIn stock at the listed price. I couldn't verify these are new; the shop doesn't say:\n- KAYSTORE: Samsung Galaxy Buds3 Pro - USD 131.00\nClose alternatives:\n- IT Promax: Buy Samsung Galaxy Buds 3 FE Lebanon | IT Promax (Samsung Galaxy Buds 3 FE) - USD 80.00\n- Technodel: Samsung Galaxy Buds 4 Pro Price in Lebanon | Technodel (Samsung Galaxy Buds 4 Pro) - USD 150.00\nPrices are the shops' listed prices, before delivery and VAT. You buy on the shop's own site.\nNot checked in this search (the shop asked us to slow down). These listings appeared in the search results; the product match, price and stock are unconfirmed:\n- COREX: Samsung Galaxy Buds 3 | AAA Premium - USD 16.00\n- iStore Plus: Samsung Galaxy Buds 2 Pro - USD 129.00\n- WinCell: Samsung Galaxy Buds 4 Pro True Wireless ANC Earbuds - USD 180.00",
+  "offers": [
+   {
+    "tier": "best",
+    "shop": "Martix Stores",
+    "price": "20.00",
+    "currency": "USD",
+    "identity": "exact",
+    "condition": "new",
+    "complete": true,
+    "gaps": []
+   },
+   {
+    "tier": "best",
+    "shop": "KAYSTORE",
+    "price": "131.00",
+    "currency": "USD",
+    "identity": "exact",
+    "condition": "unknown",
+    "complete": true,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ]
+   },
+   {
+    "tier": "best",
+    "shop": "ITWorks Lebanon",
+    "price": "137.20",
+    "currency": "USD",
+    "identity": "exact",
+    "condition": "new",
+    "complete": true,
+    "gaps": []
+   },
+   {
+    "tier": "alternative",
+    "shop": "IT Promax",
+    "price": "80.00",
+    "currency": "USD",
+    "identity": "near",
+    "condition": "new",
+    "complete": false,
+    "gaps": []
+   },
+   {
+    "tier": "alternative",
+    "shop": "Technodel",
+    "price": "150.00",
+    "currency": "USD",
+    "identity": "near",
+    "condition": "new",
+    "complete": false,
+    "gaps": []
+   }
+  ]
+ }
+}
