@@ -1,13 +1,16 @@
 name: Catalogue
 
-# The daily seller catalogue (#304). 01:00 UTC is 03:00 Beirut in winter (04:00 in summer).
+# The daily seller catalogue (#304). 01:17 UTC is 03:17 Beirut in winter (04:17 in summer); off the hour
+# because GitHub delays or drops schedules on the hour (#325). '17 9 30 11 *' is a one-off proving run on
+# 30 November (#325) and is removed once it has run.
 # 04:15 UTC runs the watchdog that alerts when the scheduled run had not finished by 06:00 Beirut.
 # Logs and the job summary show counts only: never catalogue rows or connection strings.
 # Every shop request is booked in the shared ledger (#324). While an evaluation lock is active
 # (`catalog_store eval-lock`), both jobs skip cleanly: no run, no failure, no health alert.
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '17 1 * * *'
+    - cron: '17 9 30 11 *'
     - cron: '15 4 * * *'
   workflow_dispatch:
     inputs:
@@ -23,7 +26,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 1 * * *'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 1 * * *' || github.event.schedule == '17 9 30 11 *'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:
