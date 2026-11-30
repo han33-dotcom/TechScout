@@ -79,61 +79,132 @@ class Harness(unittest.TestCase):
 ALLOW = 'User-agent: *\nDisallow: /cart\n'
 
 
+def shopify_product(handle, title, variants, options=('Storage', 'Condition')):
+    """A product as Shopify's /products/<handle>.js publishes it: prices in cents."""
+    return dict(id=sum(map(ord, handle)), title=title, handle=handle, vendor=title.split()[0], type='Phones',
+                tags=['phone'], options=[dict(name=o) for o in options],
+                variants=[dict(id=i + 1, sku=f'{handle}-{i}', **v) for i, v in enumerate(variants)])
+
+
+def shopify_store(products, *, lastmod='2026-11-01T00:00:00Z', www=False, robots=(), throttle=None):
+    """A synthetic Shopify shop as a GitHub runner sees it (#354): robots.txt, meta.json, the sitemap index, a
+    products sitemap and per-product .js answer; /products.json answers 429 with Retry-After: 60.
+
+    ``products`` maps handle -> product. ``lastmod`` is one value or handle -> value. ``throttle`` maps a
+    handle to the Retry-After values of the 429s answered before its product."""
+    answers, throttle = list(robots), {k: list(v) for k, v in (throttle or {}).items()}
+    mods = lastmod if isinstance(lastmod, dict) else {h: lastmod for h in products}
+
+    def handle(request):
+        host, path = request.url.host, request.url.path
+        base = 'https://' + ('www.' if www else '') + host.removeprefix('www.')
+        if path == '/robots.txt':
+            status = answers.pop(0) if answers else 200
+            text = ALLOW + (f'Sitemap: {base}/sitemap.xml\n' if www else '')
+            return httpx2.Response(status, text=text if status == 200 else 'busy')
+        if path == '/meta.json':
+            return httpx2.Response(200, json=dict(currency='USD'))
+        if path == '/products.json':
+            return httpx2.Response(429, headers={'Retry-After': '60'}, text='slow down')
+        if path == '/sitemap.xml':
+            return httpx2.Response(200, text=(
+                f'<sitemapindex><sitemap><loc>{base}/sitemap_products_1.xml?from=1&amp;to=9</loc></sitemap>'
+                f'<sitemap><loc>{base}/sitemap_pages_1.xml</loc></sitemap></sitemapindex>'))
+        if path == '/sitemap_products_1.xml':
+            return httpx2.Response(200, text='<urlset>' + ''.join(
+                f'<url><loc>{base}/products/{h}</loc><lastmod>{mods[h]}</lastmod></url>' for h in products)
+                + '</urlset>')
+        if path.startswith('/products/') and path.endswith('.js'):
+            h = path[len('/products/'):-3]
+            if throttle.get(h):
+                return httpx2.Response(429, headers={'Retry-After': throttle[h].pop(0)}, text='slow down')
+            if h not in products:
+                return httpx2.Response(404)
+            return httpx2.Response(200, json=products[h])
+        return httpx2.Response(404)
+    return handle
+
+
+def galaxies(pages):
+    out = {}
+    for n in range(1, pages + 1):
+        for i in range(2):
+            h = f'galaxy-s24-{n}-{i}'
+            out[h] = shopify_product(h, f'Galaxy S24 {n}-{i}', [
+                dict(title='256 / Used', option1='256', option2='Used', price=65000, available=True),
+                dict(title='256 / New', option1='256', option2='New', price=79900, available=False)])
+    out['call-for-price-phone'] = shopify_product('call-for-price-phone', 'Call for price phone', [
+        dict(title='Default', price=0, available=True)], options=('Title',))
+    out['silicone-case-galaxy-s24'] = shopify_product('silicone-case-galaxy-s24', 'Silicone case', [
+        dict(title='Default', price=1500, available=True)], options=('Title',))
+    return out
+
+
 class ShopifyTests(Harness):
+    """Shopify shops are read from their products sitemap and each product's .js (#354): from a GitHub runner,
+    Shopify refuses /products.json (429, Retry-After: 60) but serves these."""
     SHOP = Shop('shopy', 'Shopy', 'https://shopy.example', platform='shopify', provenance='test')
 
-    def handler(self, pages):
-        def handle(request):
-            path = request.url.path
-            if path == '/robots.txt':
-                return httpx2.Response(200, text=ALLOW)
-            if path == '/meta.json':
-                return httpx2.Response(200, json=dict(currency='USD', myshopify_domain='shopy.myshopify.com'))
-            if path == '/products.json':
-                n = int(request.url.params['page'])
-                products = [dict(title=f'Galaxy S24 {n}-{i}', handle=f'galaxy-s24-{n}-{i}', vendor='Samsung',
-                                 product_type='Phones', tags=['phone'],
-                                 options=[dict(name='Storage'), dict(name='Condition')],
-                                 variants=[dict(title='256 / Used', option1='256', option2='Used', price='650.00',
-                                                available=True, sku=f'S24-{n}-{i}-U'),
-                                           dict(title='256 / New', option1='256', option2='New', price='799.00',
-                                                available=False, sku=f'S24-{n}-{i}-N')])
-                            for i in range(2)] if n <= pages else []
-                if n == 1:
-                    products.append(dict(title='Call for price phone', handle='call', variants=[
-                        dict(title='Default', price='0.00', available=True)]))
-                return httpx2.Response(200, json=dict(products=products))
-            return httpx2.Response(404)
-        return handle
+    def handler(self, pages, **kw):
+        return shopify_store(galaxies(pages), **kw)
 
-    def test_products_json_is_paged_past_the_old_30_page_cap_until_empty(self):
-        report = self.refresh(self.web(self.handler(35)), self.SHOP)
-        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 71, 70))
-        self.assertIn('/products.json?limit=250&page=36', self.seen)
+    def test_products_are_read_from_the_sitemap_and_product_js_never_products_json(self):
+        report = self.refresh(self.web(self.handler(3)), self.SHOP, mode='catch-up')
+        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 6, 6))
+        self.assertFalse([p for p in self.seen if p.startswith('/products.json')])
+        self.assertIn('/products/galaxy-s24-3-1.js', self.seen)
+        self.assertNotIn('/products/silicone-case-galaxy-s24.js', self.seen)   # not electronics: not read
         data = self.file('shopy')
-        self.assertEqual((data['shop_id'], data['origin'], data['mode']), ('shopy', 'https://shopy.example', 'daily'))
-        self.assertTrue(data['fetched_at'].endswith('+00:00'))
-        row = data['rows'][0]
+        row = next(r for r in data['rows'] if r['url'] == 'https://shopy.example/products/galaxy-s24-1-0')
         self.assertTrue(ROW_KEYS <= set(row))
-        self.assertEqual((row['price'], row['price_min'], row['currency'], row['source']),
-                         ('650.00', '650.00', 'USD', 'products_json'))
+        self.assertEqual((row['price'], row['price_min'], row['currency'], row['source'], row['available']),
+                         ('650.00', '650.00', 'USD', 'product_js', True))
         self.assertEqual(row['condition'], 'New | Used')   # as published, never collapsed to "new"
         self.assertTrue(row['read_at'].endswith('+00:00'))
-        self.assertIsNone(row['page_sha256'])
-        free = next(r for r in data['rows'] if r['title'] == 'Call for price phone')
-        self.assertIsNone(free['price'])   # a zero price is unknown, never a price of zero
-        self.assertIsNone(free['condition'])
+        self.assertEqual(row['lastmod'], '2026-11-01T00:00:00Z')
+        self.assertTrue(row['page_sha256'])
+        self.assertNotIn('https://shopy.example/products/call-for-price-phone', {r['url'] for r in data['rows']})
+        self.assertIn('https://shopy.example/products/call-for-price-phone', data['no_price'])   # zero is unknown
 
-    def test_the_200_page_safety_cap_is_reported(self):
-        with mock.patch.object(cr, 'SHOPIFY_MAX_PAGES', 3):
-            report = self.refresh(self.web(self.handler(10)), self.SHOP)
-        self.assertEqual((report['status'], report['rows']), ('ok', 7))
-        self.assertIn('safety cap', report['reason'])
-        self.assertEqual(cr.SHOPIFY_MAX_PAGES, 200)
+    def test_rows_from_the_old_listing_are_not_all_read_again(self):
+        # The catch-up read /products.json from a PC: rows without a lastmod, read on 29 Nov.
+        old = [dict(url=f'https://shopy.example/products/{h}', title=h, price='10.00', source='products_json',
+                    read_at='2026-11-29T19:00:00+00:00', lastmod=None) for h in galaxies(7)]
+        (self.dir / 'shopy.json').write_text(json.dumps(dict(rows=old)), encoding='utf-8')
+        lastmod = {h: '2026-11-01T00:00:00Z' for h in galaxies(7)}
+        lastmod['galaxy-s24-7-1'] = '2026-11-30T00:30:00Z'   # changed since the catch-up read it
+        report = self.refresh(self.web(self.handler(7, lastmod=lastmod)), self.SHOP)
+        self.assertEqual(report['status'], 'ok')
+        reads = [p for p in self.seen if p.endswith('.js')]
+        self.assertIn('/products/galaxy-s24-7-1.js', reads)
+        self.assertEqual(len(reads), 1 + 2)   # the changed one plus a seventh of the 14 other phones
+        urls = {r['url']: r for r in self.file('shopy')['rows']}
+        self.assertEqual(urls['https://shopy.example/products/silicone-case-galaxy-s24']['source'], 'products_json')
+
+    def test_www_sitemaps_are_followed_and_rows_keep_the_registry_origin(self):
+        report = self.refresh(self.web(self.handler(1, www=True)), self.SHOP, mode='catch-up')
+        self.assertEqual((report['status'], report['rows']), ('ok', 2))
+        self.assertEqual({r['url'] for r in self.file('shopy')['rows']},
+                         {'https://shopy.example/products/galaxy-s24-1-0',
+                          'https://shopy.example/products/galaxy-s24-1-1'})
+
+    def test_a_retry_after_is_waited_out_in_full(self):
+        web = self.web(self.handler(1, throttle={'galaxy-s24-1-1': ['45', '45']}))
+        report = self.refresh(web, self.SHOP, mode='catch-up')
+        self.assertEqual((report['status'], report['rows']), ('ok', 2))
+        self.assertTrue([s for s in self.clock.slept if s >= 45])   # asked 45 s: not the 30 s back-off
+
+    def test_a_retry_after_beyond_the_back_off_cap_stops_the_shop_without_asking_again(self):
+        web = self.web(self.handler(2, throttle={'galaxy-s24-1-1': ['3600', '3600']}))
+        report = self.refresh(web, self.SHOP, mode='catch-up')
+        self.assertEqual(report['status'], 'rate_limited')
+        self.assertIn('3600 s (Retry-After)', report['reason'])
+        self.assertEqual(self.seen[-1], '/products/galaxy-s24-1-1.js')   # nothing asked after the refusal
+        self.assertEqual(report['priced'], 1)   # what was read is kept
 
     def test_live_search_reads_the_new_files_unchanged(self):
         web = self.web(self.handler(2))
-        self.refresh(web, self.SHOP)
+        self.refresh(web, self.SHOP, mode='catch-up')
         search = ShopSearch(web, [self.SHOP], cache_dir=self.dir)
         search.agent_interface = False
         hits = search._indexed(self.SHOP, 'galaxy s24 2-1', 3)
@@ -168,7 +239,7 @@ class WooTests(Harness):
     def test_store_api_listing_is_paged_with_minor_units_ranges_and_unknowns(self):
         with mock.patch.object(cr, 'WOO_PER_PAGE', 2):
             report = self.refresh(self.web(self.handler), self.SHOP, mode='catch-up')
-        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 3, 2))
+        self.assertEqual((report['status'], report['rows'], report['priced'], report['no_price']), ('ok', 2, 2, 1))
         self.assertEqual(sum('/wp-json/wc/store/v1/products' in p for p in self.seen), 2)   # stops at a short page
         rows = {r['url']: r for r in self.file('woo')['rows']}
         slim = rows['https://woo.example/product/ideapad-slim-3/']
@@ -176,8 +247,7 @@ class WooTests(Harness):
                          ('Lenovo IdeaPad Slim 3 & bag', '549.00', 'Brand New', 'Laptops', 'store_api'))
         self.assertEqual(rows['https://woo.example/product/iphone-15/']['price'], '650.00')   # lowest variation
         self.assertEqual(rows['https://woo.example/product/iphone-15/']['variant_titles'], ['128GB'])
-        tab = rows['https://woo.example/product/tab-s9/']
-        self.assertEqual((tab['price'], tab['available'], tab['condition']), (None, None, None))
+        self.assertNotIn('https://woo.example/product/tab-s9/', rows)   # price 0: left out
         self.assertEqual(self.file('woo')['mode'], 'catch-up')
 
 
@@ -209,7 +279,7 @@ class FeedTests(Harness):
         body = self.feed(60)
         web = self.web(self.handler(200, body), max_bytes=len(body) // 4)
         report = self.refresh(web, self.SHOP)
-        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 61, 60))
+        self.assertEqual((report['status'], report['rows'], report['priced'], report['no_price']), ('ok', 60, 60, 1))
         row = self.file('feedy')['rows'][0]
         self.assertEqual((row['price'], row['currency'], row['available'], row['condition'], row['source']),
                          ('999.00', 'USD', True, 'new', 'feed'))
@@ -269,13 +339,12 @@ class SitemapShopTests(Harness):
 
     def test_catch_up_reads_every_electronics_product_page_for_price_stock_and_condition(self):
         report = self.refresh(self.web(self.handler(self.catalogue())), self.SHOP, mode='catch-up')
-        self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 4, 3))
+        self.assertEqual((report['status'], report['rows'], report['priced'], report['no_price']), ('ok', 3, 3, 1))
         self.assertEqual(report['not_electronics'], 2)
         self.assertNotIn('/page-sitemap.xml', self.seen)   # product sitemaps only
         self.assertNotIn('/product/iphone-15-silicone-case', self.seen)
         rows = {r['url'].rsplit('/', 1)[-1]: r for r in self.file('pagey')['rows']}
-        self.assertEqual(set(rows), {'apple-iphone-15-128gb', 'dell-s2721ds-monitor', 'sony-wh-1000xm5-refurbished',
-                                     'asus-vivobook-15'})
+        self.assertEqual(set(rows), {'apple-iphone-15-128gb', 'dell-s2721ds-monitor', 'sony-wh-1000xm5-refurbished'})
         iphone = rows['apple-iphone-15-128gb']
         self.assertTrue(ROW_KEYS <= set(iphone))
         self.assertEqual((iphone['title'], iphone['price'], iphone['available'], iphone['currency'], iphone['source']),
@@ -284,8 +353,39 @@ class SitemapShopTests(Harness):
         self.assertEqual(len(iphone['page_sha256']), 64)
         self.assertEqual(rows['dell-s2721ds-monitor']['available'], False)
         self.assertIn('Refurbished', rows['sony-wh-1000xm5-refurbished']['condition'])
-        lead = rows['asus-vivobook-15']   # a page with no product data stays a lead, with nothing invented
-        self.assertEqual((lead['source'], lead['price'], lead['available']), ('sitemap', None, None))
+        # A page with no price is left out of the catalogue and remembered so it is not read again.
+        self.assertEqual(list(self.file('pagey')['no_price']), ['https://pagey.example/product/asus-vivobook-15'])
+
+    def test_pages_without_a_price_are_dropped_and_not_read_again(self):
+        call = '<html><head><title>MSI monitor</title></head><body>Call for availability' + 'x' * 3000 + '</body></html>'
+        products = {'/product/msi-mag-322urdf-monitor': ('2026-11-01', call),
+                    '/product/galaxy-a15-128gb': ('2026-11-01', jsonld_page('Galaxy A15', '150.00'))}
+        report = self.refresh(self.web(self.handler(products)), self.SHOP, mode='catch-up')
+        self.assertEqual((report['rows'], report['priced'], report['no_price']), (1, 1, 1))
+        for _ in range(8):   # daily runs: the priced page is revisited, the "call for price" page is not
+            self.seen.clear()
+            self.refresh(self.web(self.handler(products)), self.SHOP)
+            self.assertNotIn('/product/msi-mag-322urdf-monitor', self.seen)
+        products['/product/msi-mag-322urdf-monitor'] = ('2026-11-28', jsonld_page('MSI MAG 322URDF', '455.10'))
+        self.seen.clear()
+        report = self.refresh(self.web(self.handler(products)), self.SHOP)   # its lastmod changed: read again
+        self.assertIn('/product/msi-mag-322urdf-monitor', self.seen)
+        self.assertEqual((report['rows'], report['priced'], report['no_price']), (2, 2, 0))
+        del products['/product/msi-mag-322urdf-monitor']
+        self.refresh(self.web(self.handler(products)), self.SHOP)
+        self.assertEqual(self.file('pagey')['no_price'], {})
+
+    def test_unpriced_rows_of_an_older_file_move_out_without_a_read(self):
+        old = dict(cr.sitemap_row(self.SHOP, 'https://pagey.example/product/jbl-tune-520bt', '2026-11-01'),
+                   read_at='2026-11-20T10:00:00+00:00')
+        unread = cr.sitemap_row(self.SHOP, 'https://pagey.example/product/galaxy-a15-128gb', '2026-11-01')
+        (self.dir / 'pagey.json').write_text(json.dumps(dict(shop_id='pagey', rows=[old, unread])), encoding='utf-8')
+        products = {'/product/jbl-tune-520bt': ('2026-11-01', jsonld_page('JBL Tune 520BT', '49.00')),
+                    '/product/galaxy-a15-128gb': ('2026-11-01', jsonld_page('Galaxy A15', '150.00'))}
+        report = self.refresh(self.web(self.handler(products)), self.SHOP)
+        self.assertNotIn('/product/jbl-tune-520bt', self.seen)
+        self.assertIn('/product/galaxy-a15-128gb', self.seen)   # never read: still read
+        self.assertEqual((report['rows'], report['priced'], report['no_price']), (1, 1, 1))
 
     def test_daily_reads_new_and_changed_pages_plus_a_seventh_revisit(self):
         products = {f'/product/galaxy-a{i:02d}-128gb': ('2026-11-01', jsonld_page(f'Galaxy A{i:02d}', f'{100 + i}.00'))
@@ -415,20 +515,8 @@ class RobotsRateLimitTests(Harness):
     SHOP = Shop('rl', 'RL', 'https://rl.example', platform='shopify', provenance='test')
 
     def handler(self, robots_answers):
-        answers = list(robots_answers)
-
-        def handle(request):
-            if request.url.path == '/robots.txt':
-                status = answers.pop(0) if answers else 200
-                return httpx2.Response(status, text=ALLOW if status == 200 else 'busy')
-            if request.url.path == '/meta.json':
-                return httpx2.Response(200, json=dict(currency='USD'))
-            if request.url.path == '/products.json':
-                n = int(request.url.params['page'])
-                return httpx2.Response(200, json=dict(products=[dict(title='Pixel 9', handle='pixel-9', variants=[
-                    dict(title='Default', price='599.00', available=True)])] if n == 1 else []))
-            return httpx2.Response(404)
-        return handle
+        return shopify_store({'pixel-9': shopify_product('pixel-9', 'Pixel 9', [
+            dict(title='Default', price=59900, available=True)], options=('Title',))}, robots=robots_answers)
 
     def test_a_429_or_5xx_robots_is_rate_limited_and_asked_again_later_not_cached_as_forbidden(self):
         for status in (429, 503):
@@ -489,7 +577,8 @@ class OutputTests(Harness):
             self.assertEqual(r['mode'], 'catch-up')
         self.assertEqual(reports['odd']['status'], 'skipped')
         self.assertIn('reason', reports['odd'])
-        self.assertEqual(reports['shopy']['requests'], 3)   # meta.json and two listing pages; robots.txt is free
+        # meta.json, the sitemap index, the products sitemap and three product .js reads; robots.txt is free
+        self.assertEqual(reports['shopy']['requests'], 6)
         self.assertEqual(self.file('pagey')['mode'], 'catch-up')
 
     def test_usage_errors(self):

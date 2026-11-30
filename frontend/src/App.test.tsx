@@ -57,7 +57,7 @@ describe('buyer interactions',()=>{
    queued.request.fulfillment=request.fulfillment;
    return queued;
   });
-  render(<App transport={transport}/>);
+  render(<App transport={transport} searchEnabled/>);
   fireEvent.change(screen.getByLabelText('What are you looking for?'),{target:{value:'Demo phone'}});
   fireEvent.change(screen.getByLabelText('Fulfillment'),{target:{value:'pickup'}});
   fireEvent.change(screen.getByLabelText(/pickup branch code/i),{target:{value:'  hamra  '}});
@@ -74,7 +74,7 @@ describe('buyer interactions',()=>{
   expect(vi.mocked(transport.refine).mock.calls[0][1].fulfillment).toMatchObject({mode:'delivery',branch_id:null});
  });
  it('submits without a mandatory confirmation and renders a truthful queue',async()=>{
-  const transport=api(snap('queued'));render(<App transport={transport}/>);
+  const transport=api(snap('queued'));render(<App transport={transport} searchEnabled/>);
   expect(screen.queryByLabelText(/include international/i)).toBeNull();
   fireEvent.click(screen.getByRole('button',{name:/Study & everyday/}));
   fireEvent.click(screen.getByRole('button',{name:/Find my options/}));
@@ -99,9 +99,56 @@ describe('buyer interactions',()=>{
   expect(screen.getByText('Standard summary')).toBeTruthy();expect(container.querySelector('img')).toBeNull();
  });
  it('does not retry an ambiguous create failure',async()=>{
-  const transport=api();vi.mocked(transport.start).mockRejectedValue(new Error('Connection lost'));render(<App transport={transport}/>);
+  const transport=api();vi.mocked(transport.start).mockRejectedValue(new Error('Connection lost'));render(<App transport={transport} searchEnabled/>);
   fireEvent.change(screen.getByLabelText('What are you looking for?'),{target:{value:'laptop'}});fireEvent.click(screen.getByRole('button',{name:/Find my options/}));
   await screen.findByRole('alert');expect(transport.start).toHaveBeenCalledTimes(1);
+ });
+});
+describe('stopgap while the scout runs on its own demo page',()=>{
+ it('offers no retired assistants and links to the demo page instead of queuing a search',()=>{
+  const transport=api();const {container}=render(<App transport={transport}/>);
+  expect(screen.queryByLabelText(/Shopping assistant/)).toBeNull();
+  expect(screen.queryByText(/Standard comparison/)).toBeNull();expect(screen.queryByText(/Single shopping agent/)).toBeNull();
+  expect(screen.queryByRole('button',{name:/Find my options/})).toBeNull();
+  fireEvent.change(screen.getByLabelText('What are you looking for?'),{target:{value:'Samsung Galaxy A56 256GB'}});
+  const link=screen.getByRole('link',{name:/Search on the demo page/}) as HTMLAnchorElement;
+  expect(link.href).toBe('http://127.0.0.1:8010/#q=Samsung%20Galaxy%20A56%20256GB');
+  expect(link.rel).toContain('noopener');
+  expect(screen.getByRole('note').textContent).toContain('python -m app.scout.server');
+  fireEvent.submit(container.querySelector('form.request-form')!);
+  expect(transport.start).not.toHaveBeenCalled();expect(transport.refine).not.toHaveBeenCalled();
+ });
+ it('hides the requirement controls the demo link cannot carry and asks for them in words',()=>{
+  const {container}=render(<App transport={api()}/>);
+  for(const label of [/Hard maximum/,/Target budget/,/Budget currency/,/^Condition/,/^Fulfillment/,/^Payment/,/City in Lebanon/,/Minimum RAM/,/Search for/]) expect(screen.queryByLabelText(label)).toBeNull();
+  expect(container.querySelector('.category-row')).toBeNull();expect(screen.queryByRole('button',{name:'Laptops'})).toBeNull();
+  const box=screen.getByLabelText('What are you looking for?');
+  expect(document.getElementById(box.getAttribute('aria-describedby')!)!.textContent).toContain('Write your budget, condition and must-have specs in your own words');
+  fireEvent.change(box,{target:{value:'Sony WH-CH520, under $60, new'}});
+  expect((screen.getByRole('link',{name:/Search on the demo page/}) as HTMLAnchorElement).href).toBe('http://127.0.0.1:8010/#q=Sony%20WH-CH520%2C%20under%20%2460%2C%20new');
+  // An example's preset requirements cannot reach the demo page, so the examples say only their words do.
+  expect(screen.getByText(/Only the words in the box reach the demo page/)).toBeTruthy();
+ });
+ it('keeps the requirement controls when a search worker serves the workspace',()=>{
+  const {container}=render(<App transport={api()} searchEnabled/>);
+  for(const label of [/Hard maximum/,/Target budget/,/^Condition/,/^Fulfillment/,/^Payment/,/City in Lebanon/,/Minimum RAM/,/Search for/]) expect(screen.getByLabelText(label)).toBeTruthy();
+  expect(container.querySelector('.category-row')).toBeTruthy();
+  expect(screen.queryByText(/in your own words/)).toBeNull();
+ });
+ it('describes listed prices before VAT and delivery, not a full or delivered cost',()=>{
+  const {container}=render(<App transport={api()}/>);
+  expect(screen.getByRole('heading',{level:1}).textContent).toBe('Find the right tech.Compare verified prices from Lebanese retailers.');
+  // The disclaimer sits in the hero itself, so it stays visible after a chat opens and the promise grid goes.
+  expect(container.querySelector('.hero p')!.textContent).toBe('Tell us what matters. Prices are the shops’ listed prices, before VAT and delivery, each checked against the shop’s own page.');
+  const text=document.body.textContent??'';
+  expect(text).toContain('before VAT and delivery');
+  expect(text).not.toMatch(/full cost|sticker price|missing costs|delivered|Know what you’re buying/i);
+ });
+ it('says a saved queued search will not start and keeps the cancel button',()=>{
+  render(<Progress snapshot={snap('queued')} busy={false} cancel={vi.fn()} clarify={vi.fn()} searchEnabled={false}/>);
+  expect(screen.getByText(/No research worker is connected/)).toBeTruthy();
+  expect(screen.queryByText(/Results will appear when a research worker starts/)).toBeNull();
+  expect(screen.getByRole('button',{name:'Cancel search'})).toBeTruthy();
  });
 });
 describe('revision races',()=>{

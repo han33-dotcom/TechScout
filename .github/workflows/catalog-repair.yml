@@ -1,0 +1,131 @@
+name: Catalogue repair
+
+# The repair agent for catalogue health alerts (#311, docs/catalog-repair.md). For each new alert on the
+# catalogue-health issue it diagnoses the shop and opens a pull request for a registry fix that passes the
+# code checks, or comments its diagnosis on the issue. It never merges.
+#
+# Comments the Catalogue workflow posts with GITHUB_TOKEN do not start other workflows, so alerts are read
+# from the issue when that workflow finishes (workflow_run). issue_comment covers alerts posted with another
+# token. Both automatic triggers stay off until the CATALOG_REPAIR_ENABLED variable is "true".
+# workflow_dispatch handles one alert by hand (a dry run by default). Every model call and shop request is
+# booked in the shared ledger as maintenance work; without the ledger nothing runs (fail-closed). While an
+# evaluation lock is active (`catalog_store eval-lock`), the job skips cleanly.
+on:
+  workflow_run:
+    workflows: [Catalogue]
+    types: [completed]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      alert:
+        description: 'One alert JSON line: {"shop_id": "...", "check": "...", "value": ..., "run_id": "..."}'
+        required: true
+        type: string
+      dry_run:
+        description: 'Diagnose only: no branch, pull request or comment'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: catalogue-repair
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (vars.CATALOG_REPAIR_ENABLED == 'true' && github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion != 'cancelled') ||
+      (vars.CATALOG_REPAIR_ENABLED == 'true' && github.event_name == 'issue_comment' &&
+       !github.event.issue.pull_request &&
+       contains(github.event.issue.labels.*.name, 'catalogue-health') &&
+       github.event.comment.user.login == 'github-actions[bot]' &&
+       startsWith(github.event.comment.body, 'Catalogue health alert:'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      TECHSCOUT_ACCOUNTING_URL: ${{ secrets.TECHSCOUT_ACCOUNTING_URL }}
+      TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      TECHSCOUT_INFERENCE_JSON: ${{ secrets.TECHSCOUT_INFERENCE_JSON }}
+      # A token other than GITHUB_TOKEN lets CI run on the pull requests this job opens.
+      GITHUB_TOKEN: ${{ secrets.CATALOG_REPAIR_TOKEN || github.token }}
+      CATALOG_HEALTH_ISSUE: ${{ vars.CATALOG_HEALTH_ISSUE }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || github.event.repository.default_branch }}
+          token: ${{ secrets.CATALOG_REPAIR_TOKEN || github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Is an evaluation lock active?
+        id: lock
+        run: |
+          if [ -z "$TECHSCOUT_CATALOG_URL" ]; then
+            echo "Stopped: the TECHSCOUT_CATALOG_URL secret is missing, so the evaluation lock cannot be checked." >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::TECHSCOUT_CATALOG_URL is missing: the evaluation lock cannot be checked."
+            exit 1
+          fi
+          set +e
+          python -m app.scout.catalog_store eval-lock status
+          code=$?
+          set -e
+          if [ "$code" -eq 3 ]; then
+            echo "locked=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::An evaluation lock is active; no repairs run."
+            echo "Skipped: an evaluation lock is active (catalog_store eval-lock status)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then exit "$code"; fi
+          echo "locked=false" >> "$GITHUB_OUTPUT"
+      - name: Are the ledger and model settings present?
+        # Every model call and shop request is booked in the shared ledger: without it nothing is read or sent.
+        if: steps.lock.outputs.locked == 'false'
+        run: |
+          missing=""
+          [ -n "$TECHSCOUT_ACCOUNTING_URL" ] || missing="$missing TECHSCOUT_ACCOUNTING_URL"
+          [ -n "$TECHSCOUT_ACCOUNTING_PROJECT" ] || missing="$missing TECHSCOUT_ACCOUNTING_PROJECT"
+          [ -n "$OPENROUTER_API_KEY" ] || missing="$missing OPENROUTER_API_KEY"
+          [ -n "$TECHSCOUT_INFERENCE_JSON" ] || missing="$missing TECHSCOUT_INFERENCE_JSON"
+          if [ -n "$missing" ]; then
+            echo "Stopped: ledger or model settings missing:$missing (see docs/catalog-repair.md)." >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Ledger or model settings missing:$missing"
+            exit 1
+          fi
+      - name: Prepare the model route and git identity
+        if: steps.lock.outputs.locked == 'false'
+        run: |
+          umask 077
+          printf '%s' "$TECHSCOUT_INFERENCE_JSON" > "$RUNNER_TEMP/inference.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Repair
+        if: steps.lock.outputs.locked == 'false'
+        env:
+          TECHSCOUT_INFERENCE_CONFIG: ${{ runner.temp }}/inference.json
+          EVENT: ${{ github.event_name }}
+          SINCE: ${{ github.event.workflow_run.created_at }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+          ALERT_LINE: ${{ inputs.alert }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: |
+          case "$EVENT" in
+            workflow_run)
+              python -m app.scout.repair scan --since "$SINCE" --summary "$GITHUB_STEP_SUMMARY" ;;
+            issue_comment)
+              python -m app.scout.repair comment --id "$COMMENT_ID" --summary "$GITHUB_STEP_SUMMARY" ;;
+            workflow_dispatch)
+              flag=""
+              if [ "$DRY_RUN" = "true" ]; then flag="--dry-run"; fi
+              python -m app.scout.repair alert --line "$ALERT_LINE" $flag --summary "$GITHUB_STEP_SUMMARY" ;;
+          esac

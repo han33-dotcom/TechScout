@@ -69,9 +69,10 @@ class FetchError(Exception):
 class _SlowDown(FetchError):
     """HTTP 429 from a shop. ``retry_in`` is the pause before the one retry, or None when there is no retry."""
 
-    def __init__(self, retry_in: float | None):
+    def __init__(self, retry_in: float | None, asked: float | None = None):
         super().__init__('RATE_LIMITED', 'the shop asked us to slow down')
         self.retry_in = retry_in
+        self.retry_after = asked   # what the shop's Retry-After asked for, if it sent one
 
 
 @dataclass(frozen=True)
@@ -408,12 +409,12 @@ class SafeWeb:
         except _SlowDown as first:
             if first.retry_in is None:
                 _note_slowdown(url, self._clock())
-                raise FetchError(first.code, first.reason) from None
+                raise _refused(first) from None
         try:
             return self._once(url, accept, deadline, started, original, **kw)   # _pace waits out the pause
         except _SlowDown as again:
             _note_slowdown(url, self._clock())
-            raise FetchError(again.code, again.reason) from None
+            raise _refused(again) from None
 
     def _slowed(self, host: str, response: httpx2.Response, deadline: float | None) -> _SlowDown:
         """Record a 429 for this run's pacing and decide whether one retry is allowed, and after what pause."""
@@ -424,8 +425,8 @@ class SafeWeb:
             state.interval = min(SLOWED_INTERVAL_MAX_S, max(SLOWED_INTERVAL_S, (state.interval or 0.0) * 2))
             state.next_at = max(state.next_at, now + min(pause, SLOWDOWN_REST_S))
         if pause > RETRY_AFTER_MAX_S or (deadline is not None and now + pause + 1.0 >= deadline):
-            return _SlowDown(None)
-        return _SlowDown(pause)
+            return _SlowDown(None, asked)
+        return _SlowDown(pause, asked)
 
     def _once(self, url: str, accept: str, deadline: float | None, started: float, original: str, *,
               allow_status: bool = False, count_robots: bool = True, read_timeout: float | None = None,
@@ -505,6 +506,13 @@ class SafeWeb:
                 raise FetchError('DEADLINE', 'no time left for this read')
             chunks.append(chunk)
         return b''.join(chunks)
+
+
+def _refused(slow: _SlowDown) -> FetchError:
+    """The "slow down" a caller sees: RATE_LIMITED, with the shop's Retry-After (seconds or None) attached."""
+    error = FetchError(slow.code, slow.reason)
+    error.retry_after = slow.retry_after
+    return error
 
 
 def same_site(a: str, b: str) -> bool:

@@ -503,7 +503,10 @@ class DemoServerTests(unittest.TestCase):
         self.assertEqual(refused.status_code, 403)
         self.assertEqual(client.post('/api/runs', json=dict(text='sony headphones')).status_code, 403)  # no Origin
         self.assertEqual(client.post('/api/runs', json=dict(text='x' * 1501), headers=same).status_code, 422)
-        first = client.post('/api/runs', json=dict(text='sony headphones', destination='Beirut'), headers=same)
+        # Contract v2: listed prices only, so the page sends no delivery city or pickup mode.
+        self.assertEqual(client.post('/api/runs', json=dict(text='sony headphones', destination='Beirut'),
+                                     headers=same).status_code, 422)
+        first = client.post('/api/runs', json=dict(text='sony headphones'), headers=same)
         self.assertEqual(first.status_code, 200)
         busy = client.post('/api/runs', json=dict(text='another search'), headers=same)
         self.assertEqual(busy.status_code, 429)
@@ -557,9 +560,12 @@ class TermsAndIndexTests(unittest.TestCase):
                 return httpx2.Response(200, text='<urlset><url><loc>https://shop.example/product/apple-ipad-a16-128gb-md4a4</loc></url>'
                                        '<url><loc>https://shop.example/category/tablets</loc></url></urlset>',
                                        headers={'content-type': 'application/xml'})
-            if path == '/product/apple-ipad-a16-128gb-md4a4':   # a page with no product data: kept as a lead
-                return httpx2.Response(200, text='<html><head><title>iPad</title></head><body>' + 'x' * 3000
-                                       + '</body></html>', headers={'content-type': 'text/html'})
+            if path == '/product/apple-ipad-a16-128gb-md4a4':
+                ld = ('{"@context": "https://schema.org", "@type": "Product", "name": "Apple iPad A16 128GB", '
+                      '"offers": {"@type": "Offer", "price": "349.00", "priceCurrency": "USD"}}')
+                return httpx2.Response(200, text='<html><head><title>iPad</title><script type="application/ld+json">'
+                                       + ld + '</script></head><body>' + 'x' * 3000 + '</body></html>',
+                                       headers={'content-type': 'text/html'})
             return httpx2.Response(404)
         w = SafeWeb(transport=httpx2.MockTransport(sitemap_handler), resolver=lambda h, p: [PUBLIC],
                     sleep=lambda s: None, min_interval_s=0)
@@ -573,7 +579,6 @@ class TermsAndIndexTests(unittest.TestCase):
         self.assertEqual(report['rows'], 1)
         hits = search.search('ipad a16 128gb').hits
         self.assertEqual([h.url for h in hits], ['https://shop.example/product/apple-ipad-a16-128gb-md4a4'])
-        self.assertIsNone(hits[0].price)  # index rows are leads: the agent must open the page for facts
 
 
 class ClarifyTests(unittest.TestCase):

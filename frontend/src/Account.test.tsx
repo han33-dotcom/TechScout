@@ -208,7 +208,7 @@ describe('same-chat round trip', () => {
     fireEvent.click(within(screen.getByRole('navigation', { name: 'Account' })).getByRole('button', { name: 'Account' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
     fireEvent.click(screen.getByRole('button', { name: 'Sign out and clear searches' }));
-    expect(await screen.findByRole('button', { name: /Find my options/ })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: /Search on the demo page/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Sign in or create account' })).toBeTruthy();
     expect(window.location.search).toBe('');
     window.history.replaceState(null, '', '/?chat=gone');
