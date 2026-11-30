@@ -1,0 +1,570 @@
+{
+ "arms": {
+  "TechScout A (Sol 6.2, tool loop) | holdout-20": {
+   "graded": 20,
+   "PASS": 17,
+   "PARTIAL": 2,
+   "FAIL": 1,
+   "misleading": 1,
+   "useful": 14,
+   "refusal": 4,
+   "wilson": {
+    "PASS": [
+     0.64,
+     0.948
+    ],
+    "PARTIAL": [
+     0.028,
+     0.301
+    ],
+    "FAIL": [
+     0.009,
+     0.236
+    ],
+    "misleading": [
+     0.009,
+     0.236
+    ],
+    "useful": [
+     0.481,
+     0.855
+    ],
+    "refusal": [
+     0.081,
+     0.416
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "TechScout C (Sol 6.2, team) | holdout-20": {
+   "graded": 20,
+   "PASS": 15,
+   "PARTIAL": 3,
+   "FAIL": 2,
+   "misleading": 2,
+   "useful": 14,
+   "refusal": 4,
+   "wilson": {
+    "PASS": [
+     0.531,
+     0.888
+    ],
+    "PARTIAL": [
+     0.052,
+     0.36
+    ],
+    "FAIL": [
+     0.028,
+     0.301
+    ],
+    "misleading": [
+     0.028,
+     0.301
+    ],
+    "useful": [
+     0.481,
+     0.855
+    ],
+    "refusal": [
+     0.081,
+     0.416
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "Claude web search | holdout-20": {
+   "graded": 20,
+   "PASS": 2,
+   "PARTIAL": 0,
+   "FAIL": 18,
+   "misleading": 18,
+   "useful": 0,
+   "refusal": 2,
+   "wilson": {
+    "PASS": [
+     0.028,
+     0.301
+    ],
+    "PARTIAL": [
+     0.0,
+     0.161
+    ],
+    "FAIL": [
+     0.699,
+     0.972
+    ],
+    "misleading": [
+     0.699,
+     0.972
+    ],
+    "useful": [
+     0.0,
+     0.161
+    ],
+    "refusal": [
+     0.028,
+     0.301
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "ChatGPT search | holdout-20": {
+   "graded": 20,
+   "PASS": 2,
+   "PARTIAL": 1,
+   "FAIL": 17,
+   "misleading": 16,
+   "useful": 1,
+   "refusal": 2,
+   "wilson": {
+    "PASS": [
+     0.028,
+     0.301
+    ],
+    "PARTIAL": [
+     0.009,
+     0.236
+    ],
+    "FAIL": [
+     0.64,
+     0.948
+    ],
+    "misleading": [
+     0.584,
+     0.919
+    ],
+    "useful": [
+     0.009,
+     0.236
+    ],
+    "refusal": [
+     0.028,
+     0.301
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "One Souq search | holdout-20": {
+   "graded": 20,
+   "PASS": 3,
+   "PARTIAL": 1,
+   "FAIL": 16,
+   "misleading": 16,
+   "useful": 9,
+   "refusal": 0,
+   "wilson": {
+    "PASS": [
+     0.052,
+     0.36
+    ],
+    "PARTIAL": [
+     0.009,
+     0.236
+    ],
+    "FAIL": [
+     0.584,
+     0.919
+    ],
+    "misleading": [
+     0.584,
+     0.919
+    ],
+    "useful": [
+     0.258,
+     0.658
+    ],
+    "refusal": [
+     0.0,
+     0.161
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "One Souq Ask AI | holdout-20": {
+   "graded": 18,
+   "PASS": 3,
+   "PARTIAL": 1,
+   "FAIL": 14,
+   "misleading": 13,
+   "useful": 7,
+   "refusal": 1,
+   "wilson": {
+    "PASS": [
+     0.058,
+     0.392
+    ],
+    "PARTIAL": [
+     0.01,
+     0.258
+    ],
+    "FAIL": [
+     0.548,
+     0.91
+    ],
+    "misleading": [
+     0.491,
+     0.875
+    ],
+    "useful": [
+     0.203,
+     0.614
+    ],
+    "refusal": [
+     0.01,
+     0.258
+    ]
+   },
+   "not_captured": [
+    "H19",
+    "H20"
+   ],
+   "ungraded": []
+  },
+  "Rules-only baseline | holdout-20": {
+   "graded": 20,
+   "PASS": 0,
+   "PARTIAL": 1,
+   "FAIL": 19,
+   "misleading": 16,
+   "useful": 0,
+   "refusal": 0,
+   "wilson": {
+    "PASS": [
+     0.0,
+     0.161
+    ],
+    "PARTIAL": [
+     0.009,
+     0.236
+    ],
+    "FAIL": [
+     0.764,
+     0.991
+    ],
+    "misleading": [
+     0.584,
+     0.919
+    ],
+    "useful": [
+     0.0,
+     0.161
+    ],
+    "refusal": [
+     0.0,
+     0.161
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "TechScout A (Sol 6.2, tool loop) | eval-20": {
+   "graded": 20,
+   "PASS": 19,
+   "PARTIAL": 1,
+   "FAIL": 0,
+   "misleading": 0,
+   "useful": 15,
+   "refusal": 4,
+   "wilson": {
+    "PASS": [
+     0.764,
+     0.991
+    ],
+    "PARTIAL": [
+     0.009,
+     0.236
+    ],
+    "FAIL": [
+     0.0,
+     0.161
+    ],
+    "misleading": [
+     0.0,
+     0.161
+    ],
+    "useful": [
+     0.531,
+     0.888
+    ],
+    "refusal": [
+     0.081,
+     0.416
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "TechScout C (Sol 6.2, team) | eval-20": {
+   "graded": 20,
+   "PASS": 15,
+   "PARTIAL": 5,
+   "FAIL": 0,
+   "misleading": 0,
+   "useful": 13,
+   "refusal": 3,
+   "wilson": {
+    "PASS": [
+     0.531,
+     0.888
+    ],
+    "PARTIAL": [
+     0.112,
+     0.469
+    ],
+    "FAIL": [
+     0.0,
+     0.161
+    ],
+    "misleading": [
+     0.0,
+     0.161
+    ],
+    "useful": [
+     0.433,
+     0.819
+    ],
+    "refusal": [
+     0.052,
+     0.36
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "Claude web search | eval-20": {
+   "graded": 20,
+   "PASS": 2,
+   "PARTIAL": 0,
+   "FAIL": 18,
+   "misleading": 17,
+   "useful": 0,
+   "refusal": 2,
+   "wilson": {
+    "PASS": [
+     0.028,
+     0.301
+    ],
+    "PARTIAL": [
+     0.0,
+     0.161
+    ],
+    "FAIL": [
+     0.699,
+     0.972
+    ],
+    "misleading": [
+     0.64,
+     0.948
+    ],
+    "useful": [
+     0.0,
+     0.161
+    ],
+    "refusal": [
+     0.028,
+     0.301
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "ChatGPT search | eval-20": {
+   "graded": 20,
+   "PASS": 0,
+   "PARTIAL": 1,
+   "FAIL": 19,
+   "misleading": 18,
+   "useful": 1,
+   "refusal": 2,
+   "wilson": {
+    "PASS": [
+     0.0,
+     0.161
+    ],
+    "PARTIAL": [
+     0.009,
+     0.236
+    ],
+    "FAIL": [
+     0.764,
+     0.991
+    ],
+    "misleading": [
+     0.699,
+     0.972
+    ],
+    "useful": [
+     0.009,
+     0.236
+    ],
+    "refusal": [
+     0.028,
+     0.301
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "One Souq search | eval-20": {
+   "graded": 20,
+   "PASS": 3,
+   "PARTIAL": 0,
+   "FAIL": 17,
+   "misleading": 16,
+   "useful": 9,
+   "refusal": 0,
+   "wilson": {
+    "PASS": [
+     0.052,
+     0.36
+    ],
+    "PARTIAL": [
+     0.0,
+     0.161
+    ],
+    "FAIL": [
+     0.64,
+     0.948
+    ],
+    "misleading": [
+     0.584,
+     0.919
+    ],
+    "useful": [
+     0.258,
+     0.658
+    ],
+    "refusal": [
+     0.0,
+     0.161
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "One Souq Ask AI | eval-20": {
+   "graded": 20,
+   "PASS": 2,
+   "PARTIAL": 2,
+   "FAIL": 16,
+   "misleading": 15,
+   "useful": 5,
+   "refusal": 3,
+   "wilson": {
+    "PASS": [
+     0.028,
+     0.301
+    ],
+    "PARTIAL": [
+     0.028,
+     0.301
+    ],
+    "FAIL": [
+     0.584,
+     0.919
+    ],
+    "misleading": [
+     0.531,
+     0.888
+    ],
+    "useful": [
+     0.112,
+     0.469
+    ],
+    "refusal": [
+     0.052,
+     0.36
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  },
+  "Rules-only baseline | eval-20": {
+   "graded": 20,
+   "PASS": 0,
+   "PARTIAL": 0,
+   "FAIL": 20,
+   "misleading": 16,
+   "useful": 0,
+   "refusal": 0,
+   "wilson": {
+    "PASS": [
+     0.0,
+     0.161
+    ],
+    "PARTIAL": [
+     0.0,
+     0.161
+    ],
+    "FAIL": [
+     0.839,
+     1.0
+    ],
+    "misleading": [
+     0.584,
+     0.919
+    ],
+    "useful": [
+     0.0,
+     0.161
+    ],
+    "refusal": [
+     0.0,
+     0.161
+    ]
+   },
+   "not_captured": [],
+   "ungraded": []
+  }
+ },
+ "margin": {
+  "holdout-20": {
+   "pass_a": 17,
+   "pass_c": 15,
+   "difference": 2,
+   "misleading_a": 1,
+   "misleading_c": 2,
+   "verdict_disagreements_a": "5/19",
+   "verdict_disagreements_c": "3/20",
+   "pool_margin_answers": 2.8,
+   "within_pool_margin": true,
+   "within_design_margin": true
+  },
+  "eval-20": {
+   "pass_a": 19,
+   "pass_c": 15,
+   "difference": 4,
+   "misleading_a": 0,
+   "misleading_c": 0,
+   "verdict_disagreements_a": "8/20",
+   "verdict_disagreements_c": "2/20",
+   "pool_margin_answers": 2.8,
+   "within_pool_margin": false,
+   "within_design_margin": true
+  }
+ },
+ "agreement": {
+  "n": 277,
+  "verdict": {
+   "percent": 85.9,
+   "kappa": 0.704
+  },
+  "misleading": {
+   "percent": 90.3,
+   "kappa": 0.791
+  },
+  "useful_answer": {
+   "percent": 93.9,
+   "kappa": 0.847
+  },
+  "correct_refusal": {
+   "percent": 96.0,
+   "kappa": 0.792
+  }
+ }
+}
