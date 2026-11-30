@@ -30,6 +30,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.scout.catalog import ShopSearch, score
 from app.scout.claims import unsupported_claims
 from app.scout.language import detect, has_scope_note, t
+from app.scout.picks import budget_overshoot_note, limit_picks, picks_lines, too_many_picks
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
@@ -100,6 +101,9 @@ PROPOSING OFFERS (final.offers, best first, max 8)
 - obs: the P<n> observation; variant_id: the exact variant you mean (match color/storage/condition the
   buyer asked for). identity: "exact" only if it is the same model and configuration the buyer asked
   for; "near" for a close alternative (different color, storage, generation); "different" otherwise.
+- Needs request: at most three picks, best first; each pick's identity_reason says in one short clause why
+  it suits the buyer's stated use, and its requirements quote the specs that prove it. Code shows any
+  further suitable offer as another option, not as a pick.
 - condition: "new" only with a quote that says so, from the product observation (title, option such as
   "Brand New", description, schema "NewCondition") or from condition_obs: a read of the same product page
   or the same shop's policy page (e.g. "all our products are brand new"). Listings marked used, open box,
@@ -117,7 +121,9 @@ stock state or address: code checks every quote and takes prices and stock from 
 
 final.message: a short, plain answer for the buyer (max ~12 lines; Write every sentence for the buyer in the buyer's own language and style: Arabic script when they wrote in Arabic, Lebanese Arabizi (Arabic in Latin letters, e.g. "shu a7san wa7ad") when they wrote in Arabizi, otherwise English. Shop names, product titles and prices stay as published.): the best options (2-4 shops when
 available) with shop and price, what is confirmed, what is not (delivery fee, new condition, branch
-stock...), and one suggestion. Mention a price, fee or total only for an offer you include in final.offers
+stock...), and one suggestion. For a needs request, recommend at most three picks, each with a reason tied to the
+stated use; name any other option only as an alternative. When a pick costs more than an approximate
+("around") budget, say by how much and why. Mention a price, fee or total only for an offer you include in final.offers
 (include the checked-but-excluded ones you mention; they are shown as excluded), exactly as observed. For pickup,
 online stock is not branch stock: say which store address you found and that branch stock is unconfirmed. status: "offers" when you propose
 offers, "no_match" when nothing suitable was found (explain what you checked), "clarify" when a missing
@@ -303,6 +309,9 @@ class ScoutAgent:
             final = fallback_final(request, evidence, tools.leads)
             warnings.append('The model did not finish; the answer lists related listings read in this run.')
         offers = check_offers(final, evidence, shops, request, scope=self.scope)
+        # Needs requests: at most three picks, each with a reason; the rest stay as other options (#477).
+        offers = limit_picks(offers, final.request_kind)
+        lang = detect(request.get('text'))
         message = final.message
         bad = unsupported_amounts(message, offers, request, evidence)
         claims = unsupported_claims(message, offers, request, evidence, shops)
@@ -311,7 +320,13 @@ class ScoutAgent:
         if claims:
             warnings.append(CLAIMS_WARNING + '; '.join(claims))
         if bad or claims:
-            message = deterministic_message(final, offers, detect(request.get('text')))
+            message = deterministic_message(final, offers, lang)
+        elif too_many_picks(message, offers, final.request_kind):
+            warnings.append(TOO_MANY_PICKS_WARNING)
+            message = deterministic_message(final, offers, lang)
+        overshoot = budget_overshoot_note(offers, request.get('text'), lang)
+        if overshoot:
+            message = message.rstrip() + '\n' + overshoot
         if self.scope == 'listed':
             message = with_contract_notes(message, offers, detect(request.get('text')))
         message += buyer_listing_note(offers, detect(request.get('text')))
@@ -543,10 +558,23 @@ def buyer_listing_note(offers: list[CheckedOffer], lang: str = 'en') -> str:
     return '\n' + t('buyer_listing', lang) + '\n' + '\n'.join(lines)
 
 
+TOO_MANY_PICKS_WARNING = ('The model summary presented more than three picks for a needs request; '
+                          'the answer was written by code from the checked picks.')
+
+
 def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en') -> str:
     best = [o for o in offers if o.tier in ('best', 'alternative')]
     if not best:
         return (t('none_confirmed', lang) + ' ' + (final.question or '')).rstrip()
+    if getattr(final, 'request_kind', None) == 'needs' and any(o.tier == 'best' for o in best):
+        # Up to three picks with their reasons, then the other options by name and price (#477).
+        lines = [t('needs_picks', lang)] + picks_lines(offers, lang)
+        others = [o for o in best if o.tier == 'alternative'][:3]
+        if others:
+            lines.append(t('more_options', lang) + ' ' + '; '.join(
+                f'{o.shop}: {o.title[:60]} ({o.currency or ""} {o.price})'.replace('( ', '(')
+                if o.price is not None else f'{o.shop}: {o.title[:60]}' for o in others))
+        return '\n'.join(lines)
     lines = []
     for o in best[:3]:
         amount = (f'USD {o.total} delivered' if o.total is not None

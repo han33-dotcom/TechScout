@@ -28,10 +28,11 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.scout.agent import (CLAIMS_WARNING, RunResult, _final_phase, _spend, _usage, buyer_listing_note,
-                             fallback_final, snapshot, unsupported_amounts)
+from app.scout.agent import (CLAIMS_WARNING, TOO_MANY_PICKS_WARNING, RunResult, _final_phase, _spend, _usage,
+                             buyer_listing_note, fallback_final, snapshot, unsupported_amounts)
 from app.scout.claims import unsupported_claims
 from app.scout.language import detect, t
+from app.scout.picks import budget_overshoot_note, limit_picks, pick_reason, too_many_picks
 from app.scout.catalog import ShopSearch
 from app.scout.evidence import Evidence, normalize
 from app.scout.tools import Tools, catalog_record, catalogue_fields, with_catalogue_note
@@ -193,6 +194,9 @@ the buyer's own link from a seller TechScout has not reviewed; "gaps" are what i
 - When the request cannot be met (its budget or configuration does not exist), say so plainly and quote the
   lowest real prices on the cards, including over_budget cards.
 - Never suggest used, refurbished or open-box items unless the buyer said they accept them.
+- For a needs request, recommend at most three picks (the best cards), each with one clause on why it suits the
+  buyer's stated use; mention other cards only as alternatives. When a pick costs more than an approximate
+  ("around") budget, say by how much and why.
 - If the cards answer the buyer, or "may_search_again" is false: action "finish" and write "message" for the
   buyer in plain language, at most 10 lines (Write every sentence for the buyer in the buyer's own language and style: Arabic script when they wrote in Arabic, Lebanese Arabizi (Arabic in Latin letters, e.g. "shu a7san wa7ad") when they wrote in Arabizi, otherwise English. Shop names, product titles and prices stay as published.): the best options with shop and listed price, what is confirmed and
   what is still open for each, and one suggestion. Mention only prices that are on the cards. Say once that
@@ -391,10 +395,11 @@ class ScoutPipeline:
             ctx.final = fallback_final(request, evidence, tools.leads).model_copy(
                 update=dict(budget_max_usd=plan.budget_max_usd))
             cards = check_offers(ctx.final, evidence, tools.shops, request, scope='listed')
-            text = t('fallback_related', lang) + '\n' + listed_message(plan, cards, self._reach(tools), lang)
+            text = t('fallback_related', lang) + '\n' + listed_message(plan, cards, self._reach(tools), lang,
+                                                                   request.get('text', ''))
             ctx.warnings.append('No listing was reviewed by a verification agent; the answer is a fallback.')
         else:
-            text = listed_message(plan, cards, self._reach(tools), lang)
+            text = listed_message(plan, cards, self._reach(tools), lang, request.get('text', ''))
             text += unreviewed_note(tools.unreviewed, lang)
             if tools.unreviewed:
                 ctx.warnings.append(f'{len(tools.unreviewed)} listing(s) were read but not reviewed in time.')
@@ -406,7 +411,9 @@ class ScoutPipeline:
                     ctx.warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
                 if claims:
                     ctx.warnings.append(CLAIMS_WARNING + '; '.join(claims))
-                if not bad and not claims:
+                if not bad and not claims and too_many_picks(message, cards, plan.kind):
+                    ctx.warnings.append(TOO_MANY_PICKS_WARNING)
+                elif not bad and not claims:
                     # The orchestrator's words introduce the answer; the checked cards below stay authoritative.
                     text = message.rstrip() + '\n\n' + t('checked_listings', lang) + '\n' + text
         text = link_note + text + unchecked_note(tools.unchecked, {c.url.split('?')[0] for c in cards}, lang)
@@ -628,7 +635,8 @@ class ScoutPipeline:
         ctx.final = SimpleNamespace(offers=claims, request_kind=plan.kind, budget_max_usd=plan.budget_max_usd,
                                     question=None,
                                     status='impossible' if plan.status == 'impossible' else 'offers')
-        return check_offers(ctx.final, ctx.evidence, ctx.tools.shops, request, scope='listed')
+        # Needs requests: at most three picks, each with a reason; the rest stay as other options (#477).
+        return limit_picks(check_offers(ctx.final, ctx.evidence, ctx.tools.shops, request, scope='listed'), plan.kind)
 
     def _result(self, ctx, status, message, cards, judgements, fallback, question=None) -> RunResult:
         spend = _spend(ctx.calls)
@@ -671,7 +679,7 @@ def over_budget(cards: list[CheckedOffer]) -> list[CheckedOffer]:
     return sorted(out, key=lambda c: c.price)[:3]
 
 
-def listed_message(plan, cards: list[CheckedOffer], reach, lang: str = 'en') -> str:
+def listed_message(plan, cards: list[CheckedOffer], reach, lang: str = 'en', request_text: str = '') -> str:
     """The buyer's answer, written by code from the checked cards only."""
     lines = []
     if plan.status == 'impossible' and plan.explanation:
@@ -680,10 +688,14 @@ def listed_message(plan, cards: list[CheckedOffer], reach, lang: str = 'en') -> 
     def amount(c: CheckedOffer) -> str:
         return f'{c.currency or ""} {c.price}'.strip() if c.price is not None else 'no price published'
 
+    needs = getattr(plan, 'kind', None) == 'needs'
+
     def row(c: CheckedOffer, with_open=True) -> str:
         variant = f' ({c.variant})' if c.variant and c.variant not in ('Default Title', c.title) else ''
+        reason = pick_reason(c) if needs and c.tier == 'best' else ''
+        why = f'. {t("why_pick", lang)}: {reason}' if reason else ''
         still = f'. Still open: {"; ".join(c.gaps[:3])}' if with_open and c.gaps else ''
-        return f'- {c.shop}: {c.title[:90]}{variant} - {amount(c)}{still}'
+        return f'- {c.shop}: {c.title[:90]}{variant} - {amount(c)}{why}{still}'
 
     confirmed = [c for c in cards if c.tier == 'best' and c.complete and c.condition == 'new']
     unstated = [c for c in cards if c.tier == 'best' and c.complete and c.condition == 'unknown']
@@ -707,7 +719,9 @@ def listed_message(plan, cards: list[CheckedOffer], reach, lang: str = 'en') -> 
     if exact_request and not (confirmed or unstated or other_condition or open_matches) and (alternatives or unavailable):
         lines.append(t('exact_not_found', lang))
     if alternatives:
-        lines.append(t('alternatives_impossible' if plan.status == 'impossible' else 'alternatives', lang))
+        lines.append(t('alternatives_impossible' if plan.status == 'impossible' else
+                       'more_options' if needs and (confirmed or unstated or other_condition or open_matches)
+                       else 'alternatives', lang))
         lines += [row(c) for c in alternatives[:4]]
     if unavailable:
         lines.append(t('unavailable', lang, items='; '.join(f'{c.shop} ({amount(c)})' for c in unavailable[:4])))
@@ -724,5 +738,8 @@ def listed_message(plan, cards: list[CheckedOffer], reach, lang: str = 'en') -> 
     outside = buyer_listing_note(cards, lang)
     if outside:
         lines.append(outside.lstrip('\n'))
+    overshoot = budget_overshoot_note(cards, request_text, lang)
+    if overshoot:
+        lines.append(overshoot)
     lines.append(SCOPE_NOTE if lang == 'en' else t('scope_pipeline', lang))
     return '\n'.join(lines)
