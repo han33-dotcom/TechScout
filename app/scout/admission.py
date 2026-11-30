@@ -168,6 +168,7 @@ EVIDENCE_PAGES = 8              # contact, delivery, FAQ and about pages read be
 QUOTE_CHARS = 160
 DELIVERY_QUOTE_CHARS = 320      # delivery evidence is one sentence or block, up to this long
 COLLECT_MAX_BYTES = 12 * 1024 * 1024   # home pages of large Shopify themes run to several MB
+STORE_API_READ_TIMEOUT_S = 45.0   # some shops build a Store API page of 100 products in ~17 s (#466); still bounded
 CHECKS = ('lebanese', 'currency', 'delivery', 'platform', 'robots', 'products', 'own_stock', 'not_duplicate',
           'not_blocked', 'not_evaluation')
 READABLE = ('shopify', 'woocommerce', 'html')
@@ -791,7 +792,7 @@ class Collector:
         for n in range(1, WOO_LISTING_PAGES + 1):
             url = f'{origin}/wp-json/wc/store/v1/products?per_page=100&page={n}'
             try:
-                page = self.web.get(url, accept='json')
+                page = self.web.get(url, accept='json', timeout=STORE_API_READ_TIMEOUT_S)
                 items = json.loads(page.body)
             except (FetchError, ValueError) as exc:
                 if n == 1:
