@@ -7,7 +7,8 @@ runs A and C back to back; the design order alternates (A first on E01, C first 
 Grading is blind and done afterwards (#309). The expectations files are read only after all 80 runs finish.
 
 Nothing in this folder exists before day 2 except this README. The lock writes `run-lock.json`, and the
-records step writes `runs/`.
+records step writes `runs/`. The #384 live-check protocol (`live-check/README.md`) was added beside it
+before the records, and the #382 manual baseline writes `manual/`.
 
 ## Before you start
 
