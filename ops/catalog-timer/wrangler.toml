@@ -1,0 +1,19 @@
+# Outside timer for the nightly catalogue run (#372). Deploy from this folder:
+#   npx --yes wrangler@4.162.0 deploy
+# The GitHub token is the Worker secret GITHUB_TOKEN, stored with set-token.ps1. Never put it here.
+name = "techscout-catalog-timer"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false          # no public URL: the Worker only runs on its cron
+
+[triggers]
+# 01:17 UTC = 03:17 Beirut in winter (04:17 in summer). GitHub's own cron (47 1 * * *) is the backup.
+crons = ["17 1 * * *"]
+
+[vars]
+REPO = "han33-dotcom/TechScout"
+WORKFLOW = "catalog.yml"
+REF = "main"
+
+[observability]
+enabled = true
