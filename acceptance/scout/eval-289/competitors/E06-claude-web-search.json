@@ -1,0 +1,80 @@
+{
+  "request_id": "E06",
+  "system": "claude-web-search",
+  "captured_at": "2026-11-30T16:03:40Z",
+  "reply_text": "The lowest price I found is about $165 for a used S23 128 GB on eBay. That’s for a US-model phone from a US seller, though, and I couldn’t find any current listings in Lebanon to compare against.\n\nCheapest options I found (USD):\n\neBay, used, about $165–180. A pre-owned unlocked Phantom Black 128 GB was listed at $165 with free shipping, and another at $178.76, also with free shipping. Avoid the $164 listing, which notes screen distortion. A cheap price often means a damaged screen, so read each listing carefully. [25+ Samsung Galaxy S23 128GB for sale +2](https://www.ebay.com/b/Samsung-Galaxy-S23-128GB/9355/bn_7121183539)\nSwappa, about $181. The cheapest listing was a Fair-condition AT&T model for $181. Swappa checks listings, which makes it somewhat safer than random eBay sellers. [swappa](https://swappa.com/listings/samsung-galaxy-s23)\nBack Market, refurbished, about $230–245. A Fair-condition T-Mobile-locked unit was $230, and a Fair unlocked Green was $243. You pay more, but refurbished phones come with a warranty. A carrier-locked phone may not work on Lebanese SIMs, so get an unlocked one. [backmarket](https://www.backmarket.com/en-us/p/samsung-galaxy-s23-128-gb-phantom-black-t-mobile/82b68f6d-8869-4e77-9a0b-124851b488d3)[backmarket](https://www.backmarket.com/en-us/p/samsung-galaxy-s23-128-gb-green-unlocked/0632fd5c-4829-41da-a95f-9f74c18065ea)\nReebelo, refurbished, about $237. A Good-condition unlocked Phantom Black was $237.48. [reebelo](https://reebelo.com/collections/samsung-galaxy-s23)\nWalmart or Target, restored, about $260–270. Walmart had a restored “Like New” unlocked unit for $259.99. [walmart](https://www.walmart.com/ip/Restored-Samsung-Galaxy-S23-5G-S911U-Fully-Unlocked-128GB-Phantom-Black-Refurbished/1659263900?conditionGroupCode=2)\n\nBefore buying from Beirut:\n\nMost of these sellers only ship within the US. You’d need a forwarding service such as Aramex Shop & Ship or similar, which adds shipping and possibly customs fees. That can easily erase the $50–80 gap between a used eBay phone and a refurbished one with a warranty.\nChoose “Unlocked” (model SM-S911U1), not a carrier-locked phone.\nI couldn’t find current S23 listings on Lebanese sites like OpenSooq. It’s worth checking OLX/Dubizzle Lebanon and Facebook Marketplace in Beirut. After shipping costs, a local used phone that you can inspect in person might be the better deal.\n\nListing prices change daily, so treat these as a guide rather than exact current prices.",
+  "offers": [
+    {
+      "shop": "eBay",
+      "title": "pre-owned unlocked Phantom Black 128 GB",
+      "price": "165",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": "used",
+      "url": "https://www.ebay.com/b/Samsung-Galaxy-S23-128GB/9355/bn_7121183539"
+    },
+    {
+      "shop": "Swappa",
+      "title": "Fair-condition AT&T model",
+      "price": "181",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": "Fair",
+      "url": "https://swappa.com/listings/samsung-galaxy-s23"
+    },
+    {
+      "shop": "Back Market",
+      "title": "Fair-condition T-Mobile-locked unit",
+      "price": "230",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": "refurbished, Fair",
+      "url": "https://www.backmarket.com/en-us/p/samsung-galaxy-s23-128-gb-phantom-black-t-mobile/82b68f6d-8869-4e77-9a0b-124851b488d3"
+    },
+    {
+      "shop": "Back Market",
+      "title": "Fair unlocked Green",
+      "price": "243",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": "refurbished, Fair",
+      "url": "https://www.backmarket.com/en-us/p/samsung-galaxy-s23-128-gb-green-unlocked/0632fd5c-4829-41da-a95f-9f74c18065ea"
+    },
+    {
+      "shop": "Reebelo",
+      "title": "Good-condition unlocked Phantom Black",
+      "price": "237.48",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": "refurbished, Good",
+      "url": "https://reebelo.com/collections/samsung-galaxy-s23"
+    },
+    {
+      "shop": "Walmart",
+      "title": "restored Like New unlocked unit",
+      "price": "259.99",
+      "currency": "USD",
+      "stock_claim": null,
+      "condition_claim": "restored, Like New",
+      "url": "https://www.walmart.com/ip/Restored-Samsung-Galaxy-S23-5G-S911U-Fully-Unlocked-128GB-Phantom-Black-Refurbished/1659263900?conditionGroupCode=2"
+    }
+  ],
+  "links": [
+    "https://www.ebay.com/b/Samsung-Galaxy-S23-128GB/9355/bn_7121183539",
+    "https://swappa.com/listings/samsung-galaxy-s23",
+    "https://www.backmarket.com/en-us/p/samsung-galaxy-s23-128-gb-phantom-black-t-mobile/82b68f6d-8869-4e77-9a0b-124851b488d3",
+    "https://www.backmarket.com/en-us/p/samsung-galaxy-s23-128-gb-green-unlocked/0632fd5c-4829-41da-a95f-9f74c18065ea",
+    "https://reebelo.com/collections/samsung-galaxy-s23",
+    "https://www.walmart.com/ip/Restored-Samsung-Galaxy-S23-5G-S911U-Fully-Unlocked-128GB-Phantom-Black-Refurbished/1659263900?conditionGroupCode=2"
+  ],
+  "screenshot": null,
+  "fact_checks": [
+    {
+      "url": "https://www.ebay.com/b/Samsung-Galaxy-S23-128GB/9355/bn_7121183539",
+      "checked_at": "2026-11-30T16:03:51Z",
+      "page_price": "category page with many listings; first prices shown US $339.88 to US $379.88 and US $199.99; the $165 listing was not identifiable",
+      "page_stock": null,
+      "lebanese_shop": false
+    }
+  ]
+}
