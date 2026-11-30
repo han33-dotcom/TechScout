@@ -5,7 +5,7 @@ fresh reservation before dispatch. Uncertain attempts retain their entire bound.
 """
 from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from decimal import Decimal
 import math
 from hashlib import sha256
@@ -43,6 +43,8 @@ class Charge:
         return sum((money(v) for v in (self.provider, self.gateway, self.payment, self.byok)), Decimal(0))
 
 
+DISCOVERY_WEEKLY_SEARCHES = 100   # #434: about 50-100 searches a week across Brave and SerpAPI
+
 # fetch attempts, paid attempts, active worker milliseconds, USD, all external calls
 LIMITS = {
     'project': (None, None, None, '500', None),
@@ -54,6 +56,8 @@ LIMITS = {
     # Seller catalogue page reads (#324): retrieval only, never paid, no time cap.
     'catalogue': (25_000, 0, None, '0', 25_000),              # per UTC day, daily refreshes (~10,000; heavy days more, #354)
     'catalogue:catch-up': (100_000, 0, None, '0', 100_000),   # once, all catch-up passes (~50,000-80,000)
+    # Weekly shop discovery (#434): paid web and map searches per ISO week, every engine counted as a call.
+    'discovery': (None, DISCOVERY_WEEKLY_SEARCHES, None, '1', DISCOVERY_WEEKLY_SEARCHES),
 }
 KINDS = {'model', 'search', 'retrieval', 'embedding', 'work', 'worker'}
 
@@ -61,7 +65,15 @@ KINDS = {'model', 'search', 'retrieval', 'embedding', 'work', 'worker'}
 #   2  jobs, attempts and scopes stored as rows
 #   3  catalogue jobs; their page reads are "booked" attempts (one entry per request, settled at
 #      booking), counted by every client's per-shop limits. Older clients still count them.
+#   3+ discovery jobs (#434): searches reserved like any paid call, counted in a weekly
+#      ``discovery:<ISO week>`` scope; nothing else about the stored format changes.
 POLICY_VERSION = 3
+
+
+def iso_week(day: str) -> str:
+    """``2026-11-30`` -> ``2026-W49``: the scope key of a discovery week."""
+    year, week, _ = date.fromisoformat(day).isocalendar()
+    return f'{year}-W{week:02d}'
 
 
 @dataclass(frozen=True)
@@ -188,7 +200,8 @@ class Ledger:
             state.update(project=self.project, blocked=False, scopes={}, jobs={}, attempts={}, credits={})
 
     def open_job(self, job_id, kind='buyer', *, international=False, envelope=None):
-        if not isinstance(job_id, str) or not job_id.strip() or kind not in {'buyer', 'bootstrap', 'maintenance'}:
+        if (not isinstance(job_id, str) or not job_id.strip()
+                or kind not in {'buyer', 'bootstrap', 'maintenance', 'discovery'}):
             raise ValueError('A stable job ID and supported job kind are required')
         if type(international) is not bool:
             raise ValueError('International opt-in must be explicit')
@@ -209,6 +222,8 @@ class Ledger:
                 day = datetime.fromtimestamp(now, timezone.utc).date().isoformat()
                 jobs[job_id] = dict(kind=kind, international=international, day=day,
                                     started=now, cancelled=False, final=False)
+                if kind == 'discovery':
+                    jobs[job_id]['week'] = iso_week(day)
                 if envelope is not None:
                     jobs[job_id]['envelope'] = envelope
         return Job(self, job_id)
@@ -301,6 +316,8 @@ class Ledger:
         keys = [('project', 'project')]
         if job['kind'] == 'buyer':
             keys.append(('buyer:' + job_id, 'buyer'))
+        elif job['kind'] == 'discovery':
+            keys.append(('discovery:' + job['week'], 'discovery'))
         else:
             base = job['kind'] + (':' + job['day'] if job['kind'] == 'maintenance' else '')
             keys.append((base, job['kind']))
@@ -334,6 +351,8 @@ class Ledger:
                 raise BudgetDenied('Run deadline includes final verification and writer')
             if job['kind'] == 'maintenance' and datetime.fromtimestamp(now, timezone.utc).date().isoformat() != job['day']:
                 raise BudgetDenied('A new UTC maintenance day requires a new job ID')
+            if job['kind'] == 'discovery' and iso_week(datetime.fromtimestamp(now, timezone.utc).date().isoformat()) != job['week']:
+                raise BudgetDenied('A new ISO week requires a new discovery job ID')
             if job['kind'] == 'maintenance':
                 days = {key for key, usage in state['scopes'].matching_items(entries.c.key.startswith('maintenance:'))
                         if key.startswith('maintenance:') and key.count(':') == 1 and any(map(Decimal, usage))}
