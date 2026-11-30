@@ -1,7 +1,7 @@
 """The buyer's language for the lines code writes itself (#287).
 
 The model answers in the buyer's language when it writes the summary. Code writes the answer when the
-summary is replaced (it named an unverified amount), when the pipeline's template writes it, and on every
+summary is replaced (it named an unverified amount or claim), when the pipeline's template writes it, and on every
 fallback. Those fixed lines come from this table in English, Arabic or Arabizi (Lebanese Arabic in Latin
 letters), chosen from the request text. Shop titles and the checker's per-offer details stay as published.
 """

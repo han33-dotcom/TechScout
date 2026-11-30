@@ -28,6 +28,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.scout.catalog import ShopSearch, score
+from app.scout.claims import unsupported_claims
 from app.scout.language import detect, has_scope_note, t
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
@@ -36,6 +37,7 @@ from app.scout.verify import (CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim,
 from app.scout.web import SafeWeb
 
 PROMPT_VERSION = 'scout-4'
+CLAIMS_WARNING = 'The model summary made claims the checked offers do not support: '
 MAX_DATA_BYTES = 88_000
 
 
@@ -303,8 +305,12 @@ class ScoutAgent:
         offers = check_offers(final, evidence, shops, request, scope=self.scope)
         message = final.message
         bad = unsupported_amounts(message, offers, request, evidence)
+        claims = unsupported_claims(message, offers, request, evidence, shops)
         if bad:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
+        if claims:
+            warnings.append(CLAIMS_WARNING + '; '.join(claims))
+        if bad or claims:
             message = deterministic_message(final, offers, detect(request.get('text')))
         if self.scope == 'listed':
             message = with_contract_notes(message, offers, detect(request.get('text')))
