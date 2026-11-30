@@ -56,6 +56,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.accounting import SHOP_LIMITS, BudgetDenied, Charge
 from app.scout import shops as shop_dir
 from app.scout.catalog_health import LABEL, GitHub
+from app.scout.catalog_refresh import LEDGER_STATUS
 from app.scout.catalog_store import ENV as CATALOG_ENV, CatalogStore, as_utc, parse_time, redact, utcnow
 from app.scout.pages import jsonld_products, offers_of, parse_html
 from app.scout.web import LEDGER_CODES, FetchError, SafeWeb, same_site
@@ -103,6 +104,12 @@ READ_FAILURES = frozenset({'failed', 'rate_limited', 'blocked'})   # read_status
 # The catalogue's own wording for a refused read (catalog_refresh.Stop reasons and SafeWeb FetchError reasons).
 REFUSAL_TEXT = re.compile(r'answered (?:401|403|429)\b|\((?:401|403|429)\)|\bRATE_LIMITED\b|\bRESTING\b|'
                           r'\bBOT_CHALLENGE\b|bot challenge|slow down', re.IGNORECASE)
+# The shared ledger refused the catalogue's reads (its catalogue allowance ran out): catalog_refresh ends the
+# shop with status "budget" and this wording in its reason. Our own limit, not a shop problem.
+LEDGER_STOP_STATUS = LEDGER_STATUS['BUDGET']
+LEDGER_STOP_TEXT = re.compile(r'\bshared ledger refused the read\b', re.IGNORECASE)
+LEDGER_STOP_REASON = ("the shared ledger's catalogue allowance ran out during the alerted run (our own limit, "
+                      'not a shop problem)')
 # Reads our own rules stopped before the shop could answer: they show nothing about the shop.
 NOT_SENT = frozenset({'ROBOTS', 'DENIED_PATH', 'HOST_CAP', 'RUN_CAP', 'BAD_URL', 'DEADLINE'}) | LEDGER_CODES
 RUNNER_REFUSAL = 'refused_from_runner'   # the outcome action of that case
@@ -620,6 +627,35 @@ def read_failure(alert: Alert, facts: dict) -> bool:
     if alert.check in ('row_count', 'priced_share'):
         return run_refusal(facts)
     return False
+
+
+# ---- alerts our own ledger caused ------------------------------------------------------------------------
+def alerted_shop(store: CatalogStore | None, alert: Alert) -> dict | None:
+    """The shop's record in the alerted run (status, counts, our reader's reason), read as catalogue_facts
+    reads it; None without a store, a run id or that run."""
+    if store is None or not alert.run_id or alert.shop_id is None:
+        return None
+    run = store.run(alert.run_id)
+    return (run['shops'].get(alert.shop_id) or {}) if run is not None else None
+
+
+def ledger_stopped(alert: Alert, store: CatalogStore | None) -> bool:
+    """The alert comes from the shared ledger refusing the catalogue's reads, not from the shop: a
+    ``read_status`` alert whose value is ``budget``, or a row or price share alert whose alerted run records
+    the shop with status ``budget`` or a reason saying the ledger refused the read. Run data that cannot be
+    read leaves the alert to the usual path."""
+    if alert.check == 'read_status':
+        return str(alert.value or '').strip().lower() == LEDGER_STOP_STATUS
+    if alert.check not in ('row_count', 'priced_share'):
+        return False
+    try:
+        shop = alerted_shop(store, alert)
+    except Exception:  # noqa: BLE001 - unknown: the usual path applies
+        return False
+    if not shop:
+        return False
+    status = str(shop.get('status') or '').strip().lower()
+    return status == LEDGER_STOP_STATUS or bool(LEDGER_STOP_TEXT.search(str(shop.get('reason') or '')))
 
 
 def last_good_read(store: CatalogStore | None, alert: Alert, now: datetime) -> dict | None:
@@ -1199,6 +1235,8 @@ class Repairer:
             return Outcome(alert, 'skipped', 'the shop is already disabled')
         if alert.check == 'run_deadline':
             return Outcome(alert, 'skipped', 'a run deadline alert is not a shop registry problem')
+        if ledger_stopped(alert, self.store):   # before any GitHub call, ledger job, shop read or model call
+            return Outcome(alert, 'skipped', LEDGER_STOP_REASON)
         if self.store is None and not (self.no_catalogue and self.dry_run):
             return Outcome(alert, 'skipped', 'no catalogue database: the evaluation lock state is unknown')
         if self.store is not None:

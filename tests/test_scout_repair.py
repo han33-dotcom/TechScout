@@ -934,6 +934,82 @@ class Skips(RepairCase):
         self.assertNotIn('push', self.git.names())
 
 
+# ---- alerts our own ledger caused ------------------------------------------------------------------------
+LEDGER_REFUSED = 'product page: the shared ledger refused the read: catalogue:2026-11-30 exhausted: fetches'
+
+
+class LedgerStops(RepairCase):
+    """Run 20261130T014544Z-94156b: the shared ledger's catalogue allowance for the day ran out mid-run and
+    eight shops ended with status ``budget``. Those alerts are our own limit, not shop problems: they are
+    skipped before any GitHub call, ledger job, shop read or model call."""
+
+    def ledger_run(self, **shops) -> str:
+        return publish(self.store, Path(self.tmp) / 'ledger-run', NOW - timedelta(minutes=30), shops)
+
+    @staticmethod
+    def alert_in(run_id, shop, check, value) -> repair.Alert:
+        return repair.parse_alert(json.dumps(dict(shop_id=shop, check=check, value=value, run_id=run_id)))
+
+    def assertLedgerSkip(self, alert):
+        out = self.repairer([DISABLE]).handle(alert)
+        self.assertEqual((out.status, out.reason), ('skipped', repair.LEDGER_STOP_REASON))
+        self.assertEqual((self.ledger.opened, self.job.reserved, self.provider.seen, self.shops.seen), ([], [], [], []))
+        self.assertEqual((self.github.posted, self.github.created, self.git.commands), ([], [], []))
+        self.assertEqual((out.public()['model_calls'], out.public()['shop_requests'], out.job), (0, 0, None))
+        self.assertEqual(self.registry_text(), REGISTRY)
+
+    def assertUsualPath(self, alert):
+        out = self.repairer([step('no_safe_fix', 'One short night; it usually clears.')]).handle(alert)
+        self.assertEqual(out.status, 'commented', out.reason)
+        self.assertEqual(len(self.ledger.opened), 1)
+        self.assertEqual(len(self.provider.seen), 1)
+        self.assertTrue(self.shops.seen)
+        self.assertEqual(len(self.github.posted), 1)
+        return out
+
+    def test_a_budget_read_status_is_skipped(self):
+        run_id = self.ledger_run(alpha=(10, 4, 'budget', LEDGER_REFUSED))
+        self.assertLedgerSkip(self.alert_in(run_id, 'alpha', 'read_status', 'budget'))
+
+    def test_a_size_alert_of_a_shop_the_ledger_stopped_is_skipped(self):
+        run_id = self.ledger_run(alpha=(10, 2, 'budget', LEDGER_REFUSED),
+                                 fortress=(12, 3, 'failed', 'BUDGET: the shared ledger refused the read: '
+                                                            'project exhausted: fetches'))
+        for alert in (self.alert_in(run_id, 'alpha', 'row_count', 2),          # status budget
+                      self.alert_in(run_id, 'alpha', 'priced_share', 20.0),
+                      self.alert_in(run_id, 'fortress', 'row_count', 3)):      # the ledger's refusal in the reason
+            with self.subTest(shop=alert.shop_id, check=alert.check):
+                self.assertLedgerSkip(alert)
+
+    def test_a_size_alert_with_an_ordinary_reason_takes_the_usual_path(self):
+        # "budget" in our reader's own page-budget note is not a ledger refusal.
+        run_id = self.ledger_run(alpha=(10, 2, 'ok', 'daily page budget of 400 reached; the rest is read on later days'))
+        out = self.assertUsualPath(self.alert_in(run_id, 'alpha', 'row_count', 2))
+        self.assertEqual(self.ledger.opened[0][1], 'maintenance')
+        self.assertNotEqual(out.reason, repair.LEDGER_STOP_REASON)
+
+    def test_a_failed_read_status_is_handled_as_before(self):
+        run_id = self.ledger_run(alpha=(0, 0, 'failed', 'page 1: HTTP_4XX: the shop answered 403'))
+        self.assertUsualPath(self.alert_in(run_id, 'alpha', 'read_status', 'failed'))
+
+    def test_run_data_that_cannot_be_read_keeps_the_usual_path(self):
+        run_id = self.ledger_run(alpha=(10, 2, 'budget', LEDGER_REFUSED))
+        with mock.patch.object(self.store, 'run', side_effect=RuntimeError('database down')):
+            self.assertUsualPath(self.alert_in(run_id, 'alpha', 'row_count', 2))
+
+    def test_the_rule(self):
+        run_id = self.ledger_run(alpha=(10, 2, 'budget', LEDGER_REFUSED), fortress=(12, 3, 'ok', None))
+        stopped = repair.ledger_stopped
+        self.assertTrue(stopped(self.alert_in(None, 'alpha', 'read_status', 'budget'), None))   # no run data needed
+        self.assertFalse(stopped(self.alert_in(run_id, 'alpha', 'read_status', 'failed'), self.store))
+        self.assertFalse(stopped(self.alert_in(run_id, 'fortress', 'row_count', 3), self.store))
+        self.assertFalse(stopped(self.alert_in(None, 'alpha', 'row_count', 2), self.store))      # no run id
+        self.assertFalse(stopped(self.alert_in(run_id, 'alpha', 'row_count', 2), None))         # no database
+        self.assertFalse(stopped(self.alert_in('unknown-run', 'alpha', 'row_count', 2), self.store))
+        self.assertFalse(stopped(self.alert_in(run_id, None, 'run_deadline', 'unfinished'), self.store))
+        self.assertEqual(repair.LEDGER_STOP_STATUS, 'budget')
+
+
 # ---- a pushed branch whose pull request was not opened ---------------------------------------------------
 def refused(code=403):
     return urllib.error.HTTPError('https://api.github.com/repos/example/repo/pulls', code, 'refused', {}, None)

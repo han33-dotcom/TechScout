@@ -26,6 +26,10 @@ triggers stay off until the repository variable `CATALOG_REPAIR_ENABLED` is `tru
 
 The agent skips:
 - whole-run alerts (`run_deadline`, or `shop_id` null), unknown shops and shops already disabled;
+- alerts caused by our own shared ledger running out of catalogue allowance, not by the shop: a
+  `read_status` of `budget`, or a `row_count` or `priced_share` alert whose alerted run records the shop
+  with status `budget` or a reason saying the ledger refused the read. They are skipped before any
+  ledger job, shop read or model call, so they cost nothing and use none of the day's attempts;
 - an alert that already has a repair pull request (open or closed) or a repair comment on the issue. A
   pushed repair branch with no pull request does not count: see "Pushed but no pull request" below;
 - a shop and check that already have an open repair pull request from an earlier run, or one a person
