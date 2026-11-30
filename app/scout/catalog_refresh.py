@@ -76,6 +76,7 @@ BOOK_BLOCK = 10                  # requests booked in the ledger per transaction
 BOOK_SECONDS = 60                # time bound booked per request (the longest read timeout)
 LEDGER_WAIT_S = 120.0            # wait this long for a busy shop limit in the ledger before giving up
 LEDGER_RETRY_S = 5.0
+LEDGER_POOL_RETRY_S = 0.5        # pause before asking again after no ledger connection was free (#400)
 LOCK_CHECK_S = 60.0              # how often a running refresh asks whether an evaluation lock started
 LEDGER_STATUS = {'BUDGET': 'budget', 'LEDGER': 'failed', 'LEDGER_BUSY': 'rate_limited', 'EVAL_LOCK': 'stopped'}
 
@@ -696,7 +697,12 @@ class LedgerBooking:
     ledger entry each, so a shop reading one page every 2 s takes the ledger lock about every 20 s. A shop
     limit that is busy (other clients' reads of the same shop) is waited out for up to LEDGER_WAIT_S; an
     exhausted budget stops the shop (status ``budget``) and keeps what it read. Every LOCK_CHECK_S the
-    evaluation lock is asked again; a lock that started stops the refresh (status ``stopped``)."""
+    evaluation lock is asked again; a lock that started stops the refresh (status ``stopped``).
+
+    Every shop thread shares one connection pool, and bookings run one at a time on the ledger's row
+    lock, so at the start of a run most threads wait for a connection. A pool checkout that times out
+    (``sqlalchemy.exc.TimeoutError``) has sent no SQL, so it is asked again, like a busy shop limit,
+    for up to ``wait_s`` (#400); it never books twice."""
 
     def __init__(self, ledger, run_id: str, shops: list, *, catch_up: bool, block: int = BOOK_BLOCK,
                  seconds: float = BOOK_SECONDS, lock_check: Callable[[], dict | None] | None = None,
@@ -734,6 +740,7 @@ class LedgerBooking:
                                               'the catalogue stops until it ends')
 
     def _refill(self, entry: _ShopBooking) -> None:
+        from sqlalchemy.exc import TimeoutError as PoolTimeout
         from app.accounting import BudgetDenied
         self._check_lock()
         give_up = self.clock() + self.wait_s
@@ -750,6 +757,14 @@ class LedgerBooking:
                 if self.clock() >= give_up:
                     raise FetchError('LEDGER_BUSY', "the shop's shared request limit stayed busy") from None
                 self.sleep(LEDGER_RETRY_S)
+                continue
+            except PoolTimeout:
+                # No connection was free (the checkout gives up before any SQL is sent), so nothing was
+                # opened or booked: ask again. Other threads are booking meanwhile (#400).
+                if self.clock() >= give_up:
+                    raise FetchError('LEDGER', 'the shared ledger could not be reached (TimeoutError): '
+                                               f'no ledger connection was free for {self.wait_s:.0f} s') from None
+                self.sleep(LEDGER_POOL_RETRY_S)
                 continue
             except Exception as exc:  # noqa: BLE001 - no booking, no request
                 raise FetchError('LEDGER', f'the shared ledger could not be reached ({type(exc).__name__})') from None
