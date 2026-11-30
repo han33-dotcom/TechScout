@@ -78,13 +78,19 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_local_stack.py
 
-  # The shop admission contract (#310, AGENTS.md Shop directory rule): a shop added to
-  # config/scout-shops.json needs a passing evidence record in config/shop-admission/ and "trial": true,
-  # and every quote in it must still be on the shop's page (a few polite reads per added shop). A shop
-  # leaving trial needs a passing first read and spot-check. Registry changes without additions pass.
+  # The shop admission contract (#310, #402, AGENTS.md Shop directory rule): a shop added to
+  # config/scout-shops.json needs a passing evidence record in config/shop-admission/ and "trial": true.
+  # The product count is recounted from the record's priced items, and every quote and a few recorded
+  # products must still be on the shop's pages (a few polite reads per added shop). A waiver in
+  # approved.json is checked against its shop-review issue (read-only token) and the team logins. A shop
+  # leaving trial needs a passing first read and a spot-check of at least 15 pages. Trial shops past
+  # 14 days are flagged as warnings. Registry changes without additions pass.
   shop-admission:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,4 +103,6 @@ jobs:
       - name: Admission contract for added shops
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: python -m app.scout.admission ci --base "$BASE_SHA" --live
