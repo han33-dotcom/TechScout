@@ -91,6 +91,27 @@ Run from outside against https://18-199-4-148.sslip.io on commit `f03f758`:
 | Catalogue | fetched from the store at start-up (latest run, not pinned) |
 | Shops from the AWS address | 37 requests to 12 shops, none blocked, failed or slow |
 
+## Deploying from GitHub
+
+`.github/workflows/demo-deploy.yml` ("Deploy demo") deploys `main` to the server. The rules:
+
+1. **Automatic after CI.** When CI passes on a push to `main` that changes `app/`, `config/`,
+   `requirements.txt`, `Dockerfile` or `ops/aws-demo/`, the image is built, pushed and released, and the
+   workflow checks that the page is back (HTTPS, asking for the passcode). Docs-only and evaluation-only
+   changes don't deploy. A failed CI run never deploys.
+2. **Freeze.** A file `ops/aws-demo/FROZEN` on `main` (one line saying why and until when) stops automatic
+   deploys. Freeze before the 5 December presentation and grading session, during an evaluation lock,
+   and whenever the demo must not change; delete the file to unfreeze.
+3. **Manual run.** Actions → Deploy demo → Run workflow deploys `main` now, even when frozen. To roll
+   back, enter an earlier `image_tag` (the short commit id of a good deploy); the image is not rebuilt.
+4. **Access.** GitHub signs in to AWS with a short-lived OIDC token. The role
+   `techscout-demo-github-deploy` trusts only this repository's `demo` environment and can only push the
+   demo image and run the deploy script on the demo server. No AWS keys are stored in GitHub.
+5. **Secrets** are not touched by deploys. They stay in Parameter Store and change only through
+   `deploy.py secrets` (Mohammad) or Hassan's write-only user (the two database URLs).
+6. **One deploy at a time.** Deploys queue; a running deploy is never cancelled. A deploy restarts the
+   container, which ends any search in progress, so don't merge demo changes while someone is presenting.
+
 ## Checks before the demo
 
 - [ ] The page loads over HTTPS and asks for the passcode; a wrong passcode is refused.

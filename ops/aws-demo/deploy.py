@@ -101,6 +101,9 @@ def push(profile) -> str:
     for tag in (commit, 'latest'):
         subprocess.run(['docker', 'push', '-q', f'{uri}:{tag}'], check=True)
     print(f'pushed {uri}:{commit}')
+    # The GitHub workflow releases exactly the image it just built (var/ is git-ignored).
+    (ROOT / 'var').mkdir(exist_ok=True)
+    (ROOT / 'var' / '.last-image').write_text(f'{uri}:{commit}', encoding='utf-8')
     return f'{uri}:{commit}'
 
 
