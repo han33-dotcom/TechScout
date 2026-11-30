@@ -137,9 +137,8 @@ def run_remote(profile, instance: str, commands: list[str]) -> None:
 def release(profile, image: str | None) -> None:
     instance, ip = server(profile)
     host = ip.replace('.', '-') + '.sslip.io'
-    script = (Path(__file__).parent / 'server-deploy.sh').read_text(encoding='utf-8').replace('
-', '
-')
+    # A Windows checkout may hold CRLF line endings, which bash on the server rejects.
+    script = (Path(__file__).parent / 'server-deploy.sh').read_text(encoding='utf-8').replace('\r\n', '\n')
     run_remote(profile, instance, [
         "cat > /opt/techscout-deploy.sh <<'TECHSCOUT_EOF'", script.rstrip('\n'), 'TECHSCOUT_EOF',
         f'bash /opt/techscout-deploy.sh {image or image_uri(profile) + ":latest"} {host}'])
