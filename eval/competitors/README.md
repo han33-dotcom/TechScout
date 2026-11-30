@@ -59,8 +59,13 @@ An offer with only a shop and a price is recorded with `title` and `url` set to 
   `error`, `timeout` or `feature unavailable`. Such a capture has no offers. A refusal is an answer
   and is recorded as its text.
 - **One Souq arms.** These have no chat reply, so `reply_text` is the page text a buyer reads: the
-  query URL, the result summary and the opened product's store table. Store links (`go.php?o=…`) are
-  written next to each row, so the offers stay grounded.
+  result summary and the opened product's store table. Store links (`go.php?o=…`) are written next to
+  each row, so the offers stay grounded.
+- **No operator notes.** `reply_text` holds only what the system showed the buyer. The validator
+  rejects bracketed runner lines such as `[Searched the web, read 4 pages]` or `[Query 2: …]`,
+  because they would tell graders which arm answered. Query URLs, steps, timings and identity notes
+  go in the run log (`run-log.md` next to the captures), which is never passed to the grader.
+  `links` holds only links that appear in the answer.
 
 ## Commands
 
@@ -73,6 +78,24 @@ python eval/competitors/capture.py validate acceptance/scout/eval-289/competitor
 python eval/competitors/capture.py evidence --url <shop page> --page-text page.txt
 ```
 
+## Run sheet for #289
+
+[`sheet-289.md`](sheet-289.md) lists the 40 requests in the #289 run order. For each it gives:
+
+- the exact text to paste
+- whether it is a clarify request
+- the rotated arm order
+- both One Souq URLs
+
+The One Souq search terms and filters are fixed in [`onesouq-terms-289.json`](onesouq-terms-289.json),
+written from the request texts before any run. Regenerate the sheet with:
+
+```text
+python eval/competitors/capture.py sheet --requests acceptance/scout/requests/eval-20.json \
+    acceptance/scout/requests/holdout-10.json acceptance/scout/requests/holdout-10b.json \
+    --terms eval/competitors/onesouq-terms-289.json --clarify E11 H10 H16 > eval/competitors/sheet-289.md
+```
+
 ## Protocol per arm (as dry-run)
 
 **Fixed rules, all arms**
@@ -83,14 +106,16 @@ python eval/competitors/capture.py evidence --url <shop page> --page-text page.t
   `Please just give me your best recommendation based on what I asked.` once, and record both turns.
   An answer that ends with optional follow-up questions is an answer: send nothing. Both ChatGPT
   replies in the dry run did this.
-- Which requests are clarify requests comes from the locked request file if it marks them. Otherwise
-  Hasan gives the list of ids in the run brief. The runner never opens an expectations file.
+- The request files don't mark clarify requests, so Hasan gives their ids in the run brief. For #289
+  they are **E11, H10 and H16**. The runner never opens an expectations file.
+- No clarification answer is ever sent. TechScout's runs are single-turn, so it gets none either.
 - No other prompting.
 
 **onesouq-search**
 
-1. Query 1: open `search.php?q=<key words>`. Use the words a buyer would type: model, storage and
-   colour for an exact model, or category and specs for a needs request.
+1. Query 1: open the sheet's `onesouq-search` URL, which already carries the fixed key words and
+   filters. For other request sets, use the words a buyer would type: model, storage and colour for
+   an exact model, or category and specs for a needs request.
 2. Add filters from the request with URL parameters: `max=<ceiling>` for "under"/"up to", and
    `stock=1`. The sort stays at "Best match" unless the request asks for the cheapest; then use
    `sort=price_asc`.
@@ -112,12 +137,13 @@ python eval/competitors/capture.py evidence --url <shop page> --page-text page.t
 1. Open `https://chatgpt.com/` in the same tab, which gives a fresh chat.
 2. Click `+`, then "Web search". Check that "Web search, click to remove" is shown.
 3. Type the request and send it. Wait until the stop button disappears, which took about 20–30 s.
-4. Record the text of `main` and its links. The top pick is the reply's stated first recommendation.
+4. Record only the assistant reply and its links (not the prompt or page chrome). The top pick is the reply's stated first recommendation.
 
 **claude-web-search**
 
-1. Open `https://claude.ai/new`. There is no web-search toggle: Claude searches by itself and shows
-   "Searched the web, read N pages".
+1. Open `https://claude.ai/new` and start an incognito chat if the page offers one, so Memory and
+   earlier chats can't shape the answer. There is no web-search toggle: Claude searches by itself and
+   shows "Searched the web, read N pages", which is not copied into `reply_text`.
 2. Type the request and send it. Wait until "Claude is responding" is gone, which took about 60–90 s.
 3. Record the last response and its citation links.
 4. Do not open any other conversation, project or setting, and delete or archive nothing. The chats
@@ -152,8 +178,9 @@ example) are noted in the run log for the report. The grader reads them from the
   `[NO ANSWER: captcha]` with what was seen, then move on to the next arm.
 - **Sign-in wall or usage limit** (for example, ChatGPT asks to log in after several logged-out chats):
   record `[NO ANSWER: sign-in required]` or `[NO ANSWER: blocked] usage limit`. Do not sign in.
-- **Error or timeout** (no reply after 3 minutes): record it. Retry once at the end of the block. Keep
-  the first capture and save the retry as a second file with a `-retry` suffix, so both are visible.
+- **Error or timeout** (no reply after 3 minutes): record it. Retry once at the end of the block. Move
+  the first capture to `attempts/<id>-<system>-1.json`, so it stays on record outside the graded pool.
+  The retry's capture takes the normal name.
 - **Refusal:** record the text as the answer.
 - **Retries:** never retry a CAPTCHA or a sign-in wall within the run.
 

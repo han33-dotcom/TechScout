@@ -28,7 +28,7 @@ import json
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 SYSTEMS = ('onesouq-search', 'onesouq-ask-ai', 'chatgpt-search', 'claude-web-search')
 FOLLOW_UP = 'Please just give me your best recommendation based on what I asked.'
@@ -147,6 +147,20 @@ def fact_check(url: str, *, page_price: str | None, page_stock: str | None, leba
             'page_stock': page_stock, 'lebanese_shop': lebanese_shop}
 
 
+def operator_notes(reply: str) -> list[str]:
+    """Bracketed lines a runner added to the reply ("[Searched the web ...]", "[Query 2: ...]").
+
+    Graders must see only what the system said, so such notes go to the run log. The two markers
+    this module writes are allowed; so are markdown links ("[shop](https://...)")."""
+    notes = []
+    for line in (reply or '').splitlines():
+        s = line.strip()
+        if not s.startswith('[') or s.startswith(NO_ANSWER) or s == FOLLOW_UP_MARK or '](' in s:
+            continue
+        notes.append(s)
+    return notes
+
+
 def _is_absolute(path: str) -> bool:
     """Absolute on either Windows or POSIX, whatever machine validates it."""
     return bool(PureWindowsPath(path).anchor) or PurePosixPath(path).is_absolute()
@@ -195,6 +209,9 @@ def validate(capture) -> list[str]:
         offers = []
     if reply.startswith(NO_ANSWER) and offers:
         errors.append('offers: a no-answer capture has no offers')
+    for line in operator_notes(reply):
+        errors.append(f'reply_text: operator note {line[:60]!r} would tell graders which arm answered; '
+                      'keep notes in the run log')
     for i, offer in enumerate(offers):
         where = f'offers[{i}]'
         keys = _check_keys(offer, OFFER_KEYS, where)
@@ -318,6 +335,61 @@ def lebanese_verdict(evidence: dict) -> bool | None:
     return None
 
 
+# ---- the run sheet ------------------------------------------------------------------------------
+ONESOUQ_SEARCH = 'https://onesouqlb.com/search.php'
+
+
+def arm_order(index: int) -> list[str]:
+    """Arms for the request at 0-based position `index`: rotated so no arm always goes first."""
+    return [SYSTEMS[(index + k) % len(SYSTEMS)] for k in range(len(SYSTEMS))]
+
+
+def onesouq_search_url(terms: dict) -> str:
+    """Key words and filters for the One Souq search arm: q, optional max (a hard ceiling only), in stock,
+    optional sort (price_asc when the buyer asks for the cheapest)."""
+    params = {'q': terms['q']}
+    if terms.get('max') is not None:
+        params['max'] = str(terms['max'])
+    params['stock'] = '1'
+    if terms.get('sort'):
+        params['sort'] = terms['sort']
+    return f'{ONESOUQ_SEARCH}?{urlencode(params)}'
+
+
+def onesouq_ai_url(text: str) -> str:
+    """One Souq AI smart search on the request text exactly as written."""
+    return f'{ONESOUQ_SEARCH}?{urlencode({"q": text, "ai": "1"})}'
+
+
+def load_request_files(paths) -> list[dict]:
+    out = []
+    for raw in paths:
+        data = json.loads(Path(raw).read_text(encoding='utf-8'))
+        out += data['requests'] if isinstance(data, dict) else data
+    return out
+
+
+def build_sheet(requests: list[dict], terms: dict, clarify: set[str]) -> str:
+    missing = [r['id'] for r in requests if r['id'] not in terms]
+    if missing:
+        raise ValueError(f'no One Souq search terms for {missing}')
+    unknown = sorted(clarify - {r['id'] for r in requests})
+    if unknown:
+        raise ValueError(f'clarify ids not in the request files: {unknown}')
+    lines = ['# Competitor run sheet', '',
+             f'{len(requests)} requests x {len(SYSTEMS)} arms. Paste each request exactly as written. '
+             'Save each answer as `<id>-<system>.json`.', '']
+    for i, r in enumerate(requests):
+        rid = r['id']
+        kind = 'clarify: record the reply and stop, no follow-up' if rid in clarify else \
+            f'not clarify: if the system only asks a question, send once: "{FOLLOW_UP}"'
+        lines += [f'## {i + 1}. {rid} ({r.get("category") or "?"})', '', '```text', r['text'], '```', '',
+                  f'- {kind}', f'- arm order: {", ".join(arm_order(i))}',
+                  f'- onesouq-search: {onesouq_search_url(terms[rid])}',
+                  f'- onesouq-ask-ai: {onesouq_ai_url(r["text"])}', '']
+    return '\n'.join(lines)
+
+
 def _read(path: str | None) -> str | None:
     return None if path is None else Path(path).read_text(encoding='utf-8')
 
@@ -337,6 +409,10 @@ def main(argv: list[str] | None = None) -> int:
     new.add_argument('--out', required=True)
     check = sub.add_parser('validate', help='check captures')
     check.add_argument('paths', nargs='+')
+    sheet = sub.add_parser('sheet', help='print the run sheet: order, prompts and One Souq URLs')
+    sheet.add_argument('--requests', nargs='+', required=True, help='request files, in run order')
+    sheet.add_argument('--terms', required=True, help='One Souq search terms per request id (JSON)')
+    sheet.add_argument('--clarify', nargs='*', default=[], help='ids of the clarify requests')
     ev = sub.add_parser('evidence', help='Lebanese-shop evidence on a page')
     ev.add_argument('--url', required=True)
     ev.add_argument('--page-text', required=True)
@@ -359,6 +435,11 @@ def main(argv: list[str] | None = None) -> int:
             for problem in problems:
                 print(f'     {problem}')
         return 1 if failed else 0
+    if args.command == 'sheet':
+        terms = json.loads(Path(args.terms).read_text(encoding='utf-8'))['terms']
+        sys.stdout.reconfigure(encoding='utf-8')
+        print(build_sheet(load_request_files(args.requests), terms, set(args.clarify)))
+        return 0
     evidence = lebanese_evidence(args.url, _read(args.page_text))
     print(json.dumps({**evidence, 'lebanese_shop': lebanese_verdict(evidence)}, ensure_ascii=False, indent=2))
     return 0
