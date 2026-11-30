@@ -1,7 +1,13 @@
 name: Team task
 description: Scoped work with acceptance criteria and dependencies
-title: "[Task] "
+title: "Area: "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Title format: `Area: end state`, for example `Scout: each product read once per run`.
+        Area is one of Epic, Evaluation, Grading, Scout, Catalogue, Shops, Product or Engineering.
+        No codes in the title. Owner, parent and blockers go in the issue's fields on the project board.
   - type: textarea
     id: outcome
     attributes:
