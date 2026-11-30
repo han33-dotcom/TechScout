@@ -325,6 +325,7 @@ class ShopFailureRows(unittest.TestCase):
         shop's verified offer and nothing from the shop that refused."""
         url = 'https://busy.example/p/sony-ch520'
         clock = Clock()
+        clock.t = time.monotonic()   # the tools' read deadline is on the real monotonic clock
 
         def model_turn():   # each model call takes 10 s, so the refusals are separate episodes
             clock.t += 10
