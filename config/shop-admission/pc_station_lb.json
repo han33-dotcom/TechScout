@@ -1,0 +1,1234 @@
+{
+ "contract": 2,
+ "shop_id": "pc_station_lb",
+ "name": "PC Station LB",
+ "origin": "https://pcstationlb.com",
+ "provenance": "shop discovery 2026-12-01 (#434): One Souq store list, LebTech shop list",
+ "provenance_key": "discovery-2026-12-01",
+ "provenance_url": "https://onesouqlb.com/stores",
+ "checked_at": "2026-12-01T03:43:18Z",
+ "site_title": "Gaming PCs, Laptops & PC Parts in Lebanon – PC Station LB | PC Station LB",
+ "pages": [
+  {
+   "url": "https://pcstationlb.com/",
+   "sha256": "f53b49b591c845b00f89e4a2d9d518a8150169da169e10c9fa048878e64fdefb",
+   "read_at": "2026-12-01T03:43:22Z"
+  },
+  {
+   "url": "https://pcstationlb.com/policies/shipping-policy",
+   "sha256": "6c838c04e8e05f7b8dc267739e5da5d5997c6ee6b1340de5de7d5cf79baa4ed5",
+   "read_at": "2026-12-01T03:43:28Z"
+  },
+  {
+   "url": "https://pcstationlb.com/pages/delivery-payment",
+   "sha256": "81b9c7e0125c36253320f6d8afc0c399d5ccbe3e4a4b79e7af2038441d7519b1",
+   "read_at": "2026-12-01T03:43:30Z"
+  },
+  {
+   "url": "https://pcstationlb.com/pages/contact",
+   "sha256": "b15b62895afbe783b0a42cf8b172546149ade84cc195544663cd0bc48a57c4e1",
+   "read_at": "2026-12-01T03:43:32Z"
+  },
+  {
+   "url": "https://pcstationlb.com/pages/about-pc-station-lb",
+   "sha256": "0da5ee030767ab1bd11a873c33cef687b8bfd4f45bbdae5cb1319db44fa16e2e",
+   "read_at": "2026-12-01T03:43:34Z"
+  },
+  {
+   "url": "https://pcstationlb.com/policies/terms-of-service",
+   "sha256": "6fdd2f42c334dca87a04f8304d1928cc937816b20d030f681b8614c0e521e1d9",
+   "read_at": "2026-12-01T03:43:36Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "beirut",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://pcstationlb.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://pcstationlb.com/",
+    "quote": "+961 70 460 924",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://pcstationlb.com/policies/shipping-policy",
+    "quote": "+961 70 460 924",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://pcstationlb.com/pages/delivery-payment",
+    "quote": "+961 70 460 924",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://pcstationlb.com/pages/contact",
+    "quote": "+961 70 460 924",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://pcstationlb.com/pages/about-pc-station-lb",
+    "quote": "+961 70 460 924",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://pcstationlb.com/policies/terms-of-service",
+    "quote": "+961 70 460 924",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://pcstationlb.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://pcstationlb.com/",
+    "quote": "From choosing compatible parts to delivery across Lebanon, we keep the buying process simple and clear.",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://pcstationlb.com/policies/shipping-policy",
+    "quote": "We currently offer delivery all over Lebanon.",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://pcstationlb.com/pages/delivery-payment",
+    "quote": "PC Station LB delivers to all areas in Lebanon.",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://pcstationlb.com/pages/contact",
+    "quote": "Delivery across Lebanon.",
+    "kind": "lebanon",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 673,
+  "in_categories": 108,
+  "by_category": {
+   "phones": 0,
+   "laptops": 26,
+   "tablets": 0,
+   "monitors": 23,
+   "audio": 59
+  },
+  "unpriced_in_categories": 0,
+  "complete": true,
+  "items": [
+   {
+    "url": "https://pcstationlb.com/products/viewsonic-vx2428j-24-fhd-180hz-fast-ips-gaming-monitor",
+    "title": "ViewSonic VX2428J 24″ FHD 180Hz Fast IPS Gaming Monitor",
+    "price": "100.00",
+    "categories": [
+     "Monitor",
+     "180Hz",
+     "23.8-inch",
+     "24-inch",
+     "Fast IPS",
+     "FHD"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gaming-pc-full-set-core-i5-12400f-rtx-2060-6gb-24-165hz-monitor",
+    "title": "Gaming PC Full Set – Core i5-12400F RTX 2060 6GB – 24″ 165Hz Monitor",
+    "price": "650.00",
+    "categories": [
+     "Gaming PC",
+     "165Hz",
+     "16GB DDR4",
+     "240mm Liquid Cooler",
+     "500GB SSD",
+     "COUGAR PANZER-G"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-255f-x24-24-5-fhd-240hz-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 255F X24 24.5″ FHD 240Hz Rapid IPS Gaming Monitor",
+    "price": "125.00",
+    "categories": [
+     "Monitor",
+     "0.5ms",
+     "24.5 inch",
+     "240Hz",
+     "25 inch",
+     "AMD FreeSync Premium"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-thinkpad-e14-gen-7-21sxx001us-ultra-7-255h-16gb-512gb-14-inch-touch-windows-11-pro",
+    "title": "Lenovo ThinkPad E14 Gen 7 21SXX001US Ultra 7 255H 16GB 512GB 14-inch Touch Windows 11 Pro",
+    "price": "1127.00",
+    "categories": [
+     "Business Laptops",
+     "14 inch",
+     "16GB RAM",
+     "21SXX001US",
+     "512GB SSD",
+     "Brand New"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-legion-pro-7-16iax10h-core-ultra-9-rtx-5080-16gb-32gb-1tb-16-inch-oled-240hz",
+    "title": "Lenovo Legion Pro 7 16IAX10H Core Ultra 9 RTX 5080 16GB 32GB 1TB 16-inch OLED 240Hz",
+    "price": "3289.00",
+    "categories": [
+     "Gaming Laptops",
+     "16IAX10H",
+     "1TB NVMe",
+     "32GB DDR5",
+     "83F50012US",
+     "Brand New"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-legion-5-15irx10-i9-14900hx-rtx-5070-8gb-16gb-1tb-oled-165hz-no-os",
+    "title": "Lenovo Legion 5 15IRX10 i9-14900HX RTX 5070 8GB 16GB 1TB OLED 165Hz – No OS",
+    "price": "1847.00",
+    "categories": [
+     "Gaming Laptops",
+     "15IRX10",
+     "16GB DDR5",
+     "1TB NVMe",
+     "83LY00DKDP",
+     "Brand New"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-legion-pro-7-16iax10h-core-ultra-9-rtx-5070-ti-12gb-32gb-2tb-oled-240hz-no-os",
+    "title": "Lenovo Legion Pro 7 16IAX10H Core Ultra 9 RTX 5070 Ti 12GB 32GB 2TB OLED 240Hz – No OS",
+    "price": "2883.00",
+    "categories": [
+     "Gaming Laptops",
+     "12GB GPU",
+     "16 inch OLED",
+     "16IAX10H",
+     "240Hz",
+     "2TB SSD"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-thinkvision-t34wd-40-34-inch-wqhd-120hz-curved-usb-c-monitor",
+    "title": "Lenovo ThinkVision T34WD-40 34-inch WQHD 120Hz Curved USB-C Monitor",
+    "price": "699.00",
+    "categories": [
+     "Ultrawide Monitors",
+     "120Hz",
+     "1500R",
+     "34 inch",
+     "3440x1440",
+     "64AEGAT1EU"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-thinkvision-m14d-14-inch-2-2k-ips-60hz-usb-c-portable-monitor",
+    "title": "Lenovo ThinkVision M14d 14-inch 2.2K IPS 60Hz USB-C Portable Monitor",
+    "price": "400.00",
+    "categories": [
+     "Portable Monitors",
+     "100% sRGB",
+     "14 inch",
+     "2.2K",
+     "2240x1400",
+     "60Hz"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/asus-proart-pa329crv-31-5-4k-ips-professional-monitor-usb-c-96w",
+    "title": "ASUS ProArt PA329CRV 31.5\" 4K IPS Professional Monitor – USB-C 96W",
+    "price": "950.00",
+    "categories": [
+     "Professional Monitors",
+     "31.5 inch",
+     "4K UHD",
+     "60Hz",
+     "98% DCI-P3",
+     "ASUS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/asus-proart-pa27jcv-27-5k-ips-professional-monitor-usb-c-96w",
+    "title": "ASUS ProArt PA27JCV 27\" 5K IPS Professional Monitor – USB-C 96W",
+    "price": "999.00",
+    "categories": [
+     "Professional Monitors",
+     "27 inch",
+     "5120x2880",
+     "5K",
+     "99% DCI-P3",
+     "ASUS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/asus-proart-pa278cfrv-27-qhd-ips-100hz-professional-monitor",
+    "title": "ASUS ProArt PA278CFRV 27\" QHD IPS 100Hz Professional Monitor",
+    "price": "499.99",
+    "categories": [
+     "Professional Monitors",
+     "100Hz",
+     "27 inch",
+     "95% DCI-P3",
+     "ASUS",
+     "Brand New"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-32c6x-32-fhd-250hz-curved-gaming-monitor-black-used",
+    "title": "MSI MAG 32C6X 32\" FHD 250Hz Curved Gaming Monitor – Black",
+    "price": "179.00",
+    "categories": [
+     "Gaming Monitor",
+     "1500R",
+     "250Hz",
+     "Curved",
+     "Curved Monitors",
+     "FHD"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/asus-tuf-gaming-geforce-rtx-3060-ti-oc-8gb-gddr6-used",
+    "title": "ASUS TUF Gaming GeForce RTX 3060 Ti OC 8GB GDDR6",
+    "price": "270.00",
+    "categories": [
+     "GPU",
+     "8GB",
+     "ASUS",
+     "Computer Components",
+     "GDDR6",
+     "GPU"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/apple-macbook-air-13-6-inch-m5-24gb-1tb-midnight-mdhg4",
+    "title": "Apple MacBook Air 13.6-inch M5 – 24GB / 1TB – Midnight (MDHG4)",
+    "price": "1849.00",
+    "categories": [
+     "Laptop",
+     "1 Year Warranty",
+     "Apple",
+     "Apple M5",
+     "Brand New",
+     "Business Laptops"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/apple-macbook-air-13-6-inch-m5-16gb-1tb-midnight-mdhf4",
+    "title": "Apple MacBook Air 13.6-inch M5 – 16GB / 1TB – Midnight (MDHF4)",
+    "price": "1649.00",
+    "categories": [
+     "Laptop",
+     "1 Year Warranty",
+     "Apple",
+     "Apple M5",
+     "Brand New",
+     "Business Laptops"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/apple-macbook-air-13-6-inch-m5-16gb-512gb-starlight-mdha4",
+    "title": "Apple MacBook Air 13.6-inch M5 – 16GB / 512GB – Starlight (MDHA4)",
+    "price": "1419.00",
+    "categories": [
+     "Laptop",
+     "1 Year Warranty",
+     "Apple",
+     "Apple M5",
+     "Brand New",
+     "Business Laptops"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/apple-macbook-air-13-6-inch-m5-16gb-512gb-midnight-mdhe4",
+    "title": "Apple MacBook Air 13.6-inch M5 – 16GB / 512GB – Midnight (MDHE4)",
+    "price": "1419.00",
+    "categories": [
+     "Laptop",
+     "1 Year Warranty",
+     "Apple",
+     "Apple M5",
+     "Brand New",
+     "Business Laptops"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/apple-macbook-neo-13-inch-a18-pro-8gb-512gb-blush-mhfj4",
+    "title": "Apple MacBook Neo 13-inch A18 Pro – 8GB / 512GB – Blush (MHFJ4)",
+    "price": "848.00",
+    "categories": [
+     "Laptop",
+     "1 Year Warranty",
+     "Apple",
+     "Brand New",
+     "In Stock",
+     "Laptops"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/apple-macbook-neo-13-inch-a18-pro-8gb-512gb-silver-mhfc4",
+    "title": "Apple MacBook Neo 13-inch A18 Pro – 8GB / 512GB – Silver (MHFC4)",
+    "price": "879.00",
+    "categories": [
+     "Laptop",
+     "1 Year Warranty",
+     "Apple",
+     "Brand New",
+     "In Stock",
+     "Laptops"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/apple-macbook-neo-13-inch-a18-pro-8gb-256gb-silver-mhfa4",
+    "title": "Apple MacBook Neo 13-inch A18 Pro – 8GB / 256GB – Silver (MHFA4)",
+    "price": "759.00",
+    "categories": [
+     "Laptop",
+     "1 Year Warranty",
+     "Apple",
+     "Brand New",
+     "In Stock",
+     "Laptops"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/apple-macbook-neo-13-inch-a18-pro-8gb-256gb-citrus-mhfd4",
+    "title": "Apple MacBook Neo 13-inch A18 Pro – 8GB / 256GB – Citrus (MHFD4)",
+    "price": "749.00",
+    "categories": [
+     "Laptop",
+     "1 Year Warranty",
+     "Apple",
+     "Brand New",
+     "In Stock",
+     "Laptops"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/aoc-24b15h2-23-8-fhd-100hz-ips-productivity-monitor",
+    "title": "AOC 24B15H2 23.8″ FHD 100Hz IPS Productivity Monitor",
+    "price": "95.00",
+    "categories": [
+     "Monitor",
+     "100Hz",
+     "23.8 inch",
+     "24B15H2",
+     "Adaptive-Sync",
+     "AOC"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gravastar-sirius-pro-p9-tws-earbuds-war-damage-yellow",
+    "title": "GravaStar Sirius Pro P9 TWS Earbuds – War Damage Yellow",
+    "price": "67.00",
+    "categories": [
+     "Earbuds",
+     "Earbuds",
+     "Earbuds & Earphones",
+     "GravaStar",
+     "New"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gravastar-sirius-pro-p9-tws-earbuds-war-damage-grey",
+    "title": "GravaStar Sirius Pro P9 TWS Earbuds – War Damage Grey",
+    "price": "67.00",
+    "categories": [
+     "Earbuds",
+     "Earbuds",
+     "Earbuds & Earphones",
+     "GravaStar",
+     "New"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gravastar-sirius-pro-p9-tws-earbuds-matt-black",
+    "title": "GravaStar Sirius Pro P9 TWS Earbuds – Matt Black",
+    "price": "67.00",
+    "categories": [
+     "Earbuds",
+     "Earbuds",
+     "Earbuds & Earphones",
+     "GravaStar",
+     "New"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gravastar-sirius-p5-v2-tws-earbuds-defense-armor-space-grey",
+    "title": "GravaStar Sirius P5 V2 TWS Earbuds – Defense Armor Space Grey",
+    "price": "57.00",
+    "categories": [
+     "Earbuds",
+     "Earbuds",
+     "Earbuds & Earphones",
+     "GravaStar",
+     "New"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gravastar-sirius-p5-tws-earbuds-defense-mecha-white",
+    "title": "GravaStar Sirius P5 TWS Earbuds – Defense Mecha White",
+    "price": "56.00",
+    "categories": [
+     "Earbuds",
+     "Earbuds",
+     "Earbuds & Earphones",
+     "GravaStar",
+     "New"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gravastar-sirius-p5-tws-earbuds-defense-armor-space-grey",
+    "title": "GravaStar Sirius P5 TWS Earbuds – Defense Armor Space Grey",
+    "price": "59.00",
+    "categories": [
+     "Earbuds",
+     "Earbuds",
+     "Earbuds & Earphones",
+     "GravaStar",
+     "New"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gravastar-sirius-p5-tws-earbuds-3-in-1-combo",
+    "title": "GravaStar Sirius P5 TWS Earbuds – 3-in-1 Combo",
+    "price": "82.00",
+    "categories": [
+     "Earbuds",
+     "Earbuds",
+     "Earbuds & Earphones",
+     "GravaStar",
+     "New"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gravastar-sirius-p7-tws-earbuds-neon-green",
+    "title": "GravaStar Sirius P7 TWS Earbuds – Neon Green",
+    "price": "75.00",
+    "categories": [
+     "Earbuds",
+     "Earbuds",
+     "Earbuds & Earphones",
+     "GravaStar",
+     "New"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/premium-monitor-privacy-screen-filter-anti-glare-blue-light-protection-24-to-34",
+    "title": "Premium Monitor Privacy Screen Filter - Anti-Glare & Blue Light Protection, 24\" to 34\"",
+    "price": "27.00",
+    "categories": [
+     "Monitor Privacy Screen",
+     "Accessories",
+     "Monitor Accessories",
+     "Monitor Privacy Screen",
+     "Peripherals & Accessories",
+     "Privacy Screens"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/premium-monitor-privacy-screen-filter-anti-glare-blue-light-protection-18-5-to-23-8",
+    "title": "Premium Monitor Privacy Screen Filter - Anti-Glare & Blue Light Protection, 18.5\" to 23.8\"",
+    "price": "24.00",
+    "categories": [
+     "Monitor Privacy Screen",
+     "Accessories",
+     "Monitor Accessories",
+     "Monitor Privacy Screen",
+     "Peripherals & Accessories",
+     "Privacy Screens"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/laptop-privacy-screen-filter-anti-spy-anti-glare-anti-scratch-pet-13-3-to-17-3",
+    "title": "Laptop Privacy Screen Filter - Anti-Spy, Anti-Glare & Anti-Scratch PET, 13.3\" to 17.3\"",
+    "price": "22.00",
+    "categories": [
+     "Privacy Screen",
+     "Accessories",
+     "Laptop Accessories",
+     "Laptop Privacy Screen",
+     "Peripherals & Accessories",
+     "Privacy Screens"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-finecoustic-groove-ows-ft21-open-wearable-earbuds-perfect-for-sport-activities-up-to-45-hours-play-time",
+    "title": "FANTECH FINECOUSTIC GROOVE OWS FT21 Open Wearable Earbuds, Perfect for Sport Activities, up to 45 Hours Play Time",
+    "price": "23.00",
+    "categories": [
+     "Wireless Earbuds",
+     "Audio",
+     "Earbuds & Earphones",
+     "Fantech",
+     "FT21",
+     "Video & Streaming"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-es110-linkpods-in-ear-headphones-deep-bass-stereo-surround-tangle-free-inline-control",
+    "title": "FANTECH ES110 LinkPods In-Ear Headphones, Deep Bass, Stereo Surround & Tangle-Free Inline Control",
+    "price": "4.00",
+    "categories": [
+     "Wired Earphones",
+     "Earbuds & Earphones",
+     "ES110",
+     "Fantech",
+     "Wired Earphones"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-wave-16-bluetooth-wireless-earbuds-deep-bass-up-to-25-hours-play-time-tw16",
+    "title": "FANTECH WAVE 16 Bluetooth Wireless Earbuds, Deep Bass, up to 25 Hours Play Time - TW16",
+    "price": "19.00",
+    "categories": [
+     "Wireless Earbuds",
+     "Audio",
+     "Earbuds & Earphones",
+     "Fantech",
+     "TW16",
+     "Video & Streaming"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-tws-wave-14-bluetooth-wireless-earbuds-compatible-with-android-and-ios-tw14",
+    "title": "FANTECH TWS Wave 14, Bluetooth Wireless Earbuds compatible with Android and iOS - TW14",
+    "price": "14.00",
+    "categories": [
+     "Wireless Earbuds",
+     "Audio",
+     "Earbuds & Earphones",
+     "Fantech",
+     "TW14",
+     "Video & Streaming"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-tws-wave-13-bluetooth-wireless-earbuds-compatible-with-android-and-ios-tw13",
+    "title": "FANTECH TWS Wave 13, Bluetooth Wireless Earbuds compatible with Android and iOS - TW13",
+    "price": "13.00",
+    "categories": [
+     "Wireless Earbuds",
+     "Audio",
+     "Earbuds & Earphones",
+     "Fantech",
+     "TW13",
+     "Video & Streaming"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-mithril-tx1-lite-bluetooth-wireless-earbuds-compatible-with-android-and-ios",
+    "title": "FANTECH MITHRIL TX1 LITE Bluetooth Wireless Earbuds compatible with Android and iOS",
+    "price": "24.00",
+    "categories": [
+     "Wireless Earbuds",
+     "Audio",
+     "Earbuds & Earphones",
+     "Fantech",
+     "TX1",
+     "Video & Streaming"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-tws-wave-11-bluetooth-wireless-earbuds-compatible-with-android-and-ios-tw11v2",
+    "title": "FANTECH TWS Wave 11, Bluetooth, Wireless Earbuds compatible with Android and iOS - TW11V2",
+    "price": "17.00",
+    "categories": [
+     "Wireless Earbuds",
+     "Audio",
+     "Earbuds & Earphones",
+     "Fantech",
+     "TW11V2",
+     "Video & Streaming"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-whg06-carbon-pro-multi-platform-wireless-headset-quad-mode-connection",
+    "title": "FANTECH WHG06 CARBON PRO Multi-Platform Wireless Headset, QUAD Mode Connection",
+    "price": "48.00",
+    "categories": [
+     "Wireless Gaming Headset",
+     "Fantech",
+     "Gaming Gear",
+     "Headsets",
+     "Wireless Headsets"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-wh03-go-move-bluetooth-wireless-headphones-built-in-microphone-beige",
+    "title": "FANTECH WH03 GO MOVE : Bluetooth, Wireless Headphones, Built-in Microphone Beige",
+    "price": "30.00",
+    "categories": [
+     "Wireless Headset",
+     "Audio",
+     "Fantech",
+     "Headsets",
+     "Video & Streaming",
+     "Wireless Headsets"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-wh05-go-vibe-bluetooth-wireless-headphones-built-in-microphone",
+    "title": "FANTECH WH05 GO VIBE: Bluetooth, Wireless Headphones, Built-in Microphone",
+    "price": "24.00",
+    "categories": [
+     "Wireless Headset",
+     "Audio",
+     "Fantech",
+     "Headsets",
+     "Video & Streaming",
+     "Wireless Headsets"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-wh02s-go-air-bluetooth-wireless-headphones-built-in-microphone",
+    "title": "FANTECH WH02s GO AIR: Bluetooth, Wireless Headphones, Built-in Microphone",
+    "price": "17.00",
+    "categories": [
+     "Wireless Headset",
+     "Audio",
+     "Fantech",
+     "Headsets",
+     "Video & Streaming",
+     "Wireless Headsets"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-hg26-alto-usb-7-1-virtual-surround-sound-gaming-headset-with-rgb-lighting-detachable-microphone-powerful-sound",
+    "title": "FANTECH HG26 ALTO USB 7.1 Gaming Headset – RGB, Detachable Mic",
+    "price": "45.00",
+    "categories": [
+     "Gaming Headset",
+     "Fantech",
+     "Gaming Gear",
+     "Headsets",
+     "Peripherals"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-hg31-cruze-immersive-cinematic-usb-gaming-headset-with-7-1-virtual-surround-rgb-lighting",
+    "title": "FANTECH HG31 CRUZE Immersive Cinematic USB Gaming Headset with 7.1 Virtual Surround, RGB Lighting",
+    "price": "45.00",
+    "categories": [
+     "Gaming Headset",
+     "Fantech",
+     "Gaming Gear",
+     "Headsets",
+     "Peripherals"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-hg28-portal-usb-7-1-virtual-surround-sound-gaming-headset-with-rgb-lighting",
+    "title": "FANTECH HG28 PORTAL, USB 7.1 Virtual surround sound Gaming Headset With RGB lighting",
+    "price": "27.00",
+    "categories": [
+     "Gaming Headset",
+     "Fantech",
+     "Gaming Gear",
+     "Headsets",
+     "Peripherals"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-hg29-aurora-usb-7-1-virtual-surround-sound-gaming-headset-with-rgb-lighting",
+    "title": "FANTECH HG29 AURORA, USB 7.1 Virtual surround sound Gaming Headset With RGB lighting",
+    "price": "23.00",
+    "categories": [
+     "Gaming Headset",
+     "Fantech",
+     "Gaming Gear",
+     "Headsets",
+     "Peripherals"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-hg25-orbit-usb-7-1-virtual-surround-sound-gaming-headset-with-rgb-lighting",
+    "title": "FANTECH HG25 ORBIT, USB 7.1 Virtual surround sound Gaming Headset With RGB lighting",
+    "price": "20.00",
+    "categories": [
+     "Gaming Headset",
+     "Fantech",
+     "Gaming Gear",
+     "Headsets",
+     "Peripherals"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/fantech-hq55-portal-gaming-headset-with-rgb-illumination-and-crystal-clear-audio",
+    "title": "FANTECH HQ55 PORTAL Gaming Headset with RGB Illumination and Crystal Clear Audio",
+    "price": "19.00",
+    "categories": [
+     "Gaming Headset",
+     "Fantech",
+     "Gaming Gear",
+     "Headsets",
+     "Peripherals"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://pcstationlb.com/products/used-gaming-pc-intel-core-i5-12400f-asus-tuf-rtx-3060-ti-oc-8gb",
+    "title": "Gaming PC – i5-12400F – ASUS RTX 3060 Ti 8GB",
+    "price": "635.00",
+    "categories": [
+     "Gaming PC",
+     "16GB DDR4",
+     "256GB NVMe",
+     "ASUS TUF Gaming",
+     "GAMING",
+     "Gaming PC"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-274f-27-fhd-200hz-ips-gaming-monitor",
+    "title": "MSI MAG 274F 27″ FHD 200Hz IPS Gaming Monitor",
+    "price": "140.00",
+    "categories": [
+     "Monitor",
+     "0.5ms",
+     "1920x1080",
+     "200Hz",
+     "27-inch",
+     "Adaptive Sync"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-g244f-e2-23-8-fhd-180hz-gaming-monitor-used",
+    "title": "MSI G244F E2 23.8″ FHD 180Hz Gaming Monitor",
+    "price": "99.00",
+    "categories": [
+     "Monitor",
+     "180Hz",
+     "23.8-inch",
+     "Adaptive-Sync",
+     "FHD",
+     "G244F E2"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/asus-vg258qr-24-5-fhd-165hz-gaming-monitor-used",
+    "title": "ASUS VG258QR 24.5″ FHD 165Hz Gaming Monitor",
+    "price": "79.00",
+    "categories": [
+     "Monitor",
+     "165Hz",
+     "24.5-inch",
+     "ASUS",
+     "FHD",
+     "FreeSync"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/hp-17t-cn500-b3er6av-core-ultra-5-225u-8gb-ddr5-256gb-nvme-17-3-hd",
+    "title": "HP 17T-CN500 B3ER6AV | Core Ultra 5 225U | 8GB DDR5 | 256GB NVMe | 17.3\" HD+",
+    "price": "795.00",
+    "categories": [
+     "Laptop",
+     "HP",
+     "HP 17",
+     "Laptop"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/hp-omnibook-x-flip-16-be0005cl-ryzen-ai-5-220-8gb-ddr5-512gb-nvme-16-2k-touch-x360",
+    "title": "HP OmniBook X Flip 16-BE0005CL | Ryzen AI 5 220 | 8GB DDR5 | 512GB NVMe | 16\" 2K Touch x360",
+    "price": "720.00",
+    "categories": [
+     "Laptop",
+     "2-in-1 Laptop",
+     "HP",
+     "Laptop",
+     "OmniBook",
+     "Touchscreen Laptop"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/hp-15-fd2050wm-core-ultra-5-225u-8gb-ddr5-512gb-nvme-15-6-fhd-touch",
+    "title": "HP 15-FD2050WM | Core Ultra 5 225U | 8GB DDR5 | 512GB NVMe | 15.6\" FHD Touch",
+    "price": "615.00",
+    "categories": [
+     "Laptop",
+     "HP",
+     "HP 15",
+     "Laptop",
+     "Touchscreen Laptop"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/hp-250r-g9-b39zcat-core-5-120u-8gb-ddr4-512gb-nvme-15-6-fhd",
+    "title": "HP 250R G9 B39ZCAT | Core 5 120U | 8GB DDR4 | 512GB NVMe | 15.6\" FHD",
+    "price": "599.00",
+    "categories": [
+     "Laptop",
+     "Business Laptop",
+     "HP",
+     "Laptop"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-ideapad-slim-3-15iru8-82x700dfdp-core-i3-1315u-8gb-ddr5-512gb-nvme-15-6-fhd",
+    "title": "Lenovo IdeaPad Slim 3 15IRU8 82X700DFDP | Core i3-1315U | 8GB DDR5 | 512GB NVMe | 15.6\" FHD",
+    "price": "475.00",
+    "categories": [
+     "Laptop",
+     "IdeaPad",
+     "Laptop",
+     "Lenovo"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-v15-g5-irl-83hf00e6ig-core-i5-13420h-8gb-ddr5-512gb-nvme-15-6-fhd",
+    "title": "Lenovo V15 G5 IRL 83HF00E6IG – i5-13420H, 8GB, 512GB, 15.6″ FHD | Luna Grey",
+    "price": "565.00",
+    "categories": [
+     "Laptop",
+     "Business Laptop",
+     "Laptop",
+     "Lenovo",
+     "V15"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-v15-g5-irl-83gw006xue-core-i5-13420h-8gb-ddr5-512gb-nvme-15-6-fhd",
+    "title": "Lenovo V15 G5 IRL 83GW006XUE – i5-13420H, 8GB, 512GB, 15.6″ FHD | Black",
+    "price": "559.00",
+    "categories": [
+     "Laptop",
+     "Business Laptop",
+     "Laptop",
+     "Lenovo",
+     "V15"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-ideapad-slim-3-15irh10-83k100e7dp-core-i7-13620h-16gb-ddr5-512gb-nvme-15-3-wuxga",
+    "title": "Lenovo IdeaPad Slim 3 15IRH10 83K100E7DP | Core i7-13620H | 16GB DDR5 | 512GB NVMe | 15.3\" WUXGA",
+    "price": "735.00",
+    "categories": [
+     "Laptop",
+     "IdeaPad",
+     "Laptop",
+     "Lenovo"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/asus-vivobook-14-x1404vap-v14-c58256-core-5-120u-8gb-ddr4-256gb-nvme-14-fhd",
+    "title": "ASUS Vivobook 14 X1404VAP-V14.C58256 | Core 5 120U | 8GB DDR4 | 256GB NVMe | 14\" FHD",
+    "price": "559.00",
+    "categories": [
+     "Laptop",
+     "ASUS",
+     "Laptop",
+     "Vivobook"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-v15-g5-irl-83gw0076ue-core-i3-1315u-8gb-ddr5-256gb-nvme-15-6-fhd",
+    "title": "Lenovo V15 G5 IRL 83GW0076UE | Core i3-1315U | 8GB DDR5 | 256GB NVMe | 15.6\" FHD",
+    "price": "475.00",
+    "categories": [
+     "Laptop",
+     "Business Laptop",
+     "Laptop",
+     "Lenovo",
+     "V15"
+    ],
+    "category": "laptops"
+   },
+   {
+    "url": "https://pcstationlb.com/products/aoc-c32g40ze-31-5-fhd-260hz-1500r-curved-gaming-monitor",
+    "title": "AOC C32G40ZE 31.5″ FHD 260Hz 1500R Curved Gaming Monitor",
+    "price": "249.00",
+    "categories": [
+     "Monitor",
+     "1 Year Warranty",
+     "1500R",
+     "260Hz",
+     "AOC",
+     "Curved"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/viewsonic-vx27g58-2k-10-27-qhd-210hz-fast-ips-gaming-monitor",
+    "title": "ViewSonic VX27G58-2K-10 27″ QHD 210Hz OC Fast IPS Gaming Monitor",
+    "price": "167.00",
+    "categories": [
+     "Monitor",
+     "1 Year Warranty",
+     "200Hz",
+     "210Hz OC",
+     "2560x1440",
+     "27-inch"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-275qpf-x30-27-wqhd-300hz-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 275QPF X30 27″ WQHD 300Hz Rapid IPS Gaming Monitor",
+    "price": "239.00",
+    "categories": [
+     "Monitor",
+     "1 Year Warranty",
+     "300Hz",
+     "DisplayHDR 400",
+     "Gaming Monitor",
+     "MSI"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-274qpf-e20-27-wqhd-200hz-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 274QPF E20 27″ WQHD 200Hz Rapid IPS Gaming Monitor",
+    "price": "179.00",
+    "categories": [
+     "Monitor",
+     "1 Year Warranty",
+     "200Hz",
+     "DisplayHDR 400",
+     "Gaming Monitor",
+     "MSI"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-255pxf-24-5-fhd-300hz-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 255PXF 24.5″ FHD 300Hz Rapid IPS Gaming Monitor",
+    "price": "175.00",
+    "categories": [
+     "Monitor",
+     "1 Year Warranty",
+     "300Hz",
+     "FHD",
+     "Gaming Monitor",
+     "MSI"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-272f-x24-27-fhd-240hz-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 272F X24 27″ FHD 240Hz Rapid IPS Gaming Monitor",
+    "price": "155.00",
+    "categories": [
+     "Monitor",
+     "1 Year Warranty",
+     "240Hz",
+     "FHD",
+     "Gaming Monitor",
+     "MSI"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-245f-x24-23-8-fhd-240hz-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 245F X24 23.8″ FHD 240Hz Rapid IPS Gaming Monitor",
+    "price": "135.00",
+    "categories": [
+     "Monitor",
+     "0.5ms",
+     "240Hz",
+     "FHD",
+     "FreeSync Premium",
+     "Gaming Monitor"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-255f-e20-24-5-fhd-200hz-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 255F E20 24.5″ FHD 200Hz Rapid IPS Gaming Monitor",
+    "price": "119.00",
+    "categories": [
+     "Monitor",
+     "0.5ms",
+     "200Hz",
+     "Brand New",
+     "FHD",
+     "FreeSync Premium"
+    ],
+    "category": "monitors"
+   }
+  ],
+  "sample": [
+   {
+    "url": "https://pcstationlb.com/products/viewsonic-vx2428j-24-fhd-180hz-fast-ips-gaming-monitor",
+    "title": "ViewSonic VX2428J 24″ FHD 180Hz Fast IPS Gaming Monitor"
+   },
+   {
+    "url": "https://pcstationlb.com/products/gaming-pc-full-set-core-i5-12400f-rtx-2060-6gb-24-165hz-monitor",
+    "title": "Gaming PC Full Set – Core i5-12400F RTX 2060 6GB – 24″ 165Hz Monitor"
+   },
+   {
+    "url": "https://pcstationlb.com/products/msi-mag-255f-x24-24-5-fhd-240hz-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 255F X24 24.5″ FHD 240Hz Rapid IPS Gaming Monitor"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-thinkpad-e14-gen-7-21sxx001us-ultra-7-255h-16gb-512gb-14-inch-touch-windows-11-pro",
+    "title": "Lenovo ThinkPad E14 Gen 7 21SXX001US Ultra 7 255H 16GB 512GB 14-inch Touch Windows 11 Pro"
+   },
+   {
+    "url": "https://pcstationlb.com/products/lenovo-legion-pro-7-16iax10h-core-ultra-9-rtx-5080-16gb-32gb-1tb-16-inch-oled-240hz",
+    "title": "Lenovo Legion Pro 7 16IAX10H Core Ultra 9 RTX 5080 16GB 32GB 1TB 16-inch OLED 240Hz"
+   }
+  ],
+  "readable_sample": 0,
+  "listing_pages": 3
+ },
+ "errors": [],
+ "discovery": {
+  "sources": [
+   "onesouq",
+   "lebtech"
+  ],
+  "refs": [
+   {
+    "source": "onesouq",
+    "ref": "https://onesouqlb.com/stores"
+   },
+   {
+    "source": "lebtech",
+    "ref": "https://lebtechlb.com/shops"
+   }
+  ]
+ },
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "priced products by category: laptops 25, monitors 23, audio 25; 73 in the categories that count (each needs at least 5; the shop needs 15); recounted from the priced items in the record (at most 25 kept per category)",
+    "by_category": {
+     "phones": 0,
+     "laptops": 25,
+     "tablets": 0,
+     "monitors": 23,
+     "audio": 25
+    }
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, domain, id, name and phone are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}
