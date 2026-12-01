@@ -919,18 +919,28 @@ STOCK_IN_LABEL = re.compile(r'\b(?:availability|stock(?:\s+status)?)\s*[:：-]\s
 # stylesheet picks (#511), so neither half is a statement.
 STOCK_PAIR = re.compile(r'\bin[- ]stock\W{0,3}out[- ]of[- ]stock\b|\bout[- ]of[- ]stock\W{0,3}in[- ]stock\b',
                         re.IGNORECASE)
+# A question on the page (#522): a sentence ending in a question mark, or one led by a question word ("Is the
+# monitor currently in stock", "Do you have it in stock", "هل المنتج متوفر"). It asks; it states no stock.
+QUESTION = re.compile(r'[^.!?؟\n]{0,120}[?؟]|(?:^|(?<=[.!]\s))(?:is|are|does|do you|can i|can you|will|when will|'
+                      r'how (?:long|soon)|هل|متى)\b[^.!?؟\n]*', re.IGNORECASE | re.MULTILINE)
+
+
+def _stock_page_text(meta: dict, fallback: str) -> str:
+    """The page text that may be read as the shop's stock statement: its statement text (shown, outside FAQ,
+    accordion and help blocks, #522), else its visible text (#511), else the text as read."""
+    return meta.get('statement_text', meta.get('visible_text', fallback)) or ''
 
 
 def _stock_texts(product, evidence: Evidence, obs: Observation) -> list[str]:
     """The visible page text read in this run for this product (#511): the capture's own page, and pages read
     of the same product URL at the same shop. Content the page hides (a ``hidden`` element, ``display:none``, a
     theme badge that is not switched on) is not a stock statement; a text with no separate visible copy recorded
-    was read as shown."""
+    was read as shown. Nor are FAQ, accordion and help blocks, or questions anywhere on the page (#522)."""
     meta = obs.meta or {}
-    texts = [meta.get('visible_text', meta.get('page_text')) or '']
-    texts += [(o.meta or {}).get('visible_text', o.text) for o in evidence.all()
+    texts = [_stock_page_text(meta, meta.get('page_text') or '')]
+    texts += [_stock_page_text(o.meta or {}, o.text) for o in evidence.all()
               if o.kind == 'page' and o.shop_id == obs.shop_id and _path(o.url) in (_path(product.url), _path(obs.url))]
-    return [STOCK_PAIR.sub(' ', normalize(t)) for t in texts if t]
+    return [STOCK_PAIR.sub(' ', normalize(QUESTION.sub(' ', t))) for t in texts if t]
 
 
 def _stock_wording(product, texts: list[str], label: re.Pattern, phrase: re.Pattern, near_title: bool) -> str | None:

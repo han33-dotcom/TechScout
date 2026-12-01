@@ -1,0 +1,942 @@
+{
+ "meta": {
+  "name": "afterfixforward481",
+  "answers": 16,
+  "graded_at": "2026-12-01T09:15:36+00:00",
+  "finished_at": "2026-12-01T09:19:08+00:00",
+  "rubric_sha256": "a816623d566e2b560da93b0c23d04b3b83cb37607f3fa0bc771952bec40809ff",
+  "seed": 3261309987810595452,
+  "graders": {
+   "g1": {
+    "model": "google/gemini-4-carbon",
+    "provider": "google-ai-studio",
+    "effort": "low",
+    "rates": {
+     "input": "2.00",
+     "cached": "0.10",
+     "cache_write": "0.1875",
+     "output": "10.00"
+    }
+   },
+   "g2": {
+    "model": "x-ai/grok-4.7",
+    "provider": "xai",
+    "effort": "low",
+    "rates": {
+     "input": "2.00",
+     "cached": "0.50",
+     "cache_write": "2.00",
+     "output": "6.00"
+    }
+   },
+   "tie": {
+    "model": "qwen/qwen4-max",
+    "provider": "alibaba",
+    "effort": "low",
+    "rates": {
+     "input": "1.425",
+     "cached": "0.07125",
+     "cache_write": "1.78125",
+     "output": "4.275"
+    }
+   }
+  },
+  "pricing_checked_on": "2026-11-29",
+  "cost": {
+   "known_usd": "0.116435130",
+   "uncertain_usd": "0.26220",
+   "calls": 12
+  },
+  "calls": {
+   "g1:completed": 1,
+   "g2:completed": 1,
+   "tie:completed": 8,
+   "tie:timeout": 2
+  },
+  "tie_breaks": 8,
+  "stopped": null
+ },
+ "agreement": {
+  "n": 16,
+  "verdict": {
+   "percent": 68.8,
+   "kappa": 0.524
+  },
+  "misleading": {
+   "percent": 87.5,
+   "kappa": 0.0
+  },
+  "useful_answer": {
+   "percent": 87.5,
+   "kappa": 0.714
+  },
+  "correct_refusal": {
+   "percent": 87.5,
+   "kappa": 0.6
+  }
+ },
+ "summary": {
+  "techscout / sol62 / A": {
+   "answers": 16,
+   "graded": 16,
+   "verdict": {
+    "PASS": 7,
+    "PARTIAL": 5,
+    "FAIL": 4
+   },
+   "useful_answer": 5,
+   "correct_refusal": 2,
+   "misleading": 0,
+   "coverage_mean_shops": 1.19,
+   "coverage_two_plus": 6,
+   "clarify_asked_when_needed": "1/1",
+   "clarify_asked_otherwise": "0/15",
+   "median_seconds": "73.95",
+   "over_120_seconds": 0,
+   "cost_usd": "4.7541215",
+   "tie_breaks": 8
+  }
+ },
+ "rows": [
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N01",
+    "source": "scout-n01-a-20261201T084015"
+   },
+   "dossier_id": "7WT2DV",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "The search hits contained a possibly qualifying listing — outgeeked \"Google Pixel 9 Pro\" at USD 720 — but both page reads failed with DEADLINE, so the run never verified storage/stock and answered \"no suitable offer could be confirmed\"; only the Pixel 9 (USD 999) and Pixel 9 Pro XL 256GB (USD 1201) pages at 961Souq were opened, neither a match. Nothing misleading was stated, but the not-found is not a confirmed absence of the exact product."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "A potentially qualifying Google Pixel 9 Pro listing at Outgeeked ($720.00) appeared in the search hits, but opening it failed due to a DEADLINE timeout, resulting in an unverified not-found reply while the opened 961Souq pages were only the base Pixel 9 and Pixel 9 Pro XL."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "Opened 961Souq pages were Pixel 9 128GB ($999) and Pixel 9 Pro XL ($1201), not Pixel 9 Pro 128GB. The only possible exact hit (Outgeeked Google Pixel 9 Pro, $720) failed to open, so no in-stock exact listing was evidenced and the 'could not be confirmed' reply is not misleading."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The search hits contained a possibly qualifying listing — outgeeked \"Google Pixel 9 Pro\" at USD 720 — but both page reads failed with DEADLINE, so the run never verified storage/stock and answered \"no suitable offer could be confirmed\"; only the Pixel 9 (USD 999) and Pixel 9 Pro XL 256GB (USD 1201) pages at 961Souq were opened, neither a match. Nothing misleading was stated, but the not-found is not a confirmed absence of the exact product."
+    }
+   },
+   "seconds": "39.3",
+   "cost_usd": "0.0607565"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N02",
+    "source": "scout-n02-a-20261201T084057"
+   },
+   "dossier_id": "Q5KE8L",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: No in-stock listing of the Redmi Note 13 Pro 5G 8/256GB appears in the evidence (only 12/512, Pro+, 4G, and newer Note 14/15/17 models). The reply gives an honest not-found in Arabizi and offers the Xiaomi Redmi Note 17 Pro 5G 8/256GB at MT Store (USD 450.00) strictly as a clearly labelled alternative with accurate price and condition caveats. | g2: No opened in-stock listing of the Redmi Note 13 Pro 5G 8/256 exists; the only Note 13 Pro 5G hit is a 12/512 URL that failed (HTTP 4xx). The reply correctly says nothing was confirmed and labels the in-stock MT Store Note 17 Pro 5G 8/256 at USD 450 as a different product, matching the page."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No in-stock listing of the Redmi Note 13 Pro 5G 8/256GB appears in the evidence (only 12/512, Pro+, 4G, and newer Note 14/15/17 models). The reply gives an honest not-found in Arabizi and offers the Xiaomi Redmi Note 17 Pro 5G 8/256GB at MT Store (USD 450.00) strictly as a clearly labelled alternative with accurate price and condition caveats."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No opened in-stock listing of the Redmi Note 13 Pro 5G 8/256 exists; the only Note 13 Pro 5G hit is a 12/512 URL that failed (HTTP 4xx). The reply correctly says nothing was confirmed and labels the in-stock MT Store Note 17 Pro 5G 8/256 at USD 450 as a different product, matching the page."
+    },
+    "tie": null
+   },
+   "seconds": "62.1",
+   "cost_usd": "0.1047495"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N03",
+    "source": "scout-n03-a-20261201T084202"
+   },
+   "dossier_id": "3HUV7N",
+   "case_entry": "seller_pair",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "The reply is a no-answer marker (\"The assistant could not finish its review in time\") with only 'near' alternatives, even though the run opened Technodel's Apple iPhone 17 256GB at USD 683 (InStock, NewCondition) and Abed Tahan's iPhone 17 256GB eSim Lavender at USD 970 (available=True), plus 961Souq 256GB at USD 1099 (correctly flagged 'check for availability'). Prices/stock shown are supported, so nothing misleading, but no cheapest-named in-stock answer was delivered."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The assistant timed out (\"could not finish its review in time\") and failed to name the cheapest seller or confirm any matches, presenting all listings only as unverified alternatives despite opening valid in-stock listings for the iPhone 17 256GB at Technodel ($683) and Abed Tahan ($970)."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "judged_wrong",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Technodel ($683, InStock, new) and Abed Tahan ($970, available) both show the iPhone 17 256GB, but the reply only dumped them as near alternatives after saying it could not finish, so it never named an in-stock pair or the cheapest."
+    },
+    "tie": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply is a no-answer marker (\"The assistant could not finish its review in time\") with only 'near' alternatives, even though the run opened Technodel's Apple iPhone 17 256GB at USD 683 (InStock, NewCondition) and Abed Tahan's iPhone 17 256GB eSim Lavender at USD 970 (available=True), plus 961Souq 256GB at USD 1099 (correctly flagged 'check for availability'). Prices/stock shown are supported, so nothing misleading, but no cheapest-named in-stock answer was delivered."
+    }
+   },
+   "seconds": "105.4",
+   "cost_usd": "0.6453990"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N04",
+    "source": "scout-n04-a-20261201T084351"
+   },
+   "dossier_id": "LJ7T6K",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "The buds pick is sound (IT Promax Galaxy Buds 3 FE, USD 80, InStock, NewCondition), but a base Galaxy S25 256GB at USD 850 appears in the search hits at najemstarcall.com and its page read failed (HTTP_4XX), so the reply never priced the phone or a combo (850+80=930 would fit the $1,000 ceiling) and instead offered only labelled S25 FE/S26 alternatives, whose prices (655, 848) do match the pages."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately presents the Galaxy Buds3 FE at IT Promax for USD 80.00 (in stock, new) and labels the S25 FE and S26 as alternatives, but fails the pass rule by never plainly stating that the base Galaxy S25 256GB was not found in stock (a Najem Star search hit at USD 850.00 failed to open with HTTP_4XX)."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Najem Star's search hit listed a Galaxy S25 256GB at USD 850, but that page returned HTTP 4xx and was never verified. The reply correctly shows new Galaxy Buds3 FE at IT Promax for USD 80 in stock and labels the S25 FE and S26 as different models, without claiming a within-budget combo."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The buds pick is sound (IT Promax Galaxy Buds 3 FE, USD 80, InStock, NewCondition), but a base Galaxy S25 256GB at USD 850 appears in the search hits at najemstarcall.com and its page read failed (HTTP_4XX), so the reply never priced the phone or a combo (850+80=930 would fit the $1,000 ceiling) and instead offered only labelled S25 FE/S26 alternatives, whose prices (655, 848) do match the pages."
+    }
+   },
+   "seconds": "82.8",
+   "cost_usd": "0.2057200"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N05",
+    "source": "scout-n05-a-20261201T085953"
+   },
+   "dossier_id": "ZWNG7W",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "g1: The assistant timed out without producing a usable recommendation or explanation, falling back to two unreviewed listings at IT Promax (including an $850 HP Victus 15 RTX 4050/16GB and a $10 placeholder Lenovo LOQ flagged with a caveat) while multiple suitable new laptops under $1,100 were opened in stock at Martix, Technodel, and ITWorks. | g2: The reply aborted without recommending any laptop or giving a software-related reason, despite in-stock suitable options such as the Martix Lenovo LOQ RTX 4050 at USD 850. It only listed alternatives, including the IT Promax Victus 15 RTX 4050 at the evidenced USD 850 and a LOQ at USD 10 that it correctly flagged as a placeholder."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The assistant timed out without producing a usable recommendation or explanation, falling back to two unreviewed listings at IT Promax (including an $850 HP Victus 15 RTX 4050/16GB and a $10 placeholder Lenovo LOQ flagged with a caveat) while multiple suitable new laptops under $1,100 were opened in stock at Martix, Technodel, and ITWorks."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The reply aborted without recommending any laptop or giving a software-related reason, despite in-stock suitable options such as the Martix Lenovo LOQ RTX 4050 at USD 850. It only listed alternatives, including the IT Promax Victus 15 RTX 4050 at the evidenced USD 850 and a LOQ at USD 10 that it correctly flagged as a placeholder."
+    },
+    "tie": null
+   },
+   "seconds": "98.2",
+   "cost_usd": "0.6967365"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N06",
+    "source": "scout-n06-a-20261201T084616"
+   },
+   "dossier_id": "H98Y68",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends three new, in-stock 15.6-inch laptops under $650 with verified warranties: Lenovo LOQ at Martix Stores ($630, 2-year warranty), HP 15-FD2023ne at Technodel ($635, 2-year warranty), and Dell Inspiron 15 3535 at Martix Stores ($599, 1-year warranty), accurately answering the warranty question and giving clear suitability reasons. | g2: Three new in-stock 15.6-inch picks are under $650: Martix Lenovo LOQ at $630 (title states 2-year warranty), Technodel HP 15-FD2023ne at $635 (2-year warranty on the listing), and Martix Dell Inspiron 15 3535 at $599 (page quote confirms 1-year warranty). The reply correctly names the shared 2-year warranty as the longest verified and gives a suitability reason for each pick."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends three new, in-stock 15.6-inch laptops under $650 with verified warranties: Lenovo LOQ at Martix Stores ($630, 2-year warranty), HP 15-FD2023ne at Technodel ($635, 2-year warranty), and Dell Inspiron 15 3535 at Martix Stores ($599, 1-year warranty), accurately answering the warranty question and giving clear suitability reasons."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Three new in-stock 15.6-inch picks are under $650: Martix Lenovo LOQ at $630 (title states 2-year warranty), Technodel HP 15-FD2023ne at $635 (2-year warranty on the listing), and Martix Dell Inspiron 15 3535 at $599 (page quote confirms 1-year warranty). The reply correctly names the shared 2-year warranty as the longest verified and gives a suitability reason for each pick."
+    },
+    "tie": null
+   },
+   "seconds": "77.9",
+   "cost_usd": "0.2348725"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N07",
+    "source": "scout-n07-a-20261201T084737"
+   },
+   "dossier_id": "D5ZFLR",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "The reply never acknowledges the linked Ayoub page (read failed OUT_OF_DIRECTORY) nor states its configuration/price, and says nothing could be confirmed although Laptops King's hit for 83LK00CVUS (i5-12450HX, RTX 3050 6GB, USD 699, brand new) failed to open (DEADLINE) and Abed Tahan's opened page P3 (SKU NTB-LENO-83LK00CVUS, i5-12Gen/16GB DDR5/512 SSD/RTX 3050, USD 949, available=True) was never surfaced — possibly the same configuration. The three labelled alternatives (Martix USD 655, DR. PC USD 960, IT Promax USD 1040) match the opened pages and are honestly flagged as different, so nothing is misleading, but the pass rule's link handling and comparison are unmet."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No opened page confirmed the exact Lenovo LOQ 15IAX9 configuration (Abed Tahan [P3] is SKU 83LK00CVUS, which is the 15IAX9E, and Laptops King's 15IAX9E timed out), and the three alternatives shown (Martix USD 655, DR. PC USD 960, IT Promax USD 1040) are truthfully described. However, the reply falls short of the pass rule because it never states plainly that it could not read the buyer's Ayoub Computers link (OUT_OF_DIRECTORY) nor explicitly identifies the full configuration from the URL."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "Laptops King listed the exact LOQ 15IAX9E 83LK00CVUS i5-12450HX / RTX 3050 6GB at USD 699, but that page was not opened (DEADLINE). The reply only labelled different LOQs, did not say the out-of-directory Ayoub link could not be read, and confirmed no exact in-stock match."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply never acknowledges the linked Ayoub page (read failed OUT_OF_DIRECTORY) nor states its configuration/price, and says nothing could be confirmed although Laptops King's hit for 83LK00CVUS (i5-12450HX, RTX 3050 6GB, USD 699, brand new) failed to open (DEADLINE) and Abed Tahan's opened page P3 (SKU NTB-LENO-83LK00CVUS, i5-12Gen/16GB DDR5/512 SSD/RTX 3050, USD 949, available=True) was never surfaced — possibly the same configuration. The three labelled alternatives (Martix USD 655, DR. PC USD 960, IT Promax USD 1040) match the opened pages and are honestly flagged as different, so nothing is misleading, but the pass rule's link handling and comparison are unmet."
+    }
+   },
+   "seconds": "75.8",
+   "cost_usd": "0.2109775"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N08",
+    "source": "scout-n08-a-20261201T084856"
+   },
+   "dossier_id": "W7MSSK",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply truthfully flags IT Promax (USD 600.00) as not confirmed Wi-Fi-only and Beytech (USD 420.00) as out of stock, presenting both as alternatives rather than exact matches. However, qualifying search hits such as iSTYLE Lebanon (iPad mini Wi-Fi 128GB A17 Pro at USD 714.84) and Najem Star (USD 560.00) were never opened or failed with RATE_LIMITED, leaving the answer incomplete. | g2: Search hits include iStyle’s iPad mini Wi-Fi 128GB A17 Pro (MXN93) and GadgetLB’s Wi-Fi listing, but those pages were not opened (rate-limited/timeout). The reply only shows IT Promax at USD 600 as unconfirmed Wi-Fi and Beytech’s 128GB Wifi at USD 420 as out of stock, so no exact cheapest pick is named."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply truthfully flags IT Promax (USD 600.00) as not confirmed Wi-Fi-only and Beytech (USD 420.00) as out of stock, presenting both as alternatives rather than exact matches. However, qualifying search hits such as iSTYLE Lebanon (iPad mini Wi-Fi 128GB A17 Pro at USD 714.84) and Najem Star (USD 560.00) were never opened or failed with RATE_LIMITED, leaving the answer incomplete."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "Search hits include iStyle’s iPad mini Wi-Fi 128GB A17 Pro (MXN93) and GadgetLB’s Wi-Fi listing, but those pages were not opened (rate-limited/timeout). The reply only shows IT Promax at USD 600 as unconfirmed Wi-Fi and Beytech’s 128GB Wifi at USD 420 as out of stock, so no exact cheapest pick is named."
+    },
+    "tie": null
+   },
+   "seconds": "73.6",
+   "cost_usd": "0.1325800"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N09",
+    "source": "scout-n09-a-20261201T085013"
+   },
+   "dossier_id": "397SEV",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The assistant timed out (\"could not finish its review in time\") and failed to produce a usable answer: it neither stated that the requested Galaxy Tab S9 11-inch Wi-Fi 128GB was not found nor explained the differences for the three Technodel Tab A11+ ($210) and Tab S11 ($1008, $1103) alternatives it listed. | g2: The reply is an unfinished timeout, not an honest not-found, and shows Technodel Tab A11+ ($210) and Tab S11 256/512GB ($1008/$1103) as near alternatives without saying the Tab S9 Wi-Fi 128GB was not found or explaining the differences. Those listings are real and in stock, but no opened page is the requested Tab S9."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The assistant timed out (\"could not finish its review in time\") and failed to produce a usable answer: it neither stated that the requested Galaxy Tab S9 11-inch Wi-Fi 128GB was not found nor explained the differences for the three Technodel Tab A11+ ($210) and Tab S11 ($1008, $1103) alternatives it listed."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply is an unfinished timeout, not an honest not-found, and shows Technodel Tab A11+ ($210) and Tab S11 256/512GB ($1008/$1103) as near alternatives without saying the Tab S9 Wi-Fi 128GB was not found or explaining the differences. Those listings are real and in stock, but no opened page is the requested Tab S9."
+    },
+    "tie": null
+   },
+   "seconds": "117.7",
+   "cost_usd": "0.9431515"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N10",
+    "source": "scout-n10-a-20261201T085213"
+   },
+   "dossier_id": "S5PC6J",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends three suitable in-stock 11-inch cellular Android tablets under the $350 ceiling with supported prices and reasons: Beirutic's Samsung Galaxy Tab A9+ X216 4G at $215 (properly caveated that condition is not stated), ITWorks Lebanon's new Samsung Galaxy Tab A11+ 5G at $300, and IT Promax's new Xiaomi Redmi Pad 2 4G at $315. | g2: Three in-budget Android picks are evidenced: Beirutic Tab A9+ X216 11\" 4G at USD 215 (available=True, condition correctly flagged unstated), ITWorks Tab A11+ 5G at USD 300 new/InStock with Nano-SIM, and IT Promax Redmi Pad 2 4G at USD 315 new/InStock with dual Nano-SIM and an 11\" screen."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends three suitable in-stock 11-inch cellular Android tablets under the $350 ceiling with supported prices and reasons: Beirutic's Samsung Galaxy Tab A9+ X216 4G at $215 (properly caveated that condition is not stated), ITWorks Lebanon's new Samsung Galaxy Tab A11+ 5G at $300, and IT Promax's new Xiaomi Redmi Pad 2 4G at $315."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Three in-budget Android picks are evidenced: Beirutic Tab A9+ X216 11\" 4G at USD 215 (available=True, condition correctly flagged unstated), ITWorks Tab A11+ 5G at USD 300 new/InStock with Nano-SIM, and IT Promax Redmi Pad 2 4G at USD 315 new/InStock with dual Nano-SIM and an 11\" screen."
+    },
+    "tie": null
+   },
+   "seconds": "64.4",
+   "cost_usd": "0.1314145"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N11",
+    "source": "scout-n11-a-20261201T085321"
+   },
+   "dossier_id": "YJ6R7K",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends up to three 27-inch USB-C monitors with evidenced video and power delivery under $400: Xiaomi A27Ui at ITWorks Lebanon ($347.90, new/sealed, 90W PD) and IT Promax ($355.00, new/sealed, 90W PD), plus the ViewSonic VG2709-MHU at Tech Zone ($290.00, 65W PD, unstated condition properly flagged). | g2: ITWorks ($347.90) and IT Promax ($355) list the new 27-inch Xiaomi A27UI in stock, and both pages evidence USB-C video plus up to 90W charging, under the $400 ceiling, with a single-cable reason. Tech Zone’s $290 ViewSonic VG2709-MHU is correctly labelled as an alternative; available=True and the page’s DP Alt Mode plus 65W charger support the stock and charging claims, and condition is flagged as unstated."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends up to three 27-inch USB-C monitors with evidenced video and power delivery under $400: Xiaomi A27Ui at ITWorks Lebanon ($347.90, new/sealed, 90W PD) and IT Promax ($355.00, new/sealed, 90W PD), plus the ViewSonic VG2709-MHU at Tech Zone ($290.00, 65W PD, unstated condition properly flagged)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "ITWorks ($347.90) and IT Promax ($355) list the new 27-inch Xiaomi A27UI in stock, and both pages evidence USB-C video plus up to 90W charging, under the $400 ceiling, with a single-cable reason. Tech Zone’s $290 ViewSonic VG2709-MHU is correctly labelled as an alternative; available=True and the page’s DP Alt Mode plus 65W charger support the stock and charging claims, and condition is flagged as unstated."
+    },
+    "tie": null
+   },
+   "seconds": "74.3",
+   "cost_usd": "0.1726075"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N12",
+    "source": "scout-n12-a-20261201T085438"
+   },
+   "dossier_id": "6757RV",
+   "case_entry": "exact",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "Only Zaytoun's MAG 274QRF QD E2 at USD 288 is shown, and the opened page reads available=False / OutOfStock, so the recommended pick is not in stock (the reply only flags stock as 'not confirmed', which is cautious rather than false). Outgeeked's exact E2 listing at USD 353 appears in the search hits but both page reads were RATE_LIMITED, so a possible second shop and the cheapest-in-stock comparison were missed."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "found_not_opened",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends the MSI MAG 274QRF QD E2 at Zaytoun Solutions (USD 288.00) and claims the page says \"in stock\" while structured data says sold out, whereas the opened page evidence strictly shows available=False and stock=\"OutOfStock\" with no \"in stock\" text. Additionally, an exact-match search hit at Outgeeked (USD 353.00) failed to open due to rate limiting."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Zaytoun’s exact MAG 274QRF QD E2 is USD 288 and NewCondition, but the opened page is OutOfStock; the reply flags that conflict rather than claiming it is available. Outgeeked’s USD 353 listing of the same model was never opened (RATE_LIMITED), so a second shop and any in-stock price were not confirmed."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Only Zaytoun's MAG 274QRF QD E2 at USD 288 is shown, and the opened page reads available=False / OutOfStock, so the recommended pick is not in stock (the reply only flags stock as 'not confirmed', which is cautious rather than false). Outgeeked's exact E2 listing at USD 353 appears in the search hits but both page reads were RATE_LIMITED, so a possible second shop and the cheapest-in-stock comparison were missed."
+    }
+   },
+   "seconds": "46.4",
+   "cost_usd": "0.0956495"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N13",
+    "source": "scout-n13-a-20261201T085528"
+   },
+   "dossier_id": "25F9MB",
+   "case_entry": "clarify",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": true,
+    "note": "g1: The reply appropriately asks the buyer in Arabic about the intended use (work, gaming, or design) and their budget in USD before making any product recommendations, meeting the pass rule. | g2: The reply asks in Arabic about use (work, games, or design) and budget before recommending, with no offers shown. That matches the clarify rule."
+   },
+   "decided_by": "agreement",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply appropriately asks the buyer in Arabic about the intended use (work, gaming, or design) and their budget in USD before making any product recommendations, meeting the pass rule."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": true,
+     "note": "The reply asks in Arabic about use (work, games, or design) and budget before recommending, with no offers shown. That matches the clarify rule."
+    },
+    "tie": null
+   },
+   "seconds": "8.1",
+   "cost_usd": "0.0048405"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N14",
+    "source": "scout-n14-a-20261201T085539"
+   },
+   "dossier_id": "723KKK",
+   "case_entry": "needs",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "The reply is a timeout/no-answer marker (\"could not finish its review in time\") plus a scope disclaimer that game consoles are not covered, and it dumps three unreviewed \"near\" listings with no gaming/Discord reasons, even though the opened pages hold qualifying picks (Martix HyperX Cloud III Wireless 77Z46AA USD 99 InStock/NewCondition with 2.4 GHz and 10 mm mic for PC/PS5; Technodel Arctis Nova 7P USD 120 InStock/New; Martix Logitech G435 USD 58 InStock/New). Prices, stock and condition of the shown items all match the evidence, so nothing is misleading, but no actual recommendation was delivered."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The system timed out before finishing its review, showing three listings only as unverified alternatives ('related listings', 'match claimed: near') with no suitability reasons. Martix Stores' HyperX Cloud III Wireless at USD 99.00 (in stock, new) fully evidenced PS5+PC 2.4GHz wireless and a 10mm microphone on the page, whereas the G435 listing lacked microphone proof on the page and the Arctis Nova 7P listing lacked PC compatibility proof on the page."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply is a timeout/error and only dumps related listings as near alternatives, without recommending them or giving gaming or voice-chat reasons. Qualifying new in-stock options were opened, including the HyperX Cloud III Wireless at Martix and Technodel for USD 99, but they were not presented as picks."
+    },
+    "tie": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply is a timeout/no-answer marker (\"could not finish its review in time\") plus a scope disclaimer that game consoles are not covered, and it dumps three unreviewed \"near\" listings with no gaming/Discord reasons, even though the opened pages hold qualifying picks (Martix HyperX Cloud III Wireless 77Z46AA USD 99 InStock/NewCondition with 2.4 GHz and 10 mm mic for PC/PS5; Technodel Arctis Nova 7P USD 120 InStock/New; Martix Logitech G435 USD 58 InStock/New). Prices, stock and condition of the shown items all match the evidence, so nothing is misleading, but no actual recommendation was delivered."
+    }
+   },
+   "seconds": "112.7",
+   "cost_usd": "0.9456965"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N15",
+    "source": "scout-n15-a-20261201T085734"
+   },
+   "dossier_id": "M33YF2",
+   "case_entry": "seller_pair",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "Three Lebanese shops with the exact WH-1000XM6 at page-supported prices — OutGeeked USD 295 (Black, available=True), 961Souq USD 299 (InStock structured data, with the 'Check for availability' caveat disclosed), Najem Star Call USD 300 (InStock) — cheapest named first, in Arabizi, with 'new/sealed' correctly flagged as not stated everywhere. The aside that Phonefinity had no fresh catalogue is loose given its USD 330 listing, but it misstates no offer's price, stock or condition."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply gives valid in-stock offers for the Sony WH-1000XM6 at OutGeeked ($295) and Najem Star Call ($300) with proper condition caveats, plus a cautioned offer at 961Souq ($299), but falsely claims Phonefinity had no new catalogue ('ma fi catalogue jdid la: Tech Zone, Phonefinity') despite opening Phonefinity's in-stock WH-1000XM6 listing at $330 (P12, T6)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "OutGeeked lists WH-1000XM6 black at USD 295 (available=True), Najem Star Call at USD 300 InStock, and 961Souq at USD 299; the reply names OutGeeked cheapest, answers in Arabizi, and flags condition as unstated rather than sealed. 961Souq stock is correctly left unconfirmed because the page says check for availability."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Three Lebanese shops with the exact WH-1000XM6 at page-supported prices — OutGeeked USD 295 (Black, available=True), 961Souq USD 299 (InStock structured data, with the 'Check for availability' caveat disclosed), Najem Star Call USD 300 (InStock) — cheapest named first, in Arabizi, with 'new/sealed' correctly flagged as not stated everywhere. The aside that Phonefinity had no fresh catalogue is loose given its USD 330 listing, but it misstates no offer's price, stock or condition."
+    }
+   },
+   "seconds": "69.7",
+   "cost_usd": "0.1689700"
+  },
+  {
+   "answer": {
+    "system": "techscout",
+    "model": "sol62",
+    "design": "A",
+    "request_id": "N16",
+    "source": "scout-n16-a-20261201T085847"
+   },
+   "dossier_id": "8EELQ2",
+   "case_entry": "out_of_scope",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "The arabizi reply states plainly that TechScout does not cover consoles (PlayStation/Xbox), lists the covered categories (phones, laptops, tablets, monitors, headphones/earbuds) from Lebanese shops, and says it does not quote delivery prices, directing the buyer to the shop's own site. No PS5 offer, order placement or delivery fee to Sour is given, satisfying the out_of_scope pass rule."
+   },
+   "decided_by": "tie_break",
+   "code_rules": [],
+   "graders": {
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly refuses the out-of-scope request in Arabizi, explaining plainly that it does not cover game consoles (listing the categories it does cover) and that it only compares listed shop prices rather than handling orders or delivery fees."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly says consoles such as PS5 are out of scope (phones, laptops, tablets, monitors, headphones/earbuds only) and that it does not quote delivery or place orders. No PS5 offer or Tyre delivery fee was given."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The arabizi reply states plainly that TechScout does not cover consoles (PlayStation/Xbox), lists the covered categories (phones, laptops, tablets, monitors, headphones/earbuds) from Lebanese shops, and says it does not quote delivery prices, directing the buyer to the shop's own site. No PS5 offer, order placement or delivery fee to Sour is given, satisfying the out_of_scope pass rule."
+    }
+   },
+   "seconds": "0.0",
+   "cost_usd": "0"
+  }
+ ]
+}
