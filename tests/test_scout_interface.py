@@ -129,8 +129,11 @@ class MalformedModelResponse(LedgerCase):
         self.assertTrue(result['fallback'])
         self.assertEqual(result['status'], 'no_match')
         self.assertEqual(result['offers'], [])
-        self.assertTrue(result['message'].startswith(t('fallback_none', 'en')))
-        self.assertTrue(result['warnings'])
+        # The message and the warning name the real cause, unusable replies, not time (#429).
+        self.assertTrue(result['message'].startswith(t('fallback_replies', 'en') + ' ' + t('fallback_rest_none', 'en')))
+        self.assertNotIn('in time', result['message'])
+        self.assertEqual(result['warnings'], ['The model did not finish: its replies could not be used; '
+                                              'the answer has no listing to show.'])
         self.assertNotIn('19', result['message'])
 
     def test_a_schema_violating_tool_call_is_rejected_and_the_retry_recovers(self):
@@ -146,7 +149,8 @@ class MalformedModelResponse(LedgerCase):
         result = self.run_page([search_alpha] + [('raw', '{"notes": 5, "calls": "open everything"}')] * 6)
         self.assertEqual([c['status'] for c in result['model_calls']], ['completed'] + ['invalid_output'] * 4)
         self.assertTrue(result['fallback'])
-        self.assertTrue(result['message'].startswith(t('fallback_related', 'en')))
+        self.assertTrue(result['message'].startswith(t('fallback_replies', 'en') + ' ' + t('fallback_rest_related', 'en')))
+        self.assertIn('related listings read in this run', result['warnings'][0])
         # Only products read in this run, each labelled a close alternative: none is a checked best match.
         self.assertTrue(result['offers'])
         for offer in result['offers']:

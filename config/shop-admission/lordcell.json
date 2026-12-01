@@ -203,5 +203,134 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 921 rows, 921 priced; priced products by category: phones 137, laptops 279, tablets 31, monitors 186, audio 95; 728 in the categories that count (each needs at least 5; the shop needs 15)",
+   "rows": 921,
+   "priced": 921,
+   "priced_in_categories": 728,
+   "priced_by_category": {
+    "phones": 137,
+    "laptops": 279,
+    "tablets": 31,
+    "monitors": 186,
+    "audio": 95
+   },
+   "status": "ok",
+   "checked_at": "2026-12-01T00:48:27Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": false,
+   "pages": 20,
+   "compared": 0,
+   "matched": 0,
+   "reason": "0 of 0 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-12-01T00:17:44Z",
+   "results": [
+    {
+     "url": "https://lordcell.com/products/viewsonic-va2736-h-27-full-hd-ips-monitor-with-100hz",
+     "error": "RATE_LIMITED",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/apple-airpods-max-2024-usb-c",
+     "error": "RATE_LIMITED",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/asus-rog-strix-g16-gaming-laptop-amd-ryzen-9-9955hx3d-nvidia-rtx-5070-ti-12gb",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/asus-va279hg-27-fhd-ips-120hz-gaming-monitor",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/honor-x9e-pro-5g-8gb-ram-256gb",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/lenovo-thinkcentre-neo-30s-gen-5-sff-desktop-intel-core-i5-13420h-16gb-512gb-ssd-windows-11-pro",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/asus-rog-strix-xg43uq-43-4k-144hz-gaming-monitor",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/xiaomi-self-install-smart-lock-with-keypad",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/asus-vu279cfe-b-27-fhd-ips-100hz-eye-care-monitor",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/viewsonic-vx2719-pc-mhd-27-fhd-240hz-curved-gaming-monitor",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/hp-omnibook-x-17-dd0033dx-17-3-laptop-core-ultra-7-258v-intel-arc-140v-32gb-ram-2tb-ssd",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/samsung-34inch-odyssey-g55t-curved-monitor-ultra-wqhd-165hz",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/apple-iphone-18-pro",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/apple-macbook-neo-13-a18-pro-2026",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/dell-14-plus-2-in-1-14-fhd-touchscreen-core-ultra-7-256v-16gb-ram-1tb-ssd-ldb04250-7137blu-pus",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/asus-rog-delta-ii-tri-mode-wireless-gaming-headset-black",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/oraimo-spacebuds-50db-hybrid-anc-earbuds",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/xiaomi-mesh-system-ax3000-ne",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/anker-c200-dc-portable-power-station",
+     "error": "RESTING",
+     "match": false
+    },
+    {
+     "url": "https://lordcell.com/products/huawei-ekit-s220-48p4x-48-port-gigabit-poe-switch-with-4x-10g-sfp",
+     "error": "RESTING",
+     "match": false
+    }
+   ]
+  }
  }
 }

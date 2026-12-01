@@ -20,7 +20,7 @@ from unittest import mock
 from sqlalchemy import create_engine, event
 from sqlalchemy.exc import TimeoutError as PoolTimeout
 
-from app.accounting import Ledger, ShopLimits
+from app.accounting import Ledger, ShopLimits, iso_week
 from app.scout import catalog_refresh as cr
 from app.scout.shops import Shop
 from app.storage import Storage
@@ -96,7 +96,7 @@ class CrowdedPoolTests(CrowdedPoolCase):
             booked = [e for e in self.entries(shop) if e['status'] == 'booked']
             self.assertEqual(len(booked), cr.BOOK_BLOCK)   # one block each: never booked twice
             self.assertEqual(jobs[f'catalogue:run1:{shop.shop_id}']['booked'], cr.BOOK_BLOCK)
-        self.assertEqual(self.ledger.snapshot()['scopes']['catalogue:catch-up'][0], THREADS * cr.BOOK_BLOCK)
+        self.assertEqual(self.ledger.snapshot()['scopes']['catalogue:catch-up:' + iso_week(datetime.now(timezone.utc).date().isoformat())][0], THREADS * cr.BOOK_BLOCK)
         for shop in SHOPS:
             self.assertEqual(booking.finish(shop.shop_id)['ledger_booked'], 1)   # the 9 unused were returned
 
