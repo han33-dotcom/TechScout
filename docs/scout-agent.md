@@ -205,9 +205,10 @@ Directory fields that steer reads, besides the platform and URLs:
   Before the first model turn, code reads that one page (plus robots.txt) through `SafeWeb`, for at most two such
   links per run, and passes the result to the model as `buyer_links`. The tools then allow `open` of that page (which
   returns the same observation, #409) and nothing else on the site: other pages and `read` are `OUT_OF_DIRECTORY`.
-  Social-media links (Instagram, Facebook, WhatsApp, TikTok) need a login and are not requested. When a link cannot
+  Social-media links (Instagram, Facebook, WhatsApp, TikTok) need a login and are not requested, and neither is a
+  link to a directory shop that is not live (switched off, such as Ayoub Computers, or still on trial). When a link cannot
   be read, code tells the buyer exactly why, in their language (login, robots.txt, bot check, not a product page,
-  did not load), and the search goes on. The host goes into the run record as a `directory_candidates` entry for
+  did not load, shop not live), and the search goes on. The host goes into the run record as a `directory_candidates` entry for
   the admission check; it is never added to the directory. Design C still refuses outside links.
 - **An outside seller is never the recommendation** (#438). When a buyer's link from a seller outside the directory is read (#368), its offer is flagged `outside_directory`. It goes into tier `buyer_listing` (or `rejected`), is never complete and is sorted after every directory offer. Both designs list it under a fixed label in the buyer's language, and the demo page shows it under its own heading. The summary check refuses price-rank and recommendation wording about it ("the best price", "I recommend").
 

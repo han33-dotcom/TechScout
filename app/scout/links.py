@@ -14,7 +14,9 @@ even when its seller is not in the directory (buyer contract, "A link to a selle
 * The host is recorded in the run record as a directory candidate for the admission check. It is never added to
   the directory by this code.
 
-A link to a directory shop is not handled here: the agent opens it like any other directory page.
+A link to a live directory shop is not handled here: the agent opens it like any other directory page. A link to a
+directory shop that is not live (switched off, for example because it refuses automated reads, or still on its
+admission trial) is not requested and is not an outside seller's; the buyer is told so.
 """
 from __future__ import annotations
 
@@ -32,7 +34,7 @@ MAX_LINKS = 2            # outside-directory links read in one run
 LINK_READ_S = 15.0       # time allowed for reading them, before the first model turn
 LOGIN_WALL = ('instagram.com', 'facebook.com', 'fb.com', 'fb.me', 'm.me', 'messenger.com', 'wa.me', 'whatsapp.com',
               'whatsapp.net', 'tiktok.com')
-UNREADABLE = ('login', 'robots', 'challenge', 'failed')
+UNREADABLE = ('login', 'robots', 'challenge', 'failed', 'disabled')
 SELLER = 'outside the reviewed shop directory (not reviewed by TechScout)'
 REASON = {   # what the model is told about a link that could not be read
     'login': 'the site shows its pages only after a login (social media); nothing was requested',
@@ -40,6 +42,7 @@ REASON = {   # what the model is told about a link that could not be read
     'challenge': 'the site answered with a bot check, which is never bypassed',
     'failed': 'the page could not be read ({error})',
     'not_product': 'the page shows no price: it is not a product listing',
+    'disabled': 'the shop is in the shop directory but not live ({error}); its pages are not read',
 }
 
 
@@ -83,12 +86,16 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
     for url in links_in(text):
         host = host_of(url)
         if tools._shop_for(url) is not None:
-            continue   # a directory shop: the agent opens it like any other directory page
+            continue   # a live directory shop: the agent opens it like any other directory page
         if len(rows) == MAX_LINKS:
             break
-        row = dict(url=url, host=host, outside_directory=True, status=None, obs=None, error=None)
-        view = dict(url=url, seller=SELLER)
-        if login_wall(host):
+        shop = _directory_entry(tools, host)   # in the directory but not live: switched off or on trial
+        row = dict(url=url, host=host, outside_directory=shop is None, status=None, obs=None, error=None)
+        view = dict(url=url, seller=SELLER if shop is None else f'{shop.name}, in the shop directory but not live')
+        if shop is not None:
+            why = 'on its admission trial' if shop.enabled else 'switched off: ' + (shop.notes or 'no reason recorded')
+            row.update(status='disabled', error=why[:140])
+        elif login_wall(host):
             row['status'] = 'login'
         else:
             tools.allow_link(url)
@@ -113,6 +120,15 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
         rows.append(row)
         views.append(view)
     return rows, views
+
+
+def _directory_entry(tools, host: str):
+    """The directory entry for a host that is not live (disabled or on trial), or None for an outside seller."""
+    bare = host.removeprefix('www.')
+    for shop in getattr(tools.search_engine, 'directory', None) or ():
+        if shop.host.lower().removeprefix('www.') == bare:
+            return shop
+    return None
 
 
 def _robots_refused(tools, url: str) -> bool:
@@ -142,7 +158,8 @@ def _product_view(result: dict) -> dict:
 def directory_candidates(rows: list[dict]) -> list[str]:
     """Hosts the buyer linked that could become directory shops: every outside host except social media and bare IP
     addresses. The admission contract decides; nothing here adds a shop."""
-    return list(dict.fromkeys(r['host'] for r in rows if r['status'] != 'login' and not _ip_literal(r['host'])))
+    return list(dict.fromkeys(r['host'] for r in rows
+                              if r['status'] not in ('login', 'disabled') and not _ip_literal(r['host'])))
 
 
 def link_notes(rows: list[dict], offers, lang: str = 'en') -> str:

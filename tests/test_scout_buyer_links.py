@@ -21,6 +21,7 @@ from app.scout.agent import RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
 from app.scout.language import detect, t
 from app.scout.links import MAX_LINKS, directory_candidates, links_in, login_wall, page_key
+from app.scout.shops import Shop
 from app.scout.web import SafeWeb
 
 from tests.test_scout import ALPHA, NOW, PUBLIC, claim, handler as directory_handler, step
@@ -30,6 +31,8 @@ from tests.test_scout_catalog_refresh import jsonld_page
 SELLER = 'https://seller.example/p/ch520'
 ALPHA_URL = 'https://alpha.example/products/sony-ch520'
 SEARCH = step('search the directory', [dict(tool='search', query='sony wh-ch520', shop_ids=['alpha'])])
+SWITCHED_OFF = Shop('off_shop', 'Off Shop', 'https://off.example', platform='blocked', provenance='test', enabled=False,
+                    notes='HTTP 403 to automated reads (test).')
 
 
 def outside_handler(request: httpx2.Request) -> httpx2.Response:
@@ -108,9 +111,9 @@ class BuyerLinkCase(unittest.TestCase):
         self.web = SafeWeb(transport=httpx2.MockTransport(wire), resolver=resolver, sleep=lambda s: None,
                            min_interval_s=0, wall_clock=lambda: NOW)
 
-    def run_agent(self, text, steps):
+    def run_agent(self, text, steps, shops=(ALPHA,)):
         self.provider = Provider(steps)
-        agent = ScoutAgent(self.provider, web=self.web, search=ShopSearch(self.web, [ALPHA]),
+        agent = ScoutAgent(self.provider, web=self.web, search=ShopSearch(self.web, list(shops)),
                            config=RunConfig(max_turns=5))
         return agent.run(dict(text=text)).public()
 
@@ -220,6 +223,29 @@ class UnreadableLinkTests(BuyerLinkCase):
         record = self.run_unreadable('Black Sony WH-CH520, like here: https://seller.example/blog/best-headphones')
         self.assertEqual([(r['status'], r['obs']) for r in record['buyer_links']], [('not_product', 'T1')])
         self.assertIn(t('link_not_product', host='seller.example'), record['message'])
+        self.assert_search_goes_on(record)
+
+    def test_a_shop_the_directory_switched_off_is_not_requested(self):
+        record = self.run_agent('Is this a good price or can I find it cheaper? https://www.off.example/products/ch520',
+                                [SEARCH, finish('Alpha Shop has the black pair.', [claim('P1')])],
+                                shops=(ALPHA, SWITCHED_OFF))
+        self.assertEqual([(r['host'], r['status'], r['outside_directory']) for r in record['buyer_links']],
+                         [('www.off.example', 'disabled', False)])
+        self.assertNotIn('off.example', {h.removeprefix('www.') for h, _ in self.seen})
+        self.assertNotIn('www.off.example', self.resolved)
+        self.assertIn('switched off: HTTP 403', self.provider.seen[0]['buyer_links'][0]['reason'])
+        self.assertIn(t('link_disabled', host='www.off.example'), record['message'])
+        self.assertEqual(record['directory_candidates'], [])   # already known to the directory
+        self.assert_search_goes_on(record)
+
+    def test_a_shop_on_trial_is_not_read_as_an_outside_seller(self):
+        trial = Shop('trial_shop', 'Trial Shop', 'https://trial.example', platform='html', provenance='test', trial=True)
+        record = self.run_agent('Is this a good deal? https://trial.example/p/ch520',
+                                [SEARCH, finish('Alpha Shop has the black pair.', [claim('P1')])], shops=(ALPHA, trial))
+        self.assertEqual([(r['status'], r['outside_directory'], r['error']) for r in record['buyer_links']],
+                         [('disabled', False, 'on its admission trial')])
+        self.assertNotIn('trial.example', [h for h, _ in self.seen])
+        self.assertIn(t('link_disabled', host='trial.example'), record['message'])
         self.assert_search_goes_on(record)
 
     def test_the_reason_is_in_the_buyers_language(self):

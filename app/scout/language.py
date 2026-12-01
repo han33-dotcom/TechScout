@@ -140,6 +140,15 @@ TEXT = {
         'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): el page ma t7ammalet, fa se3ro wel stock taba3o "
                     "mesh mchakkakin hon."),
     },
+    'link_disabled': {
+        'en': ("I could not read the link you sent ({host}): this shop is not live in TechScout's shop directory "
+               "(switched off or still on trial), so its page is not read and its price and stock are not checked here."),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): هذا المتجر غير مفعّل حالياً في دليل متاجر TechScout '
+               '(موقوف أو ما زال قيد التجربة)، لذلك لا تتم قراءة صفحته ولم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): hayda el mahal mesh mfa33al halla2 b list el "
+                    "mahallet taba3 TechScout (maw2uf aw ba3do 3al tajrbe), fa ma men2ra el page taba3o w se3ro wel "
+                    "stock mesh mchakkakin hon."),
+    },
     'link_not_product': {
         'en': 'The link you sent ({host}) is not a product page with a price, so no offer from it is shown.',
         'ar': 'الرابط الذي أرسلته ({host}) ليس صفحة منتج عليها سعر، لذلك لا يظهر منه أي عرض.',
