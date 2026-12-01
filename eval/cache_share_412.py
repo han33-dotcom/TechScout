@@ -42,6 +42,7 @@ SHARE = Decimal('0.001')
 USD = Decimal('0.0000001')
 BREAK_MARGIN = 128   # a later loop call reading fewer than (previous input - this) tokens lost its prefix
 NOW_MARGIN = 64      # tokens of the previous call's per-call tail ("now" block, closing brackets) never reusable
+NOT_APPLICABLE = 'n/a'   # the append estimate where no call it covers exists (a first call, design C)
 
 
 def load_records(path) -> list[dict]:
@@ -185,13 +186,19 @@ def money(row: dict) -> dict | None:
 def append_saving(row: dict) -> Decimal | None:
     """An estimate, not a measurement: what a design A call would have saved had it read the previous call's whole
     prompt (less ``NOW_MARGIN``) from the cache, as a conversation of appended messages could. The tokens it wrote
-    instead would be read at the cached rate rather than written at the cache-write rate. None when unknown."""
+    instead would be read at the cached rate rather than written at the cache-write rate. It covers only design A
+    calls after a run's first call (``applies_append``); None when its inputs are unknown."""
     m, prev = money(row), row.get('previous_input')
     if m is None or prev is None:
         return None
     moved = min(row['cache_write_tokens'], max(0, prev - NOW_MARGIN - row['cached_tokens']))
     rate = {k: Decimal(str(row['pricing'][k])) for k in ('cached', 'cache_write')}
     return moved * (rate['cache_write'] - rate['cached']) / MILLION
+
+
+def applies_append(row: dict) -> bool:
+    """Whether the appended-messages estimate covers this call: design A's loop, after the run's first call."""
+    return row['role'] == 'loop' and row['stage'] == 'later calls'
 
 
 def share(part: int, whole: int) -> Decimal | None:
@@ -201,14 +208,18 @@ def share(part: int, whole: int) -> Decimal | None:
 def summarize(rows: list[dict]) -> dict:
     """Totals over calls. Token sums, shares and the cache money cover only calls whose input, output, cached and
     written counts are all known; settled USD covers every call with known usage; uncertain USD is the reservation
-    kept for a call whose usage is unknown. A total with no known call behind it is None (unknown), never 0."""
+    kept for a call whose usage is unknown. A total with no known call behind it is None (unknown), never 0. The
+    append estimate is ``NOT_APPLICABLE`` when no call it covers is present (first calls, design C), and None when
+    it covers calls but none of their inputs are known."""
     known = [r for r in rows if r['input_tokens'] is not None]
     full = [r for r in known if r['cached_tokens'] is not None and r['cache_write_tokens'] is not None]
     parts = [m for m in (money(r) for r in full) if m is not None]
     total = lambda key: sum((m[key] for m in parts), Decimal(0)) if parts else None  # noqa: E731
     tokens = {k: (sum(r[k] for r in full) if full else None)
               for k in ('input_tokens', 'cached_tokens', 'cache_write_tokens', 'output_tokens')}
-    estimates = [v for v in (append_saving(r) for r in full) if v is not None]
+    applies = [r for r in rows if applies_append(r)]
+    estimates = [v for v in (append_saving(r) for r in applies) if v is not None]   # None: inputs unknown
+    append = (NOT_APPLICABLE if not applies else sum(estimates, Decimal(0)) if estimates else None)
     settled = [_dec(r['settled_usd']) for r in known if r['settled_usd'] is not None]
     lost = [r for r in rows if r.get('prefix_lost') is not None]
     return dict(calls=len(rows), calls_usage_unknown=len(rows) - len(known),
@@ -223,7 +234,8 @@ def summarize(rows: list[dict]) -> dict:
                                      if m is not None and r['settled_usd'] is not None
                                      and m['estimate_usd'].quantize(USD) == _dec(r['settled_usd']).quantize(USD)),
                 prefix_checked=len(lost), prefix_lost=sum(1 for r in lost if r['prefix_lost']),
-                append_saving_estimate_usd=sum(estimates, Decimal(0)) if estimates else None)
+                append_saving_estimate_usd=append, append_estimate_calls=len(applies),
+                append_estimate_unknown=len(applies) - len(estimates))
 
 
 def timing(record: dict) -> dict:

@@ -83,6 +83,27 @@ class JoinTest(unittest.TestCase):
         self.assertIsNone(cs.append_saving(calls[0]))
         self.assertEqual(cs.summarize(calls)['append_saving_estimate_usd'], D('0.0028224'))
 
+    def test_append_estimate_is_not_applicable_apart_from_unknown(self):
+        rec = record('run-f', [loop_call(1, *E01[:3])])
+        first = cs.calls(dict(arm='A', id='R1', record=rec), [ledger(*E01, created=1.0)])   # fully known
+        s = cs.summarize(first)
+        self.assertEqual((s['append_saving_estimate_usd'], s['append_estimate_calls']), ('n/a', 0))
+        self.assertEqual(s['calls_cache_unknown'], 0)
+        sec = cs.section([dict(arm='A', id='R1', record=rec)], {'run-f': [ledger(*E01, created=1.0)]})
+        row = next(line for line in cs.markdown('x', sec).splitlines() if line.startswith('| A | loop: first call'))
+        self.assertTrue(row.endswith('| 0/0 | n/a |'))
+        self.assertNotIn('unknown', row)
+        c_call = dict(role='verifier', status='completed', ms=3000, at_s=1.0, attempt=1, usage=usage(2000, 200, '0.007'))
+        c_rows = cs.calls(dict(arm='C', id='R2', record=record('run-g', [c_call], arm='C')), [])
+        self.assertEqual(cs.summarize(c_rows)['append_saving_estimate_usd'], 'n/a')   # design C: never applies
+        later = dict(turn=2, attempt=1, status='timeout', ms=25000, must_finish=False,
+                     usage=dict(actual_usd=None, reserved_usd='0.2900000', billing='unknown', tokens=None))
+        rows = cs.calls(dict(arm='A', id='R3', record=record('run-h', [loop_call(1, *E01[:3]), later])), [])
+        s = cs.summarize(rows)
+        self.assertIsNone(s['append_saving_estimate_usd'])          # it applies, but its inputs are unknown
+        self.assertEqual((s['append_estimate_calls'], s['append_estimate_unknown']), (1, 1))
+        self.assertEqual(cs.jsonable(dict(x=s['append_saving_estimate_usd'], y='n/a')), dict(x=None, y='n/a'))
+
     def test_unknown_usage_is_counted_apart_and_never_as_zero(self):
         timed_out = dict(turn=2, attempt=1, status='timeout', ms=25000, must_finish=True,
                          usage=dict(actual_usd=None, reserved_usd='0.2900000', billing='unknown', tokens=None))

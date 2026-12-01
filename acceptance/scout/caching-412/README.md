@@ -214,16 +214,20 @@ the script uses characters / 4. The measured column is what calls read from the 
 | Version | Calls | Input tokens | Read | Written | Cached share | Settled USD | Uncertain USD | Net saving USD | Append estimate USD |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Before, all calls | 26 | 286,594 | 66,750 | 219,766 | 23.3% | 0.6655 | 0 | 0.0169 | 0.2825 |
-| Before, first call | 8 | 32,266 | 18,690 | 13,552 | 57.9% | 0.0477 | 0 | 0.0287 | |
+| Before, first call | 8 | 32,266 | 18,690 | 13,552 | 57.9% | 0.0477 | 0 | 0.0287 | n/a |
 | Before, later calls | 18 | 254,328 | 48,060 | 206,214 | 18.9% | 0.6177 | 0 | -0.0118 | 0.2825 |
 | After, all calls | 28 (1 unknown) | 311,876 | 69,420 | 242,375 | 22.3% | 0.7226 | 0.29 | 0.0107 | 0.2763 |
-| After, first call | 8 | 32,266 | 21,360 | 10,882 | 66.2% | 0.0421 | 0 | 0.0351 | |
+| After, first call | 8 | 32,266 | 21,360 | 10,882 | 66.2% | 0.0421 | 0 | 0.0351 | n/a |
 | After, later calls | 20 (1 unknown) | 279,610 | 48,060 | 231,493 | 17.2% | 0.6805 | 0.29 | -0.0244 | 0.2763 |
 
 The one unknown call timed out (after, D04, turn 3). Its tokens are unknown and left out of the token columns,
 never counted as zero. The ledger keeps its USD 0.29 reservation as uncertain spend. The before first-call share
 is lower only because of the cold first call. Apart from that call, every first call in both versions read
 66.1-66.5%.
+
+The append estimate (section 5) covers only calls after a run's first call, so it is n/a (not applicable) for
+first calls. In the after version it covers 18 of its 20 later calls: the timed-out call and the recovery call
+after it have unknown inputs, so the estimate leaves them out.
 
 **Per run.** Seconds are from the run's start. "First call" is the end of the first completed model call and
 "final" is the end of the call that wrote the answer.
