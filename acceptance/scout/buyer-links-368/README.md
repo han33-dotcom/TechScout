@@ -9,7 +9,7 @@ buyers use, on new requests that nobody tuning the code had seen.
    - It found real, live product pages at Lebanese shops outside the directory and wrote 7 requests the way buyers
      type: 5 product links in English, Arabic and Arabizi, 1 Instagram link and 1 category page.
    - It also wrote what each page showed and what a correct answer must and must not do (`expectations.json`, written
-     at 21:02 UTC on 1 Dec, before any run).
+     at 21:05 UTC on 1 Dec, before any run).
 2. **Running.** The scout (main at `f8f8296`, design A, `openai/gpt-6.2-sol` at medium effort, the #289 route) ran each
    request once. The runner read only `requests.json`. With no catalogue on that laptop, shops were searched live.
    Cost: USD 1.12 in the ledger, settled cost plus amounts held for calls that may still be billed.
