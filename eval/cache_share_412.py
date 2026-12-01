@@ -199,22 +199,23 @@ def share(part: int, whole: int) -> Decimal | None:
 
 
 def summarize(rows: list[dict]) -> dict:
-    """Totals over calls. Token sums and shares cover only calls whose input, output, cached and written counts
-    are all known; settled USD covers every call with known usage; uncertain USD is the reservation kept for a
-    call whose usage is unknown."""
+    """Totals over calls. Token sums, shares and the cache money cover only calls whose input, output, cached and
+    written counts are all known; settled USD covers every call with known usage; uncertain USD is the reservation
+    kept for a call whose usage is unknown. A total with no known call behind it is None (unknown), never 0."""
     known = [r for r in rows if r['input_tokens'] is not None]
     full = [r for r in known if r['cached_tokens'] is not None and r['cache_write_tokens'] is not None]
     parts = [m for m in (money(r) for r in full) if m is not None]
-    total = lambda key: sum((m[key] for m in parts), Decimal(0))  # noqa: E731
-    tokens = {k: sum(r[k] for r in full) for k in ('input_tokens', 'cached_tokens', 'cache_write_tokens',
-                                                   'output_tokens')}
+    total = lambda key: sum((m[key] for m in parts), Decimal(0)) if parts else None  # noqa: E731
+    tokens = {k: (sum(r[k] for r in full) if full else None)
+              for k in ('input_tokens', 'cached_tokens', 'cache_write_tokens', 'output_tokens')}
+    estimates = [v for v in (append_saving(r) for r in full) if v is not None]
     settled = [_dec(r['settled_usd']) for r in known if r['settled_usd'] is not None]
     lost = [r for r in rows if r.get('prefix_lost') is not None]
     return dict(calls=len(rows), calls_usage_unknown=len(rows) - len(known),
                 calls_cache_unknown=len(known) - len(full), **tokens,
                 cached_share=share(tokens['cached_tokens'], tokens['input_tokens']),
                 write_share=share(tokens['cache_write_tokens'], tokens['input_tokens']),
-                settled_usd=sum(settled, Decimal(0)),
+                settled_usd=sum(settled, Decimal(0)) if settled else None,
                 uncertain_usd=sum((_dec(r['uncertain_usd']) for r in rows if r['uncertain_usd']), Decimal(0)),
                 input_usd=total('input_usd'), read_saving_usd=total('read_saving_usd'),
                 write_premium_usd=total('write_premium_usd'), net_saving_usd=total('net_saving_usd'),
@@ -222,8 +223,7 @@ def summarize(rows: list[dict]) -> dict:
                                      if m is not None and r['settled_usd'] is not None
                                      and m['estimate_usd'].quantize(USD) == _dec(r['settled_usd']).quantize(USD)),
                 prefix_checked=len(lost), prefix_lost=sum(1 for r in lost if r['prefix_lost']),
-                append_saving_estimate_usd=sum((v for v in (append_saving(r) for r in full) if v is not None),
-                                               Decimal(0)))
+                append_saving_estimate_usd=sum(estimates, Decimal(0)) if estimates else None)
 
 
 def timing(record: dict) -> dict:
@@ -323,7 +323,7 @@ def markdown(label: str, sec: dict, *, with_calls: bool = False) -> str:
            '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for name, g in sec['groups'].items():
         out.append(f"| {name} | {g['calls']} | {g['calls_usage_unknown'] + g['calls_cache_unknown']} | "
-                   f"{g['input_tokens']} | {g['cached_tokens']} | {g['cache_write_tokens']} | "
+                   f"{_f(g['input_tokens'])} | {_f(g['cached_tokens'])} | {_f(g['cache_write_tokens'])} | "
                    f"{_pct(g['cached_share'])} | {_pct(g['write_share'])} | {_f(g['settled_usd'])} | "
                    f"{_f(g['read_saving_usd'])} | {_f(g['write_premium_usd'])} | {_f(g['net_saving_usd'])} | "
                    f"{g['prefix_lost']}/{g['prefix_checked']} | {_f(g['append_saving_estimate_usd'])} |")
@@ -336,8 +336,8 @@ def markdown(label: str, sec: dict, *, with_calls: bool = False) -> str:
     out += ['', '| Run | Arm | Status | Calls | Input | Cached | Share | Settled USD | First call s | Final s | Run s |',
             '|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for r in sec['runs']:
-        out.append(f"| {r['id']} | {r['arm']} | {r['status']} | {r['calls']} | {r['input_tokens']} | "
-                   f"{r['cached_tokens']} | {_pct(r['cached_share'])} | {_f(r['settled_usd'])} | "
+        out.append(f"| {r['id']} | {r['arm']} | {r['status']} | {r['calls']} | {_f(r['input_tokens'])} | "
+                   f"{_f(r['cached_tokens'])} | {_pct(r['cached_share'])} | {_f(r['settled_usd'])} | "
                    f"{_f(r.get('first_call_s'))} | {_f(r.get('final_answer_s'))} | {_f(r.get('run_s'))} |")
     if with_calls:
         out += ['', '### Per call', '',

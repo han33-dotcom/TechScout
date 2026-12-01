@@ -93,8 +93,29 @@ class JoinTest(unittest.TestCase):
         self.assertEqual(s['input_tokens'], 3797)            # only the call whose counts are all known
         self.assertEqual(s['uncertain_usd'], D('0.29'))
         self.assertEqual(s['settled_usd'], D('0.0348342'))   # both calls with known usage
-        empty = cs.summarize(calls[1:2])
-        self.assertIsNone(empty['cached_share'])
+        empty = cs.summarize(calls[1:2])                     # only the timed-out call: nothing is known
+        for key in ('cached_share', 'input_tokens', 'cached_tokens', 'cache_write_tokens', 'settled_usd',
+                    'input_usd', 'read_saving_usd', 'write_premium_usd', 'net_saving_usd',
+                    'append_saving_estimate_usd'):
+            self.assertIsNone(empty[key], key)
+        self.assertEqual(empty['uncertain_usd'], D('0.29'))  # the reservation it keeps is known
+        no_cache = cs.summarize(calls[2:])                   # usage known, cache counts not in the ledger
+        self.assertEqual(no_cache['settled_usd'], D('0.03'))
+        self.assertIsNone(no_cache['input_tokens'])
+        self.assertIsNone(no_cache['net_saving_usd'])
+        self.assertIn('| unknown | unknown |', cs.markdown('x', cs.section([dict(arm='A', id='R1', record=rec)], {})))
+
+    def test_runs_with_nothing_known_drop_out_of_the_per_run_figures(self):
+        known = record('run-k', [loop_call(1, *E01[:3])])
+        missing = record('run-m', [loop_call(1, 30000, 500, '0.0700000')])     # its ledger job was not fetched
+        timed_out = record('run-t', [dict(turn=1, attempt=1, status='timeout', ms=25000, must_finish=False,
+                                          usage=dict(actual_usd=None, reserved_usd='0.2900000', billing='unknown',
+                                                     tokens=None))])
+        entries = [dict(arm='A', id=r['run_id'], record=r) for r in (known, missing, timed_out)]
+        per_run = cs.section(entries, {'run-k': [ledger(*E01, created=1.0)]})['per_run']['A']
+        self.assertEqual((per_run['net_saving_usd']['n'], per_run['cached_share']['n']), (1, 1))
+        self.assertEqual(per_run['settled_usd']['n'], 2)                       # the timed-out run's cost is unknown
+        self.assertEqual(per_run['settled_usd']['mean'], D('0.0374171'))       # (0.0048342 + 0.07) / 2
 
     def test_design_c_orchestrator_plan_and_review_are_told_apart(self):
         def c_call(role, i, o, usd):

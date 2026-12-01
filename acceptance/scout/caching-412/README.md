@@ -2,9 +2,14 @@
 
 Issue #412 asked four things: how much of each role's input the provider already serves from its prompt cache, a
 prompt order that puts fixed text first, a check that the fixed text is long enough to be cached, and before and
-after figures on development requests. Design A (the tool loop, chosen in #308) was changed and measured. Design C
-is retired from further development (#475), so it is reported from the #289 records only. It was not reordered or
-re-run.
+after figures on development requests. Design A (the tool loop) was changed and measured.
+
+Design C stays on main and in the demo, but A was chosen in #308. That report names #412 as the planned way to cut
+A's cost, and C-only work is not planned (#475 was closed as not planned). No C role's fixed text reaches the
+route's 1,024-token minimum (section 3), so reordering C's prompts could not change what is cached. C is therefore
+reported from the #289 records only (eval-20 and holdout-20, not development requests). It was not reordered or
+re-run. For C, the issue's task 2 (reorder) and its first acceptance criterion (before and after figures per role
+from development requests) are **not done**: C has before figures from the #289 records and no after figures.
 
 ## Summary
 
@@ -31,14 +36,26 @@ re-run.
   - Cached share of input: 23.3% before, 22.3% after. First call of a run: 66.1-66.5% in both, apart from the cold
     one. Later calls: 11.6-30.6%, the same 2,670 tokens out of a growing prompt.
   - Settled USD per run: 0.0832 before and 0.0903 after (mean). Time to the first completed model call: 13.4 s and
-    13.3 s. Time to the final answer: 61.6 s and 69.0 s. These differences come from how many turns each run took,
-    one timeout and live shop search, not from caching.
+    13.3 s. Time to the final answer: 61.6 s and 69.0 s. These differences come from how many turns and searches
+    each run took, one timeout and live shop search, not from caching. The after runs D05, D06 and D07 also hit
+    the 220-request run cap, and no before run did; that is part of why those runs differ. With one run per
+    request, whether the reorder changed the model's path cannot be told apart from run-to-run variation.
 - **What would cut cost** (not done here; it changes how the run state is sent, so it needs a team decision):
   - Send the run state as appended messages, or mark explicit cache breakpoints, so that each call reads the
     previous call's prompt from the cache. Estimated from the #289 records, that would have saved up to USD 1.51 of
     A's USD 3.59 (42%). This is an upper bound, not a measurement.
   - Separately, stop writing what is never read. That would save the write premium: USD 0.59 for A and USD 0.20 for
     C over the 40 #289 runs each.
+
+## Acceptance criteria of #412
+
+- **Before and after figures per role, from development requests:** met for design A's loop (section 4). Not met
+  for C's roles, which have before figures from the #289 evaluation records only and no after figures.
+- **Answers unchanged in the offline tests; the only prompt change is order:** met. The full suite passed apart
+  from the known Windows timing flake in `test_provider_http`, which passed when re-run. A new test checks the
+  order, and first calls had the same input token count before and after.
+- **The ledger's reservation ceiling (`_bound`) stays conservative:** met; it is unchanged (section 2).
+- **No caching of answers, prices, stock or plans across runs:** met; this change adds no cache (section 2).
 
 ## How the route caches
 
@@ -127,9 +144,10 @@ system prompt after the #289 lock and kept `PROMPT_VERSION = 'scout-4'`. The sys
     reasoning effort does not share the cache.
 - **`_bound` in `app/openrouter.py` is unchanged.** It still reserves the whole input allowance at the dearest of
   the input, cached and cache-write rates (USD 2.50 per million). It stays a ceiling whatever the cache does.
-- **Our code caches nothing across runs.** No answer, price, stock, plan or page is kept between runs. The only
-  cache is the provider's prompt cache, which reuses identical leading prompt text. Every price and stock state
-  still comes from pages read in the current run.
+- **This change adds no cache across runs.** The only cache it measures is the provider's prompt cache, which
+  reuses identical leading prompt text. The existing daily seller catalogue (#303/#305, `var/scout-catalog/`)
+  does keep priced rows between runs and supplies search hits as leads. Every offer's price and stock state shown
+  to the buyer still comes from a page read in the current run, and no answer or plan is reused.
 
 ## 3. Is the fixed text long enough to be cached?
 
@@ -175,8 +193,19 @@ the script uses characters / 4. The measured column is what calls read from the 
     side by side gives both the same cache warmth and the same shop conditions.
   - The very first call (before, D01) found the cache cold and read nothing. That costs the before column USD
     0.006 once.
-- Search: `TECHSCOUT_CATALOG_URL` is not set on this laptop, so there was no catalogue snapshot and every shop was
-  searched live. That affects time, not caching.
+- Search: `TECHSCOUT_CATALOG_URL` is not set on this laptop, so there was no catalogue snapshot (`catalog.snapshot`:
+  failed, "no local catalogue"). Every search asked the same 44 shops:
+  - The 30 with a live search (Shopify and WooCommerce) were searched live. One of them, beirutic, was refused by
+    its robots.txt in every search.
+  - The 14 `html` shops, which are searched only from the catalogue, returned nothing (NO_INDEX) in every search
+    of both versions: as_store, compuline, expert_mobile, itpromax, itworks, lebanon_stores, martix, microcity,
+    mt_store_xiaomi, primeleb, safa, souq_961, technodel and zaytoun.
+  - The after runs D05, D06 and D07 used the run's whole allowance of 220 retailer requests (SafeWeb `run_cap`),
+    so some of their later searches lost most live shops (RUN_CAP: 63, 100 and 16 shop failures). No before run
+    reached the cap.
+
+  This limits coverage and can change answers and turn counts, not only time. It does not change the cache
+  counts.
 - Ledger: one shared-ledger buyer job per run. The read and written counts were fetched afterwards into
   [`ledger-dev.json.gz`](ledger-dev.json.gz).
 
@@ -214,9 +243,11 @@ is lower only because of the cold first call. Apart from that call, every first 
 
 The after version took one more turn on D05 and D07 and one fewer on D06. On D04 one of its calls timed out and
 was followed by a recovery call. Calls that took the same path cost about the same (for example D07's first three
-calls, or D03 and D08). The cost and time differences follow the
-number of turns, which varies from run to run. They are not an effect of the order, since the cache read the same
-2,670 tokens in every medium-effort call of both versions except the cold first one.
+calls, or D03 and D08). The cost and time differences follow the number of turns and searches, which vary from
+run to run: searches per run before and after were 6 and 10 on D05, 7 and 11 on D06, and 6 and 8 on D07, and only
+the after runs D05, D06 and D07 reached the 220-request run cap. They are not an effect of caching: every
+medium-effort call in both versions read the same 2,670 tokens, except the cold first one. With one run per
+request, the data cannot show whether the reorder changed the model's path.
 
 **Per call.** Read and written tokens, from the ledger.
 
@@ -257,7 +288,9 @@ again at USD 2.50 per million instead of read at USD 0.10. With appended message
 
 ## 5. What was not measured
 
-- Design C was not reordered or re-run (#475). Its figures are the #289 records only.
+- Design C was not reordered or re-run: A was chosen (#308), and no C role's fixed text reaches 1,024 tokens
+  (section 3). Its figures are the #289 records only, so C has no before and after figures from development
+  requests.
 - The 8 development requests ran once per version. That is enough to see the cache counts, which are exact.
   It is not enough to separate small cost or time differences from run-to-run variation: live shop search and the
   model's own path (number of turns, answer length) vary between runs.
