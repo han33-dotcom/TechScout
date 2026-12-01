@@ -1,4 +1,4 @@
-"""The shop directory in the catalogue database (#554), offline: SQLite and synthetic shops.
+"""The shop directory in the catalogue database (#556), offline: SQLite and synthetic shops.
 
 One test imports the repository's own ``config/scout-shops.json`` and ``config/shop-admission/`` into a
 temporary SQLite database and checks that the database then holds the same directory (no network).
@@ -226,6 +226,32 @@ class Import(DirectoryCase):
         self.assertEqual(len(self.shops.shops()), len(listed))
         self.assertGreater(summary['records'], 0)
         self.assertEqual(self.shops.import_repo(registry, evidence, actor=BOT, source_commit='d' * 40)['shops'], 0)
+
+    def test_materialized_files_read_like_the_repository_files(self):
+        """What readers see after ``materialize``: the same shops, evidence, waivers, blocked hosts and
+        phone numbers as from the repository files; a stale evidence file is removed."""
+        from app.scout import admission as adm
+        registry, evidence = ROOT / 'config' / 'scout-shops.json', ROOT / 'config' / 'shop-admission'
+        self.shops.import_repo(registry, evidence, actor=BOT, source_commit='d' * 40)
+        out = self.dir / 'config'
+        (out / 'shop-admission').mkdir(parents=True)
+        (out / 'shop-admission' / 'stale_shop.json').write_text('{}', encoding='utf-8')
+        summary = ss.materialize(self.shops, out)
+        m_registry, m_evidence = out / 'scout-shops.json', out / 'shop-admission'
+        self.assertFalse((m_evidence / 'stale_shop.json').exists())
+        self.assertEqual(self.shops.parity(m_registry, m_evidence), [])
+        self.assertEqual({s.shop_id: s for s in shop_dir.load(m_registry)},
+                         {s.shop_id: s for s in shop_dir.load(registry)})
+        self.assertEqual(summary['records'], len([p for p in evidence.glob('*.json')
+                                                  if p.name not in ss.EVIDENCE_SKIP]))
+        for path in evidence.glob('*.json'):
+            if path.name not in ss.EVIDENCE_SKIP:
+                self.assertEqual(adm.read_record(path.stem, m_evidence), adm.read_record(path.stem, evidence))
+        self.assertEqual(adm.load_approved(m_evidence / 'approved.json'), adm.load_approved(evidence / 'approved.json'))
+        self.assertEqual({adm.bare_host(b['host']) for b in adm.load_blocked(m_evidence / 'blocked.json')},
+                         {adm.bare_host(b['host']) for b in adm.load_blocked(evidence / 'blocked.json')})
+        self.assertEqual(adm.registry_phones(adm.load_registry(m_registry), m_evidence),
+                         adm.registry_phones(adm.load_registry(registry), evidence))
 
 
 class Commands(DirectoryCase):

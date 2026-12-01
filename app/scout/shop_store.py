@@ -1,4 +1,4 @@
-"""The shop directory in the catalogue database (#554): shops, their admissions and every change to them.
+"""The shop directory in the catalogue database (#556): shops, their admissions and every change to them.
 
 The directory used to be ``config/scout-shops.json`` with evidence in ``config/shop-admission/``, changed
 through pull requests. It is data, so it moves to the catalogue database (Neon, schema ``catalog``), and the
@@ -34,6 +34,7 @@ Commands (the connection string comes from an environment variable and is never 
                                                    one-time, idempotent import of the repository files
     parity --registry FILE --evidence DIR          exit 1 if the database differs from the files
     export [--out FILE]                            the directory in the file's format (sorted by shop id)
+    materialize --to DIR                           DIR/scout-shops.json and DIR/shop-admission/ from the database
     status                                         shops per status
     history [SHOP_ID] [--limit N]                  the newest changes, one JSON line each
 """
@@ -85,7 +86,7 @@ KEY_ORDER = ('shop_id', 'name', 'origin', 'platform', 'country', 'city', 'curren
              'feed_url', 'search_url', 'categories', 'enabled', 'trial', 'nightly_refresh', 'github_blocked')
 ACTOR_PREFIXES = ('workflow:', 'github:')
 EVIDENCE_SKIP = ('approved.json', 'blocked.json')
-PURPOSE = ('Lebanese shops the scout agent may search and read: an export of catalog.shops (#554). The database '
+PURPOSE = ('Lebanese shops the scout agent may search and read: an export of catalog.shops (#556). The database '
            'is the directory; this file is a copy for evaluation locks and offline reruns, never edited by hand.')
 
 shop_metadata = MetaData(schema=SCHEMA)
@@ -583,6 +584,35 @@ def dumps_directory(doc: dict) -> str:
     return text_ + ',\n  "shops": [\n' + lines + '\n  ]\n}\n'
 
 
+def materialize(directory: ShopDirectory, to: Path) -> dict:
+    """Write the database's directory in the repository's layout under ``to``: ``scout-shops.json`` and
+    ``shop-admission/`` (each shop's newest evidence record, ``approved.json``, ``blocked.json``). Jobs run
+    this after checkout so every reader keeps reading the same paths; evidence files the database does not
+    hold are removed first, so nothing stale is left behind."""
+    to = Path(to)
+    evidence = to / 'shop-admission'
+    evidence.mkdir(parents=True, exist_ok=True)
+    for old in evidence.glob('*.json'):
+        old.unlink()
+    (to / 'scout-shops.json').write_text(dumps_directory(directory.export()), encoding='utf-8', newline='\n')
+    records = 0
+    for entry in directory.shops(statuses=None):
+        record = directory.latest_record(entry['shop_id'])
+        if record is not None:
+            (evidence / f"{entry['shop_id']}.json").write_text(
+                json.dumps(record, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+            records += 1
+    approved = directory.approvals()
+    (evidence / 'approved.json').write_text(json.dumps(dict(
+        purpose="The team's decisions on shop-review exceptions, exported from catalog.shop_admissions (#556).",
+        approved=approved), ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    blocked = directory.blocked()
+    (evidence / 'blocked.json').write_text(json.dumps(dict(
+        purpose='Hosts that may never join the directory, exported from catalog.blocked_hosts (#556).',
+        blocked=blocked), ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    return dict(shops=len(directory.shops()), records=records, waivers=len(approved), blocked=len(blocked))
+
+
 def _jsonable(row: dict) -> dict:
     return {k: v.isoformat() if isinstance(v, datetime) else v for k, v in row.items()}
 
@@ -601,6 +631,8 @@ def main(argv: list[str]) -> int:
             p.add_argument('--commit')
     p = sub.add_parser('export')
     p.add_argument('--out', type=Path)
+    p = sub.add_parser('materialize')
+    p.add_argument('--to', type=Path, required=True)
     sub.add_parser('status')
     p = sub.add_parser('history')
     p.add_argument('shop_id', nargs='?')
@@ -640,6 +672,9 @@ def main(argv: list[str]) -> int:
                 args.out.write_text(out, encoding='utf-8', newline='\n')
             else:
                 sys.stdout.write(out)
+            return 0
+        if args.cmd == 'materialize':
+            print(json.dumps(materialize(directory, args.to)))
             return 0
         if args.cmd == 'status':
             counts: dict[str, int] = {}

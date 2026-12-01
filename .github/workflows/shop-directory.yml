@@ -1,6 +1,6 @@
 name: Shop directory
 
-# The shop directory in the catalogue database (#554, app/scout/shop_store.py). Manual and main only:
+# The shop directory in the catalogue database (#556, app/scout/shop_store.py). Manual and main only:
 #   setup   the migration: creates the tables, the append-only triggers on the history and, once the
 #           shop_writer login exists, its grants. Idempotent; runs with the catalogue writer login.
 #   import  copies config/scout-shops.json and config/shop-admission/ into the database (idempotent), then
