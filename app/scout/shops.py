@@ -56,20 +56,30 @@ class Shop:
         return self.origin.split('://', 1)[-1]
 
 
+def from_row(row: dict) -> Shop:
+    """A directory entry (a line of the file, or a row exported from the database) as a ``Shop``."""
+    return Shop(**{k: v for k, v in row.items() if k in Shop.__dataclass_fields__})
+
+
+def check(shop: Shop) -> None:
+    """The rules every directory entry must meet, wherever it is stored. Raises ``ValueError``."""
+    if not shop.origin.startswith('https://') or shop.origin.endswith('/'):
+        raise ValueError(f'{shop.shop_id}: origin must be https://host without a trailing slash')
+    if shop.platform not in PLATFORMS:
+        raise ValueError(f'{shop.shop_id}: unknown platform {shop.platform}')
+    if not all(isinstance(v, bool) for v in (shop.trial, shop.enabled, shop.nightly_refresh,
+                                             shop.github_blocked)):
+        raise ValueError(f'{shop.shop_id}: trial, enabled, nightly_refresh and github_blocked must be true or false')
+    if shop.github_blocked and shop.nightly_refresh:
+        raise ValueError(f'{shop.shop_id}: github_blocked needs nightly_refresh: false (the server reads it)')
+
+
 def load(path: Path | str = DEFAULT_PATH) -> list[Shop]:
     raw = json.loads(Path(path).read_text(encoding='utf-8'))
-    shops = [Shop(**{k: v for k, v in row.items() if k in Shop.__dataclass_fields__}) for row in raw['shops']]
+    shops = [from_row(row) for row in raw['shops']]
     seen = set()
     for shop in shops:
-        if not shop.origin.startswith('https://') or shop.origin.endswith('/'):
-            raise ValueError(f'{shop.shop_id}: origin must be https://host without a trailing slash')
-        if shop.platform not in PLATFORMS:
-            raise ValueError(f'{shop.shop_id}: unknown platform {shop.platform}')
-        if not all(isinstance(v, bool) for v in (shop.trial, shop.enabled, shop.nightly_refresh,
-                                                 shop.github_blocked)):
-            raise ValueError(f'{shop.shop_id}: trial, enabled, nightly_refresh and github_blocked must be true or false')
-        if shop.github_blocked and shop.nightly_refresh:
-            raise ValueError(f'{shop.shop_id}: github_blocked needs nightly_refresh: false (the server reads it)')
+        check(shop)
         if shop.shop_id in seen:
             raise ValueError(f'duplicate shop id {shop.shop_id}')
         seen.add(shop.shop_id)
