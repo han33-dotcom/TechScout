@@ -120,7 +120,8 @@ runs these same steps: it calls `collect` and `decide`, proposes passing shops i
    `spot-check` (about 20 random catalogue pages read live; at least 15 read and 90% matching in price and
    stock, whatever `--pages` says). When both pass, a PR sets `"trial": false`; CI re-derives both results
    from the record (the first read's priced counts and the spot-check's page results) rather than trusting
-   their `passed` flags.
+   their `passed` flags. The Shop trial workflow runs these steps on the AWS demo server, one shop per run, and
+opens the off-trial PR or a `shop-review` issue itself ([server reads](../../docs/server-reads.md), #532).
 
 A shop still on trial 14 days after its evidence was collected, without a passing first read and spot-check,
 is flagged as a warning by the CI check and listed by `trials` (exit 1). Finish its trial or remove it.
