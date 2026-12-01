@@ -40,6 +40,12 @@ buyer text ─▶ LLM turn ─▶ tools (parallel) ─▶ observations P1.., T1.
 - which delivery rule applies;
 - what to tell the buyer.
 
+**Prompt layout** (#412): each call sends the fixed system prompt, then one user message whose keys go from fixed to
+per-run: `directory` and `limits` (the same in every run), then `request`, then the growing `turns`, and `now` last.
+Keep that order when adding content. The route caches prompt prefixes only at message ends, so inside this one user
+message nothing past the system prompt is reused between calls today; see
+[acceptance/scout/caching-412](../acceptance/scout/caching-412/README.md).
+
 **The tools** (`app/scout/tools.py`) are free direct reads:
 
 | Tool | What it does |
