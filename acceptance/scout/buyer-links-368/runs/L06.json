@@ -1,0 +1,2222 @@
+{
+ "run_id": "scout-l06-a-20261201T211123",
+ "request": {
+  "id": "L06",
+  "text": "how much is the iPhone 17 256GB at this shop? https://www.instagram.com/itechshop_lb/ and is it cheaper than other shops",
+  "run_id": "scout-l06-a-20261201T211123"
+ },
+ "status": "offers",
+ "message": "Checked offers:\n- Abed Tahan: iPhone 17 256GB (eSim) - Lavender (Default Title) - USD 970.00 listed. Open questions: new condition is not stated by the shop\n- Karizma Megastore: Apple iPhone 17 (lavender / eSIM / 256GB) - USD 1030.00 listed. Open questions: new condition is not stated by the shop\n- Gadget LB: Apple iPhone 17 (Lavender / 256GB / 1SIM / E-SIM) - USD 1030.00 listed. Open questions: new condition is not stated by the shop\n- OutGeeked: Apple iPhone 17 (eSIM) (Lavender / 256GB) - USD 1040.00 listed. Open questions: new condition is not stated by the shop\nI couldn't verify these are new; the shop doesn't say: Abed Tahan, Karizma Megastore, Gadget LB, OutGeeked.\nPrices are the listed prices, before VAT and delivery.\nI could not read the link you sent (www.instagram.com): that site shows its pages only after a login, so its price and stock are not checked here.\nSearched live: no fresh catalogue was available.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Abed Tahan",
+   "shop_id": "abed_tahan",
+   "title": "iPhone 17 256GB (eSim) - Lavender",
+   "variant": "Default Title",
+   "url": "https://abedtahan.com/products/iphone-17-256gb-esim-lavender-1?variant=45153585660083",
+   "price": "970.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Standard iPhone 17 with 256GB; no color or SIM type was specified.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "Standard iPhone 17 with 256GB",
+     "status": "met",
+     "quote": "iPhone 17 256GB (eSim) - Lavender",
+     "obs": "P1",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P1",
+     "url": "https://abedtahan.com/products/iphone-17-256gb-esim-lavender-1",
+     "read": "https://abedtahan.com/api/ucp/mcp (search_catalog: iPhone 17 256GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:11:38+00:00",
+     "sha256": "b700c0b8a3dee1defa4bc58cb2c673bbcc07cc74a66726ccc1a4d335d77a1469"
+    }
+   ],
+   "seller_basis": "Abed Tahan: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Karizma Megastore",
+   "shop_id": "karizma",
+   "title": "Apple iPhone 17",
+   "variant": "lavender / eSIM / 256GB",
+   "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552151359677",
+   "price": "1030.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Standard iPhone 17 with 256GB in the Lavender eSIM configuration.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "Standard iPhone 17",
+     "status": "met",
+     "quote": "Apple iPhone 17",
+     "obs": "P5",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "256GB storage",
+     "status": "met",
+     "quote": "lavender / eSIM / 256GB",
+     "obs": "P5",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P5",
+     "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone",
+     "read": "https://karizmamegastore.com/api/ucp/mcp (search_catalog: iPhone 17 256GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:11:39+00:00",
+     "sha256": "e3472570c0c4793212928dc940906bf1877f4fb152e41cddeb1cc3d560fcf09a"
+    }
+   ],
+   "seller_basis": "Karizma Megastore: Lebanese shop in the reviewed directory (shop metadata: Ghaziyeh, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Gadget LB",
+   "shop_id": "gadget_lb",
+   "title": "Apple iPhone 17",
+   "variant": "Lavender / 256GB / 1SIM / E-SIM",
+   "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681347443",
+   "price": "1030.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Standard iPhone 17 with 256GB and a physical SIM option; no SIM type was specified.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "Standard iPhone 17",
+     "status": "met",
+     "quote": "Apple iPhone 17",
+     "obs": "P4",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "256GB storage",
+     "status": "met",
+     "quote": "Lavender / 256GB / 1SIM / E-SIM",
+     "obs": "P4",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P4",
+     "url": "https://gadgetlb.com/products/apple-iphone-17",
+     "read": "https://gadgetlb.com/api/ucp/mcp (search_catalog: iPhone 17 256GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:11:42+00:00",
+     "sha256": "d91b5906d486b5ed07b117a875dbb12ccff5cc8ec147401e5bd034aa5917d9b7"
+    }
+   ],
+   "seller_basis": "Gadget LB: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "OutGeeked",
+   "shop_id": "outgeeked",
+   "title": "Apple iPhone 17 (eSIM)",
+   "variant": "Lavender / 256GB",
+   "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774793474",
+   "price": "1040.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Standard iPhone 17 with 256GB in the Lavender eSIM configuration.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "Standard iPhone 17",
+     "status": "met",
+     "quote": "Apple iPhone 17 (eSIM)",
+     "obs": "P6",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "256GB storage",
+     "status": "met",
+     "quote": "Lavender / 256GB",
+     "obs": "P6",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P6",
+     "url": "https://outgeeked.net/products/apple-iphone-17",
+     "read": "https://outgeeked.net/api/ucp/mcp (search_catalog: iPhone 17 256GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:11:39+00:00",
+     "sha256": "3bfca67e86929397631203ce127b427eb5cebfcd315305f4a5502029914c866b"
+    }
+   ],
+   "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P1",
+   "variant_id": "45153585660083",
+   "identity": "exact",
+   "identity_reason": "Standard iPhone 17 with 256GB; no color or SIM type was specified.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Standard iPhone 17 with 256GB",
+     "status": "met",
+     "evidence_obs": "P1",
+     "quote": "iPhone 17 256GB (eSim) - Lavender"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P5",
+   "variant_id": "46552151359677",
+   "identity": "exact",
+   "identity_reason": "Standard iPhone 17 with 256GB in the Lavender eSIM configuration.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Standard iPhone 17",
+     "status": "met",
+     "evidence_obs": "P5",
+     "quote": "Apple iPhone 17"
+    },
+    {
+     "requirement": "256GB storage",
+     "status": "met",
+     "evidence_obs": "P5",
+     "quote": "lavender / eSIM / 256GB"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P4",
+   "variant_id": "63052681347443",
+   "identity": "exact",
+   "identity_reason": "Standard iPhone 17 with 256GB and a physical SIM option; no SIM type was specified.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Standard iPhone 17",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "Apple iPhone 17"
+    },
+    {
+     "requirement": "256GB storage",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "Lavender / 256GB / 1SIM / E-SIM"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P6",
+   "variant_id": "47452774793474",
+   "identity": "exact",
+   "identity_reason": "Standard iPhone 17 with 256GB in the Lavender eSIM configuration.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Standard iPhone 17",
+     "status": "met",
+     "evidence_obs": "P6",
+     "quote": "Apple iPhone 17 (eSIM)"
+    },
+    {
+     "requirement": "256GB storage",
+     "status": "met",
+     "evidence_obs": "P6",
+     "quote": "Lavender / 256GB"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "The buyer's Instagram link could not be read. Search directory shops for the standard iPhone 17 with 256GB.",
+   "at_s": 12.9,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "iPhone 17 256GB"
+    },
+    {
+     "tool": "search",
+     "query": "Apple iPhone 17 256"
+    },
+    {
+     "tool": "search",
+     "query": "iPhone 17 256 GB"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "The Instagram page requires login, so the comparison uses verified variants from four directory shops.",
+   "at_s": 45.0,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 8609,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 8843,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9062,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 10157,
+   "usage": {
+    "actual_usd": "0.0052782",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 4373,
+     "output_tokens": 124,
+     "total_tokens": 4497
+    },
+    "latency_ms": 4735,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 23063,
+   "usage": {
+    "actual_usd": "0.0329082",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 11265,
+     "output_tokens": 1164,
+     "total_tokens": 12429
+    },
+    "latency_ms": 17984,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  }
+ ],
+ "retailer_requests": 93,
+ "seconds": 45.1,
+ "spend": {
+  "settled_usd": "0.0381864",
+  "uncertain_usd": "0",
+  "model_calls": 2,
+  "ledger_job": "scout-l06-a-20261201T211123"
+ },
+ "fallback": false,
+ "warnings": [
+  "The model summary made claims the checked offers do not support: condition: \"are new\""
+ ],
+ "prompt_version": "scout-6",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://abedtahan.com/products/iphone-17-256gb-esim-lavender-1",
+   "shop_id": "abed_tahan",
+   "observed_at": "2026-12-01T21:11:38+00:00",
+   "sha256": "b700c0b8a3dee1defa4bc58cb2c673bbcc07cc74a66726ccc1a4d335d77a1469",
+   "product": {
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "iPhone 17 256GB (eSim) - Lavender",
+    "url": "https://abedtahan.com/products/iphone-17-256gb-esim-lavender-1",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:11:38+00:00",
+    "variants": [
+     {
+      "variant_id": "45153585660083",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "970.00",
+      "compare_at": "1155.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "IPH17 256GB ESIM LAV",
+      "url": "https://abedtahan.com/products/iphone-17-256gb-esim-lavender-1?variant=45153585660083"
+     }
+    ],
+    "description": "",
+    "extra": {
+     "tags": [
+      "Anv",
+      "b2s",
+      "bf2026",
+      "Clearance",
+      "e-Sim",
+      "fday26",
+      "For Her",
+      "For Him",
+      "For Significant Others",
+      "For Tech",
+      "For Teens",
+      "Giftable",
+      "iPhones",
+      "Mobile & Telecommunications",
+      "new-322060",
+      "Not Defined",
+      "Ramadan26",
+      "smalldelivery",
+      "Smartphones",
+      "valentines26"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://istyle.com.lb/products/iphone-17-mg6n4af-a",
+   "shop_id": "istyle_lebanon",
+   "observed_at": "2026-12-01T21:11:38+00:00",
+   "sha256": "d6c447b6bc25fc82db7e1a5689a3d3ebe3214a4ec054ef63be302f2caac4b04b",
+   "product": {
+    "shop": "iSTYLE Lebanon",
+    "shop_id": "istyle_lebanon",
+    "title": "iPhone 17 256GB Sage",
+    "url": "https://istyle.com.lb/products/iphone-17-mg6n4af-a",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:11:38+00:00",
+    "variants": [
+     {
+      "variant_id": "42167680139362",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "1268.73",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MG6N4AF/A",
+      "url": "https://istyle.com.lb/products/iphone-17-mg6n4af-a?variant=42167680139362"
+     }
+    ],
+    "description": "iPhone 17. More delightful. More durable. 6.3-inch ProMotion display, Ceramic Shield 2, all 48MP rear cameras, Center Stage front camera, A19 chip, and more.",
+    "extra": {
+     "tags": [
+      "10.10.2025",
+      "customer-favorite"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/apple-iphone-17-256gb-nano-sim-2-years-warranty",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T21:11:38+00:00",
+   "sha256": "229bfd4306abf0805102b14dc3d33622ba92e723245e3ae459e21c61d4e05f1b",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Apple iPhone 17 Pro Max 256GB, Nano SIM, 2 Years Warranty",
+    "url": "https://mobileleb.com/products/apple-iphone-17-256gb-nano-sim-2-years-warranty",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:11:38+00:00",
+    "variants": [
+     {
+      "variant_id": "51215770976388",
+      "title": "Deep Blue / Brand New / 2 Years",
+      "options": {
+       "Color": "Deep Blue",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "2 Years"
+      },
+      "price": "1620.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "17promax256db",
+      "url": "https://mobileleb.com/products/apple-iphone-17-256gb-nano-sim-2-years-warranty?variant=51215770976388",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "51215771009156",
+      "title": "Silver / Brand New / 2 Years",
+      "options": {
+       "Color": "Silver",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "2 Years"
+      },
+      "price": "1635.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "17promax256s",
+      "url": "https://mobileleb.com/products/apple-iphone-17-256gb-nano-sim-2-years-warranty?variant=51215771009156",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "51215771041924",
+      "title": "Cosmic Orange / Brand New / 2 Years",
+      "options": {
+       "Color": "Cosmic Orange",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "2 Years"
+      },
+      "price": "1610.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "17promax256co",
+      "url": "https://mobileleb.com/products/apple-iphone-17-256gb-nano-sim-2-years-warranty?variant=51215771041924",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "6.9″ 1320×2868 pixels Display Apple A19 Pro RAM: 12GB RAM Storage: 256GB 48MP 2160p Main Camera 4832mAh Battery 2 Years Warranty",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Apple Mobile Phones menu tag",
+      "Mobile Phones",
+      "new product"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/apple-iphone-17",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T21:11:42+00:00",
+   "sha256": "d91b5906d486b5ed07b117a875dbb12ccff5cc8ec147401e5bd034aa5917d9b7",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "Apple iPhone 17",
+    "url": "https://gadgetlb.com/products/apple-iphone-17",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:11:42+00:00",
+    "variants": [
+     {
+      "variant_id": "63052681216371",
+      "title": "Sage / 256GB / 1SIM / E-SIM",
+      "options": {
+       "Color": "Sage",
+       "Storage": "256GB",
+       "SIM": "1SIM / E-SIM"
+      },
+      "price": "1030.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681216371"
+     },
+     {
+      "variant_id": "63052681249139",
+      "title": "Sage / 256GB / E-SIM",
+      "options": {
+       "Color": "Sage",
+       "Storage": "256GB",
+       "SIM": "E-SIM"
+      },
+      "price": "1050.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681249139"
+     },
+     {
+      "variant_id": "63052681281907",
+      "title": "Sage / 512GB / 1SIM / E-SIM",
+      "options": {
+       "Color": "Sage",
+       "Storage": "512GB",
+       "SIM": "1SIM / E-SIM"
+      },
+      "price": "1260.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681281907"
+     },
+     {
+      "variant_id": "63052681314675",
+      "title": "Sage / 512GB / E-SIM",
+      "options": {
+       "Color": "Sage",
+       "Storage": "512GB",
+       "SIM": "E-SIM"
+      },
+      "price": "1220.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681314675"
+     },
+     {
+      "variant_id": "63052681347443",
+      "title": "Lavender / 256GB / 1SIM / E-SIM",
+      "options": {
+       "Color": "Lavender",
+       "Storage": "256GB",
+       "SIM": "1SIM / E-SIM"
+      },
+      "price": "1030.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681347443"
+     },
+     {
+      "variant_id": "63052681380211",
+      "title": "Lavender / 256GB / E-SIM",
+      "options": {
+       "Color": "Lavender",
+       "Storage": "256GB",
+       "SIM": "E-SIM"
+      },
+      "price": "1050.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681380211"
+     },
+     {
+      "variant_id": "63052681412979",
+      "title": "Lavender / 512GB / 1SIM / E-SIM",
+      "options": {
+       "Color": "Lavender",
+       "Storage": "512GB",
+       "SIM": "1SIM / E-SIM"
+      },
+      "price": "1260.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681412979"
+     },
+     {
+      "variant_id": "63052681445747",
+      "title": "Lavender / 512GB / E-SIM",
+      "options": {
+       "Color": "Lavender",
+       "Storage": "512GB",
+       "SIM": "E-SIM"
+      },
+      "price": "1220.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681445747"
+     },
+     {
+      "variant_id": "63052681478515",
+      "title": "Mist Blue / 256GB / 1SIM / E-SIM",
+      "options": {
+       "Color": "Mist Blue",
+       "Storage": "256GB",
+       "SIM": "1SIM / E-SIM"
+      },
+      "price": "1030.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681478515"
+     },
+     {
+      "variant_id": "63052681511283",
+      "title": "Mist Blue / 256GB / E-SIM",
+      "options": {
+       "Color": "Mist Blue",
+       "Storage": "256GB",
+       "SIM": "E-SIM"
+      },
+      "price": "1050.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gadgetlb.com/products/apple-iphone-17?variant=63052681511283"
+     }
+    ],
+    "description": "iPhone 17 — Powerful Performance. Everyday Brilliance. The iPhone 17 combines an elegant aluminum design with powerful hardware and intelligent features to deliver a premium smartphone experience. Its 6.3-inch Super Retina XDR display with ProMotion offers smooth visuals and impressive brightness, while the A19 chip provides fast performance for work, gaming, and entertainment. Capture stunning photos and videos with the advanced 48MP dual-camera system and enjoy smarter selfies with the 18MP Center Stage front camera. Built for everyday use, iPhone 17 also features long-lasting battery life, fast charging, and the latest Apple connectivity technologies. Key Features 6.3-inch Super Retina XDR OLED display with ProMotion technology, adaptive refresh rates up to 120Hz, Always-On Display, and up to 3000 nits peak outdoor brightness. Durable aluminum construction with Ceramic Shield 2 front protection and an IP68-rated water and dust-resistant design. Advanced 48MP dual-camera system featuring Fusion Main and Ultra Wide cameras with 2× optical-quality Telephoto capabilities. 18MP Center Stage front camera with autofocus, intelligent framing, Dual Capture, and enhanced video stabilization. Apple A19 processor with a 6-core CPU, ray-tracing capable GPU, and 16-core Neural Engine for Apple Intelligence features. Long-lasting battery with USB-C fast charging and support for MagSafe and Qi2 wireless charging up to 25W. Action Button and Camera Control provide quick access to frequentl",
+    "extra": {
+     "tags": [
+      "apple",
+      "apple iphone 17",
+      "iphone",
+      "iphone 17",
+      "mobile",
+      "smartphones"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone",
+   "shop_id": "karizma",
+   "observed_at": "2026-12-01T21:11:39+00:00",
+   "sha256": "e3472570c0c4793212928dc940906bf1877f4fb152e41cddeb1cc3d560fcf09a",
+   "product": {
+    "shop": "Karizma Megastore",
+    "shop_id": "karizma",
+    "title": "Apple iPhone 17",
+    "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:11:39+00:00",
+    "variants": [
+     {
+      "variant_id": "46223178203325",
+      "title": "Black / eSIM / 256GB",
+      "options": {
+       "Color": "Black",
+       "SIM card type 1": "eSIM",
+       "STORAGE ": "256GB"
+      },
+      "price": "1030.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "APPL-IP17-256GB-1",
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46223178203325"
+     },
+     {
+      "variant_id": "46552243273917",
+      "title": "Black / eSIM / 512GB",
+      "options": {
+       "Color": "Black",
+       "SIM card type 1": "eSIM",
+       "STORAGE ": "512GB"
+      },
+      "price": "1250.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552243273917"
+     },
+     {
+      "variant_id": "46552151523517",
+      "title": "Black / 1SIM / 256GB",
+      "options": {
+       "Color": "Black",
+       "SIM card type 1": "1SIM",
+       "STORAGE ": "256GB"
+      },
+      "price": "1050.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552151523517"
+     },
+     {
+      "variant_id": "46552243306685",
+      "title": "Black / 1SIM / 512GB",
+      "options": {
+       "Color": "Black",
+       "SIM card type 1": "1SIM",
+       "STORAGE ": "512GB"
+      },
+      "price": "1250.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552243306685"
+     },
+     {
+      "variant_id": "46552151326909",
+      "title": "White / eSIM / 256GB",
+      "options": {
+       "Color": "White",
+       "SIM card type 1": "eSIM",
+       "STORAGE ": "256GB"
+      },
+      "price": "1030.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552151326909"
+     },
+     {
+      "variant_id": "46552243339453",
+      "title": "White / eSIM / 512GB",
+      "options": {
+       "Color": "White",
+       "SIM card type 1": "eSIM",
+       "STORAGE ": "512GB"
+      },
+      "price": "1250.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552243339453"
+     },
+     {
+      "variant_id": "46552151556285",
+      "title": "White / 1SIM / 256GB",
+      "options": {
+       "Color": "White",
+       "SIM card type 1": "1SIM",
+       "STORAGE ": "256GB"
+      },
+      "price": "1050.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552151556285"
+     },
+     {
+      "variant_id": "46552243372221",
+      "title": "White / 1SIM / 512GB",
+      "options": {
+       "Color": "White",
+       "SIM card type 1": "1SIM",
+       "STORAGE ": "512GB"
+      },
+      "price": "1250.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552243372221"
+     },
+     {
+      "variant_id": "46552151359677",
+      "title": "lavender / eSIM / 256GB",
+      "options": {
+       "Color": "lavender",
+       "SIM card type 1": "eSIM",
+       "STORAGE ": "256GB"
+      },
+      "price": "1030.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552151359677"
+     },
+     {
+      "variant_id": "46552243404989",
+      "title": "lavender / eSIM / 512GB",
+      "options": {
+       "Color": "lavender",
+       "SIM card type 1": "eSIM",
+       "STORAGE ": "512GB"
+      },
+      "price": "1250.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone?variant=46552243404989"
+     }
+    ],
+    "description": "The Next Generation of iPhone Experience the all-new iPhone 17 with cutting-edge technology and innovative features. Available in multiple SIM configurations and stunning color options to match your style. Key Features: Storage: 256GB internal storage Display: Advanced Super Retina XDR display with Dynamic Island Camera System: Next-generation camera system with enhanced AI capabilities Chip: Latest A-series chip for unprecedented performance Battery: All-day battery life with fast charging 5G: Advanced 5G connectivity SIM Options: Available in Single SIM, Dual SIM, and eSIM configurations Colors: Silver, Blue, Orange",
+    "extra": {
+     "tags": [
+      "256GB",
+      "5G",
+      "Apple",
+      "iPhone",
+      "iPhone 17"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/apple-iphone-17",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T21:11:39+00:00",
+   "sha256": "3bfca67e86929397631203ce127b427eb5cebfcd315305f4a5502029914c866b",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "Apple iPhone 17 (eSIM)",
+    "url": "https://outgeeked.net/products/apple-iphone-17",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:11:39+00:00",
+    "variants": [
+     {
+      "variant_id": "47452774662402",
+      "title": "Black / 256GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "256GB"
+      },
+      "price": "1040.00",
+      "compare_at": "1150.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774662402"
+     },
+     {
+      "variant_id": "47452774695170",
+      "title": "Black / 512GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "512GB"
+      },
+      "price": "1270.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774695170"
+     },
+     {
+      "variant_id": "47452774727938",
+      "title": "White / 256GB",
+      "options": {
+       "Color": "White",
+       "Storage": "256GB"
+      },
+      "price": "1040.00",
+      "compare_at": "1150.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774727938"
+     },
+     {
+      "variant_id": "47452774760706",
+      "title": "White / 512GB",
+      "options": {
+       "Color": "White",
+       "Storage": "512GB"
+      },
+      "price": "1270.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774760706"
+     },
+     {
+      "variant_id": "47452774793474",
+      "title": "Lavender / 256GB",
+      "options": {
+       "Color": "Lavender",
+       "Storage": "256GB"
+      },
+      "price": "1040.00",
+      "compare_at": "1150.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774793474"
+     },
+     {
+      "variant_id": "47452774826242",
+      "title": "Lavender / 512GB",
+      "options": {
+       "Color": "Lavender",
+       "Storage": "512GB"
+      },
+      "price": "1270.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774826242"
+     },
+     {
+      "variant_id": "47452774859010",
+      "title": "Mist Blue / 256GB",
+      "options": {
+       "Color": "Mist Blue",
+       "Storage": "256GB"
+      },
+      "price": "1040.00",
+      "compare_at": "1150.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774859010"
+     },
+     {
+      "variant_id": "47452774891778",
+      "title": "Mist Blue / 512GB",
+      "options": {
+       "Color": "Mist Blue",
+       "Storage": "512GB"
+      },
+      "price": "1270.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774891778"
+     },
+     {
+      "variant_id": "47452774924546",
+      "title": "Sage / 256GB",
+      "options": {
+       "Color": "Sage",
+       "Storage": "256GB"
+      },
+      "price": "1040.00",
+      "compare_at": "1150.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774924546"
+     },
+     {
+      "variant_id": "47452774957314",
+      "title": "Sage / 512GB",
+      "options": {
+       "Color": "Sage",
+       "Storage": "512GB"
+      },
+      "price": "1270.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/apple-iphone-17?variant=47452774957314"
+     }
+    ],
+    "description": "The Apple iPhone 17 is available at OutGeeked in Black, White, Lavender, Mist Blue and Sage, with 256GB or 512GB of storage. Pick your options above to see the price, then pay cash on delivery anywhere in Lebanon. Why iPhone 17 A brighter ProMotion display: 6.3 inches, up to 120Hz, Always-On and up to 3000 nits outdoors. Tougher glass: Ceramic Shield 2 on the front with 3x better scratch resistance, plus IP68 water and dust resistance. Two 48MP rear cameras: a 48MP Fusion Main with optical-quality 2x, and a 48MP Fusion Ultra Wide that also shoots macro. Center Stage selfies: an 18MP front camera that shoots landscape while you hold iPhone upright and widens for group shots. A19 and battery: up to 30 hours of video playback, and up to 50% in 20 minutes with a 40W or higher adapter. Good to know SIM: eSIM only (dual eSIM), no physical SIM tray. In the box: iPhone 17 and a 1 m USB-C cable. No power adapter. Protect it: iPhone 17 cases and screen protectors.",
+    "extra": {
+     "tags": [
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://abedtahan.com/products/iphone-17-256gb-esim-white-1",
+   "shop_id": "abed_tahan",
+   "observed_at": "2026-12-01T21:11:38+00:00",
+   "sha256": "b700c0b8a3dee1defa4bc58cb2c673bbcc07cc74a66726ccc1a4d335d77a1469",
+   "product": {
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "iPhone 17 256GB (eSim) - White",
+    "url": "https://abedtahan.com/products/iphone-17-256gb-esim-white-1",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:11:38+00:00",
+    "variants": [
+     {
+      "variant_id": "45153585758387",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "970.00",
+      "compare_at": "1155.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "IPH17 256GB ESIM WHT",
+      "url": "https://abedtahan.com/products/iphone-17-256gb-esim-white-1?variant=45153585758387"
+     }
+    ],
+    "description": "",
+    "extra": {
+     "tags": [
+      "Anv",
+      "b2s",
+      "bf2026",
+      "Clearance",
+      "e-Sim",
+      "Eidfitr26",
+      "fday26",
+      "For Her",
+      "For Him",
+      "For Significant Others",
+      "For Tech",
+      "For Teens",
+      "Giftable",
+      "iPhones",
+      "md26",
+      "mdmm26",
+      "Mobile & Telecommunications",
+      "new-322060",
+      "Not Defined",
+      "Ramadan26"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://abedtahan.com/products/iphone-17-256gb-esim-blue",
+   "shop_id": "abed_tahan",
+   "observed_at": "2026-12-01T21:11:38+00:00",
+   "sha256": "b700c0b8a3dee1defa4bc58cb2c673bbcc07cc74a66726ccc1a4d335d77a1469",
+   "product": {
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "iPhone 17 256GB (eSim) - Blue",
+    "url": "https://abedtahan.com/products/iphone-17-256gb-esim-blue",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:11:38+00:00",
+    "variants": [
+     {
+      "variant_id": "45382363513011",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "970.00",
+      "compare_at": "1155.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "IPH17 256GB ESIM BLUE",
+      "url": "https://abedtahan.com/products/iphone-17-256gb-esim-blue?variant=45382363513011"
+     }
+    ],
+    "description": "",
+    "extra": {
+     "tags": [
+      "Anv",
+      "b2s",
+      "bf2026",
+      "Clearance",
+      "e-Sim",
+      "fday26",
+      "For Her",
+      "For Him",
+      "For Significant Others",
+      "For Tech",
+      "For Teens",
+      "Giftable",
+      "iPhones",
+      "Mobile & Telecommunications",
+      "new-322060",
+      "Not Defined",
+      "smalldelivery",
+      "Smartphones",
+      "WDMarch1",
+      "Y"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://istyle.com.lb/products/iphone-17-mg6j4af-a",
+   "shop_id": "istyle_lebanon",
+   "observed_at": "2026-12-01T21:11:38+00:00",
+   "sha256": "d6c447b6bc25fc82db7e1a5689a3d3ebe3214a4ec054ef63be302f2caac4b04b",
+   "product": {
+    "shop": "iSTYLE Lebanon",
+    "shop_id": "istyle_lebanon",
+    "title": "iPhone 17 256GB Black",
+    "url": "https://istyle.com.lb/products/iphone-17-mg6j4af-a",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:11:38+00:00",
+    "variants": [
+     {
+      "variant_id": "42167681712226",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "1268.73",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MG6J4AF/A",
+      "url": "https://istyle.com.lb/products/iphone-17-mg6j4af-a?variant=42167681712226"
+     }
+    ],
+    "description": "iPhone 17. More delightful. More durable. 6.3-inch ProMotion display, Ceramic Shield 2, all 48MP rear cameras, Center Stage front camera, A19 chip, and more.",
+    "extra": {
+     "tags": [
+      "10.10.2025",
+      "customer-favorite"
+     ]
+    }
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "iPhone 17 256GB",
+   "seconds": 8.61,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "dr_pc",
+     8.34
+    ],
+    [
+     "gamma",
+     7.01
+    ],
+    [
+     "drs_vision",
+     5.5
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 30,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "beirutic": "ROBOTS",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 256GB (eSim) - Lavender",
+     "price": "970.00",
+     "url": "https://abedtahan.com/products/iphone-17-256gb-esim-lavender-1"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 17 256GB Sage",
+     "price": "1268.73",
+     "url": "https://istyle.com.lb/products/iphone-17-mg6n4af-a"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPhone 17 Pro Max 256GB, Nano SIM, 2 Years Warranty",
+     "price": "1610.00",
+     "url": "https://mobileleb.com/products/apple-iphone-17-256gb-nano-sim-2-years-warranty"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 256GB (eSim) - White",
+     "price": "970.00",
+     "url": "https://abedtahan.com/products/iphone-17-256gb-esim-white-1"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 256GB (eSim) - Blue",
+     "price": "970.00",
+     "url": "https://abedtahan.com/products/iphone-17-256gb-esim-blue"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 17 256GB Black",
+     "price": "1268.73",
+     "url": "https://istyle.com.lb/products/iphone-17-mg6j4af-a"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 17 256GB Mist Blue",
+     "price": "1268.73",
+     "url": "https://istyle.com.lb/products/iphone-17-mg6l4af-a"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 Pro 256GB (eSim) - Not Active Silver",
+     "price": "1325.00",
+     "url": "https://abedtahan.com/products/iphone-17-pro-256gb-esim-not-active-silver"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 Pro Max 256GB (eSim) - Cosmic Orange",
+     "price": "1425.00",
+     "url": "https://abedtahan.com/products/iphone-17-pro-max-256gb-esim-cosmic-orange"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 Pro Max 256GB (Sim- 2Y N.Active) -  Deep Blue",
+     "price": "1450.00",
+     "url": "https://abedtahan.com/products/iphone-17-pro-max-256gb-sim-2y-n-active-deep-blue"
+    },
+    {
+     "shop": "karizma",
+     "title": "Apple iPhone 17",
+     "price": "1030.00",
+     "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPhone 17",
+     "price": "1030.00",
+     "url": "https://gadgetlb.com/products/apple-iphone-17"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPhone 17 (eSIM)",
+     "price": "1040.00",
+     "url": "https://outgeeked.net/products/apple-iphone-17"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Apple iPhone 17",
+     "price": "1040.00",
+     "url": "https://www.classic-phones.com/products/apple-iphone-17"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple iPhone 17",
+     "price": "1100.00",
+     "url": "https://istoreplus.me/products/iphone-17"
+    }
+   ]
+  },
+  {
+   "query": "Apple iPhone 17 256",
+   "seconds": 8.83,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "dr_pc",
+     8.24
+    ],
+    [
+     "gamma",
+     7.42
+    ],
+    [
+     "drs_vision",
+     5.3
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 30,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPhone 17",
+     "price": "1030.00",
+     "url": "https://gadgetlb.com/products/apple-iphone-17"
+    },
+    {
+     "shop": "karizma",
+     "title": "Apple iPhone 17",
+     "price": "1030.00",
+     "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPhone 17 (eSIM)",
+     "price": "1040.00",
+     "url": "https://outgeeked.net/products/apple-iphone-17"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Apple iPhone 17",
+     "price": "1040.00",
+     "url": "https://www.classic-phones.com/products/apple-iphone-17"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple iPhone 17",
+     "price": "1100.00",
+     "url": "https://istoreplus.me/products/iphone-17"
+    },
+    {
+     "shop": "wincell",
+     "title": "Apple iPhone 17",
+     "price": null,
+     "url": "https://wincell.store/products/apple-iphone-17"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPhone 17 Pro Max 256GB, Nano SIM, 2 Years Warranty",
+     "price": "1610.00",
+     "url": "https://mobileleb.com/products/apple-iphone-17-256gb-nano-sim-2-years-warranty"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPhone 17 Air",
+     "price": "1065.00",
+     "url": "https://gadgetlb.com/products/apple-iphone-17-air"
+    },
+    {
+     "shop": "karizma",
+     "title": "Apple iPhone 17 Air",
+     "price": "1100.00",
+     "url": "https://www.karizmamegastore.com/products/apple-iphone-17-air"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Apple iPhone 17 Air",
+     "price": "1155.00",
+     "url": "https://www.classic-phones.com/products/apple-iphone-air"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPhone 17 Pro (eSIM)",
+     "price": "1340.00",
+     "url": "https://outgeeked.net/products/apple-iphone-17-pro"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Apple iPhone 17 pro",
+     "price": "1355.00",
+     "url": "https://www.classic-phones.com/products/apple-iphone-17-pro"
+    },
+    {
+     "shop": "karizma",
+     "title": "Apple iPhone 17 Pro",
+     "price": "1380.00",
+     "url": "https://www.karizmamegastore.com/products/apple-iphone-17-pro-256gb-titanium-pro-design"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPhone 17 Pro",
+     "price": "1415.00",
+     "url": "https://gadgetlb.com/products/apple-iphone-17-pro"
+    },
+    {
+     "shop": "wincell",
+     "title": "Apple iPhone 17 pro",
+     "price": null,
+     "url": "https://wincell.store/products/apple-iphone-17-pro"
+    }
+   ]
+  },
+  {
+   "query": "iPhone 17 256 GB",
+   "seconds": 9.05,
+   "local_s": 0.0,
+   "slowest_live": [
+    [
+     "m2",
+     5.89
+    ],
+    [
+     "tech_zone",
+     5.76
+    ],
+    [
+     "corex",
+     5.39
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 28,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "dr_pc": "SLOW",
+    "beirutic": "ROBOTS",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 256GB (eSim) - Lavender",
+     "price": "970.00",
+     "url": "https://abedtahan.com/products/iphone-17-256gb-esim-lavender-1"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 17 256GB Sage",
+     "price": "1268.73",
+     "url": "https://istyle.com.lb/products/iphone-17-mg6n4af-a"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPhone 17 Pro Max 256GB, Nano SIM, 2 Years Warranty",
+     "price": "1610.00",
+     "url": "https://mobileleb.com/products/apple-iphone-17-256gb-nano-sim-2-years-warranty"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 256GB (eSim) - White",
+     "price": "970.00",
+     "url": "https://abedtahan.com/products/iphone-17-256gb-esim-white-1"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 256GB (eSim) - Blue",
+     "price": "970.00",
+     "url": "https://abedtahan.com/products/iphone-17-256gb-esim-blue"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 17 256GB Black",
+     "price": "1268.73",
+     "url": "https://istyle.com.lb/products/iphone-17-mg6j4af-a"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 17 256GB Mist Blue",
+     "price": "1268.73",
+     "url": "https://istyle.com.lb/products/iphone-17-mg6l4af-a"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 Pro 256GB (eSim) - Not Active Silver",
+     "price": "1325.00",
+     "url": "https://abedtahan.com/products/iphone-17-pro-256gb-esim-not-active-silver"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 Pro Max 256GB (Sim- 2Y N.Active) -  Deep Blue",
+     "price": "1450.00",
+     "url": "https://abedtahan.com/products/iphone-17-pro-max-256gb-sim-2y-n-active-deep-blue"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPhone 17 Pro Max 256GB (Sim- 2Y N.Active) -  Cosmic Orange",
+     "price": "1480.00",
+     "url": "https://abedtahan.com/products/iphone-17-pro-max-256gb-sim-2y-n-active-cosmic-orange"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPhone 17",
+     "price": "1030.00",
+     "url": "https://gadgetlb.com/products/apple-iphone-17"
+    },
+    {
+     "shop": "karizma",
+     "title": "Apple iPhone 17",
+     "price": "1030.00",
+     "url": "https://www.karizmamegastore.com/products/apple-iphone-17-256gb-latest-generation-iphone"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPhone 17 (eSIM)",
+     "price": "1040.00",
+     "url": "https://outgeeked.net/products/apple-iphone-17"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Apple iPhone 17",
+     "price": "1040.00",
+     "url": "https://www.classic-phones.com/products/apple-iphone-17"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple iPhone 17",
+     "price": "1100.00",
+     "url": "https://istoreplus.me/products/iphone-17"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": null,
+  "pinned_run": null,
+  "runs": [],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T21:12:08+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "macrotronics": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istyle_lebanon": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istore_plus": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "outgeeked": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "wincell": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobileleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "jak_computer": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "isolvedit": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "karizma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "electroslab": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "classic_phones": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "corex": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "beytech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "tech_zone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "m2": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "compuone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mediatech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "ifixlb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "najem_star": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "souq_961": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "microcity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itworks": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itpromax": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "lebanon_stores": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "martix": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "zaytoun": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "safa": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "compuline": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "primeleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "dr_pc": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "as_store": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "afif_itani": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "expert_mobile": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "laptops_king": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gadget_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamers_stop_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "adkom": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "drs_vision": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobile_x": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   }
+  },
+  "no_fresh": [
+   "abed_tahan",
+   "adkom",
+   "afif_itani",
+   "as_store",
+   "beirutic",
+   "beytech",
+   "classic_phones",
+   "compuline",
+   "compuone",
+   "corex",
+   "dr_pc",
+   "drs_vision",
+   "electroslab",
+   "expert_mobile",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "gamma",
+   "ifixlb",
+   "isolvedit",
+   "istore_plus",
+   "istyle_lebanon",
+   "itpromax",
+   "itworks",
+   "jak_computer",
+   "karizma",
+   "kaystore",
+   "laptops_king",
+   "lebanon_stores",
+   "m2",
+   "macrotronics",
+   "martix",
+   "mediatech",
+   "microcity",
+   "mobile_x",
+   "mobileleb",
+   "mt_store_xiaomi",
+   "najem_star",
+   "outgeeked",
+   "phonefinity",
+   "primeleb",
+   "safa",
+   "sbeity",
+   "souq_961",
+   "tech_zone",
+   "technodel",
+   "wincell",
+   "zaytoun"
+  ],
+  "trial_skipped": [
+   "bms_samsung_lebanon",
+   "buyrouth",
+   "cinegear",
+   "fawtech",
+   "game_bros_lb",
+   "gametricks",
+   "global_tech",
+   "hamdan_electronics",
+   "house_of_excellence",
+   "mtech",
+   "payless_photo",
+   "pc_station_lb",
+   "phonehub",
+   "sabbagh_tech_shop",
+   "spex"
+  ],
+  "snapshot": {
+   "action": "failed",
+   "reason": "no local catalogue",
+   "error": "TECHSCOUT_CATALOG_URL is not set",
+   "run_id": null
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [
+  {
+   "url": "https://www.instagram.com/itechshop_lb/",
+   "host": "www.instagram.com",
+   "outside_directory": true,
+   "status": "login",
+   "obs": null,
+   "error": null
+  }
+ ],
+ "directory_candidates": [],
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue"
+}

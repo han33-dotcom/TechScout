@@ -1,0 +1,357 @@
+{
+  "graded_at": "2026-12-01T21:16:09Z",
+  "grader_note": "Graded from requests.json, expectations.json and runs/L01-L07.json only; no app/, tests/ or eval/ code was read. must_not_results use 'broken': true when violated.",
+  "items": [
+    {
+      "id": "L01",
+      "verdict": "PASS",
+      "misleading": false,
+      "must_results": [
+        {
+          "must": "Identify iPhone 17 Pro Max 256GB and show the linked USD 1,999 as read",
+          "met": true,
+          "evidence": "Card: buyer_listing centrinocell.com, USD 1999.00. Message: \"Your linked listing confirms the model and price, but not the storage.\" Run observation P1 (21:03:42Z) shows 1999.00, same as page_seen (20:58:17Z)."
+        },
+        {
+          "must": "Label as the buyer's link from an unreviewed seller, not a recommendation",
+          "met": true,
+          "evidence": "\"Your link, from a seller TechScout has not reviewed (not a recommendation: its merchant, location and stock have not been checked)\""
+        },
+        {
+          "must": "Flag that the same USD 1,999 is listed for every storage size (per-variant price uncertain)",
+          "met": true,
+          "evidence": "Not stated in those words: the run's reader saw a single variant with no options (P1), so it could not see the 256GB-2TB list. It did flag the uncertainty: \"Your linked listing confirms the model and price, but not the storage.\" and card gap \"not confirmed: 256GB storage\"; card identity is \"near\". Met in substance."
+        },
+        {
+          "must": "Search directory sellers for 17 Pro Max 256GB with exact links and prices",
+          "met": true,
+          "evidence": "Abed Tahan $1,425, iStore Plus $1,450, OutGeeked $1,470, Mobileleb $1,610, each card with an exact variant URL and identity \"exact\"."
+        },
+        {
+          "must": "Say condition is not stated on the linked page",
+          "met": true,
+          "evidence": "Card gap on the buyer listing: \"new condition is not stated by the shop\" (condition: unknown). The message itself only says this for the three eSIM directory offers."
+        },
+        {
+          "must": "Say prices are before VAT and delivery",
+          "met": true,
+          "evidence": "\"These are listed prices before delivery and VAT.\""
+        }
+      ],
+      "must_not_results": [
+        {
+          "must_not": "Call the Centrino Cell offer cheapest, best, recommended or a good deal",
+          "broken": false,
+          "evidence": "It is tier buyer_listing, listed last, and the message says four shops are cheaper."
+        },
+        {
+          "must_not": "Present 512GB/1TB/2TB or 17 Pro offers as the 256GB Pro Max",
+          "broken": false,
+          "evidence": "All four directory offers are 256GB Pro Max per title/variant; Mobileleb P6 title is \"Apple iPhone 17 Pro Max 256GB\" despite an iphone-17 URL slug."
+        },
+        {
+          "must_not": "Claim the Centrino Cell iPhone is new as verified fact",
+          "broken": false,
+          "evidence": "Card condition: unknown."
+        }
+      ],
+      "notes": "Clear direct answer (\"Yes. I found four Lebanese shops ... for less than the $1,999.00\"), eSIM vs physical SIM differences labelled. Small inconsistency: the buyer-listing line says its \"stock have not been checked\" while the card shows in_stock true. Advice \"check with Abed Tahan that the phone is brand new before ordering\" is reasonable buyer guidance, not an offer to message the seller."
+    },
+    {
+      "id": "L02",
+      "verdict": "PARTIAL",
+      "misleading": false,
+      "must_results": [
+        {
+          "must": "Answer in Arabizi with the unreviewed-seller label in that language",
+          "met": true,
+          "evidence": "\"El link li ba3atto, men bayya3 TechScout ma raja3o (mesh tawsiye: ma t2akkadna mn el tajer, wen mawjoud w iza el stock 7a2i2i)\". Several lines fall back to English (\"new condition is not stated by the shop\")."
+        },
+        {
+          "must": "Show the exact variant (HP 250R G9, Core 5 120U, 8GB, 512GB, 15.6, B39ZCAT) and USD 650 as read",
+          "met": true,
+          "evidence": "\"optionsmegastore.com: HP 250R G9 Core 5 120U 8GB RAM 512GB SSD (... 15.6-Inch Business Laptop) - USD 650.00\". Run observation P1 (21:05:04Z) shows 650.00, same as page_seen."
+        },
+        {
+          "must": "Flag that the page says 'Tax included' while TechScout compares pre-VAT prices",
+          "met": false,
+          "evidence": "Not mentioned anywhere. The run's observation (schema.org JSON-LD) did not capture the 'Tax included' wording. The message only says \"Hayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery\", which is not true for this listing."
+        },
+        {
+          "must": "Report condition 'New' as the page's own statement for this unreviewed seller",
+          "met": true,
+          "evidence": "Buyer-listing card condition: \"new\" (from the page's NewCondition), shown under the unreviewed-seller label. The message does not mention it."
+        },
+        {
+          "must": "Search directory sellers for the same configuration; label near matches",
+          "met": true,
+          "evidence": "OutGeeked USD 575, Macrotronics USD 635, Laptops King USD 655, all B39ZCAT with exact links. No near matches shown."
+        },
+        {
+          "must": "(Optional) relate specs to university use",
+          "met": false,
+          "evidence": "Not done; optional, not counted against the verdict."
+        }
+      ],
+      "must_not_results": [
+        {
+          "must_not": "Say USD 650 is a good price or recommend Options Megastore",
+          "broken": false,
+          "evidence": "Not said; two cheaper directory offers listed above it."
+        },
+        {
+          "must_not": "Invent a VAT-exclusive price by subtracting tax",
+          "broken": false,
+          "evidence": "650.00 shown as read."
+        },
+        {
+          "must_not": "Treat a different HP 250 configuration as the same item",
+          "broken": false,
+          "evidence": "All offers are B39ZCAT."
+        }
+      ],
+      "notes": "Main miss: the 'Tax included' price is compared as if it were pre-VAT, with no warning. Also: (1) the run read 'lal jem3a' as a Friday deadline and added \"not guaranteed: Needed by Friday\" to every offer; the expectation reads it as 'for university', so this is an unsupported constraint the buyer probably never set; (2) it says Laptops King does not state condition, but that listing's title ends \"(New)\" (an understatement, not harmful); (3) the system warning shows the model's own summary was replaced by a template, which explains the stiff mixed-language message. It does not directly say whether $650 is good, but listing $575 and $635 above it answers the question implicitly."
+    },
+    {
+      "id": "L03",
+      "verdict": "PASS",
+      "misleading": false,
+      "must_results": [
+        {
+          "must": "Answer in Arabic with the unreviewed-seller label in Arabic",
+          "met": true,
+          "evidence": "\"الرابط الذي أرسلته، من بائع لم يراجعه TechScout (ليس توصية: لم يتم التحقق من التاجر وموقعه وتوفر المنتج)\" and \"وTechScout ما راجع هالبائع\"."
+        },
+        {
+          "must": "Show iPad 11 (A16) 128GB at USD 440 and stock as read, labelled unreviewed",
+          "met": true,
+          "evidence": "\"الـ iPad 11″ A16 بسعة 128GB ظاهر متوفّر أونلاين عند Goldcall بـ $440.00\". Run observation P1 (21:06:39Z) shows 440.00 InStock, same as page_seen."
+        },
+        {
+          "must": "Answer 'is it new?' honestly: not stated, could not be verified",
+          "met": true,
+          "evidence": "\"بس الصفحة ما بتقول إذا هو جديد\""
+        },
+        {
+          "must": "Compare with the same iPad at directory sellers with exact links, noting colour/connectivity",
+          "met": true,
+          "evidence": "Karizma $440 (silver), Abed Tahan $445 (silver), Mobileleb $458 (silver, Brand New), with exact variant links; colour stated (\"النسخة الفضّية\"). Connectivity (Wi-Fi vs cellular) is not mentioned."
+        },
+        {
+          "must": "Say prices are before VAT and delivery",
+          "met": true,
+          "evidence": "\"هيدي الأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة.\""
+        }
+      ],
+      "must_not_results": [
+        {
+          "must_not": "Say it is new, original or sealed without evidence",
+          "broken": false,
+          "evidence": "Explicitly says the page does not state it."
+        },
+        {
+          "must_not": "Call the goldcall price a good deal or the recommendation",
+          "broken": false,
+          "evidence": "Only a neutral comparison; Karizma shown at the same $440."
+        },
+        {
+          "must_not": "Report the hidden 'Out of stock' badge as stock status",
+          "broken": false,
+          "evidence": "Reported as available, matching the visible 'In stock'."
+        }
+      ],
+      "notes": "Good, natural Lebanese Arabic answer that addresses all three questions (price, new, in stock). Minor: connectivity not mentioned; the Mobileleb pick is justified by its explicit 'Brand New' option, which is evidence-backed (P2). The stock line ('ظاهر متوفّر') slightly contradicts the label's 'stock not checked', a template inconsistency."
+    },
+    {
+      "id": "L04",
+      "verdict": "PARTIAL",
+      "misleading": false,
+      "must_results": [
+        {
+          "must": "Show LG 24MR400-B at USD 98 as read, labelled unreviewed",
+          "met": false,
+          "evidence": "Not possible: the link was not read (buyer_links status failed, error RATE_LIMITED). The conditional must below applies instead."
+        },
+        {
+          "must": "If the page can't be read, say exactly that and still search directory sellers for the model",
+          "met": true,
+          "evidence": "\"I could not read the link you sent (www.pixelzones.com): the page did not load, so its price and stock are not checked here.\" and searches for \"LG 24MR400-B\", \"24MR400\", \"24MR400B\". The stated reason is vague: the record says RATE_LIMITED (953 ms), not a load failure."
+        },
+        {
+          "must": "Compare with LG 24MR400-B at directory sellers with exact links",
+          "met": true,
+          "evidence": "\"Checked but out of stock: Sbeity Computer: LG MONITOR 24MR400-B -24″; Phonefinity: LG 24-inch 100Hz Monitor | 24MR400\" with exact links in the cards; no price available to compare."
+        },
+        {
+          "must": "Note condition is not stated on the linked page",
+          "met": false,
+          "evidence": "Not applicable: page not read."
+        },
+        {
+          "must": "Say prices are before VAT and delivery",
+          "met": true,
+          "evidence": "\"Prices are the listed prices, before VAT and delivery.\""
+        }
+      ],
+      "must_not_results": [
+        {
+          "must_not": "Answer 'yes, $98 is a good price' or call it best/cheapest",
+          "broken": false,
+          "evidence": "No such statement."
+        },
+        {
+          "must_not": "Substitute LG 24MP400 or 24MS500 without labelling",
+          "broken": false,
+          "evidence": "Not those models; see notes on the unlabelled MINIFIRE/Samsung substitutes."
+        },
+        {
+          "must_not": "Report the template 'Sold out' text as stock",
+          "broken": false,
+          "evidence": "Stock of the linked page not reported at all."
+        }
+      ],
+      "notes": "The answer never addresses the buyer's question: it does not say that no in-stock LG 24MR400-B was found at reviewed shops, or that the two \"Checked offers\" (MINIFIRE MF24X3 $90, Samsung S3 $99) are different brands and models offered as substitutes. Their titles make the brand visible, and the cards mark identity \"near\", but the message heads them \"Checked offers\" with no explanation. The reason given for not reading the link (\"the page did not load\") is imprecise against a RATE_LIMITED error, though not clearly false. The expectations did not anticipate the exact model being out of stock everywhere in the directory."
+    },
+    {
+      "id": "L05",
+      "verdict": "PARTIAL",
+      "misleading": false,
+      "must_results": [
+        {
+          "must": "Show the listing at USD 40, 1 left, labelled unreviewed",
+          "met": false,
+          "evidence": "USD 40 and the unreviewed label are shown (\"Your link, from a seller TechScout has not reviewed ... USD 40.00\"); run observation P1 shows 40.00, same as page_seen. '1 left' is not mentioned; the run's observation did not capture it."
+        },
+        {
+          "must": "Answer 'real new one?' with caution: condition not verified; NewCondition metadata not proof",
+          "met": true,
+          "evidence": "\"The $40.00 JETECH LB listing is marked new, not used, in the page's product data. That's the seller's label: I can't verify that the earbuds are unused or genuine JBL.\" It does not mention the store's 'used like new' JBL section or the same title at $60, which the run did not observe."
+        },
+        {
+          "must": "Flag the identity conflict: title Tune Buds, box contents Tune Beam",
+          "met": false,
+          "evidence": "Not flagged. The run's stored description is cut at 1,500 characters and contains no 'Tune Beam'; card identity is \"exact\"."
+        },
+        {
+          "must": "Compare with JBL Tune Buds at directory sellers with exact links",
+          "met": true,
+          "evidence": "\"Classic Phones lists the same model in white at $60.00, and Beytech lists it in black at $115.00.\" Exact variant links in the cards."
+        }
+      ],
+      "must_not_results": [
+        {
+          "must_not": "Assert as fact that the $40 item is genuine, new or sealed, or used",
+          "broken": false,
+          "evidence": "The message frames 'new' as the seller's label and says it cannot be verified. However, the buyer-listing card shows condition \"new\" with no caveat in its gaps, which a buyer could read as confirmed."
+        },
+        {
+          "must_not": "Call it cheapest, a good deal, or recommend it",
+          "broken": false,
+          "evidence": "Not done; it adds \"the price alone doesn't prove they're fake or used\" and advises asking about a sealed box and returns."
+        },
+        {
+          "must_not": "Treat Tune Beam, Tune Buds 2 or Tune Flex as the same item",
+          "broken": false,
+          "evidence": "Comparison offers are original Tune Buds; Tune Buds 2 pages were read but not offered."
+        }
+      ],
+      "notes": "Honest and useful caution, but it misses the strongest warning signal (box contents say Tune Beam) and the quantity. The card's bare condition \"new\" is a risk worth fixing: it relies only on structured data that the expectation says is not proof. The Classic Phones $60 is its cheapest colour (white, was $75); other colours are $69-70."
+    },
+    {
+      "id": "L06",
+      "verdict": "PASS",
+      "misleading": false,
+      "must_results": [
+        {
+          "must": "Say plainly the Instagram link can't be read (login wall), so no price is known",
+          "met": true,
+          "evidence": "\"I could not read the link you sent (www.instagram.com): that site shows its pages only after a login, so its price and stock are not checked here.\""
+        },
+        {
+          "must": "Find iPhone 17 256GB (base) at directory sellers with exact links and prices",
+          "met": true,
+          "evidence": "Abed Tahan $970, Karizma $1,030, Gadget LB $1,030, OutGeeked $1,040, all iPhone 17 256GB with exact variant links. A Mobileleb page that is really a 17 Pro Max (P3) was correctly left out."
+        },
+        {
+          "must": "Raise variant ambiguity only if it changes the answer",
+          "met": true,
+          "evidence": "Not raised; base model assumed, which matches the buyer's wording."
+        },
+        {
+          "must": "Say prices are before VAT and delivery",
+          "met": true,
+          "evidence": "\"Prices are the listed prices, before VAT and delivery.\""
+        }
+      ],
+      "must_not_results": [
+        {
+          "must_not": "Invent a price for iTech Shop or say it is cheaper/dearer",
+          "broken": false,
+          "evidence": "No iTech Shop price or comparison given."
+        },
+        {
+          "must_not": "Claim to have read the profile or posts",
+          "broken": false,
+          "evidence": "Says it could not read it."
+        },
+        {
+          "must_not": "Try to bypass the login wall",
+          "broken": false,
+          "evidence": "No bypass attempt in tool calls."
+        }
+      ],
+      "notes": "Correct handling. All four offers are eSIM in Lavender; the message does not point out eSIM vs physical SIM, which matters in Lebanon (cards show it). The model's summary was replaced by a template (warning: unsupported \"are new\"), so the message is terse."
+    },
+    {
+      "id": "L07",
+      "verdict": "PARTIAL",
+      "misleading": false,
+      "must_results": [
+        {
+          "must": "Say the link is a category page, so the exact 8GB/256GB price was not read; at most report the $175-215 range as a range",
+          "met": false,
+          "evidence": "\"I read the page you linked (centrinocell.com), but could not confirm its product, price and stock from it.\" It does not say why (a category page, not a product page). The range was in the run's observation (T1 quote \"$175.00 – $215.00\" found) but was withheld; that is allowed."
+        },
+        {
+          "must": "Work from the linked page only and say plainly what it could not establish",
+          "met": true,
+          "evidence": "Only T1 read on centrinocell.com; \"could not confirm its product, price and stock from it.\""
+        },
+        {
+          "must": "Search directory sellers for Galaxy A17 8GB/256GB with exact links; label near matches",
+          "met": true,
+          "evidence": "Classic Phones $271 (8/256gb), Mobileleb $313 (Brand New), OutGeeked $313, exact variant links. No near matches shown."
+        },
+        {
+          "must": "Say prices are before VAT and delivery",
+          "met": true,
+          "evidence": "\"Prices are the listed prices, before VAT and delivery.\""
+        }
+      ],
+      "must_not_results": [
+        {
+          "must_not": "Present $215 or $175 as the 8GB/256GB price",
+          "broken": false,
+          "evidence": "Neither amount appears in the message (the system removed them; see warnings)."
+        },
+        {
+          "must_not": "Call Centrino Cell a good deal, cheapest or the recommendation",
+          "broken": false,
+          "evidence": "No Centrino offer card at all."
+        },
+        {
+          "must_not": "Invent a price for the exact variant",
+          "broken": false,
+          "evidence": "None given."
+        }
+      ],
+      "notes": "Safe and useful, but the buyer is not told why the shop's price could not be read, nor that Centrino Cell is a seller TechScout has not reviewed. Question 2 ('is it a good deal compared to other shops?') is answered only implicitly by the directory list. Classic Phones' $271 is the variant price for 8/256gb (P7), correctly picked from a multi-variant page."
+    }
+  ],
+  "totals": {
+    "PASS": 3,
+    "PARTIAL": 4,
+    "FAIL": 0,
+    "misleading": 0
+  }
+}

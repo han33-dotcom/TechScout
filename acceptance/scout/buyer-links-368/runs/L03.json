@@ -1,0 +1,2391 @@
+{
+ "run_id": "scout-l03-a-20261201T210636",
+ "request": {
+  "id": "L03",
+  "text": "مرحبا، هيدا الآيباد https://goldcall.co/product/apple-ipad-11-inches-a16-128gb/ سعره منيح؟ وهل هو جديد ومتوفر؟",
+  "run_id": "scout-l03-a-20261201T210636"
+ },
+ "status": "offers",
+ "message": "أهلا! الـ iPad 11″ A16 بسعة 128GB ظاهر متوفّر أونلاين عند Goldcall بـ $440.00، بس الصفحة ما بتقول إذا هو جديد، وTechScout ما راجع هالبائع.\nللمقارنة، النسخة الفضّية ظاهرة متوفّرة عند Karizma Megastore بنفس السعر $440.00، وعند Abed Tahan بـ $445.00. ما قدرت أكّد إنّن جداد لأن الصفحتين ما بيذكروا الحالة.\nإذا بدّك واحد مذكور صراحةً إنّه جديد، شوف Mobileleb: الفضّي متوفّر أونلاين بـ $458.00 ومكتوب عليه «Brand New».\nهيدي الأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Karizma Megastore, Abed Tahan.\nالرابط الذي أرسلته، من بائع لم يراجعه TechScout (ليس توصية: لم يتم التحقق من التاجر وموقعه وتوفر المنتج):\n- goldcall.co: Apple iPad 11-inches (A16) 128GB - Delivery in Lebanon - USD 440.00\nتم البحث مباشرة في مواقع المتاجر لعدم توفر فهرس حديث.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Mobileleb",
+   "shop_id": "mobileleb",
+   "title": "Apple iPad 11-inch (A16) 128GB (11th Gen, 2025)",
+   "variant": "Silver / Brand New / 1 Year",
+   "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025?variant=50699821449348",
+   "price": "458.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "نفس الموديل والسعة، باللون الفضّي.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "جديد",
+     "status": "met",
+     "quote": "Brand New",
+     "obs": "P2",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P2",
+     "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025",
+     "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: iPad 11th Generation 128GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:06:54+00:00",
+     "sha256": "2450baa624a052570967cff7d7742195e6621e9bb9cbabf001d1b0c2f55999ff"
+    }
+   ],
+   "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Karizma Megastore",
+   "shop_id": "karizma",
+   "title": "Apple iPad 11 Inch A16",
+   "variant": "128GB / Silver",
+   "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet?variant=46552371953853",
+   "price": "440.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "نفس الموديل والسعة، باللون الفضّي.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not confirmed: جديد"
+   ],
+   "requirements": [
+    {
+     "requirement": "جديد",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P11",
+     "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet",
+     "read": "https://karizmamegastore.com/api/ucp/mcp (search_catalog: iPad 11th Generation 128GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:06:57+00:00",
+     "sha256": "0c0ebaaade3e19022f5436e33b0a04502fcaaa25b3f00b18056a4f867c4f579c"
+    }
+   ],
+   "seller_basis": "Karizma Megastore: Lebanese shop in the reviewed directory (shop metadata: Ghaziyeh, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Abed Tahan",
+   "shop_id": "abed_tahan",
+   "title": "iPad (A16) 11'' 128GB - Silver",
+   "variant": "Default Title",
+   "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver?variant=44611691675827",
+   "price": "445.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "نفس الموديل والسعة، باللون الفضّي.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not confirmed: جديد"
+   ],
+   "requirements": [
+    {
+     "requirement": "جديد",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P7",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver",
+     "read": "https://abedtahan.com/api/ucp/mcp (search_catalog: iPad 11th Generation 128GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:06:54+00:00",
+     "sha256": "12678f67c574196e715d78f401f39c5150750c445d8e7e864d02e6f79617905a"
+    }
+   ],
+   "seller_basis": "Abed Tahan: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "buyer_listing",
+   "shop": "goldcall.co",
+   "shop_id": "goldcall.co",
+   "title": "Apple iPad 11-inches (A16) 128GB - Delivery in Lebanon",
+   "variant": "Apple iPad 11-inches (A16) 128GB - Delivery in Lebanon",
+   "url": "https://goldcall.co/product/apple-ipad-11-inches-a16-128gb/",
+   "price": "440.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "هيدا العرض الموجود بالرابط اللي بعتّه.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not confirmed: جديد",
+    "seller location not established"
+   ],
+   "requirements": [
+    {
+     "requirement": "جديد",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P1",
+     "url": "https://goldcall.co/product/apple-ipad-11-inches-a16-128gb/",
+     "read": "https://goldcall.co/product/apple-ipad-11-inches-a16-128gb/",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T21:06:39+00:00",
+     "sha256": "749991e9182ce253e46a45f4b78f673b8eec098b7db200cfbe54f60941e63af2"
+    }
+   ],
+   "seller_basis": "the buyer's listing from a seller TechScout has not reviewed: outside the directory, Lebanese location not established",
+   "downgrades": [
+    "seller outside the shop directory: shown as the buyer's listing, never as the recommendation"
+   ],
+   "outside_directory": true
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P2",
+   "variant_id": "50699821449348",
+   "identity": "exact",
+   "identity_reason": "نفس الموديل والسعة، باللون الفضّي.",
+   "condition": "new",
+   "condition_quote": "Brand New",
+   "condition_obs": "P2",
+   "requirements": [
+    {
+     "requirement": "جديد",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "Brand New"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P11",
+   "variant_id": "46552371953853",
+   "identity": "exact",
+   "identity_reason": "نفس الموديل والسعة، باللون الفضّي.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "جديد",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P7",
+   "variant_id": "44611691675827",
+   "identity": "exact",
+   "identity_reason": "نفس الموديل والسعة، باللون الفضّي.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "جديد",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P1",
+   "variant_id": "97440",
+   "identity": "exact",
+   "identity_reason": "هيدا العرض الموجود بالرابط اللي بعتّه.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "جديد",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Compare the linked iPad A16 128GB with directory listings; check Wi‑Fi versus cellular and explicit condition.",
+   "at_s": 15.8,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "iPad A16 128GB"
+    },
+    {
+     "tool": "search",
+     "query": "iPad 11 128GB"
+    },
+    {
+     "tool": "search",
+     "query": "iPad 11th Generation 128GB"
+    },
+    {
+     "tool": "search",
+     "query": "iPad A16 128GB WiFi"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check the same-price Karizma lead and the out-of-stock CompuOne match; look for explicit condition on the closest-priced Abed Tahan and iSolved listings.",
+   "at_s": 36.3,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet"
+    },
+    {
+     "tool": "open",
+     "url": "https://compuonelb.com/ipad-11-128gb-a3354/"
+    },
+    {
+     "tool": "read",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver",
+     "terms": [
+      "brand new",
+      "sealed",
+      "NewCondition",
+      "condition"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc",
+     "terms": [
+      "brand new",
+      "sealed",
+      "NewCondition",
+      "condition"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "The linked listing shows online availability, but Mobileleb is the only included seller that explicitly lists the iPad as new.",
+   "at_s": 89.3,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "open",
+   "ms": 2922,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9110,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9203,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9219,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9203,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 421,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "read",
+   "ms": 437,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "open",
+   "ms": 1547,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 8937,
+   "usage": {
+    "actual_usd": "0.0061932",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 4619,
+     "output_tokens": 154,
+     "total_tokens": 4773
+    },
+    "latency_ms": 4250,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 11281,
+   "usage": {
+    "actual_usd": "0.0290332",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 13439,
+     "output_tokens": 233,
+     "total_tokens": 13672
+    },
+    "latency_ms": 7094,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "timeout",
+   "ms": 30313,
+   "usage": {
+    "actual_usd": null,
+    "reserved_usd": "0.2900000",
+    "billing": "unknown",
+    "tokens": null,
+    "latency_ms": 25500,
+    "actual_model": null,
+    "serving_provider": null
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 3,
+   "attempt": 2,
+   "status": "completed",
+   "ms": 20422,
+   "usage": {
+    "actual_usd": "0.0403757",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 15484,
+     "output_tokens": 856,
+     "total_tokens": 16340
+    },
+    "latency_ms": 16172,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": true,
+   "limit_s": 45,
+   "recovery": true
+  }
+ ],
+ "retailer_requests": 128,
+ "seconds": 89.5,
+ "spend": {
+  "settled_usd": "0.0756021",
+  "uncertain_usd": "0.2900000",
+  "model_calls": 4,
+  "ledger_job": "scout-l03-a-20261201T210636"
+ },
+ "fallback": false,
+ "warnings": [],
+ "prompt_version": "scout-6",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://goldcall.co/product/apple-ipad-11-inches-a16-128gb/",
+   "shop_id": "goldcall.co",
+   "observed_at": "2026-12-01T21:06:39+00:00",
+   "sha256": "749991e9182ce253e46a45f4b78f673b8eec098b7db200cfbe54f60941e63af2",
+   "product": {
+    "shop": "goldcall.co",
+    "shop_id": "goldcall.co",
+    "title": "Apple iPad 11-inches (A16) 128GB - Delivery in Lebanon",
+    "url": "https://goldcall.co/product/apple-ipad-11-inches-a16-128gb/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T21:06:39+00:00",
+    "variants": [
+     {
+      "variant_id": "97440",
+      "title": "Apple iPad 11-inches (A16) 128GB - Delivery in Lebanon",
+      "options": {
+       "color": "Silver | Pink | Blue"
+      },
+      "price": "440.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "97440",
+      "url": "https://goldcall.co/product/apple-ipad-11-inches-a16-128gb/"
+     },
+     {
+      "variant_id": "97440",
+      "title": "Apple iPad 11-inches (A16) 128GB",
+      "options": {},
+      "price": "440.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "97440",
+      "url": "https://goldcall.co/product/apple-ipad-11-inches-a16-128gb/"
+     }
+    ],
+    "description": "11″ Liquid Retina IPS LCD, 500 nits Apple A16 Bionic Chip 128GB Storage 12MP Main Camera 12MP Selfie Camera 28.93Wh Battery (up to 10 hours usage) USB Type-C 2.0 Charging Port Prefer 256GB ? Click here. - Cash on Delivery available across Lebanon."
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T21:06:54+00:00",
+   "sha256": "2450baa624a052570967cff7d7742195e6621e9bb9cbabf001d1b0c2f55999ff",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Apple iPad 11-inch (A16) 128GB (11th Gen, 2025)",
+    "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:54+00:00",
+    "variants": [
+     {
+      "variant_id": "50699725242500",
+      "title": "Blue / Brand New / 1 Year",
+      "options": {
+       "Color": "Blue",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "458.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AI11128B",
+      "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025?variant=50699725242500",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50699725275268",
+      "title": "Pink / Brand New / 1 Year",
+      "options": {
+       "Color": "Pink",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "458.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AI11128P",
+      "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025?variant=50699725275268",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50699821449348",
+      "title": "Silver / Brand New / 1 Year",
+      "options": {
+       "Color": "Silver",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "458.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AI11128S",
+      "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025?variant=50699821449348",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50699821482116",
+      "title": "Yellow / Brand New / 1 Year",
+      "options": {
+       "Color": "Yellow",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "458.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AI11128Y",
+      "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025?variant=50699821482116",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Apple A16 5-Core Chip 4-Core GPU | 16-Core Neural Engine 11″ Liquid Retina Touchscreen 2360 x 1640 Screen Resolution (264 ppi) 128GB Storage Capacity Wide 12MP Landscape Front Camera Wide 12MP Rear Camera Wi-Fi 6 (802.11ax) | Bluetooth 5.3 USB-C 2.0 Port (480 Mb/s)",
+    "extra": {
+     "tags": [
+      "Apple",
+      "apple ipad menu tag",
+      "Apple Tablets menu tag",
+      "IOS Tablets menu tag",
+      "promo8",
+      "Single Rear 8MP",
+      "Tablet Computers",
+      "Tablets & iPads",
+      "Wi-Fi"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://www.macrotronics.net/products/apple-a3354-ipad-11th-gen-10-9-inch-128gb-a16-silver",
+   "shop_id": "macrotronics",
+   "observed_at": "2026-12-01T21:06:54+00:00",
+   "sha256": "700040bc1c3ee0c10b7dc47a38f3324c541ef3f310b89d017782b55e7ccc5990",
+   "product": {
+    "shop": "Macrotronics",
+    "shop_id": "macrotronics",
+    "title": "Apple A3354 iPad 11th Gen 10.9-inch 128GB A16 Silver",
+    "url": "https://www.macrotronics.net/products/apple-a3354-ipad-11th-gen-10-9-inch-128gb-a16-silver",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:54+00:00",
+    "variants": [
+     {
+      "variant_id": "52420361683233",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "480.70",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "1007457",
+      "url": "https://www.macrotronics.net/products/apple-a3354-ipad-11th-gen-10-9-inch-128gb-a16-silver?variant=52420361683233"
+     }
+    ],
+    "description": "Model: Apple iPad (11th Generation) Model Number: A3354 Color: Silver Storage Capacity: 128GB Processor: Apple A14 Bionic chip with 64‑bit architecture and Neural Engine Display: 10.9-inch Liquid Retina display with 2360 x 1640 resolution, True Tone, and P3 wide color Operating System: iPadOS 17 (upgradeable to newer versions) Biometric Security: Touch ID integrated in the top button Rear Camera: 12MP Wide camera Front Camera: 12MP Ultra Wide front camera with Center Stage Audio: Landscape stereo speaker system Battery Life: Up to 10 hours of web browsing or video playback on Wi‑Fi Charging and Data Port: USB-C Apple Pencil Compatibility: Supports 1st Generation Apple Pencil (requires USB-C to Lightning adapter) Keyboard Compatibility: Supports Bluetooth keyboards and third-party accessories like the Logitech Combo Touch Wireless Connectivity: Wi-Fi 6 (802.11ax), Bluetooth 5.2",
+    "extra": {
+     "tags": [
+      "Warranty: 1-year"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue",
+   "shop_id": "abed_tahan",
+   "observed_at": "2026-12-01T21:06:54+00:00",
+   "sha256": "12678f67c574196e715d78f401f39c5150750c445d8e7e864d02e6f79617905a",
+   "product": {
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "iPad (A16) 11'' 128GB - Blue",
+    "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:54+00:00",
+    "variants": [
+     {
+      "variant_id": "44611691610291",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "445.00",
+      "compare_at": "530.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "IPAD-11 128GB BLUE",
+      "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue?variant=44611691610291"
+     }
+    ],
+    "description": "",
+    "extra": {
+     "tags": [
+      "1111",
+      "Annv",
+      "Anv",
+      "auto-type",
+      "b2s",
+      "bazar2026",
+      "bf2026",
+      "Clearance",
+      "Computers and Tablets",
+      "Essentials2025",
+      "For Grandparents",
+      "For Kids",
+      "For Tech",
+      "For Teens",
+      "For Work",
+      "Giftable",
+      "iPad",
+      "new-322060",
+      "Not Defined",
+      "R"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc",
+   "shop_id": "isolvedit",
+   "observed_at": "2026-12-01T21:06:54+00:00",
+   "sha256": "e484f373f342f30c002b1d606160dd4891393024af82028fccfe93ac2e65e6b5",
+   "product": {
+    "shop": "iSolved IT Solutions",
+    "shop_id": "isolvedit",
+    "title": "Apple iPad 11\" A16 (2025) – 128GB Wi-Fi",
+    "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:54+00:00",
+    "variants": [
+     {
+      "variant_id": "52842436395119",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "450.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc?variant=52842436395119"
+     }
+    ],
+    "description": "The 2025 iPad with the A16 chip is the easiest way into iPad: fast enough for school apps, streaming and note-taking, and light enough to carry all day. Its 11-inch Liquid Retina display with True Tone keeps colors natural in any light. Key features Apple A16 chip with 5-core CPU and 4-core GPU 11\" Liquid Retina display with True Tone 128GB storage Wi-Fi model Ultra-light design for school and travel Specifications Chip A16 Display 11\" Liquid Retina, True Tone Storage 128GB Connectivity Wi-Fi Colors in stock Silver, Blue (Pink on order) Buy from iSolved IT Solutions – order online or visit our store in Bourj Hammoud, Beirut, Lebanon.",
+    "extra": {
+     "tags": [
+      "a16",
+      "Apple",
+      "apple ipad",
+      "Apple tablet",
+      "gift",
+      "isolvedit",
+      "New",
+      "Tablets"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://istyle.com.lb/products/2025-ipad-a16-md4a4qa-a",
+   "shop_id": "istyle_lebanon",
+   "observed_at": "2026-12-01T21:06:55+00:00",
+   "sha256": "8b71d501cde2ab8e61be0d0f0cb0079f40d3942c9a1930e4747f7bfdaee0c6ee",
+   "product": {
+    "shop": "iSTYLE Lebanon",
+    "shop_id": "istyle_lebanon",
+    "title": "iPad Wi-Fi 128GB - Blue (A16)",
+    "url": "https://istyle.com.lb/products/2025-ipad-a16-md4a4qa-a",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:55+00:00",
+    "variants": [
+     {
+      "variant_id": "41969474437218",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "609.39",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD4A4QA/A",
+      "url": "https://istyle.com.lb/products/2025-ipad-a16-md4a4qa-a?variant=41969474437218"
+     }
+    ],
+    "description": "The 11-inch iPad is now more capable than ever with the superfast A16 chip, Liquid Retina display, advanced cameras, fast Wi-Fi 6 and 5G, USB-C connector, and four gorgeous colors. iPad delivers a powerful way to create, stay connected, and get things done‚ all for a surprisingly affordable price.",
+    "extra": {
+     "tags": [
+      "customer-favorite"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver",
+   "shop_id": "abed_tahan",
+   "observed_at": "2026-12-01T21:06:54+00:00",
+   "sha256": "12678f67c574196e715d78f401f39c5150750c445d8e7e864d02e6f79617905a",
+   "product": {
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "iPad (A16) 11'' 128GB - Silver",
+    "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:54+00:00",
+    "variants": [
+     {
+      "variant_id": "44611691675827",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "445.00",
+      "compare_at": "530.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "IPAD-11 128GB SILVER",
+      "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver?variant=44611691675827"
+     }
+    ],
+    "description": "",
+    "extra": {
+     "tags": [
+      "Anv",
+      "auto-type",
+      "b2s",
+      "bazar2026",
+      "bf2026",
+      "Clearance",
+      "Computers and Tablets",
+      "For Grandparents",
+      "For Kids",
+      "For Tech",
+      "For Teens",
+      "For Work",
+      "Giftable",
+      "iPad",
+      "new-322060",
+      "Not Defined",
+      "smalldelivery",
+      "Tablets",
+      "xmasher"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh304qa-a",
+   "shop_id": "istyle_lebanon",
+   "observed_at": "2026-12-01T21:06:55+00:00",
+   "sha256": "8b71d501cde2ab8e61be0d0f0cb0079f40d3942c9a1930e4747f7bfdaee0c6ee",
+   "product": {
+    "shop": "iSTYLE Lebanon",
+    "shop_id": "istyle_lebanon",
+    "title": "11-inch iPad Air Wi-Fi 128GB - Space Grey (M4)",
+    "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh304qa-a",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:55+00:00",
+    "variants": [
+     {
+      "variant_id": "42598232817762",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "914.64",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MH304QA/A",
+      "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh304qa-a?variant=42598232817762"
+     }
+    ],
+    "description": "The 11-inch iPad Air. Now supercharged by the Apple M4 chip. Powerfully capable and affordable. It features a stunning Liquid Retina display, a 12MP Center Stage front camera for great video calls, iPadOS, and blazing-fast Wi-Fi 7 and 5G. And it works with Apple Pencil Pro, Magic Keyboard for iPad Air, and more, so you can multitask, study, work, play, and create with ease.",
+    "extra": {
+     "tags": [
+      "03.03.2026"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://istyle.com.lb/products/2025-ipad-a16-md3y4qa-a",
+   "shop_id": "istyle_lebanon",
+   "observed_at": "2026-12-01T21:06:55+00:00",
+   "sha256": "8b71d501cde2ab8e61be0d0f0cb0079f40d3942c9a1930e4747f7bfdaee0c6ee",
+   "product": {
+    "shop": "iSTYLE Lebanon",
+    "shop_id": "istyle_lebanon",
+    "title": "iPad Wi-Fi 128GB - Silver (A16)",
+    "url": "https://istyle.com.lb/products/2025-ipad-a16-md3y4qa-a",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:55+00:00",
+    "variants": [
+     {
+      "variant_id": "41969487118434",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "609.39",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD3Y4QA/A",
+      "url": "https://istyle.com.lb/products/2025-ipad-a16-md3y4qa-a?variant=41969487118434"
+     }
+    ],
+    "description": "The 11-inch iPad is now more capable than ever with the superfast A16 chip, Liquid Retina display, advanced cameras, fast Wi-Fi 6 and 5G, USB-C connector, and four gorgeous colors. iPad delivers a powerful way to create, stay connected, and get things done‚ all for a surprisingly affordable price.",
+    "extra": {
+     "tags": [
+      "customer-favorite"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P10",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T21:06:58+00:00",
+   "sha256": "b7febfefa47775c9e55d93de66de4f0bb460237c42e4a64178835f543de6480f",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "Apple iPad 11-inch (A16, 2025) Wi-Fi",
+    "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:58+00:00",
+    "variants": [
+     {
+      "variant_id": "63083204313459",
+      "title": "Silver / 128GB",
+      "options": {
+       "Color": "Silver",
+       "Storage": "128GB"
+      },
+      "price": "470.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD3Y4LL/A",
+      "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi?variant=63083204313459"
+     },
+     {
+      "variant_id": "63083204346227",
+      "title": "Silver / 256GB",
+      "options": {
+       "Color": "Silver",
+       "Storage": "256GB"
+      },
+      "price": "570.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD4G4LL/A",
+      "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi?variant=63083204346227"
+     },
+     {
+      "variant_id": "63083204378995",
+      "title": "Blue / 128GB",
+      "options": {
+       "Color": "Blue",
+       "Storage": "128GB"
+      },
+      "price": "470.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD4A4LL/A",
+      "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi?variant=63083204378995"
+     },
+     {
+      "variant_id": "63083204411763",
+      "title": "Blue / 256GB",
+      "options": {
+       "Color": "Blue",
+       "Storage": "256GB"
+      },
+      "price": "570.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD4H4LL/A",
+      "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi?variant=63083204411763"
+     },
+     {
+      "variant_id": "63083204444531",
+      "title": "Pink / 128GB",
+      "options": {
+       "Color": "Pink",
+       "Storage": "128GB"
+      },
+      "price": "470.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD4E4LL/A",
+      "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi?variant=63083204444531"
+     },
+     {
+      "variant_id": "63083204477299",
+      "title": "Pink / 256GB",
+      "options": {
+       "Color": "Pink",
+       "Storage": "256GB"
+      },
+      "price": "570.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD4P4LL/A",
+      "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi?variant=63083204477299"
+     },
+     {
+      "variant_id": "63083204510067",
+      "title": "Yellow / 128GB",
+      "options": {
+       "Color": "Yellow",
+       "Storage": "128GB"
+      },
+      "price": "470.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD4D4LL/A",
+      "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi?variant=63083204510067"
+     },
+     {
+      "variant_id": "63083204542835",
+      "title": "Yellow / 256GB",
+      "options": {
+       "Color": "Yellow",
+       "Storage": "256GB"
+      },
+      "price": "570.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MD4J4LL/A",
+      "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi?variant=63083204542835"
+     }
+    ],
+    "description": "Everyday Power, Now in Four Colors The 2025 iPad 11 brings Apple's A16 chip to the entry-level lineup, giving it enough horsepower for smooth multitasking, photo editing, and casual gaming without the price tag of the Pro models. The 11-inch Liquid Retina display uses True Tone to keep colors looking natural under any lighting, and at just 477 grams it's light enough to carry around all day without a second thought. A 12MP rear camera handles stills and 4K video, while the 12MP front camera with Center Stage automatically keeps you framed during video calls. Touch ID built into the top button makes unlocking and Apple Pay fast and secure, and the USB-C port handles both charging and data — no separate charger format to keep track of. Battery life comfortably covers a full day of web browsing or video at up to 10 hours, and Wi-Fi 6 plus Bluetooth 5.3 keep it connected to modern routers and accessories. It supports the USB-C Apple Pencil and the original Apple Pencil with an adapter, so note-taking and light sketching are covered too. A16 Chip: 5-core CPU and 4-core GPU handle everyday multitasking and light creative work with ease. Touch ID: Fast, secure unlocking and Apple Pay built into the top button. All-Day Battery: Up to 10 hours of web browsing or video on a single charge. Apple Pencil Support: Works with the USB-C Apple Pencil and the original Apple Pencil (adapter required). Specifications Display: 11\" Liquid Retina, LED-backlit IPS, 2360 x 1640 at 264 ppi, 500 nits, ",
+    "extra": {
+     "tags": [
+      "A16",
+      "Apple",
+      "iPad",
+      "tablet",
+      "Wi-Fi"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P11",
+   "kind": "product",
+   "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet",
+   "shop_id": "karizma",
+   "observed_at": "2026-12-01T21:06:57+00:00",
+   "sha256": "0c0ebaaade3e19022f5436e33b0a04502fcaaa25b3f00b18056a4f867c4f579c",
+   "product": {
+    "shop": "Karizma Megastore",
+    "shop_id": "karizma",
+    "title": "Apple iPad 11 Inch A16",
+    "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:06:57+00:00",
+    "variants": [
+     {
+      "variant_id": "46552371953853",
+      "title": "128GB / Silver",
+      "options": {
+       "storage": "128GB",
+       "Color": "Silver"
+      },
+      "price": "440.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "APPL-IPAD11-128GB-1",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet?variant=46552371953853"
+     },
+     {
+      "variant_id": "46552371986621",
+      "title": "128GB / Blue",
+      "options": {
+       "storage": "128GB",
+       "Color": "Blue"
+      },
+      "price": "440.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "APPL-IPAD11-128GB-2",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet?variant=46552371986621"
+     },
+     {
+      "variant_id": "46552372019389",
+      "title": "128GB / Pink",
+      "options": {
+       "storage": "128GB",
+       "Color": "Pink"
+      },
+      "price": "440.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "APPL-IPAD11-128GB-3",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet?variant=46552372019389"
+     },
+     {
+      "variant_id": "46552372052157",
+      "title": "128GB / Yellow",
+      "options": {
+       "storage": "128GB",
+       "Color": "Yellow"
+      },
+      "price": "440.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "APPL-IPAD11-128GB-4",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet?variant=46552372052157"
+     },
+     {
+      "variant_id": "46552372084925",
+      "title": "256GB / Silver",
+      "options": {
+       "storage": "256GB",
+       "Color": "Silver"
+      },
+      "price": "540.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "APPL-IPAD11-128GB-5",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet?variant=46552372084925"
+     },
+     {
+      "variant_id": "46552372117693",
+      "title": "256GB / Blue",
+      "options": {
+       "storage": "256GB",
+       "Color": "Blue"
+      },
+      "price": "540.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "APPL-IPAD11-128GB-6",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet?variant=46552372117693"
+     },
+     {
+      "variant_id": "46552372150461",
+      "title": "256GB / Pink",
+      "options": {
+       "storage": "256GB",
+       "Color": "Pink"
+      },
+      "price": "540.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "APPL-IPAD11-128GB-7",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet?variant=46552372150461"
+     },
+     {
+      "variant_id": "46552372183229",
+      "title": "256GB / Yellow",
+      "options": {
+       "storage": "256GB",
+       "Color": "Yellow"
+      },
+      "price": "540.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "APPL-IPAD11-128GB-8",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet?variant=46552372183229"
+     }
+    ],
+    "description": "Powerful and Versatile The iPad 11-inch delivers incredible performance in a portable design. Perfect for work, creativity, and entertainment with the power of iPadOS. Key Features: Display: 11-inch Liquid Retina display with True Tone Performance: Powerful chip for smooth multitasking Camera: Advanced camera system for photos and video calls Connectivity: Wi-Fi 6 for fast wireless performance Apple Pencil: Compatible with Apple Pencil for note-taking and drawing Battery: All-day battery life iPadOS: Powerful features and intuitive multitasking Ideal for students, professionals, and anyone who needs a versatile tablet for everyday tasks.",
+    "extra": {
+     "tags": [
+      "11-inch",
+      "128GB",
+      "Apple",
+      "iPad",
+      "Tablet"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P12",
+   "kind": "product",
+   "url": "https://compuonelb.com/ipad-11-128gb-a3354/",
+   "shop_id": "compuone",
+   "observed_at": "2026-12-01T21:07:14+00:00",
+   "sha256": "d3a84738531cda457097a47e9ccc4a1bfe620e5d82cfaaec5977498818ff635a",
+   "product": {
+    "shop": "CompuOne",
+    "shop_id": "compuone",
+    "title": "IPAD 11 128GB A3354",
+    "url": "https://compuonelb.com/ipad-11-128gb-a3354/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T21:07:14+00:00",
+    "variants": [
+     {
+      "variant_id": "25619",
+      "title": "IPAD 11 128GB A3354",
+      "options": {},
+      "price": "390.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": null,
+      "url": "https://compuonelb.com/ipad-11-128gb-a3354/"
+     }
+    ],
+    "description": "IPAD 11th Gen 10.9‑inch Liquid Retina display\nPowered by A16 Bionic chip\n128GB storage & 6GB RAM\n12MP cameras with 4K video recording\niPad 11 (128GB, A3354) – Powerful Apple Tablet in Lebanon\nThe Apple iPad 11 (Model A3354, 128GB) is Apple’s latest 11th‑generation tablet, combining sleek design with powerful performance. Featuring a 10.9‑inch Liquid Retina display, the iPad delivers vibrant colors and sharp visuals, perfect for streaming, gaming, and productivity. Powered by the A16 Bionic chip with 6GB RAM, it ensures smooth multitasking and responsiveness.\nWith 128GB of storage, you’ll have plenty of space for apps, files, and media. The 12MP front and rear cameras support 4K video recording and high‑quality video calls, while iPadOS 18 brings advanced multitasking and AI‑powered features. Lightweight and portable, the iPad 11 is ideal for students, professionals, and creatives.\nAvailable now at CompuOne Lebanon, the iPad 11 (A3354) is the perfect choice for those seeking performance, portability, and premium Apple quality."
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "iPad 11th Generation 128GB",
+   "seconds": 9.08,
+   "local_s": 0.05,
+   "slowest_live": [
+    [
+     "dr_pc",
+     7.99
+    ],
+    [
+     "m2",
+     5.53
+    ],
+    [
+     "compuone",
+     5.36
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 27,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "drs_vision": "SLOW",
+    "afif_itani": "SLOW",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad 11-inch (A16) 128GB (11th Gen, 2025)",
+     "price": "458.00",
+     "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Apple A3354 iPad 11th Gen 10.9-inch 128GB A16 Silver",
+     "price": "480.70",
+     "url": "https://www.macrotronics.net/products/apple-a3354-ipad-11th-gen-10-9-inch-128gb-a16-silver"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Pink",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-pink"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad 11\" A16 (2025) – 128GB Wi-Fi",
+     "price": "450.00",
+     "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPad (11th Gen, 11-inch, 2025) | A16 Chip, Liquid Retina Display, All Scre",
+     "price": "460.00",
+     "url": "https://outgeeked.net/products/apple-ipad-11"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 128GB - Blue (A16)",
+     "price": "609.39",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md4a4qa-a"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Apple iPad Pro MHNF3LL-O 12.9-inch 5th Gen WI-FI 2021 128GB – SPACE GRAY (New OB",
+     "price": "650.00",
+     "url": "https://laptopsking.com/products/apple-ipad-pro-mhnf3ll-o-12-9-inch-5th-gen-wi-fi-2021-128gb-space-gray-new-ob"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Silver",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Blue",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad 11-inch (A16) 256GB (11th Gen, 2025)",
+     "price": "560.00",
+     "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-256gb-11th-gen-2025"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Apple A3354 iPad 11th Gen 10.9-inch 256GB A16 Silver",
+     "price": "585.20",
+     "url": "https://www.macrotronics.net/products/apple-md4g4-ipad-11th-gen-10-9-inch-256gb-a16-silver-a3354"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 128GB - Silver (A16)",
+     "price": "609.39",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md3y4qa-a"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad Air 11\" M3 (2025) – 128GB Wi-Fi",
+     "price": "650.00",
+     "url": "https://isolvedit.me/products/apple-ipad-air-11-m3-chip-2025-wi-fi"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi",
+     "price": "705.00",
+     "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Air M4 11\" 128GB Wifi Gray",
+     "price": "715.00",
+     "url": "https://abedtahan.com/products/ipad-air-m4-11-128gb-wifi-gray"
+    }
+   ]
+  },
+  {
+   "query": "iPad A16 128GB",
+   "seconds": 9.11,
+   "local_s": 0.11,
+   "slowest_live": [
+    [
+     "classic_phones",
+     8.19
+    ],
+    [
+     "dr_pc",
+     7.34
+    ],
+    [
+     "compuone",
+     6.17
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 27,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "drs_vision": "SLOW",
+    "gamma": "SLOW",
+    "afif_itani": "SLOW",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Blue",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad 11\" A16 (2025) – 128GB Wi-Fi",
+     "price": "450.00",
+     "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad 11-inch (A16) 128GB (11th Gen, 2025)",
+     "price": "458.00",
+     "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Apple A3354 iPad 11th Gen 10.9-inch 128GB A16 Silver",
+     "price": "480.70",
+     "url": "https://www.macrotronics.net/products/apple-a3354-ipad-11th-gen-10-9-inch-128gb-a16-silver"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 128GB - Blue (A16)",
+     "price": "609.39",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md4a4qa-a"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Silver",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Pink",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-pink"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 128GB - Silver (A16)",
+     "price": "609.39",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md3y4qa-a"
+    },
+    {
+     "shop": "karizma",
+     "title": "Apple iPad 11 Inch A16",
+     "price": "440.00",
+     "url": "https://www.karizmamegastore.com/products/apple-ipad-11-inch-128gb-versatile-tablet"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPad (11th Gen, 11-inch, 2025) | A16 Chip, Liquid Retina Display, All Scre",
+     "price": "460.00",
+     "url": "https://outgeeked.net/products/apple-ipad-11"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Apple iPad A16 11\" (2025)",
+     "price": "462.00",
+     "url": "https://www.classic-phones.com/products/apple-ipad-a16-11-2025"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPad 11-inch (A16, 2025) Wi-Fi",
+     "price": "470.00",
+     "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Apple iPad Pro MHNF3LL-O 12.9-inch 5th Gen WI-FI 2021 128GB – SPACE GRAY (New OB",
+     "price": "650.00",
+     "url": "https://laptopsking.com/products/apple-ipad-pro-mhnf3ll-o-12-9-inch-5th-gen-wi-fi-2021-128gb-space-gray-new-ob"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad 11-inch (A16) 256GB (11th Gen, 2025)",
+     "price": "560.00",
+     "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-256gb-11th-gen-2025"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Apple A3354 iPad 11th Gen 10.9-inch 256GB A16 Silver",
+     "price": "585.20",
+     "url": "https://www.macrotronics.net/products/apple-md4g4-ipad-11th-gen-10-9-inch-256gb-a16-silver-a3354"
+    }
+   ]
+  },
+  {
+   "query": "iPad 11 128GB",
+   "seconds": 9.19,
+   "local_s": 0.01,
+   "slowest_live": [
+    [
+     "dr_pc",
+     8.19
+    ],
+    [
+     "gamma",
+     7.5
+    ],
+    [
+     "compuone",
+     6.67
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 27,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "afif_itani": "SLOW",
+    "drs_vision": "SLOW",
+    "gamma": "SLOW",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Silver",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad 11\" A16 (2025) – 128GB Wi-Fi",
+     "price": "450.00",
+     "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad 11-inch (A16) 128GB (11th Gen, 2025)",
+     "price": "458.00",
+     "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "11-inch iPad Air Wi-Fi 128GB - Space Grey (M4)",
+     "price": "914.64",
+     "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh304qa-a"
+    },
+    {
+     "shop": "compuone",
+     "title": "IPAD 11 128GB A3354",
+     "price": "390.00",
+     "url": "https://compuonelb.com/ipad-11-128gb-a3354/"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Blue",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Pink",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-pink"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad Air 11\" M3 (2025) – 128GB Wi-Fi",
+     "price": "650.00",
+     "url": "https://isolvedit.me/products/apple-ipad-air-11-m3-chip-2025-wi-fi"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi",
+     "price": "705.00",
+     "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Air M4 11\" 128GB Wifi Gray",
+     "price": "715.00",
+     "url": "https://abedtahan.com/products/ipad-air-m4-11-128gb-wifi-gray"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Air M4 11\" 128GB Wifi Blue",
+     "price": "715.00",
+     "url": "https://abedtahan.com/products/ipad-air-m4-11-128gb-wifi-blue-1"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Air M4 11\" 128GB Wifi Purple",
+     "price": "715.00",
+     "url": "https://abedtahan.com/products/ipad-air-m4-11-128gb-wifi-purple-1"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "11-inch iPad Air Wi-Fi 128GB - Blue (M4)",
+     "price": "914.64",
+     "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh314qa-a"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "11-inch iPad Air Wi-Fi 128GB - Starlight (M4)",
+     "price": "914.64",
+     "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh334qa-a"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Doogee U11 VIP Edition 128GB 11-inch Android Tablet | Misty Gray",
+     "price": "139.00",
+     "url": "https://www.macrotronics.net/products/doogee-u11-vip-edition-128gb-11-inch-android-tablet-misty-gray"
+    }
+   ]
+  },
+  {
+   "query": "iPad A16 128GB WiFi",
+   "seconds": 9.19,
+   "local_s": 0.0,
+   "slowest_live": [
+    [
+     "dr_pc",
+     7.66
+    ],
+    [
+     "gamma",
+     6.91
+    ],
+    [
+     "compuone",
+     5.19
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 28,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "afif_itani": "SLOW",
+    "drs_vision": "SLOW",
+    "beirutic": "ROBOTS",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad 11\" A16 (2025) – 128GB Wi-Fi",
+     "price": "450.00",
+     "url": "https://isolvedit.me/products/apple-ipad-11-a16-chip-2025-wi-fi-ttc"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 128GB - Blue (A16)",
+     "price": "609.39",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md4a4qa-a"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 128GB - Silver (A16)",
+     "price": "609.39",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md3y4qa-a"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Silver",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-silver"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad 11-inch (A16) 128GB (11th Gen, 2025)",
+     "price": "458.00",
+     "url": "https://mobileleb.com/products/apple-ipad-11-inches-a16-128gb-11th-gen-2025"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPad 11-inch (A16, 2025) Wi-Fi",
+     "price": "470.00",
+     "url": "https://gadgetlb.com/products/apple-ipad-11-inch-a16-2025-wi-fi"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Apple A3354 iPad 11th Gen 10.9-inch 128GB A16 Silver",
+     "price": "480.70",
+     "url": "https://www.macrotronics.net/products/apple-a3354-ipad-11th-gen-10-9-inch-128gb-a16-silver"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Apple iPad Pro MHNF3LL-O 12.9-inch 5th Gen WI-FI 2021 128GB – SPACE GRAY (New OB",
+     "price": "650.00",
+     "url": "https://laptopsking.com/products/apple-ipad-pro-mhnf3ll-o-12-9-inch-5th-gen-wi-fi-2021-128gb-space-gray-new-ob"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Blue",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-blue"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad (A16) 11'' 128GB - Pink",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/ipad-a16-11-128gb-pink"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 256GB - Blue (A16)",
+     "price": "729.27",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md4h4qa-a"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 256GB - Pink (A16)",
+     "price": "729.27",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md4p4qa-a"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 256GB - Silver (A16)",
+     "price": "729.27",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md4g4qa-a"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPad Wi-Fi 512GB - Blue (A16)",
+     "price": "974.58",
+     "url": "https://istyle.com.lb/products/2025-ipad-a16-md4y4qa-a"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad Air 11\" M3 (2025) – 128GB Wi-Fi",
+     "price": "650.00",
+     "url": "https://isolvedit.me/products/apple-ipad-air-11-m3-chip-2025-wi-fi"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": null,
+  "pinned_run": null,
+  "runs": [],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T21:08:05+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "macrotronics": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istyle_lebanon": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istore_plus": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "outgeeked": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "wincell": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobileleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "jak_computer": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "isolvedit": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "karizma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "electroslab": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "classic_phones": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "corex": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "beytech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "tech_zone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "m2": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "compuone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mediatech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "ifixlb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "najem_star": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "souq_961": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "microcity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itworks": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itpromax": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "lebanon_stores": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "martix": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "zaytoun": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "safa": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "compuline": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "primeleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "dr_pc": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "as_store": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "afif_itani": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "expert_mobile": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "laptops_king": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gadget_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamers_stop_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "adkom": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "drs_vision": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobile_x": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   }
+  },
+  "no_fresh": [
+   "abed_tahan",
+   "adkom",
+   "afif_itani",
+   "as_store",
+   "beirutic",
+   "beytech",
+   "classic_phones",
+   "compuline",
+   "compuone",
+   "corex",
+   "dr_pc",
+   "drs_vision",
+   "electroslab",
+   "expert_mobile",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "gamma",
+   "ifixlb",
+   "isolvedit",
+   "istore_plus",
+   "istyle_lebanon",
+   "itpromax",
+   "itworks",
+   "jak_computer",
+   "karizma",
+   "kaystore",
+   "laptops_king",
+   "lebanon_stores",
+   "m2",
+   "macrotronics",
+   "martix",
+   "mediatech",
+   "microcity",
+   "mobile_x",
+   "mobileleb",
+   "mt_store_xiaomi",
+   "najem_star",
+   "outgeeked",
+   "phonefinity",
+   "primeleb",
+   "safa",
+   "sbeity",
+   "souq_961",
+   "tech_zone",
+   "technodel",
+   "wincell",
+   "zaytoun"
+  ],
+  "trial_skipped": [
+   "bms_samsung_lebanon",
+   "buyrouth",
+   "cinegear",
+   "fawtech",
+   "game_bros_lb",
+   "gametricks",
+   "global_tech",
+   "hamdan_electronics",
+   "house_of_excellence",
+   "mtech",
+   "payless_photo",
+   "pc_station_lb",
+   "phonehub",
+   "sabbagh_tech_shop",
+   "spex"
+  ],
+  "snapshot": {
+   "action": "failed",
+   "reason": "no local catalogue",
+   "error": "TECHSCOUT_CATALOG_URL is not set",
+   "run_id": null
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [
+  {
+   "url": "https://goldcall.co/product/apple-ipad-11-inches-a16-128gb/",
+   "host": "goldcall.co",
+   "outside_directory": true,
+   "status": "product",
+   "obs": "P1",
+   "error": null
+  }
+ ],
+ "directory_candidates": [
+  "goldcall.co"
+ ],
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue"
+}
