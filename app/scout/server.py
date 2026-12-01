@@ -333,7 +333,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                 if not isinstance(data, dict) or 'offers' not in data or 'request' not in data:
                     continue
                 rows.append(dict(path=path, run_id=data.get('run_id'), text=str(data['request'].get('text', ''))[:120],
-                                 status=data.get('status'), when=path.stat().st_mtime))
+                                 status=data.get('status'), when=path.stat().st_mtime, data=data))
         rows.sort(key=lambda r: -r['when'])
         return rows[:200]
 
@@ -347,6 +347,38 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         if not 0 <= index < len(rows):
             raise HTTPException(404, 'unknown saved run')
         return json.loads(rows[index]['path'].read_text(encoding='utf-8'))
+
+    @app.get('/api/offers')
+    def recent_offers():
+        """Checked offers from finished searches, newest reading first, for the page's Offers list.
+
+        Each is a past reading, dated by its evidence: the page shows it as found then, never as a current
+        price or stock. Only directory shops' best matches and close alternatives with a price are listed (no
+        buyer's link, nothing excluded or out of stock), once per listing and variant: its newest reading."""
+        from app.scout.admission import classify
+        found, seen = [], set()
+        for index, row in enumerate(saved_index()):
+            data = row['data']
+            for offer in data.get('offers') or []:
+                if (not isinstance(offer, dict) or offer.get('tier') not in OFFER_TIERS
+                        or offer.get('outside_directory') or not offer.get('price')):
+                    continue
+                read_at = max((str(e.get('observed_at') or '') for e in offer.get('evidence') or []), default='')
+                if not read_at:
+                    continue   # no dated page evidence, nothing to show as found then
+                key = (offer.get('url'), offer.get('variant'))
+                found.append(dict({k: offer.get(k) for k in OFFER_FIELDS}, read_at=read_at, key=key,
+                                  category=classify(f"{offer.get('title') or ''} {offer.get('variant') or ''}")[0],
+                                  run_id=row['run_id'], request=row['text'], saved=index))
+        found.sort(key=lambda o: o['read_at'], reverse=True)
+        listed = []
+        for offer in found:
+            if offer['key'] in seen:
+                continue
+            seen.add(offer['key'])
+            del offer['key']
+            listed.append(offer)
+        return listed[:MAX_OFFERS]
 
     @app.get('/api/runs/{run_id}')
     def poll(run_id: str):
@@ -442,6 +474,11 @@ textarea::placeholder{color:var(--muted);opacity:1}
 .settings-row>span{min-width:0;overflow-wrap:anywhere}
 .settings-row small{display:block;margin-top:3px;color:var(--muted)}
 select{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--side)}
+.filters{justify-content:flex-start;margin:0 0 20px}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.found{font-size:11px;color:var(--muted);margin-top:6px}
+.card-actions{display:flex;gap:8px}.card-actions>*{flex:1}
+button.view{border:0;width:100%}
 .empty{padding:45px 15px;text-align:center;color:var(--muted);line-height:1.7}
 .chat{width:min(100%,820px);margin:0 auto;padding:24px 26px}
 .bubble{width:fit-content;max-width:85%;margin:0 0 10px auto;padding:12px 15px;border-radius:18px 18px 4px 18px;background:var(--accent);color:#fff;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -493,7 +530,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 .suggestion{padding:11px}
 .suggestions{gap:8px}
 .mobile-nav{display:flex;flex:none;justify-content:space-around;border-top:1px solid var(--border);background:var(--surface);padding:4px 3px calc(7px + env(safe-area-inset-bottom,0px))}
-.mobile-nav button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;width:30%;min-height:46px;padding:4px;background:none;color:var(--muted);border:0;border-radius:9px;font-size:11px}
+.mobile-nav button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;width:24%;min-height:46px;padding:4px;background:none;color:var(--muted);border:0;border-radius:9px;font-size:11px}
 .mobile-nav button[aria-current=page]{color:var(--blue);font-weight:700}
 .mobile-nav svg{width:21px;height:21px}
 .page{padding:22px 16px}
@@ -506,6 +543,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
 <symbol id="compass" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="white" stroke-width="2" opacity=".5"/><path d="M32 8V16 M32 48V56 M8 32H16 M48 32H56" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="M20 34L44 19L35 43L29 35Z" fill="white"/></symbol>
 <symbol id="i-scout" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></symbol>
+<symbol id="i-offers" viewBox="0 0 24 24"><path d="m20 13-7 7a2 2 0 0 1-3 0l-7-7V3h10l7 7a2 2 0 0 1 0 3Z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
 <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></symbol>
 <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -531,6 +569,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 <h2 class="nav-label">Workspace</h2>
 <nav class="side-nav" aria-label="Pages">
 <button class="nav" type="button" data-page="scout"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><use href="#i-scout"/></svg>Ask Scout</button>
+<button class="nav" type="button" data-page="offers"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-offers"/></svg>Offers</button>
 <button class="nav" type="button" data-page="history"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-history"/></svg>History</button>
 <button class="nav" type="button" data-page="settings"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><use href="#i-settings"/></svg>Settings</button>
 </nav>
@@ -582,6 +621,20 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 <div id="answer"></div>
 </article>
 </section>
+<section class="page" id="view-offers" aria-labelledby="offers-title" hidden>
+<span class="pill">Found in earlier searches</span>
+<h1 id="offers-title" tabindex="-1">Offers</h1>
+<p class="sub">Offers TechScout checked in earlier searches on this server, newest first. Each price and stock status is as read on the date shown and may have changed since: open the shop's page or run a new search before buying. Prices are listed prices, before VAT and delivery.</p>
+<div class="chips filters" role="group" aria-label="Filter offers">
+<button class="chip" type="button" data-filter="" aria-pressed="true">All</button>
+<button class="chip" type="button" data-filter="phones" aria-pressed="false">Phones</button>
+<button class="chip" type="button" data-filter="laptops" aria-pressed="false">Laptops</button>
+<button class="chip" type="button" data-filter="tablets" aria-pressed="false">Tablets</button>
+<button class="chip" type="button" data-filter="monitors" aria-pressed="false">Monitors</button>
+<button class="chip" type="button" data-filter="audio" aria-pressed="false">Headphones &amp; earbuds</button></div>
+<p class="sr-only" id="offers-count" role="status"></p>
+<div id="offer-list"><div class="empty">Loading...</div></div>
+</section>
 <section class="page" id="view-history" aria-labelledby="history-title" hidden>
 <h1 id="history-title" tabindex="-1">Search history</h1>
 <p class="sub">Searches finished on this server, newest first. Opening one replays it, so it also works without internet; shop prices and stock may have changed since it ran.</p>
@@ -606,6 +659,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 </div>
 <nav class="mobile-nav" aria-label="Pages">
 <button type="button" data-page="scout"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><use href="#i-scout"/></svg>Scout</button>
+<button type="button" data-page="offers"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-offers"/></svg>Offers</button>
 <button type="button" data-page="history"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-history"/></svg>History</button>
 <button type="button" data-page="settings"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><use href="#i-settings"/></svg>Settings</button>
 </nav>
@@ -618,7 +672,8 @@ function badge(text,kind){return el('span','b '+kind,text)}
 function sym(id,cls){const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');s.setAttribute('aria-hidden','true');if(cls)s.setAttribute('class',cls);const u=document.createElementNS(ns,'use');u.setAttribute('href','#'+id);s.appendChild(u);return s}
 const DESIGNS={A:'Design A (tool loop)',C:'Design C (team)'};
 const STAGES={plan:'Read the request',search:'Searched the shops',choose:'Chose listings to open',open:'Opened listings',verify:'Checked listings',review:'Reviewed the checked offers',second_round:'Searching again'};
-const PAGES={home:'Ask Scout',chat:'Ask Scout',history:'History',settings:'Settings'};
+const PAGES={home:'Ask Scout',chat:'Ask Scout',offers:'Offers',history:'History',settings:'Settings'};
+let offerFilter='',offerList=null;
 const NEW_PLACEHOLDER='Start a new search...';
 let timer=null,seen=0,planShown=false,follows=null,followDesign=null;
 // Appearance: System follows the device; the header button picks light or dark outright.
@@ -633,11 +688,11 @@ if(theme!=='light'&&theme!=='dark')theme='system';applyTheme(theme);
 $('theme').addEventListener('change',()=>setTheme($('theme').value));
 $('theme-toggle').addEventListener('click',()=>setTheme(isDark($('theme').value)?'light':'dark'));
 dark.addEventListener('change',()=>applyTheme($('theme').value));
-function show(view,focus){for(const v of ['home','chat','history','settings'])$('view-'+v).hidden=v!==view;
+function show(view,focus){for(const v of ['home','chat','offers','history','settings'])$('view-'+v).hidden=v!==view;
  const page=view==='home'||view==='chat'?'scout':view;
  for(const b of document.querySelectorAll('[data-page]')){if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  $('page-label').textContent=PAGES[view];$('chat-bottom').hidden=view!=='chat';$('phone-new').hidden=view!=='chat';
- $('content').scrollTop=0;if(view==='history')loadSaved();
+ $('content').scrollTop=0;if(view==='history')loadSaved();if(view==='offers')loadOffers();
  const t=focus===false?null:document.querySelector('#view-'+view+' h1');if(t)t.focus({preventScroll:true})}
 function grow(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px'}
 for(const t of [$('text'),$('reply')]){t.addEventListener('input',()=>grow(t));
@@ -680,6 +735,7 @@ $('f2').addEventListener('submit',ev=>{ev.preventDefault();const v=$('reply').va
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-new')){replyMode(null);show('home',false);$('text').focus()}
  else if(b.dataset.page)show(b.dataset.page==='scout'?($('conv').childElementCount?'chat':'home'):b.dataset.page);
+ else if(b.dataset.filter!==undefined){offerFilter=b.dataset.filter;for(const c of document.querySelectorAll('[data-filter]'))c.setAttribute('aria-pressed',String(c===b));showOffers()}
  else if(b.dataset.fill!==undefined){const t=$('text');t.value=b.dataset.fill;grow(t);t.focus();t.setSelectionRange(t.value.length,t.value.length)}});
 function stageText(e){
  if(e.stage==='plan')return [e.status,e.brief?'brief: '+e.brief:'',(e.requirements||[]).length?'requirements: '+e.requirements.join(', '):'',(e.queries||[]).length?'queries: '+e.queries.join(', '):''].filter(Boolean).join('; ');
@@ -707,6 +763,24 @@ function art(o){const t=((o.title||'')+' '+(o.variant||'')).toLowerCase();
  if(/headphone|earbud|buds|airpods|headset|earphone|wh-|wf-/.test(t))return 'p-audio';
  if(/laptop|notebook|macbook|thinkpad|ideapad|vivobook|zenbook|legion|inspiron|pavilion|aspire/.test(t))return 'p-laptop';
  if(/phone|iphone|galaxy|redmi|pixel|xiaomi|honor|oppo|vivo|realme/.test(t))return 'p-phone';return null}
+function card(o,found){const c=el('article','card');const a=art(o);if(a){const f=el('div','art');f.appendChild(sym(a));c.appendChild(f)}
+   c.appendChild(el('div','shop',o.shop));c.appendChild(el('div','title',o.title+(o.variant&&o.variant!=='Default Title'?' - '+o.variant:'')));
+   c.appendChild(el('div','price',o.price?(o.currency||'')+' '+o.price:'No price'));c.appendChild(el('div','basis',o.price?(found?'listed price on '+day(o.read_at)+', before VAT and delivery':'listed price, before VAT and delivery'):'the shop shows no price'));
+   const bs=el('div','badges');
+   if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'));if(o.complete)bs.appendChild(badge('Fully checked','ok'));bs.appendChild(badge(o.in_stock===true?(found?'In stock when read':'In stock online'):o.in_stock===false?(found?'Out of stock when read':'Out of stock'):'Stock not published',o.in_stock===true?'ok':o.in_stock===false?'bad':'warn'));
+   bs.appendChild(badge(o.condition==='new'?'New (stated by shop)':o.condition==='unknown'?'Condition not stated':o.condition,o.condition==='new'?'ok':o.condition==='unknown'?'warn':'bad'));
+   bs.appendChild(badge(o.identity==='exact'?'Exact match':o.identity==='near'?'Close alternative':'Different product',o.identity==='exact'?'ok':'warn'));c.appendChild(bs);
+   if(o.identity_reason&&o.identity!=='exact')c.appendChild(el('div','title',"Assistant's note (not a checked fact): "+o.identity_reason));
+   if((o.gaps||[]).length){const ul=el('ul','gaps');for(const g of o.gaps)ul.appendChild(el('li','',g));c.appendChild(ul)}
+   if((o.downgrades||[]).length)c.appendChild(el('div','meta','Checks: '+o.downgrades.join('; ')));
+   const mt=el('div','meta',o.seller_basis);for(const ev of o.evidence||[]){mt.appendChild(document.createTextNode(' - read '+ev.observed_at+' ('+ev.source+')'))}c.appendChild(mt);
+   const go=link(o.url,'Open at '+o.shop);go.classList.add('view');if(found){c.appendChild(el('div','found','Found '+day(o.read_at)+' in the search “'+o.request+'”. Price and stock may have changed since.'));const row=el('div','card-actions');row.appendChild(go);const r=el('button','view','Replay search');r.type='button';r.addEventListener('click',()=>replay(o.saved));row.appendChild(r);c.appendChild(row)}else c.appendChild(go);return c}
+function day(iso){const d=new Date(iso);return isNaN(d)?String(iso||'').slice(0,10):d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+async function loadOffers(){try{offerList=await (await fetch('/api/offers')).json()}catch(e){offerList=offerList||[]}showOffers()}
+function showOffers(){const box=$('offer-list');box.textContent='';const items=(offerList||[]).filter(o=>!offerFilter||o.category===offerFilter);
+ $('offers-count').textContent=items.length+(items.length===1?' offer':' offers');
+ if(!items.length){box.appendChild(el('div','empty',offerList&&offerList.length?'No offers in this category yet. Search for one on Ask Scout.':'Offers checked in your searches will appear here.'));return}
+ const cards=el('div','cards');for(const o of items)cards.appendChild(card(o,true));box.appendChild(cards)}
 function render(r,ctx){const box=$('answer');const p=el('div');
  const checked=(r.warnings||[]).some(w=>w.includes('not verified'))||r.fallback;
  p.appendChild(el('div','ev',r.status==='clarify'?'TechScout needs one more detail':checked?'Summary of the checked offers':"Assistant's summary - the offer cards below are the checked facts"));
@@ -718,23 +792,19 @@ function render(r,ctx){const box=$('answer');const p=el('div');
  const groups=[['best','Best matches'],['alternative','Close alternatives'],['unavailable','Checked but out of stock'],['buyer_listing','Your link: a seller TechScout has not reviewed'],['rejected','Checked and excluded']];
  for(const [tier,label] of groups){const items=(r.offers||[]).filter(o=>o.tier===tier);if(!items.length)continue;box.appendChild(el('h2','',label));
   if(tier==='buyer_listing')box.appendChild(el('p','ev','Not a recommendation. This seller is outside the shop directory: its merchant, location and stock have not been checked. Its price and stock are as read from the page in this search.'));const cards=el('div','cards');
-  for(const o of items){const c=el('article','card');const a=art(o);if(a){const f=el('div','art');f.appendChild(sym(a));c.appendChild(f)}
-   c.appendChild(el('div','shop',o.shop));c.appendChild(el('div','title',o.title+(o.variant&&o.variant!=='Default Title'?' - '+o.variant:'')));
-   c.appendChild(el('div','price',o.price?(o.currency||'')+' '+o.price:'No price'));c.appendChild(el('div','basis',o.price?'listed price, before VAT and delivery':'the shop shows no price'));
-   const bs=el('div','badges');
-   if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'));if(o.complete)bs.appendChild(badge('Fully checked','ok'));bs.appendChild(badge(o.in_stock===true?'In stock online':o.in_stock===false?'Out of stock':'Stock not published',o.in_stock===true?'ok':o.in_stock===false?'bad':'warn'));
-   bs.appendChild(badge(o.condition==='new'?'New (stated by shop)':o.condition==='unknown'?'Condition not stated':o.condition,o.condition==='new'?'ok':o.condition==='unknown'?'warn':'bad'));
-   bs.appendChild(badge(o.identity==='exact'?'Exact match':o.identity==='near'?'Close alternative':'Different product',o.identity==='exact'?'ok':'warn'));c.appendChild(bs);
-   if(o.identity_reason&&o.identity!=='exact')c.appendChild(el('div','title',"Assistant's note (not a checked fact): "+o.identity_reason));
-   if((o.gaps||[]).length){const ul=el('ul','gaps');for(const g of o.gaps)ul.appendChild(el('li','',g));c.appendChild(ul)}
-   if((o.downgrades||[]).length)c.appendChild(el('div','meta','Checks: '+o.downgrades.join('; ')));
-   const mt=el('div','meta',o.seller_basis);for(const ev of o.evidence||[]){mt.appendChild(document.createTextNode(' - read '+ev.observed_at+' ('+ev.source+')'))}c.appendChild(mt);
-   const go=link(o.url,'Open at '+o.shop);go.classList.add('view');c.appendChild(go);cards.appendChild(c)}
+  for(const o of items)cards.appendChild(card(o));
   box.appendChild(cards)}
  const which=DESIGNS[ctx.design||(r.request||{}).design];
  box.appendChild(el('div','foot',r.seconds+' s, '+r.model_calls.length+' model calls, '+r.retailer_requests+' shop requests, USD '+r.spend.settled_usd+' model cost. '+(which?which+'. ':'')+'Run '+r.run_id))}
 replyMode(null);show('home',false);loadSaved();
 </script></body></html>"""
+
+
+# The Offers list: past readings from saved runs, never shown as current prices.
+OFFER_TIERS = ('best', 'alternative')
+OFFER_FIELDS = ('tier', 'shop', 'shop_id', 'title', 'variant', 'url', 'price', 'currency', 'in_stock', 'condition',
+                'identity', 'complete', 'gaps', 'seller_basis')
+MAX_OFFERS = 300
 
 
 def public_origin_parts(origin: str) -> str:

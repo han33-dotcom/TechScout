@@ -282,6 +282,42 @@ class DemoPageTests(unittest.TestCase):
         self.assertIn("if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'))", page)
         self.assertIn('Not a recommendation. This seller is outside the shop directory', page)
 
+    def test_offers_list_shows_past_readings_from_saved_runs_once_each(self):
+        def offer(shop, title, price, read, tier='best', **extra):
+            return dict(dict(tier=tier, shop=shop, shop_id=shop.lower(), title=title, variant='128GB',
+                             url=f'https://{shop.lower()}.example/p', price=price, currency='USD', in_stock=True,
+                             condition='new', identity='exact', complete=True, gaps=[], seller_basis=shop,
+                             outside_directory=False,
+                             evidence=[dict(observed_at=read, source='shopify_catalog')]), **extra)
+
+        def save(name, text, offers):
+            self.runs_dir.mkdir(parents=True, exist_ok=True)
+            (self.runs_dir / f'{name}.json').write_text(json.dumps(dict(
+                run_id=name, request=dict(text=text), status='offers', offers=offers)), encoding='utf-8')
+
+        save('scout-old', 'Galaxy A26 128GB', [
+            offer('Alpha', 'Samsung Galaxy A26 phone', '247.00', '2026-12-01T09:00:00+00:00'),
+            offer('Beta', 'Samsung Galaxy A26 phone', '255.00', '2026-12-01T09:01:00+00:00', tier='alternative')])
+        save('scout-new', 'Galaxy A26 again', [
+            offer('Alpha', 'Samsung Galaxy A26 phone', '239.00', '2026-12-02T10:00:00+00:00'),
+            offer('Gamma', 'Sony WH-CH520 headphones', '31.00', '2026-12-02T10:01:00+00:00'),
+            offer('Delta', 'Samsung Galaxy A26 phone', '230.00', '2026-12-02T10:02:00+00:00', tier='rejected'),
+            offer('Seller', 'Samsung Galaxy A26 phone', '199.00', '2026-12-02T10:03:00+00:00',
+                  tier='buyer_listing', outside_directory=True),
+            offer('Omega', 'Samsung Galaxy A26 phone', None, '2026-12-02T10:04:00+00:00'),
+            offer('Undated', 'Samsung Galaxy A26 phone', '240.00', '', evidence=[])])
+        listed = self.client().get('/api/offers').json()
+        self.assertEqual([(o['shop'], o['price'], o['read_at'][:10]) for o in listed],
+                         [('Gamma', '31.00', '2026-12-02'), ('Alpha', '239.00', '2026-12-02'),
+                          ('Beta', '255.00', '2026-12-01')])
+        self.assertEqual([o['category'] for o in listed], ['audio', 'phones', 'phones'])
+        self.assertEqual({o['request'] for o in listed}, {'Galaxy A26 again', 'Galaxy A26 128GB'})
+        self.assertTrue(all(isinstance(o['price'], str) for o in listed))   # money stays a decimal string
+        page = self.client().get('/').text
+        for token in ('data-page="offers"', 'Found in earlier searches', 'In stock when read',
+                      'Price and stock may have changed since.', "fetch('/api/offers')"):
+            self.assertIn(token, page)
+
     def test_page_uses_the_workspace_brand_and_the_listed_price_scope(self):
         page = self.client().get('/').text
         for token in ('--accent:#315ef5', '--bg:#14161b', 'prefers-color-scheme:dark', 'M20 34L44 19L35 43L29 35Z',
@@ -341,7 +377,7 @@ class HostedDemoTests(unittest.TestCase):
     def test_passcode_is_required_on_every_route(self):
         seen = []
         client = self.client(seen=seen, passcode=self.PASSCODE)
-        for path in ('/', '/api/saved', '/api/runs/scout-x'):
+        for path in ('/', '/api/saved', '/api/offers', '/api/runs/scout-x'):
             refused = client.get(path)
             self.assertEqual(refused.status_code, 401, path)
             self.assertTrue(refused.headers['www-authenticate'].startswith('Basic '))
