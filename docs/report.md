@@ -312,7 +312,7 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
 - **Claim.** Responsibilities, configuration and interfaces are separated and documented, and a
   targeted test catches a broken contract while valid workflows still complete ([#392]).
 - **Evidence.** `app/scout/` by responsibility (agent, pipeline, tools, verify, web, catalogue, server);
-  the offline suite in [`tests/`](../tests/) runs in CI on SQLite and Postgres, with the frontend check and
+  the offline suite in [`tests/`](../tests/) runs in CI on SQLite and Postgres, with
   the Docker build ([`ci.yml`](../.github/workflows/ci.yml)). The shop admission contract is checked by
   code in CI ([#310], PR [#334]). Architecture, API, user route and the broken-contract demonstration:
   [`docs/architecture.md`](architecture.md) (PR [#420]), with the

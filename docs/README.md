@@ -13,7 +13,7 @@ This infrastructure is kept for integrating the scout later.
 
 | Area | Guides |
 | --- | --- |
-| Buyer application | [Browser API and worker](buyer-api.md) · [Comparison UI](buyer-ui.md) · [History and export](buyer-history.md) · [Accounts](buyer-accounts.md) |
+| Buyer application | [Browser API and worker](buyer-api.md) · [Comparison UI (retired)](buyer-ui.md) · [History and export](buyer-history.md) · [Accounts](buyer-accounts.md) |
 | Inference and spend | [OpenRouter](openrouter.md) · [Shared ledger](shared-accounting.md) · [Local accounting](local-accounting.md) |
 
 ## Earlier implementations

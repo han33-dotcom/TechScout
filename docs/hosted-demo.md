@@ -3,7 +3,7 @@
 The scout demo page (`app/scout/server.py`, [API](scout-demo-api.md)) runs on an AWS server in Frankfurt,
 so the course demo ([#396](https://github.com/han33-dotcom/TechScout/issues/396)) works without anyone's
 laptop. This is the first stage of the cloud deploy ([#331](https://github.com/han33-dotcom/TechScout/issues/331)).
-The API, run worker and React UI follow once the scout screens
+The API and run worker follow once the scout screens
 ([#315](https://github.com/han33-dotcom/TechScout/issues/315)) and the design choice
 ([#308](https://github.com/han33-dotcom/TechScout/issues/308)) are merged.
 
@@ -132,5 +132,5 @@ Run from outside against https://18-199-4-148.sslip.io on commit `f03f758`:
 
 ## Next stage
 
-When #315 and #308 are merged, the same server can run the API, the run worker and the React UI from
+When #315 and #308 are merged, the same server can run the API and the run worker from
 the same image, with Postgres on the same disk. That stage is tracked on #331.

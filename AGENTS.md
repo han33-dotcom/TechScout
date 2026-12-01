@@ -12,8 +12,9 @@ product link or describe their needs. Buying takes place on the retailer's site.
 The **scout agent** (`app/scout`) is the only implementation under development. Its
 [design](docs/scout-agent.md) explains the agent loop, shop reads and the code verifier. The
 [buyer product contract v2](docs/buyer-product-contract.md) defines the intended behavior.
-The scout runs standalone. The FastAPI app, Postgres storage, React UI, accounts and run worker
-are kept as infrastructure for integrating it later. Do not wire the scout into them until it
+The scout runs standalone. The FastAPI app, Postgres storage, accounts and run worker are kept as
+infrastructure for integrating it later. The React UI of the retired flow was removed from main on
+1 Dec 2026 and is kept at the `archive/react-ui` tag. Do not wire the scout into them until it
 passes its evaluation and the team decides to integrate.
 
 The deterministic control flow, the single shopping agent and the two-agent experiment are
@@ -74,7 +75,7 @@ python -m unittest discover -s tests -v
 ```
 Use the configured virtual-environment Python; Windows may use `.venv/Scripts/python.exe`.
 Report exact results and any validation you could not run. CI (`ci.yml`) also runs the suite
-against Postgres, checks the frontend and builds the Docker image; preserve those checks. A
+against Postgres and builds the Docker image; preserve those checks. A
 passing test suite does not prove that the scout gives buyers useful answers.
 
 ## Handoff and Definition of Done

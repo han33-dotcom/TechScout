@@ -87,25 +87,14 @@ python -m app.run_worker --controller <module:function>
 Until then, the buyer workspace does not submit searches: its form links to the scout demo page. A
 search queued through the API directly stays queued.
 
-## React and validation
+## Clients and validation
 
-`frontend/src/api.ts` provides typed same-origin session/create/poll/clarify/cancel/
-refine calls. It never automatically repeats mutations after ambiguous failures.
-Use `matchesRun` and abort superseded polls when updating revision-aware UI state.
-Vite already proxies `/api`; the production FastAPI SPA fallback excludes API,
-evidence and asset paths so errors cannot turn into a successful HTML page.
-Provider keys stay in backend environment configuration.
-
-Generate `frontend/src/api-schema.d.ts` from the actual FastAPI OpenAPI schema:
+The React client of the retired flow was removed on 1 Dec 2026 and is kept at the `archive/react-ui`
+tag. The API serves no HTML pages: unknown, evidence and asset paths return 404. Provider keys stay in
+backend environment configuration. Run the API suite with:
 
 ```text
-cd frontend
-npm ci
-cd ..
-python -m app.api_types
 python -m unittest discover -s tests -p test_buyer_api.py -v
-cd frontend
-npm run build
 ```
 
 The offline API suite verifies ownership/CSRF, bounded multi-process claiming,

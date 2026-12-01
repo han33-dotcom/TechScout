@@ -10,8 +10,8 @@ The HTTP interface of the demo server is in [scout-demo-api.md](scout-demo-api.m
 the shop reads and the checker's rules are explained in [scout-agent.md](scout-agent.md). The intended
 behaviour is defined in the [buyer product contract v2](buyer-product-contract.md).
 
-The FastAPI buyer API, the React UI, accounts and the run worker under `app/` and `frontend/` are kept
-as infrastructure. The scout is not wired into them yet ([`AGENTS.md`](../AGENTS.md); #315 tracks the
+The FastAPI buyer API, accounts and the run worker under `app/` are kept as infrastructure. The React
+UI of the retired flow was removed on 1 Dec 2026 and is kept at the `archive/react-ui` tag. The scout is not wired into them yet ([`AGENTS.md`](../AGENTS.md); #315 tracks the
 integrated UI). They are left out of this page.
 
 ## Components
@@ -478,7 +478,7 @@ The full suite on the restored tree: every break was undone with `git checkout` 
 | Same job, Postgres (`TEST_DATABASE_URL`) | 3.11 | 1478 | 165.2 s | OK (expected failures=2) |
 | Local, Windows, before the demonstration | 3.13.7 | 1478 | 264.4 s | OK (skipped=19, expected failures=2) |
 
-The CI job also type-checks, tests and builds the frontend, migrates Postgres and loads the fixtures, and
+The CI job also migrates Postgres and loads the fixtures, and
 the `build` job checks the local stack. The 19 tests skipped in the SQLite pass run in the Postgres pass, which skips none. A
 passing suite does not show that the scout gives buyers useful answers; that is what the evaluation
 (#289) measures.

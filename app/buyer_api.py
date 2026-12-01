@@ -117,7 +117,7 @@ def router(*,cookie_secure=True):
         token=request.cookies.get(COOKIE)
         if mutate:
             origin=request.headers.get('origin')
-            # Vite preserves the incoming Host; the browser still sees one origin.
+            # A development proxy must preserve the incoming Host; the browser sees one origin.
             # Production TLS proxies must forward scheme/host through trusted hops.
             expected=str(request.base_url).rstrip('/')
             if origin!=expected or request.headers.get('sec-fetch-site')=='cross-site':

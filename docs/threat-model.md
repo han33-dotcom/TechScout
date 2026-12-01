@@ -10,7 +10,7 @@ which test proves it stays stopped, and what is still open. Rubric criterion 10,
   this work: the [#289](https://github.com/han33-dotcom/TechScout/issues/289) evaluation lock was active.
 - **Scope:** the buyer search, both designs the team kept (design A, the agent loop; design C, the team),
   the local demo page, the shop directory and its admission check, the shared ledger and the catalogue
-  repair agent. The FastAPI app, React UI and accounts are infrastructure that is not wired to the scout
+  repair agent. The FastAPI app and accounts are infrastructure (the React UI is retired, kept at `archive/react-ui`) that is not wired to the scout
   ([`AGENTS.md`](../AGENTS.md#project-and-architecture)), so they are out of scope here.
 
 ## Trust boundaries
