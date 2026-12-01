@@ -1,0 +1,134 @@
+# Server reads: shop pages read on the demo server, scheduled from GitHub
+
+[#532](https://github.com/han33-dotcom/TechScout/issues/532). Shopify rate-limits GitHub's shared runner
+addresses ([#354](https://github.com/han33-dotcom/TechScout/issues/354)), and some shops refuse them outright
+(Tech Zone, [#363](https://github.com/han33-dotcom/TechScout/issues/363); Expert-Zone,
+[#466](https://github.com/han33-dotcom/TechScout/issues/466)). The [hosted demo](hosted-demo.md) server (EC2 in
+Frankfurt, one fixed address) reads them without blocks. So those reads run there, and nothing in the running
+project depends on a laptop.
+
+| Runs on the demo server | Stays on GitHub |
+| --- | --- |
+| trial first reads and spot-checks | the schedules, logs and job summaries |
+| the nightly read of shops marked `"github_blocked": true` | the nightly read of every other shop, publishing, health checks |
+| discovery's admission reads of candidate shops | searches, directory pages, PRs, `shop-review` issues, CI and the admission check |
+
+The code is `app/scout/server_reads.py` (planner, runner, jobs) and `ops/aws-demo/server-read.sh` (the server
+side).
+
+## How it runs
+
+```
+GitHub job (environment demo, id-token: write)
+  -- OIDC token --> role techscout-demo-github-deploy (the deploy role, no AWS keys in GitHub)
+  -- SSM send-command AWS-RunShellScript --> server-read.sh start <job> <seconds> <spec>
+        guards; docker run techscout-read (the demo's own image) python -m app.scout.server_reads job <spec>
+  -- SSM, every 30 s --> server-read.sh status <job>      running | done <exit> <bytes>
+  -- SSM, one piece at a time --> server-read.sh chunk <job> <n>   (out/ and job.log, tar.gz, base64)
+  -- SSM --> server-read.sh clean <job>
+GitHub job: checks the output, publishes, commits, opens the PR or issue
+```
+
+- **Access.** The same path as deploys: a short-lived OIDC token for `techscout-demo-github-deploy`, trusted
+  only for this repository's `demo` environment, and Systems Manager. No SSH. The runner fetches a fresh
+  OIDC token every few minutes, so a read longer than the one-hour session keeps working.
+- **Secrets** stay in Parameter Store (`/techscout-demo/*`). The deploy writes them to the server's root-only
+  env file; a read job gets only `TECHSCOUT_CATALOG_URL`, `TECHSCOUT_ACCOUNTING_URL` and
+  `TECHSCOUT_ACCOUNTING_PROJECT`, never the model key or the passcode, and its env file is deleted as soon as
+  the container starts. Nothing secret goes through GitHub or the job output.
+- **Same rules as on GitHub.** Every shop request goes through SafeWeb (robots.txt, pacing) and is booked in
+  the shared ledger with the standard per-shop limits: trial reads in `catalogue:catch-up`, nightly reads in
+  the day's `catalogue` scope, discovery reads in `discovery-reads:<week>`. The job checks the evaluation lock
+  first and the booking checks it again while reading.
+- **Fails visibly.** A stopped server, a refused start, a job that does not finish or output that arrives
+  incomplete is an error in the GitHub job (`ServerError`). The nightly catalogue run then publishes without
+  the server shops, exactly as before.
+
+### Guards
+
+| Guard | Where |
+| --- | --- |
+| Beirut night only, 22:00-06:00 (UTC+2 in winter, UTC+3 in summer); a job is stopped at 06:00 | GitHub (`server_reads guard`) and the server (`server-read.sh start`, `timeout`) |
+| Not while `ops/aws-demo/FROZEN` exists on main | GitHub |
+| Not while the repository variable `SERVER_READS` is `off` | GitHub |
+| Not while `/opt/techscout/reads-off` exists on the server | server |
+| Not during an evaluation lock | GitHub, then the job, then every ledger booking |
+| One job at a time (container name `techscout-read`) | server |
+| At least 700 MB free before a job starts; the job is capped at 512 MB (no swap), 0.5 CPU, low CPU priority, 256 processes | server |
+| Trial reads keep clear of the nightly catalogue's window (00:45-03:00 UTC) | GitHub (planner) |
+
+The demo container is capped at 1,500 MB but uses far less; the 700 MB check keeps a read from starting
+when the demo is busy. Reads run at night, when nobody is presenting.
+
+## The three uses
+
+### Shop trial (`.github/workflows/shop-trial.yml`)
+
+Hourly in the Beirut night (20:20-23:20 and 03:20 UTC). Each run takes **one step for one shop**, chosen
+from the shop's evidence record the way CI re-derives it, finishing shops before starting new ones:
+
+1. **Off-trial PR** when the first read passes and a spot-check at least 3 hours later passes (15+ pages
+   read, 90% matching). The PR sets `"trial": false` and carries `trial.first_read` and
+   `trial.spot_check` in the record, which the required `shop-admission` check re-derives. A PR opened by the
+   workflow token does not start CI by itself, so the workflow starts CI on the branch
+   (`workflow_dispatch`; `ci.yml` accepts it and compares the branch with `origin/main`). The author merges.
+2. **`shop-review` issue** when the trial genuinely failed (a finished first read below the product rule, or
+   a spot-check that read 15+ pages and matched less than 90%), or after 3 tries that could not finish
+   (rate limits, time-outs). Reads stopped by the ledger budget or an evaluation lock are not counted as tries.
+3. **Spot-check**: 20 random catalogue pages read live, at least 3 hours after the first read; retried an
+   hour after a try that could not read enough pages.
+4. **First full read** in the catch-up scope, published as its own catalogue run (a failed read is not
+   published), then recorded with `first-read`; retried an hour after a read that did not finish.
+
+The state between runs is the branch `shop-trial/<shop_id>`, which holds the shop's record with its `trial`
+section (`first_read`, `spot_check`, `tries`, `review_issue`). A shop is left alone while an open `shop-review`
+issue names it, while its off-trial PR is open (or was closed for the branch's current commit), or once the
+workflow has sent it to the team. Shops in the repository variable `SHOP_TRIAL_SKIP` (comma-separated ids)
+are left alone too, e.g. while someone trials them by hand.
+
+Manual run: Actions → Shop trial → Run workflow. `plan` prints every trial shop's state and the step a live
+run would take (no read, no write, any time of day); `live` takes that step (night hours only). `shop_id`
+limits it to one shop.
+
+### Nightly catalogue (`.github/workflows/catalog.yml`)
+
+Shops with `"github_blocked": true` in `config/scout-shops.json` (which also need `"nightly_refresh": false`,
+so the GitHub side of the run skips them exactly as before) are read on the server:
+
+1. *Start the server read of GitHub-blocked shops* starts one job for all of them, in daily mode from each
+   shop's last published file, booked in the day's `catalogue` scope, and returns at once.
+2. GitHub reads every other shop, unchanged.
+3. *Add the server-read shops* waits up to 60 minutes, checks every returned catalogue file and report line,
+   and only then replaces the shops' files and their `skipped` report lines. A bad file changes nothing.
+4. Publishing, health checks and pruning are unchanged.
+
+Both server steps are `continue-on-error`: if either fails, the run publishes exactly as it did before #532
+(the shops' last rows carry over with their own read time). Marked today: `tech_zone`.
+
+### Discovery (`.github/workflows/shop-discovery.yml`)
+
+The weekly round now starts on Mondays at 20:15 UTC (22:15 Beirut), so its candidate reads fall in the night.
+Searches and directory pages are still read from GitHub. With `--shop-reads server`, each candidate's
+admission `collect` runs as its own server job; `decide`, the on-trial PR and the `shop-review` issues stay on
+GitHub. If the server is frozen, switched off or outside the night, the round still searches, but no candidate
+is read: all of them wait for the next round (the summary says why). If the server fails during a round, the
+remaining candidates get an `incomplete` record and are collected again next round.
+
+## Switching it off
+
+| To stop | Do |
+| --- | --- |
+| every server read, from GitHub (phone is fine) | Settings → Secrets and variables → Actions → Variables: `SERVER_READS` = `off`. Delete it or set `on` to resume. The nightly run then publishes as before; discovery searches but reads no candidate; the trial workflow skips. |
+| everything on the demo server (also stops deploys) | add `ops/aws-demo/FROZEN` on main (see [hosted demo](hosted-demo.md#deploying-from-github)) |
+| on the server itself | `sudo touch /opt/techscout/reads-off` (through Systems Manager); delete it to resume |
+| a running job | `server-read.sh stop` through Systems Manager, or cancel the GitHub run and then stop it |
+| only the trial workflow | Actions → Shop trial → ⋯ → Disable workflow |
+| one shop's trial | add its id to `SHOP_TRIAL_SKIP` |
+| one shop's nightly server read | remove `"github_blocked": true` from its directory entry |
+
+## Checking it
+
+- `python -m app.scout.server_reads guard` says whether server reads may run now and why not.
+- Actions → Shop trial → Run workflow with `plan` lists every trial shop's next step.
+- A job's last 40 log lines are printed in its GitHub step; `deploy.py status` shows the server's containers,
+  memory and disk.
