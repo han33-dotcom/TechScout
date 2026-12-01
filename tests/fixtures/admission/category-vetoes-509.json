@@ -1,0 +1,55 @@
+{
+  "purpose": "Offline fixtures for #509: listings that named our device words but are not devices (supplements sold as tablets, a sportswear line called GALAXY 8, cleaning tablets, video games), and real devices that must keep counting. Titles are as seen in the One Souq candidate recheck of 1 Dec 2026 and in committed admission records; no page is read.",
+  "not_ours": [
+    "Novadiet Biotin 500 mcg 120 Tablets",
+    "Juvamine Vitamin C 1000mg - 30 Chewable Tablets",
+    "K2 CaMaZin - 30 Tablets",
+    "Magnesium 300mg Effervescent Tablets",
+    "Vitamin D3 2000 IU Tablets",
+    "Melatonin 5 mg 60 tablets",
+    "Solgar B12 Tablets",
+    "GALAXY 8 EL C",
+    "GALAXY 8 M",
+    "Super Mario Galaxy 2 - Nintendo Wii (NTSC-U) - (USED)",
+    "Marvel's Guardians of the Galaxy - PlayStation 5 | PS5",
+    "Jura Decalcifying Tablets (9 tablets)",
+    "Jura 3-phase-cleaning tablets pack of 6"
+  ],
+  "devices": [
+    ["Apple iPad 10th Gen 64GB Wi-Fi", "tablets"],
+    ["iPad Air 11-inch M2 128GB", "tablets"],
+    ["Samsung Galaxy Tab S9 FE 128GB", "tablets"],
+    ["Galaxy Tab A9+ 64GB", "tablets"],
+    ["Galaxy Tab S10 Ultra tablet", "tablets"],
+    ["Huawei MatePad 11.5 tablet", "tablets"],
+    ["Lenovo Tab M10 10.1 tablet", "tablets"],
+    ["Lenovo 2-in-1 tablet", "tablets"],
+    ["Android Tablet 10 inch 64GB", "tablets"],
+    ["Teclast P30 tablet", "tablets"],
+    ["Samsung Galaxy A27 5G 128GB", "phones"],
+    ["Galaxy S24 Ultra 256GB", "phones"],
+    ["Galaxy A55 8GB 256GB", "phones"],
+    ["Galaxy Z Flip 6 512GB", "phones"],
+    ["Samsung Galaxy Note 20", "phones"],
+    ["Samsung Galaxy Buds 3 Pro", "audio"],
+    ["Galaxy Buds FE", "audio"],
+    ["Galaxy Buds3 Pro with charging case", "audio"]
+  ],
+  "urls_not_ours": [
+    "https://shop.example/products/novadiet-biotin-500-mcg-120-tablets",
+    "https://shop.example/products/juvamine-vitamin-c-1000mg-30-chewable-tablets",
+    "https://shop.example/products/k2-camazin-30-tablets",
+    "https://shop.example/products/galaxy-8-el-c",
+    "https://shop.example/products/galaxy-8-m"
+  ],
+  "urls_devices": [
+    "https://shop.example/products/apple-ipad-10th-gen-64gb",
+    "https://shop.example/products/samsung-galaxy-tab-s9-fe",
+    "https://shop.example/products/galaxy-tab-a9-plus-64gb",
+    "https://shop.example/products/lenovo-tab-m10-10-1-tablet",
+    "https://shop.example/products/samsung-galaxy-a27-5g",
+    "https://shop.example/products/galaxy-s24-ultra-256gb",
+    "https://shop.example/products/galaxy-z-flip-6",
+    "https://shop.example/products/samsung-galaxy-buds-3-pro"
+  ]
+}

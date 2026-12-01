@@ -222,12 +222,13 @@ class Wire:
     requested JSON."""
 
     def __init__(self, items, watch: Recorder | None = None):
-        self.items, self.sent, self.ids = list(items), [], itertools.count(1)
+        self.items, self.sent, self.ids, self.payloads = list(items), [], itertools.count(1), []
         self.watch, self.failed_at = watch, []   # shop requests made when each failure happened
 
     def __call__(self, payload):
         data = json.loads(payload['messages'][1]['content'])
         self.sent.append(data)
+        self.payloads.append(payload)
         item = self.items.pop(0) if self.items else httpx2.ReadTimeout('no more replies')
         if callable(item):
             item = item(data)
@@ -450,7 +451,9 @@ class ModelFailureRows(LedgerCase):
     def test_provider_timeout_is_retried_once_then_answered_honestly(self):
         """F6 (#341). The provider stays silent past the call's deadline on the first turn, twice. Each call
         is booked once and kept as uncertain spend; the buyer is told no offer could be checked."""
-        a, result = self.run_agent([('hang', 1.0)] * 4, router=dict(timeout_seconds=0.2))
+        # The run's call limits (#519) are what the adapter waits: at most 0.2 s here.
+        a, result = self.run_agent([('hang', 1.0)] * 4, router=dict(timeout_seconds=0.2), call_seconds=0.2,
+                                   max_call_seconds=0.2)
         self.assertTrue(result.fallback)
         self.assertEqual(result.status, 'no_match')
         self.assertEqual(result.offers, [])
@@ -573,11 +576,13 @@ class ProviderTimeoutAfterPartialSuccess(LedgerCase):
     def test_timeouts_until_the_end_give_a_clear_partial_answer(self):
         """V1b. After two settled calls the provider never answers again. Every attempt is booked once; the
         buyer gets the products read in this run, labelled as not reviewed, never as a match or with a zero
-        price."""
+        price. Products were opened, so the timed-out turn is followed by one recovery call, not an identical
+        retry, and nothing more after that also times out (#519)."""
         result = self.run_once([search_alpha, open_alpha] + [httpx2.ReadTimeout('silent')] * 6)
         self.assertTrue(result.fallback)
         timeouts = sum(1 for c in result.model_calls if c['status'] == 'timeout')
-        self.assertEqual(timeouts, 4)   # the turn's call and its retry, then the closing call and its retry
+        self.assertEqual(timeouts, 2)   # the turn's call, then the one recovery call
+        self.assertTrue(result.model_calls[-1].get('recovery'))
         self.assertEqual(self.statuses('run-1'), Counter(completed=2, uncertain=timeouts))
         self.check_ledger_matches_report(result, 'run-1')
         self.assertTrue(result.offers)

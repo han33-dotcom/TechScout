@@ -44,6 +44,13 @@ LOCAL_CATALOG = ROOT / 'var' / 'scout-catalog-full'
 CONDITION_GAP = 'new condition is not stated by the shop'
 
 
+def report_record(result, arm: str, price_scope: str, search: str) -> dict:
+    """The saved report: the full result, with the run's arm, price scope and search mode. ``scope`` stays the
+    scope gate's decision on the request (#515); the price scope has its own key, so it never overwrites it
+    (#522)."""
+    return dict(result.public(), arm=arm, price_scope=price_scope, search=search)
+
+
 def load_requests(path: Path) -> list[dict]:
     raw = json.loads(path.read_text(encoding='utf-8'))
     if isinstance(raw, dict) and 'requests' in raw:
@@ -146,7 +153,7 @@ def main(argv=None) -> int:
                 rows.append(row)
                 print(json.dumps(row, ensure_ascii=False), flush=True)
                 continue
-            report = dict(result.public(), arm=arm, scope='listed' if arm != 'A' else args.scope, search=args.search)
+            report = report_record(result, arm, 'listed' if arm != 'A' else args.scope, args.search)
             (folder / f"{req['id']}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str),
                                                       encoding='utf-8')
             row = summary_row(arm, req, result)

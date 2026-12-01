@@ -8,7 +8,9 @@ shop's listed price. A request is read with fixed word lists in English, Arabic 
   gets a plain "not covered" reply that names the five categories, with no search and no picks. When the same
   request also names a covered product ("an iPhone 16 and a PS5"), the covered part is answered and one line
   says the rest is not covered. A console or TV named only as what a covered device is for ("a monitor for my
-  PS5", "PS5 headset") is not a separate product.
+  PS5", "PS5 headset") is not a separate product, nor is one a covered device works with or is compatible
+  with, alone or in a list of platforms ("a headset that works on both PS5 and PC", "compatible with PS5, Xbox
+  and Switch", "PS5-compatible", "متوافقة مع بلايستيشن", "btemshe 3al PS5 w PC") (#522).
 - **Accessories.** Cases, covers, screen protectors, chargers, cables, adapters, power banks, sleeves, straps,
   styluses, keyboards and mice are outside the five categories, the same rule shop admission and the nightly
   catalogue use (``admission.classify``). A request for an accessory ("iPhone 16 case", "charger for my
@@ -98,6 +100,29 @@ MODEL_WORD = re.compile(r'^(?:\d+[a-z]*|[a-z]+\d+[a-z0-9]*|pro|max|plus|ultra|mi
 SEPARATE = frozenset('and + plus also w wa w2 kamen kaman aw or و او أو وكمان كمان'.split())
 # Words before an excluded product that make it what a covered device is for, not a separate item.
 FOR_WORDS = frozenset('for la lal lel 3a 3al compatible with ma3 mae ل لل لـ مع على'.split())
+# Compatibility wording before or after a console that a covered device works with (#522): "compatible with
+# PS5", "supports Xbox", "PS5-compatible", "متوافقة مع", "بتدعم". "with", "مع", "على", "3al" are in FOR_WORDS.
+COMPAT_WORDS = frozenset('''
+compatible compatibility supports support supporting supported ready certified friendly
+mutawafe2 mitwefe2 metwefe2 mitwafe2 btida3em bteda3em btedaam bte2bal
+متوافق متوافقة متوافقه يدعم تدعم بيدعم بتدعم يتوافق تتوافق
+'''.split())
+# "on" before a console counts only after a verb of use: "works on PS5", "plays on Xbox".
+ON_WORDS = frozenset('on onto'.split())
+COMPAT_VERBS = frozenset('''
+work works working worked run runs running play plays playing use used using usable game gaming connects connect
+'''.split())
+# Words that describe the covered device after a console: "PS5-compatible wireless headset".
+DESCRIBING = frozenset('wireless wired gaming bluetooth cheap good best budget new lasilki لاسلكي لاسلكية'.split())
+# Words that join a list of platforms ("PS5 and PC", "PS5, Xbox w Switch"). Commas and slashes are not words.
+JOINERS = frozenset('and or w wa aw both either plus و او أو'.split())
+# Platforms a covered device may work with, listed beside a console: other consoles and computers.
+PLATFORM_WORDS = frozenset('''
+pc pcs mac macs macos windows ios android linux playstation xbox series x s one nintendo switch oled lite steam
+deck console consoles slim pro 2 3 4 5 computer computers kompyuter
+بلايستيشن بلاي ستيشن اكس بوكس إكس نينتندو سويتش كمبيوتر الكمبيوتر بيسي ماك ويندوز
+'''.split())
+PLATFORM_PATTERNS = (re.compile(r'ps\d(?:-?(?:pro|slim))?|playstation\d|xbox\w*|switch\d|pc-?\w*'),)
 # Words skipped when looking next to a product: "for my PS5", "case for the iPhone".
 FILLER = frozenset('my a an the el l some this that your ta3i taba3i tabaa3i'.split())
 # Words before an accessory that make it part of the device ("with a good keyboard", "comes with a charger").
@@ -195,13 +220,39 @@ def _covered(text: str, weak: bool) -> bool:
     return any(_is_covered_word(w, weak) for w in WORD.findall(text))
 
 
+def _platform(word: str) -> bool:
+    return word in PLATFORM_WORDS or any(p.fullmatch(word) for p in PLATFORM_PATTERNS)
+
+
 def _qualifier(text: str, start: int, end: int) -> bool:
-    """An excluded product named only as what a covered device is for: "monitor for PS5", "PS5 headset"."""
-    before = [w for w in _words_before(text, start, 4) if w not in FILLER][-2:]
-    after = _words_after(text, end, 2)
-    if before and before[-1] in FOR_WORDS and _covered(text[:start], True):
-        return True
-    return bool(after) and _is_covered_word(after[0], False)
+    """An excluded product named only as what a covered device is for or works with: "monitor for PS5", "PS5
+    headset", "a headset that works on both PS5 and PC", "headset compatible with PS5, Xbox and Switch",
+    "PS5 and PC headset", "سماعة متوافقة مع بلايستيشن", "sama3a btemshe 3al PS5" (#522)."""
+    # Back over the other platforms of a list ("PS5 and PC", "PS5, Xbox w Switch") to the word before the list.
+    raw = _words_before(text, start, 2)
+    separate = len(raw) == 2 and raw[0] in JOINERS and raw[1] in ('a', 'an', 'some')   # "and an Xbox"
+    before = [w for w in _words_before(text, start, 12) if w not in FILLER]
+    while not separate and before and (before[-1] in JOINERS or _platform(before[-1])):
+        before.pop()
+    if before and _covered(_blank(text, [(start, end)]), True):
+        last = before[-1]
+        if last in FOR_WORDS or last in COMPAT_WORDS:
+            return True
+        if last in ON_WORDS and len(before) > 1 and before[-2] in COMPAT_VERBS:
+            return True     # "works on PS5", "plays on Xbox"
+    # Forward over compatibility words and a list of platforms to a covered device: "PS5-compatible headset",
+    # "PS5 and PC headset". A joiner continues only into another platform, so "PS5 and iPhone" stays two items.
+    after = _words_after(text, end, 8)
+    i = 0
+    while i < len(after):
+        w = after[i]
+        if w in COMPAT_WORDS or w in DESCRIBING or _platform(w):
+            i += 1
+        elif w in JOINERS and i + 1 < len(after) and _platform(after[i + 1]):
+            i += 2
+        else:
+            break
+    return i < len(after) and _is_covered_word(after[i], False)
 
 
 def _accessory_kind(text: str, start: int, end: int) -> str:
