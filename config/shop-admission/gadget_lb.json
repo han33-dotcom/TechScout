@@ -200,5 +200,194 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 916 rows, 916 priced; priced products by category: phones 133, laptops 278, tablets 31, monitors 188, audio 93; 723 in the categories that count (each needs at least 5; the shop needs 15)",
+   "rows": 916,
+   "priced": 916,
+   "priced_in_categories": 723,
+   "priced_by_category": {
+    "phones": 133,
+    "laptops": 278,
+    "tablets": 31,
+    "monitors": 188,
+    "audio": 93
+   },
+   "status": "ok",
+   "checked_at": "2026-12-01T00:43:21Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-30T23:45:52Z",
+   "results": [
+    {
+     "url": "https://gadgetlb.com/products/xiaomi-redmi-note-17-5g",
+     "catalogue_price": "340.00",
+     "live_price": "340.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/asus-rog-delta-s-animate-usb-c-gaming-headset-with-anime-matrix",
+     "catalogue_price": "255.00",
+     "live_price": "255.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/nba-2k24-ps5",
+     "catalogue_price": "55.00",
+     "live_price": "55.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/xiaomi-23-8-gaming-monitor-g24i-2026",
+     "catalogue_price": "209.00",
+     "live_price": "209.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/lenovo-legion-27q-11-27-qhd-300hz-ips-gaming-monitor",
+     "catalogue_price": "349.00",
+     "live_price": "349.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/ugreen-22-5w-pd-power-bank-3-ports-20000mah-smart-digital-display-fast-charging-for-phones-tablets-amp-ipads",
+     "catalogue_price": "50.00",
+     "live_price": "50.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/xiaomi-dual-zone-air-fryer-10l",
+     "catalogue_price": "199.00",
+     "live_price": "199.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/asus-esc4000a-e11-2u-gpu-server-amd-epyc-7313p-128gb-ram-no-storage-esc4000a-e11",
+     "catalogue_price": "4855.00",
+     "live_price": "4855.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/lenovo-thinkpad-x1-carbon-gen-13-core-ultra-7-255u-32gb-1tb",
+     "catalogue_price": "2165.00",
+     "live_price": "2165.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a08",
+     "catalogue_price": "189.00",
+     "live_price": "189.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/microsoft-surface-laptop-7th-edition-copilot-pc-15-snapdragon-x-elite-32gb-1tb-black",
+     "catalogue_price": "1899.00",
+     "live_price": "1899.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/oraimo-spacebuds-pro-50db-hybrid-anc-earbuds",
+     "catalogue_price": "110.00",
+     "live_price": "110.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/asus-vivobook-18-m1807ha-ss71-18-16gb-ram-512gb-ssd-m1807ha-ss71-cb",
+     "catalogue_price": "1125.00",
+     "live_price": "1125.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/asus-vivobook-15-x1504va-bq1025-15-6-laptop-core-i7-1355u-8gb-ram-512gb-ssd",
+     "catalogue_price": "665.00",
+     "live_price": "665.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/viewsonic-va2432-h-w-2-24-fhd-100hz-ips-monitor-white",
+     "catalogue_price": "105.00",
+     "live_price": "105.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/viewsonic-va3263-4k-hd-31-5-4k-uhd-va-business-monitor",
+     "catalogue_price": "425.00",
+     "live_price": "425.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/lenovo-legion-5i-gen-10-gaming-laptop-83lyx003us-intel-core-i9-14900hx-nvidia-rtx-5070",
+     "catalogue_price": "1945.00",
+     "live_price": "1945.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/msi-mag-325qf-e18v-31-5-wqhd-180hz-rapid-va-gaming-monitor",
+     "catalogue_price": "299.00",
+     "live_price": "299.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/infinix-smart-20",
+     "catalogue_price": "155.00",
+     "live_price": "155.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://gadgetlb.com/products/dell-alienware-18-area-51-gaming-laptop-core-ultra-9-275hx-rtx-5090-24gb-64gb",
+     "catalogue_price": "6099.00",
+     "live_price": "6099.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
+  }
  }
 }

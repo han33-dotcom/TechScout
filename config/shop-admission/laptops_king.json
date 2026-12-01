@@ -178,5 +178,194 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 633 rows, 633 priced; priced products by category: phones 11, laptops 454, tablets 13, monitors 81, audio 12; 571 in the categories that count (each needs at least 5; the shop needs 15)",
+   "rows": 633,
+   "priced": 633,
+   "priced_in_categories": 571,
+   "priced_by_category": {
+    "phones": 11,
+    "laptops": 454,
+    "tablets": 13,
+    "monitors": 81,
+    "audio": 12
+   },
+   "status": "ok",
+   "checked_at": "2026-12-01T00:43:21Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-30T23:14:44Z",
+   "results": [
+    {
+     "url": "https://laptopsking.com/products/soon-asus-rog-flow-z13-gz302ea-ru056w-gaming-laptop-amd-ryzen-ai-max-395-32gb-ddr5-on-board-1tb-nvme-13-4-inch-2-5k-2560-x-1600-180hz-touchscreen-amd-radeon-8060s",
+     "catalogue_price": "2300.00",
+     "live_price": "2300.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/aoc-c27g4z-27-fhd-300hz-0-03ms-curved-gaming-monitor-brand-new-1yr-warranty",
+     "catalogue_price": "229.00",
+     "live_price": "229.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/hp-victus-15t-fa200-amd-ryzen-5-8gb-ram-512gb-nvme-ssd-15-6-inch-fhd-144hz-nvidia-geforce-rtx-5060-windows-11-silver-new-ob",
+     "catalogue_price": "1200.00",
+     "live_price": "1200.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/apple-macbook-neo-13-inch-a18-pro-8gb-512gb-ssd-citrus",
+     "catalogue_price": "855.00",
+     "live_price": "855.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/soon-asus-rog-strix-g16-g615lw-s5153-gaming-laptop-core-ultra-9-275hx-32gb-ddr5-1tb-nvme-16-inch-qhd-2560x1600-240hz-rtx-5080-16gb",
+     "catalogue_price": "3625.00",
+     "live_price": "3625.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/dell-inspiron-plus-14-2k-2-in-1-ultra-9-288v-32gb-1tb-windows-11-new",
+     "catalogue_price": "1625.00",
+     "live_price": "1625.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/hp-zbook-xg1-mobile-workstation",
+     "catalogue_price": "1999.99",
+     "live_price": "1999.99",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/asus-tuf-a18-ryzen-7-260-16gb-ddr5-1tb-nvme-18-inch-144hz-rtx-5050-8gb-windows-11-new",
+     "catalogue_price": "1475.00",
+     "live_price": "1475.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/asus-rog-strix-xg27acmeg-27-inch-wqhd-260hz-fast-ips-usb-c-gaming-monitor-new",
+     "catalogue_price": "399.00",
+     "live_price": "399.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/magnum-ergoflex-34-3k-165hz-ultra-wide-monitor-black-new",
+     "catalogue_price": "269.00",
+     "live_price": "269.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/dell-aio-24-dec24260-7157wht-pus-core-ultra-7-355-touch-all-in-one-desktop-23-8-inch-new",
+     "catalogue_price": "1555.00",
+     "live_price": "1555.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/lenovo-thinkpad-p14sg6-mobile-workstation",
+     "catalogue_price": "2400.00",
+     "live_price": "2400.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/dell-27-monitor-se2726h-27-inch-fhd-ips-144hz-1ms-new",
+     "catalogue_price": "210.00",
+     "live_price": "210.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/apple-macbook-air-13-6-inch-m5-16gb-1tb-ssd-sky-blue",
+     "catalogue_price": "1675.00",
+     "live_price": "1675.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/ergoflex-27-inch-2k-300hz-gaming-monitor-new",
+     "catalogue_price": "179.00",
+     "live_price": "179.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/dell-latitude-3310-2-in-1-core-i3-8th-gen-8gb-ram-256gb-ssd-touch-laptop-13-3-used",
+     "catalogue_price": "199.00",
+     "live_price": "199.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/dell-inspiron-14-plus",
+     "catalogue_price": "650.00",
+     "live_price": "650.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/lenovo-ideapad-5-2-in-1-16ahp9-83ds0056us-laptop-amd-ryzen-7-8845hs-16gb-ddr5-onboard-1tb-nvme-16-inch-wuxga-touchscreen-x360-new",
+     "catalogue_price": "975.00",
+     "live_price": "975.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/lenovo-legion-5-ryzen-ai-9-465-32gb-1tb-15-3-oled-165hz-rtx5070-12gb-windows-11-new",
+     "catalogue_price": "2875.00",
+     "live_price": "2875.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://laptopsking.com/products/dell-precision-5560pre5560-000342dfs",
+     "catalogue_price": "1450.00",
+     "live_price": "1450.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
+  }
  }
 }
