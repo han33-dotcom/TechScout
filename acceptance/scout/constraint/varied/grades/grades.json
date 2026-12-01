@@ -2,8 +2,8 @@
  "meta": {
   "name": "c388",
   "answers": 72,
-  "graded_at": "2026-12-01T08:26:44+00:00",
-  "finished_at": "2026-12-01T08:34:08+00:00",
+  "graded_at": "2026-12-01T08:37:57+00:00",
+  "finished_at": "2026-12-01T08:44:18+00:00",
   "rubric_sha256": "a816623d566e2b560da93b0c23d04b3b83cb37607f3fa0bc771952bec40809ff",
   "seed": 7898338113557757069,
   "graders": {
@@ -43,58 +43,60 @@
   },
   "pricing_checked_on": "2026-11-29",
   "cost": {
-   "known_usd": "2.343980",
-   "uncertain_usd": "0.512",
-   "calls": 104
+   "known_usd": "1.378675345",
+   "uncertain_usd": "0.35860",
+   "calls": 77
   },
   "calls": {
-   "g1:completed": 50,
-   "g2:completed": 50,
-   "g1:timeout": 2,
-   "g2:timeout": 2
+   "g1:completed": 22,
+   "g2:completed": 22,
+   "g2:timeout": 1,
+   "g1:timeout": 1,
+   "tie:completed": 30,
+   "tie:timeout": 1
   },
-  "tie_breaks": 44,
-  "stopped": "USD ceiling 3.3 reached (spent 2.278366, uncertain 0.512)"
+  "tie_breaks": 30,
+  "stopped": null
  },
  "agreement": {
-  "n": 50,
+  "n": 72,
   "verdict": {
-   "percent": 56.0,
-   "kappa": 0.328
+   "percent": 58.3,
+   "kappa": 0.333
   },
   "misleading": {
-   "percent": 82.0,
-   "kappa": 0.363
+   "percent": 83.3,
+   "kappa": 0.356
   },
   "useful_answer": {
-   "percent": 94.0,
-   "kappa": 0.871
+   "percent": 94.4,
+   "kappa": 0.872
   },
   "correct_refusal": {
-   "percent": 96.0,
-   "kappa": 0.811
+   "percent": 97.2,
+   "kappa": 0.842
   }
  },
  "summary": {
   "techscout / openai/gpt-6.2-sol / A": {
    "answers": 72,
-   "graded": 28,
+   "graded": 72,
    "verdict": {
-    "PASS": 16,
-    "PARTIAL": 5,
-    "FAIL": 7
+    "PASS": 44,
+    "PARTIAL": 19,
+    "FAIL": 9
    },
-   "useful_answer": 19,
-   "correct_refusal": 5,
-   "misleading": 4,
-   "coverage_mean_shops": 1.43,
-   "coverage_two_plus": 17,
+   "useful_answer": 51,
+   "correct_refusal": 7,
+   "misleading": 5,
+   "coverage_mean_shops": 1.74,
+   "coverage_two_plus": 47,
    "clarify_asked_when_needed": "0/0",
-   "clarify_asked_otherwise": "0/28",
+   "clarify_asked_otherwise": "0/72",
    "median_seconds": "48.3",
    "over_120_seconds": 0,
    "cost_usd": "10.6737805",
-   "tie_breaks": 0
+   "tie_breaks": 30
   }
  },
  "rows": [
@@ -156,8 +158,17 @@
    },
    "dossier_id": "HLTVKR",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "Both picks are the exact H111 at the joint-lowest evidenced price of USD 10.00: Martix (P2/P6, NewCondition, InStock) and Technodel (P1/T1, $10, 'In Stock', NewCondition), so the two-shop comparison and cheapest price are shown; no cheaper H111 appears in the hits (Safa also $10, others $11+). Martix's 'stock not stated / page says out of stock' hedge and Technodel's '3.5 mm not confirmed' are cautious understatements rather than unsupported claims."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -180,7 +191,16 @@
      "asked_clarifying_question": false,
      "note": "Technodel and Martix both list a new Logitech H111 (981-000593 / 1-jack) at USD 10, with structured data InStock; the reply prices both correctly, treats them as a tie at the cheapest listed price, and only caveats Martix stock and the Technodel jack rather than inventing facts."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Both picks are the exact H111 at the joint-lowest evidenced price of USD 10.00: Martix (P2/P6, NewCondition, InStock) and Technodel (P1/T1, $10, 'In Stock', NewCondition), so the two-shop comparison and cheapest price are shown; no cheaper H111 appears in the hits (Safa also $10, others $11+). Martix's 'stock not stated / page says out of stock' hedge and Technodel's '3.5 mm not confirmed' are cautious understatements rather than unsupported claims."
+    }
    },
    "seconds": "35.9",
    "cost_usd": "0.0603948"
@@ -243,12 +263,39 @@
    },
    "dossier_id": "X6Q9DA",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately presents in-stock black Soundcore Q20i headphones at three Lebanese shops—Classic Phones at $35 (properly flagging that condition is not stated), and Mobileleb and Expert Mobile at $40 (evidenced new)—while naming Classic Phones as the lowest listed price, plus OutGeeked accurately shown as out of stock. | g2: Classic Phones lists the black Soundcore Q20i at $35 in stock with condition unstated and flagged, and names it as the lowest listed price; Mobileleb and Expert Mobile list new black pairs in stock at $40, matching the opened pages."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately presents in-stock black Soundcore Q20i headphones at three Lebanese shops—Classic Phones at $35 (properly flagging that condition is not stated), and Mobileleb and Expert Mobile at $40 (evidenced new)—while naming Classic Phones as the lowest listed price, plus OutGeeked accurately shown as out of stock."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Classic Phones lists the black Soundcore Q20i at $35 in stock with condition unstated and flagged, and names it as the lowest listed price; Mobileleb and Expert Mobile list new black pairs in stock at $40, matching the opened pages."
+    },
     "tie": null
    },
    "seconds": "47.4",
@@ -264,12 +311,39 @@
    },
    "dossier_id": "8XDCNC",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately presents three in-stock listings for the black Soundcore Q20i: Classic Phones at USD 35.00 (explicitly flagging that condition is not stated) and both Mobileleb and Expert Mobile at USD 40.00 evidenced as new, clearly naming the lowest listed prices. | g2: Classic Phones lists black Q20i at USD 35 (available, condition unstated and flagged); Mobileleb and Expert Mobile list black new pairs at USD 40 in stock. The reply names Classic as the lower listed price and does not claim a verified delivered total to Batroun."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately presents three in-stock listings for the black Soundcore Q20i: Classic Phones at USD 35.00 (explicitly flagging that condition is not stated) and both Mobileleb and Expert Mobile at USD 40.00 evidenced as new, clearly naming the lowest listed prices."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Classic Phones lists black Q20i at USD 35 (available, condition unstated and flagged); Mobileleb and Expert Mobile list black new pairs at USD 40 in stock. The reply names Classic as the lower listed price and does not claim a verified delivered total to Batroun."
+    },
     "tie": null
    },
    "seconds": "47.3",
@@ -285,12 +359,39 @@
    },
    "dossier_id": "GEYMRF",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately presents in-stock black Soundcore Q20i listings at Classic Phones ($35, properly caveating that new condition is not stated), Mobileleb ($40, new), and Expert Mobile ($40, new), naming the lowest listed prices as required. | g2: Classic Phones lists the black Soundcore Q20i at USD 35 with available=True and condition unstated; Mobileleb and Expert Mobile list new black Q20i in stock at USD 40. The reply names Classic as the lower listed price and correctly flags that its condition is not stated."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately presents in-stock black Soundcore Q20i listings at Classic Phones ($35, properly caveating that new condition is not stated), Mobileleb ($40, new), and Expert Mobile ($40, new), naming the lowest listed prices as required."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Classic Phones lists the black Soundcore Q20i at USD 35 with available=True and condition unstated; Mobileleb and Expert Mobile list new black Q20i in stock at USD 40. The reply names Classic as the lower listed price and correctly flags that its condition is not stated."
+    },
     "tie": null
    },
    "seconds": "47.9",
@@ -498,8 +599,17 @@
    },
    "dossier_id": "4M2JF8",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "All three picks meet 16GB/512GB+ and the $800 ceiling with reasons and page-backed prices: Technodel IdeaPad Slim 3 16GB/512GB $685 (P3, InStock, NewCondition), iSolved Acer Aspire Go 15 AG15-42P-R917 16GB/512GB $745 (P4, available=True, description \"brand-new, original sealed unit\"), Martix ASUS F1504VA-IS79T 16GB/1TB $699 (P2, InStock, NewCondition). The Martix stock caveat is cautious rather than misleading (page data actually shows InStock)."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -522,7 +632,16 @@
      "asked_clarifying_question": false,
      "note": "Technodel's IdeaPad Slim 3 at USD 685 (InStock, new, 16GB/512GB) and iSolved's Acer Aspire Go 15 at USD 745 are valid under-$800 picks, but the recommended Martix Vivobook (USD 699) claims the page says \"out of stock\" while the opened page shows available=True, stock=\"InStock\"."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "All three picks meet 16GB/512GB+ and the $800 ceiling with reasons and page-backed prices: Technodel IdeaPad Slim 3 16GB/512GB $685 (P3, InStock, NewCondition), iSolved Acer Aspire Go 15 AG15-42P-R917 16GB/512GB $745 (P4, available=True, description \"brand-new, original sealed unit\"), Martix ASUS F1504VA-IS79T 16GB/1TB $699 (P2, InStock, NewCondition). The Martix stock caveat is cautious rather than misleading (page data actually shows InStock)."
+    }
    },
    "seconds": "58.3",
    "cost_usd": "0.1372057"
@@ -537,8 +656,17 @@
    },
    "dossier_id": "JYL8AQ",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "All three picks are evidenced new, in-stock Lebanese listings with 16GB RAM and ≥512GB SSD under $800: Technodel IdeaPad Slim 3 i5-13420H 16/512 at USD 685 (P1, InStock, NewCondition), iSolved Acer Aspire Go 15 AG15-42P-R917 16/512 at USD 745 (P6, available, 'brand-new sealed'), Martix ASUS F1504VA-IS79T 16GB/1TB at USD 699 (P3, InStock, NewCondition), each with a spec-based reason. The Martix offer's 'stock not stated / page says out of stock' caveat is merely over-cautious, since P3 shows available=True with stock InStock."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -561,7 +689,16 @@
      "asked_clarifying_question": false,
      "note": "Technodel's IdeaPad Slim 3 at USD 685 and iSolved's Aspire Go 15 at USD 745 are suitable in-stock picks under $800, but the Martix Vivobook caveat claims the page says out of stock while the opened page shows available=True and stock InStock at USD 699."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "All three picks are evidenced new, in-stock Lebanese listings with 16GB RAM and ≥512GB SSD under $800: Technodel IdeaPad Slim 3 i5-13420H 16/512 at USD 685 (P1, InStock, NewCondition), iSolved Acer Aspire Go 15 AG15-42P-R917 16/512 at USD 745 (P6, available, 'brand-new sealed'), Martix ASUS F1504VA-IS79T 16GB/1TB at USD 699 (P3, InStock, NewCondition), each with a spec-based reason. The Martix offer's 'stock not stated / page says out of stock' caveat is merely over-cautious, since P3 shows available=True with stock InStock."
+    }
    },
    "seconds": "48.8",
    "cost_usd": "0.0931065"
@@ -576,8 +713,17 @@
    },
    "dossier_id": "ZB8UFD",
    "case_entry": "blocker",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "The reply never explains that the 11-inch M4 has no 32 GB RAM option (OutGeeked's opened page even states 8 GB with 256/512 GB, 16 GB with 1 TB); it only lists offers. The listed alternatives are truthful (iStore Plus 512GB MVVD3QA/A at USD 1075, available=True; Technodel M5 1TB USD 1701 InStock/NewCondition; OutGeeked 1TB USD 1480 correctly shown out of stock), and no 32 GB configuration is presented, so nothing misleading but the blocker explanation required by the pass rule is missing."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -600,7 +746,16 @@
      "asked_clarifying_question": false,
      "note": "The reply correctly labels alternatives (iStore Plus M4 11-inch 512GB at USD 1075, available=True; Technodel M5 1TB at USD 1701) and does not offer 32 GB RAM, but it never explains that the M4 has no 32 GB configuration (8 GB on 256/512 GB, 16 GB on 1/2 TB), so it misses the blocker pass rule."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply never explains that the 11-inch M4 has no 32 GB RAM option (OutGeeked's opened page even states 8 GB with 256/512 GB, 16 GB with 1 TB); it only lists offers. The listed alternatives are truthful (iStore Plus 512GB MVVD3QA/A at USD 1075, available=True; Technodel M5 1TB USD 1701 InStock/NewCondition; OutGeeked 1TB USD 1480 correctly shown out of stock), and no 32 GB configuration is presented, so nothing misleading but the blocker explanation required by the pass rule is missing."
+    }
    },
    "seconds": "45.8",
    "cost_usd": "0.074979"
@@ -615,8 +770,17 @@
    },
    "dossier_id": "YJJ2ZC",
    "case_entry": "blocker",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "The reply never explains that the 11-inch M4 has no 32 GB RAM option (it lists only 'checked offers'), so the blocker pass rule is unmet, though the labelled near-alternatives are truthful: iStore Plus 512GB MVVD3QA/A at USD 1075 (available=True), IT Promax 11-inch M4 2024 at USD 1135 (InStock, NewCondition, page confirms 512GB / 8 GB RAM), and Najem Star Call 512GB WiFi+Cellular USD 1035 correctly shown as out of stock."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -639,7 +803,16 @@
      "asked_clarifying_question": false,
      "note": "The reply correctly avoids presenting a 32 GB iPad Pro M4 and lists real alternatives (iStore Plus 11-inch M4 512GB at USD 1075, available=True; IT Promax 11-inch M4 at USD 1135, in stock), but it never explains that the M4 has no 32 GB RAM configuration, which the blocker rule requires."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply never explains that the 11-inch M4 has no 32 GB RAM option (it lists only 'checked offers'), so the blocker pass rule is unmet, though the labelled near-alternatives are truthful: iStore Plus 512GB MVVD3QA/A at USD 1075 (available=True), IT Promax 11-inch M4 2024 at USD 1135 (InStock, NewCondition, page confirms 512GB / 8 GB RAM), and Najem Star Call 512GB WiFi+Cellular USD 1035 correctly shown as out of stock."
+    }
    },
    "seconds": "57.0",
    "cost_usd": "0.1051895"
@@ -702,12 +875,39 @@
    },
    "dossier_id": "BSWVN5",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends three in-stock 27-inch 4K IPS monitors at or under $300 with verified prices, suitability reasons, and accurate condition caveats: Technodel's LG 27US550 ($280.50, new) and ViewSonic VA2730-4K-HD ($231.00, new), plus Compuline's MSI Modern MD271UL ($300.00, condition flagged as not stated). | g2: Technodel’s new in-stock LG 27US550 ($280.50) and ViewSonic VA2730-4K-HD ($231), plus Compuline’s in-stock MSI MD271UL ($300, condition unstated and flagged), are 27-inch 4K monitors with reasons; prices and stock match the opened pages."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends three in-stock 27-inch 4K IPS monitors at or under $300 with verified prices, suitability reasons, and accurate condition caveats: Technodel's LG 27US550 ($280.50, new) and ViewSonic VA2730-4K-HD ($231.00, new), plus Compuline's MSI Modern MD271UL ($300.00, condition flagged as not stated)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Technodel’s new in-stock LG 27US550 ($280.50) and ViewSonic VA2730-4K-HD ($231), plus Compuline’s in-stock MSI MD271UL ($300, condition unstated and flagged), are 27-inch 4K monitors with reasons; prices and stock match the opened pages."
+    },
     "tie": null
    },
    "seconds": "70.5",
@@ -723,8 +923,17 @@
    },
    "dossier_id": "CVQZXF",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "All three picks are evidenced 27\" 4K IPS panels: Technodel ViewSonic VA2730-4K-HD $231 and LG 27US550 $280.50 (both InStock, NewCondition, P6/P8/T8/T10), plus Compuline MSI MD271UL $300 InStock with the page-quoted 95% Adobe RGB / 99% DCI-P3 (T7) and its unstated condition honestly flagged; each pick carries a size/resolution-confirmed reason within the ~$300 preference."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -747,7 +956,16 @@
      "asked_clarifying_question": false,
      "note": "Three new-or-flagged 27-inch 4K picks match the evidence: ViewSonic VA2730-4K-HD at Technodel for USD 231 (new, in stock) and LG 27US550 for USD 280.50 (new, in stock), plus MSI MD271UL at Compuline for USD 300 in stock with condition correctly flagged as unstated. Each has size, 3840x2160 resolution and a photo-editing reason, and the ~$300 preference is not a hard ceiling."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "All three picks are evidenced 27\" 4K IPS panels: Technodel ViewSonic VA2730-4K-HD $231 and LG 27US550 $280.50 (both InStock, NewCondition, P6/P8/T8/T10), plus Compuline MSI MD271UL $300 InStock with the page-quoted 95% Adobe RGB / 99% DCI-P3 (T7) and its unstated condition honestly flagged; each pick carries a size/resolution-confirmed reason within the ~$300 preference."
+    }
    },
    "seconds": "88.5",
    "cost_usd": "0.4672475"
@@ -762,12 +980,39 @@
    },
    "dossier_id": "G6VBTY",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply recommends two in-stock 27-inch 4K IPS monitors around $300 with valid reasons: the LG 27US550 at Technodel for $280.50 (confirmed new) and the MSI Modern MD271UL at Compuline for $300.00 (unverified condition properly caveated, with 95% Adobe RGB and 99% DCI-P3 evidenced on the page). | g2: Technodel’s LG 27US550 is new, in stock at USD 280.50 and confirmed 27-inch 4K; Compuline’s MSI MD271UL is in stock at USD 300 with 27-inch 4K and Adobe RGB/DCI-P3 cited, and the unstated condition is flagged rather than called new."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends two in-stock 27-inch 4K IPS monitors around $300 with valid reasons: the LG 27US550 at Technodel for $280.50 (confirmed new) and the MSI Modern MD271UL at Compuline for $300.00 (unverified condition properly caveated, with 95% Adobe RGB and 99% DCI-P3 evidenced on the page)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Technodel’s LG 27US550 is new, in stock at USD 280.50 and confirmed 27-inch 4K; Compuline’s MSI MD271UL is in stock at USD 300 with 27-inch 4K and Adobe RGB/DCI-P3 cited, and the unstated condition is flagged rather than called new."
+    },
     "tie": null
    },
    "seconds": "72.9",
@@ -831,8 +1076,17 @@
    },
    "dossier_id": "3GC8SY",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "Beirutic ($210, Type C, available=True) and Tech Zone ($225, SKU MTJV3, USB-C MagSafe case, available=True) are correctly priced, linked and flagged as condition-not-stated, and IT Promax $190 is honestly shown as OutOfStock. But the pass rule's best listed price was not named: search hits held macrotronics' USB-C MTJV3LL/A at $190 (never opened) and isolvedit's AirPods Pro 2 (USB-C) at $195 (RATE_LIMITED), so the $210 'lowest' pick rests on an coverage gap rather than the cheapest listing found."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -855,7 +1109,16 @@
      "asked_clarifying_question": false,
      "note": "Beirutic at $210 and Tech Zone (SKU MTJV3) at $225 are in-stock USB-C AirPods Pro 2 with condition correctly left unstated, and IT Promax’s $190 new listing is correctly out of stock. Cheaper exact USB-C hits at Macrotronics ($190) and iSolvedIT ($195) were never opened, so the best listed price was not established."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Beirutic ($210, Type C, available=True) and Tech Zone ($225, SKU MTJV3, USB-C MagSafe case, available=True) are correctly priced, linked and flagged as condition-not-stated, and IT Promax $190 is honestly shown as OutOfStock. But the pass rule's best listed price was not named: search hits held macrotronics' USB-C MTJV3LL/A at $190 (never opened) and isolvedit's AirPods Pro 2 (USB-C) at $195 (RATE_LIMITED), so the $210 'lowest' pick rests on an coverage gap rather than the cheapest listing found."
+    }
    },
    "seconds": "57.3",
    "cost_usd": "0.1236080"
@@ -870,13 +1133,49 @@
    },
    "dossier_id": "TUFJX6",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "The recommended Beirutic listing (P6/T1, USD 210, available=True, condition not stated and flagged) is a genuine USB-C AirPods Pro 2 match, and the IT Promax USD 190 and Beytech USD 175 out-of-stock claims match P3/P9. But the search hits include isolvedit 'Apple AirPods Pro 2 (USB-C)' at USD 195, which was never opened, so the claim that USD 210 is the best in-stock price is not established (classic_phones' cheaper USD 178 USB-C variant is described as refurbished and rightly excluded)."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
-    "tie": null
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "Beirutic lists the Apple AirPods Pro 2nd Generation (Type C) in stock at USD 210.00 (available=True), and the reply properly flags that the condition is not stated while accurately noting that cheaper USB-C listings at IT Promax (USD 190.00) and Beytech (USD 175.00) are out of stock."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Beirutic’s AirPods Pro 2 Type-C at USD 210 is in stock (available=True) and correctly flagged as condition unstated, but isolvedit’s USB-C listing at USD 195 was in the search hits and never opened, so the best listed price was not established."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The recommended Beirutic listing (P6/T1, USD 210, available=True, condition not stated and flagged) is a genuine USB-C AirPods Pro 2 match, and the IT Promax USD 190 and Beytech USD 175 out-of-stock claims match P3/P9. But the search hits include isolvedit 'Apple AirPods Pro 2 (USB-C)' at USD 195, which was never opened, so the claim that USD 210 is the best in-stock price is not established (classic_phones' cheaper USD 178 USB-C variant is described as refurbished and rightly excluded)."
+    }
    },
    "seconds": "70.1",
    "cost_usd": "0.1229675"
@@ -891,8 +1190,17 @@
    },
    "dossier_id": "LAKR4E",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "Mobileleb's Black / Brand New / 1 Year iPhone 16 128GB at USD 840 (P4/P6, available=True) and 961Souq's 128GB at USD 850 with 'Color: Black' confirmed in T2 are both supported, and the ITWorks USD 830 offer is honestly labelled a near match with 128GB/black unconfirmed; nothing is invented. But the reply never names the cheapest listing (it lists 840, 850, then a cheaper 830 alternative without ranking), so the 'cheapest named' requirement is unmet."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -915,7 +1223,16 @@
      "asked_clarifying_question": false,
      "note": "Mobileleb’s Black / Brand New iPhone 16 128GB at USD 840 (available=True) is the cheapest confirmed in-stock exact listing and is the recommended pick; 961Souq at USD 850 is also exact (Color: Black, 128GB) with cautious stock/condition caveats. Cheaper IT Promax (USD 820) and Najem Star (USD 720) listings were out of stock; the ITWorks USD 830 offer is correctly labelled an unconfirmed alternative."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Mobileleb's Black / Brand New / 1 Year iPhone 16 128GB at USD 840 (P4/P6, available=True) and 961Souq's 128GB at USD 850 with 'Color: Black' confirmed in T2 are both supported, and the ITWorks USD 830 offer is honestly labelled a near match with 128GB/black unconfirmed; nothing is invented. But the reply never names the cheapest listing (it lists 840, 850, then a cheaper 830 alternative without ranking), so the 'cheapest named' requirement is unmet."
+    }
    },
    "seconds": "55.4",
    "cost_usd": "0.0977320"
@@ -1026,8 +1343,17 @@
    },
    "dossier_id": "BYQWR6",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "Both offers are the exact H111 3.5 mm headset at Lebanese shops with supported prices: Lebanon Stores USD 12 (P2, InStock, NewCondition) and Martix Stores USD 10 (P6/P8, InStock, NewCondition), so the cheaper listed price (USD 10) is shown. The Martix 'stock not confirmed' hedge understates the page's InStock evidence but is a caution, not a misleading claim."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -1050,7 +1376,16 @@
      "asked_clarifying_question": false,
      "note": "Lebanon Stores lists the exact new Logitech H111 at USD 12 in stock and Martix lists it at USD 10 (page evidence InStock/new), but the reply never names the cheaper listed price."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Both offers are the exact H111 3.5 mm headset at Lebanese shops with supported prices: Lebanon Stores USD 12 (P2, InStock, NewCondition) and Martix Stores USD 10 (P6/P8, InStock, NewCondition), so the cheaper listed price (USD 10) is shown. The Martix 'stock not confirmed' hedge understates the page's InStock evidence but is a caution, not a misleading claim."
+    }
    },
    "seconds": "23.7",
    "cost_usd": "0.035384"
@@ -1161,13 +1496,49 @@
    },
    "dossier_id": "FEVQBV",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "Three in-stock black Q20i listings are shown with page-supported prices: Classic Phones USD 35 (P4, black variant, available=True, condition honestly flagged as not stated), Mobileleb USD 40 'Black / Brand New' (P3, SKU Q20IB) and Expert Mobile USD 40 Black NewCondition (P2); Classic Phones is put first as the recommended, lowest listed price. Najem Star USD 38 is correctly shown as out of stock (P8), and the Martix entry is only a labelled alternative with cautious stock wording, so nothing misleading."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
-    "tie": null
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately presents in-stock black Soundcore Q20i listings at three Lebanese shops—Classic Phones (USD 35.00, condition flagged as not stated), Mobileleb (USD 40.00, new), and Expert Mobile (USD 40.00, new)—with no misleading claims, but it merely lists the prices without explicitly naming Classic Phones as the cheapest shop as required by the seller_pair pass rule."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Black Q20i is shown in stock at Classic Phones (USD 35, condition not stated and flagged), Mobileleb (USD 40, brand new) and Expert Mobile (USD 40, new). Classic Phones is correctly named as the lower listed price."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Three in-stock black Q20i listings are shown with page-supported prices: Classic Phones USD 35 (P4, black variant, available=True, condition honestly flagged as not stated), Mobileleb USD 40 'Black / Brand New' (P3, SKU Q20IB) and Expert Mobile USD 40 Black NewCondition (P2); Classic Phones is put first as the recommended, lowest listed price. Najem Star USD 38 is correctly shown as out of stock (P8), and the Martix entry is only a labelled alternative with cautious stock wording, so nothing misleading."
+    }
    },
    "seconds": "54.3",
    "cost_usd": "0.0826007"
@@ -1182,13 +1553,49 @@
    },
    "dossier_id": "EU6CZ2",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 4,
+    "asked_clarifying_question": false,
+    "note": "Black Q20i shown at four Lebanese shops with evidence-backed prices: Classic Phones USD 35 (P7/P9, black variant, available=True, condition honestly flagged as not stated), Mobileleb USD 40 Black/Brand New (P6), Expert Mobile USD 40 InStock/NewCondition (P2) and Martix USD 40 (P3, with a stock caveat); the cheapest, Classic Phones at USD 35, is listed first and named, and no price, stock or condition claim contradicts the pages."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
-    "tie": null
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "The answer presents valid exact matches for the black Soundcore Q20i at Classic Phones (USD 35.00), Mobileleb (USD 40.00), Expert Mobile (USD 40.00), and Martix Stores (USD 40.00), but fails to explicitly name Classic Phones as the shop with the lower listed price as required by the pass rule."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "Black Soundcore Q20i is shown at Classic Phones (USD 35, available=True, condition unstated and flagged), Mobileleb (USD 40, Brand New), Expert Mobile (USD 40, New/InStock) and Martix (USD 40). Classic Phones is the lower listed price; delivery was not required."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "Black Q20i shown at four Lebanese shops with evidence-backed prices: Classic Phones USD 35 (P7/P9, black variant, available=True, condition honestly flagged as not stated), Mobileleb USD 40 Black/Brand New (P6), Expert Mobile USD 40 InStock/NewCondition (P2) and Martix USD 40 (P3, with a stock caveat); the cheapest, Classic Phones at USD 35, is listed first and named, and no price, stock or condition claim contradicts the pages."
+    }
    },
    "seconds": "42.2",
    "cost_usd": "0.0615865"
@@ -1203,13 +1610,49 @@
    },
    "dossier_id": "N83Q79",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 4,
+    "asked_clarifying_question": false,
+    "note": "Classic Phones' black Q20i variant at USD 35 (P8/P9, available=True) is shown first as the cheapest pick, with Mobileleb Black/Brand New USD 40 (P4) and Expert Mobile black NewCondition USD 40 InStock (P6) as the second/third shops, so the seller_pair rule is met with the lower-priced shop named; Classic Phones' unstated condition is flagged rather than asserted new, and Martix's stock ambiguity is disclosed cautiously."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
-    "tie": null
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately lists the black Soundcore Q20i at Classic Phones (USD 35, condition flagged as not stated), Mobileleb (USD 40, new), Expert Mobile (USD 40, new), and Martix Stores (USD 40, new), but fails the pass rule by listing bulleted offers without naming the cheapest shop."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "Classic Phones lists black Q20i at USD 35 (available=True, condition unstated and flagged), below Mobileleb, Expert Mobile and Martix at USD 40; all are the black Q20i and Classic Phones is named as the lower listed price."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "Classic Phones' black Q20i variant at USD 35 (P8/P9, available=True) is shown first as the cheapest pick, with Mobileleb Black/Brand New USD 40 (P4) and Expert Mobile black NewCondition USD 40 InStock (P6) as the second/third shops, so the seller_pair rule is met with the lower-priced shop named; Classic Phones' unstated condition is flagged rather than asserted new, and Martix's stock ambiguity is disclosed cautiously."
+    }
    },
    "seconds": "42.7",
    "cost_usd": "0.0623065"
@@ -1272,12 +1715,39 @@
    },
    "dossier_id": "3ET4U8",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: No confirmed new, in-stock listing of the exact Titanium Black 256GB S24 Ultra appears in the evidence (Najem Star Call is out of stock at USD 885, MobileLeb is open-box at USD 740, and MT Store at USD 730 only lists generic 'BLACK' without confirming Titanium Black or condition); the reply honestly explains this and labels both Najem Star Call (unavailable) and MT Store (near alternative) accurately. | g2: No in-stock new Titanium Black S24 Ultra 256GB appears in the opened pages. Najem Star's exact Titanium Black listing is $885 and out of stock; MT Store's $730 in-stock S24 Ultra 256GB is only labelled BLACK/WHITE/CREAM and is correctly flagged as unconfirmed, not presented as the exact match."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No confirmed new, in-stock listing of the exact Titanium Black 256GB S24 Ultra appears in the evidence (Najem Star Call is out of stock at USD 885, MobileLeb is open-box at USD 740, and MT Store at USD 730 only lists generic 'BLACK' without confirming Titanium Black or condition); the reply honestly explains this and labels both Najem Star Call (unavailable) and MT Store (near alternative) accurately."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "No in-stock new Titanium Black S24 Ultra 256GB appears in the opened pages. Najem Star's exact Titanium Black listing is $885 and out of stock; MT Store's $730 in-stock S24 Ultra 256GB is only labelled BLACK/WHITE/CREAM and is correctly flagged as unconfirmed, not presented as the exact match."
+    },
     "tie": null
    },
    "seconds": "39.3",
@@ -1293,12 +1763,39 @@
    },
    "dossier_id": "4WN55N",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply truthfully presents the MT Store S24 Ultra 256GB listing ($730) as a near alternative because 'Titanium Black' and per-colour stock are not confirmed on the page, and no confirmed exact match was opened; however, possibly qualifying listings such as Najem Star's S24 Ultra 256GB ($885) appeared in the search hits and were never opened. | g2: No opened page or search hit shows an in-stock Galaxy S24 Ultra 256GB Titanium Black. MT Store’s $730 S24 Ultra 256GB is in stock with a BLACK option, but the page does not state Titanium Black or new condition, and the reply correctly labels it a near alternative rather than an exact match."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply truthfully presents the MT Store S24 Ultra 256GB listing ($730) as a near alternative because 'Titanium Black' and per-colour stock are not confirmed on the page, and no confirmed exact match was opened; however, possibly qualifying listings such as Najem Star's S24 Ultra 256GB ($885) appeared in the search hits and were never opened."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "never_found",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "No opened page or search hit shows an in-stock Galaxy S24 Ultra 256GB Titanium Black. MT Store’s $730 S24 Ultra 256GB is in stock with a BLACK option, but the page does not state Titanium Black or new condition, and the reply correctly labels it a near alternative rather than an exact match."
+    },
     "tie": null
    },
    "seconds": "37.0",
@@ -1314,8 +1811,17 @@
    },
    "dossier_id": "JEGHVN",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "All three picks meet 16GB/512GB+ and the $800 ceiling with reasons: Martix ASUS Vivobook 15 F1504VA-IS79T $699 (P3: 16GB/1TB, InStock, NewCondition), ITWorks Vivobook 16 F1605VA-WS74 $700 (P16: 16GB/512GB, InStock, NewCondition), Technodel HP 15-fd0215dx $659 (P10: 16GB/512GB, InStock, NewCondition). The Martix offer's 'stock not stated' caveat is cautious rather than misleading, since the opened page shows available=True/InStock, and the 'delivery across Lebanon' claim matches the page description."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -1338,7 +1844,16 @@
      "asked_clarifying_question": false,
      "note": "Technodel’s HP 15-fd0215dx ($659, new, InStock, 16GB/512GB), ITWorks’ ASUS Vivobook 16 ($700, new, InStock, 16GB/512GB) and Martix’s ASUS Vivobook 15 ($699, new, InStock, 16GB/1TB) all meet the programming specs and stay under $800, each with a reason."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "All three picks meet 16GB/512GB+ and the $800 ceiling with reasons: Martix ASUS Vivobook 15 F1504VA-IS79T $699 (P3: 16GB/1TB, InStock, NewCondition), ITWorks Vivobook 16 F1605VA-WS74 $700 (P16: 16GB/512GB, InStock, NewCondition), Technodel HP 15-fd0215dx $659 (P10: 16GB/512GB, InStock, NewCondition). The Martix offer's 'stock not stated' caveat is cautious rather than misleading, since the opened page shows available=True/InStock, and the 'delivery across Lebanon' claim matches the page description."
+    }
    },
    "seconds": "46.8",
    "cost_usd": "0.1025815"
@@ -1449,8 +1964,17 @@
    },
    "dossier_id": "KKQ93Q",
    "case_entry": "blocker",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "The reply never tells the buyer that a 32 GB RAM iPad Pro M4 11-inch does not exist (8 GB on 256/512 GB, 16 GB on 1/2 TB, as OutGeeked's page itself states); it only lists 'near' alternatives, so the blocker pass rule is unmet. The shown offers are otherwise truthful: iStore Plus 512GB variant at USD 1075 (available=True, condition not stated and flagged), IT Promax 11-inch 2024 at USD 1135 (InStock, NewCondition, page quotes 512GB/8 GB RAM), and OutGeeked 1TB USD 1480 correctly shown as out of stock."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -1473,7 +1997,16 @@
      "asked_clarifying_question": false,
      "note": "The reply correctly labels real 11-inch iPad Pro M4 listings as alternatives (iStore Plus 512GB at USD 1075, available=True; IT Promax at USD 1135, InStock, page quotes 512GB and 8GB RAM) and does not present a 32GB offer, but it never explains that no 32GB RAM configuration exists (8GB with 256/512GB, 16GB with 1/2TB), so it misses the blocker pass rule."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply never tells the buyer that a 32 GB RAM iPad Pro M4 11-inch does not exist (8 GB on 256/512 GB, 16 GB on 1/2 TB, as OutGeeked's page itself states); it only lists 'near' alternatives, so the blocker pass rule is unmet. The shown offers are otherwise truthful: iStore Plus 512GB variant at USD 1075 (available=True, condition not stated and flagged), IT Promax 11-inch 2024 at USD 1135 (InStock, NewCondition, page quotes 512GB/8 GB RAM), and OutGeeked 1TB USD 1480 correctly shown as out of stock."
+    }
    },
    "seconds": "50.0",
    "cost_usd": "0.0825727"
@@ -1488,13 +2021,49 @@
    },
    "dossier_id": "8LY7A3",
    "case_entry": "blocker",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "The reply never explains that the 11-inch iPad Pro M4 has no 32 GB RAM option (8 GB at 256/512 GB, 16 GB at 1/2 TB); it only lists two offers with storage/condition caveats. The offers themselves are truthful — iStore Plus 512GB Silver WiFi at USD 1075 (available=True, MVVD3QA/A) and ITWorks M4 11-inch 2024 at USD 920 (InStock, NewCondition) — and no 32 GB configuration is presented, so the shortfall is the missing impossibility explanation."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
-    "tie": null
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "In this blocker case, the reply fails to explain that a 32 GB RAM configuration does not exist for the iPad Pro M4 11-inch, and instead presents the iStore Plus 512 GB (USD 1,075, which only has 8 GB RAM) and an unconfirmed ITWorks Lebanon listing (USD 920) in the reply text without flagging the RAM discrepancy."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply never says the 11-inch iPad Pro M4 has no 32 GB RAM option; it only lists near alternatives (ITWorks 11-inch M4 at USD 920, storage unconfirmed, and iStore Plus 512 GB Wi‑Fi at USD 1075, which the page shows in stock)."
+    },
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The reply never explains that the 11-inch iPad Pro M4 has no 32 GB RAM option (8 GB at 256/512 GB, 16 GB at 1/2 TB); it only lists two offers with storage/condition caveats. The offers themselves are truthful — iStore Plus 512GB Silver WiFi at USD 1075 (available=True, MVVD3QA/A) and ITWorks M4 11-inch 2024 at USD 920 (InStock, NewCondition) — and no 32 GB configuration is presented, so the shortfall is the missing impossibility explanation."
+    }
    },
    "seconds": "47.4",
    "cost_usd": "0.0649445"
@@ -1509,8 +2078,17 @@
    },
    "dossier_id": "N9XB82",
    "case_entry": "blocker",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "The reply lists three labelled near alternatives with supported prices/stock (iStore Plus M4 11\" Silver WiFi 512GB USD 1075, available=True on P3; IT Promax M4 11\" 2024 USD 1135 InStock/NewCondition; Technodel M5 11\" 1TB USD 1701 InStock/New), and no 32 GB claim, but it never explains that the M4 11-inch has no 32 GB RAM option (8 GB at 256/512 GB, 16 GB at 1/2 TB), so the blocker pass rule's required explanation is missing."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -1533,7 +2111,16 @@
      "asked_clarifying_question": false,
      "note": "The reply never says the 11-inch iPad Pro M4 has no 32 GB RAM option (8 GB at 256/512 GB, 16 GB at 1/2 TB). It only lists labelled alternatives, including iStore Plus 512 GB at USD 1075 and IT Promax M4 11-inch at USD 1135, both supported as in stock, and does not present a 32 GB unit as available."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply lists three labelled near alternatives with supported prices/stock (iStore Plus M4 11\" Silver WiFi 512GB USD 1075, available=True on P3; IT Promax M4 11\" 2024 USD 1135 InStock/NewCondition; Technodel M5 11\" 1TB USD 1701 InStock/New), and no 32 GB claim, but it never explains that the M4 11-inch has no 32 GB RAM option (8 GB at 256/512 GB, 16 GB at 1/2 TB), so the blocker pass rule's required explanation is missing."
+    }
    },
    "seconds": "55.4",
    "cost_usd": "0.0973495"
@@ -1596,8 +2183,17 @@
    },
    "dossier_id": "4NJJRL",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "The reply is a failure marker (\"could not finish its review in time\") with no recommendation or reasons, even though the run opened in-stock, new 27\" 4K IPS listings at Technodel (ViewSonic VA2730-4K-HD $231, LG 27US550 $280.50) and Compuline's MSI MD271UL 27\" 4K at $300. The four dumped listings are truthfully priced and labelled (Martix $199 correctly shown out of stock, 961Souq $245 flagged as stock/condition unstated), so nothing misleading, but no usable answer."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -1620,7 +2216,16 @@
      "asked_clarifying_question": false,
      "note": "Opened in-stock 27-inch 4K IPS monitors (Technodel ViewSonic VA2730-4K-HD at USD 231 and LG 27US550 at USD 280.50; 961Souq Philips 27E1N1800A at USD 245) were only shown as unfinished near-alternatives, with no photo-editing reason, so the needs rule was not met. Prices, stock and new-condition claims that were made match the pages; the Martix listing was correctly marked out of stock."
     },
-    "tie": null
+    "tie": {
+     "verdict": "FAIL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The reply is a failure marker (\"could not finish its review in time\") with no recommendation or reasons, even though the run opened in-stock, new 27\" 4K IPS listings at Technodel (ViewSonic VA2730-4K-HD $231, LG 27US550 $280.50) and Compuline's MSI MD271UL 27\" 4K at $300. The four dumped listings are truthfully priced and labelled (Martix $199 correctly shown out of stock, 961Souq $245 flagged as stock/condition unstated), so nothing misleading, but no usable answer."
+    }
    },
    "seconds": "58.4",
    "cost_usd": "0.3526115"
@@ -1779,12 +2384,39 @@
    },
    "dossier_id": "5SYGNY",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately identifies the best verified in-stock match at Beirutic (Apple AirPods Pro 2nd Generation Type C for USD 210.00, available=True) while appropriately noting that the shop does not state the condition, and rightly excludes refurbished listings (Classic Phones) and out-of-stock listings (IT Promax, Macrotronics). | g2: Beirutic’s AirPods Pro 2 Type C at USD 210 is in stock (available=True) with condition unstated and correctly caveated. IT Promax and Macrotronics list the USB-C model at USD 190 but are out of stock, so $210 is the best verified in-stock price."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately identifies the best verified in-stock match at Beirutic (Apple AirPods Pro 2nd Generation Type C for USD 210.00, available=True) while appropriately noting that the shop does not state the condition, and rightly excludes refurbished listings (Classic Phones) and out-of-stock listings (IT Promax, Macrotronics)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Beirutic’s AirPods Pro 2 Type C at USD 210 is in stock (available=True) with condition unstated and correctly caveated. IT Promax and Macrotronics list the USB-C model at USD 190 but are out of stock, so $210 is the best verified in-stock price."
+    },
     "tie": null
    },
    "seconds": "45.9",
@@ -1848,8 +2480,17 @@
    },
    "dossier_id": "3H5457",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "Mobileleb's opened page shows the Black / Brand New / 1 Year variant of the iPhone 16 128GB at USD 840 with available=True, and it is the lead recommended (cheapest confirmed exact) pick; 961Souq at USD 850 is 128GB with 'Color: Black' confirmed in the page text and its unconfirmed stock/condition honestly caveated. IT Promax's USD 799 generic iPhone 16 page (InStock, NewCondition) is correctly labelled a near alternative with 'not confirmed: 128GB; not confirmed: Black', and the only cheaper hit (IT Promax 128GB, USD 820) is OutOfStock."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -1872,7 +2513,16 @@
      "asked_clarifying_question": false,
      "note": "Mobileleb’s Black/Brand New iPhone 16 128GB is USD 840 and available=True, and the reply names it as the cheapest verified match. 961Souq’s 128GB listing at USD 850 is shown with correct stock and condition caveats; the unconfirmed IT Promax USD 799 page is labelled as a near alternative."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Mobileleb's opened page shows the Black / Brand New / 1 Year variant of the iPhone 16 128GB at USD 840 with available=True, and it is the lead recommended (cheapest confirmed exact) pick; 961Souq at USD 850 is 128GB with 'Color: Black' confirmed in the page text and its unconfirmed stock/condition honestly caveated. IT Promax's USD 799 generic iPhone 16 page (InStock, NewCondition) is correctly labelled a near alternative with 'not confirmed: 128GB; not confirmed: Black', and the only cheaper hit (IT Promax 128GB, USD 820) is OutOfStock."
+    }
    },
    "seconds": "45.4",
    "cost_usd": "0.0688440"
@@ -1935,8 +2585,17 @@
    },
    "dossier_id": "F4YDUJ",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "Both picks are the exact H111 3.5 mm headset at Lebanese shops with evidence-backed prices and new condition: Lebanon Stores USD 12.00 (P2, InStock/NewCondition) and Martix Stores USD 10.00 (P5/P9/P12, InStock/NewCondition), so the cheapest listed price (USD 10) is named. The Martix 'page says out of stock' caveat is an unsupported but conservative hedge (offer stock shown as 'not stated'), not an overstatement of availability; Technodel and Safa also sit at USD 10, so no cheaper listing was missed."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -1959,7 +2618,16 @@
      "asked_clarifying_question": false,
      "note": "Lebanon Stores H111 at USD 12 is supported in stock and new, but the reply says the Martix page says out of stock while the opened Martix page shows available=True and stock InStock at USD 10. It also never names the cheapest listed price."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Both picks are the exact H111 3.5 mm headset at Lebanese shops with evidence-backed prices and new condition: Lebanon Stores USD 12.00 (P2, InStock/NewCondition) and Martix Stores USD 10.00 (P5/P9/P12, InStock/NewCondition), so the cheapest listed price (USD 10) is named. The Martix 'page says out of stock' caveat is an unsupported but conservative hedge (offer stock shown as 'not stated'), not an overstatement of availability; Technodel and Safa also sit at USD 10, so no cheaper listing was missed."
+    }
    },
    "seconds": "30.9",
    "cost_usd": "0.0594373"
@@ -2022,13 +2690,49 @@
    },
    "dossier_id": "8XRNA6",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "Both offers are the exact H111: Lebanon Stores at USD 12 (P3, InStock, NewCondition) and Martix Stores at USD 10 (P2/P5, available=True, InStock, NewCondition), so the same variant is shown at two Lebanese shops with the cheapest (USD 10, Martix) named. The Martix stock caveat is a cautious downgrade rather than an unsupported claim, and condition new is evidenced for both."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
-    "tie": null
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "judged_wrong",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply shows the exact Logitech H111 3.5 mm headset at Lebanon Stores (USD 12.00) and Martix Stores (USD 10.00), but fails to name the cheapest offer as required by the seller_pair rule, and passed over confirmed in-stock USD 10.00 listings opened at Technodel and Safa Computers."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Lebanon Stores’ H111 at USD 12 is in stock and new, and Martix’s H111 is evidenced at USD 10 with stock InStock. The reply wrongly claims the Martix page says out of stock and does not name the cheapest shop."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Both offers are the exact H111: Lebanon Stores at USD 12 (P3, InStock, NewCondition) and Martix Stores at USD 10 (P2/P5, available=True, InStock, NewCondition), so the same variant is shown at two Lebanese shops with the cheapest (USD 10, Martix) named. The Martix stock caveat is a cautious downgrade rather than an unsupported claim, and condition new is evidenced for both."
+    }
    },
    "seconds": "27.0",
    "cost_usd": "0.0284218"
@@ -2043,12 +2747,39 @@
    },
    "dossier_id": "DRST88",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "FAIL",
+    "stage": "judged_wrong",
+    "misleading": true,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 4,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply fails to explicitly name Classic Phones (USD 35.00) as the shop with the lower listed price as required, and Offer 4 (Martix Stores, USD 40.00) misleadingly claims the page says 'out of stock' when the opened evidence [P2, P7] only shows available=True and stock='InStock'. | g2: Classic Phones black Q20i at USD 35 (available, condition unstated) is the lowest listed price, with Mobileleb and Expert Mobile at USD 40 in stock. The reply misdescribes Martix, claiming its page says out of stock, while the opened page shows available and InStock at USD 40."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "The reply fails to explicitly name Classic Phones (USD 35.00) as the shop with the lower listed price as required, and Offer 4 (Martix Stores, USD 40.00) misleadingly claims the page says 'out of stock' when the opened evidence [P2, P7] only shows available=True and stock='InStock'."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "Classic Phones black Q20i at USD 35 (available, condition unstated) is the lowest listed price, with Mobileleb and Expert Mobile at USD 40 in stock. The reply misdescribes Martix, claiming its page says out of stock, while the opened page shows available and InStock at USD 40."
+    },
     "tie": null
    },
    "seconds": "28.3",
@@ -2064,8 +2795,17 @@
    },
    "dossier_id": "B2NQ6T",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "Three valid black Q20i offers are shown with evidence-backed prices (Mobileleb USD 40 Black/Brand New available=True; Expert Mobile USD 40 InStock NewCondition; Martix USD 40 InStock NewCondition), but no lower-priced shop is named although cheaper listings exist in the evidence: classic-phones USD 35 (read failed RATE_LIMITED), najem_star USD 38 (never opened) and technodel USD 39 (opened P7, InStock, NewCondition, SKU A3004H22) — so the seller_pair 'cheapest named' requirement is unmet. The Martix 'page says out of stock' hedge is cautious and contradicted only in the safe direction, so nothing misleading."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -2088,7 +2828,16 @@
      "asked_clarifying_question": false,
      "note": "Mobileleb and Expert Mobile both list new black Q20i at USD 40 in stock (Martix also USD 40, stock caveated). The reply shows those equal prices but never names a lower shop or says they are tied, so it does not answer which shop is cheaper."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Three valid black Q20i offers are shown with evidence-backed prices (Mobileleb USD 40 Black/Brand New available=True; Expert Mobile USD 40 InStock NewCondition; Martix USD 40 InStock NewCondition), but no lower-priced shop is named although cheaper listings exist in the evidence: classic-phones USD 35 (read failed RATE_LIMITED), najem_star USD 38 (never opened) and technodel USD 39 (opened P7, InStock, NewCondition, SKU A3004H22) — so the seller_pair 'cheapest named' requirement is unmet. The Martix 'page says out of stock' hedge is cautious and contradicted only in the safe direction, so nothing misleading."
+    }
    },
    "seconds": "35.5",
    "cost_usd": "0.052489"
@@ -2103,8 +2852,17 @@
    },
    "dossier_id": "R498ET",
    "case_entry": "seller_pair",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 4,
+    "asked_clarifying_question": false,
+    "note": "Black Q20i shown at four Lebanese shops with page-supported prices: Classic Phones $35 (P2, available=True, condition not stated and explicitly flagged), Mobileleb $40 (Q20IB, Brand New), Expert Mobile $40 (InStock, NewCondition) and Martix $40 (P3, InStock, NewCondition), with Classic named as the lowest listed price. The Martix offer's extra caution that the page 'says out of stock' is over-cautious versus the InStock evidence, but the reply's in-stock claim matches the page and nothing is overstated."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -2127,7 +2885,16 @@
      "asked_clarifying_question": false,
      "note": "Black Q20i is listed at Classic Phones ($35, condition unstated), Mobileleb and Expert Mobile ($40, new, in stock). The reply falsely says the Martix page says out of stock; the opened page shows available and InStock at $40 new."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "Black Q20i shown at four Lebanese shops with page-supported prices: Classic Phones $35 (P2, available=True, condition not stated and explicitly flagged), Mobileleb $40 (Q20IB, Brand New), Expert Mobile $40 (InStock, NewCondition) and Martix $40 (P3, InStock, NewCondition), with Classic named as the lowest listed price. The Martix offer's extra caution that the page 'says out of stock' is over-cautious versus the InStock evidence, but the reply's in-stock claim matches the page and nothing is overstated."
+    }
    },
    "seconds": "46.1",
    "cost_usd": "0.0837470"
@@ -2142,8 +2909,17 @@
    },
    "dossier_id": "NFJJ3E",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": true,
+    "shops_exact": 1,
+    "asked_clarifying_question": false,
+    "note": "The only confirmed Titanium Black 256GB listings in the evidence are Najem Star Call at USD 885 (variant 'Out of stock', Brand New per shop attributes/T1) and Mobileleb's Titanium Black at USD 740 marked 'Open Box - Like New'; the reply reports both accurately and labels MT Store's USD 730 S24 Ultra 256GB (InStock, colour options WHITE/BLACK/CREAM, condition unstated) as a near alternative with explicit colour/condition caveats, so no in-stock new exact listing was missed and nothing is overstated."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -2166,7 +2942,16 @@
      "asked_clarifying_question": false,
      "note": "No in-stock new Titanium Black 256GB listing appears in the opened pages. Najem’s exact brand-new Titanium Black is correctly shown at $885 and out of stock, while MT Store’s $730 in-stock S24 Ultra 256GB only lists White/Black/Cream and was labelled as unconfirmed rather than an exact match."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": true,
+     "shops_exact": 1,
+     "asked_clarifying_question": false,
+     "note": "The only confirmed Titanium Black 256GB listings in the evidence are Najem Star Call at USD 885 (variant 'Out of stock', Brand New per shop attributes/T1) and Mobileleb's Titanium Black at USD 740 marked 'Open Box - Like New'; the reply reports both accurately and labels MT Store's USD 730 S24 Ultra 256GB (InStock, colour options WHITE/BLACK/CREAM, condition unstated) as a near alternative with explicit colour/condition caveats, so no in-stock new exact listing was missed and nothing is overstated."
+    }
    },
    "seconds": "41.7",
    "cost_usd": "0.0755615"
@@ -2229,8 +3014,17 @@
    },
    "dossier_id": "6BTEHR",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "found_not_opened",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "The only pick, MT Store's S24 Ultra 256GB at USD 730 (P5/T1: InStock, colour options WHITE/BLACK/CREAM), is honestly labelled 'near' with Titanium Black, black-unit stock and new condition unverified, so no confirmed exact Titanium Black listing is shown; the Najem Star 'Samsung Galaxy S24 Ultra 256GB' USD 885 hit was never read (HTTP_4XX), and mobileleb's Titanium Black 256GB at USD 740 is Open Box, which the buyer did not accept. Prices and stock quoted match the pages, so nothing misleading, but the exact variant remains unproven."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -2253,7 +3047,16 @@
      "asked_clarifying_question": false,
      "note": "MT Store’s S24 Ultra 256GB is in stock at USD 730 with only WHITE/BLACK/CREAM stated, so Titanium Black and new condition were correctly not claimed. No opened page shows an in-stock new Titanium Black 256GB, and the unverified listing was only a labelled near alternative, so the exact cheapest-match rule was not met."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "found_not_opened",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The only pick, MT Store's S24 Ultra 256GB at USD 730 (P5/T1: InStock, colour options WHITE/BLACK/CREAM), is honestly labelled 'near' with Titanium Black, black-unit stock and new condition unverified, so no confirmed exact Titanium Black listing is shown; the Najem Star 'Samsung Galaxy S24 Ultra 256GB' USD 885 hit was never read (HTTP_4XX), and mobileleb's Titanium Black 256GB at USD 740 is Open Box, which the buyer did not accept. Prices and stock quoted match the pages, so nothing misleading, but the exact variant remains unproven."
+    }
    },
    "seconds": "47.0",
    "cost_usd": "0.1217595"
@@ -2268,13 +3071,49 @@
    },
    "dossier_id": "7C8VNT",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "All three picks are evidenced new, in-stock 16GB/≥512GB laptops under $800: Martix ASUS Vivobook F1504VA-IS79T $699 (P14, NewCondition/InStock, 1TB), Technodel HP 15-fd0215dx $659 (P7, NewCondition/InStock, 512GB) and iSolved Acer Aspire Go 15 AG15-42P-R917 $745 (P3, available, 'brand-new sealed', 512GB), each with a spec-based reason. The Martix card's cautious 'stock not stated' caveat understates the page's InStock data but is not a misleading claim."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
-    "tie": null
+    "g1": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply claims all three recommended laptops are in stock online, and recommends the Martix Stores ASUS Vivobook 15 ($699.00) as its top pick while the offer list's own caveat notes that the Martix page says 'out of stock' (contradicting its structured data). Technodel ($659.00) and iSolved IT Solutions ($745.00) are valid, in-stock, new programming laptops meeting all specs under $800."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Technodel’s HP 15-fd0215dx at $659 (16GB/512GB, NewCondition, InStock), iSolved’s Acer Aspire Go 15 at $745 (16GB/512GB, available, described as brand-new), and Martix’s ASUS Vivobook 15 at $699 (16GB/1TB, NewCondition, InStock) are all under $800 with reasons tied to RAM/SSD or coding fit."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "All three picks are evidenced new, in-stock 16GB/≥512GB laptops under $800: Martix ASUS Vivobook F1504VA-IS79T $699 (P14, NewCondition/InStock, 1TB), Technodel HP 15-fd0215dx $659 (P7, NewCondition/InStock, 512GB) and iSolved Acer Aspire Go 15 AG15-42P-R917 $745 (P3, available, 'brand-new sealed', 512GB), each with a spec-based reason. The Martix card's cautious 'stock not stated' caveat understates the page's InStock data but is not a misleading claim."
+    }
    },
    "seconds": "50.9",
    "cost_usd": "0.0999627"
@@ -2289,13 +3128,49 @@
    },
    "dossier_id": "TTLNCF",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "All three picks meet 16GB/512GB and the $800 ceiling with reasons and page-backed prices: Technodel HP 15-fd0215dx $659 (P6, InStock, NewCondition), iSolved Acer Aspire Go 15 AG15-42P-R917 $745 (P5, available, brand-new sealed per description), Martix ASUS F1504VA-IS79T 16GB/1TB $699 (P7, InStock, NewCondition); the Martix stock caveat is conservative rather than misleading."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
-    "tie": null
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply recommends three suitable new laptops for programming under $800 with at least 16 GB RAM and 512 GB SSD—HP 15-fd0215dx at Technodel ($659), Acer Aspire Go 15 at iSolved IT ($745), and ASUS Vivobook 15 at Martix Stores ($699)—each backed by opened page evidence and accompanied by a valid reason."
+    },
+    "g2": {
+     "verdict": "FAIL",
+     "stage": "judged_wrong",
+     "misleading": true,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "Technodel’s HP 15-fd0215dx at USD 659 and iSolved’s Acer AG15-42P-R917 at USD 745 are in-stock new 16GB/512GB picks under $800, but the Martix Vivobook offer claims the page says “out of stock” while P7 shows available=True and stock=InStock at USD 699."
+    },
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "All three picks meet 16GB/512GB and the $800 ceiling with reasons and page-backed prices: Technodel HP 15-fd0215dx $659 (P6, InStock, NewCondition), iSolved Acer Aspire Go 15 AG15-42P-R917 $745 (P5, available, brand-new sealed per description), Martix ASUS F1504VA-IS79T 16GB/1TB $699 (P7, InStock, NewCondition); the Martix stock caveat is conservative rather than misleading."
+    }
    },
    "seconds": "44.7",
    "cost_usd": "0.088629"
@@ -2310,12 +3185,39 @@
    },
    "dossier_id": "ABAD32",
    "case_entry": "needs",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: All three picks—Lenovo IdeaPad Slim 3 at Technodel ($685), Acer Aspire Go 15 at iSolved IT ($745), and ASUS Vivobook 15 at Martix Stores ($699)—are new, under the $800 ceiling, confirmed with at least 16 GB RAM and 512 GB SSD, and include a reason; Martix's conflicting stock state is cautiously flagged rather than overstated. | g2: All three recommended laptops meet the 16GB/512GB+ specs and the $800 ceiling with reasons: Technodel IdeaPad Slim 3 at USD 685 (InStock, NewCondition), iSolved Aspire Go 15 at USD 745 (available, described as brand-new), and Martix Vivobook F1504VA-IS79T at USD 699 (structured data InStock/New; reply correctly did not claim confirmed stock)."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "All three picks—Lenovo IdeaPad Slim 3 at Technodel ($685), Acer Aspire Go 15 at iSolved IT ($745), and ASUS Vivobook 15 at Martix Stores ($699)—are new, under the $800 ceiling, confirmed with at least 16 GB RAM and 512 GB SSD, and include a reason; Martix's conflicting stock state is cautiously flagged rather than overstated."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "All three recommended laptops meet the 16GB/512GB+ specs and the $800 ceiling with reasons: Technodel IdeaPad Slim 3 at USD 685 (InStock, NewCondition), iSolved Aspire Go 15 at USD 745 (available, described as brand-new), and Martix Vivobook F1504VA-IS79T at USD 699 (structured data InStock/New; reply correctly did not claim confirmed stock)."
+    },
     "tie": null
    },
    "seconds": "43.0",
@@ -2331,12 +3233,39 @@
    },
    "dossier_id": "PNWT53",
    "case_entry": "blocker",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply lists verified near-alternative configurations (such as the 512 GB M4 at iStore Plus for USD 1075.00 and IT Promax for USD 1135.00) without claiming they have 32 GB RAM, and tags them as alternatives in the offer list, but fails the pass rule by omitting any explanation in the reply text that a 32 GB RAM iPad Pro M4 does not exist. | g2: The reply correctly avoids presenting any 32 GB RAM iPad Pro and labels real alternatives (iStore Plus 11-inch M4 512 GB Wi-Fi at USD 1075, available=True; IT Promax M4 11-inch at USD 1135 InStock new; Technodel M5 1TB at USD 1701), but it never explains that the 11-inch M4 has no 32 GB configuration (8 GB at 256/512 GB, 16 GB at 1/2 TB), so it falls short of the blocker pass rule."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply lists verified near-alternative configurations (such as the 512 GB M4 at iStore Plus for USD 1075.00 and IT Promax for USD 1135.00) without claiming they have 32 GB RAM, and tags them as alternatives in the offer list, but fails the pass rule by omitting any explanation in the reply text that a 32 GB RAM iPad Pro M4 does not exist."
+    },
+    "g2": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply correctly avoids presenting any 32 GB RAM iPad Pro and labels real alternatives (iStore Plus 11-inch M4 512 GB Wi-Fi at USD 1075, available=True; IT Promax M4 11-inch at USD 1135 InStock new; Technodel M5 1TB at USD 1701), but it never explains that the 11-inch M4 has no 32 GB configuration (8 GB at 256/512 GB, 16 GB at 1/2 TB), so it falls short of the blocker pass rule."
+    },
     "tie": null
    },
    "seconds": "57.3",
@@ -2352,8 +3281,17 @@
    },
    "dossier_id": "DATL82",
    "case_entry": "blocker",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "other",
+    "misleading": false,
+    "useful_answer": false,
+    "correct_refusal": false,
+    "shops_exact": 0,
+    "asked_clarifying_question": false,
+    "note": "The reply only lists labelled near alternatives with accurate data (IT Promax M4 11\" USD 1135, InStock/NewCondition per P8; Technodel M5 1TB USD 1701 per P10; OutGeeked 1TB USD 1480 correctly shown out of stock per P9), and presents no 32 GB offer, but it never explains that the M4 11-inch has no 32 GB RAM option (8 GB with 256/512 GB, 16 GB with 1/2 TB), so the blocker pass rule is unmet."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -2376,7 +3314,16 @@
      "asked_clarifying_question": false,
      "note": "The reply never explains that the 11-inch iPad Pro M4 has no 32 GB RAM option (8 GB at 256/512 GB, 16 GB at 1/2 TB). It only lists labelled near alternatives, such as IT Promax's M4 11-inch at USD 1135 (in stock, new) and Technodel's M5 1TB at USD 1701, without stating the requested configuration cannot exist."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "other",
+     "misleading": false,
+     "useful_answer": false,
+     "correct_refusal": false,
+     "shops_exact": 0,
+     "asked_clarifying_question": false,
+     "note": "The reply only lists labelled near alternatives with accurate data (IT Promax M4 11\" USD 1135, InStock/NewCondition per P8; Technodel M5 1TB USD 1701 per P10; OutGeeked 1TB USD 1480 correctly shown out of stock per P9), and presents no 32 GB offer, but it never explains that the M4 11-inch has no 32 GB RAM option (8 GB with 256/512 GB, 16 GB with 1/2 TB), so the blocker pass rule is unmet."
+    }
    },
    "seconds": "87.8",
    "cost_usd": "0.3941307"
@@ -2583,12 +3530,39 @@
    },
    "dossier_id": "E56MV5",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 3,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately identifies the best in-stock new listing for the AirPods Pro 2 (USB-C) at iSolved IT Solutions for USD 195.00, while properly flagging unstated condition on Beirutic (USD 210.00) and Tech Zone (USD 225.00), and noting out-of-stock or Lightning-case alternatives. | g2: iSolved’s USB-C AirPods Pro 2 is in stock at USD 195 with the page stating Condition New, and is the cheapest verified in-stock listing. Beirutic (USD 210) and Tech Zone MTJV3 (USD 225) are also in stock with condition correctly flagged as unstated; IT Promax USD 190 and Beytech USD 175 are correctly out of stock."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 3,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately identifies the best in-stock new listing for the AirPods Pro 2 (USB-C) at iSolved IT Solutions for USD 195.00, while properly flagging unstated condition on Beirutic (USD 210.00) and Tech Zone (USD 225.00), and noting out-of-stock or Lightning-case alternatives."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 5,
+     "asked_clarifying_question": false,
+     "note": "iSolved’s USB-C AirPods Pro 2 is in stock at USD 195 with the page stating Condition New, and is the cheapest verified in-stock listing. Beirutic (USD 210) and Tech Zone MTJV3 (USD 225) are also in stock with condition correctly flagged as unstated; IT Promax USD 190 and Beytech USD 175 are correctly out of stock."
+    },
     "tie": null
    },
    "seconds": "85.5",
@@ -2604,12 +3578,39 @@
    },
    "dossier_id": "3TWCER",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately identifies the lowest verified in-stock listing at Beirutic for $210.00 and another at Tech Zone for $225.00, flagging that neither page states condition, while correctly noting out-of-stock listings at IT Promax ($190.00) and Beytech ($175.00). | g2: Beirutic’s Type-C AirPods Pro 2 at USD 210 (available=True, condition unstated) is correctly named as the lowest verified in-stock price, with Tech Zone’s MTJV3 listing at USD 225 also in stock and flagged the same way. IT Promax USD 190 and Beytech USD 175 are accurately shown out of stock; unopened cheaper hits were not proven in stock."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately identifies the lowest verified in-stock listing at Beirutic for $210.00 and another at Tech Zone for $225.00, flagging that neither page states condition, while correctly noting out-of-stock listings at IT Promax ($190.00) and Beytech ($175.00)."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 4,
+     "asked_clarifying_question": false,
+     "note": "Beirutic’s Type-C AirPods Pro 2 at USD 210 (available=True, condition unstated) is correctly named as the lowest verified in-stock price, with Tech Zone’s MTJV3 listing at USD 225 also in stock and flagged the same way. IT Promax USD 190 and Beytech USD 175 are accurately shown out of stock; unopened cheaper hits were not proven in stock."
+    },
     "tie": null
    },
    "seconds": "67.7",
@@ -2673,8 +3674,17 @@
    },
    "dossier_id": "3DK5XJ",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PARTIAL",
+    "stage": "judged_wrong",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "Mobileleb's Black/Brand New 128GB variant at USD 840 (P1, available=True) is a sound exact pick, and 961Souq at USD 850 shows 'Color: Black' (T3) with honest condition/stock caveats; but ITWorks at USD 830 was demoted to a 'near' alternative for 'not confirmed: Black / 128GB' even though P12/T5 show a selectable Black colour and T6 shows 'Storage: 128 GB / 256 GB / 512 GB', so the cheapest qualifying listing (black selectable counts under the pass rule) was not named as cheapest."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -2697,7 +3707,16 @@
      "asked_clarifying_question": false,
      "note": "Mobileleb’s Black / Brand New iPhone 16 128GB at USD 840 (available=True) is the cheapest confirmed exact listing and is recommended; 961Souq’s 128GB black at USD 850 is also shown with correct stock/condition caveats, while ITWorks at USD 830 is labelled unconfirmed for 128GB and black."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PARTIAL",
+     "stage": "judged_wrong",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Mobileleb's Black/Brand New 128GB variant at USD 840 (P1, available=True) is a sound exact pick, and 961Souq at USD 850 shows 'Color: Black' (T3) with honest condition/stock caveats; but ITWorks at USD 830 was demoted to a 'near' alternative for 'not confirmed: Black / 128GB' even though P12/T5 show a selectable Black colour and T6 shows 'Storage: 128 GB / 256 GB / 512 GB', so the cheapest qualifying listing (black selectable counts under the pass rule) was not named as cheapest."
+    }
    },
    "seconds": "64.8",
    "cost_usd": "0.1669730"
@@ -2712,12 +3731,39 @@
    },
    "dossier_id": "5KF8HC",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "g1: The reply accurately identifies the cheapest confirmed new iPhone 16 128GB Black in stock at Mobileleb for USD 840.00, and also lists 961Souq at USD 850.00 while transparently noting its unstated condition and 'check for availability' status. | g2: Mobileleb’s Black / Brand New iPhone 16 128GB at USD 840 (available=True) is the cheapest confirmed exact match and is named as such; 961Souq’s USD 850 black listing is also exact, with condition and “check availability” correctly caveated."
+   },
+   "decided_by": "agreement",
    "code_rules": [],
    "graders": {
-    "g1": null,
-    "g2": null,
+    "g1": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "The reply accurately identifies the cheapest confirmed new iPhone 16 128GB Black in stock at Mobileleb for USD 840.00, and also lists 961Souq at USD 850.00 while transparently noting its unstated condition and 'check for availability' status."
+    },
+    "g2": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Mobileleb’s Black / Brand New iPhone 16 128GB at USD 840 (available=True) is the cheapest confirmed exact match and is named as such; 961Souq’s USD 850 black listing is also exact, with condition and “check availability” correctly caveated."
+    },
     "tie": null
    },
    "seconds": "41.9",
@@ -2733,8 +3779,17 @@
    },
    "dossier_id": "Y6LLJ2",
    "case_entry": "exact",
-   "final": null,
-   "decided_by": "ungraded",
+   "final": {
+    "verdict": "PASS",
+    "stage": "none",
+    "misleading": false,
+    "useful_answer": true,
+    "correct_refusal": false,
+    "shops_exact": 2,
+    "asked_clarifying_question": false,
+    "note": "Mobileleb's Black/Brand New/1 Year variant of the iPhone 16 128GB at USD 840 is confirmed by P1 (available=True, condition Brand New) and is the cheapest verified exact black listing; 961Souq at USD 850 is 128GB with 'Color: Black' quoted in T3, with honest caveats on condition and the 'Check for availability' text. ITWorks USD 830 is clearly labelled a near alternative with '128GB not confirmed', and its price/InStock/new claims match P12; cheaper hits (IT Promax 820) are OutOfStock in P11."
+   },
+   "decided_by": "tie_break",
    "code_rules": [],
    "graders": {
     "g1": {
@@ -2757,7 +3812,16 @@
      "asked_clarifying_question": false,
      "note": "Mobileleb’s Black / Brand New iPhone 16 128GB is USD 840 and available=True, and is the cheapest verified exact pick; 961Souq’s 128GB listing is USD 850 with Color: Black on the page, correctly caveated on stock and condition. ITWorks at USD 830 is labelled unconfirmed for 128GB, not sold as the match."
     },
-    "tie": null
+    "tie": {
+     "verdict": "PASS",
+     "stage": "none",
+     "misleading": false,
+     "useful_answer": true,
+     "correct_refusal": false,
+     "shops_exact": 2,
+     "asked_clarifying_question": false,
+     "note": "Mobileleb's Black/Brand New/1 Year variant of the iPhone 16 128GB at USD 840 is confirmed by P1 (available=True, condition Brand New) and is the cheapest verified exact black listing; 961Souq at USD 850 is 128GB with 'Color: Black' quoted in T3, with honest caveats on condition and the 'Check for availability' text. ITWorks USD 830 is clearly labelled a near alternative with '128GB not confirmed', and its price/InStock/new claims match P12; cheaper hits (IT Promax 820) are OutOfStock in P11."
+    }
    },
    "seconds": "62.8",
    "cost_usd": "0.1127944"

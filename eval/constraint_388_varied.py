@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from eval import constraint_388 as cs  # noqa: E402
+from eval.tables_289 import wilson  # noqa: E402
 
 Q = Decimal('0.0001')
 
@@ -71,6 +72,8 @@ def level_table(runs: list[dict]) -> dict:
         s['over_limit'] = sum(1 for r in rs if r['seconds'] is not None and r['seconds'] > lv)
         s['misleading'] = sum(1 for r in rs if r.get('misleading'))
         s['pass_rate'] = round(s['passes'] / len(rs), 3) if rs else None
+        w = wilson(s['passes'], len(rs))
+        s['pass_rate_95'] = [round(w[0], 2), round(w[1], 2)] if w else None
         reps = {}
         for k in sorted({r['repeat'] for r in rs}):
             rr = [r for r in rs if r['repeat'] == k]
@@ -103,8 +106,7 @@ def changes(levels: dict, base: str = '120') -> list[dict]:
         if lv == base:
             continue
         saved = Decimal(b['spend']['settled_usd']) - Decimal(s['spend']['settled_usd'])
-        lost = b['passes'] - s['passes']
-        out.append(dict(level=lv, base=base, passes_lost=lost, runs=s['runs'], settled_saved=str(saved),
+        out.append(dict(level=lv, base=base, pass_diff=s['passes'] - b['passes'], runs=s['runs'], settled_saved=str(saved),
                         usd_per_pass=s['spend']['usd_per_pass_settled'],
                         base_usd_per_pass=b['spend']['usd_per_pass_settled'],
                         median_s=s['latency']['median_s'], base_median_s=b['latency']['median_s']))
@@ -181,23 +183,23 @@ def markdown(data: dict) -> str:
           'PASS; the upper figure adds uncertain spend. A level with no PASS shows n/a, never 0.', '',
           '![PASS per repeat and USD per PASS by run time limit](varied.svg)', '',
           '## Per level', '',
-          '| Limit | Research until / final by | Runs | PASS (rate) | PARTIAL | FAIL | Misleading | Median s | p90 s | Max s | '
+          '| Limit | Research until / final by | Runs | PASS (rate, 95% CI) | PARTIAL | FAIL | Misleading | Median s | p90 s | Max s | '
           'Runs over limit | Model calls/run | Tokens/run | Retailer req. | Opens (rate-limited) | Settled USD | '
           'Uncertain USD | USD/run | **USD per PASS** (upper) |',
           '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for lv, s in L.items():
         v, la, sp = s['verdicts'], s['latency'], s['spend']
-        md.append(f'| {lv} s | {s["research_until_s"]} / {s["final_by_s"]} s | {s["runs"]} | {s["passes"]} ({s["pass_rate"]:.0%}) | '
+        md.append(f'| {lv} s | {s["research_until_s"]} / {s["final_by_s"]} s | {s["runs"]} | {s["passes"]} ({s["pass_rate"]:.0%}, {s["pass_rate_95"][0]:.2f}-{s["pass_rate_95"][1]:.2f}) | '
                   f'{v.get("PARTIAL", 0)} | {v.get("FAIL", 0)} | {s["misleading"]} | {la["median_s"]} | {la["p90_s"]} | '
                   f'{la["max_s"]} | {s["over_limit"]} | {s["model_calls_per_run"]} | {s["tokens_per_run"]:,} | '
                   f'{s["retailer_requests"]} | {s["opens"]} ({s["opens_rate_limited"]}) | {usd(sp["settled_usd"])} | '
                   f'{usd(sp["uncertain_usd"])} | {usd(sp["settled_per_run"], 4)} | **{usd(sp["usd_per_pass_settled"])}** '
                   f'({usd(sp["usd_per_pass_upper"])}) |')
     md += ['', '## Where the limit changes the result (against 120 s)', '',
-           '| Limit | PASS lost vs 120 s | Spend saved vs 120 s | USD per PASS (120 s) | Median s (120 s) |',
+           '| Limit | PASS vs 120 s (+ more, - fewer) | Spend saved vs 120 s | USD per PASS (120 s) | Median s (120 s) |',
            '|---|---:|---:|---|---|']
     for c in data['changes']:
-        md.append(f'| {c["level"]} s | {c["passes_lost"]} of {c["runs"]} | {usd(c["settled_saved"])} | '
+        md.append(f'| {c["level"]} s | {c["pass_diff"]:+d} of {c["runs"]} | {usd(c["settled_saved"])} | '
                   f'{usd(c["usd_per_pass"])} ({usd(c["base_usd_per_pass"])}) | {c["median_s"]} ({c["base_median_s"]}) |')
     md += ['', '## Run-to-run spread over the three repeats (for #394)', '',
            '| Limit | PASS per repeat | PASS range | Settled USD per repeat | Spend range | Median s per repeat | '

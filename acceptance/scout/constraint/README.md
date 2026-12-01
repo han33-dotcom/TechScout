@@ -1,7 +1,8 @@
 # #388 (criterion 8): cost, latency and usage per successful task
 
-Part 1 is the analysis of the committed records. It is in this folder. Part 2 is the varied-condition runs on
-the development requests. It is planned below and is waiting for approval. No new runs have been made.
+Part 1 is the analysis of the committed records, in this folder. Part 2 is the varied-condition runs on the
+development requests, in [`varied/`](varied/README.md): design A at run time limits of 60, 90 and 120 s, with
+3 repeats each (72 runs), graded blind.
 
 | File | Contents |
 |---|---|
@@ -83,29 +84,23 @@ requests: PASS within ±2 of 20, total spend within ±10%, and median latency wi
 the observed differences. #394 decides the final tolerance. Part 2's three repeats per level give a second
 estimate on the development requests.
 
-## Part 2 plan: varied condition (awaiting approval, no runs made)
+## Part 2: varied condition (results in [`varied/`](varied/README.md))
 
-- **Condition varied:** the agent's run time limit, at **60, 90 and 120 s**. 120 s is the current setting.
-  The research and final-call cut-offs scale with it in the current proportions: research until 0.52 x T and
-  final call by 0.77 x T, which gives 31 and 46 s at 60 s, 46.5 and 69 s at 90 s, and 62 and 92 s at
-  120 s. A 240 s level would need a wider buyer ledger window, which is a change to shared infrastructure.
-  Without that change, A almost never runs past 65 s, so the window would not bind. It is therefore left
-  out, and the varied range covers where the limit actually binds.
-- **Design:** A, which was chosen in #308. C at the same levels is optional if the budget allows (see cost).
-- **Requests:** the 8 development requests (D01-D08) only. Never eval-20 or holdout-20.
-- **Repeats:** 3 runs per level: 8 requests x 3 levels x 3 repeats = **72 runs for A**. The level order is
-  rotated per request.
-- **Setup:** the current main commit, Sol 6.2 at medium, catalogue-first search on the newest published
-  catalogue, which is pinned for all runs. A small runner, `eval/constraint_388_runs.py`, passes `RunConfig`
-  per level. It changes no scout code, prompts or shop directory. Grading uses `eval/grade_blind.py` with
-  the #460 settings. Development requests have no locked expectations, so the PASS rule is written down and
-  committed before the runs.
-- **Cost estimate:** A costs about USD 0.084 a run at 120 s, and less at shorter limits. 72 runs come to
-  **about USD 5-6**. Blind grading costs about USD 0.04 per answer (from #460), so about USD 3. **The A-only
-  total is about USD 8-9.** Adding C (72 runs at about USD 0.05, plus grading) adds about USD 6-7.
-- **Ledger budget stated beforehand:** **USD 10 for the A runs and their grading.** The runner stops when
-  the shared ledger has used USD 9 for #388. Adding C would need a further USD 7, approved separately.
-- **Time:** about 75 minutes of runs (about 45 s a run plus a 10 s gap), plus about 30 minutes of grading.
-- **Outputs:** `acceptance/scout/constraint/varied/`, with the run reports, grades, per-level tables (PASS,
-  USD per PASS, median and p90 latency, rate-limited opens, spread over the 3 repeats) and a
-  "where the recommendation changes" table.
+Design A ran on the development requests D01-D08, 3 repeats per limit, 24 runs per limit, on main `931e55e`
+(after #485 and #486). The plan approved on 1 Dec stated a ledger budget of USD 10 beforehand. It was
+followed with these changes:
+- The budget was raised from USD 10 to 14 for the third repeat, and to about 16.5 to finish grading.
+  The total was USD 10.39 settled and 5.22 uncertain.
+- One run crashed (the ledger connection was lost) and one hung. Both were repeated, and their spend is
+  counted.
+
+| Limit | PASS of 24 | Median / p90 s | USD per run | USD per PASS | PASS per repeat |
+|---|---:|---|---:|---:|---|
+| 60 s | 14 | 45.6 / 54.3 | 0.068 | 0.116 | 7 / 4 / 3 |
+| 90 s | 16 | 49.0 / 85.5 | 0.101 | 0.151 | 5 / 5 / 6 |
+| 120 s | 14 | 54.5 / 88.5 | 0.107 | 0.183 | 5 / 5 / 4 |
+
+At 60 s, A cost 37% less per run and lost no PASS on average, but its result varied more from run to run.
+The 25 s model-call limit, not the run limit, caused the slow tail. Grader agreement on these requests was low
+(κ 0.33), so differences of about 2 PASSes are noise. The details, plot and spend table are in
+[`varied/README.md`](varied/README.md).

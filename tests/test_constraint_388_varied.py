@@ -96,7 +96,7 @@ class VariedTablesTests(unittest.TestCase):
         self.assertEqual(L['120']['unstable_requests'], [])
         self.assertEqual((L['60']['research_until_s'], L['60']['final_by_s']), (31.0, 46.0))
         c = data['changes'][0]
-        self.assertEqual((c['level'], c['passes_lost']), ('60', 1))
+        self.assertEqual((c['level'], c['pass_diff']), ('60', -1))
         self.assertEqual(Decimal(c['settled_saved']), Decimal('0.08'))
         self.assertEqual(data['ungraded'], 0)
 
