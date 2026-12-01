@@ -4,13 +4,16 @@ name: Shop discovery
 # directories, team suggestions and searches, and runs each one through the admission contract
 # (app/scout/admission.py). Shops that pass are proposed on trial in a pull request; failed and unclear ones
 # get shop-review issues. Paid searches are booked in the shared ledger (weekly cap of 100).
-# Weekly on Mondays at 09:00 UTC (11:00 Beirut), well clear of the catalogue's run hours (00:50-02:45 UTC),
-# after the supervised live round of 30 Nov 2026 (#434). A scheduled round is live with the default limits.
+# Weekly on Mondays at 20:15 UTC (22:15 Beirut in winter), well clear of the catalogue's run hours
+# (00:50-02:45 UTC). A scheduled round is live with the default limits. Candidate shop pages are read on the
+# AWS demo server (#532, docs/server-reads.md), which reads only in Beirut night hours (22:00-06:00) and never
+# while ops/aws-demo/FROZEN exists or the variable SERVER_READS is "off": then the round still searches, but
+# every candidate waits for the next round. Searches and directory pages are still read from GitHub.
 # While an evaluation lock is active (`catalog_store eval-lock`), the run skips cleanly.
 # Logs and the summary show counts only: never keys or connection strings.
 on:
   schedule:
-    - cron: '0 9 * * 1'
+    - cron: '15 20 * * 1'
   workflow_dispatch:
     inputs:
       mode:
@@ -31,11 +34,13 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  id-token: write   # the demo server's short-lived AWS token (#532)
 
 jobs:
   discover:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    environment: demo   # the AWS role trusts only this environment (#532)
     concurrency:
       group: shop-discovery
       cancel-in-progress: false
@@ -51,6 +56,8 @@ jobs:
       SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
       SERPAPI_USD_PER_SEARCH: ${{ vars.SERPAPI_USD_PER_SEARCH }}
       GH_TOKEN: ${{ github.token }}
+      SERVER_READS: ${{ vars.SERVER_READS }}
+      AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -93,7 +100,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p var
           python -m app.scout.discovery --"$MODE" --max-searches "$MAX_SEARCHES" --max-collect "$MAX_COLLECT" \
-            --repo "$GITHUB_REPOSITORY" --report var/discovery-report.json
+            --repo "$GITHUB_REPOSITORY" --report var/discovery-report.json --shop-reads server
       - name: Summary
         if: always() && steps.lock.outputs.locked == 'false'
         run: |
@@ -108,6 +115,8 @@ jobs:
           print(f"- Skipped as known: {r['skipped']}; deferred to a later round: {len(r['deferred'])}")
           print(f"- Checked by the contract: {r['checked']}; outcomes: {r['outcomes']}")
           print(f"- Errors: {len(r['errors'])}")
+          for note in r.get('notes') or []:
+              print(f"- Note: {note}")
           pub = r.get('published') or {}
           if pub:
               print(f"- Pull request: {pub.get('pr')}; shop-review issues: {len(pub.get('issues', []))}")

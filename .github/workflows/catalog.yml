@@ -8,6 +8,9 @@ name: Catalogue
 # Logs and the job summary show counts only: never catalogue rows or connection strings.
 # Every shop request is booked in the shared ledger (#324). While an evaluation lock is active
 # (`catalog_store eval-lock`), both jobs skip cleanly: no run, no failure, no health alert.
+# Shops marked "github_blocked" in config/scout-shops.json refuse GitHub's runners: the AWS demo server reads
+# them while GitHub reads the rest, and their rows join this run (#532, docs/server-reads.md). Those two steps
+# are optional: if either fails, the run publishes exactly as it did before them.
 on:
   schedule:
     - cron: '47 1 * * *'
@@ -30,12 +33,14 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && format('Catalogue ({0}
 permissions:
   contents: read
   issues: write
+  id-token: write   # the server step's short-lived AWS token (#532)
 
 jobs:
   refresh:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '47 1 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    environment: demo   # the AWS role trusts only this environment (#532)
     concurrency:
       group: catalogue-refresh
       cancel-in-progress: false
@@ -104,6 +109,23 @@ jobs:
       - name: Download the latest snapshots
         if: steps.once.outputs.go == 'true'
         run: python -m app.scout.catalog_store fetch var/scout-catalog
+      - name: Start the server read of GitHub-blocked shops
+        # #532: runs on the AWS demo server (Beirut night only, never while frozen or locked), while GitHub
+        # reads the other shops below. Optional: a failure here changes nothing else in the run.
+        id: server
+        if: steps.once.outputs.go == 'true' && vars.SERVER_READS != 'off'
+        continue-on-error: true
+        env:
+          SERVER_READS: ${{ vars.SERVER_READS }}
+          AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+        run: |
+          set +e
+          job=$(python -m app.scout.server_reads nightly-start --run "${{ steps.begin.outputs.run_id }}")
+          code=$?
+          set -e
+          if [ "$code" -eq 10 ]; then echo "::notice::No server read in this run (see the log)."; exit 0; fi
+          if [ "$code" -ne 0 ]; then exit "$code"; fi
+          echo "job=$job" >> "$GITHUB_OUTPUT"
       - name: Refresh the shops
         # A shop that fails keeps its last snapshot; the report says which shops were read.
         if: steps.once.outputs.go == 'true'
@@ -114,6 +136,15 @@ jobs:
           if [ "$MODE" = "catch-up" ]; then flag="--catch-up"; fi
           mkdir -p var
           python -m app.scout.catalog refresh $flag --run "${{ steps.begin.outputs.run_id }}" > var/catalog-report.jsonl
+      - name: Add the server-read shops
+        # The server's catalogue files and report lines join this run. Checked first: a bad file changes nothing.
+        if: always() && steps.server.outputs.job != ''
+        continue-on-error: true
+        timeout-minutes: 75
+        env:
+          AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+        run: |
+          python -m app.scout.server_reads nightly-collect "${{ steps.server.outputs.job }}"             --catalog var/scout-catalog --report var/catalog-report.jsonl --wait-minutes 60
       - name: Publish the snapshots
         id: publish
         if: always() && steps.begin.outcome == 'success'
