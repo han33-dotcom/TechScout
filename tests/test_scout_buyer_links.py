@@ -105,6 +105,21 @@ def outside_handler(request: httpx2.Request) -> httpx2.Response:
         if path == '/robots.txt':
             return httpx2.Response(404, text='none')
         return httpx2.Response(302, headers={'location': 'https://seller.example/p/ch520'})
+    if host == 'busy.example':   # answers "slow down" for a long while
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        return httpx2.Response(429, headers={'retry-after': '600'}, text='slow down')
+    if host == 'cat.example':   # a category page: several products and a price range, no product data
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        return httpx2.Response(200, text='<html><head><title>Samsung phones</title></head><body><h1>Galaxy A17</h1>'
+                                         '<p>Galaxy A17 4GB/128GB and 8GB/256GB: $271 \u2013 $313</p></body></html>',
+                               headers=html)
+    if host == 'few.example':   # a product page whose text says how many are left and what is in the box
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        return httpx2.Response(200, text=jsonld_page('JBL Tune Buds', '40.00').replace(
+            'x' * 3000, 'Only 1 left in stock. In the box: JBL Tune Buds, charging case, USB-C cable.'), headers=html)
     if host == 'flaky.example':
         if path == '/robots.txt':
             return httpx2.Response(404, text='none')
@@ -451,6 +466,40 @@ class LinkRoundFourTests(BuyerLinkCase):
     def test_a_phone_spec_sheet_radiation_value_is_not_a_price(self):
         self.assertFalse(PRICE_HINT.search('SAR 1.08 W/kg (head), SAR 0.59 W/kg (body)'))
         self.assertTrue(PRICE_HINT.search('Price: SAR 1,299'))
+
+
+class LinkFollowUpTests(BuyerLinkCase):
+    """The follow-ups from the blind check (#565)."""
+
+    def test_a_shop_that_asks_to_slow_down_is_named(self):
+        record = self.run_agent('Is this a good price? https://busy.example/p/lg-24', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([(r['status'], r['error']) for r in record['buyer_links']], [('slowed', 'RATE_LIMITED')])
+        self.assertIn(t('link_slowed', host='busy.example'), record['message'])
+        self.assertNotIn(t('link_failed', host='busy.example'), record['message'])
+
+    def test_a_category_page_is_named_as_a_list_not_one_product(self):
+        record = self.run_agent('How much is the Galaxy A17 here? https://cat.example/samsung',
+                                [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([r['status'] for r in record['buyer_links']], ['list_page'])
+        self.assertIn(t('link_list_page', host='cat.example'), record['message'])
+        self.assertIn('list of products', self.provider.seen[0]['buyer_links'][0]['note'])
+
+    def test_the_label_does_not_contradict_the_stock_read_on_the_page(self):
+        def propose(data):
+            obs, variant = detail(data, 'seller.example')
+            return finish('The page you sent lists it at USD 30.00.', [claim(obs, variant_id=variant,
+                                                                              condition_quote='NewCondition')])
+        record = self.run_agent(f'Is this a good deal? {SELLER}', [propose])
+        self.assertIn('price and stock are as shown on its page', record['message'])
+        self.assertNotIn('stock have not been checked', record['message'])
+
+    def test_the_model_sees_the_text_of_the_linked_product_page(self):
+        record = self.run_agent('Is this a good deal? https://few.example/p/tune-buds', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([r['status'] for r in record['buyer_links']], ['product'])
+        page_text = self.provider.seen[0]['buyer_links'][0]['read']['page_text']
+        self.assertIn('Only 1 left in stock', page_text)
+        self.assertIn('charging case', page_text)
+        self.assertLessEqual(len(page_text), 4000)
 
 
 class LinkNoteTests(BuyerLinkCase):
