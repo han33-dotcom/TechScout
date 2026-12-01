@@ -291,6 +291,54 @@ class Commands(DirectoryCase):
         fresh.engine.dispose()
 
 
+class SourceSwitch(DirectoryCase):
+    """``shops.load()`` and friends: repo files by default, the database's directory in database mode."""
+
+    def env(self, **kw):
+        from unittest import mock
+        values = {shop_dir.SOURCE_ENV: 'database', shop_dir.DIR_ENV: str(self.dir / 'materialized'),
+                  ss.READ_ENV: f'sqlite:///{self.dir / "catalog.db"}'}
+        values.update(kw)
+        return mock.patch.dict(os.environ, {k: v for k, v in values.items() if v is not None}, clear=False)
+
+    def tearDown(self):
+        shop_dir._materialized = None
+        super().tearDown()
+
+    def test_repo_mode_reads_config_and_touches_no_database(self):
+        from unittest import mock
+        with mock.patch.dict(os.environ, {shop_dir.SOURCE_ENV: 'repo', ss.READ_ENV: 'postgresql://nowhere/x'}):
+            self.assertEqual(shop_dir.directory_dir(), ROOT / 'config')
+            self.assertEqual(shop_dir.ensure_current(), ROOT / 'config')
+            self.assertEqual(len(shop_dir.load()), len(shop_dir.load(ROOT / 'config' / 'scout-shops.json')))
+        self.assertEqual(shop_dir.DEFAULT_SOURCE, 'repo')   # until the cut-over (#556 part C)
+
+    def test_database_mode_reads_the_database_directory(self):
+        registry, evidence = write_repo(self.dir, [shop('alpha', trial=True), shop('beta', enabled=False)],
+                                        records=[record('alpha')])
+        self.shops.import_repo(registry, evidence, actor=BOT, source_commit=None)
+        with self.env():
+            listed = shop_dir.load()
+            self.assertEqual([(s.shop_id, s.trial, s.enabled) for s in listed],
+                             [('alpha', True, True), ('beta', False, False)])
+            folder = self.dir / 'materialized'
+            self.assertEqual(json.loads((folder / 'shop-admission' / 'alpha.json').read_text(encoding='utf-8')),
+                             record('alpha'))
+            # Read once per process: a change shows after a forced refresh.
+            self.shops.apply('alpha', to_status='live', reason='clean first read', actor=BOT)
+            self.assertTrue(shop_dir.load()[0].trial)
+            shop_dir.ensure_current(force=True)
+            self.assertFalse(shop_dir.load()[0].trial)
+
+    def test_database_mode_without_a_database_is_an_error(self):
+        with self.env(**{ss.READ_ENV: None}):
+            os.environ.pop(ss.READ_ENV, None)
+            with self.assertRaisesRegex(cs.StoreError, 'TECHSCOUT_CATALOG_URL is not set'):
+                shop_dir.load()
+        with self.env(**{shop_dir.SOURCE_ENV: 'git'}), self.assertRaisesRegex(ValueError, 'must be one of'):
+            shop_dir.load()
+
+
 @unittest.skipUnless(os.environ.get('TEST_DATABASE_URL', '').startswith('postgresql'),
                      'TEST_DATABASE_URL (disposable Postgres, as in CI) not set')
 class PostgresDirectory(Transitions, Import):
