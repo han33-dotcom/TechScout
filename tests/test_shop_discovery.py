@@ -444,6 +444,14 @@ class RoundTests(RoundBase):
         self.assertEqual(['passed', 'passed'], [r['outcome'] for r in rnd.results])
         self.assertNotEqual(*[r['shop_id'] for r in rnd.results])
 
+    def test_shop_reads_are_booked_in_the_weekly_discovery_reads_scope(self):
+        import app.scout.catalog as catalog_mod
+        import app.scout.catalog_refresh as cr
+        with mock.patch.object(catalog_mod, 'open_ledger', return_value=object()),                 mock.patch.object(cr, 'LedgerBooking') as booking:
+            disc.shop_web([disc.Candidate(host='shop.example', origin='https://shop.example')], 'r1')
+        self.assertTrue(booking.call_args.kwargs['discovery'])
+        self.assertFalse(booking.call_args.kwargs['catch_up'])
+
     def test_a_ledger_refusal_is_no_verdict_and_stops_shop_reads(self):
         refused = []
 

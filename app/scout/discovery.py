@@ -838,13 +838,15 @@ def source_web() -> SafeWeb:
 
 
 def shop_web(candidates: list[Candidate], round_id: str) -> SafeWeb:
-    """Admission reads of candidate shops, each booked in the shared ledger like a catalogue read (daily
-    catalogue scope, standard per-shop limits)."""
+    """Admission reads of candidate shops, each booked in the shared ledger like a catalogue read, in the
+    weekly ``discovery-reads`` scope (standard per-shop limits). The nightly catalogue can fill its daily
+    scope, which refused every read of the 30 Nov round."""
     from types import SimpleNamespace
     from app.scout.catalog import active_eval_lock, open_ledger
     from app.scout.catalog_refresh import LedgerBooking
     shops = [SimpleNamespace(shop_id=c.host.replace('.', '_'), origin=c.origin) for c in candidates]
-    booking = LedgerBooking(open_ledger(), f'discovery-{round_id}', shops, catch_up=False, lock_check=active_eval_lock)
+    booking = LedgerBooking(open_ledger(), f'discovery-{round_id}', shops, catch_up=False,
+                            lock_check=active_eval_lock, discovery=True)
     return SafeWeb(min_interval_s=2.0, per_host_cap=400, run_cap=400 * max(1, len(candidates)),
                    max_bytes=adm.COLLECT_MAX_BYTES, booker=booking)
 

@@ -30,11 +30,13 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.scout.catalog import ShopSearch, score
 from app.scout.claims import unsupported_claims
 from app.scout.language import detect, has_scope_note, t
-from app.scout.picks import budget_overshoot_note, limit_picks, picks_lines, too_many_picks
+from app.scout.order import order_note, ordered, requested_order
+from app.scout.picks import budget_overshoot_note, limit_picks, picks, picks_lines, too_many_picks
+from app.scout import scope as scope_gate
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
-                              currency_amounts)
+                              currency_amounts, hard_budget)
 from app.scout.web import SafeWeb
 
 PROMPT_VERSION = 'scout-4'
@@ -191,6 +193,7 @@ class RunResult:
     observations: list[dict] = field(default_factory=list)
     searches: list[dict] = field(default_factory=list)
     catalog: dict | None = None   # the catalogue run id and each shop's snapshot age (#305)
+    scope: dict | None = None     # the scope gate's decision on the request (#515)
 
     def public(self) -> dict:
         return dict(run_id=self.run_id, request=self.request, status=self.status, message=self.message,
@@ -198,7 +201,8 @@ class RunResult:
                     turns=self.turns, tool_calls=self.tool_calls, model_calls=self.model_calls,
                     retailer_requests=self.retailer_requests, seconds=self.seconds, spend=self.spend,
                     fallback=self.fallback, warnings=self.warnings, prompt_version=PROMPT_VERSION,
-                    observations=self.observations, searches=self.searches, catalog=self.catalog)
+                    observations=self.observations, searches=self.searches, catalog=self.catalog,
+                    scope=self.scope)
 
 
 class ScoutAgent:
@@ -227,6 +231,12 @@ class ScoutAgent:
     def run(self, request: dict) -> RunResult:
         run_id = request.get('run_id') or f'scout-{uuid.uuid4().hex[:12]}'
         start = self.clock()
+        lang = detect(request.get('text'))
+        # The scope gate (#515): code decides, before any search, whether the request is about our five
+        # categories and which asks are declined. Out-of-scope requests are answered here, with no model call.
+        gate = scope_gate.classify(request.get('text'), listed=self.scope == 'listed')
+        if gate.answer_now:
+            return out_of_scope_result(run_id, request, gate, lang, self.web.requests)
         evidence = Evidence()
         tools = Tools(self.web, self.search, evidence, extra_hosts=self.extra_hosts)
         tools.attach_terms = self.scope != 'listed'
@@ -239,6 +249,8 @@ class ScoutAgent:
             limits=dict(max_turns=self.config.max_turns,
                         note='Each turn is one model call; finish before turns run out.'),
             turns=[])
+        if not gate.in_scope:
+            data['request']['scope'] = scope_gate.model_note(gate)
         model_calls: list[dict] = []
         turns: list[dict] = []
         final: Final | None = None
@@ -311,7 +323,10 @@ class ScoutAgent:
         offers = check_offers(final, evidence, shops, request, scope=self.scope)
         # Needs requests: at most three picks, each with a reason; the rest stay as other options (#477).
         offers = limit_picks(offers, final.request_kind)
-        lang = detect(request.get('text'))
+        # Listings outside the five categories are never shown as picks, whatever the model proposed (#515).
+        outside = scope_gate.reject_outside(offers, gate)
+        if outside:
+            warnings.append('Offers outside TechScout categories were excluded: ' + '; '.join(outside))
         message = final.message
         bad = unsupported_amounts(message, offers, request, evidence)
         claims = unsupported_claims(message, offers, request, evidence, shops)
@@ -319,11 +334,11 @@ class ScoutAgent:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
         if claims:
             warnings.append(CLAIMS_WARNING + '; '.join(claims))
-        if bad or claims:
-            message = deterministic_message(final, offers, lang)
+        if bad or claims or outside:
+            message = deterministic_message(final, offers, lang, request.get('text'))
         elif too_many_picks(message, offers, final.request_kind):
             warnings.append(TOO_MANY_PICKS_WARNING)
-            message = deterministic_message(final, offers, lang)
+            message = deterministic_message(final, offers, lang, request.get('text'))
         overshoot = budget_overshoot_note(offers, request.get('text'), lang)
         if overshoot:
             message = message.rstrip() + '\n' + overshoot
@@ -337,6 +352,9 @@ class ScoutAgent:
             offers, message = [], final.question
         if status == 'offers' and not any(o.tier in ('best', 'alternative') for o in offers):
             status = 'no_match' if not offers else 'checked_unavailable'
+        scope_notes = scope_gate.notes(gate, lang)
+        if scope_notes:
+            message = message.rstrip() + '\n' + scope_notes
         spend = _spend(model_calls)
         if job is not None:
             spend['ledger_job'] = run_id
@@ -344,7 +362,14 @@ class ScoutAgent:
                          [c.model_dump() for c in final.offers], turns, tools.calls, model_calls,
                          self.web.requests, round(elapsed(), 1), spend, fallback, warnings,
                          observations=snapshot(evidence, final), searches=tools.searches,
-                         catalog=catalog_record(self.search))
+                         catalog=catalog_record(self.search), scope=gate.public())
+
+
+def out_of_scope_result(run_id: str, request: dict, gate, lang: str, requests: int = 0) -> RunResult:
+    """The answer to a request outside TechScout's scope, written by code: no search, no model call, no offers."""
+    return RunResult(run_id, request, 'out_of_scope', scope_gate.reply(gate, lang), None, [], [], [], [], [],
+                     requests, 0.0, _spend([]), warnings=['Answered by the scope gate without a search (#515).'],
+                     scope=gate.public())
 
 
 def snapshot(evidence: Evidence, final: Final) -> list[dict]:
@@ -562,26 +587,85 @@ TOO_MANY_PICKS_WARNING = ('The model summary presented more than three picks for
                           'the answer was written by code from the checked picks.')
 
 
-def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en') -> str:
+def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en',
+                          request_text: str | None = None) -> str:
+    """The answer code writes from the checked offers when the model's summary is replaced.
+
+    It keeps what such a summary answers (#512): every recommendable offer, up to ``MAX_SHOWN`` (a request for two
+    products keeps both), the order the buyer asked for (by a value read from each offer's own page), the
+    requested products that were found but are out of stock, and the near substitutes the assistant proposed
+    that the checker set aside only because they are not the product asked for, each labelled with how it
+    differs."""
     best = [o for o in offers if o.tier in ('best', 'alternative')]
+    order = requested_order(request_text)
+    lines: list[str] = []
     if not best:
-        return (t('none_confirmed', lang) + ' ' + (final.question or '')).rstrip()
-    if getattr(final, 'request_kind', None) == 'needs' and any(o.tier == 'best' for o in best):
+        lines.append((t('none_confirmed', lang) + ' ' + (final.question or '')).rstrip())
+    elif getattr(final, 'request_kind', None) == 'needs' and any(o.tier == 'best' for o in best):
         # Up to three picks with their reasons, then the other options by name and price (#477).
-        lines = [t('needs_picks', lang)] + picks_lines(offers, lang)
-        others = [o for o in best if o.tier == 'alternative'][:3]
+        chosen = picks(offers)
+        if order is not None:
+            chosen = ordered(chosen, order)
+            lines.append(t('needs_picks', lang) + ' ' + t(order.label, lang))
+        else:
+            lines.append(t('needs_picks', lang))
+        for o, line in zip(chosen, picks_lines(chosen, lang)):
+            note = order_note(o, order) if order is not None else ''
+            lines.append(line + (f'. {note}' if note else ''))
+        others = [o for o in best if o.tier == 'alternative']
+        others = (ordered(others, order) if order is not None else others)[:3]
         if others:
             lines.append(t('more_options', lang) + ' ' + '; '.join(
                 f'{o.shop}: {o.title[:60]} ({o.currency or ""} {o.price})'.replace('( ', '(')
                 if o.price is not None else f'{o.shop}: {o.title[:60]}' for o in others))
-        return '\n'.join(lines)
-    lines = []
-    for o in best[:3]:
-        amount = (f'USD {o.total} delivered' if o.total is not None
-                  else f'{o.currency or ""} {o.price} listed' if o.price is not None else 'price not published')
-        lines.append(f'- {o.shop}: {o.title} {("(" + o.variant + ")") if o.variant else ""} - {amount}'
-                     + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:3])}' if o.gaps else ''))
-    return t('checked_offers', lang) + '\n' + '\n'.join(lines)
+    else:
+        shown = ordered(best, order) if order is not None else best
+        lines.append(t('checked_offers', lang) + (' ' + t(order.label, lang) if order is not None else ''))
+        for o in shown[:MAX_SHOWN]:
+            amount = (f'USD {o.total} delivered' if o.total is not None
+                      else f'{o.currency or ""} {o.price} listed' if o.price is not None else 'price not published')
+            note = order_note(o, order) if order is not None else ''
+            lines.append(f'- {o.shop}: {o.title} {("(" + o.variant + ")") if o.variant else ""} - {amount}'
+                         + (f'. {note}' if note else '')
+                         + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:3])}' if o.gaps else ''))
+    out_of_stock = [o for o in offers if o.tier == 'unavailable'][:3]
+    if out_of_stock:
+        lines.append(t('unavailable', lang, items='; '.join(
+            f'{o.shop}: {o.title[:70]}' + (f' ({o.currency or ""} {o.price})'.replace('( ', '(')
+                                           if o.price is not None else '') for o in out_of_stock)))
+    subs = substitutes(offers, hard_budget(request_text or ''))[:3]
+    if subs:
+        lines.append(t('substitutes', lang))
+        for o in subs:
+            amount = f'{o.currency or ""} {o.price} listed'.strip() if o.price is not None else 'price not published'
+            differs = '; '.join(r['requirement'] for r in o.requirements if r.get('status') == 'unmet')
+            lines.append(f'- {o.shop}: {o.title[:90]} - {amount}. {t("differs", lang)}: {differs}'
+                         + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:2])}' if o.gaps else ''))
+    return '\n'.join(lines)
+
+
+MAX_SHOWN = 5
+
+
+def substitutes(offers: list[CheckedOffer], budget: Decimal | None = None) -> list[CheckedOffer]:
+    """Near offers the assistant proposed that were set aside only because they are not the product asked for
+    (an unmet requirement): from a directory shop, not out of stock, not over the buyer's maximum and not in a
+    condition other than new. The buyer asked what is closest; these are shown labelled, never as picks."""
+    out = []
+    for o in offers:
+        if o.tier != 'rejected' or o.identity != 'near' or o.outside_directory or o.in_stock is False:
+            continue
+        if o.condition in ('used', 'refurbished', 'open_box'):
+            continue
+        if not any(d.startswith('does not meet') for d in o.downgrades):
+            continue
+        if any(d.startswith('over the stated maximum') or d.startswith('listing says')
+               or d.startswith('the description says') for d in o.downgrades):
+            continue
+        if budget is not None and o.price is not None and (o.currency or '').upper() == 'USD' and o.price > budget:
+            continue   # "under" and "up to" are hard ceilings
+        out.append(o)
+    return out
 
 
 def fallback_final(request: dict, evidence: Evidence, leads: list[dict] | None = None) -> Final:

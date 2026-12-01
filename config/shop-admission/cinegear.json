@@ -1,0 +1,642 @@
+{
+ "contract": 2,
+ "shop_id": "cinegear",
+ "name": "Cinegear",
+ "origin": "https://cinegearme.com",
+ "provenance": "shop discovery 2026-12-01 (#434): One Souq store list, LebTech shop list",
+ "provenance_key": "discovery-2026-12-01",
+ "provenance_url": "https://onesouqlb.com/stores",
+ "checked_at": "2026-12-01T03:32:27Z",
+ "site_title": "Photo, Video , Audio , Broadcast and Drones Shop Lebanon – Cinegear Middle-East S.A.L | Cinegear Middle-East S.A.L",
+ "pages": [
+  {
+   "url": "https://cinegearme.com/",
+   "sha256": "c228f9cb96cff9c67b8d57aaec5ab9f7b3d706d95641be9f10b7a2945d26a9ff",
+   "read_at": "2026-12-01T03:32:31Z"
+  },
+  {
+   "url": "https://cinegearme.com/policies/shipping-policy",
+   "sha256": "aeccf754b411b83a20cdd66358d13e221bef624811506e3ee5ff7d996ad58d6e",
+   "read_at": "2026-12-01T03:32:37Z"
+  },
+  {
+   "url": "https://cinegearme.com/pages/shipping-policy",
+   "sha256": "e568876ef6b9deb8b818cdef427b070359ff7e08d6db23cc2487cfac2ed1dcb4",
+   "read_at": "2026-12-01T03:32:39Z"
+  },
+  {
+   "url": "https://cinegearme.com/pages/contact-us",
+   "sha256": "207339599d9b4129a8cabd52baccc756c5af16da18de8703fd11e992d1b7fc3d",
+   "read_at": "2026-12-01T03:32:43Z"
+  },
+  {
+   "url": "https://cinegearme.com/pages/pushdaddy-faq-1",
+   "sha256": "ab110b8d0d96ddd8eac02b4e9a71ae08969e7ecfa221d849a0772c5a5547a901",
+   "read_at": "2026-12-01T03:32:46Z"
+  },
+  {
+   "url": "https://cinegearme.com/pages/page-store-location",
+   "sha256": "f22a1ce2aa0c2f937088ca8098aea43474708ed1370be5360de0789f56f4574d",
+   "read_at": "2026-12-01T03:32:47Z"
+  },
+  {
+   "url": "https://cinegearme.com/pages/about-us",
+   "sha256": "c9c88d14868b942fd9af8042f6ac677e53f56ff04bd77a4cd953671528c0f3b7",
+   "read_at": "2026-12-01T03:32:49Z"
+  },
+  {
+   "url": "https://cinegearme.com/pages/store-location",
+   "sha256": "da8394a0a7820db39c1ec7ec706f1476a42b5c3fa8a3ddcd3582093e01af1c08",
+   "read_at": "2026-12-01T03:32:51Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "Beirut",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://cinegearme.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://cinegearme.com/",
+    "quote": "+961 7077 8088",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://cinegearme.com/",
+    "quote": "ps.app.goo.gl/drsBc1HW81YLsEQU6 Saint Charbel Residence, Emile Naiim Street, Beirut, Lebanon Call us at: +961 7077 8088 Email: info@cinegearme.com Store SUMMER",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://cinegearme.com/policies/shipping-policy",
+    "quote": "+961 7077 8088",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://cinegearme.com/policies/shipping-policy",
+    "quote": "ps.app.goo.gl/drsBc1HW81YLsEQU6 Saint Charbel Residence, Emile Naiim Street, Beirut, Lebanon Call us at: +961 7077 8088 Email: info@cinegearme.com Store SUMMER",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://cinegearme.com/pages/shipping-policy",
+    "quote": "+961 7077 8088",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://cinegearme.com/pages/shipping-policy",
+    "quote": "ps.app.goo.gl/drsBc1HW81YLsEQU6 Saint Charbel Residence, Emile Naiim Street, Beirut, Lebanon Call us at: +961 7077 8088 Email: info@cinegearme.com Store SUMMER",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://cinegearme.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://cinegearme.com/policies/shipping-policy",
+    "quote": "Lebanon 1 - 2 Days Delivery (Not Applicable During Weekends and Public Holidays)",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://cinegearme.com/pages/shipping-policy",
+    "quote": "Lebanon: 1 - 2 Days Delivery",
+    "kind": "lebanon",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 754,
+  "in_categories": 40,
+  "by_category": {
+   "phones": 12,
+   "laptops": 0,
+   "tablets": 0,
+   "monitors": 20,
+   "audio": 8
+  },
+  "unpriced_in_categories": 0,
+  "complete": true,
+  "items": [
+   {
+    "url": "https://cinegearme.com/products/dji-mic-3-wireless-microphone-kit-2-tx-1-rx-charging-case",
+    "title": "DJI Mic 3 Wireless Microphone Kit - (2 TX + 1 RX + Charging Case)",
+    "price": "299.00",
+    "categories": [
+     "mobile",
+     "audio solution"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/dji-mic-mini-2tx-1rx-charging-case",
+    "title": "DJI Mic Mini ( 2TX + 1RX + Charging case ) Black",
+    "price": "99.00",
+    "categories": [
+     "mobile",
+     "audio solution"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/e-image-directors-monitor-cage-with-rubber-handgrips",
+    "title": "E-Image Director's Monitor Cage with Rubber Handgrips",
+    "price": "295.00",
+    "categories": [
+     "support & grip",
+     "STAND & SUPPORT"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/m-audio-bx3bt-3-5-120w-studio-monitors-pair",
+    "title": "M-Audio BX3BT 3.5\" 120W Studio Monitors (Pair)",
+    "price": "210.00",
+    "categories": [
+     "pro audio",
+     "STUDIO MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/m-audio-bx3-graphite-3-5-20w-active-studio-monitors-pair",
+    "title": "M-Audio BX3 Graphite 3.5\" 20W Active Studio Monitors (Pair)",
+    "price": "185.00",
+    "categories": [
+     "pro audio",
+     "STUDIO MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/m-audio-bx4bt-4-5-120w-studio-monitors-pair",
+    "title": "M-Audio BX4BT 4.5\" 120W Studio Monitors (Pair)",
+    "price": "225.00",
+    "categories": [
+     "pro audio",
+     "STUDIO MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/m-audio-bx4-4-5-120w-studio-monitors-pair",
+    "title": "M-Audio BX4 4.5\" 120W Studio Monitors (Pair)",
+    "price": "210.00",
+    "categories": [
+     "pro audio",
+     "STUDIO MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/amaran-pt4c-rgb-led-pixel-tube-light-4-2-light-production-kit",
+    "title": "Amaran PT4c RGB LED Pixel Tube Light (4', 2-Light Production Kit)",
+    "price": "850.00",
+    "categories": [
+     "Lighting",
+     "AMARAN"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/amaran-pt4c-rgb-led-pixel",
+    "title": "Amaran PT4c RGB LED Pixel Tube Light (4')",
+    "price": "450.00",
+    "categories": [
+     "Lighting",
+     "AMARAN"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/amaran-pt2c-rgb-led-pixel-tube-light-2-2-light-production-kit",
+    "title": "Amaran PT2c RGB LED Pixel Tube Light (2', 2-Light Production Kit)",
+    "price": "600.00",
+    "categories": [
+     "Lighting",
+     "AMARAN"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/amaran-pt2c",
+    "title": "Amaran PT2c RGB LED Pixel Tube Light (2')",
+    "price": "300.00",
+    "categories": [
+     "Lighting",
+     "AMARAN"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/amaran-pt1c",
+    "title": "Amaran PT1c RGB LED Pixel Tube Light (1')",
+    "price": "125.00",
+    "categories": [
+     "Lighting",
+     "AMARAN"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/hollyland-solidcom-c1-pro-8s-full-duplex-wireless-intercom-system-with-8-headsets-1-9-ghz",
+    "title": "Hollyland Solidcom C1 Pro-8S Full-Duplex Wireless Intercom System with 8 Headsets (1.9 GHz)",
+    "price": "2750.00",
+    "categories": [
+     "pro audio",
+     "intercom"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://cinegearme.com/products/hollyland-6-person-noise-cancelling-intercom-headset-full-duplex-system",
+    "title": "Hollyland 6-person Noise Cancelling Intercom Headset Full Duplex System",
+    "price": "2000.00",
+    "categories": [
+     "pro audio",
+     "intercom"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://cinegearme.com/products/hollyland-syscom-1000t-8b-full-duplex-intercom-system-with-eight-beltpacks-and-headsets",
+    "title": "Hollyland Syscom 1000T-8B Full-Duplex Intercom System with Eight Beltpacks and Headsets",
+    "price": "6450.00",
+    "categories": [
+     "pro audio",
+     "intercom"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://cinegearme.com/products/hollyland-solidcom-c1-6s-full-duplex-wireless-dect-intercom-system-with-6-headsets-1-9-ghz",
+    "title": "Hollyland Solidcom C1-6S Full-Duplex Wireless DECT Intercom System with 6 Headsets (1.9 GHz)",
+    "price": "1750.00",
+    "categories": [
+     "pro audio",
+     "intercom"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://cinegearme.com/products/sennheiser-ek-iem-g4-stereo-bodypack-receiver-with-ie-4-earphones",
+    "title": "Sennheiser EK IEM G4 Stereo Bodypack Receiver with IE 4 Earphones",
+    "price": "599.00",
+    "categories": [
+     "pro audio",
+     "sennheiser"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://cinegearme.com/products/sennheiser-ew-iem-g4-wireless-monitor-system",
+    "title": "Sennheiser ew IEM G4 Wireless Monitor System",
+    "price": "1200.00",
+    "categories": [
+     "pro audio",
+     "sennheiser"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/dji-remote-monitor-expansion-plate-sdi-hdmi-dc-in",
+    "title": "DJI Remote Monitor Expansion Plate (SDI/HDMI/DC-IN)",
+    "price": "399.00",
+    "categories": [
+     "ACCESSORIES",
+     "ADAPTER & MOUNTS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/dji-high-bright-remote-monitor-rx-monitor-for-dji-transmission",
+    "title": "DJI High-Bright Remote Monitor (RX Monitor for DJI Transmission)",
+    "price": "1425.00",
+    "categories": [
+     "studio & production",
+     "TRANSMISSION"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/dji-osmo-mobile-6",
+    "title": "DJI Osmo Mobile 6 BLACK",
+    "price": "150.00",
+    "categories": [
+     "mobile",
+     "MOBILE STABILISER"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/dji-osmo-mobile-6-platinum-gray",
+    "title": "DJI Osmo Mobile 6 - Platinum Gray",
+    "price": "150.00",
+    "categories": [
+     "mobile",
+     "MOBILE STABILISER"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/eizo-coloredge-cg279x-27-16-9-hardware-calibration-hdr-ips-monitor",
+    "title": "EIZO ColorEdge CG279X 27\" 16:9 Hardware Calibration HDR IPS Monitor",
+    "price": "2700.00",
+    "categories": [
+     "ACCESSORIES",
+     "MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/eizo-coloredge-cs2731-27-16-9-wide-gamut-ips-monitor",
+    "title": "EIZO ColorEdge CS2731 27\" 16:9 Wide Gamut IPS Monitor",
+    "price": "1450.00",
+    "categories": [
+     "ACCESSORIES",
+     "MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/atomos-7-shogun-ultra-monitor-recorder",
+    "title": "Atomos 7\" Shogun Ultra Monitor-Recorder",
+    "price": "1299.00",
+    "categories": [
+     "ACCESSORIES",
+     "MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/atomos-ninja-5-2-4k-hdmi-recording-monitor",
+    "title": "Atomos Ninja 5.2\" 4K HDMI Recording Monitor",
+    "price": "749.00",
+    "categories": [
+     "ACCESSORIES",
+     "MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/atomos-shogun-connect-7-network-connected-hdr-video-monitor-recorder-8kp30-4kp120",
+    "title": "Atomos Ninja Ultra",
+    "price": "850.00",
+    "categories": [
+     "ACCESSORIES",
+     "MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/atomos-shinobi-7-4k-hdmi-sdi-monitor",
+    "title": "Atomos Shinobi 7\" 4K HDMI/SDI Monitor",
+    "price": "759.00",
+    "categories": [
+     "ACCESSORIES",
+     "MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/rode-nth-100m-professional-over-ear-headset-black",
+    "title": "RODE NTH-100M Professional Over-Ear Headset (Black)",
+    "price": "245.00",
+    "categories": [
+     "pro audio",
+     "audio solution"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://cinegearme.com/products/rode-nth-100-professional-closed-back-over-ear-headphones-black",
+    "title": "RODE NTH-100 Professional Closed-Back Over-Ear Headphones (Black)",
+    "price": "205.00",
+    "categories": [
+     "pro audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://cinegearme.com/products/smallrig-monitor-mounting-support-for-dji-rs-2-rsc-2-rs-3-rs-3-pro-rs-3-mini-3026b",
+    "title": "SmallRig Monitor Mounting Support for DJI RS 2 / RSC 2 / RS 3 / RS 3 Pro /RS 3 mini 3026B",
+    "price": "44.00",
+    "categories": [
+     "ACCESSORIES",
+     "SMALLRIG"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/dji-mic-wireless-microphone-kit",
+    "title": "DJI Mic 2 Wireless Microphone Kit - (2 TX + 1 RX + Charging Case)",
+    "price": "280.00",
+    "categories": [
+     "mobile",
+     "audio solution"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/canon-xa55-uhd-4k30-camcorder-with-dual-pixel-autofocus",
+    "title": "Canon XA55 UHD 4K30 Camcorder with Dual-Pixel Autofocus",
+    "price": "2800.00",
+    "categories": [
+     "CAMERAS",
+     "PROFESSIONAL"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/blackmagic-design-multiview-16",
+    "title": "Blackmagic Design MultiView 16",
+    "price": "2275.00",
+    "categories": [
+     "accessorie",
+     "monitor"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/atomos-sumo-19-hdr-monitor-recorder",
+    "title": "Atomos Sumo 19\" HDR Monitor Recorder",
+    "price": "2150.00",
+    "categories": [
+     "ACCESSORIES",
+     "MONITORS",
+     "VIDEO RECORDER"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/blackmagic-design-video-assist-7-12g-sdi-hdmi-hdr-recording-monitor",
+    "title": "Blackmagic Design Video Assist 7\" 12G - SDI/HDMI HDR Recording Monitor",
+    "price": "1100.00",
+    "categories": [
+     "ACCESSORIES",
+     "monitor"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/atomos-atomx-cast-for-ninja-v-ninja-v",
+    "title": "Atomos AtomX CAST for Ninja V & Ninja V+",
+    "price": "450.00",
+    "categories": [
+     "ACCESSORIES",
+     "MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/astera-set-of-8-ax1-with-charging-case",
+    "title": "Astera Set of 8 AX1 with Charging Case- PIXEL TUBE KIT-",
+    "price": "4999.00",
+    "categories": [
+     "Lighting",
+     "astera led"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://cinegearme.com/products/m-audio-bx5-d3-5-2-way-100w-powered-studio-monitor-single",
+    "title": "M-Audio BX5 D3 5\" 2-Way 100W Powered Studio Monitor (Single)",
+    "price": "200.00",
+    "categories": [
+     "pro audio",
+     "STUDIO MONITORS"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://cinegearme.com/products/sennheiser-hd-200-pro-monitoring-headphones",
+    "title": "Sennheiser HD 200 Pro Monitoring Headphones",
+    "price": "89.00",
+    "categories": [
+     "pro audio",
+     "sennheiser"
+    ],
+    "category": "audio"
+   }
+  ],
+  "sample": [
+   {
+    "url": "https://cinegearme.com/products/dji-mic-3-wireless-microphone-kit-2-tx-1-rx-charging-case",
+    "title": "DJI Mic 3 Wireless Microphone Kit - (2 TX + 1 RX + Charging Case)"
+   },
+   {
+    "url": "https://cinegearme.com/products/dji-mic-mini-2tx-1rx-charging-case",
+    "title": "DJI Mic Mini ( 2TX + 1RX + Charging case ) Black"
+   },
+   {
+    "url": "https://cinegearme.com/products/e-image-directors-monitor-cage-with-rubber-handgrips",
+    "title": "E-Image Director's Monitor Cage with Rubber Handgrips"
+   },
+   {
+    "url": "https://cinegearme.com/products/m-audio-bx3bt-3-5-120w-studio-monitors-pair",
+    "title": "M-Audio BX3BT 3.5\" 120W Studio Monitors (Pair)"
+   },
+   {
+    "url": "https://cinegearme.com/products/m-audio-bx3-graphite-3-5-20w-active-studio-monitors-pair",
+    "title": "M-Audio BX3 Graphite 3.5\" 20W Active Studio Monitors (Pair)"
+   }
+  ],
+  "readable_sample": 0,
+  "listing_pages": 4
+ },
+ "errors": [
+  "https://cinegearme.com/pages/contact: HTTP_4XX"
+ ],
+ "discovery": {
+  "sources": [
+   "onesouq",
+   "lebtech"
+  ],
+  "refs": [
+   {
+    "source": "onesouq",
+    "ref": "https://onesouqlb.com/stores"
+   },
+   {
+    "source": "lebtech",
+    "ref": "https://lebtechlb.com/shops"
+   }
+  ]
+ },
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "priced products by category: phones 12, monitors 20, audio 8; 40 in the categories that count (each needs at least 5; the shop needs 15); recounted from the priced items in the record (at most 25 kept per category)",
+    "by_category": {
+     "phones": 12,
+     "laptops": 0,
+     "tablets": 0,
+     "monitors": 20,
+     "audio": 8
+    }
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, domain, id, name and phone are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}
