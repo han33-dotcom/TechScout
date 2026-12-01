@@ -77,8 +77,9 @@ thread cannot forcibly terminate a remote request already dispatched.
 
 No buyer controller is installed on main. The earlier controllers (`app.buyer_flow:run` and the
 single shopping agent) were retired and remain inspectable at the `baseline/pre-scout` tag. The
-[scout agent](scout-agent.md) currently runs standalone (`python -m app.scout.server`). Once it
-passes its evaluation it will be connected through this worker:
+[scout agent](scout-agent.md) runs as the hosted scout page (`python -m app.scout.server`), which is the
+product. This worker belongs to the retired flow and is not extended (decision of 1 Dec 2026); a
+controller would be connected with:
 
 ```text
 python -m app.run_worker --controller <module:function>

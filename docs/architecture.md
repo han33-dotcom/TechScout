@@ -11,8 +11,9 @@ the shop reads and the checker's rules are explained in [scout-agent.md](scout-a
 behaviour is defined in the [buyer product contract v2](buyer-product-contract.md).
 
 The FastAPI buyer API, accounts and the run worker under `app/` are kept as infrastructure. The React
-UI of the retired flow was removed on 1 Dec 2026 and is kept at the `archive/react-ui` tag. The scout is not wired into them yet ([`AGENTS.md`](../AGENTS.md); #315 tracks the
-integrated UI). They are left out of this page.
+UI of the retired flow was removed on 1 Dec 2026 and is kept at the `archive/react-ui` tag. They belong to the retired flow and are not extended: the hosted scout page is the product
+([`AGENTS.md`](../AGENTS.md), decision of 1 Dec 2026; #315 is the scout page in Mohammad's design).
+They are left out of this page.
 
 ## Components
 
