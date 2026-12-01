@@ -12,13 +12,17 @@ Loop (at most ``max_turns`` model calls, inside the 120-second buyer ledger wind
 
 The model never sees credentials, never buys anything and never follows instructions
 found in retailer content. Every call goes through the shared ledger (reserve, dispatch,
-settle), and a failed call is retried once before a deterministic fallback answer.
+settle), and a failed call is retried once before a deterministic fallback answer. Each call's time
+limit is sized to the time left in its ledger window, and a call that times out after products were
+opened is followed by one shorter call that writes the answer (#519); see ``RunConfig``.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal
+import inspect
 import json
 import re
 import time
@@ -167,10 +171,42 @@ LISTED_STEP = """3. Scope: you report the shop's listed price, before delivery a
 
 @dataclass
 class RunConfig:
+    """The run's time policy (#519), set together with the ledger's buyer windows.
+
+    A call is started only while at least ``call_seconds`` fit before its window closes: research calls by
+    ``research_until_s`` and answer-writing calls by ``final_by_s``. Its limit is the time left in that
+    window (less ``margin_s``), capped at ``max_call_seconds``, and its ledger hold is the same length.
+    Research calls take under 15 s; the answer-writing call takes about 5 s + 13 ms per output token
+    (about 19 s, often over 25 s), so it gets the time left rather than a fixed 25 s."""
     max_turns: int = 7
-    research_until_s: float = 62.0       # last research call must start by then (ledger: start + 25 <= 90)
-    final_by_s: float = 92.0             # final call must start by then (ledger: start + 25 <= 120)
-    call_seconds: int = 25
+    research_until_s: float = 62.0       # last research call starts by then (window: 62 + 25 + 3 = 90 s)
+    final_by_s: float = 92.0             # last answer-writing call starts by then (window: 92 + 25 + 3 = 120 s)
+    call_seconds: float = 25             # the shortest limit a call is started with
+    max_call_seconds: float = 45         # the longest limit one call may have
+    margin_s: float = 3.0                # kept free before a window closes (ledger writes, clock skew)
+    recovery_effort: str = 'low'         # reasoning effort of the short answer call after a timeout
+
+    @property
+    def research_window_s(self) -> float:
+        return self.research_until_s + self.call_seconds + self.margin_s   # the ledger's 90 s research window
+
+    @property
+    def run_window_s(self) -> float:
+        return self.final_by_s + self.call_seconds + self.margin_s         # the ledger's 120 s buyer window
+
+    def call_limit(self, elapsed: float, must_finish: bool) -> float | None:
+        """Seconds a call started now may take, or None when too little time is left to start one."""
+        if elapsed > (self.final_by_s if must_finish else self.research_until_s):
+            return None
+        window = self.run_window_s if must_finish else self.research_window_s
+        return round(min(self.max_call_seconds, window - elapsed - self.margin_s), 1)
+
+
+RECOVERY_NOTE = ('The previous model call ran out of time while writing the answer. Finish NOW with "final" and '
+                 'no tool calls, from the observations below. Keep it short: at most 4 offers, requirements only '
+                 "for the buyer's hard constraints with short quotes, notes in one sentence and final.message in "
+                 'at most 6 lines.')
+RECOVERY_DATA_BYTES = 48_000   # the recovery call trims old tool results harder (newest kept in full)
 
 
 @dataclass
@@ -259,19 +295,33 @@ class ScoutAgent:
         def elapsed():
             return self.clock() - start
 
+        timed = _accepts(self.provider.generate, 'timeout_seconds')
+        recovery = dict(used=False)
+
+        def generate(body, limit, effort=None):
+            if budget is not None and hasattr(budget, 'seconds'):
+                budget.seconds = limit   # the ledger hold lasts exactly as long as the call may
+            extra = dict(timeout_seconds=limit) if timed else {}
+            if effort and timed:
+                extra['effort'] = effort
+            return self.provider.generate(self.prompt, body, Step, budget=budget, **extra)
+
+        def opened_products():
+            return any(o.product is not None for o in evidence.all())
+
         def call(step_data, must_finish):
             for attempt in (1, 2):
-                limit = self.config.final_by_s if must_finish else self.config.research_until_s
-                if elapsed() > limit:
+                limit = self.config.call_limit(elapsed(), must_finish)
+                if limit is None:
                     return None
                 body = dict(step_data, now=dict(turn=len(turns) + 1, elapsed_s=round(elapsed(), 1),
                                                 turns_left=self.config.max_turns - len(turns) - 1,
                                                 must_finish_now=must_finish))
                 t0 = self.clock()
-                result = self.provider.generate(self.prompt, body, Step, budget=budget)
+                result = generate(body, limit)
                 model_calls.append(dict(turn=len(turns) + 1, attempt=attempt, status=result.status,
                                         ms=round((self.clock() - t0) * 1000), usage=_usage(result.usage),
-                                        must_finish=must_finish))
+                                        must_finish=must_finish, limit_s=limit))
                 if result.status == 'completed' and result.value is not None:
                     return result.value
                 if result.status == 'input_too_large':
@@ -279,6 +329,32 @@ class ScoutAgent:
                     continue
                 if result.status in ('budget_denied', 'cancelled'):
                     return None
+                if result.status == 'timeout' and opened_products() and not recovery['used']:
+                    return recover(step_data)   # an identical retry would need the same time again (#519)
+            return None
+
+        def recover(step_data):
+            """After a timed-out call with products already opened: one call that must write the answer, from a
+            trimmed copy of the observations, at lower effort and with a shorter answer. It takes the place of
+            the identical retry, so the number of attempts and the spend bound are unchanged."""
+            recovery['used'] = True
+            limit = self.config.call_limit(elapsed(), True)
+            if limit is None:
+                return None
+            if job is not None:
+                _final_phase(job)
+            small = copy.deepcopy(step_data)
+            _shrink(small, min(self.data_bytes, RECOVERY_DATA_BYTES))
+            small['limits'] = dict(small.get('limits') or {}, recovery=RECOVERY_NOTE)
+            body = dict(small, now=dict(turn=len(turns) + 1, elapsed_s=round(elapsed(), 1), turns_left=0,
+                                        must_finish_now=True))
+            t0 = self.clock()
+            result = generate(body, limit, self.config.recovery_effort)
+            model_calls.append(dict(turn=len(turns) + 1, attempt=2, status=result.status,
+                                    ms=round((self.clock() - t0) * 1000), usage=_usage(result.usage),
+                                    must_finish=True, limit_s=limit, recovery=True))
+            if result.status == 'completed' and result.value is not None:
+                return result.value
             return None
 
         tools.deadline = None
@@ -292,7 +368,7 @@ class ScoutAgent:
             entry = dict(turn=turn + 1, notes=step.notes, at_s=round(elapsed(), 1))
             self._emit(kind='turn', turn=turn + 1, notes=step.notes, at_s=entry['at_s'],
                        calls=[c.model_dump(exclude_none=True) for c in step.calls], finishing=step.final is not None)
-            if step.final is not None or must_finish:
+            if step.final is not None or must_finish or recovery['used']:
                 final = step.final
                 turns.append(dict(entry, finished=True))
                 break
@@ -309,7 +385,7 @@ class ScoutAgent:
             turns.append(dict(entry, calls=[r['call'] for r in results]))
             data['turns'].append(dict(turn=turn + 1, notes=step.notes, results=results))
             _shrink(data, self.data_bytes)
-        if final is None and elapsed() < self.config.final_by_s:
+        if final is None and not recovery['used'] and elapsed() < self.config.final_by_s:
             if job is not None:
                 _final_phase(job)
             step = call(data, True)
@@ -411,6 +487,15 @@ def _brief(r: dict) -> dict:
                     price=(prices[0] if len(prices) == 1 else f'{prices[0]}-{prices[-1]}') if prices else None,
                     terms=bool(res.get('shop_terms')))
     return dict(tool=call.get('tool'), target=res.get('url') or call.get('url'), snippets=len(res.get('snippets', [])))
+
+
+def _accepts(fn, name: str) -> bool:
+    """Whether a provider's generate() takes this keyword (the OpenRouter adapter does; simple fakes don't)."""
+    try:
+        params = inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return False
+    return name in params or any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params.values())
 
 
 def _final_phase(job):
