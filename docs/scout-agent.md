@@ -98,6 +98,22 @@ the daily job (#304) builds on; it is posted on #304. Each shop is read from its
   sitemap `lastmod` changed since the previous file, then pages never read, then the oldest seventh of the
   rest, within 3,000 page reads per shop. The JSON listings are read in full in both modes. Rows that were
   not read again keep their old `read_at`; URLs that left a fully read sitemap, or answer 404, are dropped.
+- **The nightly run only refreshes** (#538). A sitemap shop whose first read is unfinished (no file yet, a
+  catch-up pass still open, or more than 300 pages never read) is skipped at night with no request: status
+  `skipped` with `catch_up_pending`, its last file carried over, not fresh. The **catch-up job**
+  (`app/scout/catalog_catchup.py`, the `Catalogue catch-up` workflow, several times a day) reads those
+  shops one at a time at the normal per-shop limits, open passes first, and stops each shop when its pass
+  is complete. It publishes what it read as its own catalogue run (mode and trigger `catch-up`), booked
+  in the ledger's weekly catch-up allowance. `CATCH_UP_SKIP` (comma-separated ids) leaves shops alone.
+- **Per-shop allowances** (#538, `app/scout/catalog_budget.py`). Each shop books at most what its own plan
+  needs, up to a fixed per-shop ceiling, so one shop cannot starve another; the ledger's daily cap is the
+  sum of the ceilings plus 10%, worked out from `config/scout-shops.json`. See
+  [shared accounting](shared-accounting.md).
+- **Honest status** (#538). A file written by a run that did not finish the shop (a save mid-run, a budget,
+  error or lock stop, an unfinished catch-up pass) is marked `partial`, keeps the `fetched_at` of the last
+  complete read (none if there never was one) and records `read_until`. Buyer search judges freshness by
+  `fetched_at`, so such a file is never taken for a fresh one, and the store marks it not fresh. A shop that
+  failed because the ledger could not be reached is retried once at the end of the run.
 - Every request goes through `SafeWeb`, one request every 2 s per shop with all shops in parallel. A
   refused "slow down" retry is followed by a pause of 30 s that doubles up to 10 minutes (or the shop's rest
   time). After six pauses the shop is reported `rate_limited`. A bot challenge, or three 403s in a row, stops
@@ -106,9 +122,8 @@ the daily job (#304) builds on; it is posted on #304. Each shop is read from its
   `RATE_LIMITED`, reads nothing on that host meanwhile, and asks again after 30 s. Timeouts and network
   failures are handled the same way under their own codes. In #272, rate-limited Shopify shops had their
   robots.txt cached as "disallow all" for the run and were reported as `NO_INDEX`.
-- Request counts per shop are reported in the `requests` field. The shared ledger is not used:
-  its maintenance profile allows 300 fetches and 30 minutes a day, which is too small for a catalogue
-  refresh (see #303).
+- Request counts per shop are reported in the `requests` field. Every request is booked in the shared
+  ledger first (#324); each report line also gives `ledger_booked`, `allowance` and `ceiling`.
 - Search results from the catalogue are leads only. An offer shown to a buyer still comes from a page read
   in that run.
 
@@ -230,7 +245,8 @@ From the repository root, in a PowerShell window where `Use-TechScoutLive.ps1` h
 
 ```text
 python -m app.scout.catalog refresh          # daily: priced catalogue for every enabled shop (free; 2 s a page)
-python -m app.scout.catalog refresh --catch-up   # one-time: read every product page once (hours)
+python -m app.scout.catalog refresh --catch-up   # read every product page once (hours); normally the catch-up job
+python -m app.scout.catalog_catchup plan         # which shops wait for their first read, in order
 python -m app.scout.terms refresh            # daily: shop delivery/VAT/address terms (about 6 model calls)
 python -m app.scout "New black Sony WH-CH520 headphones, cheapest delivered to Batroun" --destination Batroun
 python -m app.scout.server                   # local demo page at http://127.0.0.1:8010
@@ -248,7 +264,10 @@ catalogue database on Neon, separate from the ledger. Each run downloads the lat
 (`app/scout/catalog_store.py`: gzip-compressed, SHA-256 of the exact file, row and priced counts), runs
 the health checks and deletes runs older than 7 days. A shop that fails keeps its last snapshot,
 marked not fresh, with its own `fetched_at`. Pinned runs (eval locks) and each shop's newest snapshot
-are never pruned.
+are never pruned. Only enabled shops of `config/scout-shops.json` are published and fetched as the latest
+catalogue: a disabled shop (lebtech) is recorded `retired` in the run and its leftover snapshots drop out
+of `fetch` (#538). The 01:47 UTC backup runs when the timer's run started and failed (never finished, or
+nothing fresh); it skips only when today's automatic run succeeded.
 
 To work from the shared catalogue instead of reading the shops yourself, set `TECHSCOUT_CATALOG_URL`
 to your read-only login and run:
@@ -266,12 +285,14 @@ came from in `var/scout-catalog/_snapshot.json`. The writer login alone can `pub
 **Health alerts** (`app/scout/catalog_health.py`) are comments on the pinned issue labelled
 `catalogue-health`: a shop that ended failed or rate-limited (`read_status`), priced rows under 70% of
 the shop's 7-day median of priced rows (`row_count`; unpriced rows are not counted, #375), a priced share more than 20 points under its median
-(`priced_share`), and a scheduled run not finished by 06:00 Beirut (`run_deadline`, checked by the
-workflow's 04:15 UTC watchdog). Each comment carries one JSON line, the contract the repair agent
+(`priced_share`), a scheduled run not finished by 06:00 Beirut (`run_deadline`, checked by the
+workflow's 04:15 UTC watchdog), shops the ledger cut off (`budget`, one alert naming them all, #538) and a
+week's catch-up allowance run out with shops still queued (`catch_up_budget`, from the catch-up job). Each comment carries one JSON line, the contract the repair agent
 (#311) reads: `{"shop_id", "check", "value", "run_id"}`, where `shop_id` is null for the whole run.
 An alert already on the issue for the same shop, check and run is not posted again. Only shops read this
-run (status `ok`) are judged on size and share: a shop skipped by `nightly_refresh: false`, stopped by
-its budget or the evaluation lock, or failed raises at most `read_status`. A live shop the refresh was
+run (status `ok`, not partial) are judged on size and share: a shop skipped by `nightly_refresh: false`
+or left to the catch-up job raises nothing, one stopped by the evaluation lock or failed raises at most
+`read_status`, and budget cuts are named in the `budget` alert. A live shop the refresh was
 killed in before it wrote its report line (a step timeout or cancelled job) raises `read_status` with
 value `not in report` (#408); shops the nightly run does not read (disabled or `nightly_refresh: false`)
 do not.

@@ -15,7 +15,16 @@ check              alert when                                                   
 ``run_deadline``   the scheduled run had not finished by 06:00 Beirut                  finish time, or
                                                                                        "unfinished" /
                                                                                        "not started"
+``budget``         the ledger cut shops off in this run: the calculated daily cap      how many shops
+                   or a shop's own nightly allowance ran out (#538); the comment       were cut off
+                   names every shop cut off and why
+``catch_up_budget``  the week's catch-up allowance ran out with shops still queued     how many shops
+                   (posted by the catch-up job, ``app.scout.catalog_catchup``)         are still queued
 =================  ==================================================================  ================
+
+A shop cut off by the budget appears in the one ``budget`` alert, not in a ``read_status`` alert of its own.
+A shop the nightly run skipped because its first read is unfinished (``catch_up_pending``, #538) or because
+``nightly_refresh`` is off is not an alert: the catch-up job reads the first, and the run summary lists both.
 
 Only a shop read this run (status ``ok``, a fresh snapshot) is judged on size and price share. A shop
 skipped by the nightly run (``nightly_refresh: false``, #364), stopped by its budget (``budget``) or by
@@ -41,9 +50,12 @@ Commands::
 
     python -m app.scout.catalog_health check --run <run_id>   after publish
     python -m app.scout.catalog_health deadline               the 06:00 Beirut watchdog
-    python -m app.scout.catalog_health automatic-today        exit 4 when today's automatic run exists
+    python -m app.scout.catalog_health automatic-today        exit 4 when today's automatic run succeeded
 
-An automatic run has trigger ``schedule``: GitHub's cron or the outside timer (#372).
+An automatic run has trigger ``schedule``: GitHub's cron or the outside timer (#372). ``automatic-today``
+counts only an automatic run that finished and published at least one fresh shop (#538): a run that started
+and failed (never finished, abandoned, or nothing fresh) lets the 01:47 backup go ahead. Runs of the refresh
+job never overlap (one concurrency group), so an unfinished run seen by the backup has died.
 
 Alerts are posted with ``GITHUB_TOKEN`` to ``GITHUB_REPOSITORY``; without a token they are only
 printed. An alert already on the issue (same shop, check and run) is not posted again.
@@ -62,14 +74,16 @@ import urllib.parse
 import urllib.request
 
 from app.scout import shops as shop_dir
-from app.scout.catalog_store import CatalogStore, NOT_IN_REPORT, StoreError, as_utc, redact, utcnow, ENV
+from app.scout.catalog_store import (CatalogStore, NOT_IN_REPORT, RETIRED, StoreError, as_utc, is_abandoned, is_fresh,
+                                     redact, utcnow, ENV)
 
 LABEL = 'catalogue-health'
 ROW_SHARE = 0.70          # priced rows under 70% of the 7-day median
 PRICED_DROP = 20.0        # priced share down by more than 20 points
 WINDOW = timedelta(days=7)
 DEADLINE = time(6, 0)     # Beirut wall-clock time
-OK_STATUSES = {'ok', 'skipped'}
+OK_STATUSES = {'ok', 'skipped', RETIRED}
+BUDGET_STATUS = 'budget'
 ALREADY_RAN_EXIT = 4      # `automatic-today`: today's automatic run already exists
 
 try:
@@ -170,10 +184,13 @@ def check_run(store: CatalogStore, run_id: str, *, directory: list | None = None
             continue
         s = run['shops'][shop_id]
         status = str(s.get('status', '')).lower()
-        if status and status not in OK_STATUSES and status != NOT_IN_REPORT:
+        if status and status not in OK_STATUSES and status not in (NOT_IN_REPORT, BUDGET_STATUS):
             why = f" Reason: {s['reason']}." if s.get('reason') else ''
             alerts.append(Alert(shop_id, 'read_status', status, run_id,
                                 f'The shop ended the run with status `{status}`.{why}'))
+    cut = budget_alert(run)
+    if cut is not None:
+        alerts.append(cut)
     base = baseline(store, run)
     for snap in store.snapshots(run_id=run_id):
         b = base.get(snap.shop_id)
@@ -199,15 +216,46 @@ def check_run(store: CatalogStore, run_id: str, *, directory: list | None = None
     return alerts
 
 
-def automatic_run_today(store: CatalogStore, now: datetime | None = None) -> dict | None:
-    """Today's (Beirut date) automatic run, started or finished, or None.
+def budget_alert(run: dict) -> Alert | None:
+    """One ``budget`` alert naming every shop the ledger cut off in this run (status ``budget``), or None."""
+    cut = {sid: s for sid, s in run['shops'].items() if str(s.get('status', '')).lower() == BUDGET_STATUS}
+    if not cut:
+        return None
+    from app.scout.catalog_budget import daily_cap
+    lines = '\n'.join(f"- `{sid}`: {str(s.get('reason') or 'no reason recorded')[:200]}" for sid, s in sorted(cut.items()))
+    return Alert(None, 'budget', len(cut), run['run_id'],
+                 f'The shared ledger cut off {len(cut)} shop(s) in this run. The calculated daily cap is '
+                 f'{daily_cap():,} requests; each shop may also book at most its own nightly allowance (#538). '
+                 f'Shops cut off:\n\n{lines}\n\nTheir partial files were published, not fresh, with their last '
+                 'complete read time.')
 
-    The outside timer (#372) and GitHub's backup cron both start automatic runs; the second one skips."""
+
+def catch_up_budget_alert(week: str, queued: list[str], run_id: str | None = None) -> Alert:
+    """The week's catch-up allowance ran out with shops still waiting for their first read (#538)."""
+    from app.scout.catalog_budget import CATCH_UP_WEEKLY
+    names = ', '.join(f'`{s}`' for s in queued)
+    return Alert(None, 'catch_up_budget', len(queued), run_id,
+                 f'The catch-up allowance of week {week} ({CATCH_UP_WEEKLY:,} requests) ran out with '
+                 f'{len(queued)} shop(s) still queued: {names}. They are read when the next week starts, or '
+                 'sooner if the allowance is raised in app/scout/catalog_budget.py.')
+
+
+def succeeded(run: dict) -> bool:
+    """A run that finished, was not abandoned and published at least one fresh shop."""
+    return (run['finished_at'] is not None and not is_abandoned(run)
+            and any(is_fresh(s) and s.get('published', True) for s in run['shops'].values()))
+
+
+def automatic_run_today(store: CatalogStore, now: datetime | None = None) -> dict | None:
+    """Today's (Beirut date) automatic run that succeeded, or None.
+
+    The outside timer (#372) and GitHub's backup cron both start automatic runs; the second one skips when the
+    first succeeded. A started run that failed (#538) does not count, so the backup goes ahead."""
     now = as_utc(now) or utcnow()
     today = now.astimezone(BEIRUT).date()
     todays = [r for r in store.runs(since=beirut_midnight(now)) if r['trigger'] == 'schedule'
-              and r['started_at'].astimezone(BEIRUT).date() == today]
-    return todays[-1] if todays else None   # runs() lists newest first: the day's first run
+              and r['started_at'].astimezone(BEIRUT).date() == today and succeeded(r)]
+    return todays[-1] if todays else None   # runs() lists newest first: the day's first good run
 
 
 def check_deadline(store: CatalogStore, now: datetime | None = None) -> list[Alert]:
@@ -328,7 +376,7 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None, githu
     p = sub.add_parser('deadline')
     p.add_argument('--issue', type=int)
     p.add_argument('--dry-run', action='store_true')
-    sub.add_parser('automatic-today', help=f'exit {ALREADY_RAN_EXIT} when today\'s automatic run already exists')
+    sub.add_parser('automatic-today', help=f'exit {ALREADY_RAN_EXIT} when today\'s automatic run already succeeded')
     args = parser.parse_args(argv)
     url = None
     try:

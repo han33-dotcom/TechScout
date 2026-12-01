@@ -138,30 +138,47 @@ index on `accounting_entries.created`. Dedicated ledgers get the same index from
 missing indexes. Without the index the ledger still works, but last-minute shop counts get slower
 as catalogue entries grow.
 
-- **Jobs.** `catalog refresh --run ID` opens one job per shop per run, `catalogue:<run>:<shop_id>`,
-  through `Ledger.open_catalogue(job_id, catch_up=...)`. Catalogue jobs cannot `reserve()`.
+- **Jobs.** `catalog refresh --run ID` and the catch-up job open one job per shop per run,
+  `catalogue:<run>:<shop_id>`, through `Ledger.open_catalogue(job_id, catch_up=...)`. Catalogue jobs cannot
+  `reserve()`.
 - **Entries.** Every request (robots.txt, sitemaps, listing and product pages, redirects) needs one
   `accounting_entries` row with status `booked` before it is sent. `book()` books a block of up to 50
   reads of one shop in a single transaction. The refresh books 10 at a time, about 20 s of reading,
   and returns unused bookings with `release_booked()`. A booked read has no owner and needs no
   settlement. Like an uncertain attempt, it keeps its whole fetch count and time bound.
-- **Budgets.** The catalogue is never paid and has no active-time cap. Catalogue reads also count
-  in the project scope.
+- **Budgets** (#538). The catalogue is never paid and has no active-time cap. Catalogue reads also count
+  in the project scope. The numbers live in `app/scout/catalog_budget.py`.
 
   | Scope | Fetches (calls) | Sized for |
   | --- | ---: | --- |
-  | `catalogue:<UTC day>` | 15,000 | daily runs of about 10,000 reads; a run counts on the day it started |
-  | `catalogue:catch-up` | 100,000, once | the one-time catch-up of about 50,000-80,000 reads |
+  | `catalogue:<UTC day>` | calculated: the sum of every enabled shop's nightly ceiling, plus 10% (about 168,000 with the 1 Dec directory) | the nightly run; a run counts on the day it started |
+  | `catalogue:catch-up:<ISO week>` | 40,000 a week | first reads and unfinished catch-up passes: about four new 5,000-product shops a week, or one large backlog; a job counts in the week it started |
+
+  The daily cap is a ceiling, not a forecast. Each shop books at most its own **nightly allowance**: the
+  requests its plan needs (new and changed pages plus about a seventh of the rest, and the robots.txt,
+  sitemap and `meta.json` reads to find them, plus 20 for retries), never more than its fixed per-shop
+  **ceiling**: 3,310 for a sitemap shop (3,000 page reads and 310 for sitemaps and the rest), 210 for a
+  WooCommerce listing and 10 for a feed. Past it the shop stops with status `budget`. The allowance is
+  checked by the refresh before it books, and blocks are never booked past it. So shops no longer share a
+  first-come pool: on 1 Dec (run `20261201T011805Z-b8064f`) the old shared 25,000 ran out after about 68
+  minutes and cut every large shop at about 1,960 requests. Because the cap is the sum of the ceilings plus
+  a margin, reaching it means something is wrong (a manual run on top of the nightly one, or a ceiling
+  changed without the cap): the health check posts one `budget` alert naming every shop cut off.
+  A new shop adds its ceiling to the cap, a known, bounded cost. Its first read is not nightly work: the
+  catch-up job reads it in the weekly scope. When that week's allowance runs out with shops still queued,
+  the job posts a `catch_up_budget` alert. Until #538 the catch-up scope was a one-time
+  `catalogue:catch-up` of 100,000 (about 75,600 left on 1 Dec); its usage stays in the ledger as history.
 
   The maintenance budget (300 fetches and 30 minutes a day) stays reserved for the shop-terms job.
 - **Per-shop limits across traffic.** Every client counts booked reads in its per-minute and per-run
   source limits. A read counts for a shop when its `source` is the scout shop ID (or its landing
   shop is). Catalogue bookings in turn count every client's in-flight and last-minute reads of the
   same shop. The standard limits are `SHOP_LIMITS`: 45 a minute, 2 in flight from other jobs and
-  100,000 a run. The catalogue reads one page every 2 s per shop, which uses at most 40 of them.
+  100,000 a run. The catalogue reads one page every 2 s per shop, which uses at most 30 of them.
   A busy limit is waited out for up to 2 minutes and then reported `rate_limited`. An exhausted
-  budget stops the shop with status `budget` and keeps what it read. If the ledger cannot be
-  reached, nothing is sent.
+  budget or allowance stops the shop with status `budget` and keeps what it read, as a partial file with
+  its last complete read time. If the ledger cannot be reached, nothing is sent; a shop that failed that
+  way is tried once more at the end of the same run (`retried` in its report line).
 - **Not yet counted.** Scout runs book their model calls only; their shop reads are not in the
   ledger yet. When they are, booking them under the same shop ID makes the limits hold for scout
   traffic too. `SafeWeb(booker=...)` is the hook for that. During an evaluation no catalogue
@@ -170,7 +187,8 @@ as catalogue entries grow.
   `booked` entries alone. It still counts them in its per-minute and per-run shop limits, because
   those counts include every status except `released`.
 - **Cost.** Each entry is about 1.4 KB including indexes: 80,000 entries took 109 MB on a test
-  Postgres. That is about 70-110 MB for the catch-up and 14-21 MB a day, inside Neon's 1 GB.
+  Postgres. A nightly run books what the shops' plans need (about 10,000-25,000 reads, 14-35 MB), not the
+  cap; a full week of catch-up is at most about 55 MB.
   - *Measured on a local Postgres 18 with 80,000 entries:* a block takes 12-17 ms of database
     time.
   - *Estimated for the hosted ledger:* a block is four round trips of about 60-70 ms each (measured

@@ -132,12 +132,12 @@ class CatalogFolder:
 
 def store_fetch(folder: Path, run_id: str | None) -> dict:
     """``catalog_store fetch``: the latest verified snapshot of every shop, or one run's, into ``folder``."""
-    from app.scout.catalog_store import ENV, CatalogStore
+    from app.scout.catalog_store import ENV, CatalogStore, live_shop_ids
     if not os.environ.get(ENV, '').strip():
         raise LookupError(f'{ENV} is not set')
     store = CatalogStore.from_env()
-    try:
-        return store.fetch(folder, run_id=run_id)
+    try:   # the latest of enabled shops only (#538); a pinned run is fetched whole
+        return store.fetch(folder, run_id=run_id, only=None if run_id else live_shop_ids())
     finally:
         store.engine.dispose()
 SEARCH_SECONDS = 9.0  # shops that have not answered by then are reported as SLOW and skipped
@@ -691,6 +691,7 @@ class ShopSearch:
 USAGE = ('usage: python -m app.scout.catalog refresh [--catch-up] [--max-pages N] [--run ID] [shop_id ...]'
          ' | search <words>')
 LOCKED_EXIT = 3   # an evaluation lock is active (the same code as catalog_store eval-lock status)
+RETRY_WINDOW_S = 140 * 60   # the nightly refresh step stops at 150 min: retries end before (#538)
 
 
 def active_eval_lock() -> dict | None:
@@ -782,8 +783,10 @@ def main(argv: list[str]) -> int:
         for shop in skipped:   # no request and no ledger booking: only the report line
             print(json.dumps(skipped_report(shop), ensure_ascii=False), flush=True)
         try:
+            # A shop dropped by the ledger is retried at the end, within the nightly step's time (#538).
+            retry_until = time.monotonic() + RETRY_WINDOW_S if mode == 'daily' else None
             refresh_all(catalogue_web(booker=booking), shops, cache_dir=CACHE_DIR, mode=mode, max_pages=max_pages,
-                        emit=emit)
+                        emit=emit, retry_until=retry_until)
         finally:
             booking.close()
         return 0
