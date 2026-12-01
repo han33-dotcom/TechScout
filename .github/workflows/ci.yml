@@ -76,14 +76,20 @@ jobs:
   # The product count is recounted from the record's priced items, and every quote and a few recorded
   # products must still be on the shop's pages (a few polite reads per added shop). A waiver in
   # approved.json is checked against its shop-review issue (read-only token) and the team logins. A shop
-  # leaving trial needs a passing first read and a spot-check of at least 15 pages. Trial shops past
+  # leaving trial needs a passing first read (no spot-check since #310, 1 Dec). Trial shops past
   # 14 days are flagged as warnings. Registry changes without additions pass.
+  # A shop marked "github_blocked" refuses GitHub's runners (#532, docs/server-reads.md). For such an addition
+  # this job starts admission-server.yml on main for the PR's head commit and waits for its commit status:
+  # the re-read runs on the demo server from main's code, and this job never holds an AWS token.
   shop-admission:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 50
     permissions:
       contents: read
       issues: read
+      actions: write    # dispatches admission-server.yml on main (GitHub-blocked shops only)
+      statuses: read    # reads its result
     steps:
       - uses: actions/checkout@v4
         with:
@@ -98,5 +104,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          ADMISSION_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         # A dispatched run (#532) compares the branch with main.
         run: python -m app.scout.admission ci --base "${BASE_SHA:-origin/main}" --live

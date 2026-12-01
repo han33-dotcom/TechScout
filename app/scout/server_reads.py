@@ -5,9 +5,16 @@ The demo server (#331: EC2 in Frankfurt, one fixed address) reads them without b
 there, and everything else stays on GitHub: schedules, logs, publishing, PRs, ``shop-review`` issues, CI and
 the admission check. What runs on the server:
 
-1. trial first reads and spot-checks (``shop-trial.yml``, one shop per workflow run);
+1. trial first reads (``shop-trial.yml``, one shop per workflow run); a clean first read takes the shop off
+   trial, with no spot-check (#310, 1 Dec 2026);
 2. the nightly read of the shops marked ``"github_blocked": true`` (one step of ``catalog.yml``);
-3. discovery's admission reads of candidate shops (``shop-discovery.yml``).
+3. discovery's admission reads of candidate shops (``shop-discovery.yml``);
+4. any catalogue read of named registry shops (``catalogue-start`` / ``catalogue-collect``), for other
+   workflows such as the automatic catch-up (#538);
+5. the Shopify ``/products.json`` probe (``shopify-probe.yml`` with ``where: server``).
+
+Shopify shops read on the server use the cheap ``/products.json`` listing (250 products a request) and fall
+back to per-product reads if Shopify refuses its first page (``catalog_refresh``, ``shopify_listing``).
 
 GitHub reaches the server the way deploys do (``demo-deploy.yml``): a short-lived OIDC token for the role
 ``techscout-demo-github-deploy`` and AWS Systems Manager, no SSH. ``ServerRunner`` refreshes that token by
@@ -23,8 +30,15 @@ evaluation lock is active.
 GitHub side:
     python -m app.scout.server_reads guard                     exit 0: server reads may run now; 10: not now
     python -m app.scout.server_reads trial [--live] [--shop ID] [--skip ID,ID]
+    python -m app.scout.server_reads admit SHOP_ID [--live]     collect a GitHub-blocked shop, open its PR
+    python -m app.scout.server_reads ci-reread --head SHA [--base SHA]   main only: re-read, post a status
     python -m app.scout.server_reads nightly-start --run RUN
     python -m app.scout.server_reads nightly-collect JOB --catalog DIR --report FILE [--wait-minutes N]
+    python -m app.scout.server_reads catalogue-start --run RUN --shops ID,ID [--mode daily|catch-up]
+                                     [--hours H] [--max-pages N] [--product-reads]
+    python -m app.scout.server_reads catalogue-collect JOB --shops ID,ID --catalog DIR --report FILE
+                                     [--wait-minutes N]
+    python -m app.scout.server_reads shopify-probe ID [ID ...]   1-4 Shopify shops, read from the server
 Server side (inside the demo image, started by server-read.sh):
     python -m app.scout.server_reads job <spec>
 """
@@ -64,15 +78,21 @@ NOT_NOW = 10                              # exit code of `guard` and of skipped 
 NIGHT_START, NIGHT_END = 22, 6            # Beirut local hours
 # The nightly catalogue reads every shop between about 00:50 and 02:45 UTC; trial reads keep clear of it.
 CATALOGUE_QUIET_UTC = (dtime(0, 45), dtime(3, 0))
-SPOT_DELAY = timedelta(hours=3)           # a spot-check comes at least 3 hours after the first read
 RETRY_AFTER = timedelta(hours=1)          # a failed read is tried again after an hour
 MAX_TRIES = 3                             # then the shop goes to the team (shop-review issue)
 FIRST_READ_NEEDS = timedelta(minutes=45)  # a first read starts only with this much window left
-SPOT_NEEDS = timedelta(minutes=15)
 FIRST_READ_MAX = timedelta(hours=2)
-SPOT_MAX = timedelta(minutes=30)
 NIGHTLY_MAX = timedelta(hours=2, minutes=30)
 COLLECT_MAX = timedelta(minutes=20)
+CATALOGUE_MAX = timedelta(hours=4)        # a generic catalogue job; always cut at 06:00 Beirut as well
+PROBE_MAX = timedelta(minutes=20)
+PROBE_SHOPS = 4
+REVERIFY_MAX = timedelta(minutes=15)
+STATUS_CONTEXT = 'shop-admission/server'          # the commit status the main-side re-read posts
+SERVER_CHECK_WORKFLOW = 'admission-server.yml'
+SERVER_CHECK_WAIT = timedelta(minutes=40)
+_SHA = re.compile(r'[0-9a-f]{40}')
+ADMIT_PREFIX = 'shop-admit/'
 NOT_A_TRY = {'budget', 'stopped'}         # the ledger or an evaluation lock stopped it, not the shop
 SPEC_MAX = 16_000                         # characters of base64 in one SSM command
 BRANCH_PREFIX = 'shop-trial/'
@@ -161,7 +181,7 @@ def current_guard(now: datetime | None = None) -> str | None:
 # ---- the trial: what to do next ----------------------------------------------------------------------
 @dataclass
 class Step:
-    kind: str                     # first_read | spot_check | open_pr | review_issue | wait
+    kind: str                     # first_read | open_pr | review_issue | wait
     shop_id: str | None = None
     reason: str = ''
 
@@ -179,16 +199,14 @@ def first_read_passes(first: dict) -> bool:
     return first.get('status') == 'ok' and isinstance(counts, dict) and adm.product_rule(counts)['passed']
 
 
-def spot_results(spot: dict) -> list:
-    results = spot.get('results')
-    return results if isinstance(results, list) else []
-
-
 def shop_step(sid: str, trial: dict, *, now: datetime, window: timedelta) -> Step:
-    """The next trial step of one shop, re-derived from its evidence record like CI does."""
-    first, spot = trial.get('first_read') or {}, trial.get('spot_check') or {}
+    """The next trial step of one shop, re-derived from its evidence record like CI does. A clean first full
+    read goes straight to the off-trial PR: there is no spot-check (#310, 1 Dec 2026), because every price,
+    stock and condition claim is re-read from the live page during the buyer's search. A ``spot_check``
+    left in an older record is ignored."""
+    first = trial.get('first_read') or {}
     tries = trial.get('tries') or {}
-    first_at, spot_at = _when(first.get('checked_at')), _when(spot.get('checked_at'))
+    first_at = _when(first.get('checked_at'))
 
     def read(kind: str, reason: str, needs: timedelta) -> Step:
         if window < needs:
@@ -206,27 +224,10 @@ def shop_step(sid: str, trial: dict, *, now: datetime, window: timedelta) -> Ste
         if first_at and now - first_at < RETRY_AFTER:
             return Step('wait', sid, f"first read retry after {first_at + RETRY_AFTER:%H:%M} UTC")
         return read('first_read', f"retry the first read ({first.get('reason')})", FIRST_READ_NEEDS)
-    if first_at is None:
-        return Step('wait', sid, 'first read has no time')
-    current = spot and spot_at is not None and spot_at >= first_at + SPOT_DELAY
-    if current:
-        verdict = adm.spot_verdict(spot_results(spot))
-        if verdict['passed']:
-            return Step('open_pr', sid, f"first read and spot-check pass ({verdict['reason']})")
-        if verdict['compared'] >= adm.SPOT_MIN_COMPARED:
-            return Step('review_issue', sid, f"spot-check: {verdict['reason']}")
-        if int(tries.get('spot_check') or 0) >= MAX_TRIES:
-            return Step('review_issue', sid, f"spot-check could not read enough pages in {tries.get('spot_check')} "
-                                             f"tries ({verdict['reason']})")
-        if now - spot_at < RETRY_AFTER:
-            return Step('wait', sid, f'spot-check retry after {spot_at + RETRY_AFTER:%H:%M} UTC')
-        return read('spot_check', f"retry the spot-check ({verdict['reason']})", SPOT_NEEDS)
-    if now - first_at < SPOT_DELAY:
-        return Step('wait', sid, f'spot-check after {first_at + SPOT_DELAY:%H:%M} UTC')
-    return read('spot_check', 'first read passed; spot-check due', SPOT_NEEDS)
+    return Step('open_pr', sid, f"first full read passed ({first.get('reason')})")
 
 
-ORDER = ('open_pr', 'review_issue', 'spot_check', 'first_read')   # finish shops before starting new ones
+ORDER = ('open_pr', 'review_issue', 'first_read')   # finish shops before starting new ones
 
 
 def plan_trial(entries: list[dict], trials: dict[str, dict], *, now: datetime, busy: dict[str, str],
@@ -292,21 +293,20 @@ def flip_trial(text: str, sid: str) -> str:
 
 
 def pr_text(sid: str, entry: dict, trial: dict, run_url: str) -> tuple[str, str]:
-    first, spot = trial['first_read'], trial['spot_check']
-    verdict = adm.spot_verdict(spot_results(spot))
+    first = trial['first_read']
     counts = ', '.join(f'{k} {v}' for k, v in (first.get('priced_by_category') or {}).items())
     title = f'Take {sid} off trial (#310)'
     body = '\n'.join([
-        f"Part of #310 and #532. Takes **{sid}** ({entry.get('origin')}) off trial. It passed the same-day trial "
-        'on the AWS demo server, with no laptop: a first full read, then a live spot-check at least 3 hours later.',
-        '', '| shop | first full read (catch-up run) | priced, by category | spot-check |', '|---|---|---|---|',
-        f"| {sid} | `{first.get('catalog_run')}`: {first.get('rows')} rows, {first.get('priced')} priced | {counts} | "
-        f"{str(spot.get('checked_at'))[:16].replace('T', ' ')} UTC: {verdict['matched']} of {verdict['compared']} "
-        'matched |', '',
+        f"Part of #310 and #532. Takes **{sid}** ({entry.get('origin')}) off trial. It passed the same-day trial: "
+        f"a clean first full read{' on the AWS demo server' if first.get('read_from') == 'aws-demo' else ''}. "
+        'There is no spot-check (decided 1 Dec 2026): every price, stock and condition claim the scout shows '
+        "a buyer is re-read from the live page during the buyer's search.",
+        '', '| shop | first full read (catch-up run) | checked | priced, by category |', '|---|---|---|---|',
+        f"| {sid} | `{first.get('catalog_run')}`: {first.get('rows')} rows, {first.get('priced')} priced | "
+        f"{str(first.get('checked_at'))[:16].replace('T', ' ')} UTC | {counts} |", '',
         '- **Ledger:** every request was booked in the `catalogue:catch-up` scope, with the standard per-shop '
-        'limits and robots.txt, from the demo server. The evaluation lock was off.',
-        '- **Evidence:** `trial.first_read` and `trial.spot_check` in the record; the required `shop-admission` '
-        'check re-derives both.',
+        'limits and robots.txt. The evaluation lock was off.',
+        '- **Evidence:** `trial.first_read` in the record; the required `shop-admission` check re-derives it.',
         '- **Before merging:** check the counted products by eye (#509: the classifier has known false '
         'positives such as games and grips counted as phones); the first read\'s rows are in its catalogue run.',
         f'- Opened by the Shop trial workflow: {run_url}',
@@ -317,7 +317,7 @@ def pr_text(sid: str, entry: dict, trial: dict, run_url: str) -> tuple[str, str]
 
 def issue_text(sid: str, entry: dict, trial: dict, reason: str, run_url: str) -> tuple[str, str]:
     host = adm.bare_host(str(entry.get('origin', '')))
-    first, spot = trial.get('first_read') or {}, trial.get('spot_check') or {}
+    first = trial.get('first_read') or {}
     title = f'[shop-review] {host}: trial did not pass ({adm._safe(reason, 90)})'
     lines = [f"{adm._safe(entry.get('name', ''), 80)} ({entry.get('origin')}, `{sid}`) passed the admission "
              'contract but not its same-day trial, run on the AWS demo server by the Shop trial workflow (#532).', '',
@@ -325,7 +325,6 @@ def issue_text(sid: str, entry: dict, trial: dict, reason: str, run_url: str) ->
              '| step | result |', '| --- | --- |',
              f"| first full read | {adm._safe(first.get('reason') or 'not run', 300)} "
              f"(run `{first.get('catalog_run')}`) |" if first else '| first full read | not run |',
-             f"| spot-check | {adm._safe(spot.get('reason') or 'not run', 300)} |" if spot else '| spot-check | not run |',
              '', f'Workflow run: {run_url}. The evidence is on the branch `{BRANCH_PREFIX}{sid}`.', '',
              'Any team member may approve or reject. To retry the trial, delete the branch '
              f'`{BRANCH_PREFIX}{sid}` and close this issue; to remove the shop, delete its registry entry.']
@@ -390,6 +389,28 @@ class TrialGitHub:
             self.git('push', '-q', '--force', 'origin', f'HEAD:refs/heads/{branch}', cwd=tree)
         finally:
             self.git('worktree', 'remove', '--force', str(tree))
+
+    def commit_branch(self, branch: str, files: dict[str, str], message: str) -> None:
+        """One commit on fresh main, pushed to ``branch``."""
+        self.git('fetch', '-q', 'origin', 'main')
+        tree = Path(tempfile.mkdtemp(prefix='shop-admit-'))
+        self.git('worktree', 'add', '-q', '--detach', str(tree), 'origin/main')
+        try:
+            for rel, text in files.items():
+                (tree / rel).write_text(text, encoding='utf-8')
+            self.git('add', '--', *files, cwd=tree)
+            self.git('commit', '-q', '-m', message, cwd=tree)
+            self.git('push', '-q', '--force', 'origin', f'HEAD:refs/heads/{branch}', cwd=tree)
+        finally:
+            self.git('worktree', 'remove', '--force', str(tree))
+
+    def open_pr_from(self, branch: str, title: str, body: str) -> str:
+        url = self.gh('pr', 'create', '--base', 'main', '--head', branch, '--title', title, '--body', body).strip()
+        try:
+            self.gh('workflow', 'run', 'ci.yml', '--ref', branch)
+        except subprocess.CalledProcessError:
+            print(f'::warning::CI could not be started on {branch}; start it from the Actions tab')
+        return url
 
     def open_pr(self, sid: str, title: str, body: str) -> str:
         url = self.gh('pr', 'create', '--base', 'main', '--head', BRANCH_PREFIX + sid, '--title', title,
@@ -668,29 +689,34 @@ def run_trial(*, live: bool, only: str | None, skip: set[str], github: TrialGitH
         save(f"{sid}: first full read on the demo server: {result['reason']}")
         print(json.dumps(dict(shop_id=sid, **result)))
         return 0
-    if step.kind == 'spot_check':
-        out = work / 'spot-check'
-        seconds = int(min(window, SPOT_MAX).total_seconds())
-        code = runner.run_job(dict(job='spot-check', shop=entry, pages=adm.SPOT_PAGES), seconds=seconds,
-                              out_dir=out)
-        spot_file = out / 'out' / 'spot.json'
-        if code != 0 or not spot_file.is_file():
-            print(f'{sid}: the server spot-check ended with exit {code} and no result', file=sys.stderr)
-            return 1
-        result = json.loads(spot_file.read_text(encoding='utf-8'))
-        verdict = adm.spot_verdict(spot_results(result))   # re-derived, never the job's own flag
-        result.update(passed=verdict['passed'], compared=verdict['compared'], matched=verdict['matched'],
-                      reason=verdict['reason'], read_from='aws-demo')
-        trial['spot_check'] = result
-        tries['spot_check'] = int(tries.get('spot_check') or 0) + 1
-        trial['tries'] = tries
-        save(f"{sid}: spot-check on the demo server: {verdict['reason']}")
-        print(json.dumps(dict(shop_id=sid, **{k: v for k, v in result.items() if k != 'results'})))
-        return 0
     return 0
 
 
-# ---- the nightly catalogue's server step --------------------------------------------------------------
+# ---- catalogue jobs: the nightly step and any named shops ---------------------------------------------
+def catalogue_spec(entries: list[dict], ids: list[str], *, run_id: str, mode: str = 'daily',
+                   max_pages: int | None = None, shopify_listing: bool = True, first_read: bool = False) -> dict:
+    """The spec of a ``catalogue`` server job for registry shops (enabled, a readable platform). Unknown,
+    disabled or repeated ids are refused, so only directory shops are ever read. ``first_read`` (catch-up mode
+    only, #538): a new pass reads only the pages never read."""
+    from app.scout.catalog_refresh import MODES
+    if mode not in MODES or not _RUN.fullmatch(run_id or '') or not ids or len(set(ids)) != len(ids):
+        raise ValueError('bad catalogue job')
+    if max_pages is not None and not 1 <= max_pages <= 100_000:
+        raise ValueError('bad max_pages')
+    if first_read and mode != 'catch-up':
+        raise ValueError('first_read is a catch-up pass')
+    known = {e.get('shop_id'): e for e in entries if e.get('enabled', True) is not False
+             and e.get('platform') in ('shopify', 'woocommerce', 'html', 'merchant_feed')}
+    missing = [i for i in ids if i not in known]
+    if missing:
+        raise ValueError(f"not enabled registry shops: {', '.join(map(str, missing))[:200]}")
+    spec = dict(job='catalogue', shops=[known[i] for i in ids], run_id=run_id, mode=mode, max_pages=max_pages,
+                shopify_listing=bool(shopify_listing), start_from_published=True)
+    if first_read:
+        spec['first_read'] = True
+    return spec
+
+
 def blocked_shops(entries: list[dict]) -> list[dict]:
     return [e for e in entries if e.get('github_blocked') is True and e.get('enabled', True) is not False]
 
@@ -777,6 +803,307 @@ class ServerCollector:
             return self._nothing_read(*args)
 
 
+# ---- CI's live re-read and admission of GitHub-blocked shops -------------------------------------------
+def slim_record(record: dict) -> dict:
+    """What ``reverify`` reads: the quotes and their pages, and the products CI would sample (picked here with
+    the same seeded choice, so the server re-reads exactly the pages GitHub would have)."""
+    import random
+    ev = record.get('evidence') or {}
+    items = [i for i in ((record.get('products') or {}).get('items') or []) if isinstance(i, dict) and i.get('url')]
+    sample = random.Random(str(record.get('shop_id'))).sample(items, min(adm.REVERIFY_ITEMS, len(items)))
+    origin = str(record.get('origin') or '')
+
+    def own(url) -> bool:     # the record comes from a PR: the server reads only the shop's own pages
+        return isinstance(url, str) and url.startswith('https://') and adm.same_site(url, origin)
+    return dict(shop_id=record.get('shop_id'), name=record.get('name'), origin=origin,
+                evidence={g: [dict(url=i.get('url'), where=i.get('where'), quote=i.get('quote'))
+                              for i in ev.get(g) or [] if i.get('where') == 'url' or own(i.get('url'))]
+                          for g in ('lebanese', 'currency', 'delivery')},
+                products=dict(items=[dict(url=i['url'], title=i.get('title')) for i in sample if own(i['url'])]))
+
+
+def foreign_pages(record: dict) -> list[str]:
+    """Quoted pages or sampled products that are not on the shop's own site: not read, a problem."""
+    slim = slim_record(record)
+    kept = {i['url'] for g in slim['evidence'].values() for i in g} | {i['url'] for i in slim['products']['items']}
+    ev = record.get('evidence') or {}
+    urls = {i.get('url') for g in ('lebanese', 'currency', 'delivery') for i in ev.get(g) or []
+            if i.get('where') != 'url'}
+    import random
+    items = [i for i in ((record.get('products') or {}).get('items') or []) if isinstance(i, dict) and i.get('url')]
+    urls |= {i['url'] for i in random.Random(str(record.get('shop_id'))).sample(items, min(adm.REVERIFY_ITEMS,
+                                                                                         len(items)))}
+    return [f'{adm._safe(u, 120)} is not on the shop\'s own site; not read' for u in sorted(map(str, urls - kept))]
+
+
+def ci_reverify(record: dict, *, runner=None, now: datetime | None = None) -> list[str]:
+    """CI's ``--live`` re-read of a GitHub-blocked shop, run on the demo server (#532). Every way it cannot
+    run is a problem, so the check fails rather than passing unread."""
+    now = now or datetime.now(timezone.utc)
+    reason = guard(now, frozen=FROZEN.exists(), switch=os.environ.get(SWITCH_ENV), locked=False)
+    if reason:
+        return [f'GitHub-blocked shop: its live re-read runs on the demo server, which is not reading now '
+                f'({reason}); re-run this check in Beirut night hours (22:00-06:00)']
+    out = ROOT / 'var' / 'server-reads' / f"reverify-{record.get('shop_id')}"
+    try:
+        code = (runner or ServerRunner()).run_job(dict(job='reverify', record=slim_record(record)),
+                                                  seconds=int(REVERIFY_MAX.total_seconds()), out_dir=out)
+    except ServerError as exc:
+        return [f'GitHub-blocked shop: the demo server could not re-read it ({str(exc)[:200]})']
+    path = out / 'out' / 'reverify.json'
+    if code == 3:
+        return ['GitHub-blocked shop: an evaluation lock is active; nothing was re-read']
+    if code != 0 or not path.is_file():
+        return [f'GitHub-blocked shop: the server re-read ended with exit {code} and no result']
+    problems = json.loads(path.read_text(encoding='utf-8')).get('problems')
+    if not isinstance(problems, list):
+        return ['GitHub-blocked shop: the server re-read returned no problem list']
+    return foreign_pages(record) + [f'{adm._safe(p, 300)} (read from the demo server)' for p in problems]
+
+
+# ---- the main-side re-read and the PR check that waits for it ------------------------------------------
+def ci_reread(head: str, base: str, *, show: Callable[[str, str], str | None],
+              reverify: Callable[[dict], list[str]] = ci_reverify) -> dict[str, list[str]]:
+    """Main side (``admission-server.yml``): the GitHub-blocked shops a commit adds or re-enables, each with
+    the problems of its server re-read. The commit's files are read as data; none of its code runs."""
+    before = json.loads(show(base, 'config/scout-shops.json') or '{"shops": []}')['shops']
+    after = json.loads(show(head, 'config/scout-shops.json') or '{"shops": []}')['shops']
+    out = {}
+    for sid in adm.blocked_additions(before, after):
+        if not _ID.fullmatch(str(sid)):
+            out[str(sid)[:60]] = ['not a valid shop id']
+            continue
+        text = show(head, f'config/shop-admission/{sid}.json')
+        out[sid] = ['no evidence record'] if text is None else reverify(json.loads(text))
+    return out
+
+
+def status_of(results: dict[str, list[str]]) -> tuple[str, str]:
+    """The commit status (state, description of at most 140 characters) for the re-read's results."""
+    bad = {sid: p for sid, p in results.items() if p}
+    if not results:
+        return 'success', 'no GitHub-blocked shop is added'
+    if not bad:
+        return 'success', f"re-read on the demo server: {', '.join(sorted(results))[:90]}"
+    sid, problems = sorted(bad.items())[0]
+    return 'failure', f'{sid}: {problems[0]}'[:140]
+
+
+class MainSideCheck:
+    """PR side of ``shop-admission`` for a GitHub-blocked shop. It holds no AWS token: it dispatches
+    ``admission-server.yml`` on main for the PR's head commit, then waits for that run's commit status, which
+    must come from that workflow, run from main by dispatch."""
+
+    def __init__(self, head: str, base: str | None, *, repo: str, gh: Callable[..., str],
+                 clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+                 sleep: Callable[[float], None] = time.sleep, wait: timedelta = SERVER_CHECK_WAIT,
+                 poll_s: float = 30.0):
+        if not _SHA.fullmatch(head) or (base and not _SHA.fullmatch(base)):
+            raise ValueError('head and base must be full commit ids')
+        self.head, self.base, self.repo, self.gh = head, base or '', repo, gh
+        self.clock, self.sleep, self.wait, self.poll_s = clock, sleep, wait, poll_s
+        self.result: list[str] | None = None
+
+    def __call__(self, record: dict) -> list[str]:
+        if self.result is not None:
+            return []           # one run checks every blocked shop; its verdict is reported once
+        self.result = self._run()
+        return self.result
+
+    def _trusted(self, target_url: str) -> bool:
+        m = re.search(r'/actions/runs/(\d+)', target_url or '')
+        if not m:
+            return False
+        run = json.loads(self.gh('api', f'repos/{self.repo}/actions/runs/{m.group(1)}'))
+        return (str(run.get('path', '')).endswith(f'.github/workflows/{SERVER_CHECK_WORKFLOW}')
+                and run.get('head_branch') == 'main' and run.get('event') == 'workflow_dispatch')
+
+    def _run(self) -> list[str]:
+        started = self.clock()
+        self.gh('workflow', 'run', SERVER_CHECK_WORKFLOW, '--repo', self.repo, '--ref', 'main',
+                '-f', f'head_sha={self.head}', '-f', f'base_sha={self.base}')
+        print(f'shop-admission: started {SERVER_CHECK_WORKFLOW} on main for {self.head[:12]}; waiting for its '
+              f'"{STATUS_CONTEXT}" status', file=sys.stderr)
+        while self.clock() - started < self.wait:
+            self.sleep(self.poll_s)
+            statuses = json.loads(self.gh('api', f'repos/{self.repo}/commits/{self.head}/statuses?per_page=100')
+                                  or '[]')
+            for st in statuses:     # newest first
+                when = _when(st.get('created_at'))
+                if st.get('context') != STATUS_CONTEXT or when is None or when < started - timedelta(seconds=60):
+                    continue
+                if st.get('state') == 'pending':
+                    break
+                if not self._trusted(st.get('target_url', '')):
+                    continue
+                if st.get('state') == 'success':
+                    return []
+                return [f"the re-read on the demo server failed: {st.get('description')} ({st.get('target_url')})"]
+        return [f'the re-read on the demo server did not report within {int(self.wait.total_seconds() // 60)} '
+                f'min; see the "{SERVER_CHECK_WORKFLOW}" runs, then re-run this check']
+
+
+def admit_line(line: str, record: dict) -> str:
+    """A GitHub-blocked shop's registry line, re-enabled on trial with the platform and currency the
+    collector detected; every other field is kept."""
+    head, body = line[:len(line) - len(line.lstrip())], line.strip()
+    comma = body.endswith(',')
+    entry = json.loads(body.rstrip(','))
+    detected = record.get('detected') or {}
+    entry.pop('enabled', None)
+    entry['trial'] = True
+    if detected.get('platform') in shop_dir.PLATFORMS and detected.get('platform') not in ('blocked', 'unknown'):
+        entry['platform'] = detected['platform']
+    if detected.get('currency') in ('USD', 'LBP'):
+        entry['currency'] = detected['currency']
+    return head + json.dumps(entry, ensure_ascii=False) + (',' if comma else '')
+
+
+def run_admit(sid: str, *, live: bool, github, runner, work: Path) -> int:
+    """Collect a GitHub-blocked shop's admission evidence on the demo server, decide it on GitHub, and open
+    the PR that re-enables it on trial (CI re-reads it through the server), or a shop-review issue."""
+    registry = adm.load_registry()
+    entry = next((e for e in registry if e['shop_id'] == sid), None)
+    if entry is None or entry.get('github_blocked') is not True:
+        print(f'{sid}: not in the directory with "github_blocked": true', file=sys.stderr)
+        return 2
+    if not live:
+        print(f"{sid}: a live run collects {entry['origin']} on the demo server, decides, and opens a PR or an issue")
+        return 0
+    today = datetime.now(timezone.utc).date().isoformat()
+    collector = ServerCollector(runner, f'admit-{today}', work=work)
+    record = collector.collect(sid, entry['origin'], name=entry.get('name') or sid,
+                               provenance=f're-collected on the demo server {today} (#532)',
+                               provenance_key=entry.get('provenance'))
+    if collector.down:
+        print(f'{sid}: {collector.down}', file=sys.stderr)
+        return 1
+    phones = adm.registry_phones(registry)
+    verdict = adm.decide(record, registry=registry, blocked=adm.load_blocked(), eval_text=adm.evaluation_text(),
+                         self_entry=True, known_phones={k: v for k, v in phones.items() if k != sid})
+    record['decision'] = verdict
+    print(json.dumps(dict(shop_id=sid, passed=verdict['passed'], failed=verdict['failed'],
+                          unclear=verdict['unclear'])))
+    if record.get('incomplete'):
+        print(f"{sid}: incomplete ({record['incomplete']}); run again later", file=sys.stderr)
+        return 1
+    if not verdict['passed']:
+        title, body = adm.review_issue(record, verdict)
+        print(f"opened {github.open_issue(title, body + chr(10) * 2 + 'Collected on the demo server (#532).')}")
+        return 0
+    lines = _registry_text().split('\n')
+    hits = [i for i, line in enumerate(lines) if f'"shop_id": "{sid}"' in line]
+    if len(hits) != 1:
+        raise ValueError(f'{sid}: expected one registry line')
+    lines[hits[0]] = admit_line(lines[hits[0]], record)
+    new_text = '\n'.join(lines)
+    json.loads(new_text)
+    title = f'Admit {sid} on trial, read from the demo server (#532)'
+    body = '\n'.join([
+        f"Part of #310 and #532. Re-enables **{sid}** ({entry['origin']}) on trial. GitHub's runners can't read "
+        'this shop, so its admission evidence was collected on the AWS demo server, and the required '
+        '`shop-admission` check re-reads the quoted pages and sampled products there too, in Beirut night hours '
+        'only (re-run CI then if it says the server is not reading).', '',
+        f"- Contract {record.get('contract')}: passed every check; priced products by category: "
+        f"{(record.get('products') or {}).get('by_category')}.",
+        '- Every request was booked in the shared ledger with the standard per-shop limits and robots.txt.',
+        '- Before merging: check the counted products by eye (#509).',
+        f'- Opened by the Shop trial workflow (admit): {_run_url()}'])
+    github.commit_branch(ADMIT_PREFIX + sid, {f'config/shop-admission/{sid}.json':
+                                              json.dumps(record, ensure_ascii=False, indent=1) + '\n',
+                                              'config/scout-shops.json': new_text}, title)
+    print(f'opened {github.open_pr_from(ADMIT_PREFIX + sid, title, body)}')
+    return 0
+
+
+# ---- the Shopify /products.json probe -------------------------------------------------------------------
+def probe_shopify(shops: list, *, booker, web_factory: Callable | None = None, threads: bool = True) -> list[dict]:
+    """Does Shopify throttle this address on ``/products.json``? The catalogue's own pace: one shop at a time,
+    pages 1-2, 2 s apart; then every shop at once, pages 3-5, 2 s apart per shop (what a nightly run with several
+    Shopify shops does). About five requests per shop, booked and read through SafeWeb. One record per request
+    (status, Retry-After; never page bodies) and one per page outcome."""
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+    import httpx2
+    from app.scout.storefronts import Shopify
+    from app.scout.web import FetchError, SafeWeb
+    records: list[dict] = []
+    lock = threading.Lock()
+    phase = threading.local()
+
+    def add(entry):
+        with lock:
+            records.append(entry)
+
+    class Recording(httpx2.BaseTransport):
+        def __init__(self, inner):
+            self.inner = inner
+
+        def handle_request(self, request):
+            started = time.monotonic()
+            entry = dict(kind='request', phase=getattr(phase, 'name', None), host=request.url.host,
+                         path=request.url.raw_path.decode('ascii', 'replace')[:80])
+            try:
+                response = self.inner.handle_request(request)
+            except Exception as exc:  # noqa: BLE001 - recorded, then raised as before
+                add(dict(entry, status=type(exc).__name__, ms=round((time.monotonic() - started) * 1000)))
+                raise
+            add(dict(entry, status=response.status_code, ms=round((time.monotonic() - started) * 1000),
+                     retry_after=(response.headers.get('retry-after') or '')[:20] or None))
+            return response
+
+        def close(self):
+            self.inner.close()
+
+    class RecordingWeb(SafeWeb):
+        def _client(self, address):
+            return Recording(super()._client(address))
+
+    web = (web_factory or (lambda: RecordingWeb(min_interval_s=2.0, per_host_cap=20, run_cap=100,
+                                                max_bytes=40 * 1024 * 1024, booker=booker)))()
+
+    def page(shop, step, page_no):
+        phase.name = step
+        try:
+            raw = Shopify(web, shop).catalog_page(page_no)
+            outcome = f'ok ({len(raw)} products)'
+        except FetchError as exc:
+            asked = getattr(exc, 'retry_after', None)
+            outcome = exc.code + (f' (Retry-After {asked:g} s)' if asked else '')
+        add(dict(kind='outcome', shop=shop.shop_id, phase=step, page=page_no, outcome=outcome))
+
+    for shop in shops:
+        for page_no in (1, 2):
+            page(shop, 'serial', page_no)
+
+    def parallel(shop):
+        for page_no in (3, 4, 5):
+            page(shop, 'parallel', page_no)
+    if threads:
+        with ThreadPoolExecutor(max_workers=len(shops)) as pool:
+            list(pool.map(parallel, shops))
+    else:
+        for shop in shops:
+            parallel(shop)
+    return records
+
+
+def probe_summary(records: list[dict]) -> str:
+    outcomes = [r for r in records if r.get('kind') == 'outcome']
+    refused = [r for r in outcomes if not str(r['outcome']).startswith('ok')]
+    statuses: dict[str, int] = {}
+    for r in records:
+        if r.get('kind') == 'request':
+            statuses[str(r.get('status'))] = statuses.get(str(r.get('status')), 0) + 1
+    verdict = ('not throttled: every /products.json page was served' if outcomes and not refused else
+               f'throttled or refused: {len(refused)} of {len(outcomes)} pages')
+    lines = [f'Shopify /products.json from the demo server: {verdict}',
+             'HTTP statuses: ' + (', '.join(f'{k} x{v}' for k, v in sorted(statuses.items())) or 'none'),
+             '', '| Shop | Phase | Page | Outcome |', '|---|---|---:|---|']
+    lines += [f"| {r['shop']} | {r['phase']} | {r['page']} | {r['outcome']} |" for r in outcomes]
+    return '\n'.join(lines)
+
+
 # ---- inside the demo image on the server ----------------------------------------------------------------
 def shop_from_entry(entry: dict):
     shop = shop_dir.Shop(**{k: v for k, v in entry.items() if k in shop_dir.Shop.__dataclass_fields__})
@@ -813,14 +1140,19 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
     kind = spec.get('job')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 
-    if kind in ('first-read', 'nightly'):
-        shops = [shop_from_entry(e) for e in (spec['shops'] if kind == 'nightly' else [spec['shop']])]
+    if kind in ('first-read', 'nightly', 'catalogue'):
+        shops = [shop_from_entry(e) for e in (spec['shops'] if kind != 'first-read' else [spec['shop']])]
         run_id = str(spec.get('run_id') or '')
         if not _RUN.fullmatch(run_id):
             raise ValueError('bad run id')
+        mode = {'first-read': 'catch-up', 'nightly': 'daily'}.get(kind) or spec.get('mode')
+        max_pages = spec.get('max_pages') if kind == 'catalogue' else None
+        if mode not in ('daily', 'catch-up') or (max_pages is not None and not isinstance(max_pages, int)):
+            raise ValueError('bad catalogue job')
         catalog = out / 'catalog'
         catalog.mkdir(exist_ok=True)
-        if kind == 'nightly':     # daily planning starts from each shop's last published file
+        if kind == 'nightly' or (kind == 'catalogue' and spec.get('start_from_published', True)):
+            # planning starts from each shop's last published file (daily changes, an unfinished pass)
             store = CatalogStore.from_env()
             try:
                 for shop in shops:
@@ -829,7 +1161,7 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
                         (catalog / f'{shop.shop_id}.json').write_bytes(body)
             finally:
                 store.engine.dispose()
-        booking = LedgerBooking(open_ledger(), run_id, shops, catch_up=kind == 'first-read',
+        booking = LedgerBooking(open_ledger(), run_id, shops, catch_up=mode == 'catch-up',
                                 lock_check=active_eval_lock)
         lines = []
 
@@ -837,35 +1169,43 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
             lines.append({**report, **booking.finish(report['shop_id'])})
             print(json.dumps(lines[-1], ensure_ascii=False), file=sys.stderr, flush=True)
         try:
-            refresh_all(catalogue_web(booker=booking), shops, cache_dir=catalog,
-                        mode='catch-up' if kind == 'first-read' else 'daily', emit=emit)
+            refresh_all(catalogue_web(booker=booking), shops, cache_dir=catalog, mode=mode, emit=emit,
+                        max_pages=max_pages, shopify_listing=spec.get('shopify_listing', True) is not False,
+                        first_read=mode == 'catch-up' and spec.get('first_read') is True)
         finally:
             booking.close()
             (out / 'report.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in lines),
                                               encoding='utf-8')
         return 0
-    if kind == 'spot-check':
-        shop = shop_from_entry(spec['shop'])
-        pages = max(adm.SPOT_MIN_COMPARED, int(spec.get('pages') or adm.SPOT_PAGES))
-        store = CatalogStore.from_env()
-        try:
-            run_id, body = _newest_rows(store, shop.shop_id)
-        finally:
-            store.engine.dispose()
-        if body is None:
-            print(f'server read: {shop.shop_id} has no published catalogue to spot-check', file=sys.stderr)
-            return 1
-        rows = json.loads(body).get('rows') or []
-        booking = LedgerBooking(open_ledger(), f'trial-spot-{stamp}', [shop], catch_up=True,
+    if kind == 'reverify':
+        record = spec['record']
+        if not _ID.fullmatch(str(record.get('shop_id'))) or not str(record.get('origin', '')).startswith('https://'):
+            raise ValueError('bad record')
+        shop = SimpleNamespace(shop_id=record['shop_id'], origin=record['origin'])
+        booking = LedgerBooking(open_ledger(), f'admission-ci-{stamp}', [shop], catch_up=True,
                                 lock_check=active_eval_lock)
         try:
-            web = SafeWeb(min_interval_s=3.0, per_host_cap=pages * 3, run_cap=pages * 3, booker=booking)
-            result = adm.spot_check(web, shop, rows, pages=pages)
+            web = SafeWeb(min_interval_s=2.0, per_host_cap=60, run_cap=1000, max_bytes=adm.COLLECT_MAX_BYTES,
+                          booker=booking)
+            problems = adm.reverify(record, web)
         finally:
             booking.close()
-        result['catalog_run'] = run_id
-        (out / 'spot.json').write_text(json.dumps(result, ensure_ascii=False), encoding='utf-8')
-        print(result['reason'], file=sys.stderr)
+        (out / 'reverify.json').write_text(json.dumps(dict(problems=problems), ensure_ascii=False), encoding='utf-8')
+        print(f'{len(problems)} problem(s)', file=sys.stderr)
+        return 0
+    if kind == 'shopify-probe':
+        shops = [shop_from_entry(e) for e in spec['shops']]
+        if not 1 <= len(shops) <= PROBE_SHOPS or any(s.platform != 'shopify' for s in shops):
+            raise ValueError('bad probe')
+        booking = LedgerBooking(open_ledger(), f'probe-532-{stamp}', shops, catch_up=False,
+                                lock_check=active_eval_lock)
+        try:
+            records = probe_shopify(shops, booker=booking)
+        finally:
+            booking.close()
+        (out / 'probe.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in records),
+                                         encoding='utf-8')
+        print(probe_summary(records), file=sys.stderr)
         return 0
     if kind == 'collect':
         from app.scout import discovery
@@ -915,6 +1255,121 @@ def main(argv: list[str]) -> int:
         work = ROOT / 'var' / 'server-reads'
         return run_trial(live=live, only=only, skip=skip, github=TrialGitHub(os.environ.get('GITHUB_REPOSITORY')),
                          runner=ServerRunner() if live else None, now=now, work=work)
+    if cmd == 'admit' and args:
+        sid = args.pop(0)
+        live = '--live' in args
+        args = [a for a in args if a != '--live']
+        if args or not _ID.fullmatch(sid):
+            print(USAGE, file=sys.stderr)
+            return 2
+        if live:
+            reason = current_guard(now)
+            if reason:
+                print(f'not now: {reason}')
+                return NOT_NOW
+        return run_admit(sid, live=live, github=TrialGitHub(os.environ.get('GITHUB_REPOSITORY')),
+                         runner=ServerRunner() if live else None, work=ROOT / 'var' / 'server-reads' / 'admit')
+    if cmd == 'ci-reread':
+        head, base = adm._opt(args, '--head'), adm._opt(args, '--base') or ''
+        if args or not head or not _SHA.fullmatch(head) or (base and not _SHA.fullmatch(base)):
+            print(USAGE, file=sys.stderr)
+            return 2
+        env = os.environ
+        if env.get('GITHUB_REF', 'refs/heads/main') != 'refs/heads/main':
+            print('ci-reread runs only from main', file=sys.stderr)
+            return 2
+        gh = TrialGitHub(env.get('GITHUB_REPOSITORY'))
+        gh.git('fetch', '-q', 'origin', head)
+        base_ref = base or 'origin/main'
+        if base:
+            gh.git('fetch', '-q', 'origin', base)
+
+        def show(ref, path):
+            done = subprocess.run(['git', 'show', f'{ref}:{path}'], cwd=ROOT, capture_output=True, text=True,
+                                  encoding='utf-8')
+            return done.stdout if done.returncode == 0 else None
+        repo = env.get('GITHUB_REPOSITORY') or adm.REPO
+
+        def post(state, description):
+            gh.run(['gh', 'api', '-X', 'POST', f'repos/{repo}/statuses/{head}', '-f', f'state={state}',
+                    '-f', f'context={STATUS_CONTEXT}', '-f', f'description={description}',
+                    '-f', f'target_url={_run_url()}'], check=True, capture_output=True, text=True)
+        post('pending', 're-reading GitHub-blocked shops on the demo server')
+        try:
+            results = ci_reread(head, base_ref, show=show)
+        except Exception as exc:  # noqa: BLE001 - always leave a final status
+            post('error', f'the re-read could not run ({type(exc).__name__})')
+            raise
+        state, description = status_of(results)
+        post(state, description)
+        for sid, problems in sorted(results.items()):
+            print(f'{sid}: ' + ('ok' if not problems else '; '.join(problems)))
+        print(f'{STATUS_CONTEXT}: {state} - {description}')
+        return 0
+    if cmd == 'catalogue-start':
+        run_id, mode = adm._opt(args, '--run'), adm._opt(args, '--mode') or 'daily'
+        ids = [i.strip() for i in (adm._opt(args, '--shops') or '').split(',') if i.strip()]
+        hours, pages = adm._opt(args, '--hours'), adm._opt(args, '--max-pages')
+        product_reads = '--product-reads' in args
+        args = [a for a in args if a != '--product-reads']
+        try:
+            if args or not run_id:
+                raise ValueError('bad arguments')
+            spec = catalogue_spec(adm.load_registry(), ids, run_id=run_id, mode=mode,
+                                  max_pages=int(pages) if pages else None, shopify_listing=not product_reads)
+            limit = timedelta(hours=float(hours)) if hours else CATALOGUE_MAX
+            if not timedelta(minutes=5) <= limit <= CATALOGUE_MAX:
+                raise ValueError('--hours must be between 0.1 and 4')
+        except ValueError as exc:
+            print(f'{exc}\n{USAGE}', file=sys.stderr)
+            return 2
+        reason = current_guard(now)
+        if reason:
+            print(f'not now: {reason}', file=sys.stderr)
+            return NOT_NOW
+        print(ServerRunner().start(spec, seconds=int(min(night_left(now), limit).total_seconds())))
+        return 0
+    if cmd == 'catalogue-collect' and args:
+        job_id = args.pop(0)
+        ids = {i.strip() for i in (adm._opt(args, '--shops') or '').split(',') if i.strip()}
+        catalog, report = adm._opt(args, '--catalog'), adm._opt(args, '--report')
+        wait_min = int(adm._opt(args, '--wait-minutes') or '60')
+        if args or not ids or not catalog or not report or not _RUN.fullmatch(job_id):
+            print(USAGE, file=sys.stderr)
+            return 2
+        out = ROOT / 'var' / 'server-reads' / 'catalogue'
+        code = ServerRunner().wait(job_id, out_dir=out, wait_s=wait_min * 60)
+        if code != 0:
+            print(f'::error::the server read ended with exit {code}; nothing from it is used')
+            return 1
+        merged = merge_nightly(out, Path(catalog), Path(report), ids)
+        print(f'merged from the demo server: {", ".join(merged) or "none"}')
+        return 0
+    if cmd == 'shopify-probe':
+        known = {e.get('shop_id'): e for e in adm.load_registry()
+                 if e.get('enabled', True) is not False and e.get('platform') == 'shopify'}
+        if not 1 <= len(args) <= PROBE_SHOPS or len(set(args)) != len(args) or any(a not in known for a in args):
+            print(f'give 1-{PROBE_SHOPS} enabled Shopify shop ids', file=sys.stderr)
+            return 2
+        reason = current_guard(now)
+        if reason:
+            print(f'not now: {reason}')
+            return NOT_NOW
+        out = ROOT / 'var' / 'server-reads' / 'probe'
+        seconds = int(min(night_left(now), PROBE_MAX).total_seconds())
+        code = ServerRunner().run_job(dict(job='shopify-probe', shops=[known[a] for a in args]), seconds=seconds,
+                                      out_dir=out)
+        path = out / 'out' / 'probe.jsonl'
+        if code != 0 or not path.is_file():
+            print(f'::error::the probe ended with exit {code}')
+            return 1
+        records = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+        text = probe_summary(records)
+        print(text)
+        if os.environ.get('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+                f.write(f'## Shopify probe from the demo server\n\n{text}\n')
+        return 0
     if cmd == 'nightly-start':
         run_id = adm._opt(args, '--run')
         if args or not run_id or not _RUN.fullmatch(run_id):

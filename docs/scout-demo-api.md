@@ -177,7 +177,7 @@ The search that asked a question:
   },
   "fallback": false,
   "warnings": [],
-  "prompt_version": "scout-4",
+  "prompt_version": "scout-6",
   "observations": [],
   "searches": [],
   "catalog": {
@@ -457,7 +457,7 @@ The search after the buyer's answer (trimmed where marked with "..."):
   },
   "fallback": false,
   "warnings": [],
-  "prompt_version": "scout-4",
+  "prompt_version": "scout-6",
   "observations": [
    "... P1 and P2, each with url, shop_id, observed_at, sha256 and the product data read"
   ],

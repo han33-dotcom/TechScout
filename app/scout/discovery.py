@@ -583,7 +583,7 @@ def registry_line(record: dict, today: str) -> str:
     entry.update(provenance=record['provenance_key'], trial=True,
                  notes=(f"Found by the shop discovery agent and admitted by the contract on {today} (#434); "
                         f"evidence in config/shop-admission/{record['shop_id']}.json. On trial until its first "
-                        "full read and live spot-check pass."))
+                        "full read passes."))
     return '    ' + json.dumps(entry, ensure_ascii=False)
 
 
@@ -796,8 +796,8 @@ def publish(rnd: Round, github: GitHub, *, max_issues: int = MAX_ISSUES) -> dict
             if r['outcome'] == 'passed':
                 lines.append(f"- `{r['shop_id']}` {r['record']['origin']} (found by "
                              f"{', '.join(SOURCE_LABELS.get(s, s) for s in r['candidate'].sources)})")
-        lines += ['', 'Next, per shop: first full read, `first-read`, and a live spot-check a few hours later; '
-                  'a PR then sets `"trial": false`. Refs #434.']
+        lines += ['', 'Next, per shop: first full read and `first-read`; when it passes, '
+                  'a PR sets `"trial": false`. Refs #434.']
         paths = ['config/scout-shops.json'] + [f'config/shop-admission/{sid}.json' for sid in passed]
         try:
             out['pr'] = github.open_pr(f'shops/434-discovery-{rnd.today}',
@@ -819,7 +819,8 @@ def publish(rnd: Round, github: GitHub, *, max_issues: int = MAX_ISSUES) -> dict
 
 # ---- command line ------------------------------------------------------------------------------------
 USAGE = ('usage: python -m app.scout.discovery (--dry-run | --live) [--max-searches N] [--serp-max N] '
-         '[--max-collect N] [--max-issues N] [--no-publish] [--report FILE] [--repo OWNER/NAME]')
+         '[--max-collect N] [--max-issues N] [--no-publish] [--report FILE] [--repo OWNER/NAME] '
+         '[--shop-reads server]')
 
 
 def load_config(path: Path = CONFIG_PATH) -> dict:
@@ -870,7 +871,8 @@ def main(argv: list[str]) -> int:
     max_collect = _int(args, '--max-collect', MAX_COLLECT)
     max_issues = _int(args, '--max-issues', MAX_ISSUES)
     report_path, repo = adm._opt(args, '--report'), adm._opt(args, '--repo')
-    if live == dry or args:
+    shop_reads = adm._opt(args, '--shop-reads', 'local')
+    if live == dry or args or shop_reads not in ('local', 'server'):
         print(USAGE, file=sys.stderr)
         return 2
     now = datetime.now(timezone.utc)
@@ -913,10 +915,26 @@ def main(argv: list[str]) -> int:
         book = SearchBook(open_ledger(), now.strftime('%Y%m%dT%H%M%SZ'), rates)
 
     stamp = now.strftime('%Y%m%dT%H%M%SZ')
+    make_collector = lambda chosen: adm.Collector(shop_web(chosen, stamp))   # noqa: E731
+    server_note = None
+    if live and shop_reads == 'server':
+        # #532: candidate pages are read on the AWS demo server (Shopify rate-limits GitHub's runners),
+        # only in Beirut night hours and never while it is frozen or switched off. Otherwise no candidate
+        # is read this round: every one waits for the next.
+        from app.scout import server_reads
+        server_note = server_reads.current_guard(now)
+        if server_note:
+            max_collect = 0
+        else:
+            runner = server_reads.ServerRunner()
+            make_collector = lambda chosen: server_reads.ServerCollector(   # noqa: E731
+                runner, f'discovery-{stamp}', work=ROOT / 'var' / 'server-reads' / 'discovery')
     rnd = discover(config, mode=mode, today=today, sources=sources, engines=engines, book=book, known=known,
-                   make_collector=lambda chosen: adm.Collector(shop_web(chosen, stamp)),
+                   make_collector=make_collector,
                    registry=adm.load_registry(), blocked=adm.load_blocked(), eval_text=adm.evaluation_text(),
                    max_searches=max_searches, serp_max=serp_max, max_collect=max_collect)
+    if server_note:
+        rnd.notes.append(f'no candidate was read on the demo server: {server_note}')
     report = rnd.report()
     if live and not no_publish:
         report['published'] = publish(rnd, github, max_issues=max_issues)

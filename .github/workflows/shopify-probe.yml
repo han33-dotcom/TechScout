@@ -4,12 +4,19 @@ name: Shopify probe
 # Retry-After and rate-limit headers per reading path and pace (scripts/shopify_probe.py). About ten
 # requests per shop, each booked in the shared ledger and read through SafeWeb (robots.txt, the TechScout
 # user agent). Never scheduled. Nothing is read while an evaluation lock is active.
+# where=server (#532): the same question asked from the AWS demo server instead, /products.json at the
+# catalogue's pace (app.scout.server_reads shopify-probe; Beirut night hours only, run from main).
 on:
   workflow_dispatch:
     inputs:
       shops:
         description: 'Shopify shop ids, space separated (1-4)'
         default: 'wincell karizma corex'
+      where:
+        description: 'Read from a GitHub runner, or from the AWS demo server (night only, main only)'
+        type: choice
+        options: [github, server]
+        default: github
       lock_only:
         description: 'Only report whether an evaluation lock is active; read nothing'
         type: boolean
@@ -24,6 +31,7 @@ concurrency:
 
 jobs:
   probe:
+    if: inputs.where != 'server'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -66,3 +74,30 @@ jobs:
           name: shopify-probe
           path: var/shopify-probe.jsonl
           retention-days: 14
+
+  probe-server:
+    if: inputs.where == 'server' && github.ref == 'refs/heads/main' && !inputs.lock_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: demo
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SHOPS: ${{ inputs.shops }}
+      SERVER_READS: ${{ vars.SERVER_READS }}
+      AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Probe from the demo server
+        run: |
+          set +e
+          python -m app.scout.server_reads shopify-probe $SHOPS
+          code=$?
+          if [ "$code" -eq 10 ]; then echo "Not now (guard); nothing was read." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          exit "$code"

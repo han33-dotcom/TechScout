@@ -27,10 +27,12 @@ patterns, so no text on a page can change the contract or the decision.
 ``ci`` is the CI check: for every shop a pull request adds to the registry, or turns back on after it was
 disabled, it requires a passing evidence
 record, ``"trial": true``, and (with ``--live``) that every quote still occurs on the page it came from. A shop
-whose ``trial`` flag is turned off needs a passing first read and spot-check in its record.
+whose ``trial`` flag is turned off needs a passing first full read in its record.
 
-The same-day trial: ``first-read`` checks the shop's first full catalogue file, and ``spot-check`` re-reads
-about 20 random catalogue pages live (at least 15) and compares price and stock. ``review-issue`` drafts (or,
+The same-day trial: ``first-read`` checks the shop's first full catalogue file; a clean first read takes the
+shop off trial. There is no separate live spot-check (decided 1 Dec 2026, #310): the scout never shows a buyer
+a catalogue price, and every price, stock and condition claim is re-read from the live page during the
+buyer's search, so a catalogue misread is corrected or dropped at answer time. ``review-issue`` drafts (or,
 with ``--open``, opens) the ``shop-review`` issue for a shop that did not pass; ``recheck`` collects fresh
 evidence for listed shops admitted before the current contract, into ``var/shop-recheck/``; ``trials`` lists
 trial shops past ``TRIAL_MAX_DAYS``.
@@ -39,7 +41,6 @@ trial shops past ``TRIAL_MAX_DAYS``.
     python -m app.scout.admission decide <shop_id> [...]
     python -m app.scout.admission ci --base <git-ref> [--live]
     python -m app.scout.admission first-read <shop_id> --report <refresh-report.jsonl> [--catalog DIR]
-    python -m app.scout.admission spot-check <shop_id> [--catalog DIR] [--pages 20]
     python -m app.scout.admission review-issue <shop_id> [...] [--open]
     python -m app.scout.admission recheck [<shop_id> ...] [--out DIR]
     python -m app.scout.admission trials
@@ -181,14 +182,9 @@ WAIVABLE = frozenset({'lebanese', 'currency', 'delivery', 'products', 'own_stock
 # Team logins that may approve a shop-review exception in approved.json.
 TEAM_LOGINS = frozenset({'han33-dotcom', 'Ahmad860187', 'MohamadNasrallah'})
 REPO = 'han33-dotcom/TechScout'
-# A trial shop should finish its first read and spot-check the same day; one still on trial this many days
-# after its evidence was collected is flagged by the CI check.
+# A trial shop should finish its first read the same day; one still on trial this many days after its
+# evidence was collected is flagged by the CI check.
 TRIAL_MAX_DAYS = 14
-# Spot-check: about 20 random priced catalogue pages, read live a few hours after the first read; at least 15
-# must be read whatever --pages says.
-SPOT_PAGES = 20
-SPOT_MIN_COMPARED = 15
-SPOT_MIN_MATCH = Decimal('0.9')
 
 # ---- the patterns the evidence must match --------------------------------------------------------------
 # Lebanese numbers: +961 / 00961 / 961 with separators, WhatsApp links, and local forms (01, 03, 70, 71, 76,
@@ -1363,56 +1359,21 @@ def _decimal(value) -> Decimal | None:
         return None
 
 
-def compare_page(row: dict, live_prices: list[Decimal], live_stock: list[bool | None]) -> dict:
-    """One spot-checked page: the catalogue row's price and stock against the page read now.
-
-    The catalogue keeps a product's lowest variant price and "in stock" when any variant is; the live read
-    is reduced the same way. An unknown on either side is a mismatch, never a match."""
-    want_price, want_stock = _decimal(row.get('price')), row.get('available')
-    got_price = min(live_prices) if live_prices else None
-    got_stock = True if any(s is True for s in live_stock) else (
-        False if live_stock and all(s is False for s in live_stock) else None)
-    price_ok = want_price is not None and got_price is not None and want_price == got_price
-    stock_ok = want_stock is not None and got_stock is not None and bool(want_stock) == got_stock
-    return dict(url=row.get('url'), catalogue_price=row.get('price'), live_price=None if got_price is None
-                else format(got_price, 'f'), catalogue_stock=want_stock, live_stock=got_stock,
-                match=price_ok and stock_ok)
-
-
-def spot_verdict(results: list[dict], wanted: int = SPOT_PAGES) -> dict:
-    """At least ``SPOT_MIN_COMPARED`` pages read and ``SPOT_MIN_MATCH`` of them matching. Asking for fewer
-    pages does not lower the bar (``--pages 1`` used to pass, #402)."""
-    compared = [r for r in results if isinstance(r, dict) and not r.get('error')]
-    matched = sum(1 for r in compared if r.get('match') is True)
-    ratio = Decimal(matched) / Decimal(len(compared)) if compared else Decimal(0)
-    passed = len(compared) >= SPOT_MIN_COMPARED and ratio >= SPOT_MIN_MATCH
-    return dict(passed=passed, pages=len(results), compared=len(compared), matched=matched,
-                reason=f'{matched} of {len(compared)} pages read match the catalogue ({len(results)} sampled; '
-                       f'needs {SPOT_MIN_COMPARED} read and {SPOT_MIN_MATCH:.0%} matching)',
-                checked_at=utc_now(), results=results)
-
-
 def trial_problems(sid: str, record: dict | None) -> list[str]:
     """Why a shop may not leave trial yet, re-derived from its record rather than the stored ``passed``
-    flags: the first read must be an ``ok`` refresh whose priced counts meet the product rule, and the
-    spot-check's own page results must show at least 15 pages read and 90% matching."""
-    trial = (record or {}).get('trial') or {}
-    first, spot = trial.get('first_read') or {}, trial.get('spot_check') or {}
-    problems = []
+    flag: the first read must be an ``ok`` refresh whose priced counts meet the product rule. No spot-check is
+    required (#310, 1 Dec 2026): buyer-facing claims are re-read live at search time."""
+    first = ((record or {}).get('trial') or {}).get('first_read') or {}
     counts = first.get('priced_by_category')
     if not (first.get('status') == 'ok' and isinstance(counts, dict) and product_rule(counts)['passed']):
-        problems.append(f'{sid}: goes live without a passing first full read in its evidence record')
-    results = spot.get('results')
-    if not (isinstance(results, list) and spot_verdict(results)['passed']):
-        problems.append(f'{sid}: goes live without a passing spot-check of at least {SPOT_MIN_COMPARED} pages in '
-                        'its evidence record')
-    return problems
+        return [f'{sid}: goes live without a passing first full read in its evidence record']
+    return []
 
 
 def expired_trials(registry: list[dict], *, folder: Path = EVIDENCE_DIR, today: datetime | None = None,
                    max_days: int = TRIAL_MAX_DAYS) -> list[str]:
     """Trial shops whose evidence was collected more than ``max_days`` ago and that still have no passing
-    first read and spot-check: they should be finished or removed."""
+    first read: they should be finished or removed."""
     today = today or datetime.now(timezone.utc)
     out = []
     for entry in registry:
@@ -1431,12 +1392,24 @@ def expired_trials(registry: list[dict], *, folder: Path = EVIDENCE_DIR, today: 
             when = when.replace(tzinfo=timezone.utc)
         age = (today - when).days
         if age > max_days and trial_problems(entry['shop_id'], record):
-            out.append(f"{entry['shop_id']}: on trial for {age} days without a passing first read and spot-check "
+            out.append(f"{entry['shop_id']}: on trial for {age} days without a passing first read "
                        f'(limit {max_days}); finish the trial or remove the shop')
     return out
 
 
 # ---- the CI check ------------------------------------------------------------------------------------
+def blocked_additions(before: list[dict], after: list[dict]) -> list[str]:
+    """Added or re-enabled shops marked ``github_blocked``: their CI re-read runs on the demo server (#532)."""
+    old = {s['shop_id']: s for s in before}
+    out = []
+    for entry in after:
+        prior = old.get(entry['shop_id'])
+        returning = prior is not None and prior.get('enabled') is False and entry.get('enabled', True) is not False
+        if (prior is None or returning) and entry.get('github_blocked') is True:
+            out.append(entry['shop_id'])
+    return out
+
+
 def registry_at(ref: str, root: Path = ROOT) -> list[dict]:
     out = subprocess.run(['git', 'show', f'{ref}:config/scout-shops.json'], cwd=root, capture_output=True,
                          text=True, encoding='utf-8')
@@ -1452,15 +1425,19 @@ def load_approved(path: Path = APPROVED_PATH) -> list[dict]:
 
 def ci_check(before: list[dict], after: list[dict], *, folder: Path = EVIDENCE_DIR, blocked: list[dict],
              eval_text: str, web: SafeWeb | None = None, approved: list[dict] | None = None,
-             github=None) -> list[str]:
+             github=None, server_reverify: Callable[[dict], list[str]] | None = None) -> list[str]:
     """Problems with a registry change: added shops without passing evidence, and trial flags turned off
-    without a passing first read and spot-check. An empty list means the change may merge.
+    without a passing first full read. An empty list means the change may merge.
 
     ``approved`` holds the team's decisions on ``shop-review`` exceptions (``approved.json``): a check in
     ``WAIVABLE`` that failed or stayed unclear may be waived for one shop, naming the issue and who approved.
     ``github`` (``GitHubIssues`` or a fake) confirms the issue exists, carries ``shop-review`` and names the
     shop; the approver must be a team member. Robots, platform, duplicate, blocked and evaluation checks can
-    never be waived."""
+    never be waived.
+
+    A shop marked ``"github_blocked": true`` refuses GitHub's runners, so with ``web`` (``--live``) its
+    re-read runs on the AWS demo server through ``server_reverify`` instead (#532): the same ``reverify``,
+    the same pages, from another address. Without it, or when the server can't read, the check fails."""
     problems = []
     old = {s['shop_id']: s for s in before}
     phones = registry_phones(after, folder)
@@ -1504,7 +1481,12 @@ def ci_check(before: list[dict], after: list[dict], *, folder: Path = EVIDENCE_D
                 problems.append(f'{sid}: fails the admission contract: ' + '; '.join(
                     f'{k}: {verdict["checks"][k]["reason"]}' for k in bad))
                 continue
-            if web is not None:
+            if web is not None and entry.get('github_blocked') is True:
+                if server_reverify is None:
+                    problems.append(f'{sid}: GitHub-blocked shop: its live re-read must run on the demo server (#532)')
+                else:
+                    problems += [f'{sid}: {p}' for p in server_reverify(record)]
+            elif web is not None:
                 problems += [f'{sid}: {p}' for p in reverify(record, web)]
         elif prior.get('trial') and not entry.get('trial'):
             problems += trial_problems(sid, record)
@@ -1598,38 +1580,10 @@ def recheck_candidates(registry: list[dict], folder: Path = EVIDENCE_DIR) -> lis
     return out
 
 
-def live_read(web: SafeWeb, shop, url: str) -> tuple[list[Decimal], list[bool | None]]:
-    from app.scout.storefronts import Shopify, WooCommerce, product_from_html
-    if shop.platform == 'shopify':
-        product = Shopify(web, shop).product(url)
-    elif shop.platform == 'woocommerce':
-        product = WooCommerce(web, shop).product(url)
-    else:
-        product, _ = product_from_html(web.get(url, accept='html'), shop)
-    variants = product.variants if product else []
-    return [v.price for v in variants if v.price is not None], [v.available for v in variants]
-
-
-def spot_check(web: SafeWeb, shop, rows: list[dict], *, pages: int = SPOT_PAGES, seed: int | None = None,
-               reader: Callable | None = None) -> dict:
-    rows_priced = [r for r in rows if r.get('price') not in (None, '') and r.get('url')]
-    rng = random.Random(seed)
-    sample = rng.sample(rows_priced, min(pages, len(rows_priced)))
-    reader = reader or (lambda url: live_read(web, shop, url))
-    results = []
-    for row in sample:
-        try:
-            prices, stock = reader(row['url'])
-            results.append(compare_page(row, prices, stock))
-        except (FetchError, ValueError) as exc:
-            results.append(dict(url=row['url'], error=getattr(exc, 'code', type(exc).__name__), match=False))
-    return spot_verdict(results, wanted=pages)
-
-
 # ---- command line ------------------------------------------------------------------------------------
 USAGE = ('usage: python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT '
     '[--provenance-url URL] | decide <shop_id> ... | ci --base REF [--live] | '
-    'first-read <shop_id> --report FILE [--catalog DIR] | spot-check <shop_id> [--catalog DIR] [--pages N] | '
+    'first-read <shop_id> --report FILE [--catalog DIR] | '
     'review-issue <shop_id> ... [--open] | recheck [<shop_id> ...] [--out DIR] | trials')
 
 
@@ -1705,8 +1659,22 @@ def main(argv: list[str]) -> int:
         web = SafeWeb(min_interval_s=2.0, per_host_cap=60, run_cap=1000, max_bytes=COLLECT_MAX_BYTES) if live else None
         import os
         github = GitHubIssues(os.environ.get('GITHUB_REPOSITORY') or REPO)
+        server_reverify = None
+        if live and blocked_additions(before, after):
+            # #532: re-read on the demo server by admission-server.yml, run from main; this job holds no token.
+            from app.scout import server_reads
+            import os as _os
+            head = _os.environ.get('ADMISSION_HEAD_SHA') or subprocess.run(
+                ['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            base_sha = base if re.fullmatch(r'[0-9a-f]{40}', base or '') else ''
+
+            def gh(*a):
+                return subprocess.run(['gh', *a], cwd=ROOT, check=True, capture_output=True, text=True,
+                                      encoding='utf-8').stdout
+            server_reverify = server_reads.MainSideCheck(head, base_sha, gh=gh, repo=_os.environ.get(
+                'GITHUB_REPOSITORY') or REPO)
         problems = ci_check(before, after, blocked=load_blocked(), eval_text=evaluation_text(), web=web,
-                            approved=load_approved(), github=github)
+                            approved=load_approved(), github=github, server_reverify=server_reverify)
         added = sorted({s['shop_id'] for s in after} - {s['shop_id'] for s in before})
         print(f'admission check: {len(added)} shop(s) added ({", ".join(added) or "none"}); '
               f'{len(problems)} problem(s)')
@@ -1715,6 +1683,13 @@ def main(argv: list[str]) -> int:
         for p in problems:
             print(f'::error::{p}')
         return 1 if problems else 0
+    if cmd == 'blocked-additions':
+        base = _opt(args, '--base')
+        if not base:
+            print(USAGE, file=sys.stderr)
+            return 2
+        print('true' if blocked_additions(registry_at(base), load_registry()) else 'false')
+        return 0
     if cmd == 'trials':
         expired = expired_trials(load_registry())
         for p in expired:
@@ -1767,26 +1742,6 @@ def main(argv: list[str]) -> int:
         record.setdefault('trial', {})['first_read'] = result
         write_record(record)
         print(json.dumps(dict(shop_id=sid, **result), ensure_ascii=False))
-        return 0 if result['passed'] else 1
-    if cmd == 'spot-check' and args:
-        folder = Path(_opt(args, '--catalog', str(CATALOG_DIR)))
-        pages = int(_opt(args, '--pages', str(SPOT_PAGES)))
-        if pages < SPOT_MIN_COMPARED:
-            print(f'spot-check: --pages must be at least {SPOT_MIN_COMPARED}', file=sys.stderr)
-            return 2
-        sid = args[0]
-        shop = next((s for s in shop_dir.load() if s.shop_id == sid), None)
-        record = read_record(sid)
-        if shop is None or record is None:
-            print(f'{sid}: not in the registry or no evidence record', file=sys.stderr)
-            return 2
-        rows = json.loads((folder / f'{sid}.json').read_text(encoding='utf-8'))['rows']
-        web = SafeWeb(min_interval_s=3.0, per_host_cap=pages * 3, run_cap=pages * 3)
-        result = spot_check(web, shop, rows, pages=pages)
-        record.setdefault('trial', {})['spot_check'] = result
-        write_record(record)
-        print(json.dumps(dict(shop_id=sid, **{k: v for k, v in result.items() if k != 'results'}),
-                         ensure_ascii=False))
         return 0 if result['passed'] else 1
     print(USAGE, file=sys.stderr)
     return 2

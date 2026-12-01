@@ -35,6 +35,8 @@ class Tools:
             self.by_host[s.host.lower()] = s
             self.by_host[s.host.lower().removeprefix('www.')] = s
         self.extra_hosts = {h.lower() for h in (extra_hosts or set())}
+        self.link_pages: set[str] = set()     # pages of a buyer's own links outside the directory (#368)
+        self._link_pending: set[str] = set()  # of those, not yet opened: one open each, then nothing new (#368)
         self.calls: list[dict] = []
         self.deadline: float | None = None
         self._terms: dict[str, dict | None] = {}
@@ -109,7 +111,7 @@ class Tools:
         rank = self.search_engine.rank
         for h in sorted(hits, key=lambda h: (-round(rank(query, h.title), 2), bool(USED.search(h.title)),
                                              h.available is False)):
-            key = h.url.split('?')[0]
+            key = url_key(h.url)
             if rank(query, h.title) < 0.6 or key in seen or key in self._opened:
                 continue
             seen.add(key)
@@ -135,13 +137,48 @@ class Tools:
             return None
 
     def _shop_for(self, url: str):
-        host = (urlsplit(url).hostname or '').lower()
+        host = (urlsplit(url).hostname or '').lower().rstrip('.')
         return self.by_host.get(host) or self.by_host.get(host.removeprefix('www.'))
 
-    def _check_scope(self, url: str):
+    def allow_link(self, url: str) -> None:
+        """Allow one ``open`` of a page a buyer linked from a seller outside the directory (#368), by its exact normal
+        form (``links.link_key``, query included). The allowance is used up by that open, whether the read works or
+        not (``close_link``): afterwards an open of a page already read returns its observation without a request,
+        and anything else on that site (another page, another query string, the failed page again) is refused.
+        ``read`` is always refused for it. So each linked page is requested once with its robots.txt, plus any
+        same-site redirect hops (each checked against its host's robots.txt) and, as for every shop, once more after
+        a "slow down" answer."""
+        from app.scout.links import link_key, page_key
+        key = link_key(url)
+        with self._terms_lock:
+            self.link_pages.add(page_key(url))
+            if key and key not in self._opened:
+                self._link_pending.add(key)
+
+    def close_link(self, url: str) -> None:
+        from app.scout.links import link_key
+        with self._terms_lock:
+            self._link_pending.discard(link_key(url))
+
+    def _check_scope(self, url: str, tool: str = 'read'):
         shop = self._shop_for(url)
-        host = (urlsplit(url).hostname or '').lower()
+        host = (urlsplit(url).hostname or '').lower().rstrip('.')
         if shop is None and host not in self.extra_hosts:
+            from app.scout.links import directory_entry, link_key, page_key
+            entry = directory_entry(self, host)
+            if entry is not None:   # in the directory but not live (#368): say so, request nothing
+                why = 'it is on its admission trial' if entry.enabled else (entry.notes or 'no reason recorded')
+                raise FetchError('SHOP_DISABLED', f'{entry.name} is not live in the directory: {why[:120]}')
+            if tool == 'open':
+                key = link_key(url)
+                with self._terms_lock:
+                    pending = key in self._link_pending
+                    self._link_pending.discard(key)
+                if pending or (key and key in self._opened):
+                    return None   # the buyer's link: its one open, or the same page again from this run's read
+            if page_key(url) in self.link_pages:
+                raise FetchError('OUT_OF_DIRECTORY', "the buyer's link outside the directory was opened once; "
+                                                     'it is not requested again')
             raise FetchError('OUT_OF_DIRECTORY', 'this host is not in the reviewed Lebanese shop directory')
         if shop is not None and not shop.enabled:
             raise FetchError('SHOP_DISABLED', f'{shop.name} is disabled in the directory: {shop.notes[:120]}')
@@ -150,15 +187,15 @@ class Tools:
     def remember(self, products) -> None:
         """Keep products a shop returned with its search answer: opening one needs no second request."""
         for product in products or ():
-            self.read_products.setdefault(product.url.split('?')[0], product)
+            self.read_products.setdefault(url_key(product.url), product)
 
     def open(self, url: str) -> dict:
         """Read one product. Each URL is read once per run (#409): opening a URL that the search's pre-open or an
         earlier open already read returns that observation and sends the shop nothing. A second open of the same URL
         while the first is still reading waits for it, for no longer than the run's deadline allows. ``read`` is the
         tool that reads a page again."""
-        shop = self._check_scope(url)
-        key = url.split('?')[0]
+        shop = self._check_scope(url, tool='open')
+        key = self._open_key(url, shop)
         with self._terms_lock:
             lock = self._open_locks.setdefault(key, threading.Lock())
         locked = lock.acquire(timeout=self._wait_seconds())
@@ -170,6 +207,14 @@ class Tools:
         finally:
             if locked:
                 lock.release()
+
+    def _open_key(self, url: str, shop) -> str:
+        """The open-once key (#409): a directory shop's URL without query or fragment; an outside page's normal form
+        with its query (#368), since an outside site may route its pages by query string."""
+        if shop is not None:
+            return url_key(url)
+        from app.scout.links import link_key
+        return link_key(url) or url_key(url)
 
     def _wait_seconds(self) -> float:
         """How long an open may wait for the same URL's open in progress: until the run's deadline, at most 30 s."""
@@ -213,7 +258,8 @@ class Tools:
             product, parsed = product_from_html(page, shop or _Anon(url))
             page_parsed = product is not None
             if product is None:
-                obs = self.evidence.add('T', kind='page', url=page.final_url, shop_id=getattr(shop, 'shop_id', None),
+                # An outside page gets its host as the seller id, as a product read from it would (#368).
+                obs = self.evidence.add('T', kind='page', url=page.final_url, shop_id=(shop or _Anon(url)).shop_id,
                                         observed_at=page.observed_at, sha256=page.sha256, text=parsed.text,
                                         meta=dict(title=parsed.title, **pages.visible_meta(parsed)))
                 self._opened[key] = obs.obs_id
@@ -225,7 +271,7 @@ class Tools:
                                 observed_at=product.observed_at, sha256=product.sha256,
                                 text=product_text(product),
                                 product=product, meta=meta)
-        self._opened[product.url.split('?')[0]] = obs.obs_id
+        self._opened[self._open_key(product.url, shop)] = obs.obs_id
         self._opened[key] = obs.obs_id   # the URL asked for, when the shop's own product URL differs
         shown = product.compact()
         out = dict(obs=obs.obs_id, kind='product', **shown)
@@ -312,6 +358,11 @@ class Tools:
             facts.append(dict(source='home page', error=exc.code))
         info['facts'] = facts
         return info
+
+
+def url_key(url: str) -> str:
+    """The open-once key of a URL: the URL without its query string or fragment (#409)."""
+    return url.split('#')[0].split('?')[0]
 
 
 class _Anon:
