@@ -4,6 +4,7 @@ import base64
 from datetime import datetime, timedelta, timezone
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -457,7 +458,7 @@ class ServerRunnerTests(unittest.TestCase):
         with self.assertRaises(sr.ServerError) as ctx:
             self.runner(aws).wait('job-1', out_dir=self.tmp, wait_s=40)
         self.assertIn('stopped', str(ctx.exception))
-        self.assertIn('/opt/techscout-read.sh stop', aws.last_command)
+        self.assertIn('/opt/techscout-read.sh stop job-1', aws.last_command)
 
     def test_an_archive_cannot_write_outside_its_folder(self):
         data = archive({'../evil.txt': 'x'})
@@ -492,6 +493,164 @@ class ServerRunnerTests(unittest.TestCase):
             self.skipTest('no bash')
         done = subprocess.run([bash, '-n', str(sr.SCRIPT)], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
+
+
+
+FAKE_DOCKER = r'''#!/bin/bash
+# A stand-in for docker with one container, kept as files in $FAKE_DOCKER/c.
+c="$FAKE_DOCKER/c"
+echo "$*" >> "$FAKE_DOCKER/calls"
+case "$1" in
+run)
+  shift; label=
+  while [ $# -gt 0 ]; do case "$1" in --label) label="${2#techscout.read=}"; shift 2 ;; *) shift ;; esac; done
+  mkdir -p "$c"; echo running > "$c/status"; echo "$label" > "$c/label"; echo 0 > "$c/code" ;;
+inspect)
+  if [ "$2" = demo ]; then echo techscout-demo:1; exit 0; fi
+  [ -d "$c" ] || { echo "No such object" >&2; exit 1; }
+  case "$3" in
+    *ExitCode*) cat "$c/code" ;;
+    *Status*) cat "$c/status" ;;
+    *techscout.read*) cat "$c/label" ;;
+    *) echo '[{}]' ;;
+  esac ;;
+stop) [ -d "$c" ] && echo exited > "$c/status" && echo 130 > "$c/code" ;;
+rm) [ -d "$c" ] || { echo "No such container" >&2; exit 1; }; rm -rf "$c" ;;
+logs) echo "job log line"; echo "postgres://user:password@db" ;;
+*) echo "fake docker: $*" >&2; exit 9 ;;
+esac
+'''
+
+FAKE_DATE = r'''#!/bin/bash
+# 23:00 Beirut, seven hours before the 06:00 stop.
+case "$*" in
+  *-d*) echo 25200 ;;
+  *%-H*) echo 23 ;;
+  *) echo 0 ;;
+esac
+'''
+
+
+def git_bash():
+    """bash that runs Unix paths; on Windows, Git's, not WSL's launcher in System32."""
+    bash = shutil.which('bash')
+    if bash and os.name == 'nt' and 'system32' in bash.lower():
+        git = shutil.which('git')
+        bash = None
+        if git:
+            for candidate in (Path(git).parents[1] / 'bin' / 'bash.exe', Path(git).parents[1] / 'usr' / 'bin' / 'bash.exe'):
+                if candidate.exists():
+                    bash = str(candidate)
+                    break
+    return bash
+
+
+class ServerScriptTests(unittest.TestCase):
+    """server-read.sh itself, run with bash against a fake docker (#532): a job that was stopped, timed out
+    or cancelled on GitHub must not refuse every later start."""
+
+    def setUp(self):
+        self.bash = git_bash()
+        if not self.bash:
+            self.skipTest('no bash')
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        root = self.tmp.as_posix()
+        if os.name == 'nt':
+            root = subprocess.run([self.bash, '-c', 'cygpath -u "$1"', '_', str(self.tmp)], capture_output=True,
+                                  text=True).stdout.strip() or root
+        self.root = root
+        (self.tmp / 'state').mkdir()
+        (self.tmp / 'state' / 'demo.env').write_text('TECHSCOUT_CATALOG_URL=postgres://x\nOPENAI_API_KEY=k\n')
+        (self.tmp / 'meminfo').write_text('MemAvailable:     700000 kB\n')
+        (self.tmp / 'Beirut').write_text('')
+        bin_dir = self.tmp / 'bin'
+        bin_dir.mkdir()
+        for name, text in (('docker', FAKE_DOCKER), ('date', FAKE_DATE), ('chown', '#!/bin/bash\nexit 0\n')):
+            (bin_dir / name).write_text(text, newline='\n')
+            (bin_dir / name).chmod(0o755)
+        script = sr.SCRIPT.read_text(encoding='utf-8').replace('\r\n', '\n')
+        for old, new in (('STATE=/opt/techscout\n', f'STATE={root}/state\n'),
+                         ('READS=/srv/techscout-reads\n', f'READS={root}/reads\n'),
+                         ('/proc/meminfo', f'{root}/meminfo'),
+                         ('/usr/share/zoneinfo/Asia/Beirut', f'{root}/Beirut')):
+            self.assertIn(old, script)
+            script = script.replace(old, new)
+        (self.tmp / 'server-read.sh').write_text(script, newline='\n')
+        self.docker = self.tmp / 'docker'
+        self.docker.mkdir()
+
+    def run_script(self, *args, spec_of=0):
+        # spec_of: a job spec of that many characters, made inside bash (too long for a Windows command line).
+        spec = f' "$(head -c {spec_of} /dev/zero | tr \'\\0\' A)"' if spec_of else ''
+        command = f'export PATH="{self.root}/bin:$PATH" FAKE_DOCKER="{self.root}/docker"; ' \
+                  f'bash "{self.root}/server-read.sh" "$@"{spec}'
+        done = subprocess.run([self.bash, '-c', command, '_', *args], capture_output=True, text=True)
+        return done.returncode, done.stdout + done.stderr
+
+    def start(self, job_id):
+        return self.run_script('start', job_id, '3600', 'e30=')
+
+    def container_state(self):
+        status = self.docker / 'c' / 'status'
+        return status.read_text().strip() if status.exists() else None
+
+    def test_a_spec_up_to_the_ssm_limit_starts_and_a_bad_one_is_refused(self):
+        code, out = self.run_script('start', 'job-a', '3600', spec_of=sr.SPEC_MAX)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.run_script('stop')[1].strip(), 'stopped')
+        code, out = self.run_script('start', 'job-b', '3600', spec_of=60_001)
+        self.assertEqual(code, 2, out)
+        self.assertIn('bad job spec', out)
+        self.assertEqual(self.run_script('start', 'job-b', '3600', 'e30=;x')[0], 2)
+
+    def test_a_running_job_refuses_the_next_start(self):
+        self.assertEqual(self.start('job-a')[0], 0)
+        code, out = self.start('job-b')
+        self.assertEqual(code, 4, out)
+        self.assertIn('another read job is running', out)
+        self.assertEqual((self.docker / 'c' / 'label').read_text().strip(), 'job-a')
+
+    def test_a_stopped_job_does_not_block_the_next_start(self):
+        self.assertEqual(self.start('job-a')[0], 0)
+        code, out = self.run_script('stop', 'job-a')
+        self.assertEqual((code, out.strip()), (0, 'stopped'))
+        self.assertIsNone(self.container_state())        # stopped and removed, not left behind
+        code, out = self.start('job-b')
+        self.assertEqual(code, 0, out)
+        self.assertIn('started job-b', out)
+
+    def test_stop_with_another_jobs_id_leaves_that_job_running(self):
+        self.assertEqual(self.start('job-b')[0], 0)
+        code, out = self.run_script('stop', 'job-a')
+        self.assertEqual((code, out.strip()), (0, 'no job running'))
+        self.assertEqual(self.container_state(), 'running')
+
+    def test_an_abandoned_job_does_not_block_the_next_start_and_keeps_its_result(self):
+        # The GitHub run was cancelled: the job's container exited on its own and nobody asked its status.
+        self.assertEqual(self.start('job-a')[0], 0)
+        (self.docker / 'c' / 'status').write_text('exited\n')
+        (self.docker / 'c' / 'code').write_text('3\n')
+        code, out = self.start('job-b')
+        self.assertEqual(code, 0, out)
+        self.assertIn('removed the exited container of job job-a', out)
+        self.assertEqual((self.docker / 'c' / 'label').read_text().strip(), 'job-b')
+        code, out = self.run_script('status', 'job-a')
+        self.assertEqual(code, 0, out)
+        self.assertTrue(out.startswith('done 3 '), out)
+        log = (self.tmp / 'reads' / 'job-a' / 'var' / 'job.log').read_text()
+        self.assertIn('job log line', log)
+        self.assertNotIn('password', log)
+
+    def test_a_leftover_container_without_a_job_folder_is_removed(self):
+        (self.docker / 'c').mkdir()
+        (self.docker / 'c' / 'status').write_text('exited\n')
+        (self.docker / 'c' / 'label').write_text('old-job\n')
+        (self.docker / 'c' / 'code').write_text('0\n')
+        code, out = self.start('job-b')
+        self.assertEqual(code, 0, out)
+        self.assertIn('started job-b', out)
+        self.assertEqual(self.container_state(), 'running')
 
 
 class ServerCollectorTests(unittest.TestCase):
