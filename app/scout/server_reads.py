@@ -307,6 +307,8 @@ def pr_text(sid: str, entry: dict, trial: dict, run_url: str) -> tuple[str, str]
         'limits and robots.txt, from the demo server. The evaluation lock was off.',
         '- **Evidence:** `trial.first_read` and `trial.spot_check` in the record; the required `shop-admission` '
         'check re-derives both.',
+        '- **Before merging:** check the counted products by eye (#509: the classifier has known false '
+        'positives such as games and grips counted as phones); the first read\'s rows are in its catalogue run.',
         f'- Opened by the Shop trial workflow: {run_url}',
         '- A PR opened by the workflow token does not start CI by itself, so the workflow started CI on this '
         'branch (`workflow_dispatch`). If no checks show, re-run CI from the Actions tab.'])
