@@ -6,19 +6,64 @@ known only from the frozen evaluation references must not be added, or the held-
 score would be contaminated. ``detect`` fills in the platform from public endpoints.
 
 Run ``python -m app.scout.shops detect https://shop.example ...`` to check new shops.
+
+Where the directory comes from (#556): ``TECHSCOUT_SHOPS_SOURCE`` (default ``DEFAULT_SOURCE``) is ``repo``,
+the files under ``config/``, or ``database``, the catalogue database's ``catalog.shops``. In database mode
+the first read in a process writes the database's directory, evidence and blocked list in the same layout
+under ``TECHSCOUT_SHOPS_DIR`` (default ``var/shop-directory``; ``app.scout.shop_store.materialize``), so
+every reader keeps reading files. A missing or unreachable database is an error, never a quiet fallback to
+the repository files. Tests pass synthetic files by path and need no database.
 """
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 import json
+import os
 from pathlib import Path
 import sys
 
 from app.scout.web import FetchError, SafeWeb
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PATH = ROOT / 'config' / 'scout-shops.json'
+SOURCE_ENV = 'TECHSCOUT_SHOPS_SOURCE'
+DIR_ENV = 'TECHSCOUT_SHOPS_DIR'
+SOURCES = ('repo', 'database')
+DEFAULT_SOURCE = 'repo'   # #556: the cut-over (part C) makes the database the default
 PLATFORMS = ('shopify', 'woocommerce', 'merchant_feed', 'html', 'blocked', 'unknown')
+
+
+def source(environ=os.environ) -> str:
+    value = (environ.get(SOURCE_ENV) or DEFAULT_SOURCE).strip().lower()
+    if value not in SOURCES:
+        raise ValueError(f'{SOURCE_ENV} must be one of {SOURCES}')
+    return value
+
+
+def directory_dir(environ=os.environ) -> Path:
+    """The folder that holds ``scout-shops.json`` and ``shop-admission/`` for this process."""
+    if source(environ) == 'repo':
+        return ROOT / 'config'
+    return Path(environ.get(DIR_ENV) or ROOT / 'var' / 'shop-directory')
+
+
+DEFAULT_PATH = directory_dir() / 'scout-shops.json'
+_materialized: Path | None = None
+
+
+def ensure_current(*, force: bool = False, environ=os.environ) -> Path:
+    """The directory folder, written from the database first in database mode (once per process, or again
+    with ``force``). In repo mode nothing is read or written."""
+    global _materialized
+    folder = directory_dir(environ)
+    if source(environ) == 'database' and (force or _materialized != folder):
+        from app.scout import shop_store
+        store = shop_store.ShopDirectory.from_env(environ=environ)
+        try:
+            shop_store.materialize(store, folder)
+        finally:
+            store.engine.dispose()
+        _materialized = folder
+    return folder
 
 
 @dataclass
@@ -56,20 +101,33 @@ class Shop:
         return self.origin.split('://', 1)[-1]
 
 
-def load(path: Path | str = DEFAULT_PATH) -> list[Shop]:
+def from_row(row: dict) -> Shop:
+    """A directory entry (a line of the file, or a row exported from the database) as a ``Shop``."""
+    return Shop(**{k: v for k, v in row.items() if k in Shop.__dataclass_fields__})
+
+
+def check(shop: Shop) -> None:
+    """The rules every directory entry must meet, wherever it is stored. Raises ``ValueError``."""
+    if not shop.origin.startswith('https://') or shop.origin.endswith('/'):
+        raise ValueError(f'{shop.shop_id}: origin must be https://host without a trailing slash')
+    if shop.platform not in PLATFORMS:
+        raise ValueError(f'{shop.shop_id}: unknown platform {shop.platform}')
+    if not all(isinstance(v, bool) for v in (shop.trial, shop.enabled, shop.nightly_refresh,
+                                             shop.github_blocked)):
+        raise ValueError(f'{shop.shop_id}: trial, enabled, nightly_refresh and github_blocked must be true or false')
+    if shop.github_blocked and shop.nightly_refresh:
+        raise ValueError(f'{shop.shop_id}: github_blocked needs nightly_refresh: false (the server reads it)')
+
+
+def load(path: Path | str | None = None) -> list[Shop]:
+    """The directory: from ``path``, or this process's source (see the module docstring)."""
+    if path is None:
+        path = ensure_current() / 'scout-shops.json'
     raw = json.loads(Path(path).read_text(encoding='utf-8'))
-    shops = [Shop(**{k: v for k, v in row.items() if k in Shop.__dataclass_fields__}) for row in raw['shops']]
+    shops = [from_row(row) for row in raw['shops']]
     seen = set()
     for shop in shops:
-        if not shop.origin.startswith('https://') or shop.origin.endswith('/'):
-            raise ValueError(f'{shop.shop_id}: origin must be https://host without a trailing slash')
-        if shop.platform not in PLATFORMS:
-            raise ValueError(f'{shop.shop_id}: unknown platform {shop.platform}')
-        if not all(isinstance(v, bool) for v in (shop.trial, shop.enabled, shop.nightly_refresh,
-                                                 shop.github_blocked)):
-            raise ValueError(f'{shop.shop_id}: trial, enabled, nightly_refresh and github_blocked must be true or false')
-        if shop.github_blocked and shop.nightly_refresh:
-            raise ValueError(f'{shop.shop_id}: github_blocked needs nightly_refresh: false (the server reads it)')
+        check(shop)
         if shop.shop_id in seen:
             raise ValueError(f'duplicate shop id {shop.shop_id}')
         seen.add(shop.shop_id)
