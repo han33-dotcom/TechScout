@@ -48,7 +48,13 @@ CURRENCY = (r'(?:US\$|\$|\bUSD\b|\bLBP\b|\bL\.B\.P\.?|\bL\.L\.?|\bLL\b|lebanese\
             r'\bEUR\b|£|\bGBP\b|\bAED\b|\bSAR\b(?!\s*[\d.,]+\s*W\s*/\s*kg)|\bQAR\b|\bKWD\b|\bEGP\b|\bJOD\b|د\.إ|ر\.س|'
             r'درهم|ريال)')   # 'SAR 1.08 W/kg' on a phone's spec sheet is a radiation value, not a price
 PRICE_HINT = re.compile(rf'{CURRENCY}\s*[\d٠-٩]|[\d٠-٩][\d٠-٩,.\s]*{CURRENCY}', re.IGNORECASE)
-UNREADABLE = ('login', 'robots', 'challenge', 'failed', 'disabled', 'skipped', 'too_long', 'denied', 'off_site')
+UNREADABLE = ('login', 'robots', 'challenge', 'failed', 'disabled', 'skipped', 'too_long', 'denied', 'off_site',
+              'slowed')
+# Read, but not one product with a price: the buyer gets a line saying so unless an offer from it is shown.
+NO_SINGLE_PRICE = ('not_product', 'list_page')
+PAGE_TEXT_CHARS = 4000   # page text of the buyer's own link given to the model (#565)
+PRICE_RANGE = re.compile(r'(?:US\$|\$|\bUSD)\s*[\d٠-٩][\d٠-٩,.]*\s*[–—-]\s*(?:US\$|\$|USD)?\s*[\d٠-٩]'
+                         r'|[\d٠-٩][\d٠-٩,.]*\s*(?:\$|USD)\s*[–—-]\s*[\d٠-٩]', re.IGNORECASE)
 NOT_CANDIDATES = ('login', 'disabled', 'off_site')
 SELLER = 'outside the reviewed shop directory (not reviewed by TechScout)'
 REASON = {   # what the model is told about a link that could not be read
@@ -63,8 +69,11 @@ REASON = {   # what the model is told about a link that could not be read
     'denied': 'the link is a cart, checkout, account or store-action page, which is never opened; nothing was requested',
     # A redirect from the linked page to such a page is a read that failed (DENIED_PATH on a hop): 'failed'.
     'off_site': 'the link sends you on to a different website, which is not followed',
+    'slowed': 'the site asked TechScout to slow down (HTTP 429), so the page was not read in this search',
+    'list_page': 'the page lists several products or a price range, not one product with one price',
 }
-ERROR_STATUS = {'BOT_CHALLENGE': 'challenge', 'OFF_SITE': 'off_site'}   # ROBOTS: _robots_status decides
+ERROR_STATUS = {'BOT_CHALLENGE': 'challenge', 'OFF_SITE': 'off_site', 'RATE_LIMITED': 'slowed',
+                'RESTING': 'slowed'}   # ROBOTS: _robots_status decides
 
 
 def links_in(text: str | None) -> list[str]:
@@ -199,14 +208,26 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
             elif result.get('kind') == 'product':
                 row.update(status='product', obs=result['obs'])
                 view['read'] = _product_view(result)
+                # What the buyer sees on that page ("1 left", "tax included", what is in the box) (#565).
+                obs = tools.evidence.get(result['obs'])
+                page_text = ((obs.meta or {}).get('page_text') or '') if obs is not None else ''
+                if page_text:
+                    view['read']['page_text'] = page_text[:PAGE_TEXT_CHARS]
             else:
                 obs = tools.evidence.get(result.get('obs'))
-                priced = obs is not None and bool(currency_amounts(obs.text) or PRICE_HINT.search(obs.text))
-                row.update(status='page' if priced else 'not_product', obs=result.get('obs'))
+                text = obs.text if obs is not None else ''
+                priced = bool(currency_amounts(text) or PRICE_HINT.search(text))
+                status = 'page' if priced else 'not_product'
+                if priced and _several_prices(text, currency_amounts):
+                    status = 'list_page'   # a category page or a price range: not one product with one price
+                row.update(status=status, obs=result.get('obs'))
                 view['read'] = {k: result.get(k) for k in ('obs', 'kind', 'title', 'url', 'text', 'note')}
         view['status'] = row['status']
         if row['status'] in UNREADABLE:
             view['note'] = 'This link is not opened in this run; search the directory from what it shows.'
+        if row['status'] == 'list_page':
+            view['note'] = ('Read, but it is a list of products or a price range: find the variant the buyer means in '
+                            'the directory; an offer from this page needs its own quoted price.')
         if row['status'] in REASON:
             view['reason'] = REASON[row['status']].format(error=row['error'])
         rows.append(row)
@@ -226,6 +247,13 @@ def directory_entry(tools, host: str):
         if (ascii_host(shop.host) or '').removeprefix('www.') == bare:
             return shop
     return None
+
+
+def _several_prices(text: str, currency_amounts) -> bool:
+    """Whether page text shows a price range or at least four different amounts: a list of products, not one."""
+    if PRICE_RANGE.search(text):
+        return True
+    return len({a[0] for a in currency_amounts(text)}) >= 4
 
 
 def _robots_status(tools, url: str) -> str:
@@ -285,7 +313,7 @@ def link_notes(rows: list[dict], offers, lang: str = 'en', *, unreadable_only: b
         status = r['status']
         if status == 'ignored':
             lines.append(t('links_ignored', lang, count=r['count'], max=MAX_LINKS, rows=MAX_ROWS))
-        elif status in UNREADABLE or status == 'not_product':
+        elif status in UNREADABLE or status in NO_SINGLE_PRICE:
             if r['obs'] is None or r['obs'] not in shown:
                 lines.append(t(f'link_{status}', lang, host=r['host']))
         elif not unreadable_only and r['obs'] not in shown:
