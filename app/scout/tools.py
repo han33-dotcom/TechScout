@@ -179,14 +179,15 @@ class Tools:
             if product is None:
                 obs = self.evidence.add('T', kind='page', url=page.final_url, shop_id=getattr(shop, 'shop_id', None),
                                         observed_at=page.observed_at, sha256=page.sha256, text=parsed.text,
-                                        meta=dict(title=parsed.title))
+                                        meta=dict(title=parsed.title, **pages.visible_meta(parsed)))
                 return dict(obs=obs.obs_id, kind='page', note='No structured product data; read the text.',
                             title=parsed.title, url=page.final_url, text=_window(parsed.text, 0, PAGE_CHARS))
         page_text = parsed.text[:30000] if page_parsed else ''
+        meta = dict(page_text=page_text, **pages.visible_meta(parsed, 30000)) if page_text else {}
         obs = self.evidence.add('P', kind='product', url=product.url, shop_id=product.shop_id,
                                 observed_at=product.observed_at, sha256=product.sha256,
                                 text=product_text(product),
-                                product=product, meta=dict(page_text=page_text) if page_text else {})
+                                product=product, meta=meta)
         self._opened[product.url.split('?')[0]] = obs.obs_id
         shown = product.compact()
         out = dict(obs=obs.obs_id, kind='product', **shown)
@@ -219,7 +220,7 @@ class Tools:
             text = parsed.text
         obs = self.evidence.add('T', kind='page', url=page.final_url, shop_id=getattr(shop, 'shop_id', None),
                                 observed_at=page.observed_at, sha256=page.sha256, text=text,
-                                meta=dict(title=parsed.title if parsed else ''))
+                                meta=dict(title=parsed.title, **pages.visible_meta(parsed)) if parsed else dict(title=''))
         terms = [t for t in terms if isinstance(t, str)][:8]
         found = pages.snippets(text, terms) if terms else []
         out = dict(obs=obs.obs_id, kind='page', url=page.final_url, title=parsed.title if parsed else '',
