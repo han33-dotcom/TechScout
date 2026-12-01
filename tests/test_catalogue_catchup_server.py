@@ -172,7 +172,10 @@ class Workflow(unittest.TestCase):
         self.assertIn('python -m app.scout.catalog_catchup server', text)
         self.assertIn('environment: demo', text)
         self.assertIn('id-token: write', text)
-        self.assertNotIn("cron: '30 11 * * *'", text)   # no daytime GitHub reads on schedule
+        # daytime runs read on a GitHub runner (Hasan, 1 Dec), night slots on the server
+        self.assertIn("cron: '30 5,11,17 * * *'", text)
+        self.assertIn("WHERE: ${{ inputs.where || (github.event.schedule == '30 5,11,17 * * *' && 'github' || 'server') }}",
+                      text)
 
 
 if __name__ == '__main__':
