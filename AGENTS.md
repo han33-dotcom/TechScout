@@ -12,10 +12,13 @@ product link or describe their needs. Buying takes place on the retailer's site.
 The **scout agent** (`app/scout`) is the only implementation under development. Its
 [design](docs/scout-agent.md) explains the agent loop, shop reads and the code verifier. The
 [buyer product contract v2](docs/buyer-product-contract.md) defines the intended behavior.
-The scout runs standalone. The FastAPI app, Postgres storage, accounts and run worker are kept as
-infrastructure for integrating it later. The React UI of the retired flow was removed from main on
-1 Dec 2026 and is kept at the `archive/react-ui` tag. Do not wire the scout into them until it
-passes its evaluation and the team decides to integrate.
+On 1 Dec 2026 the team decided to integrate: the **scout page** (`app/scout/server.py`, hosted
+on AWS per [hosted demo](docs/hosted-demo.md)) is the product buyers and graders use. The team
+made this decision knowing the scout missed its pre-registered threshold on T1 (#381: one
+misleading answer, H03); that failure stays reported. The React app of the retired flow
+(destination, locations, delivery costs) was removed from main on 1 Dec 2026 and is kept at the
+`archive/react-ui` tag. The buyer API and run worker stay in `app/` but are not extended or
+deployed.
 
 The deterministic control flow, the single shopping agent and the two-agent experiment are
 retired. They are kept at the `baseline/pre-scout` and `archive/<branch>` tags for comparison and

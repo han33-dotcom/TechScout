@@ -9,7 +9,7 @@
 
 ## Infrastructure reference
 
-This infrastructure is kept for integrating the scout later.
+This infrastructure belongs to the retired flow. It is not extended or deployed; the hosted scout page is the product (see [AGENTS.md](../AGENTS.md)).
 
 | Area | Guides |
 | --- | --- |

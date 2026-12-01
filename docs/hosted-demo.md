@@ -112,6 +112,13 @@ Run from outside against https://18-199-4-148.sslip.io on commit `f03f758`:
 6. **One deploy at a time.** Deploys queue; a running deploy is never cancelled. A deploy restarts the
    container, which ends any search in progress, so don't merge demo changes while someone is presenting.
 
+## Shop reads on the server
+
+The same server also reads the shop pages GitHub's runners can't (trial reads, the nightly read of
+GitHub-blocked shops, discovery's candidate reads), scheduled from GitHub through the same deploy role and
+Systems Manager, only at night and never while `FROZEN` exists. How it runs and how to switch it off:
+[server reads](server-reads.md) (#532).
+
 ## Checks before the demo
 
 - [ ] The page loads over HTTPS and asks for the passcode; a wrong passcode is refused.

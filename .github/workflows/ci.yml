@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, edited]
+  # The Shop trial workflow (#532) starts CI on its off-trial PR's branch: a PR opened with the workflow
+  # token does not start CI by itself. The checks land on the branch's commit, as for any PR.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -76,7 +79,7 @@ jobs:
   # leaving trial needs a passing first read and a spot-check of at least 15 pages. Trial shops past
   # 14 days are flagged as warnings. Registry changes without additions pass.
   shop-admission:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -95,4 +98,5 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python -m app.scout.admission ci --base "$BASE_SHA" --live
+        # A dispatched run (#532) compares the branch with main.
+        run: python -m app.scout.admission ci --base "${BASE_SHA:-origin/main}" --live
