@@ -87,6 +87,40 @@ TEXT = {
         'ar': 'لم يتمكن المساعد من إنهاء المراجعة في الوقت المحدد وليس لديه أي منتج تم التحقق منه.',
         'arabizi': 'Ma la72a2t khallis el muraj3a 3al wa2t, w ma fi wala listing mchakkak fi.',
     },
+    # The fallback names why the model gave no answer (#429). The three lines above are the time cause; for any
+    # other cause, one of these opening sentences is followed by the matching fallback_rest_* line.
+    'fallback_budget': {
+        'en': "The assistant stopped early: TechScout's spending limit for AI calls was reached.",
+        'ar': 'توقف المساعد قبل أن يُنهي المراجعة: تم بلوغ حد الإنفاق المخصص لاستخدام الذكاء الاصطناعي في TechScout.',
+        'arabizi': "Wa2aft abel ma khallis el muraj3a: TechScout wosel la 7ad el masrouf taba3 el AI.",
+    },
+    'fallback_replies': {
+        'en': "The assistant's replies could not be used, so it could not finish its review.",
+        'ar': 'لم يكن بالإمكان استخدام ردود المساعد، لذلك لم يتمكن من إنهاء المراجعة.',
+        'arabizi': "El rudud li tal3o ma ken fina nesta3mela, fa ma 2deret khallis el muraj3a.",
+    },
+    'fallback_service': {
+        'en': 'The AI service failed for this search, so the assistant could not finish its review.',
+        'ar': 'تعذّر استخدام خدمة الذكاء الاصطناعي في هذا البحث، لذلك لم يتمكن المساعد من إنهاء المراجعة.',
+        'arabizi': "Khedmet el AI ma zabatet bhal ba7s, fa ma 2deret khallis el muraj3a.",
+    },
+    'fallback_rest_related': {
+        'en': 'These related listings were read in this run; check the exact model and options before buying.',
+        'ar': 'هذه منتجات قريبة قرأها في هذا البحث؛ تحقق من الموديل والخيارات بالضبط قبل الشراء.',
+        'arabizi': "Hawde listings 2arib 2reton bhal ba7s; t2akkad mn el model wel options abel ma techtere.",
+    },
+    'fallback_rest_leads': {
+        'en': ('Nothing below has been checked. Its searches found these leads (price, stock and fit unverified): '
+               '{names}.'),
+        'ar': 'لم يتم التحقق من أي شيء أدناه. وجد البحث هذه النتائج (السعر والتوفر والمطابقة غير مؤكدة): {names}.',
+        'arabizi': "Wala shi ta7t mchakkak fi. El ba7s la2a hawde (el se3er, el stock w iza bimechou mesh makkadin): "
+                   "{names}.",
+    },
+    'fallback_rest_none': {
+        'en': 'It has no checked listing to show.',
+        'ar': 'وليس لديه أي منتج تم التحقق منه لعرضه.',
+        'arabizi': 'W ma fi wala listing mchakkak fi.',
+    },
     'could_not_read': {
         'en': 'The assistant could not read the request in time. Please try again.',
         'ar': 'لم يتمكن المساعد من قراءة الطلب في الوقت المحدد. يرجى المحاولة مرة أخرى.',

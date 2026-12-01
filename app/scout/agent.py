@@ -414,8 +414,9 @@ class ScoutAgent:
                 turns.append(dict(turn=len(turns) + 1, notes=step.notes, finished=True, at_s=round(elapsed(), 1)))
         fallback = final is None
         if fallback:
-            final = fallback_final(request, evidence, tools.leads)
-            warnings.append('The model did not finish; the answer lists related listings read in this run.')
+            cause = fallback_cause(model_calls)
+            final = fallback_final(request, evidence, tools.leads, cause=cause)
+            warnings.append(fallback_warning(cause, fallback_shape(final.offers, tools.leads), model_calls))
         offers = check_offers(final, evidence, shops, request, scope=self.scope)
         # Needs requests: at most three picks, each with a reason; the rest stay as other options (#477).
         offers = limit_picks(offers, final.request_kind)
@@ -775,8 +776,63 @@ def substitutes(offers: list[CheckedOffer], budget: Decimal | None = None) -> li
     return out
 
 
-def fallback_final(request: dict, evidence: Evidence, leads: list[dict] | None = None) -> Final:
-    """When the model cannot finish: list related products read in this run, labelled unconfirmed."""
+TIME_STATUSES = {'timeout', 'cancelled'}
+REPLY_STATUSES = {'invalid_output', 'malformed_response', 'refused', 'model_mismatch', 'unknown_usage'}
+FALLBACK_WARNING = {
+    'time': 'The model did not finish in time',
+    'budget': 'The model did not finish: the ledger refused a model call (spending limit reached)',
+    'replies': 'The model did not finish: its replies could not be used',
+    'service': 'The model did not finish: the model service failed',
+}
+FALLBACK_WARNING_REST = {
+    'related': 'the answer lists related listings read in this run.',
+    'leads': 'the answer lists search leads that were not checked.',
+    'none': 'the answer has no listing to show.',
+}
+
+
+def fallback_cause(model_calls: list[dict]) -> str:
+    """Why the model gave no answer, from the statuses of its calls in this run (#429).
+
+    'budget' when the ledger refused a call; 'time' when a call timed out or was cancelled, or when no call failed
+    (time or turns ran out before a final answer); 'replies' when every failed call returned output that could not
+    be used (not JSON, wrong schema, a refusal); 'service' for any other failure of the model service (no credits,
+    unavailable, rate limited, a request it would not take)."""
+    failed = [c.get('status') for c in model_calls if c.get('status') != 'completed']
+    if 'budget_denied' in failed:
+        return 'budget'
+    if not failed or any(s in TIME_STATUSES for s in failed):
+        return 'time'
+    if all(s in REPLY_STATUSES for s in failed):
+        return 'replies'
+    return 'service'
+
+
+def fallback_shape(offers, leads: list[dict] | None) -> str:
+    """What the fallback answer lists: 'related' products read in this run, search 'leads', or 'none'."""
+    return 'related' if offers else 'leads' if leads else 'none'
+
+
+def fallback_text(shape: str, cause: str, lang: str = 'en', **values) -> str:
+    """The fallback message for what it lists (``shape``) and why the model gave no answer (``cause``)."""
+    if cause == 'time':
+        return t(f'fallback_{shape}', lang, **values)
+    return t(f'fallback_{cause}', lang) + ' ' + t(f'fallback_rest_{shape}', lang, **values)
+
+
+def fallback_warning(cause: str, shape: str, model_calls: list[dict] | None = None) -> str:
+    """The run record's warning for a fallback answer: the cause, then what the answer lists (#429)."""
+    head = FALLBACK_WARNING[cause]
+    if cause == 'service':
+        statuses = sorted({c.get('status') for c in model_calls or [] if c.get('status') not in (None, 'completed')})
+        head += f" ({', '.join(statuses)})" if statuses else ''
+    return f'{head}; {FALLBACK_WARNING_REST[shape]}'
+
+
+def fallback_final(request: dict, evidence: Evidence, leads: list[dict] | None = None, *,
+                   cause: str = 'time') -> Final:
+    """When the model cannot finish: list related products read in this run, labelled unconfirmed. The message
+    names the cause (#429): time, the spending limit, replies that could not be used, or the model service."""
     text = request.get('text', '')
     lang = detect(text)
     offers = []
@@ -793,13 +849,9 @@ def fallback_final(request: dict, evidence: Evidence, leads: list[dict] | None =
                                  requirements=[], delivery_obs=None,
                                  delivery_quote=None, delivery_fee_usd=None, free_delivery_over_usd=None,
                                  vat_quote=None, price_quote=None))
-    if offers:
-        message = t('fallback_related', lang)
-    elif leads:
-        names = '; '.join(f"{x['shop']}: {x['title']}" for x in leads[:5])
-        message = t('fallback_leads', lang, names=names)
-    else:
-        message = t('fallback_none', lang)
+    shape = fallback_shape(offers, leads)
+    names = '; '.join(f"{x['shop']}: {x['title']}" for x in (leads or [])[:5])
+    message = fallback_text(shape, cause, lang, **({'names': names} if shape == 'leads' else {}))
     return Final(status='offers' if offers else 'no_match', request_kind='exact', message=message,
                  offers=offers, question=None, budget_max_usd=None)
 
