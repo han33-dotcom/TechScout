@@ -16,7 +16,8 @@ and the [pre-registered threshold](../../../docs/grading/acceptance-threshold.md
 ## Summary
 
 - **TechScout is far ahead of every baseline on fresh requests.** On holdout-20, A passed 17 and C 15.
-  Every baseline passed 3 or fewer.
+  Every baseline passed 3 or fewer. The pre-registered paired test supports this for the chosen design A
+  against the best baseline (exact McNemar p ≤ 0.0005, bootstrap lower bound above 0; section 8).
 - **Neither design meets the pre-registered threshold.** Both fail T1 (zero misleading answers on
   holdout-20): A had 1 misleading answer and C had 2. C also fails T4 (an "accept" answer graded misleading).
 - **Design choice: A** (Hasan, 1 Dec). A led in both passes (17 vs 15, then 16 vs 14; 33/40 against 29/40).
@@ -372,13 +373,26 @@ main checkout, and the lock commit landed on a stray local branch. The lock had 
 pushed. The runner checks the locked commit before every run, so no scored run used other code
 ([#289 closing comment](https://github.com/han33-dotcom/TechScout/issues/289)).
 
-## 8. Live check (#384): placeholder
+## 8. Live check and task-level comparison (#384)
 
-`TODO(#384)`: Hasan's independent live check of a random sample of recommended offers. The protocol was
-fixed before the sample was drawn: seed 384, 20 offers a design, Wilson intervals and a paired comparison
-with the best baseline ([protocol](live-check/README.md), Amendment 1 on #384). Its results, and the
-wrong-accept rate that #381 part 2 reports with T4, go here when done. Until then the claims above rest
-on the blind grades and the same-day fact checks.
+The protocol was fixed before the sample was drawn: seed 384, 20 offers per design, Wilson intervals and
+a paired comparison with the best baseline ([protocol](live-check/README.md), Amendment 1 on #384).
+
+- **Live check** ([results](live-check/results.md)): Hasan opened 39 sampled best-tier offers about 24 h
+  after the runs. 38 of 39 matched the answer (97%, Wilson 87-100%). The one error was L01, a price off by
+  USD 0.01. L06 could not be checked because of a certificate error. 4 drift rows came from pages that
+  round prices for display.
+- **Task level and paired test** ([tables](threshold-381-384/results.md), recomputed offline by
+  [`eval/apply_381_384.py`](../../../eval/apply_381_384.py)): holdout-20 PASS over 20 attempted was A 17
+  (0.64-0.95), C 15 (0.53-0.89), One Souq search 3, One Souq Ask AI 3 (18 answered), ChatGPT 2, Claude
+  2 and rules only 0. The best baseline is a tie between the two One Souq arms. A against One Souq
+  search: b = 15, c = 1, exact McNemar p = 0.0005, bootstrap difference +0.70 (95% CI +0.45 to +0.90). A
+  against One Souq Ask AI: b = 14, c = 0, p = 0.0001, +0.70 (+0.50 to +0.90). **The pre-registered claim
+  rule is met against both, so "design A does better than the best baseline on fresh requests" is
+  supported.**
+- **#381 part 2** ([threshold file](../../../docs/grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308)):
+  neither design meets the threshold (section 3). Accept or review: A 6 accept and 14 review, C 8 and 12.
+  Accept answers graded wrong: A 0 of 6, C 1 of 8. Accept first offers checked live: 0 wrong of 1.
 
 ## 9. Benchmarks
 
