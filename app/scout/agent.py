@@ -34,6 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.scout.catalog import ShopSearch, score
 from app.scout.claims import unsupported_claims
 from app.scout.language import detect, has_scope_note, t
+from app.scout.links import LINK_READ_S, directory_candidates, link_notes, read_buyer_links
 from app.scout.order import order_note, ordered, requested_order
 from app.scout.picks import budget_overshoot_note, limit_picks, picks, picks_lines, too_many_picks
 from app.scout import scope as scope_gate
@@ -43,7 +44,7 @@ from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Fin
                               currency_amounts, hard_budget)
 from app.scout.web import SafeWeb
 
-PROMPT_VERSION = 'scout-4'
+PROMPT_VERSION = 'scout-5'
 CLAIMS_WARNING = 'The model summary made claims the checked offers do not support: '
 MAX_DATA_BYTES = 88_000
 
@@ -102,6 +103,16 @@ HOW TO WORK
    or read of the shop's shipping page. A delivery fee counts only when quoted from that shop's own page.
    If a shop states the fee is calculated at checkout, say so and move on (never open cart or checkout).
 4. Finish as soon as you have a well-supported answer. Do not repeat a search or open the same URL twice.
+
+BUYER LINKS (data.buyer_links: links the buyer pasted to sellers outside the shop directory)
+- Code already read each such page once for you; cite its P<n> or T<n>. No other page of that site can be opened or
+  read, and the linked page is not read again.
+- Propose the linked offer in final.offers (the variant the buyer asked about, as read) so the buyer sees it. Code
+  labels it as the buyer's listing from a seller TechScout has not reviewed; it is never the recommendation. Never
+  call it the best or cheapest price, a good deal or your recommendation; a plain price comparison is fine.
+- Search the directory for the same product and variant and propose those offers too, so the buyer can compare.
+- If a link could not be read, its reason is given and code tells the buyer; search the directory from what the
+  link itself shows (for example the product name in its address).
 
 PROPOSING OFFERS (final.offers, best first, max 8)
 - obs: the P<n> observation; variant_id: the exact variant you mean (match color/storage/condition the
@@ -230,6 +241,8 @@ class RunResult:
     searches: list[dict] = field(default_factory=list)
     catalog: dict | None = None   # the catalogue run id and each shop's snapshot age (#305)
     scope: dict | None = None     # the scope gate's decision on the request (#515)
+    buyer_links: list[dict] = field(default_factory=list)            # links to sellers outside the directory (#368)
+    directory_candidates: list[str] = field(default_factory=list)    # their hosts, for the admission check (#368)
 
     def public(self) -> dict:
         return dict(run_id=self.run_id, request=self.request, status=self.status, message=self.message,
@@ -238,7 +251,8 @@ class RunResult:
                     retailer_requests=self.retailer_requests, seconds=self.seconds, spend=self.spend,
                     fallback=self.fallback, warnings=self.warnings, prompt_version=PROMPT_VERSION,
                     observations=self.observations, searches=self.searches, catalog=self.catalog,
-                    scope=self.scope)
+                    scope=self.scope, buyer_links=self.buyer_links,
+                    directory_candidates=self.directory_candidates)
 
 
 class ScoutAgent:
@@ -277,9 +291,15 @@ class ScoutAgent:
         tools = Tools(self.web, self.search, evidence, extra_hosts=self.extra_hosts)
         tools.attach_terms = self.scope != 'listed'
         shops = tools.shops
+        # A buyer's link to a seller outside the directory: that one page is read now, before the first model turn
+        # (#368). Its offer is labelled as the buyer's listing and never recommended (check_offers, #438).
+        tools.deadline = time.monotonic() + LINK_READ_S
+        link_rows, link_views = read_buyer_links(tools, request.get('text'))
+        tools.deadline = None
         budget, job = self.budget_factory(run_id) if self.budget_factory else (None, None)
         data = dict(
             request={k: request.get(k) for k in ('text', 'mode', 'destination', 'category') if request.get(k)},
+            **({'buyer_links': link_views} if link_views else {}),
             directory=[dict(id=s.shop_id, name=s.name, platform=s.platform, city=s.city)
                        for s in shops.values() if s.enabled],
             limits=dict(max_turns=self.config.max_turns,
@@ -422,11 +442,14 @@ class ScoutAgent:
         if self.scope == 'listed':
             message = with_contract_notes(message, offers, detect(request.get('text')))
         message += buyer_listing_note(offers, detect(request.get('text')))
+        message += link_notes(link_rows, offers, detect(request.get('text')))
+        unread_links = link_notes(link_rows, offers, detect(request.get('text')), unreadable_only=True)
         message = with_catalogue_note(message, tools.searches, shops, detect(request.get('text')))
         status = final.status
         if status == 'clarify' and final.request_kind == 'needs' and final.question:
-            # Asking comes first: picks made before the buyer answers are not shown alongside the question.
-            offers, message = [], final.question
+            # Asking comes first: picks made before the buyer answers are not shown alongside the question. Why a
+            # link they sent could not be read is still said (#368).
+            offers, message = [], final.question + unread_links
         if status == 'offers' and not any(o.tier in ('best', 'alternative') for o in offers):
             status = 'no_match' if not offers else 'checked_unavailable'
         scope_notes = scope_gate.notes(gate, lang)
@@ -439,7 +462,8 @@ class ScoutAgent:
                          [c.model_dump() for c in final.offers], turns, tools.calls, model_calls,
                          self.web.requests, round(elapsed(), 1), spend, fallback, warnings,
                          observations=snapshot(evidence, final), searches=tools.searches,
-                         catalog=catalog_record(self.search), scope=gate.public())
+                         catalog=catalog_record(self.search), scope=gate.public(), buyer_links=link_rows,
+                         directory_candidates=directory_candidates(link_rows))
 
 
 def out_of_scope_result(run_id: str, request: dict, gate, lang: str, requests: int = 0) -> RunResult:
