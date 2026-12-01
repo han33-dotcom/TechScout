@@ -1061,6 +1061,22 @@ class ProcessTests(Base):
             self.assertEqual(adm.CONTRACT_VERSION, adm.read_record('old_shop', out)['contract'])
             self.assertEqual(1, adm.read_record('old_shop', folder)['contract'])
 
+    def test_recheck_of_a_directory_shop_named_in_the_evaluation_does_not_fail_on_it(self):
+        with TemporaryDirectory() as tmp:
+            folder, out = Path(tmp) / 'evidence', Path(tmp) / 'out'
+            registry = [dict(shop_id='old_shop', name='Old Shop', origin=self.ORIGIN, provenance='directory-seed')]
+            collector = adm.Collector(make_web(Site()), now=lambda: '2026-11-30T12:00:00Z')
+            [row] = adm.recheck(collector, registry, out_dir=out, registry=registry, blocked=[],
+                                eval_text='buyer asked for shop.example and old shop', folder=folder)
+            self.assertEqual((True, []), (row['passed'], row['failed']))
+            check = adm.read_record('old_shop', out)['decision']['checks']['not_evaluation']
+            self.assertEqual('pass', check['state'])
+            self.assertIn('applies to new shops', check['reason'])
+            # The same text still stops a NEW shop (decide is unchanged).
+            new = adm.read_record('old_shop', out)
+            verdict = adm.decide(new, registry=[], blocked=[], eval_text='buyer asked for shop.example and old shop')
+            self.assertIn('not_evaluation', verdict['failed'])
+
     def test_contract_1_records_are_unclear_on_products(self):
         record = self.collect(Site())
         record['contract'] = 1
