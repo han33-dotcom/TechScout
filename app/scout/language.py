@@ -147,6 +147,38 @@ TEXT = {
         'ar': 'تم التحقق لكنها غير متوفرة: {items}',
         'arabizi': 'Checkayton bas mesh mawjoudin: {items}',
     },
+    # The fallback summary keeps what the model's replaced summary answered (#512).
+    'substitutes': {
+        'en': 'Closest alternatives found (not the product you asked for; how each differs is noted):',
+        'ar': 'أقرب البدائل التي وجدتها (ليست المنتج الذي طلبته؛ الفرق مذكور لكل منها):',
+        'arabizi': 'A2rab badayel l2eton (mesh el product li talabto; el far2 maktoub 7ad kel wa7ad):',
+    },
+    'differs': {'en': 'Differs', 'ar': 'الفرق', 'arabizi': 'El far2'},
+    'order_warranty': {
+        'en': 'Ordered by the longest listed warranty first:',
+        'ar': 'مرتبة حسب أطول كفالة معلنة أولاً:',
+        'arabizi': 'Mratabin 7asab atwal kafale ma3loune awwal shi:',
+    },
+    'order_price': {
+        'en': 'Ordered by listed price, lowest first:',
+        'ar': 'مرتبة حسب السعر المعلن، الأرخص أولاً:',
+        'arabizi': 'Mratabin 7asab el se3er, el ar5as awwal shi:',
+    },
+    'order_storage': {
+        'en': 'Ordered by listed storage, most first:',
+        'ar': 'مرتبة حسب سعة التخزين المعلنة، الأكبر أولاً:',
+        'arabizi': 'Mratabin 7asab el storage, el akbar awwal shi:',
+    },
+    'order_screen': {
+        'en': 'Ordered by listed screen size, largest first:',
+        'ar': 'مرتبة حسب حجم الشاشة المعلن، الأكبر أولاً:',
+        'arabizi': 'Mratabin 7asab 7ajm el shashe, el akbar awwal shi:',
+    },
+    'order_battery': {
+        'en': 'Ordered by listed battery, largest first:',
+        'ar': 'مرتبة حسب البطارية المعلنة، الأكبر أولاً:',
+        'arabizi': 'Mratabin 7asab el battery, el akbar awwal shi:',
+    },
     'where_all': {
         'en': 'the {total} shops searched', 'ar': '{total} متجراً تم البحث فيها',
         'arabizi': 'el {total} mahal li ba7atet fihon'},

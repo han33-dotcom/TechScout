@@ -30,11 +30,12 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.scout.catalog import ShopSearch, score
 from app.scout.claims import unsupported_claims
 from app.scout.language import detect, has_scope_note, t
-from app.scout.picks import budget_overshoot_note, limit_picks, picks_lines, too_many_picks
+from app.scout.order import order_note, ordered, requested_order
+from app.scout.picks import budget_overshoot_note, limit_picks, picks, picks_lines, too_many_picks
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
-                              currency_amounts)
+                              currency_amounts, hard_budget)
 from app.scout.web import SafeWeb
 
 PROMPT_VERSION = 'scout-4'
@@ -320,10 +321,10 @@ class ScoutAgent:
         if claims:
             warnings.append(CLAIMS_WARNING + '; '.join(claims))
         if bad or claims:
-            message = deterministic_message(final, offers, lang)
+            message = deterministic_message(final, offers, lang, request.get('text'))
         elif too_many_picks(message, offers, final.request_kind):
             warnings.append(TOO_MANY_PICKS_WARNING)
-            message = deterministic_message(final, offers, lang)
+            message = deterministic_message(final, offers, lang, request.get('text'))
         overshoot = budget_overshoot_note(offers, request.get('text'), lang)
         if overshoot:
             message = message.rstrip() + '\n' + overshoot
@@ -562,26 +563,85 @@ TOO_MANY_PICKS_WARNING = ('The model summary presented more than three picks for
                           'the answer was written by code from the checked picks.')
 
 
-def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en') -> str:
+def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en',
+                          request_text: str | None = None) -> str:
+    """The answer code writes from the checked offers when the model's summary is replaced.
+
+    It keeps what such a summary answers (#512): every recommendable offer, up to ``MAX_SHOWN`` (a request for two
+    products keeps both), the order the buyer asked for (by a value read from each offer's own page), the
+    requested products that were found but are out of stock, and the near substitutes the assistant proposed
+    that the checker set aside only because they are not the product asked for, each labelled with how it
+    differs."""
     best = [o for o in offers if o.tier in ('best', 'alternative')]
+    order = requested_order(request_text)
+    lines: list[str] = []
     if not best:
-        return (t('none_confirmed', lang) + ' ' + (final.question or '')).rstrip()
-    if getattr(final, 'request_kind', None) == 'needs' and any(o.tier == 'best' for o in best):
+        lines.append((t('none_confirmed', lang) + ' ' + (final.question or '')).rstrip())
+    elif getattr(final, 'request_kind', None) == 'needs' and any(o.tier == 'best' for o in best):
         # Up to three picks with their reasons, then the other options by name and price (#477).
-        lines = [t('needs_picks', lang)] + picks_lines(offers, lang)
-        others = [o for o in best if o.tier == 'alternative'][:3]
+        chosen = picks(offers)
+        if order is not None:
+            chosen = ordered(chosen, order)
+            lines.append(t('needs_picks', lang) + ' ' + t(order.label, lang))
+        else:
+            lines.append(t('needs_picks', lang))
+        for o, line in zip(chosen, picks_lines(chosen, lang)):
+            note = order_note(o, order) if order is not None else ''
+            lines.append(line + (f'. {note}' if note else ''))
+        others = [o for o in best if o.tier == 'alternative']
+        others = (ordered(others, order) if order is not None else others)[:3]
         if others:
             lines.append(t('more_options', lang) + ' ' + '; '.join(
                 f'{o.shop}: {o.title[:60]} ({o.currency or ""} {o.price})'.replace('( ', '(')
                 if o.price is not None else f'{o.shop}: {o.title[:60]}' for o in others))
-        return '\n'.join(lines)
-    lines = []
-    for o in best[:3]:
-        amount = (f'USD {o.total} delivered' if o.total is not None
-                  else f'{o.currency or ""} {o.price} listed' if o.price is not None else 'price not published')
-        lines.append(f'- {o.shop}: {o.title} {("(" + o.variant + ")") if o.variant else ""} - {amount}'
-                     + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:3])}' if o.gaps else ''))
-    return t('checked_offers', lang) + '\n' + '\n'.join(lines)
+    else:
+        shown = ordered(best, order) if order is not None else best
+        lines.append(t('checked_offers', lang) + (' ' + t(order.label, lang) if order is not None else ''))
+        for o in shown[:MAX_SHOWN]:
+            amount = (f'USD {o.total} delivered' if o.total is not None
+                      else f'{o.currency or ""} {o.price} listed' if o.price is not None else 'price not published')
+            note = order_note(o, order) if order is not None else ''
+            lines.append(f'- {o.shop}: {o.title} {("(" + o.variant + ")") if o.variant else ""} - {amount}'
+                         + (f'. {note}' if note else '')
+                         + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:3])}' if o.gaps else ''))
+    out_of_stock = [o for o in offers if o.tier == 'unavailable'][:3]
+    if out_of_stock:
+        lines.append(t('unavailable', lang, items='; '.join(
+            f'{o.shop}: {o.title[:70]}' + (f' ({o.currency or ""} {o.price})'.replace('( ', '(')
+                                           if o.price is not None else '') for o in out_of_stock)))
+    subs = substitutes(offers, hard_budget(request_text or ''))[:3]
+    if subs:
+        lines.append(t('substitutes', lang))
+        for o in subs:
+            amount = f'{o.currency or ""} {o.price} listed'.strip() if o.price is not None else 'price not published'
+            differs = '; '.join(r['requirement'] for r in o.requirements if r.get('status') == 'unmet')
+            lines.append(f'- {o.shop}: {o.title[:90]} - {amount}. {t("differs", lang)}: {differs}'
+                         + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:2])}' if o.gaps else ''))
+    return '\n'.join(lines)
+
+
+MAX_SHOWN = 5
+
+
+def substitutes(offers: list[CheckedOffer], budget: Decimal | None = None) -> list[CheckedOffer]:
+    """Near offers the assistant proposed that were set aside only because they are not the product asked for
+    (an unmet requirement): from a directory shop, not out of stock, not over the buyer's maximum and not in a
+    condition other than new. The buyer asked what is closest; these are shown labelled, never as picks."""
+    out = []
+    for o in offers:
+        if o.tier != 'rejected' or o.identity != 'near' or o.outside_directory or o.in_stock is False:
+            continue
+        if o.condition in ('used', 'refurbished', 'open_box'):
+            continue
+        if not any(d.startswith('does not meet') for d in o.downgrades):
+            continue
+        if any(d.startswith('over the stated maximum') or d.startswith('listing says')
+               or d.startswith('the description says') for d in o.downgrades):
+            continue
+        if budget is not None and o.price is not None and (o.currency or '').upper() == 'USD' and o.price > budget:
+            continue   # "under" and "up to" are hard ceilings
+        out.append(o)
+    return out
 
 
 def fallback_final(request: dict, evidence: Evidence, leads: list[dict] | None = None) -> Final:
