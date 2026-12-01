@@ -473,8 +473,7 @@ class RoundTests(RoundBase):
         self.assertEqual(2, len(rnd.deferred))
         self.assertEqual(dict(passed=0, failed=0, review=0, retry=1), rnd.counts())
         gh = FakeGitHub()
-        with mock.patch.object(disc, 'write_proposals', return_value=[]):
-            disc.publish(rnd, gh)
+        disc.publish(rnd, gh, writer=FakeWriter())
         self.assertEqual([], gh.issues)                      # no shop-review issue for a shop never read
 
     def test_collection_is_capped_and_the_rest_deferred(self):
@@ -516,39 +515,72 @@ class RoundTests(RoundBase):
 
 class FakeGitHub:
     def __init__(self):
-        self.issues, self.prs = [], []
+        self.issues = []
 
     def open_issue(self, title, body):
         self.issues.append((title, body))
         return f'https://github.com/o/r/issues/{len(self.issues)}'
 
-    def open_pr(self, branch, title, body, paths):
-        self.prs.append((branch, title, body, paths))
-        return 'https://github.com/o/r/pull/1'
+
+class FakeWriter:
+    """The shop directory writer (#556)."""
+
+    def __init__(self):
+        self.records, self.moves, self.provenance = [], [], {}
+
+    def add_provenance(self, key, description):
+        self.provenance[key] = description
+        return True
+
+    def record(self, sid, record, *, kind):
+        self.records.append((sid, kind, record))
+        return len(self.records)
+
+    def move(self, sid, to_status, reason, *, fields=None, evidence_ref=None):
+        self.moves.append((sid, to_status, fields, evidence_ref))
+        return dict(id=len(self.moves))
 
 
 class ProposalTests(RoundBase):
-    def test_passing_shops_become_trial_registry_entries_that_still_load(self):
+    def test_passing_shops_go_on_trial_in_the_directory_with_their_evidence(self):
         rnd = self.run_round([disc.Found('onesouq', 'https://goodshop.example', 'Good Shop', 'https://onesouqlb.com/stores')],
                              {'goodshop.example': Site()})
-        with TemporaryDirectory() as tmp:
-            registry = Path(tmp, 'scout-shops.json')
-            registry.write_text((ROOT / 'config' / 'scout-shops.json').read_text(encoding='utf-8'), encoding='utf-8')
-            ids = disc.write_proposals(rnd, registry_path=registry, evidence_dir=Path(tmp))
-            self.assertEqual(['good_shop'], ids)
-            shops = {s.shop_id: s for s in shop_dir.load(registry)}
-            self.assertTrue(shops['good_shop'].trial)
-            self.assertEqual('discovery-2026-11-30', shops['good_shop'].provenance)
-            self.assertEqual('shopify', shops['good_shop'].platform)
-            data = json.loads(registry.read_text(encoding='utf-8'))
-            self.assertIn('discovery-2026-11-30', data['provenance_keys'])
-            self.assertEqual(len(adm.load_registry()) + 1, len(data['shops']))
-            record = json.loads(Path(tmp, 'good_shop.json').read_text(encoding='utf-8'))
-            # The CI check re-derives the verdict from the record alone.
-            verdict = adm.decide(record, registry=data['shops'], blocked=adm.load_blocked(), eval_text='', self_entry=True)
-            self.assertTrue(verdict['passed'], verdict)
-            text = registry.read_text(encoding='utf-8')
-            self.assertEqual(len(data['shops']), text.count('{"shop_id"'))   # one line per shop kept
+        writer = FakeWriter()
+        out = disc.write_directory(rnd, writer)
+        self.assertEqual(dict(trial=['good_shop'], candidates=[], errors=[]), out)
+        self.assertIn('discovery-2026-11-30', writer.provenance)
+        [(sid, kind, record)] = writer.records
+        self.assertEqual(('good_shop', 'collect'), (sid, kind))
+        [(sid, status, fields, ref)] = writer.moves
+        self.assertEqual(('good_shop', 'trial', 'admission 1'), (sid, status, ref))
+        self.assertEqual('discovery-2026-11-30', fields['provenance'])
+        self.assertEqual('shopify', fields['platform'])
+        entry = shop_dir.from_row(dict(fields, shop_id=sid, trial=True))
+        shop_dir.check(entry)                          # the directory's own rules accept it
+        # The contract re-derives the verdict from the record alone.
+        verdict = adm.decide(record, registry=adm.load_registry(), blocked=adm.load_blocked(), eval_text='')
+        self.assertTrue(verdict['passed'], verdict)
+
+    def test_failed_candidates_are_recorded_for_the_team(self):
+        sites = {'abroad.example': Site(currency='AED')}
+        rnd = self.run_round([disc.Found('brave', 'https://abroad.example', None, 'q')], sites)
+        writer = FakeWriter()
+        out = disc.write_directory(rnd, writer)
+        self.assertEqual(1, len(out['candidates']))
+        self.assertEqual([], out['trial'])
+        self.assertEqual((out['candidates'][0], 'candidate'), writer.moves[0][:2])
+        self.assertEqual('collect', writer.records[0][1])
+        self.assertIn('waiting for the team', writer.moves[0][2]['notes'])
+
+    def test_a_refused_shop_does_not_lose_the_round(self):
+        class Refusing(FakeWriter):
+            def move(self, sid, to_status, reason, *, fields=None, evidence_ref=None):
+                raise ValueError('already in the directory')
+        rnd = self.run_round([disc.Found('onesouq', 'https://goodshop.example', 'Good Shop', 'r')],
+                             {'goodshop.example': Site()})
+        out = disc.write_directory(rnd, Refusing())
+        self.assertEqual([], out['trial'])
+        self.assertIn('already in the directory', out['errors'][0])
 
     def test_failures_open_review_issues_up_to_the_cap(self):
         aed = dict(currency='AED')
@@ -556,9 +588,8 @@ class ProposalTests(RoundBase):
         rows = [disc.Found('brave', f'https://abroad{i}.example', None, 'q') for i in range(3)]
         rnd = self.run_round(rows, sites)
         gh = FakeGitHub()
-        with mock.patch.object(disc, 'write_proposals', return_value=[]):
-            out = disc.publish(rnd, gh, max_issues=2)
-        self.assertIsNone(out['pr'])
+        out = disc.publish(rnd, gh, writer=FakeWriter(), max_issues=2)
+        self.assertEqual(3, len(out['directory']['candidates']))
         self.assertEqual(2, len(gh.issues))
         self.assertEqual(['abroad2.example'], out['not_opened'])
         title, body = gh.issues[0]
@@ -581,22 +612,30 @@ class ProposalTests(RoundBase):
                 raise RuntimeError('gh failed')
         sites = {f'abroad{i}.example': Site(currency='AED') for i in range(2)}
         rnd = self.run_round([disc.Found('brave', f'https://abroad{i}.example', None, 'q') for i in range(2)], sites)
-        with mock.patch.object(disc, 'write_proposals', return_value=[]):
-            out = disc.publish(rnd, Broken())
+        out = disc.publish(rnd, Broken(), writer=FakeWriter())
         self.assertEqual('RuntimeError', out['issue_error'])
         self.assertEqual(['abroad0.example', 'abroad1.example'], out['not_opened'])
 
-    def test_a_pass_opens_one_pr_with_the_registry_and_its_record(self):
+    def test_a_pass_opens_no_pull_request_and_no_issue(self):
         rnd = self.run_round([disc.Found('onesouq', 'https://goodshop.example', 'Good Shop', 'r')], {'goodshop.example': Site()})
-        gh = FakeGitHub()
-        with mock.patch.object(disc, 'write_proposals', return_value=['good_shop']):
-            out = disc.publish(rnd, gh)
-        branch, title, body, paths = gh.prs[0]
-        self.assertEqual('shops/434-discovery-2026-11-30', branch)
-        self.assertEqual(['config/scout-shops.json', 'config/shop-admission/good_shop.json'], paths)
-        self.assertIn('`good_shop`', body)
+        gh, writer = FakeGitHub(), FakeWriter()
+        out = disc.publish(rnd, gh, writer=writer)
+        self.assertEqual(['good_shop'], out['directory']['trial'])
+        self.assertNotIn('pr', out)
         self.assertEqual([], gh.issues)
-        self.assertEqual('https://github.com/o/r/pull/1', out['pr'])
+        self.assertFalse(hasattr(disc.GitHub, 'open_pr'))
+        self.assertFalse(hasattr(disc, 'write_proposals'))
+
+    def test_a_directory_failure_still_opens_the_review_issues(self):
+        class Down(FakeWriter):
+            def add_provenance(self, key, description):
+                raise RuntimeError('database down')
+        rnd = self.run_round([disc.Found('brave', 'https://abroad.example', None, 'q')],
+                             {'abroad.example': Site(currency='AED')})
+        gh = FakeGitHub()
+        out = disc.publish(rnd, gh, writer=Down())
+        self.assertIn('database down', out['directory_error'])
+        self.assertEqual(1, len(gh.issues))
 
 
 class CommandTests(unittest.TestCase):

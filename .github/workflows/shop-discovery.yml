@@ -31,8 +31,7 @@ on:
 run-name: ${{ format('Shop discovery ({0})', inputs.mode || 'weekly, live') }}
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read    # shops are recorded in the catalogue database, not committed (#556)
   issues: write
   id-token: write   # the demo server's short-lived AWS token (#532)
 
@@ -49,6 +48,8 @@ jobs:
       MAX_SEARCHES: ${{ inputs.max_searches || '60' }}
       MAX_COLLECT: ${{ inputs.max_collect || '40' }}
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      TECHSCOUT_SHOPS_SOURCE: database   # the shop directory is in the catalogue database (#556)
+      TECHSCOUT_SHOPS_WRITER_URL: ${{ secrets.TECHSCOUT_SHOPS_WRITER_URL }}   # demo environment, main only
       TECHSCOUT_ACCOUNTING_URL: ${{ secrets.TECHSCOUT_ACCOUNTING_URL }}
       TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
       BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}

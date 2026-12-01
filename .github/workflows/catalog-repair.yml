@@ -51,6 +51,7 @@ jobs:
     timeout-minutes: 30
     env:
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      TECHSCOUT_SHOPS_SOURCE: database   # the shop directory is in the catalogue database (#556)
       TECHSCOUT_ACCOUNTING_URL: ${{ secrets.TECHSCOUT_ACCOUNTING_URL }}
       TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

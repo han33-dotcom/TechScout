@@ -971,6 +971,19 @@ def apply_changes(text: str, shop_id: str, changes: dict) -> str:
     return new
 
 
+def database_fix_text(alert: Alert, changes: dict) -> str:
+    """With the shop directory in the catalogue database (#556) a registry fix is not a pull request: the
+    comment names the Shop decision workflow inputs a team member runs to apply it."""
+    fields = {k: v for k, v in changes.items() if k != 'enabled'}
+    steps = []
+    if fields:
+        steps.append(f"decision `set`, shop `{alert.shop_id}`, this issue, fields `{json.dumps(fields, ensure_ascii=False)}`")
+    if changes.get('enabled') is False:
+        steps.append(f"decision `reject` (disables it), shop `{alert.shop_id}`, this issue")
+    return ('registry fix proposed and checked by code; the shop directory is in the catalogue database (#556), '
+            'so a team member applies it with the Shop decision workflow: ' + '; then '.join(steps))
+
+
 # ---- the offline fixture -----------------------------------------------------------------------------
 def build_fixture(alert: Alert, entry: dict, changes: dict, evidence: Evidence) -> dict:
     """The reduced capture of this run's detection reads and the registry fields the fix sets. The test
@@ -1227,7 +1240,10 @@ class Repairer:
         return Ledger.configured()
 
     def registry(self) -> tuple[str, list[dict]]:
-        text = (self.root / REGISTRY).read_bytes().decode('utf-8')
+        path = self.root / REGISTRY
+        if shop_dir.source() == 'database':   # #556: the directory written from the catalogue database
+            path = shop_dir.ensure_current() / 'scout-shops.json'
+        text = path.read_bytes().decode('utf-8')
         return text, json.loads(text)['shops']
 
     def _entry(self, alert: Alert) -> tuple[str, dict | None]:
@@ -1413,6 +1429,9 @@ class Repairer:
         return out
 
     def _pull_request(self, alert, entry, text, new_text, changes, step, evidence, base) -> Outcome:
+        if shop_dir.source() == 'database':
+            return replace(self._comment(alert, entry, step, evidence, database_fix_text(alert, changes), base),
+                           changes=changes)
         fixture_rel = FIXTURES / f'{alert.slug}.json'
         fixture = build_fixture(alert, entry, changes, evidence)
         out = Outcome(alert, 'pr_opened', 'registry fix proposed', action=step.action, diagnosis=step.diagnosis,

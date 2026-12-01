@@ -50,6 +50,7 @@ jobs:
       cancel-in-progress: false
     env:
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      TECHSCOUT_SHOPS_SOURCE: database   # the shop directory is in the catalogue database (#556)
       TECHSCOUT_ACCOUNTING_URL: ${{ secrets.TECHSCOUT_ACCOUNTING_URL }}
       TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
       GITHUB_TOKEN: ${{ github.token }}
@@ -180,6 +181,7 @@ jobs:
     timeout-minutes: 10
     env:
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      TECHSCOUT_SHOPS_SOURCE: database   # the shop directory is in the catalogue database (#556)
       GITHUB_TOKEN: ${{ github.token }}
       LEDGER_SET: ${{ secrets.TECHSCOUT_ACCOUNTING_URL != '' && (vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT) != '' }}
     steps:
