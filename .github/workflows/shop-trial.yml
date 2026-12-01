@@ -11,6 +11,8 @@ name: Shop trial
 # shop-trial/<shop_id>. Nothing runs while ops/aws-demo/FROZEN exists on main, the repository variable
 # SERVER_READS is "off" or an evaluation lock is active. Shops listed in the variable SHOP_TRIAL_SKIP
 # (comma-separated) are left alone, e.g. while someone trials them by hand.
+# Mode `admit` (manual, night only) collects the admission evidence of a shop marked "github_blocked" on the
+# server and opens the PR that re-enables it on trial; CI re-reads that shop through the server too.
 on:
   schedule:
     # Hourly through the Beirut night (UTC+2 in winter: 20:00-04:00 UTC), away from the nightly
@@ -20,9 +22,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'plan (print the next step only) or live'
+        description: 'plan (print the next step only), live, or admit (collect the GitHub-blocked shop_id on the server and open its PR)'
         type: choice
-        options: [plan, live]
+        options: [plan, live, admit]
         default: plan
       shop_id:
         description: 'only this trial shop (optional)'
@@ -84,6 +86,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -o pipefail
+          if [ "$MODE" = admit ]; then
+            [ -n "$SHOP" ] || { echo "::error::admit needs shop_id"; exit 2; }
+            python -m app.scout.server_reads admit "$SHOP" --live 2>&1 | tee var-trial.log
+            exit 0
+          fi
           args=()
           if [ "$MODE" = live ]; then args+=(--live); fi
           if [ -n "$SHOP" ]; then args+=(--shop "$SHOP"); fi
