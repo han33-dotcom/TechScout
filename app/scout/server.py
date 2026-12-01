@@ -733,7 +733,7 @@ $('f').addEventListener('submit',ev=>{ev.preventDefault();$('state').textContent
 $('f2').addEventListener('submit',ev=>{ev.preventDefault();const v=$('reply').value;if(!v.trim())return;$('state2').textContent='Starting...';
  start(follows?{text:v,follows:follows,design:followDesign}:{text:v,design:design()},m=>{$('state2').textContent=m})});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
- if(b.hasAttribute('data-new')){replyMode(null);show('home',false);$('text').focus()}
+ if(b.hasAttribute('data-new')){replyMode(null);$('text').value='';grow($('text'));$('state').textContent='';show('home',false);$('text').focus()}
  else if(b.dataset.page)show(b.dataset.page==='scout'?($('conv').childElementCount?'chat':'home'):b.dataset.page);
  else if(b.dataset.filter!==undefined){offerFilter=b.dataset.filter;for(const c of document.querySelectorAll('[data-filter]'))c.setAttribute('aria-pressed',String(c===b));showOffers()}
  else if(b.dataset.fill!==undefined){const t=$('text');t.value=b.dataset.fill;grow(t);t.focus();t.setSelectionRange(t.value.length,t.value.length)}});

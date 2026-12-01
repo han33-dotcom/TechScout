@@ -44,7 +44,7 @@ from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Fin
                               currency_amounts, hard_budget)
 from app.scout.web import SafeWeb
 
-PROMPT_VERSION = 'scout-5'
+PROMPT_VERSION = 'scout-6'   # scout-5 (#368): buyer links; scout-6 (#412): user-message keys reordered, fixed first
 CLAIMS_WARNING = 'The model summary made claims the checked offers do not support: '
 MAX_DATA_BYTES = 88_000
 
@@ -297,13 +297,15 @@ class ScoutAgent:
         link_rows, link_views = read_buyer_links(tools, request.get('text'))
         tools.deadline = None
         budget, job = self.budget_factory(run_id) if self.budget_factory else (None, None)
+        # Fixed content first, per-run content last (#412): the directory and limits are the same in every run,
+        # the request differs per run, the turns grow with each call and "now" is added last, per call.
         data = dict(
-            request={k: request.get(k) for k in ('text', 'mode', 'destination', 'category') if request.get(k)},
-            **({'buyer_links': link_views} if link_views else {}),
             directory=[dict(id=s.shop_id, name=s.name, platform=s.platform, city=s.city)
                        for s in shops.values() if s.enabled],
             limits=dict(max_turns=self.config.max_turns,
                         note='Each turn is one model call; finish before turns run out.'),
+            request={k: request.get(k) for k in ('text', 'mode', 'destination', 'category') if request.get(k)},
+            **({'buyer_links': link_views} if link_views else {}),   # per run, like the request (#368)
             turns=[])
         if not gate.in_scope:
             data['request']['scope'] = scope_gate.model_note(gate)

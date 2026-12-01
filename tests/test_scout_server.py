@@ -318,6 +318,13 @@ class DemoPageTests(unittest.TestCase):
                       'Price and stock may have changed since.', "fetch('/api/offers')"):
             self.assertIn(token, page)
 
+    def test_new_search_starts_with_an_empty_search_box(self):
+        # #396: "New search" used to keep the previous request in the box, so the next search had to clear it.
+        page = self.client().get('/').text
+        handler = next(line for line in page.splitlines() if "b.hasAttribute('data-new')" in line)
+        for token in ("$('text').value=''", "grow($('text'))", "$('state').textContent=''", "$('text').focus()"):
+            self.assertIn(token, handler)
+
     def test_page_uses_the_workspace_brand_and_the_listed_price_scope(self):
         page = self.client().get('/').text
         for token in ('--accent:#315ef5', '--bg:#14161b', 'prefers-color-scheme:dark', 'M20 34L44 19L35 43L29 35Z',
