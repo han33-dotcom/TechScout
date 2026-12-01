@@ -19,8 +19,8 @@ read-only login for developers). It is never printed: errors are reported with i
 Commands::
 
     begin --mode daily|catch-up --trigger schedule|manual     prints a new run id
-    publish <folder> --report <jsonl> [--run ID] [--test]      uploads every shop file
-    fetch <folder> [--run ID]                                  writes the latest verified files
+    publish <folder> --report <jsonl> [--run ID] [--test]      uploads every enabled shop's file
+    fetch <folder> [--run ID]                                  writes the latest verified files (enabled shops)
     pin <run_id> [--note TEXT] | unpin <run_id>                keeps a run past retention
     prune [--days 7]                                           deletes old, unpinned runs
     discard <run_id>                                           deletes a run marked as a test
@@ -55,9 +55,10 @@ SCHEMA = 'catalog'
 RETENTION_DAYS = 7
 MANIFEST = '_snapshot.json'   # written by fetch; files starting with "_" are not shop files
 MODES = ('daily', 'catch-up')
-TRIGGERS = ('schedule', 'manual')
+TRIGGERS = ('schedule', 'manual', 'catch-up')   # catch-up: the automatic catch-up job (#538)
 ABANDONED = 'abandoned: '   # the run-level error that marks a run closed by `abandon`
 NOT_IN_REPORT = 'not in report'   # a published shop file with no refresh report line (#408)
+RETIRED = 'retired'   # a shop file left out of publish: the shop is disabled or gone from the directory (#538)
 LOCKED_EXIT = 3   # eval-lock status, publish and catalog refresh exit with this while a lock is active
 
 metadata = MetaData(schema=SCHEMA)
@@ -218,8 +219,10 @@ def read_report(path: Path | None) -> tuple[dict[str, dict], list[str]]:
         if not isinstance(entry, dict) or not entry.get('shop_id'):
             errors.append(f'report line {n} has no shop_id')
             continue
-        keep = {k: entry[k] for k in ('status', 'rows', 'priced', 'seconds', 'reason', 'error') if k in entry}
-        for k in ('reason', 'error'):
+        keep = {k: entry[k] for k in ('status', 'rows', 'priced', 'seconds', 'reason', 'error', 'partial',
+                                      'catch_up_pending', 'retried', 'first_try', 'requests', 'allowance',
+                                      'ceiling', 'catch_up_left') if k in entry}
+        for k in ('reason', 'error', 'first_try'):
             if k in keep:
                 keep[k] = str(keep[k])[:300]
         report[str(entry['shop_id'])] = keep
@@ -227,7 +230,18 @@ def read_report(path: Path | None) -> tuple[dict[str, dict], list[str]]:
 
 
 def is_fresh(entry: dict | None) -> bool:
-    return bool(entry) and str(entry.get('status', '')).lower() == 'ok'
+    """Read in full in this run: status ``ok`` and not partial. A shop cut off by its budget, an error or the
+    lock, or a catch-up pass with pages left, is never fresh (#538)."""
+    return bool(entry) and str(entry.get('status', '')).lower() == 'ok' and not entry.get('partial')
+
+
+def live_shop_ids(directory=None) -> set[str]:
+    """The enabled shops of the directory (``config/scout-shops.json``): only these are published and fetched as
+    the latest catalogue. A disabled or removed shop's leftover snapshots drop out (#538)."""
+    if directory is None:
+        from app.scout import shops as shop_dir
+        directory = shop_dir.load()
+    return {s.shop_id for s in directory if getattr(s, 'enabled', True)}
 
 
 def is_abandoned(run: dict) -> bool:
@@ -312,11 +326,13 @@ class CatalogStore:
 
     def publish(self, folder: Path, *, report: dict[str, dict] | None = None, report_errors: list[str] = (),
                 run_id: str | None = None, mode: str = 'daily', trigger: str = 'manual', test: bool = False,
-                now: datetime | None = None) -> dict:
+                now: datetime | None = None, only: set[str] | None = None) -> dict:
         """Upload every shop file in ``folder`` as a snapshot of one run and finish that run.
 
-        A file whose shop the refresh report does not call ``ok`` is still uploaded (it holds the
-        last good catalogue, with its own ``fetched_at``) but is marked not fresh."""
+        A file whose shop the refresh report does not call ``ok`` (or calls partial) is still uploaded (it
+        holds the last good catalogue, with its own ``fetched_at``) but is marked not fresh. With ``only``
+        (the enabled shops of the directory), a file of any other shop is left out and recorded as
+        ``retired`` in the run (#538)."""
         report = dict(report or {})
         lock = self.active_lock()
         if lock:
@@ -338,6 +354,9 @@ class CatalogStore:
             except (OSError, ValueError) as exc:
                 errors.append(f'{path.name}: {type(exc).__name__}')
                 shops.setdefault(path.stem, {})['error'] = 'unreadable file'
+                continue
+            if only is not None and f.shop_id not in only:   # disabled or removed: not published (#538)
+                shops[f.shop_id] = dict(shops.get(f.shop_id) or {}, status=RETIRED, published=False)
                 continue
             entry = shops.setdefault(f.shop_id, {'status': NOT_IN_REPORT})
             entry.update(published=True, file_rows=f.rows, file_priced=f.priced)
@@ -380,15 +399,18 @@ class CatalogStore:
                                     gzip.decompress(r['data']) if with_data else None))
         return out
 
-    def latest(self, *, run_id: str | None = None) -> list[Snapshot]:
-        """The newest snapshot of every shop (finished, non-test runs), or every snapshot of one run."""
+    def latest(self, *, run_id: str | None = None, only: set[str] | None = None) -> list[Snapshot]:
+        """The newest snapshot of every shop (finished, non-test runs), or every snapshot of one run. With
+        ``only``, of those shops alone: a disabled shop's leftovers are not "latest" (#538). A pinned run
+        (``run_id``) is always given whole: an evaluation reads exactly what it locked."""
         if run_id is not None:
             if self.run(run_id) is None:
                 raise StoreError('unknown run id')
             return self.snapshots(run_id=run_id, with_data=True)
         out = []
         for shop_id, rid in sorted(self._newest().items()):
-            out.extend(self.snapshots(run_id=rid, shop_id=shop_id, with_data=True))
+            if only is None or shop_id in only:
+                out.extend(self.snapshots(run_id=rid, shop_id=shop_id, with_data=True))
         return out
 
     def _newest(self) -> dict[str, str]:
@@ -400,10 +422,11 @@ class CatalogStore:
                 newest[s.shop_id] = key
         return {shop_id: key[1] for shop_id, key in newest.items()}
 
-    def fetch(self, folder: Path, *, run_id: str | None = None) -> dict:
-        """Write the latest snapshot of every shop to ``folder`` after checking its SHA-256."""
+    def fetch(self, folder: Path, *, run_id: str | None = None, only: set[str] | None = None) -> dict:
+        """Write the latest snapshot of every shop (of ``only``, when given) to ``folder`` after checking its
+        SHA-256."""
         folder = Path(folder)
-        chosen = self.latest(run_id=run_id)
+        chosen = self.latest(run_id=run_id, only=only)
         checked = []
         for s in chosen:
             if hashlib.sha256(s.body).hexdigest() != s.sha256:
@@ -567,7 +590,9 @@ def summary_markdown(run: dict) -> str:
              f"finished {run['finished_at']:%H:%M} UTC." if run['finished_at'] else 'Not finished.', '',
              '| Shop | Status | Rows | Priced | Uploaded |', '| --- | --- | ---: | ---: | --- |']
     for shop_id, s in sorted(run['shops'].items()):
-        lines.append(f"| {shop_id} | {s.get('status', '?')} | {s.get('file_rows', s.get('rows', ''))} | "
+        status = str(s.get('status', '?')) + (', partial' if s.get('partial') else '') \
+            + (', left to catch-up' if s.get('catch_up_pending') else '') + (', retried' if s.get('retried') else '')
+        lines.append(f"| {shop_id} | {status} | {s.get('file_rows', s.get('rows', ''))} | "
                      f"{s.get('file_priced', s.get('priced', ''))} | {'yes' if s.get('published') else 'no'} |")
     if run['errors']:
         lines += ['', f"{len(run['errors'])} run errors (see the run record)."]
@@ -589,9 +614,11 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None) -> in
     p.add_argument('--trigger', choices=TRIGGERS, default='manual')
     p.add_argument('--test', action='store_true')
     p.add_argument('--summary', type=Path, help='append a Markdown table of counts (for $GITHUB_STEP_SUMMARY)')
+    p.add_argument('--all-shops', action='store_true', help='also publish shops the directory has disabled')
     p = sub.add_parser('fetch')
     p.add_argument('folder', type=Path)
     p.add_argument('--run')
+    p.add_argument('--all-shops', action='store_true', help='also fetch shops the directory has disabled')
     p = sub.add_parser('pin')
     p.add_argument('run_id')
     p.add_argument('--note')
@@ -634,13 +661,15 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None) -> in
         elif args.command == 'publish':
             report, errors = read_report(args.report)
             result = store.publish(args.folder, report=report, report_errors=errors, run_id=args.run,
-                                   mode=args.mode, trigger=args.trigger, test=args.test)
+                                   mode=args.mode, trigger=args.trigger, test=args.test,
+                                   only=None if args.all_shops else live_shop_ids())
             print(json.dumps(result))
             if args.summary:
                 with open(args.summary, 'a', encoding='utf-8') as out:
                     out.write(summary_markdown(store.run(result['run_id'])))
         elif args.command == 'fetch':
-            print(json.dumps(store.fetch(args.folder, run_id=args.run)))
+            only = None if args.all_shops or args.run else live_shop_ids()
+            print(json.dumps(store.fetch(args.folder, run_id=args.run, only=only)))
         elif args.command == 'pin':
             store.pin(args.run_id, args.note)
             print(json.dumps(dict(pinned=args.run_id)))

@@ -108,10 +108,12 @@ bookings, shop files and store snapshots, and health alerts.
    Retailer requests are counted by `SafeWeb` (`retailer_requests`) and capped per shop and per run. Only
    catalogue refreshes book each request in the ledger (#324). V1 therefore checks retailer requests with
    the shop-side recorder: none after the failure, and V1e for re-reads.
-6. **A killed run's partial file is still searched.** Its `fetched_at` is the kill time, so buyer search
-   treats it as fresh for 36 h. It holds every listing, some re-read and the rest carried from the previous
-   file. Search hits are leads, and offers are always re-read (F10b), so a carried price never reaches a
-   buyer as verified.
+6. **A killed run's partial file is not taken for a fresh one** (fixed in #538). Before #538 its
+   `fetched_at` was the kill time, so buyer search treated it as fresh for 36 h. Now a partial file keeps the
+   `fetched_at` of the shop's last complete read and records `read_until`, so search ages it from the real
+   read time; the store marks it not fresh. It holds every listing, some re-read and the rest carried from
+   the previous file. Search hits are leads, and offers are always re-read (F10b), so a carried price never
+   reaches a buyer as verified.
 7. **Covered elsewhere.** The catalogue's own failure modes (429 back-off, bot challenge, repeated 403s,
    exhausted ledger budget, evaluation lock mid-run, unreachable ledger) are tested in
    `tests/test_scout_catalog_refresh.py` and `tests/test_catalogue_ledger.py`. The scheduled-run deadline

@@ -20,6 +20,7 @@ from unittest import mock
 import httpx2
 
 from app.accounting import LIMITS, SHOP_LIMITS, BudgetDenied, Charge, Ledger, ShopLimits
+from app.scout.catalog_budget import CATCH_UP_WEEKLY, daily_cap
 from app.contracts import SourceLimits
 from app.scout import catalog_refresh as cr
 from app.scout import web as web_mod
@@ -70,10 +71,21 @@ class CatalogueLedgerTests(LedgerCase):
         self.assertEqual(job.release(tokens[2:]), 0)   # releasing twice refunds once
 
     def test_budgets_are_sized_for_the_catch_up_and_daily_runs(self):
-        self.assertGreaterEqual(LIMITS['catalogue:catch-up'][0], 80_000)
-        self.assertGreaterEqual(LIMITS['catalogue'][0], 10_000)
+        # #538: a weekly catch-up allowance for a few new shops, and a daily cap calculated from the directory.
+        self.assertEqual(LIMITS['catalogue:catch-up'][0], CATCH_UP_WEEKLY)
+        self.assertGreaterEqual(CATCH_UP_WEEKLY, 20_000)
+        self.assertIsNone(LIMITS['catalogue'][0])          # replaced by the calculated cap when booking
+        self.assertEqual(self.ledger.catalogue_cap, daily_cap())
         self.assertEqual(LIMITS['maintenance'][:3], (300, 30, 1_800_000))   # unchanged
         self.assertEqual(LIMITS['catalogue'][1], 0)   # never paid
+
+    def test_the_daily_cap_is_the_calculated_one(self):
+        wide = ShopLimits(requests_per_minute=10_000, concurrency=2, max_requests_per_run=100_000)
+        self.ledger.catalogue_cap = 12
+        day = self.ledger.open_catalogue('catalogue:d1:pagey')
+        day.book('pagey', 12, 1, limits=wide)
+        with self.assertRaisesRegex(BudgetDenied, 'catalogue:2026-11-29 exhausted: fetches'):
+            day.book('pagey', 1, 1, limits=wide)
 
     def test_daily_budget_is_per_utc_day_and_the_catch_up_budget_is_separate(self):
         wide = ShopLimits(requests_per_minute=10_000, concurrency=2, max_requests_per_run=100_000)
@@ -87,15 +99,18 @@ class CatalogueLedgerTests(LedgerCase):
                 other.book('other', 1, 1, limits=wide)
             catch = self.ledger.open_catalogue('catalogue:c1:pagey', catch_up=True)
             catch.book('pagey', 12, 1, limits=wide)
-            with self.assertRaisesRegex(BudgetDenied, 'catalogue:catch-up exhausted'):
+            with self.assertRaisesRegex(BudgetDenied, 'catalogue:catch-up:2026-W48 exhausted'):
                 catch.book('pagey', 1, 1, limits=wide)
-            self.now = START + timedelta(days=1)
-            with self.assertRaisesRegex(BudgetDenied, 'catalogue:catch-up exhausted'):
-                catch.book('pagey', 1, 1, limits=wide)    # no reset for the one-time pass
+            self.now = START + timedelta(days=1)   # Monday 30 Nov: a new ISO week
+            with self.assertRaisesRegex(BudgetDenied, 'catalogue:catch-up:2026-W48 exhausted'):
+                catch.book('pagey', 1, 1, limits=wide)    # a job counts against the week it started in
             with self.assertRaisesRegex(BudgetDenied, 'catalogue:2026-11-29 exhausted'):
                 day.book('pagey', 1, 1, limits=wide)      # a run counts against the day it started on
             self.ledger.open_catalogue('catalogue:d2:pagey').book('pagey', 10, 1, limits=wide)   # a new day
+            fresh = self.ledger.open_catalogue('catalogue:c2:pagey', catch_up=True)
+            fresh.book('pagey', 12, 1, limits=wide)       # the week's catch-up allowance starts again (#538)
         self.assertEqual(self.scope('catalogue:2026-11-30')[0], 10)
+        self.assertEqual(self.scope('catalogue:catch-up:2026-W49')[0], 12)
 
     def test_discovery_reads_have_their_own_weekly_scope_that_a_full_catalogue_day_cannot_starve(self):
         wide = ShopLimits(requests_per_minute=10_000, concurrency=2, max_requests_per_run=100_000)
@@ -263,7 +278,7 @@ class BookingTests(RefreshCase):
         sent = 1 + 1 + 12   # robots.txt, the sitemap and every product page
         self.assertEqual(stats['ledger_booked'], sent)
         self.assertEqual(stats['ledger_bookings'], 2)   # blocks of ten
-        self.assertEqual(self.scope('catalogue:catch-up')[0], sent)   # unused bookings were refunded
+        self.assertEqual(self.scope('catalogue:catch-up:2026-W48')[0], sent)   # unused bookings were refunded
         attempts = self.ledger.job_attempts('catalogue:run1:pagey')
         self.assertEqual(sum(a['status'] == 'booked' for a in attempts), sent)
         self.assertEqual(sum(a['status'] == 'released' for a in attempts), 20 - sent)
@@ -271,19 +286,19 @@ class BookingTests(RefreshCase):
 
     def test_a_discovery_booking_counts_in_the_weekly_discovery_reads_scope(self):
         booking = self.booking(catch_up=False, discovery=True)
-        report = self.refresh(self.web(Shops(3), booking), mode='daily')
+        report = self.refresh(self.web(Shops(3), booking))
         booking.finish('pagey')
         self.assertEqual(report['status'], 'ok')
         self.assertGreater(self.scope('discovery-reads:2026-W48')[0], 0)
         self.assertIsNone(self.scope('catalogue:2026-11-29'))
-        self.assertIsNone(self.scope('catalogue:catch-up'))
+        self.assertIsNone(self.scope('catalogue:catch-up:2026-W48'))
 
     def test_an_exhausted_budget_stops_the_shop_and_keeps_what_it_read(self):
         with mock.patch.dict(LIMITS, {'catalogue:catch-up': (10, 0, None, '0', 10)}):
             booking = self.booking(block=1)
             report = self.refresh(self.web(Shops(20), booking))
         self.assertEqual(report['status'], 'budget')
-        self.assertIn('catalogue:catch-up exhausted', report['reason'])
+        self.assertIn('catalogue:catch-up:2026-W48 exhausted', report['reason'])
         rows = self.file()['rows']
         self.assertEqual(sum(1 for r in rows if r.get('price')), 8)   # robots and the sitemap used two
         self.assertEqual(len(rows), 20)
@@ -367,26 +382,27 @@ class SaveAsItGoesTests(RefreshCase):
         self.assertEqual(writes, [(True, 4), (True, 8), (False, 10)])
         self.assertEqual(report['saves'], 2)
 
-    def test_a_daily_run_continues_an_unfinished_catch_up(self):
+    def test_a_daily_run_leaves_an_unfinished_catch_up_to_the_catch_up_job(self):
+        # #538: the nightly run only refreshes. An unfinished pass is skipped there, with no request.
         with self.assertRaises(KeyboardInterrupt):
             self.refresh(self.web(Shops(15, stop_after=6)))
+        before = (self.dir / 'pagey.json').read_bytes()
         daily = Shops(15)
-        daily.products['/product/galaxy-z-fold-6'] = ('2026-11-28', jsonld_page('Galaxy Z Fold 6', '1500.00'))
-        report = self.refresh(self.web(daily), mode='daily', max_pages=5)
-        self.assertEqual(daily.read[0], '/product/galaxy-z-fold-6')   # new pages first
-        self.assertEqual(len(daily.read), 5)
-        self.assertFalse(set(daily.read) & {f'/product/galaxy-a{i:03d}-128gb' for i in range(6)})
-        self.assertEqual(report['catch_up_left'], 5)
-        self.assertIn('catch-up pass unfinished', report['reason'])
+        report = self.refresh(self.web(daily), mode='daily')
+        self.assertEqual(daily.read, [])
+        self.assertEqual((report['status'], report['requests'], report['catch_up_pending']), ('skipped', 0, True))
+        self.assertIn('catch-up pass is not complete', report['reason'])
+        self.assertEqual((self.dir / 'pagey.json').read_bytes(), before)   # the last file carries over
         again = Shops(15)
-        again.products.update(daily.products)
-        self.refresh(self.web(again), mode='daily')
-        self.assertEqual(len(again.read), 5)
+        report = self.refresh(self.web(again))   # the catch-up job resumes the pass
+        self.assertEqual(len(again.read), 9)
+        self.assertTrue(report['resumed'])
         self.assertTrue(self.file()['catch_up']['complete'])
         normal = Shops(15)
-        normal.products.update(daily.products)
+        normal.products['/product/galaxy-z-fold-6'] = ('2026-11-28', jsonld_page('Galaxy Z Fold 6', '1500.00'))
         self.refresh(self.web(normal), mode='daily')
-        self.assertEqual(len(normal.read), 3)   # back to the seventh revisit: ceil(16 / 7)
+        self.assertEqual(normal.read[0], '/product/galaxy-z-fold-6')   # new pages first
+        self.assertEqual(len(normal.read), 4)   # the new page and the seventh revisit: ceil(15 / 7)
 
     def test_an_interrupted_daily_run_does_not_reread_its_pages(self):
         self.refresh(self.web(Shops(14)))
@@ -457,6 +473,7 @@ class NightlySkipTests(RefreshCase):
         return code, {r['shop_id']: r for r in map(json.loads, lines)}, hosts
 
     def test_the_nightly_run_sends_and_books_nothing_for_the_shop(self):
+        self.refresh(self.web(Shops(3)))   # pagey's first read is done: the nightly run refreshes it (#538)
         code, reports, hosts = self.run_main(['refresh', '--run', '20261130T010000Z-abc123'])
         self.assertEqual(code, 0)
         self.assertNotIn('walled.example', hosts)

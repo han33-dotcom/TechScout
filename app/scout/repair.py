@@ -80,6 +80,8 @@ CHECKS = {
     'priced_share': "the share of the shop's rows with a price fell more than 20 points under its 7-day "
                     'median (value: the share in %)',
     'run_deadline': 'the whole scheduled run finished late or not at all (not a shop problem)',
+    'budget': 'the shared ledger cut shops off in the run (value: how many; not a shop registry problem)',
+    'catch_up_budget': "the week's catch-up allowance ran out with shops queued (not a shop registry problem)",
 }
 EDITABLE = ('platform', 'feed_url', 'search_url', 'enabled', 'notes')
 DEFAULTS = dict(platform='unknown', feed_url=None, search_url=None, enabled=True, notes='')
