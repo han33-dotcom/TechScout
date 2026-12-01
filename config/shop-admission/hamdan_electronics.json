@@ -190,5 +190,28 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 1601 rows, 1601 priced; priced products by category: phones 27, laptops 14, tablets 8, monitors 8, audio 25; 82 in the categories that count (each needs at least 5; the shop needs 15)",
+   "rows": 1601,
+   "priced": 1601,
+   "priced_in_categories": 82,
+   "priced_by_category": {
+    "phones": 27,
+    "laptops": 14,
+    "tablets": 8,
+    "monitors": 8,
+    "audio": 25
+   },
+   "status": "ok",
+   "checked_at": "2026-12-01T21:32:57Z",
+   "catalog_run": "20261201T213110Z-ae7870",
+   "read_from": "aws-demo"
+  },
+  "tries": {
+   "first_read": 1
+  }
  }
 }
