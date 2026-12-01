@@ -606,16 +606,15 @@ class ProviderTimeoutAfterPartialSuccess(LedgerCase):
         jobs = self.ledger.snapshot()['jobs']
         self.assertEqual(sorted(j for j in jobs if j.startswith('run-')), ['run-1', 'run-2'])
 
-    @unittest.expectedFailure
     def test_opening_a_product_the_search_already_read_sends_no_second_request(self):
         """V1e. The search pre-opens the strongest hit (P1). When the model then opens the same URL, as it
-        might while recovering from a failed turn, the shop is asked for the product a second time.
-        Expected: each product read once per run. Actual: the catalog call and /products/<handle>.js are
-        sent again (#409, under #365)."""
+        might while recovering from a failed turn, the open returns the same observation and the shop is not
+        asked for the product again: each product is read once per run (#409, under #365)."""
         result = self.run_once([search_alpha, open_alpha, final_alpha])
         self.assertEqual(tiers(result), [('alpha', 'best', D('42.00'), True)])   # the answer itself is right
         gets = Counter(url for _, url in self.shop_wire.seen)
         self.assertEqual(gets[ALPHA_URL + '.js'], 1)
+        self.assertEqual(sum(1 for o in result.observations if o['kind'] == 'product'), 1)
 
     def test_design_c_timeout_after_partial_success(self):
         """V1d. The same failure in the team design (C): the orchestrator planned and the verifier judged,

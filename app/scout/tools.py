@@ -39,7 +39,8 @@ class Tools:
         self.deadline: float | None = None
         self._terms: dict[str, dict | None] = {}
         self._terms_lock = threading.Lock()
-        self._opened: dict[str, str] = {}   # product URL (no query) -> observation ID
+        self._opened: dict[str, str] = {}   # URL opened (no query) -> observation ID
+        self._open_locks: dict[str, threading.Lock] = {}   # one open at a time per URL (#409)
         self.leads: list[dict] = []          # search leads, kept for an honest fallback answer
         self.attach_terms = True             # False in the listed-price scope: delivery terms are not read
         self.searches: list[dict] = []       # per search: shops asked, answered and failed, top hits (diagnostics)
@@ -152,8 +153,43 @@ class Tools:
             self.read_products.setdefault(product.url.split('?')[0], product)
 
     def open(self, url: str) -> dict:
+        """Read one product. Each URL is read once per run (#409): opening a URL that the search's pre-open or an
+        earlier open already read returns that observation and sends the shop nothing. A second open of the same URL
+        while the first is still reading waits for it, for no longer than the run's deadline allows. ``read`` is the
+        tool that reads a page again."""
         shop = self._check_scope(url)
-        product, page_parsed = self.read_products.get(url.split('?')[0]), False
+        key = url.split('?')[0]
+        with self._terms_lock:
+            lock = self._open_locks.setdefault(key, threading.Lock())
+        locked = lock.acquire(timeout=self._wait_seconds())
+        try:
+            again = self._already_opened(key)
+            if again is not None:
+                return again
+            return self._open(url, shop, key)
+        finally:
+            if locked:
+                lock.release()
+
+    def _wait_seconds(self) -> float:
+        """How long an open may wait for the same URL's open in progress: until the run's deadline, at most 30 s."""
+        if self.deadline is None:
+            return 30.0
+        return max(0.0, min(30.0, self.deadline - time.monotonic()))
+
+    def _already_opened(self, key: str) -> dict | None:
+        """The result of an earlier open of this URL in this run, from its observation (no request), or None."""
+        obs = self.evidence.get(self._opened.get(key))
+        if obs is None:
+            return None
+        note = 'Already read in this run: the same observation, nothing was requested again.'
+        if obs.product is not None:
+            return dict(obs=obs.obs_id, kind='product', **obs.product.compact(), note=note)
+        return dict(obs=obs.obs_id, kind='page', note=note + ' No structured product data; read the text.',
+                    title=obs.meta.get('title', ''), url=obs.url, text=_window(obs.text, 0, PAGE_CHARS))
+
+    def _open(self, url: str, shop, key: str) -> dict:
+        product, page_parsed = self.read_products.get(key), False
         if product is not None:
             pass   # already read from the shop in this run
         elif shop is not None and shop.platform == 'shopify' and '/products/' in url:
@@ -180,6 +216,7 @@ class Tools:
                 obs = self.evidence.add('T', kind='page', url=page.final_url, shop_id=getattr(shop, 'shop_id', None),
                                         observed_at=page.observed_at, sha256=page.sha256, text=parsed.text,
                                         meta=dict(title=parsed.title, **pages.visible_meta(parsed)))
+                self._opened[key] = obs.obs_id
                 return dict(obs=obs.obs_id, kind='page', note='No structured product data; read the text.',
                             title=parsed.title, url=page.final_url, text=_window(parsed.text, 0, PAGE_CHARS))
         page_text = parsed.text[:30000] if page_parsed else ''
@@ -189,6 +226,7 @@ class Tools:
                                 text=product_text(product),
                                 product=product, meta=meta)
         self._opened[product.url.split('?')[0]] = obs.obs_id
+        self._opened[key] = obs.obs_id   # the URL asked for, when the shop's own product URL differs
         shown = product.compact()
         out = dict(obs=obs.obs_id, kind='product', **shown)
         if shop is not None and self.attach_terms:
