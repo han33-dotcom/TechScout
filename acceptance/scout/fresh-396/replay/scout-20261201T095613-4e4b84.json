@@ -1,0 +1,2720 @@
+{
+ "run_id": "scout-20261201T095613-4e4b84",
+ "request": {
+  "text": "New Samsung Galaxy A26 128GB, which shop is cheapest?",
+  "run_id": "scout-20261201T095613-4e4b84",
+  "design": "A"
+ },
+ "status": "offers",
+ "message": "Classic Phones is the cheapest shop I found with the Samsung Galaxy A26 128GB in stock online, at $247.00. The listing doesn’t say whether it’s brand new, so confirm it’s sealed before ordering.\nNajem Star Call ($195.00), OutGeeked ($199.00), and Beytech ($225.00) list it for less, but their checked 128GB variants are out of stock.\nThese are listed prices before delivery and VAT.\nI couldn't verify these are new; the shop doesn't say: Classic Phones.\nSearched live: no fresh catalogue for Tech Zone, Phonefinity, DR. PC, Beirutic, Afif Itani.\nSearched in an older catalogue (no fresh one, and the shop has no live search): PrimeLeb, AS Store, MT Store (Xiaomi), Expert Mobile.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Classic Phones",
+   "shop_id": "classic_phones",
+   "title": "Samsung A26 phones",
+   "variant": "6/128gb / Black",
+   "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652576491",
+   "price": "247.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Samsung Galaxy A26 with 128GB storage.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "128GB storage",
+     "status": "met",
+     "quote": "6/128gb / Black",
+     "obs": "P11",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P11",
+     "url": "https://www.classic-phones.com/products/samsung-a26",
+     "read": "https://classic-phones.com/api/ucp/mcp (search_catalog: samsung a26)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:56:36+00:00",
+     "sha256": "116c9145e395dcbd452772bce2dab3e42a81fc6bcacf3518846bcbe6ceb1b391"
+    }
+   ],
+   "seller_basis": "Classic Phones: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "Najem Star Call",
+   "shop_id": "najem_star",
+   "title": "Samsung Galaxy A26 5G 128GB",
+   "variant": "Color: Black",
+   "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/?attribute_pa_color=black",
+   "price": "195.00",
+   "currency": "USD",
+   "in_stock": false,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Samsung Galaxy A26 with 128GB storage, out of stock.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "128GB storage",
+     "status": "met",
+     "quote": "128GB of Storage",
+     "obs": "P9",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P9",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/",
+     "read": "https://najemstarcall.com/wp-json/wc/store/v1/products?slug=samsung-galaxy-a26-5g-128gb",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T09:56:26+00:00",
+     "sha256": "44c40aefd8be475c14529d006d1318457586c9ba6421ed55a872f325ffe71d78"
+    }
+   ],
+   "seller_basis": "Najem Star Call: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "OutGeeked",
+   "shop_id": "outgeeked",
+   "title": "Samsung Galaxy A26",
+   "variant": "Black / 6GB/128GB",
+   "url": "https://outgeeked.net/products/samsung-galaxy-a26?variant=47452747563266",
+   "price": "199.00",
+   "currency": "USD",
+   "in_stock": false,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Samsung Galaxy A26 with 128GB storage, out of stock.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "128GB storage",
+     "status": "met",
+     "quote": "Black / 6GB/128GB",
+     "obs": "P12",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P12",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a26",
+     "read": "https://outgeeked.net/products/samsung-galaxy-a26.js",
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T09:56:36+00:00",
+     "sha256": "29b78ce347a2807da0d835987cb00d32ffc8ac5aca16b24e45b601bea36877b1"
+    }
+   ],
+   "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "Beytech",
+   "shop_id": "beytech",
+   "title": "Samsung Galaxy A26",
+   "variant": "Memory | Ram: 128 GB – 6 GB, Color: Black",
+   "url": "https://beytech.com.lb/product/samsung-galaxy-a26/?attribute_pa_memory-ram=128-gb-6-gb&attribute_pa_color=black",
+   "price": "225.00",
+   "currency": "USD",
+   "in_stock": false,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Samsung Galaxy A26 with 128GB storage, out of stock.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "128GB storage",
+     "status": "met",
+     "quote": "128 GB – 6 GB",
+     "obs": "P10",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P10",
+     "url": "https://beytech.com.lb/product/samsung-galaxy-a26/?attribute_pa_memory-ram=128-gb-6-gb&attribute_pa_color=black",
+     "read": "https://beytech.com.lb/wp-json/wc/store/v1/products?slug=samsung-galaxy-a26",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T09:56:36+00:00",
+     "sha256": "c9517e770cdb458d7f5484d3378d76578518041daf36210d32864816dbe2d57c"
+    }
+   ],
+   "seller_basis": "Beytech: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P11",
+   "variant_id": "46969652576491",
+   "identity": "exact",
+   "identity_reason": "Samsung Galaxy A26 with 128GB storage.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "128GB storage",
+     "status": "met",
+     "evidence_obs": "P11",
+     "quote": "6/128gb / Black"
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P9",
+   "variant_id": "95865",
+   "identity": "exact",
+   "identity_reason": "Samsung Galaxy A26 with 128GB storage, out of stock.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "128GB storage",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "128GB of Storage"
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P12",
+   "variant_id": "47452747563266",
+   "identity": "exact",
+   "identity_reason": "Samsung Galaxy A26 with 128GB storage, out of stock.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "128GB storage",
+     "status": "met",
+     "evidence_obs": "P12",
+     "quote": "Black / 6GB/128GB"
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P10",
+   "variant_id": "128862",
+   "identity": "exact",
+   "identity_reason": "Samsung Galaxy A26 with 128GB storage, out of stock.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "128GB storage",
+     "status": "met",
+     "evidence_obs": "P10",
+     "quote": "128 GB – 6 GB"
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Search for the exact 128GB Galaxy A26 under common listing names and the model code.",
+   "at_s": 4.6,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "Samsung Galaxy A26 128GB"
+    },
+    {
+     "tool": "search",
+     "query": "Galaxy A26 5G"
+    },
+    {
+     "tool": "search",
+     "query": "Samsung A26 6GB 128GB"
+    },
+    {
+     "tool": "search",
+     "query": "SM-A266"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check the exact variants and stock at the remaining promising shops, and verify the storage on the sealed IT Promax listing.",
+   "at_s": 22.3,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://classic-phones.com/products/samsung-a26"
+    },
+    {
+     "tool": "open",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a26"
+    },
+    {
+     "tool": "open",
+     "url": "https://beytech.com.lb/product/samsung-galaxy-a26/"
+    },
+    {
+     "tool": "read",
+     "url": "https://itpromax.store/en/p/samsung-galaxy-a26",
+     "terms": [
+      "128GB",
+      "128 GB",
+      "256GB",
+      "256 GB",
+      "storage"
+     ]
+    },
+    {
+     "tool": "open",
+     "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-a26/"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "Classic Phones has the lowest verified in-stock 128GB listing so far. Check whether its page explicitly states the condition, and look for listings indexed under the short model name.",
+   "at_s": 31.2,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://www.classic-phones.com/products/samsung-a26",
+     "terms": [
+      "brand new",
+      "sealed",
+      "condition",
+      "new",
+      "6/128gb"
+     ]
+    },
+    {
+     "tool": "search",
+     "query": "A26"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "notes": "Ranked by verified 128GB variant price and online availability. The Classic Phones listing does not explicitly confirm condition.",
+   "at_s": 57.6,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 7192,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 8390,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 11231,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 11501,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 376,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 776,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 828,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 880,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 3005,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 599,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 3212,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 4539,
+   "usage": {
+    "actual_usd": "0.004908",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 3959,
+     "output_tokens": 142,
+     "total_tokens": 4101
+    },
+    "latency_ms": 4358,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 6191,
+   "usage": {
+    "actual_usd": "0.0250005",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 11632,
+     "output_tokens": 233,
+     "total_tokens": 11865
+    },
+    "latency_ms": 6016,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 5898,
+   "usage": {
+    "actual_usd": "0.0364155",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 16378,
+     "output_tokens": 188,
+     "total_tokens": 16566
+    },
+    "latency_ms": 5737,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 23128,
+   "usage": {
+    "actual_usd": "0.0525205",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 19460,
+     "output_tokens": 1028,
+     "total_tokens": 20488
+    },
+    "latency_ms": 22965,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  }
+ ],
+ "retailer_requests": 55,
+ "seconds": 57.6,
+ "spend": {
+  "settled_usd": "0.1188445",
+  "uncertain_usd": "0",
+  "model_calls": 4,
+  "ledger_job": "scout-20261201T095613-4e4b84"
+ },
+ "fallback": false,
+ "warnings": [],
+ "prompt_version": "scout-4",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/samsung-galaxy-a26-5g",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T09:56:24+00:00",
+   "sha256": "d16332eba71fa77c0a40ea13d88dd378f4bafa374eb0d441e74ea4d49cdc3e23",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "Samsung Galaxy A26 5G",
+    "url": "https://gadgetlb.com/products/samsung-galaxy-a26-5g",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:56:24+00:00",
+    "variants": [
+     {
+      "variant_id": "64595925205363",
+      "title": "8GB/256GB / Black",
+      "options": {
+       "Storage": "8GB/256GB",
+       "Color": "Black"
+      },
+      "price": "340.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A266BZKJMEA",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a26-5g?variant=64595925205363"
+     }
+    ],
+    "description": "Big Display, All-Day Power — the Galaxy A26 5G The Samsung Galaxy A26 5G is built around a spacious 6.7-inch Super AMOLED display with a fluid 120Hz refresh rate and sharp FHD+ resolution, all protected by Corning Gorilla Glass Victus+. Inside, the Exynos 1380 chipset works alongside 8GB of RAM to keep everyday multitasking, browsing, and gaming responsive, while 256GB of built-in storage (expandable up to 2TB via microSD) leaves plenty of room for photos, apps, and downloads. The triple rear camera system pairs a 50MP main sensor with optical image stabilization for sharp, steady shots, an 8MP ultra-wide lens for landscapes and group photos, and a 2MP macro lens for close-up detail. Around front, a 13MP camera handles crisp selfies and video calls. A 5000mAh battery with 25W wired fast charging keeps the A26 5G going through a full day of use, backed by 5G connectivity, Bluetooth 5.3, NFC for contactless payments, and an IP67 rating for dust and water resistance. Samsung supports the device with 6 generations of OS upgrades and 6 years of security updates, running One UI 7 out of the box. Key Features 120Hz Super AMOLED display: Smooth scrolling and vivid colour on a large 6.7-inch screen. Exynos 1380 performance: Dependable everyday speed for apps, gaming, and multitasking. 50MP OIS main camera: Sharp, stabilised photos even in tricky lighting. IP67 water and dust resistance: Built to handle rain, spills, and dusty days. 5000mAh battery with 25W charging: All-day power that",
+    "extra": {
+     "tags": [
+      "5G",
+      "Galaxy A26",
+      "Samsung",
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-8gb-256gb",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T09:56:24+00:00",
+   "sha256": "f696329ea460ff60980ddad8b3b94e7c6fc5f2e5279e1892bf7151f34bbbf0cc",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Samsung Galaxy A26 5G 8GB/256GB",
+    "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-8gb-256gb",
+    "vendor": "Samsung",
+    "product_type": "Communications",
+    "condition": null,
+    "source": "shopify_product_js",
+    "observed_at": "2026-12-01T09:56:24+00:00",
+    "variants": [
+     {
+      "variant_id": "50483006013572",
+      "title": "Peach Pink / Brand New / 1 Year",
+      "options": {
+       "Color": "Peach Pink",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "SamgKrJTx",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-8gb-256gb?variant=50483006013572",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50483005980804",
+      "title": "Black / Brand New / 1 Year",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "SamVvKuXo",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-8gb-256gb?variant=50483005980804",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50517893677188",
+      "title": "White / Brand New / 1 Year",
+      "options": {
+       "Color": "White",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "SamHBwkS0",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-8gb-256gb?variant=50517893677188",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518123577476",
+      "title": "Mint / Brand New / 1 Year",
+      "options": {
+       "Color": "Mint",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "SamSZIc84",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-8gb-256gb?variant=50518123577476",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions: 164 x 77.5 x 7.7 mm (6.46 x 3.05 x 0.30 in)\nWeight: 200 g (7.05 oz)\nBuild: Glass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass\nVictus+)\nSIM: Nano-SIM + Nano-SIM\nIP67 dust/water resistant (up to 1m for 30 min)\nDisplay Type: Super AMOLED, 120Hz\nSize: 6.7 inches, 110.2 cm2 (~86.7% screen-to-body ratio)\nResolution: 1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density)\nProtection: Corning Gorilla Glass Victus+\nAlways-on display\nOS: Android 15, up to 6 major Android upgrades, One UI 7\nChipset: Exynos 1380 (5 nm) - Global, Exynos 1280 (5 nm) - LATAM\nCPU: Octa-core (4x2.4 GHz Cortex-A78 & 4x2.0 GHz Cortex-A55) - Global\nOcta-core (2x2.4 GHz Cortex-A78 & 6x2.0 GHz Cortex-A55) - LATAM\nGPU: Mali-G68 MP5 - Global\nMali-G68 - LATAM\nMemory Card slot: microSDXC (uses shared SIM slot)\nInternal: 256GB 8GB RAM\nMain Camera: Triple 50 MP, f/1.8, 27mm (wide), 1/2.76\", 0.64µm, PDAF, OIS, 8 MP,\nf/2.2, 120˚ (ultrawide), 1/4\", 1.12µm, 2 MP, f/2.4, (macro)\nFeatures: LED flash, panorama, HDR\nVideo: 4K@30fps, 1080p@30fps, 720p@480fps, gyro-EIS\nSelfie camera: Single 13 MP, f/2.2, (wide), 1/3.06\", 1.12µm\nVideo: 1080p@30fps\nLoudspeaker: Yes\n3.5mm jack: No\nWLAN: Wi-Fi 802.11 a/b/g/n/ac, dual-band, Wi-Fi Direct\nBluetooth: 5.3, A2DP, LE\nPositioning: GPS, GALILEO, GLONASS, BDS, QZSS\nNFC: Yes (market/region dependent)\nRadio: Unspecified\nUSB: USB Type-C 2.0, OTG\nSensors: Fingerprint (side-mounted), accelerometer, gyro, compass\nVirtual proximity sensing\nCircle to Search\nBattery T",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Mobile Phones",
+      "new product",
+      "samsung mobile phones menu tag"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T09:56:25+00:00",
+   "sha256": "9ccb4005e2d8cdec41a5a60958a9007292a1f6478332ed977caee84bae56680e",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Samsung Galaxy A26 5G 6GB/128GB",
+    "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb",
+    "vendor": "Samsung",
+    "product_type": "Communications",
+    "condition": null,
+    "source": "shopify_product_js",
+    "observed_at": "2026-12-01T09:56:25+00:00",
+    "variants": [
+     {
+      "variant_id": "50517858287748",
+      "title": "Black / Brand New / 1 Year",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a26bb",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb?variant=50517858287748",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50517858254980",
+      "title": "Peach Pink / Brand New / 1 Year",
+      "options": {
+       "Color": "Peach Pink",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a26pp",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb?variant=50517858254980",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50517874999428",
+      "title": "White / Brand New / 1 Year",
+      "options": {
+       "Color": "White",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a26ww",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb?variant=50517874999428",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518138093700",
+      "title": "Mint / Brand New / 1 Year",
+      "options": {
+       "Color": "Mint",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a26mm",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb?variant=50518138093700",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions: 164 x 77.5 x 7.7 mm (6.46 x 3.05 x 0.30 in)\nWeight: 200 g (7.05 oz)\nBuild: Glass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass\nVictus+)\nSIM: Nano-SIM + Nano-SIM\nIP67 dust/water resistant (up to 1m for 30 min)\nDisplay Type: Super AMOLED, 120Hz\nSize: 6.7 inches, 110.2 cm2 (~86.7% screen-to-body ratio)\nResolution: 1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density)\nProtection: Corning Gorilla Glass Victus+\nAlways-on display\nOS: Android 15, up to 6 major Android upgrades, One UI 7\nChipset: Exynos 1380 (5 nm) - Global, Exynos 1280 (5 nm) - LATAM\nCPU: Octa-core (4x2.4 GHz Cortex-A78 & 4x2.0 GHz Cortex-A55) - Global\nOcta-core (2x2.4 GHz Cortex-A78 & 6x2.0 GHz Cortex-A55) - LATAM\nGPU: Mali-G68 MP5 - Global\nMali-G68 - LATAM\nMemory Card slot: microSDXC (uses shared SIM slot)\nInternal: 128GB 6GB RAM\nMain Camera: Triple 50 MP, f/1.8, 27mm (wide), 1/2.76\", 0.64µm, PDAF, OIS, 8 MP,\nf/2.2, 120˚ (ultrawide), 1/4\", 1.12µm, 2 MP, f/2.4, (macro)\nFeatures: LED flash, panorama, HDR\nVideo: 4K@30fps, 1080p@30fps, 720p@480fps, gyro-EIS\nSelfie camera: Single 13 MP, f/2.2, (wide), 1/3.06\", 1.12µm\nVideo: 1080p@30fps\nLoudspeaker: Yes\n3.5mm jack: No\nWLAN: Wi-Fi 802.11 a/b/g/n/ac, dual-band, Wi-Fi Direct\nBluetooth: 5.3, A2DP, LE\nPositioning: GPS, GALILEO, GLONASS, BDS, QZSS\nNFC: Yes (market/region dependent)\nRadio: Unspecified\nUSB: USB Type-C 2.0, OTG\nSensors: Fingerprint (side-mounted), accelerometer, gyro, compass\nVirtual proximity sensing\nCircle to Search\nBattery T",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Mobile Phones",
+      "new product",
+      "samsung mobile phones menu tag"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://technodel.net/product/samsung-galaxy-a08-128gb-6gb-ram",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T09:56:25+00:00",
+   "sha256": "45109ea16391cdf258fa7bf88b12cbb7fa6b3c36265c082542ef2b6eae0b84e0",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Samsung Galaxy A08 128GB 6GB RAM Price in Lebanon",
+    "url": "https://technodel.net/product/samsung-galaxy-a08-128gb-6gb-ram",
+    "vendor": "Samsung",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:56:25+00:00",
+    "variants": [
+     {
+      "variant_id": "AZ-VH9MVM5S",
+      "title": "Samsung Galaxy A08 128GB 6GB RAM",
+      "options": {},
+      "price": "210.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "AZ-VH9MVM5S",
+      "url": "https://technodel.net/product/samsung-galaxy-a08-128gb-6gb-ram",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Samsung Galaxy A08 smartphone with 128GB storage and 6GB RAM. A Samsung device built for everyday apps, photos and messaging."
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://shop.itworkslb.net/products/samsung-galaxy-a07-6gb128gb-843045",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T09:56:26+00:00",
+   "sha256": "9667d599bf7f3da085369415014bdf1ce8b9ebb41f9db8ff3e9a74698cc16aca",
+   "product": {
+    "shop": "ITWorks Lebanon",
+    "shop_id": "itworks",
+    "title": "Samsung Galaxy A07 6GB/128GB | ITWorks",
+    "url": "https://shop.itworkslb.net/products/samsung-galaxy-a07-6gb128gb-843045",
+    "vendor": "Samsung",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:56:26+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "Samsung Galaxy A07 6GB/128GB",
+      "options": {},
+      "price": "155.82",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://shop.itworkslb.net/products/samsung-galaxy-a07-6gb128gb-843045",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Big 6.7-inch screen, smooth 90Hz display, a 50MP camera and a long-lasting 5,000mAh battery, with 6 years of Android OS upgrades. ✅ 1 Year Samsung Official Warranty Specifications Memory 6GB RAM Storage 128GB Display 6.7″ HD+ (720 x 1600) PLS LCD, 90Hz refresh rate Processor MediaTek Helio G99 octa-core (2.2GHz + 2GHz) Rear camera 50MP main (F1.8) + 2MP depth (F2.4), LED flash Front camera 8MP (F2.0) Battery 5,000mAh (typical) Durability IP54 dust and splash resistance Storage expansion MicroSD up to 2TB (dedicated slot) Network Dual SIM (Nano), 4G LTE Connectivity Wi-Fi 5 (2.4/5GHz), Bluetooth 5.3, USB Type-C, 3.5mm headphone jack Size & weight 167.4 x 77.4 x 7.6 mm, 184 g Software Android with One UI, 6 OS upgrades and 6 years of security updates Colors Black Warranty 1 Year Samsung Official Warranty In the box Phone, USB-C cable, SIM ejection pin, quick start guide"
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/samsung-galaxy-a26",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T09:56:26+00:00",
+   "sha256": "45cd8d26ad2b00b13d594f5d77d35c8ff3778d67a52343270f5125ced988d978",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "Samsung Galaxy A26 price Lebanon | IT Promax",
+    "url": "https://itpromax.store/en/p/samsung-galaxy-a26",
+    "vendor": "Samsung",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:56:26+00:00",
+    "variants": [
+     {
+      "variant_id": "samsung-galaxy-a26",
+      "title": "Samsung Galaxy A26",
+      "options": {},
+      "price": "320.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "samsung-galaxy-a26",
+      "url": "https://itpromax.store/en/p/samsung-galaxy-a26",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Product Description. This Samsung Galaxy A26 is a brand new, sealed device in its original packaging. It is 100% original and has never been used or activated. Condition Details. • Condition: Brand New (Sealed) • Sealed – original packaging not opened. • Never used or activated. • No repairs or replacements. What You Will Receive. • Samsung Galaxy A26 device. • Original Samsung box (sealed) • USB-C charging cable (original) • Documentation (manual, SIM tool) • Charger: Not included. Important Information. • This is a 100% original Samsung product (not refurbished or used) • Compatible with all networks in Lebanon. • Product images are for reference only. Delivery Information. • Delivery available across all regions in Lebanon. • Estimated delivery time: 1–3 business days. • Customers are contacted before delivery to confirm order details. Exchange & Warranty. • 1 Year Warranty. • Exchange only within 7 days (no refunds) • Exchange is accepted only if the product is defective or has a manufacturing issue. Full Specifications. Physical. Dimensions:0 × 77.5 × 7.7 mm. Weight: 200 g. Build: Gorilla Glass Victus+ front and back, Plastic frame (Key Island design) Durability: IP67 (up to 1m for 30 min) Colors: Black, White, Mint, Peach Pink. Display. Type:7″ Super AMOLED (Infinity-U notched display) Resolution: 2340 × 1080 (FHD+) Features: 120Hz refresh rate, Vision Booster, Always‑on display. Brightness: 1,083 nits (average max) Performance. Chipset: Samsung Exynos 1380 (5 nm) CPU/G"
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://beytech.com.lb/product/samsung-galaxy-a26/?attribute_pa_memory-ram=128-gb-6-gb&attribute_pa_color=black",
+   "shop_id": "beytech",
+   "observed_at": "2026-12-01T09:56:27+00:00",
+   "sha256": "c9517e770cdb458d7f5484d3378d76578518041daf36210d32864816dbe2d57c",
+   "product": {
+    "shop": "Beytech",
+    "shop_id": "beytech",
+    "title": "Samsung Galaxy A26",
+    "url": "https://beytech.com.lb/product/samsung-galaxy-a26/?attribute_pa_memory-ram=128-gb-6-gb&attribute_pa_color=black",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T09:56:27+00:00",
+    "variants": [
+     {
+      "variant_id": "128862",
+      "title": "Memory | Ram: 128 GB – 6 GB, Color: Black",
+      "options": {
+       "variation": "Memory | Ram: 128 GB &#8211; 6 GB, Color: Black"
+      },
+      "price": "225.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "A261286B",
+      "url": "https://beytech.com.lb/product/samsung-galaxy-a26/?attribute_pa_memory-ram=128-gb-6-gb&attribute_pa_color=black"
+     }
+    ],
+    "description": ""
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/",
+   "shop_id": "najem_star",
+   "observed_at": "2026-12-01T09:56:26+00:00",
+   "sha256": "44c40aefd8be475c14529d006d1318457586c9ba6421ed55a872f325ffe71d78",
+   "product": {
+    "shop": "Najem Star Call",
+    "shop_id": "najem_star",
+    "title": "Samsung Galaxy A26 5G 128GB",
+    "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T09:56:26+00:00",
+    "variants": [
+     {
+      "variant_id": "95865",
+      "title": "Color: Black",
+      "options": {
+       "Color": "black"
+      },
+      "price": "195.00",
+      "compare_at": "245.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A26 5G-6-128-blk-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/?attribute_pa_color=black"
+     },
+     {
+      "variant_id": "95866",
+      "title": "Color: Peach Pink",
+      "options": {
+       "Color": "peach-pink"
+      },
+      "price": "195.00",
+      "compare_at": "245.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A26 5G-6-128-pink-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/?attribute_pa_color=peach-pink"
+     },
+     {
+      "variant_id": "95867",
+      "title": "Color: Mint",
+      "options": {
+       "Color": "mint"
+      },
+      "price": "195.00",
+      "compare_at": "245.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A26 5G-6-128-mint-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/?attribute_pa_color=mint"
+     },
+     {
+      "variant_id": "95868",
+      "title": "Color: White",
+      "options": {
+       "Color": "white"
+      },
+      "price": "195.00",
+      "compare_at": "245.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A26 5G-6-128-white-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/?attribute_pa_color=white"
+     }
+    ],
+    "description": "6.7″ Super AMOLED, 120Hz\nAndroid 15, One UI 7\nExynos 1380 (5 nm)\nUp to 12GB RAM (6+6)\n128GB of Storage\nTriple Camera 50MP + 8MP + 2MP\nSelfie Camera 13MP\n5000mAh Battery\n25W wired Charging\n1 Year Warranty\nSamsung Galaxy A26 5G\nStrong durability\nEnjoy your favorite outdoor activities with peace of mind. Rated IP67 for dust and water resistance, Galaxy A26 5G is ready to snap concert highlights or record epic halftime moments, even in the rain\nSpecifications\nBody\nDimensions\n164 x 77.5 x 7.7 mm (6.46 x 3.05 x 0.30 in)\nWeight\n200 g (7.05 oz)\nBuild\nGlass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass Victus+)\nSIM\nNano-SIM + Nano-SIM\nIP67 dust/water resistant (up to 1m for 30 min)\nDisplay\nType\nSuper AMOLED, 120Hz\nSize\n6.7 inches, 110.2 cm2 (~86.7% screen-to-body ratio)\nResolution\n1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density)\nProtection\nCorning Gorilla Glass Victus+\nAlways-on display\nPlatform\nOS\nAndroid 15, up to 6 major Android upgrades, One UI 7\nChipset\nExynos 1380 (5 nm) – Global\nExynos 1280 (5 nm) – LATAM\nCPU\nOcta-core (4×2.4 GHz Cortex-A78 & 4×2.0 GHz Cortex-A55) – Global\nOcta-core (2×2.4 GHz Cortex-A78 & 6×2.0 GHz Cortex-A55) – LATAM\nGPU\nMali-G68 MP5 – Global\nMali-G68 – LATAM\nMemory\nCard slot\nmicroSDXC (uses shared SIM slot)\nInternal\n128GB 6GB RAM, 128GB 8GB RAM, 256GB 8GB RAM\nMain Camera\nTriple\n50 MP, f/1.8, 27mm (wide), 1/2.76″, 0.64µm, PDAF, OIS\n8 MP, f/2.2, 120˚ (ultrawide), 1/4″, 1.12µm\n2 MP, f/2.4, (macro)\nFeatures\nLED flash, panorama, HDR\nV",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Samsung"
+      ],
+      "Color": [
+       "Black",
+       "Mint",
+       "Peach Pink",
+       "White"
+      ],
+      "Condition": [
+       "Brand New"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/",
+   "shop_id": "najem_star",
+   "observed_at": "2026-12-01T09:56:26+00:00",
+   "sha256": "44c40aefd8be475c14529d006d1318457586c9ba6421ed55a872f325ffe71d78",
+   "product": {
+    "shop": "Najem Star Call",
+    "shop_id": "najem_star",
+    "title": "Samsung Galaxy A26 5G 128GB",
+    "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T09:56:26+00:00",
+    "variants": [
+     {
+      "variant_id": "95865",
+      "title": "Color: Black",
+      "options": {
+       "Color": "black"
+      },
+      "price": "195.00",
+      "compare_at": "245.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A26 5G-6-128-blk-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/?attribute_pa_color=black"
+     },
+     {
+      "variant_id": "95866",
+      "title": "Color: Peach Pink",
+      "options": {
+       "Color": "peach-pink"
+      },
+      "price": "195.00",
+      "compare_at": "245.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A26 5G-6-128-pink-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/?attribute_pa_color=peach-pink"
+     },
+     {
+      "variant_id": "95867",
+      "title": "Color: Mint",
+      "options": {
+       "Color": "mint"
+      },
+      "price": "195.00",
+      "compare_at": "245.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A26 5G-6-128-mint-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/?attribute_pa_color=mint"
+     },
+     {
+      "variant_id": "95868",
+      "title": "Color: White",
+      "options": {
+       "Color": "white"
+      },
+      "price": "195.00",
+      "compare_at": "245.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A26 5G-6-128-white-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/?attribute_pa_color=white"
+     }
+    ],
+    "description": "6.7″ Super AMOLED, 120Hz\nAndroid 15, One UI 7\nExynos 1380 (5 nm)\nUp to 12GB RAM (6+6)\n128GB of Storage\nTriple Camera 50MP + 8MP + 2MP\nSelfie Camera 13MP\n5000mAh Battery\n25W wired Charging\n1 Year Warranty\nSamsung Galaxy A26 5G\nStrong durability\nEnjoy your favorite outdoor activities with peace of mind. Rated IP67 for dust and water resistance, Galaxy A26 5G is ready to snap concert highlights or record epic halftime moments, even in the rain\nSpecifications\nBody\nDimensions\n164 x 77.5 x 7.7 mm (6.46 x 3.05 x 0.30 in)\nWeight\n200 g (7.05 oz)\nBuild\nGlass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass Victus+)\nSIM\nNano-SIM + Nano-SIM\nIP67 dust/water resistant (up to 1m for 30 min)\nDisplay\nType\nSuper AMOLED, 120Hz\nSize\n6.7 inches, 110.2 cm2 (~86.7% screen-to-body ratio)\nResolution\n1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density)\nProtection\nCorning Gorilla Glass Victus+\nAlways-on display\nPlatform\nOS\nAndroid 15, up to 6 major Android upgrades, One UI 7\nChipset\nExynos 1380 (5 nm) – Global\nExynos 1280 (5 nm) – LATAM\nCPU\nOcta-core (4×2.4 GHz Cortex-A78 & 4×2.0 GHz Cortex-A55) – Global\nOcta-core (2×2.4 GHz Cortex-A78 & 6×2.0 GHz Cortex-A55) – LATAM\nGPU\nMali-G68 MP5 – Global\nMali-G68 – LATAM\nMemory\nCard slot\nmicroSDXC (uses shared SIM slot)\nInternal\n128GB 6GB RAM, 128GB 8GB RAM, 256GB 8GB RAM\nMain Camera\nTriple\n50 MP, f/1.8, 27mm (wide), 1/2.76″, 0.64µm, PDAF, OIS\n8 MP, f/2.2, 120˚ (ultrawide), 1/4″, 1.12µm\n2 MP, f/2.4, (macro)\nFeatures\nLED flash, panorama, HDR\nV",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Samsung"
+      ],
+      "Color": [
+       "Black",
+       "Mint",
+       "Peach Pink",
+       "White"
+      ],
+      "Condition": [
+       "Brand New"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://itpromax.store/en/p/samsung-galaxy-a26",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T09:56:36+00:00",
+   "sha256": "bba5a1791f1669ca322011fe145acffd1b233f41bedcea336542feab45f12b18",
+   "excerpt": "Samsung Galaxy A26 price Lebanon | IT Promax\nSkip to content\nDelivery across Lebanon within 3 days\n+961 70 012 451\nEnglish\nEN\nENEnglish\nعالعربية\nFRFrançais\nSearch products\nSearch with a photo\nLog in\n0\nCart\n0\nitems in cart\nSearch products\nSearch with a photo\nAll categories\nComputers & Office Tech\nComputer Accessories\nLaptops & Computers\nKeyboards, Mice & Webcams\nNetworking & Wi-Fi\nStorage & Memory\nMonitors\nPrinters & Ink\nAll of Computers & Office Tech\nTV, Audio & Cameras\nCameras & Drones\nHeadphones & Earbuds\nSpeakers & Home Audio\nSmart Home & Security\nTVs & Streaming\nAll of TV, Audio & Cameras\nGaming\nConsoles & Games\nControllers & Gaming Accessories\nGaming Chairs & Desks\nAll of Gaming\nPhones & Tablets\nChargers, Cables & Power Banks\nPhone Accessories\nTablets & iPads\nSmart Watches & Wearables\nCases & Screen Protectors\nSmartphones\nphone cooler\nAll of Phones & Tablets\nHome Appliances\nLarge Appliances\nKitchen Appliances\nVacuums & Irons\nHeating & Cooling\nAll of Home Appliances\nStationery & Books\nStationery & Office Supplies\nArt & Crafts\nBooks\nAll of Stationery & Books\nTools, DIY & Power\nHand Tools & Hardware\nPower Tools\nElectrical & Lighting Supplies\nSolar, Batteries & Inverters\nAll of Tools, DIY & Power\nAll categories\nComputers & Office Tech\nComputer Accessories\nLaptops & Computers\nKeyboards, Mice & Webcams\nNetworking & Wi-Fi\nStorage & Memory\nMonitors\nPrinters & Ink\nAll of Computers & Office Tech\nTV, Audio & Cameras\nCameras & Drones\nHeadphones & Earbuds\nSpeakers & Home Audio\nSmart ",
+   "quoted": []
+  },
+  {
+   "obs": "P10",
+   "kind": "product",
+   "url": "https://beytech.com.lb/product/samsung-galaxy-a26/?attribute_pa_memory-ram=128-gb-6-gb&attribute_pa_color=black",
+   "shop_id": "beytech",
+   "observed_at": "2026-12-01T09:56:36+00:00",
+   "sha256": "c9517e770cdb458d7f5484d3378d76578518041daf36210d32864816dbe2d57c",
+   "product": {
+    "shop": "Beytech",
+    "shop_id": "beytech",
+    "title": "Samsung Galaxy A26",
+    "url": "https://beytech.com.lb/product/samsung-galaxy-a26/?attribute_pa_memory-ram=128-gb-6-gb&attribute_pa_color=black",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T09:56:36+00:00",
+    "variants": [
+     {
+      "variant_id": "128862",
+      "title": "Memory | Ram: 128 GB – 6 GB, Color: Black",
+      "options": {
+       "variation": "Memory | Ram: 128 GB &#8211; 6 GB, Color: Black"
+      },
+      "price": "225.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "A261286B",
+      "url": "https://beytech.com.lb/product/samsung-galaxy-a26/?attribute_pa_memory-ram=128-gb-6-gb&attribute_pa_color=black"
+     }
+    ],
+    "description": ""
+   }
+  },
+  {
+   "obs": "P11",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/samsung-a26",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T09:56:36+00:00",
+   "sha256": "116c9145e395dcbd452772bce2dab3e42a81fc6bcacf3518846bcbe6ceb1b391",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Samsung A26 phones",
+    "url": "https://www.classic-phones.com/products/samsung-a26",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:56:36+00:00",
+    "variants": [
+     {
+      "variant_id": "46969652576491",
+      "title": "6/128gb / Black",
+      "options": {
+       "Size": "6/128gb",
+       "Color": "Black"
+      },
+      "price": "247.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652576491"
+     },
+     {
+      "variant_id": "46969652609259",
+      "title": "6/128gb / Pink",
+      "options": {
+       "Size": "6/128gb",
+       "Color": "Pink"
+      },
+      "price": "247.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652609259"
+     },
+     {
+      "variant_id": "46969652642027",
+      "title": "6/128gb / White",
+      "options": {
+       "Size": "6/128gb",
+       "Color": "White"
+      },
+      "price": "247.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652642027"
+     },
+     {
+      "variant_id": "46969652674795",
+      "title": "8/256gb / Black",
+      "options": {
+       "Size": "8/256gb",
+       "Color": "Black"
+      },
+      "price": "305.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652674795"
+     },
+     {
+      "variant_id": "46969652707563",
+      "title": "8/256gb / Pink",
+      "options": {
+       "Size": "8/256gb",
+       "Color": "Pink"
+      },
+      "price": "305.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652707563"
+     },
+     {
+      "variant_id": "46969652740331",
+      "title": "8/256gb / White",
+      "options": {
+       "Size": "8/256gb",
+       "Color": "White"
+      },
+      "price": "305.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652740331"
+     }
+    ],
+    "description": "Samsung Galaxy A26 5G 8GB/256GB + Free Cover + Free Screen Protection - Peach Pink PRODUCT DESCRIPTION: Dimensions: 164 x 77.5 x 7.7 mm (6.46 x 3.05 x 0.30 in) Weight: 200 g (7.05 oz) Build: Glass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass Victus+) SIM: Nano-SIM + Nano-SIM IP67 dust/water resistant (up to 1m for 30 min) Display Type: Super AMOLED, 120Hz Size: 6.7 inches, 110.2 cm2 (~86.7% screen-to-body ratio) Resolution: 1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density) Protection: Corning Gorilla Glass Victus+ Always-on display OS: Android 15, up to 6 major Android upgrades, One UI 7 Chipset: Exynos 1380 (5 nm) - Global, Exynos 1280 (5 nm) - LATAM CPU: Octa-core (4x2.4 GHz Cortex-A78 & 4x2.0 GHz Cortex-A55) - Global Octa-core (2x2.4 GHz Cortex-A78 & 6x2.0 GHz Cortex-A55) - LATAM GPU: Mali-G68 MP5 - Global Mali-G68 - LATAM Memory Card slot: microSDXC (uses shared SIM slot) Internal: 256GB 8GB RAM Main Camera: Triple 50 MP, f/1.8, 27mm (wide), 1/2.76\", 0.64µm, PDAF, OIS, 8 MP, f/2.2, 120˚ (ultrawide), 1/4\", 1.12µm, 2 MP, f/2.4, (macro) Features: LED flash, panorama, HDR Video: 4K@30fps, 1080p@30fps, 720p@480fps, gyro-EIS Selfie camera: Single 13 MP, f/2.2, (wide), 1/3.06\", 1.12µm Video: 1080p@30fps Loudspeaker: Yes 3.5mm jack: No WLAN: Wi-Fi 802.11 a/b/g/n/ac, dual-band, Wi-Fi Direct Bluetooth: 5.3, A2DP, LE Positioning: GPS, GALILEO, GLONASS, BDS, QZSS NFC: Yes (market/region dependent) Radio: Unspecified USB: USB Type-C 2.0, OTG Sensors: Finge",
+    "extra": {
+     "tags": [
+      "Mobile Phones",
+      "New",
+      "Samsung"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P12",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/samsung-galaxy-a26",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T09:56:36+00:00",
+   "sha256": "29b78ce347a2807da0d835987cb00d32ffc8ac5aca16b24e45b601bea36877b1",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "Samsung Galaxy A26",
+    "url": "https://outgeeked.net/products/samsung-galaxy-a26",
+    "vendor": "Samsung",
+    "product_type": "",
+    "condition": null,
+    "source": "shopify_product_js",
+    "observed_at": "2026-12-01T09:56:36+00:00",
+    "variants": [
+     {
+      "variant_id": "47452747563266",
+      "title": "Black / 6GB/128GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "6GB/128GB"
+      },
+      "price": "199.00",
+      "compare_at": "253.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-4965",
+      "url": "https://outgeeked.net/products/samsung-galaxy-a26?variant=47452747563266"
+     },
+     {
+      "variant_id": "47452747596034",
+      "title": "Black / 8GB/256GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "8GB/256GB"
+      },
+      "price": "314.00",
+      "compare_at": "278.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-4966",
+      "url": "https://outgeeked.net/products/samsung-galaxy-a26?variant=47452747596034"
+     },
+     {
+      "variant_id": "47452747628802",
+      "title": "White / 6GB/128GB",
+      "options": {
+       "Color": "White",
+       "Storage": "6GB/128GB"
+      },
+      "price": "199.00",
+      "compare_at": "253.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-4967",
+      "url": "https://outgeeked.net/products/samsung-galaxy-a26?variant=47452747628802"
+     },
+     {
+      "variant_id": "47452747661570",
+      "title": "White / 8GB/256GB",
+      "options": {
+       "Color": "White",
+       "Storage": "8GB/256GB"
+      },
+      "price": "314.00",
+      "compare_at": "278.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-4968",
+      "url": "https://outgeeked.net/products/samsung-galaxy-a26?variant=47452747661570"
+     },
+     {
+      "variant_id": "47452747694338",
+      "title": "Mint / 6GB/128GB",
+      "options": {
+       "Color": "Mint",
+       "Storage": "6GB/128GB"
+      },
+      "price": "199.00",
+      "compare_at": "253.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-4969",
+      "url": "https://outgeeked.net/products/samsung-galaxy-a26?variant=47452747694338"
+     },
+     {
+      "variant_id": "47452747727106",
+      "title": "Mint / 8GB/256GB",
+      "options": {
+       "Color": "Mint",
+       "Storage": "8GB/256GB"
+      },
+      "price": "314.00",
+      "compare_at": "278.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-4970",
+      "url": "https://outgeeked.net/products/samsung-galaxy-a26?variant=47452747727106"
+     },
+     {
+      "variant_id": "47452747759874",
+      "title": "Peach / 6GB/128GB",
+      "options": {
+       "Color": "Peach",
+       "Storage": "6GB/128GB"
+      },
+      "price": "199.00",
+      "compare_at": "253.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-4971",
+      "url": "https://outgeeked.net/products/samsung-galaxy-a26?variant=47452747759874"
+     },
+     {
+      "variant_id": "47452747792642",
+      "title": "Peach / 8GB/256GB",
+      "options": {
+       "Color": "Peach",
+       "Storage": "8GB/256GB"
+      },
+      "price": "314.00",
+      "compare_at": "278.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-4972",
+      "url": "https://outgeeked.net/products/samsung-galaxy-a26?variant=47452747792642"
+     }
+    ],
+    "description": "The Samsung Galaxy A26 5G is a feature-packed smartphone that combines sleek design with robust performance, catering to users seeking both style and functionality.\nSlim, and Shiny Build\n6.7-inch AMOLED Screen with Thin Bezels\nCorning Gorilla Glass Victus+\nExynos 1380 CPU\nIP67\nAI Features\n50MP Wide Angle Camera\n13MP Selfie Camera\n5000mAh Battery\n1 Year BMS Warranty\nShop the Samsung Galaxy A26 in Lebanon at OutGeeked. Get premium tech at competitive prices with fast nationwide delivery, cash on delivery, and 10-day returns. The best price for Samsung Galaxy A26 is at OutGeeked.net — your trusted tech store in Beirut, Lebanon.\nCompare models and current prices in our Samsung Galaxy Smartphones collection.",
+    "extra": {
+     "tags": [
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P13",
+   "kind": "product",
+   "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-a26/",
+   "shop_id": "m2",
+   "observed_at": "2026-12-01T09:56:37+00:00",
+   "sha256": "2691272b7e6cb23b2c5ea852507879ad556e17d2adb5498105a3c75c91381188",
+   "product": {
+    "shop": "M2",
+    "shop_id": "m2",
+    "title": "Samsung Galaxy A26",
+    "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-a26/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T09:56:37+00:00",
+    "variants": [
+     {
+      "variant_id": "40608",
+      "title": "Color: Black, Capacity: 256GB, RAM: 8GB RAM",
+      "options": {
+       "Color": "black",
+       "Capacity": "256gb",
+       "RAM": "8gb-ram"
+      },
+      "price": "410.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SAMSUNGA26",
+      "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-a26/?attribute_pa_color=black&attribute_pa_capacity=256gb&attribute_pa_ram=8gb-ram"
+     }
+    ],
+    "description": "Samsung Galaxy A26\nSamsung Galaxy A26\nCategory\nSpecification\nNetwork\nGSM / HSPA / LTE / 5G\nStatus\nAvailable\nRelease Date\nMarch 19, 2025\nDimensions\n164 × 77.5 × 7.7 mm (6.46 × 3.05 × 0.30 in)\nWeight\n200 g (7.05 oz)\nBuild\nGlass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass Victus+)\nSIM\nNano-SIM + Nano-SIM\nProtection\nIP67 dust/water resistant (up to 1 m for 30 min)\nDisplay Type\nSuper AMOLED, 120Hz\nDisplay Size\n6.7 inches, 110.2 cm² (~86.7% screen-to-body ratio)\nResolution\n1080 × 2340 pixels, 19.5:9 (~385 ppi)\nDisplay Protection\nGorilla Glass Victus+, Mohs level 5\nOS\nAndroid 15, up to 6 major Android upgrades, One UI 7\nChipset\nExynos 1380 (5 nm) – Global / Exynos 1280 (5 nm) – LATAM\nCPU (Global)\nOcta-core (4×2.4 GHz Cortex-A78 & 4×2.0 GHz Cortex-A55)\nCPU (LATAM)\nOcta-core (2×2.4 GHz Cortex-A78 & 6×2.0 GHz Cortex-A55)\nGPU\nMali-G68 MP5 (Global) / Mali-G68 (LATAM)\nMemory Card Slot\nmicroSDXC (shared SIM slot)\nInternal Storage & RAM\n128GB (4/6/8GB RAM), 256GB (6/8GB RAM)\nMain Camera\nTriple: 50 MP (f/1.8, wide, OIS) + 8 MP (f/2.2, ultrawide, 120°) + 2 MP (macro)\nCamera Features\nLED flash, panorama, HDR\nMain Video\n4K@30fps, 1080p@30fps, 720p@480fps, gyro-EIS\nSelfie Camera\n13 MP (f/2.2, wide)\nSelfie Video\n1080p@30fps\nLoudspeaker\nYes\n3.5mm Jack\nNo\nWi-Fi\n802.11 a/b/g/n/ac, dual-band, Wi-Fi Direct\nBluetooth\n5.3, A2DP, LE\nPositioning\nGPS, GALILEO, GLONASS, BDS, QZSS\nNFC\nYes (market/region dependent)\nRadio\nUnspecified\nUSB\nUSB Type-C 2.0, OTG\nSensors\nSide-mounted fing",
+    "extra": {
+     "attributes": {
+      "Color": [
+       "Black"
+      ],
+      "Capacity": [
+       "128GB",
+       "256GB"
+      ],
+      "RAM": [
+       "6GB",
+       "8GB RAM"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "T2",
+   "kind": "page",
+   "url": "https://www.classic-phones.com/products/samsung-a26",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T09:56:45+00:00",
+   "sha256": "ab09a413754b44a7131b1b463e215c9fdab1862d28a016d0960d6dd1f5b6cc0b",
+   "excerpt": "Samsung A26 phones\nSkip to content\nDelivery Available All Over Lebanon\nFacebook\nInstagram\nShop All\nCameras\nCameras\nGo to Cameras\nCanon\nSony\nNikon\nSecurity\nLighting\nWeb Cam\nInsta360\nGo Pro\nDrones\nLens\nBatteries\nStands & Stabilizers\nLaptops\nLaptops\nGo to Laptops\nMacbook\nNew\nUsed\nTablets\nTablets\nGo to Tablets\nApple\nSamsung\nXiaomi\nBlackview\nModio\nSmart Watch\nSmart Watch\nGo to Smart Watch\nApple\nSamsung\nFitbit\nHuawei\nAmazfit\nXiaomi\nGreen Lion\nProdo\nKieslect\nAccessories\nAccessories\nGo to Accessories\nAdapters & Cables\nStorage\nKids\nScooters\nGaming\nGaming\nGo to Gaming\nNintendo\nPS\nXBOX\nOthers\nPersonal Care\nPersonal Care\nGo to Personal Care\nHome Accessories\nPerfume\nMassage\nOthers\nTech Gadgets\nTech Gadgets\nGo to Tech Gadgets\nKits (Cleaning, Repair...)\nPower Devices\nSmart Devices\nRouters\nBags\nKindle\nStands\nCalculator\nHandy Phones\nAudio\nAudio\nGo to Audio\nEarphones\nSpeakers\nHeadphones\nEarbuds\nMicrophones\nCases\nCases\nGo to Cases\nApple\nSamsung\nOthers\nWatch Accessories\nKeyboards & Mouses\nOthers\nBlogs\nGet in touchOur Hotline\nLebanon\n+961 81 672 136\nMar ellies, Beirut 961, Lebanon\ninfo@classic-phones.com\nLebanon\nFast Delivery\nFacebook\nInstagram\nLog in\nSearch\nGet in touchOur Hotline\nLebanon\n+961 81 672 136\nMar ellies, Beirut 961, Lebanon\ninfo@classic-phones.com\nSearch\nLog in\n0\n00 items\nSubtotal\n$0\nShop All\nCameras\nCanon\nSony\nNikon\nSecurity\nLighting\nWeb Cam\nInsta360\nGo Pro\nDrones\nLens\nBatteries\nStands & Stabilizers\nGo to Cameras\nLaptops\nMacbook\nNew\nUsed\nGo to Laptops\nTablets\nApple\nSamsung\nXiaomi\nBl",
+   "quoted": []
+  },
+  {
+   "obs": "P14",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/samsung-a26",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T09:56:47+00:00",
+   "sha256": "116c9145e395dcbd452772bce2dab3e42a81fc6bcacf3518846bcbe6ceb1b391",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Samsung A26 phones",
+    "url": "https://www.classic-phones.com/products/samsung-a26",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:56:47+00:00",
+    "variants": [
+     {
+      "variant_id": "46969652576491",
+      "title": "6/128gb / Black",
+      "options": {
+       "Size": "6/128gb",
+       "Color": "Black"
+      },
+      "price": "247.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652576491"
+     },
+     {
+      "variant_id": "46969652609259",
+      "title": "6/128gb / Pink",
+      "options": {
+       "Size": "6/128gb",
+       "Color": "Pink"
+      },
+      "price": "247.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652609259"
+     },
+     {
+      "variant_id": "46969652642027",
+      "title": "6/128gb / White",
+      "options": {
+       "Size": "6/128gb",
+       "Color": "White"
+      },
+      "price": "247.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652642027"
+     },
+     {
+      "variant_id": "46969652674795",
+      "title": "8/256gb / Black",
+      "options": {
+       "Size": "8/256gb",
+       "Color": "Black"
+      },
+      "price": "305.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652674795"
+     },
+     {
+      "variant_id": "46969652707563",
+      "title": "8/256gb / Pink",
+      "options": {
+       "Size": "8/256gb",
+       "Color": "Pink"
+      },
+      "price": "305.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652707563"
+     },
+     {
+      "variant_id": "46969652740331",
+      "title": "8/256gb / White",
+      "options": {
+       "Size": "8/256gb",
+       "Color": "White"
+      },
+      "price": "305.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-a26?variant=46969652740331"
+     }
+    ],
+    "description": "Samsung Galaxy A26 5G 8GB/256GB + Free Cover + Free Screen Protection - Peach Pink PRODUCT DESCRIPTION: Dimensions: 164 x 77.5 x 7.7 mm (6.46 x 3.05 x 0.30 in) Weight: 200 g (7.05 oz) Build: Glass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass Victus+) SIM: Nano-SIM + Nano-SIM IP67 dust/water resistant (up to 1m for 30 min) Display Type: Super AMOLED, 120Hz Size: 6.7 inches, 110.2 cm2 (~86.7% screen-to-body ratio) Resolution: 1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density) Protection: Corning Gorilla Glass Victus+ Always-on display OS: Android 15, up to 6 major Android upgrades, One UI 7 Chipset: Exynos 1380 (5 nm) - Global, Exynos 1280 (5 nm) - LATAM CPU: Octa-core (4x2.4 GHz Cortex-A78 & 4x2.0 GHz Cortex-A55) - Global Octa-core (2x2.4 GHz Cortex-A78 & 6x2.0 GHz Cortex-A55) - LATAM GPU: Mali-G68 MP5 - Global Mali-G68 - LATAM Memory Card slot: microSDXC (uses shared SIM slot) Internal: 256GB 8GB RAM Main Camera: Triple 50 MP, f/1.8, 27mm (wide), 1/2.76\", 0.64µm, PDAF, OIS, 8 MP, f/2.2, 120˚ (ultrawide), 1/4\", 1.12µm, 2 MP, f/2.4, (macro) Features: LED flash, panorama, HDR Video: 4K@30fps, 1080p@30fps, 720p@480fps, gyro-EIS Selfie camera: Single 13 MP, f/2.2, (wide), 1/3.06\", 1.12µm Video: 1080p@30fps Loudspeaker: Yes 3.5mm jack: No WLAN: Wi-Fi 802.11 a/b/g/n/ac, dual-band, Wi-Fi Direct Bluetooth: 5.3, A2DP, LE Positioning: GPS, GALILEO, GLONASS, BDS, QZSS NFC: Yes (market/region dependent) Radio: Unspecified USB: USB Type-C 2.0, OTG Sensors: Finge",
+    "extra": {
+     "tags": [
+      "Mobile Phones",
+      "New",
+      "Samsung"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P15",
+   "kind": "product",
+   "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty",
+   "shop_id": "karizma",
+   "observed_at": "2026-12-01T09:56:47+00:00",
+   "sha256": "75478f8d39ec113982a17b1f7e3de310222ebfd83dc7ceba4dbdfbd0e47f6ac2",
+   "product": {
+    "shop": "Karizma Megastore",
+    "shop_id": "karizma",
+    "title": "Samsung Galaxy A26 256GB/8GB RAM - BMS Official Warranty",
+    "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:56:47+00:00",
+    "variants": [
+     {
+      "variant_id": "45955696918717",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SAMS-A26-256-8",
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty?variant=45955696918717"
+     }
+    ],
+    "description": "Mid-Range Excellence with Premium Features The Samsung Galaxy A26 brings premium features to the mid-range segment. With 8GB RAM, 256GB storage, and advanced camera capabilities, enjoy flagship-like performance with BMS Official Warranty. Key Features: Storage: 256GB internal storage for extensive content RAM: 8GB RAM for seamless multitasking Display: Super AMOLED display with high refresh rate for smooth scrolling Camera: High-resolution multi-camera system with OIS Battery: Large battery capacity with super-fast charging Performance: Powerful mid-range processor for gaming and productivity 5G: 5G connectivity for future-proof performance Design: Premium glass and metal construction Warranty: BMS Official Warranty included Perfect for users who want premium features including 5G connectivity at a mid-range price point.",
+    "extra": {
+     "tags": [
+      "256GB",
+      "5G",
+      "8GB RAM",
+      "BMS Warranty",
+      "Galaxy A Series",
+      "Samsung",
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P16",
+   "kind": "product",
+   "url": "https://corexlb.net/products/celebrat-a26-bluetooth-headphones-pure-sound-all-day-comfort",
+   "shop_id": "corex",
+   "observed_at": "2026-12-01T09:56:47+00:00",
+   "sha256": "029ac2d990a9cf44150262e83273e64ac2ea80cc60780a334b352abb4f92838f",
+   "product": {
+    "shop": "COREX",
+    "shop_id": "corex",
+    "title": "Celebrat A26 Bluetooth Headphones – Pure Sound, All-Day Comfort",
+    "url": "https://corexlb.net/products/celebrat-a26-bluetooth-headphones-pure-sound-all-day-comfort",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:56:47+00:00",
+    "variants": [
+     {
+      "variant_id": "55530446881087",
+      "title": "Black",
+      "options": {
+       "Color": "Black"
+      },
+      "price": "28.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://corexlb.net/products/celebrat-a26-bluetooth-headphones-pure-sound-all-day-comfort?variant=55530446881087"
+     }
+    ],
+    "description": "The Celebrat A26 wireless headphones — Bluetooth 5.2 (JL7003 chip), 40mm full-frequency porcelain speakers, 18-hour music/call time at 75% volume, 180-day standby, 2-hour USB charge, soft PU leather cushions, retractable adjustable headband, 10m+ range, 20Hz–20kHz frequency response. Cash on delivery in Lebanon at COREX.Features 40mm porcelain speakers — rich bass, crisp mids, balanced highs. 18-hour music/call time — 180-day standby, 2-hour charge. Bluetooth 5.2 — JL7003 chip, fast stable pairing. Soft PU leather cushions — breathable, skin-friendly. Retractable adjustable headband — fits all head sizes. Specifications Brand Celebrat (A26) Bluetooth 5.2 (JL7003) Speakers 40mm full-frequency porcelain Playtime 18h at 75% volume Standby 180 days Sensitivity 108dB ±3dB What's in the Box1× Celebrat A26 Wireless Headphones",
+    "extra": {
+     "tags": [
+      "18h playtime headphones",
+      "40mm drivers",
+      "adjustable headband headphones",
+      "bluetooth 5.2 headphones",
+      "bluetooth headset",
+      "breathable headphones",
+      "call headphones",
+      "celebrat a26",
+      "comfortable headphones",
+      "headset",
+      "jl7003 chip",
+      "long battery headphones",
+      "pu leather earphones",
+      "pure sound quality headphones",
+      "stylish headphones"
+     ]
+    }
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "Galaxy A26 5G",
+   "seconds": 5.63,
+   "local_s": 0.1,
+   "slowest_live": [
+    [
+     "dr_pc",
+     5.6
+    ],
+    [
+     "beirutic",
+     2.15
+    ],
+    [
+     "phonefinity",
+     1.3
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy A26 5G",
+     "price": "340.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a26-5g"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung galaxy a26 5g 8gb 256gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-8gb-256gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A26 5G 128GB",
+     "price": "195.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung galaxy a26 5g 6gb 128gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A26 256GB 5G",
+     "price": "315.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g/"
+    },
+    {
+     "shop": "beytech",
+     "title": "Samsung Galaxy A26",
+     "price": "225.00",
+     "url": "https://beytech.com.lb/product/samsung-galaxy-a26/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Samsung Galaxy A26 price Lebanon | IT Promax",
+     "price": "320.00",
+     "url": "https://itpromax.store/en/p/samsung-galaxy-a26"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A26 256GB/8GB RAM - BMS Official Warranty",
+     "price": "330.00",
+     "url": "https://karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty"
+    },
+    {
+     "shop": "m2",
+     "title": "Samsung Galaxy A26",
+     "price": "410.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-a26/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy A26",
+     "price": "199.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a26"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung Galaxy A26 8/256 | Buy in Lebanon | MT Store Lebanon",
+     "price": "320.00",
+     "url": "https://mtstorelb.com/product/samsung-galaxy-a26-8256"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "ARAREE NUKIN 360 CLEAR GALAXY Z FOLD 3 5G",
+     "price": "28.00",
+     "url": "https://classic-phones.com/products/araree-nukin-360-clear-galaxy-z-fold-3-5g"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Tab A11 (SM-X135) 8.7\" 5G 64GB 4GB RAM",
+     "price": "160.00",
+     "url": "https://technodel.net/product/samsung-galaxy-tab-a11-sm-x135-8-7-inch-5g-64gb-4gb-ram"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Samsung Galaxy A17 5G",
+     "price": "243.00",
+     "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/"
+    },
+    {
+     "shop": "martix",
+     "title": "Samsung Galaxy A17 5G — Martix Stores Lebanon",
+     "price": "255.00",
+     "url": "https://martixstores.com/products/samsung-galaxy-a17-5g"
+    }
+   ]
+  },
+  {
+   "query": "Samsung A26 6GB 128GB",
+   "seconds": 7.28,
+   "local_s": 0.22,
+   "slowest_live": [
+    [
+     "dr_pc",
+     7.2
+    ],
+    [
+     "beirutic",
+     2.45
+    ],
+    [
+     "phonefinity",
+     1.24
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "mobileleb",
+     "title": "samsung galaxy a26 5g 6gb 128gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy A26",
+     "price": "199.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a26"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A26 5G 128GB",
+     "price": "195.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/"
+    },
+    {
+     "shop": "itworks",
+     "title": "Samsung Galaxy A07 6GB/128GB | ITWorks",
+     "price": "155.82",
+     "url": "https://shop.itworkslb.net/products/samsung-galaxy-a07-6gb128gb-843045"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy A08 128GB 6GB RAM",
+     "price": "210.00",
+     "url": "https://technodel.net/product/samsung-galaxy-a08-128gb-6gb-ram"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A07- 6GB- 128GB Storage - Black",
+     "price": "225.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a07-6gb-128gb-storage-black"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Samsung Galaxy Tab S10 Lite - Storage: 6GB|128GB | Lebanon | 961Souq",
+     "price": "350.00",
+     "url": "https://961souq.com/products/samsung-galaxy-tab-s10-lite"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Tab A11+ (SM-X230) 11\" Wi-Fi 128GB 6GB RAM",
+     "price": "210.00",
+     "url": "https://technodel.net/product/samsung-galaxy-tab-a11-plus-sm-x230-11-inch-wi-fi-128gb-6gb-ram"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A07 6GB 128GB 4G",
+     "price": "220.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a07-6gb-128gb-4g-2/"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Samsung A26 phones",
+     "price": "247.00",
+     "url": "https://classic-phones.com/products/samsung-a26"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Black Shark Pad 7 Tablet - 6GB RAM - 128GB Storage",
+     "price": "170.00",
+     "url": "https://gadgetlb.com/products/black-shark-pad-7-tablet-6gb-ram-128gb-storage"
+    },
+    {
+     "shop": "m2",
+     "title": "Galaxy Tab A11+ (11″) 128GB/6GB RAM Wifi",
+     "price": "225.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/samsung/galaxy-tab-a11-11-128gb-6gb-ram-wifi/"
+    },
+    {
+     "shop": "beytech",
+     "title": "Samsung Galaxy A26",
+     "price": "225.00",
+     "url": "https://beytech.com.lb/product/samsung-galaxy-a26/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Samsung Galaxy A26 price Lebanon | IT Promax",
+     "price": "320.00",
+     "url": "https://itpromax.store/en/p/samsung-galaxy-a26"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A26 256GB/8GB RAM - BMS Official Warranty",
+     "price": "330.00",
+     "url": "https://karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty"
+    }
+   ]
+  },
+  {
+   "query": "Samsung Galaxy A26 128GB",
+   "seconds": 8.25,
+   "local_s": 0.2,
+   "slowest_live": [
+    [
+     "dr_pc",
+     8.11
+    ],
+    [
+     "beirutic",
+     3.04
+    ],
+    [
+     "phonefinity",
+     1.83
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "mobileleb",
+     "title": "samsung galaxy a26 5g 6gb 128gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A26 5G 128GB",
+     "price": "195.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy A26",
+     "price": "199.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a26"
+    },
+    {
+     "shop": "beytech",
+     "title": "Samsung Galaxy A26",
+     "price": "225.00",
+     "url": "https://beytech.com.lb/product/samsung-galaxy-a26/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Samsung Galaxy A26 price Lebanon | IT Promax",
+     "price": "320.00",
+     "url": "https://itpromax.store/en/p/samsung-galaxy-a26"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A26 256GB/8GB RAM - BMS Official Warranty",
+     "price": "330.00",
+     "url": "https://karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy A26 5G",
+     "price": "340.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a26-5g"
+    },
+    {
+     "shop": "m2",
+     "title": "Samsung Galaxy A26",
+     "price": "410.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-a26/"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung Galaxy A26 8/256 | Buy in Lebanon | MT Store Lebanon",
+     "price": "320.00",
+     "url": "https://mtstorelb.com/product/samsung-galaxy-a26-8256"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung galaxy a26 5g 8gb 256gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-8gb-256gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A26 256GB 5G",
+     "price": "315.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g/"
+    },
+    {
+     "shop": "as_store",
+     "title": "Samsung Phone Galaxy A07 128Gb 4Gb Black | AS Store",
+     "price": "130.00",
+     "url": "https://store.as.com.lb/product/samsung-phone-galaxy-a07-128gb-4gb-black"
+    },
+    {
+     "shop": "itworks",
+     "title": "Samsung Galaxy A07 6GB/128GB | ITWorks",
+     "price": "155.82",
+     "url": "https://shop.itworkslb.net/products/samsung-galaxy-a07-6gb128gb-843045"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy A08 128GB 4GB RAM",
+     "price": "190.00",
+     "url": "https://technodel.net/product/samsung-galaxy-a08-128gb-4gb-ram"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 4GB- 128GB Storage - Grey",
+     "price": "215.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-4gb-128gb-storage-grey"
+    }
+   ]
+  },
+  {
+   "query": "SM-A266",
+   "seconds": 8.39,
+   "local_s": 0.15,
+   "slowest_live": [
+    [
+     "dr_pc",
+     8.22
+    ],
+    [
+     "beirutic",
+     2.7
+    ],
+    [
+     "phonefinity",
+     1.96
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "beytech",
+     "title": "S-MARK SM-2LHS 2 Liter Pressure Sprayer",
+     "price": "4.00",
+     "url": "https://beytech.com.lb/product/s-mark-sm-2lhs-2-liter-pressure-sprayer/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Fit3 – Silver | SM-R390NZSAXAA",
+     "price": "44.00",
+     "url": "https://technodel.net/product/samsung-galaxy-fit3-silver-sm-r390nzsaxaa"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy Tab A11 8.7-inch (SM-X133/135)",
+     "price": "147.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-tab-a11-8-7-inch-sm-x133-135"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Samsung Galaxy Tab A11 SM-X133 8-inch Android Tablet 128GB Gray",
+     "price": "219.99",
+     "url": "https://www.macrotronics.net/products/samsung-galaxy-tab-a11-sm-x133-8-inch-android-tablet-128gb-gray"
+    },
+    {
+     "shop": "kaystore",
+     "title": "8″ Micro Led Xmas Sm Kissing Bal Ul Outdr 800L",
+     "price": "287.73",
+     "url": "https://kaystore.com/product/8micro-led-xmas-sm-kissing-bal-ul-outdr-800l/"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy A26 5G",
+     "price": "340.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a26-5g"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy Tab S8+ 5G (SM-X806)",
+     "price": "650.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-tab-s8-5g/"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "4ce98194 ba21 42bf a266 1c17b4532338",
+     "price": null,
+     "url": "https://www.zaytounsolutions.com/store/products/4ce98194-ba21-42bf-a266-1c17b4532338"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Samsung Galaxy Tab A9+ 11″ 4/64GB Black | SM-X210 WIFI",
+     "price": "155.00",
+     "url": "https://isolvedit.me/products/samsung-galaxy-tab-a9-11-4-64gb-black-sm-x210-wifi"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "Samsung Galaxy Tablet S9 FE+ SM-X610NZAETPAGR",
+     "price": "499.00",
+     "url": "https://jakcomputer.com/products/samsung-galaxy-tablet-s9-fe-sm-x610nzaetpagr"
+    },
+    {
+     "shop": "beytech",
+     "title": "S-MARK SM-350WAISTSAW 350mm Waist Saw",
+     "price": "5.00",
+     "url": "https://beytech.com.lb/product/s-mark-sm-350waistsaw-350mm-waist-saw/"
+    },
+    {
+     "shop": "beytech",
+     "title": "S-MARK SM-PROMACHETE Professional Machete",
+     "price": "6.00",
+     "url": "https://beytech.com.lb/product/s-mark-sm-promachete-professional-machete/"
+    },
+    {
+     "shop": "beytech",
+     "title": "S-MARK SM-ES1500 1500W Electric Shredder",
+     "price": "153.00",
+     "url": "https://beytech.com.lb/product/s-mark-sm-es1500-1500w-electric-shredder/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Tab A11 (SM-X135) 8.7\" 5G 64GB 4GB RAM",
+     "price": "160.00",
+     "url": "https://technodel.net/product/samsung-galaxy-tab-a11-sm-x135-8-7-inch-5g-64gb-4gb-ram"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Tab A11 (SM-X135) 8.7\" 5G 128GB 8GB RAM",
+     "price": "220.00",
+     "url": "https://technodel.net/product/samsung-galaxy-tab-a11-sm-x135-8-7-inch-5g-128gb-8gb-ram"
+    }
+   ]
+  },
+  {
+   "query": "A26",
+   "seconds": 2.12,
+   "local_s": 0.0,
+   "slowest_live": [
+    [
+     "dr_pc",
+     2.11
+    ],
+    [
+     "beirutic",
+     0.86
+    ],
+    [
+     "phonefinity",
+     0.57
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "corex",
+     "title": "Celebrat A26 Bluetooth Headphones – Pure Sound, All-Day Comfort",
+     "price": "28.00",
+     "url": "https://corexlb.net/products/celebrat-a26-bluetooth-headphones-pure-sound-all-day-comfort"
+    },
+    {
+     "shop": "beytech",
+     "title": "Samsung Galaxy A26",
+     "price": "225.00",
+     "url": "https://beytech.com.lb/product/samsung-galaxy-a26/"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Samsung A26 phones",
+     "price": "247.00",
+     "url": "https://classic-phones.com/products/samsung-a26"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Samsung Galaxy A26 price Lebanon | IT Promax",
+     "price": "320.00",
+     "url": "https://itpromax.store/en/p/samsung-galaxy-a26"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A26 256GB/8GB RAM - BMS Official Warranty",
+     "price": "330.00",
+     "url": "https://karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy A26 5G",
+     "price": "340.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a26-5g"
+    },
+    {
+     "shop": "m2",
+     "title": "Samsung Galaxy A26",
+     "price": "410.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-a26/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung galaxy a26 5g 8gb 256gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-8gb-256gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A26 5G 128GB",
+     "price": "195.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g-128gb/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy A26",
+     "price": "199.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a26"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung Galaxy A26 8/256 | Buy in Lebanon | MT Store Lebanon",
+     "price": "320.00",
+     "url": "https://mtstorelb.com/product/samsung-galaxy-a26-8256"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung galaxy a26 5g 6gb 128gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a26-5g-6gb-128gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A26 256GB 5G",
+     "price": "315.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a26-5g/"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung A26 Card Slot Case",
+     "price": "10.00",
+     "url": "https://najemstarcall.com/product/samsung-a26-card-slot-case/"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Used samsung phones",
+     "price": "110.00",
+     "url": "https://classic-phones.com/products/used-samsung-phones"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261130T105604Z-20de33",
+  "pinned_run": null,
+  "runs": [
+   "20261130T105604Z-20de33",
+   "20261130T115603Z-1ae391",
+   "20261130T165820Z-61ba39",
+   "20261130T194605Z-b78f84",
+   "20261130T200756Z-c82882",
+   "20261130T203902Z-1f6122",
+   "20261130T211055Z-b6fa93",
+   "20261130T212006Z-137a72",
+   "20261130T212908Z-62cde1"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T09:57:11+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+    "search": "catalog"
+   },
+   "outgeeked": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 38.9,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+    "search": "catalog"
+   },
+   "najem_star": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+    "search": "catalog"
+   },
+   "technodel": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 32.2,
+    "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 31.9,
+    "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 31.9,
+    "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 32.2,
+    "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+    "search": "catalog"
+   },
+   "compuline": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.6,
+    "sha256": "bc91536a6b91572a1c5cff663da1772fa800ce49636971dcc48681ad98253c7b",
+    "search": "index"
+   },
+   "dr_pc": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.7,
+    "sha256": "677eac518c0c430a6455af654514d0e926b3e23b0542a21d1f467005f68ef525",
+    "search": "live"
+   },
+   "gamma": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 24.2,
+    "sha256": "b663a749347dd59d6547933ef5a990ce7c78ec5ab12a870df45a1ed4d833e3e7",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.6,
+    "sha256": "f7653cc7b90595f31c72ab90e593f60defbc7452dececa06eb860e33ce221f09",
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.7,
+    "sha256": "4479c6a09f88898ceeda4dad9adadb335dab133834bb3c67b957b8a0bef4b3ce",
+    "search": "live"
+   },
+   "afif_itani": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.7,
+    "sha256": "7347f22688681e39619402089fbf16118d7a0c793286274b0397fe45b117c511",
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.5,
+    "sha256": "f438fb0f1560523443ce81a62f3708a375b704b7c68feaef0fb32cef4cdbac79",
+    "search": "index"
+   },
+   "expert_mobile": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.6,
+    "sha256": "a8f0868caf1ad1d8019e115ffdff12d80073533fbfa80dd1a0054e31d19f3765",
+    "search": "index"
+   },
+   "laptops_king": {
+    "run_id": "20261130T194605Z-b78f84",
+    "age_hours": 13.8,
+    "sha256": "4efd658a057eb2bdb0f18bfb2fb295f7793fbbaa9e0b334206c6f88ea1cef5ca",
+    "search": "catalog"
+   },
+   "gadget_lb": {
+    "run_id": "20261130T200756Z-c82882",
+    "age_hours": 13.3,
+    "sha256": "e0cbbe161d5936fc0707657cccbd67768c496b39ae06dd74d3a5afea6846755c",
+    "search": "catalog"
+   }
+  },
+  "no_fresh": [
+   "afif_itani",
+   "as_store",
+   "beirutic",
+   "dr_pc",
+   "expert_mobile",
+   "mt_store_xiaomi",
+   "phonefinity",
+   "primeleb",
+   "tech_zone"
+  ],
+  "trial_skipped": [
+   "adkom",
+   "antoine_online",
+   "bms_samsung_lebanon",
+   "cinegear",
+   "drs_vision",
+   "game_bros_lb",
+   "gamers_stop_lb",
+   "gametricks",
+   "hamdan_electronics",
+   "house_of_excellence",
+   "lordcell",
+   "mobile_x",
+   "mtech",
+   "payless_photo",
+   "pc_station_lb",
+   "phonehub",
+   "sabbagh_tech_shop",
+   "spex"
+  ],
+  "snapshot": null
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [],
+  "covered": true,
+  "answer_now": false
+ },
+ "conversation": [
+  {
+   "role": "buyer",
+   "text": "New Samsung Galaxy A26 128GB, which shop is cheapest?"
+  }
+ ]
+}

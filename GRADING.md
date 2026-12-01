@@ -35,9 +35,11 @@ Following the grading slides: who needs this, what to try, where it fails.
      how often it matters: [price spread across shops](docs/grading/user-and-workflow.md#how-often-it-matters-our-catalogue);
      the cost of a wrong answer: [cost to this user](docs/grading/user-and-workflow.md#the-cost-of-a-wrong-answer-to-this-user) (#380).
 2. **What to try.**
-   - Representative case: **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396)
-     (`docs/demo.md`: three ready inputs with expected final state, hosted URL, video timestamps).
-   - Until then, a committed example: development request D08, "iPhone 16 128 GB"
+   - Representative case: [`docs/demo.md`](docs/demo.md) (#396): the hosted URL, three ready inputs with their
+     expected and observed final state, a difficult case traced to its fix, and how to try a fresh request. The
+     hosted runs are in [`acceptance/scout/fresh-396/`](acceptance/scout/fresh-396/summary.md); the recording is
+     **TODO**.
+   - Also a committed example: development request D08, "iPhone 16 128 GB"
      ([input](acceptance/scout/requests/development.json), [run report](acceptance/scout/development/D08.json),
      [what it answered](acceptance/scout/README.md#development-requests)). It needs keys to rerun
      (see [Credentials](#what-runs-offline-and-what-needs-credentials)).
@@ -71,7 +73,7 @@ Following the grading slides: who needs this, what to try, where it fails.
 | Failure analysis | [Failure Matrix](docs/failure-matrix.md) with offline end-to-end tests (`tests/test_failure_matrix.py`); `docs/grading/error-analysis.md` | Failure Matrix exists ([#389](https://github.com/han33-dotcom/TechScout/issues/389)); error analysis **TODO** [#391](https://github.com/han33-dotcom/TechScout/issues/391) |
 | Security analysis | [threat model](docs/threat-model.md) (trust boundaries, assets, protected actions, threat-control-test table, residual risks); tests [`tests/test_security_threats.py`](tests/test_security_threats.py); existing controls in [scout design: security](docs/scout-agent.md#what-code-still-enforces) | exists ([#390](https://github.com/han33-dotcom/TechScout/issues/390)) |
 | Path-specific report | [`docs/report.md`](docs/report.md), in rubric order 1-13 | outline with the #289 blind-grading results; threshold verdict and design choice **TODO** [#395](https://github.com/han33-dotcom/TechScout/issues/395) (after [#308](https://github.com/han33-dotcom/TechScout/issues/308), [#381](https://github.com/han33-dotcom/TechScout/issues/381), [#384](https://github.com/han33-dotcom/TechScout/issues/384)) |
-| Poster, presentation and demo | outlines in [`docs/presentation/`](docs/presentation/): [talk](docs/presentation/talk-outline.md), [poster](docs/presentation/poster-outline.md), [Q&A preparation](docs/presentation/qa-prep.md); `docs/demo.md` and recording | outlines exist; slides, poster and demo **TODO** [#397](https://github.com/han33-dotcom/TechScout/issues/397), [#396](https://github.com/han33-dotcom/TechScout/issues/396) |
+| Poster, presentation and demo | outlines in [`docs/presentation/`](docs/presentation/): [talk](docs/presentation/talk-outline.md), [poster](docs/presentation/poster-outline.md), [Q&A preparation](docs/presentation/qa-prep.md); [`docs/demo.md`](docs/demo.md) and recording | outlines and the demo guide exist; slides and poster **TODO** [#397](https://github.com/han33-dotcom/TechScout/issues/397), recording **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396) |
 | Architecture and API documentation | [architecture](docs/architecture.md) (components, configuration, dependencies, the buyer's route); [scout demo server API](docs/scout-demo-api.md); [tool contracts](docs/grading/tool-contracts.md) | exists ([#392](https://github.com/han33-dotcom/TechScout/issues/392), [#386](https://github.com/han33-dotcom/TechScout/issues/386)) |
 | Engineering bonus evidence | [`docs/grading/engineering-bonus.md`](docs/grading/engineering-bonus.md) | exists ([#393](https://github.com/han33-dotcom/TechScout/issues/393)) |
 
@@ -88,7 +90,7 @@ Following the grading slides: who needs this, what to try, where it fails.
 | Replay a fault before and after its fix | `python eval/replay_387.py run tests/fixtures/replay_387/sol62-B-E09.json --code <checkout>` ([how](docs/grading/traces.md#replay-before-and-after-the-fix)) | none | — |
 | Recompute the main results tables | **TODO** [#394](https://github.com/han33-dotcom/TechScout/issues/394) (offline replay, tolerance 0) | none | — |
 | Failure Matrix rows end to end | `python -m unittest discover -s tests -p test_failure_matrix.py -v` ([matrix](docs/failure-matrix.md#the-matrix)) | none | — |
-| Live scout run (CLI or demo page) | — | `OPENROUTER_API_KEY`, `var/inference.json`, shared ledger settings ([OpenRouter](docs/openrouter.md), [ledger](docs/shared-accounting.md)) | committed run records; hosted demo **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396) |
+| Live scout run (CLI or demo page) | — | `OPENROUTER_API_KEY`, `var/inference.json`, shared ledger settings ([OpenRouter](docs/openrouter.md), [ledger](docs/shared-accounting.md)) | committed run records; the [hosted demo](docs/demo.md#access) (passcode given with the submission) |
 | Fetch the shared catalogue snapshot | — | `TECHSCOUT_CATALOG_URL` (read-only login) | without it the scout searches shops live; the pinned snapshot hashes are in each run lock |
 | Blind grading (`eval/grade_blind.py`) | — | `OPENROUTER_API_KEY` and ledger | committed grades, verdicts and grader calls: #272 ([files](acceptance/scout/eval-20/regrade-blind/README.md#files)), #289 ([files](acceptance/scout/eval-289/grades/README.md#files)); the #289 per-arm tables recompute offline with `python eval/tables_289.py acceptance/scout/eval-289/grades/grades.json --out <dir>` |
 | Live rerun of the main test | — | as for a live run | expected range from [#388](https://github.com/han33-dotcom/TechScout/issues/388), **TODO** #394 |
@@ -204,6 +206,6 @@ Following the grading slides: who needs this, what to try, where it fails.
 | Item | Evidence | Status |
 | --- | --- | --- |
 | Engineering bonus (practices with demonstrated impact) | [`docs/grading/engineering-bonus.md`](docs/grading/engineering-bonus.md): 11 practices, each with the real incident and links to the failing run, issue or PR and the fix: the required CI test gate, the Postgres pass, the Docker build check, Windows and Linux testing, automatic code review, evaluation freeze and lock, catalogue health alerts (#318), dry runs before automation (the repair agent, #360, and the [weekly shop discovery agent](docs/shop-discovery.md), whose first supervised round (#434) scored a ledger refusal as a shop verdict, fixed in #456), the shared spend ledger, the shop admission contract and the threat model (#423). Practices without an incident are listed as not claimed | exists ([#393](https://github.com/han33-dotcom/TechScout/issues/393)) |
-| Fresh case for the professor, demo access | `docs/demo.md`, hosted build, recording | **TODO** [#396](https://github.com/han33-dotcom/TechScout/issues/396) |
+| Fresh case for the professor, demo access | [`docs/demo.md`](docs/demo.md): [hosted access](docs/demo.md#access) with a USD 10 spend cap, [ready inputs](docs/demo.md#three-ready-inputs-and-what-to-expect), [fresh-case check](docs/demo.md#fresh-case-check-before-the-session) (5 new requests on the hosted build: 3 reasoned answers, 2 timeout fallbacks, #519), [offline replay](docs/demo.md#offline-replay-fallback); recording **TODO** | partial ([#396](https://github.com/han33-dotcom/TechScout/issues/396)) |
 | Team effort and individual contributions | [report: team effort](docs/report.md#team-effort); [defense briefs](docs/presentation/defense-briefs.md) | outline exists; hours and contributions to confirm **TODO** [#395](https://github.com/han33-dotcom/TechScout/issues/395), [#397](https://github.com/han33-dotcom/TechScout/issues/397) |
 | Mock grading against both PDFs | `docs/grading/mock-review/` | **TODO** [#398](https://github.com/han33-dotcom/TechScout/issues/398) |

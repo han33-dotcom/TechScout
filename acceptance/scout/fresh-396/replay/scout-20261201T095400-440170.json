@@ -1,0 +1,3497 @@
+{
+ "run_id": "scout-20261201T095400-440170",
+ "request": {
+  "text": "I need a good phone\nFor photos and WhatsApp, new, under $400",
+  "run_id": "scout-20261201T095400-440170",
+  "design": "A",
+  "follows": "scout-20261201T095353-34c7e3"
+ },
+ "status": "offers",
+ "message": "The assistant could not finish its review in time. These related listings were read in this run; check the exact model and options before buying.\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Tech Zone, Phonefinity, DR. PC, Beirutic, Afif Itani.\nSearched in an older catalogue (no fresh one, and the shop has no live search): PrimeLeb, AS Store, MT Store (Xiaomi), Expert Mobile.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "alternative",
+   "shop": "Classic Phones",
+   "shop_id": "classic_phones",
+   "title": "Xiaomi Redmi note 15 pro (5G) phones",
+   "variant": "(8+8) 16/256gb Esim",
+   "url": "https://www.classic-phones.com/products/xiaomi-14-ultra?variant=49287336394987",
+   "price": "395.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "near",
+   "identity_reason": "Not reviewed by the assistant; check the model and options.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [],
+   "evidence": [
+    {
+     "obs": "P16",
+     "url": "https://www.classic-phones.com/products/xiaomi-14-ultra",
+     "read": "https://classic-phones.com/api/ucp/mcp (search_catalog: xiaomi 14 ultra)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:54:25+00:00",
+     "sha256": "6c73fda5b563acb7fa7d2f7cd35af29c602711034bce43816d60b485cac15d45"
+    }
+   ],
+   "seller_basis": "Classic Phones: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "OutGeeked",
+   "shop_id": "outgeeked",
+   "title": "Nothing Phone (3a) 12GB/256GB",
+   "variant": "Black",
+   "url": "https://outgeeked.net/products/nothing-phone-3a?variant=47452753625346",
+   "price": "420.00",
+   "currency": "USD",
+   "in_stock": false,
+   "condition": "unknown",
+   "identity": "near",
+   "identity_reason": "Not reviewed by the assistant; check the model and options.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [],
+   "evidence": [
+    {
+     "obs": "P10",
+     "url": "https://outgeeked.net/products/nothing-phone-3a",
+     "read": "https://outgeeked.net/products/nothing-phone-3a.js",
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T09:54:13+00:00",
+     "sha256": "612c1a3ecbe6c1bee12e7e946366c724d966c568f9629c53c4f94c77691a92c7"
+    }
+   ],
+   "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "rejected",
+   "shop": "961Souq",
+   "shop_id": "souq_961",
+   "title": "Nothing Phone (3a) Lite 5G Smartphone | Lebanon | 961Souq",
+   "variant": "Nothing Phone (3a) Lite 5G Smartphone",
+   "url": "https://961souq.com/products/nothing-phone-3a-lite",
+   "price": "450.00",
+   "currency": "USD",
+   "in_stock": null,
+   "condition": "unknown",
+   "identity": "near",
+   "identity_reason": "Not reviewed by the assistant; check the model and options.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "stock is not confirmed (the page says \"availability: check for availability\" while its structured data says in stock)"
+   ],
+   "requirements": [],
+   "evidence": [
+    {
+     "obs": "P11",
+     "url": "https://961souq.com/products/nothing-phone-3a-lite",
+     "read": "https://961souq.com/products/nothing-phone-3a-lite",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T09:54:13+00:00",
+     "sha256": "31bf49675a55da32756e323b07ffcb672e1f6c58c9ebd1f695ba869c1b6275d9"
+    }
+   ],
+   "seller_basis": "961Souq: Lebanese shop in the reviewed directory",
+   "downgrades": [
+    "over the stated maximum of USD 400.00"
+   ],
+   "outside_directory": false
+  },
+  {
+   "tier": "rejected",
+   "shop": "M2",
+   "shop_id": "m2",
+   "title": "Nothing Phone 3a 12GBRAM 256GB",
+   "variant": "Nothing Phone 3a 12GBRAM 256GB",
+   "url": "https://www.m2.com.lb/shop/phones-wearables/watches-trackers/smart-watches/nothing-phone-3a-12gbram-256gb/",
+   "price": "460.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "near",
+   "identity_reason": "Not reviewed by the assistant; check the model and options.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [],
+   "evidence": [
+    {
+     "obs": "P15",
+     "url": "https://www.m2.com.lb/shop/phones-wearables/watches-trackers/smart-watches/nothing-phone-3a-12gbram-256gb/",
+     "read": "https://www.m2.com.lb/wp-json/wc/store/v1/products?slug=nothing-phone-3a-12gbram-256gb",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T09:54:15+00:00",
+     "sha256": "be31c38620534a3555fbe9d4db84a0f0c1a7386e3ee32e2f4020a97f267b60b3"
+    }
+   ],
+   "seller_basis": "M2: Lebanese shop in the reviewed directory",
+   "downgrades": [
+    "over the stated maximum of USD 400.00"
+   ],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P10",
+   "variant_id": "47452753625346",
+   "identity": "near",
+   "identity_reason": "Not reviewed by the assistant; check the model and options.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P11",
+   "variant_id": "A001T-SD26-K",
+   "identity": "near",
+   "identity_reason": "Not reviewed by the assistant; check the model and options.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P15",
+   "variant_id": "37059",
+   "identity": "near",
+   "identity_reason": "Not reviewed by the assistant; check the model and options.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P16",
+   "variant_id": "49287336394987",
+   "identity": "near",
+   "identity_reason": "Not reviewed by the assistant; check the model and options.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Compare camera-focused midrange phones under $400 and verify new condition from each listing.",
+   "at_s": 5.4,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "Samsung Galaxy A56 5G"
+    },
+    {
+     "tool": "search",
+     "query": "Samsung Galaxy A36 5G"
+    },
+    {
+     "tool": "search",
+     "query": "Redmi Note 14 Pro 5G"
+    },
+    {
+     "tool": "search",
+     "query": "Google Pixel 8a"
+    },
+    {
+     "tool": "search",
+     "query": "Nothing Phone 3a"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check the Galaxy A56 listing for new condition and look for comparable in-stock phones under $400 at other shops.",
+   "at_s": 24.2,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+     "terms": [
+      "brand new",
+      "condition",
+      "sealed",
+      "OIS",
+      "Android"
+     ]
+    },
+    {
+     "tool": "open",
+     "url": "https://karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram"
+    },
+    {
+     "tool": "open",
+     "url": "https://classic-phones.com/products/xiaomi-14-ultra"
+    },
+    {
+     "tool": "open",
+     "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/"
+    },
+    {
+     "tool": "search",
+     "query": "Samsung Galaxy A57"
+    },
+    {
+     "tool": "search",
+     "query": "Redmi Note 15 Pro"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "Verify camera specs on the two confirmed-new listings and check a lower-priced alternative.",
+   "at_s": 38.6,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://technodel.net/product/samsung-galaxy-a57-128gb-8gb-ram",
+     "terms": [
+      "50 MP",
+      "50MP",
+      "OIS",
+      "Android"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g",
+     "terms": [
+      "200MP",
+      "200 MP",
+      "OIS",
+      "Android",
+      "HyperOS"
+     ]
+    },
+    {
+     "tool": "open",
+     "url": "https://technodel.net/product/xiaomi-redmi-note-14-8gb-256gb-blue-5g-smartphone"
+    },
+    {
+     "tool": "read",
+     "url": "https://www.karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram",
+     "terms": [
+      "brand new",
+      "sealed",
+      "condition"
+     ]
+    }
+   ]
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 7481,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 7534,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 8291,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 8350,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9661,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 567,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 965,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 1003,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2491,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 3010,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 3391,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 179,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 452,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 601,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 635,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 5267,
+   "usage": {
+    "actual_usd": "0.0051755",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 3962,
+     "output_tokens": 168,
+     "total_tokens": 4130
+    },
+    "latency_ms": 5051,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 9125,
+   "usage": {
+    "actual_usd": "0.0344905",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 14920,
+     "output_tokens": 360,
+     "total_tokens": 15280
+    },
+    "latency_ms": 8948,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 11037,
+   "usage": {
+    "actual_usd": "0.0537455",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 22938,
+     "output_tokens": 281,
+     "total_tokens": 23219
+    },
+    "latency_ms": 10846,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "timeout",
+   "ms": 25066,
+   "usage": {
+    "actual_usd": null,
+    "reserved_usd": "0.2900000",
+    "billing": "unknown",
+    "tokens": null,
+    "latency_ms": 24912,
+    "actual_model": null,
+    "serving_provider": null
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "timeout",
+   "ms": 25078,
+   "usage": {
+    "actual_usd": null,
+    "reserved_usd": "0.2900000",
+    "billing": "unknown",
+    "tokens": null,
+    "latency_ms": 24920,
+    "actual_model": null,
+    "serving_provider": null
+   },
+   "must_finish": true
+  },
+  {
+   "turn": 4,
+   "attempt": 2,
+   "status": "timeout",
+   "ms": 25077,
+   "usage": {
+    "actual_usd": null,
+    "reserved_usd": "0.2900000",
+    "billing": "unknown",
+    "tokens": null,
+    "latency_ms": 24910,
+    "actual_model": null,
+    "serving_provider": null
+   },
+   "must_finish": true
+  }
+ ],
+ "retailer_requests": 76,
+ "seconds": 114.5,
+ "spend": {
+  "settled_usd": "0.0934115",
+  "uncertain_usd": "0.8700000",
+  "model_calls": 6,
+  "ledger_job": "scout-20261201T095400-440170"
+ },
+ "fallback": true,
+ "warnings": [
+  "The model did not finish; the answer lists related listings read in this run."
+ ],
+ "prompt_version": "scout-4",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/samsung-galaxy-a36-5g-8gb-128gb",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T09:54:11+00:00",
+   "sha256": "b14c3c3435dd77f4eb2b380f15fe2e64076388c4df1be653837c796168fccc1e",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Samsung Galaxy A36 5G 8GB/128GB",
+    "url": "https://mobileleb.com/products/samsung-galaxy-a36-5g-8gb-128gb",
+    "vendor": "Samsung",
+    "product_type": "Communications",
+    "condition": null,
+    "source": "shopify_product_js",
+    "observed_at": "2026-12-01T09:54:11+00:00",
+    "variants": [
+     {
+      "variant_id": "50518234726532",
+      "title": "Black / Brand New / 1 Year",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a36bb",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a36-5g-8gb-128gb?variant=50518234726532",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518234759300",
+      "title": "Lime / Brand New / 1 Year",
+      "options": {
+       "Color": "Lime",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a36ll",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a36-5g-8gb-128gb?variant=50518234759300",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518234792068",
+      "title": "White / Brand New / 1 Year",
+      "options": {
+       "Color": "White",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a36ww",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a36-5g-8gb-128gb?variant=50518234792068",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518234824836",
+      "title": "Lavender / Brand New / 1 Year",
+      "options": {
+       "Color": "Lavender",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a36la",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a36-5g-8gb-128gb?variant=50518234824836",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions: 162.9 x 78.2 x 7.4 mm (6.41 x 3.08 x 0.29 in)\nWeight: 195 g (6.88 oz)\nBuild: Glass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass Victus+)\nSIM: Nano-SIM + Nano-SIM + eSIM + eSIM (max 2 at a time)\nIP67 dust/water resistant (up to 1m for 30 min)\nDisplay Type: Super AMOLED, 120Hz, 1200 nits (HBM), 1900 nits (peak)\nSize: 6.7 inches, 110.2 cm2 (~86.5% screen-to-body ratio)\nResolution: 1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density)\nProtection: Corning Gorilla Glass Victus+\nAlways-on display\nOS: Android 15, up to 6 major Android upgrades, One UI 7\nChipset: Qualcomm SM6475-AB Snapdragon 6 Gen 3 (4 nm)\nCPU: Octa-core (4x2.4 GHz Cortex-A78 & 4x1.8 GHz Cortex-A55)\nGPU: Adreno 710\nMemory Card slot: No\nInternal: 128GB 8GB RAM, UFS 2.2\nMain Camera: Triple 50 MP, f/1.8, (wide), 1/1.96\", PDAF, OIS, 8 MP, f/2.2, 123˚, (ultrawide), 1/4.0\", 1.12µm, 5 MP, f/2.4, (macro)\nFeatures: LED flash, panorama, HDR\nVideo: 4K@30fps, 1080p@30/60fps, gyro-EIS\nSelfie camera: Single 12 MP, f/2.2, (wide)\nVideo: 4K@30fps, 1080p@30fps, 10-bit HDR\nLoudspeaker: Yes, with stereo speakers\n3.5mm jack: No\nWLAN: Wi-Fi 802.11 a/b/g/n/ac/6, dual-band, Wi-Fi Direct\nBluetooth: 5.4, A2DP, LE\nPositioning: GPS, GALILEO, GLONASS, BDS, QZSS\nNFC: Yes (market/region dependent)\nRadio: No\nUSB: USB Type-C 2.0, OTG\nSensors: Fingerprint (under display, optical), accelerometer, gyro, compass\nVirtual Proximity Sensing\nCircle to Search\nBattery Type: 5000 mAh\nCharging: 45W wired, 66% in 30 min, 100%",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Mobile Phones",
+      "samsung mobile phones menu tag"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/samsung-a36-5g-8gb-256gb",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T09:54:11+00:00",
+   "sha256": "7396a1c6108751d433e66415385d6de16bf0a3617ad9b6f2a1ba9a1c902d83c0",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Samsung Galaxy A36 5G 8GB/256GB",
+    "url": "https://mobileleb.com/products/samsung-a36-5g-8gb-256gb",
+    "vendor": "Samsung",
+    "product_type": "Communications",
+    "condition": null,
+    "source": "shopify_product_js",
+    "observed_at": "2026-12-01T09:54:11+00:00",
+    "variants": [
+     {
+      "variant_id": "44835647029380",
+      "title": "Black / Brand New / 1 Year",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "SamT2qjId",
+      "url": "https://mobileleb.com/products/samsung-a36-5g-8gb-256gb?variant=44835647029380",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "44835647062148",
+      "title": "Lime / Brand New / 1 Year",
+      "options": {
+       "Color": "Lime",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "SamKeOPkd",
+      "url": "https://mobileleb.com/products/samsung-a36-5g-8gb-256gb?variant=44835647062148",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "44835647094916",
+      "title": "White / Brand New / 1 Year",
+      "options": {
+       "Color": "White",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "Sam1mVxdW",
+      "url": "https://mobileleb.com/products/samsung-a36-5g-8gb-256gb?variant=44835647094916",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518189637764",
+      "title": "Lavender / Brand New / 1 Year",
+      "options": {
+       "Color": "Lavender",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "SamQPHki4",
+      "url": "https://mobileleb.com/products/samsung-a36-5g-8gb-256gb?variant=50518189637764",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions: 162.9 x 78.2 x 7.4 mm (6.41 x 3.08 x 0.29 in)\nWeight: 195 g (6.88 oz)\nBuild: Glass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass Victus+)\nSIM: Nano-SIM + Nano-SIM + eSIM + eSIM (max 2 at a time)\nIP67 dust/water resistant (up to 1m for 30 min)\nDisplay Type: Super AMOLED, 120Hz, 1200 nits (HBM), 1900 nits (peak)\nSize: 6.7 inches, 110.2 cm2 (~86.5% screen-to-body ratio)\nResolution: 1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density)\nProtection: Corning Gorilla Glass Victus+\nAlways-on display\nOS: Android 15, up to 6 major Android upgrades, One UI 7\nChipset: Qualcomm SM6475-AB Snapdragon 6 Gen 3 (4 nm)\nCPU: Octa-core (4x2.4 GHz Cortex-A78 & 4x1.8 GHz Cortex-A55)\nGPU: Adreno 710\nMemory Card slot: No\nInternal: 256GB 8GB RAM, UFS 2.2\nMain Camera: Triple 50 MP, f/1.8, (wide), 1/1.96\", PDAF, OIS, 8 MP, f/2.2, 123˚, (ultrawide), 1/4.0\", 1.12µm, 5 MP, f/2.4, (macro)\nFeatures: LED flash, panorama, HDR\nVideo: 4K@30fps, 1080p@30/60fps, gyro-EIS\nSelfie camera: Single 12 MP, f/2.2, (wide)\nVideo: 4K@30fps, 1080p@30fps, 10-bit HDR\nLoudspeaker: Yes, with stereo speakers\n3.5mm jack: No\nWLAN: Wi-Fi 802.11 a/b/g/n/ac/6, dual-band, Wi-Fi Direct\nBluetooth: 5.4, A2DP, LE\nPositioning: GPS, GALILEO, GLONASS, BDS, QZSS\nNFC: Yes (market/region dependent)\nRadio: No\nUSB: USB Type-C 2.0, OTG\nSensors: Fingerprint (under display, optical), accelerometer, gyro, compass\nVirtual Proximity Sensing\nCircle to Search\nBattery Type: 5000 mAh\nCharging: 45W wired, 66% in 30 min, 100%",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Mobile Phones",
+      "samsung mobile phones menu tag"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/xiaomi-redmi-note-14-pro-5g-2",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T09:54:12+00:00",
+   "sha256": "ecfc66c3b94ee424991430457862827da325b8b6d9987a83f248bea3ee0e493e",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "Redmi Note 14 Pro+ 5G Price in Lebanon | IT Promax",
+    "url": "https://itpromax.store/en/p/xiaomi-redmi-note-14-pro-5g-2",
+    "vendor": "Xiaomi",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:54:12+00:00",
+    "variants": [
+     {
+      "variant_id": "xiaomi-redmi-note-14-pro-5g",
+      "title": "Xiaomi Redmi Note 14 Pro+ 5G",
+      "options": {},
+      "price": "430.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "xiaomi-redmi-note-14-pro-5g",
+      "url": "https://itpromax.store/en/p/xiaomi-redmi-note-14-pro-5g-2",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Xiaomi Redmi Note 14 Pro+ 5G: All-Star Durability and Power. The Xiaomi Redmi Note 14 Pro+ 5G is a high-performance mid-range smartphone designed for ultimate reliability and photography excellence. It delivers a flagship-level camera experience with a durable, life-proof design. Because it features massive charging speeds and a stunning eye-care display, it is the premier choice for the Note series in 2026. Pro-Grade 200MP AI Camera System. First, let’s discuss the advanced imaging technology. The Redmi Note 14 Pro+ 5G features a sophisticated 200MP pro-grade main camera with Optical Image Stabilization (OIS). Specifically, it uses a large 1/1.4″ sensor and the Xiaomi Imaging Engine to deliver ultra-clear photos with 4x lossless zoom. Furthermore, the E2E AI Remosaic algorithm enhances processing speed and vibrant color reproduction. Consequently, you can capture professional-quality shots even in challenging low-light conditions. Therefore, it provides an elite photography experience for every moment. Immersive 1.5K 120Hz CrystalRes Display. Moreover, the visual performance is designed for maximum brilliance. The device features a large 6.67-inch AMOLED display with a fluid 120Hz refresh rate. Specifically, it boasts a 1.5K resolution and a peak brightness of 3,000 nits, ensuring perfect visibility in bright sunlight. Furthermore, it is certified by TÜV Rheinland for flicker-free and low blue light performance to protect your eyes. Consequently, scrolling and media consumpt"
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/xiaomi-redmi-note-14-pro-5g",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T09:54:12+00:00",
+   "sha256": "ec5340970e1dff26eba0f8d5ed2ef68cd359f2e3b7e2e21d592a16914cb27f98",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "Xiaomi Redmi Note 14 Pro+ 5G",
+    "url": "https://gadgetlb.com/products/xiaomi-redmi-note-14-pro-5g",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:54:12+00:00",
+    "variants": [
+     {
+      "variant_id": "64460182421875",
+      "title": "256GB/12GB / Black",
+      "options": {
+       "Storage": "256GB/12GB",
+       "Color": "Black"
+      },
+      "price": "399.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "24115RA8EG",
+      "url": "https://gadgetlb.com/products/xiaomi-redmi-note-14-pro-5g?variant=64460182421875"
+     }
+    ],
+    "description": "Pro-Level Photography Meets Blazing-Fast Charging The Redmi Note 14 Pro+ 5G pairs a 6.67-inch AMOLED panel running at a smooth 120Hz with a sharp 1220 x 2712 resolution and peak brightness of 3,000 nits, so text and video stay crisp and easy to read even under direct sunlight. HDR10+ and Dolby Vision support add depth to streaming content, while TÜV Rheinland flicker-free and low-blue-light certification make longer sessions easier on the eyes. Underneath, Qualcomm's 4nm Snapdragon 7s Gen 3 chipset keeps everyday multitasking and gaming responsive without draining the battery. On the back, a 200MP primary sensor with optical image stabilization and a large 1/1.4-inch sensor captures fine detail in both bright and low-light scenes, backed by 4x in-sensor zoom for lossless close-ups. An 8MP ultra-wide lens and 2MP macro camera round out the rear array, while the 20MP front camera handles sharp selfies and video calls. A 5,110mAh battery is paired with 120W HyperCharge, taking the phone from empty to a full charge in a fraction of the time older chargers need. Dual-SIM 5G, Wi-Fi 6, Bluetooth 5.4, and NFC round out the connectivity, and the whole package carries an IP68 rating against dust and water along with Corning Gorilla Glass Victus 2 up front for everyday durability. Key Features 200MP OIS Camera: Optical stabilization and a large sensor for sharp shots in low light. 120W HyperCharge: Fast top-ups from the 5,110mAh battery. 120Hz 1.5K AMOLED Display: Smooth, bright, and HD",
+    "extra": {
+     "tags": [
+      "5G",
+      "Redmi Note 14 Pro+",
+      "Redmi Note 14 Pro+ 5G",
+      "smartphones",
+      "xiaomi",
+      "Xiaomi Redmi Note 14 Pro+ 5G"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/google-pixel-watch-android-smartwatch-with-fitbit-activity-tracking",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T09:54:12+00:00",
+   "sha256": "c03bd1a00ed680e158eb02e50c3995edf45f5280a62a0980c77bf9588c5ead50",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Google Pixel Watch Android Smartwatch with Fitbit Activity Tracking | Fitness and Sleep Tracker with Heart Rate Tracker",
+    "url": "https://mobileleb.com/products/google-pixel-watch-android-smartwatch-with-fitbit-activity-tracking",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:54:12+00:00",
+    "variants": [
+     {
+      "variant_id": "51476431601796",
+      "title": "Brand New",
+      "options": {
+       "Product Condition": "Brand New"
+      },
+      "price": "65.00",
+      "compare_at": "78.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "GPWWFB",
+      "url": "https://mobileleb.com/products/google-pixel-watch-android-smartwatch-with-fitbit-activity-tracking?variant=51476431601796",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Google Pixel Watch has a beautiful circular, domed design and new experience with Wear OS by Google, so it’s easy to get help at a glance Stay on top of activity, calories burned, and more with Fitbit activity tracking Track your heart rate and get insight into your sleep Save time with things like Google Wallet for contactless payments, turn-by-turn directions using Maps, and event notifications from Calendar Stay connected and productive wherever you go; respond to messages, manage your inbox, and make calls right from your wrist",
+    "extra": {
+     "tags": [
+      "activity trackers menu tag",
+      "shop all watches & bands",
+      "Smart Watches for Kids menu tag",
+      "smart watches menu tag",
+      "Watches"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/google-pixel-usb-c-wired-earbuds",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T09:54:12+00:00",
+   "sha256": "f33134e5bb50b812ad076f82393f901eea3582daa02984f7f59c12b965f100ec",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "Google Pixel USB-C Earbuds Lebanon | IT Promax",
+    "url": "https://itpromax.store/en/p/google-pixel-usb-c-wired-earbuds",
+    "vendor": "Google",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:54:12+00:00",
+    "variants": [
+     {
+      "variant_id": "GOOGLE-USBC-EARBUDS",
+      "title": "Google Pixel USB-C Wired Earbuds",
+      "options": {},
+      "price": "32.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "GOOGLE-USBC-EARBUDS",
+      "url": "https://itpromax.store/en/p/google-pixel-usb-c-wired-earbuds",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Google's own wired earbuds for USB-C phones – plug in and listen, with no batteries to charge and no Bluetooth to pair. Features. USB-C digital connection – plugs straight into your Pixel or any USB-C phone, no adapter needed. Comfortable, secure fit – soft ear loops keep the earbuds in place while you walk, run or work out. In-line controls & mic – adjust volume, play or pause music and take calls without reaching for your phone. No charging – wired audio that never runs out of battery. Lightweight and compact – easy to carry in a pocket or bag. Tech Specs. Brand: Google. Type: In-ear wired earbuds. Connector: USB-C. Impedance: 24 Ω. Earbud height: 15.9 mm. Earbud diameter: 16.5 mm. Cable length: 112.3 cm. Weight: about 15 g. Materials: polycarbonate (PC) and thermoplastic (TPE) Colour: White. What's in the Box. 1 × Google Pixel USB-C Wired Earbuds. Documentation. Works with phones and tablets that support USB-C digital audio."
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://shop.itworkslb.net/products/xiaomi-redmi-note-14-pro-5g",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T09:54:12+00:00",
+   "sha256": "7da883b23f2c800bd5b83a6976f7717bfba503c74e58f08386a9ecdecbfd6a8a",
+   "product": {
+    "shop": "ITWorks Lebanon",
+    "shop_id": "itworks",
+    "title": "Xiaomi Redmi Note 14 Pro+ 5G | ITWorks",
+    "url": "https://shop.itworkslb.net/products/xiaomi-redmi-note-14-pro-5g",
+    "vendor": "Xiaomi",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:54:12+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "Xiaomi Redmi Note 14 Pro+ 5G",
+      "options": {},
+      "price": "421.40",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://shop.itworkslb.net/products/xiaomi-redmi-note-14-pro-5g",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Xiaomi Redmi Note 14 Pro+ 5G: All-Star Durability and Power The Xiaomi Redmi Note 14 Pro+ 5G is a high-performance mid-range smartphone designed for ultimate reliability and photography excellence. It delivers a flagship-level camera experience with a durable, life-proof design. Because it features massive charging speeds and a stunning eye-care display, it is the premier choice for the Note series in 2026. Pro-Grade 200MP AI Camera System First, let’s discuss the advanced imaging technology. The Redmi Note 14 Pro+ 5G features a sophisticated 200MP pro-grade main camera with Optical Image Stabilization (OIS). Specifically, it uses a large 1/1.4″ sensor and the Xiaomi Imaging Engine to deliver ultra-clear photos with 4x lossless zoom. Furthermore, the E2E AI Remosaic algorithm enhances processing speed and vibrant color reproduction. Consequently, you can capture professional-quality shots even in challenging low-light conditions. Therefore, it provides an elite photography experience for every moment. Immersive 1.5K 120Hz CrystalRes Display Moreover, the visual performance is designed for maximum brilliance. The device features a large 6.67-inch AMOLED display with a fluid 120Hz refresh rate. Specifically, it boasts a 1.5K resolution and a peak brightness of 3,000 nits, ensuring perfect visibility in bright sunlight. Furthermore, it is certified by TÜV Rheinland for flicker-free and low blue light performance to protect your eyes. Consequently, scrolling and media consumption"
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T09:54:12+00:00",
+   "sha256": "90c7e3666733a8811aecb47483a18a350cfcf8c923a7f48a84ef78d91265e2b8",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "Samsung Galaxy A56 5G",
+    "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:54:12+00:00",
+    "variants": [
+     {
+      "variant_id": "63054708736371",
+      "title": "Black / 8GB/128GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "8GB/128GB"
+      },
+      "price": "365.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A566-BLK-8-128GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708736371"
+     },
+     {
+      "variant_id": "63054708769139",
+      "title": "Black / 8GB/256GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "8GB/256GB"
+      },
+      "price": "395.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A566-BLK-8-256GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708769139"
+     },
+     {
+      "variant_id": "63054708801907",
+      "title": "Black / 12GB/256GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "12GB/256GB"
+      },
+      "price": "450.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A566-BLK-12-256GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708801907"
+     },
+     {
+      "variant_id": "63054708834675",
+      "title": "White / 8GB/128GB",
+      "options": {
+       "Color": "White",
+       "Storage": "8GB/128GB"
+      },
+      "price": "365.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A566-WHT-8-128GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708834675"
+     },
+     {
+      "variant_id": "63054708867443",
+      "title": "White / 8GB/256GB",
+      "options": {
+       "Color": "White",
+       "Storage": "8GB/256GB"
+      },
+      "price": "395.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A566-WHT-8-256GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708867443"
+     },
+     {
+      "variant_id": "63054708900211",
+      "title": "White / 12GB/256GB",
+      "options": {
+       "Color": "White",
+       "Storage": "12GB/256GB"
+      },
+      "price": "450.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A566-WHT-12-256GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708900211"
+     }
+    ],
+    "description": "Sleek Design, Smart Camera, Serious SpeedThe Samsung Galaxy A56 5G pairs an ultra-slim 7.4mm body and a lightweight 198g build with a refined linear camera layout. Its 6.7\" FHD+ Super AMOLED display runs at 120Hz with 1,200-nit Vision Booster, delivering vibrant, crisp visuals for streaming, gaming, and browsing in any lighting.An upgraded 50MP triple-camera system — paired with a 12MP ultra-wide and 5MP macro lens — captures detailed shots with AI enhancements that automatically optimize scenes. A 12MP front camera delivers sharp, accurate selfies, while Super HDR and tools like Object Eraser and Best Face make editing effortless. An octa-core processor (up to 2.9GHz) handles multitasking and gaming smoothly, backed by a 5,000mAh battery rated for up to 29 hours of video playback.Built to last, the A56 5G features a reinforced metal frame with Corning Gorilla Glass Victus+ and an IP67 rating for water and dust resistance. Connectivity covers 5G, dual-SIM with eSIM support, Wi-Fi 6, and Bluetooth 5.3, with AI features like Circle to Search built in.",
+    "extra": {
+     "tags": [
+      "5G",
+      "Galaxy A56",
+      "Samsung",
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://961souq.com/products/google-pixel-usb-c-earbuds",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-01T09:54:12+00:00",
+   "sha256": "8da753cfed47dbc889146713d47fd2b551d55d6f4b18f970d2fa8298207498c4",
+   "product": {
+    "shop": "961Souq",
+    "shop_id": "souq_961",
+    "title": "Google Pixel USB-C™ Earbuds | Lebanon | 961Souq",
+    "url": "https://961souq.com/products/google-pixel-usb-c-earbuds",
+    "vendor": "Google",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:54:12+00:00",
+    "variants": [
+     {
+      "variant_id": "G019A-SD25-K",
+      "title": "Google Pixel USB-C™ Earbuds ",
+      "options": {},
+      "price": "25.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "G019A-SD25-K",
+      "url": "https://961souq.com/products/google-pixel-usb-c-earbuds"
+     }
+    ],
+    "description": "Immerse yourself in crystal-clear audio with the Google Pixel USB-C™ Earbuds. Designed for seamless compatibility with USB-C devices, these earbuds deliver an exceptional listening experience. With a compact and lightweight build, ..."
+   }
+  },
+  {
+   "obs": "P10",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/nothing-phone-3a",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T09:54:13+00:00",
+   "sha256": "612c1a3ecbe6c1bee12e7e946366c724d966c568f9629c53c4f94c77691a92c7",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "Nothing Phone (3a) 12GB/256GB",
+    "url": "https://outgeeked.net/products/nothing-phone-3a",
+    "vendor": "Nothing",
+    "product_type": "",
+    "condition": null,
+    "source": "shopify_product_js",
+    "observed_at": "2026-12-01T09:54:13+00:00",
+    "variants": [
+     {
+      "variant_id": "47452753625346",
+      "title": "Black",
+      "options": {
+       "Color": "Black"
+      },
+      "price": "420.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-5180",
+      "url": "https://outgeeked.net/products/nothing-phone-3a?variant=47452753625346"
+     },
+     {
+      "variant_id": "47452753658114",
+      "title": "Blue",
+      "options": {
+       "Color": "Blue"
+      },
+      "price": "429.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-5181",
+      "url": "https://outgeeked.net/products/nothing-phone-3a?variant=47452753658114"
+     },
+     {
+      "variant_id": "47452753690882",
+      "title": "White",
+      "options": {
+       "Color": "White"
+      },
+      "price": "429.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "OG-STK-5182",
+      "url": "https://outgeeked.net/products/nothing-phone-3a?variant=47452753690882"
+     }
+    ],
+    "description": "The Nothing Phone (3a), is a mid-range smartphone that combines distinctive design with advanced features. It showcases Nothing's signature transparent aesthetic and introduces AI-driven functionalities, offering a compelling option in its price segment.\nTriple Camera System with 50MP OIS Main\n32MP Selfie Camera\nUltraXDR and 4K Video Recording\nQualcomm Snapdragon 7s Gen3 5G\n5000mAh Battery\nIP64\nWi-Fi 6\nShop the Nothing Phone (3a) 12GB/256GB in Lebanon at OutGeeked. Stay connected with the best performance with fast nationwide delivery, cash on delivery, and 10-day returns. The best price for Nothing Phone (3a) 12GB/256GB is at OutGeeked.net — your trusted tech store in Beirut, Lebanon.\nCompare models and current prices in our Nothing Smartphones collection.",
+    "extra": {
+     "tags": [
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P11",
+   "kind": "product",
+   "url": "https://961souq.com/products/nothing-phone-3a-lite",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-01T09:54:13+00:00",
+   "sha256": "31bf49675a55da32756e323b07ffcb672e1f6c58c9ebd1f695ba869c1b6275d9",
+   "product": {
+    "shop": "961Souq",
+    "shop_id": "souq_961",
+    "title": "Nothing Phone (3a) Lite 5G Smartphone | Lebanon | 961Souq",
+    "url": "https://961souq.com/products/nothing-phone-3a-lite",
+    "vendor": "Nothing",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:54:13+00:00",
+    "variants": [
+     {
+      "variant_id": "A001T-SD26-K",
+      "title": "Nothing Phone (3a) Lite 5G Smartphone",
+      "options": {},
+      "price": "450.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "A001T-SD26-K",
+      "url": "https://961souq.com/products/nothing-phone-3a-lite"
+     }
+    ],
+    "description": "Nothing Phone (3a) Lite has been designed to deliver fast 5G performance, smooth everyday multitasking, and immersive entertainment in a sleek and modern design"
+   }
+  },
+  {
+   "obs": "P12",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/samsung-galaxy-a56-5g-8gb-128gb",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T09:54:13+00:00",
+   "sha256": "6254c21c93aee4ab5908c74665a17b10327eb53eee67d41a7321abfcd2299905",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Samsung Galaxy A56 5G 8GB/128GB + Free Cover + Free Screen Protection",
+    "url": "https://mobileleb.com/products/samsung-galaxy-a56-5g-8gb-128gb",
+    "vendor": "Samsung",
+    "product_type": "Communications",
+    "condition": null,
+    "source": "shopify_product_js",
+    "observed_at": "2026-12-01T09:54:13+00:00",
+    "variants": [
+     {
+      "variant_id": "50518235349124",
+      "title": "Graphite / Brand New / 1 Year",
+      "options": {
+       "Color": "Graphite",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a565g",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a56-5g-8gb-128gb?variant=50518235349124",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518235381892",
+      "title": "Light Gray / Brand New / 1 Year",
+      "options": {
+       "Color": "Light Gray",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a565l",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a56-5g-8gb-128gb?variant=50518235381892",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518235414660",
+      "title": "Olive / Brand New / 1 Year",
+      "options": {
+       "Color": "Olive",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a565o",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a56-5g-8gb-128gb?variant=50518235414660",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518235447428",
+      "title": "Pink / Brand New / 1 Year",
+      "options": {
+       "Color": "Pink",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "a565p",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a56-5g-8gb-128gb?variant=50518235447428",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions: 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in)\nWeight: 198 g (6.98 oz)\nBuild: Glass front (Gorilla Glass Victus+), glass back (Gorilla Glass Victus+), aluminum frame\nSIM: Nano-SIM + Nano-SIM + eSIM + eSIM (max 2 at a time)\nIP67 dust/water resistant (up to 1m for 30 min)\nDisplay Type: Super AMOLED, 120Hz, HDR10+, 1200 nits (HBM), 1900 nits (peak)\nSize: 6.7 inches, 110.2 cm2 (~87.7% screen-to-body ratio)\nResolution: 1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density)\nProtection: Corning Gorilla Glass Victus+\nAlways-on display\nOS: Android 15, up to 6 major Android upgrades, One UI 7\nChipset: Exynos 1580 (4 nm)\nCPU: Octa-core (1x2.9 GHz & 3x2.6 GHz & 4x1.9 GHz)\nGPU: Xclipse 540\nMemory Card slot: No\nInternal: 128GB 8GB RAM, UFS 3.1\nMain Camera: Triple 50 MP, f/1.8, (wide), 1/1.56\", 1.0µm, PDAF, OIS, 12 MP, f/2.2, 123˚ (ultrawide), 1/3.06\", 1.12µm, 5 MP, f/2.4, (macro)\nFeatures: Best Face, LED flash, panorama, HDR\nVideo: 4K@30fps, 1080p@30/60fps, gyro-EIS\nSelfie camera: Single 12 MP, f/2.2, (wide)\nVideo: 4K@30fps, 1080p@30/60fps, 10-bit HDR\nLoudspeaker: Yes, with stereo speakers\n3.5mm jack: No\nWLAN: Wi-Fi 802.11 a/b/g/n/ac/6, dual-band, Wi-Fi Direct\nBluetooth: 5.3, A2DP, LE\nPositioning: GPS, GALILEO, GLONASS, BDS, QZSS\nNFC: Yes (market/region dependent)\nRadio: No\nUSB: USB Type-C 2.0, OTG\nSensors: Fingerprint (under display, optical), accelerometer, gyro, compass\nVirtual Proximity Sensing\nCircle to Search\nBattery Type: 5000 mAh\nCharging: 45W wired, 65% in 30 min, 100% in ",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Mobile Phones",
+      "samsung mobile phones menu tag"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P13",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/samsung-a56-5g-8gb-256gb",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T09:54:13+00:00",
+   "sha256": "40a2e58e0d7fca967ac4c061c3f1dc8a54457331b79765fa6caa993a3719f290",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Samsung Galaxy A56 5G 8GB/256GB",
+    "url": "https://mobileleb.com/products/samsung-a56-5g-8gb-256gb",
+    "vendor": "Samsung",
+    "product_type": "Communications",
+    "condition": null,
+    "source": "shopify_product_js",
+    "observed_at": "2026-12-01T09:54:13+00:00",
+    "variants": [
+     {
+      "variant_id": "44835666919556",
+      "title": "Graphite / Brand New / 1 Year",
+      "options": {
+       "Color": "Graphite",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "SamMtFXeg",
+      "url": "https://mobileleb.com/products/samsung-a56-5g-8gb-256gb?variant=44835666919556",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "44835666952324",
+      "title": "Light Gray / Brand New / 1 Year",
+      "options": {
+       "Color": "Light Gray",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "Sam8uS3Dq",
+      "url": "https://mobileleb.com/products/samsung-a56-5g-8gb-256gb?variant=44835666952324",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "44835666985092",
+      "title": "Olive / Brand New / 1 Year",
+      "options": {
+       "Color": "Olive",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "Samhr4vwc",
+      "url": "https://mobileleb.com/products/samsung-a56-5g-8gb-256gb?variant=44835666985092",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "50518229713028",
+      "title": "Pink / Brand New / 1 Year",
+      "options": {
+       "Color": "Pink",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": null,
+      "sku": "SamcyRvOv",
+      "url": "https://mobileleb.com/products/samsung-a56-5g-8gb-256gb?variant=50518229713028",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions: 162.2 x 77.5 x 7.4 mm (6.39 x 3.05 x 0.29 in)\nWeight: 198 g (6.98 oz)\nBuild: Glass front (Gorilla Glass Victus+), glass back (Gorilla Glass Victus+), aluminum frame\nSIM: Nano-SIM + Nano-SIM + eSIM + eSIM (max 2 at a time)\nIP67 dust/water resistant (up to 1m for 30 min)\nDisplay Type: Super AMOLED, 120Hz, HDR10+, 1200 nits (HBM), 1900 nits (peak)\nSize: 6.7 inches, 110.2 cm2 (~87.7% screen-to-body ratio)\nResolution: 1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density)\nProtection: Corning Gorilla Glass Victus+\nAlways-on display\nOS: Android 15, up to 6 major Android upgrades, One UI 7\nChipset: Exynos 1580 (4 nm)\nCPU: Octa-core (1x2.9 GHz & 3x2.6 GHz & 4x1.9 GHz)\nGPU: Xclipse 540\nMemory Card slot: No\nInternal: 256GB 8GB RAM, UFS 3.1\nMain Camera: Triple 50 MP, f/1.8, (wide), 1/1.56\", 1.0µm, PDAF, OIS, 12 MP, f/2.2, 123˚ (ultrawide), 1/3.06\", 1.12µm, 5 MP, f/2.4, (macro)\nFeatures: Best Face, LED flash, panorama, HDR\nVideo: 4K@30fps, 1080p@30/60fps, gyro-EIS\nSelfie camera: Single 12 MP, f/2.2, (wide)\nVideo: 4K@30fps, 1080p@30/60fps, 10-bit HDR\nLoudspeaker: Yes, with stereo speakers\n3.5mm jack: No\nWLAN: Wi-Fi 802.11 a/b/g/n/ac/6, dual-band, Wi-Fi Direct\nBluetooth: 5.3, A2DP, LE\nPositioning: GPS, GALILEO, GLONASS, BDS, QZSS\nNFC: Yes (market/region dependent)\nRadio: No\nUSB: USB Type-C 2.0, OTG\nSensors: Fingerprint (under display, optical), accelerometer, gyro, compass\nVirtual Proximity Sensing\nCircle to Search\nBattery Type: 5000 mAh\nCharging: 45W wired, 65% in 30 min, 100% in ",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Mobile Phones",
+      "samsung mobile phones menu tag"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P14",
+   "kind": "product",
+   "url": "https://najemstarcall.com/product/samsung-galaxy-a36-128gb/",
+   "shop_id": "najem_star",
+   "observed_at": "2026-12-01T09:54:11+00:00",
+   "sha256": "2bbdcb79624c9e8cfd9f4f64c29cee6dd54baf28613573ec4d6d14426f870f21",
+   "product": {
+    "shop": "Najem Star Call",
+    "shop_id": "najem_star",
+    "title": "Samsung Galaxy A36 128GB",
+    "url": "https://najemstarcall.com/product/samsung-galaxy-a36-128gb/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T09:54:11+00:00",
+    "variants": [
+     {
+      "variant_id": "95870",
+      "title": "Color: Black",
+      "options": {
+       "Color": "black"
+      },
+      "price": "285.00",
+      "compare_at": "300.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A36-8-128-black-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a36-128gb/?attribute_pa_color=black"
+     },
+     {
+      "variant_id": "95871",
+      "title": "Color: Lavender",
+      "options": {
+       "Color": "lavender"
+      },
+      "price": "285.00",
+      "compare_at": "300.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A36-8-128-lavender-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a36-128gb/?attribute_pa_color=lavender"
+     },
+     {
+      "variant_id": "95872",
+      "title": "Color: Lime",
+      "options": {
+       "Color": "lime"
+      },
+      "price": "285.00",
+      "compare_at": "300.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A36-8-128-lime-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a36-128gb/?attribute_pa_color=lime"
+     },
+     {
+      "variant_id": "95873",
+      "title": "Color: White",
+      "options": {
+       "Color": "white"
+      },
+      "price": "285.00",
+      "compare_at": "300.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Samsung A36-8-128-white-1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a36-128gb/?attribute_pa_color=white"
+     }
+    ],
+    "description": "6.7″ Super AMOLED, 120Hz, 1900 nits (peak)\nAndroid 15, One UI 7\nSnapdragon 6 Gen 3 (4 nm)\nUp to 16GB RAM (8+8)\n128GB of Storage\nTriple Camera 50MP + 8MP + 5MP\nSelfie Camera 12MP\nFingerprint (under display, optical)\n5000mAh Battery\n45W wired Charging\nNano-SIM + eSIM\n1 Year Warranty\nSamsung Galaxy A36\nSpecifications\nBody\nDimensions\n162.9 x 78.2 x 7.4 mm (6.41 x 3.08 x 0.29 in)\nWeight\n195 g (6.88 oz)\nBuild\nGlass front (Gorilla Glass Victus+), plastic frame, glass back (Gorilla Glass Victus+)\nSIM\nNano-SIM + Nano-SIM + eSIM + eSIM (max 2 at a time)\nIP67 dust/water resistant (up to 1m for 30 min)\nDisplay\nType\nSuper AMOLED, 120Hz, 1200 nits (HBM), 1900 nits (peak)\nSize\n6.7 inches, 110.2 cm2 (~86.5% screen-to-body ratio)\nResolution\n1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density)\nProtection\nCorning Gorilla Glass Victus+\nAlways-on display\nPlatform\nOS\nAndroid 15, up to 6 major Android upgrades, One UI 7\nChipset\nQualcomm SM6475-AB Snapdragon 6 Gen 3 (4 nm)\nCPU\nOcta-core (4×2.4 GHz Cortex-A78 & 4×1.8 GHz Cortex-A55)\nGPU\nAdreno 710\nMemory\nCard slot\nNo\nInternal\n128GB 6GB RAM, 128GB 8GB RAM, 256GB 8GB RAM, 256GB 12GB RAM\nUFS 2.2\nMain Camera\nTriple\n50 MP, f/1.8, (wide), 1/1.96″, PDAF, OIS\n8 MP, f/2.2, 123˚, (ultrawide), 1/4.0″, 1.12µm\n5 MP, f/2.4, (macro)\nFeatures\nLED flash, panorama, HDR\nVideo\n4K@30fps, 1080p@30/60fps, gyro-EIS\nSelfie camera\nSingle\n12 MP, f/2.2, (wide)\nVideo\n4K@30fps, 1080p@30fps, 10-bit HDR\nSound\nLoudspeaker\nYes, with stereo speakers\n3.5mm jack\nNo\nComms\nWLAN\nWi-Fi 802.1",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Samsung"
+      ],
+      "Color": [
+       "Black",
+       "Lavender",
+       "Lime",
+       "White"
+      ],
+      "Condition": [
+       "Brand New"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "P15",
+   "kind": "product",
+   "url": "https://www.m2.com.lb/shop/phones-wearables/watches-trackers/smart-watches/nothing-phone-3a-12gbram-256gb/",
+   "shop_id": "m2",
+   "observed_at": "2026-12-01T09:54:15+00:00",
+   "sha256": "be31c38620534a3555fbe9d4db84a0f0c1a7386e3ee32e2f4020a97f267b60b3",
+   "product": {
+    "shop": "M2",
+    "shop_id": "m2",
+    "title": "Nothing Phone 3a 12GBRAM 256GB",
+    "url": "https://www.m2.com.lb/shop/phones-wearables/watches-trackers/smart-watches/nothing-phone-3a-12gbram-256gb/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T09:54:15+00:00",
+    "variants": [
+     {
+      "variant_id": "37059",
+      "title": "Nothing Phone 3a 12GBRAM 256GB",
+      "options": {},
+      "price": "460.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "Nothing3a",
+      "url": "https://www.m2.com.lb/shop/phones-wearables/watches-trackers/smart-watches/nothing-phone-3a-12gbram-256gb/"
+     }
+    ],
+    "description": "Nothing Phone 3a 12GBRAM 256GB\nNothing Phone 3a 12GBRAM 256GB\nNetwork\nTechnology\nGSM / HSPA / LTE / 5G\nBody\nDimensions\n163.5 x 77.5 x 8.4 mm (6.44 x 3.05 x 0.33 in)\nWeight\n201 g (7.09 oz)\nBuild\nGlass front (Panda Glass), plastic frame, glass back\nSIM\nNano-SIM + Nano-SIM\nIP64 dust-tight and water-resistant (water splashes)\n3 LED light strips on the back (notifications, camera fill light, 26 addressable zones)\nDisplay\nType\nAMOLED, 1B colors, 120Hz, 2160Hz PWM, HDR10+, 800 nits (typ), 1300 nits (HBM), 3000 nits (peak)\nSize\n6.77 inches, 111.5 cm2 (~88.0% screen-to-body ratio)\nResolution\n1080 x 2392 pixels (~387 ppi density)\nProtection\nPanda Glass, Mohs level 5\nUltra HDR image support\nPlatform\nOS\nAndroid 15, up to 3 major Android upgrades, Nothing OS 3.1\nChipset\nQualcomm SM7635 Snapdragon 7s Gen 3 (4 nm)\nCPU\nOcta-core (1×2.5 GHz Cortex-A720 & 3×2.4 GHz Cortex-A720 & 4×1.8 GHz Cortex-A520)\nGPU\nAdreno 810\nMemory\nCard slot\nNo\nInternal\n128GB 8GB RAM, 256GB 8GB RAM, 256GB 12GB RAM\nMain Camera\nTriple\n50 MP, f/1.9, 24mm (wide), 1/1.57″, 1.0µm, dual pixel PDAF, OIS\n50 MP, f/2.0, 50mm (telephoto), 1/2.74″, 0.64µm, PDAF (25cm – ∞), 2x optical zoom\n8 MP, f/2.2, 15mm, 120˚ (ultrawide), 1/4.0″, 1.12µm\nFeatures\nLED flash, panorama, HDR\nVideo\n4K@30fps, 1080p@30/60/120fps, gyro-EIS, OIS\nSelfie camera\nSingle\n32 MP, f/2.2, 22mm (wide), 1/3.44″\nVideo\n1080p@30fps\nSound\nLoudspeaker\nYes, with stereo speakers\n3.5mm jack\nNo\nComms\nWLAN\nWi-Fi 802.11 a/b/g/n/ac/6, dual-band, Wi-Fi Direct\nBluetooth\n5.4, A2DP",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Nothing"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T09:54:24+00:00",
+   "sha256": "4ea1bedd14592328c0b1bea321df42ac099973b8fb75df11d9e076c6d0503fba",
+   "excerpt": "Samsung Galaxy A56 5G | LEBANON – Gadget LB\nSkip to content\nHome\nCatalog\n✌🏼 Free Express Shipping on orders $100 🇱🇧!\nInstagram\nSearch\nClear\nCart\n0\nApple\nApple iPhone\nApple iPad\nApple MacBook\nApple iMac\nApple Mac Mini\nApple AirPods\nApple Watch\nApple HomePod\nApple TV\nApple Accessories\nMobiles\nSamsung Mobile Phones\nxiaomi mobile phones\nPoco mobiles phone\nTecno Mobile Phones\nInfinix Mobile Phones\nHonor mobiles phone\nMonitors & TVs\ntelevisions\nGaming Monitor\nBusiness Monitors\nMonitor Arms\nInteractive Board\nGaming Laptops\nMSI Gaming Laptops\nASUS Gaming Laptops\nLenovo Gaming Laptops\nHP Gaming Laptops\nDELL Gaming Laptops\nAcer Gaming Laptops\nGIGABYTE GAMING LAPTOPS\nRAZER GAMING LAPTOPS\nLaptops\nAsus\nAcer\nHP\nMSI\nMicrosoft\nDell\nLenovo\nsamsung book\nHome Appliances\nSmart Home\nRobot Vacuum & Mop Combos\nSecurity Cameras\nVideo Doorbells & Smart Locks\nAir Purifiers & Humidifiers\nDiffusers & Fragrance\nSmart Lighting\nDesk Lamps\nProjectors\nElectric Scooters\nOutdoor & Travel Gear\nPower Tools\nWearables\nWhoop\nSamsung SmartWatch\nhuawei SmartWatch\nAmazfit SmartWatch\nXiaomi SmartWatch\nPromate SmartWatch\nGreenLion Smart Watch\nBlack Shark Smart Watch\nGarmin\nGaming\nGaming Consoles & Handhelds\nGaming Handhelds\nPlayStation Consoles\nNintendo Consoles\nXbox Consoles\nConsole Games\nConsole Accessories\nGaming Accessories\nGaming Mice\nGaming Keyboards\nGaming Accessories\nGaming Headsets\nGaming Microphones\nGaming Mouse Pads\nGaming Chairs & Desks\nAccessories\nCables & Adapters\nCard Readers\nUSB Hubs\nCharging Cables\nAudi",
+   "quoted": []
+  },
+  {
+   "obs": "P16",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/xiaomi-14-ultra",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T09:54:25+00:00",
+   "sha256": "6c73fda5b563acb7fa7d2f7cd35af29c602711034bce43816d60b485cac15d45",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Xiaomi Redmi note 15 pro (5G) phones",
+    "url": "https://www.classic-phones.com/products/xiaomi-14-ultra",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:54:25+00:00",
+    "variants": [
+     {
+      "variant_id": "49287336394987",
+      "title": "(8+8) 16/256gb Esim",
+      "options": {
+       "Size": "(8+8) 16/256gb Esim"
+      },
+      "price": "395.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/xiaomi-14-ultra?variant=49287336394987"
+     }
+    ],
+    "description": "REDMI Note 15 Pro 5G The REDMI Note 15 Pro 5G features a high-grade 200MP camera, a massive 6580mAh battery, robust IP68/IP69K durability, and integrated Google AI tools. Colors Color Options: Black, Glacier Blue, Titanium Color, Mist Purple Core Performance & Software Processor: MediaTek Dimensity 7400-Ultra (4nm, Octa-core up to 2.6GHz, Mali-G615 GPU) RAM & Storage Options: 8GB + 256GB | 12GB + 256GB (LPDDR4X + UFS 2.2) Operating System: Xiaomi HyperOS 2 AI Features: Circle to Search with Google, Google Gemini, AI Erase Pro, AI Remove Reflection, AI Image Expansion, AI Sky, AI Bokeh, AI Cutouts Display Size & Type: 6.83\" AMOLED (1.5K / 2772 x 1280 resolution) Refresh & Touch Rates: Up to 120Hz refresh rate; up to 480Hz touch sampling (2560Hz instant) Brightness: 3200 nits peak (1800 nits HBM) Protection & Eye Care: Corning Gorilla Glass Victus 2, 3840Hz PWM dimming, TÜV Rheinland certifications (Low Blue Light, Circadian Friendly, Flicker Free) Standards: HDR10+, Dolby Vision, 100% DCI-P3 wide color gamut, 12-bit color Camera System Rear Primary: 200MP (f/1.77, 1/1.4\" sensor, OIS, 16-in-1 binning) Rear Ultra-Wide: 8MP (f/2.2) Rear Video: 4K at 30 fps, 1080p at 30/60 fps Front Camera: 20MP (f/2.2, 1080p video at 30/60 fps) Battery & Charging Battery Capacity: 6580mAh (typical) Charging: 45W turbo charging (45W in-box charger included) Build & Resistance Dimensions: 163.61 mm x 78.09 mm x 7.96 mm Weight: 210g Durability: Dual IP66 / IP68 / IP69 / IP69K dust and water resistan",
+    "extra": {
+     "tags": [
+      "14 ultra",
+      "Mobile Phones",
+      "New",
+      "Xiaomi"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P17",
+   "kind": "product",
+   "url": "https://www.karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram",
+   "shop_id": "karizma",
+   "observed_at": "2026-12-01T09:54:25+00:00",
+   "sha256": "218138ba70bd2670806912469d8a20cd51e944a77078396069c39aa691753e51",
+   "product": {
+    "shop": "Karizma Megastore",
+    "shop_id": "karizma",
+    "title": "Redmi Note 14 Pro 256Gb 8Gb Ram",
+    "url": "https://www.karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:54:25+00:00",
+    "variants": [
+     {
+      "variant_id": "44878038204605",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "285.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram?variant=44878038204605"
+     }
+    ],
+    "description": "Network Technology GSM / HSPA / LTE Launch Announced 2025, January 10 Status Available. Released 2025, January 16 Body Dimensions 162.2 x 74.9 x 8.2 mm (6.39 x 2.95 x 0.32 in) Weight 180 g (6.35 oz) Build Glass front (Gorilla Glass Victus 2), plastic back, aluminum frame SIM Nano-SIM + Nano-SIM IP64 dust tight and water resistant (water splashes) Display Type AMOLED, 1B colors, 120Hz, 1200 nits (HBM), 1800 nits (peak) Size 6.67 inches, 107.4 cm2 (~88.4% screen-to-body ratio) Resolution 1080 x 2400 pixels, 20:9 ratio (~395 ppi density) Protection Corning Gorilla Glass Victus 2 Platform OS Android 14, HyperOS Chipset Mediatek Helio G100 Ultra (6 nm) CPU Octa-core (2x2.2 GHz Cortex-A76 & 6x2.0 GHz Cortex-A55) GPU Mali-G57 MC2 Memory Card slot microSDXC (uses shared SIM slot) Internal 128GB 8GB RAM, 256GB 8GB RAM, 256GB 12GB RAM, 512GB 12GB RAM UFS 2.2 Main Camera Triple 200 MP, f/1.7, 23mm (wide), 1/1.4\", 0.56µm, multi-directional PDAF, OIS8 MP, f/2.2, 15mm, 120˚ (ultrawide), 1/4.4\", 1.0µm2 MP, f/2.4, (macro) Features LED flash, HDR, panorama Video 1080p@30/60fps, gyro-EIS Selfie camera Single 32 MP, f/2.2, (wide) Video 1080p@30fps Sound Loudspeaker Yes, with stereo speakers (with Dolby Atmos) 3.5mm jack Yes Comms WLAN Wi-Fi 802.11 a/b/g/n/ac, dual-band Bluetooth 5.3, A2DP, LE Positioning GPS, GALILEO, GLONASS, QZSS, BDS NFC Yes (market/region dependent) Infrared port Yes Radio FM radio USB USB Type-C 2.0, OTG Features Sensors Fingerprint (under display, optical), accelerometer,",
+    "extra": {
+     "tags": [
+      "Smart Phones",
+      "Xiaomi"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P18",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/mi-redmi-note-14-pro",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T09:54:26+00:00",
+   "sha256": "2432f7c47c91b6555ccbb56f07ebcad4ca2ac7c045e6fbfdc4dbf2bca77f2250",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Xiaomi Mi redmi note 15 pro (4G) phones",
+    "url": "https://www.classic-phones.com/products/mi-redmi-note-14-pro",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:54:26+00:00",
+    "variants": [
+     {
+      "variant_id": "49287336001771",
+      "title": "(8+8) 16/256gb",
+      "options": {
+       "Size": "(8+8) 16/256gb"
+      },
+      "price": "310.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/mi-redmi-note-14-pro?variant=49287336001771"
+     },
+     {
+      "variant_id": "49287336034539",
+      "title": "(12+12) 24/512gb",
+      "options": {
+       "Size": "(12+12) 24/512gb"
+      },
+      "price": "405.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/mi-redmi-note-14-pro?variant=49287336034539"
+     }
+    ],
+    "description": "Xiaomi Redmi Note 15 Pro 4G 6.77″ 1080×2392 pixels Display 200MP 1080p Main Camera Helio G200 Ultra 6500mAh 45W Battery. Description REDMI Note 15 Pro Specs ProcessorMediaTek Helio G200-Ultra 6nm manufacturing process technology CPU: Octa-core processor, up to 2.2GHz GPU: Mali-G57 MC2 Storage & RAM8GB+256GB | 12GB+512GB Expandable storage up to 2TB LPDDR4X + UFS2.2*Available storage and RAM are less than the total memory due to storage of the operating system and software pre-installed on the device. *Actual support and compatibility of memory cards may vary between manufacturers. DimensionsHeight: 163.22mm Width: 76.29mm Thickness: 7.96mm Weight: 195g*Data regarding dimensions and weight tested in Xiaomi Internal Labs, actual results may vary. Display6.77″ AMOLED display Resolution: 2392 x 1080 Refresh rate: Up to 120Hz Touch sampling rate: 240Hz Brightness: 3200 nits peak brightness, 800 nits (typ) Color depth: 12bit Contrast ratio: 8,000,000:1 DCI-P3 wide color gamut Sunlight display Reading mode 3840Hz PWM dimming｜16,000-level brightness adjustment TÜV Rheinland Low Blue Light (Hardware Solution) Certified | TÜV Rheinland Circadian Friendly Certified | TÜV Rheinland Flicker Free Certified Rear camera200MP ultimate-clarity camera OIS f/1.7 16-in-1 binning into one large 2.24μm pixel 1/1.4″ sensor size 7P lens 8MP ultra-wide camera f/2.2 Rear camera video recording 1080p at 30/60 fps 720p at 30fps Front camera32MP front camera 1/3.6″ sensor size f/2.2 4P lens Front camera v",
+    "extra": {
+     "tags": [
+      "Mobile Phones",
+      "New",
+      "xiaomi"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P19",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T09:54:26+00:00",
+   "sha256": "1d5abd459d6ff2549f9e9b7b4a533d1b93a1f881ff252aaa270e297741c5a6ca",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax",
+    "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g",
+    "vendor": "Xiaomi",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:54:26+00:00",
+    "variants": [
+     {
+      "variant_id": "redmi-note-15-pro-4g",
+      "title": "Xiaomi Redmi Note 15 Pro 4G",
+      "options": {},
+      "price": "390.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "redmi-note-15-pro-4g",
+      "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Product Description. This Xiaomi Redmi Note 15 Pro is a brand new, sealed device in its original packaging.It is 100% original and has never been used or activated. Condition Details. Condition: Brand New (Sealed) Sealed: Original packaging not opened. Usage: Never used or activated. Repairs: No repairs or replacements. What You Will Receive. Xiaomi Redmi Note 15 Pro device. Original Xiaomi box (sealed) USB-C charging cable (original) 45W Turbo Power Adapter (included in box) Protective Case. Documentation (quick start guide, SIM eject tool, warranty card) Important Information. This is a 100% original Xiaomi product (not refurbished or used). Compatible with all networks in Lebanon. Product images are for reference only. Delivery Information. Delivery available across all regions in Lebanon. Estimated delivery time: 1–3 business days. Customers are contacted before delivery to confirm order details. Exchange & Warranty. 1 Year Warranty. Exchange only within 7 days (no refunds). Exchange is accepted only if the product is defective or has a manufacturing issue. Full Specifications. Physical. Dimensions: 163.61 × 78.09 × 7.96 mm. Weight: 210 g. Build: Corning Gorilla Glass Victus 2 front, high-strength aluminum-alloy reinforced mid-frame with high-durability plastic/glass or silicone polymer back. Durability: IP66/IP68/IP69/IP69K extreme dust and water resistance, SGS comprehensive shock/drop-resistant design. Colors: Black, Glacier Blue, Titanium Color. Display. Type: 6.83″ 1"
+   }
+  },
+  {
+   "obs": "P20",
+   "kind": "product",
+   "url": "https://www.karizmamegastore.com/products/redmi-note-15-pro",
+   "shop_id": "karizma",
+   "observed_at": "2026-12-01T09:54:26+00:00",
+   "sha256": "176c95b9154a375112931ea8ba6f462d22b0299cc23a97f390ba110a45e24d93",
+   "product": {
+    "shop": "Karizma Megastore",
+    "shop_id": "karizma",
+    "title": "Redmi Note 15 Pro",
+    "url": "https://www.karizmamegastore.com/products/redmi-note-15-pro",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:54:26+00:00",
+    "variants": [
+     {
+      "variant_id": "46986495295677",
+      "title": "Black / 256GB/8GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "256GB/8GB"
+      },
+      "price": "320.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/redmi-note-15-pro?variant=46986495295677"
+     },
+     {
+      "variant_id": "46986495328445",
+      "title": "Black / 512GB/12GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "512GB/12GB"
+      },
+      "price": "410.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/redmi-note-15-pro?variant=46986495328445"
+     },
+     {
+      "variant_id": "46986495361213",
+      "title": "Grey / 256GB/8GB",
+      "options": {
+       "Color": "Grey",
+       "Storage": "256GB/8GB"
+      },
+      "price": "320.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/redmi-note-15-pro?variant=46986495361213"
+     },
+     {
+      "variant_id": "46986495393981",
+      "title": "Grey / 512GB/12GB",
+      "options": {
+       "Color": "Grey",
+       "Storage": "512GB/12GB"
+      },
+      "price": "410.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/redmi-note-15-pro?variant=46986495393981"
+     }
+    ],
+    "description": "The Redmi Note 15 Pro delivers flagship performance in a sleek, modern design. Featuring a vibrant display with smooth refresh rates, powerful processor, and impressive camera system, this smartphone handles everything from gaming to content creation with ease. The large battery ensures all-day usage, while fast charging keeps you powered up quickly. Perfect for users seeking premium features without compromise."
+   }
+  },
+  {
+   "obs": "P21",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/samsung-galaxy-a57-phones",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T09:54:27+00:00",
+   "sha256": "e60822c91ba9ff8d72ef64ece7448ea6ac667ff8d906cffed2d1fc15104fbefa",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Samsung galaxy A57 phones",
+    "url": "https://www.classic-phones.com/products/samsung-galaxy-a57-phones",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:54:27+00:00",
+    "variants": [
+     {
+      "variant_id": "49256056127723",
+      "title": "8/128gb",
+      "options": {
+       "Size": "8/128gb"
+      },
+      "price": "399.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-a57-phones?variant=49256056127723"
+     },
+     {
+      "variant_id": "49256056160491",
+      "title": "8/256gb",
+      "options": {
+       "Size": "8/256gb"
+      },
+      "price": "452.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-a57-phones?variant=49256056160491"
+     },
+     {
+      "variant_id": "49256056193259",
+      "title": "12/256gb",
+      "options": {
+       "Size": "12/256gb"
+      },
+      "price": "509.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-a57-phones?variant=49256056193259"
+     },
+     {
+      "variant_id": "49256056226027",
+      "title": "12/512gb",
+      "options": {
+       "Size": "12/512gb"
+      },
+      "price": "551.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-a57-phones?variant=49256056226027"
+     }
+    ],
+    "description": "Samsung Galaxy A57 12GB/256GB Product Description Experience a powerful combination of premium design, immersive entertainment, advanced photography, and dependable everyday performance with this Samsung Galaxy smartphone. Designed for users who want a modern flagship-style experience, it features a slim 6.9 mm profile, a lightweight 179 g body, a vibrant 6.7-inch Super AMOLED+ display, a versatile triple-camera system, a large 5,000 mAh battery, and fast 45W wired charging. Premium Design & Durability The smartphone combines a refined aluminum frame with durable Gorilla Glass Victus+ on both the front and rear, delivering a premium look and a comfortable feel in the hand. Measuring 161.5 x 76.8 x 6.9 mm and weighing only 179 g, it offers a slim and lightweight design that is easy to carry throughout the day. With an IP68 rating for dust and water resistance, the device is designed to provide additional protection against everyday exposure to dust and water. It can withstand immersion in up to 1.5 meters of freshwater for up to 30 minutes under laboratory conditions. The device supports Nano-SIM and eSIM configurations, giving users flexible connectivity options depending on market and carrier availability. Immersive 6.7-Inch Super AMOLED+ Display Enjoy a vibrant and fluid viewing experience on the large 6.7-inch Super AMOLED+ display. With a 120Hz refresh rate, scrolling, animations, gaming, and everyday navigation feel smooth and responsive. The display supports HDR10+ for ",
+    "extra": {
+     "tags": [
+      "Mobile Phones",
+      "New",
+      "Samsung"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P22",
+   "kind": "product",
+   "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/",
+   "shop_id": "kaystore",
+   "observed_at": "2026-12-01T09:54:25+00:00",
+   "sha256": "f6e45a668199661ab01c67dd77865f2bb951dc8f520746a0034e7b1b14630961",
+   "product": {
+    "shop": "KAYSTORE",
+    "shop_id": "kaystore",
+    "title": "Samsung Galaxy A17 5G",
+    "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T09:54:25+00:00",
+    "variants": [
+     {
+      "variant_id": "133001",
+      "title": "Storage/Memory: 128GB,4RAM",
+      "options": {
+       "Storage/Memory": "128GB,4RAM"
+      },
+      "price": "243.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "A17-4-128",
+      "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/?attribute_storage-memory=128GB%2C4RAM"
+     },
+     {
+      "variant_id": "133002",
+      "title": "Storage/Memory: 128GB,6RAM",
+      "options": {
+       "Storage/Memory": "128GB,6RAM"
+      },
+      "price": "283.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "A17-6-128",
+      "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/?attribute_storage-memory=128GB%2C6RAM"
+     },
+     {
+      "variant_id": "133003",
+      "title": "Storage/Memory: 256GB/8Ram",
+      "options": {
+       "Storage/Memory": "256GB/8Ram"
+      },
+      "price": "363.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "A17-8-256",
+      "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/?attribute_storage-memory=256GB%2F8Ram"
+     }
+    ],
+    "description": "Immersive and vivid 6.7” Super AMOLED display\nSleek, slim, and stunning\nA slimmer 7.5 mm frame with a revamped Key Island 2.0, and linear camera cluster give you more style with less bulk. It comes in Black, Gray, and Blue.\nTriple cameras to capture more details\nThe Galaxy A17 5G’s triple-camera array, with a 50 MP wide, 5 MP ultra-wide, and 2 MP macro lens, frames every scene with precision. Seamlessly shift from sweeping landscapes to close-ups in vibrant color and clarity to capture life’s moments.\nPerformance that powers your day\nWith its 2.4 GHz octa-core processor, the Galaxy A17 5G delivers smooth HD streaming, responsive gaming, and seamless social sharing.\nProtection for the real world\nSplash protection from IP54 and scratch defense from Corning® Gorilla® Glass Victus® means you can focus on what matters.",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Samsung"
+      ],
+      "MODEL NO": [
+       "A17"
+      ],
+      "Display": [
+       "67\" Super AMOLED, 90Hz, 1080 x 2340 (FHD+)"
+      ],
+      "PROCESSOR": [
+       "Octa-Core 2.4GHz, 2GHz"
+      ],
+      "Storage/Memory": [
+       "128GB,4RAM",
+       "128GB,6RAM",
+       "256GB/8Ram"
+      ],
+      "CAMERA": [
+       "Rear: 50.0 MP + 5.0 MP + 2.0 MP",
+       "Digital Zoom up to 10x",
+       "OIS\nFront: 13.0 MP"
+      ],
+      "Battery": [
+       "5,000 mAh",
+       "Video Playback Time Up to 18 (Hours)"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "P23",
+   "kind": "product",
+   "url": "https://technodel.net/product/samsung-galaxy-a57-128gb-8gb-ram",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T09:54:27+00:00",
+   "sha256": "1572c7107236ada812ce8d43a88fb2aa25294e9d6692545e92fccce53d5fcb34",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Samsung Galaxy A57 128GB 8GB RAM Price in Lebanon",
+    "url": "https://technodel.net/product/samsung-galaxy-a57-128gb-8gb-ram",
+    "vendor": "Samsung",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:54:27+00:00",
+    "variants": [
+     {
+      "variant_id": "AZ-9WY3MAWY",
+      "title": "Samsung Galaxy A57 128GB 8GB RAM",
+      "options": {},
+      "price": "395.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "AZ-9WY3MAWY",
+      "url": "https://technodel.net/product/samsung-galaxy-a57-128gb-8gb-ram",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Samsung Galaxy A57 smartphone with 128GB of storage and 8GB of RAM, supplied new. A clear look at its key specifications."
+   }
+  },
+  {
+   "obs": "P24",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/samsung-galaxy-a57",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T09:54:27+00:00",
+   "sha256": "13d0c926f7f17417dd25ed58dae7c5eb6295920bc4e01dd8e86418f443cf8945",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "Samsung Galaxy A57",
+    "url": "https://outgeeked.net/products/samsung-galaxy-a57",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T09:54:27+00:00",
+    "variants": [
+     {
+      "variant_id": "47694655226114",
+      "title": "Awesome Gray / 8GB/256GB",
+      "options": {
+       "Color": "Awesome Gray",
+       "Storage": "8GB/256GB"
+      },
+      "price": "479.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655226114"
+     },
+     {
+      "variant_id": "47694655258882",
+      "title": "Awesome Gray / 12GB/256GB",
+      "options": {
+       "Color": "Awesome Gray",
+       "Storage": "12GB/256GB"
+      },
+      "price": "551.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655258882"
+     },
+     {
+      "variant_id": "47694655291650",
+      "title": "Awesome Gray / 12GB/512GB",
+      "options": {
+       "Color": "Awesome Gray",
+       "Storage": "12GB/512GB"
+      },
+      "price": "660.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655291650"
+     },
+     {
+      "variant_id": "47694655324418",
+      "title": "Awesome Lilac / 8GB/256GB",
+      "options": {
+       "Color": "Awesome Lilac",
+       "Storage": "8GB/256GB"
+      },
+      "price": "479.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655324418"
+     },
+     {
+      "variant_id": "47694655357186",
+      "title": "Awesome Lilac / 12GB/256GB",
+      "options": {
+       "Color": "Awesome Lilac",
+       "Storage": "12GB/256GB"
+      },
+      "price": "551.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655357186"
+     },
+     {
+      "variant_id": "47694655389954",
+      "title": "Awesome Lilac / 12GB/512GB",
+      "options": {
+       "Color": "Awesome Lilac",
+       "Storage": "12GB/512GB"
+      },
+      "price": "660.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655389954"
+     },
+     {
+      "variant_id": "47694655422722",
+      "title": "Awesome Icyblue / 8GB/256GB",
+      "options": {
+       "Color": "Awesome Icyblue",
+       "Storage": "8GB/256GB"
+      },
+      "price": "479.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655422722"
+     },
+     {
+      "variant_id": "47694655455490",
+      "title": "Awesome Icyblue / 12GB/256GB",
+      "options": {
+       "Color": "Awesome Icyblue",
+       "Storage": "12GB/256GB"
+      },
+      "price": "551.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655455490"
+     },
+     {
+      "variant_id": "47694655488258",
+      "title": "Awesome Icyblue / 12GB/512GB",
+      "options": {
+       "Color": "Awesome Icyblue",
+       "Storage": "12GB/512GB"
+      },
+      "price": "660.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655488258"
+     },
+     {
+      "variant_id": "47694655521026",
+      "title": "Awesome Navy / 8GB/256GB",
+      "options": {
+       "Color": "Awesome Navy",
+       "Storage": "8GB/256GB"
+      },
+      "price": "479.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a57?variant=47694655521026"
+     }
+    ],
+    "description": "The Samsung Galaxy A57 5G is available at OutGeeked in Awesome Navy, Awesome Gray, Awesome Icyblue and Awesome Lilac, in 8GB/256GB, 12GB/256GB and 12GB/512GB. Pick your options above to see the price, then pay cash on delivery anywhere in Lebanon. Why Galaxy A57 Slim and tough: 6.9 mm thin and 179 g, with Gorilla Glass Victus+ front and back and an IP68 rating. Camera: 50MP OIS main camera with improved Nightography, 12MP Ultra Wide, 5MP Macro and a 12MP Super HDR front camera. Display: 6.7-inch FHD+ Super AMOLED+, up to 120Hz, with Vision Booster for sunlight. Performance: up to 15% faster CPU and GPU than Galaxy A56 5G, LPDDR5X memory and a 13% larger vapor chamber. Battery: 5,000 mAh (typical) for up to two days, and up to 60% in about 30 minutes with Super Fast Charging 2.0. Awesome Intelligence: Object Eraser, Best Face, Edit suggestion, Auto Trim and Circle to Search with Google on One UI 8.5. Built to last: up to 6 OS upgrades, 6 years of security updates and Samsung Knox Vault. Good to know In the box: Galaxy A57 5G, USB-C to C cable, ejection pin and quick start guide. No charger. SIM: nano-SIM plus eSIM, or dual eSIM. Genuine Samsung, available now at OutGeeked.",
+    "extra": {
+     "tags": [
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "T2",
+   "kind": "page",
+   "url": "https://technodel.net/product/samsung-galaxy-a57-128gb-8gb-ram",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T09:54:38+00:00",
+   "sha256": "cb48172a0604510885415199df41a5811dfddaf97a9f2a5bce4eaccf8955ec51",
+   "excerpt": "Samsung Galaxy A57 128GB 8GB RAM Price in Lebanon\nFlat $4 Fast Delivery across Lebanon\n🔥 Get exclusive daily tech deals before anyone else.Join Channel\nLight\nToday's offerEnds in--:--:--\nPC Builder· build & check compatibilityNEW\nPrice matchFound it cheaper?We'll match it\nBeirutBadaroSourAbbassiyeh\nBlog\nCompare\nCart\nPC Builder\nAll CategoriesBrands\nAudio▾\nMonitors▾\nHardwareComputer parts▾\nLaptops▾\nGaming▾\nNetworking▾\nDeals\nMy AccountOrdersLBP\nHome›Smartphones›Samsung Phones›Samsung Galaxy A57 128GB 8GB RAM\nSAMSUNG ›\nSamsung Galaxy A57 128GB 8GB RAM\n$395\nSamsung Galaxy A57 smartphone with 128GB storage and 8GB RAM, supplied new.\n✓128GB storage\n✓8GB RAM\n✓Samsung Galaxy A57\n✓New condition\n−\n1\n+\n🛒 Add to Cart🤍\nOrder via WhatsApp— Quick & Easy\n●In StockSKU: AZ-9WY3MAWY\n🔕Watch price — get notified on drop🔗\n🛒 Frequently Bought Together\nAnker\nAnker PowerPort III 65W 3-Port GaN II Wall Charger, USB-C Fast Charging, PowerIQ 3.0, PPS Samsung Super Fast Charge\nAccessories\n$34\n$38\nAdd to Cart\nAnker\nAnker Zolo 10000mAh 22.5W Fast Charging Power Bank, Built-In USB-C Cable, ActiveShield 3.0, Pass-Through Charging\nPhone Accessories\n$31\nAdd to Cart\nSign in to write a review\n❓ Common Questions\nReal questions customers ask about this product — delivery, warranty, payments & compatibility.\nIs this product available in Lebanon?▾\nYes — it is available at Technodel with delivery across all of Lebanon: same-day to Beirut, Sour, Tripoli and surroundings, and 1–2 days to every other region.\nWhere does T",
+   "quoted": []
+  },
+  {
+   "obs": "T3",
+   "kind": "page",
+   "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T09:54:39+00:00",
+   "sha256": "94cbd4d2f72d3b79ee35f96a52d7985858285e793795abc0494c5127e13fdf94",
+   "excerpt": "Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax\nSkip to content\nDelivery across Lebanon within 3 days\n+961 70 012 451\nEnglish\nEN\nENEnglish\nعالعربية\nFRFrançais\nSearch products\nSearch with a photo\nLog in\n0\nCart\n0\nitems in cart\nSearch products\nSearch with a photo\nAll categories\nComputers & Office Tech\nComputer Accessories\nLaptops & Computers\nKeyboards, Mice & Webcams\nNetworking & Wi-Fi\nStorage & Memory\nMonitors\nPrinters & Ink\nAll of Computers & Office Tech\nTV, Audio & Cameras\nCameras & Drones\nHeadphones & Earbuds\nSpeakers & Home Audio\nSmart Home & Security\nTVs & Streaming\nAll of TV, Audio & Cameras\nGaming\nConsoles & Games\nControllers & Gaming Accessories\nGaming Chairs & Desks\nAll of Gaming\nPhones & Tablets\nChargers, Cables & Power Banks\nPhone Accessories\nTablets & iPads\nSmart Watches & Wearables\nCases & Screen Protectors\nSmartphones\nphone cooler\nAll of Phones & Tablets\nHome Appliances\nLarge Appliances\nKitchen Appliances\nVacuums & Irons\nHeating & Cooling\nAll of Home Appliances\nStationery & Books\nStationery & Office Supplies\nArt & Crafts\nBooks\nAll of Stationery & Books\nTools, DIY & Power\nHand Tools & Hardware\nPower Tools\nElectrical & Lighting Supplies\nSolar, Batteries & Inverters\nAll of Tools, DIY & Power\nAll categories\nComputers & Office Tech\nComputer Accessories\nLaptops & Computers\nKeyboards, Mice & Webcams\nNetworking & Wi-Fi\nStorage & Memory\nMonitors\nPrinters & Ink\nAll of Computers & Office Tech\nTV, Audio & Cameras\nCameras & Drones\nHeadphones & Earbuds\nSpeakers & Home Audio\nSma",
+   "quoted": []
+  },
+  {
+   "obs": "T4",
+   "kind": "page",
+   "url": "https://www.karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram",
+   "shop_id": "karizma",
+   "observed_at": "2026-12-01T09:54:39+00:00",
+   "sha256": "f303a7a0e1784f76d9b42b83ccdf09577765ff8d2d9eb26f0b1167baf8a96fd2",
+   "excerpt": "Redmi Note 14 Pro 256Gb 8Gb Ram – Karizma Megastore\nSkip to content\nReturns extended to 60 days\nFree shipping on your first order\nHome\nCategories\nCategories\nSmart Phones\nSmart Phones\nApple\nXiaomi\nSamsung\nHonor\nTecno\nInfinix\nGadgets\nGadgets\nWearables\nAudio Devices\nPower & Charging\nGaming Consoles\nGaming Consoles\nConsoles\nGames\nGaming Wheels & Peripherals\nLaptops\nLaptops\nGaming Laptops\nOffice Laptops\nComputer Accessories\nComputer Accessories\nGaming Accessories\nMouse & Keyboards\nConnectivity & Hubs\nStorage & Memory\nMonitors\nHeadphones & Earphones\nWiFi and Networking\nContent Creation\nsoundcore\nPitaka\nAnker\nCases\nContact\nHome\nCategories\nCases\nContact\nLogin\n0\nHome\nCategories\nSmart Phones\nApple\nXiaomi\nSamsung\nHonor\nTecno\nInfinix\nGadgets\nWearables\nAudio Devices\nPower & Charging\nGaming Consoles\nConsoles\nGames\nGaming Wheels & Peripherals\nLaptops\nGaming Laptops\nOffice Laptops\nComputer Accessories\nGaming Accessories\nMouse & Keyboards\nConnectivity & Hubs\nStorage & Memory\nMonitors\nHeadphones & Earphones\nWiFi and Networking\nContent Creation\nsoundcore\nPitaka\nAnker\nCases\nContact\nHome\n/\nRedmi Note 14 Pro 256Gb 8Gb Ram\nXiaomi\nRedmi Note 14 Pro 256Gb 8Gb Ram\n$285.00 USD\n/\nQuantity\nAdd to cart\nPickup available at Karizma Megastore\nUsually ready in 4 hours\nView store information\nNetwork\nTechnology\nGSM / HSPA / LTE\nLaunch\nAnnounced\n2025, January 10\nStatus\nAvailable. Released 2025, January 16\nBody\nDimensions\n162.2 x 74.9 x 8.2 mm (6.39 x 2.95 x 0.32 in)\nWeight\n180 g (6.35 oz)\nBuild\nGlass front (Gori",
+   "quoted": []
+  },
+  {
+   "obs": "P25",
+   "kind": "product",
+   "url": "https://technodel.net/product/xiaomi-redmi-note-14-8gb-256gb-blue-5g-smartphone",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T09:54:39+00:00",
+   "sha256": "7235ab39f68251388a4a66e0cfc505c0950c1f5268cc50ac292e6205a318d646",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Xiaomi Redmi Note 14 8GB/256GB Blue – 5G Price in Lebanon",
+    "url": "https://technodel.net/product/xiaomi-redmi-note-14-8gb-256gb-blue-5g-smartphone",
+    "vendor": "Xiaomi",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T09:54:39+00:00",
+    "variants": [
+     {
+      "variant_id": "AS-Z3854HSE",
+      "title": "Xiaomi Redmi Note 14 8GB/256GB Blue – 5G Smartphone",
+      "options": {},
+      "price": "210.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "AS-Z3854HSE",
+      "url": "https://technodel.net/product/xiaomi-redmi-note-14-8gb-256gb-blue-5g-smartphone",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Xiaomi Redmi Note 14 5G smartphone in blue with 6.67-inch AMOLED display, 108MP camera, 5500mAh battery, 33W charging and 8GB/256GB memory."
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "Samsung Galaxy A36 5G",
+   "seconds": 5.04,
+   "local_s": 0.34,
+   "slowest_live": [
+    [
+     "dr_pc",
+     5.01
+    ],
+    [
+     "beirutic",
+     1.79
+    ],
+    [
+     "phonefinity",
+     0.91
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "mobileleb",
+     "title": "samsung galaxy a36 5g 8gb 128gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a36-5g-8gb-128gb"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung a36 5g 8gb 256gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-a36-5g-8gb-256gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A36 128GB",
+     "price": "285.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a36-128gb/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Samsung Galaxy A36 Price in Lebanon | IT Promax",
+     "price": "325.00",
+     "url": "https://itpromax.store/en/p/samsung-galaxy-a36"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A36",
+     "price": "310.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a36-256gb/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Tab A11 (SM-X135) 8.7\" 5G 64GB 4GB RAM",
+     "price": "160.00",
+     "url": "https://technodel.net/product/samsung-galaxy-tab-a11-sm-x135-8-7-inch-5g-64gb-4gb-ram"
+    },
+    {
+     "shop": "m2",
+     "title": "Samsung Galaxy Tab A11 64GB 4GBRam 5G",
+     "price": "165.00",
+     "url": "https://www.m2.com.lb/shop/computers-tablets/tablets/android-tablet/samsung-galaxy-tab-a11-64gb-4gbram-5g/"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Samsung Galaxy A17 5G",
+     "price": "243.00",
+     "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/"
+    },
+    {
+     "shop": "martix",
+     "title": "Samsung Galaxy A17 5G — Martix Stores Lebanon",
+     "price": "255.00",
+     "url": "https://martixstores.com/products/samsung-galaxy-a17-5g"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy Tab A11+ 5G- 11\"- 6GB- 128GB Storage - Grey",
+     "price": "275.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-tab-a11-5g-11-6gb-128gb-storage-grey"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung Galaxy Tab A11+ 11\" 5G 6/128 | Buy in Lebanon | MT Store Lebanon",
+     "price": "290.00",
+     "url": "https://mtstorelb.com/product/samsung-galaxy-tab-a11-11-5g-6128"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy Tab A11+ 5G",
+     "price": "299.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-tab-a11-5g"
+    },
+    {
+     "shop": "itworks",
+     "title": "Samsung Galaxy Tab A11+ 5G | ITWorks Lebanon",
+     "price": "300.00",
+     "url": "https://shop.itworkslb.net/products/samsung-galaxy-tab-a11-5g-843185"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Samsung Galaxy A27 5G | Lebanon | 961Souq",
+     "price": "340.00",
+     "url": "https://961souq.com/products/samsung-galaxy-a27-5g"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Samsung Galaxy A55 5G",
+     "price": "359.00",
+     "url": "https://istoreplus.me/products/samsung-galaxy-a55-5g"
+    }
+   ]
+  },
+  {
+   "query": "Redmi Note 14 Pro 5G",
+   "seconds": 6.13,
+   "local_s": 0.81,
+   "slowest_live": [
+    [
+     "dr_pc",
+     6.05
+    ],
+    [
+     "beirutic",
+     2.1
+    ],
+    [
+     "phonefinity",
+     1.24
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "gadget_lb",
+     "title": "Xiaomi Redmi Note 14 Pro+ 5G",
+     "price": "399.00",
+     "url": "https://gadgetlb.com/products/xiaomi-redmi-note-14-pro-5g"
+    },
+    {
+     "shop": "itworks",
+     "title": "Xiaomi Redmi Note 14 Pro+ 5G | ITWorks",
+     "price": "421.40",
+     "url": "https://shop.itworkslb.net/products/xiaomi-redmi-note-14-pro-5g"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Redmi Note 14 Pro+ 5G Price in Lebanon | IT Promax",
+     "price": "430.00",
+     "url": "https://itpromax.store/en/p/xiaomi-redmi-note-14-pro-5g-2"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Redmi Note 14 Pro 5G (india)",
+     "price": "320.00",
+     "url": "https://najemstarcall.com/product/redmi-note-14-pro-5g/"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Redmi Note 14 Pro 5G (Global) 512GB – (2 Years Warranty)",
+     "price": "355.00",
+     "url": "https://najemstarcall.com/product/redmi-note-14-pro-5g-global-512gb-2-years-warranty/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Redmi Note 14 Pro 5G Price Lebanon | IT Promax",
+     "price": "375.00",
+     "url": "https://itpromax.store/en/p/xiaomi-redmi-note-14-pro-5g"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Xiaomi Redmi Note 14 8GB/256GB Blue – 5G Smartphone",
+     "price": "195.00",
+     "url": "https://electroslab.com/products/xiaomi-redmi-note-14-8-256gb"
+    },
+    {
+     "shop": "technodel",
+     "title": "Xiaomi Redmi Note 14 8GB/256GB Blue – 5G Smartphone",
+     "price": "210.00",
+     "url": "https://technodel.net/product/xiaomi-redmi-note-14-8gb-256gb-blue-5g-smartphone"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Xiaomi Redmi note 15 pro (5G) phones",
+     "price": "395.00",
+     "url": "https://classic-phones.com/products/xiaomi-14-ultra"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Xiaomi Redmi Note 17 PRO 5G 8/256GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "450.00",
+     "url": "https://mtstorelb.com/product/xiaomi-redmi-note-17-pro-5g-8256gb"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Redmi Note 17 Pro 5G 8GB/256GB",
+     "price": "452.00",
+     "url": "https://outgeeked.net/products/redmi-note-17-pro-5g-8gb-256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Redmi Note 17 PRO 5G 16GB 256GB- 2Y. Warranty - Black",
+     "price": "469.00",
+     "url": "https://abedtahan.com/products/redmi-note-17-pro-5g-16gb-256gb-2y-warranty-black"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Xiaomi Redmi Note 17 Pro 5G - 8GB Ram - 256GB Storage - Black | Lebanon | 961Sou",
+     "price": "469.00",
+     "url": "https://961souq.com/products/xiaomi-redmi-note-17-pro-5g-8gb-ram-256gb-storage"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "xiaomi redmi note 15 pro 5g 24gb 512gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/xiaomi-redmi-note-15-pro-5g-24gb-512gb"
+    },
+    {
+     "shop": "karizma",
+     "title": "Redmi Note 14 Pro 256Gb 8Gb Ram",
+     "price": "285.00",
+     "url": "https://karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram"
+    }
+   ]
+  },
+  {
+   "query": "Google Pixel 8a",
+   "seconds": 6.6,
+   "local_s": 0.48,
+   "slowest_live": [
+    [
+     "dr_pc",
+     6.44
+    ],
+    [
+     "beirutic",
+     2.32
+    ],
+    [
+     "phonefinity",
+     1.27
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "souq_961",
+     "title": "Google Pixel USB-C™ Earbuds | Lebanon | 961Souq",
+     "price": "25.00",
+     "url": "https://961souq.com/products/google-pixel-usb-c-earbuds"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Google Pixel USB-C Earbuds Lebanon | IT Promax",
+     "price": "32.00",
+     "url": "https://itpromax.store/en/p/google-pixel-usb-c-wired-earbuds"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Google Pixel Watch Android Smartwatch with Fitbit Activity Tracking | Fitness an",
+     "price": "65.00",
+     "url": "https://mobileleb.com/products/google-pixel-watch-android-smartwatch-with-fitbit-activity-tracking"
+    },
+    {
+     "shop": "wincell",
+     "title": "Google Pixel Watch 4 – Advanced Smartwatch | Health, Fitness & Smart Connectivit",
+     "price": "85.00",
+     "url": "https://wincell.store/products/google-pixel-watch-4-advanced-smartwatch-health-fitness-smart-connectivity"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Google Pixel Buds A-Series",
+     "price": "90.00",
+     "url": "https://classic-phones.com/products/google-pixel-buds-a-series"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Google Pixel Buds 2a",
+     "price": "135.00",
+     "url": "https://outgeeked.net/products/google-pixel-buds-2a"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Google Pixel 11 Pro XL 256GB Black",
+     "price": "1599.00",
+     "url": "https://abedtahan.com/products/google-pixel-11-pro-xl-256gb-black"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Google Pixel Watch with Fitbit",
+     "price": "60.00",
+     "url": "https://www.macrotronics.net/products/google-pixel-watch-with-fitbit"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Google Pixel Buds 2a",
+     "price": "140.00",
+     "url": "https://najemstarcall.com/product/google-pixel-buds-2a/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Google Pixel Buds A-Series Lebanon - Buy | IT Promax",
+     "price": "110.00",
+     "url": "https://itpromax.store/en/p/google-pixel-buds-a-series"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Google Pixel Buds 2a Wireless Earbuds - Fog | Lebanon | 961Souq",
+     "price": "165.00",
+     "url": "https://961souq.com/products/google-pixel-buds-2a-wireless-earbuds"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Google Pixel 10a",
+     "price": "575.00",
+     "url": "https://outgeeked.net/products/google-pixel-10a"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Google Pixel 11",
+     "price": "999.00",
+     "url": "https://outgeeked.net/products/google-pixel-11"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Google Pixel 9 with Gemini AI - 128GB Storage, Lebanon | Lebanon | 961Souq",
+     "price": "999.00",
+     "url": "https://961souq.com/products/google-pixel-9"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Google pixel buds pro",
+     "price": "140.00",
+     "url": "https://classic-phones.com/products/google-pixel-buds-pro"
+    }
+   ]
+  },
+  {
+   "query": "Nothing Phone 3a",
+   "seconds": 6.99,
+   "local_s": 0.67,
+   "slowest_live": [
+    [
+     "dr_pc",
+     6.76
+    ],
+    [
+     "beirutic",
+     2.62
+    ],
+    [
+     "tech_zone",
+     1.71
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "m2",
+     "title": "Nothing Phone 3a 12GBRAM 256GB",
+     "price": "460.00",
+     "url": "https://www.m2.com.lb/shop/phones-wearables/watches-trackers/smart-watches/nothing-phone-3a-12gbram-256gb/"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Nothing Phone (3a) Lite 5G Smartphone | Lebanon | 961Souq",
+     "price": "450.00",
+     "url": "https://961souq.com/products/nothing-phone-3a-lite"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Nothing Phone (3a) 12GB/256GB",
+     "price": "420.00",
+     "url": "https://outgeeked.net/products/nothing-phone-3a"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Nothing Phone (3a) Pro 12GB/256GB",
+     "price": "490.00",
+     "url": "https://outgeeked.net/products/nothing-phone-3a-pro"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Nothing phones",
+     "price": "455.00",
+     "url": "https://classic-phones.com/products/nothing-phones"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Nothing Ear 3a Noise Cancelling Earbuds",
+     "price": "125.00",
+     "url": "https://najemstarcall.com/product/nothing-ear-3a-earbuds/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "CMF Buds by Nothing, Wireless Bluetooth Earbuds, 42dB Noise Cancelling Earbuds, ",
+     "price": "42.00",
+     "url": "https://mobileleb.com/products/cmf-buds-by-nothing-wireless-bluetooth-earbuds-42db-noise-cancelling"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "CMF Buds 2a by Nothing, Wireless Earbuds 2025 New Active Noise Cancelling 42dB H",
+     "price": "45.00",
+     "url": "https://mobileleb.com/products/cmf-buds-2a-by-nothing-wireless-earbuds-2025-new-active-noise-cancelling-42db-hybrid-anc-bluetooth-headphones"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Wireless ANC Headphones CMF Pro Lebanon | IT Promax",
+     "price": "110.00",
+     "url": "https://itpromax.store/en/p/cmf-headphone-pro-wireless-anc-headphones"
+    },
+    {
+     "shop": "electroslab",
+     "title": "KBPC310 Bridge Rectifier 3A 800V",
+     "price": "0.41",
+     "url": "https://electroslab.com/products/kbpc310-bridge-rectifier-3a-800v"
+    },
+    {
+     "shop": "technodel",
+     "title": "KBPC310 Bridge Rectifier 3A 800V",
+     "price": "0.41",
+     "url": "https://technodel.net/product/kbpc310-bridge-rectifier-3a-800v"
+    },
+    {
+     "shop": "beytech",
+     "title": "S-MARK Q0171-3A – 3 Steps Aluminium Stepladder",
+     "price": "53.00",
+     "url": "https://beytech.com.lb/product/s-mark-q0171-3a-3-steps-aluminium-stepladder/"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Hoco Wireless Headphone P47 | Buy in Lebanon | MT Store Lebanon",
+     "price": "2.50",
+     "url": "https://mtstorelb.com/product/hoco-wireless-headphone-p47"
+    },
+    {
+     "shop": "kaystore",
+     "title": "ISound Earphones",
+     "price": "3.00",
+     "url": "https://kaystore.com/product/isound-earphones-dghp-5721/"
+    },
+    {
+     "shop": "compuone",
+     "title": "EARPHONE",
+     "price": "3.00",
+     "url": "https://compuonelb.com/earphone/"
+    }
+   ]
+  },
+  {
+   "query": "Samsung Galaxy A56 5G",
+   "seconds": 7.12,
+   "local_s": 0.47,
+   "slowest_live": [
+    [
+     "dr_pc",
+     6.85
+    ],
+    [
+     "beirutic",
+     2.9
+    ],
+    [
+     "phonefinity",
+     1.92
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy A56 5G",
+     "price": "365.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung galaxy a56 5g 8gb 128gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a56-5g-8gb-128gb"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung a56 5g 8gb 256gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-a56-5g-8gb-256gb"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung a56 5g 6gb 128gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-a56-5g-6gb-128gb"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A56 BMS Official Warranty",
+     "price": "400.00",
+     "url": "https://karizmamegastore.com/products/samsung-galaxy-a56-256gb-12gb-ram-bms-official-warranty"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Samsung Galaxy A56 price Lebanon | IT Promax",
+     "price": "400.00",
+     "url": "https://itpromax.store/en/p/samsung-galaxy-a56"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A56 128GB",
+     "price": "325.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a56-128gb/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy A56",
+     "price": "389.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a56-5g"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Tab A11 (SM-X135) 8.7\" 5G 64GB 4GB RAM",
+     "price": "160.00",
+     "url": "https://technodel.net/product/samsung-galaxy-tab-a11-sm-x135-8-7-inch-5g-64gb-4gb-ram"
+    },
+    {
+     "shop": "m2",
+     "title": "Samsung Galaxy Tab A11 64GB 4GBRam 5G",
+     "price": "165.00",
+     "url": "https://www.m2.com.lb/shop/computers-tablets/tablets/android-tablet/samsung-galaxy-tab-a11-64gb-4gbram-5g/"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Samsung Galaxy A17 5G",
+     "price": "243.00",
+     "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/"
+    },
+    {
+     "shop": "martix",
+     "title": "Samsung Galaxy A17 5G — Martix Stores Lebanon",
+     "price": "255.00",
+     "url": "https://martixstores.com/products/samsung-galaxy-a17-5g"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy Tab A11+ 5G- 11\"- 6GB- 128GB Storage - Grey",
+     "price": "275.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-tab-a11-5g-11-6gb-128gb-storage-grey"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung Galaxy Tab A11+ 11\" 5G 6/128 | Buy in Lebanon | MT Store Lebanon",
+     "price": "290.00",
+     "url": "https://mtstorelb.com/product/samsung-galaxy-tab-a11-11-5g-6128"
+    },
+    {
+     "shop": "itworks",
+     "title": "Samsung Galaxy Tab A11+ 5G | ITWorks Lebanon",
+     "price": "300.00",
+     "url": "https://shop.itworkslb.net/products/samsung-galaxy-tab-a11-5g-843185"
+    }
+   ]
+  },
+  {
+   "query": "Redmi Note 15 Pro",
+   "seconds": 2.07,
+   "local_s": 0.58,
+   "slowest_live": [
+    [
+     "dr_pc",
+     2.04
+    ],
+    [
+     "beirutic",
+     1.3
+    ],
+    [
+     "afif_itani",
+     0.8
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "classic_phones",
+     "title": "Xiaomi Mi redmi note 15 pro (4G) phones",
+     "price": "310.00",
+     "url": "https://classic-phones.com/products/mi-redmi-note-14-pro"
+    },
+    {
+     "shop": "karizma",
+     "title": "Redmi Note 15 Pro",
+     "price": "320.00",
+     "url": "https://karizmamegastore.com/products/redmi-note-15-pro"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax",
+     "price": "390.00",
+     "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Xiaomi Redmi Note 15 Pro 5G",
+     "price": "395.00",
+     "url": "https://gadgetlb.com/products/xiaomi-redmi-note-15-pro-5g-1"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Redmi Note 15 Pro+ 5G 12GB/512GB",
+     "price": "502.00",
+     "url": "https://outgeeked.net/products/redmi-note-15-pro-plus-5g"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "xiaomi redmi note 15 pro 5g 24gb 512gb",
+     "price": null,
+     "url": "https://mobileleb.com/products/xiaomi-redmi-note-15-pro-5g-24gb-512gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Used Redmi Note 15 Pro",
+     "price": "350.00",
+     "url": "https://najemstarcall.com/product/used-redmi-note-15-pro/"
+    },
+    {
+     "shop": "itworks",
+     "title": "Xiaomi Redmi Note 15 Pro plus 5G | ITWorks Lebanon",
+     "price": "519.40",
+     "url": "https://shop.itworkslb.net/products/xiaomi-redmi-note-15-pro-plus-5g"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Xiaomi Redmi Note 15 Pro Plus 5G 12GB 512GB Blue",
+     "price": "530.00",
+     "url": "https://electroslab.com/products/xiaomi-redmi-phone-note-15-pro-plus-512gb-12gb-ram-blue-5g-2-years-warranty"
+    },
+    {
+     "shop": "technodel",
+     "title": "Xiaomi Redmi Note 15 Pro Plus 5G 12GB 512GB Blue",
+     "price": "530.00",
+     "url": "https://technodel.net/product/xiaomi-redmi-note-15-pro-plus-5g-12gb-512gb-blue"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Xiaomi Redmi note 15 pro (5G) phones",
+     "price": "395.00",
+     "url": "https://classic-phones.com/products/xiaomi-14-ultra"
+    },
+    {
+     "shop": "karizma",
+     "title": "Redmi Note 15 Pro+",
+     "price": "510.00",
+     "url": "https://karizmamegastore.com/products/redmi-note-15-pro-1"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Xiaomi Redmi Note 17 PRO 5G 8/256GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "450.00",
+     "url": "https://mtstorelb.com/product/xiaomi-redmi-note-17-pro-5g-8256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Redmi Note 17 PRO 5G 16GB 256GB- 2Y. Warranty - Black",
+     "price": "469.00",
+     "url": "https://abedtahan.com/products/redmi-note-17-pro-5g-16gb-256gb-2y-warranty-black"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Xiaomi Redmi Note 17 Pro 5G - 8GB Ram - 256GB Storage - Black | Lebanon | 961Sou",
+     "price": "469.00",
+     "url": "https://961souq.com/products/xiaomi-redmi-note-17-pro-5g-8gb-ram-256gb-storage"
+    }
+   ]
+  },
+  {
+   "query": "Samsung Galaxy A57",
+   "seconds": 2.59,
+   "local_s": 0.25,
+   "slowest_live": [
+    [
+     "dr_pc",
+     2.55
+    ],
+    [
+     "beirutic",
+     1.37
+    ],
+    [
+     "phonefinity",
+     0.91
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy A57 128GB 8GB RAM",
+     "price": "395.00",
+     "url": "https://technodel.net/product/samsung-galaxy-a57-128gb-8gb-ram"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Samsung galaxy A57 phones",
+     "price": "399.00",
+     "url": "https://classic-phones.com/products/samsung-galaxy-a57-phones"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy A57",
+     "price": "479.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a57"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A57 8GB/256GB",
+     "price": "479.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a57-8gb-256gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy A57 5G 8GB 256GB",
+     "price": "480.00",
+     "url": "https://najemstarcall.com/product/samsung-a57-8gb-256gb/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Buy Samsung Galaxy A57 in Lebanon | Samsung A57 | IT Promax",
+     "price": "485.00",
+     "url": "https://itpromax.store/en/p/samsung-galaxy-a57"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung Galaxy A57 8/256 | Buy in Lebanon | MT Store Lebanon",
+     "price": "485.00",
+     "url": "https://mtstorelb.com/product/samsung-galaxy-a57-8256"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy A57 5G",
+     "price": "489.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a57-5g"
+    },
+    {
+     "shop": "m2",
+     "title": "Samsung Galaxy A57",
+     "price": "494.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-a57/"
+    },
+    {
+     "shop": "phonefinity",
+     "title": "Samsung Galaxy A57",
+     "price": "495.00",
+     "url": "https://phonefinity.net/products/samsung-galaxy-a57/"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A57",
+     "price": "500.00",
+     "url": "https://karizmamegastore.com/products/samsung-galaxy-a57"
+    },
+    {
+     "shop": "beytech",
+     "title": "Samsung Mobile  Galaxy A57",
+     "price": "500.00",
+     "url": "https://beytech.com.lb/product/samsung-mobile-galaxy-a57/"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Samsung Galaxy A57 5G - Storage: 8GB/256GB | Lebanon | 961Souq",
+     "price": "505.00",
+     "url": "https://961souq.com/products/samsung-galaxy-a57-5g"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Samsung Galaxy A57 – 5G",
+     "price": "533.00",
+     "url": "https://kaystore.com/product/samsung-galaxy-a57-5g/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy A57 256GB 8GB RAM",
+     "price": "460.00",
+     "url": "https://technodel.net/product/samsung-galaxy-a57-256gb-8gb-ram"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261130T105604Z-20de33",
+  "pinned_run": null,
+  "runs": [
+   "20261130T105604Z-20de33",
+   "20261130T115603Z-1ae391",
+   "20261130T165820Z-61ba39",
+   "20261130T194605Z-b78f84",
+   "20261130T200756Z-c82882",
+   "20261130T203902Z-1f6122",
+   "20261130T211055Z-b6fa93",
+   "20261130T212006Z-137a72",
+   "20261130T212908Z-62cde1"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T09:55:54+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+    "search": "catalog"
+   },
+   "outgeeked": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 38.9,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+    "search": "catalog"
+   },
+   "najem_star": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+    "search": "catalog"
+   },
+   "technodel": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 32.2,
+    "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 31.9,
+    "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 31.8,
+    "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 32.1,
+    "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.7,
+    "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+    "search": "catalog"
+   },
+   "compuline": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.6,
+    "sha256": "bc91536a6b91572a1c5cff663da1772fa800ce49636971dcc48681ad98253c7b",
+    "search": "index"
+   },
+   "dr_pc": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.7,
+    "sha256": "677eac518c0c430a6455af654514d0e926b3e23b0542a21d1f467005f68ef525",
+    "search": "live"
+   },
+   "gamma": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 24.2,
+    "sha256": "b663a749347dd59d6547933ef5a990ce7c78ec5ab12a870df45a1ed4d833e3e7",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.6,
+    "sha256": "f7653cc7b90595f31c72ab90e593f60defbc7452dececa06eb860e33ce221f09",
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.7,
+    "sha256": "4479c6a09f88898ceeda4dad9adadb335dab133834bb3c67b957b8a0bef4b3ce",
+    "search": "live"
+   },
+   "afif_itani": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.7,
+    "sha256": "7347f22688681e39619402089fbf16118d7a0c793286274b0397fe45b117c511",
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.5,
+    "sha256": "f438fb0f1560523443ce81a62f3708a375b704b7c68feaef0fb32cef4cdbac79",
+    "search": "index"
+   },
+   "expert_mobile": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.6,
+    "sha256": "a8f0868caf1ad1d8019e115ffdff12d80073533fbfa80dd1a0054e31d19f3765",
+    "search": "index"
+   },
+   "laptops_king": {
+    "run_id": "20261130T194605Z-b78f84",
+    "age_hours": 13.8,
+    "sha256": "4efd658a057eb2bdb0f18bfb2fb295f7793fbbaa9e0b334206c6f88ea1cef5ca",
+    "search": "catalog"
+   },
+   "gadget_lb": {
+    "run_id": "20261130T200756Z-c82882",
+    "age_hours": 13.3,
+    "sha256": "e0cbbe161d5936fc0707657cccbd67768c496b39ae06dd74d3a5afea6846755c",
+    "search": "catalog"
+   }
+  },
+  "no_fresh": [
+   "afif_itani",
+   "as_store",
+   "beirutic",
+   "dr_pc",
+   "expert_mobile",
+   "mt_store_xiaomi",
+   "phonefinity",
+   "primeleb",
+   "tech_zone"
+  ],
+  "trial_skipped": [
+   "adkom",
+   "antoine_online",
+   "bms_samsung_lebanon",
+   "cinegear",
+   "drs_vision",
+   "game_bros_lb",
+   "gamers_stop_lb",
+   "gametricks",
+   "hamdan_electronics",
+   "house_of_excellence",
+   "lordcell",
+   "mobile_x",
+   "mtech",
+   "payless_photo",
+   "pc_station_lb",
+   "phonehub",
+   "sabbagh_tech_shop",
+   "spex"
+  ],
+  "snapshot": null
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [],
+  "covered": true,
+  "answer_now": false
+ },
+ "conversation": [
+  {
+   "role": "buyer",
+   "text": "I need a good phone"
+  },
+  {
+   "role": "assistant",
+   "text": "What’s your budget, and what matters most to you in a phone—camera, battery life, gaming, or everyday use?"
+  },
+  {
+   "role": "buyer",
+   "text": "For photos and WhatsApp, new, under $400"
+  }
+ ]
+}

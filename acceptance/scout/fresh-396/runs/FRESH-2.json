@@ -1,0 +1,2002 @@
+{
+ "run_id": "scout-20261201T095715-e8f3c2",
+ "page_status": "done",
+ "error": null,
+ "turns": [
+  {
+   "role": "buyer",
+   "text": "A 24 inch monitor for my son's homework, under $120"
+  }
+ ],
+ "result": {
+  "run_id": "scout-20261201T095715-e8f3c2",
+  "request": {
+   "text": "A 24 inch monitor for my son's homework, under $120",
+   "run_id": "scout-20261201T095715-e8f3c2",
+   "design": "A"
+  },
+  "status": "offers",
+  "message": "The assistant could not finish its review in time. These related listings were read in this run; check the exact model and options before buying.\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Tech Zone, Phonefinity, DR. PC, Beirutic, Afif Itani.\nSearched in an older catalogue (no fresh one, and the shop has no live search): PrimeLeb, AS Store, MT Store (Xiaomi), Expert Mobile.",
+  "question": null,
+  "offers": [
+   {
+    "tier": "alternative",
+    "shop": "Compuline",
+    "shop_id": "compuline",
+    "title": "ACER MONITOR 24″ B246HL | Compuline Computers & Parts",
+    "variant": "ACER  MONITOR 24″  B246HL",
+    "url": "https://compuline-lb.com/en/computers/product/acer-monitor-24--b246hl-monitors",
+    "price": "70.00",
+    "currency": "USD",
+    "in_stock": true,
+    "condition": "unknown",
+    "identity": "near",
+    "identity_reason": "Not reviewed by the assistant; check the model and options.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": false,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [],
+    "evidence": [
+     {
+      "obs": "P3",
+      "url": "https://compuline-lb.com/en/computers/product/acer-monitor-24--b246hl-monitors",
+      "read": "https://compuline-lb.com/en/computers/product/acer-monitor-24--b246hl-monitors",
+      "source": "schema_org_jsonld",
+      "observed_at": "2026-12-01T09:57:29+00:00",
+      "sha256": "8c98c1c107962ba11f679c90008fdccc785388ebd480be110ef920494eddc1be"
+     }
+    ],
+    "seller_basis": "Compuline: Lebanese shop in the reviewed directory",
+    "downgrades": [],
+    "outside_directory": false
+   },
+   {
+    "tier": "unavailable",
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "LG 24MR400-B (24-inch FullHD Monitor, 100Hz, FreeSync)",
+    "variant": "Default Title",
+    "url": "https://outgeeked.net/products/lg-24mr400?variant=47351131963650",
+    "price": "95.00",
+    "currency": "USD",
+    "in_stock": false,
+    "condition": "unknown",
+    "identity": "near",
+    "identity_reason": "Not reviewed by the assistant; check the model and options.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": false,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [],
+    "evidence": [
+     {
+      "obs": "P4",
+      "url": "https://outgeeked.net/products/lg-24mr400",
+      "read": "https://outgeeked.net/products/lg-24mr400.js",
+      "source": "shopify_product_js",
+      "observed_at": "2026-12-01T09:57:29+00:00",
+      "sha256": "b7e5a43bb78e10aeb49071c482668edc132c089fd1c90b2f21d14da2878280bb"
+     }
+    ],
+    "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+    "downgrades": [],
+    "outside_directory": false
+   },
+   {
+    "tier": "unavailable",
+    "shop": "Macrotronics",
+    "shop_id": "macrotronics",
+    "title": "MSI PRO MP2412 24-inch Full HD 100Hz Business Monitor 9S6-3BA9CH-042",
+    "variant": "Default Title",
+    "url": "https://www.macrotronics.net/products/msi-pro-mp2412-23-8-inch-full-hd-100hz-business-monitor-9s6-3ba9ch-042?variant=52662719709473",
+    "price": "99.90",
+    "currency": "USD",
+    "in_stock": false,
+    "condition": "unknown",
+    "identity": "near",
+    "identity_reason": "Not reviewed by the assistant; check the model and options.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": false,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [],
+    "evidence": [
+     {
+      "obs": "P2",
+      "url": "https://www.macrotronics.net/products/msi-pro-mp2412-23-8-inch-full-hd-100hz-business-monitor-9s6-3ba9ch-042",
+      "read": "https://www.macrotronics.net/products/msi-pro-mp2412-23-8-inch-full-hd-100hz-business-monitor-9s6-3ba9ch-042.js",
+      "source": "shopify_product_js",
+      "observed_at": "2026-12-01T09:57:28+00:00",
+      "sha256": "b4932c133c5fbff737f94e4824c09f6582ae4520f7dd1620f67cbe0667962559"
+     }
+    ],
+    "seller_basis": "Macrotronics: Lebanese shop in the reviewed directory (shop metadata: Ghazir, LB)",
+    "downgrades": [],
+    "outside_directory": false
+   },
+   {
+    "tier": "rejected",
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "MSI PRO MP2412 (24-inch FullHD Monitor, 100Hz, 1ms, Eye-Q Check)",
+    "variant": "Default Title",
+    "url": "https://outgeeked.net/products/msi-pro-mp2412?variant=47351143858434",
+    "price": "121.00",
+    "currency": "USD",
+    "in_stock": true,
+    "condition": "unknown",
+    "identity": "near",
+    "identity_reason": "Not reviewed by the assistant; check the model and options.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": false,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [],
+    "evidence": [
+     {
+      "obs": "P1",
+      "url": "https://outgeeked.net/products/msi-pro-mp2412",
+      "read": "https://outgeeked.net/api/ucp/mcp (search_catalog: msi pro mp2412)",
+      "source": "shopify_catalog",
+      "observed_at": "2026-12-01T09:57:28+00:00",
+      "sha256": "68477696a33af82ae540a99f3627c6e9c9b7cabc5c3239e93ef2a3fa5048c223"
+     }
+    ],
+    "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+    "downgrades": [
+     "over the stated maximum of USD 120.00"
+    ],
+    "outside_directory": false
+   }
+  ],
+  "proposed": [
+   {
+    "obs": "P1",
+    "variant_id": "47351143858434",
+    "identity": "near",
+    "identity_reason": "Not reviewed by the assistant; check the model and options.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   },
+   {
+    "obs": "P2",
+    "variant_id": "52662719709473",
+    "identity": "near",
+    "identity_reason": "Not reviewed by the assistant; check the model and options.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   },
+   {
+    "obs": "P3",
+    "variant_id": "1609-MONI--B246HL",
+    "identity": "near",
+    "identity_reason": "Not reviewed by the assistant; check the model and options.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   },
+   {
+    "obs": "P4",
+    "variant_id": "47351131963650",
+    "identity": "near",
+    "identity_reason": "Not reviewed by the assistant; check the model and options.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   }
+  ],
+  "turns": [
+   {
+    "turn": 1,
+    "notes": "Search for 24-inch-class Full HD monitors suitable for homework, with a strict listed-price ceiling below $120.",
+    "at_s": 6.4,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "LG 24MR400"
+     },
+     {
+      "tool": "search",
+      "query": "Samsung S24C310"
+     },
+     {
+      "tool": "search",
+      "query": "MSI PRO MP2412"
+     },
+     {
+      "tool": "search",
+      "query": "AOC 24B2XH"
+     },
+     {
+      "tool": "search",
+      "query": "24 inch monitor"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "notes": "Verify the strongest in-stock leads from different shops, prioritizing clear new-condition evidence and practical specs for homework.",
+    "at_s": 24.5,
+    "calls": [
+     {
+      "tool": "open",
+      "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch"
+     },
+     {
+      "tool": "open",
+      "url": "https://ifixlb.com/product/msi-pro-mp242l-24-full-hd-ips-monitor-100hz-1ms-mprt/"
+     },
+     {
+      "tool": "open",
+      "url": "https://www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb"
+     },
+     {
+      "tool": "open",
+      "url": "https://sbeitycomputer.com/product/aoc-24b31h-23-8-fhd-ips-monitor-120hz/"
+     }
+    ]
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search",
+    "ms": 6444,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 6502,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 8227,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 8810,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 9231,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "open",
+    "ms": 574,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "open",
+    "ms": 658,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "open",
+    "ms": 741,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "open",
+    "ms": 906,
+    "ok": true,
+    "error": null
+   }
+  ],
+  "model_calls": [
+   {
+    "turn": 1,
+    "attempt": 1,
+    "status": "completed",
+    "ms": 6360,
+    "usage": {
+     "actual_usd": "0.0051655",
+     "reserved_usd": "0.2900000",
+     "billing": "known",
+     "tokens": {
+      "input_tokens": 3958,
+      "output_tokens": 168,
+      "total_tokens": 4126
+     },
+     "latency_ms": 6175,
+     "actual_model": "openai/gpt-6.2-sol",
+     "serving_provider": "OpenAI"
+    },
+    "must_finish": false
+   },
+   {
+    "turn": 2,
+    "attempt": 1,
+    "status": "completed",
+    "ms": 8863,
+    "usage": {
+     "actual_usd": "0.028663",
+     "reserved_usd": "0.2900000",
+     "billing": "known",
+     "tokens": {
+      "input_tokens": 13089,
+      "output_tokens": 235,
+      "total_tokens": 13324
+     },
+     "latency_ms": 8685,
+     "actual_model": "openai/gpt-6.2-sol",
+     "serving_provider": "OpenAI"
+    },
+    "must_finish": false
+   },
+   {
+    "turn": 3,
+    "attempt": 1,
+    "status": "timeout",
+    "ms": 25080,
+    "usage": {
+     "actual_usd": null,
+     "reserved_usd": "0.2900000",
+     "billing": "unknown",
+     "tokens": null,
+     "latency_ms": 24919,
+     "actual_model": null,
+     "serving_provider": null
+    },
+    "must_finish": false
+   },
+   {
+    "turn": 3,
+    "attempt": 2,
+    "status": "timeout",
+    "ms": 25079,
+    "usage": {
+     "actual_usd": null,
+     "reserved_usd": "0.2900000",
+     "billing": "unknown",
+     "tokens": null,
+     "latency_ms": 24917,
+     "actual_model": null,
+     "serving_provider": null
+    },
+    "must_finish": false
+   },
+   {
+    "turn": 3,
+    "attempt": 1,
+    "status": "timeout",
+    "ms": 25083,
+    "usage": {
+     "actual_usd": null,
+     "reserved_usd": "0.2900000",
+     "billing": "unknown",
+     "tokens": null,
+     "latency_ms": 24919,
+     "actual_model": null,
+     "serving_provider": null
+    },
+    "must_finish": true
+   }
+  ],
+  "retailer_requests": 45,
+  "seconds": 100.7,
+  "spend": {
+   "settled_usd": "0.0338285",
+   "uncertain_usd": "0.8700000",
+   "model_calls": 5,
+   "ledger_job": "scout-20261201T095715-e8f3c2"
+  },
+  "fallback": true,
+  "warnings": [
+   "The model did not finish; the answer lists related listings read in this run."
+  ],
+  "prompt_version": "scout-4",
+  "observations": [
+   {
+    "obs": "P1",
+    "kind": "product",
+    "url": "https://outgeeked.net/products/msi-pro-mp2412",
+    "shop_id": "outgeeked",
+    "observed_at": "2026-12-01T09:57:28+00:00",
+    "sha256": "68477696a33af82ae540a99f3627c6e9c9b7cabc5c3239e93ef2a3fa5048c223",
+    "product": {
+     "shop": "OutGeeked",
+     "shop_id": "outgeeked",
+     "title": "MSI PRO MP2412 (24-inch FullHD Monitor, 100Hz, 1ms, Eye-Q Check)",
+     "url": "https://outgeeked.net/products/msi-pro-mp2412",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:57:28+00:00",
+     "variants": [
+      {
+       "variant_id": "47351143858434",
+       "title": "Default Title",
+       "options": {
+        "Title": "Default Title"
+       },
+       "price": "121.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "OG-STK-5413",
+       "url": "https://outgeeked.net/products/msi-pro-mp2412?variant=47351143858434"
+      }
+     ],
+     "description": "Perfect 23.8” screen size for the programming, coding & website design workspace TÜV certified anti-flicker, less blue light display protects your eyesight and keeps your eyes healthy 100 Hz refresh rate & 1ms (MPRT) response time provides a better viewing experience Key Specifications Enjoy the vivid brightness and darkness with a 4000:1 contrast ratio Standard VESA mountable design Buy the MSI PRO MP2412 (24-inch FullHD Monitor, 100Hz, 1ms, Eye-Q Check) online in Lebanon at OutGeeked. We offer the best price on MSI laptop products in Lebanon, with fast delivery across Beirut and nationwide. Enjoy cash on delivery, authentic warranty, and hassle-free 10-day returns. OutGeeked is Lebanon's trusted electronics store. Compare models and current prices in our MSI Desktop Monitors collection.",
+     "extra": {
+      "tags": [
+       "Desktop Monitor"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P2",
+    "kind": "product",
+    "url": "https://www.macrotronics.net/products/msi-pro-mp2412-23-8-inch-full-hd-100hz-business-monitor-9s6-3ba9ch-042",
+    "shop_id": "macrotronics",
+    "observed_at": "2026-12-01T09:57:28+00:00",
+    "sha256": "b4932c133c5fbff737f94e4824c09f6582ae4520f7dd1620f67cbe0667962559",
+    "product": {
+     "shop": "Macrotronics",
+     "shop_id": "macrotronics",
+     "title": "MSI PRO MP2412 24-inch Full HD 100Hz Business Monitor 9S6-3BA9CH-042",
+     "url": "https://www.macrotronics.net/products/msi-pro-mp2412-23-8-inch-full-hd-100hz-business-monitor-9s6-3ba9ch-042",
+     "vendor": "MSI",
+     "product_type": "Computer Monitors",
+     "condition": null,
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T09:57:28+00:00",
+     "variants": [
+      {
+       "variant_id": "52662719709473",
+       "title": "Default Title",
+       "options": {
+        "Title": "Default Title"
+       },
+       "price": "99.90",
+       "compare_at": null,
+       "currency": "USD",
+       "available": false,
+       "stock_text": null,
+       "sku": "1007627",
+       "url": "https://www.macrotronics.net/products/msi-pro-mp2412-23-8-inch-full-hd-100hz-business-monitor-9s6-3ba9ch-042?variant=52662719709473"
+      }
+     ],
+     "description": "Key Specifications\nScreen Size: 23.8 inches (24\" class)\nResolution: Full HD (1920 × 1080)\nPanel Type: VA panel\nRefresh Rate: 100 Hz\nResponse Time: 1 ms MPRT / 4 ms GTG\nBrightness: 250 nits\nContrast Ratio: 4000:1\nViewing Angles: 178° / 178°\nAnti-glare screen: Yes\nConnectivity\n1 × HDMI 1.4b\n1 × DisplayPort 1.2a\nFeatures\nMSI Eye Care (Anti-Flicker + Less Blue Light)\nEye-Q Check reminders\nMSI Display Kit software support\nVESA mount compatible (75 × 75 mm)\nTilt adjustment (-5° to +20°)\nFrameless design on 3 sides\nSmartphone holder integrated in stand",
+     "extra": {
+      "tags": [
+       "For businesses",
+       "Warranty: 1-year",
+       "Warranty: 2-year"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P3",
+    "kind": "product",
+    "url": "https://compuline-lb.com/en/computers/product/acer-monitor-24--b246hl-monitors",
+    "shop_id": "compuline",
+    "observed_at": "2026-12-01T09:57:29+00:00",
+    "sha256": "8c98c1c107962ba11f679c90008fdccc785388ebd480be110ef920494eddc1be",
+    "product": {
+     "shop": "Compuline",
+     "shop_id": "compuline",
+     "title": "ACER MONITOR 24″ B246HL | Compuline Computers & Parts",
+     "url": "https://compuline-lb.com/en/computers/product/acer-monitor-24--b246hl-monitors",
+     "vendor": "ACER",
+     "product_type": null,
+     "condition": null,
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T09:57:29+00:00",
+     "variants": [
+      {
+       "variant_id": "1609-MONI--B246HL",
+       "title": "ACER  MONITOR 24″  B246HL",
+       "options": {},
+       "price": "70.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "InStock",
+       "sku": "1609-MONI--B246HL",
+       "url": "https://compuline-lb.com/en/computers/product/acer-monitor-24--b246hl-monitors"
+      }
+     ],
+     "description": "Description BRAND: ACER MODEL NUMBER: 32GN50R SIZE: 24″ RESOLUTION: FHD RESPONSE TIME: 5MS REFRESH RATE: 60HZ PANEL TYPE: TN OTHERS: ADJUSTABLE STAND"
+    }
+   },
+   {
+    "obs": "P4",
+    "kind": "product",
+    "url": "https://outgeeked.net/products/lg-24mr400",
+    "shop_id": "outgeeked",
+    "observed_at": "2026-12-01T09:57:29+00:00",
+    "sha256": "b7e5a43bb78e10aeb49071c482668edc132c089fd1c90b2f21d14da2878280bb",
+    "product": {
+     "shop": "OutGeeked",
+     "shop_id": "outgeeked",
+     "title": "LG 24MR400-B (24-inch FullHD Monitor, 100Hz, FreeSync)",
+     "url": "https://outgeeked.net/products/lg-24mr400",
+     "vendor": "LG",
+     "product_type": "",
+     "condition": null,
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T09:57:29+00:00",
+     "variants": [
+      {
+       "variant_id": "47351131963650",
+       "title": "Default Title",
+       "options": {
+        "Title": "Default Title"
+       },
+       "price": "95.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": false,
+       "stock_text": null,
+       "sku": "OG-STK-5392",
+       "url": "https://outgeeked.net/products/lg-24mr400?variant=47351131963650"
+      }
+     ],
+     "description": "Dynamic Action Sync & Black Stabilizer\nKey Specifications\n24\" FHD (1920 x 1080) IPS Display\n100Hz Refresh Rate & AMD FreeSync™\nReader Mode & Flicker Safe\nOnScreen Control & Auto Input Switch\n3-Side Virtually Borderless Display\nBuy the LG 24MR400-B (24-inch FullHD Monitor, 100Hz, FreeSync) online in Lebanon at OutGeeked. We offer the best price on LG electronics products in Lebanon, with fast delivery across Beirut and nationwide. Enjoy cash on delivery, authentic warranty, and hassle-free 10-day returns. OutGeeked is Lebanon's trusted electronics store.\nCompare models and current prices in our LG Desktop Monitors collection.",
+     "extra": {
+      "tags": [
+       "Desktop Monitor"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P5",
+    "kind": "product",
+    "url": "https://laptopsking.com/products/ergoflex-monitor-24-fhd-75hz-new",
+    "shop_id": "laptops_king",
+    "observed_at": "2026-12-01T09:57:29+00:00",
+    "sha256": "a539dbf18082f81c82294d46f632953dfccb0867f1d83721865674c8c2ee37a5",
+    "product": {
+     "shop": "Laptops King",
+     "shop_id": "laptops_king",
+     "title": "ERGOFLEX / Magnum  Monitor 24\" FHD 75Hz (New)",
+     "url": "https://laptopsking.com/products/ergoflex-monitor-24-fhd-75hz-new",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:57:29+00:00",
+     "variants": [
+      {
+       "variant_id": "48463193931959",
+       "title": "Default Title",
+       "options": {
+        "Title": "Default Title"
+       },
+       "price": "59.00",
+       "compare_at": "79.00",
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "60201005",
+       "url": "https://laptopsking.com/products/ergoflex-monitor-24-fhd-75hz-new?variant=48463193931959"
+      }
+     ],
+     "description": "Product Overview This monitor is designed for clear visuals with 24\" FHD. It is a good fit for anyone who need a monitor for gaming, work, or daily use. Key Features Available sizes: 24\" FHD resolution with 75Hz refresh rate Zero-frame design with low blue light Best For Good for home, office, or study setups that need a clear external display. Specifications Brand: Magnum Display: 24\" FHD Refresh Rate: 75Hz Condition: New",
+     "extra": {
+      "tags": [
+       "business",
+       "In-store",
+       "New",
+       "resync-test"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P6",
+    "kind": "product",
+    "url": "https://shop.itworkslb.net/products/samsung-24-led-ips-monitor-ls24c310eamxzn-754098",
+    "shop_id": "itworks",
+    "observed_at": "2026-12-01T09:57:29+00:00",
+    "sha256": "e26d7248f29542138d6f0b839da3f8d649ebd819d9abf9d3670e7ca2b533d48b",
+    "product": {
+     "shop": "ITWorks Lebanon",
+     "shop_id": "itworks",
+     "title": "Samsung 24’’ LED IPS Monitor LS24C310EAMXZN | ITWorks Lebanon",
+     "url": "https://shop.itworkslb.net/products/samsung-24-led-ips-monitor-ls24c310eamxzn-754098",
+     "vendor": "Samsung",
+     "product_type": null,
+     "condition": "NewCondition",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T09:57:29+00:00",
+     "variants": [
+      {
+       "variant_id": "offer-0",
+       "title": "Samsung 24’’ LED IPS Monitor LS24C310EAMXZN",
+       "options": {},
+       "price": "113.68",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "InStock",
+       "sku": null,
+       "url": "https://shop.itworkslb.net/products/samsung-24-led-ips-monitor-ls24c310eamxzn-754098",
+       "condition": "NewCondition"
+      }
+     ],
+     "description": "Samsung’s LS24C310EAMXZN is a 24‑inch LED IPS monitor designed for clear, sharp visuals. With a full‑HD 1920×1080 resolution and a 75 Hz refresh rate, it delivers smooth motion for everyday use. The 5 ms GTG response time keeps images crisp, while the single HDMI port offers straightforward connectivity to a laptop or desktop. This monitor is ideal for users who need a reliable, high‑refresh display for work or casual entertainment."
+    }
+   },
+   {
+    "obs": "P7",
+    "kind": "product",
+    "url": "https://sbeitycomputer.com/product/acer-monitor-b246hl-24/",
+    "shop_id": "sbeity",
+    "observed_at": "2026-12-01T09:57:30+00:00",
+    "sha256": "f0eb7a202845403266d0370697d5a0bc872992fa4c3197e51d35542f40dd2aa2",
+    "product": {
+     "shop": "Sbeity Computer",
+     "shop_id": "sbeity",
+     "title": "ACER MONITOR B246HL – 24″",
+     "url": "https://sbeitycomputer.com/product/acer-monitor-b246hl-24/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T09:57:30+00:00",
+     "variants": [
+      {
+       "variant_id": "6609",
+       "title": "ACER MONITOR B246HL – 24″",
+       "options": {},
+       "price": "50.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "1130",
+       "url": "https://sbeitycomputer.com/product/acer-monitor-b246hl-24/"
+      }
+     ],
+     "description": "ACER MONITOR B246HL – 24″\nBRAND: ACER\nMODEL NUMBER: 32GN50R\nCONDITION: REFURBISHED\nSIZE: 24″\nRESOLUTION: FHD\nRESPONSE TIME: 5MS\nREFRESH RATE: 60HZ\nPANEL TYPE: TN\nOTHERS: ADJUSTABLE STAND"
+    }
+   },
+   {
+    "obs": "P8",
+    "kind": "product",
+    "url": "https://mobileleb.com/products/samsung-24-essential-monitor-s3-s31c-ls24c310eamxzn",
+    "shop_id": "mobileleb",
+    "observed_at": "2026-12-01T09:57:30+00:00",
+    "sha256": "b16211670cdc5fb5e8111b0001c879612d62e4d78969ce9409d5f778e680bdbf",
+    "product": {
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "title": "Samsung, 24\" Essential Monitor S3 S31C - LS24C310EAMXZN",
+     "url": "https://mobileleb.com/products/samsung-24-essential-monitor-s3-s31c-ls24c310eamxzn",
+     "vendor": "Samsung",
+     "product_type": "Video",
+     "condition": null,
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T09:57:30+00:00",
+     "variants": [
+      {
+       "variant_id": "41707739185284",
+       "title": "Black / Brand New / 1 Year",
+       "options": {
+        "Color": "Black",
+        "Product Condition": "Brand New",
+        "Warranty Validity": "1 Year"
+       },
+       "price": null,
+       "compare_at": null,
+       "currency": "USD",
+       "available": false,
+       "stock_text": null,
+       "sku": "LS24C310EAMXZN",
+       "url": "https://mobileleb.com/products/samsung-24-essential-monitor-s3-s31c-ls24c310eamxzn?variant=41707739185284",
+       "condition": "Brand New"
+      }
+     ],
+     "description": "Display\nScreen Size (Class): 24\nFlat / Curved: Flat\nActive Display Size (HxV) (mm): 527.04 x 296.46\nAspect Ratio: 16:9\nPanel Type: IPS\nBrightness (Typical): 250\nBrightness (Min): 200\nContrast Ratio Static: 1000:1(Typical)\nResolution: 1,920 x 1,080\nResponse Time: 5 (GTG）\nViewing Angle (H/V): 178°/178°\nColor Supported: Max 16.7M\nColor Gamut (NTSC 1976): 72% (CIE 1931)\nRefresh Rate: Max 75Hz\nGeneral Feature\nEco Saving Plus: Yes\nEye Saver Mode: Yes\nFlicker Free: Yes\nGame Mode: Yes\nImage Size: Yes\nWindows Certification: Windows 10\nFreeSync: Yes\nInterface\nD-Sub: 1\nDisplay Port Out Version: No\nHDMI: 1\nHDMI Version: 1.4\nHDCP Version (HDMI): 1.2\nUSB Hub Version: No\nUSB-C Charging Power: No\nOperation Conditions\nTemperature: 10~40 ℃\nHumidity: 10~80, Non-condensing\nDesign\nStand Type: SIMPLE\nTilt: -2.0°(-1.0°/+2.0°)~20.0°(±2.0°)\nWall Mount (mm): 100.0 x 100.0\nEco\nEnergy Efficiency Class: B\nRecycled Plastic: 20.6 %\nPower\nPower Supply: AC 100~240V\nPower Consumption (Max): 25W\nPower Consumption (Typ): 20.0 W\nPower Consumption (DPMS, W): 0.50\nPower Consumption (Off Mode, W): 0.30\nPower Consumption (Yearly): 29 kWh/year\nType: External Adaptor\nDimension\nSet Dimension with Stand (WxHxD, mm): 539.5 x 422.8 x 217.4\nSet Dimension without Stand (WxHxD, mm): 539.5 x 322.8 x 41.2\nPackage Dimension (WxHxD, mm): 607.0 x 147.0 x 380.0\nWeight\nSet Weight with Stand: 2.8\nSet weight without Stand: 2.4\nPackage Weight: 4.3\nAccessory\nPower Cable Length (m): 1.5\nHDMI Cable: Yes\nCertification and Compliance\nPanto",
+     "extra": {
+      "tags": [
+       "Computer Monitors",
+       "monitors menu tag",
+       "Samsung Monitors"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P9",
+    "kind": "product",
+    "url": "https://safalb.com/product-lg-24mr400-b-24-full-hd-100hz-computer-monitor-1285",
+    "shop_id": "safa",
+    "observed_at": "2026-12-01T09:57:30+00:00",
+    "sha256": "c648c604a9962b0ea929615720da155a84a9744e47a2f89c9c91760471f3b4f7",
+    "product": {
+     "shop": "Safa Computers",
+     "shop_id": "safa",
+     "title": "LG 24MR400-B 24\" Full HD 100Hz Computer Monitor | Safa Computers",
+     "url": "https://safalb.com/product-lg-24mr400-b-24-full-hd-100hz-computer-monitor-1285",
+     "vendor": "LG",
+     "product_type": null,
+     "condition": null,
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T09:57:30+00:00",
+     "variants": [
+      {
+       "variant_id": "004280",
+       "title": "LG 24MR400-B 24\" Full HD 100Hz Computer Monitor",
+       "options": {},
+       "price": "86.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": false,
+       "stock_text": "OutOfStock",
+       "sku": "004280",
+       "url": "https://safalb.com/product-lg-24mr400-b-24-full-hd-100hz-computer-monitor-1285"
+      }
+     ],
+     "description": "View product details, availability, pricing, and support options from Safa Computers."
+    }
+   },
+   {
+    "obs": "P10",
+    "kind": "product",
+    "url": "https://mobileleb.com/products/samsung-ls24c310eam-essential-monitor-s3-24-inch-fhd",
+    "shop_id": "mobileleb",
+    "observed_at": "2026-12-01T09:57:30+00:00",
+    "sha256": "6f8da7ae82d52bbe8109d28b6ead69fd37fac5d82753e094abdbd92eacbac7de",
+    "product": {
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "title": "Samsung LS24C310EAM Essential Monitor S3 24-inch FHD",
+     "url": "https://mobileleb.com/products/samsung-ls24c310eam-essential-monitor-s3-24-inch-fhd",
+     "vendor": "Samsung",
+     "product_type": "Video",
+     "condition": null,
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T09:57:30+00:00",
+     "variants": [
+      {
+       "variant_id": "50549850669188",
+       "title": "Brand New / 1 Year",
+       "options": {
+        "Product Condition": "Brand New",
+        "Warranty Validity": "1 Year"
+       },
+       "price": null,
+       "compare_at": null,
+       "currency": "USD",
+       "available": false,
+       "stock_text": null,
+       "sku": "8806094769425",
+       "url": "https://mobileleb.com/products/samsung-ls24c310eam-essential-monitor-s3-24-inch-fhd?variant=50549850669188",
+       "condition": "Brand New"
+      }
+     ],
+     "description": "Samsung Essential Monitor S3 | Borderless Design | IPS Panel | AMD FreeSync | Wide Angle | Eye Saver mode & Flicker Free, 24 Inch, 75 Hz, Full HD (1920x1080), 1 HDMI",
+     "extra": {
+      "tags": [
+       "Computer Monitors",
+       "monitors menu tag",
+       "Samsung Monitors"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P11",
+    "kind": "product",
+    "url": "https://mobileleb.com/products/lg-24mr400-b-24-inch-fhd-1920-x-1080-computer-monitor-ips-amd-freesync-100hz",
+    "shop_id": "mobileleb",
+    "observed_at": "2026-12-01T09:57:31+00:00",
+    "sha256": "12b82ac36f2ecd3f7e4f6fcb17c7e32539e2dcb15bd07efc48a660f75e2ef191",
+    "product": {
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "title": "LG 24MR400-B 24-inch FHD (1920 x 1080) Computer Monitor, IPS, AMD FreeSync, 100Hz, 3-Side Borderless Design, Reader Mode, Smart Energy Saving, OnScreen Control, HDMI, D-Sub",
+     "url": "https://mobileleb.com/products/lg-24mr400-b-24-inch-fhd-1920-x-1080-computer-monitor-ips-amd-freesync-100hz",
+     "vendor": "LG",
+     "product_type": "Video",
+     "condition": null,
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T09:57:31+00:00",
+     "variants": [
+      {
+       "variant_id": "44601464881284",
+       "title": "Black / Brand New / 3 Years",
+       "options": {
+        "Color": "Black",
+        "Product Condition": "Brand New",
+        "Warranty Validity": "3 Years"
+       },
+       "price": null,
+       "compare_at": null,
+       "currency": "USD",
+       "available": false,
+       "stock_text": null,
+       "sku": "24MR400-B",
+       "url": "https://mobileleb.com/products/lg-24mr400-b-24-inch-fhd-1920-x-1080-computer-monitor-ips-amd-freesync-100hz?variant=44601464881284",
+       "condition": "Brand New"
+      }
+     ],
+     "description": "IPS Full HD Display - See the quick response of an IPS Display. At 1920x1080 resolution, LG's FHD IPS Display features vibrant color and clarity at wide angles. Work through your projects with ease and efficiency.\nReader Mode - Watch your monitor for longer periods of time. Reader Mode provides optimal conditions for reading by reducing blue light.\nErgonomic Design - The ergonomic stand makes it easy to flexibly adjust the tilt of the screen in the optimal position for you.\nOnScreen Control - You can customize the workspace by splitting the display or adjusting basic monitor options with just a few mouse clicks.\nAMD FreeSync - Gamers can experience seamless, fluid movement in high resolution and fast-paced games\nDynamic Action Sync - Get a pro-level experience with the closest thing to real-time gaming. Dynamic Action Sync elevates your gameplay so you can respond every moment of the action with reduced input tag and unbelievable performance.\nBlack Stabilizer - Light up your gameplay with enhanced vision. Black Stabilizer brightens dark scenes to give you an advantage over the competition—even when they’re hiding in the shadows.\nCrosshair - Crosshair offers an accuracy advantage with center-display crosshairs that provide enhanced vision and precision for increased accuracy in first-person shooter games.",
+     "extra": {
+      "tags": [
+       "Computer Monitors",
+       "lg monitors",
+       "monitors menu tag"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P12",
+    "kind": "product",
+    "url": "https://sbeitycomputer.com/product/aoc-24b31h-23-8-fhd-ips-monitor-120hz/",
+    "shop_id": "sbeity",
+    "observed_at": "2026-12-01T09:57:40+00:00",
+    "sha256": "d703132bda3c70499d7892820ebf32522c60cd7db33896bb393c0cc3e8114a5d",
+    "product": {
+     "shop": "Sbeity Computer",
+     "shop_id": "sbeity",
+     "title": "AOC 24B31H – 23.8″ FHD IPS Monitor – 120Hz",
+     "url": "https://sbeitycomputer.com/product/aoc-24b31h-23-8-fhd-ips-monitor-120hz/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T09:57:40+00:00",
+     "variants": [
+      {
+       "variant_id": "26022",
+       "title": "AOC 24B31H – 23.8″ FHD IPS Monitor – 120Hz",
+       "options": {},
+       "price": "86.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "3796",
+       "url": "https://sbeitycomputer.com/product/aoc-24b31h-23-8-fhd-ips-monitor-120hz/"
+      }
+     ],
+     "description": "AOC 24B31H – 23.8″ FHD IPS Monitor – 120Hz\nAOC 24B31H – 23.8″ FHD IPS Monitor\nScreen Size: 23.8″ (24″)\nPanel Type: IPS\nResolution: Full HD (1920 × 1080)\nRefresh Rate: 120Hz\nResponse Time: 1ms (MPRT)\nBrightness: 300 cd/m²\nContrast Ratio: 1500:1\nAspect Ratio: 16:9\nConnectivity: 1× HDMI 1.4, 1× VGA\nFeatures: Adaptive Sync, Anti-Glare, Flicker-Free & Low Blue Light\nPower Consumption: 17W (Typical)\nColor: Black\nWarranty: 1 Year"
+    }
+   },
+   {
+    "obs": "P13",
+    "kind": "product",
+    "url": "https://www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb",
+    "shop_id": "lebanon_stores",
+    "observed_at": "2026-12-01T09:57:40+00:00",
+    "sha256": "21c3beb12f055bd7d76ba581b36062e115b7e8ec21f50cb6e644d4d59a59b376",
+    "product": {
+     "shop": "Lebanon Stores",
+     "shop_id": "lebanon_stores",
+     "title": "LG 24U411A-B 24″ FHD IPS Monitor | Fast & Vivid",
+     "url": "https://www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb",
+     "vendor": "LG",
+     "product_type": null,
+     "condition": "NewCondition",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T09:57:40+00:00",
+     "variants": [
+      {
+       "variant_id": "offer-0",
+       "title": "LG 24U411A-B 24″ FHD IPS Monitor | 120Hz | HDR10 | 1ms MBR | 99% sRGB",
+       "options": {},
+       "price": "99.99",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "InStock",
+       "sku": null,
+       "url": "www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb",
+       "condition": "NewCondition"
+      }
+     ],
+     "description": "The LG 24U411A-B is a high-performance 24-inch Full HD monitor designed for smooth productivity, entertainment, and casual gaming. Featuring an IPS panel, it delivers accurate color reproduction, wide viewing angles, and 99% sRGB coverage for vivid and consistent visuals.\r\n\r\nWith a 120Hz refresh rate and 1ms Motion Blur Reduction (MBR), this monitor provides fluid motion and reduced blur for fast-moving content. Support for HDR10 enhances contrast and image detail, while HDMI 2.0 connectivity ensures compatibility with modern devices. The tilt-adjustable stand and slim, virtually borderless design offer ergonomic comfort and a clean, modern look ideal for multi-monitor setups.\r\n\r\nKey Features\r\n\r\n24″ Full HD (1920 × 1080) IPS display\r\n\r\n120Hz refresh rate for smooth visuals\r\n\r\n1ms MBR for reduced motion blur\r\n\r\nHDR10 support for enhanced contrast\r\n\r\n99% sRGB color accuracy\r\n\r\nHDMI 2.0 connectivity\r\n\r\nTilt-adjustable stand\r\n\r\nSlim, virtually borderless design"
+    }
+   },
+   {
+    "obs": "P14",
+    "kind": "product",
+    "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch",
+    "shop_id": "electroslab",
+    "observed_at": "2026-12-01T09:57:40+00:00",
+    "sha256": "ff19f885f5cd950d7151d0ac9e6cce432c5248075152766f1a729b74b2c6cb6d",
+    "product": {
+     "shop": "Electroslab",
+     "shop_id": "electroslab",
+     "title": "Brand New MINIFIRE MF24X3 24-Inch Monitor | FHD IPS | 100Hz | HDMI & USB-C",
+     "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:57:40+00:00",
+     "variants": [
+      {
+       "variant_id": "47419537817767",
+       "title": "Default Title",
+       "options": {
+        "Title": "Default Title"
+       },
+       "price": "90.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "01-1-1-4252.001",
+       "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch?variant=47419537817767"
+      }
+     ],
+     "description": "The Brand New MINIFIRE MF24X3 24-Inch Monitor combines a sharp Full HD IPS display with a smooth 100Hz refresh rate, making it a versatile choice for work, study, entertainment, and everyday computing. The IPS panel provides consistent image quality and wide viewing angles for a comfortable desktop experience. Featuring both HDMI and USB-C connectivity, the MF24X3 offers flexible connection options for compatible laptops, desktop computers, and other devices. Its compact 24-inch size makes it especially suitable for home offices, study spaces, professional workstations, and multimedia setups. Key Features Brand: MINIFIRE Model: MF24X3 Condition: Brand New Product: Monitor Screen Size: 24 inches Resolution: Full HD (FHD) Panel Type: IPS Refresh Rate: 100Hz Connectivity: HDMI & USB-C Smooth 100Hz visual performance IPS technology for wide viewing angles Clear Full HD image quality Compact size for desktop workspaces Suitable for work, study, multimedia, and casual gaming Compatible with supported laptops and desktop computers Why Choose This Product? 24-inch Full HD IPS display Smooth 100Hz refresh rate USB-C connectivity for compatible devices HDMI support for flexible connections IPS panel for consistent visuals and viewing angles Excellent size for home and office desks Brand New condition"
+    }
+   },
+   {
+    "obs": "P15",
+    "kind": "product",
+    "url": "https://ifixlb.com/product/msi-pro-mp242l-24-full-hd-ips-monitor-100hz-1ms-mprt/",
+    "shop_id": "ifixlb",
+    "observed_at": "2026-12-01T09:57:40+00:00",
+    "sha256": "98cb9d3d2171940483add9e1c881c424cb9ac27ab03cc7c5bd9bf39055c6959e",
+    "product": {
+     "shop": "I Fix LB",
+     "shop_id": "ifixlb",
+     "title": "MSI PRO MP242L – 24″ Full HD IPS Monitor | 100Hz | 1ms MPRT",
+     "url": "https://ifixlb.com/product/msi-pro-mp242l-24-full-hd-ips-monitor-100hz-1ms-mprt/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T09:57:40+00:00",
+     "variants": [
+      {
+       "variant_id": "64273",
+       "title": "MSI PRO MP242L – 24″ Full HD IPS Monitor | 100Hz | 1ms MPRT",
+       "options": {},
+       "price": "87.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "3445",
+       "url": "https://ifixlb.com/product/msi-pro-mp242l-24-full-hd-ips-monitor-100hz-1ms-mprt/"
+      }
+     ],
+     "description": "MSI PRO MP242L — ultra-light 23.8″ business monitor with smooth 100Hz refresh and EyesErgo eye care.\n1920 × 1080 IPS\nHDMI & DisplayPort\nAdaptive-Sync\nHDR Ready\nAnti-glare\nTool-less cable management\nFull Details (Simplified) The MSI PRO MP242L is a slim business and productivity monitor built for office work, learning, and home use. Its 23.8-inch Full HD IPS panel delivers sharp visuals and wide viewing angles, while the 100Hz refresh rate keeps scrolling and motion smoother than a standard 60Hz display. MSI EyesErgo features—including anti-flicker and less blue light—help reduce eye strain during long sessions. Key Features\n23.8″ Full HD (1920×1080) IPS anti-glare display\n100Hz refresh rate with Adaptive-Sync support\n1ms MPRT / 4ms GTG response time\nHDR Ready for improved contrast and shadow detail\nMSI EyesErgo and Eye-Q Check for healthier viewing habits\nTool-less design with cable clip for a cleaner desk\nMSI Power Link via HDMI CEC (with compatible MSI mini PCs)\n1× HDMI 1.4b (FHD up to 100Hz)\n1× DisplayPort 1.2a (FHD up to 100Hz)\n1× Headphone out\nKensington lock slot"
+    }
+   }
+  ],
+  "searches": [
+   {
+    "query": "MSI PRO MP2412",
+    "seconds": 5.63,
+    "local_s": 0.45,
+    "slowest_live": [
+     [
+      "dr_pc",
+      5.6
+     ],
+     [
+      "beirutic",
+      1.83
+     ],
+     [
+      "afif_itani",
+      1.37
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "outgeeked",
+      "title": "MSI PRO MP2412 (24-inch FullHD Monitor, 100Hz, 1ms, Eye-Q Check)",
+      "price": "121.00",
+      "url": "https://outgeeked.net/products/msi-pro-mp2412"
+     },
+     {
+      "shop": "macrotronics",
+      "title": "MSI PRO MP2412 24-inch Full HD 100Hz Business Monitor 9S6-3BA9CH-042",
+      "price": "99.90",
+      "url": "https://www.macrotronics.net/products/msi-pro-mp2412-23-8-inch-full-hd-100hz-business-monitor-9s6-3ba9ch-042"
+     },
+     {
+      "shop": "compuline",
+      "title": "MSI PRO H610M-S DDR4 Motherboard | Compuline Computers & Parts",
+      "price": "73.00",
+      "url": "https://compuline-lb.com/en/computers/product/msi-pro-h610m-s-ddr4-motherboard"
+     },
+     {
+      "shop": "sbeity",
+      "title": "MSI MOTHERBOARD PRO H510M-B LGA 1200.",
+      "price": "75.00",
+      "url": "https://sbeitycomputer.com/product/msi-motherboard-pro-h510m-b-lga-1200/"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Motherboard MSI Pro H610M-S Lebanon | IT Promax",
+      "price": "82.00",
+      "url": "https://itpromax.store/en/p/msi-motherboar-pro-h610m-s"
+     },
+     {
+      "shop": "isolvedit",
+      "title": "MSI PRO H610M-S DDR4 Motherboard (LGA 1700, DDR4)",
+      "price": "83.00",
+      "url": "https://isolvedit.me/products/msi-pro-h610m-s-ddr4-motherboard-lga-1700-ddr4"
+     },
+     {
+      "shop": "martix",
+      "title": "MSI H610M-E PRO DDR4 LGA 1700 MOTHERBOARD 911-7D48-062 — Martix Stores Lebanon",
+      "price": "86.00",
+      "url": "https://martixstores.com/products/msi-h610m-e-pro-ddr4-lga-1700-motherboard-911-7d48-053"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "MSI PRO MP225V, 22-inch, 1920 x 1080 (FHD) Computer Monitor, 100Hz, Adaptive-Syn",
+      "price": "87.00",
+      "url": "https://mobileleb.com/products/msi-pro-mp225-21-5-inch-fhd-1920-x-1080-ips-panel-100-hz"
+     },
+     {
+      "shop": "ifixlb",
+      "title": "MSI PRO MP242L – 24″ Full HD IPS Monitor | 100Hz | 1ms MPRT",
+      "price": "87.00",
+      "url": "https://ifixlb.com/product/msi-pro-mp242l-24-full-hd-ips-monitor-100hz-1ms-mprt/"
+     },
+     {
+      "shop": "technodel",
+      "title": "MSI PRO B760M-E DDR5 Motherboard, Micro-ATX",
+      "price": "90.00",
+      "url": "https://technodel.net/product/msi-pro-b760m-e-ddr5-motherboard-micro-atx-supports-intel-12th-13th-gen-core-processors-lga-okm8hq"
+     },
+     {
+      "shop": "lebanon_stores",
+      "title": "MSI PRO MP241 E14V 23.8\" FHD 144Hz VA Monitor",
+      "price": "99.99",
+      "url": "https://www.lebanonstores.com/shop-1/msi-pro-mp241-e14v-238-fhd-144hz-va-monitor-1ms"
+     },
+     {
+      "shop": "souq_961",
+      "title": "MSI PRO B760M-E DDR4, Lebanon | Lebanon | 961Souq",
+      "price": "105.00",
+      "url": "https://961souq.com/products/msi-pro-b760m-e-ddr4-for-12th-13th-generation"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "MSI PRO MP242L 23.8\" FHD 100Hz IPS Business Monitor",
+      "price": "105.00",
+      "url": "https://gadgetlb.com/products/msi-pro-mp242l-23-8-fhd-100hz-ips-business-monitor"
+     },
+     {
+      "shop": "mediatech",
+      "title": "LED MSI Optix PRO MP253 Gaming Monitor 25 100HZ",
+      "price": "110.00",
+      "url": "https://mediatechlb.com/product/led-msi-optix-pro-mp253-gaming-monitor-25-100hz-accessories-in-lebanon/"
+     },
+     {
+      "shop": "compuone",
+      "title": "MSI PRO MP272L 27″",
+      "price": "115.00",
+      "url": "https://compuonelb.com/screen-led-27-pro-mp272l-msi/"
+     }
+    ]
+   },
+   {
+    "query": "AOC 24B2XH",
+    "seconds": 6.5,
+    "local_s": 0.02,
+    "slowest_live": [
+     [
+      "dr_pc",
+      6.48
+     ],
+     [
+      "beirutic",
+      2.13
+     ],
+     [
+      "phonefinity",
+      1.02
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "zaytoun",
+      "title": "AOC MS121 Wired Optical Mouse USB by AOC | Buy in Lebanon | Zaytoun Solutions",
+      "price": "3.83",
+      "url": "https://www.zaytounsolutions.com/store/products/02577534-645b-4a6f-b425-4fc6879239dd"
+     },
+     {
+      "shop": "technodel",
+      "title": "AOC MS320 WIRELESS BLACK MOUSE",
+      "price": "6.00",
+      "url": "https://technodel.net/product/aoc-ms320-wireless-black-mouse"
+     },
+     {
+      "shop": "karizma",
+      "title": "AOC MS100 Wired Office Mouse",
+      "price": "8.00",
+      "url": "https://karizmamegastore.com/products/aoc-ms100-wired-office-mouse"
+     },
+     {
+      "shop": "itpromax",
+      "title": "AOC 21.45 inch 100Hz Monitor Buy in Lebanon | IT Promax",
+      "price": "85.00",
+      "url": "https://itpromax.store/en/p/aoc-2145-va-panel-monitor-100hz"
+     },
+     {
+      "shop": "sbeity",
+      "title": "AOC 24B31H – 23.8″ FHD IPS Monitor – 120Hz",
+      "price": "86.00",
+      "url": "https://sbeitycomputer.com/product/aoc-24b31h-23-8-fhd-ips-monitor-120hz/"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "AOC 22B30HM2 21.45\" VA Panel Monitor",
+      "price": "88.00",
+      "url": "https://mobileleb.com/products/aoc-22b30hm2-21-45-va-panel-monitor"
+     },
+     {
+      "shop": "itworks",
+      "title": "Screen Aoc 24 Inch 24B1XH2 | ITWorks Lebanon",
+      "price": "96.00",
+      "url": "https://shop.itworkslb.net/products/aoc-screen-aoc-24-inch-24b1xh2-18606"
+     },
+     {
+      "shop": "souq_961",
+      "title": "AOC 22B30HM2 Monitor | Lebanon | 961Souq",
+      "price": "99.00",
+      "url": "https://961souq.com/products/aoc-22b30hm2-21-45-va-panel-monitor"
+     },
+     {
+      "shop": "mediatech",
+      "title": "AOC monitor 21.5″ (VA) / 250 cd/m²/3000 : 1 (typical) 20 Million : 1(DCR)/1920 ×",
+      "price": "100.00",
+      "url": "https://mediatechlb.com/product/aoc-monitor-21-5-22b30hm2/"
+     },
+     {
+      "shop": "compuline",
+      "title": "AOC 21.45\" FHD 100Hz VA Monitor 22B30HM2 | Compuline Computers & Parts",
+      "price": "100.00",
+      "url": "https://compuline-lb.com/en/computers/product/aoc-21-45--fhd-100hz-va-monitor-22b30hm2-monitors"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "AOC 27B30H 27\"",
+      "price": "114.33",
+      "url": "https://outgeeked.net/products/aoc-27b30h-27"
+     },
+     {
+      "shop": "laptops_king",
+      "title": "AOC 25G50Z Fast IPS 260Hz Gaming Monitor 25\" (New)",
+      "price": "129.00",
+      "url": "https://laptopsking.com/products/aoc-25g50z-fast-ips-260hz-gaming-monitor-25-new"
+     },
+     {
+      "shop": "martix",
+      "title": "LED AOC 27 FHD 120HZ — Martix Stores Lebanon",
+      "price": "135.00",
+      "url": "https://martixstores.com/products/led-aoc-27-fhd-120hz-c803fd"
+     },
+     {
+      "shop": "electroslab",
+      "title": "Brand New Monitor Gaming AOC 24G15N 24 Inch IPS FHD Adaptive Sync 0.5ms 180HZ",
+      "price": "145.00",
+      "url": "https://electroslab.com/products/brand-new-monitor-gaming-aoc-24g15n-24-inch-ips-fhd-adaptive-sync-0-5ms-185hz"
+     },
+     {
+      "shop": "lebanon_stores",
+      "title": "AOC 25G50Z 24.5 Inch Full HD Fast IPS Gaming Monitor 260Hz",
+      "price": "150.00",
+      "url": "https://www.lebanonstores.com/shop-1/aoc-25g50z-245-inch-full-hd-fast-ips-gaming-monitor-260hz-oc-240hz-native-1ms-gtg-03ms-mprt-hdr10-adaptive-sync-black"
+     }
+    ]
+   },
+   {
+    "query": "Samsung S24C310",
+    "seconds": 6.94,
+    "local_s": 0.28,
+    "slowest_live": [
+     [
+      "dr_pc",
+      6.88
+     ],
+     [
+      "beirutic",
+      2.51
+     ],
+     [
+      "afif_itani",
+      1.68
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "itworks",
+      "title": "Samsung 24’’ LED IPS Monitor LS24C310EAMXZN | ITWorks Lebanon",
+      "price": "113.68",
+      "url": "https://shop.itworkslb.net/products/samsung-24-led-ips-monitor-ls24c310eamxzn-754098"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "samsung 24 essential monitor s3 s31c ls24c310eamxzn",
+      "price": null,
+      "url": "https://mobileleb.com/products/samsung-24-essential-monitor-s3-s31c-ls24c310eamxzn"
+     },
+     {
+      "shop": "safa",
+      "title": "Samsung LS24C310 24\" 75Hz S3 Essential Monitor | Safa Computers",
+      "price": "110.00",
+      "url": "https://safalb.com/product-samsung-ls24c310-24-75hz-s3-essential-monitor-977"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "samsung ls24c310eam essential monitor s3 24 inch fhd",
+      "price": null,
+      "url": "https://mobileleb.com/products/samsung-ls24c310eam-essential-monitor-s3-24-inch-fhd"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Samsung Earphone HS330",
+      "price": "5.00",
+      "url": "https://najemstarcall.com/product/samsung-earphone-hs330/"
+     },
+     {
+      "shop": "martix",
+      "title": "Samsung Type-C Earphones Tuned by AKG — Martix Stores Lebanon",
+      "price": "5.00",
+      "url": "https://martixstores.com/products/samsung-type-c-earphones-tuned-by-akg"
+     },
+     {
+      "shop": "classic_phones",
+      "title": "SCREEN PROTECTION SAMSUNG NOTE",
+      "price": "9.00",
+      "url": "https://classic-phones.com/products/screen-protection-samsung-note"
+     },
+     {
+      "shop": "as_store",
+      "title": "Samsung Gear 360 | AS Store",
+      "price": "10.00",
+      "url": "https://store.as.com.lb/product/samsung-gear-360"
+     },
+     {
+      "shop": "corex",
+      "title": "Samsung Galaxy Buds 3 | AAA Premium",
+      "price": "16.00",
+      "url": "https://corexlb.net/products/amsung-bud3-pro-tws-earbuds-aaa-premium-copy-copy"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "Samsung Galaxy SmartTag2",
+      "price": "17.00",
+      "url": "https://outgeeked.net/products/samsung-galaxy-smarttag-2-bluetooth-tracker-and-gps-locator-for-android"
+     },
+     {
+      "shop": "gamma",
+      "title": "Toner Samsung 109 Original",
+      "price": "20.00",
+      "url": "https://gammalb.com/product/toner-samsung-109-original/"
+     },
+     {
+      "shop": "electroslab",
+      "title": "Brand New SAMSUNG 4GB DDR3 12800U PC3l FOR LAPTOP",
+      "price": "22.00",
+      "url": "https://electroslab.com/products/brand-new-samsung-4gb-ddr3-12800u-pc3l-for-laptop"
+     },
+     {
+      "shop": "m2",
+      "title": "Samsung SmartTag",
+      "price": "25.00",
+      "url": "https://www.m2.com.lb/shop/accessories-home-network/smartphone-accessories-accessories-home-network/samsung-smarttag/"
+     },
+     {
+      "shop": "technodel",
+      "title": "Samsung Galaxy SmartTag",
+      "price": "25.00",
+      "url": "https://technodel.net/product/samsung-galaxy-smarttag-2"
+     },
+     {
+      "shop": "primeleb",
+      "title": "Samsung SmartThings Outlet | PrimeLeb",
+      "price": "25.00",
+      "url": "https://primeleb.com/product/samsung-smartthings-outlet"
+     }
+    ]
+   },
+   {
+    "query": "24 inch monitor",
+    "seconds": 7.2,
+    "local_s": 0.23,
+    "slowest_live": [
+     [
+      "dr_pc",
+      7.14
+     ],
+     [
+      "beirutic",
+      2.9
+     ],
+     [
+      "phonefinity",
+      1.68
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "sbeity",
+      "title": "ACER MONITOR B246HL – 24″",
+      "price": "50.00",
+      "url": "https://sbeitycomputer.com/product/acer-monitor-b246hl-24/"
+     },
+     {
+      "shop": "laptops_king",
+      "title": "ERGOFLEX / Magnum  Monitor 24\" FHD 75Hz (New)",
+      "price": "59.00",
+      "url": "https://laptopsking.com/products/ergoflex-monitor-24-fhd-75hz-new"
+     },
+     {
+      "shop": "compuline",
+      "title": "ACER MONITOR 24″ B246HL | Compuline Computers & Parts",
+      "price": "70.00",
+      "url": "https://compuline-lb.com/en/computers/product/acer-monitor-24--b246hl-monitors"
+     },
+     {
+      "shop": "kaystore",
+      "title": "Ergoflex Monitor 24 Inch",
+      "price": "80.00",
+      "url": "https://kaystore.com/product/ergoflex-monitor-24-inch/"
+     },
+     {
+      "shop": "technodel",
+      "title": "Samsung 24\" S36GD FHD Curved Monitor",
+      "price": "80.00",
+      "url": "https://technodel.net/product/samsung-24-inch-s36gd-fhd-curved-monitor"
+     },
+     {
+      "shop": "karizma",
+      "title": "Xline X24B 24\" FHD LED 75Hz Monitor",
+      "price": "85.00",
+      "url": "https://karizmamegastore.com/products/xline-x24b-24-fhd-led-75hz-monitor"
+     },
+     {
+      "shop": "itpromax",
+      "title": "ViewSonic VG2439S 24 inch monitor Lebanon | IT Promax",
+      "price": "85.00",
+      "url": "https://itpromax.store/en/p/monitor-viewsonic-vg2439s-24"
+     },
+     {
+      "shop": "gamma",
+      "title": "Monitor ViewSonic VG2439S 24”",
+      "price": "85.00",
+      "url": "https://gammalb.com/product/monitor-viewsonic-vg2439s-24/"
+     },
+     {
+      "shop": "electroslab",
+      "title": "Brand New MINIFIRE MF24X3 24-Inch Monitor | FHD IPS | 100Hz | HDMI & USB-C",
+      "price": "90.00",
+      "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch"
+     },
+     {
+      "shop": "as_store",
+      "title": "Viewsonic VA2450-H-12 Monitor 24\" FHD 100Hz | AS Store",
+      "price": "94.00",
+      "url": "https://store.as.com.lb/product/viewsonic-va2450-h-12-monitor-24-fhd-100hz"
+     },
+     {
+      "shop": "beytech",
+      "title": "Samsung LS24D300GAMXUE 24″ Essential Monitor",
+      "price": "99.00",
+      "url": "https://beytech.com.lb/product/samsung-ls24d300gamxue-24-essential-monitor/"
+     },
+     {
+      "shop": "lebanon_stores",
+      "title": "LG 24U411A-B 24″ FHD IPS Monitor | Fast & Vivid",
+      "price": "99.99",
+      "url": "https://www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb"
+     },
+     {
+      "shop": "abed_tahan",
+      "title": "SAMSUNG LED 24\" 100HZ - MONITOR",
+      "price": "100.00",
+      "url": "https://abedtahan.com/products/samsung-led-24-100hz-monitor"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "ViewSonic VA24E1-H 24\" Full HD 120Hz Monitor",
+      "price": "107.67",
+      "url": "https://outgeeked.net/products/viewsonic-va24e1-h-24-full-hd-120hz-monitor"
+     },
+     {
+      "shop": "mediatech",
+      "title": "Samsung Essential Monitor s3-24″ FULL HD IPS 100HZ 5MS HDMI",
+      "price": "110.00",
+      "url": "https://mediatechlb.com/product/samsung-ls24d300gamxue-essential-monitor-s3-24-full-hd-ips-100hz-5ms-hdmi-monitor-in-lebanon/"
+     }
+    ]
+   },
+   {
+    "query": "LG 24MR400",
+    "seconds": 7.28,
+    "local_s": 0.18,
+    "slowest_live": [
+     [
+      "dr_pc",
+      7.17
+     ],
+     [
+      "beirutic",
+      3.08
+     ],
+     [
+      "phonefinity",
+      1.96
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "mobileleb",
+      "title": "lg 24mr400 b 24 inch fhd 1920 x 1080 computer monitor ips amd freesync 100hz",
+      "price": null,
+      "url": "https://mobileleb.com/products/lg-24mr400-b-24-inch-fhd-1920-x-1080-computer-monitor-ips-amd-freesync-100hz"
+     },
+     {
+      "shop": "safa",
+      "title": "LG 24MR400-B 24\" Full HD 100Hz Computer Monitor | Safa Computers",
+      "price": "86.00",
+      "url": "https://safalb.com/product-lg-24mr400-b-24-full-hd-100hz-computer-monitor-1285"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "LG 24MR400-B (24-inch FullHD Monitor, 100Hz, FreeSync)",
+      "price": "95.00",
+      "url": "https://outgeeked.net/products/lg-24mr400"
+     },
+     {
+      "shop": "sbeity",
+      "title": "LG POWER SUPPLY 450W",
+      "price": "11.00",
+      "url": "https://sbeitycomputer.com/product/lg-power-supply-450w/"
+     },
+     {
+      "shop": "itpromax",
+      "title": "LG 450W Power Supply Lebanon | Buy Online | IT Promax",
+      "price": "11.00",
+      "url": "https://itpromax.store/en/p/lg-power-supply-450w"
+     },
+     {
+      "shop": "compuone",
+      "title": "PSU LG 450 WATT",
+      "price": "12.00",
+      "url": "https://compuonelb.com/psu-lg-450-watt/"
+     },
+     {
+      "shop": "technodel",
+      "title": "LG Magic Remote Voice Control for KB ELEMENTS TV",
+      "price": "35.00",
+      "url": "https://technodel.net/product/lg-magic-remote-voice-control-for-kb-elements-tv"
+     },
+     {
+      "shop": "najem_star",
+      "title": "LG XBOOM Go XG2 Portable Rugged Bluetooth Speaker",
+      "price": "65.00",
+      "url": "https://najemstarcall.com/product/lg-xboom-go-xg2-portable-rugged-bluetooth-speaker/"
+     },
+     {
+      "shop": "gamma",
+      "title": "Dvdrw LG Blu-Ray",
+      "price": "75.00",
+      "url": "https://gammalb.com/product/dvdrw-lg-blu-ray/"
+     },
+     {
+      "shop": "lebanon_stores",
+      "title": "LG 24U411A-B 24″ FHD IPS Monitor | Fast & Vivid",
+      "price": "99.99",
+      "url": "https://www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb"
+     },
+     {
+      "shop": "mediatech",
+      "title": "LG  24″ FHD IPS 120HZ",
+      "price": "105.00",
+      "url": "https://mediatechlb.com/product/lg-monitor-24u411a-b/"
+     },
+     {
+      "shop": "itworks",
+      "title": "LG Gaming Monitor 144Hz | ITWorks",
+      "price": "113.68",
+      "url": "https://shop.itworkslb.net/products/lg-gaming-monitor-144hz-982156"
+     },
+     {
+      "shop": "isolvedit",
+      "title": "LG UltraGear 24G411A-B 24\" Full HD 144Hz Gaming Monitor | 24G411A-B",
+      "price": "114.00",
+      "url": "https://isolvedit.me/products/lg-ultragear-24g411a-b-24-144hz-monitor"
+     },
+     {
+      "shop": "beytech",
+      "title": "LG  xboom Bounce  Bluetooth Speaker",
+      "price": "125.00",
+      "url": "https://beytech.com.lb/product/lg-xboom-bounce-bluetooth-speaker/"
+     },
+     {
+      "shop": "classic_phones",
+      "title": "LG XBOOM ON5",
+      "price": "180.00",
+      "url": "https://classic-phones.com/products/lg-xboom-on5"
+     }
+    ]
+   }
+  ],
+  "catalog": {
+   "catalog_first": true,
+   "folder": "var/scout-catalog",
+   "run_id": "20261130T105604Z-20de33",
+   "pinned_run": null,
+   "runs": [
+    "20261130T105604Z-20de33",
+    "20261130T115603Z-1ae391",
+    "20261130T165820Z-61ba39",
+    "20261130T194605Z-b78f84",
+    "20261130T200756Z-c82882",
+    "20261130T203902Z-1f6122",
+    "20261130T211055Z-b6fa93",
+    "20261130T212006Z-137a72",
+    "20261130T212908Z-62cde1"
+   ],
+   "max_age_hours": 36.0,
+   "at": "2026-12-01T09:58:56+00:00",
+   "shops": {
+    "abed_tahan": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+     "search": "catalog"
+    },
+    "macrotronics": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+     "search": "catalog"
+    },
+    "istyle_lebanon": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+     "search": "catalog"
+    },
+    "istore_plus": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+     "search": "catalog"
+    },
+    "outgeeked": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+     "search": "catalog"
+    },
+    "wincell": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+     "search": "catalog"
+    },
+    "mobileleb": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+     "search": "catalog"
+    },
+    "jak_computer": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+     "search": "catalog"
+    },
+    "isolvedit": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+     "search": "catalog"
+    },
+    "karizma": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+     "search": "catalog"
+    },
+    "electroslab": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+     "search": "catalog"
+    },
+    "classic_phones": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+     "search": "catalog"
+    },
+    "corex": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+     "search": "catalog"
+    },
+    "beytech": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+     "search": "catalog"
+    },
+    "tech_zone": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 38.9,
+     "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+     "search": "live"
+    },
+    "kaystore": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+     "search": "catalog"
+    },
+    "m2": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+     "search": "catalog"
+    },
+    "compuone": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+     "search": "catalog"
+    },
+    "mediatech": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+     "search": "catalog"
+    },
+    "ifixlb": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+     "search": "catalog"
+    },
+    "phonefinity": {
+     "run_id": null,
+     "age_hours": null,
+     "sha256": null,
+     "search": "live"
+    },
+    "sbeity": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+     "search": "catalog"
+    },
+    "najem_star": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+     "search": "catalog"
+    },
+    "technodel": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.2,
+     "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+     "search": "catalog"
+    },
+    "souq_961": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+     "search": "catalog"
+    },
+    "microcity": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+     "search": "catalog"
+    },
+    "itworks": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.0,
+     "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+     "search": "catalog"
+    },
+    "itpromax": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 31.9,
+     "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+     "search": "catalog"
+    },
+    "lebanon_stores": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.2,
+     "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+     "search": "catalog"
+    },
+    "martix": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+     "search": "catalog"
+    },
+    "zaytoun": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+     "search": "catalog"
+    },
+    "safa": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+     "search": "catalog"
+    },
+    "compuline": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+     "search": "catalog"
+    },
+    "primeleb": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.6,
+     "sha256": "bc91536a6b91572a1c5cff663da1772fa800ce49636971dcc48681ad98253c7b",
+     "search": "index"
+    },
+    "dr_pc": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "677eac518c0c430a6455af654514d0e926b3e23b0542a21d1f467005f68ef525",
+     "search": "live"
+    },
+    "gamma": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 24.3,
+     "sha256": "b663a749347dd59d6547933ef5a990ce7c78ec5ab12a870df45a1ed4d833e3e7",
+     "search": "catalog"
+    },
+    "as_store": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.6,
+     "sha256": "f7653cc7b90595f31c72ab90e593f60defbc7452dececa06eb860e33ce221f09",
+     "search": "index"
+    },
+    "beirutic": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "4479c6a09f88898ceeda4dad9adadb335dab133834bb3c67b957b8a0bef4b3ce",
+     "search": "live"
+    },
+    "afif_itani": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "7347f22688681e39619402089fbf16118d7a0c793286274b0397fe45b117c511",
+     "search": "live"
+    },
+    "mt_store_xiaomi": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.5,
+     "sha256": "f438fb0f1560523443ce81a62f3708a375b704b7c68feaef0fb32cef4cdbac79",
+     "search": "index"
+    },
+    "expert_mobile": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "a8f0868caf1ad1d8019e115ffdff12d80073533fbfa80dd1a0054e31d19f3765",
+     "search": "index"
+    },
+    "laptops_king": {
+     "run_id": "20261130T194605Z-b78f84",
+     "age_hours": 13.9,
+     "sha256": "4efd658a057eb2bdb0f18bfb2fb295f7793fbbaa9e0b334206c6f88ea1cef5ca",
+     "search": "catalog"
+    },
+    "gadget_lb": {
+     "run_id": "20261130T200756Z-c82882",
+     "age_hours": 13.3,
+     "sha256": "e0cbbe161d5936fc0707657cccbd67768c496b39ae06dd74d3a5afea6846755c",
+     "search": "catalog"
+    }
+   },
+   "no_fresh": [
+    "afif_itani",
+    "as_store",
+    "beirutic",
+    "dr_pc",
+    "expert_mobile",
+    "mt_store_xiaomi",
+    "phonefinity",
+    "primeleb",
+    "tech_zone"
+   ],
+   "trial_skipped": [
+    "adkom",
+    "antoine_online",
+    "bms_samsung_lebanon",
+    "cinegear",
+    "drs_vision",
+    "game_bros_lb",
+    "gamers_stop_lb",
+    "gametricks",
+    "hamdan_electronics",
+    "house_of_excellence",
+    "lordcell",
+    "mobile_x",
+    "mtech",
+    "payless_photo",
+    "pc_station_lb",
+    "phonehub",
+    "sabbagh_tech_shop",
+    "spex"
+   ],
+   "snapshot": null
+  },
+  "scope": {
+   "excluded": [],
+   "declined": [],
+   "covered": true,
+   "answer_now": false
+  },
+  "conversation": [
+   {
+    "role": "buyer",
+    "text": "A 24 inch monitor for my son's homework, under $120"
+   }
+  ]
+ }
+}

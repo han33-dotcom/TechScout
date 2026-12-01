@@ -1,0 +1,2130 @@
+{
+ "run_id": "scout-20261201T095126-266246",
+ "page_status": "done",
+ "error": null,
+ "turns": [
+  {
+   "role": "buyer",
+   "text": "Sony WH-CH520 headphones under $50"
+  }
+ ],
+ "result": {
+  "run_id": "scout-20261201T095126-266246",
+  "request": {
+   "text": "Sony WH-CH520 headphones under $50",
+   "run_id": "scout-20261201T095126-266246",
+   "design": "A"
+  },
+  "status": "offers",
+  "message": "I found three in-stock Sony WH-CH520 offers under $50:\n• Classic Phones — $31.00 for white, the lowest price I found. The variant says white, but the description says black, so double-check the color before ordering.\n• Abed Tahan — $39.00 for black.\n• Mobileleb — $42.00 for black, explicitly listed as brand new.\nI’d pick Mobileleb if you want a listing that confirms it’s new. Classic Phones and Abed Tahan don’t state the condition.\nThese are listed prices before delivery and VAT.\nI couldn't verify these are new; the shop doesn't say: Classic Phones, Abed Tahan.\nSearched live: no fresh catalogue for Tech Zone, Phonefinity, DR. PC, Beirutic, Afif Itani.\nSearched in an older catalogue (no fresh one, and the shop has no live search): PrimeLeb, AS Store, MT Store (Xiaomi), Expert Mobile.",
+  "question": null,
+  "offers": [
+   {
+    "tier": "best",
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Sony WH-CH520 headphones",
+    "variant": "White",
+    "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=45288261976299",
+    "price": "31.00",
+    "currency": "USD",
+    "in_stock": true,
+    "condition": "unknown",
+    "identity": "exact",
+    "identity_reason": "Sony WH-CH520; the selected variant is White, although the description says Black.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": true,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [
+     {
+      "requirement": "Sony WH-CH520 headphones",
+      "status": "met",
+      "quote": "Sony WH-CH520 headphones",
+      "obs": "P1",
+      "covered_elsewhere": false
+     },
+     {
+      "requirement": "Listed price under $50",
+      "status": "unknown",
+      "quote": null,
+      "obs": null,
+      "covered_elsewhere": true
+     }
+    ],
+    "evidence": [
+     {
+      "obs": "P1",
+      "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones",
+      "read": "https://classic-phones.com/api/ucp/mcp (search_catalog: sony wh ch520 headphones)",
+      "source": "shopify_catalog",
+      "observed_at": "2026-12-01T09:51:38+00:00",
+      "sha256": "86d1f0f6d4c95904a56e00f436a6b600b1f99210f683328dfd2b84a6bd2ff7e7"
+     }
+    ],
+    "seller_basis": "Classic Phones: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+    "downgrades": [],
+    "outside_directory": false
+   },
+   {
+    "tier": "best",
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "Sony WH-CH520 Wireless On-Ear Headphones – Black",
+    "variant": "Default Title",
+    "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black?variant=44220684828851",
+    "price": "39.00",
+    "currency": "USD",
+    "in_stock": true,
+    "condition": "unknown",
+    "identity": "exact",
+    "identity_reason": "Sony WH-CH520 in black.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": true,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [
+     {
+      "requirement": "Sony WH-CH520 headphones",
+      "status": "met",
+      "quote": "Sony WH-CH520 Wireless On-Ear Headphones – Black",
+      "obs": "P2",
+      "covered_elsewhere": false
+     },
+     {
+      "requirement": "Listed price under $50",
+      "status": "unknown",
+      "quote": null,
+      "obs": null,
+      "covered_elsewhere": true
+     }
+    ],
+    "evidence": [
+     {
+      "obs": "P2",
+      "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black",
+      "read": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black.js",
+      "source": "shopify_product_js",
+      "observed_at": "2026-12-01T09:51:38+00:00",
+      "sha256": "8cf6cee7a10dd306002509af4b0545b205b6e36687f0f0c321df525f760f26cd"
+     }
+    ],
+    "seller_basis": "Abed Tahan: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+    "downgrades": [],
+    "outside_directory": false
+   },
+   {
+    "tier": "best",
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Sony WH-CH520, Wireless Headphones Bluetooth On-Ear Headset with Microphone",
+    "variant": "Black / Brand New",
+    "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone?variant=41750795845764",
+    "price": "42.00",
+    "currency": "USD",
+    "in_stock": true,
+    "condition": "new",
+    "identity": "exact",
+    "identity_reason": "Sony WH-CH520, explicitly listed as brand new.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": true,
+    "gaps": [],
+    "requirements": [
+     {
+      "requirement": "Sony WH-CH520 headphones",
+      "status": "met",
+      "quote": "Sony WH-CH520, Wireless Headphones Bluetooth On-Ear Headset with Microphone",
+      "obs": "P3",
+      "covered_elsewhere": false
+     },
+     {
+      "requirement": "Listed price under $50",
+      "status": "unknown",
+      "quote": null,
+      "obs": null,
+      "covered_elsewhere": true
+     }
+    ],
+    "evidence": [
+     {
+      "obs": "P3",
+      "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone",
+      "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: sony wh ch520 wireless headphones bluetooth on ear headset with microphone)",
+      "source": "shopify_catalog",
+      "observed_at": "2026-12-01T09:51:38+00:00",
+      "sha256": "3fa329170d219b6f1b80ab1f26813012055f848eff26487e36505dec1f45c890"
+     }
+    ],
+    "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+    "downgrades": [],
+    "outside_directory": false
+   }
+  ],
+  "proposed": [
+   {
+    "obs": "P3",
+    "variant_id": "41750795845764",
+    "identity": "exact",
+    "identity_reason": "Sony WH-CH520, explicitly listed as brand new.",
+    "condition": "new",
+    "condition_quote": "Black / Brand New",
+    "condition_obs": "P3",
+    "requirements": [
+     {
+      "requirement": "Sony WH-CH520 headphones",
+      "status": "met",
+      "evidence_obs": "P3",
+      "quote": "Sony WH-CH520, Wireless Headphones Bluetooth On-Ear Headset with Microphone"
+     },
+     {
+      "requirement": "Listed price under $50",
+      "status": "met",
+      "evidence_obs": "P3",
+      "quote": "42.00"
+     }
+    ],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   },
+   {
+    "obs": "P1",
+    "variant_id": "45288261976299",
+    "identity": "exact",
+    "identity_reason": "Sony WH-CH520; the selected variant is White, although the description says Black.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [
+     {
+      "requirement": "Sony WH-CH520 headphones",
+      "status": "met",
+      "evidence_obs": "P1",
+      "quote": "Sony WH-CH520 headphones"
+     },
+     {
+      "requirement": "Listed price under $50",
+      "status": "met",
+      "evidence_obs": "P1",
+      "quote": "31.00"
+     }
+    ],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   },
+   {
+    "obs": "P2",
+    "variant_id": "44220684828851",
+    "identity": "exact",
+    "identity_reason": "Sony WH-CH520 in black.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [
+     {
+      "requirement": "Sony WH-CH520 headphones",
+      "status": "met",
+      "evidence_obs": "P2",
+      "quote": "Sony WH-CH520 Wireless On-Ear Headphones – Black"
+     },
+     {
+      "requirement": "Listed price under $50",
+      "status": "met",
+      "evidence_obs": "P2",
+      "quote": "39.00"
+     }
+    ],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   }
+  ],
+  "turns": [
+   {
+    "turn": 1,
+    "notes": "Search for the exact Sony model across Lebanese shops. The listed price must be strictly below $50.",
+    "at_s": 5.9,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "Sony WH-CH520"
+     },
+     {
+      "tool": "search",
+      "query": "Sony WH CH520"
+     },
+     {
+      "tool": "search",
+      "query": "CH520"
+     },
+     {
+      "tool": "search",
+      "query": "Sony WHCH520"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "notes": "",
+    "at_s": 40.6,
+    "finished": true
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search",
+    "ms": 6275,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 6915,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 12347,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 13140,
+    "ok": true,
+    "error": null
+   }
+  ],
+  "model_calls": [
+   {
+    "turn": 1,
+    "attempt": 1,
+    "status": "completed",
+    "ms": 5174,
+    "usage": {
+     "actual_usd": "0.0112135",
+     "reserved_usd": "0.2900000",
+     "billing": "known",
+     "tokens": {
+      "input_tokens": 3954,
+      "output_tokens": 133,
+      "total_tokens": 4087
+     },
+     "latency_ms": 4857,
+     "actual_model": "openai/gpt-6.2-sol",
+     "serving_provider": "OpenAI"
+    },
+    "must_finish": false
+   },
+   {
+    "turn": 2,
+    "attempt": 1,
+    "status": "completed",
+    "ms": 21523,
+    "usage": {
+     "actual_usd": "0.032418",
+     "reserved_usd": "0.2900000",
+     "billing": "known",
+     "tokens": {
+      "input_tokens": 11955,
+      "output_tokens": 894,
+      "total_tokens": 12849
+     },
+     "latency_ms": 21380,
+     "actual_model": "openai/gpt-6.2-sol",
+     "serving_provider": "OpenAI"
+    },
+    "must_finish": false
+   }
+  ],
+  "retailer_requests": 46,
+  "seconds": 40.6,
+  "spend": {
+   "settled_usd": "0.0436315",
+   "uncertain_usd": "0",
+   "model_calls": 2,
+   "ledger_job": "scout-20261201T095126-266246"
+  },
+  "fallback": false,
+  "warnings": [],
+  "prompt_version": "scout-4",
+  "observations": [
+   {
+    "obs": "P1",
+    "kind": "product",
+    "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones",
+    "shop_id": "classic_phones",
+    "observed_at": "2026-12-01T09:51:38+00:00",
+    "sha256": "86d1f0f6d4c95904a56e00f436a6b600b1f99210f683328dfd2b84a6bd2ff7e7",
+    "product": {
+     "shop": "Classic Phones",
+     "shop_id": "classic_phones",
+     "title": "Sony WH-CH520 headphones",
+     "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:51:38+00:00",
+     "variants": [
+      {
+       "variant_id": "45288258371819",
+       "title": "Blue",
+       "options": {
+        "Color": "Blue"
+       },
+       "price": "35.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=45288258371819"
+      },
+      {
+       "variant_id": "45288261976299",
+       "title": "White",
+       "options": {
+        "Color": "White"
+       },
+       "price": "31.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=45288261976299"
+      },
+      {
+       "variant_id": "46841537626347",
+       "title": "Yellow",
+       "options": {
+        "Color": "Yellow"
+       },
+       "price": "31.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=46841537626347"
+      }
+     ],
+     "description": "Sony WH-CH520 Compact Easy Carrying Wireless Bluetooth On-Ear Headphones with Microphone (Black) Bundle with Protective Hard Case for Headphones (2 Items) Brand Sony Color Black Form Factor On Ear Connectivity Technology Wireless Wireless Communication Technology Bluetooth About this item Bundle Includes: Sony WH-CH520 Compact Easy Carrying Wireless Bluetooth On-Ear Headphones with Microphone (Black), and Hard Case for Headphones Designed to be Lightweight: Designed with comfort in mind, the WH-CH520 headphones are lightweight and feature soft earpads, additional head cushion, and silent joints so you can enjoy your favorite music and podcasts all day long Easy Hands Free-Calling: Conversation flows freely with easy hands-free calling, thanks to the built-in microphone. No need to even take your phone from your pocket Multipoint Connection: For total convenience, this Bluetooth headphone can be paired with two Bluetooth devices at the same time. Simply switch from a video or song on your laptop to a call on your cellphone, so that you’ll never miss a call Fast Pair: Easily find your missing headphones by sound or check their last known location in Google’s Find My Device app on your smartphone Note: Products with electrical plugs are designed for use in the US. Outlets and voltage differ internationally and this product may require an adapter or converter for use in your destination. Please check compatibility before purchasing. Product information Product Dimensions 10.4 x 8",
+     "extra": {
+      "tags": [
+       "Accessories",
+       "Audio",
+       "Headphones",
+       "New",
+       "Sony"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P2",
+    "kind": "product",
+    "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black",
+    "shop_id": "abed_tahan",
+    "observed_at": "2026-12-01T09:51:38+00:00",
+    "sha256": "8cf6cee7a10dd306002509af4b0545b205b6e36687f0f0c321df525f760f26cd",
+    "product": {
+     "shop": "Abed Tahan",
+     "shop_id": "abed_tahan",
+     "title": "Sony WH-CH520 Wireless On-Ear Headphones – Black",
+     "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black",
+     "vendor": "SONY",
+     "product_type": "Headsets & Microphones",
+     "condition": null,
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T09:51:38+00:00",
+     "variants": [
+      {
+       "variant_id": "44220684828851",
+       "title": "Default Title",
+       "options": {
+        "Title": "Default Title"
+       },
+       "price": "39.00",
+       "compare_at": "49.00",
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520 BZ#",
+       "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black?variant=44220684828851"
+      }
+     ],
+     "description": "Sony Wireless Headphones Bluetooth - Black",
+     "extra": {
+      "tags": [
+       "bazar2025",
+       "bazar2025q2",
+       "bazar2026",
+       "bf2026",
+       "black friday",
+       "Bluetooth AND Wireless",
+       "Christmas him",
+       "Christmas secret",
+       "Clearance",
+       "Computer Accessories",
+       "Computers and Tablets",
+       "Headsets & Microphones",
+       "new-321843",
+       "smalldelivery",
+       "xmasteens",
+       "Y"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P3",
+    "kind": "product",
+    "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone",
+    "shop_id": "mobileleb",
+    "observed_at": "2026-12-01T09:51:38+00:00",
+    "sha256": "3fa329170d219b6f1b80ab1f26813012055f848eff26487e36505dec1f45c890",
+    "product": {
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "title": "Sony WH-CH520, Wireless Headphones Bluetooth On-Ear Headset with Microphone",
+     "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:51:38+00:00",
+     "variants": [
+      {
+       "variant_id": "41750795911300",
+       "title": "White / Brand New",
+       "options": {
+        "Color": "White",
+        "Product Condition": "Brand New"
+       },
+       "price": "42.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520-white",
+       "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone?variant=41750795911300",
+       "condition": "Brand New"
+      },
+      {
+       "variant_id": "41750795845764",
+       "title": "Black / Brand New",
+       "options": {
+        "Color": "Black",
+        "Product Condition": "Brand New"
+       },
+       "price": "42.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520-Black",
+       "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone?variant=41750795845764",
+       "condition": "Brand New"
+      },
+      {
+       "variant_id": "52885514944644",
+       "title": "Blue / Brand New",
+       "options": {
+        "Color": "Blue",
+        "Product Condition": "Brand New"
+       },
+       "price": "42.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520-Blue",
+       "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone?variant=52885514944644",
+       "condition": "Brand New"
+      },
+      {
+       "variant_id": "52885515010180",
+       "title": "Pink / Brand New",
+       "options": {
+        "Color": "Pink",
+        "Product Condition": "Brand New"
+       },
+       "price": "42.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520-Pink",
+       "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone?variant=52885515010180",
+       "condition": "Brand New"
+      }
+     ],
+     "description": "LONG BATTERY LIFE: With up to 50-hour battery life and quick charging, you’ll have enough power for multi-day road trips and long festival weekends. (USB Type-C Cable included) HIGH QUALITY SOUND: Great sound quality customizable to your music preference with EQ Custom on the Sony | Headphones Connect App. LIGHT & COMFORTABLE: The lightweight build and swivel earcups gently slip on and off, while the adjustable headband, cushion and soft ear pads give you all-day comfort. CRYSTAL CLEAR CALLS: A built-in microphone provides you with hands-free calling. No need to even take your phone from your pocket. MULTIPOINT CONNECTION: Quickly switch between two devices at once. AVAILABLE IN SIX COLORS: With Black, Blue, White, Pink, Yellow and Cappuccino to choose from, find the color that suits you best. GIVE YOUR MUSIC A BOOST: Boost the quality of compressed music files and enjoy streaming music with high quality sound through DSEE. FIND YOUR HEADPHONES WITH FAST PAIR: Easily find your missing headphones by sound or check their last known location in Google’s Find My Device app on your smartphone. EASY CONNECTION TO YOUR PC: Swift Pair makes it quick and easy to pair your headphones with your Windows 10 computer via Bluetooth.",
+     "extra": {
+      "tags": [
+       "All-Day Comfort",
+       "Built-in Microphone",
+       "Headphones & Headsets",
+       "headsets earphones collection",
+       "Sony",
+       "Sony Headphones"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P4",
+    "kind": "product",
+    "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone",
+    "shop_id": "mobileleb",
+    "observed_at": "2026-12-01T09:51:38+00:00",
+    "sha256": "3fa329170d219b6f1b80ab1f26813012055f848eff26487e36505dec1f45c890",
+    "product": {
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "title": "Sony WH-CH520, Wireless Headphones Bluetooth On-Ear Headset with Microphone",
+     "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:51:38+00:00",
+     "variants": [
+      {
+       "variant_id": "41750795911300",
+       "title": "White / Brand New",
+       "options": {
+        "Color": "White",
+        "Product Condition": "Brand New"
+       },
+       "price": "42.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520-white",
+       "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone?variant=41750795911300",
+       "condition": "Brand New"
+      },
+      {
+       "variant_id": "41750795845764",
+       "title": "Black / Brand New",
+       "options": {
+        "Color": "Black",
+        "Product Condition": "Brand New"
+       },
+       "price": "42.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520-Black",
+       "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone?variant=41750795845764",
+       "condition": "Brand New"
+      },
+      {
+       "variant_id": "52885514944644",
+       "title": "Blue / Brand New",
+       "options": {
+        "Color": "Blue",
+        "Product Condition": "Brand New"
+       },
+       "price": "42.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520-Blue",
+       "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone?variant=52885514944644",
+       "condition": "Brand New"
+      },
+      {
+       "variant_id": "52885515010180",
+       "title": "Pink / Brand New",
+       "options": {
+        "Color": "Pink",
+        "Product Condition": "Brand New"
+       },
+       "price": "42.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520-Pink",
+       "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone?variant=52885515010180",
+       "condition": "Brand New"
+      }
+     ],
+     "description": "LONG BATTERY LIFE: With up to 50-hour battery life and quick charging, you’ll have enough power for multi-day road trips and long festival weekends. (USB Type-C Cable included) HIGH QUALITY SOUND: Great sound quality customizable to your music preference with EQ Custom on the Sony | Headphones Connect App. LIGHT & COMFORTABLE: The lightweight build and swivel earcups gently slip on and off, while the adjustable headband, cushion and soft ear pads give you all-day comfort. CRYSTAL CLEAR CALLS: A built-in microphone provides you with hands-free calling. No need to even take your phone from your pocket. MULTIPOINT CONNECTION: Quickly switch between two devices at once. AVAILABLE IN SIX COLORS: With Black, Blue, White, Pink, Yellow and Cappuccino to choose from, find the color that suits you best. GIVE YOUR MUSIC A BOOST: Boost the quality of compressed music files and enjoy streaming music with high quality sound through DSEE. FIND YOUR HEADPHONES WITH FAST PAIR: Easily find your missing headphones by sound or check their last known location in Google’s Find My Device app on your smartphone. EASY CONNECTION TO YOUR PC: Swift Pair makes it quick and easy to pair your headphones with your Windows 10 computer via Bluetooth.",
+     "extra": {
+      "tags": [
+       "All-Day Comfort",
+       "Built-in Microphone",
+       "Headphones & Headsets",
+       "headsets earphones collection",
+       "Sony",
+       "Sony Headphones"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P5",
+    "kind": "product",
+    "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones",
+    "shop_id": "classic_phones",
+    "observed_at": "2026-12-01T09:51:38+00:00",
+    "sha256": "86d1f0f6d4c95904a56e00f436a6b600b1f99210f683328dfd2b84a6bd2ff7e7",
+    "product": {
+     "shop": "Classic Phones",
+     "shop_id": "classic_phones",
+     "title": "Sony WH-CH520 headphones",
+     "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:51:38+00:00",
+     "variants": [
+      {
+       "variant_id": "45288258371819",
+       "title": "Blue",
+       "options": {
+        "Color": "Blue"
+       },
+       "price": "35.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=45288258371819"
+      },
+      {
+       "variant_id": "45288261976299",
+       "title": "White",
+       "options": {
+        "Color": "White"
+       },
+       "price": "31.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=45288261976299"
+      },
+      {
+       "variant_id": "46841537626347",
+       "title": "Yellow",
+       "options": {
+        "Color": "Yellow"
+       },
+       "price": "31.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=46841537626347"
+      }
+     ],
+     "description": "Sony WH-CH520 Compact Easy Carrying Wireless Bluetooth On-Ear Headphones with Microphone (Black) Bundle with Protective Hard Case for Headphones (2 Items) Brand Sony Color Black Form Factor On Ear Connectivity Technology Wireless Wireless Communication Technology Bluetooth About this item Bundle Includes: Sony WH-CH520 Compact Easy Carrying Wireless Bluetooth On-Ear Headphones with Microphone (Black), and Hard Case for Headphones Designed to be Lightweight: Designed with comfort in mind, the WH-CH520 headphones are lightweight and feature soft earpads, additional head cushion, and silent joints so you can enjoy your favorite music and podcasts all day long Easy Hands Free-Calling: Conversation flows freely with easy hands-free calling, thanks to the built-in microphone. No need to even take your phone from your pocket Multipoint Connection: For total convenience, this Bluetooth headphone can be paired with two Bluetooth devices at the same time. Simply switch from a video or song on your laptop to a call on your cellphone, so that you’ll never miss a call Fast Pair: Easily find your missing headphones by sound or check their last known location in Google’s Find My Device app on your smartphone Note: Products with electrical plugs are designed for use in the US. Outlets and voltage differ internationally and this product may require an adapter or converter for use in your destination. Please check compatibility before purchasing. Product information Product Dimensions 10.4 x 8",
+     "extra": {
+      "tags": [
+       "Accessories",
+       "Audio",
+       "Headphones",
+       "New",
+       "Sony"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P6",
+    "kind": "product",
+    "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones",
+    "shop_id": "classic_phones",
+    "observed_at": "2026-12-01T09:51:38+00:00",
+    "sha256": "86d1f0f6d4c95904a56e00f436a6b600b1f99210f683328dfd2b84a6bd2ff7e7",
+    "product": {
+     "shop": "Classic Phones",
+     "shop_id": "classic_phones",
+     "title": "Sony WH-CH520 headphones",
+     "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:51:38+00:00",
+     "variants": [
+      {
+       "variant_id": "45288258371819",
+       "title": "Blue",
+       "options": {
+        "Color": "Blue"
+       },
+       "price": "35.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=45288258371819"
+      },
+      {
+       "variant_id": "45288261976299",
+       "title": "White",
+       "options": {
+        "Color": "White"
+       },
+       "price": "31.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=45288261976299"
+      },
+      {
+       "variant_id": "46841537626347",
+       "title": "Yellow",
+       "options": {
+        "Color": "Yellow"
+       },
+       "price": "31.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=46841537626347"
+      }
+     ],
+     "description": "Sony WH-CH520 Compact Easy Carrying Wireless Bluetooth On-Ear Headphones with Microphone (Black) Bundle with Protective Hard Case for Headphones (2 Items) Brand Sony Color Black Form Factor On Ear Connectivity Technology Wireless Wireless Communication Technology Bluetooth About this item Bundle Includes: Sony WH-CH520 Compact Easy Carrying Wireless Bluetooth On-Ear Headphones with Microphone (Black), and Hard Case for Headphones Designed to be Lightweight: Designed with comfort in mind, the WH-CH520 headphones are lightweight and feature soft earpads, additional head cushion, and silent joints so you can enjoy your favorite music and podcasts all day long Easy Hands Free-Calling: Conversation flows freely with easy hands-free calling, thanks to the built-in microphone. No need to even take your phone from your pocket Multipoint Connection: For total convenience, this Bluetooth headphone can be paired with two Bluetooth devices at the same time. Simply switch from a video or song on your laptop to a call on your cellphone, so that you’ll never miss a call Fast Pair: Easily find your missing headphones by sound or check their last known location in Google’s Find My Device app on your smartphone Note: Products with electrical plugs are designed for use in the US. Outlets and voltage differ internationally and this product may require an adapter or converter for use in your destination. Please check compatibility before purchasing. Product information Product Dimensions 10.4 x 8",
+     "extra": {
+      "tags": [
+       "Accessories",
+       "Audio",
+       "Headphones",
+       "New",
+       "Sony"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P7",
+    "kind": "product",
+    "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black",
+    "shop_id": "abed_tahan",
+    "observed_at": "2026-12-01T09:51:39+00:00",
+    "sha256": "8cf6cee7a10dd306002509af4b0545b205b6e36687f0f0c321df525f760f26cd",
+    "product": {
+     "shop": "Abed Tahan",
+     "shop_id": "abed_tahan",
+     "title": "Sony WH-CH520 Wireless On-Ear Headphones – Black",
+     "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black",
+     "vendor": "SONY",
+     "product_type": "Headsets & Microphones",
+     "condition": null,
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T09:51:39+00:00",
+     "variants": [
+      {
+       "variant_id": "44220684828851",
+       "title": "Default Title",
+       "options": {
+        "Title": "Default Title"
+       },
+       "price": "39.00",
+       "compare_at": "49.00",
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "WH-CH520 BZ#",
+       "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black?variant=44220684828851"
+      }
+     ],
+     "description": "Sony Wireless Headphones Bluetooth - Black",
+     "extra": {
+      "tags": [
+       "bazar2025",
+       "bazar2025q2",
+       "bazar2026",
+       "bf2026",
+       "black friday",
+       "Bluetooth AND Wireless",
+       "Christmas him",
+       "Christmas secret",
+       "Clearance",
+       "Computer Accessories",
+       "Computers and Tablets",
+       "Headsets & Microphones",
+       "new-321843",
+       "smalldelivery",
+       "xmasteens",
+       "Y"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P8",
+    "kind": "product",
+    "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones",
+    "shop_id": "classic_phones",
+    "observed_at": "2026-12-01T09:51:39+00:00",
+    "sha256": "86d1f0f6d4c95904a56e00f436a6b600b1f99210f683328dfd2b84a6bd2ff7e7",
+    "product": {
+     "shop": "Classic Phones",
+     "shop_id": "classic_phones",
+     "title": "Sony WH-CH520 headphones",
+     "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T09:51:39+00:00",
+     "variants": [
+      {
+       "variant_id": "45288258371819",
+       "title": "Blue",
+       "options": {
+        "Color": "Blue"
+       },
+       "price": "35.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=45288258371819"
+      },
+      {
+       "variant_id": "45288261976299",
+       "title": "White",
+       "options": {
+        "Color": "White"
+       },
+       "price": "31.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=45288261976299"
+      },
+      {
+       "variant_id": "46841537626347",
+       "title": "Yellow",
+       "options": {
+        "Color": "Yellow"
+       },
+       "price": "31.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://www.classic-phones.com/products/sony-wh-ch520-headphones?variant=46841537626347"
+      }
+     ],
+     "description": "Sony WH-CH520 Compact Easy Carrying Wireless Bluetooth On-Ear Headphones with Microphone (Black) Bundle with Protective Hard Case for Headphones (2 Items) Brand Sony Color Black Form Factor On Ear Connectivity Technology Wireless Wireless Communication Technology Bluetooth About this item Bundle Includes: Sony WH-CH520 Compact Easy Carrying Wireless Bluetooth On-Ear Headphones with Microphone (Black), and Hard Case for Headphones Designed to be Lightweight: Designed with comfort in mind, the WH-CH520 headphones are lightweight and feature soft earpads, additional head cushion, and silent joints so you can enjoy your favorite music and podcasts all day long Easy Hands Free-Calling: Conversation flows freely with easy hands-free calling, thanks to the built-in microphone. No need to even take your phone from your pocket Multipoint Connection: For total convenience, this Bluetooth headphone can be paired with two Bluetooth devices at the same time. Simply switch from a video or song on your laptop to a call on your cellphone, so that you’ll never miss a call Fast Pair: Easily find your missing headphones by sound or check their last known location in Google’s Find My Device app on your smartphone Note: Products with electrical plugs are designed for use in the US. Outlets and voltage differ internationally and this product may require an adapter or converter for use in your destination. Please check compatibility before purchasing. Product information Product Dimensions 10.4 x 8",
+     "extra": {
+      "tags": [
+       "Accessories",
+       "Audio",
+       "Headphones",
+       "New",
+       "Sony"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P9",
+    "kind": "product",
+    "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones",
+    "shop_id": "souq_961",
+    "observed_at": "2026-12-01T09:51:39+00:00",
+    "sha256": "4254ccc38ba57e383d5f4292c9b330b4cafc6a691721efa5cd085c1da505e718",
+    "product": {
+     "shop": "961Souq",
+     "shop_id": "souq_961",
+     "title": "Sony WH-CH520 Wireless Headphones - Black | Lebanon | 961Souq",
+     "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones",
+     "vendor": "Sony",
+     "product_type": null,
+     "condition": null,
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T09:51:39+00:00",
+     "variants": [
+      {
+       "variant_id": "WH-CH520-BLK-SD23-JAA",
+       "title": "Sony WH-CH520 Wireless Headphones",
+       "options": {},
+       "price": "45.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "InStock",
+       "sku": "WH-CH520-BLK-SD23-JAA",
+       "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones"
+      }
+     ],
+     "description": "Sony WH-CH520 Bluetooth on-ear headphones combine wireless music playback with long battery life and hands-free calling features."
+    }
+   },
+   {
+    "obs": "P10",
+    "kind": "product",
+    "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones",
+    "shop_id": "souq_961",
+    "observed_at": "2026-12-01T09:51:40+00:00",
+    "sha256": "8df38ab69d01651edbbdfc14ec9b3f019d97990045f96a3f21f4e4fc2c37bc32",
+    "product": {
+     "shop": "961Souq",
+     "shop_id": "souq_961",
+     "title": "Sony WH-CH520 Wireless Headphones - Black | Lebanon | 961Souq",
+     "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones",
+     "vendor": "Sony",
+     "product_type": null,
+     "condition": null,
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T09:51:40+00:00",
+     "variants": [
+      {
+       "variant_id": "WH-CH520-BLK-SD23-JAA",
+       "title": "Sony WH-CH520 Wireless Headphones",
+       "options": {},
+       "price": "45.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "InStock",
+       "sku": "WH-CH520-BLK-SD23-JAA",
+       "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones"
+      }
+     ],
+     "description": "Sony WH-CH520 Bluetooth on-ear headphones combine wireless music playback with long battery life and hands-free calling features."
+    }
+   },
+   {
+    "obs": "P11",
+    "kind": "product",
+    "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/",
+    "shop_id": "najem_star",
+    "observed_at": "2026-12-01T09:51:40+00:00",
+    "sha256": "f9c53a0a0d24f987f4b64b54376886491a94813ba796e9ad3f4d7e0727673099",
+    "product": {
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "title": "Sony WH-CH520 Headphones",
+     "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T09:51:40+00:00",
+     "variants": [
+      {
+       "variant_id": "121922",
+       "title": "Color: Yellow",
+       "options": {
+        "Color": "yellow"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": true,
+       "stock_text": "In stock",
+       "sku": null,
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=yellow"
+      },
+      {
+       "variant_id": "130468",
+       "title": "Color: Pink",
+       "options": {
+        "Color": "pink"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": null,
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=pink"
+      },
+      {
+       "variant_id": "121923",
+       "title": "Color: Beige",
+       "options": {
+        "Color": "beige"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": true,
+       "stock_text": "In stock",
+       "sku": "Sony WH-CH520 Headphones Beige",
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=beige"
+      },
+      {
+       "variant_id": "121924",
+       "title": "Color: Black",
+       "options": {
+        "Color": "black"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": "Sony-CH520-blk-3450235",
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=black"
+      },
+      {
+       "variant_id": "121925",
+       "title": "Color: Blue",
+       "options": {
+        "Color": "blue"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": "Sony-CH520-blue-3450235",
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=blue"
+      },
+      {
+       "variant_id": "121926",
+       "title": "Color: White",
+       "options": {
+        "Color": "white"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": "Sony-CH520-white-3450235",
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=white"
+      }
+     ],
+     "description": "With up to 50-hour battery life and quick charging, you’ll have enough power for multi-day road trips and long festival weekends.\nGreat sound quality customizable to your music preference with EQ Custom on the Sony | Headphones Connect App.\nBoost the quality of compressed music files and enjoy streaming music with high quality sound through DSEE.\nDesigned to be lightweight and comfortable for all-day use.\nCrystal clear hands-free calling with built-in mic.\nMultipoint connection allows you to quickly switch between two devices at once.\nFind your headphones easily with Fast Pair.\nConnect to your PC easily with Swift Pair.\n360 Reality Audio compatible so you can fully immerse yourself in sound all around you.\nSwivel design for compact and easy carrying.\nSony WH-CH520 Headphones\nhttps://www.youtube.com/watch?v=o1eoCYG7c0c Watch video WH-CH520\nAll-day listening with quality sound\nWireless Headphones\nListen longer\nKeep your music playing all day with a battery life that delivers up to 50 hours of power. USB Type-C quick charging gives up to 90 mins of play back from 3 minutes of charge. Now you’ll have enough power for multi-day road trips and long festival weekends.\nCustomized for all your music preferences\nThe EQ Custom feature on the Sony | Headphones Connect App tailors sound to your personal preference. Choose from a variety of presets to match sound quality with the genre of music you’re listening to. Or create and save your own presets.\nDesigned to be lightweight\nDesigned wi",
+     "extra": {
+      "attributes": {
+       "Color": [
+        "Beige",
+        "Black",
+        "Blue",
+        "Pink",
+        "White",
+        "Yellow"
+       ],
+       "Brand": [
+        "Sony"
+       ],
+       "Condition": [
+        "Brand New"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "obs": "P12",
+    "kind": "product",
+    "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/",
+    "shop_id": "najem_star",
+    "observed_at": "2026-12-01T09:51:39+00:00",
+    "sha256": "f9c53a0a0d24f987f4b64b54376886491a94813ba796e9ad3f4d7e0727673099",
+    "product": {
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "title": "Sony WH-CH520 Headphones",
+     "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T09:51:39+00:00",
+     "variants": [
+      {
+       "variant_id": "121922",
+       "title": "Color: Yellow",
+       "options": {
+        "Color": "yellow"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": true,
+       "stock_text": "In stock",
+       "sku": null,
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=yellow"
+      },
+      {
+       "variant_id": "130468",
+       "title": "Color: Pink",
+       "options": {
+        "Color": "pink"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": null,
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=pink"
+      },
+      {
+       "variant_id": "121923",
+       "title": "Color: Beige",
+       "options": {
+        "Color": "beige"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": true,
+       "stock_text": "In stock",
+       "sku": "Sony WH-CH520 Headphones Beige",
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=beige"
+      },
+      {
+       "variant_id": "121924",
+       "title": "Color: Black",
+       "options": {
+        "Color": "black"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": "Sony-CH520-blk-3450235",
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=black"
+      },
+      {
+       "variant_id": "121925",
+       "title": "Color: Blue",
+       "options": {
+        "Color": "blue"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": "Sony-CH520-blue-3450235",
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=blue"
+      },
+      {
+       "variant_id": "121926",
+       "title": "Color: White",
+       "options": {
+        "Color": "white"
+       },
+       "price": "45.00",
+       "compare_at": "55.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": "Sony-CH520-white-3450235",
+       "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/?attribute_pa_color=white"
+      }
+     ],
+     "description": "With up to 50-hour battery life and quick charging, you’ll have enough power for multi-day road trips and long festival weekends.\nGreat sound quality customizable to your music preference with EQ Custom on the Sony | Headphones Connect App.\nBoost the quality of compressed music files and enjoy streaming music with high quality sound through DSEE.\nDesigned to be lightweight and comfortable for all-day use.\nCrystal clear hands-free calling with built-in mic.\nMultipoint connection allows you to quickly switch between two devices at once.\nFind your headphones easily with Fast Pair.\nConnect to your PC easily with Swift Pair.\n360 Reality Audio compatible so you can fully immerse yourself in sound all around you.\nSwivel design for compact and easy carrying.\nSony WH-CH520 Headphones\nhttps://www.youtube.com/watch?v=o1eoCYG7c0c Watch video WH-CH520\nAll-day listening with quality sound\nWireless Headphones\nListen longer\nKeep your music playing all day with a battery life that delivers up to 50 hours of power. USB Type-C quick charging gives up to 90 mins of play back from 3 minutes of charge. Now you’ll have enough power for multi-day road trips and long festival weekends.\nCustomized for all your music preferences\nThe EQ Custom feature on the Sony | Headphones Connect App tailors sound to your personal preference. Choose from a variety of presets to match sound quality with the genre of music you’re listening to. Or create and save your own presets.\nDesigned to be lightweight\nDesigned wi",
+     "extra": {
+      "attributes": {
+       "Color": [
+        "Beige",
+        "Black",
+        "Blue",
+        "Pink",
+        "White",
+        "Yellow"
+       ],
+       "Brand": [
+        "Sony"
+       ],
+       "Condition": [
+        "Brand New"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "searches": [
+   {
+    "query": "CH520",
+    "seconds": 5.4,
+    "local_s": 0.01,
+    "slowest_live": [
+     [
+      "dr_pc",
+      5.39
+     ],
+     [
+      "beirutic",
+      1.7
+     ],
+     [
+      "afif_itani",
+      0.89
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "classic_phones",
+      "title": "Sony WH-CH520 headphones",
+      "price": "31.00",
+      "url": "https://classic-phones.com/products/sony-wh-ch520-headphones"
+     },
+     {
+      "shop": "abed_tahan",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones – Black",
+      "price": "39.00",
+      "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "Sony WH-CH520, Wireless Headphones Bluetooth On-Ear Headset with Microphone",
+      "price": "42.00",
+      "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Sony WH-CH520 Headphones",
+      "price": "45.00",
+      "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Sony WH-CH520 Wireless Headphones - Black | Lebanon | 961Souq",
+      "price": "45.00",
+      "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Sony WH-CH520 Wireless Headphones Lebanon | IT Promax",
+      "price": "45.00",
+      "url": "https://itpromax.store/en/p/sony-wh-ch520-wireless-headphones-2"
+     },
+     {
+      "shop": "martix",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones - Black — Martix Stores Lebanon",
+      "price": "45.00",
+      "url": "https://martixstores.com/products/sony-wh-ch520-headphones-black"
+     },
+     {
+      "shop": "primeleb",
+      "title": "Sony WH-CH520 Best Wireless Bluetooth On-Ear Headphones with Microphone | PrimeL",
+      "price": "45.00",
+      "url": "https://primeleb.com/product/sony-wh-ch520-best-wireless-bluetooth-on-ear-headphones-with-microphone"
+     },
+     {
+      "shop": "expert_mobile",
+      "title": "سماعات سوني WH-CH520 لاسلكية - أسود — Expert Mobile",
+      "price": "45.00",
+      "url": "https://expertmobilelb.com/ar/product/sony-wh-ch520-headphones-black"
+     },
+     {
+      "shop": "phonefinity",
+      "title": "Sony WH-CH520 Wireless Headphones",
+      "price": "45.00",
+      "url": "https://phonefinity.net/products/sony-wh-ch520-wireless-headphones/"
+     },
+     {
+      "shop": "itworks",
+      "title": "Sony CH520 Headset | ITWorks Lebanon",
+      "price": "47.04",
+      "url": "https://shop.itworkslb.net/products/sony-ch520-headset-814850"
+     },
+     {
+      "shop": "technodel",
+      "title": "Sony WH-CH520 Wireless Bluetooth Headphones",
+      "price": "47.30",
+      "url": "https://technodel.net/product/sony-wh-ch520-wireless-bluetooth-headphones"
+     },
+     {
+      "shop": "beytech",
+      "title": "Sony WH-CH520 Wireless Headphones Bluetooth",
+      "price": "49.00",
+      "url": "https://beytech.com.lb/product/sony-wh-ch520-wireless-headphones-bluetooth/"
+     },
+     {
+      "shop": "istore_plus",
+      "title": "Sony WH-CH520",
+      "price": "50.00",
+      "url": "https://istoreplus.me/products/sony-wh-ch520"
+     },
+     {
+      "shop": "zaytoun",
+      "title": "Sony Wireless Headphones Bluetooth On-Ear Headset - White | WH-CH520 by Sony | B",
+      "price": "54.89",
+      "url": "https://www.zaytounsolutions.com/store/products/19779f94-b9e8-4039-b0f6-44d83605a23e"
+     }
+    ]
+   },
+   {
+    "query": "Sony WHCH520",
+    "seconds": 6.1,
+    "local_s": 0.09,
+    "slowest_live": [
+     [
+      "dr_pc",
+      6.08
+     ],
+     [
+      "beirutic",
+      2.06
+     ],
+     [
+      "afif_itani",
+      1.03
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "classic_phones",
+      "title": "Sony WH-CH520 headphones",
+      "price": "31.00",
+      "url": "https://classic-phones.com/products/sony-wh-ch520-headphones"
+     },
+     {
+      "shop": "abed_tahan",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones – Black",
+      "price": "39.00",
+      "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "Sony WH-CH520, Wireless Headphones Bluetooth On-Ear Headset with Microphone",
+      "price": "42.00",
+      "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Sony WH-CH520 Headphones",
+      "price": "45.00",
+      "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Sony WH-CH520 Wireless Headphones - Black | Lebanon | 961Souq",
+      "price": "45.00",
+      "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Sony WH-CH520 Wireless Headphones Lebanon | IT Promax",
+      "price": "45.00",
+      "url": "https://itpromax.store/en/p/sony-wh-ch520-wireless-headphones-2"
+     },
+     {
+      "shop": "martix",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones - Black — Martix Stores Lebanon",
+      "price": "45.00",
+      "url": "https://martixstores.com/products/sony-wh-ch520-headphones-black"
+     },
+     {
+      "shop": "primeleb",
+      "title": "Sony WH-CH520 Best Wireless Bluetooth On-Ear Headphones with Microphone | PrimeL",
+      "price": "45.00",
+      "url": "https://primeleb.com/product/sony-wh-ch520-best-wireless-bluetooth-on-ear-headphones-with-microphone"
+     },
+     {
+      "shop": "expert_mobile",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones - Black — Expert Mobile",
+      "price": "45.00",
+      "url": "https://expertmobilelb.com/en/product/sony-wh-ch520-headphones-black"
+     },
+     {
+      "shop": "technodel",
+      "title": "Sony WH-CH520 Wireless Bluetooth Headphones",
+      "price": "47.30",
+      "url": "https://technodel.net/product/sony-wh-ch520-wireless-bluetooth-headphones"
+     },
+     {
+      "shop": "beytech",
+      "title": "Sony WH-CH520 Wireless Headphones Bluetooth",
+      "price": "49.00",
+      "url": "https://beytech.com.lb/product/sony-wh-ch520-wireless-headphones-bluetooth/"
+     },
+     {
+      "shop": "istore_plus",
+      "title": "Sony WH-CH520",
+      "price": "50.00",
+      "url": "https://istoreplus.me/products/sony-wh-ch520"
+     },
+     {
+      "shop": "itworks",
+      "title": "Sony WH-CH520: pink-blue-white | ITWorks Lebanon",
+      "price": "50.50",
+      "url": "https://shop.itworkslb.net/products/sony-wh-ch520-pink-blue-white-778025"
+     },
+     {
+      "shop": "zaytoun",
+      "title": "Sony Wireless Headphones Bluetooth On-Ear Headset - White | WH-CH520 by Sony | B",
+      "price": "54.89",
+      "url": "https://www.zaytounsolutions.com/store/products/19779f94-b9e8-4039-b0f6-44d83605a23e"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "Sony WH-CH520 Wireless Headphones",
+      "price": "55.00",
+      "url": "https://gadgetlb.com/products/sony-wh-ch520-wireless-headphones"
+     }
+    ]
+   },
+   {
+    "query": "Sony WH CH520",
+    "seconds": 6.61,
+    "local_s": 0.14,
+    "slowest_live": [
+     [
+      "dr_pc",
+      6.56
+     ],
+     [
+      "beirutic",
+      2.41
+     ],
+     [
+      "phonefinity",
+      1.36
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "classic_phones",
+      "title": "Sony WH-CH520 headphones",
+      "price": "31.00",
+      "url": "https://classic-phones.com/products/sony-wh-ch520-headphones"
+     },
+     {
+      "shop": "abed_tahan",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones – Black",
+      "price": "39.00",
+      "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "Sony WH-CH520, Wireless Headphones Bluetooth On-Ear Headset with Microphone",
+      "price": "42.00",
+      "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Sony WH-CH520 Headphones",
+      "price": "45.00",
+      "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Sony WH-CH520 Wireless Headphones - Black | Lebanon | 961Souq",
+      "price": "45.00",
+      "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Sony WH-CH520 Wireless Headphones Lebanon | IT Promax",
+      "price": "45.00",
+      "url": "https://itpromax.store/en/p/sony-wh-ch520-wireless-headphones-2"
+     },
+     {
+      "shop": "martix",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones - Black — Martix Stores Lebanon",
+      "price": "45.00",
+      "url": "https://martixstores.com/products/sony-wh-ch520-headphones-black"
+     },
+     {
+      "shop": "primeleb",
+      "title": "Sony WH-CH520 Best Wireless Bluetooth On-Ear Headphones with Microphone | PrimeL",
+      "price": "45.00",
+      "url": "https://primeleb.com/product/sony-wh-ch520-best-wireless-bluetooth-on-ear-headphones-with-microphone"
+     },
+     {
+      "shop": "expert_mobile",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones - Black — Expert Mobile",
+      "price": "45.00",
+      "url": "https://expertmobilelb.com/en/product/sony-wh-ch520-headphones-black"
+     },
+     {
+      "shop": "technodel",
+      "title": "Sony WH-CH520 Wireless Bluetooth Headphones",
+      "price": "47.30",
+      "url": "https://technodel.net/product/sony-wh-ch520-wireless-bluetooth-headphones"
+     },
+     {
+      "shop": "beytech",
+      "title": "Sony WH-CH520 Wireless Headphones Bluetooth",
+      "price": "49.00",
+      "url": "https://beytech.com.lb/product/sony-wh-ch520-wireless-headphones-bluetooth/"
+     },
+     {
+      "shop": "istore_plus",
+      "title": "Sony WH-CH520",
+      "price": "50.00",
+      "url": "https://istoreplus.me/products/sony-wh-ch520"
+     },
+     {
+      "shop": "itworks",
+      "title": "Sony WH-CH520: pink-blue-white | ITWorks Lebanon",
+      "price": "50.50",
+      "url": "https://shop.itworkslb.net/products/sony-wh-ch520-pink-blue-white-778025"
+     },
+     {
+      "shop": "zaytoun",
+      "title": "Sony Wireless Headphones Bluetooth On-Ear Headset - White | WH-CH520 by Sony | B",
+      "price": "54.89",
+      "url": "https://www.zaytounsolutions.com/store/products/19779f94-b9e8-4039-b0f6-44d83605a23e"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "Sony WH-CH520 Wireless Headphones",
+      "price": "55.00",
+      "url": "https://gadgetlb.com/products/sony-wh-ch520-wireless-headphones"
+     }
+    ]
+   },
+   {
+    "query": "Sony WH-CH520",
+    "seconds": 6.85,
+    "local_s": 0.08,
+    "slowest_live": [
+     [
+      "dr_pc",
+      6.74
+     ],
+     [
+      "beirutic",
+      2.67
+     ],
+     [
+      "phonefinity",
+      1.7
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "classic_phones",
+      "title": "Sony WH-CH520 headphones",
+      "price": "31.00",
+      "url": "https://classic-phones.com/products/sony-wh-ch520-headphones"
+     },
+     {
+      "shop": "abed_tahan",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones – Black",
+      "price": "39.00",
+      "url": "https://abedtahan.com/products/sony-wireless-headphones-bluetooth-black"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "Sony WH-CH520, Wireless Headphones Bluetooth On-Ear Headset with Microphone",
+      "price": "42.00",
+      "url": "https://mobileleb.com/products/sony-wh-ch520-wireless-headphones-bluetooth-on-ear-headset-with-microphone"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Sony WH-CH520 Headphones",
+      "price": "45.00",
+      "url": "https://najemstarcall.com/product/sony-wh-ch520-headphones/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Sony WH-CH520 Wireless Headphones - Black | Lebanon | 961Souq",
+      "price": "45.00",
+      "url": "https://961souq.com/products/sony-wh-ch520-wireless-headphones"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Sony WH-CH520 Wireless Headphones Lebanon | IT Promax",
+      "price": "45.00",
+      "url": "https://itpromax.store/en/p/sony-wh-ch520-wireless-headphones-2"
+     },
+     {
+      "shop": "martix",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones - Black — Martix Stores Lebanon",
+      "price": "45.00",
+      "url": "https://martixstores.com/products/sony-wh-ch520-headphones-black"
+     },
+     {
+      "shop": "primeleb",
+      "title": "Sony WH-CH520 Best Wireless Bluetooth On-Ear Headphones with Microphone | PrimeL",
+      "price": "45.00",
+      "url": "https://primeleb.com/product/sony-wh-ch520-best-wireless-bluetooth-on-ear-headphones-with-microphone"
+     },
+     {
+      "shop": "expert_mobile",
+      "title": "Sony WH-CH520 Wireless On-Ear Headphones - Black — Expert Mobile",
+      "price": "45.00",
+      "url": "https://expertmobilelb.com/en/product/sony-wh-ch520-headphones-black"
+     },
+     {
+      "shop": "phonefinity",
+      "title": "Sony WH-CH520 Wireless Headphones",
+      "price": "45.00",
+      "url": "https://phonefinity.net/products/sony-wh-ch520-wireless-headphones/"
+     },
+     {
+      "shop": "technodel",
+      "title": "Sony WH-CH520 Wireless Bluetooth Headphones",
+      "price": "47.30",
+      "url": "https://technodel.net/product/sony-wh-ch520-wireless-bluetooth-headphones"
+     },
+     {
+      "shop": "beytech",
+      "title": "Sony WH-CH520 Wireless Headphones Bluetooth",
+      "price": "49.00",
+      "url": "https://beytech.com.lb/product/sony-wh-ch520-wireless-headphones-bluetooth/"
+     },
+     {
+      "shop": "istore_plus",
+      "title": "Sony WH-CH520",
+      "price": "50.00",
+      "url": "https://istoreplus.me/products/sony-wh-ch520"
+     },
+     {
+      "shop": "itworks",
+      "title": "Sony WH-CH520: pink-blue-white | ITWorks Lebanon",
+      "price": "50.50",
+      "url": "https://shop.itworkslb.net/products/sony-wh-ch520-pink-blue-white-778025"
+     },
+     {
+      "shop": "zaytoun",
+      "title": "Sony Wireless Headphones Bluetooth On-Ear Headset - White | WH-CH520 by Sony | B",
+      "price": "54.89",
+      "url": "https://www.zaytounsolutions.com/store/products/19779f94-b9e8-4039-b0f6-44d83605a23e"
+     }
+    ]
+   }
+  ],
+  "catalog": {
+   "catalog_first": true,
+   "folder": "var/scout-catalog",
+   "run_id": "20261130T105604Z-20de33",
+   "pinned_run": null,
+   "runs": [
+    "20261130T105604Z-20de33",
+    "20261130T115603Z-1ae391",
+    "20261130T165820Z-61ba39",
+    "20261130T194605Z-b78f84",
+    "20261130T200756Z-c82882",
+    "20261130T203902Z-1f6122",
+    "20261130T211055Z-b6fa93",
+    "20261130T212006Z-137a72",
+    "20261130T212908Z-62cde1"
+   ],
+   "max_age_hours": 36.0,
+   "at": "2026-12-01T09:52:06+00:00",
+   "shops": {
+    "abed_tahan": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+     "search": "catalog"
+    },
+    "macrotronics": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+     "search": "catalog"
+    },
+    "istyle_lebanon": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+     "search": "catalog"
+    },
+    "istore_plus": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+     "search": "catalog"
+    },
+    "outgeeked": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+     "search": "catalog"
+    },
+    "wincell": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+     "search": "catalog"
+    },
+    "mobileleb": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+     "search": "catalog"
+    },
+    "jak_computer": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+     "search": "catalog"
+    },
+    "isolvedit": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+     "search": "catalog"
+    },
+    "karizma": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+     "search": "catalog"
+    },
+    "electroslab": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+     "search": "catalog"
+    },
+    "classic_phones": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+     "search": "catalog"
+    },
+    "corex": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+     "search": "catalog"
+    },
+    "beytech": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+     "search": "catalog"
+    },
+    "tech_zone": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 38.8,
+     "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+     "search": "live"
+    },
+    "kaystore": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+     "search": "catalog"
+    },
+    "m2": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+     "search": "catalog"
+    },
+    "compuone": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+     "search": "catalog"
+    },
+    "mediatech": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+     "search": "catalog"
+    },
+    "ifixlb": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+     "search": "catalog"
+    },
+    "phonefinity": {
+     "run_id": null,
+     "age_hours": null,
+     "sha256": null,
+     "search": "live"
+    },
+    "sbeity": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+     "search": "catalog"
+    },
+    "najem_star": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+     "search": "catalog"
+    },
+    "technodel": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.1,
+     "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+     "search": "catalog"
+    },
+    "souq_961": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+     "search": "catalog"
+    },
+    "microcity": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+     "search": "catalog"
+    },
+    "itworks": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 31.9,
+     "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+     "search": "catalog"
+    },
+    "itpromax": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 31.8,
+     "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+     "search": "catalog"
+    },
+    "lebanon_stores": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.1,
+     "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+     "search": "catalog"
+    },
+    "martix": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+     "search": "catalog"
+    },
+    "zaytoun": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+     "search": "catalog"
+    },
+    "safa": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+     "search": "catalog"
+    },
+    "compuline": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+     "search": "catalog"
+    },
+    "primeleb": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.5,
+     "sha256": "bc91536a6b91572a1c5cff663da1772fa800ce49636971dcc48681ad98253c7b",
+     "search": "index"
+    },
+    "dr_pc": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.6,
+     "sha256": "677eac518c0c430a6455af654514d0e926b3e23b0542a21d1f467005f68ef525",
+     "search": "live"
+    },
+    "gamma": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 24.1,
+     "sha256": "b663a749347dd59d6547933ef5a990ce7c78ec5ab12a870df45a1ed4d833e3e7",
+     "search": "catalog"
+    },
+    "as_store": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.5,
+     "sha256": "f7653cc7b90595f31c72ab90e593f60defbc7452dececa06eb860e33ce221f09",
+     "search": "index"
+    },
+    "beirutic": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.6,
+     "sha256": "4479c6a09f88898ceeda4dad9adadb335dab133834bb3c67b957b8a0bef4b3ce",
+     "search": "live"
+    },
+    "afif_itani": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.6,
+     "sha256": "7347f22688681e39619402089fbf16118d7a0c793286274b0397fe45b117c511",
+     "search": "live"
+    },
+    "mt_store_xiaomi": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.4,
+     "sha256": "f438fb0f1560523443ce81a62f3708a375b704b7c68feaef0fb32cef4cdbac79",
+     "search": "index"
+    },
+    "expert_mobile": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.5,
+     "sha256": "a8f0868caf1ad1d8019e115ffdff12d80073533fbfa80dd1a0054e31d19f3765",
+     "search": "index"
+    },
+    "laptops_king": {
+     "run_id": "20261130T194605Z-b78f84",
+     "age_hours": 13.7,
+     "sha256": "4efd658a057eb2bdb0f18bfb2fb295f7793fbbaa9e0b334206c6f88ea1cef5ca",
+     "search": "catalog"
+    },
+    "gadget_lb": {
+     "run_id": "20261130T200756Z-c82882",
+     "age_hours": 13.2,
+     "sha256": "e0cbbe161d5936fc0707657cccbd67768c496b39ae06dd74d3a5afea6846755c",
+     "search": "catalog"
+    }
+   },
+   "no_fresh": [
+    "afif_itani",
+    "as_store",
+    "beirutic",
+    "dr_pc",
+    "expert_mobile",
+    "mt_store_xiaomi",
+    "phonefinity",
+    "primeleb",
+    "tech_zone"
+   ],
+   "trial_skipped": [
+    "adkom",
+    "antoine_online",
+    "bms_samsung_lebanon",
+    "cinegear",
+    "drs_vision",
+    "game_bros_lb",
+    "gamers_stop_lb",
+    "gametricks",
+    "hamdan_electronics",
+    "house_of_excellence",
+    "lordcell",
+    "mobile_x",
+    "mtech",
+    "payless_photo",
+    "pc_station_lb",
+    "phonehub",
+    "sabbagh_tech_shop",
+    "spex"
+   ],
+   "snapshot": null
+  },
+  "scope": {
+   "excluded": [],
+   "declined": [],
+   "covered": true,
+   "answer_now": false
+  },
+  "conversation": [
+   {
+    "role": "buyer",
+    "text": "Sony WH-CH520 headphones under $50"
+   }
+  ]
+ }
+}

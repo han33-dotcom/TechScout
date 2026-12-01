@@ -1,0 +1,391 @@
+{
+ "run_id": "scout-20261201T095353-34c7e3",
+ "page_status": "done",
+ "error": null,
+ "turns": [
+  {
+   "role": "buyer",
+   "text": "I need a good phone"
+  }
+ ],
+ "result": {
+  "run_id": "scout-20261201T095353-34c7e3",
+  "request": {
+   "text": "I need a good phone",
+   "run_id": "scout-20261201T095353-34c7e3",
+   "design": "A"
+  },
+  "status": "clarify",
+  "message": "What’s your budget, and what matters most to you in a phone—camera, battery life, gaming, or everyday use?",
+  "question": "What’s your budget, and what matters most to you in a phone—camera, battery life, gaming, or everyday use?",
+  "offers": [],
+  "proposed": [],
+  "turns": [
+   {
+    "turn": 1,
+    "notes": "The buyer hasn't specified a use or a budget, so no search is needed yet.",
+    "at_s": 5.0,
+    "finished": true
+   }
+  ],
+  "tool_calls": [],
+  "model_calls": [
+   {
+    "turn": 1,
+    "attempt": 1,
+    "status": "completed",
+    "ms": 4955,
+    "usage": {
+     "actual_usd": "0.0047655",
+     "reserved_usd": "0.2900000",
+     "billing": "known",
+     "tokens": {
+      "input_tokens": 3950,
+      "output_tokens": 130,
+      "total_tokens": 4080
+     },
+     "latency_ms": 4810,
+     "actual_model": "openai/gpt-6.2-sol",
+     "serving_provider": "OpenAI"
+    },
+    "must_finish": false
+   }
+  ],
+  "retailer_requests": 0,
+  "seconds": 5.0,
+  "spend": {
+   "settled_usd": "0.0047655",
+   "uncertain_usd": "0",
+   "model_calls": 1,
+   "ledger_job": "scout-20261201T095353-34c7e3"
+  },
+  "fallback": false,
+  "warnings": [],
+  "prompt_version": "scout-4",
+  "observations": [],
+  "searches": [],
+  "catalog": {
+   "catalog_first": true,
+   "folder": "var/scout-catalog",
+   "run_id": "20261130T105604Z-20de33",
+   "pinned_run": null,
+   "runs": [
+    "20261130T105604Z-20de33",
+    "20261130T115603Z-1ae391",
+    "20261130T165820Z-61ba39",
+    "20261130T194605Z-b78f84",
+    "20261130T200756Z-c82882",
+    "20261130T203902Z-1f6122",
+    "20261130T211055Z-b6fa93",
+    "20261130T212006Z-137a72",
+    "20261130T212908Z-62cde1"
+   ],
+   "max_age_hours": 36.0,
+   "at": "2026-12-01T09:53:58+00:00",
+   "shops": {
+    "abed_tahan": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+     "search": "catalog"
+    },
+    "macrotronics": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+     "search": "catalog"
+    },
+    "istyle_lebanon": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+     "search": "catalog"
+    },
+    "istore_plus": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+     "search": "catalog"
+    },
+    "outgeeked": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+     "search": "catalog"
+    },
+    "wincell": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+     "search": "catalog"
+    },
+    "mobileleb": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+     "search": "catalog"
+    },
+    "jak_computer": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+     "search": "catalog"
+    },
+    "isolvedit": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+     "search": "catalog"
+    },
+    "karizma": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+     "search": "catalog"
+    },
+    "electroslab": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+     "search": "catalog"
+    },
+    "classic_phones": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+     "search": "catalog"
+    },
+    "corex": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+     "search": "catalog"
+    },
+    "beytech": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+     "search": "catalog"
+    },
+    "tech_zone": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 38.8,
+     "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+     "search": "live"
+    },
+    "kaystore": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+     "search": "catalog"
+    },
+    "m2": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+     "search": "catalog"
+    },
+    "compuone": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+     "search": "catalog"
+    },
+    "mediatech": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+     "search": "catalog"
+    },
+    "ifixlb": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+     "search": "catalog"
+    },
+    "phonefinity": {
+     "run_id": null,
+     "age_hours": null,
+     "sha256": null,
+     "search": "live"
+    },
+    "sbeity": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+     "search": "catalog"
+    },
+    "najem_star": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+     "search": "catalog"
+    },
+    "technodel": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.1,
+     "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+     "search": "catalog"
+    },
+    "souq_961": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+     "search": "catalog"
+    },
+    "microcity": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+     "search": "catalog"
+    },
+    "itworks": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 31.9,
+     "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+     "search": "catalog"
+    },
+    "itpromax": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 31.8,
+     "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+     "search": "catalog"
+    },
+    "lebanon_stores": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.1,
+     "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+     "search": "catalog"
+    },
+    "martix": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+     "search": "catalog"
+    },
+    "zaytoun": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.7,
+     "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+     "search": "catalog"
+    },
+    "safa": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+     "search": "catalog"
+    },
+    "compuline": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+     "search": "catalog"
+    },
+    "primeleb": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.5,
+     "sha256": "bc91536a6b91572a1c5cff663da1772fa800ce49636971dcc48681ad98253c7b",
+     "search": "index"
+    },
+    "dr_pc": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "677eac518c0c430a6455af654514d0e926b3e23b0542a21d1f467005f68ef525",
+     "search": "live"
+    },
+    "gamma": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 24.2,
+     "sha256": "b663a749347dd59d6547933ef5a990ce7c78ec5ab12a870df45a1ed4d833e3e7",
+     "search": "catalog"
+    },
+    "as_store": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.5,
+     "sha256": "f7653cc7b90595f31c72ab90e593f60defbc7452dececa06eb860e33ce221f09",
+     "search": "index"
+    },
+    "beirutic": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "4479c6a09f88898ceeda4dad9adadb335dab133834bb3c67b957b8a0bef4b3ce",
+     "search": "live"
+    },
+    "afif_itani": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "7347f22688681e39619402089fbf16118d7a0c793286274b0397fe45b117c511",
+     "search": "live"
+    },
+    "mt_store_xiaomi": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.4,
+     "sha256": "f438fb0f1560523443ce81a62f3708a375b704b7c68feaef0fb32cef4cdbac79",
+     "search": "index"
+    },
+    "expert_mobile": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.6,
+     "sha256": "a8f0868caf1ad1d8019e115ffdff12d80073533fbfa80dd1a0054e31d19f3765",
+     "search": "index"
+    },
+    "laptops_king": {
+     "run_id": "20261130T194605Z-b78f84",
+     "age_hours": 13.8,
+     "sha256": "4efd658a057eb2bdb0f18bfb2fb295f7793fbbaa9e0b334206c6f88ea1cef5ca",
+     "search": "catalog"
+    },
+    "gadget_lb": {
+     "run_id": "20261130T200756Z-c82882",
+     "age_hours": 13.3,
+     "sha256": "e0cbbe161d5936fc0707657cccbd67768c496b39ae06dd74d3a5afea6846755c",
+     "search": "catalog"
+    }
+   },
+   "no_fresh": [
+    "afif_itani",
+    "as_store",
+    "beirutic",
+    "dr_pc",
+    "expert_mobile",
+    "mt_store_xiaomi",
+    "phonefinity",
+    "primeleb",
+    "tech_zone"
+   ],
+   "trial_skipped": [
+    "adkom",
+    "antoine_online",
+    "bms_samsung_lebanon",
+    "cinegear",
+    "drs_vision",
+    "game_bros_lb",
+    "gamers_stop_lb",
+    "gametricks",
+    "hamdan_electronics",
+    "house_of_excellence",
+    "lordcell",
+    "mobile_x",
+    "mtech",
+    "payless_photo",
+    "pc_station_lb",
+    "phonehub",
+    "sabbagh_tech_shop",
+    "spex"
+   ],
+   "snapshot": null
+  },
+  "scope": {
+   "excluded": [],
+   "declined": [],
+   "covered": true,
+   "answer_now": false
+  },
+  "conversation": [
+   {
+    "role": "buyer",
+    "text": "I need a good phone"
+   }
+  ]
+ }
+}

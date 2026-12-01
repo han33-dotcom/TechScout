@@ -1,0 +1,2112 @@
+{
+ "run_id": "scout-20261201T100142-c5e076",
+ "request": {
+  "text": "Lenovo laptop for an engineering student, 16GB RAM, under $900",
+  "run_id": "scout-20261201T100142-c5e076",
+  "design": "A"
+ },
+ "status": "offers",
+ "message": "I found three Lenovo laptops with 16GB RAM under $900. All three are listed as new and in stock online.\n• **Lenovo LOQ — Martix Stores, $850.00:** Best if your courses involve 3D CAD. Its dedicated RTX 4050 has 6GB of graphics memory. It’s listed with DOS, so budget for Windows if your software requires it.\n• **Lenovo IdeaPad Slim 5 — IT Promax, $850.00:** Best all-rounder for coding, MATLAB coursework, and light CAD. It has a Ryzen AI 7 350, a 1TB SSD, and integrated Radeon 860M graphics.\n• **Lenovo IdeaPad Slim 3 — Technodel, $685.00:** Best value for programming, reports, and 2D drafting. It has a Core i5-13420H and a 512GB SSD.\nCheck your department’s software requirements before buying. If you don’t need dedicated graphics, I’d choose the Slim 5 or save money with the Slim 3.\nThese are listed prices before delivery and VAT.\nSearched live: no fresh catalogue for Tech Zone, Phonefinity, DR. PC, Beirutic, Afif Itani.\nSearched in an older catalogue (no fresh one, and the shop has no live search): PrimeLeb, AS Store, MT Store (Xiaomi), Expert Mobile.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Technodel",
+   "shop_id": "technodel",
+   "title": "Lenovo IdeaPad Slim 3, Core i5 13420H (13th Gen), 16GB RAM, 512GB SSD",
+   "variant": "Lenovo IdeaPad Slim 3, Core i5 13420H, 16GB RAM, 512GB SSD, 15.6\" Full HD",
+   "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+   "price": "685.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Core i5 and a 512GB SSD cover programming, reports, and 2D drafting at a lower price.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Lenovo laptop",
+     "status": "met",
+     "quote": "Lenovo IdeaPad Slim 3 laptop",
+     "obs": "P12",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "16GB RAM",
+     "status": "met",
+     "quote": "16GB RAM",
+     "obs": "P12",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Listed price under $900",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P12",
+     "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+     "read": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T10:01:55+00:00",
+     "sha256": "39aeb606e154e253ad0c5d345d2a1c1a0c1ecd51f30f97416cfeb7a2e5d10513"
+    }
+   ],
+   "seller_basis": "Technodel: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Martix Stores",
+   "shop_id": "martix",
+   "title": "Lenovo LOQ, Intel Core I7-12650HX, 512GB SSD, 16GB DDR5, 15.6 Inch, 1920x1080, Nvidia GeForce RTX 4050 6GB, DOS, LAN, Grey, 2 Year Warranty (Ara) — Martix Stores Lebanon",
+   "variant": "Lenovo LOQ, Intel Core I7-12650HX, 512GB SSD, 16GB DDR5, 15.6 Inch, 1920x1080, Nvidia GeForce RTX 4050 6GB, DOS, LAN, Grey, 2 Year Warranty (Ara)",
+   "url": "https://martixstores.com/products/lenovo-loq-intel-core-i7-12650hx-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-dos-lan-grey-2-year-warranty-ara-9f92b4",
+   "price": "850.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Dedicated RTX 4050 graphics make it the strongest pick for 3D CAD coursework.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Lenovo laptop",
+     "status": "met",
+     "quote": "Lenovo LOQ",
+     "obs": "P3",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "16GB RAM",
+     "status": "met",
+     "quote": "16GB DDR5",
+     "obs": "P3",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Listed price under $900",
+     "status": "met",
+     "quote": "850.00",
+     "obs": "P3",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P3",
+     "url": "https://martixstores.com/products/lenovo-loq-intel-core-i7-12650hx-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-dos-lan-grey-2-year-warranty-ara-9f92b4",
+     "read": "https://martixstores.com/products/lenovo-loq-intel-core-i7-12650hx-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-dos-lan-grey-2-year-warranty-ara-9f92b4",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T10:01:54+00:00",
+     "sha256": "ccd7e416fff5b98f7bb63e6e4c8cd02e9bdd4c51450ca5bfaa29ab5b9d9a78cb"
+    }
+   ],
+   "seller_basis": "Martix Stores: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "IT Promax",
+   "shop_id": "itpromax",
+   "title": "Lenovo IdeaPad Slim 5 Ryzen 7 Laptop Lebanon | IT Promax",
+   "variant": "Lenovo IdeaPad Slim 5 16AKP10, Ryzen 7 AI 350, 16GB, 1TB",
+   "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-5-16akp10-ryzen-7-ai-350-16gb-1tb",
+   "price": "850.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Ryzen AI 7 and a 1TB SSD suit coding, MATLAB coursework, and light CAD.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Lenovo laptop",
+     "status": "met",
+     "quote": "Lenovo IdeaPad Slim 5",
+     "obs": "P16",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "16GB RAM",
+     "status": "met",
+     "quote": "2x 8GB SODIMM DDR5-5600",
+     "obs": "P16",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Listed price under $900",
+     "status": "met",
+     "quote": "850.00",
+     "obs": "P16",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P16",
+     "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-5-16akp10-ryzen-7-ai-350-16gb-1tb",
+     "read": "https://itpromax.store/en/p/lenovo-ideapad-slim-5-16akp10-ryzen-7-ai-350-16gb-1tb",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T10:02:07+00:00",
+     "sha256": "2d85d77b056d3ecb7f71f0eb5710d598e24b9551cd6bf24f3a2f07e90514867a"
+    }
+   ],
+   "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P3",
+   "variant_id": "83LK006UDP",
+   "identity": "exact",
+   "identity_reason": "Dedicated RTX 4050 graphics make it the strongest pick for 3D CAD coursework.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P3",
+   "requirements": [
+    {
+     "requirement": "Lenovo laptop",
+     "status": "met",
+     "evidence_obs": "P3",
+     "quote": "Lenovo LOQ"
+    },
+    {
+     "requirement": "16GB RAM",
+     "status": "met",
+     "evidence_obs": "P3",
+     "quote": "16GB DDR5"
+    },
+    {
+     "requirement": "Listed price under $900",
+     "status": "met",
+     "evidence_obs": "P3",
+     "quote": "850.00"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P16",
+   "variant_id": "83HY001KUS",
+   "identity": "exact",
+   "identity_reason": "Ryzen AI 7 and a 1TB SSD suit coding, MATLAB coursework, and light CAD.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P16",
+   "requirements": [
+    {
+     "requirement": "Lenovo laptop",
+     "status": "met",
+     "evidence_obs": "P16",
+     "quote": "Lenovo IdeaPad Slim 5"
+    },
+    {
+     "requirement": "16GB RAM",
+     "status": "met",
+     "evidence_obs": "P16",
+     "quote": "2x 8GB SODIMM DDR5-5600"
+    },
+    {
+     "requirement": "Listed price under $900",
+     "status": "met",
+     "evidence_obs": "P16",
+     "quote": "850.00"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P12",
+   "variant_id": "TD-39TD198",
+   "identity": "exact",
+   "identity_reason": "Core i5 and a 512GB SSD cover programming, reports, and 2D drafting at a lower price.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P12",
+   "requirements": [
+    {
+     "requirement": "Lenovo laptop",
+     "status": "met",
+     "evidence_obs": "P12",
+     "quote": "Lenovo IdeaPad Slim 3 laptop"
+    },
+    {
+     "requirement": "16GB RAM",
+     "status": "met",
+     "evidence_obs": "P12",
+     "quote": "16GB RAM"
+    },
+    {
+     "requirement": "Listed price under $900",
+     "status": "met",
+     "evidence_obs": "P12",
+     "quote": "685.00"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Needs request with a strict budget: search for 16GB Lenovo models for 3D CAD and lighter engineering coursework.",
+   "at_s": 5.0,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "Lenovo LOQ 15 RTX 4050 16GB"
+    },
+    {
+     "tool": "search",
+     "query": "Lenovo LOQ 15 RTX 3050 16GB"
+    },
+    {
+     "tool": "search",
+     "query": "Lenovo IdeaPad Slim 5 Ryzen 7 16GB"
+    },
+    {
+     "tool": "search",
+     "query": "Lenovo ThinkPad E14 16GB"
+    },
+    {
+     "tool": "search",
+     "query": "Lenovo IdeaPad Slim 3 16GB"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Verified an in-stock LOQ for 3D coursework and several IdeaPads for general coursework. Check additional shops for the Slim 5 and the lower-cost Core i7 Slim 3.",
+   "at_s": 24.7,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-5-16akp10-ryzen-7-ai-350-16gb-1tb"
+    },
+    {
+     "tool": "open",
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-ideapad-slim-3-15irh10-laptop-intel-core-i7-13620h-16gb-ddr5-512gb-nvme-ssd-153-wuxga-ips-display-luna-grey"
+    },
+    {
+     "tool": "open",
+     "url": "https://sbeitycomputer.com/product/lenovo-ideapad-slim-3-15irh10-i7-16gb-512gb-83k101e9dp/"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "",
+   "at_s": 44.0,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 7440,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 8235,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 8557,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 8712,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 11805,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 328,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 366,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 694,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 4884,
+   "usage": {
+    "actual_usd": "0.005493",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 3961,
+     "output_tokens": 200,
+     "total_tokens": 4161
+    },
+    "latency_ms": 4692,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 7962,
+   "usage": {
+    "actual_usd": "0.043558",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 18323,
+     "output_tokens": 416,
+     "total_tokens": 18739
+    },
+    "latency_ms": 7780,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 18597,
+   "usage": {
+    "actual_usd": "0.056468",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 20443,
+     "output_tokens": 1177,
+     "total_tokens": 21620
+    },
+    "latency_ms": 18396,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  }
+ ],
+ "retailer_requests": 43,
+ "seconds": 44.1,
+ "spend": {
+  "settled_usd": "0.105519",
+  "uncertain_usd": "0",
+  "model_calls": 3,
+  "ledger_job": "scout-20261201T100142-c5e076"
+ },
+ "fallback": false,
+ "warnings": [],
+ "prompt_version": "scout-4",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://martixstores.com/products/lenovo-ideapad-slim-5-16akp10-ryzen-ai-7-350-16gb-1tb-nvme-16-wuxga-touch-win-11-cosmic-blue-bcafe0",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T10:01:52+00:00",
+   "sha256": "1fc3a147304a2d744d0815ce229a8c400ae7c554c0dfa12a3bf9dfa8775eb7e3",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "LENOVO IDEAPAD SLIM 5 16AKP10 RYZEN AI 7 350 16GB 1TB NVME 16\" WUXGA TOUCH WIN 11 COSMIC BLUE — Martix Stores Lebanon",
+    "url": "https://martixstores.com/products/lenovo-ideapad-slim-5-16akp10-ryzen-ai-7-350-16gb-1tb-nvme-16-wuxga-touch-win-11-cosmic-blue-bcafe0",
+    "vendor": "Agt Computers",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T10:01:52+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "LENOVO IDEAPAD SLIM 5 16AKP10 RYZEN AI 7 350 16GB 1TB NVME 16\" WUXGA TOUCH WIN 11 COSMIC BLUE",
+      "options": {},
+      "price": "850.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://martixstores.com/products/lenovo-ideapad-slim-5-16akp10-ryzen-ai-7-350-16gb-1tb-nvme-16-wuxga-touch-win-11-cosmic-blue-bcafe0",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy LENOVO IDEAPAD SLIM 5 16AKP10 RYZEN AI 7 350 16GB 1TB NVME 16\" WUXGA TOUCH WIN 11 COSMIC BLUE online at Martix Stores Lebanon from Agt Computers. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://mediatechlb.com/product/lenovo-ideapad-slim-5-16akp10/",
+   "shop_id": "mediatech",
+   "observed_at": "2026-12-01T10:01:53+00:00",
+   "sha256": "006dfd8021f637c0f34b4e5ebe0fcb83dfe1eb3cba60aa2e62c30c83ecc23d30",
+   "product": {
+    "shop": "Mediatech",
+    "shop_id": "mediatech",
+    "title": "LENOVO IDEAPAD SLIM 5 16AKP10 AMD RYZEN 7 AI 350 16GB 1TB NVME 16″ WUXGA TOUCHSCREEN WIN11 BLUE",
+    "url": "https://mediatechlb.com/product/lenovo-ideapad-slim-5-16akp10/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T10:01:53+00:00",
+    "variants": [
+     {
+      "variant_id": "59233",
+      "title": "LENOVO IDEAPAD SLIM 5 16AKP10 AMD RYZEN 7 AI 350 16GB 1TB NVME 16″ WUXGA TOUCHSCREEN WIN11 BLUE",
+      "options": {},
+      "price": "999.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In Stock",
+      "sku": "LENOVOIDEAPADSLIM5AW",
+      "url": "https://mediatechlb.com/product/lenovo-ideapad-slim-5-16akp10/"
+     }
+    ],
+    "description": "LENOVO IDEAPAD SLIM 5 16AKP10 AMD RYZEN 7 AI 350 16GB 1TB NVME 16″ WUXGA TOUCHSCREEN WIN11 BLUE\nProcessor: AMD Ryzen™ AI 7 350 (8 Cores / 16 Threads, 2.0 GHz Base / up to 5.0 GHz Max Boost, 8MB L2 / 16MB L3 Cache).\nAI NPU Capabilities: Integrated AMD Ryzen™ AI Engine, delivering up to 50 TOPS NPU performance (66 total ecosystem TOPS).\nGraphics: Integrated AMD Radeon™ 860M Graphics.\nMemory: 16GB (2x 8GB) DDR5-5600 SO-DIMM (Dual-channel capable, dual slots upgradeable up to 32GB).\nStorage: 1TB SSD M.2 2242 PCIe® 4.0×4 NVMe®.\nStorage Expansion: Two M.2 slots (One M.2 2242 PCIe 4.0 x4 slot + One M.2 2280 PCIe 4.0 x4 slot).\nDisplay & Visuals\nScreen Size: 16 inches (16:10 aspect ratio).\nResolution: WUXGA (1920×1200).\nPanel Type: IPS, 300 nits brightness, Anti-glare, 45% NTSC color gamut, 60Hz refresh rate.\nTouchscreen: 10-point Multi-touch surface\nConnectivity & Ports\nWireless & Ports: Features Wi-Fi 7 and Bluetooth 5.4. Left-side ports include HDMI 2.1, two USB-C ports (supporting Power Delivery and DisplayPort), and a 3.5mm audio jack. Right-side ports offer two USB-A ports (one Always On) and a microSD card reader.\nDesign & Multimedia\nDesign & Features: Wrapped in a Cosmic Blue anodized aluminum chassis with MIL-STD-810H durability. Includes Dolby Audio stereo speakers, a 1080p IR hybrid camera with privacy shutter for Windows Hello, a backlit keyboard with numeric pad, and a Precision Touchpad. [\nPower & Dimensions\nBattery & OS: Powered by a 60Wh battery with Rapid Charge Boost"
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://martixstores.com/products/lenovo-loq-intel-core-i7-12650hx-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-dos-lan-grey-2-year-warranty-ara-9f92b4",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T10:01:54+00:00",
+   "sha256": "ccd7e416fff5b98f7bb63e6e4c8cd02e9bdd4c51450ca5bfaa29ab5b9d9a78cb",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "Lenovo LOQ, Intel Core I7-12650HX, 512GB SSD, 16GB DDR5, 15.6 Inch, 1920x1080, Nvidia GeForce RTX 4050 6GB, DOS, LAN, Grey, 2 Year Warranty (Ara) — Martix Stores Lebanon",
+    "url": "https://martixstores.com/products/lenovo-loq-intel-core-i7-12650hx-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-dos-lan-grey-2-year-warranty-ara-9f92b4",
+    "vendor": "Robotech",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T10:01:54+00:00",
+    "variants": [
+     {
+      "variant_id": "83LK006UDP",
+      "title": "Lenovo LOQ, Intel Core I7-12650HX, 512GB SSD, 16GB DDR5, 15.6 Inch, 1920x1080, Nvidia GeForce RTX 4050 6GB, DOS, LAN, Grey, 2 Year Warranty (Ara)",
+      "options": {},
+      "price": "850.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "83LK006UDP",
+      "url": "https://martixstores.com/products/lenovo-loq-intel-core-i7-12650hx-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-dos-lan-grey-2-year-warranty-ara-9f92b4",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy Lenovo LOQ, Intel Core I7-12650HX, 512GB SSD, 16GB DDR5, 15.6 Inch, 1920x1080, Nvidia GeForce RTX 4050 6GB, DOS, LAN, Grey, 2 Year Warranty (Ara) online at Martix Stores Lebanon from Robotech. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/lenovo-loq-15arp9-gaming-laptop-amd-ryzen-5-7235hs-nvidia-rtx-4050-6gb",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T10:01:54+00:00",
+   "sha256": "7c01de23aec295b67d4dd98f942852db81c573a927acea9a2ee70aa08a695d3e",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "Lenovo LOQ 15ARP9 Gaming Laptop AMD Ryzen 5 7235HS NVIDIA RTX 4050 6GB - 16GB RAM, 512GB SSD | 83JC00LYUS",
+    "url": "https://gadgetlb.com/products/lenovo-loq-15arp9-gaming-laptop-amd-ryzen-5-7235hs-nvidia-rtx-4050-6gb",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T10:01:54+00:00",
+    "variants": [
+     {
+      "variant_id": "63831646863731",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "1030.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "83JC00LYUS",
+      "url": "https://gadgetlb.com/products/lenovo-loq-15arp9-gaming-laptop-amd-ryzen-5-7235hs-nvidia-rtx-4050-6gb?variant=63831646863731"
+     }
+    ],
+    "description": "Compact AMD Gaming for Everyday Play The LOQ 15ARP9 is built around an AMD Ryzen 5 7235HS processor (4 cores, 8 threads, up to 4.2GHz) paired with an NVIDIA GeForce RTX 4050 Laptop GPU carrying 6GB of GDDR6 memory, offering a solid entry point for 1080p gaming. The FHD IPS display runs at 144Hz with 300 nits brightness, 100% sRGB coverage, and NVIDIA G-SYNC support for smooth visuals. 16GB of DDR5-4800MHz memory keeps games and everyday tasks running smoothly, while the RTX 4050's 2370MHz boost clock delivers efficient ray tracing and DLSS performance. The Luna Grey chassis ships with Windows 11 ready to go out of the box. A 512GB PCIe Gen 4 NVMe SSD provides fast storage, and connectivity includes three USB-A ports, a USB-C port with 140W Power Delivery and DisplayPort 1.4, HDMI 2.1, RJ-45 Ethernet, and a headphone/mic combo. Key Features AMD Ryzen 5 7235HS: 4-core, 8-thread processor with up to 4.2GHz boost. RTX 4050 Laptop GPU: 6GB GDDR6 for smooth 1080p gaming. 144Hz FHD Display: 15.6-inch IPS panel with G-SYNC and 100% sRGB. 16GB DDR5 RAM: Reliable memory for gaming and multitasking. 512GB NVMe SSD: Fast, responsive storage. Windows 11 Ready: Preinstalled OS, ready to game out of the box. Specifications Processor: AMD Ryzen 5 7235HS, 4 cores/8 threads, up to 4.2GHz, 2MB L2/8MB L3 Memory: 16GB DDR5-4800MHz (2x8GB) Storage: 512GB PCIe Gen 4 NVMe M.2 SSD Display: 15.6\" FHD (1920x1080), 144Hz, IPS, anti-glare, 300 nits, 100% sRGB, G-SYNC Graphics: NVIDIA GeForce RTX 4050 Lap",
+    "extra": {
+     "tags": [
+      "Gaming Laptop",
+      "Lenovo",
+      "LOQ",
+      "RTX 4050"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://sbeitycomputer.com/product/lenovo-laptop-gaming-new-loq-i7-12650hx-16gb-ddr5-512-ssd-nvme-rtx-4050-15-6/",
+   "shop_id": "sbeity",
+   "observed_at": "2026-12-01T10:01:54+00:00",
+   "sha256": "f32b0138957f0ca9d6a11b65665139376892d1164d7b93cc0de3a8403627f2a4",
+   "product": {
+    "shop": "Sbeity Computer",
+    "shop_id": "sbeity",
+    "title": "LENOVO LOQ 15IRX9 LAPTOP GAMING – I7-13TH- 16GB – 512GB – RTX4050 – 15.6″",
+    "url": "https://sbeitycomputer.com/product/lenovo-laptop-gaming-new-loq-i7-12650hx-16gb-ddr5-512-ssd-nvme-rtx-4050-15-6/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T10:01:54+00:00",
+    "variants": [
+     {
+      "variant_id": "8152",
+      "title": "LENOVO LOQ 15IRX9 LAPTOP GAMING – I7-13TH- 16GB – 512GB – RTX4050 – 15.6″",
+      "options": {},
+      "price": "1200.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "2739",
+      "url": "https://sbeitycomputer.com/product/lenovo-laptop-gaming-new-loq-i7-12650hx-16gb-ddr5-512-ssd-nvme-rtx-4050-15-6/"
+     }
+    ],
+    "description": "LENOVO LOQ 15IRX9 LAPTOP GAMING – I7-13TH- 16GB – 512GB – RTX4050 – 15.6″\nBRAND: LENOVO\nMODEL: LOQ 15IRX9\nMTM: 83DV000DAX\nCONDITION: BRAND NEW\nPROCESSOR: I7-13650HX 4.9GHZ/2.6GHZ\nMEMORY: 16GB DDR5 (2 SLOT)\nSTORAGE: 512GB SSD NVME SHORT (2 2280 SLOT)\nGRAPHICS: NVIDIA RTX 4050-6GB GDDR6\nSCREEN: FHD – IPS – 144HZ – 15.6″.\nCOLOR: LUNA GREY\nCONNECTIVITY: WIFI AND BLUETOOTH – LAN – USB-C\nOPERATING SYSTEM: DOS\nOTHER: EN/AR WHITE BACKLIT"
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/lenovo-thinkpad-e14-g2-i5-1135g7-16gb-256gb",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T10:01:55+00:00",
+   "sha256": "f860880482cde125ec78e138c15e0bdbedddbe44b0dbe1e9aa7292ef5e176348",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "Laptop Lenovo ThinkPad E14 G2 i5 16GB Lebanon | IT Promax",
+    "url": "https://itpromax.store/en/p/lenovo-thinkpad-e14-g2-i5-1135g7-16gb-256gb",
+    "vendor": "Lenovo",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T10:01:55+00:00",
+    "variants": [
+     {
+      "variant_id": "2000000008646",
+      "title": "Lenovo ThinkPad E14 G2 i5-1135G7, 16GB, 256GB",
+      "options": {},
+      "price": "570.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "2000000008646",
+      "url": "https://itpromax.store/en/p/lenovo-thinkpad-e14-g2-i5-1135g7-16gb-256gb",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Lenovo ThinkPad E14 G2 i5-1135G7, 16GB, 256GB. PERFORMANCE. Processor11th Generation Intel® Core™ i5-1135G7 Processor (4.20 GHz with Turbo Boost, 4 Cores, 8 Threads, 8 MB Cache) Display 14″ FHD (1920×1080) IPS 250nits Anti-glare. Graphics Integrated Intel Iris Xe Graphics. Memory 1x 16GB SO-DIMM DDR4-3200. Memory Slots. Operating System Windows 11 Pro 64, English. One DDR4 SO-DIMM slot. Max Memory Up to 32GB DDR4-3200. Storage. 256GB SSD M.2 2242 PCIe 3.0×4 NVMe. Storage Support. Up to two drives, 1x M.2 2242 SSD + 1x M.2 2280 SSD. • M.2 2280 SSD up to 1TB. • M.2 2242 SSD up to 512GB. Audio Chip High Definition (HD) Audio, Realtek ALC3287 codec. Speakers Stereo speakers, 2W x2, Dolby Audio, HARMAN-branded. Camera 720p with Privacy Shutter. Microphone 2x, Array. Battery Integrated 45Wh. Power Adapter 65W USB-C. Keyboard Backlit, English. Case Color Black. Fingerprint Reader Touch Style. Dimensions (WxDxH) 324 x 220 x 18.9 mm (12.76 x 8.66 x 0.74 inches) Weight 1.59 kg (3.51 lbs) CONNECTIVITY. Ethernet 100/1000M. WLAN + Bluetooth Intel AX201 11ax, 2×2 + BT5.2. Standard Ports. 1x Ethernet (RJ-45) 1x USB 3.2 Gen 1 (Always On) 1x HDMI 1.4b. 1x Thunderbolt 4 / USB4 40Gbps (support data transfer, Power Delivery 3.0 and DisplayPort 1.4) 1x headphone / microphone combo jack (3.5mm) 1x USB 2.0"
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://isolvedit.me/products/lenovo-thinkpad-e14-gen-7-21t0001aed-ryzen-7-250-16gb-ddr5",
+   "shop_id": "isolvedit",
+   "observed_at": "2026-12-01T10:01:55+00:00",
+   "sha256": "4a85fb3b10c785a748717eeca5ace500efe2eb78bdd2c2672b085a1aaaf0f159",
+   "product": {
+    "shop": "iSolved IT Solutions",
+    "shop_id": "isolvedit",
+    "title": "Lenovo ThinkPad E14 Gen 7 Laptop – Ryzen 7 250, 16GB DDR5 RAM, 512GB SSD, 14\" | 21T0001AED",
+    "url": "https://isolvedit.me/products/lenovo-thinkpad-e14-gen-7-21t0001aed-ryzen-7-250-16gb-ddr5",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T10:01:55+00:00",
+    "variants": [
+     {
+      "variant_id": "68527263907951",
+      "title": "Black",
+      "options": {
+       "Colour": "Black"
+      },
+      "price": "1025.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "21T0001AED",
+      "url": "https://isolvedit.me/products/lenovo-thinkpad-e14-gen-7-21t0001aed-ryzen-7-250-16gb-ddr5?variant=68527263907951"
+     }
+    ],
+    "description": "✅ Available – delivery within 24 hours anywhere in LebanonThe Lenovo ThinkPad E14 Gen 7 (21T0001AED) is a brand-new business laptop built for reliability, security and all-day work, with AMD Ryzen 7 250, 16GB DDR5 memory and a 512GB NVMe SSD on a 14\" WUXGA (1920x1200) display. Ideal for offices, engineers, accountants and anyone who needs a dependable work machine.Lenovo ThinkPad E14 Gen 7 (21T0001AED) – Specifications Model Lenovo ThinkPad E14 Gen 7 — 21T0001AED Processor AMD Ryzen 7 250 Graphics AMD Radeon 780M Memory (RAM) 16GB DDR5 Storage 512GB NVMe SSD Display 14\" WUXGA (1920x1200) Keyboard English/Arabic, backlit Operating system FreeDOS (no Windows pre-installed) Colour Black Warranty 1 year Why buy from iSolved IT Brand-new, original sealed unit 1 year warranty Delivery within 24 hours anywhere in Lebanon, or pick up from our shop in Bourj Hammoud, Beirut Questions? WhatsApp us on +961 70 611 637 FAQWhat is the price of the Lenovo ThinkPad E14 Gen 7 21T0001AED in Lebanon?$1,025 at iSolved IT.Is it in stock?Yes – it is available and delivered within 24 hours anywhere in Lebanon.Does it come with warranty?Yes, 1 year warranty.",
+    "extra": {
+     "tags": [
+      "14 inch",
+      "16GB DDR5 RAM",
+      "21T0001AED",
+      "512GB SSD",
+      "Business Laptop",
+      "cat-laptop",
+      "isolvedit",
+      "Laptops",
+      "Lenovo",
+      "Lenovo Laptop",
+      "Lenovo Lebanon",
+      "multitech-nov-2026",
+      "New",
+      "Ryzen 7 250",
+      "ThinkPad",
+      "ThinkPad E14 Gen 7"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://mediatechlb.com/product/lenovo-loq-15-83dx00f1pb/",
+   "shop_id": "mediatech",
+   "observed_at": "2026-12-01T10:01:55+00:00",
+   "sha256": "f704ba271d8126e7db99ff30096789073dd3abd3bc1b99b3c81f67886698c496",
+   "product": {
+    "shop": "Mediatech",
+    "shop_id": "mediatech",
+    "title": "LENOVO LOQ 15   RYZEN 7 7445HS  16GB RAM   512GB SSD  15.6″ FHD 144HZ NVIDIA RTX 3050 6GB",
+    "url": "https://mediatechlb.com/product/lenovo-loq-15-83dx00f1pb/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T10:01:55+00:00",
+    "variants": [
+     {
+      "variant_id": "57370",
+      "title": "LENOVO LOQ 15   RYZEN 7 7445HS  16GB RAM   512GB SSD  15.6″ FHD 144HZ NVIDIA RTX 3050 6GB",
+      "options": {},
+      "price": "975.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In Stock",
+      "sku": "83DX00F1PB2AZKKN",
+      "url": "https://mediatechlb.com/product/lenovo-loq-15-83dx00f1pb/"
+     }
+    ],
+    "description": "LENOVO LOQ 15 83DX00F1PB RYZEN 7 7445HS 16GB RAM DDR5 512GB SSD 15.6″ FHD 144HZ NVIDIA RTX 3050 6GB"
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://technodel.net/product/lenovo-loq-15-gaming-laptop-i5-13650hx-rtx-3050-16gb-ddr5-muw3o43c",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T10:01:55+00:00",
+   "sha256": "68ae3d70fd6939e51dce44c6154c65d5565ee0dd641fbaffe27ed509cfca3e1d",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Lenovo LOQ 15 Gaming Laptop: i5-13650HX (13th Gen), RTX 3050, 16GB DDR5",
+    "url": "https://technodel.net/product/lenovo-loq-15-gaming-laptop-i5-13650hx-rtx-3050-16gb-ddr5-muw3o43c",
+    "vendor": "Lenovo",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T10:01:55+00:00",
+    "variants": [
+     {
+      "variant_id": "AK-C412KZ60",
+      "title": "Lenovo LOQ 15 Gaming Laptop: i5-13650HX, RTX 3050, 16GB DDR5",
+      "options": {},
+      "price": "1030.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "AK-C412KZ60",
+      "url": "https://technodel.net/product/lenovo-loq-15-gaming-laptop-i5-13650hx-rtx-3050-16gb-ddr5-muw3o43c",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Lenovo LOQ 15IRX9: i5-13450HX, RTX 3050, 144Hz G-SYNC & DDR5. Fast charging, AI tuning & MIL-STD durability. 1-yr warranty. Buy now!"
+   }
+  },
+  {
+   "obs": "P10",
+   "kind": "product",
+   "url": "https://www.lebanonstores.com/shop-1/lenovo-loq-15ahp9-gaming-laptop-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-5600-512gb-ssd-156-fhd-144hz-ips-83dx00f1pb",
+   "shop_id": "lebanon_stores",
+   "observed_at": "2026-12-01T10:01:55+00:00",
+   "sha256": "3d2294010307307b8a89215abf72ba8c78bfdf666f04f2c7c3447dbcc9bcce18",
+   "product": {
+    "shop": "Lebanon Stores",
+    "shop_id": "lebanon_stores",
+    "title": "Lenovo LOQ 15 Ryzen 7 7445HS RTX 3050 6GB 16GB DDR5",
+    "url": "https://www.lebanonstores.com/shop-1/lenovo-loq-15ahp9-gaming-laptop-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-5600-512gb-ssd-156-fhd-144hz-ips-83dx00f1pb",
+    "vendor": "Lenovo",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T10:01:55+00:00",
+    "variants": [
+     {
+      "variant_id": "83DX00F1PB",
+      "title": "LENOVO LOQ 15AHP9 Gaming Laptop – Ryzen 7 7445HS, RTX 3050 6GB, 16GB DDR5-5600, 512GB SSD, 15.6&quot; FHD 144Hz IPS | 83DX00F1PB",
+      "options": {},
+      "price": "930.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "SoldOut",
+      "sku": "83DX00F1PB",
+      "url": "www.lebanonstores.com/shop-1/lenovo-loq-15ahp9-gaming-laptop-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-5600-512gb-ssd-156-fhd-144hz-ips-83dx00f1pb",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Power up your gaming and everyday performance with the LENOVO LOQ 15AHP9, featuring an AMD Ryzen 7 7445HS processor and NVIDIA GeForce RTX 3050 6GB GDDR6 graphics."
+   }
+  },
+  {
+   "obs": "P11",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/lenovo-ideapad-slim-3-15irh10-core-i5-13420h-16gb-512gb",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T10:01:55+00:00",
+   "sha256": "1ad970feb6efa0dd1040f37c7f2cc13c4962bae91cdc16ddbffeb6af65eafd8f",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "Lenovo IdeaPad Slim 3 15IRH10 - Core i5-13420H / 16GB / 512GB | 83K100C1DP",
+    "url": "https://gadgetlb.com/products/lenovo-ideapad-slim-3-15irh10-core-i5-13420h-16gb-512gb",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T10:01:55+00:00",
+    "variants": [
+     {
+      "variant_id": "63832649859443",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "695.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "83K100C1DP-LB5",
+      "url": "https://gadgetlb.com/products/lenovo-ideapad-slim-3-15irh10-core-i5-13420h-16gb-512gb?variant=63832649859443"
+     }
+    ],
+    "description": "Eight Cores and a Tall WUXGA Screen at a Sensible Price The IdeaPad Slim 3 15IRH10 with Intel Core i5-13420H is the sweet spot in this family. Eight cores split into four performance and four efficiency cores, boosting to 4.6GHz, give it real headroom for office suites, dozens of browser tabs, and video calls, while staying in a slim Arctic Grey chassis that is easy to carry. Its 15.3-inch WUXGA IPS panel runs at 1920x1200, a taller ratio than standard widescreen laptops, so you see more rows of a spreadsheet and more of a document before scrolling. The anti-glare coating and 300 nits of brightness keep it comfortable through long sessions indoors. Memory is 16GB of DDR5-4800 split between soldered and SO-DIMM modules, leaving an upgrade path open, and the 512GB PCIe 4.0 NVMe SSD keeps boots and file operations quick. Ports cover dual USB 3.2 Gen 1, USB-C with Power Delivery and DisplayPort output, HDMI, and a card reader. It ships with DOS, so the operating system choice is yours. Key Features Intel Core i5-13420H: 8 cores and 12 threads with boost up to 4.6GHz. 15.3\" WUXGA IPS display: 1920x1200 anti-glare panel with extra vertical working space. Upgradable 16GB DDR5-4800: Soldered plus SO-DIMM configuration you can expand. 512GB PCIe 4.0 NVMe SSD: Fast solid-state storage for quick launches and transfers. USB-C with DisplayPort: Drive an external monitor and charge over one connection. Built-in card reader: Direct access to camera and device media. Specifications Processor",
+    "extra": {
+     "tags": [
+      "15 inch",
+      "Core i5",
+      "IdeaPad",
+      "Laptop",
+      "Lenovo"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P12",
+   "kind": "product",
+   "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T10:01:55+00:00",
+   "sha256": "39aeb606e154e253ad0c5d345d2a1c1a0c1ecd51f30f97416cfeb7a2e5d10513",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Lenovo IdeaPad Slim 3, Core i5 13420H (13th Gen), 16GB RAM, 512GB SSD",
+    "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+    "vendor": "Lenovo",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T10:01:55+00:00",
+    "variants": [
+     {
+      "variant_id": "TD-39TD198",
+      "title": "Lenovo IdeaPad Slim 3, Core i5 13420H, 16GB RAM, 512GB SSD, 15.6\" Full HD",
+      "options": {},
+      "price": "685.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "TD-39TD198",
+      "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Lenovo IdeaPad Slim 3 laptop with Core i5 13420H processor, 16GB RAM, 512GB SSD and 15.6-inch Full HD screen in gray, built for everyday work and study."
+   }
+  },
+  {
+   "obs": "P13",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T10:01:55+00:00",
+   "sha256": "b38c75ec20f0dcb4ac9fb90c52b082f8fd89c36daa3506705a387cfdc7115b58",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K101E9DP (Core™ I7-13620H, 512GB NVME/16GB DDR5, 15.3\" WUXGA, INTEL, DOS / LUNA GREY)",
+    "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T10:01:55+00:00",
+    "variants": [
+     {
+      "variant_id": "50848695419138",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "695.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp?variant=50848695419138"
+     }
+    ],
+    "description": "Overview The Lenovo IdeaPad Slim 3 15IRH10 (83K101E9DP) is a premium everyday laptop that strikes the ideal balance between raw performance and accessible price. Dressed in an elegant Luna Grey finish, this 15.3-inch notebook is powered by Intel's 13th-generation Core i7-13620H processor — a 10-core hybrid chip engineered for demanding multitasking, content creation, and professional workflows. Paired with 16GB of fast DDR5 RAM and a spacious 512GB NVMe SSD, the IdeaPad Slim 3 15IRH10 handles everything from heavy browser sessions and spreadsheets to video editing and software development without missing a beat. Available now at OutGeeked and delivered across Lebanon, including Beirut and all major regions. Key Features Intel Core i7-13620H CPU: 10-core (6P + 4E) 13th-gen hybrid processor for blazing-fast multitasking and responsive everyday performance. 16GB DDR5 RAM: Next-generation memory delivers higher bandwidth and lower power consumption compared to DDR4, keeping your workflow smooth and efficient. 512GB NVMe SSD: Ultra-fast solid-state storage means near-instant boot times, rapid app launches, and ample space for files, projects, and media. 15.3\" WUXGA Display: A large, high-resolution screen (1920×1200) with a taller 16:10 aspect ratio gives you more vertical content real estate for documents, coding, and browsing. Intel Integrated Graphics: Handles everyday visual tasks, light photo editing, and casual media playback with ease. English/Arabic Keyboard: Dual-language",
+    "extra": {
+     "tags": [
+      "15-inch",
+      "Consumer/Business Laptop",
+      "Lenovo Ideapad",
+      "Not New Arrival"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P14",
+   "kind": "product",
+   "url": "https://gammalb.com/product/lenovo-ideapad-slim-5-16akp10/",
+   "shop_id": "gamma",
+   "observed_at": "2026-12-01T10:01:56+00:00",
+   "sha256": "37f03dec84b3168a53aef1ff5118a18d691952a35e9199a8f497d4217a91409e",
+   "product": {
+    "shop": "Gamma",
+    "shop_id": "gamma",
+    "title": "Lenovo IdeaPad Slim 5 16AKP10, Ryzen 7 AI 350, 16GB, 1TB",
+    "url": "https://gammalb.com/product/lenovo-ideapad-slim-5-16akp10/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T10:01:56+00:00",
+    "variants": [
+     {
+      "variant_id": "17706",
+      "title": "Lenovo IdeaPad Slim 5 16AKP10, Ryzen 7 AI 350, 16GB, 1TB",
+      "options": {},
+      "price": "850.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gammalb.com/product/lenovo-ideapad-slim-5-16akp10/"
+     }
+    ],
+    "description": "Lenovo IdeaPad Slim 5 16AKP10, Ryzen 7 AI 350, 16GB, 1TB\nModel\n83HY001KUS\nAMD Ryzen AI 7 350 (8C / 16T, 2.0 / 5.0GHz, 8MB L2 / 16MB L3)\n2x 8GB SODIMM DDR5-5600\n1TB SSD M.2 2242 PCIe 4.0×4 NVMe\nIntegrated AMD Radeon 860M Graphics\nWindows 11 Home, English\nCase color – Cosmic Blue\n1-year, Courier or Carry-in\nLenovo IdeaPad Slim 5 16AKP10, Ryzen 7 AI 350, 16GB, 1TB\nModel\n83HY001KUS\nPERFORMANCE\nProcessor\nAMD Ryzen™ AI 7 350 (8C / 16T, 2.0 / 5.0GHz, 8MB L2 / 16MB L3)\nAI PC Category\nCopilot+ PC\nNPU\nIntegrated AMD Ryzen™ AI, up to 50 TOPS\nGraphics\nIntegrated AMD Radeon™ 860M Graphics\nChipset\nAMD SoC Platform\nMemory\n2x 8GB SODIMM DDR5-5600\nMemory Slots\nTwo DDR5 SODIMM slots, dual-channel capable\nMax Memory\nUp to 32GB DDR5-5600 offering\nStorage\n1TB SSD M.2 2242 PCIe® 4.0×4 NVMe®\nStorage Slot\nModels with AMD Ryzen™ AI 5 340 / 350 processor: two M.2 slots • One M.2 2242 PCIe® 4.0 x4 slot • One M.2 2280 PCIe® 4.0 x4 slot\nMax Storage Support\nUp to two drives, 2x M.2 SSD • M.2 2242 SSD up to 1TB\nOptical\nNone\nCard Reader\nmicroSD Card Reader\nAudio Chip\nHigh Definition (HD) Audio\nSpeakers\nStereo speakers, 2W x2, optimized with Dolby Audio™\nMicrophone\n2x, Array\nCamera\nFHD 1080p + IR with Privacy Shutter, ToF Sensor\nBattery\n60Wh\nPower Adapter\n65W USB-C® (3-pin)\nDESIGN\nDisplay\n16″ WUXGA (1920×1200) IPS 300nits Anti-glare, 45% NTSC, 60Hz, Touch\nTouchscreen\n10-point Multi-touch\nScreen-to-Body Ratio\n90% AAR (active area ratio)\nPen\nPen Not Supported\nKeyboard\nBacklit, English\nTouchpad\nButtonless Mylar"
+   }
+  },
+  {
+   "obs": "P15",
+   "kind": "product",
+   "url": "https://gammalb.com/product/lenovo-thinkpad-e14-g2-i5-1135g7-16gb-256gb/",
+   "shop_id": "gamma",
+   "observed_at": "2026-12-01T10:01:59+00:00",
+   "sha256": "958bf17a62d88baad283cbf0b58dddb69cc21e680c10f35389983c070340b1e3",
+   "product": {
+    "shop": "Gamma",
+    "shop_id": "gamma",
+    "title": "Lenovo ThinkPad E14 G2 i5-1135G7, 16GB, 256GB",
+    "url": "https://gammalb.com/product/lenovo-thinkpad-e14-g2-i5-1135g7-16gb-256gb/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T10:01:59+00:00",
+    "variants": [
+     {
+      "variant_id": "19308",
+      "title": "Lenovo ThinkPad E14 G2 i5-1135G7, 16GB, 256GB",
+      "options": {},
+      "price": "570.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://gammalb.com/product/lenovo-thinkpad-e14-g2-i5-1135g7-16gb-256gb/"
+     }
+    ],
+    "description": "Lenovo ThinkPad E14 G2 i5-1135G7, 16GB, 256GB\nINTEL CORE i5-1135G7 4.2Ghz QUAD CORE,\nRAM 16GB, HDD 256GB NVME, LED 14” FHD,\nLAN GIGA, WIFI, BLUETOOTH,\nFINGER PRINT READER, BACKLIT KEYBOARD,\nWINDOWS 11 PRO, 1 YEAR WARRANTY\nLenovo ThinkPad E14 G2 i5-1135G7, 16GB, 256GB\nPERFORMANCE\nProcessor11th Generation Intel® Core™ i5-1135G7 Processor (4.20 GHz with Turbo Boost, 4 Cores, 8 Threads, 8 MB Cache)\nDisplay 14″ FHD (1920×1080) IPS 250nits Anti-glare\nGraphics Integrated Intel Iris Xe Graphics\nMemory 1x 16GB SO-DIMM DDR4-3200\nMemory Slots\nOperating System Windows 11 Pro 64, English\nOne DDR4 SO-DIMM slot\nMax Memory Up to 32GB DDR4-3200\nStorage\n256GB SSD M.2 2242 PCIe 3.0×4 NVMe\nStorage Support\nUp to two drives, 1x M.2 2242 SSD + 1x M.2 2280 SSD\n• M.2 2280 SSD up to 1TB\n• M.2 2242 SSD up to 512GB\nAudio Chip High Definition (HD) Audio, Realtek ALC3287 codec\nSpeakers Stereo speakers, 2W x2, Dolby Audio, HARMAN-branded\nCamera 720p with Privacy Shutter\nMicrophone 2x, Array\nBattery Integrated 45Wh\nPower Adapter 65W USB-C\nKeyboard Backlit, English\nCase Color Black\nFingerprint Reader Touch Style\nDimensions (WxDxH) 324 x 220 x 18.9 mm (12.76 x 8.66 x 0.74 inches)\nWeight 1.59 kg (3.51 lbs)\nCONNECTIVITY\nEthernet 100/1000M\nWLAN + Bluetooth Intel AX201 11ax, 2×2 + BT5.2\nStandard Ports\n1x Ethernet (RJ-45)\n1x USB 3.2 Gen 1 (Always On)\n1x HDMI 1.4b\n1x Thunderbolt 4 / USB4 40Gbps (support data transfer, Power Delivery 3.0 and DisplayPort 1.4)\n1x headphone / microphone combo jack (3.5mm)\n1x USB 2.0"
+   }
+  },
+  {
+   "obs": "P16",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-5-16akp10-ryzen-7-ai-350-16gb-1tb",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T10:02:07+00:00",
+   "sha256": "2d85d77b056d3ecb7f71f0eb5710d598e24b9551cd6bf24f3a2f07e90514867a",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "Lenovo IdeaPad Slim 5 Ryzen 7 Laptop Lebanon | IT Promax",
+    "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-5-16akp10-ryzen-7-ai-350-16gb-1tb",
+    "vendor": "Lenovo",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T10:02:07+00:00",
+    "variants": [
+     {
+      "variant_id": "83HY001KUS",
+      "title": "Lenovo IdeaPad Slim 5 16AKP10, Ryzen 7 AI 350, 16GB, 1TB",
+      "options": {},
+      "price": "850.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "83HY001KUS",
+      "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-5-16akp10-ryzen-7-ai-350-16gb-1tb",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Lenovo IdeaPad Slim 5 16AKP10, Ryzen 7 AI 350, 16GB, 1TB. Model. 83HY001KUS. PERFORMANCE. Processor. AMD Ryzen™ AI 7 350 (8C / 16T, 2.0 / 5.0GHz, 8MB L2 / 16MB L3) AI PC Category. Copilot+ PC. NPU. Integrated AMD Ryzen™ AI, up to 50 TOPS. Graphics. Integrated AMD Radeon™ 860M Graphics. Chipset. AMD SoC Platform. Memory. 2x 8GB SODIMM DDR5-5600. Memory Slots. Two DDR5 SODIMM slots, dual-channel capable. Max Memory. Up to 32GB DDR5-5600 offering. Storage. 1TB SSD M.2 2242 PCIe® 4.0×4 NVMe®. Storage Slot. Models with AMD Ryzen™ AI 5 340 / 350 processor: two M.2 slots • One M.2 2242 PCIe® 4.0 x4 slot • One M.2 2280 PCIe® 4.0 x4 slot. Max Storage Support. Up to two drives, 2x M.2 SSD • M.2 2242 SSD up to 1TB. Optical. None. Card Reader. microSD Card Reader. Audio Chip. High Definition (HD) Audio. Speakers. Stereo speakers, 2W x2, optimized with Dolby Audio™. Microphone. 2x, Array. Camera. FHD 1080p + IR with Privacy Shutter, ToF Sensor. Battery. 60Wh. Power Adapter. 65W USB-C® (3-pin) DESIGN. Display. 16″ WUXGA (1920×1200) IPS 300nits Anti-glare, 45% NTSC, 60Hz, Touch. Touchscreen. 10-point Multi-touch. Screen-to-Body Ratio. 90% AAR (active area ratio) Pen. Pen Not Supported. Keyboard. Backlit, English. Touchpad. Buttonless Mylar® surface multi-touch touchpad, supports Precision TouchPad (PTP), 75 x 120 mm (2.95 x 4.72 inches) Dimensions (WxDxH) 356.5 x 250.6 x 16.9 mm (14.03 x 9.87 x 0.67 inches) Weight. Around 1.85 kg (4.08 lbs) Case Color. Cosmic Blue. Case Material. Aluminium "
+   }
+  },
+  {
+   "obs": "P17",
+   "kind": "product",
+   "url": "https://www.lebanonstores.com/shop-1/lenovo-ideapad-slim-3-15irh10-laptop-intel-core-i7-13620h-16gb-ddr5-512gb-nvme-ssd-153-wuxga-ips-display-luna-grey",
+   "shop_id": "lebanon_stores",
+   "observed_at": "2026-12-01T10:02:07+00:00",
+   "sha256": "1ef4eb35dda48bf4d31636a661dc08966c790d6fb358c933dc2176e6e563e1ee",
+   "product": {
+    "shop": "Lebanon Stores",
+    "shop_id": "lebanon_stores",
+    "title": "Lenovo IdeaPad Slim 3 i7-13620H 16GB 512GB Laptop",
+    "url": "https://www.lebanonstores.com/shop-1/lenovo-ideapad-slim-3-15irh10-laptop-intel-core-i7-13620h-16gb-ddr5-512gb-nvme-ssd-153-wuxga-ips-display-luna-grey",
+    "vendor": "Lenovo",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T10:02:07+00:00",
+    "variants": [
+     {
+      "variant_id": "LENOVO-IDEAPAD-SLIM3-15IRH10-I7-13620H-GREY",
+      "title": "Lenovo IdeaPad Slim 3 15IRH10 Laptop – Intel Core i7-13620H, 16GB DDR5, 512GB NVMe SSD, 15.3&quot; WUXGA IPS Display | Luna Grey",
+      "options": {},
+      "price": "730.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "LENOVO-IDEAPAD-SLIM3-15IRH10-I7-13620H-GREY",
+      "url": "www.lebanonstores.com/shop-1/lenovo-ideapad-slim-3-15irh10-laptop-intel-core-i7-13620h-16gb-ddr5-512gb-nvme-ssd-153-wuxga-ips-display-luna-grey",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "The Lenovo IdeaPad Slim 3 15IRH10 is a powerful everyday laptop built for work, study, and multitasking. Powered by the Intel Core i7-13620H processor, 16GB DDR5 RAM, and a 512GB NVMe SSD, it delivers fast and reliable performance for productivity and entertainment. Featuring Intel UHD Graphics, a 15.3-inch WUXGA IPS display, an English/Arabic keyboard, and a sleek Luna Grey finish, it offers excellent value for professionals and students. Includes a 1-Year Warranty."
+   }
+  },
+  {
+   "obs": "P18",
+   "kind": "product",
+   "url": "https://sbeitycomputer.com/product/lenovo-ideapad-slim-3-15irh10-i7-16gb-512gb-83k101e9dp/",
+   "shop_id": "sbeity",
+   "observed_at": "2026-12-01T10:02:07+00:00",
+   "sha256": "f42f71ca31f22f36c95d988fc0b16a1c1c2741ea27f1cc0fac4a80ec8ac3b345",
+   "product": {
+    "shop": "Sbeity Computer",
+    "shop_id": "sbeity",
+    "title": "LENOVO IDEAPAD SLIM 3 15IRH10 – I7 – 16GB – 512GB – 83K101E9DP",
+    "url": "https://sbeitycomputer.com/product/lenovo-ideapad-slim-3-15irh10-i7-16gb-512gb-83k101e9dp/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T10:02:07+00:00",
+    "variants": [
+     {
+      "variant_id": "26144",
+      "title": "LENOVO IDEAPAD SLIM 3 15IRH10 – I7 – 16GB – 512GB – 83K101E9DP",
+      "options": {},
+      "price": "740.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "3794",
+      "url": "https://sbeitycomputer.com/product/lenovo-ideapad-slim-3-15irh10-i7-16gb-512gb-83k101e9dp/"
+     }
+    ],
+    "description": "LENOVO IDEAPAD SLIM 3 15IRH10 – I7 – 16GB – 512GB – 83K101E9DP\nLENOVO IDEAPAD SLIM 3 15IRH10 – I7 – 16GB – 512GB – 83K101E9DP\nProcessor: Intel® Core™ i7-13620H (13th Gen), Up to 4.9GHz\nMemory: 16GB DDR5 RAM\nStorage: 512GB M.2 NVMe PCIe SSD\nGraphics: Integrated Intel® UHD Graphics\nDisplay: 15.3″ WUXGA (1920 × 1200) IPS\nConnectivity: Wi-Fi 6, Bluetooth 5.2\nPorts: USB-C, 2× USB-A, HDMI, SD Card Reader, Audio Jack\nKeyboard: English / Arabic\nOperating System: DOS (No Windows)\nColor: Luna Grey\nWarranty: 1 Year"
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "Lenovo IdeaPad Slim 5 Ryzen 7 16GB",
+   "seconds": 4.85,
+   "local_s": 1.67,
+   "slowest_live": [
+    [
+     "dr_pc",
+     4.81
+    ],
+    [
+     "beirutic",
+     2.33
+    ],
+    [
+     "tech_zone",
+     1.1
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "martix",
+     "title": "LENOVO IDEAPAD SLIM 5 16AKP10 RYZEN AI 7 350 16GB 1TB NVME 16\" WUXGA TOUCH WIN 1",
+     "price": "850.00",
+     "url": "https://martixstores.com/products/lenovo-ideapad-slim-5-16akp10-ryzen-ai-7-350-16gb-1tb-nvme-16-wuxga-touch-win-11-cosmic-blue-bcafe0"
+    },
+    {
+     "shop": "gamma",
+     "title": "Lenovo IdeaPad Slim 5 16AKP10, Ryzen 7 AI 350, 16GB, 1TB",
+     "price": "850.00",
+     "url": "https://gammalb.com/product/lenovo-ideapad-slim-5-16akp10/"
+    },
+    {
+     "shop": "mediatech",
+     "title": "LENOVO IDEAPAD SLIM 5 16AKP10 AMD RYZEN 7 AI 350 16GB 1TB NVME 16″ WUXGA TOUCHSC",
+     "price": "999.00",
+     "url": "https://mediatechlb.com/product/lenovo-ideapad-slim-5-16akp10/"
+    },
+    {
+     "shop": "martix",
+     "title": "Lenovo Ideapad Slim 5 16AKP10 83HY001KUS, Ryzen AI 7-350, 16GB, 1TB nvme, 16-inc",
+     "price": "850.00",
+     "url": "https://martixstores.com/products/lenovo-ideapad-slim-5-16akp10-83hy001kus-ryzen-ai-7-350-16gb-1tb-nvme-16-inch-fhd-touchscreen-windows-11-fb1cae"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Lenovo IdeaPad Slim 5 Ryzen 7 Laptop Lebanon | IT Promax",
+     "price": "850.00",
+     "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-5-16akp10-ryzen-7-ai-350-16gb-1tb"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Lenovo IdeaPad Slim 3 15ABR8 Touch - Ryzen 7 5825U / 16GB / 512GB | 82XM00LMUS",
+     "price": "740.00",
+     "url": "https://gadgetlb.com/products/lenovo-ideapad-slim-3-15abr8-touch-ryzen-7-5825u-16gb-512gb"
+    },
+    {
+     "shop": "technodel",
+     "title": "Lenovo IdeaPad Slim 3 15.3\" Laptop AMD Ryzen 7 16GB 512GB SSD",
+     "price": "768.90",
+     "url": "https://technodel.net/product/lenovo-ideapad-slim-3-153-laptop-amd-ryzen-7-16gb-512gb-ssd-mvn40ebl"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "LENOVO IDEAPAD 5 2 IN 1 16AHP9 83DS0056US (AMD RYZEN 7 8845HS, 1TB NVME/16GB DDR",
+     "price": "875.00",
+     "url": "https://outgeeked.net/products/lenovo-ideapad-5-2-in-1-16ahp9-83ds0056us"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Lenovo IdeaPad 5 14AKP10 83KT001YUS Ryzen AI 7 350 16GB RAM 1TB NVMe 14-inch WUX",
+     "price": "900.00",
+     "url": "https://laptopsking.com/products/lenovo-ideapad-5-14akp10-83kt001yus-ryzen-ai-7-350-16gb-ram-1tb-nvme-14-inch-wuxga-x360-touchscreen-windows-11-new-ob"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo IdeaPad 5 2-in-1 16AHP9 Laptop – Ryzen 7 8845HS, 16GB DDR5 RAM, 1TB SSD, ",
+     "price": "940.00",
+     "url": "https://isolvedit.me/products/lenovo-ideapad-5-2-in-1-16ahp9-83ds0056us-ryzen-7-8845hs-16gb-ddr5"
+    },
+    {
+     "shop": "itworks",
+     "title": "Lenovo IdeaPad 5 2-in-1 16\" (83DS0056US) - AMD Ryzen 7 8845HS - 16GB/1TB SSD -Lu",
+     "price": "975.00",
+     "url": "https://shop.itworkslb.net/products/lenovo-5-2-in-1-16ahp9-83ds0056us-ryzen-7-8845hs-16gb-16-inch-touchscreen-laptop-815417"
+    },
+    {
+     "shop": "karizma",
+     "title": "Lenovo IdeaPad 5 2-in-1 14 – AMD Ryzen AI 7 350, 16GB RAM, 1TB SSD",
+     "price": "999.00",
+     "url": "https://karizmamegastore.com/products/lenovo-ideapad-5-2-in-1-14-amd-ryzen-ai-7-350-16gb-ram-1tb-ssd"
+    },
+    {
+     "shop": "martix",
+     "title": "Lenovo IdeaPad 5 2-in-1 16AKP10 83KU0013US, Ryzen AI 7-350, 16GB OB, 1TB nvme, 1",
+     "price": "780.00",
+     "url": "https://martixstores.com/products/lenovo-ideapad-5-2-in-1-16akp10-83ku0013us-ryzen-ai-7-350-16gb-ob-1tb-nvme-16-inch-wuxga-touchscreen-radeon-860m-windows-11-385f2d"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Lenovo IdeaPad Slim 3 Ryzen 5 Laptop Lebanon | Lebanon Stores",
+     "price": "499.99",
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-ideapad-slim-3-15amn8-ryzen-5-lebanon"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "Lenovo IdeaPad 5 2-in-1  - Ryzen™ 7 8845HS - AMD Radeon™ 780M - 83DRX004US",
+     "price": "1050.00",
+     "url": "https://jakcomputer.com/products/lenovo-ideapad-5-2n1-14ahp983dr004us"
+    }
+   ]
+  },
+  {
+   "query": "Lenovo LOQ 15 RTX 4050 16GB",
+   "seconds": 6.54,
+   "local_s": 1.45,
+   "slowest_live": [
+    [
+     "dr_pc",
+     6.44
+    ],
+    [
+     "beirutic",
+     2.35
+    ],
+    [
+     "afif_itani",
+     1.49
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "martix",
+     "title": "Lenovo LOQ, Intel Core I7-12650HX, 512GB SSD, 16GB DDR5, 15.6 Inch, 1920x1080, N",
+     "price": "850.00",
+     "url": "https://martixstores.com/products/lenovo-loq-intel-core-i7-12650hx-512gb-ssd-16gb-ddr5-15-6-inch-1920x1080-nvidia-geforce-rtx-4050-6gb-dos-lan-grey-2-year-warranty-ara-9f92b4"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Lenovo LOQ 15ARP9 Gaming Laptop AMD Ryzen 5 7235HS NVIDIA RTX 4050 6GB - 16GB RA",
+     "price": "1030.00",
+     "url": "https://gadgetlb.com/products/lenovo-loq-15arp9-gaming-laptop-amd-ryzen-5-7235hs-nvidia-rtx-4050-6gb"
+    },
+    {
+     "shop": "sbeity",
+     "title": "LENOVO LOQ 15IRX9 LAPTOP GAMING – I7-13TH- 16GB – 512GB – RTX4050 – 15.6″",
+     "price": "1200.00",
+     "url": "https://sbeitycomputer.com/product/lenovo-laptop-gaming-new-loq-i7-12650hx-16gb-ddr5-512-ssd-nvme-rtx-4050-15-6/"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Lenovo LOQ- Core i7-13Gen- 16GB- 512GB NVMe- RTX-4050 6GB",
+     "price": "1259.00",
+     "url": "https://abedtahan.com/products/lenovo-loq-core-i7-13gen-16gb-512gb-nvme-rtx-4050-6gb"
+    },
+    {
+     "shop": "safa",
+     "title": "Lenovo LOQ 15IAX9E 5.6\" FHD 144Hz Gaming Laptop ,Core i7-12650HX, 16GB RAM, 512G",
+     "price": "880.00",
+     "url": "https://safalb.com/product-lenovo-loq-15iax9e-5-6-fhd-144hz-gaming-laptop-core-i7-12650hx-16gb-ram-512gb-ssd-nvidia-geforce-rtx-964"
+    },
+    {
+     "shop": "safa",
+     "title": "Lenovo LOQ 15ARP10E 15.6\" 144Hz Gaming Laptop - AMD Ryzen 7 7735HS - 16GB RAM - ",
+     "price": "970.00",
+     "url": "https://safalb.com/product-lenovo-loq-15arp10e-15-6-144hz-gaming-laptop-amd-ryzen-7-7735hs-16gb-ram-512gb-ssd-nvidia-geforce-rt-1780"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Gaming Laptop Lenovo LOQ RTX 4050 15.6 Lebanon | IT Promax",
+     "price": "1200.00",
+     "url": "https://itpromax.store/en/p/lenovo-loq-15irx9-laptop-gaming-i7-13th-16gb-512gb-rtx4050-156"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Lenovo LOQ 15IAX9E Intel Core i7-12650HX 15.6\" FHD 144Hz RTX 4050 Gaming Laptop ",
+     "price": "999.00",
+     "url": "https://laptopsking.com/products/lenovo-loq-15iax9e-core-i7-12650hx-rtx-4050-15-6-fhd-144hz-gaming-laptop-brand-new-1yr-warranty-1"
+    },
+    {
+     "shop": "mediatech",
+     "title": "LENOVO LOQ 15   RYZEN 7 7445HS  16GB RAM   512GB SSD  15.6″ FHD 144HZ NVIDIA RTX",
+     "price": "975.00",
+     "url": "https://mediatechlb.com/product/lenovo-loq-15-83dx00f1pb/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Lenovo LOQ 15 Gaming Laptop: i5-13650HX, RTX 3050, 16GB DDR5",
+     "price": "1030.00",
+     "url": "https://technodel.net/product/lenovo-loq-15-gaming-laptop-i5-13650hx-rtx-3050-16gb-ddr5-muw3o43c"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Lenovo LOQ 15 Ryzen 7 7445HS RTX 3050 6GB 16GB DDR5",
+     "price": "930.00",
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-loq-15ahp9-gaming-laptop-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-5600-512gb-ssd-156-fhd-144hz-ips-83dx00f1pb"
+    },
+    {
+     "shop": "mediatech",
+     "title": "LENOVO LOQ 15 Ai CORE I7-13650HX 16GB RAM 512GB SSD 15.6″ FHD 144HZ NVIDIA RTX 5",
+     "price": "1399.00",
+     "url": "https://mediatechlb.com/product/lenovo-loq-15-ai-core-i7-13650hx-24gb-ram-512gb-ssd-15-6-fhd-144hz-nvidia-rtx-5060-8gb/"
+    },
+    {
+     "shop": "mediatech",
+     "title": "LENOVO LOQ 15 Ai Core™ I7-14700HX 20CORE 16GB DDR5 512GB NVME EN/AR 15.6″ FHD 14",
+     "price": "1499.00",
+     "url": "https://mediatechlb.com/product/lenovo-loq-15irx10-83je00wvdp-core-i7-14700hx-16gb-ddr5-512gb-nvmeen-ar-15-6-fhd-144hzrtx-5060-8gb-2-years-warranty-laptops-in-lebanon/"
+    },
+    {
+     "shop": "itworks",
+     "title": "Lenovo Laptop LOQ 15IRX9 Intel core I7-13650HX 24GB Memory 512GB NVME 6gb RTX405",
+     "price": "1391.50",
+     "url": "https://shop.itworkslb.net/products/lenovo-laptop-loq-15irx9-intel-core-i7-13650hx-24gb-memory-512gb-nvme-6gb-rtx4050-graphics-156-144hz-83dv00ulps-ai-powered-1073167"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "Lenovo LOQ LEN-83LK003TPS - i7-12650HX - NVIDIA GeForce RTX 4050 6GB",
+     "price": "925.00",
+     "url": "https://jakcomputer.com/products/lenovo-loq-len-83lk003tps-i7-12650hx-nvidia-geforce-rtx-4050-6gb"
+    }
+   ]
+  },
+  {
+   "query": "Lenovo ThinkPad E14 16GB",
+   "seconds": 7.14,
+   "local_s": 1.17,
+   "slowest_live": [
+    [
+     "dr_pc",
+     7.03
+    ],
+    [
+     "beirutic",
+     2.64
+    ],
+    [
+     "afif_itani",
+     1.61
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "ifixlb",
+     "title": "Lenovo ThinkPad E14 Gen 2 (14″ Core i5-11th Gen 16GB 256GB) (Pre-Owned)",
+     "price": "330.00",
+     "url": "https://ifixlb.com/product/lenovo-thinkpad-e14-gen-2-14-core-i5-11th-gen-16gb-256gb-pre-owned/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Laptop Lenovo ThinkPad E14 G2 i5 16GB Lebanon | IT Promax",
+     "price": "570.00",
+     "url": "https://itpromax.store/en/p/lenovo-thinkpad-e14-g2-i5-1135g7-16gb-256gb"
+    },
+    {
+     "shop": "gamma",
+     "title": "Lenovo ThinkPad E14 G2 i5-1135G7, 16GB, 256GB",
+     "price": "570.00",
+     "url": "https://gammalb.com/product/lenovo-thinkpad-e14-g2-i5-1135g7-16gb-256gb/"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo ThinkPad E14 Gen 7 Laptop – Ryzen 7 250, 16GB DDR5 RAM, 512GB SSD, 14\" | ",
+     "price": "1025.00",
+     "url": "https://isolvedit.me/products/lenovo-thinkpad-e14-gen-7-21t0001aed-ryzen-7-250-16gb-ddr5"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Lenovo ThinkPad E14 Gen 7 21T0001AED Laptop AMD Ryzen 7 250 Integrated AMD Radeo",
+     "price": "1055.00",
+     "url": "https://laptopsking.com/products/lenovo-thinkpad-e14-gen-7-21t0001aed-laptop-amd-ryzen-7-250-integrated-amd-radeon-780m-graphics-16gb-ram-512gb-nvme-14-wuxga-new"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Lenovo ThinkPad E14 Gen 7 - Core 7 240H / 16GB / 512GB | 21T90053ED",
+     "price": "1090.00",
+     "url": "https://gadgetlb.com/products/lenovo-thinkpad-e14-gen-7-core-7-240h-16gb-512gb"
+    },
+    {
+     "shop": "technodel",
+     "title": "Lenovo ThinkPad E14 Gen 2 (Used), Core i5 11th Gen, 16GB RAM, 256GB SSD, 14\"",
+     "price": "350.00",
+     "url": "https://technodel.net/product/lenovo-thinkpad-e14-gen-2-used-core-i5-11th-gen-16gb-ram-256gb-ssd-14"
+    },
+    {
+     "shop": "mediatech",
+     "title": "LENOVO THINKPAD E14 G5 CORE i5-1335U 16GB 512GB NVME 14″ WUXGA FP WIN11 PRO GREY",
+     "price": "880.00",
+     "url": "https://mediatechlb.com/product/lenovo-thinkpad-e14-g5-core-i5-1335u-16gb-512gb-nvme-14-wuxga-fp-win11-pro-grey/"
+    },
+    {
+     "shop": "martix",
+     "title": "LENOVO THINKPAD E14 GEN7 CORE ULTRA 7 255H 16GB - 512GB - BLACK — Martix Stores ",
+     "price": "990.00",
+     "url": "https://martixstores.com/products/lenovo-thinkpad-e14-gen7-core-ultra-7-255h-16gb-512gb-black-06ad3b"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Lenovo Thinkpad E14 GEN 8 21Y60025GR Core Ultra 7 355 16GB 14-inch Laptop",
+     "price": "1335.00",
+     "url": "https://www.macrotronics.net/products/lenovo-thinkpad-e14-gen-8-21y60025gr-core-ultra-7-355-16gb-14-inch-laptop"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "LENOVO THINKPAD E14 GEN 8 21Y60025GR (CORE ULTRA 7 355, 512GB NVME/16GB DDR5, 14",
+     "price": "1443.00",
+     "url": "https://outgeeked.net/products/thinkpad-e14-gen-8-21y60025gr"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Lenovo ThinkPad E14 G2 i5 16GB 512GB Laptop Lebanon | IT Promax",
+     "price": "600.00",
+     "url": "https://itpromax.store/en/p/lenovo-thinkpad-e14-g2-i5-1135g7-16gb-512gb"
+    },
+    {
+     "shop": "gamma",
+     "title": "Lenovo ThinkPad E14 G2 i5-1135G7. 16GB, 512GB",
+     "price": "600.00",
+     "url": "https://gammalb.com/product/lenovo-thinkpad-e14-g2-i5/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Lenovo ThinkPad E14 G2 i7 16GB 512GB Laptop | IT Promax",
+     "price": "680.00",
+     "url": "https://itpromax.store/en/p/lenovo-thinkpad-e14-g2-i7-1165g7-16gb-512gb"
+    },
+    {
+     "shop": "gamma",
+     "title": "Lenovo ThinkPad E14 G2 i7-1165G7, 16GB, 512GB",
+     "price": "680.00",
+     "url": "https://gammalb.com/product/lenovo-thinkpad-e14-g2-i7-2/"
+    }
+   ]
+  },
+  {
+   "query": "Lenovo LOQ 15 RTX 3050 16GB",
+   "seconds": 7.43,
+   "local_s": 1.47,
+   "slowest_live": [
+    [
+     "dr_pc",
+     7.22
+    ],
+    [
+     "beirutic",
+     2.88
+    ],
+    [
+     "phonefinity",
+     1.92
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "mediatech",
+     "title": "LENOVO LOQ 15   RYZEN 7 7445HS  16GB RAM   512GB SSD  15.6″ FHD 144HZ NVIDIA RTX",
+     "price": "975.00",
+     "url": "https://mediatechlb.com/product/lenovo-loq-15-83dx00f1pb/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Lenovo LOQ 15 Gaming Laptop: i5-13650HX, RTX 3050, 16GB DDR5",
+     "price": "1030.00",
+     "url": "https://technodel.net/product/lenovo-loq-15-gaming-laptop-i5-13650hx-rtx-3050-16gb-ddr5-muw3o43c"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Lenovo LOQ 15 Ryzen 7 7445HS RTX 3050 6GB 16GB DDR5",
+     "price": "930.00",
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-loq-15ahp9-gaming-laptop-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-5600-512gb-ssd-156-fhd-144hz-ips-83dx00f1pb"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "LENOVO LOQ 15AHP9 83DX00F1PB (AMD Ryzen™ 7 7445HS, 512GB NVME/16GB DDR5, 15.6\" F",
+     "price": "925.00",
+     "url": "https://outgeeked.net/products/lenovo-loq-15ahp9-83dx00f1pb"
+    },
+    {
+     "shop": "sbeity",
+     "title": "LENOVO LOQ 15IRX9 GAMING LAPTOP – I5-13TH -16GB – 512GB – RTX3050 – 15.6″.",
+     "price": "930.00",
+     "url": "https://sbeitycomputer.com/product/lenovo-laptop-gaming-new-loq-i5-12450hx-16gb-ddr5-512-ssd-nvme-rtx-2050-15-6/"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Lenovo LOQ- Core i5-12Gen- 16GB DDR5- 512 SSD- RTX-3050",
+     "price": "949.00",
+     "url": "https://abedtahan.com/products/lenovo-loq-core-i5-12gen-16gb-ddr5-512-ssd-rtx-3050"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Lenovo LOQ 15AHP9 Gaming Laptop AMD Ryzen 7 7445HS NVIDIA RTX 3050 6GB - 15.6\" -",
+     "price": "995.00",
+     "url": "https://gadgetlb.com/products/lenovo-loq-15ahp9-gaming-laptop-amd-ryzen-7-7445hs-nvidia-rtx-3050-6gb-15-6-16gb-ram-512gb-ssd-83dx00f1pb"
+    },
+    {
+     "shop": "karizma",
+     "title": "Lenovo LOQ – AMD Ryzen 7 7445HS, RTX 3050 6GB, 16GB RAM, 512GB SSD",
+     "price": "999.00",
+     "url": "https://karizmamegastore.com/products/lenovo-loq-amd-ryzen-7-7445hs-rtx-3050-6gb-16gb-ram-512gb-ssd"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo LOQ 15AHP9 Gaming Laptop – Ryzen 7 7445HS, RTX 3050 6GB, 16GB DDR5 RAM, 5",
+     "price": "1000.00",
+     "url": "https://isolvedit.me/products/lenovo-loq-15ahp9-83dx00f1pb-ryzen-7-7445hs-rtx-3050"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Lenovo Loq 15AHP9 83DX00F1PB Ryzen 7 7445HS 16GB with RTX 3050 15.6-inch Laptop",
+     "price": "1020.00",
+     "url": "https://www.macrotronics.net/products/lenovo-loq-15ahp9-83dx00f1pb-ryzen-7-7445hs-16gb-with-rtx-3050-15-6-inch-laptop"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Lenovo LOQ 15IRX9 83DV0072PS 15.6 FHD 144Hz Core i7-13650HX RTX 3050 6GB 16GB DD",
+     "price": "1199.00",
+     "url": "https://laptopsking.com/products/lenovo-loq-15irx9-83dv0072ps-15-6-fhd-144hz-core-i7-13650hx-rtx-3050-6gb-16gb-ddr5-512gb-ssd-luna-grey-new"
+    },
+    {
+     "shop": "m2",
+     "title": "Lenovo LOQ 15IRX9 Core i7-13650HX 16GBRam 512GbNVME RTX 3050 6GB Dos",
+     "price": "1275.00",
+     "url": "https://www.m2.com.lb/shop/laptops/gaming-notebooks/lenovo-loq-15irx9-core-i7-13650hx-16gbram-512gbnvme-rtx-3050-6gb-dos/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "LENOVO LOQ 15IRX9 83DV0072PS (Core™ I7-13650HX, 512GB NVME/16GB DDR5, 15.6\" FHD ",
+     "price": "1085.00",
+     "url": "https://outgeeked.net/products/lenovo-loq-15irx9-83dv0072ps"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Lenovo LOQ 15IRX9 Gaming Laptop Intel Core i5-13450HX NVIDIA RTX 3050 6GB - 15.6",
+     "price": "1099.00",
+     "url": "https://gadgetlb.com/products/lenovo-loq-15irx9-gaming-laptop-intel-core-i5-13450hx-nvidia-rtx-3050-6gb-15-6-16gb-ram-512gb-ssd-83dv01bcax"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LENOVO LOQ- CORE I7-13Gen- 16GB- 512GB SSD- RTX-3050",
+     "price": "1125.00",
+     "url": "https://abedtahan.com/products/lenovo-loq-core-i7-13gen-16gb-512gb-ssd-rtx-3051"
+    }
+   ]
+  },
+  {
+   "query": "Lenovo IdeaPad Slim 3 16GB",
+   "seconds": 7.86,
+   "local_s": 1.3,
+   "slowest_live": [
+    [
+     "dr_pc",
+     7.52
+    ],
+    [
+     "beirutic",
+     3.07
+    ],
+    [
+     "phonefinity",
+     1.8
+    ]
+   ],
+   "shops_asked": 43,
+   "shops_answered": 42,
+   "failed": {
+    "tech_zone": "HTTP_4XX"
+   },
+   "catalogue_shops": 34,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing",
+    "dr_pc": "stale",
+    "beirutic": "stale",
+    "afif_itani": "stale"
+   },
+   "older_catalogue": {
+    "primeleb": "stale",
+    "as_store": "stale",
+    "mt_store_xiaomi": "stale",
+    "expert_mobile": "stale"
+   },
+   "top": [
+    {
+     "shop": "technodel",
+     "title": "Lenovo IdeaPad Slim 3, Core i5 13420H, 16GB RAM, 512GB SSD, 15.6\" Full HD",
+     "price": "685.00",
+     "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K101E9DP (Core™ I7-13620H, 512GB NVME/16GB DDR5,",
+     "price": "695.00",
+     "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Lenovo IdeaPad Slim 3 15IRH10 - Core i5-13420H / 16GB / 512GB | 83K100C1DP",
+     "price": "695.00",
+     "url": "https://gadgetlb.com/products/lenovo-ideapad-slim-3-15irh10-core-i5-13420h-16gb-512gb"
+    },
+    {
+     "shop": "martix",
+     "title": "Lenovo IdeaPad Slim 3, SnapDragon, 16GB OB, 1TB Nvme, 15.3 Touchscreen — Martix ",
+     "price": "700.00",
+     "url": "https://martixstores.com/products/lenovo-ideapad-slim-3-snapdragon-16gb-ob-1tb-nvme-15-3-touchscreen-016d5c"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Lenovo IdeaPad Slim 3 Snapdragon X1-26-100 16GB RAM 1TB NVMe 15.3-inch WUXGA Tou",
+     "price": "700.00",
+     "url": "https://laptopsking.com/products/lenovo-ideapad-slim-3-snapdragon-x1-26-100-16gb-ram-1tb-nvme-15-3-inch-wuxga-touchscreen-windows-11-new-ob"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Lenovo IdeaPad Slim 3 i7-13620H 16GB 512GB Laptop",
+     "price": "730.00",
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-ideapad-slim-3-15irh10-laptop-intel-core-i7-13620h-16gb-ddr5-512gb-nvme-ssd-153-wuxga-ips-display-luna-grey"
+    },
+    {
+     "shop": "sbeity",
+     "title": "LENOVO IDEAPAD SLIM 3 15IRH10 – I7 – 16GB – 512GB – 83K101E9DP",
+     "price": "740.00",
+     "url": "https://sbeitycomputer.com/product/lenovo-ideapad-slim-3-15irh10-i7-16gb-512gb-83k101e9dp/"
+    },
+    {
+     "shop": "as_store",
+     "title": "Lenovo IdeaPad Slim 3 | I7-13620H-512GB-16GB-15.3\" WUXGA | AS Store",
+     "price": "745.00",
+     "url": "https://store.as.com.lb/product/lenovo-ideapad-slim-3-i7-13620h-512gb-16gb-15-3-wuxga"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo IdeaPad Slim 3 15IRH10 Laptop – Core i7-13620H, 16GB DDR5 RAM, 512GB SSD,",
+     "price": "760.00",
+     "url": "https://isolvedit.me/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp-core-i7-13620h-16gb-ddr5"
+    },
+    {
+     "shop": "mediatech",
+     "title": "LENOVO IDEAPAD SLIM 3-15IRH10 Intel® Core™ I7-13620H 16 GB 512GB NVMe 15.3 gray",
+     "price": "799.00",
+     "url": "https://mediatechlb.com/product/lenovo-ideapad-slim-3-15irh10-intel-core-i7-13620h-16-gb-512gb-nvme-15-3-gray/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Lenovo IdeaPad Slim 3 Laptop 16GB 1TB | IT Promax",
+     "price": "850.00",
+     "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-3-16irh10r-ultra-5-210h-16gb-1tb-153-touch"
+    },
+    {
+     "shop": "beytech",
+     "title": "Lenovo 83K100E8AX IdeaPad Slim 3  – i7 16GB 512GB",
+     "price": "865.00",
+     "url": "https://beytech.com.lb/product/lenovo-83k100e8ax-ideapad-slim-3-i7-16gb-512gb/"
+    },
+    {
+     "shop": "itworks",
+     "title": "Lenovo Laptop IdeaPad Slim 3 15IRU8 Intel i7 1355U 16GB",
+     "price": "895.00",
+     "url": "https://shop.itworkslb.net/products/lenovo-laptop-ideapad-slim-3-15iru8-intel-i7-1355u-16gb-memory-1tb-nvme-intel-iris-xe-graphics-156-touch-win11-82x700huus-729658"
+    },
+    {
+     "shop": "gamma",
+     "title": "Lenovo IdeaPad Slim 3 16IRH10R Ultra 5-210H, 16GB, 1TB, 15.3″ Touch",
+     "price": "850.00",
+     "url": "https://gammalb.com/product/lenovo-ideapad-slim-3-16irh10r-ultra-5-210h-16gb-1tb-15-3-touch/"
+    },
+    {
+     "shop": "safa",
+     "title": "Lenovo IdeaPad Slim 3 15IRH8 15.6\" FHD Laptop Core i5 -13420H, 16GB RAM, 512GB S",
+     "price": "450.00",
+     "url": "https://safalb.com/product-lenovo-ideapad-slim-3-15irh8-15-6-fhd-laptop-core-i5-13420h-16gb-ram-512gb-ssd-1058"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261130T105604Z-20de33",
+  "pinned_run": null,
+  "runs": [
+   "20261130T105604Z-20de33",
+   "20261130T115603Z-1ae391",
+   "20261130T165820Z-61ba39",
+   "20261130T194605Z-b78f84",
+   "20261130T200756Z-c82882",
+   "20261130T203902Z-1f6122",
+   "20261130T211055Z-b6fa93",
+   "20261130T212006Z-137a72",
+   "20261130T212908Z-62cde1"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T10:02:26+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+    "search": "catalog"
+   },
+   "outgeeked": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 39.0,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.1,
+    "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.1,
+    "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.1,
+    "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.1,
+    "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.1,
+    "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+    "search": "catalog"
+   },
+   "najem_star": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+    "search": "catalog"
+   },
+   "technodel": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 32.3,
+    "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 32.0,
+    "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 32.0,
+    "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 32.2,
+    "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.9,
+    "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.8,
+    "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.0,
+    "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+    "search": "catalog"
+   },
+   "compuline": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 23.1,
+    "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.7,
+    "sha256": "bc91536a6b91572a1c5cff663da1772fa800ce49636971dcc48681ad98253c7b",
+    "search": "index"
+   },
+   "dr_pc": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.8,
+    "sha256": "677eac518c0c430a6455af654514d0e926b3e23b0542a21d1f467005f68ef525",
+    "search": "live"
+   },
+   "gamma": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 24.3,
+    "sha256": "b663a749347dd59d6547933ef5a990ce7c78ec5ab12a870df45a1ed4d833e3e7",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.7,
+    "sha256": "f7653cc7b90595f31c72ab90e593f60defbc7452dececa06eb860e33ce221f09",
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.8,
+    "sha256": "4479c6a09f88898ceeda4dad9adadb335dab133834bb3c67b957b8a0bef4b3ce",
+    "search": "live"
+   },
+   "afif_itani": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.8,
+    "sha256": "7347f22688681e39619402089fbf16118d7a0c793286274b0397fe45b117c511",
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.6,
+    "sha256": "f438fb0f1560523443ce81a62f3708a375b704b7c68feaef0fb32cef4cdbac79",
+    "search": "index"
+   },
+   "expert_mobile": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 37.7,
+    "sha256": "a8f0868caf1ad1d8019e115ffdff12d80073533fbfa80dd1a0054e31d19f3765",
+    "search": "index"
+   },
+   "laptops_king": {
+    "run_id": "20261130T194605Z-b78f84",
+    "age_hours": 13.9,
+    "sha256": "4efd658a057eb2bdb0f18bfb2fb295f7793fbbaa9e0b334206c6f88ea1cef5ca",
+    "search": "catalog"
+   },
+   "gadget_lb": {
+    "run_id": "20261130T200756Z-c82882",
+    "age_hours": 13.4,
+    "sha256": "e0cbbe161d5936fc0707657cccbd67768c496b39ae06dd74d3a5afea6846755c",
+    "search": "catalog"
+   }
+  },
+  "no_fresh": [
+   "afif_itani",
+   "as_store",
+   "beirutic",
+   "dr_pc",
+   "expert_mobile",
+   "mt_store_xiaomi",
+   "phonefinity",
+   "primeleb",
+   "tech_zone"
+  ],
+  "trial_skipped": [
+   "adkom",
+   "antoine_online",
+   "bms_samsung_lebanon",
+   "cinegear",
+   "drs_vision",
+   "game_bros_lb",
+   "gamers_stop_lb",
+   "gametricks",
+   "hamdan_electronics",
+   "house_of_excellence",
+   "lordcell",
+   "mobile_x",
+   "mtech",
+   "payless_photo",
+   "pc_station_lb",
+   "phonehub",
+   "sabbagh_tech_shop",
+   "spex"
+  ],
+  "snapshot": null
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [],
+  "covered": true,
+  "answer_now": false
+ },
+ "conversation": [
+  {
+   "role": "buyer",
+   "text": "Lenovo laptop for an engineering student, 16GB RAM, under $900"
+  }
+ ]
+}

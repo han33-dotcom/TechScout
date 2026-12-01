@@ -1,0 +1,2900 @@
+{
+ "run_id": "scout-20261201T100043-439411",
+ "page_status": "done",
+ "error": null,
+ "turns": [
+  {
+   "role": "buyer",
+   "text": "Honor Pad X9 for my mom to watch videos, around $180"
+  }
+ ],
+ "result": {
+  "run_id": "scout-20261201T100043-439411",
+  "request": {
+   "text": "Honor Pad X9 for my mom to watch videos, around $180",
+   "run_id": "scout-20261201T100043-439411",
+   "design": "A"
+  },
+  "status": "checked_unavailable",
+  "message": "No suitable offer could be confirmed at the shops checked.\nChecked but out of stock: Najem Star Call: Honor Pad X9 4GB 128GB With Cover (USD 165.00)\nClosest alternatives found (not the product you asked for; how each differs is noted):\n- OutGeeked: Honor Pad X8b WiFi 4GB/128GB - USD 218.00 listed. Differs: Honor Pad X9. Open questions: new condition is not stated by the shop\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Tech Zone, Phonefinity, DR. PC, Beirutic, Afif Itani.\nSearched in an older catalogue (no fresh one, and the shop has no live search): PrimeLeb, AS Store, MT Store (Xiaomi), Expert Mobile.",
+  "question": null,
+  "offers": [
+   {
+    "tier": "unavailable",
+    "shop": "Najem Star Call",
+    "shop_id": "najem_star",
+    "title": "Honor Pad X9 4GB 128GB With Cover",
+    "variant": "Honor Pad X9 4GB 128GB With Cover",
+    "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/",
+    "price": "165.00",
+    "currency": "USD",
+    "in_stock": false,
+    "condition": "unknown",
+    "identity": "exact",
+    "identity_reason": "The requested Honor Pad X9 with 4GB RAM, 128GB storage, and a cover; out of stock.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": false,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [
+     {
+      "requirement": "Honor Pad X9",
+      "status": "met",
+      "quote": "Honor Pad X9 4GB 128GB With Cover",
+      "obs": "P6",
+      "covered_elsewhere": false
+     }
+    ],
+    "evidence": [
+     {
+      "obs": "P6",
+      "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/",
+      "read": "https://najemstarcall.com/wp-json/wc/store/v1/products?slug=honor-pad-x9-4gb-128gb-with-cover",
+      "source": "woo_store_api",
+      "observed_at": "2026-12-01T10:00:56+00:00",
+      "sha256": "2fbbff18465894814060480fe0f1cc98fd4cc6af981c4215a5d8136f2136783a"
+     }
+    ],
+    "seller_basis": "Najem Star Call: Lebanese shop in the reviewed directory",
+    "downgrades": [],
+    "outside_directory": false
+   },
+   {
+    "tier": "rejected",
+    "shop": "Beirutic",
+    "shop_id": "beirutic",
+    "title": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB",
+    "variant": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB",
+    "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x210-11-wifi-4-64gb/",
+    "price": "159.00",
+    "currency": "USD",
+    "in_stock": true,
+    "condition": "unknown",
+    "identity": "different",
+    "identity_reason": "A Samsung alternative with an 11-inch screen and four speakers for videos.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": false,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [
+     {
+      "requirement": "Honor Pad X9",
+      "status": "unmet",
+      "quote": null,
+      "obs": null,
+      "covered_elsewhere": false
+     }
+    ],
+    "evidence": [
+     {
+      "obs": "P9",
+      "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x210-11-wifi-4-64gb/",
+      "read": "https://beirutic.com/wp-json/wc/store/v1/products?slug=samsung-galaxy-tab-a9-x210-11-wifi-4-64gb",
+      "source": "woo_store_api",
+      "observed_at": "2026-12-01T10:01:08+00:00",
+      "sha256": "cfef606a9887a4d26634479364a11b8b2771a4f94ed03a7dec0b7269c24a217d"
+     }
+    ],
+    "seller_basis": "Beirutic: Lebanese shop in the reviewed directory",
+    "downgrades": [
+     "does not meet: Honor Pad X9"
+    ],
+    "outside_directory": false
+   },
+   {
+    "tier": "rejected",
+    "shop": "Najem Star Call",
+    "shop_id": "najem_star",
+    "title": "REDMI Pad 2 9.7 64GB Wifi",
+    "variant": "Color: Granite Grey",
+    "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-64gb/?attribute_pa_color=granite-grey",
+    "price": "170.00",
+    "currency": "USD",
+    "in_stock": true,
+    "condition": "unknown",
+    "identity": "different",
+    "identity_reason": "A smaller Redmi alternative with a 9.7-inch 2K display and stereo speakers.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": false,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [
+     {
+      "requirement": "Honor Pad X9",
+      "status": "unmet",
+      "quote": null,
+      "obs": null,
+      "covered_elsewhere": false
+     }
+    ],
+    "evidence": [
+     {
+      "obs": "P12",
+      "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-64gb/",
+      "read": "https://najemstarcall.com/wp-json/wc/store/v1/products?slug=redmi-pad-2-9-7-64gb",
+      "source": "woo_store_api",
+      "observed_at": "2026-12-01T10:01:08+00:00",
+      "sha256": "bc749bba598497050ef96854230bdc1c8fa21e5aefb90a28861b6f99eed0b4ec"
+     }
+    ],
+    "seller_basis": "Najem Star Call: Lebanese shop in the reviewed directory",
+    "downgrades": [
+     "does not meet: Honor Pad X9"
+    ],
+    "outside_directory": false
+   },
+   {
+    "tier": "rejected",
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "Honor Pad X8b WiFi 4GB/128GB",
+    "variant": "Space Gray",
+    "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb?variant=48356410097922",
+    "price": "218.00",
+    "currency": "USD",
+    "in_stock": true,
+    "condition": "unknown",
+    "identity": "near",
+    "identity_reason": "A different Honor Pad model with an 11-inch screen and quad speakers.",
+    "delivery_fee": null,
+    "total": null,
+    "total_basis": null,
+    "complete": false,
+    "gaps": [
+     "new condition is not stated by the shop"
+    ],
+    "requirements": [
+     {
+      "requirement": "Honor Pad X9",
+      "status": "unmet",
+      "quote": null,
+      "obs": null,
+      "covered_elsewhere": false
+     }
+    ],
+    "evidence": [
+     {
+      "obs": "P3",
+      "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb",
+      "read": "https://outgeeked.net/api/ucp/mcp (search_catalog: honor pad x8b wifi 4gb 128gb)",
+      "source": "shopify_catalog",
+      "observed_at": "2026-12-01T10:00:56+00:00",
+      "sha256": "29d1608a221eb0cd6d7c9570901f9e66c63b977451fdd37ac3e1e66c218ef0bb"
+     }
+    ],
+    "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+    "downgrades": [
+     "does not meet: Honor Pad X9"
+    ],
+    "outside_directory": false
+   }
+  ],
+  "proposed": [
+   {
+    "obs": "P9",
+    "variant_id": "5184",
+    "identity": "different",
+    "identity_reason": "A Samsung alternative with an 11-inch screen and four speakers for videos.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [
+     {
+      "requirement": "Honor Pad X9",
+      "status": "unmet",
+      "evidence_obs": "P9",
+      "quote": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB"
+     }
+    ],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   },
+   {
+    "obs": "P6",
+    "variant_id": "97899",
+    "identity": "exact",
+    "identity_reason": "The requested Honor Pad X9 with 4GB RAM, 128GB storage, and a cover; out of stock.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [
+     {
+      "requirement": "Honor Pad X9",
+      "status": "met",
+      "evidence_obs": "P6",
+      "quote": "Honor Pad X9 4GB 128GB With Cover"
+     }
+    ],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   },
+   {
+    "obs": "P12",
+    "variant_id": "137682",
+    "identity": "different",
+    "identity_reason": "A smaller Redmi alternative with a 9.7-inch 2K display and stereo speakers.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [
+     {
+      "requirement": "Honor Pad X9",
+      "status": "unmet",
+      "evidence_obs": "P12",
+      "quote": "REDMI Pad 2 9.7 64GB Wifi"
+     }
+    ],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   },
+   {
+    "obs": "P3",
+    "variant_id": "48356410097922",
+    "identity": "near",
+    "identity_reason": "A different Honor Pad model with an 11-inch screen and quad speakers.",
+    "condition": "unknown",
+    "condition_quote": null,
+    "condition_obs": null,
+    "requirements": [
+     {
+      "requirement": "Honor Pad X9",
+      "status": "unmet",
+      "evidence_obs": "P3",
+      "quote": "Honor Pad X8b WiFi 4GB/128GB"
+     }
+    ],
+    "delivery_obs": null,
+    "delivery_quote": null,
+    "delivery_fee_usd": null,
+    "free_delivery_over_usd": null,
+    "vat_quote": null,
+    "price_quote": null
+   }
+  ],
+  "turns": [
+   {
+    "turn": 1,
+    "notes": "Exact model; $180 is an approximate budget, not a hard cap.",
+    "at_s": 4.9,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "Honor Pad X9"
+     },
+     {
+      "tool": "search",
+      "query": "Honor Pad X9 128GB"
+     },
+     {
+      "tool": "search",
+      "query": "Honor X9 tablet"
+     },
+     {
+      "tool": "search",
+      "query": "Honor ELN-W09"
+     }
+    ]
+   },
+   {
+    "turn": 2,
+    "notes": "The exact Pad X9 listing is out of stock. Check the model spelling and look for a similarly sized tablet closer to the buyer’s budget.",
+    "at_s": 19.6,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "Pad X9"
+     },
+     {
+      "tool": "search",
+      "query": "Redmi Pad 2 WiFi"
+     },
+     {
+      "tool": "search",
+      "query": "Samsung Galaxy Tab A9+"
+     },
+     {
+      "tool": "search",
+      "query": "Lenovo Tab M11"
+     },
+     {
+      "tool": "read",
+      "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/",
+      "terms": [
+       "brand new",
+       "condition",
+       "out of stock"
+      ]
+     }
+    ]
+   },
+   {
+    "turn": 3,
+    "notes": "The exact Pad X9 is out of stock. Check for the closely related X9a and verify condition on the best in-stock alternatives.",
+    "at_s": 34.7,
+    "calls": [
+     {
+      "tool": "search",
+      "query": "Honor Pad X9a"
+     },
+     {
+      "tool": "read",
+      "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x210-11-wifi-4-64gb/",
+      "terms": [
+       "brand new",
+       "condition",
+       "sealed",
+       "speakers"
+      ]
+     },
+     {
+      "tool": "read",
+      "url": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage",
+      "terms": [
+       "brand new",
+       "condition",
+       "sealed",
+       "speakers"
+      ]
+     },
+     {
+      "tool": "read",
+      "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-64gb/",
+      "terms": [
+       "brand new",
+       "condition",
+       "sealed"
+      ]
+     }
+    ]
+   },
+   {
+    "turn": 4,
+    "notes": "",
+    "at_s": 55.9,
+    "finished": true
+   }
+  ],
+  "tool_calls": [
+   {
+    "tool": "search",
+    "ms": 6526,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 7756,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 8067,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 8554,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "read",
+    "ms": 3569,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 4464,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 5037,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 5724,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 7465,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "read",
+    "ms": 215,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "read",
+    "ms": 705,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "read",
+    "ms": 1442,
+    "ok": true,
+    "error": null
+   },
+   {
+    "tool": "search",
+    "ms": 4347,
+    "ok": true,
+    "error": null
+   }
+  ],
+  "model_calls": [
+   {
+    "turn": 1,
+    "attempt": 1,
+    "status": "completed",
+    "ms": 4858,
+    "usage": {
+     "actual_usd": "0.004818",
+     "reserved_usd": "0.2900000",
+     "billing": "known",
+     "tokens": {
+      "input_tokens": 3959,
+      "output_tokens": 133,
+      "total_tokens": 4092
+     },
+     "latency_ms": 4699,
+     "actual_model": "openai/gpt-6.2-sol",
+     "serving_provider": "OpenAI"
+    },
+    "must_finish": false
+   },
+   {
+    "turn": 2,
+    "attempt": 1,
+    "status": "completed",
+    "ms": 6173,
+    "usage": {
+     "actual_usd": "0.021528",
+     "reserved_usd": "0.2900000",
+     "billing": "known",
+     "tokens": {
+      "input_tokens": 10383,
+      "output_tokens": 198,
+      "total_tokens": 10581
+     },
+     "latency_ms": 6006,
+     "actual_model": "openai/gpt-6.2-sol",
+     "serving_provider": "OpenAI"
+    },
+    "must_finish": false
+   },
+   {
+    "turn": 3,
+    "attempt": 1,
+    "status": "completed",
+    "ms": 7622,
+    "usage": {
+     "actual_usd": "0.043408",
+     "reserved_usd": "0.2900000",
+     "billing": "known",
+     "tokens": {
+      "input_tokens": 18871,
+      "output_tokens": 264,
+      "total_tokens": 19135
+     },
+     "latency_ms": 7474,
+     "actual_model": "openai/gpt-6.2-sol",
+     "serving_provider": "OpenAI"
+    },
+    "must_finish": false
+   },
+   {
+    "turn": 4,
+    "attempt": 1,
+    "status": "completed",
+    "ms": 16803,
+    "usage": {
+     "actual_usd": "0.062693",
+     "reserved_usd": "0.2900000",
+     "billing": "known",
+     "tokens": {
+      "input_tokens": 23381,
+      "output_tokens": 1065,
+      "total_tokens": 24446
+     },
+     "latency_ms": 16659,
+     "actual_model": "openai/gpt-6.2-sol",
+     "serving_provider": "OpenAI"
+    },
+    "must_finish": false
+   }
+  ],
+  "retailer_requests": 73,
+  "seconds": 55.9,
+  "spend": {
+   "settled_usd": "0.132447",
+   "uncertain_usd": "0",
+   "model_calls": 4,
+   "ledger_job": "scout-20261201T100043-439411"
+  },
+  "fallback": false,
+  "warnings": [
+   "The model summary mentioned amounts that were not verified: $38"
+  ],
+  "prompt_version": "scout-4",
+  "observations": [
+   {
+    "obs": "P1",
+    "kind": "product",
+    "url": "https://gadgetlb.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage",
+    "shop_id": "gadget_lb",
+    "observed_at": "2026-12-01T10:00:56+00:00",
+    "sha256": "d25fd544bca983af8645da2ba35a28d7cba943ec0f7fe489a6d62c0bc33b8873",
+    "product": {
+     "shop": "Gadget LB",
+     "shop_id": "gadget_lb",
+     "title": "Honor Pad X8b 11\" - 4GB RAM - 128GB Storage",
+     "url": "https://gadgetlb.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T10:00:56+00:00",
+     "variants": [
+      {
+       "variant_id": "63084414599539",
+       "title": "Default",
+       "options": {
+        "Title": "Default"
+       },
+       "price": "229.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "X8B-4-128",
+       "url": "https://gadgetlb.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage?variant=63084414599539"
+      }
+     ],
+     "description": "A Big-Screen Tablet Built to Last All Day (and the Next) This 11\" FullView display renders 1920x1200 resolution at a smooth 90Hz refresh rate, with rounded corners and slim bezels for an 84% screen-to-body ratio that makes video and browsing feel immersive. TÜV Rheinland-certified low blue light and flicker-free technology keep extended reading and streaming sessions comfortable on the eyes. A Snapdragon 680 octa-core processor handles everyday multitasking, streaming, and light gaming smoothly, backed by a quad-speaker setup tuned with Honor's sound enhancement algorithm for fuller audio without headphones. A 10100mAh battery pushes video playback up to 22 hours, so it comfortably outlasts a full day of use between charges. Built with an SGS-certified metal body rated for extra drop, crush, and water resistance, this tablet is designed to handle daily wear better than typical consumer tablets. A built-in Kids Mode adds parental controls for shared household use. Key Features 90Hz FullView Display: Smooth 1920x1200 resolution across an 11\" screen with slim bezels. 10100mAh Battery: Up to 22 hours of video playback on a single charge. Quad-Speaker Audio: Honor sound enhancement for fuller, room-filling sound. SGS-Certified Durability: Reinforced metal body with added drop, crush, and water resistance. Eye Comfort Certified: TÜV Rheinland low blue light and flicker-free display. Specifications Display: 11\" TFT LCD (IPS), 1920x1200, 90Hz, 500 nits, 16:10 Processor: Qualcomm Snap",
+     "extra": {
+      "tags": [
+       "11 inch",
+       "Honor",
+       "Tablet"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P2",
+    "kind": "product",
+    "url": "https://961souq.com/products/honor-pad-x7-wifi",
+    "shop_id": "souq_961",
+    "observed_at": "2026-12-01T10:00:56+00:00",
+    "sha256": "4918289adf1fe103fe13ef7305cbf3293e1faed5a787895dba2754eda60fce16",
+    "product": {
+     "shop": "961Souq",
+     "shop_id": "souq_961",
+     "title": "Honor Pad X7 - Wifi | Lebanon | 961Souq",
+     "url": "https://961souq.com/products/honor-pad-x7-wifi",
+     "vendor": "Honor",
+     "product_type": null,
+     "condition": null,
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T10:00:56+00:00",
+     "variants": [
+      {
+       "variant_id": "gid://shopify/Product/9235396100348",
+       "title": "Honor Pad X7 - Wifi",
+       "options": {},
+       "price": "106.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "InStock",
+       "sku": "gid://shopify/Product/9235396100348",
+       "url": "https://961souq.com/products/honor-pad-x7-wifi"
+      }
+     ],
+     "description": "The HONOR Pad X7 is a sleek, lightweight tablet designed for entertainment, productivity, and seamless connectivity. Featuring an 8.7-inch TFT LCD IPS display ..."
+    }
+   },
+   {
+    "obs": "P3",
+    "kind": "product",
+    "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb",
+    "shop_id": "outgeeked",
+    "observed_at": "2026-12-01T10:00:56+00:00",
+    "sha256": "29d1608a221eb0cd6d7c9570901f9e66c63b977451fdd37ac3e1e66c218ef0bb",
+    "product": {
+     "shop": "OutGeeked",
+     "shop_id": "outgeeked",
+     "title": "Honor Pad X8b WiFi 4GB/128GB",
+     "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T10:00:56+00:00",
+     "variants": [
+      {
+       "variant_id": "48356410097922",
+       "title": "Space Gray",
+       "options": {
+        "Color": "Space Gray"
+       },
+       "price": "218.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb?variant=48356410097922"
+      }
+     ],
+     "description": "Overview The Honor Pad X8b WiFi (4GB/128GB) is a well-rounded Android tablet built for users who want a large, smooth display experience without breaking the bank. At just $219, it delivers an 11-inch screen with a 90Hz refresh rate, quad speakers, and a marathon-ready 10100mAh battery — making it one of the most compelling tablets available in Lebanon today. Backed by a 1-year warranty and an industry-rare 365-day screen insurance, it's a purchase you can make with confidence. Key Features 11\" 90Hz Display with Quad Speakers: Enjoy ultra-smooth scrolling, streaming, and gaming on a large screen paired with immersive four-speaker audio for a true multimedia experience. Snapdragon 680 Processor: Qualcomm's efficient 6nm Snapdragon 680 chipset handles everyday multitasking, browsing, and media playback with ease and minimal heat. 4GB RAM + 128GB Storage: Ample memory for smooth app switching and generous onboard storage for your apps, photos, videos, and documents. 10100mAh Battery: A high-capacity battery designed to keep you going through long study sessions, travel days, or binge-watching marathons without constantly reaching for a charger. 15W Charging: Replenish the large battery at a practical 15W charging speed, getting you back to full power efficiently. Dual 5MP Cameras: A 5MP rear camera for scanning documents and capturing moments, plus a 5MP front camera ideal for video calls and online classes. Face Unlock: Secure and convenient biometric access — simply look at yo",
+     "extra": {
+      "tags": [
+       "Tablet"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P4",
+    "kind": "product",
+    "url": "https://gadgetlb.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage",
+    "shop_id": "gadget_lb",
+    "observed_at": "2026-12-01T10:00:56+00:00",
+    "sha256": "d25fd544bca983af8645da2ba35a28d7cba943ec0f7fe489a6d62c0bc33b8873",
+    "product": {
+     "shop": "Gadget LB",
+     "shop_id": "gadget_lb",
+     "title": "Honor Pad X8b 11\" - 4GB RAM - 128GB Storage",
+     "url": "https://gadgetlb.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T10:00:56+00:00",
+     "variants": [
+      {
+       "variant_id": "63084414599539",
+       "title": "Default",
+       "options": {
+        "Title": "Default"
+       },
+       "price": "229.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "X8B-4-128",
+       "url": "https://gadgetlb.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage?variant=63084414599539"
+      }
+     ],
+     "description": "A Big-Screen Tablet Built to Last All Day (and the Next) This 11\" FullView display renders 1920x1200 resolution at a smooth 90Hz refresh rate, with rounded corners and slim bezels for an 84% screen-to-body ratio that makes video and browsing feel immersive. TÜV Rheinland-certified low blue light and flicker-free technology keep extended reading and streaming sessions comfortable on the eyes. A Snapdragon 680 octa-core processor handles everyday multitasking, streaming, and light gaming smoothly, backed by a quad-speaker setup tuned with Honor's sound enhancement algorithm for fuller audio without headphones. A 10100mAh battery pushes video playback up to 22 hours, so it comfortably outlasts a full day of use between charges. Built with an SGS-certified metal body rated for extra drop, crush, and water resistance, this tablet is designed to handle daily wear better than typical consumer tablets. A built-in Kids Mode adds parental controls for shared household use. Key Features 90Hz FullView Display: Smooth 1920x1200 resolution across an 11\" screen with slim bezels. 10100mAh Battery: Up to 22 hours of video playback on a single charge. Quad-Speaker Audio: Honor sound enhancement for fuller, room-filling sound. SGS-Certified Durability: Reinforced metal body with added drop, crush, and water resistance. Eye Comfort Certified: TÜV Rheinland low blue light and flicker-free display. Specifications Display: 11\" TFT LCD (IPS), 1920x1200, 90Hz, 500 nits, 16:10 Processor: Qualcomm Snap",
+     "extra": {
+      "tags": [
+       "11 inch",
+       "Honor",
+       "Tablet"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P5",
+    "kind": "product",
+    "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb",
+    "shop_id": "outgeeked",
+    "observed_at": "2026-12-01T10:00:56+00:00",
+    "sha256": "29d1608a221eb0cd6d7c9570901f9e66c63b977451fdd37ac3e1e66c218ef0bb",
+    "product": {
+     "shop": "OutGeeked",
+     "shop_id": "outgeeked",
+     "title": "Honor Pad X8b WiFi 4GB/128GB",
+     "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T10:00:56+00:00",
+     "variants": [
+      {
+       "variant_id": "48356410097922",
+       "title": "Space Gray",
+       "options": {
+        "Color": "Space Gray"
+       },
+       "price": "218.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb?variant=48356410097922"
+      }
+     ],
+     "description": "Overview The Honor Pad X8b WiFi (4GB/128GB) is a well-rounded Android tablet built for users who want a large, smooth display experience without breaking the bank. At just $219, it delivers an 11-inch screen with a 90Hz refresh rate, quad speakers, and a marathon-ready 10100mAh battery — making it one of the most compelling tablets available in Lebanon today. Backed by a 1-year warranty and an industry-rare 365-day screen insurance, it's a purchase you can make with confidence. Key Features 11\" 90Hz Display with Quad Speakers: Enjoy ultra-smooth scrolling, streaming, and gaming on a large screen paired with immersive four-speaker audio for a true multimedia experience. Snapdragon 680 Processor: Qualcomm's efficient 6nm Snapdragon 680 chipset handles everyday multitasking, browsing, and media playback with ease and minimal heat. 4GB RAM + 128GB Storage: Ample memory for smooth app switching and generous onboard storage for your apps, photos, videos, and documents. 10100mAh Battery: A high-capacity battery designed to keep you going through long study sessions, travel days, or binge-watching marathons without constantly reaching for a charger. 15W Charging: Replenish the large battery at a practical 15W charging speed, getting you back to full power efficiently. Dual 5MP Cameras: A 5MP rear camera for scanning documents and capturing moments, plus a 5MP front camera ideal for video calls and online classes. Face Unlock: Secure and convenient biometric access — simply look at yo",
+     "extra": {
+      "tags": [
+       "Tablet"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P6",
+    "kind": "product",
+    "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/",
+    "shop_id": "najem_star",
+    "observed_at": "2026-12-01T10:00:56+00:00",
+    "sha256": "2fbbff18465894814060480fe0f1cc98fd4cc6af981c4215a5d8136f2136783a",
+    "product": {
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "title": "Honor Pad X9 4GB 128GB With Cover",
+     "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T10:00:56+00:00",
+     "variants": [
+      {
+       "variant_id": "97899",
+       "title": "Honor Pad X9 4GB 128GB With Cover",
+       "options": {},
+       "price": "165.00",
+       "compare_at": "180.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": null,
+       "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/"
+      }
+     ],
+     "description": "11.5″ TFT LCD, 120Hz Refresh Rate\nSnapdragon 685 (6nm)\nAndroid 13, MagicOS 7.1\n5MP Rear & 5MP Front Camera\n7250 mAh Battery, 22.5W Fast Charging\nStereo Speakers (6 total)\n128GB Storage, 4GB RAM\nBluetooth 5.1, Wi-Fi, USB-C\nAluminum Body, Slim Design (6.9mm)\nfree cover\nSpecifications\nBody\nDimensions\n267.3 x 167.4 x 6.9 mm (10.52 x 6.59 x 0.27 in)\nWeight\n495 g or 499 g (1.09 lb)\nBuild\nGlass front, aluminum frame, aluminum back\nDisplay\nType\nTFT LCD, 120Hz\nSize\n11.5 inches, 376.4 cm2 (~84.1% screen-to-body ratio)\nResolution\n1200 x 2000 pixels, 5:3 ratio (~203 ppi density)\nPlatform\nOS\nAndroid 13, MagicOS 7.1\nChipset\nQualcomm SM6225 Snapdragon 685 (6 nm)\nCPU\nOcta-core (4×2.8 GHz Cortex-A73 & 4×1.9 GHz Cortex-A53)\nGPU\nAdreno 610\nMemory\nCard slot\nNo\nInternal\n128GB 4GB RAM\nMain Camera\nSingle\n5 MP, f/2.2, AF\nFeatures\nHDR\nVideo\n1080p@30fps\nSelfie camera\nSingle\n5 MP, f/2.2\nVideo\n1080p@30fps\nSound\nLoudspeaker\nYes, with stereo speakers (6 speakers)\n3.5mm jack\nNo\nComms\nWLAN\nWi-Fi 802.11 a/b/g/n/ac, dual-band\nBluetooth\n5.1, A2DP, LE\nPositioning\nGPS – cellular model only\nNFC\nNo\nRadio\nNo\nUSB\nUSB Type-C, OTG\nFeatures\nSensors\nAccelerometer\nBattery\nType\nLi-Po 7250 mAh\nCharging\n22.5W wired"
+    }
+   },
+   {
+    "obs": "T1",
+    "kind": "page",
+    "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/",
+    "shop_id": "najem_star",
+    "observed_at": "2026-12-01T10:01:06+00:00",
+    "sha256": "c17ecc298eb81794a955ba85a7734d672f3d06a9904ba926e877f2fc00b12180",
+    "excerpt": "Honor Pad X9 4GB 128GB With Cover - Best Price | Fast Delivery Skip to content\nAll\nAirPods Case\nBOYA\nCameras & imaging\nCar Accessories\nCoffee Lovers\nComputer & Accessories\nFitness & Mobility\nGaming\nGolden Numbers\nHeadphones and Earbuds\nHealth and Beauty\nHome & Living\nHome Appliances\nHome Audio and Video\nHome Networking\nkids Toys\nLaptops\nMobile Accessories\nMobile Phones\nOther Products\nPet Supplies\nPrinter\nSecurity Camera\nSmart Projector\nSmart Speakers\nSmartwatch\nSmartwatch Charger\nSmartwatch Screen Protector\nTablet & iPad Accessories\nTablets\nUsed\nVoice Recorder\nWalkie-Talkie\nWatch Band\nWatch Case\nSearch for:\nCart\nNo products in the cart.\nReturn to shop\nHome\nMobile Phones\nApple\nSamsung\nXiaomi\nRedmi\nRealme\nHonor\nTecno\nInfinix\nZTE\nBlackview\nOscal Phones\nOppo\nGoogle\nNothing\nMotorola\nIIIF150\nHuawei\nPhilips\nMobile Accessories\nAdapters & Cables\nWireless Chargers\nPower Bank\nStands\nMobile Cases\nSmartwatch\nApple\nSamsung\nHuawei\nAmazfit\nXiaomi\nBlack Shark Smartwatch\nGreen Lion Smartwatch\nKieslect\nHaylou\nPromate\nMibro\nSwiss Military\nBlackview\nInfinix Smartwatch\nTecno\nHonor\nPorodo\nHifuture\nwhoop\nSmartwatch Screen Protector\nWatch Band\nWatch Case\nHeadphones and Earbuds\nApple\nSamsung\nSony\nBeats\nBose\nJBL\nSoundcore\nHuawei\nGreen Lion\nXundd\nBelkin\nHaylou\nDenon\nGoogle\nBlackview Earbuds\nBlack Shark Earbuds\nAcefast\nAudio Accessories\nAirPods Case\nTablets\nApple iPad\nSamsung Tab\nXiaomi\nHonor\nBlackview\nOscal\nGreen Lion\nAmazon\nBlack Shark Tablets\nApple iPad Accessories\nTablets Cases\nHome & Living\nRobots C",
+    "quoted": []
+   },
+   {
+    "obs": "P7",
+    "kind": "product",
+    "url": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage",
+    "shop_id": "souq_961",
+    "observed_at": "2026-12-01T10:01:07+00:00",
+    "sha256": "a0add1a09e5fb3584cd8d2340b425c6dedd9f4c6e4575e877f2df9c8813e0ef6",
+    "product": {
+     "shop": "961Souq",
+     "shop_id": "souq_961",
+     "title": "Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon | Lebanon | 961Souq",
+     "url": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage",
+     "vendor": "Lenovo",
+     "product_type": null,
+     "condition": null,
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T10:01:07+00:00",
+     "variants": [
+      {
+       "variant_id": "M11-SD25-J",
+       "title": "Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon",
+       "options": {},
+       "price": "181.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "InStock",
+       "sku": "M11-SD25-J",
+       "url": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage"
+      }
+     ],
+     "description": "Processor: MediaTek Helio G88 (8C, 2x A75 @2.0GHz + 6x A55 @1.8GHz). Memory: 4GB Soldered LPDDR4x. Storage: 64GB eMMC 5.1. Display: 11\" WUXGA (1920x1200) IPS 400nits Anti-fingerprint, 90Hz, Touch. Graphics: Integrated Arm Mali-G52 MC2 GPU..."
+    }
+   },
+   {
+    "obs": "P8",
+    "kind": "product",
+    "url": "https://961souq.com/products/xiaomi-redmi-pad-2-9-7-inch-4gb-128gb-storage",
+    "shop_id": "souq_961",
+    "observed_at": "2026-12-01T10:01:08+00:00",
+    "sha256": "156b2aec448ca4f6a40ee3c238b5efbfb54dc8603b1dcc582840551642505ee0",
+    "product": {
+     "shop": "961Souq",
+     "shop_id": "souq_961",
+     "title": "Xiaomi Redmi Pad 2 9.7\" - 4GB/128GB Storage - Connectivity: Wifi | Lebanon | 961Souq",
+     "url": "https://961souq.com/products/xiaomi-redmi-pad-2-9-7-inch-4gb-128gb-storage",
+     "vendor": "Xiaomi",
+     "product_type": null,
+     "condition": null,
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T10:01:08+00:00",
+     "variants": [
+      {
+       "variant_id": "2603ARP1-WIFI-R53-JM",
+       "title": "Xiaomi Redmi Pad 2 9.7\" - 4GB/128GB Storage",
+       "options": {},
+       "price": "215.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "InStock",
+       "sku": "2603ARP1-WIFI-R53-JM",
+       "url": "https://961souq.com/products/xiaomi-redmi-pad-2-9-7-inch-4gb-128gb-storage"
+      }
+     ],
+     "description": "The Xiaomi Redmi Pad 2 9.7-Inch Tablet has been designed to deliver an impressive combination of performance, portability, and entertainment..."
+    }
+   },
+   {
+    "obs": "P9",
+    "kind": "product",
+    "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x210-11-wifi-4-64gb/",
+    "shop_id": "beirutic",
+    "observed_at": "2026-12-01T10:01:08+00:00",
+    "sha256": "cfef606a9887a4d26634479364a11b8b2771a4f94ed03a7dec0b7269c24a217d",
+    "product": {
+     "shop": "Beirutic",
+     "shop_id": "beirutic",
+     "title": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB",
+     "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x210-11-wifi-4-64gb/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T10:01:08+00:00",
+     "variants": [
+      {
+       "variant_id": "5184",
+       "title": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB",
+       "options": {},
+       "price": "159.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x210-11-wifi-4-64gb/"
+      }
+     ],
+     "description": "Body: Dimensions: 257.1 x 168.7 x 6.9 mm (10.12 x 6.64 x 0.27 in)\nWeight: 480 g or 492 g (1.06 lb)\nSIM: Nano-SIM, eSIM – cellular model only\nDisplay: Type: TFT LCD, 90Hz\nSize: 11.0 inches, 350.9 cm2 (~80.9% screen-to-body ratio)\nResolution: 1200 x 1920 pixels, 16:10 ratio (~206 ppi density)\nPlatform: OS: Android 13, upgradable to Android 14, One UI 6.1\nChipset: Qualcomm SM6375 Snapdragon 695 5G (6 nm)\nCPU: Octa-core (2×2.2 GHz Kryo 660 Gold & 6×1.8 GHz Kryo 660 Silver)\nGPU: Adreno 619\nMemory: Card slot: microSDXC (dedicated slot)\nInternal: 64GB 4GB RAM\nMain Camera: Single: 8 MP, AF\nVideo: 1080p@30fps\nSelfie Camera: Single 5 MP\nVideo: 1080p@30fps\nSound: Loudspeaker: Yes, with stereo speakers (4 speakers)\n3.5mm jack: Yes\nComms: WLAN: Wi-Fi 802.11 a/b/g/n/ac, dual-band, Wi-Fi Direct\nBluetooth: 5.1, A2DP, LE\nPositioning: GPS, GLONASS, GALILEO, BDS, QZSS – cellular model only\nNFC: No\nRadio: No\nUSB: USB Type-C 2.0\nFeatures: Sensors Accelerometer, gyro, proximity (accessories only), compass\nBattery: Type: Li-Po 7040 mAh, non-removable\nCharging: 15W wired\nMisc: Colors: Graphite, Silver, Navy\nModels: SM-X210, SM-X215, SM-X216B"
+    }
+   },
+   {
+    "obs": "P10",
+    "kind": "product",
+    "url": "https://mobileleb.com/products/samsung-galaxy-tab-a9-4g-11-8gb-128gb-x216",
+    "shop_id": "mobileleb",
+    "observed_at": "2026-12-01T10:01:08+00:00",
+    "sha256": "7a713f0d361d996d2fb225c996384e4ebce424ba32a1f36f697debb96c8d1f72",
+    "product": {
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "title": "Samsung Galaxy Tab A9+ 4G 11\" 8GB/128GB, X216",
+     "url": "https://mobileleb.com/products/samsung-galaxy-tab-a9-4g-11-8gb-128gb-x216",
+     "vendor": "Samsung",
+     "product_type": "Computers",
+     "condition": null,
+     "source": "shopify_product_js",
+     "observed_at": "2026-12-01T10:01:08+00:00",
+     "variants": [
+      {
+       "variant_id": "51401550430340",
+       "title": "Graphite / Brand New / 1 Year",
+       "options": {
+        "Color": "Graphite",
+        "Product Condition": "Brand New",
+        "Warranty Validity": "1 Year"
+       },
+       "price": null,
+       "compare_at": null,
+       "currency": "USD",
+       "available": false,
+       "stock_text": null,
+       "sku": "X216128G",
+       "url": "https://mobileleb.com/products/samsung-galaxy-tab-a9-4g-11-8gb-128gb-x216?variant=51401550430340",
+       "condition": "Brand New"
+      },
+      {
+       "variant_id": "51401550463108",
+       "title": "Silver / Brand New / 1 Year",
+       "options": {
+        "Color": "Silver",
+        "Product Condition": "Brand New",
+        "Warranty Validity": "1 Year"
+       },
+       "price": null,
+       "compare_at": null,
+       "currency": "USD",
+       "available": false,
+       "stock_text": null,
+       "sku": "X216128S",
+       "url": "https://mobileleb.com/products/samsung-galaxy-tab-a9-4g-11-8gb-128gb-x216?variant=51401550463108",
+       "condition": "Brand New"
+      },
+      {
+       "variant_id": "51401550495876",
+       "title": "Navy / Brand New / 1 Year",
+       "options": {
+        "Color": "Navy",
+        "Product Condition": "Brand New",
+        "Warranty Validity": "1 Year"
+       },
+       "price": null,
+       "compare_at": null,
+       "currency": "USD",
+       "available": false,
+       "stock_text": null,
+       "sku": "X216128N",
+       "url": "https://mobileleb.com/products/samsung-galaxy-tab-a9-4g-11-8gb-128gb-x216?variant=51401550495876",
+       "condition": "Brand New"
+      }
+     ],
+     "description": "11 inches TFT LCD, 90Hz\nSnapdragon 695 5G (6 nm)\n8GB + 128GB\n8MP Main Camera\n5MP Selfie Camera\n7040mAh Battery\n15W wired Charging\nAndroid 13, One UI 5.1",
+     "extra": {
+      "tags": [
+       "a9 plus",
+       "Android Tablets menu tag",
+       "new product",
+       "Samsung",
+       "Samsung Tablets menu tag",
+       "Tablet Computers"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P11",
+    "kind": "product",
+    "url": "https://shop.itworkslb.net/products/samsung-galaxy-tab-a9-932645",
+    "shop_id": "itworks",
+    "observed_at": "2026-12-01T10:01:08+00:00",
+    "sha256": "be9a1adcc14702112b5a8a5281f453a61a6b889fecf7d2a3656e6b10f213ceaf",
+    "product": {
+     "shop": "ITWorks Lebanon",
+     "shop_id": "itworks",
+     "title": "Samsung Galaxy Tab A9 | ITWorks Lebanon",
+     "url": "https://shop.itworkslb.net/products/samsung-galaxy-tab-a9-932645",
+     "vendor": "Samsung",
+     "product_type": null,
+     "condition": "NewCondition",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T10:01:08+00:00",
+     "variants": [
+      {
+       "variant_id": "offer-0",
+       "title": "Samsung Galaxy Tab A9",
+       "options": {},
+       "price": "182.28",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "InStock",
+       "sku": null,
+       "url": "https://shop.itworkslb.net/products/samsung-galaxy-tab-a9-932645",
+       "condition": "NewCondition"
+      }
+     ],
+     "description": "SAMSUNG GALAXY TAB A9 Processor QUALCOM SNAPDRAGON 695 5G, Ram 4GB, HDD 64GB, KB EN, Screen 11 (1920x1200) TFT 90HZ, BATTERY 7040MAH, Software ANDROID 13"
+    }
+   },
+   {
+    "obs": "P12",
+    "kind": "product",
+    "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-64gb/",
+    "shop_id": "najem_star",
+    "observed_at": "2026-12-01T10:01:08+00:00",
+    "sha256": "bc749bba598497050ef96854230bdc1c8fa21e5aefb90a28861b6f99eed0b4ec",
+    "product": {
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "title": "REDMI Pad 2 9.7 64GB Wifi",
+     "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-64gb/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T10:01:08+00:00",
+     "variants": [
+      {
+       "variant_id": "137682",
+       "title": "Color: Granite Grey",
+       "options": {
+        "Color": "granite-grey"
+       },
+       "price": "170.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "In stock",
+       "sku": null,
+       "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-64gb/?attribute_pa_color=granite-grey"
+      },
+      {
+       "variant_id": "137683",
+       "title": "Color: Silver",
+       "options": {
+        "Color": "silver"
+       },
+       "price": "170.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": "In stock",
+       "sku": null,
+       "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-64gb/?attribute_pa_color=silver"
+      }
+     ],
+     "description": "9.7″ 2K Display, 120Hz, 500 nits\nXiaomi HyperOS 3\nSnapdragon 6s 4G Gen 2\n4GB RAM\n64GB Storage\n8MP Rear Camera\n5MP front camera\n7600mAh Battery\n18W Fast charging\nAI Face Unlock\nStereo Speakers, Hi-Res Audio, 3.5mm Jack\n2 Years Warranty\n6 Months Screen Warranty\nREDMI Pad 2 9.7\nREDMI Pad 2 9.7 64GB : 2K 120Hz Display, 7600mAh Battery & Stereo Speakers for Lebanon\nExperience smooth visuals and powerful performance with the REDMI Pad 2 9.7 64GB , a feature-packed tablet designed for entertainment, productivity, and everyday use. Now available across Lebanon, this tablet boasts a stunning 9.7-inch 2K display with a 120Hz refresh rate and 500 nits brightness for crisp, fluid visuals. Powered by the Snapdragon 6s 4G Gen 2 processor and 4GB of RAM, it handles multitasking, streaming, and light gaming with ease. The massive 7600mAh battery with 18W fast charging keeps you powered all day, while stereo speakers, Hi-Res Audio, and a 3.5mm headphone jack deliver immersive sound. With REDMI Pad 2 9.7 64GB of storage, AI Face Unlock, and Xiaomi HyperOS 3, the REDMI Pad 2 is the perfect tablet for students, families, and entertainment lovers.\n9.7″ 2K Display – 120Hz & 500 Nits\nThe REDMI Pad 2 features a high-resolution display for an exceptional viewing experience.\n9.7-inch 2K Display: Delivers sharp details, vibrant colors, and crisp text, perfect for reading, streaming, and browsing.\n120Hz Refresh Rate: Provides ultra-smooth scrolling, fluid animations, and responsive touch for gaming and ",
+     "extra": {
+      "attributes": {
+       "Color": [
+        "Granite Grey",
+        "Silver"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "obs": "P13",
+    "kind": "product",
+    "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-128gb/",
+    "shop_id": "najem_star",
+    "observed_at": "2026-12-01T10:01:09+00:00",
+    "sha256": "5ee5f663abe09b08f4f0ff902b4bf0e67408501447948fc2e15d67117631028f",
+    "product": {
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "title": "REDMI Pad 2 9.7 128GB Wifi",
+     "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-128gb/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T10:01:09+00:00",
+     "variants": [
+      {
+       "variant_id": "131538",
+       "title": "Color: Granite Grey",
+       "options": {
+        "Color": "granite-grey"
+       },
+       "price": "190.00",
+       "compare_at": "210.00",
+       "currency": "USD",
+       "available": true,
+       "stock_text": "In stock",
+       "sku": null,
+       "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-128gb/?attribute_pa_color=granite-grey"
+      },
+      {
+       "variant_id": "131539",
+       "title": "Color: Silver",
+       "options": {
+        "Color": "silver"
+       },
+       "price": "190.00",
+       "compare_at": "210.00",
+       "currency": "USD",
+       "available": true,
+       "stock_text": "In stock",
+       "sku": null,
+       "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-128gb/?attribute_pa_color=silver"
+      }
+     ],
+     "description": "9.7″ 2K Display, 120Hz, 500 nits\nXiaomi HyperOS 3\nSnapdragon 6s 4G Gen 2\n4GB RAM\n128GB Storage\n8MP Rear Camera\n5MP front camera\n7600mAh Battery\n18W Fast charging\nAI Face Unlock\nStereo Speakers, Hi-Res Audio, 3.5mm Jack\n2 Years Warranty\n6 Months Screen Warranty\nREDMI Pad 2 9.7\nREDMI Pad 2 9.7 128GB: 2K 120Hz Display, 7600mAh Battery & Stereo Speakers for Lebanon\nExperience smooth visuals and powerful performance with the REDMI Pad 2 9.7 128GB, a feature-packed tablet designed for entertainment, productivity, and everyday use. Now available across Lebanon, this tablet boasts a stunning 9.7-inch 2K display with a 120Hz refresh rate and 500 nits brightness for crisp, fluid visuals. Powered by the Snapdragon 6s 4G Gen 2 processor and 4GB of RAM, it handles multitasking, streaming, and light gaming with ease. The massive 7600mAh battery with 18W fast charging keeps you powered all day, while stereo speakers, Hi-Res Audio, and a 3.5mm headphone jack deliver immersive sound. With 128GB of storage, AI Face Unlock, and Xiaomi HyperOS 3, the REDMI Pad 2 is the perfect tablet for students, families, and entertainment lovers.\n9.7″ 2K Display – 120Hz & 500 Nits\nThe REDMI Pad 2 features a high-resolution display for an exceptional viewing experience.\n9.7-inch 2K Display: Delivers sharp details, vibrant colors, and crisp text, perfect for reading, streaming, and browsing.\n120Hz Refresh Rate: Provides ultra-smooth scrolling, fluid animations, and responsive touch for gaming and navigation.\n50",
+     "extra": {
+      "attributes": {
+       "Color": [
+        "Granite Grey",
+        "Silver"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "obs": "T2",
+    "kind": "page",
+    "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-64gb/",
+    "shop_id": "najem_star",
+    "observed_at": "2026-12-01T10:01:18+00:00",
+    "sha256": "a2b9706bfe434385a9559b627e3f56c36bd8a3775f89db314e4f8edd16f1deba",
+    "excerpt": "REDMI Pad 2 9.7 128GB - 2K 120Hz Tablet | Lebanon Skip to content\nAll\nAirPods Case\nBOYA\nCameras & imaging\nCar Accessories\nCoffee Lovers\nComputer & Accessories\nFitness & Mobility\nGaming\nGolden Numbers\nHeadphones and Earbuds\nHealth and Beauty\nHome & Living\nHome Appliances\nHome Audio and Video\nHome Networking\nkids Toys\nLaptops\nMobile Accessories\nMobile Phones\nOther Products\nPet Supplies\nPrinter\nSecurity Camera\nSmart Projector\nSmart Speakers\nSmartwatch\nSmartwatch Charger\nSmartwatch Screen Protector\nTablet & iPad Accessories\nTablets\nUsed\nVoice Recorder\nWalkie-Talkie\nWatch Band\nWatch Case\nSearch for:\nCart\nNo products in the cart.\nReturn to shop\nHome\nMobile Phones\nApple\nSamsung\nXiaomi\nRedmi\nRealme\nHonor\nTecno\nInfinix\nZTE\nBlackview\nOscal Phones\nOppo\nGoogle\nNothing\nMotorola\nIIIF150\nHuawei\nPhilips\nMobile Accessories\nAdapters & Cables\nWireless Chargers\nPower Bank\nStands\nMobile Cases\nSmartwatch\nApple\nSamsung\nHuawei\nAmazfit\nXiaomi\nBlack Shark Smartwatch\nGreen Lion Smartwatch\nKieslect\nHaylou\nPromate\nMibro\nSwiss Military\nBlackview\nInfinix Smartwatch\nTecno\nHonor\nPorodo\nHifuture\nwhoop\nSmartwatch Screen Protector\nWatch Band\nWatch Case\nHeadphones and Earbuds\nApple\nSamsung\nSony\nBeats\nBose\nJBL\nSoundcore\nHuawei\nGreen Lion\nXundd\nBelkin\nHaylou\nDenon\nGoogle\nBlackview Earbuds\nBlack Shark Earbuds\nAcefast\nAudio Accessories\nAirPods Case\nTablets\nApple iPad\nSamsung Tab\nXiaomi\nHonor\nBlackview\nOscal\nGreen Lion\nAmazon\nBlack Shark Tablets\nApple iPad Accessories\nTablets Cases\nHome & Living\nRobots Cleaner\nSmart ",
+    "quoted": []
+   },
+   {
+    "obs": "T3",
+    "kind": "page",
+    "url": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage",
+    "shop_id": "souq_961",
+    "observed_at": "2026-12-01T10:01:18+00:00",
+    "sha256": "eec573d0ae578d82c65b9bc25287f52f03d5266e18e12681255a49d4b156db69",
+    "excerpt": "Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon | Lebanon | 961Souq\nView our locations\nFollow us\nShop categories\nSearch for MacBooks\n/\n0\nLenovo Tab M11 - 11\" Tablet - 4GB Ram - 64GB Storage\nExcluding VAT\n961 Sidekick\nAsk about this deviceGet the detail that matters.\nSpecifications, fit, delivery, and warranty—without the hunt.\nAsk Sidekick →\n$181.00\nHT\n$300.00\nQuantity\n-1+\nSubtotal: $181.00\nAdd to cart\nAdd to wishlist\nVendor: Lenovo\nSKU: M11-SD25-J\nAvailability: Check for availability.\nProduct Type: Tablets\n✓\nProduct Authenticity\nEvery product sold by 961 Souq is sourced from trusted suppliers and verified before dispatch. We only list genuine items with clear product details, warranty information, and after-sales support.\nProduct images are for reference only. The actual item may differ in appearance & colour. Please refer to the product code, SKU, and description from manufacturer website for accurate specifications.\nDescriptionShipping & ExchangeWarranty\nQuick read\n961 SidekickJust the useful details.\nReduce the full description to a clear, concise read.\nQuick read →\nSpecifications:\nProcessor:\nMediaTek Helio G88 (8C, 2x A75 @2.0GHz + 6x A55 @1.8GHz).\nMemory:\n4GB Soldered LPDDR4x.\nStorage:\n64GB eMMC 5.1.\nDisplay:\n11\" WUXGA (1920x1200) IPS 400nits Anti-fingerprint, 72% NTSC, 90Hz, Touch.\nGraphics:\nIntegrated Arm Mali-G52 MC2 GPU.\nPorts:\n1x USB-C® 2.0 (support data transfer and charging).\n1x Headphone / microphone combo jack (3.5mm).\n1x Card slot.\nOS:\nAndroid.\nColor:\n",
+    "quoted": []
+   },
+   {
+    "obs": "T4",
+    "kind": "page",
+    "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x210-11-wifi-4-64gb/",
+    "shop_id": "beirutic",
+    "observed_at": "2026-12-01T10:01:19+00:00",
+    "sha256": "c64d803de7add1e1e66cd4ff69c4a466a826cba9cb65afe5d28f3019266d3e12",
+    "excerpt": "Samsung Galaxy Tab A9+ X210 11\" WIFI - 4/64GB - Beirutic\nSkip to content\nHome\nShop\nAbout\nMy account\nPolicies\nTerms & Conditions\nPrivacy Policy\nRefund Policy\nTerms of service\nShipping Policy\nCancellation & Exchange\nContact\n0\nToggle website search\n0\nSelected:\nSamsung Galaxy Tab A9+…\n$159\nSamsung Galaxy Tab A9+ X210 11\" WIFI - 4/64GB quantity\nAdd to cart\nSamsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB\nHome>\nShop>\nSamsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB\nSamsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB\n$159\nBody: Dimensions: 257.1 x 168.7 x 6.9 mm (10.12 x 6.64 x 0.27 in)\nWeight: 480 g or 492 g (1.06 lb)\nSIM: Nano-SIM, eSIM – cellular model only\nDisplay: Type: TFT LCD, 90Hz\nSize: 11.0 inches, 350.9 cm2 (~80.9% screen-to-body ratio)\nResolution: 1200 x 1920 pixels, 16:10 ratio (~206 ppi density)\nPlatform: OS: Android 13, upgradable to Android 14, One UI 6.1\nChipset: Qualcomm SM6375 Snapdragon 695 5G (6 nm)\nCPU: Octa-core (2×2.2 GHz Kryo 660 Gold & 6×1.8 GHz Kryo 660 Silver)\nGPU: Adreno 619\nMemory: Card slot: microSDXC (dedicated slot)\nInternal: 64GB 4GB RAM\nMain Camera: Single: 8 MP, AF\nVideo: 1080p@30fps\nSelfie Camera: Single 5 MP\nVideo: 1080p@30fps\nSound: Loudspeaker: Yes, with stereo speakers (4 speakers)\n3.5mm jack: Yes\nComms: WLAN: Wi-Fi 802.11 a/b/g/n/ac, dual-band, Wi-Fi Direct\nBluetooth: 5.1, A2DP, LE\nPositioning: GPS, GLONASS, GALILEO, BDS, QZSS – cellular model only\nNFC: No\nRadio: No\nUSB: USB Type-C 2.0\nFeatures: Sensors Accelerometer, gyro, proximity (accessories only), ",
+    "quoted": []
+   },
+   {
+    "obs": "P14",
+    "kind": "product",
+    "url": "https://outgeeked.net/products/honor-x9a-5g-8gb-256gb",
+    "shop_id": "outgeeked",
+    "observed_at": "2026-12-01T10:01:20+00:00",
+    "sha256": "0c9d7bdb614e3ed2df9a6065be639aea3e8f4fec4149e2a37d1c7db1f6f01786",
+    "product": {
+     "shop": "OutGeeked",
+     "shop_id": "outgeeked",
+     "title": "Honor X9a 5G 8GB/256GB",
+     "url": "https://outgeeked.net/products/honor-x9a-5g-8gb-256gb",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T10:01:20+00:00",
+     "variants": [
+      {
+       "variant_id": "50653256974594",
+       "title": "Midnight Black / 8GB/256GB",
+       "options": {
+        "Color": "Midnight Black",
+        "Storage": "8GB/256GB"
+       },
+       "price": "268.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://outgeeked.net/products/honor-x9a-5g-8gb-256gb?variant=50653256974594"
+      },
+      {
+       "variant_id": "50653319889154",
+       "title": "Titanium Silver / 8GB/256GB",
+       "options": {
+        "Color": "Titanium Silver",
+        "Storage": "8GB/256GB"
+       },
+       "price": "268.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://outgeeked.net/products/honor-x9a-5g-8gb-256gb?variant=50653319889154"
+      },
+      {
+       "variant_id": "50653319921922",
+       "title": "Emerald Green / 8GB/256GB",
+       "options": {
+        "Color": "Emerald Green",
+        "Storage": "8GB/256GB"
+       },
+       "price": "268.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": null,
+       "url": "https://outgeeked.net/products/honor-x9a-5g-8gb-256gb?variant=50653319921922"
+      }
+     ],
+     "description": "Overview The Honor X9a 5G (8GB/256GB) is a feature-rich 5G smartphone designed for users who demand a premium visual experience, reliable performance, and long-lasting battery life — without paying flagship prices. Priced at $268 USD and available for delivery across Lebanon, it brings together a fluid AMOLED screen, a capable Snapdragon processor, a versatile triple-camera system, and NFC connectivity in one well-rounded package. Key Features 6.67-inch FHD+ AMOLED Display at 120Hz: Enjoy vibrant colours, deep blacks, and ultra-smooth scrolling whether you're streaming, gaming, or browsing social media. Snapdragon 695 5G Processor: Qualcomm's efficient 5G chipset delivers responsive day-to-day performance and seamless multitasking. 8GB RAM & 256GB Storage: Generous memory keeps apps running smoothly while 256GB of onboard storage holds your entire photo library, videos, and apps with room to spare. 5,100mAh Battery with 40W Fast Charging: A large battery keeps you going through the full day, and 40W charging tops it back up quickly when you need it most. Triple Rear Camera System: A 64MP main sensor captures sharp, detailed shots, complemented by a 5MP secondary camera and a 2MP auxiliary lens for added versatility. 16MP Front Camera: Crisp and clear selfies and video calls thanks to the dedicated 16MP front-facing shooter. In-Display Fingerprint Sensor: Unlock your phone effortlessly with the sleek, embedded fingerprint reader. NFC & 5G Connectivity: Stay connected at next-g",
+     "extra": {
+      "tags": [
+       "Not New Arrival",
+       "Smartphone"
+      ]
+     }
+    }
+   },
+   {
+    "obs": "P15",
+    "kind": "product",
+    "url": "https://kaystore.com/product/honor-pad-x8b-11inch/",
+    "shop_id": "kaystore",
+    "observed_at": "2026-12-01T10:01:21+00:00",
+    "sha256": "ff1ded08bacf7d7b112ca064224ab4a663d3571605a0ab09131c5218730df43e",
+    "product": {
+     "shop": "KAYSTORE",
+     "shop_id": "kaystore",
+     "title": "HONOR Pad X8b 11inch",
+     "url": "https://kaystore.com/product/honor-pad-x8b-11inch/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T10:01:21+00:00",
+     "variants": [
+      {
+       "variant_id": "141197",
+       "title": "HONOR Pad X8b 11inch",
+       "options": {},
+       "price": "250.00",
+       "compare_at": null,
+       "currency": "USD",
+       "available": true,
+       "stock_text": null,
+       "sku": "PADX8B",
+       "url": "https://kaystore.com/product/honor-pad-x8b-11inch/"
+      }
+     ],
+     "description": "",
+     "extra": {
+      "attributes": {
+       "Brand": [
+        "HONOR"
+       ],
+       "Model No": [
+        "PADX8B"
+       ],
+       "SCREEN": [
+        "11 inches (1920*1200) TFT LCD (IPS) 16.7 million colors"
+       ],
+       "CPU": [
+        "Snapdragon 680 4G Mobile Platform Octa-core 4*Cortex-A73@2.4GHz + 4*Cortex-A53@1.9GHz"
+       ],
+       "STORAGE": [
+        "128 GB"
+       ],
+       "MEMORY": [
+        "4GB RAM + 4GB RAM"
+       ],
+       "CAMERA": [
+        "5MP Front + 5MP Rear"
+       ],
+       "BATTERY": [
+        "8300 mAh"
+       ],
+       "OS": [
+        "MagicOS 8.0 (Android 14)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "obs": "P16",
+    "kind": "product",
+    "url": "https://najemstarcall.com/product/honor-x9a-5g-warranty/",
+    "shop_id": "najem_star",
+    "observed_at": "2026-12-01T10:01:20+00:00",
+    "sha256": "df0035efee0d279b3109eb39b66a2ddb62ee9e62b38d772ff617804301b35a20",
+    "product": {
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "title": "Honor X9a 5G Warranty",
+     "url": "https://najemstarcall.com/product/honor-x9a-5g-warranty/",
+     "vendor": null,
+     "product_type": null,
+     "condition": null,
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T10:01:20+00:00",
+     "variants": [
+      {
+       "variant_id": "44802",
+       "title": "Color: Emerald Green",
+       "options": {
+        "Color": "emerald-green"
+       },
+       "price": "315.00",
+       "compare_at": "330.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": "X9a-green-8-256-warranty193301",
+       "url": "https://najemstarcall.com/product/honor-x9a-5g-warranty/?attribute_pa_color=emerald-green"
+      },
+      {
+       "variant_id": "44803",
+       "title": "Color: Midnight Black",
+       "options": {
+        "Color": "midnight-black"
+       },
+       "price": "315.00",
+       "compare_at": "330.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": "X9a-black-8-256-warranty193302",
+       "url": "https://najemstarcall.com/product/honor-x9a-5g-warranty/?attribute_pa_color=midnight-black"
+      },
+      {
+       "variant_id": "44804",
+       "title": "Color: Titanium Silver",
+       "options": {
+        "Color": "titanium-silver"
+       },
+       "price": "315.00",
+       "compare_at": "330.00",
+       "currency": "USD",
+       "available": false,
+       "stock_text": "Out of stock",
+       "sku": "X9a-silver-8-256-warranty193301",
+       "url": "https://najemstarcall.com/product/honor-x9a-5g-warranty/?attribute_pa_color=titanium-silver"
+      }
+     ],
+     "description": "(1 Year Warranty)\n6.67″ AMOLED, 1B colors, 120Hz\nAndroid 12, Magic UI 6.1\nSnapdragon 695 5G\n8GB + 256GB\nTriple Camera 64MP + 5MP + 2MP\nSelfie Camera 16MP\n5100mAh Battery\nCharging 40W wired\nHonor X9a 5G",
+     "extra": {
+      "attributes": {
+       "Color": [
+        "Emerald Green",
+        "Midnight Black",
+        "Titanium Silver"
+       ],
+       "Brand": [
+        "Honor"
+       ],
+       "Condition": [
+        "Brand New"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "searches": [
+   {
+    "query": "Honor X9 tablet",
+    "seconds": 6.52,
+    "local_s": 0.06,
+    "slowest_live": [
+     [
+      "dr_pc",
+      6.5
+     ],
+     [
+      "beirutic",
+      1.75
+     ],
+     [
+      "phonefinity",
+      0.88
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "najem_star",
+      "title": "Honor X9 4G Xundd Beatle series Cover",
+      "price": "8.00",
+      "url": "https://najemstarcall.com/product/honor-x9-4g-xundd-beatle-series-cover/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor Pad X9 4GB 128GB With Cover",
+      "price": "165.00",
+      "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor MagicPad 4 Tablet 256GB with Smart touch Keyboard",
+      "price": "999.00",
+      "url": "https://najemstarcall.com/product/honor-magicpad-4-tablet-256gb-with-smart-touch-keyboard/"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "Fantech X9 THOR | Wired Gaming Mouse",
+      "price": "13.00",
+      "url": "https://outgeeked.net/products/fantech-x9-thor"
+     },
+     {
+      "shop": "kaystore",
+      "title": "Gerbera Metal Ram0 X9 H.74 C5",
+      "price": "15.00",
+      "url": "https://kaystore.com/product/gerbera-metal-ramo-x9-h-74/"
+     },
+     {
+      "shop": "technodel",
+      "title": "Crucial X9 2TB Portable SSD, 1050MB/s USB-C External Drive",
+      "price": "268.00",
+      "url": "https://technodel.net/product/crucial-x9-2tb-portable-ssd-1050mbs-usb-c-external-drive-mvmn3amb"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Lenovo ThinkPad X9-14 Gen 1 Aura Edition Copilot+ 21QA0036US | Lebanon | 961Souq",
+      "price": "1802.00",
+      "url": "https://961souq.com/products/lenovo-thinkpad-x9-14-gen-1-aura-edition-copilot-21qa0036us"
+     },
+     {
+      "shop": "as_store",
+      "title": "ThinkPad X9 14 Aura Edition | AS Store",
+      "price": "1815.00",
+      "url": "https://store.as.com.lb/product/thinkpad-x9-14-aura-edition"
+     },
+     {
+      "shop": "itworks",
+      "title": "Lenovo Thinkpad X9-14 | ITWorks Lebanon",
+      "price": "2107.00",
+      "url": "https://shop.itworkslb.net/products/lenovo-thinkpad-x9-14-gen1-aura-edition-core-ultra7-790615"
+     },
+     {
+      "shop": "istore_plus",
+      "title": "Anker Eufy RoboVac X9 Pro",
+      "price": "929.00",
+      "url": "https://istoreplus.me/products/anker-eufy-robovac-x9-pro"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "OPPO Find X9 Pro 16GB/512GB",
+      "price": "1299.00",
+      "url": "https://gadgetlb.com/products/oppo-find-x9-pro-16gb-512gb"
+     },
+     {
+      "shop": "jak_computer",
+      "title": "Lenovo ThinkPad X9 14 Gen 1 - 21QAX004US - Core™ Ultra 7 268V  - Intel® Arc™ 140",
+      "price": "1800.00",
+      "url": "https://jakcomputer.com/products/lenovo-thinkpad-x9-14-21qax000r1"
+     },
+     {
+      "shop": "laptops_king",
+      "title": "Lenovo ThinkPad X9 14 Gen 1 - 21QAX004US - Core™ Ultra 7 268V - Intel® Arc™ 140V",
+      "price": "1800.00",
+      "url": "https://laptopsking.com/products/lenovo-thinkpad-x9-14-21qax000r1"
+     },
+     {
+      "shop": "abed_tahan",
+      "title": "Lenovo ThinkPad X9 14 Gen 1 - 21QAX004US - Core™ Ultra 7 268V - Intel® Arc™ 140V",
+      "price": "1850.00",
+      "url": "https://abedtahan.com/products/lenovo-thinkpad-x9-14-21qax000r1"
+     },
+     {
+      "shop": "macrotronics",
+      "title": "Lenovo ThinkPad X9-15 Touch 21Q60064ED Aura Edition Ultra 7 258V 32GB 15.3-inch ",
+      "price": "1950.00",
+      "url": "https://www.macrotronics.net/products/lenovo-thinkpad-x9-15-touch-21q60064ed-aura-edition-ultra-7-258v-32gb-15-3-inch-oled-touchscreen-laptop"
+     }
+    ]
+   },
+   {
+    "query": "Honor Pad X9",
+    "seconds": 7.24,
+    "local_s": 0.08,
+    "slowest_live": [
+     [
+      "dr_pc",
+      7.15
+     ],
+     [
+      "beirutic",
+      1.99
+     ],
+     [
+      "phonefinity",
+      1.32
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "souq_961",
+      "title": "Honor Pad X7 - Wifi | Lebanon | 961Souq",
+      "price": "106.00",
+      "url": "https://961souq.com/products/honor-pad-x7-wifi"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "Honor Pad X8b WiFi 4GB/128GB",
+      "price": "218.00",
+      "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "Honor Pad X8b 11\" - 4GB RAM - 128GB Storage",
+      "price": "229.00",
+      "url": "https://gadgetlb.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage"
+     },
+     {
+      "shop": "kaystore",
+      "title": "HONOR Pad X8b 11inch",
+      "price": "250.00",
+      "url": "https://kaystore.com/product/honor-pad-x8b-11inch/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Used Honor Magic Pad 4",
+      "price": "820.00",
+      "url": "https://najemstarcall.com/product/used-honor-magic-pad-4/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Honor Pad X8b 11\" - 3GB RAM - 64GB Storage | Lebanon | 961Souq",
+      "price": "229.00",
+      "url": "https://961souq.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor Pad 10",
+      "price": "340.00",
+      "url": "https://najemstarcall.com/product/honor-pad-10/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor Pad X9 4GB 128GB With Cover",
+      "price": "165.00",
+      "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor X9 4G Xundd Beatle series Cover",
+      "price": "8.00",
+      "url": "https://najemstarcall.com/product/honor-x9-4g-xundd-beatle-series-cover/"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "Honor Pad X8b 11\" 8GB/128GB (4GB Extended RAM) + 180 Days Screen Replacement War",
+      "price": "218.00",
+      "url": "https://mobileleb.com/products/honor-pad-x8b-8gb-128gb-4gb-extended-ram"
+     },
+     {
+      "shop": "technodel",
+      "title": "Crucial X9 2TB Portable SSD, 1050MB/s USB-C External Drive",
+      "price": "268.00",
+      "url": "https://technodel.net/product/crucial-x9-2tb-portable-ssd-1050mbs-usb-c-external-drive-mvmn3amb"
+     },
+     {
+      "shop": "as_store",
+      "title": "ThinkPad X9 14 Aura Edition | AS Store",
+      "price": "1815.00",
+      "url": "https://store.as.com.lb/product/thinkpad-x9-14-aura-edition"
+     },
+     {
+      "shop": "itworks",
+      "title": "Lenovo Thinkpad X9-14 | ITWorks Lebanon",
+      "price": "2107.00",
+      "url": "https://shop.itworkslb.net/products/lenovo-thinkpad-x9-14-gen1-aura-edition-core-ultra7-790615"
+     },
+     {
+      "shop": "istore_plus",
+      "title": "Anker Eufy RoboVac X9 Pro",
+      "price": "929.00",
+      "url": "https://istoreplus.me/products/anker-eufy-robovac-x9-pro"
+     },
+     {
+      "shop": "jak_computer",
+      "title": "Lenovo ThinkPad X9 14 Gen 1 - 21QAX004US - Core™ Ultra 7 268V  - Intel® Arc™ 140",
+      "price": "1800.00",
+      "url": "https://jakcomputer.com/products/lenovo-thinkpad-x9-14-21qax000r1"
+     }
+    ]
+   },
+   {
+    "query": "Honor Pad X9 128GB",
+    "seconds": 7.58,
+    "local_s": 0.14,
+    "slowest_live": [
+     [
+      "dr_pc",
+      7.48
+     ],
+     [
+      "beirutic",
+      2.41
+     ],
+     [
+      "phonefinity",
+      1.07
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "outgeeked",
+      "title": "Honor Pad X8b WiFi 4GB/128GB",
+      "price": "218.00",
+      "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "Honor Pad X8b 11\" - 4GB RAM - 128GB Storage",
+      "price": "229.00",
+      "url": "https://gadgetlb.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor Pad X9 4GB 128GB With Cover",
+      "price": "165.00",
+      "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Honor Pad X7 - Wifi | Lebanon | 961Souq",
+      "price": "106.00",
+      "url": "https://961souq.com/products/honor-pad-x7-wifi"
+     },
+     {
+      "shop": "kaystore",
+      "title": "HONOR Pad X8b 11inch",
+      "price": "250.00",
+      "url": "https://kaystore.com/product/honor-pad-x8b-11inch/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Honor Pad X8b 11\" - 3GB RAM - 64GB Storage | Lebanon | 961Souq",
+      "price": "229.00",
+      "url": "https://961souq.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Used Honor Magic Pad 4",
+      "price": "820.00",
+      "url": "https://najemstarcall.com/product/used-honor-magic-pad-4/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor Pad 10",
+      "price": "340.00",
+      "url": "https://najemstarcall.com/product/honor-pad-10/"
+     },
+     {
+      "shop": "mt_store_xiaomi",
+      "title": "Honor X6E 4/128GB | Buy in Lebanon | MT Store Lebanon",
+      "price": "185.00",
+      "url": "https://mtstorelb.com/product/honor-x6e-4128gb"
+     },
+     {
+      "shop": "karizma",
+      "title": "Honor X6e – 128GB / 4GB RAM",
+      "price": "195.00",
+      "url": "https://karizmamegastore.com/products/honor-x6e-128gb-4gb-ram"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "honor x6 4gb 128gb",
+      "price": null,
+      "url": "https://mobileleb.com/products/honor-x6-4gb-128gb"
+     },
+     {
+      "shop": "abed_tahan",
+      "title": "OSCAL PAD 30-10.1\" 12GB- 128GB Storge - Pink",
+      "price": "115.00",
+      "url": "https://abedtahan.com/products/oscal-pad-30-10-1-12gb-128gb-storge-pink"
+     },
+     {
+      "shop": "electroslab",
+      "title": "Tablet OSCAL PAD 60 Kids 10.1 Inch 128GB 4GB+8GB Cloudy Blue Wifi",
+      "price": "123.00",
+      "url": "https://electroslab.com/products/tablet-oscal-pad-60-kids-10-1-inch-128gb-4gb-8gb-cloudy-blue-wifi"
+     },
+     {
+      "shop": "technodel",
+      "title": "Tablet OSCAL PAD 60 Kids 10.1 Inch 128GB 4GB+8GB Cloudy Blue Wifi",
+      "price": "123.00",
+      "url": "https://technodel.net/product/tablet-oscal-pad-60-kids-101-inch-128gb-4gb8gb-cloudy-blue-wifi"
+     },
+     {
+      "shop": "mediatech",
+      "title": "Tablet OSCAL PAD 60 Kids 10.1 Inch 128GB 4GB+8GB Cloudy Blue Wifi",
+      "price": "150.00",
+      "url": "https://mediatechlb.com/product/tablet-oscal-pad-01-1-1-4771-001/"
+     }
+    ]
+   },
+   {
+    "query": "Honor ELN-W09",
+    "seconds": 7.76,
+    "local_s": 0.07,
+    "slowest_live": [
+     [
+      "dr_pc",
+      7.65
+     ],
+     [
+      "beirutic",
+      2.7
+     ],
+     [
+      "phonefinity",
+      1.71
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "martix",
+      "title": "Lattafa Bade’e Al Oud Honor & Glory deodorant — Martix Stores Lebanon",
+      "price": "2.50",
+      "url": "https://martixstores.com/products/lattafa-bade-e-al-oud-honor-glory-deodorant-6a0e45"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Buy Dishonored 2 Game Lebanon | IT Promax",
+      "price": "25.00",
+      "url": "https://itpromax.store/en/p/dishonored-2"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "Dishonored 2 - PS4",
+      "price": "27.00",
+      "url": "https://mobileleb.com/products/dishonored-2-ps4"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "Dishonored 2 (PS4)",
+      "price": "30.00",
+      "url": "https://outgeeked.net/products/dishonored-2-ps4"
+     },
+     {
+      "shop": "electroslab",
+      "title": "Lead Honor LH-C088S RC Stunt Car | 2.4GHz Dual-Mode Gesture Control, Spray, Ligh",
+      "price": "30.00",
+      "url": "https://electroslab.com/products/lead-honor-multifunction-rc-stunt-car-2-4ghz-dual-mode-gesture-control-spray-light-music-ages-6-plus-blue-lh-c088s"
+     },
+     {
+      "shop": "classic_phones",
+      "title": "Honor T10 phones",
+      "price": "83.00",
+      "url": "https://classic-phones.com/products/honor-90"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Honor Choice T10 - Storage: 3GB/32GB | Lebanon | 961Souq",
+      "price": "85.00",
+      "url": "https://961souq.com/products/honor-choice-t10"
+     },
+     {
+      "shop": "mt_store_xiaomi",
+      "title": "HONOR T10 4/64 | Buy in Lebanon | MT Store Lebanon",
+      "price": "103.00",
+      "url": "https://mtstorelb.com/product/honor-t10-464"
+     },
+     {
+      "shop": "kaystore",
+      "title": "HONOR X5c",
+      "price": "120.00",
+      "url": "https://kaystore.com/product/honor-x5c/"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "Honor Play20C - 4GB RAM - 64GB",
+      "price": "120.00",
+      "url": "https://gadgetlb.com/products/honor-play20c-4gb-ram-64gb"
+     },
+     {
+      "shop": "karizma",
+      "title": "Honor X6C",
+      "price": "125.00",
+      "url": "https://karizmamegastore.com/products/honor-x6c"
+     },
+     {
+      "shop": "abed_tahan",
+      "title": "QOQ HONOR MAX - SILVER",
+      "price": "45.00",
+      "url": "https://abedtahan.com/products/qoq-honor-max-silver"
+     },
+     {
+      "shop": "wincell",
+      "title": "HONOR Choice Watch 2 Pro",
+      "price": "75.00",
+      "url": "https://wincell.store/products/honor-choice-watch-2-pro"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor X5b",
+      "price": "80.00",
+      "url": "https://najemstarcall.com/product/honor-x5b/"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "Honor of Kings 4180 Tokens (INT)",
+      "price": "49.99",
+      "url": "https://mobileleb.com/products/honor-of-kings-4180-tokens-int"
+     }
+    ]
+   },
+   {
+    "query": "Lenovo Tab M11",
+    "seconds": 4.0,
+    "local_s": 0.52,
+    "slowest_live": [
+     [
+      "dr_pc",
+      3.96
+     ],
+     [
+      "beirutic",
+      1.44
+     ],
+     [
+      "phonefinity",
+      0.64
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "souq_961",
+      "title": "Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon | Lebanon | 961Souq",
+      "price": "181.00",
+      "url": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage"
+     },
+     {
+      "shop": "macrotronics",
+      "title": "Lenovo 2nd Gen Tab M8 HD 8-inch Android Tablet TB-8505X 4G LTE ZA5H0040EG",
+      "price": "90.00",
+      "url": "https://www.macrotronics.net/products/magstripe-card-reader-cmsr-380-33-ub"
+     },
+     {
+      "shop": "mediatech",
+      "title": "Lenovo Tab 4 8 TB-8504X 2GB  LTE 8″ 16 GB Black",
+      "price": "110.00",
+      "url": "https://mediatechlb.com/product/lenovo-tab-za2d001-4-8-tb-8504x-2gb-lte-8-16-gb-black-tablet-in-lebanon/"
+     },
+     {
+      "shop": "m2",
+      "title": "Lenovo TAB M8 HD 32GB(TB-8505) 2nd Gen  – 4G LTE + Call",
+      "price": "117.00",
+      "url": "https://www.m2.com.lb/shop/computers-tablets/tablets/lenovo-tab-m8-hd-32gbtb-8505-2nd-gen-4g-lte-call/"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "Lenovo Tab 10.1\" 4G LTE 4GB/128GB - Luna Grey (ZAEJ0026EG)",
+      "price": "225.00",
+      "url": "https://gadgetlb.com/products/lenovo-tab-10-1-4g-lte-4gb-128gb-luna-grey-zaej0026eg"
+     },
+     {
+      "shop": "itworks",
+      "title": "Lenovo Tab, MediaTek Helio G85, 4G LTE, 128GB, 4GB DDR4, 10.1\", 1920x1200, Integ",
+      "price": "244.20",
+      "url": "https://shop.itworkslb.net/products/lenovo-tab-mediatek-helio-g85-4g-lte-128gb-4gb-ddr4-101-1920x1200-integrated-arm-mali-g52-mc2-773701"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Lenovo Yoga Tab 11 Android Tablet Lebanon | IT Promax",
+      "price": "280.00",
+      "url": "https://itpromax.store/en/p/lenovo-yoga-tab-11-android"
+     },
+     {
+      "shop": "gamma",
+      "title": "Lenovo Yoga Tab 11 Android",
+      "price": "280.00",
+      "url": "https://gammalb.com/product/lenovo-yoga-tab-11-android/"
+     },
+     {
+      "shop": "laptops_king",
+      "title": "Lenovo Tab ZAFR0732AE MediaTek Dimensity 6300 8GB RAM 256GB Storage 11\" 2.5K Tou",
+      "price": "355.00",
+      "url": "https://laptopsking.com/products/lenovo-tab-zafr0732ae-mediatek-dimensity-6300-11-2-5k-touchscreen-tablet-brand-new-1yr-warranty"
+     },
+     {
+      "shop": "mediatech",
+      "title": "Lenovo Tab M10 10.1 Inch Tablet Qualcomm Snapdragon 429 Processor 2GB RAM 32GB S",
+      "price": "185.00",
+      "url": "https://mediatechlb.com/product/lenovo-tab-m10-za6v0126ae-10-1-inch-tablet-qualcomm-snapdragon-429-processor-2gb-ram-32gb-storage-wifi4g-lte-android-os-slate-black-1-year-warranty-tablet-in-lebanon/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Lenovo Tab M10 5G ZACT0000AE | Lebanon | 961Souq",
+      "price": "316.00",
+      "url": "https://961souq.com/products/lenovo-tab-m10-5g-zact0000ae"
+     },
+     {
+      "shop": "itworks",
+      "title": "Lenovo Idea Tab 11\" 2.5K Touch 8GB/128GB -Luna Grey (ZAFR0929US) | ITWorks Leban",
+      "price": "372.00",
+      "url": "https://shop.itworkslb.net/products/lenovo-idea-tab-11-25k-touch-8gb128gb-luna-grey-zafr0929us-834510"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Lenovo Yoga Tab 11.1\" Tablet - ZAG60266US | Lebanon | 961Souq",
+      "price": "599.00",
+      "url": "https://961souq.com/products/lenovo-yoga-tab-11-1-tablet-zag60266us"
+     },
+     {
+      "shop": "microcity",
+      "title": "IDEA TAB - Microcity",
+      "price": "372.00",
+      "url": "https://www.gomicrocity.com/product/ZAFR0929US"
+     },
+     {
+      "shop": "classic_phones",
+      "title": "TRICOLOR LAMP LED VIDEO LIGHT M11 Multifunctional expansion clip",
+      "price": "13.00",
+      "url": "https://classic-phones.com/products/tricolor-lamp-led-video-light-m11-multifunctional-expansion-clip"
+     }
+    ]
+   },
+   {
+    "query": "Samsung Galaxy Tab A9+",
+    "seconds": 4.64,
+    "local_s": 0.51,
+    "slowest_live": [
+     [
+      "dr_pc",
+      4.52
+     ],
+     [
+      "beirutic",
+      1.29
+     ],
+     [
+      "afif_itani",
+      0.91
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "beirutic",
+      "title": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 4/64GB",
+      "price": "159.00",
+      "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x210-11-wifi-4-64gb/"
+     },
+     {
+      "shop": "itworks",
+      "title": "Samsung Galaxy Tab A9 | ITWorks Lebanon",
+      "price": "182.28",
+      "url": "https://shop.itworkslb.net/products/samsung-galaxy-tab-a9-932645"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "samsung galaxy tab a9 4g 11 8gb 128gb x216",
+      "price": null,
+      "url": "https://mobileleb.com/products/samsung-galaxy-tab-a9-4g-11-8gb-128gb-x216"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Used Samsung Galaxy Tab A9+",
+      "price": "165.00",
+      "url": "https://najemstarcall.com/product/used-samsung-galaxy-tab-a9-2/"
+     },
+     {
+      "shop": "isolvedit",
+      "title": "Samsung Galaxy Tab A9+ 11″ 4/64GB Black | SM-X210 WIFI",
+      "price": "155.00",
+      "url": "https://isolvedit.me/products/samsung-galaxy-tab-a9-11-4-64gb-black-sm-x210-wifi"
+     },
+     {
+      "shop": "beirutic",
+      "title": "Samsung Galaxy Tab A9+ X210 11″ WIFI – 8/128GB",
+      "price": "200.00",
+      "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x210-11-wifi-8-128gb/"
+     },
+     {
+      "shop": "beirutic",
+      "title": "Samsung Galaxy Tab A9+ X216 11″ 4G – 4/64GB",
+      "price": "215.00",
+      "url": "https://beirutic.com/product/samsung-galaxy-tab-a9-x216-11-4g-4-64gb/"
+     },
+     {
+      "shop": "beytech",
+      "title": "Samsung TAB A9 8  7″ X110/X115",
+      "price": "85.00",
+      "url": "https://beytech.com.lb/product/samsung-tab-a9-8-7%e2%80%b3-x110-x115/"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax",
+      "price": "130.00",
+      "url": "https://itpromax.store/en/p/samsung-galaxy-tab-a11-87-wi-fi-tablet-4gb-ram-64gb-storage"
+     },
+     {
+      "shop": "m2",
+      "title": "Samsung Galaxy Tab A11 64GB 4GBRam WIFI",
+      "price": "140.00",
+      "url": "https://www.m2.com.lb/shop/computers-tablets/tablets/android-tablet/samsung-galaxy-tab-a11-64gb-4gbram-wifi/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Samsung Galaxy Tab A11 | Lebanon | 961Souq",
+      "price": "145.00",
+      "url": "https://961souq.com/products/samsung-galaxy-tab-a11"
+     },
+     {
+      "shop": "mt_store_xiaomi",
+      "title": "Samsung Galaxy Tab A11 8.7' WIFI 4/64 | Buy in Lebanon | MT Store Lebanon",
+      "price": "145.00",
+      "url": "https://mtstorelb.com/product/samsung-galaxy-tab-a11-87-wifi-464"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "Samsung Galaxy Tab A11 Wifi",
+      "price": "145.00",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-tab-a11"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "Samsung Galaxy Tab A11 8.7-inch (SM-X133/135)",
+      "price": "147.00",
+      "url": "https://outgeeked.net/products/samsung-galaxy-tab-a11-8-7-inch-sm-x133-135"
+     },
+     {
+      "shop": "technodel",
+      "title": "Samsung Galaxy Tab A11 (SM-X135) 8.7\" 5G 64GB 4GB RAM",
+      "price": "160.00",
+      "url": "https://technodel.net/product/samsung-galaxy-tab-a11-sm-x135-8-7-inch-5g-64gb-4gb-ram"
+     }
+    ]
+   },
+   {
+    "query": "Redmi Pad 2 WiFi",
+    "seconds": 4.71,
+    "local_s": 0.55,
+    "slowest_live": [
+     [
+      "dr_pc",
+      4.53
+     ],
+     [
+      "beirutic",
+      1.53
+     ],
+     [
+      "afif_itani",
+      0.89
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "najem_star",
+      "title": "REDMI Pad 2 9.7 64GB Wifi",
+      "price": "170.00",
+      "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-64gb/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Xiaomi Redmi Pad 2 9.7\" - 4GB/128GB Storage - Connectivity: Wifi | Lebanon | 961",
+      "price": "215.00",
+      "url": "https://961souq.com/products/xiaomi-redmi-pad-2-9-7-inch-4gb-128gb-storage"
+     },
+     {
+      "shop": "mt_store_xiaomi",
+      "title": "Xiaomi Redmi Pad 2 (9.7) Wifi | Buy in Lebanon | MT Store Lebanon",
+      "price": "200.00",
+      "url": "https://mtstorelb.com/product/xiaomi-redmi-pad-2-97-wifi"
+     },
+     {
+      "shop": "najem_star",
+      "title": "REDMI Pad 2 9.7 128GB Wifi",
+      "price": "190.00",
+      "url": "https://najemstarcall.com/product/redmi-pad-2-9-7-128gb/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Used Redmi Pad 2 WIFI",
+      "price": "210.00",
+      "url": "https://najemstarcall.com/product/used-redmi-pad-2-wifi/"
+     },
+     {
+      "shop": "karizma",
+      "title": "Redmi Pad 2 9.7",
+      "price": "210.00",
+      "url": "https://karizmamegastore.com/products/redmi-pad-3"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "Redmi Pad 2 11-inch",
+      "price": "219.00",
+      "url": "https://outgeeked.net/products/redmi-pad-2-with-cover"
+     },
+     {
+      "shop": "classic_phones",
+      "title": "Xiaomi redmi pad 2 (9.7\") 2025",
+      "price": "199.00",
+      "url": "https://classic-phones.com/products/xiaomi-redmi-pad-6-128gb-graphite-gray"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Xiaomi Redmi Pad 2 9.7 inch Tablet Lebanon | IT Promax",
+      "price": "220.00",
+      "url": "https://itpromax.store/en/p/xiaomi-redmi-pad-2-97-inch"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "Xiaomi Redmi Pad 2",
+      "price": "229.00",
+      "url": "https://gadgetlb.com/products/xiaomi-redmi-pad-2"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "Xiaomi Redmi Pad 2 9.7\" Wifi 8GB/128GB (4GB Extended RAM), 2 Years Warranty+ 6 M",
+      "price": "199.00",
+      "url": "https://mobileleb.com/products/xiaomi-redmi-pad-2-9-7-8gb-128gb-4gb-extended-ram"
+     },
+     {
+      "shop": "electroslab",
+      "title": "Tablet XIAOMI REDMI PAD 2 256GB/8GB WIFI WITH COVER GRAY 2 YEAR WARRANTY 11 inch",
+      "price": "275.00",
+      "url": "https://electroslab.com/products/tablet-xiaomi-redmi-pad-2-256gb-8gb-wifi-with-cover-gray-2-year-warranty-11-inch"
+     },
+     {
+      "shop": "technodel",
+      "title": "Xiaomi Redmi Pad 2 11\" 256GB WiFi Tablet with Cover – Gray",
+      "price": "275.00",
+      "url": "https://technodel.net/product/xiaomi-redmi-pad-2-11-256gb-wifi-tablet-with-cover-gray-mvp2u0vh"
+     },
+     {
+      "shop": "mediatech",
+      "title": "Tablet OSCAL PAD 60 Kids 10.1 Inch 128GB 4GB+8GB Cloudy Blue Wifi",
+      "price": "150.00",
+      "url": "https://mediatechlb.com/product/tablet-oscal-pad-01-1-1-4771-001/"
+     },
+     {
+      "shop": "macrotronics",
+      "title": "Oscal Android Tablet Pad 70 Wifi Sky Blue 128GB",
+      "price": "90.00",
+      "url": "https://www.macrotronics.net/products/oscal-android-tablet-pad-70-wifi-sky-blue-128gb"
+     }
+    ]
+   },
+   {
+    "query": "Pad X9",
+    "seconds": 5.03,
+    "local_s": 0.28,
+    "slowest_live": [
+     [
+      "dr_pc",
+      4.75
+     ],
+     [
+      "beirutic",
+      1.64
+     ],
+     [
+      "phonefinity",
+      1.17
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "najem_star",
+      "title": "Honor Pad X9 4GB 128GB With Cover",
+      "price": "165.00",
+      "url": "https://najemstarcall.com/product/honor-pad-x9-4gb-128gb-with-cover/"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "Fantech X9 THOR | Wired Gaming Mouse",
+      "price": "13.00",
+      "url": "https://outgeeked.net/products/fantech-x9-thor"
+     },
+     {
+      "shop": "kaystore",
+      "title": "Gerbera Metal Ram0 X9 H.74 C5",
+      "price": "15.00",
+      "url": "https://kaystore.com/product/gerbera-metal-ramo-x9-h-74/"
+     },
+     {
+      "shop": "technodel",
+      "title": "Crucial X9 2TB Portable SSD, 1050MB/s USB-C External Drive",
+      "price": "268.00",
+      "url": "https://technodel.net/product/crucial-x9-2tb-portable-ssd-1050mbs-usb-c-external-drive-mvmn3amb"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Lenovo ThinkPad X9-14 Gen 1 Aura Edition Copilot+ 21QA0036US | Lebanon | 961Souq",
+      "price": "1802.00",
+      "url": "https://961souq.com/products/lenovo-thinkpad-x9-14-gen-1-aura-edition-copilot-21qa0036us"
+     },
+     {
+      "shop": "as_store",
+      "title": "ThinkPad X9 14 Aura Edition | AS Store",
+      "price": "1815.00",
+      "url": "https://store.as.com.lb/product/thinkpad-x9-14-aura-edition"
+     },
+     {
+      "shop": "itworks",
+      "title": "Lenovo Thinkpad X9-14 | ITWorks Lebanon",
+      "price": "2107.00",
+      "url": "https://shop.itworkslb.net/products/lenovo-thinkpad-x9-14-gen1-aura-edition-core-ultra7-790615"
+     },
+     {
+      "shop": "istore_plus",
+      "title": "Anker Eufy RoboVac X9 Pro",
+      "price": "929.00",
+      "url": "https://istoreplus.me/products/anker-eufy-robovac-x9-pro"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "OPPO Find X9 Pro 16GB/512GB",
+      "price": "1299.00",
+      "url": "https://gadgetlb.com/products/oppo-find-x9-pro-16gb-512gb"
+     },
+     {
+      "shop": "jak_computer",
+      "title": "Lenovo ThinkPad X9 14 Gen 1 - 21QAX004US - Core™ Ultra 7 268V  - Intel® Arc™ 140",
+      "price": "1800.00",
+      "url": "https://jakcomputer.com/products/lenovo-thinkpad-x9-14-21qax000r1"
+     },
+     {
+      "shop": "laptops_king",
+      "title": "Lenovo ThinkPad X9 14 Gen 1 - 21QAX004US - Core™ Ultra 7 268V - Intel® Arc™ 140V",
+      "price": "1800.00",
+      "url": "https://laptopsking.com/products/lenovo-thinkpad-x9-14-21qax000r1"
+     },
+     {
+      "shop": "abed_tahan",
+      "title": "Lenovo ThinkPad X9 14 Gen 1 - 21QAX004US - Core™ Ultra 7 268V - Intel® Arc™ 140V",
+      "price": "1850.00",
+      "url": "https://abedtahan.com/products/lenovo-thinkpad-x9-14-21qax000r1"
+     },
+     {
+      "shop": "macrotronics",
+      "title": "Lenovo ThinkPad X9-15 Touch 21Q60064ED Aura Edition Ultra 7 258V 32GB 15.3-inch ",
+      "price": "1950.00",
+      "url": "https://www.macrotronics.net/products/lenovo-thinkpad-x9-15-touch-21q60064ed-aura-edition-ultra-7-258v-32gb-15-3-inch-oled-touchscreen-laptop"
+     },
+     {
+      "shop": "mediatech",
+      "title": "Lenovo ThinkPad X9-14 Gen 1 Aura Edition Ultra 7 268V 1TB SSD 32GB 14.0 Inch Ole",
+      "price": "1950.00",
+      "url": "https://mediatechlb.com/product/lenovo-thinkpad-x9-14-gen-1-21qa0006us/"
+     },
+     {
+      "shop": "isolvedit",
+      "title": "Lenovo ThinkPad X9-14 Gen 1 Aura Edition Laptop – Ultra 7 268V, 32GB LPDDR5x RAM",
+      "price": "1990.00",
+      "url": "https://isolvedit.me/products/lenovo-thinkpad-x9-14-gen-1-aura-edition-21qa0036us-ultra-7-268v-32gb-lpddr5x"
+     }
+    ]
+   },
+   {
+    "query": "Honor Pad X9a",
+    "seconds": 2.13,
+    "local_s": 0.06,
+    "slowest_live": [
+     [
+      "dr_pc",
+      2.09
+     ],
+     [
+      "beirutic",
+      1.12
+     ],
+     [
+      "phonefinity",
+      0.48
+     ]
+    ],
+    "shops_asked": 43,
+    "shops_answered": 42,
+    "failed": {
+     "tech_zone": "HTTP_4XX"
+    },
+    "catalogue_shops": 34,
+    "searched_live": {
+     "tech_zone": "stale",
+     "phonefinity": "missing",
+     "dr_pc": "stale",
+     "beirutic": "stale",
+     "afif_itani": "stale"
+    },
+    "older_catalogue": {
+     "primeleb": "stale",
+     "as_store": "stale",
+     "mt_store_xiaomi": "stale",
+     "expert_mobile": "stale"
+    },
+    "top": [
+     {
+      "shop": "outgeeked",
+      "title": "Honor X9a 5G 8GB/256GB",
+      "price": "268.00",
+      "url": "https://outgeeked.net/products/honor-x9a-5g-8gb-256gb"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor X9a 5G Warranty",
+      "price": "315.00",
+      "url": "https://najemstarcall.com/product/honor-x9a-5g-warranty/"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Honor Pad X7 - Wifi | Lebanon | 961Souq",
+      "price": "106.00",
+      "url": "https://961souq.com/products/honor-pad-x7-wifi"
+     },
+     {
+      "shop": "gadget_lb",
+      "title": "Honor Pad X8b 11\" - 4GB RAM - 128GB Storage",
+      "price": "229.00",
+      "url": "https://gadgetlb.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage"
+     },
+     {
+      "shop": "kaystore",
+      "title": "HONOR Pad X8b 11inch",
+      "price": "250.00",
+      "url": "https://kaystore.com/product/honor-pad-x8b-11inch/"
+     },
+     {
+      "shop": "outgeeked",
+      "title": "Honor Pad X8b WiFi 4GB/128GB",
+      "price": "218.00",
+      "url": "https://outgeeked.net/products/honor-pad-x8b-wifi-4gb-128gb"
+     },
+     {
+      "shop": "souq_961",
+      "title": "Honor Pad X8b 11\" - 3GB RAM - 64GB Storage | Lebanon | 961Souq",
+      "price": "229.00",
+      "url": "https://961souq.com/products/honor-pad-x8b-11-3gb-ram-64gb-storage"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Used Honor Magic Pad 4",
+      "price": "820.00",
+      "url": "https://najemstarcall.com/product/used-honor-magic-pad-4/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor Pad 10",
+      "price": "340.00",
+      "url": "https://najemstarcall.com/product/honor-pad-10/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor Pad X9a With Flip Cover Wifi 8GB 128GB",
+      "price": "185.00",
+      "url": "https://najemstarcall.com/product/honor-pad-x9a-with-flip-cover-wifi-8gb-128gb/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor Pad X9a With Flip Cover 4G 8GB 128GB",
+      "price": "225.00",
+      "url": "https://najemstarcall.com/product/honor-pad-x9a-with-flip-cover-4g-8gb-128gb/"
+     },
+     {
+      "shop": "najem_star",
+      "title": "Honor X9a Xundd Beatle Series Cover",
+      "price": "10.00",
+      "url": "https://najemstarcall.com/product/honor-x9a-xundd-beatle-series-cover/"
+     },
+     {
+      "shop": "mobileleb",
+      "title": "Honor Pad X8b 11\" 8GB/128GB (4GB Extended RAM) + 180 Days Screen Replacement War",
+      "price": "218.00",
+      "url": "https://mobileleb.com/products/honor-pad-x8b-8gb-128gb-4gb-extended-ram"
+     },
+     {
+      "shop": "martix",
+      "title": "Lattafa Bade’e Al Oud Honor & Glory deodorant — Martix Stores Lebanon",
+      "price": "2.50",
+      "url": "https://martixstores.com/products/lattafa-bade-e-al-oud-honor-glory-deodorant-6a0e45"
+     },
+     {
+      "shop": "itpromax",
+      "title": "Buy Dishonored 2 Game Lebanon | IT Promax",
+      "price": "25.00",
+      "url": "https://itpromax.store/en/p/dishonored-2"
+     }
+    ]
+   }
+  ],
+  "catalog": {
+   "catalog_first": true,
+   "folder": "var/scout-catalog",
+   "run_id": "20261130T105604Z-20de33",
+   "pinned_run": null,
+   "runs": [
+    "20261130T105604Z-20de33",
+    "20261130T115603Z-1ae391",
+    "20261130T165820Z-61ba39",
+    "20261130T194605Z-b78f84",
+    "20261130T200756Z-c82882",
+    "20261130T203902Z-1f6122",
+    "20261130T211055Z-b6fa93",
+    "20261130T212006Z-137a72",
+    "20261130T212908Z-62cde1"
+   ],
+   "max_age_hours": 36.0,
+   "at": "2026-12-01T10:01:39+00:00",
+   "shops": {
+    "abed_tahan": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+     "search": "catalog"
+    },
+    "macrotronics": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+     "search": "catalog"
+    },
+    "istyle_lebanon": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+     "search": "catalog"
+    },
+    "istore_plus": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+     "search": "catalog"
+    },
+    "outgeeked": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+     "search": "catalog"
+    },
+    "wincell": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+     "search": "catalog"
+    },
+    "mobileleb": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+     "search": "catalog"
+    },
+    "jak_computer": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+     "search": "catalog"
+    },
+    "isolvedit": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+     "search": "catalog"
+    },
+    "karizma": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+     "search": "catalog"
+    },
+    "electroslab": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+     "search": "catalog"
+    },
+    "classic_phones": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+     "search": "catalog"
+    },
+    "corex": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+     "search": "catalog"
+    },
+    "beytech": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+     "search": "catalog"
+    },
+    "tech_zone": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 39.0,
+     "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+     "search": "live"
+    },
+    "kaystore": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+     "search": "catalog"
+    },
+    "m2": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.1,
+     "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+     "search": "catalog"
+    },
+    "compuone": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.1,
+     "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+     "search": "catalog"
+    },
+    "mediatech": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+     "search": "catalog"
+    },
+    "ifixlb": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.1,
+     "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+     "search": "catalog"
+    },
+    "phonefinity": {
+     "run_id": null,
+     "age_hours": null,
+     "sha256": null,
+     "search": "live"
+    },
+    "sbeity": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.1,
+     "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+     "search": "catalog"
+    },
+    "najem_star": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+     "search": "catalog"
+    },
+    "technodel": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.2,
+     "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+     "search": "catalog"
+    },
+    "souq_961": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+     "search": "catalog"
+    },
+    "microcity": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+     "search": "catalog"
+    },
+    "itworks": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.0,
+     "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+     "search": "catalog"
+    },
+    "itpromax": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 31.9,
+     "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+     "search": "catalog"
+    },
+    "lebanon_stores": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 32.2,
+     "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+     "search": "catalog"
+    },
+    "martix": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.9,
+     "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+     "search": "catalog"
+    },
+    "zaytoun": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 22.8,
+     "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+     "search": "catalog"
+    },
+    "safa": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+     "search": "catalog"
+    },
+    "compuline": {
+     "run_id": "20261130T105604Z-20de33",
+     "age_hours": 23.0,
+     "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+     "search": "catalog"
+    },
+    "primeleb": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "bc91536a6b91572a1c5cff663da1772fa800ce49636971dcc48681ad98253c7b",
+     "search": "index"
+    },
+    "dr_pc": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.8,
+     "sha256": "677eac518c0c430a6455af654514d0e926b3e23b0542a21d1f467005f68ef525",
+     "search": "live"
+    },
+    "gamma": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 24.3,
+     "sha256": "b663a749347dd59d6547933ef5a990ce7c78ec5ab12a870df45a1ed4d833e3e7",
+     "search": "catalog"
+    },
+    "as_store": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "f7653cc7b90595f31c72ab90e593f60defbc7452dececa06eb860e33ce221f09",
+     "search": "index"
+    },
+    "beirutic": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.8,
+     "sha256": "4479c6a09f88898ceeda4dad9adadb335dab133834bb3c67b957b8a0bef4b3ce",
+     "search": "live"
+    },
+    "afif_itani": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.8,
+     "sha256": "7347f22688681e39619402089fbf16118d7a0c793286274b0397fe45b117c511",
+     "search": "live"
+    },
+    "mt_store_xiaomi": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.6,
+     "sha256": "f438fb0f1560523443ce81a62f3708a375b704b7c68feaef0fb32cef4cdbac79",
+     "search": "index"
+    },
+    "expert_mobile": {
+     "run_id": "20261130T115603Z-1ae391",
+     "age_hours": 37.7,
+     "sha256": "a8f0868caf1ad1d8019e115ffdff12d80073533fbfa80dd1a0054e31d19f3765",
+     "search": "index"
+    },
+    "laptops_king": {
+     "run_id": "20261130T194605Z-b78f84",
+     "age_hours": 13.9,
+     "sha256": "4efd658a057eb2bdb0f18bfb2fb295f7793fbbaa9e0b334206c6f88ea1cef5ca",
+     "search": "catalog"
+    },
+    "gadget_lb": {
+     "run_id": "20261130T200756Z-c82882",
+     "age_hours": 13.4,
+     "sha256": "e0cbbe161d5936fc0707657cccbd67768c496b39ae06dd74d3a5afea6846755c",
+     "search": "catalog"
+    }
+   },
+   "no_fresh": [
+    "afif_itani",
+    "as_store",
+    "beirutic",
+    "dr_pc",
+    "expert_mobile",
+    "mt_store_xiaomi",
+    "phonefinity",
+    "primeleb",
+    "tech_zone"
+   ],
+   "trial_skipped": [
+    "adkom",
+    "antoine_online",
+    "bms_samsung_lebanon",
+    "cinegear",
+    "drs_vision",
+    "game_bros_lb",
+    "gamers_stop_lb",
+    "gametricks",
+    "hamdan_electronics",
+    "house_of_excellence",
+    "lordcell",
+    "mobile_x",
+    "mtech",
+    "payless_photo",
+    "pc_station_lb",
+    "phonehub",
+    "sabbagh_tech_shop",
+    "spex"
+   ],
+   "snapshot": null
+  },
+  "scope": {
+   "excluded": [],
+   "declined": [],
+   "covered": true,
+   "answer_now": false
+  },
+  "conversation": [
+   {
+    "role": "buyer",
+    "text": "Honor Pad X9 for my mom to watch videos, around $180"
+   }
+  ]
+ }
+}

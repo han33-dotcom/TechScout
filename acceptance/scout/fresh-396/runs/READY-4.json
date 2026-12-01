@@ -1,0 +1,56 @@
+{
+ "run_id": "scout-20261201T095607-f1e1df",
+ "page_status": "done",
+ "error": null,
+ "turns": [
+  {
+   "role": "buyer",
+   "text": "Find me a new PS5"
+  }
+ ],
+ "result": {
+  "run_id": "scout-20261201T095607-f1e1df",
+  "request": {
+   "text": "Find me a new PS5",
+   "run_id": "scout-20261201T095607-f1e1df",
+   "design": "A"
+  },
+  "status": "out_of_scope",
+  "message": "TechScout doesn't cover game consoles. It compares phones, laptops, tablets, monitors, and headphones and earbuds from Lebanese shops.",
+  "question": null,
+  "offers": [],
+  "proposed": [],
+  "turns": [],
+  "tool_calls": [],
+  "model_calls": [],
+  "retailer_requests": 0,
+  "seconds": 0.0,
+  "spend": {
+   "settled_usd": "0",
+   "uncertain_usd": "0",
+   "model_calls": 0
+  },
+  "fallback": false,
+  "warnings": [
+   "Answered by the scope gate without a search (#515)."
+  ],
+  "prompt_version": "scout-4",
+  "observations": [],
+  "searches": [],
+  "catalog": null,
+  "scope": {
+   "excluded": [
+    "consoles"
+   ],
+   "declined": [],
+   "covered": false,
+   "answer_now": true
+  },
+  "conversation": [
+   {
+    "role": "buyer",
+    "text": "Find me a new PS5"
+   }
+  ]
+ }
+}
