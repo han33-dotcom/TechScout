@@ -30,6 +30,8 @@ inspection only. Do not restore or extend them on main.
 3. Branch from current main or the declared stacked base, and open a focused PR. Never push
    directly to main or overwrite a collaborator's branch.
 4. Identify missing context or access rather than inventing requirements.
+5. Read the [decision log](docs/decisions.md). Add a row whenever a decision changes scope, rules
+   or another task, and update the issues and board items it affects.
 
 ## Product and evidence rules
 
