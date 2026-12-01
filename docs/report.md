@@ -290,8 +290,8 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
   [`tests/test_security_threats.py`](../tests/test_security_threats.py)
   ([how the tests check](threat-model.md#how-the-tests-check)); `ControlsAreLoadBearingTests` switches
   each control off and checks that its attack tests then fail. Buyer links outside the directory: the
-  ranking guard ([#438], PR [#461]) keeps an admitted one out of the recommendation; reading them (#368)
-  is not built.
+  ranking guard ([#438], PR [#461]) keeps an admitted one out of the recommendation, and design A reads the
+  one page the buyer linked (#368).
 - **Limitation.** [Residual risks](threat-model.md#residual-risks) R1-R13: for example, injected page
   text can still steer the model's search plan and its plain recommendation wording (R1), though not a
   verified claim.

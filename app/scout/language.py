@@ -23,13 +23,15 @@ ARABIZI_WORDS = {
     'w', 'aw', 'la', 'ya', 'yalla', 'se3er', 'sa3er', 'si3er',
     'mosta3mal', 'mesta3mal', 'ma3', 'men', 'mn', 'ana', 'enta', 'inta', 'hiye', 'huwe', 'bas', 'kamen',
 }
+LINK = re.compile(r'https?://\S+', re.IGNORECASE)
 ENGLISH_HINTS = {'the', 'and', 'with', 'for', 'what', 'how', 'much', 'price', 'need', 'want', 'is', 'are', 'new',
                  'find', 'me', 'compare', 'cheapest', 'which', 'under', 'around', 'up', 'to'}
 
 
 def detect(text: str | None) -> str:
-    """'ar' for Arabic script, 'arabizi' for Lebanese Arabic in Latin letters, else 'en'."""
-    text = text or ''
+    """'ar' for Arabic script, 'arabizi' for Lebanese Arabic in Latin letters, else 'en'. Links are not words: a
+    pasted product address ("…/galaxy-a55-5g-8gb") never decides the language (#368)."""
+    text = LINK.sub(' ', text or '')
     letters = [c for c in text if c.isalpha()]
     if letters and sum(1 for c in letters if ARABIC_LETTER.match(c)) * 2 >= len(letters):
         return 'ar'
@@ -104,6 +106,49 @@ TEXT = {
         'en': 'I could not read the listing you linked in this search, so its price and stock are not checked here.',
         'ar': 'لم أتمكن من قراءة المنتج الذي أرسلت رابطه في هذا البحث، لذلك لم يتم التحقق من سعره وتوفره هنا.',
         'arabizi': 'Ma 2deret e2ra el listing li ba3atlo link, fa se3ro wel stock taba3o mesh mchakkakin hon.',
+    },
+    # Why a buyer's link to a seller outside the directory was not shown (#368). Code writes these lines.
+    'link_login': {
+        'en': ('I could not read the link you sent ({host}): that site shows its pages only after a login, so its '
+               'price and stock are not checked here.'),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): هذا الموقع لا يعرض صفحاته إلا بعد تسجيل الدخول، '
+               'لذلك لم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): hayda el site ma byfarje l pages illa ba3d el login, "
+                    "fa se3ro wel stock taba3o mesh mchakkakin hon."),
+    },
+    'link_robots': {
+        'en': ("I could not read the link you sent ({host}): the site's robots.txt does not allow automated reading of "
+               "that page, so its price and stock are not checked here."),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): ملف robots.txt في هذا الموقع لا يسمح بالقراءة الآلية '
+               'لهذه الصفحة، لذلك لم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): el robots.txt taba3 el site ma byesma7 bel 2raye "
+                    "el automatic la hal page, fa se3ro wel stock taba3o mesh mchakkakin hon."),
+    },
+    'link_challenge': {
+        'en': ('I could not read the link you sent ({host}): the site answered with a bot check, which TechScout never '
+               'bypasses, so its price and stock are not checked here.'),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): ردّ الموقع بفحص للتحقق من البرامج الآلية، ولا يتجاوزه '
+               'TechScout أبداً، لذلك لم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): el site radd b bot check, w TechScout ma byetkhatta "
+                    "abadan, fa se3ro wel stock taba3o mesh mchakkakin hon."),
+    },
+    'link_failed': {
+        'en': ('I could not read the link you sent ({host}): the page did not load, so its price and stock are not '
+               'checked here.'),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): لم يتم تحميل الصفحة، لذلك لم يتم التحقق من سعره '
+               'وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): el page ma t7ammalet, fa se3ro wel stock taba3o "
+                    "mesh mchakkakin hon."),
+    },
+    'link_not_product': {
+        'en': 'The link you sent ({host}) is not a product page with a price, so no offer from it is shown.',
+        'ar': 'الرابط الذي أرسلته ({host}) ليس صفحة منتج عليها سعر، لذلك لا يظهر منه أي عرض.',
+        'arabizi': "El link li ba3atto ({host}) mesh page la product 3leya se3er, fa ma fi 3ard menno hon.",
+    },
+    'link_no_offer': {
+        'en': 'I read the page you linked ({host}), but could not confirm its product, price and stock from it.',
+        'ar': 'قرأت الصفحة التي أرسلت رابطها ({host})، لكن لم أتمكن من تأكيد المنتج وسعره وتوفره منها.',
+        'arabizi': "2reet el page li ba3atla link ({host}), bas ma 2deret akked el product w se3ro wel stock menna.",
     },
     'confirmed': {
         'en': 'Confirmed offers (the product you asked for, new, in stock):',

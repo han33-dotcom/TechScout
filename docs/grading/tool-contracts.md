@@ -112,8 +112,10 @@ per shop, how many shops were searched in the catalogue, `searched_live` and `ol
 ### `open`
 
 **Validation.**
-- The URL must belong to a directory shop, with or without `www.`. The only exception is the extra hosts a run
-  allows for a buyer's own link. Otherwise the result is `OUT_OF_DIRECTORY`.
+- The URL must belong to a directory shop, with or without `www.`. The only exception is a link in the buyer's own
+  words to a seller outside the directory (#368): code reads that page before the first turn, and `open` of it
+  returns the same observation. No other page of that site can be opened. Otherwise the result is
+  `OUT_OF_DIRECTORY`.
 - A shop that is disabled in the directory returns `SHOP_DISABLED`.
 - Then every `SafeWeb` rule applies: HTTPS only, no cart, checkout, account or admin paths, robots.txt, public
   DNS answers only, pacing, request caps and size limits.
@@ -186,7 +188,7 @@ what the model reads in the tool result. "Next" is what the code does about it.
 <!-- error-codes -->
 | Code | Raised by | Meaning | Agent sees / next |
 | --- | --- | --- | --- |
-| `OUT_OF_DIRECTORY` | `open`, `read` | The host is not in the reviewed shop directory, and is not a buyer link allowed for this run. | The code and reason. Nothing is requested. |
+| `OUT_OF_DIRECTORY` | `open`, `read` | The host is not in the reviewed shop directory, and the URL is not a buyer's own link for this run (#368). A buyer's link outside the directory is opened, never read with `read`. | The code and reason. Nothing is requested. |
 | `SHOP_DISABLED` | `open`, `read` | The shop is disabled in the directory. | The code, with the directory's reason. Nothing is requested. |
 | `ROBOTS` | `SafeWeb.get`, `catalog_call` | robots.txt does not allow the page, its redirect target, or the agent endpoint. | The code. The page is not read, and no other way is tried. |
 | `RATE_LIMITED` | `SafeWeb` | The shop answered HTTP 429 and refused the one retry, or the retry was not allowed (pause over 8 s, or past the deadline). Also raised when robots.txt answered 429 or 5xx: nothing on the host is read until robots.txt is asked again, after 30 s. | The code. The shop is paced at 1-4 s for the rest of the run. Two refused episodes rest it for 10 minutes. |

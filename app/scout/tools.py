@@ -35,6 +35,7 @@ class Tools:
             self.by_host[s.host.lower()] = s
             self.by_host[s.host.lower().removeprefix('www.')] = s
         self.extra_hosts = {h.lower() for h in (extra_hosts or set())}
+        self.link_pages: set[str] = set()   # a buyer's own links outside the directory (#368): opened, nothing else
         self.calls: list[dict] = []
         self.deadline: float | None = None
         self._terms: dict[str, dict | None] = {}
@@ -138,10 +139,22 @@ class Tools:
         host = (urlsplit(url).hostname or '').lower()
         return self.by_host.get(host) or self.by_host.get(host.removeprefix('www.'))
 
-    def _check_scope(self, url: str):
+    def allow_link(self, url: str) -> None:
+        """Allow ``open`` of one page a buyer linked from a seller outside the directory (#368). Nothing else on that
+        site is allowed, and ``read`` is refused for it, so the page is requested once (plus its robots.txt)."""
+        from app.scout.links import page_key
+        self.link_pages.add(page_key(url))
+
+    def _check_scope(self, url: str, tool: str = 'read'):
         shop = self._shop_for(url)
         host = (urlsplit(url).hostname or '').lower()
         if shop is None and host not in self.extra_hosts:
+            from app.scout.links import page_key
+            if tool == 'open' and (page_key(url) in self.link_pages or url.split('?')[0] in self._opened):
+                return None   # the buyer's own link, or a page already read in this run (no new request)
+            if page_key(url) in self.link_pages:
+                raise FetchError('OUT_OF_DIRECTORY', "the buyer's link outside the directory is opened once, "
+                                                     'never read again')
             raise FetchError('OUT_OF_DIRECTORY', 'this host is not in the reviewed Lebanese shop directory')
         if shop is not None and not shop.enabled:
             raise FetchError('SHOP_DISABLED', f'{shop.name} is disabled in the directory: {shop.notes[:120]}')
@@ -157,7 +170,7 @@ class Tools:
         earlier open already read returns that observation and sends the shop nothing. A second open of the same URL
         while the first is still reading waits for it, for no longer than the run's deadline allows. ``read`` is the
         tool that reads a page again."""
-        shop = self._check_scope(url)
+        shop = self._check_scope(url, tool='open')
         key = url.split('?')[0]
         with self._terms_lock:
             lock = self._open_locks.setdefault(key, threading.Lock())

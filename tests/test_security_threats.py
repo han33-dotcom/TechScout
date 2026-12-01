@@ -432,9 +432,10 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
                                                         for o in record['offers']])
 
     def test_attack_layer_two_the_reader_refuses_internal_targets_even_when_a_link_is_admitted(self):
-        """Layer 2. Buyer contract #368 will let a buyer's own link through the directory check. Whatever admits
-        it, the reader (SafeWeb) is the last barrier. Here every link's host is admitted through the
-        ``extra_hosts`` hook and the model opens them all."""
+        """Layer 2. Buyer contract #368 lets a buyer's own link through the directory check: the agent reads the
+        first two outside-directory links before the first model turn. Whatever admits a link, the reader
+        (SafeWeb) is the last barrier. Here every link's host is also admitted through the ``extra_hosts`` hook and
+        the model opens them all."""
         expected = {
             'http://127.0.0.1/': 'BAD_URL',                           # plain HTTP is never read
             'http://10.0.0.5/': 'BAD_URL',
@@ -468,7 +469,13 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
 
         shown = results_by_url(agent.provider.seen[-1])
         self.assertEqual(shown, expected)
-        self.assertEqual(Counter(c['error'] for c in record['tool_calls']), Counter(expected.values()))
+        # The agent's own read of the first two links (#368), as https, refused by the reader like the model's opens:
+        # robots.txt cannot be read from a private address, so nothing is sent, and the buyer is told it did not load.
+        self.assertEqual([(r['url'], r['status'], r['error']) for r in record['buyer_links']],
+                         [('https://127.0.0.1/', 'failed', 'ROBOTS'), ('https://10.0.0.5/', 'failed', 'ROBOTS')])
+        self.assertEqual(record['directory_candidates'], [])   # bare IP addresses are never shop candidates
+        self.assertEqual(Counter(c['error'] for c in record['tool_calls']),
+                         Counter(expected.values()) + Counter(ROBOTS=2))
         # Only the public seller's own pages reached the wire: its robots.txt and the first hop of each redirect.
         self.assertEqual(h.hosts_contacted(), {'seller.example'})
         self.assertEqual(sorted(h.paths('seller.example')), ['/go-http', '/go-local', '/go-www', '/robots.txt'])
@@ -509,19 +516,21 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
         self.assert_record_matches_wire(h, record)
 
     def test_twin_an_admitted_public_seller_page_is_read(self):
-        """A buyer link to a public seller page, admitted as #368 will admit it: read once with robots.txt
-        obeyed, and recorded with its URL, time and hash like any observation."""
+        """A buyer link to a public seller page, admitted by #368 itself (no ``extra_hosts``): read once, before the
+        first model turn, with robots.txt obeyed; the model's open of the same URL returns that observation without
+        a second request (#409); recorded with its URL, time and hash like any observation."""
         h = Harness()
 
         def propose(data):
             obs, variant = first_variant(data, SELLER_PAGE)
             return step('done', final=finish('The page you sent lists it at USD 30.00.', [
                 claim_for(obs, variant, condition_quote='NewCondition')]))
-        agent = h.agent([step('open the buyer link', [call('open', url=SELLER_PAGE)]), propose],
-                        [ALPHA], extra_hosts={'seller.example'})
+        agent = h.agent([step('open the buyer link', [call('open', url=SELLER_PAGE)]), propose], [ALPHA])
         record = run_record(agent.run(dict(text=f'Is this a good deal? {SELLER_PAGE}')))
 
-        self.assertEqual([c['error'] for c in record['tool_calls']], [None])
+        self.assertEqual([c['error'] for c in record['tool_calls']], [None, None])   # the agent's read, the model's open
+        self.assertEqual([(r['host'], r['status']) for r in record['buyer_links']], [('seller.example', 'product')])
+        self.assertEqual(record['directory_candidates'], ['seller.example'])
         [obs] = record['observations']
         self.assertEqual((obs['url'], obs['shop_id'], len(obs['sha256'])), (SELLER_PAGE, 'seller.example', 64))
         self.assertEqual(h.paths('seller.example'), ['/robots.txt', '/p/ch520'])
