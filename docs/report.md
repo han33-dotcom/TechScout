@@ -270,8 +270,10 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
   with final state read from the fixture ledger and store. Delivered in [#389] (PR [#411]).
 - **Failures found.** Two tests failed on purpose (`expectedFailure`), with issues under #365:
   [#408] (V2b, no health alert for a shop killed mid-refresh) and [#409] (V1e, a pre-opened product is
-  read twice). Neither gives a buyer a wrong answer. Both are fixed and their tests now pass.
-- **Limitation.** Synthetic shops and a scripted model; the fixes wait for the end of the eval lock.
+  read twice). Neither gives a buyer a wrong answer. Both are fixed (PRs [#468], [#542]) and their tests
+  now pass.
+- **Limitation.** Synthetic shops and a scripted model; both fixes landed after the #289 lock, so the scored
+  runs predate them.
 
 ## 10. Security and human control
 
@@ -398,8 +400,9 @@ marked.
 - UI stopgap and two-turn demo page [#313] (PR [#342]).
 - Threat model and security tests [#390] (PR [#423]); engineering bonus evidence [#393] (PR [#462]);
   outside sellers ranked below directory sellers [#438] (PR [#461]).
-- Open: admission follow-ups [#402], model per step [#413], prompt caching [#412], read-only data view
-  [#367].
+- Open: admission follow-ups [#402], prompt caching [#412], read-only data view [#367].
+- Not done: model per step [#413], since it would change which model handles each step after the #289
+  scoring, and there was no time to measure that properly.
 - Earlier pipeline: safe source gate (PRs [#32], [#33]), shopping workflow (PR [#35]), held-out protocol
   (PR [#130]), OpenRouter adapter (PR [#131]), live verification (PR [#112]), grounded writer
   (PR [#115]), accounts and delivery quotes (PRs [#208], [#209], [#215], [#224]).
@@ -550,3 +553,5 @@ Each line names an observation, where it would show up, and what we would then s
 [#460]: https://github.com/han33-dotcom/TechScout/pull/460
 [#461]: https://github.com/han33-dotcom/TechScout/pull/461
 [#462]: https://github.com/han33-dotcom/TechScout/pull/462
+[#468]: https://github.com/han33-dotcom/TechScout/pull/468
+[#542]: https://github.com/han33-dotcom/TechScout/pull/542
