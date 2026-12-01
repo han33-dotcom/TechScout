@@ -184,10 +184,16 @@ TEXT = {
                     "stock mesh mchakkakin hon."),
     },
     'link_not_product': {
-        'en': ('I could not find a price in USD or LBP on the page you linked ({host}), so no offer from it is '
-               'shown.'),
-        'ar': 'لم أجد سعراً بالدولار أو بالليرة اللبنانية في الصفحة التي أرسلت رابطها ({host})، لذلك لا يظهر منها أي عرض.',
-        'arabizi': "Ma l2eet se3er bel dollar aw bel lira 3al page li ba3atla link ({host}), fa ma fi 3ard menna hon.",
+        'en': 'I could not find a price on the page you linked ({host}), so no offer from it is shown.',
+        'ar': 'لم أجد سعراً في الصفحة التي أرسلت رابطها ({host})، لذلك لا يظهر منها أي عرض.',
+        'arabizi': "Ma l2eet se3er 3al page li ba3atla link ({host}), fa ma fi 3ard menna hon.",
+    },
+    'links_ignored': {
+        'en': ('I did not read {count} more links you sent: TechScout reads at most {max} links to other sellers in one '
+               'search.'),
+        'ar': 'لم أقرأ {count} روابط أخرى أرسلتها: يقرأ TechScout {max} روابط على الأكثر لبائعين آخرين في البحث الواحد.',
+        'arabizi': ("Ma 2reet {count} links tenyin ba3atton: TechScout byi2ra la 7ad {max} links la bayy3in tenyin "
+                    "bel ba7s el wa7ad."),
     },
     'link_skipped': {
         'en': ('I did not read the link you sent ({host}): TechScout reads at most two links to other sellers in one '

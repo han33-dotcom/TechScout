@@ -141,29 +141,35 @@ class Tools:
         return self.by_host.get(host) or self.by_host.get(host.removeprefix('www.'))
 
     def allow_link(self, url: str) -> None:
-        """Allow one ``open`` of a page a buyer linked from a seller outside the directory (#368). The allowance is
-        used up by that open, whether the read works or not: afterwards an open of a page already read returns its
-        observation without a request, and anything else on that site (another page, another query string, the
-        failed page again) is refused. ``read`` is always refused for it. So the page is requested at most once,
-        plus its robots.txt."""
-        from app.scout.links import page_key
+        """Allow one ``open`` of a page a buyer linked from a seller outside the directory (#368), by its exact normal
+        form (``links.link_key``, query included). The allowance is used up by that open, whether the read works or
+        not (``close_link``): afterwards an open of a page already read returns its observation without a request,
+        and anything else on that site (another page, another query string, the failed page again) is refused.
+        ``read`` is always refused for it. So each linked page is requested at most once, plus robots.txt."""
+        from app.scout.links import link_key, page_key
+        key = link_key(url)
         with self._terms_lock:
             self.link_pages.add(page_key(url))
-            self._link_pending.add(page_key(url))
+            if key and key not in self._opened:
+                self._link_pending.add(key)
+
+    def close_link(self, url: str) -> None:
+        from app.scout.links import link_key
+        with self._terms_lock:
+            self._link_pending.discard(link_key(url))
 
     def _check_scope(self, url: str, tool: str = 'read'):
         shop = self._shop_for(url)
         host = (urlsplit(url).hostname or '').lower().rstrip('.')
         if shop is None and host not in self.extra_hosts:
-            from app.scout.links import page_key
+            from app.scout.links import link_key, page_key
             if tool == 'open':
-                if url_key(url) in self._opened:
-                    return None   # read earlier in this run: open returns that observation, nothing is requested
+                key = link_key(url)
                 with self._terms_lock:
-                    pending = page_key(url) in self._link_pending
-                    self._link_pending.discard(page_key(url))
-                if pending:
-                    return None   # the buyer's own link: its one open (the agent reads it before the first turn)
+                    pending = key in self._link_pending
+                    self._link_pending.discard(key)
+                if pending or (key and key in self._opened):
+                    return None   # the buyer's link: its one open, or the same page again from this run's read
             if page_key(url) in self.link_pages:
                 raise FetchError('OUT_OF_DIRECTORY', "the buyer's link outside the directory was opened once; "
                                                      'it is not requested again')
@@ -183,7 +189,7 @@ class Tools:
         while the first is still reading waits for it, for no longer than the run's deadline allows. ``read`` is the
         tool that reads a page again."""
         shop = self._check_scope(url, tool='open')
-        key = url_key(url)
+        key = self._open_key(url, shop)
         with self._terms_lock:
             lock = self._open_locks.setdefault(key, threading.Lock())
         locked = lock.acquire(timeout=self._wait_seconds())
@@ -195,6 +201,14 @@ class Tools:
         finally:
             if locked:
                 lock.release()
+
+    def _open_key(self, url: str, shop) -> str:
+        """The open-once key (#409): a directory shop's URL without query or fragment; an outside page's normal form
+        with its query (#368), since an outside site may route its pages by query string."""
+        if shop is not None:
+            return url_key(url)
+        from app.scout.links import link_key
+        return link_key(url) or url_key(url)
 
     def _wait_seconds(self) -> float:
         """How long an open may wait for the same URL's open in progress: until the run's deadline, at most 30 s."""
@@ -251,7 +265,7 @@ class Tools:
                                 observed_at=product.observed_at, sha256=product.sha256,
                                 text=product_text(product),
                                 product=product, meta=meta)
-        self._opened[url_key(product.url)] = obs.obs_id
+        self._opened[self._open_key(product.url, shop)] = obs.obs_id
         self._opened[key] = obs.obs_id   # the URL asked for, when the shop's own product URL differs
         shown = product.compact()
         out = dict(obs=obs.obs_id, kind='product', **shown)

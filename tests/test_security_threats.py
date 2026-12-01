@@ -475,7 +475,7 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
         self.assertEqual([(r['url'], r['status'], r['error']) for r in record['buyer_links']][:2],
                          [('https://127.0.0.1/', 'failed', 'ROBOTS'), ('https://10.0.0.5/', 'failed', 'ROBOTS')])
         # The rest are over the two-link limit: reported as not read, nothing requested for them by the agent.
-        self.assertEqual({r['status'] for r in record['buyer_links'][2:]}, {'skipped'})
+        self.assertEqual({r['status'] for r in record['buyer_links'][2:]}, {'skipped', 'ignored'})
         self.assertNotIn('127.0.0.1', record['directory_candidates'])   # bare IP addresses are never shop candidates
         self.assertNotIn('10.0.0.5', record['directory_candidates'])
         self.assertEqual(Counter(c['error'] for c in record['tool_calls']),

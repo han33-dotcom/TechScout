@@ -203,15 +203,16 @@ Directory fields that steer reads, besides the platform and URLs:
   never presented as Lebanese. The one exception is a link in the buyer's own words (next point).
 - **A buyer's link to an outside seller is read** (#368, design A, [`app/scout/links.py`](../app/scout/links.py)).
   Before the first model turn, code reads that one page (plus robots.txt) through `SafeWeb` and passes the result to
-  the model as `buyer_links`. The link is first written in one form (https, lower-case host, no trailing dot, no
-  fragment). That read uses up the link's allowance, whether it works or not: afterwards `open` of a page already
-  read returns its observation without a request (#409), and anything else on that site (another page, another query
-  string, the failed page again) and every `read` are `OUT_OF_DIRECTORY`. At most two links are requested per run; a
-  further one is reported to the buyer as not read. Social-media links (Instagram, Facebook, WhatsApp, TikTok) need a
+  the model as `buyer_links`. The link is first written in one normal form (https, the host in ASCII form without a
+  trailing dot, no default port, no fragment; the query is kept, because an outside site may route its pages by query
+  string). That read uses up the link's allowance, whether it works or not: afterwards `open` of the same page in that
+  normal form returns its observation without a request (#409), and anything else on that site (another page, another
+  query string, the failed page again) and every `read` are `OUT_OF_DIRECTORY`. At most two links are requested per
+  run; a further one is reported to the buyer as not read, and past ten links the rest are counted in one line. Social-media links (Instagram, Facebook, WhatsApp, TikTok) need a
   login and are not requested, and neither is a link to a directory shop that is not live (switched off, such as Ayoub
   Computers, or still on trial); neither counts towards the two. When a link cannot be read, code tells the buyer
-  exactly why, in their language (login, robots.txt, bot check, no USD or LBP price on the page, did not load, shop not
-  live, over the limit), also under a clarifying question, and the search goes on. The host goes into the run record as a `directory_candidates` entry for
+  exactly why, in their language (login, robots.txt, bot check, no price on the page, did not load, shop not live,
+  over the limit), also under a clarifying question, and the search goes on. The host goes into the run record as a `directory_candidates` entry for
   the admission check; it is never added to the directory. Design C still refuses outside links.
 - **An outside seller is never the recommendation** (#438). When a buyer's link from a seller outside the directory is read (#368), its offer is flagged `outside_directory`. It goes into tier `buyer_listing` (or `rejected`), is never complete and is sorted after every directory offer. Both designs list it under a fixed label in the buyer's language, and the demo page shows it under its own heading. The summary check refuses price-rank and recommendation wording about it ("the best price", "I recommend").
 

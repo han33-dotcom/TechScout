@@ -51,6 +51,27 @@ def outside_handler(request: httpx2.Request) -> httpx2.Response:
             return httpx2.Response(200, text='<html><head><title>Our blog</title></head><body><p>We love music and '
                                              'headphones of every kind.</p></body></html>', headers=html)
         return httpx2.Response(200, text='<html><body>another page</body></html>', headers=html)
+    if host == 'oc.example':   # an OpenCart-style shop: pages are routed by query string
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        query = request.url.query.decode() if isinstance(request.url.query, bytes) else str(request.url.query)
+        if 'product_id=42' in query:
+            return httpx2.Response(200, text=jsonld_page('Sony WH-CH520 Wireless Headphones', '30.00'), headers=html)
+        if 'product_id=43' in query:
+            return httpx2.Response(200, text=jsonld_page('Sony WH-1000XM5 Wireless Headphones', '350.00'), headers=html)
+        return httpx2.Response(200, text='<html><body>About us</body></html>', headers=html)
+    if host == 'lbp.example':
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        return httpx2.Response(200, text='<html><head><title>Sony WH-CH520</title></head><body><p>Sony WH-CH520 '
+                                         'Black</p><p>LL 3,150,000</p></body></html>', headers=html)
+    if host in ('twin.example', 'www.twin.example'):
+        if path == '/robots.txt':
+            if host == 'www.twin.example':   # an interstitial instead of robots.txt: the host is disallowed
+                return httpx2.Response(202, text='<meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/">',
+                                       headers=html)
+            return httpx2.Response(200, text='User-agent: *\nDisallow: /b\n')
+        return httpx2.Response(200, text=jsonld_page('Sony WH-CH520', '31.00'), headers=html)
     if host == 'flaky.example':
         if path == '/robots.txt':
             return httpx2.Response(404, text='none')
@@ -165,7 +186,7 @@ class ReadableLinkTests(BuyerLinkCase):
         results = [(r['call']['tool'], r['result'].get('error'), r['result'].get('obs'))
                    for r in self.provider.seen[-1]['turns'][0]['results']]
         self.assertEqual(results, [('open', 'OUT_OF_DIRECTORY', None), ('read', 'OUT_OF_DIRECTORY', None),
-                                   ('read', 'OUT_OF_DIRECTORY', None), ('open', None, 'P1')])
+                                   ('read', 'OUT_OF_DIRECTORY', None), ('open', 'OUT_OF_DIRECTORY', None)])
         self.assertEqual(self.paths('seller.example'), ['/robots.txt', '/p/ch520'])
         self.assertEqual(record['retailer_requests'], 1)
 
@@ -228,9 +249,11 @@ class LinkReadOnceTests(BuyerLinkCase):
         record = self.run_agent(f'Is this a good deal? {SELLER}', [
             self.model_opens([SELLER, SELLER + '?variant=2', 'https://SELLER.example/p/ch520', 'http://seller.example/p/ch520']),
             finish('Only the page you sent was read.', [], 'no_match')])
-        self.assertEqual(self.results(), [(SELLER, None, 'P1'), (SELLER + '?variant=2', None, 'P1'),
-                                          ('https://SELLER.example/p/ch520', 'OUT_OF_DIRECTORY', None),
-                                          ('http://seller.example/p/ch520', 'OUT_OF_DIRECTORY', None)])
+        # The same page in another spelling (host case, http) is served from this run's read; another query string
+        # names another page on an outside site, so it is refused.
+        self.assertEqual(self.results(), [(SELLER, None, 'P1'), (SELLER + '?variant=2', 'OUT_OF_DIRECTORY', None),
+                                          ('https://SELLER.example/p/ch520', None, 'P1'),
+                                          ('http://seller.example/p/ch520', None, 'P1')])
         self.assertEqual(self.paths('seller.example'), ['/robots.txt', '/p/ch520'])
         self.assertEqual(record['retailer_requests'], 1)
 
@@ -248,6 +271,70 @@ class LinkReadOnceTests(BuyerLinkCase):
         self.assertEqual([(r['host'], r['status']) for r in record['buyer_links']], [('off.example', 'disabled')])
         self.assertFalse([h for h, _ in self.seen if h.startswith('off.example')])
         self.assertEqual(record['directory_candidates'], [])
+
+
+class LinkRoundTwoTests(BuyerLinkCase):
+    """Regressions from the second review of #368."""
+    model_opens = LinkReadOnceTests.model_opens
+    results = LinkReadOnceTests.results
+
+    def test_two_links_to_one_query_routed_page_are_two_pages_each_read_once(self):
+        first = 'https://oc.example/index.php?route=product/product&product_id=42'
+        second = 'https://oc.example/index.php?route=product/product&product_id=43'
+        sneaky = 'https://OC.example/index.php?route=information/information&information_id=4'
+        record = self.run_agent(f'Compare {first} and {second}',
+                                [self.model_opens([first, second, sneaky]), finish('Two pages read.', [], 'no_match')])
+        rows = record['buyer_links']
+        self.assertEqual([(r['status'], r['obs']) for r in rows], [('product', 'P1'), ('product', 'P2')])
+        views = self.provider.seen[0]['buyer_links']
+        self.assertIn('WH-CH520', views[0]['read']['title'])
+        self.assertIn('WH-1000XM5', views[1]['read']['title'])
+        self.assertEqual(self.results(), [(first, None, 'P1'), (second, None, 'P2'), (sneaky, 'OUT_OF_DIRECTORY', None)])
+        self.assertEqual(Counter(p for p in self.paths('oc.example')), Counter({'/robots.txt': 1, '/index.php': 2}))
+
+    def test_one_page_written_two_ways_is_read_once(self):
+        record = self.run_agent(f'Compare {SELLER} and https://Seller.Example.:443/p/ch520#specs',
+                                [finish('Nothing to add.', [], 'no_match')])
+        self.assertEqual([r['url'] for r in record['buyer_links']], [SELLER])
+        self.assertEqual(self.paths('seller.example'), ['/robots.txt', '/p/ch520'])
+
+    def test_a_unicode_full_stop_does_not_hide_a_switched_off_shop(self):
+        record = self.run_agent('Is this a good price? https://off\u3002example/products/ch520',
+                                [SEARCH, finish('Alpha Shop has the black pair.', [claim('P1')])],
+                                shops=(ALPHA, SWITCHED_OFF))
+        self.assertEqual([(r['host'], r['status']) for r in record['buyer_links']], [('off.example', 'disabled')])
+        self.assertFalse([h for h, _ in self.seen if 'off' in h])
+        self.assertEqual(record['directory_candidates'], [])
+
+    def test_social_links_do_not_use_up_the_reads(self):
+        social = ' '.join(['https://www.instagram.com/p/a', 'https://wa.me/96170000000', 'https://fb.watch/x1',
+                           'https://instagr.am/p/b', 'https://www.tiktok.com/@shop/video/1'])
+        record = self.run_agent(f'Compare {social} {SELLER}', [finish('Nothing to add.', [], 'no_match')])
+        self.assertEqual([r['status'] for r in record['buyer_links']], ['login'] * 5 + ['product'])
+        self.assertEqual(self.paths('seller.example'), ['/robots.txt', '/p/ch520'])
+        self.assertFalse([h for h, _ in self.seen if 'instagr' in h or 'fb.' in h or 'tiktok' in h or 'wa.me' in h])
+
+    def test_links_beyond_the_reported_ten_are_counted_not_dropped_silently(self):
+        links = ' '.join(f'https://seller.example/p/{n}' for n in range(13))
+        record = self.run_agent(f'Which of these? {links}', [finish('Nothing to add.', [], 'no_match')])
+        rows = record['buyer_links']
+        self.assertEqual(len(rows), 11)
+        self.assertEqual((rows[-1]['status'], rows[-1]['count']), ('ignored', 3))
+        self.assertIn(t('links_ignored', count=3, max=2), record['message'])
+        self.assertEqual(len([p for p in self.paths('seller.example') if p != '/robots.txt']), 2)
+
+    def test_a_page_priced_in_lebanese_pounds_is_not_called_a_page_without_a_price(self):
+        record = self.run_agent('Is this a good price? https://lbp.example/p/ch520', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([r['status'] for r in record['buyer_links']], ['page'])
+        self.assertNotIn(t('link_not_product', host='lbp.example'), record['message'])
+        self.assertIn(t('link_no_offer', host='lbp.example'), record['message'])
+
+    def test_a_refusal_by_the_sites_own_robots_txt_is_named_whatever_came_before(self):
+        record = self.run_agent('Compare https://www.twin.example/a and https://twin.example/b',
+                                [finish('Nothing could be read.', [], 'no_match')])
+        self.assertEqual([(r['host'], r['status']) for r in record['buyer_links']],
+                         [('www.twin.example', 'failed'), ('twin.example', 'robots')])
+        self.assertIn(t('link_robots', host='twin.example'), record['message'])
 
 
 class LinkNoteTests(BuyerLinkCase):
