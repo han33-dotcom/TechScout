@@ -1,0 +1,583 @@
+{
+ "seed": 7898338113557757069,
+ "order": [
+  "DATL82",
+  "4M2JF8",
+  "3JXKU6",
+  "MS54QQ",
+  "3GC8SY",
+  "833F57",
+  "CVQZXF",
+  "JYL8AQ",
+  "XJ4LBL",
+  "RXE658",
+  "AF6JCD",
+  "DDY2F4",
+  "F4YDUJ",
+  "DJZQX3",
+  "M78EMQ",
+  "YJJ2ZC",
+  "4NJJRL",
+  "3DK5XJ",
+  "2DUD3U",
+  "CMF8RJ",
+  "3H5457",
+  "A57YU8",
+  "HLTVKR",
+  "VEL7QX",
+  "NL7JFW",
+  "6BTEHR",
+  "JAYKX7",
+  "7N5M9K",
+  "R498ET",
+  "QDW9JU",
+  "LAKR4E",
+  "BYQWR6",
+  "GXSQMX",
+  "Y6LLJ2",
+  "E4X2F7",
+  "HJBFSM",
+  "27AVMZ",
+  "B2NQ6T",
+  "KKQ93Q",
+  "YXTKV6",
+  "THBT7J",
+  "MLMYWA",
+  "BN6MBY",
+  "NFJJ3E",
+  "ZB8UFD",
+  "JEGHVN",
+  "7F3MYT",
+  "352Z5X",
+  "PS7VY6",
+  "N9XB82",
+  "8XDCNC",
+  "EU6CZ2",
+  "7C8VNT",
+  "X6Q9DA",
+  "PNWT53",
+  "3ET4U8",
+  "G6VBTY",
+  "BSWVN5",
+  "5KF8HC",
+  "4WN55N",
+  "8LY7A3",
+  "TTLNCF",
+  "DRST88",
+  "8XRNA6",
+  "3TWCER",
+  "N83Q79",
+  "TUFJX6",
+  "E56MV5",
+  "ABAD32",
+  "5SYGNY",
+  "FEVQBV",
+  "GEYMRF"
+ ],
+ "key": {
+  "JAYKX7": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D01",
+   "source": "c388-d01-t120-r1-20261130T234804"
+  },
+  "HLTVKR": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D01",
+   "source": "c388-d01-t120-r2-20261201T002412"
+  },
+  "GXSQMX": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D01",
+   "source": "c388-d01-t120-r3-20261201T080051"
+  },
+  "X6Q9DA": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D02",
+   "source": "c388-d02-t120-r1-20261130T234923"
+  },
+  "8XDCNC": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D02",
+   "source": "c388-d02-t120-r2-20261201T002536"
+  },
+  "GEYMRF": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D02",
+   "source": "c388-d02-t120-r3-20261201T080431"
+  },
+  "CMF8RJ": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D03",
+   "source": "c388-d03-t120-r1-20261130T235121"
+  },
+  "MLMYWA": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D03",
+   "source": "c388-d03-t120-r2-20261201T002939"
+  },
+  "YXTKV6": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D03",
+   "source": "c388-d03-t120-r3-20261201T080622"
+  },
+  "27AVMZ": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D04",
+   "source": "c388-d04-t120-r1-20261130T235545"
+  },
+  "4M2JF8": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D04",
+   "source": "c388-d04-t120-r2-20261201T003121"
+  },
+  "JYL8AQ": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D04",
+   "source": "c388-d04-t120-r3-20261201T080809"
+  },
+  "ZB8UFD": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D05",
+   "source": "c388-d05-t120-r1-20261130T235748"
+  },
+  "YJJ2ZC": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D05",
+   "source": "c388-d05-t120-r2-20261201T003328"
+  },
+  "VEL7QX": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D05",
+   "source": "c388-d05-t120-r3-20261201T081320"
+  },
+  "BSWVN5": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D06",
+   "source": "c388-d06-t120-r1-20261130T235940"
+  },
+  "CVQZXF": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D06",
+   "source": "c388-d06-t120-r2-20261201T004005"
+  },
+  "G6VBTY": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D06",
+   "source": "c388-d06-t120-r3-20261201T081634"
+  },
+  "DJZQX3": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D07",
+   "source": "c388-d07-t120-r1-20261201T001912"
+  },
+  "3GC8SY": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D07",
+   "source": "c388-d07-t120-r2-20261201T004257"
+  },
+  "TUFJX6": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D07",
+   "source": "c388-d07-t120-r3-20261201T081855"
+  },
+  "LAKR4E": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D08",
+   "source": "c388-d08-t120-r1-20261201T002140"
+  },
+  "THBT7J": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D08",
+   "source": "c388-d08-t120-r2-20261201T004502"
+  },
+  "AF6JCD": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D08",
+   "source": "c388-d08-t120-r3-20261201T082430"
+  },
+  "BYQWR6": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D01",
+   "source": "c388-d01-t60-r1-20261130T234654"
+  },
+  "RXE658": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D01",
+   "source": "c388-d01-t60-r2-20261201T002456"
+  },
+  "XJ4LBL": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D01",
+   "source": "c388-d01-t60-r3-20261201T080131"
+  },
+  "FEVQBV": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D02",
+   "source": "c388-d02-t60-r1-20261130T235018"
+  },
+  "EU6CZ2": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D02",
+   "source": "c388-d02-t60-r2-20261201T002631"
+  },
+  "N83Q79": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D02",
+   "source": "c388-d02-t60-r3-20261201T080246"
+  },
+  "E4X2F7": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D03",
+   "source": "c388-d03-t60-r1-20261130T235215"
+  },
+  "3ET4U8": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D03",
+   "source": "c388-d03-t60-r2-20261201T002805"
+  },
+  "4WN55N": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D03",
+   "source": "c388-d03-t60-r3-20261201T080724"
+  },
+  "JEGHVN": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D04",
+   "source": "c388-d04-t60-r1-20261130T235351"
+  },
+  "352Z5X": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D04",
+   "source": "c388-d04-t60-r2-20261201T003227"
+  },
+  "7N5M9K": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D04",
+   "source": "c388-d04-t60-r3-20261201T080906"
+  },
+  "KKQ93Q": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D05",
+   "source": "c388-d05-t60-r1-20261130T235842"
+  },
+  "8LY7A3": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D05",
+   "source": "c388-d05-t60-r2-20261201T075812"
+  },
+  "N9XB82": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D05",
+   "source": "c388-d05-t60-r3-20261201T081054"
+  },
+  "2DUD3U": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D06",
+   "source": "c388-d06-t60-r1-20261201T000059"
+  },
+  "4NJJRL": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D06",
+   "source": "c388-d06-t60-r2-20261201T003721"
+  },
+  "M78EMQ": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D06",
+   "source": "c388-d06-t60-r3-20261201T081755"
+  },
+  "PS7VY6": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D07",
+   "source": "c388-d07-t60-r1-20261201T000305"
+  },
+  "MS54QQ": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D07",
+   "source": "c388-d07-t60-r2-20261201T004403"
+  },
+  "5SYGNY": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D07",
+   "source": "c388-d07-t60-r3-20261201T082013"
+  },
+  "QDW9JU": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D08",
+   "source": "c388-d08-t60-r1-20261201T002243"
+  },
+  "3H5457": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D08",
+   "source": "c388-d08-t60-r2-20261201T075907"
+  },
+  "A57YU8": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D08",
+   "source": "c388-d08-t60-r3-20261201T082218"
+  },
+  "F4YDUJ": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D01",
+   "source": "c388-d01-t90-r1-20261130T234725"
+  },
+  "NL7JFW": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D01",
+   "source": "c388-d01-t90-r2-20261201T002331"
+  },
+  "8XRNA6": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D01",
+   "source": "c388-d01-t90-r3-20261201T080211"
+  },
+  "DRST88": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D02",
+   "source": "c388-d02-t90-r1-20261130T234847"
+  },
+  "B2NQ6T": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D02",
+   "source": "c388-d02-t90-r2-20261201T002721"
+  },
+  "R498ET": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D02",
+   "source": "c388-d02-t90-r3-20261201T080337"
+  },
+  "NFJJ3E": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D03",
+   "source": "c388-d03-t90-r1-20261130T235302"
+  },
+  "HJBFSM": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D03",
+   "source": "c388-d03-t90-r2-20261201T002852"
+  },
+  "6BTEHR": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D03",
+   "source": "c388-d03-t90-r3-20261201T080527"
+  },
+  "7C8VNT": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D04",
+   "source": "c388-d04-t90-r1-20261130T235446"
+  },
+  "TTLNCF": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D04",
+   "source": "c388-d04-t90-r2-20261201T003028"
+  },
+  "ABAD32": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D04",
+   "source": "c388-d04-t90-r3-20261201T081003"
+  },
+  "PNWT53": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D05",
+   "source": "c388-d05-t90-r1-20261130T235643"
+  },
+  "DATL82": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D05",
+   "source": "c388-d05-t90-r2-20261201T003545"
+  },
+  "BN6MBY": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D05",
+   "source": "c388-d05-t90-r3-20261201T081158"
+  },
+  "7F3MYT": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D06",
+   "source": "c388-d06-t90-r1-20261201T000149"
+  },
+  "DDY2F4": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D06",
+   "source": "c388-d06-t90-r2-20261201T003827"
+  },
+  "833F57": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D06",
+   "source": "c388-d06-t90-r3-20261201T081519"
+  },
+  "E56MV5": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D07",
+   "source": "c388-d07-t90-r1-20261201T001738"
+  },
+  "3TWCER": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D07",
+   "source": "c388-d07-t90-r2-20261201T004142"
+  },
+  "3JXKU6": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D07",
+   "source": "c388-d07-t90-r3-20261201T082107"
+  },
+  "3DK5XJ": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D08",
+   "source": "c388-d08-t90-r1-20261201T002027"
+  },
+  "5KF8HC": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D08",
+   "source": "c388-d08-t90-r2-20261201T080001"
+  },
+  "Y6LLJ2": {
+   "system": "techscout",
+   "model": "openai/gpt-6.2-sol",
+   "design": "A",
+   "request_id": "D08",
+   "source": "c388-d08-t90-r3-20261201T082319"
+  }
+ }
+}

@@ -1,0 +1,1767 @@
+{
+ "run_id": "c388-d04-t90-r3-20261201T081003",
+ "request": {
+  "id": "D04",
+  "text": "I need a new laptop for programming with at least 16 GB RAM and 512 GB SSD, under $800, delivered to Beirut.",
+  "mode": "delivery",
+  "destination": "Beirut",
+  "category": "laptop",
+  "run_id": "c388-d04-t90-r3-20261201T081003"
+ },
+ "status": "offers",
+ "message": "Top picks for your needs (up to three):\n- Technodel: Lenovo IdeaPad Slim 3, Core i5 13420H (13th Gen), 16GB RAM, 512GB SSD (Lenovo IdeaPad Slim 3, Core i5 13420H, 16GB RAM, 512GB SSD, 15.6\" Full HD) - USD 685.00. Why: meets At least 16 GB RAM (\"16GB RAM\"); At least 512 GB SSD (\"512GB SSD\")\n- iSolved IT Solutions: Acer Aspire Go 15 Laptop – Ryzen 7 7730U, 16GB DDR4 RAM, 512GB SSD, 15.6\" | AG15-42P-R917 (Pure Silver) - USD 745.00. Why: meets At least 16 GB RAM (\"16GB DDR4 memory\"); At least 512 GB SSD (\"512GB NVMe SSD\")\n- Martix Stores: ASUS Vivobook 15 F1504VA-IS79T, i7-1355U, 16GB, 1TB Nvme, 15.6 inch FHD Touchscreen, Windo (ASUS Vivobook 15 F1504VA-IS79T, i7-1355U, 16GB, 1TB Nvme, 15.6 inch FHD Touchscreen, Windows 11) - USD 699.00. Why: meets At least 16 GB RAM (\"16GB\"); At least 512 GB SSD (\"1TB Nvme\")\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Tech Zone, Phonefinity.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Technodel",
+   "shop_id": "technodel",
+   "title": "Lenovo IdeaPad Slim 3, Core i5 13420H (13th Gen), 16GB RAM, 512GB SSD",
+   "variant": "Lenovo IdeaPad Slim 3, Core i5 13420H, 16GB RAM, 512GB SSD, 15.6\" Full HD",
+   "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+   "price": "685.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "The Core i5-13420H is a good fit for frequent local builds.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "At least 16 GB RAM",
+     "status": "met",
+     "quote": "16GB RAM",
+     "obs": "P4",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "At least 512 GB SSD",
+     "status": "met",
+     "quote": "512GB SSD",
+     "obs": "P4",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Listed price under $800",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Beirut",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P4",
+     "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+     "read": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T08:10:15+00:00",
+     "sha256": "9990d01df3274495cbb9086fbf8260937c5c12fd76d458785d3def70c727b12f"
+    }
+   ],
+   "seller_basis": "Technodel: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "iSolved IT Solutions",
+   "shop_id": "isolvedit",
+   "title": "Acer Aspire Go 15 Laptop – Ryzen 7 7730U, 16GB DDR4 RAM, 512GB SSD, 15.6\" | AG15-42P-R917",
+   "variant": "Pure Silver",
+   "url": "https://isolvedit.me/products/acer-aspire-go-15-ag15-42p-r917-ryzen-7-7730u-16gb-ddr4?variant=68526522237039",
+   "price": "745.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "The Ryzen 7 and 16 GB RAM suit coding with an IDE and browser open side by side.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "At least 16 GB RAM",
+     "status": "met",
+     "quote": "16GB DDR4 memory",
+     "obs": "P2",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "At least 512 GB SSD",
+     "status": "met",
+     "quote": "512GB NVMe SSD",
+     "obs": "P2",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Listed price under $800",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Beirut",
+     "status": "met",
+     "quote": "delivery within 24 hours anywhere in Lebanon",
+     "obs": "P2",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P2",
+     "url": "https://isolvedit.me/products/acer-aspire-go-15-ag15-42p-r917-ryzen-7-7730u-16gb-ddr4",
+     "read": "https://isolvedit.me/api/ucp/mcp (search_catalog: acer aspire go 15 ag15 42p r917 ryzen 7 7730u 16gb ddr4)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T08:10:14+00:00",
+     "sha256": "e43c74d034a891dc8fba997a21b9a6f6db093854e9b06f104cde55258d96aeb2"
+    }
+   ],
+   "seller_basis": "iSolved IT Solutions: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Martix Stores",
+   "shop_id": "martix",
+   "title": "ASUS Vivobook 15 F1504VA-IS79T, i7-1355U, 16GB, 1TB Nvme, 15.6 inch FHD Touchscreen, Windows 11 — Martix Stores Lebanon",
+   "variant": "ASUS Vivobook 15 F1504VA-IS79T, i7-1355U, 16GB, 1TB Nvme, 15.6 inch FHD Touchscreen, Windows 11",
+   "url": "https://martixstores.com/products/asus-vivobook-15-f1504va-is79t-i7-1355u-16gb-1tb-nvme-15-6-inch-fhd-touchscreen-windows-11-ea8c7e",
+   "price": "699.00",
+   "currency": "USD",
+   "in_stock": null,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Best for everyday coding with Windows 11 and extra SSD space for projects and tools.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "stock is not confirmed (the page says \"out of stock\" while its structured data says in stock)"
+   ],
+   "requirements": [
+    {
+     "requirement": "At least 16 GB RAM",
+     "status": "met",
+     "quote": "16GB",
+     "obs": "P5",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "At least 512 GB SSD",
+     "status": "met",
+     "quote": "1TB Nvme",
+     "obs": "P5",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Listed price under $800",
+     "status": "met",
+     "quote": "699.00",
+     "obs": "P5",
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Beirut",
+     "status": "met",
+     "quote": "Fast delivery across Lebanon.",
+     "obs": "P5",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P5",
+     "url": "https://martixstores.com/products/asus-vivobook-15-f1504va-is79t-i7-1355u-16gb-1tb-nvme-15-6-inch-fhd-touchscreen-windows-11-ea8c7e",
+     "read": "https://martixstores.com/products/asus-vivobook-15-f1504va-is79t-i7-1355u-16gb-1tb-nvme-15-6-inch-fhd-touchscreen-windows-11-ea8c7e",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T08:10:15+00:00",
+     "sha256": "f5b75ca72492a2b81cb785dea57a608eeb3c6c00478d06d25048cb4f91224dac"
+    }
+   ],
+   "seller_basis": "Martix Stores: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P5",
+   "variant_id": "F1504VA-IS79T",
+   "identity": "exact",
+   "identity_reason": "Best for everyday coding with Windows 11 and extra SSD space for projects and tools.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P5",
+   "requirements": [
+    {
+     "requirement": "At least 16 GB RAM",
+     "status": "met",
+     "evidence_obs": "P5",
+     "quote": "16GB"
+    },
+    {
+     "requirement": "At least 512 GB SSD",
+     "status": "met",
+     "evidence_obs": "P5",
+     "quote": "1TB Nvme"
+    },
+    {
+     "requirement": "Listed price under $800",
+     "status": "met",
+     "evidence_obs": "P5",
+     "quote": "699.00"
+    },
+    {
+     "requirement": "Delivery to Beirut",
+     "status": "met",
+     "evidence_obs": "P5",
+     "quote": "Fast delivery across Lebanon."
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P4",
+   "variant_id": "TD-39TD198",
+   "identity": "exact",
+   "identity_reason": "The Core i5-13420H is a good fit for frequent local builds.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P4",
+   "requirements": [
+    {
+     "requirement": "At least 16 GB RAM",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "16GB RAM"
+    },
+    {
+     "requirement": "At least 512 GB SSD",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "512GB SSD"
+    },
+    {
+     "requirement": "Listed price under $800",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "685.00"
+    },
+    {
+     "requirement": "Delivery to Beirut",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P2",
+   "variant_id": "68526522237039",
+   "identity": "exact",
+   "identity_reason": "The Ryzen 7 and 16 GB RAM suit coding with an IDE and browser open side by side.",
+   "condition": "new",
+   "condition_quote": "brand-new laptop",
+   "condition_obs": "P2",
+   "requirements": [
+    {
+     "requirement": "At least 16 GB RAM",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "16GB DDR4 memory"
+    },
+    {
+     "requirement": "At least 512 GB SSD",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "512GB NVMe SSD"
+    },
+    {
+     "requirement": "Listed price under $800",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "745.00"
+    },
+    {
+     "requirement": "Delivery to Beirut",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "delivery within 24 hours anywhere in Lebanon"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Search for mainstream programming laptops with 16 GB RAM and a 512 GB SSD.",
+   "at_s": 8.3,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "Lenovo IdeaPad Slim 3 16GB 512GB"
+    },
+    {
+     "tool": "search",
+     "query": "ASUS Vivobook 15 16GB 512GB"
+    },
+    {
+     "tool": "search",
+     "query": "HP 15 16GB 512GB"
+    },
+    {
+     "tool": "search",
+     "query": "Acer Aspire 5 16GB 512GB"
+    },
+    {
+     "tool": "search",
+     "query": "Lenovo ThinkBook 16 16GB 512GB"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check promising listings from additional shops and confirm the storage type on the Core i7 IdeaPad.",
+   "at_s": 22.3,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://outgeeked.net/products/acer-aspire-go-15-ag15-42p-r917"
+    },
+    {
+     "tool": "open",
+     "url": "https://mobileleb.com/products/hp-15-fd1899nr-15-6-laptop-intel-core-7-150u-ram-16gb-ssd-512gb-intel-graphics-windows-11"
+    },
+    {
+     "tool": "read",
+     "url": "https://martixstores.com/products/lenovo-ideapad-slim3-15irh10-core-i7-13620h-16gb-512gb-15-3-wuxga-intel-uhd-win-11-luna-grey-0e9505",
+     "terms": [
+      "SSD",
+      "NVMe",
+      "512GB"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "",
+   "at_s": 42.9,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 2639,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 3127,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 3508,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 4049,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 4543,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "read",
+   "ms": 394,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 6983,
+   "usage": {
+    "actual_usd": "0.0023192",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 3935,
+     "output_tokens": 192,
+     "total_tokens": 4127
+    },
+    "latency_ms": 4695,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 9456,
+   "usage": {
+    "actual_usd": "0.0358155",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 15746,
+     "output_tokens": 286,
+     "total_tokens": 16032
+    },
+    "latency_ms": 7180,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 20169,
+   "usage": {
+    "actual_usd": "0.0501905",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 17832,
+     "output_tokens": 1202,
+     "total_tokens": 19034
+    },
+    "latency_ms": 17962,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  }
+ ],
+ "retailer_requests": 20,
+ "seconds": 43.0,
+ "spend": {
+  "settled_usd": "0.0883252",
+  "uncertain_usd": "0",
+  "model_calls": 3,
+  "ledger_job": "c388-d04-t90-r3-20261201T081003"
+ },
+ "fallback": false,
+ "warnings": [
+  "The model summary made claims the checked offers do not support: stock: \"in stock\"; spec: \"512 GB\""
+ ],
+ "prompt_version": "scout-4",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g",
+   "shop_id": "abed_tahan",
+   "observed_at": "2026-12-01T08:10:14+00:00",
+   "sha256": "343052ba31ee4f2a7cadd01435bcacf36cd19534568bee72527cb176d49a977c",
+   "product": {
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G",
+    "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T08:10:14+00:00",
+    "variants": [
+     {
+      "variant_id": "45979000144051",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "649.00",
+      "compare_at": "700.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "NTB-AG15-42P-R917",
+      "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g?variant=45979000144051"
+     }
+    ],
+    "description": "The Acer Aspire Go 15 combines an AMD Ryzen 7 7730U processor with 16 GB RAM and a 512 GB NVMe SSD in a 15-inch laptop. It's a strong all-rounder for students and professionals in Lebanon who need smooth multitasking. Why you'll love the Acer Aspire Go 15 The Ryzen 7 7730U and 16 GB of RAM handle multiple apps, browser tabs and office work with ease, and AMD Radeon graphics take care of everyday visuals and media. A 512 GB NVMe SSD means quick start-ups, fast file access and plenty of room for your documents, photos and apps. Key features AMD Ryzen 7 7730UStrong performance for multitasking. 16 GB RAMPlenty of memory for demanding work. 512 GB NVMe SSDFast and spacious storage. AMD Radeon graphicsSmooth everyday visuals. Specifications Brand Acer Model Aspire Go 15 Processor AMD Ryzen 7 7730U RAM 16 GB Storage 512 GB NVMe SSD Graphics AMD Radeon FAQ What processor does the Acer Aspire Go 15 have?AMD Ryzen 7 7730U. How much RAM and storage?16 GB RAM and a 512 GB NVMe SSD.",
+    "extra": {
+     "tags": [
+      "Anv",
+      "bf2026",
+      "Business Laptops",
+      "Computers and Tablets",
+      "Laptops",
+      "new-322060",
+      "R",
+      "smalldelivery",
+      "Windows OS",
+      "Y"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://isolvedit.me/products/acer-aspire-go-15-ag15-42p-r917-ryzen-7-7730u-16gb-ddr4",
+   "shop_id": "isolvedit",
+   "observed_at": "2026-12-01T08:10:14+00:00",
+   "sha256": "e43c74d034a891dc8fba997a21b9a6f6db093854e9b06f104cde55258d96aeb2",
+   "product": {
+    "shop": "iSolved IT Solutions",
+    "shop_id": "isolvedit",
+    "title": "Acer Aspire Go 15 Laptop – Ryzen 7 7730U, 16GB DDR4 RAM, 512GB SSD, 15.6\" | AG15-42P-R917",
+    "url": "https://isolvedit.me/products/acer-aspire-go-15-ag15-42p-r917-ryzen-7-7730u-16gb-ddr4",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T08:10:14+00:00",
+    "variants": [
+     {
+      "variant_id": "68526522237039",
+      "title": "Pure Silver",
+      "options": {
+       "Colour": "Pure Silver"
+      },
+      "price": "745.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AG15-42P-R917",
+      "url": "https://isolvedit.me/products/acer-aspire-go-15-ag15-42p-r917-ryzen-7-7730u-16gb-ddr4?variant=68526522237039"
+     }
+    ],
+    "description": "✅ Available – delivery within 24 hours anywhere in LebanonThe Acer Aspire Go 15 (AG15-42P-R917) is a brand-new laptop with AMD Ryzen 7 7730U, 16GB DDR4 memory and a 512GB NVMe SSD on a 15.6\" FHD (1920x1080) display. A great choice for work, study, multitasking and creative apps.Acer Aspire Go 15 (AG15-42P-R917) – Specifications Model Acer Aspire Go 15 — AG15-42P-R917 Processor AMD Ryzen 7 7730U Graphics AMD Radeon Graphics Memory (RAM) 16GB DDR4 Storage 512GB NVMe SSD Display 15.6\" FHD (1920x1080) Keyboard English Operating system Windows 11 Colour Pure Silver Warranty 1 year Why buy from iSolved IT Brand-new, original sealed unit 1 year warranty Delivery within 24 hours anywhere in Lebanon, or pick up from our shop in Bourj Hammoud, Beirut Questions? WhatsApp us on +961 70 611 637 FAQWhat is the price of the Acer Aspire Go 15 AG15-42P-R917 in Lebanon?$745 at iSolved IT.Is it in stock?Yes – it is available and delivered within 24 hours anywhere in Lebanon.Does it come with warranty?Yes, 1 year warranty.",
+    "extra": {
+     "tags": [
+      "15.6 inch",
+      "16GB DDR4 RAM",
+      "512GB SSD",
+      "Acer",
+      "Acer Laptop",
+      "Acer Lebanon",
+      "AG15-42P-R917",
+      "Aspire Go 15",
+      "cat-laptop",
+      "isolvedit",
+      "Laptops",
+      "multitech-nov-2026",
+      "New",
+      "Ryzen 7 7730U",
+      "Windows 11"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://technodel.net/product/hp-15-fd0215dx-intel-core-5-120u-16gb-ddr4-ram-512gb-nvme-ssd-156-inch-fhd-ips-t",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T08:10:14+00:00",
+   "sha256": "8032534687a7d48b55ddaa4e9d98dc82d94508fe96d807e1abf4f13ac64f87dc",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "HP 15-fd0215dx : Intel Core 5 120U 16GB DDR4 | Technodel Lebanon",
+    "url": "https://technodel.net/product/hp-15-fd0215dx-intel-core-5-120u-16gb-ddr4-ram-512gb-nvme-ssd-156-inch-fhd-ips-t",
+    "vendor": "HP",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T08:10:14+00:00",
+    "variants": [
+     {
+      "variant_id": "AK-521TZEM0",
+      "title": "HP 15-fd0215dx: Intel Core 5 120U | 16GB DDR4 RAM; 512GB NVMe SSD | 15.6 inch FHD IPS Touch Display | Intel UHD Graphics",
+      "options": {},
+      "price": "659.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "AK-521TZEM0",
+      "url": "https://technodel.net/product/hp-15-fd0215dx-intel-core-5-120u-16gb-ddr4-ram-512gb-nvme-ssd-156-inch-fhd-ips-t",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "HP 15-fd0215dx : Intel Core 5 120U | 16GB DDR4 RAM ; 512GB NVMe SSD | 15.6 inch FHD IPS Touch Display | Intel UHD Graphics"
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T08:10:15+00:00",
+   "sha256": "9990d01df3274495cbb9086fbf8260937c5c12fd76d458785d3def70c727b12f",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Lenovo IdeaPad Slim 3, Core i5 13420H (13th Gen), 16GB RAM, 512GB SSD",
+    "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+    "vendor": "Lenovo",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T08:10:15+00:00",
+    "variants": [
+     {
+      "variant_id": "TD-39TD198",
+      "title": "Lenovo IdeaPad Slim 3, Core i5 13420H, 16GB RAM, 512GB SSD, 15.6\" Full HD",
+      "options": {},
+      "price": "685.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "TD-39TD198",
+      "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Lenovo IdeaPad Slim 3 laptop with Core i5 13420H processor, 16GB RAM, 512GB SSD and 15.6-inch Full HD screen in gray, built for everyday work and study."
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://martixstores.com/products/asus-vivobook-15-f1504va-is79t-i7-1355u-16gb-1tb-nvme-15-6-inch-fhd-touchscreen-windows-11-ea8c7e",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T08:10:15+00:00",
+   "sha256": "f5b75ca72492a2b81cb785dea57a608eeb3c6c00478d06d25048cb4f91224dac",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "ASUS Vivobook 15 F1504VA-IS79T, i7-1355U, 16GB, 1TB Nvme, 15.6 inch FHD Touchscreen, Windows 11 — Martix Stores Lebanon",
+    "url": "https://martixstores.com/products/asus-vivobook-15-f1504va-is79t-i7-1355u-16gb-1tb-nvme-15-6-inch-fhd-touchscreen-windows-11-ea8c7e",
+    "vendor": "Agt Computers",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T08:10:15+00:00",
+    "variants": [
+     {
+      "variant_id": "F1504VA-IS79T",
+      "title": "ASUS Vivobook 15 F1504VA-IS79T, i7-1355U, 16GB, 1TB Nvme, 15.6 inch FHD Touchscreen, Windows 11",
+      "options": {},
+      "price": "699.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "F1504VA-IS79T",
+      "url": "https://martixstores.com/products/asus-vivobook-15-f1504va-is79t-i7-1355u-16gb-1tb-nvme-15-6-inch-fhd-touchscreen-windows-11-ea8c7e",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy ASUS Vivobook 15 F1504VA-IS79T, i7-1355U, 16GB, 1TB Nvme, 15.6 inch FHD Touchscreen, Windows 11 online at Martix Stores Lebanon from Agt Computers. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://isolvedit.me/products/lenovo-thinkbook-16-g9-irl-21us002xed-core-5-210h-16gb-ddr5",
+   "shop_id": "isolvedit",
+   "observed_at": "2026-12-01T08:10:15+00:00",
+   "sha256": "aa0e4ebbd4da8eb61a8ad1877af04c39f10560a724ee81832574372aa9b72857",
+   "product": {
+    "shop": "iSolved IT Solutions",
+    "shop_id": "isolvedit",
+    "title": "Lenovo ThinkBook 16 G9 IRL Laptop – Core 5 210H, 16GB DDR5 RAM, 512GB SSD, 16\" | 21US002XED",
+    "url": "https://isolvedit.me/products/lenovo-thinkbook-16-g9-irl-21us002xed-core-5-210h-16gb-ddr5",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T08:10:15+00:00",
+    "variants": [
+     {
+      "variant_id": "68527265448047",
+      "title": "Arctic Grey",
+      "options": {
+       "Colour": "Arctic Grey"
+      },
+      "price": "865.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "21US002XED",
+      "url": "https://isolvedit.me/products/lenovo-thinkbook-16-g9-irl-21us002xed-core-5-210h-16gb-ddr5?variant=68527265448047"
+     }
+    ],
+    "description": "✅ Available – delivery within 24 hours anywhere in LebanonThe Lenovo ThinkBook 16 G9 IRL (21US002XED) is a brand-new business laptop for professionals and small businesses, with Intel Core 5 210H, 16GB DDR5 memory and a 512GB NVMe SSD on a 16\" WUXGA (1920x1200) display. It comes with a Lenovo toploader bag. Ideal for offices, engineers, accountants and anyone who needs a dependable work machine.Lenovo ThinkBook 16 G9 IRL (21US002XED) – Specifications Model Lenovo ThinkBook 16 G9 IRL — 21US002XED Processor Intel Core 5 210H Graphics Intel Graphics Memory (RAM) 16GB DDR5 Storage 512GB NVMe SSD Display 16\" WUXGA (1920x1200) Keyboard English Operating system FreeDOS (no Windows pre-installed) Colour Arctic Grey Warranty 2 years In the box Lenovo toploader bag included Why buy from iSolved IT Brand-new, original sealed unit 2 years warranty Delivery within 24 hours anywhere in Lebanon, or pick up from our shop in Bourj Hammoud, Beirut Questions? WhatsApp us on +961 70 611 637 FAQWhat is the price of the Lenovo ThinkBook 16 G9 IRL 21US002XED in Lebanon?$865 at iSolved IT.Is it in stock?Yes – it is available and delivered within 24 hours anywhere in Lebanon.Does it come with warranty?Yes, 2 years warranty.",
+    "extra": {
+     "tags": [
+      "16 inch",
+      "16GB DDR5 RAM",
+      "21US002XED",
+      "512GB SSD",
+      "Business Laptop",
+      "cat-laptop",
+      "Core 5 210H",
+      "isolvedit",
+      "Laptops",
+      "Lenovo",
+      "Lenovo Laptop",
+      "Lenovo Lebanon",
+      "multitech-nov-2026",
+      "New",
+      "ThinkBook",
+      "ThinkBook 16 G9 IRL"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://martixstores.com/products/asus-vivobook-15-f1504vap-ih79t-core-7-150u-16gb-1tb-nvme-15-6-fhd-ts-intel-iris-w11-silver-a6f91e",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T08:10:15+00:00",
+   "sha256": "3d3f5055e876bdbdf5c57cf10a2ec148dd8827b31e7c28ae8e2efad109dd50d3",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "ASUS Vivobook 15 F1504VAP-IH79T, Core 7-150U, 16GB, 1TB NVME, 15.6 FHD TS, Intel Iris, W11 – Silver — Martix Stores Lebanon",
+    "url": "https://martixstores.com/products/asus-vivobook-15-f1504vap-ih79t-core-7-150u-16gb-1tb-nvme-15-6-fhd-ts-intel-iris-w11-silver-a6f91e",
+    "vendor": "Agt Computers",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T08:10:15+00:00",
+    "variants": [
+     {
+      "variant_id": "F1504VAP-IH79T",
+      "title": "ASUS Vivobook 15 F1504VAP-IH79T, Core 7-150U, 16GB, 1TB NVME, 15.6 FHD TS, Intel Iris, W11 – Silver",
+      "options": {},
+      "price": "825.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "F1504VAP-IH79T",
+      "url": "https://martixstores.com/products/asus-vivobook-15-f1504vap-ih79t-core-7-150u-16gb-1tb-nvme-15-6-fhd-ts-intel-iris-w11-silver-a6f91e",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy ASUS Vivobook 15 F1504VAP-IH79T, Core 7-150U, 16GB, 1TB NVME, 15.6 FHD TS, Intel Iris, W11 – Silver online at Martix Stores Lebanon from Agt Computers. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://martixstores.com/products/asus-vivobook-15-f1502va-i9-13900h-16gb-1tb-nvme-15-6-inch-windows-11-6da4d9",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T08:10:15+00:00",
+   "sha256": "12d438ea3f013bc9265b897d604400975636fda8f4d631d829e044e1840a1622",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "ASUS Vivobook 15 F1502VA, i9-13900H, 16GB, 1TB Nvme, 15.6 inch , Windows 11 — Martix Stores Lebanon",
+    "url": "https://martixstores.com/products/asus-vivobook-15-f1502va-i9-13900h-16gb-1tb-nvme-15-6-inch-windows-11-6da4d9",
+    "vendor": "Agt Computers",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T08:10:15+00:00",
+    "variants": [
+     {
+      "variant_id": "F1502VA-SB96",
+      "title": "ASUS Vivobook 15 F1502VA, i9-13900H, 16GB, 1TB Nvme, 15.6 inch , Windows 11",
+      "options": {},
+      "price": "849.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "F1502VA-SB96",
+      "url": "https://martixstores.com/products/asus-vivobook-15-f1502va-i9-13900h-16gb-1tb-nvme-15-6-inch-windows-11-6da4d9",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy ASUS Vivobook 15 F1502VA, i9-13900H, 16GB, 1TB Nvme, 15.6 inch , Windows 11 online at Martix Stores Lebanon from Agt Computers. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://martixstores.com/products/lenovo-ideapad-slim3-15irh10-core-i7-13620h-16gb-512gb-15-3-wuxga-intel-uhd-win-11-luna-grey-0e9505",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T08:10:16+00:00",
+   "sha256": "a448f146a9aab02c5b2f24e27c7b8edf51794f45135b09dff7431cf2ec9239bf",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "LENOVO IDEAPAD SLIM3 15IRH10 CORE I7-13620H 16GB - 512GB - 15.3\" WUXGA INTEL UHD - WIN 11 LUNA GREY — Martix Stores Lebanon",
+    "url": "https://martixstores.com/products/lenovo-ideapad-slim3-15irh10-core-i7-13620h-16gb-512gb-15-3-wuxga-intel-uhd-win-11-luna-grey-0e9505",
+    "vendor": "Agt Computers",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T08:10:16+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "LENOVO IDEAPAD SLIM3 15IRH10 CORE I7-13620H 16GB -  512GB - 15.3\" WUXGA INTEL UHD - WIN 11 LUNA GREY",
+      "options": {},
+      "price": "700.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://martixstores.com/products/lenovo-ideapad-slim3-15irh10-core-i7-13620h-16gb-512gb-15-3-wuxga-intel-uhd-win-11-luna-grey-0e9505",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy LENOVO IDEAPAD SLIM3 15IRH10 CORE I7-13620H 16GB -  512GB - 15.3\" WUXGA INTEL UHD - WIN 11 LUNA GREY online at Martix Stores Lebanon from Agt Computers. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://martixstores.com/products/lenovo-ideapad-slim3-15irh10-core-i7-13620h-16gb-512gb-15-3-wuxga-intel-uhd-win-11-luna-grey-0e9505",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T08:10:26+00:00",
+   "sha256": "a448f146a9aab02c5b2f24e27c7b8edf51794f45135b09dff7431cf2ec9239bf",
+   "excerpt": "LENOVO IDEAPAD SLIM3 15IRH10 CORE I7-13620H 16GB - 512GB - 15.3\" WUXGA INTEL UHD - WIN 11 LUNA GREY — Martix Stores Lebanon\nHome\nCategories\nShop\nStores\nQuick links\nAccount\nMy Orders\nMy Addresses\nMy Reviews\nHelp & Support\nLogout\n100% Genuine Products\nExpress Delivery\nSafe & Encrypted Checkout\nReal Support, Real People\nSearch\nTop results\nSee all results for \"\"\nRecently Searched\nClear All\nDone\nPopular Tags\nLoading…\nHello, sign in\nAccount & List\nMy Account\nMy Orders\nMy Addresses\nMy Reviews\nLogout\n0\nMy\nWishlist\n0\nMy Cart\n$0.00\nHome\nCategories\nShop\nStores\nHelp & Support\n0\n0\nTop results\nSee all results for \"\"\nRecently Searched\nClear All\nDone\nPopular Tags\nLoading…\nProduct Details\nHome\nStores\nAgt Computers\nLENOVO IDEAPAD SLIM3 15IRH10 CORE I7-13620H 16GB - 512GB - 15.3\" WUXGA INTEL UHD - WIN 11 LUNA GREY\nLoading image…\nLENOVO IDEAPAD SLIM3 15IRH10 CORE I7-13620H 16GB - 512GB - 15.3\" WUXGA INTEL UHD - WIN 11 LUNA GREY\nShare\nNo rating\n(0 reviews)\n|\nSKU: --\n$700.00\n$0.00\nSave 0%\nIn Stock\nOut of Stock\nThe Lenovo IdeaPad Slim 3 15IRH10 is a versatile and powerful laptop designed to handle a wide range of tasks from productivity and multitasking to media and light creative work. Driven by the Inte...\nQuantity\n−\n+\nAdd to Cart\nBuy Now\nWishlist\nSold by\nLoading store...\nVerified\n--\nVisit Store\nFast Delivery\nQuick and reliable shipping\nEasy Returns\nHassle-free return policy\nSatisfaction Guaranteed\n100% customer satisfaction\nDescription\nReviews\n0\nThe Lenovo IdeaPad Slim 3 15IRH10 is a versatile a",
+   "quoted": []
+  }
+ ],
+ "searches": [
+  {
+   "query": "Acer Aspire 5 16GB 512GB",
+   "seconds": 1.95,
+   "local_s": 1.55,
+   "slowest_live": [
+    [
+     "tech_zone",
+     1.87
+    ],
+    [
+     "phonefinity",
+     1.36
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 39,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "abed_tahan",
+     "title": "Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G",
+     "price": "649.00",
+     "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" ",
+     "price": "650.00",
+     "url": "https://outgeeked.net/products/acer-aspire-go-15-ag15-42p-r917"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Acer Aspire Go 15 Laptop – Ryzen 7 7730U, 16GB DDR4 RAM, 512GB SSD, 15.6\" | AG15",
+     "price": "745.00",
+     "url": "https://isolvedit.me/products/acer-aspire-go-15-ag15-42p-r917-ryzen-7-7730u-16gb-ddr4"
+    },
+    {
+     "shop": "technodel",
+     "title": "Acer Aspire Go 16 Touch Laptop Core 7 16GB 512GB Win 11",
+     "price": "775.00",
+     "url": "https://technodel.net/product/acer-aspire-go-16-touch-laptop-core-7-16gb-512gb-win-11-mvop7pj7"
+    },
+    {
+     "shop": "itworks",
+     "title": "Acer Aspire Go 16, Core 7-150U, 16GB, 512GB | ITWorks",
+     "price": "775.00",
+     "url": "https://shop.itworkslb.net/products/acer-aspire-go-16-core-7-150u-16gb-512gb-16-inch-touchscreen-windows-11-838761"
+    },
+    {
+     "shop": "martix",
+     "title": "Acer Aspire Go 16, Core 7-150U, 16GB, 512GB, 16-inch TouchScreen, Windows 11 — M",
+     "price": "775.00",
+     "url": "https://martixstores.com/products/acer-aspire-go-16-core-7-150u-16gb-512gb-16-inch-touchscreen-windows-11-66c7e7"
+    },
+    {
+     "shop": "mediatech",
+     "title": "Acer Aspire Go 16 Core 7 150U 16GB 512GB 16-inch WUXGA TouchScreen Win 11",
+     "price": "865.00",
+     "url": "https://mediatechlb.com/product/acer-aspire-go-16-ag16-71pt-783c/"
+    },
+    {
+     "shop": "safa",
+     "title": "Acer Aspire 3 15.6\" FHD Laptop, Intel Core i3-1215U 16GB RA 512GB NVMe | Safa Co",
+     "price": "430.00",
+     "url": "https://safalb.com/product-acer-aspire-3-15-6-fhd-laptop-intel-core-i3-1215u-16gb-ra-512gb-nvme-1687"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G - Premium Lightweigh",
+     "price": "749.00",
+     "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g-premium-lightweight-messenger-bag-for-laptops-up-to-15-6-promate-ergonomic-wireless-optical-mouse"
+    },
+    {
+     "shop": "gamma",
+     "title": "Acer Nitro 5 AN515-57-51KV i5-11400, 16GB, 512GB, GTX 1650",
+     "price": "650.00",
+     "url": "https://gammalb.com/product/acer-nitro-5-an515-57-51kv-i5-11400-gtx-1650/"
+    },
+    {
+     "shop": "as_store",
+     "title": "Acer Aspire 14 AI Copilot+ Laptop – Intel Core Ultra 7 256V, 16GB RAM, 1TB SSD, ",
+     "price": "855.00",
+     "url": "https://store.as.com.lb/product/acer-aspire-14-ai-copilot-laptop-intel-core-ultra-7-256v-16gb-ram-1tb-ssd-14-wuxga-intel-arc-windows-11"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Acer Aspire 14 AI A14-52M-72FH Ultra 7 16GB 14-inch Laptop",
+     "price": "880.00",
+     "url": "https://www.macrotronics.net/products/acer-aspire-14-ai-a14-52m-72fh-ultra-7-16gb-14-inch-laptop"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Acer Aspire 7 i7 RTX 3050 144Hz Gaming Laptop",
+     "price": "849.99",
+     "url": "https://www.lebanonstores.com/shop-1/acer-aspire-7-a715-59g-gaming-laptop-intel-core-i7-13620h-16gb-ddr4-512gb-nvme-ssd-rtx-3050-6gb-156-144hz-ips-display-black"
+    },
+    {
+     "shop": "wincell",
+     "title": "Acer Aspire 5 Laptop",
+     "price": "580.00",
+     "url": "https://wincell.store/products/acer-aspire-5-laptop"
+    },
+    {
+     "shop": "beytech",
+     "title": "Acer Aspire 5 (A515-58GM-77HH) laptop",
+     "price": "899.00",
+     "url": "https://beytech.com.lb/product/acer-aspire-5-a515-58gm-77hh/"
+    }
+   ]
+  },
+  {
+   "query": "HP 15 16GB 512GB",
+   "seconds": 2.3,
+   "local_s": 1.67,
+   "slowest_live": [
+    [
+     "tech_zone",
+     2.24
+    ],
+    [
+     "phonefinity",
+     1.41
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 39,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "technodel",
+     "title": "HP 15-fd0215dx: Intel Core 5 120U | 16GB DDR4 RAM; 512GB NVMe SSD | 15.6 inch FH",
+     "price": "659.00",
+     "url": "https://technodel.net/product/hp-15-fd0215dx-intel-core-5-120u-16gb-ddr4-ram-512gb-nvme-ssd-156-inch-fhd-ips-t"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "HP 15-FD1899NR 15.6\" Laptop, Intel Core 7 150U Processor, 16GB RAM, 512GB NVMe, ",
+     "price": "705.00",
+     "url": "https://mobileleb.com/products/hp-15-fd1899nr-15-6-laptop-intel-core-7-150u-ram-16gb-ssd-512gb-intel-graphics-windows-11"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "HP 15 FD1899NR (Intel Core 7 150U, 16GB/512GB, 15.6-inch FHD, Intel, WIN11)",
+     "price": "707.00",
+     "url": "https://outgeeked.net/products/hp-15-fd1899nr"
+    },
+    {
+     "shop": "mediatech",
+     "title": "HP 15 INTEL CORE 7 150U 16GB 512GB 15.6 HD WIN11",
+     "price": "735.00",
+     "url": "https://mediatechlb.com/product/hp-15t-fd100-cj9m6u8raba/"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "HP 15-fd1899nr Core 7 150U 16GB RAM 512GB SSD 15.6″ FHD |...",
+     "price": "750.00",
+     "url": "https://www.lebanonstores.com/shop-1/hp-15-fd1899nr-laptop-core-7-150u-16gb-ddr4-512gb-nvme-156-fhd-intel-graphics-windows-11"
+    },
+    {
+     "shop": "sbeity",
+     "title": "HP 15-FD0127DX LAPTOP – CORE 7 150U – 16GB – 512GB – 15.6″",
+     "price": "770.00",
+     "url": "https://sbeitycomputer.com/product/hp-laptop-new-15-fd0127dx-core-7-150u-16gb-512gb-15-6/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "HP 15 Laptop Core 7 150U 16GB 512GB | IT Promax",
+     "price": "770.00",
+     "url": "https://itpromax.store/en/p/hp-15-fd0127dx-laptop-core-7-150u-16gb-512gb-156"
+    },
+    {
+     "shop": "martix",
+     "title": "HP 15-fd0058nx: Intel® Core i7-1355U | 16GB DDR4 RAM ; 512GB SSD | 15.6 inch FHD",
+     "price": "780.00",
+     "url": "https://martixstores.com/products/hp-15-fd0058nx-core-i7-1355u-16gb-ddr4-ram"
+    },
+    {
+     "shop": "gamma",
+     "title": "HP Victus 15-FA2082wm i5-13420H, 16GB, RTX 4050, 512GB NVMe",
+     "price": "850.00",
+     "url": "https://gammalb.com/product/hp-victus-15-fa2082wm-i5-13420h-16gb-rtx-4050-512gb-nvme/"
+    },
+    {
+     "shop": "itworks",
+     "title": "HP Victus 15-FA2082WM Intel Core i5-13420H 16GB RAM, 512GB SSD NVME NVIDIA GEFOR",
+     "price": "921.86",
+     "url": "https://shop.itworkslb.net/products/hp-victus-15-fa2082wm-intel-core-i5-13420h-16gb-ram-512gb-ssd-nvme-nvidia-geforce-rtx4050-6gb-156fhd-144hz-win-11-original-777908"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "HP Victus 15 Gaming Laptop – Ryzen 7 7445HS, RTX 4050 6GB, 16GB DDR5 RAM, 512GB ",
+     "price": "1150.00",
+     "url": "https://isolvedit.me/products/hp-victus-15-15-fb3093dx-ryzen-7-7445hs-rtx-4050"
+    },
+    {
+     "shop": "as_store",
+     "title": "HP, Victus 15-fb3093dx, AMD Ryzen 7 7445HS, 512GB SSD, 16GB DDR5, 15.6\", 1920x10",
+     "price": "1155.00",
+     "url": "https://store.as.com.lb/product/hp-victus-15-fb3093dx-amd-ryzen-7-7445hs-512gb-ssd-16gb-ddr5-15-6-1920x1080-nvidia-geforce-rtx-4050-60gb-w11h-silver-1-year-warranty"
+    },
+    {
+     "shop": "m2",
+     "title": "HP Victus 15-fb3093dx 15.6″ AMD Ryzen 7 7445HS 3.2GHz NVIDIA GeForce RTX 4050 16",
+     "price": "1175.00",
+     "url": "https://www.m2.com.lb/shop/laptops/gaming-notebooks/hp-victus-15-fb3093dx/"
+    },
+    {
+     "shop": "ifixlb",
+     "title": "HP ZBook Firefly 15 G7 (15.6″ Core i7-10610U 16GB 512GB P520 4GB) (Pre-Owned)",
+     "price": "475.00",
+     "url": "https://ifixlb.com/product/hp-zbook-firefly-15-g7-15-6-core-i7-10610u-16gb-512gb-p520-4gb-pre-owned/"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "HP 15-fd0215dx : Intel® Core i5-1334U | 16GB DDR4 RAM ; 512GB NVMe SSD | 15.6 in",
+     "price": "538.00",
+     "url": "https://www.zaytounsolutions.com/store/products/09e821f3-70c7-4c38-a0da-cd5c7b75be07"
+    }
+   ]
+  },
+  {
+   "query": "ASUS Vivobook 15 16GB 512GB",
+   "seconds": 2.61,
+   "local_s": 1.94,
+   "slowest_live": [
+    [
+     "tech_zone",
+     2.52
+    ],
+    [
+     "phonefinity",
+     1.65
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 39,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "martix",
+     "title": "ASUS Vivobook 15 F1504VA-IS79T, i7-1355U, 16GB, 1TB Nvme, 15.6 inch FHD Touchscr",
+     "price": "699.00",
+     "url": "https://martixstores.com/products/asus-vivobook-15-f1504va-is79t-i7-1355u-16gb-1tb-nvme-15-6-inch-fhd-touchscreen-windows-11-ea8c7e"
+    },
+    {
+     "shop": "martix",
+     "title": "ASUS Vivobook 15 F1504VAP-IH79T, Core 7-150U, 16GB, 1TB NVME, 15.6 FHD TS, Intel",
+     "price": "825.00",
+     "url": "https://martixstores.com/products/asus-vivobook-15-f1504vap-ih79t-core-7-150u-16gb-1tb-nvme-15-6-fhd-ts-intel-iris-w11-silver-a6f91e"
+    },
+    {
+     "shop": "martix",
+     "title": "ASUS Vivobook 15 F1502VA, i9-13900H, 16GB, 1TB Nvme, 15.6 inch , Windows 11 — Ma",
+     "price": "849.00",
+     "url": "https://martixstores.com/products/asus-vivobook-15-f1502va-i9-13900h-16gb-1tb-nvme-15-6-inch-windows-11-6da4d9"
+    },
+    {
+     "shop": "technodel",
+     "title": "ASUS VivoBook 15 (X1504VA-NJ166) Laptop | Intel Core i5-120U | 8GB RAM | 512GB S",
+     "price": "577.50",
+     "url": "https://technodel.net/product/asus-vivobook-15-x1504va-nj166-laptop-intel-core-i5-120u-8gb-ram-512gb-ssd"
+    },
+    {
+     "shop": "mediatech",
+     "title": "ASUS Vivobook 15 Core i5-1334U 8GB 512GB NVME 15.6 FHD Intel Iris Xe Cool Silver",
+     "price": "650.00",
+     "url": "https://mediatechlb.com/product/asus-vivobook-15-f1504va-ws51/"
+    },
+    {
+     "shop": "electroslab",
+     "title": "CTO ASUS Vivobook 16 F1605VA-WS74 Laptop | Intel Core i7-1335U 13th Gen | 16GB D",
+     "price": "700.00",
+     "url": "https://electroslab.com/products/cto-laptop-asus-vivobook-f1605va-ws74-cpu-intel-core-i7-1335u"
+    },
+    {
+     "shop": "itworks",
+     "title": "ASUS Vivobook 16 F1605VA-WS74, Core i7-1355U, 16GB, 512GB NVME, 16-inch FHD+, In",
+     "price": "700.00",
+     "url": "https://shop.itworkslb.net/products/asus-vivobook-16-f1605va-ws74-core-i7-1355u-integrated-graphics-820148"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "ASUS TUF Dash 15 15.6\" Laptop - Intel Core i7-12650H - RAM 16GB - SSD 512GB - RT",
+     "price": "1466.70",
+     "url": "https://www.zaytounsolutions.com/store/products/004b10b2-7af3-4d10-8373-58fe721610e2"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Asus VivoBook Go 15 Intel N100 laptop Lebanon | IT Promax",
+     "price": "340.00",
+     "url": "https://itpromax.store/en/p/asus-vivobook-go-15-e1504ga-wb01-cb-intel-n100-8gb-256gb"
+    },
+    {
+     "shop": "gamma",
+     "title": "Asus VivoBook Go 15 E1504GA-WB01-CB Intel N100, 8GB, 256GB",
+     "price": "340.00",
+     "url": "https://gammalb.com/product/asus-vivobook-go-15-slim-e1504ga-wb01-cb/"
+    },
+    {
+     "shop": "safa",
+     "title": "ASUS Vivobook Go 15 OLED (E1504G) - Intel Core I3-N305 - 8GB RAM - 128GB SSD - I",
+     "price": "400.00",
+     "url": "https://safalb.com/product-asus-vivobook-go-15-oled-e1504g-intel-core-i3-n305-8gb-ram-128gb-ssd-intel-graphics-1739"
+    },
+    {
+     "shop": "dr_pc",
+     "title": "ASUS Vivobook 15 Slim F1500EA-WB51-CB",
+     "price": "420.00",
+     "url": "https://drpcsales.com/product/asus-vivobook-15-slim-f1500ea-wb51-cb/"
+    },
+    {
+     "shop": "wincell",
+     "title": "The ASUS VivoBook 15",
+     "price": "450.00",
+     "url": "https://wincell.store/products/the-asus-vivobook-15"
+    },
+    {
+     "shop": "karizma",
+     "title": "ASUS Vivobook Go 15 – Intel Core i3-N305, 8GB RAM, 256GB SSD",
+     "price": "499.00",
+     "url": "https://karizmamegastore.com/products/asus-vivobook-go-15-intel-core-i3-n305-8gb-ram-256gb-ssd"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Asus Vivobook 15 Core i3-1315U",
+     "price": "570.00",
+     "url": "https://kaystore.com/product/asus-vivobook-15-core-i3-1315u/"
+    }
+   ]
+  },
+  {
+   "query": "Lenovo ThinkBook 16 16GB 512GB",
+   "seconds": 3.03,
+   "local_s": 1.81,
+   "slowest_live": [
+    [
+     "tech_zone",
+     2.84
+    ],
+    [
+     "phonefinity",
+     2.07
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 39,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "outgeeked",
+     "title": "LENOVO THINKBOOK 16 G9 IRL 21US002XED (COR 5-210H, 512GB NVME/16GB DDR5, 16\" WUX",
+     "price": "775.00",
+     "url": "https://outgeeked.net/products/thinkbook-16-g9-irl-21us002xed"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo ThinkBook 16 G9 IRL Laptop – Core 5 210H, 16GB DDR5 RAM, 512GB SSD, 16\" |",
+     "price": "865.00",
+     "url": "https://isolvedit.me/products/lenovo-thinkbook-16-g9-irl-21us002xed-core-5-210h-16gb-ddr5"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Lenovo ThinkBook 16 G8 21SK0030GQ, 16” IPS FHD, Core Ultra 7 255H, 16GB RAM, 512",
+     "price": "940.00",
+     "url": "https://mobileleb.com/products/lenovo-thinkbook-16-g8-21sk0030gq-16-ips-fhd-laptop-core-ultra-7-255h-16gb-512gb"
+    },
+    {
+     "shop": "technodel",
+     "title": "Lenovo ThinkBook 16 G8 Laptop – Core Ultra 7, 16GB RAM, 512GB SSD",
+     "price": "1039.00",
+     "url": "https://technodel.net/product/lenovo-thinkbook-16-g8-laptop-core-ultra-7-16gb-ram-512gb-ssd-mvmlk74e"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Lenovo Thinkbook 16 G8 IAL 21SK0027GP (Intel Core Ultra 5 225U, 16GB/512GB, 16-i",
+     "price": "925.00",
+     "url": "https://outgeeked.net/products/lenovo-thinkbook-16-g8-ial-21sk0027gr"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo ThinkBook 16 G8 IAL Laptop – Ultra 5 225U, 16GB DDR5 RAM, 512GB SSD, 16\" ",
+     "price": "1015.00",
+     "url": "https://isolvedit.me/products/lenovo-thinkbook-16-g8-ial-21sk0027gp-ultra-5-225u-16gb-ddr5"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Lenovo Thinkbook 16 G9 IRL 21US002XED Core 5 210H 16GB 16-inch Laptop",
+     "price": "855.00",
+     "url": "https://www.macrotronics.net/products/lenovo-thinkbook-16-g9-irl-21us002xed-core-5-210h-16gb-16-inch-laptop"
+    },
+    {
+     "shop": "martix",
+     "title": "LENOVO THINKBOOK 16 G8 IAL CORE ULTRA 7 255H 32GB-512GB-16\" WUXGA ARCTIC GREY — ",
+     "price": "990.00",
+     "url": "https://martixstores.com/products/lenovo-thinkbook-16-g8-ial-core-ultra-7-255h-32gb-512gb-16-wuxga-arctic-grey-c17540"
+    },
+    {
+     "shop": "gamma",
+     "title": "Lenovo ThinkBook 13X G2, Intel i5-1235U, 16GB, 512GB – 21AT000QUS",
+     "price": "680.00",
+     "url": "https://gammalb.com/product/lenovo-thinkbook-13x-21at000qus/"
+    },
+    {
+     "shop": "mediatech",
+     "title": "Lenovo ThinkBook 14 G4 IAP 14″ FHD Laptop  Core i7-1255U 16GB SSD 512GB Intel Ir",
+     "price": "750.00",
+     "url": "https://mediatechlb.com/product/lenovo-thinkbook-14-g4-21dh00l5ak-14-fhd-laptop-core-i7-1255u-8gb-ssd-512gb-mx550-2gb-intel-iris-xe-win11-pro-business-laptop-lebanon/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Lenovo ThinkBook 13X G2 Laptop i5 16GB Lebanon | IT Promax",
+     "price": "680.00",
+     "url": "https://itpromax.store/en/p/lenovo-thinkbook-13x-g2-intel-i5-1235u-16gb-512gb-21at000qus"
+    },
+    {
+     "shop": "itworks",
+     "title": "Lenovo Yoga 7 16\" (83DM0006US) -AMD Ryzen 7 8840HS -16GB/512GB -Arctic Grey | IT",
+     "price": "989.00",
+     "url": "https://shop.itworkslb.net/products/lenovo-yoga-7-16-83dm0006us-amd-ryzen-7-8840hs-16gb512gb-arctic-grey-789788"
+    },
+    {
+     "shop": "m2",
+     "title": "Lenovo ThinkPad P16 Gen 8 21SK0027GP 16″ WUXGA Intel Core Ultra 5 225U 16GBRAM 5",
+     "price": "1025.00",
+     "url": "https://www.m2.com.lb/shop/laptops/business/lenovo-thinkpad-p16-gen-8-21sk0027gp-16/"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Lenovo Yoga 7- Core Ultra 7-256V- 16GB DDR5- 512GB NVME- 16\"",
+     "price": "1100.00",
+     "url": "https://abedtahan.com/products/lenovo-yoga-7-core-ultra-7-266v-16gb-ddr5-512gb-nvme-16"
+    },
+    {
+     "shop": "sbeity",
+     "title": "LENOVO THINKPAD E16 G3 LAPTOP – ULTRA 7-256V – 16GB – 512GB – 16″",
+     "price": "1140.00",
+     "url": "https://sbeitycomputer.com/product/lenovo-laptop-thinkpad-e16-g3-ultra-7-255h-2-0ghz-16gb-ddr5-512gb-ssd/"
+    }
+   ]
+  },
+  {
+   "query": "Lenovo IdeaPad Slim 3 16GB 512GB",
+   "seconds": 3.07,
+   "local_s": 1.89,
+   "slowest_live": [
+    [
+     "tech_zone",
+     2.9
+    ],
+    [
+     "phonefinity",
+     1.98
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 39,
+   "searched_live": {
+    "tech_zone": "stale",
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "technodel",
+     "title": "Lenovo IdeaPad Slim 3, Core i5 13420H, 16GB RAM, 512GB SSD, 15.6\" Full HD",
+     "price": "685.00",
+     "url": "https://technodel.net/product/lenovo-ideapad-slim-3-core-i5-13420h-16gb-ram-512gb-ssd-156-full-hd"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K101E9DP (Core™ I7-13620H, 512GB NVME/16GB DDR5,",
+     "price": "695.00",
+     "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp"
+    },
+    {
+     "shop": "martix",
+     "title": "LENOVO IDEAPAD SLIM3 15IRH10 CORE I7-13620H 16GB - 512GB - 15.3\" WUXGA INTEL UHD",
+     "price": "700.00",
+     "url": "https://martixstores.com/products/lenovo-ideapad-slim3-15irh10-core-i7-13620h-16gb-512gb-15-3-wuxga-intel-uhd-win-11-luna-grey-0e9505"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Lenovo IdeaPad Slim 3 i7-13620H 16GB 512GB Laptop",
+     "price": "730.00",
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-ideapad-slim-3-15irh10-laptop-intel-core-i7-13620h-16gb-ddr5-512gb-nvme-ssd-153-wuxga-ips-display-luna-grey"
+    },
+    {
+     "shop": "sbeity",
+     "title": "LENOVO IDEAPAD SLIM 3 15IRH10 – I7 – 16GB – 512GB – 83K101E9DP",
+     "price": "740.00",
+     "url": "https://sbeitycomputer.com/product/lenovo-ideapad-slim-3-15irh10-i7-16gb-512gb-83k101e9dp/"
+    },
+    {
+     "shop": "as_store",
+     "title": "Lenovo IdeaPad Slim 3 | I7-13620H-512GB-16GB-15.3\" WUXGA | AS Store",
+     "price": "745.00",
+     "url": "https://store.as.com.lb/product/lenovo-ideapad-slim-3-i7-13620h-512gb-16gb-15-3-wuxga"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo IdeaPad Slim 3 15IRH10 Laptop – Core i7-13620H, 16GB DDR5 RAM, 512GB SSD,",
+     "price": "760.00",
+     "url": "https://isolvedit.me/products/lenovo-ideapad-slim-3-15irh10-83k101e9dp-core-i7-13620h-16gb-ddr5"
+    },
+    {
+     "shop": "mediatech",
+     "title": "LENOVO IDEAPAD SLIM 3-15IRH10 Intel® Core™ I7-13620H 16 GB 512GB NVMe 15.3 gray",
+     "price": "799.00",
+     "url": "https://mediatechlb.com/product/lenovo-ideapad-slim-3-15irh10-intel-core-i7-13620h-16-gb-512gb-nvme-15-3-gray/"
+    },
+    {
+     "shop": "beytech",
+     "title": "Lenovo 83K100E8AX IdeaPad Slim 3  – i7 16GB 512GB",
+     "price": "865.00",
+     "url": "https://beytech.com.lb/product/lenovo-83k100e8ax-ideapad-slim-3-i7-16gb-512gb/"
+    },
+    {
+     "shop": "itworks",
+     "title": "Lenovo IdeaPad Slim 3 15.3\" (83UR007RDP) - Intel Core Ultra 5 322 - 16GB/512GB -",
+     "price": "775.00",
+     "url": "https://shop.itworkslb.net/products/lenovo-ideapad-slim-3-153-83ur007rdp-intel-core-ultra-5-322-16gb512gb-luna-grey-791316"
+    },
+    {
+     "shop": "safa",
+     "title": "Lenovo IdeaPad Slim 3 15IRH8 15.6\" FHD Laptop Core i5 -13420H, 16GB RAM, 512GB S",
+     "price": "450.00",
+     "url": "https://safalb.com/product-lenovo-ideapad-slim-3-15irh8-15-6-fhd-laptop-core-i5-13420h-16gb-ram-512gb-ssd-1058"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K100E7DP(2 YEARS WARRANTY) (Core I7-13620H, 512G",
+     "price": "720.00",
+     "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15irh10-83k100e7dp"
+    },
+    {
+     "shop": "dr_pc",
+     "title": "Lenovo IdeaPad Slim 7-14IIL05 i7 16GB 512GB",
+     "price": "640.00",
+     "url": "https://drpcsales.com/product/lenovo-ideapad-slim-7-14iil05-i7-16gb-512gb/"
+    },
+    {
+     "shop": "gamma",
+     "title": "Lenovo IdeaPad Slim 5 16IPH11 Ultra 5-322U, 16GB, 512GB, 16″ Touch",
+     "price": "900.00",
+     "url": "https://gammalb.com/product/lenovo-ideapad-slim-5i-ultra-5-322u-16gb-512gb-16-touch/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Lenovo IdeaPad Slim 3 Laptop 16GB 1TB | IT Promax",
+     "price": "850.00",
+     "url": "https://itpromax.store/en/p/lenovo-ideapad-slim-3-16irh10r-ultra-5-210h-16gb-1tb-153-touch"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261130T105604Z-20de33",
+  "pinned_run": "20261130T105604Z-20de33",
+  "runs": [
+   "20261130T105604Z-20de33"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T08:10:46+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+    "search": "catalog"
+   },
+   "outgeeked": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.1,
+    "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.1,
+    "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 37.1,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+    "search": "catalog"
+   },
+   "najem_star": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.1,
+    "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+    "search": "catalog"
+   },
+   "technodel": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 30.4,
+    "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.1,
+    "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 30.2,
+    "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 30.1,
+    "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 30.4,
+    "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.1,
+    "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+    "search": "catalog"
+   },
+   "compuline": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "44eff469b9f072e16bb3f2d763a21c9c7cd019402c8d18402f8ebf8b8e381185",
+    "search": "catalog"
+   },
+   "dr_pc": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "f61b446fa8ccf7a1ef9d729493a1e779d5f5041522ddc96f6a9adf9ef84e6f59",
+    "search": "catalog"
+   },
+   "gamma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "eb8de2f9eb909e4e53d4d2681eeffe3574ba6819c91d1e77c1266cf48de7f148",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.0,
+    "sha256": "c0bb2857bed1b3f0571a2fbbc74cac5f7ef4f9936ea37a16d62180b99be49098",
+    "search": "catalog"
+   },
+   "beirutic": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "2cd5ff9c6dd6a9ede3ecfaf8bbcaab43b7ddee93d4cb6581fd1fffcfd40b08f0",
+    "search": "catalog"
+   },
+   "afif_itani": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "10c7aa78ed9e4fe63351c73488b46230f5dbcf4ef29942399f6a73b51e006037",
+    "search": "catalog"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "693df833646d02de778b1d290ddbfb8f20f9e28a19da54bf3820605a89e8049b",
+    "search": "catalog"
+   },
+   "expert_mobile": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 21.2,
+    "sha256": "8a6fbff6cf2a43b7c3f3aa9a87fbdf3cb6a1870e363df8134d38e33d9e813f27",
+    "search": "catalog"
+   }
+  },
+  "no_fresh": [
+   "phonefinity",
+   "tech_zone"
+  ],
+  "trial_skipped": [
+   "adkom",
+   "antoine_online",
+   "drs_vision",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "hamdan_electronics",
+   "laptops_king",
+   "lordcell",
+   "mobile_x",
+   "phonehub"
+  ],
+  "snapshot": {
+   "action": "kept",
+   "run_id": "20261130T105604Z-20de33",
+   "pinned": true
+  }
+ },
+ "arm": "A",
+ "scope": "listed",
+ "search": "catalogue",
+ "limits": {
+  "level": 90,
+  "research_until_s": 46.5,
+  "final_by_s": 69.0
+ },
+ "repeat": 3
+}

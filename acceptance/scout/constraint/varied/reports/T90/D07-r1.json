@@ -1,0 +1,2073 @@
+{
+ "run_id": "c388-d07-t90-r1-20261201T001738",
+ "request": {
+  "id": "D07",
+  "text": "New Apple AirPods Pro 2 with USB-C, delivered to Zahle. What is the best price?",
+  "mode": "delivery",
+  "destination": "Zahle",
+  "category": "audio",
+  "run_id": "c388-d07-t90-r1-20261201T001738"
+ },
+ "status": "offers",
+ "message": "Best confirmed new, in-stock price: $195.00 at iSolved IT Solutions for Apple AirPods Pro 2 with the USB-C charging case.\nBeirutic ($210.00) and Tech Zone ($225.00) also list the USB-C model in stock, but neither says whether it’s new.\nIT Promax lists it as new at $190.00 but is out of stock. Beytech’s $175.00 USB-C listing is also out of stock, and the shop doesn’t state its condition. Karizma’s $180.00 listing specifies Lightning, not USB-C.\nThese are listed prices before delivery and VAT. Delivery to Zahle and the delivered total are unverified; check both at iSolved’s checkout before ordering.\nI couldn't verify these are new; the shop doesn't say: Beirutic, Tech Zone.\nSearched live: no fresh catalogue for Phonefinity.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "iSolved IT Solutions",
+   "shop_id": "isolvedit",
+   "title": "Apple AirPods Pro 2 (USB-C)",
+   "variant": "Default Title",
+   "url": "https://isolvedit.me/products/apple-airpods-pro-2-usb-c?variant=67708494086255",
+   "price": "195.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Apple AirPods Pro 2 with the USB-C MagSafe charging case.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2 with USB-C",
+     "status": "met",
+     "quote": "Apple AirPods Pro 2 (USB-C)",
+     "obs": "P1",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "quote": "Condition New",
+     "obs": "P1",
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P1",
+     "url": "https://isolvedit.me/products/apple-airpods-pro-2-usb-c",
+     "read": "https://isolvedit.me/api/ucp/mcp (search_catalog: apple airpods pro 2 usb c)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T00:17:49+00:00",
+     "sha256": "0917c2877c0ff5b3a8a32b6ec7ab936ec121bbbddf763712e9cb55b2bc67b4e8"
+    }
+   ],
+   "seller_basis": "iSolved IT Solutions: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Beirutic",
+   "shop_id": "beirutic",
+   "title": "Apple AirPods Pro 2nd Generation (Type C)",
+   "variant": "Apple AirPods Pro 2nd Generation (Type C)",
+   "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/",
+   "price": "210.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Apple AirPods Pro 2nd Generation listed as Type C.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2 with USB-C",
+     "status": "met",
+     "quote": "Apple AirPods Pro 2nd Generation (Type C)",
+     "obs": "P9",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P9",
+     "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/",
+     "read": "https://beirutic.com/wp-json/wc/store/v1/products?slug=apple-airpods-pro-2nd-generation-type-c",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T00:17:51+00:00",
+     "sha256": "6acc03339e8f1ea919a69ab272e50b139ad4e5c5f7eb40f578c4864049443469"
+    }
+   ],
+   "seller_basis": "Beirutic: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Tech Zone",
+   "shop_id": "tech_zone",
+   "title": "Apple AirPods Pro 2nd Gen with MagSafe Charging Case",
+   "variant": "Apple AirPods Pro 2nd Gen with MagSafe Charging Case",
+   "url": "https://techzone.com.lb/product/airpods-pro-2-usb-c/",
+   "price": "225.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Second-generation Apple AirPods Pro with a USB-C MagSafe case.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2",
+     "status": "met",
+     "quote": "Apple AirPods Pro 2nd Gen",
+     "obs": "P13",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "USB-C charging case",
+     "status": "met",
+     "quote": "MagSafe Charging Case (USB‑C)",
+     "obs": "P13",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P13",
+     "url": "https://techzone.com.lb/product/airpods-pro-2-usb-c/",
+     "read": "https://techzone.com.lb/wp-json/wc/store/v1/products?slug=airpods-pro-2-usb-c",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T00:18:12+00:00",
+     "sha256": "50a4fe29f33fa55a3d0c8c8924380843f24d00705288499a6dc1daa7419455e7"
+    }
+   ],
+   "seller_basis": "Tech Zone: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "Beytech",
+   "shop_id": "beytech",
+   "title": "AirPods Pro (2nd generation)",
+   "variant": "AirPods Pro (2nd generation)",
+   "url": "https://beytech.com.lb/product/airpods-pro-2nd-generation/",
+   "price": "175.00",
+   "currency": "USD",
+   "in_stock": false,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Exact USB-C model, but out of stock.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2 with USB-C",
+     "status": "met",
+     "quote": "AirPods Pro (2nd generation) with MagSafe Charging Case (USB-C)",
+     "obs": "P12",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P12",
+     "url": "https://beytech.com.lb/product/airpods-pro-2nd-generation/",
+     "read": "https://beytech.com.lb/wp-json/wc/store/v1/products?slug=airpods-pro-2nd-generation",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T00:18:11+00:00",
+     "sha256": "3fe2eb26084c472bc491bf93e593d6ed5dbcd281a4f6c6f1cf2c35bad6be5a0d"
+    }
+   ],
+   "seller_basis": "Beytech: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "IT Promax",
+   "shop_id": "itpromax",
+   "title": "Apple AirPods Pro 2 USB-C Price Lebanon | IT Promax",
+   "variant": "Apple AirPods Pro 2 USB-C",
+   "url": "https://itpromax.store/en/p/apple-airpods-pro-2-usb-c",
+   "price": "190.00",
+   "currency": "USD",
+   "in_stock": false,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Exact USB-C model, but out of stock.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2 with USB-C",
+     "status": "met",
+     "quote": "Apple AirPods Pro 2 USB-C",
+     "obs": "P4",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "quote": "NewCondition",
+     "obs": "P4",
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P4",
+     "url": "https://itpromax.store/en/p/apple-airpods-pro-2-usb-c",
+     "read": "https://itpromax.store/en/p/apple-airpods-pro-2-usb-c",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T00:17:49+00:00",
+     "sha256": "f38404e4bca06d29f75b0934c8e821b8f5581bc7b60935bfadbf46ea81c1b969"
+    }
+   ],
+   "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "rejected",
+   "shop": "Karizma Megastore",
+   "shop_id": "karizma",
+   "title": "Apple AirPods Pro 2",
+   "variant": "Default Title",
+   "url": "https://www.karizmamegastore.com/products/apple-airpods-pro-2nd-gen-magsafe-case-usb-c-2023?variant=44416482476221",
+   "price": "180.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "near",
+   "identity_reason": "Excluded: the product specs say Lightning despite the USB-C URL.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2",
+     "status": "met",
+     "quote": "Apple AirPods Pro 2",
+     "obs": "P10",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "USB-C charging case",
+     "status": "unmet",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P10",
+     "url": "https://www.karizmamegastore.com/products/apple-airpods-pro-2nd-gen-magsafe-case-usb-c-2023",
+     "read": "https://karizmamegastore.com/api/ucp/mcp (search_catalog: apple airpods pro 2nd gen magsafe case usb c 2023)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T00:18:01+00:00",
+     "sha256": "3f6829d4564fa5fd4239769e9138f0a048223b31449f741806d02746a73ae162"
+    }
+   ],
+   "seller_basis": "Karizma Megastore: Lebanese shop in the reviewed directory (shop metadata: Ghaziyeh, LB)",
+   "downgrades": [
+    "does not meet: USB-C charging case"
+   ],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P1",
+   "variant_id": "67708494086255",
+   "identity": "exact",
+   "identity_reason": "Apple AirPods Pro 2 with the USB-C MagSafe charging case.",
+   "condition": "new",
+   "condition_quote": "Condition New",
+   "condition_obs": "P1",
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2 with USB-C",
+     "status": "met",
+     "evidence_obs": "P1",
+     "quote": "Apple AirPods Pro 2 (USB-C)"
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "evidence_obs": "P1",
+     "quote": "Condition New"
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P9",
+   "variant_id": "5374",
+   "identity": "exact",
+   "identity_reason": "Apple AirPods Pro 2nd Generation listed as Type C.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2 with USB-C",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "Apple AirPods Pro 2nd Generation (Type C)"
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P13",
+   "variant_id": "15223",
+   "identity": "exact",
+   "identity_reason": "Second-generation Apple AirPods Pro with a USB-C MagSafe case.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2",
+     "status": "met",
+     "evidence_obs": "P13",
+     "quote": "Apple AirPods Pro 2nd Gen"
+    },
+    {
+     "requirement": "USB-C charging case",
+     "status": "met",
+     "evidence_obs": "P13",
+     "quote": "MagSafe Charging Case (USB‑C)"
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P4",
+   "variant_id": "apple-airpods-pro-2nd-generation-usb-c",
+   "identity": "exact",
+   "identity_reason": "Exact USB-C model, but out of stock.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P4",
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2 with USB-C",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "Apple AirPods Pro 2 USB-C"
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "NewCondition"
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P12",
+   "variant_id": "104283",
+   "identity": "exact",
+   "identity_reason": "Exact USB-C model, but out of stock.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2 with USB-C",
+     "status": "met",
+     "evidence_obs": "P12",
+     "quote": "AirPods Pro (2nd generation) with MagSafe Charging Case (USB-C)"
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P10",
+   "variant_id": "44416482476221",
+   "identity": "near",
+   "identity_reason": "Excluded: the product specs say Lightning despite the USB-C URL.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Apple AirPods Pro 2",
+     "status": "met",
+     "evidence_obs": "P10",
+     "quote": "Apple AirPods Pro 2"
+    },
+    {
+     "requirement": "USB-C charging case",
+     "status": "unmet",
+     "evidence_obs": "P10",
+     "quote": "Charging Type Lightning Port"
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "Delivery to Zahle",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Search for the second-generation AirPods Pro with the USB-C MagSafe charging case, excluding Lightning listings.",
+   "at_s": 7.9,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "Apple AirPods Pro 2 USB-C"
+    },
+    {
+     "tool": "search",
+     "query": "MTJV3"
+    },
+    {
+     "tool": "search",
+     "query": "AirPods Pro 2 Type C"
+    },
+    {
+     "tool": "search",
+     "query": "AirPods Pro 2nd generation MagSafe USB-C"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check the lowest-priced lead, compare exact alternatives, and verify the connector and condition where the catalog is unclear.",
+   "at_s": 22.1,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://karizmamegastore.com/products/apple-airpods-pro-2nd-gen-magsafe-case-usb-c-2023"
+    },
+    {
+     "tool": "open",
+     "url": "https://www.macrotronics.net/products/apple-airpods-pro-2nd-gen-with-usb-c-magsafe-charging-case-mqd83j"
+    },
+    {
+     "tool": "open",
+     "url": "https://istoreplus.me/products/airpods-pro-2nd-generation"
+    },
+    {
+     "tool": "read",
+     "url": "https://outgeeked.net/products/apple-airpods-pro-2nd-generation",
+     "terms": [
+      "USB-C",
+      "Lightning",
+      "MTJV3",
+      "brand new"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://karizmamegastore.com/products/apple-airpods-pro-2nd-gen-magsafe-case-usb-c-2023",
+     "terms": [
+      "USB-C",
+      "condition",
+      "brand new",
+      "sealed",
+      "open box"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/",
+     "terms": [
+      "brand new",
+      "condition",
+      "sealed",
+      "open box"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "The $180 listing specifies Lightning despite its URL. Check the remaining exact-model leads for USB-C, condition, and stock.",
+   "at_s": 31.6,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://techzone.com.lb/product/airpods-pro-2-usb-c/"
+    },
+    {
+     "tool": "open",
+     "url": "https://beytech.com.lb/product/airpods-pro-2nd-generation/"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "notes": "iSolved IT Solutions has the lowest in-stock listing explicitly marked new. Karizma’s product specs identify Lightning despite the USB-C URL.",
+   "finished": true,
+   "at_s": 85.4
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 2070,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2829,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 3359,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 4788,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 496,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 835,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 855,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "read",
+   "ms": 910,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "read",
+   "ms": 1658,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 2378,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 1060,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 1496,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 6388,
+   "usage": {
+    "actual_usd": "0.0018785",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 3928,
+     "output_tokens": 148,
+     "total_tokens": 4076
+    },
+    "latency_ms": 4187,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 9385,
+   "usage": {
+    "actual_usd": "0.020833",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 9593,
+     "output_tokens": 326,
+     "total_tokens": 9919
+    },
+    "latency_ms": 7089,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 7167,
+   "usage": {
+    "actual_usd": "0.024008",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 11487,
+     "output_tokens": 170,
+     "total_tokens": 11657
+    },
+    "latency_ms": 5039,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "timeout",
+   "ms": 26043,
+   "usage": {
+    "actual_usd": null,
+    "reserved_usd": "0.2900000",
+    "billing": "unknown",
+    "tokens": null,
+    "latency_ms": 23827,
+    "actual_model": null,
+    "serving_provider": null
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 25950,
+   "usage": {
+    "actual_usd": "0.042533",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 12801,
+     "output_tokens": 1694,
+     "total_tokens": 14495
+    },
+    "latency_ms": 23520,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": true
+  }
+ ],
+ "retailer_requests": 22,
+ "seconds": 85.5,
+ "spend": {
+  "settled_usd": "0.0892525",
+  "uncertain_usd": "0.2900000",
+  "model_calls": 5,
+  "ledger_job": "c388-d07-t90-r1-20261201T001738"
+ },
+ "fallback": false,
+ "warnings": [],
+ "prompt_version": "scout-4",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://isolvedit.me/products/apple-airpods-pro-2-usb-c",
+   "shop_id": "isolvedit",
+   "observed_at": "2026-12-01T00:17:49+00:00",
+   "sha256": "0917c2877c0ff5b3a8a32b6ec7ab936ec121bbbddf763712e9cb55b2bc67b4e8",
+   "product": {
+    "shop": "iSolved IT Solutions",
+    "shop_id": "isolvedit",
+    "title": "Apple AirPods Pro 2 (USB-C)",
+    "url": "https://isolvedit.me/products/apple-airpods-pro-2-usb-c",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:17:49+00:00",
+    "variants": [
+     {
+      "variant_id": "67708494086255",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "195.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://isolvedit.me/products/apple-airpods-pro-2-usb-c?variant=67708494086255"
+     }
+    ],
+    "description": "Apple's best-selling noise-cancelling earbuds with the USB-C charging case. Key features Active Noise Cancellation and Transparency mode Apple H2 chip Adaptive Audio and Personalized Spatial Audio MagSafe charging case with USB-C Specifications Brand Apple Category Audio Condition New Buy from iSolved IT Solutions – order online or visit our store in Bourj Hammoud, Beirut, Lebanon.",
+    "extra": {
+     "tags": [
+      "Apple",
+      "Audio",
+      "gift",
+      "isolvedit",
+      "New"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://technodel.net/product/apple-airpods-pro-3-type-c",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:17:49+00:00",
+   "sha256": "02a2d2a59a53925264173791b80ecd4c60f637698711b4a3c1e0d6efd8085724",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Apple AirPods Pro 3 Type C Price in Lebanon | Technodel",
+    "url": "https://technodel.net/product/apple-airpods-pro-3-type-c",
+    "vendor": "Apple",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:17:49+00:00",
+    "variants": [
+     {
+      "variant_id": "AZ-ZW8D7KCP",
+      "title": "Apple AirPods Pro 3 Type C",
+      "options": {},
+      "price": "205.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "AZ-ZW8D7KCP",
+      "url": "https://technodel.net/product/apple-airpods-pro-3-type-c",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Apple AirPods Pro 3 Type C wireless earbuds with a USB-C charging case, offered in new condition for everyday listening on the move."
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/apple-airpods-pro-2nd-generation",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T00:17:49+00:00",
+   "sha256": "b9c8e6c8f03544798b9f5ed6b419a005321005ee96a14a638214726cd6577653",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "Apple AirPods Pro (2nd Generation)",
+    "url": "https://outgeeked.net/products/apple-airpods-pro-2nd-generation",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:17:49+00:00",
+    "variants": [
+     {
+      "variant_id": "47351074783490",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "200.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "OG-STK-049",
+      "url": "https://outgeeked.net/products/apple-airpods-pro-2nd-generation?variant=47351074783490"
+     }
+    ],
+    "description": "Immerse yourself in superior sound quality with the Apple AirPods Pro (2nd Generation). Designed to deliver an unparalleled audio experience, these wireless earbuds feature advanced noise cancellation, adaptive transparency, and personalized spatial audio. Whether you're commuting, working out, or relaxing at home, the AirPods Pro (2nd Generation) provide comfort and convenience with their customizable fit and seamless integration with Apple devices.​ H2 Silicon and Adaptive EQ Personalized Spatial Audio Dynamic Head Tracking ANC Adaptive Transparency Touch Controls MagSafe Support Shop the Apple AirPods Pro (2nd Generation) in Lebanon at OutGeeked. Experience premium sound quality with fast nationwide delivery, cash on delivery, and 10-day returns. The best price for Apple AirPods Pro (2nd Generation) is at OutGeeked.net — your trusted tech store in Beirut, Lebanon. Compare every model and current price in our AirPods Lebanon collection.",
+    "extra": {
+     "tags": [
+      "Earbuds"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/apple-airpods-pro-2-usb-c",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T00:17:49+00:00",
+   "sha256": "f38404e4bca06d29f75b0934c8e821b8f5581bc7b60935bfadbf46ea81c1b969",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "Apple AirPods Pro 2 USB-C Price Lebanon | IT Promax",
+    "url": "https://itpromax.store/en/p/apple-airpods-pro-2-usb-c",
+    "vendor": "Apple",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:17:49+00:00",
+    "variants": [
+     {
+      "variant_id": "apple-airpods-pro-2nd-generation-usb-c",
+      "title": "Apple AirPods Pro 2 USB-C",
+      "options": {},
+      "price": "190.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "OutOfStock",
+      "sku": "apple-airpods-pro-2nd-generation-usb-c",
+      "url": "https://itpromax.store/en/p/apple-airpods-pro-2-usb-c",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Audio Technology. Processor: Apple H2 Chip (Headphones) and Apple U1 Chip (MagSafe Charging Case) Noise Cancellation: Up to 2x more Active Noise Cancellation than the 1st Gen. Transparency Mode: Adaptive Transparency (reduces loud environmental noises in real-time) Adaptive Audio: Seamlessly blends Transparency and ANC based on your environment. Conversation Awareness: Lowers media volume and enhances voices when you start speaking. Spatial Audio: Personalized Spatial Audio with dynamic head tracking. Lossless Audio: Supported specifically with Apple Vision Pro (ultra-low latency) Design & Comfort. Earbuds: In-ear design with a vent system for pressure equalization. Ear Tips: Silicone tips in four sizes (XS, S, M, L) included in the box. Controls: Touch Control on the stem (Swipe up/down for volume; Press for play/pause/mute; Hold for ANC/Transparency) Durability: IP54 rating (Dust, sweat, and water-resistant for both the earbuds and the case) The MagSafe Charging Case (USB-C) Charging Port: USB-C (Allows charging directly from a USB-C iPhone or Mac) Wireless Charging: Compatible with MagSafe, Apple Watch chargers, and Qi-certified chargers. Tracking: Built-in speaker for Find My and a lanyard loop. Precision Finding: Uses the U1 chip for exact location tracking via the Find My app. Battery Life. Single Charge (Listening): Up to 6 hours (with ANC enabled) Single Charge (Talk Time): Up to 4.5 hours. Total Time with Case: Up to 30 hours of listening / 24 hours of talk time. Fas"
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://najemstarcall.com/product/used-apple-airpods-pro-2-usb-c/",
+   "shop_id": "najem_star",
+   "observed_at": "2026-12-01T00:17:49+00:00",
+   "sha256": "7ed5395db9a48e61811e6d2a8ae8a55653f9cdee764ac172b09e717436a1587f",
+   "product": {
+    "shop": "Najem Star Call",
+    "shop_id": "najem_star",
+    "title": "Used Apple Airpods Pro 2 USB-C",
+    "url": "https://najemstarcall.com/product/used-apple-airpods-pro-2-usb-c/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T00:17:49+00:00",
+    "variants": [
+     {
+      "variant_id": "145684",
+      "title": "Used Apple Airpods Pro 2 USB-C",
+      "options": {},
+      "price": "110.00",
+      "compare_at": "130.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://najemstarcall.com/product/used-apple-airpods-pro-2-usb-c/"
+     }
+    ],
+    "description": "Good Condition"
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/switch-apple-airpods-pro-2nd-generation-black",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T00:17:49+00:00",
+   "sha256": "ecdb80ddb0e543583f5d133a16f655629734cdd185df86e63dcfcd15372d6fae",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "SWITCH APPLE AIRPODS PRO 2ND GENERATION",
+    "url": "https://www.classic-phones.com/products/switch-apple-airpods-pro-2nd-generation-black",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:17:49+00:00",
+    "variants": [
+     {
+      "variant_id": "44347924119787",
+      "title": "BLACK",
+      "options": {
+       "Color": "BLACK"
+      },
+      "price": "200.00",
+      "compare_at": "225.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/switch-apple-airpods-pro-2nd-generation-black?variant=44347924119787"
+     }
+    ],
+    "description": "SWITCH APPLE AIRPODS PRO 2ND GENERATION Audio Technology Custom high-excursion Apple driver Custom high dynamic range amplifier Active Noise Cancellation Adaptive Transparency Vent system for pressure equalization Personalized Spatial Audio with dynamic head tracking Adaptive EQ Sensors Dual beamforming microphones Inward-facing microphone Skin-detect sensor Motion-detecting accelerometer Speech-detecting accelerometer Touch control Chip Apple H2 headphone chip Apple U1 chip in MagSafe Charging Case Controls Press once to play, pause, or answer a phone call Press twice to skip forward Press three times to skip back Press and hold to switch between Active Noise Cancellation and Adaptive Transparency Swipe up or down to adjust volume Say “Hey Siri” to do things like play a song, make a call, or get directions Sweat and Water Resistant Sweat and water resistant (IPX4): AirPods Pro and charging case Charging Case Works with MagSafe charger, Apple Watch charger, Qi-certified chargers, or the Lightning connector Battery AirPods Pro Up to 6 hours of listening time with a single charge (up to 5.5 hours with Spatial Audio and Head Tracking enabled) Up to 4.5 hours of talk time with a single charge AirPods Pro with MagSafe Charging Case Up to 30 hours of listening time Up to 24 hours of talk time 5 minutes in the case provides around 1 hour of listening time or around 1 hour of talk time Connectivity Bluetooth 5.3 wireless technology In the Box AirPods Pro MagSafe Charging Case with sp",
+    "extra": {
+     "tags": [
+      "Accessories",
+      "Audio",
+      "Copy",
+      "earbuds",
+      "earphones",
+      "New",
+      "Switch"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://najemstarcall.com/product/used-apple-airpods-pro-2-type-c-3/",
+   "shop_id": "najem_star",
+   "observed_at": "2026-12-01T00:17:49+00:00",
+   "sha256": "082d01de9e066078ad73b376ea12d40245982ff56a664fddb854b0ac4395d607",
+   "product": {
+    "shop": "Najem Star Call",
+    "shop_id": "najem_star",
+    "title": "Used Apple Airpods Pro 2 Type-C",
+    "url": "https://najemstarcall.com/product/used-apple-airpods-pro-2-type-c-3/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T00:17:49+00:00",
+    "variants": [
+     {
+      "variant_id": "143618",
+      "title": "Used Apple Airpods Pro 2 Type-C",
+      "options": {},
+      "price": "110.00",
+      "compare_at": "130.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://najemstarcall.com/product/used-apple-airpods-pro-2-type-c-3/"
+     }
+    ],
+    "description": "Good Condition, Few Scratches On The Left Piece"
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/airpods-pro-3-type-c",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T00:17:50+00:00",
+   "sha256": "2931958040d2eb33d4f09a6bf6b70e3f147dfabfe5ac065e1a95c7978e655415",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Apple Airpods pro 3 type-c",
+    "url": "https://www.classic-phones.com/products/airpods-pro-3-type-c",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:17:50+00:00",
+    "variants": [
+     {
+      "variant_id": "46969649397995",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "210.00",
+      "compare_at": "270.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/airpods-pro-3-type-c?variant=46969649397995"
+     }
+    ],
+    "description": "Apple AirPods Pro 3 Adaptive Audio Tailors Noise Control Multiport Acoustic Design for Deep Bass Apple H2 Chip Algorithms, Bluetooth 5.3 Active Noise Cancellation/Transparency Live Translation & Hearing Aid Functions Personalized Spatial Audio, Adaptive EQ 8 h per Charge, 32 h Playback with Case Heart Rate Sensor Tracks Calories Burned Case is MagSafe Charger Compatible. Brand: Apple Description WORLD’S BEST IN-EAR ACTIVE NOISE CANCELLATION — Removes up to 2x more unwanted noise than AirPods Pro 2* so you can stay fully immersed in the moment.* BREAKTHROUGH AUDIO PERFORMANCE — Experience breathtaking, three-dimensional audio with AirPods Pro 3. A new acoustic architecture delivers transformed bass, detailed clarity so you can hear every instrument, and stunningly vivid vocals. HEART RATE SENSING — Built-in heart rate sensing lets you track your heart rate and calories burned for up to 50 different workout types.* With iPhone, you will have access to the Move ring, step count, and the new Workout Buddy,* powered by Apple Intelligence.* LIVE TRANSLATION — Communicate across language barriers using Live Translation,* enabled by Apple Intelligence.* EXTENDED BATTERY LIFE — Get up to 8 hours of listening time with Active Noise Cancellation on a single charge. Or up to 10 hours in Transparency using the Hearing Aid feature.* SECURE IN-EAR FIT — All-new ear tips, now in five sizes, provide a more secure, personalized fit and better audio performance across the board.* HEARING HEALTH",
+    "extra": {
+     "tags": [
+      "Accessories",
+      "Apple",
+      "Audio",
+      "earbuds",
+      "earphones",
+      "New"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/",
+   "shop_id": "beirutic",
+   "observed_at": "2026-12-01T00:17:51+00:00",
+   "sha256": "6acc03339e8f1ea919a69ab272e50b139ad4e5c5f7eb40f578c4864049443469",
+   "product": {
+    "shop": "Beirutic",
+    "shop_id": "beirutic",
+    "title": "Apple AirPods Pro 2nd Generation (Type C)",
+    "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T00:17:51+00:00",
+    "variants": [
+     {
+      "variant_id": "5374",
+      "title": "Apple AirPods Pro 2nd Generation (Type C)",
+      "options": {},
+      "price": "210.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/"
+     }
+    ],
+    "description": "Features\nCustom high-excursion Apple driver\nCustom high dynamic range amplifier\nActive Noise Cancellation\nAdaptive Transparency\nVent system for pressure equalization\nPersonalized Spatial Audio with dynamic head tracking\nAdaptive EQ\nSensors\nDual beamforming microphones\nInward-facing microphone\nDual optical sensors\nMotion-detecting accelerometer\nSpeech-detecting accelerometer\nSkin-detect sensor\nConnectivity\nBluetooth 5.3\nAccessibility\nLive Listen audio\nHeadphone levels\nHeadphone Accommodations\nConversation Boost\nChipset\nApple H2 headphone chip and Apple U1 chip in MagSafe Charging Case\nBattery Life\nUp to 6 hours of listening time with a single charge (up to 5.5 hours with Spatial Audio and Head Tracking enabled)\nUp to 4.5 hours of talk time with a single charge\nAirPods Pro with MagSafe Charging Case\nUp to 30 hours of listening time\nUp to 24 hours of talk time\nAirPods Pro Dimensions\nHeight: 30.9 mm\nWidth: 21.8 mm\nDepth: 24.0 mm\nWeight: 5.3 grams\nAirPods Pro Case Dimensions\nHeight: 45.2 mm\nWidth: 60.6 mm\nDepth: 21.7 mm\nWeight: 50.8 grams\nWater Resistance\nSweat and water-resistant (IPX4), making them perfect for your active lifestyle."
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://outgeeked.net/products/apple-airpods-pro-2nd-generation",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T00:18:01+00:00",
+   "sha256": "df8ff8de7cc1ed077d636db52170c7b4116bd28842bb39272f0c67e96ffdde35",
+   "excerpt": "Apple AirPods Pro 2 Price in Lebanon | OutGeeked\nSkip to content\nCash on delivery\nall over Lebanon\nFacebook\nX (Twitter)\nInstagram\nTikTok\nSearch\nClear\nMost searched products\nGoogle Pixel 11 Pro XL\nRegular price\nFrom $1,420.00 USD\nSale price\nFrom $1,420.00 USD\nRegular price\nUnit price\n/per\n256GB · 512GB · 1TB · 4 colours\nOnly 2 left\nView details\nChoose your option\nSamsung Galaxy S26 12GB/256GB\nRegular price\n$848.00 USD\nSale price\n$848.00 USD\nRegular price\nUnit price\n/per\n4 colours\nView details\nChoose your option\n-9%\nApple MacBook Pro M5 (14-inch, 2025)\nRegular price\nFrom $1,600.00 USD\nSale price\nFrom $1,600.00 USD\nRegular price\n$1,799.00 USD\nUnit price\n/per\n16GB/512GB–32GB/1TB · 2 colours\nView details\nChoose your option\n-24%\nSoundcore R50i NC\nRegular price\n$25.00 USD\nSale price\n$25.00 USD\nRegular price\n$33.00 USD\nUnit price\n/per\nOnly 3 left\nView details\nChoose your option\nCart\n0\nBuild Your PC\nSmartphones\nShop All\niPhone\nAll iPhones\niPhone 18 Series\nAndroid Phones\nSamsung Galaxy\nHonor\nXiaomi\nRedmi\nPoco\nOppo\nTecno\nInfinix\nRealme\nRedMagic\nMore Phone Brands\nGoogle Pixel\nOnePlus\nNothing\nMotorola\nHuawei\nVivo\nCMF\nHMD\nBudget\nUnder $200$200–500$500–1,000$1,000+\nTop brands\nAppleSamsungXiaomiRedmiGoogleHonor\nAll brands →\nBest sellers\nGoogle\nGoogle Pixel 11 Pro XL\nFrom $1,420.00\nSamsung\nSamsung Galaxy S26 12GB/256GB\n$848.00\nTablets\nShop All\neReaders\nAndroid Tablets\nSamsung Galaxy Tab\nXiaomi\nRedmi\nHonor\nTecno\nHuawei\niPad\niPad\niPad Air\niPad Pro\niPad mini\nBudget\nUnder $300$300–700$700+\nTop br",
+   "quoted": []
+  },
+  {
+   "obs": "P10",
+   "kind": "product",
+   "url": "https://www.karizmamegastore.com/products/apple-airpods-pro-2nd-gen-magsafe-case-usb-c-2023",
+   "shop_id": "karizma",
+   "observed_at": "2026-12-01T00:18:01+00:00",
+   "sha256": "3f6829d4564fa5fd4239769e9138f0a048223b31449f741806d02746a73ae162",
+   "product": {
+    "shop": "Karizma Megastore",
+    "shop_id": "karizma",
+    "title": "Apple AirPods Pro 2",
+    "url": "https://www.karizmamegastore.com/products/apple-airpods-pro-2nd-gen-magsafe-case-usb-c-2023",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:18:01+00:00",
+    "variants": [
+     {
+      "variant_id": "44416482476221",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "180.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/apple-airpods-pro-2nd-gen-magsafe-case-usb-c-2023?variant=44416482476221"
+     }
+    ],
+    "description": "Charging Type Lightning Port Color Name White Connection Type True Wireless Average Battery Life 16hrs - 24hrs Usage Type Business (Call/work) Audio Jack Lightning Port Audio Headphone Type In-Ear Charging Case Type Wireless Earplug Type Earbuds Features Active Noise Cancellation, Bluetooth, Volume Control, Voice Assistant, Earhook Model Number MQD83ZP/A, MQD83ZA/A, MQD83AM/A, MQD83ZE/A, MQD83ZM/A, MQD83J/A , MQD83LZ/A, MQD83TY/A Model Name Airpods Pro 2",
+    "extra": {
+     "tags": [
+      "Apple",
+      "apple-accessories",
+      "Headphones"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "T2",
+   "kind": "page",
+   "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/",
+   "shop_id": "beirutic",
+   "observed_at": "2026-12-01T00:18:02+00:00",
+   "sha256": "cbfb2c20f15b2ec3557aee8c9d417f2c0293065d1aee483c5c8356cb83bc46ab",
+   "excerpt": "Apple AirPods Pro 2nd Generation (Type C) - Beirutic\nSkip to content\nHome\nShop\nAbout\nMy account\nPolicies\nTerms & Conditions\nPrivacy Policy\nRefund Policy\nTerms of service\nShipping Policy\nCancellation & Exchange\nContact\n0\nToggle website search\n0\nSelected:\nApple AirPods Pro 2nd…\n$210\nApple AirPods Pro 2nd Generation (Type C) quantity\nAdd to cart\nApple AirPods Pro 2nd Generation (Type C)\nHome>\nShop>\nApple AirPods Pro 2nd Generation (Type C)\nApple AirPods Pro 2nd Generation (Type C)\n$210\nFeatures\nCustom high-excursion Apple driver\nCustom high dynamic range amplifier\nActive Noise Cancellation\nAdaptive Transparency\nVent system for pressure equalization\nPersonalized Spatial Audio with dynamic head tracking\nAdaptive EQ\nSensors\nDual beamforming microphones\nInward-facing microphone\nDual optical sensors\nMotion-detecting accelerometer\nSpeech-detecting accelerometer\nSkin-detect sensor\nConnectivity\nBluetooth 5.3\nAccessibility\nLive Listen audio\nHeadphone levels\nHeadphone Accommodations\nConversation Boost\nChipset\nApple H2 headphone chip and Apple U1 chip in MagSafe Charging Case\nBattery Life\nUp to 6 hours of listening time with a single charge (up to 5.5 hours with Spatial Audio and Head Tracking enabled)\nUp to 4.5 hours of talk time with a single charge\nAirPods Pro with MagSafe Charging Case\nUp to 30 hours of listening time\nUp to 24 hours of talk time\nAirPods Pro Dimensions\nHeight: 30.9 mm\nWidth: 21.8 mm\nDepth: 24.0 mm\nWeight: 5.3 grams\nAirPods Pro Case Dimensions\nHeight: 45.2 mm\nWidth: 60.6",
+   "quoted": []
+  },
+  {
+   "obs": "P11",
+   "kind": "product",
+   "url": "https://istoreplus.me/products/airpods-pro-2nd-generation",
+   "shop_id": "istore_plus",
+   "observed_at": "2026-12-01T00:18:03+00:00",
+   "sha256": "5ccf502bd2d38b7c8a852cb4c76f5750dfb1bb8161e117b0682625bb319948b7",
+   "product": {
+    "shop": "iStore Plus",
+    "shop_id": "istore_plus",
+    "title": "Apple AirPods Pro 2nd Generation",
+    "url": "https://istoreplus.me/products/airpods-pro-2nd-generation",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:18:03+00:00",
+    "variants": [
+     {
+      "variant_id": "46273359053015",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "205.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/airpods-pro-2nd-generation?variant=46273359053015"
+     }
+    ],
+    "description": "Apple AirPods Pro 2nd Generation with MagSafe Charging Case Active Noise Cancellation | Adaptive Transparency | Personalized Spatial Audio*Next-Level Sound. Silence Redefined.* The Apple AirPods Pro (2nd Gen) deliver industry-leading Active Noise Cancellation (ANC), immersive Spatial Audio, and a customizable fit—all powered by the revolutionary Apple H2 chip. Experience crisper highs, richer bass, and up to 2x better noise cancellation than the 1st Gen. With 6+ hours of battery life (ANC on) and 30+ hours with the MagSafe case, these earbuds are built for all-day comfort and premium sound. ✨ Key Features 🔇 Advanced Noise Control Active Noise Cancellation (ANC) 2x stronger than previous gen. Adaptive Transparency Mode – Lets in outside sound when needed (e.g., traffic, announcements). Customizable Noise Control – Adjust ANC/Transparency via Siri or touch controls. 🎵 Studio-Quality Audio Apple H2 Chip – Smarter noise cancellation & deeper bass. Personalized Spatial Audio – Dynamic head tracking for immersive sound (iOS 16+). Adaptive EQ – Fine-tunes music to your ear’s shape in real time. ⚡ Smarter Controls & Connectivity Touch Controls – Swipe for volume, press to play/pause/switch modes. \"Hey Siri\" Hands-Free – Instant voice commands without touching your iPhone. Precision Finding (U1 Chip) – Locate your AirPods via Find My with directional guidance. 💦 Sweat & Water Resistant IPX4 Rating – Resists sweat and splashes (perfect for workouts). 4 Ear Tip Sizes (XS → L) – Secure, ",
+    "extra": {
+     "tags": [
+      "Apple",
+      "Earphones"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P12",
+   "kind": "product",
+   "url": "https://beytech.com.lb/product/airpods-pro-2nd-generation/",
+   "shop_id": "beytech",
+   "observed_at": "2026-12-01T00:18:11+00:00",
+   "sha256": "3fe2eb26084c472bc491bf93e593d6ed5dbcd281a4f6c6f1cf2c35bad6be5a0d",
+   "product": {
+    "shop": "Beytech",
+    "shop_id": "beytech",
+    "title": "AirPods Pro (2nd generation)",
+    "url": "https://beytech.com.lb/product/airpods-pro-2nd-generation/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T00:18:11+00:00",
+    "variants": [
+     {
+      "variant_id": "104283",
+      "title": "AirPods Pro (2nd generation)",
+      "options": {},
+      "price": "175.00",
+      "compare_at": "219.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "APPLEAIRPODPRO2TYPEC",
+      "url": "https://beytech.com.lb/product/airpods-pro-2nd-generation/"
+     }
+    ],
+    "description": "AirPods Pro (2nd generation) with MagSafe Charging Case (USB C)\nOverview\nRebuilt from the sound up\nAirPods Pro (2nd generation) with MagSafe Charging Case (USB-C) deliver up to 2x more Active Noise Cancellation than the previous generation,¹ with Transparency mode that enables you to hear the world around you. All-new Adaptive Audio that dynamically tailors noise control to your environment.¹⁶ Conversation Awareness helps lower media volume and enhance the voices in front of you while you’re interacting with others.¹⁶ A single charge delivers up to 6 hours of battery life.⁷ And Touch control lets you easily adjust volume with a swipe. The MagSafe Charging Case¹⁷ is a marvel on its own with Precision Finding,¹⁵ built-in speaker, and lanyard loop.˄\nSuperior audio quality\nThe upgraded H2 chip powers smarter noise cancellation and three-dimensional sound. Adaptive EQ tunes music to your ears in real time to deliver crisp, clean high notes and deep, rich bass in stunning clarity. AirPods Pro when paired with Apple Vision Pro deliver Lossless Audio with ultra-low latency, for an unprecedented sound experience. Communicating at industry-shattering speed and unlocking a revolutionary new format rendering pure, uncompressed sound in real time.\nIntelligent sound\nActive Noise Cancellation removes twice as much unwanted noise, so nothing interrupts your listening during a commute and when you need to focus. Transparency mode reduces and adjusts down the intensity of loud noises at 48,000",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Apple"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "P13",
+   "kind": "product",
+   "url": "https://techzone.com.lb/product/airpods-pro-2-usb-c/",
+   "shop_id": "tech_zone",
+   "observed_at": "2026-12-01T00:18:12+00:00",
+   "sha256": "50a4fe29f33fa55a3d0c8c8924380843f24d00705288499a6dc1daa7419455e7",
+   "product": {
+    "shop": "Tech Zone",
+    "shop_id": "tech_zone",
+    "title": "Apple AirPods Pro 2nd Gen with MagSafe Charging Case",
+    "url": "https://techzone.com.lb/product/airpods-pro-2-usb-c/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T00:18:12+00:00",
+    "variants": [
+     {
+      "variant_id": "15223",
+      "title": "Apple AirPods Pro 2nd Gen with MagSafe Charging Case",
+      "options": {},
+      "price": "225.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MTJV3",
+      "url": "https://techzone.com.lb/product/airpods-pro-2-usb-c/"
+     }
+    ],
+    "description": "Audio Technology\nCustom high-excursion Apple driver\nCustom high dynamic range amplifier\nPro-level Active Noise Cancellation\nAdaptive Audio\nTransparency mode\nConversation Awareness\nVoice Isolation\nPersonalized Volume\nLoud Sound Reduction\nPersonalized Spatial Audio with dynamic head tracking\nAdaptive EQ\nVent system for pressure equalization\nHearing Health\nHearing Test\nHearing Aid\nHearing Protection\nSensors\nDual beamforming microphones\nInward-facing microphone\nSkin-detect sensor\nMotion-detecting accelerometer\nSpeech-detecting accelerometer\nTouch control\nChip\nApple H2 headphone chip\nApple U1 chip in MagSafe Charging Case (USB‑C)\nControls\nPress once to play or pause media\nPress once to answer a call or mute or unmute\nPress twice to end a call\nPress twice to skip forward\nPress three times to skip back\nPress and hold to switch between listening modes\nSwipe up or down to adjust volume\nSay just “Siri”or “Hey Siri” to do things like play a song, make a call, or get directions\nSiri interactions\nDust, Sweat, and Water Resistant\nDust, sweat, and water resistant (IP54): AirPods Pro and charging case\nSize and Weight (Each)\n0.86 inch (21.8 mm)1.22 inches\n(30.9 mm)\nHeight: 1.22 inches (30.9 mm)\nWidth: 0.86 inch (21.8 mm)\nDepth: 0.94 inch (24.0 mm)\nWeight: 0.19 ounce (5.3 grams)\n2.39 inches (60.6 mm)\n1.78 inches\n(45.2 mm)\n0.85 inch (21.7 mm)\nHeight: 1.78 inches (45.2 mm)\nWidth: 2.39 inches (60.6 mm)\nDepth: 0.85 inch (21.7 mm)\nWeight: 1.79 ounces (50.8 grams)\nCharging Case\nWorks with MagSafe ch",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Apple"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "AirPods Pro 2nd generation MagSafe USB-C",
+   "seconds": 1.91,
+   "local_s": 1.87,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.34
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "beirutic",
+     "title": "Apple AirPods Pro 2nd Generation (Type C)",
+     "price": "210.00",
+     "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Apple AirPods Pro 2 USB-C Price Lebanon | IT Promax",
+     "price": "190.00",
+     "url": "https://itpromax.store/en/p/apple-airpods-pro-2-usb-c"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple AirPods Pro (2nd Generation)",
+     "price": "200.00",
+     "url": "https://outgeeked.net/products/apple-airpods-pro-2nd-generation"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "SWITCH APPLE AIRPODS PRO 2ND GENERATION",
+     "price": "200.00",
+     "url": "https://classic-phones.com/products/switch-apple-airpods-pro-2nd-generation-black"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple AirPods Pro 2nd Generation",
+     "price": "205.00",
+     "url": "https://istoreplus.me/products/airpods-pro-2nd-generation"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Apple AirPods Pro 2nd Generation",
+     "price": "215.00",
+     "url": "https://kaystore.com/product/airpods-pro-2nd-generation/"
+    },
+    {
+     "shop": "beytech",
+     "title": "AirPods Pro (2nd generation)",
+     "price": "175.00",
+     "url": "https://beytech.com.lb/product/airpods-pro-2nd-generation/"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Bala Bangles (0.45kg) + AirPods Max (2nd Generation)",
+     "price": "593.00",
+     "url": "https://abedtahan.com/products/bala-bangles-0-45kg-airpods-max-2nd-generation"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Apple AirPods Pro 2nd Gen with USB‑C MagSafe Charging Case MTJV3LL/A",
+     "price": "190.00",
+     "url": "https://www.macrotronics.net/products/apple-airpods-pro-2nd-gen-with-usb-c-magsafe-charging-case-mqd83j"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple AirPods Pro 2 (USB-C)",
+     "price": "195.00",
+     "url": "https://isolvedit.me/products/apple-airpods-pro-2-usb-c"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Used Apple Airpods Pro 2 USB-C",
+     "price": "110.00",
+     "url": "https://najemstarcall.com/product/used-apple-airpods-pro-2-usb-c/"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple Airpods Pro (3rd Generation) | ITWorks Lebanon",
+     "price": "317.00",
+     "url": "https://shop.itworkslb.net/products/apple-airpods-pro-3rd-generation-976137"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple TV Remote (3rd Generation) USB-C MW5F3",
+     "price": "75.00",
+     "url": "https://technodel.net/product/apple-apple-tv-remote-3rd-generation-usb-c-mw5f3"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Amazon Echo, 2nd Generation, Smart Speaker with Alexa and Dolby Processing",
+     "price": "78.00",
+     "url": "https://mobileleb.com/products/amazon-echo-2nd-generation-smart-speaker-with-alexa-and-dolby-processing"
+    },
+    {
+     "shop": "martix",
+     "title": "Apple Pencil (2nd Generation) | — Martix Stores Lebanon",
+     "price": "90.00",
+     "url": "https://martixstores.com/products/apple-pencil-2nd-generation"
+    }
+   ]
+  },
+  {
+   "query": "Apple AirPods Pro 2 USB-C",
+   "seconds": 1.95,
+   "local_s": 1.91,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.58
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "isolvedit",
+     "title": "Apple AirPods Pro 2 (USB-C)",
+     "price": "195.00",
+     "url": "https://isolvedit.me/products/apple-airpods-pro-2-usb-c"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Used Apple Airpods Pro 2 USB-C",
+     "price": "110.00",
+     "url": "https://najemstarcall.com/product/used-apple-airpods-pro-2-usb-c/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Apple AirPods Pro 2 USB-C Price Lebanon | IT Promax",
+     "price": "190.00",
+     "url": "https://itpromax.store/en/p/apple-airpods-pro-2-usb-c"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Apple AirPods max 2 (2024) USB-C",
+     "price": "460.00",
+     "url": "https://classic-phones.com/products/apple-airpods-max-2-2024"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple AirPods Max USB-C | ITWorks Lebanon",
+     "price": "470.00",
+     "url": "https://shop.itworkslb.net/products/apple-airpods-max-usb-c-815651"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple Airpods Max (2024) | Leading Over-Ear Headset With Spatial Audio, ANC, Los",
+     "price": "485.00",
+     "url": "https://outgeeked.net/products/apple-airpods-max-2024"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Apple AirPods Max USB-C 2024 | Lebanon | 961Souq",
+     "price": "496.00",
+     "url": "https://961souq.com/products/apple-airpods-max-2024-usb-c"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple AirPods Max USB-C",
+     "price": "499.00",
+     "url": "https://istoreplus.me/products/apple-airpods-max-usb-c"
+    },
+    {
+     "shop": "m2",
+     "title": "Apple AirPods Max (USB-C)",
+     "price": "515.00",
+     "url": "https://www.m2.com.lb/shop/audio-display/headphones-earphones/noise-cancelling-audio/apple-airpods-max-usb-c/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple AirPods Pro 3 Type C",
+     "price": "205.00",
+     "url": "https://technodel.net/product/apple-airpods-pro-3-type-c"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple AirPods Pro 2nd Generation (Type C)",
+     "price": "210.00",
+     "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/"
+    },
+    {
+     "shop": "karizma",
+     "title": "Apple AirPods Pro 2",
+     "price": "180.00",
+     "url": "https://karizmamegastore.com/products/apple-airpods-pro-2nd-gen-magsafe-case-usb-c-2023"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "HP Series 5 Pro 27’’ QHD USB-C Conferencing Monitor 527pm| | IPS Technology | 1m",
+     "price": "800.00",
+     "url": "https://techzone.com.lb/product/hp-series-5-pro-27-qhd-usb-c-conferencing-monitor-527pm-ips-technology-1ms-gtg-response-time-100hz-resolution2560x1440-swivel-pivot-height-adjust-webcam-microphone1-hd/"
+    },
+    {
+     "shop": "electroslab",
+     "title": "UGREEN 2in1 USB C to 3.5mm Headphone & USB-C Charging Port for iPhones, Switch 2",
+     "price": "19.80",
+     "url": "https://electroslab.com/products/ugreen-2in1-usb-c-to-3-5mm-headphone-usb-c-charging-port-for-iphones-switch-2-samsung-galaxy-ipad-pro-air-cm721-25837"
+    },
+    {
+     "shop": "ifixlb",
+     "title": "Original Used Charging / DC-In / USB-C Board for MacBook Pro 13 A2289 (2020 Inte",
+     "price": "30.00",
+     "url": "https://ifixlb.com/product/a2289-charge-board-original-used/"
+    }
+   ]
+  },
+  {
+   "query": "AirPods Pro 2 Type C",
+   "seconds": 1.99,
+   "local_s": 1.81,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.94
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "najem_star",
+     "title": "Used Apple Airpods Pro 2 Type-C",
+     "price": "110.00",
+     "url": "https://najemstarcall.com/product/used-apple-airpods-pro-2-type-c-3/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple AirPods Pro 3 Type C",
+     "price": "205.00",
+     "url": "https://technodel.net/product/apple-airpods-pro-3-type-c"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Apple Airpods pro 3 type-c",
+     "price": "210.00",
+     "url": "https://classic-phones.com/products/airpods-pro-3-type-c"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple AirPods Pro 2nd Generation (Type C)",
+     "price": "210.00",
+     "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple AirPods Pro 2 (USB-C)",
+     "price": "195.00",
+     "url": "https://isolvedit.me/products/apple-airpods-pro-2-usb-c"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Apple AirPods Pro 2 USB-C Price Lebanon | IT Promax",
+     "price": "190.00",
+     "url": "https://itpromax.store/en/p/apple-airpods-pro-2-usb-c"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "AirPods Pro 2 Copy – Best Wireless ANC Earbuds with Spatial Audio",
+     "price": "15.00",
+     "url": "https://www.lebanonstores.com/shop-1/next-gen-airpods-pro-2-replica-advanced-anc-personalized-spatial-audio"
+    },
+    {
+     "shop": "corex",
+     "title": "Airpods pro2 LCD Display",
+     "price": "18.00",
+     "url": "https://corexlb.net/products/airpods-pro2-lcd-display"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Elago premiere pack number 2 for airpods pro | Lebanon | 961Souq",
+     "price": "19.00",
+     "url": "https://961souq.com/products/elago-premiere-pack-number-2-for-airpods-pro-black"
+    },
+    {
+     "shop": "karizma",
+     "title": "Apple AirPods Pro 2",
+     "price": "180.00",
+     "url": "https://karizmamegastore.com/products/apple-airpods-pro-2nd-gen-magsafe-case-usb-c-2023"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Sanyo 2 IN 1 USB Type-C to VGA and HDMI With Audio CB37",
+     "price": "15.00",
+     "url": "https://mobileleb.com/products/sanyo-2-in-1-usb-type-c-to-vga-and-hdmi-with-audio-cb37"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "2 Microphone with a Type-C Input K9",
+     "price": "15.00",
+     "url": "https://techzone.com.lb/product/2-microphone-with-a-typec-input-k9/"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Lexar Portable SSD 1TB USB 3.2 Gen 2 Type C SL300",
+     "price": "155.00",
+     "url": "https://electroslab.com/products/lexar-portable-ssd-1tb-usb-3-2-gen-2-type-c-sl300"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Kingston DataTraveler Max 256GB USB 3.2 Gen 2 Type-C Flash Drive",
+     "price": "39.99",
+     "url": "https://outgeeked.net/products/kingston-datatraveler-max-256gb-usb-3-2-gen-2-type-c-flash-drive"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "ASUS ROG STRIX Z890-A GAMING WIFI Z890 LGA 1851 ATX Motherboard, Intel® Core™ Ul",
+     "price": "457.96",
+     "url": "https://www.zaytounsolutions.com/store/products/09c6f463-a0e6-499c-91c1-e607952af622"
+    }
+   ]
+  },
+  {
+   "query": "MTJV3",
+   "seconds": 2.07,
+   "local_s": 1.56,
+   "slowest_live": [
+    [
+     "phonefinity",
+     2.01
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "macrotronics",
+     "title": "Apple AirPods Pro 2nd Gen with USB‑C MagSafe Charging Case MTJV3LL/A",
+     "price": "190.00",
+     "url": "https://www.macrotronics.net/products/apple-airpods-pro-2nd-gen-with-usb-c-magsafe-charging-case-mqd83j"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "Apple AirPods Pro 2nd Gen with MagSafe Charging Case",
+     "price": "225.00",
+     "url": "https://techzone.com.lb/product/airpods-pro-2-usb-c/"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261130T105604Z-20de33",
+  "pinned_run": "20261130T105604Z-20de33",
+  "runs": [
+   "20261130T105604Z-20de33"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T00:19:04+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+    "search": "catalog"
+   },
+   "outgeeked": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 29.3,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "catalog"
+   },
+   "kaystore": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+    "search": "catalog"
+   },
+   "najem_star": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+    "search": "catalog"
+   },
+   "technodel": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.5,
+    "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.3,
+    "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.2,
+    "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.5,
+    "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+    "search": "catalog"
+   },
+   "compuline": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "44eff469b9f072e16bb3f2d763a21c9c7cd019402c8d18402f8ebf8b8e381185",
+    "search": "catalog"
+   },
+   "dr_pc": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "f61b446fa8ccf7a1ef9d729493a1e779d5f5041522ddc96f6a9adf9ef84e6f59",
+    "search": "catalog"
+   },
+   "gamma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "eb8de2f9eb909e4e53d4d2681eeffe3574ba6819c91d1e77c1266cf48de7f148",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "c0bb2857bed1b3f0571a2fbbc74cac5f7ef4f9936ea37a16d62180b99be49098",
+    "search": "catalog"
+   },
+   "beirutic": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "2cd5ff9c6dd6a9ede3ecfaf8bbcaab43b7ddee93d4cb6581fd1fffcfd40b08f0",
+    "search": "catalog"
+   },
+   "afif_itani": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "10c7aa78ed9e4fe63351c73488b46230f5dbcf4ef29942399f6a73b51e006037",
+    "search": "catalog"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "693df833646d02de778b1d290ddbfb8f20f9e28a19da54bf3820605a89e8049b",
+    "search": "catalog"
+   },
+   "expert_mobile": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "8a6fbff6cf2a43b7c3f3aa9a87fbdf3cb6a1870e363df8134d38e33d9e813f27",
+    "search": "catalog"
+   }
+  },
+  "no_fresh": [
+   "phonefinity"
+  ],
+  "trial_skipped": [
+   "adkom",
+   "antoine_online",
+   "drs_vision",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "hamdan_electronics",
+   "laptops_king",
+   "lordcell",
+   "mobile_x",
+   "phonehub"
+  ],
+  "snapshot": {
+   "action": "fetched",
+   "reason": "catalogue run 20261130T105604Z-20de33 requested",
+   "run_id": "20261130T105604Z-20de33",
+   "shops": 48,
+   "rows": 223789,
+   "priced": 124306,
+   "runs": 1
+  }
+ },
+ "arm": "A",
+ "scope": "listed",
+ "search": "catalogue",
+ "limits": {
+  "level": 90,
+  "research_until_s": 46.5,
+  "final_by_s": 69.0
+ },
+ "repeat": 1
+}

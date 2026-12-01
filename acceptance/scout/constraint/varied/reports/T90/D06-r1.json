@@ -1,0 +1,2134 @@
+{
+ "run_id": "c388-d06-t90-r1-20261201T000149",
+ "request": {
+  "id": "D06",
+  "text": "Where can I pick up a new 27-inch 4K monitor for photo editing around $300 in Beirut?",
+  "mode": "pickup",
+  "destination": "Beirut",
+  "category": "monitor",
+  "run_id": "c388-d06-t90-r1-20261201T000149"
+ },
+ "status": "offers",
+ "message": "I’d start with Technodel in Badaro, Beirut. Both monitors below are listed as new and in stock online, but pickup and branch stock are unconfirmed.\n• LG 27US550 — $280.50 at Technodel. My first pick: the 27-inch 4K IPS screen gives you room to inspect detail while editing. The listing doesn’t specify color gamut.\n• Samsung S80UA — $314.00 at Technodel. It’s $14 over your target; the extra gets you USB-C and a height-adjustable stand. The listing doesn’t specify color gamut either.\n• Color-focused alternative: MSI Modern MD271UL — $300.00 at Compuline. The listing specifies 95% Adobe RGB and 99% DCI-P3, but it doesn’t state the condition, so I couldn’t verify it’s new, and I couldn’t confirm Beirut pickup.\nAsk Technodel to confirm the exact model is available for pickup in Badaro before heading over. These are listed prices before delivery and VAT.\nTechnodel: Samsung 27\" S27A804UJN S80UA 4K UHD Monitor Flat, Black is USD 314.00, USD 14.00 above your budget of around USD 300.00.\nI couldn't verify these are new; the shop doesn't say: Compuline.\nSearched live: no fresh catalogue for Phonefinity.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Technodel",
+   "shop_id": "technodel",
+   "title": "LG 27US550 27\" 4K UHD (3840×2160) UltraFine IPS Monitor",
+   "variant": "LG 27US550 27\" 4K UHD (3840×2160) UltraFine IPS Monitor",
+   "url": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor",
+   "price": "280.50",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "A 27-inch 4K IPS panel for inspecting fine details while editing.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "pickup branch stock is not confirmed (online stock only)"
+   ],
+   "requirements": [
+    {
+     "requirement": "27-inch 4K display",
+     "status": "met",
+     "quote": "27-inch 4K UHD IPS monitor",
+     "obs": "P9",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "quote": "NewCondition",
+     "obs": "P9",
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Pickup in Beirut",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P9",
+     "url": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor",
+     "read": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T00:02:10+00:00",
+     "sha256": "9ca4807751e5fb1a40174414004e6bbaaba8e5437596ff8b5112906567202d06"
+    }
+   ],
+   "seller_basis": "Technodel: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Compuline",
+   "shop_id": "compuline",
+   "title": "MSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR | Compuline Computers & Parts",
+   "variant": "MSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR",
+   "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor",
+   "price": "300.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Published Adobe RGB and DCI-P3 gamut figures make it easier to assess for color work.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "pickup branch stock is not confirmed (online stock only)"
+   ],
+   "requirements": [
+    {
+     "requirement": "27-inch 4K display",
+     "status": "met",
+     "quote": "27″, 4K (3840 x 2160)",
+     "obs": "P10",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Pickup in Beirut",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Published color gamut for photo editing",
+     "status": "met",
+     "quote": "95% Adobe RGB, 99% DCI-P3",
+     "obs": "T7",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P10",
+     "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor",
+     "read": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T00:02:11+00:00",
+     "sha256": "470f6eb49002b9870ca421c46092a279836710902d7636239c8f1f87d831ad4d"
+    }
+   ],
+   "seller_basis": "Compuline: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Technodel",
+   "shop_id": "technodel",
+   "title": "Samsung 27\" S27A804UJN S80UA 4K UHD Monitor Flat, Black",
+   "variant": "Samsung 27\" S27A804UJN | S80UA 4K UHD Monitor | Flat | Black | IPS Technology | 5ms Response Time | Resolution: 3840x2160 | 60 Hz | Contrast Ratio:1000:1 | VESA mount 100x100 mm | Tilt| Swivel| Pivot|",
+   "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra",
+   "price": "314.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "A 4K IPS screen with USB-C and an adjustable stand for an editing desk.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "pickup branch stock is not confirmed (online stock only)"
+   ],
+   "requirements": [
+    {
+     "requirement": "27-inch 4K display",
+     "status": "met",
+     "quote": "27-inch 4K UHD monitor with IPS panel",
+     "obs": "P12",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "quote": "NewCondition",
+     "obs": "P12",
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Pickup in Beirut",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P12",
+     "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra",
+     "read": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T00:02:24+00:00",
+     "sha256": "1a66b652651b75571cb4b987d48baedb190af03ef6bbded4fac35946ff0b2255"
+    }
+   ],
+   "seller_basis": "Technodel: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P9",
+   "variant_id": "HA-73Q1PCRA",
+   "identity": "exact",
+   "identity_reason": "A 27-inch 4K IPS panel for inspecting fine details while editing.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P9",
+   "requirements": [
+    {
+     "requirement": "27-inch 4K display",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "27-inch 4K UHD IPS monitor"
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "NewCondition"
+    },
+    {
+     "requirement": "Pickup in Beirut",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P12",
+   "variant_id": "RK-X9QR2XXZ",
+   "identity": "exact",
+   "identity_reason": "A 4K IPS screen with USB-C and an adjustable stand for an editing desk.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P12",
+   "requirements": [
+    {
+     "requirement": "27-inch 4K display",
+     "status": "met",
+     "evidence_obs": "P12",
+     "quote": "27-inch 4K UHD monitor with IPS panel"
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "evidence_obs": "P12",
+     "quote": "NewCondition"
+    },
+    {
+     "requirement": "Pickup in Beirut",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P10",
+   "variant_id": "1842-CCOMP-MONITOR-MODERN MD271UL-01",
+   "identity": "exact",
+   "identity_reason": "Published Adobe RGB and DCI-P3 gamut figures make it easier to assess for color work.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "27-inch 4K display",
+     "status": "met",
+     "evidence_obs": "P10",
+     "quote": "27″, 4K (3840 x 2160)"
+    },
+    {
+     "requirement": "New condition",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "Pickup in Beirut",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "Published color gamut for photo editing",
+     "status": "met",
+     "evidence_obs": "T7",
+     "quote": "95% Adobe RGB, 99% DCI-P3"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Search for 27-inch UHD IPS models suited to photo editing, with attention to color coverage and Beirut pickup.",
+   "at_s": 9.3,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "LG 27UP650"
+    },
+    {
+     "tool": "search",
+     "query": "Dell S2725QS"
+    },
+    {
+     "tool": "search",
+     "query": "ASUS ProArt PA279CV"
+    },
+    {
+     "tool": "search",
+     "query": "Samsung ViewFinity S8 27 4K"
+    },
+    {
+     "tool": "search",
+     "query": "27 4K IPS monitor"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check the MSI, LG and Samsung offers for photo-editing specs and new condition, and look up pickup addresses for promising shops.",
+   "at_s": 21.1,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor"
+    },
+    {
+     "tool": "open",
+     "url": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor"
+    },
+    {
+     "tool": "open",
+     "url": "https://store.as.com.lb/product/samsung-s80ua-monitor-27-4k-uhd-60hz"
+    },
+    {
+     "tool": "shop_info",
+     "shop_ids": [
+      "compuline"
+     ]
+    },
+    {
+     "tool": "shop_info",
+     "shop_ids": [
+      "technodel"
+     ]
+    },
+    {
+     "tool": "shop_info",
+     "shop_ids": [
+      "souq_961"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "Check branch details and the product pages for color coverage and condition.",
+   "at_s": 33.1,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://technodel.net/locations",
+     "terms": [
+      "Badaro",
+      "pickup",
+      "Beirut"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor",
+     "terms": [
+      "sRGB",
+      "DCI-P3",
+      "color gamut",
+      "pickup"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://technodel.net/product/viewsonic-va2730-4k-hd-27-4k-uhd-ips-business-monitor-mvn8h9df",
+     "terms": [
+      "sRGB",
+      "color gamut",
+      "pickup"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://961souq.com/contact",
+     "terms": [
+      "Beirut",
+      "pickup",
+      "address",
+      "branch"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor",
+     "terms": [
+      "sRGB",
+      "DCI-P3",
+      "brand new",
+      "pickup",
+      "Beirut"
+     ]
+    },
+    {
+     "tool": "open",
+     "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "notes": "Verify pickup locations for the strongest offers and check the Samsung listing for color specifications.",
+   "at_s": 42.2,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://compuline-lb.com/en/page/contact",
+     "terms": [
+      "Beirut",
+      "address",
+      "pickup",
+      "Lebanon"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://technodel.net/contact",
+     "terms": [
+      "Badaro",
+      "pickup",
+      "street"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra",
+     "terms": [
+      "sRGB",
+      "DCI-P3",
+      "gamut",
+      "USB-C"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "notes": "Technodel’s Badaro branch is verified; pickup and branch stock are not. Compuline’s MSI listing has the clearest color-gamut specs, but neither new condition nor Beirut pickup was verified.",
+   "at_s": 68.3,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 1707,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2056,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2188,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2679,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2851,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 226,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "shop_info",
+   "ms": 479,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 646,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "shop_info",
+   "ms": 1294,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "shop_info",
+   "ms": 1438,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 1596,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 112,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 166,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 197,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 682,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 988,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 1397,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 122,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 171,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 606,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 7837,
+   "usage": {
+    "actual_usd": "0.005153",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 3929,
+     "output_tokens": 174,
+     "total_tokens": 4103
+    },
+    "latency_ms": 5462,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 8891,
+   "usage": {
+    "actual_usd": "0.0295105",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 13200,
+     "output_tokens": 292,
+     "total_tokens": 13492
+    },
+    "latency_ms": 6446,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 10379,
+   "usage": {
+    "actual_usd": "0.0371055",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 15846,
+     "output_tokens": 390,
+     "total_tokens": 16236
+    },
+    "latency_ms": 7635,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 7750,
+   "usage": {
+    "actual_usd": "0.0476755",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 20622,
+     "output_tokens": 253,
+     "total_tokens": 20875
+    },
+    "latency_ms": 5433,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 5,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 25098,
+   "usage": {
+    "actual_usd": "0.0617955",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 22218,
+     "output_tokens": 1266,
+     "total_tokens": 23484
+    },
+    "latency_ms": 22758,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": true
+  }
+ ],
+ "retailer_requests": 30,
+ "seconds": 68.3,
+ "spend": {
+  "settled_usd": "0.1812400",
+  "uncertain_usd": "0",
+  "model_calls": 5,
+  "ledger_job": "c388-d06-t90-r1-20261201T000149"
+ },
+ "fallback": false,
+ "warnings": [],
+ "prompt_version": "scout-4",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://shop.itworkslb.net/products/dell-s2725qs-777285",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T00:02:00+00:00",
+   "sha256": "453b9be1485f93e6a9703be6febaf88c8a9bb0209a4d48b34f1c7b9b3e06ebd1",
+   "product": {
+    "shop": "ITWorks Lebanon",
+    "shop_id": "itworks",
+    "title": "Dell S2725QS | ITWorks Lebanon",
+    "url": "https://shop.itworkslb.net/products/dell-s2725qs-777285",
+    "vendor": "Dell",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:00+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "Dell S2725QS",
+      "options": {},
+      "price": "421.80",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "OutOfStock",
+      "sku": null,
+      "url": "https://shop.itworkslb.net/products/dell-s2725qs-777285",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Dell S2725QS is a general accessory that can be paired with compatible devices. It is designed for users who need a reliable component to enhance their setup, providing a straightforward way to connect and extend their system. The product is typically used for expanding connectivity options in a variety of electronic configurations."
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://technodel.net/product/viewsonic-va2730-4k-hd-27-4k-uhd-ips-business-monitor-mvn8h9df",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:00+00:00",
+   "sha256": "390db507d060e7ce7450953b622dcf5f268920dfd5577b723d1075e6e6d5a00a",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "ViewSonic VA2730-4K-HD 27\" 4K UHD IPS Business Monitor",
+    "url": "https://technodel.net/product/viewsonic-va2730-4k-hd-27-4k-uhd-ips-business-monitor-mvn8h9df",
+    "vendor": "VIEWSONIC",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:00+00:00",
+    "variants": [
+     {
+      "variant_id": "HA-V3RKNYV6",
+      "title": "ViewSonic VA2730-4K-HD 27\" 4K UHD IPS Business Monitor",
+      "options": {},
+      "price": "231.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "HA-V3RKNYV6",
+      "url": "https://technodel.net/product/viewsonic-va2730-4k-hd-27-4k-uhd-ips-business-monitor-mvn8h9df",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "ViewSonic VA2730-4K-HD 27-inch UHD IPS business monitor with a 60Hz refresh rate, HDMI connector and tilt stand for daily desktop work."
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://961souq.com/products/philips-27-4k-uhd-ips-monitor-27e1n1800a-27",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-01T00:02:01+00:00",
+   "sha256": "c2cc540ef40f4049a76536cd01fa335666f37ecce0de6f59ecc5b079fbfa2256",
+   "product": {
+    "shop": "961Souq",
+    "shop_id": "souq_961",
+    "title": "Philips 27\" 4K UHD IPS Monitor - 27E1N1800A/27 | Lebanon | 961Souq",
+    "url": "https://961souq.com/products/philips-27-4k-uhd-ips-monitor-27e1n1800a-27",
+    "vendor": "Philips",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:01+00:00",
+    "variants": [
+     {
+      "variant_id": "27E1N1800A-R9-K",
+      "title": "Philips 27\" 4K UHD IPS Monitor - 27E1N1800A/27",
+      "options": {},
+      "price": "245.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "27E1N1800A-R9-K",
+      "url": "https://961souq.com/products/philips-27-4k-uhd-ips-monitor-27e1n1800a-27"
+     }
+    ],
+    "description": "The Philips 27E1N1800A 27-inch 4K UHD Monitor has been designed to deliver an ultra-sharp and lifelike visual experience for professionals and entertainment lovers alike. With its IPS LED wide view technology, ..."
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://961souq.com/products/samsung-viewfinity-s7-s70d-27-4k-uhd-ips-monitor-ls27d700eauxen",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-01T00:02:01+00:00",
+   "sha256": "53ef1bb1931a4e08c4f787a2831a4a81dad4867d031025ac1f7ee28b60355cdd",
+   "product": {
+    "shop": "961Souq",
+    "shop_id": "souq_961",
+    "title": "Samsung ViewFinity S7 S70D 27\" 4K UHD IPS Monitor – LS27D700EAUXEN | Lebanon | 961Souq",
+    "url": "https://961souq.com/products/samsung-viewfinity-s7-s70d-27-4k-uhd-ips-monitor-ls27d700eauxen",
+    "vendor": "Samsung",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:01+00:00",
+    "variants": [
+     {
+      "variant_id": "LS27D700EAUXEN-R57-K",
+      "title": "Samsung ViewFinity S7 S70D 27\" 4K UHD IPS Monitor – LS27D700EAUXEN",
+      "options": {},
+      "price": "255.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "LS27D700EAUXEN-R57-K",
+      "url": "https://961souq.com/products/samsung-viewfinity-s7-s70d-27-4k-uhd-ips-monitor-ls27d700eauxen"
+     }
+    ],
+    "description": "The Samsung ViewFinity S7 S70D 27-inch 4K UHD Monitor is designed to deliver exceptional image clarity, accurate colors, and enhanced productivity"
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://shop.itworkslb.net/products/asus-proart-display-pa278cgrv-27-inch-professional-monitor-qhd-100hz-838864",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T00:02:01+00:00",
+   "sha256": "fb61b158a78be4f1a070f05ced66707f2562fa1a2eb5e22e279e6ab9ae820cb2",
+   "product": {
+    "shop": "ITWorks Lebanon",
+    "shop_id": "itworks",
+    "title": "ASUS ProArt Display PA278CGRV, 27-inch Professional Monitor, QHD 100Hz | ITWorks Lebanon",
+    "url": "https://shop.itworkslb.net/products/asus-proart-display-pa278cgrv-27-inch-professional-monitor-qhd-100hz-838864",
+    "vendor": "ASUS",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:01+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "ASUS ProArt Display PA278CGRV, 27-inch Professional Monitor, QHD 100Hz",
+      "options": {},
+      "price": "475.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://shop.itworkslb.net/products/asus-proart-display-pa278cgrv-27-inch-professional-monitor-qhd-100hz-838864",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "ASUS ProArt Display PA278CGRV Display Panel Size (inch) : 27 Pixels Per Inch (PPI) : 109 Aspect Ratio : 16:9 Display Viewing Area (H x V) : 596.74 x 335.66 mm Display Surface : AGLR (Anti-Glare, Low-Reflection) Backlight Type : LED Panel Type : IPS Viewing Angle (CR≧10, H/V) : 178°/ 178° Pixel Pitch : 0.2331mm Resolution : 2560×1440 Color Space (sRGB) : 100% Color Space (DCI-P3) : 95% Brightness (HDR, Peak) : 400 cd/㎡ Brightness (Typ.) : 350cd/㎡ Contrast Ratio (Max) : 3000:1 Contrast Ratio (Typ.) : 1000:1 Display Colors : 1073.7M (10 bit) Response Time : 5ms(GTG) Refresh Rate (Max) : 100Hz HDR (High Dynamic Range) Support : HDR10 Flicker-free : Yes LCD ZBD Warranty : Yes(3 yr) Features Trace Free Technology : Yes ProArt Preset : User mode2 User mode1 HDR Rec.709 DICOM Rec.2020 DCI-P3 Adobe RGB sRGB Native Color Temp. Selection : Yes (5 modes) Color Adjustment : RGB Tuning (Gain / Offset) Gamma Adjustment : Yes (Support Gamma 1.8/2.0/2.2/2.4/2.6) Color Accuracy : △E< 2 ProArt Palette : Yes QuickFit Plus : Yes PIP / PBP Technology : Yes HDCP : Yes, 2.2 VRR Technology : Yes (Adaptive-Sync) ProArt Chroma Tune : Yes DisplayWidget : Yes, DisplayWidget Center Low Blue Light : Yes Audio Speaker : Yes(2Wx2) I/O Ports USB-C x 1 (DP Alt Mode) DisplayPort 1.4 x 2 (Daisy Chain) HDMI(v2.0) x 1 USB Hub : 1x USB 3.2 Gen 1 Type-C 3x USB 3.2 Gen 1 Type-A Earphone Jack : Yes USB-C Power Delivery : 96W Signal Frequency Digital Signal Frequency : 15~155 KHz (H) / 48~100 Hz (V) Power Consumption P"
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://technodel.net/product/asus-proart-pa278cgrv-27-qhd-144hz-professional-monitor-mwl5rj24",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:01+00:00",
+   "sha256": "adb5e05109b4a47c40ea7916db1405b14f36fa07b4b4da7e0cbc9f46165742ab",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "ASUS ProArt PA278CGRV 27\" QHD 144Hz Professional Monitor",
+    "url": "https://technodel.net/product/asus-proart-pa278cgrv-27-qhd-144hz-professional-monitor-mwl5rj24",
+    "vendor": null,
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:01+00:00",
+    "variants": [
+     {
+      "variant_id": "AM-T09AGFH1",
+      "title": "ASUS ProArt PA278CGRV 27\" QHD 144Hz Professional Monitor",
+      "options": {},
+      "price": "475.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "AM-T09AGFH1",
+      "url": "https://technodel.net/product/asus-proart-pa278cgrv-27-qhd-144hz-professional-monitor-mwl5rj24",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "ASUS ProArt PA278CGRV 27-inch QHD IPS monitor with 144Hz refresh, 100% sRGB, 95% DCI-P3, Delta E under 2, HDR10 and USB-C 96W power delivery."
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://martixstores.com/products/viewsonic-va2730-4k-hd-27-inch-4k-uhd-ips-monitor-3840x2160",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T00:02:01+00:00",
+   "sha256": "a5bcd91bb01f8ecff32fbb7148f81536ca731f0381ea55723ef9517c71d66e00",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "ViewSonic VA2730-4K-HD 27-Inch 4K UHD IPS Monitor, 3840x2160, 60Hz, 4ms, HDR10, 100% sRGB, 1.07B Colors, Low Blue Light, Flicker-Free, 2x HDMI 2.0, DisplayPort 1.4, VESA 100x100 mm — Martix Stores Leb",
+    "url": "https://martixstores.com/products/viewsonic-va2730-4k-hd-27-inch-4k-uhd-ips-monitor-3840x2160",
+    "vendor": "Expert Zone",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:01+00:00",
+    "variants": [
+     {
+      "variant_id": "VA2730-4K-HD",
+      "title": "ViewSonic VA2730-4K-HD 27-Inch 4K UHD IPS Monitor, 3840x2160, 60Hz, 4ms, HDR10, 100% sRGB, 1.07B Colors, Low Blue Light, Flicker-Free, 2x HDMI 2.0, DisplayPort 1.4, VESA 100x100 mm",
+      "options": {},
+      "price": "199.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "OutOfStock",
+      "sku": "VA2730-4K-HD",
+      "url": "https://martixstores.com/products/viewsonic-va2730-4k-hd-27-inch-4k-uhd-ips-monitor-3840x2160",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy ViewSonic VA2730-4K-HD 27-Inch 4K UHD IPS Monitor, 3840x2160, 60Hz, 4ms, HDR10, 100% sRGB, 1.07B Colors, Low Blue Light, Flicker-Free, 2x HDMI 2.0, DisplayPort 1.4, VESA 100x100 mm online at Martix Stores Lebanon from Expert Zone. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://www.macrotronics.net/products/asus-proart-z490-creator-10g-atx-ddr4-motherboard",
+   "shop_id": "macrotronics",
+   "observed_at": "2026-12-01T00:02:01+00:00",
+   "sha256": "3b236e6672fdb285ff86210d55ed4a9a82518363a6b129e587a89ac2cad63e7c",
+   "product": {
+    "shop": "Macrotronics",
+    "shop_id": "macrotronics",
+    "title": "Asus ProArt Z490-CREATOR 10G ATX DDR4 Motherboard",
+    "url": "https://www.macrotronics.net/products/asus-proart-z490-creator-10g-atx-ddr4-motherboard",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:02:01+00:00",
+    "variants": [
+     {
+      "variant_id": "48590593949985",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "260.85",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "1003397",
+      "url": "https://www.macrotronics.net/products/asus-proart-z490-creator-10g-atx-ddr4-motherboard?variant=48590593949985"
+     }
+    ],
+    "description": "Socket: LGA 1200, supports 10th/11th Gen Intel CPUs. System Memory: up to 128GB DDR4-2666 (4 slots). Expansion Slots: PCI-E 3.0 x16 (x16 mode) PCI-E 3.0 x16 (x8 mode) PCI-E 3.0 x16 slot (x4 mode) Storage Slots: M.2, M key, type 2242/2260/2280/22110 (PCI-E 3.0x4 & SATA) M.2, M key, type 2242/2260/2280/22110 (PCI-E 3.0x4 mode) 6x SATA3 6Gb/s Rear Panel I/O: 2x DisplayPort 5x Audio jacks HDMI RJ-45 Ethernet LAN port Optical S/PDIF out 2x Thunderbolt 3 USB-C 2x USB-A 3.2 Gen 1 4x USB-A 3.2 Gen 2 Form Factor: ATX. 3 year warranty",
+    "extra": {
+     "tags": [
+      "Best sellers",
+      "Intel 10th Gen Processors",
+      "Intel 11th Gen Processors",
+      "LGA 1200"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:10+00:00",
+   "sha256": "9ca4807751e5fb1a40174414004e6bbaaba8e5437596ff8b5112906567202d06",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "LG 27US550 27\" 4K UHD (3840×2160) UltraFine IPS Monitor",
+    "url": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor",
+    "vendor": "LG",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:10+00:00",
+    "variants": [
+     {
+      "variant_id": "HA-73Q1PCRA",
+      "title": "LG 27US550 27\" 4K UHD (3840×2160) UltraFine IPS Monitor",
+      "options": {},
+      "price": "280.50",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "HA-73Q1PCRA",
+      "url": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "LG 27US550 27-inch 4K UHD IPS monitor with 3840×2160 resolution, HDR10, AMD FreeSync, 60Hz refresh rate and HDMI and DisplayPort ports."
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://961souq.com/",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-01T00:02:11+00:00",
+   "sha256": "d27209bb17cd3d652c8c4ea3d860b1c6db4ec03d3ba0bf2a3c2f7d558703f00c",
+   "excerpt": "961Souq | Leading Electronics, PC and Gaming Gear Store in Lebanon\nView our locations\nFollow us\nShop categories\nSearch for MacBooks\n/\n0\n961Souq | Leading Electronics, PC and Gaming Equipment Store in Lebanon\nApple\n→\nMobiles\n→\nGaming\n→\nGaming Laptops\n→\nDesktops\n→\nLEGO\n→\nMonitors\n→\nTablets\n→\nNetworking\n→\nDyson\n→\nFitness\n→\nAccessories\n→\nCash on Delivery\nPay when your order arrives.\nSame Day Delivery\nYour next upgrade, delivered faster.\n100% Original Products\nAuthentic products. Shop with confidence.\nBLACK NOVEMBER.\nYour next upgrade starts here.\nExplore Black November ↗\nFresh Drops\nView All\nAdd to wishlist\nSold Out\nGreen Lion Vexo MagSafe Case for iPhone Duo\n$35.00\nAdd to cart\nAdd to wishlist\nSold Out\nHP OmniBook X Flip 14-KP0023DX - 14\" Touchscreen - Intel® Core™ Ultra 7 355 - 24GB Ram - 512GB SSD - Integrated Intel Graphics\n$1,300.00\nAdd to cart\nAdd to wishlist\nSold Out\nLePresso Automatic Capsule Coffee Maker – 20-Bar Pump, 1200W, Nespresso Compatible, 500mL Water Tank, Fast Heating- Black\n$120.00\n$135.00\nAdd to cart\nAdd to wishlist\nSold Out\nNintendo Switch 2 Pro Controller – The Legend of Zelda 40th Anniversary Edition\n$150.00\nAdd to cart\nAdd to wishlist\nSold Out\nLenovo ThinkPad X1 Carbon Gen 14 21V8S02600 - 14\" Touchscreen - Core™ Ultra 7 365 vPro - 64GB Ram - 512GB SSD - Intel Graphics\n$4,250.00\n$4,350.00\nAdd to cart\nAdd to wishlist\nSold Out\nGreen Lion Zeno MagSafe Hybrid Protective Case for iPhone Duo\n$35.00\nAdd to cart\nAdd to wishlist\nSold Out\nAraree Typo skin M Case for ",
+   "quoted": []
+  },
+  {
+   "obs": "P10",
+   "kind": "product",
+   "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor",
+   "shop_id": "compuline",
+   "observed_at": "2026-12-01T00:02:11+00:00",
+   "sha256": "470f6eb49002b9870ca421c46092a279836710902d7636239c8f1f87d831ad4d",
+   "product": {
+    "shop": "Compuline",
+    "shop_id": "compuline",
+    "title": "MSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR | Compuline Computers & Parts",
+    "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor",
+    "vendor": "MSI",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:11+00:00",
+    "variants": [
+     {
+      "variant_id": "1842-CCOMP-MONITOR-MODERN MD271UL-01",
+      "title": "MSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR",
+      "options": {},
+      "price": "300.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "1842-CCOMP-MONITOR-MODERN MD271UL-01",
+      "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor"
+     }
+    ],
+    "description": "MSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR ** 6 Months Warranty ** Features: IPS panel with 178° Wide Viewing Angle designed for a truly…"
+   }
+  },
+  {
+   "obs": "T2",
+   "kind": "page",
+   "url": "https://technodel.net/api/llm-context",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:11+00:00",
+   "sha256": "06d13dba9a4c114b42331858de0a28d2ff963666d0c0adcd290fed1d50bc213b",
+   "excerpt": "{\"site\": \"Technodel Lebanon\", \"stores\": [{\"area\": \"Beirut area\", \"address\": \"Badaro, Beirut\"}, {\"area\": \"South Lebanon\", \"address\": \"Abbassiyeh (serving Tyre / Sour and the South)\"}], \"delivery\": {\"coverage\": \"Nationwide delivery across all of Lebanon\", \"sameDayAreas\": \"Beirut, Sour, Tripoli and surroundings\", \"otherRegions\": \"1-2 days\", \"sameDay\": \"Same-day delivery to Beirut, Sour, Tripoli and surroundings\", \"costUsd\": 4, \"costNote\": \"Flat $4 anywhere in Lebanon; free on orders of $500 or more\", \"freeDeliveryAboveUsd\": 500}, \"warranty\": {\"summary\": \"Manufacturer warranty on everything, handled through Technodel.\", \"laptopsAndPcs\": \"1-2 years\", \"accessories\": \"minimum 6 months\"}, \"returns\": {\"returnDays\": 30, \"policy\": \"30-day returns: any eligible product can be returned within 30 days of delivery for a full refund, free of charge at the Badaro (Beirut) or Abbassiyeh (Tyre) branch. Digital codes once revealed, opened consumables and opened in-ear headphones can only be returned if defective.\", \"doa\": \"Defective, damaged or not-as-described items are replaced or refunded in full within 30 days, at no cost to the customer.\"}, \"currency\": \"USD\"}",
+   "quoted": []
+  },
+  {
+   "obs": "T3",
+   "kind": "page",
+   "url": "https://compuline-lb.com/en",
+   "shop_id": "compuline",
+   "observed_at": "2026-12-01T00:02:11+00:00",
+   "sha256": "b2adeb4caa9933a8131dd181ccd2025136fbb4156e4621248acd12e006203a24",
+   "excerpt": "Compuline Technology — Computers, Parts & Solar in Lebanon\nCOMPULINETechnologyShopع\nChoose your destination\nChoose your destination. — Compuline Technology, computers, parts, gaming and solar energy systems in Lebanon\nLebanon's destination for computers, parts & gaming — and complete solar energy systems.\n2,875 products in stock · updated live\n01DIVISION 01Computers & PartsPCs, laptops, components, gaming, CCTV, POS & networking.CABLES and ADAPTERSCOMPUTER ACCESSORIESCOMPUTER COMPONENTSShop computers2,829+ products02DIVISION 02Solar Energy SolutionsPanels, inverters, batteries, hybrid systems & full projects.BatteriesChargersFELICITYExplore solar46+ products\nScroll\n2875+\nProducts in stock\n430+\nBrands carried\n154\nCategories\nTTC\nPrices include tax\nLevel Up Your Pc Or Laptop\nSoftware And Hardware Upgrading Or Replacing.\nEnter\nHP Smart Ink Tank 581 All-in-One Printer 4A8DHP Color Laser MFP 178NW Printer 4ZB96A$375CROWN Arceus 6.5KW MPPT Solar Inverter ARC-6.$410\nen\nQulified Teams For\nLaptops,Printers and Pcs maintinance\nEnter\nHP Smart Ink Tank 581 All-in-One Printer 4A8DHP Color Laser MFP 178NW Printer 4ZB96A$375CROWN Arceus 6.5KW MPPT Solar Inverter ARC-6.$410\nen\nQualified MAintinance team\nHIGH ACCURACY\nEnter\nHP Smart Ink Tank 581 All-in-One Printer 4A8DHP Color Laser MFP 178NW Printer 4ZB96A$375CROWN Arceus 6.5KW MPPT Solar Inverter ARC-6.$410\nen\nHIGH Performance Laptop Collection\nWe Have New Collection for Office use , College , Engineers and Media designers.\nEnter\nHP Smart In",
+   "quoted": []
+  },
+  {
+   "obs": "T4",
+   "kind": "page",
+   "url": "https://technodel.net/",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:12+00:00",
+   "sha256": "a900afdffd18dc3655113aed3af52f06d5b4fd6c67c3790121f5f2d8eac52150",
+   "excerpt": "Technodel – Lebanon's Tech Store | Laptops, Smartphones & More\nFlat $4 Fast Delivery across Lebanon\n🔥 Get exclusive daily tech deals before anyone else.Join Channel\nLight\nToday's offerEnds in--:--:--\nPC Builder· build & check compatibilityNEW\nPrice matchFound it cheaper?We'll match it\nBeirutBadaroSourAbbassiyeh\nBlog\nCompare\nCart\nPC Builder\nAll CategoriesBrands\nAudio▾\nMonitors▾\nHardwareComputer parts▾\nLaptops▾\nGaming▾\nNetworking▾\nDeals\nMy AccountOrdersLBP\n🇱🇧 Lebanon's Premium Tech Destination\nLebanon's Premium Tech\nDestination\nDiscover the latest Smartphones, gaming gear and accessories — with low fees delivery across Lebanon.\nExplore Products\nToday's Deals\n29,713\nProducts\n195\nBrands\nSame Day\nBeirut · Sour · Tripoli\n15,000+\nHappy Clients\n🔥 Daily Offer\nDELL 5510 Core i7 10th gen\nDaily offer — $335\nShop Now →\n🔥 Daily Offers\nAll days →\n-11%\nASUS TUF 8GB 512GB SSD RTX3050\n$800$900\nOrder on WhatsApp\n-80%\nQ2 Wireless Mouse\n$3$15\nOrder on WhatsApp\n-40%\nUSB 3.0 External DVD-RW\n$15$25\nOrder on WhatsApp\n-16%\nDELL 5510 Core i7 10th gen\n$335$400\nOrder on WhatsApp\n🚀 NEW — BUILD YOUR OWN\nDesign Your Dream PC\nSelect CPU, GPU, RAM, and more — our smart engine checks compatibility, estimates gaming FPS, detects bottlenecks, and calculates the total price. Lebanon's most advanced PC configurator.\n✓ Compatibility Check🎮 FPS Estimator⚡ Bottleneck Detection💰 Instant Pricing💬 WhatsApp Order\nStart Building Your PC→\nPC BUILDER\nShop by category\nLaptops\nGaming laptops\nUsed laptops\nGraphics cards\nProces",
+   "quoted": []
+  },
+  {
+   "obs": "P11",
+   "kind": "product",
+   "url": "https://store.as.com.lb/product/samsung-s80ua-monitor-27-4k-uhd-60hz",
+   "shop_id": "as_store",
+   "observed_at": "2026-12-01T00:02:12+00:00",
+   "sha256": "71c54b4187ca010c0abe83e8b9a16373e7a5f23701f07a7321fa18e960cdb4ef",
+   "product": {
+    "shop": "AS Store",
+    "shop_id": "as_store",
+    "title": "Samsung 27\" S80UA 4K UHD Monitor 60Hz | AS Store",
+    "url": "https://store.as.com.lb/product/samsung-s80ua-monitor-27-4k-uhd-60hz",
+    "vendor": "Samsung",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:12+00:00",
+    "variants": [
+     {
+      "variant_id": "434",
+      "title": "Samsung 27\" S80UA 4K UHD Monitor 60Hz",
+      "options": {},
+      "price": "346.32",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "434",
+      "url": "https://store.as.com.lb/product/samsung-s80ua-monitor-27-4k-uhd-60hz",
+      "condition": "NewCondition"
+     },
+     {
+      "variant_id": "434",
+      "title": "Samsung 27\" S80UA 4K UHD Monitor 60Hz",
+      "options": {},
+      "price": "346.32",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "434",
+      "url": "https://store.as.com.lb/product/samsung-s80ua-monitor-27-4k-uhd-60hz",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Brilliant clarity and professional accuracy are delivered with the Samsung S80UA Series monitor, designed for modern business and creative workspaces..."
+   }
+  },
+  {
+   "obs": "T5",
+   "kind": "page",
+   "url": "https://961souq.com/contact",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-01T00:02:22+00:00",
+   "sha256": "7ec435ae5be5e7e70b6e8c16de86fd6664ceb193c6a586e80e1e1e00dc0fd19d",
+   "excerpt": "Contact Us & Visit Our Stores | 961Souq\nView our locations\nFollow us\nShop categories\nSearch for MacBooks\n/\n0\n961Souq / Contact\nGood advice.\nA real conversation.\nChoosing your next upgrade, checking on an order, or just have a question? We’re here to help.\nMeet us in person ↓\nLet’s talk it through\nQuestions about a product or an order? Message our team.\nChat on WhatsApp↗\nGive us a call\nPrefer a conversation? You can reach us by phone.\n+961 1 888 031↗\nDrop us a line\nSend your question and the details you’d like us to look at.\nadmin@961souq.com↗\nCOME SAY HELLO\nTwo locations. One team.\nStop by Zalka or Jal el Dib.\nWe’ll help you find your next upgrade.\n01\nZalka\nZalka Highway, facing White Tower Hotel, ground floor, Zalka, Lebanon.\nOpening hours9:00 AM – 8:00 PM\nGet directions to Zalka↗\n02\nJal el Dib\nJal el Dib highway showroom, Lebanon.\nOpening hours9:00 AM – 8:00 PM\nGet directions to Jal el Dib↗\nA LITTLE MORE DETAIL?\nTell us what\nyou have in mind.\nFor an order question, include your order number. For product advice, tell us what you’re looking for and how you plan to use it.\nRather chat on WhatsApp? ↗\nYour name\nEmail address\nHow can we help?\nOpens your email app with your message ready to send.\nContinue by email ↗\n961SidekickFind · compare · resolve→\nA question before you choose?\nLet’s talk it through.\nTalk to our team ↗\nMain Categories\nApple\nGaming\nLego & Building Bricks\nGaming Laptops\nLaptops\nDesktops\nPC Parts\nNetworking\nMonitors & TVs\nMobiles\nTablets\nAudio\nAccessories\nFitness",
+   "quoted": []
+  },
+  {
+   "obs": "T6",
+   "kind": "page",
+   "url": "https://technodel.net/locations",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:22+00:00",
+   "sha256": "1ecc7cc32be1cbedc3969698a4dd455edcf7d50c120cc42a1aecf4e8ad8411ac",
+   "excerpt": "Computer Store Locations in Lebanon | Technodel Lebanon\nFlat $4 Fast Delivery across Lebanon\n🔥 Get exclusive daily tech deals before anyone else.Join Channel\nLight\nToday's offerEnds in--:--:--\nPC Builder· build & check compatibilityNEW\nPrice matchFound it cheaper?We'll match it\nBeirutBadaroSourAbbassiyeh\nBlog\nCompare\nCart\nPC Builder\nAll CategoriesBrands\nAudio▾\nMonitors▾\nHardwareComputer parts▾\nLaptops▾\nGaming▾\nNetworking▾\nDeals\nMy AccountOrdersLBP\nTechnodel Locations\nWe serve every corner of Lebanon with fast delivery of laptops, smartphones, gaming gear, and electronics. Find your city below and start shopping at the best prices in the country.\n🏙️\nBeirut\nCapital city with fast tech delivery to Hamra, Achrafieh, Verdun and more.\nShop in Beirut →\n🏛️\nTripoli\nNorth Lebanon's tech hub — serving Azmi, Al-Mina, Abu Samra and beyond.\nShop in Tripoli →\n🌊\nJounieh\nKeserwan's premier tech destination — Kaslik, Zouk, Maameltein and more.\nShop in Jounieh →\n🏖️\nSaida\nSouth Lebanon's growing tech market — Old Saida, Al-Hilaliyeh, Abra.\nShop in Saida →\n🏔️\nZahle\nBeqaa Valley's tech capital — Maallaqa, Chtaura, Taanayel and beyond.\nShop in Zahle →\n🏛️\nTyre\nHistoric coastal city with fast tech delivery across Sour and surrounding areas.\nShop in Tyre →\n🏛️\nNabatieh\nSouth Lebanon's commercial hub — serving Nabatieh, Kfar Remen, Harouf.\nShop in Nabatieh →\n🏘️\nBaabda\nMount Lebanon's capital — Hazmiyeh, Furn el-Chebbak, Chiyah and more.\nShop in Baabda →\n🏛️\nByblos\nAncient coastal city with modern tech — ",
+   "quoted": []
+  },
+  {
+   "obs": "T7",
+   "kind": "page",
+   "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor",
+   "shop_id": "compuline",
+   "observed_at": "2026-12-01T00:02:22+00:00",
+   "sha256": "dfb84fd673c8d3f73eb185f0f924b985d20cabd4760f5f33bd3865d6e284547a",
+   "excerpt": "MSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR | Compuline Computers & Parts\nCOMPULINECOMPUTERS & PARTSCOMPULINECOMPUTERS & PARTSSolar EnergyHomeShopAbout UsContactar\nCABLES and ADAPTERS▾\nCOMPUTER ACCESSORIES▾\nCOMPUTER COMPONENTS▾\nCleaning Liquid▾\nCudy Products▾\nDARKFLASH\nDELL\nDESKTOPS AND SERVERS▾\nLAPTOP ADAPTERS\nLAPTOPS▾\nLOGITECH▾\nMIKROTEK PRODUCTS▾\nMonitors\nNetwork Products▾\nOFFICE SOLUTION▾\nOffers & Discounts\nPAPER▾\nPHOTOGHRAPHY▾\nPRINTERS▾\nSTORAGE▾\nSpeakers Collection\nTABLETS\nToners & Inks & drums▾\nUPS & POWER BANKS\n‹›1 / 3\nMSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR\nMSICOMPUTER COMPONENTSMonitor\n$300TTC\nIn Stock\nAll prices are TTC — all taxes included.\nAdd to CartOrder via WhatsApp\n$300In Stock\nAdd to Cart\nMSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR\n** 6 Months Warranty **\nFeatures:\nIPS panel with 178° Wide Viewing Angle designed for a truly premium quality picture\nThe wide color gamut of 95% Adobe RGB, 99% DCI-P3, and 139% sRGB brings the most excellent range of colors\nUltra slim design with a 1.17cm (0.46”) only thickness, and its sleek exterior makes it become a piece of elegant furniture & decoration in any space or desk\nMSI EyesErgo technology with Anti-flicker, Less Blue Light, and Anti-glare panel to protect your eyes\nMSI Eye-Q Check helps have self-check eyes & reminds to take a rest while using the monitor for a long time\nBuilt-in USB Type-C connection with 65W power delivery allows you to connect to",
+   "quoted": [
+    {
+     "quote": "95% Adobe RGB, 99% DCI-P3",
+     "found": true
+    }
+   ]
+  },
+  {
+   "obs": "T8",
+   "kind": "page",
+   "url": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:23+00:00",
+   "sha256": "de9f4640f3283ab3a14ffa0018190b5afdeb0ca6ceeb8ea1fc8a447f7249b5e9",
+   "excerpt": "LG 27US550 27\" 4K UHD (3840×2160) UltraFine IPS Monitor\nFlat $4 Fast Delivery across Lebanon\n🔥 Get exclusive daily tech deals before anyone else.Join Channel\nLight\nToday's offerEnds in--:--:--\nPC Builder· build & check compatibilityNEW\nPrice matchFound it cheaper?We'll match it\nBeirutBadaroSourAbbassiyeh\nBlog\nCompare\nCart\nPC Builder\nAll CategoriesBrands\nAudio▾\nMonitors▾\nHardwareComputer parts▾\nLaptops▾\nGaming▾\nNetworking▾\nDeals\nMy AccountOrdersLBP\nHome›Monitors›LG Monitors›LG 27US550 27\" 4K UHD (3840×2160) UltraFine IPS Monitor\nLG ›\nLG 27US550 27\" 4K UHD (3840×2160) UltraFine IPS Monitor\n$281\n27-inch 4K UHD IPS monitor with HDR10, AMD FreeSync, 60Hz refresh rate and HDMI and DisplayPort connectivity.\n✓27-inch 4K UHD IPS display\n✓HDR10 for richer contrast\n✓AMD FreeSync smooth visuals\n✓Flicker Safe and Reader Mode\n✓Slim bezel modern design\n−\n1\n+\n🛒 Add to Cart🤍\nOrder via WhatsApp— Quick & Easy\n●In StockSKU: HA-73Q1PCRA\n🔕Watch price — get notified on drop🔗\n🛒 Frequently Bought Together\nUgreen\nUGREEN Mini DisplayPort to DisplayPort Cable 1.5m, 4K@60Hz DP 1.2\nCables & Adapters\n$12\nAdd to Cart\nOEM\nWORLDLIFT 17\"-32\" Dual Vertical Monitor Stand | WLMA-20P\nAccessories\n$65\nAdd to Cart\nDarkFlash\nDarkFlash GD100 Mechanical keyboard | GD100\nKeyboards\n$34\nAdd to Cart\nAll 3 together\n$111\nAdd All to Cart\nSign in to write a review\n❓ Common Questions\nReal questions customers ask about this product — delivery, warranty, payments & compatibility.\nIs this product available in Lebanon?▾\nYes — it is ",
+   "quoted": []
+  },
+  {
+   "obs": "T9",
+   "kind": "page",
+   "url": "https://technodel.net/product/viewsonic-va2730-4k-hd-27-4k-uhd-ips-business-monitor-mvn8h9df",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:23+00:00",
+   "sha256": "94c636655b383cbb82b0d1a2594c114c1e2746b86eb1ac10d5fae3f0fbaae438",
+   "excerpt": "ViewSonic VA2730-4K-HD 27\" 4K UHD IPS Business Monitor\nFlat $4 Fast Delivery across Lebanon\n🔥 Get exclusive daily tech deals before anyone else.Join Channel\nLight\nToday's offerEnds in--:--:--\nPC Builder· build & check compatibilityNEW\nPrice matchFound it cheaper?We'll match it\nBeirutBadaroSourAbbassiyeh\nBlog\nCompare\nCart\nPC Builder\nAll CategoriesBrands\nAudio▾\nMonitors▾\nHardwareComputer parts▾\nLaptops▾\nGaming▾\nNetworking▾\nDeals\nMy AccountOrdersLBP\nHome›Monitors›ViewSonic Monitors›ViewSonic VA2730-4K-HD 27\" 4K UHD IPS Business Monitor\nVIEWSONIC ›\nViewSonic VA2730-4K-HD 27\" 4K UHD IPS Business Monitor\n$231\nViewSonic VA2730-4K-HD 27-inch UHD IPS business monitor with 60Hz refresh rate, HDMI connection and tilt stand.\n✓27-inch UHD IPS display\n✓60Hz refresh rate\n✓HDMI connector\n✓Tilt stand adjustment\n✓Built for business use\n−\n1\n+\n🛒 Add to Cart🤍\nOrder via WhatsApp— Quick & Easy\n●In StockSKU: HA-V3RKNYV6\n🔕Watch price — get notified on drop🔗\n🛒 Frequently Bought Together\n4K HDMI Cable 10M - 18Gbps, 60Hz, HDR, 32 Audio Channels\nCables & Adapters\n$10\nAdd to Cart\nViewsonic\nViewsonic 24\" VA2432-H-W-2 | FHD with Frameless Design Monitor | Flat | White | IPS Technology | 1ms Response Time | Resolution:1920x1080 | 100Hz | Contrast Ratio:1300:1 | VESA Mount:75x75 mm | Tilt | 1 HDMI | 1 VGA | 1 Year Warranty\nMonitors\n$94\nAdd to Cart\nLogitech\nLogitech Combo Touch Keyboard Case for iPad Pro 11″ (1st, 2nd & 3rd Gen)\nKeyboards\n$70\n$84\nAdd to Cart\nAll 3 together\n$174\nAdd All to Cart\nSign in to write",
+   "quoted": []
+  },
+  {
+   "obs": "P12",
+   "kind": "product",
+   "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:24+00:00",
+   "sha256": "1a66b652651b75571cb4b987d48baedb190af03ef6bbded4fac35946ff0b2255",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Samsung 27\" S27A804UJN S80UA 4K UHD Monitor Flat, Black",
+    "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra",
+    "vendor": "Samsung",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:02:24+00:00",
+    "variants": [
+     {
+      "variant_id": "RK-X9QR2XXZ",
+      "title": "Samsung 27\" S27A804UJN | S80UA 4K UHD Monitor | Flat | Black | IPS Technology | 5ms Response Time | Resolution: 3840x2160 | 60 Hz | Contrast Ratio:1000:1 | VESA mount 100x100 mm | Tilt| Swivel| Pivot|",
+      "options": {},
+      "price": "314.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "RK-X9QR2XXZ",
+      "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Samsung 27-inch 4K UHD monitor with IPS panel, 60 Hz refresh rate, 5ms response, HDR10, USB-C, HDMI, DisplayPort and an adjustable stand."
+   }
+  },
+  {
+   "obs": "T10",
+   "kind": "page",
+   "url": "https://compuline-lb.com/en/page/contact",
+   "shop_id": "compuline",
+   "observed_at": "2026-12-01T00:02:31+00:00",
+   "sha256": "3edcf8f9131787bba044a0c4ce843bd8e34a32ccbc6cf7f3f3ea2fb334607a30",
+   "excerpt": "Compuline Technology\nCOMPULINECOMPULINEHomeShopAbout UsContactar\nGET IN TOUCH\nContact\nQuestions about a product, an order, or a solar project? We are one message away.\n📞\nCall us\n0096103664832\n✉️\nEmail us\n[email protected]\n📍\nVisit us\nبيروت - البسطا التحتا - شارع الاستقلال\n💬\nChat on WhatsApp\nWhatsApp\nFollow us\nFacebook\nSend us a message\nYour name *\nPhone Number\nEmail (optional)\nRelated division\nGeneral\nComputers & Parts\nSolar Energy Solutions\nSubject\nMessage *\nSend Message\nCOMPULINECOMPUTERS & PARTS\nLebanon's destination for computers, parts & gaming — and complete solar energy systems.\nShop\nShop\nTrack Order\nFAQ\nCompuline\nComputers & Parts\nSolar Energy Solutions\nAbout Us\nContact us\n📍بيروت - البسطا التحتا - شارع الاستقلال\n0096103664832\n[email protected]\nWhatsApp\nContact\n© 2026 COMPULINE TECHNOLOGY · All prices are TTC — all taxes included.Designed & Developed byGOVA\n+",
+   "quoted": []
+  },
+  {
+   "obs": "T11",
+   "kind": "page",
+   "url": "https://technodel.net/contact",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:31+00:00",
+   "sha256": "343bfa63940eed6d0de801d0138de749fb8c6eaf9548f68fd09f73fc0de3ba3c",
+   "excerpt": "Contact Us | Technodel Lebanon\nFlat $4 Fast Delivery across Lebanon\n🔥 Get exclusive daily tech deals before anyone else.Join Channel\nLight\nToday's offerEnds in--:--:--\nPC Builder· build & check compatibilityNEW\nPrice matchFound it cheaper?We'll match it\nBeirutBadaroSourAbbassiyeh\nBlog\nCompare\nCart\nPC Builder\nAll CategoriesBrands\nAudio▾\nMonitors▾\nHardwareComputer parts▾\nLaptops▾\nGaming▾\nNetworking▾\nDeals\nMy AccountOrdersLBP\nGet In Touch\nWe're here to help. Reach out for orders, support, bulk purchases, or any questions.\n4.6★★★★★116 Google reviews\nCall Us\n+961 3 659 872\nAlso: 70 44 99 00 / 71 234 002 / 07 345689\n+961 3 659 872→\nWhatsApp\n+961 3 65 9872\nQuickest response — click to chat\nChat on WhatsApp→\nEmail\nour support email\nWe reply within 24 hours\nSend Email→\nBeirut Branch\nBadaro, Beirut\nMon-Sat 10AM-6PM\nAsk for Directions→\nSouth Branch\nAabbasiyyeh, Tyre, South Lebanon\nMon-Sat 10AM-6PM, Sunday closed\nView on Google Maps & reviews→\nWhatsApp Channel\nDaily Deals & Restocks\nJoin our official channel\nJoin Channel→\nSend Us a Message\nName\nEmail\nSubject\nMessage\nSend Message\n📱\nJoin our VIP WhatsApp Channel\nGet notified about price drops, flash sales, and restocks of GPUs/Laptops 24 hours before anyone else.\nJoin VIP Channel\nTECHNODEL\n🇱🇧Proudly Lebanese\nLebanon's tech store since 2010. Technodel sells laptops, PC components, monitors, networking gear and accessories in Lebanon. Two branches — Beirut (Badaro) and South Lebanon (Abbassiyeh, Tyre) — with delivery across all Lebanon, from",
+   "quoted": []
+  },
+  {
+   "obs": "T12",
+   "kind": "page",
+   "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:02:32+00:00",
+   "sha256": "8950283287da2e7ab505201a95a190c65284e9a3abea997a89942d3eaa65ffea",
+   "excerpt": "Samsung 27\" S27A804UJN S80UA 4K UHD Monitor Flat, Black\nFlat $4 Fast Delivery across Lebanon\n🔥 Get exclusive daily tech deals before anyone else.Join Channel\nLight\nToday's offerEnds in--:--:--\nPC Builder· build & check compatibilityNEW\nPrice matchFound it cheaper?We'll match it\nBeirutBadaroSourAbbassiyeh\nBlog\nCompare\nCart\nPC Builder\nAll CategoriesBrands\nAudio▾\nMonitors▾\nHardwareComputer parts▾\nLaptops▾\nGaming▾\nNetworking▾\nDeals\nMy AccountOrdersLBP\nHome›Monitors›Samsung Monitors›Samsung 27\" S27A804UJN S80UA 4K UHD Monitor Flat\nSAMSUNG ›\nSamsung 27\" S27A804UJN S80UA 4K UHD Monitor Flat\nBlackIPS Technology5ms Response TimeResolution: 3840x216060 HzContrast Ratio:1000:1VESA mount 100x100 mmTiltSwivelPivotHeight Adjust StandPIP\n$314\n27-inch 4K UHD IPS monitor with HDR10, 60 Hz refresh rate, USB-C, HDMI and DisplayPort, plus an adjustable stand and VESA mount.\n✓27-inch 4K UHD screen\n✓IPS panel technology\n✓HDR10 support\n✓Height-adjustable rotating stand\n✓USB-C and USB hub\n−\n1\n+\n🛒 Add to Cart🤍\nOrder via WhatsApp— Quick & Easy\n●In StockSKU: RK-X9QR2XXZ\n🔕Watch price — get notified on drop🔗\n🛒 Frequently Bought Together\nUgreen\nUGREEN Mini DisplayPort to DisplayPort Cable 1.5m, 4K@60Hz DP 1.2\nCables & Adapters\n$12\nAdd to Cart\nOEM\nWORLDLIFT 17\"-32\" Dual Vertical Monitor Stand | WLMA-20P\nAccessories\n$65\nAdd to Cart\nDarkFlash\nDarkFlash GD100 Mechanical keyboard | GD100\nKeyboards\n$34\nAdd to Cart\nAll 3 together\n$111\nAdd All to Cart\nSign in to write a review\n❓ Common Questions\nReal questions cu",
+   "quoted": []
+  }
+ ],
+ "searches": [
+  {
+   "query": "Dell S2725QS",
+   "seconds": 0.85,
+   "local_s": 0.43,
+   "slowest_live": [
+    [
+     "phonefinity",
+     0.82
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "itworks",
+     "title": "Dell S2725QS | ITWorks Lebanon",
+     "price": "421.80",
+     "url": "https://shop.itworkslb.net/products/dell-s2725qs-777285"
+    },
+    {
+     "shop": "sbeity",
+     "title": "DELL MOUSE MS111 USB",
+     "price": "3.00",
+     "url": "https://sbeitycomputer.com/product/dell-mouse-ms111-usb/"
+    },
+    {
+     "shop": "gamma",
+     "title": "Dell MS16P Mouse USB",
+     "price": "8.00",
+     "url": "https://gammalb.com/product/dell-ms16p-mouse-usb/"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Easy Life Della Dessert Plate Dark Blue",
+     "price": "9.80",
+     "url": "https://kaystore.com/product/easy-life-della-dessert-plate-dark-blue/"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Modelling Dough Accessory Kit",
+     "price": "10.99",
+     "url": "https://abedtahan.com/products/modelling-dough-accessory-kit"
+    },
+    {
+     "shop": "ifixlb",
+     "title": "DELL 90W Small Pin Copy",
+     "price": "15.00",
+     "url": "https://ifixlb.com/product/dell-90w-small-pin-copy/"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Dell 15.6-inch Essential Backpack Black ES15120P",
+     "price": "20.00",
+     "url": "https://www.macrotronics.net/products/dell-15-6-inch-essential-backpack-black"
+    },
+    {
+     "shop": "mediatech",
+     "title": "Dell computer laptop shoulder handbag thickened 15.6-inch 14-inch",
+     "price": "25.00",
+     "url": "https://mediatechlb.com/product/dell-computer-laptop-shoulder-handbag-thickened-15-6-inch-14-inch-best-price-in-lebanon/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Redell Rechargeable Two Ways Radio 16 Channel Set of 2 - R380 - W15",
+     "price": "51.00",
+     "url": "https://mobileleb.com/products/redell-rechargeable-two-ways-radio-16-channel-set-of-2-r380-w15"
+    },
+    {
+     "shop": "safa",
+     "title": "Dell 15.6\" Frameless Laptop Screen Privacy Filter | Safa Computers",
+     "price": "55.30",
+     "url": "https://safalb.com/product-dell-15-6-frameless-laptop-screen-privacy-filter-1981"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Fakir ADELL Kettle – Stainless",
+     "price": "70.00",
+     "url": "https://beirutic.com/product/fakir-adell-kettle-stainless/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Dell Alienware Horizon Slim Backpack",
+     "price": "72.15",
+     "url": "https://technodel.net/product/dell-alienware-horizon-slim-backpack"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "Fakir Adell Kettle 2200W 1.7L - Red Stainless Steel | 41002591 by Fakir | Buy in",
+     "price": "89.35",
+     "url": "https://www.zaytounsolutions.com/store/products/06fb01a9-6912-4442-a216-e73084649e48"
+    },
+    {
+     "shop": "dr_pc",
+     "title": "Monitor Dell E2414HT 24″ LED",
+     "price": "140.00",
+     "url": "https://drpcsales.com/product/monitor-dell-e2414ht-24%e2%80%b3-led/"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Dell SE2425HM 24\" Full HD 100Hz IPS Monitor | SE2425HM",
+     "price": "150.00",
+     "url": "https://isolvedit.me/products/dell-se2425hm-24-100hz-monitor-se2425hm"
+    }
+   ]
+  },
+  {
+   "query": "27 4K IPS monitor",
+   "seconds": 1.1,
+   "local_s": 0.46,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.06
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "martix",
+     "title": "ViewSonic VA2730-4K-HD 27-Inch 4K UHD IPS Monitor, 3840x2160, 60Hz, 4ms, HDR10, ",
+     "price": "199.00",
+     "url": "https://martixstores.com/products/viewsonic-va2730-4k-hd-27-inch-4k-uhd-ips-monitor-3840x2160"
+    },
+    {
+     "shop": "technodel",
+     "title": "ViewSonic VA2730-4K-HD 27\" 4K UHD IPS Business Monitor",
+     "price": "231.00",
+     "url": "https://technodel.net/product/viewsonic-va2730-4k-hd-27-4k-uhd-ips-business-monitor-mvn8h9df"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Philips 27\" 4K UHD IPS Monitor - 27E1N1800A/27 | Lebanon | 961Souq",
+     "price": "245.00",
+     "url": "https://961souq.com/products/philips-27-4k-uhd-ips-monitor-27e1n1800a-27"
+    },
+    {
+     "shop": "compuline",
+     "title": "MSI MODERN MD271UL 27″, 4K (3840 x 2160), 60Hz, IPS, 4ms, MONITOR | Compuline Co",
+     "price": "300.00",
+     "url": "https://compuline-lb.com/en/computers/product/msi-modern-md271ul-27-4k-3840-x-2160-60hz-ips-4ms-monitor"
+    },
+    {
+     "shop": "itworks",
+     "title": "LG 27\" 4K UHD UltraFine IPS Monitor with HDR10 feature and high brightness | ITW",
+     "price": "340.55",
+     "url": "https://shop.itworkslb.net/products/lg-27-4k-uhd-ultrafine-ips-monitor-with-hdr10-feature-and-high-brightness-777871"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Philips 27 Inch 4K UHD IPS Monitor with HDMI 2.0, DisplayPort, Tilt, Pivot, Heig",
+     "price": "430.00",
+     "url": "https://mobileleb.com/products/philips-27-inch-4k-uhd-ips-monitor-with-hdmi-2-0-displayport-tilt-pivot-height-adjustable-27e1n5800e"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Lenovo Legion 27U-10 27-inch Dual Mode Gaming Monitor, 4K 160Hz, FHD 320Hz, 0.5m",
+     "price": "475.00",
+     "url": "https://abedtahan.com/products/lenovo-legion-27u-10-27-inch-dual-mode-gaming-monitor-4k-160hz-fhd-320hz-0-5ms-ips-display"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "LG 27G810A-B 27\" Ultragear 4K UHD Dual Mode 180Hz/360Hz IPS Gaming Monitor",
+     "price": "509.00",
+     "url": "https://outgeeked.net/products/lg-27g810a-b-27-ultragear-4k-uhd-dual-mode-180hz-360hz-ips-gaming-monitor"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "Samsung 27″ Odyssey 3D G90XF IPS 4K 165Hz Gaming Monitor – LS27FG900XMXUE",
+     "price": null,
+     "url": "https://techzone.com.lb/product/samsung-27-odyssey-3d-g90xf-ips-4k-165hz-gaming-monitor-ls27fg900xmxue/"
+    },
+    {
+     "shop": "safa",
+     "title": "LG 27UP850-W 27 Inch UHD 4K IPS Monitor | Safa Computers",
+     "price": "290.00",
+     "url": "https://safalb.com/product-lg-27up850-w-27-inch-uhd-4k-ips-monitor-1620"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "LG 27\" 4K IPS UHD USB Monitor | 27UL850-W by LG | Buy in Lebanon | Zaytoun Solut",
+     "price": "309.30",
+     "url": "https://www.zaytounsolutions.com/store/products/251f8855-b59b-4c40-86fc-760e6ef51d49"
+    },
+    {
+     "shop": "technodel",
+     "title": "LG 27US550 27\" 4K UHD (3840×2160) UltraFine IPS Monitor",
+     "price": "280.50",
+     "url": "https://technodel.net/product/lg-27us550-27-4k-uhd-3840x2160-ultrafine-ips-monitor"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Koorui 27\" Gaming Monitor 4K 160Hz Lebanon | IT Promax",
+     "price": "300.00",
+     "url": "https://itpromax.store/en/p/koorui-g2741l-27-dual-mode-gaming-monitor-4k-uhd-160hz-fhd-320hz-fast-ips-95-dci"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "ASUS ROG Strix XG27UCS 27 Inch 4K UHD Gaming Monitor 160Hz USB-C",
+     "price": "340.00",
+     "url": "https://www.lebanonstores.com/shop-1/asus-rog-strix-xg27ucs-27-inch-4k-uhd-fast-ips-gaming-monitor-160hz-1ms-gtg-usb-c-g-sync-compatible-6-months-warranty"
+    },
+    {
+     "shop": "mediatech",
+     "title": "ViewSonic VA2730-4K-HD 27” UHD Three Sided Micro Border Flat IPS Technology Blac",
+     "price": "255.00",
+     "url": "https://mediatechlb.com/product/viewsonic-va2730-4k-hd-27-uhd-three-sided-micro-border-flat-ips-technology-black-4ms-response-time-resolution-3840x2160-accessories-in-lebanon/"
+    }
+   ]
+  },
+  {
+   "query": "Samsung ViewFinity S8 27 4K",
+   "seconds": 1.68,
+   "local_s": 0.45,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.64
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "souq_961",
+     "title": "Samsung ViewFinity S7 S70D 27\" 4K UHD IPS Monitor – LS27D700EAUXEN | Lebanon | 9",
+     "price": "255.00",
+     "url": "https://961souq.com/products/samsung-viewfinity-s7-s70d-27-4k-uhd-ips-monitor-ls27d700eauxen"
+    },
+    {
+     "shop": "itworks",
+     "title": "Samsung 27'' ViewFinity S9 S90PC 5K Smart Monitor | ITWorks Lebanon",
+     "price": "1165.50",
+     "url": "https://shop.itworkslb.net/products/samsung-27-viewfinity-s9-s90pc-5k-smart-monitor-777396"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "Samsung 27″ ViewFinity S9 S90PC 5K Monitor",
+     "price": "1422.00",
+     "url": "https://techzone.com.lb/product/samsung-27-viewfinity-s9-s90pc-5k-monitor/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "samsung 28 inch viewfinity ur55 series 4k uhd ips computer monitor",
+     "price": null,
+     "url": "https://mobileleb.com/products/samsung-28-inch-viewfinity-ur55-series-4k-uhd-ips-computer-monitor"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung 27\" S27A804UJN | S80UA 4K UHD Monitor | Flat | Black | IPS Technology | ",
+     "price": "314.00",
+     "url": "https://technodel.net/product/samsung-27-s27a804ujn-s80ua-4k-uhd-monitor-flat-black-ips-technology-5ms-response-time-resolution-3840x2160-60-hz-contra"
+    },
+    {
+     "shop": "as_store",
+     "title": "Samsung S80UA Monitor 27'' 4K UHD 60Hz | AS Store",
+     "price": "314.00",
+     "url": "https://store.as.com.lb/product/samsung-s80ua-monitor-27-4k-uhd-60hz"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Samsung Odyssey G7 27\" 4K 360Hz Gaming Monitor",
+     "price": "649.00",
+     "url": "https://abedtahan.com/products/samsung-odyssey-g7-27-4k-360hz-gaming-monitor"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung 27FG706 27\" Odyssey G7 G70F Dual Mode 4K 180Hz / FHD 360Hz 1ms",
+     "price": "665.00",
+     "url": "https://outgeeked.net/products/samsung-27fg706-27-odyssey-g7-g70f-dual-mode-4k-180hz-fhd-360hz-1ms"
+    },
+    {
+     "shop": "mediatech",
+     "title": "Samsung Odyssey G7 27″ 4K 360Hz Gaming Monitor Black 1ms Response Time Max 4K 18",
+     "price": "700.00",
+     "url": "https://mediatechlb.com/product/samsung-odyssey-g7-27/"
+    },
+    {
+     "shop": "martix",
+     "title": "Samsung Viewfinity S6 S60UA LS24A60PUCUXEN, 24-inch Business Monitor QHD, 75Hz, ",
+     "price": "239.00",
+     "url": "https://martixstores.com/products/samsung-viewfinity-s6-s60ua-ls24a60pucuxen-24-inch-business-monitor-qhd-75hz-5ms-type-c-b44696"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy Tab S8+ 5G (SM-X806)",
+     "price": "650.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-tab-s8-5g/"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Samsung Galaxy Tab S8 Ultra X900 14.6″ WIFI – 12/256 GB",
+     "price": "820.00",
+     "url": "https://beirutic.com/product/samsung-galaxy-tab-s8-x900-14-6-wifi-12-256-gb/"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "Samsung Class ViewFinity Monitor U32R591CW",
+     "price": "425.00",
+     "url": "https://jakcomputer.com/products/samsung-class-viewfinity-monitor-u32r591cw"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Samsung ViewFinity S6 S65TC 34\" UWQHD 100Hz Curved Monitor",
+     "price": "444.00",
+     "url": "https://www.lebanonstores.com/shop-1/samsung-viewfinity-s6-s65tc-34-uwqhd-100hz-curved-monitor-thunderbolt-4-90w-white"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Koorui 27\" Gaming Monitor 4K 160Hz Lebanon | IT Promax",
+     "price": "300.00",
+     "url": "https://itpromax.store/en/p/koorui-g2741l-27-dual-mode-gaming-monitor-4k-uhd-160hz-fhd-320hz-fast-ips-95-dci"
+    }
+   ]
+  },
+  {
+   "query": "LG 27UP650",
+   "seconds": 2.06,
+   "local_s": 0.4,
+   "slowest_live": [
+    [
+     "phonefinity",
+     2.01
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "sbeity",
+     "title": "LG POWER SUPPLY 450W",
+     "price": "11.00",
+     "url": "https://sbeitycomputer.com/product/lg-power-supply-450w/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "LG 450W Power Supply Lebanon | Buy Online | IT Promax",
+     "price": "11.00",
+     "url": "https://itpromax.store/en/p/lg-power-supply-450w"
+    },
+    {
+     "shop": "compuone",
+     "title": "PSU LG 450 WATT",
+     "price": "12.00",
+     "url": "https://compuonelb.com/psu-lg-450-watt/"
+    },
+    {
+     "shop": "dr_pc",
+     "title": "Power Supply LG 450W",
+     "price": "15.00",
+     "url": "https://drpcsales.com/product/power-supply-lg-450w/"
+    },
+    {
+     "shop": "technodel",
+     "title": "LG Magic Remote Voice Control for KB ELEMENTS TV",
+     "price": "35.00",
+     "url": "https://technodel.net/product/lg-magic-remote-voice-control-for-kb-elements-tv"
+    },
+    {
+     "shop": "najem_star",
+     "title": "LG XBOOM Go XG2 Portable Rugged Bluetooth Speaker",
+     "price": "65.00",
+     "url": "https://najemstarcall.com/product/lg-xboom-go-xg2-portable-rugged-bluetooth-speaker/"
+    },
+    {
+     "shop": "gamma",
+     "title": "Dvdrw LG Blu-Ray",
+     "price": "75.00",
+     "url": "https://gammalb.com/product/dvdrw-lg-blu-ray/"
+    },
+    {
+     "shop": "afif_itani",
+     "title": "LG XG7QBK SPEAKER XBOOM GO",
+     "price": "94.00",
+     "url": "https://afifitani.com/lg-speaker-xboom-go-xg7qbk/"
+    },
+    {
+     "shop": "beirutic",
+     "title": "LG 20L Microwave – Black",
+     "price": "96.00",
+     "url": "https://beirutic.com/product/lg-20l-microwave-black/"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "LG 24U411A-B 24″ FHD IPS Monitor | Fast & Vivid",
+     "price": "99.99",
+     "url": "https://www.lebanonstores.com/shop-1/lg-24u411a-b-24-fhd-ips-monitor-120hz-hdr10-1ms-mbr-99-srgb"
+    },
+    {
+     "shop": "mediatech",
+     "title": "LG  24″ FHD IPS 120HZ",
+     "price": "105.00",
+     "url": "https://mediatechlb.com/product/lg-monitor-24u411a-b/"
+    },
+    {
+     "shop": "itworks",
+     "title": "LG Gaming Monitor 144Hz | ITWorks",
+     "price": "113.68",
+     "url": "https://shop.itworkslb.net/products/lg-gaming-monitor-144hz-982156"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "LG UltraGear 24G411A-B 24\" Full HD 144Hz Gaming Monitor | 24G411A-B",
+     "price": "114.00",
+     "url": "https://isolvedit.me/products/lg-ultragear-24g411a-b-24-144hz-monitor"
+    },
+    {
+     "shop": "beytech",
+     "title": "LG  xboom Bounce  Bluetooth Speaker",
+     "price": "125.00",
+     "url": "https://beytech.com.lb/product/lg-xboom-bounce-bluetooth-speaker/"
+    },
+    {
+     "shop": "safa",
+     "title": "LG UltraGear 24GS50F 24\" FHD 180Hz Gaming Monitor | Safa Computers",
+     "price": "145.00",
+     "url": "https://safalb.com/product-lg-ultragear-24gs50f-24-fhd-180hz-gaming-monitor-706"
+    }
+   ]
+  },
+  {
+   "query": "ASUS ProArt PA279CV",
+   "seconds": 2.09,
+   "local_s": 0.43,
+   "slowest_live": [
+    [
+     "phonefinity",
+     2.03
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "macrotronics",
+     "title": "Asus ProArt Z490-CREATOR 10G ATX DDR4 Motherboard",
+     "price": "260.85",
+     "url": "https://www.macrotronics.net/products/asus-proart-z490-creator-10g-atx-ddr4-motherboard"
+    },
+    {
+     "shop": "technodel",
+     "title": "ASUS ProArt PA278CGRV 27\" QHD 144Hz Professional Monitor",
+     "price": "475.00",
+     "url": "https://technodel.net/product/asus-proart-pa278cgrv-27-qhd-144hz-professional-monitor-mwl5rj24"
+    },
+    {
+     "shop": "itworks",
+     "title": "ASUS ProArt Display PA278CGRV, 27-inch Professional Monitor, QHD 100Hz | ITWorks",
+     "price": "475.00",
+     "url": "https://shop.itworkslb.net/products/asus-proart-display-pa278cgrv-27-inch-professional-monitor-qhd-100hz-838864"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "ASUS ProArt Display 27\" Professional Monitor –  PA278CFRV",
+     "price": "499.99",
+     "url": "https://jakcomputer.com/products/asus-proart-display-27-pa278cfrv"
+    },
+    {
+     "shop": "souq_961",
+     "title": "ASUS ProArt PA278CFRV Monitor | Lebanon | 961Souq",
+     "price": "500.00",
+     "url": "https://961souq.com/products/asus-proart-display-pa278cfrv-27-qhd-professional-monitor"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "ASUS ProArt Display 27\" Professional Monitor – PA278CFRV",
+     "price": "600.00",
+     "url": "https://abedtahan.com/products/asus-proart-display-27-pa278cfrv"
+    },
+    {
+     "shop": "mediatech",
+     "title": "ASUS ProArt P16  NVIDIA RTX Spark N1X 20-Core 1TB SSD 32GB 16.0″ OLED Touch  NVI",
+     "price": "4200.00",
+     "url": "https://mediatechlb.com/product/asus-proart-p16-90nb16a1-m00fw0/"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "ASUS ProArt RTX 5090 OC 32GB GDDR7 | Lebanon Stores",
+     "price": "5600.00",
+     "url": "https://www.lebanonstores.com/shop-1/asus-proart-geforce-rtx-5090-oc-32gb-gddr7-graphics-card-2512mhz-oc-3352-ai-tops-dual-axial-tech-fans-usb-c-sff-ready"
+    },
+    {
+     "shop": "martix",
+     "title": "ASUS ProArt GeForce RTX 5090 OC 32GB GDDR7 Graphics Card, 2,512MHz OC, 21,760 CU",
+     "price": "7600.00",
+     "url": "https://martixstores.com/products/asus-proart-geforce-rtx-5090-32gb-gddr7-oc-edition-graphics-card-2512mhz-3352-ai-tops"
+    },
+    {
+     "shop": "itworks",
+     "title": "ASUS ProArt Display 27\" Professional Monitor – PA278CFRV",
+     "price": "499.99",
+     "url": "https://shop.itworkslb.net/products/asus-proart-pa278cfrv-775397"
+    },
+    {
+     "shop": "technodel",
+     "title": "ASUS ProArt 27\" Professional Monitor PA278CFRV – USB-C",
+     "price": "554.99",
+     "url": "https://technodel.net/product/asus-proart-27-professional-monitor-pa278cfrv-usb-c-mvod38m4"
+    },
+    {
+     "shop": "technodel",
+     "title": "ASUS ProArt Display PA348CGV",
+     "price": "678.00",
+     "url": "https://technodel.net/product/asus-proart-display-pa348cgv-34-inch-ultra-wide-qhd-34402151440-ips-monitor-120h"
+    },
+    {
+     "shop": "souq_961",
+     "title": "ASUS ProArt PA329CRV Monitor | Lebanon | 961Souq",
+     "price": "900.00",
+     "url": "https://961souq.com/products/asus-proart-display-pa329crv-32-4k-uhd-ips-monitor"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "ASUS ProArt Display 32\" 4K Professional Monitor – PA329CRV",
+     "price": "950.00",
+     "url": "https://jakcomputer.com/products/asus-proart-display-32-pa329crv"
+    },
+    {
+     "shop": "souq_961",
+     "title": "ASUS ProArt PA27JCV Monitor | Lebanon | 961Souq",
+     "price": "950.00",
+     "url": "https://961souq.com/products/asus-proart-display-pa27jcv-27-5k-hdr-professional-monitor"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261130T105604Z-20de33",
+  "pinned_run": null,
+  "runs": [
+   "20261130T105604Z-20de33",
+   "20261130T115603Z-1ae391",
+   "20261130T165820Z-61ba39",
+   "20261130T194605Z-b78f84",
+   "20261130T200756Z-c82882",
+   "20261130T203902Z-1f6122",
+   "20261130T211055Z-b6fa93",
+   "20261130T212006Z-137a72",
+   "20261130T212908Z-62cde1"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T00:02:57+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+    "search": "catalog"
+   },
+   "outgeeked": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.0,
+    "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.0,
+    "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.0,
+    "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 29.0,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "catalog"
+   },
+   "kaystore": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.0,
+    "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+    "search": "catalog"
+   },
+   "najem_star": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.0,
+    "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+    "search": "catalog"
+   },
+   "technodel": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.3,
+    "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.0,
+    "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.0,
+    "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.0,
+    "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.3,
+    "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.0,
+    "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 12.9,
+    "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+    "search": "catalog"
+   },
+   "compuline": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.1,
+    "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 27.7,
+    "sha256": "bc91536a6b91572a1c5cff663da1772fa800ce49636971dcc48681ad98253c7b",
+    "search": "catalog"
+   },
+   "dr_pc": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 27.8,
+    "sha256": "677eac518c0c430a6455af654514d0e926b3e23b0542a21d1f467005f68ef525",
+    "search": "catalog"
+   },
+   "gamma": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 14.3,
+    "sha256": "b663a749347dd59d6547933ef5a990ce7c78ec5ab12a870df45a1ed4d833e3e7",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 27.7,
+    "sha256": "f7653cc7b90595f31c72ab90e593f60defbc7452dececa06eb860e33ce221f09",
+    "search": "catalog"
+   },
+   "beirutic": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 27.8,
+    "sha256": "4479c6a09f88898ceeda4dad9adadb335dab133834bb3c67b957b8a0bef4b3ce",
+    "search": "catalog"
+   },
+   "afif_itani": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 27.8,
+    "sha256": "7347f22688681e39619402089fbf16118d7a0c793286274b0397fe45b117c511",
+    "search": "catalog"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 27.6,
+    "sha256": "f438fb0f1560523443ce81a62f3708a375b704b7c68feaef0fb32cef4cdbac79",
+    "search": "catalog"
+   },
+   "expert_mobile": {
+    "run_id": "20261130T115603Z-1ae391",
+    "age_hours": 27.7,
+    "sha256": "a8f0868caf1ad1d8019e115ffdff12d80073533fbfa80dd1a0054e31d19f3765",
+    "search": "catalog"
+   }
+  },
+  "no_fresh": [
+   "phonefinity"
+  ],
+  "trial_skipped": [
+   "adkom",
+   "antoine_online",
+   "drs_vision",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "hamdan_electronics",
+   "laptops_king",
+   "lordcell",
+   "mobile_x",
+   "phonehub"
+  ],
+  "snapshot": {
+   "action": "fetched",
+   "reason": "no local catalogue",
+   "run_id": "20261130T105604Z-20de33",
+   "shops": 48,
+   "rows": 223641,
+   "priced": 125385,
+   "runs": 9
+  }
+ },
+ "arm": "A",
+ "scope": "listed",
+ "search": "catalogue",
+ "limits": {
+  "level": 90,
+  "research_until_s": 46.5,
+  "final_by_s": 69.0
+ },
+ "repeat": 1
+}
