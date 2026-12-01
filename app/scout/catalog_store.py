@@ -592,7 +592,7 @@ def summary_markdown(run: dict) -> str:
     for shop_id, s in sorted(run['shops'].items()):
         status = str(s.get('status', '?')) + (', partial' if s.get('partial') else '') \
             + (', left to catch-up' if s.get('catch_up_pending') else '') + (', retried' if s.get('retried') else '')
-        lines.append(f"| {shop_id} | {status} |{s.get('file_rows', s.get('rows', ''))} | "
+        lines.append(f"| {shop_id} | {status} | {s.get('file_rows', s.get('rows', ''))} | "
                      f"{s.get('file_priced', s.get('priced', ''))} | {'yes' if s.get('published') else 'no'} |")
     if run['errors']:
         lines += ['', f"{len(run['errors'])} run errors (see the run record)."]
