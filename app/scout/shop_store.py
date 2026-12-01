@@ -638,13 +638,14 @@ def main(argv: list[str]) -> int:
     p.add_argument('shop_id', nargs='?')
     p.add_argument('--limit', type=int, default=20)
     args = ap.parse_args(argv)
-    url = None
+    url, directory = None, None
     try:
         if args.cmd == 'setup':
             url = (os.environ.get(args.url_env) or '').strip()
             if not url:
                 raise cs.StoreError(f'{args.url_env} is not set')
-            ShopDirectory(cs.CatalogStore(url)).create()
+            directory = ShopDirectory(cs.CatalogStore(url))
+            directory.create()
             print('shop directory tables ready')
             return 0
         write = args.cmd == 'import'
@@ -692,6 +693,9 @@ def main(argv: list[str]) -> int:
     except Exception as exc:   # never print the connection string
         print(f'shop_store: {cs.redact(f"{type(exc).__name__}: {exc}", url)}', file=sys.stderr)
         return 1
+    finally:
+        if directory is not None:
+            directory.engine.dispose()
     return 2
 
 
