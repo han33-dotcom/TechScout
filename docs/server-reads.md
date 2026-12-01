@@ -12,6 +12,7 @@ project depends on a laptop.
 | trial first reads and spot-checks | the schedules, logs and job summaries |
 | the nightly read of shops marked `"github_blocked": true` | the nightly read of every other shop, publishing, health checks |
 | discovery's admission reads of candidate shops | searches, directory pages, PRs, `shop-review` issues, CI and the admission check |
+| the catalogue catch-up (#538): first reads and unfinished passes, one shop per job | planning the queue, publishing each shop read, the `catch_up_budget` alert |
 | admission evidence and CI's live re-read of a GitHub-blocked shop | the contract's decision, the PR and the check itself |
 
 The code is `app/scout/server_reads.py` (planner, runner, jobs) and `ops/aws-demo/server-read.sh` (the server
@@ -209,3 +210,16 @@ remaining candidates get an `incomplete` record and are collected again next rou
 - Actions → Shop trial → Run workflow with `plan` lists every trial shop's next step.
 - A job's last 40 log lines are printed in its GitHub step; `deploy.py status` shows the server's containers,
   memory and disk.
+
+### Catalogue catch-up (`.github/workflows/catalog-catchup.yml`, #538)
+
+Night slots at :45 (20:45-23:45 and 03:45 UTC), 25 minutes each, so the shop trial's :20 step finds the server
+free; the planner also keeps clear of the nightly catalogue's window (00:45-03:00 UTC). GitHub plans the queue
+from the latest published files (`python -m app.scout.catalog_catchup plan`): every enabled shop whose first
+read is unfinished, open passes first. Each shop is then read by its own `catalogue` job
+(`catalogue_spec(..., mode='catch-up', first_read=True)`): only pages never read, Shopify's `/products.json`
+listing when Shopify serves it, booked in the weekly `catalogue:catch-up:<ISO week>` allowance. GitHub publishes
+each shop read as its own catalogue run (mode and trigger `catch-up`): fresh when the pass is complete, partial
+and not fresh otherwise. A run whose server job fails is abandoned. When the week's allowance runs out with
+shops still queued, a `catch_up_budget` alert goes to the catalogue-health issue. A manual run with
+`where: github` reads on the runner instead (`catalog_catchup run`).
