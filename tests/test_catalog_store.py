@@ -723,7 +723,7 @@ class Workflow(unittest.TestCase):
         for step in ('Start the run', 'Download the latest snapshots', 'Refresh the shops'):
             block = text_[text_.index(step):]
             self.assertIn("if: steps.once.outputs.go == 'true'", block.split('- name:')[0] + block[:400])
-        guard = text_[text_.index("Has today's automatic run already started?"):]
+        guard = text_[text_.index("Has today's automatic run already succeeded?"):]
         guard = guard[:guard.index('- name:')]
         self.assertIn("if: steps.lock.outputs.locked == 'false'", guard)   # a locked run never reaches it
         self.assertIn('catalog_health automatic-today', guard)
