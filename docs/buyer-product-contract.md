@@ -34,7 +34,7 @@ The code checker enforces this, whatever the model says ([#438](https://github.c
 
 When only the buyer's link was read, nothing is recommended.
 
-Agreed by the team on 30 November 2026 ([#368](https://github.com/han33-dotcom/TechScout/issues/368)). It applies to scout versions after the [#289](https://github.com/han33-dotcom/TechScout/issues/289) evaluation lock; the #289 runs are graded without it.
+Agreed by the team on 30 November 2026 ([#368](https://github.com/han33-dotcom/TechScout/issues/368)) and built for design A in #368 ([scout agent](scout-agent.md#what-code-still-enforces)); design C still refuses such links. It applies to scout versions after the [#289](https://github.com/han33-dotcom/TechScout/issues/289) evaluation lock; the #289 runs are graded without it.
 
 ## Condition
 

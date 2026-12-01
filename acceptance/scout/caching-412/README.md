@@ -27,7 +27,7 @@ from development requests) are **not done**: C has before figures from the #289 
   - C read nothing in 291 calls, because no C role's fixed text reaches 1,024 tokens. 87.4% of its input was still
     written to the cache, so caching cost C USD 0.198 over 40 runs (9.8% of its USD 2.03).
 - **The change.** A's user message now puts `directory` and `limits`, the same in every run, before `request`.
-  `turns` still grows at the end and `now` is last. No word changed. `PROMPT_VERSION` is `scout-5`.
+  `turns` still grows at the end and `now` is last. No word changed. `PROMPT_VERSION` was `scout-5` when measured and is `scout-6` on main: #368 (buyer links) also took `scout-5`, so the merge renumbered this change.
 - **After, on the 8 development requests.** The reorder changed nothing measurable, as the cache rule predicts.
   - In both versions every call read exactly 2,670 tokens from the cache (the system prompt and schema on main),
     except two that read nothing: the first call of the session, when the cache was cold, and one recovery call at
@@ -119,7 +119,7 @@ the new `now` block begin. A match can only end at a message end, though, so non
 
 **The prompt text changed after #289 without a version change.** #477 (`254a409`) added lines to the loop's
 system prompt after the #289 lock and kept `PROMPT_VERSION = 'scout-4'`. The system block is 2,557 tokens in the
-#289 records and 2,670 tokens on main (measured below). This change bumps the version to `scout-5`.
+#289 records and 2,670 tokens on main (measured below). This change bumped the version to `scout-5` when measured (`scout-6` on main after merging #368).
 
 ## 2. The change (design A only)
 
@@ -129,7 +129,7 @@ system prompt after the #289 lock and kept `PROMPT_VERSION = 'scout-4'`. The sys
   the same input token count before and after (for example 4,036 and 4,036 on D01).
   `tests/test_scout.py::AgentLoopTests::test_user_message_puts_fixed_content_first` checks the order, and that
   the text up to `request` is the same in every call of every run.
-- `PROMPT_VERSION` goes from `scout-4` to `scout-5`, also in the two sample responses in `docs/scout-demo-api.md`.
+- `PROMPT_VERSION` went from `scout-4` to `scout-5` when measured; on main it is `scout-6` (after #368's `scout-5`), also in the two sample responses in `docs/scout-demo-api.md`.
 - `docs/scout-agent.md`: one paragraph on the order rule.
 - **`_shrink` was not changed.**
   - It trims the oldest turns first when the payload passes its byte allowance. A trimmed turn keeps its trimmed
