@@ -474,6 +474,21 @@ class CommandTests(CatalogueCase):
         self.assertEqual(dict(run_id=None, fetched_at=RUN2_AT.isoformat()),   # the file's own read time
                          found['products'][0]['snapshot'])
 
+    def test_a_shop_files_time_that_is_not_an_iso_time_is_unknown(self):
+        for bad in (0, 1764460800, 1e300, '2026-11-30 10:00', None):
+            with self.subTest(fetched_at=bad):
+                folder = self.tmp / f'bad-time-{abs(hash(str(bad)))}'
+                folder.mkdir()
+                shop_file(folder, 'alpha', RUN2_AT)
+                path = folder / 'alpha.json'
+                data = json.loads(path.read_text(encoding='utf-8'))
+                data['fetched_at'] = bad
+                path.write_text(json.dumps(data), encoding='utf-8')
+                code, found = self.run_main(['products', '--folder', str(folder), '--title', 'iphone 15'], {})
+                self.assertEqual(0, code)
+                self.assertTrue(found['products'])
+                self.assertIsNone(found['products'][0]['snapshot']['fetched_at'])
+
     def test_a_missing_or_empty_folder_is_an_error_not_an_empty_catalogue(self):
         (self.tmp / 'empty').mkdir()
         for folder, why in ((self.tmp / 'no-such-folder', 'no catalogue folder'),

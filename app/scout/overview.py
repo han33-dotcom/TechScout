@@ -378,7 +378,8 @@ def search_products(files: list[dict], *, title: str | None = None, shop: str | 
         except (ValueError, AttributeError, UnicodeDecodeError):
             errors.append(f"{f['shop_id']}: the snapshot is not a catalogue file")
             continue
-        snapshot = dict(run_id=f['run_id'], fetched_at=iso(f['fetched_at']) or iso(payload.get('fetched_at')))
+        # The file's own time is read with the catalogue's parser: anything but an ISO time with a zone is unknown.
+        snapshot = dict(run_id=f['run_id'], fetched_at=iso(f['fetched_at']) or iso(parse_time(payload.get('fetched_at'))))
         for r in rows:
             if not isinstance(r, dict) or not all(w in str(r.get('title') or '').lower() for w in words):
                 continue
