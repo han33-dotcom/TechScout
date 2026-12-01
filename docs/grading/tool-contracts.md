@@ -112,11 +112,14 @@ per shop, how many shops were searched in the catalogue, `searched_live` and `ol
 ### `open`
 
 **Validation.**
-- The URL must belong to a directory shop, with or without `www.`. The only exception is a link in the buyer's own
-  words to a seller outside the directory (#368): code reads that page before the first turn, and `open` of it
-  returns the same observation. No other page of that site can be opened. Otherwise the result is
-  `OUT_OF_DIRECTORY`.
-- A shop that is disabled in the directory returns `SHOP_DISABLED`.
+- The URL must belong to a live directory shop, with or without `www.`. The only exception is a link in the buyer's
+  own words to a seller outside the directory (#368): code reads that page (plus robots.txt) once before the first
+  turn, and that read uses up the link's allowance whether it works or not. Afterwards `open` of the same page, in
+  the link's normal form (https, the host as the network sees it, no default port or fragment, the query as
+  written), returns the same observation with no request. Anything else on that site (another page, another query
+  string, the page again after a failed read) is `OUT_OF_DIRECTORY`, as is any other host outside the directory.
+- A shop that is in the directory but not live (disabled, or still on its admission trial) returns `SHOP_DISABLED`,
+  with nothing requested.
 - Then every `SafeWeb` rule applies: HTTPS only, no cart, checkout, account or admin paths, robots.txt, public
   DNS answers only, pacing, request caps and size limits.
 - A product the search already received in this run is used as read, with no second request.
@@ -188,8 +191,8 @@ what the model reads in the tool result. "Next" is what the code does about it.
 <!-- error-codes -->
 | Code | Raised by | Meaning | Agent sees / next |
 | --- | --- | --- | --- |
-| `OUT_OF_DIRECTORY` | `open`, `read` | The host is not in the reviewed shop directory, and the URL is not a buyer's own link for this run (#368). A buyer's link outside the directory is opened, never read with `read`. | The code and reason. Nothing is requested. |
-| `SHOP_DISABLED` | `open`, `read` | The shop is disabled in the directory. | The code, with the directory's reason. Nothing is requested. |
+| `OUT_OF_DIRECTORY` | `open`, `read` | The host is not in the reviewed shop directory, and the URL is not an open of a buyer's own link allowed for this run (#368): that link is opened once, then only served again from that read, and never read with `read`. | The code and reason. Nothing is requested. |
+| `SHOP_DISABLED` | `open`, `read` | The shop is in the directory but not live: disabled, or still on its admission trial. | The code, with the directory's reason. Nothing is requested. |
 | `ROBOTS` | `SafeWeb.get`, `catalog_call` | robots.txt does not allow the page, its redirect target, or the agent endpoint. | The code. The page is not read, and no other way is tried. |
 | `RATE_LIMITED` | `SafeWeb` | The shop answered HTTP 429 and refused the one retry, or the retry was not allowed (pause over 8 s, or past the deadline). Also raised when robots.txt answered 429 or 5xx: nothing on the host is read until robots.txt is asked again, after 30 s. | The code. The shop is paced at 1-4 s for the rest of the run. Two refused episodes rest it for 10 minutes. |
 | `RESTING` | `SafeWeb` | The shop is in its 10-minute rest after repeated "slow down" answers. | The code. Nothing is sent. |

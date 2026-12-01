@@ -145,7 +145,8 @@ class Tools:
         form (``links.link_key``, query included). The allowance is used up by that open, whether the read works or
         not (``close_link``): afterwards an open of a page already read returns its observation without a request,
         and anything else on that site (another page, another query string, the failed page again) is refused.
-        ``read`` is always refused for it. So each linked page is requested at most once, plus robots.txt."""
+        ``read`` is always refused for it. So each linked page is requested once, plus robots.txt (and, as for every
+        shop, once more after a "slow down" answer)."""
         from app.scout.links import link_key, page_key
         key = link_key(url)
         with self._terms_lock:
@@ -162,7 +163,11 @@ class Tools:
         shop = self._shop_for(url)
         host = (urlsplit(url).hostname or '').lower().rstrip('.')
         if shop is None and host not in self.extra_hosts:
-            from app.scout.links import link_key, page_key
+            from app.scout.links import directory_entry, link_key, page_key
+            entry = directory_entry(self, host)
+            if entry is not None:   # in the directory but not live (#368): say so, request nothing
+                why = 'it is on its admission trial' if entry.enabled else (entry.notes or 'no reason recorded')
+                raise FetchError('SHOP_DISABLED', f'{entry.name} is not live in the directory: {why[:120]}')
             if tool == 'open':
                 key = link_key(url)
                 with self._terms_lock:

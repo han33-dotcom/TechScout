@@ -184,9 +184,32 @@ TEXT = {
                     "stock mesh mchakkakin hon."),
     },
     'link_not_product': {
-        'en': 'I could not find a price on the page you linked ({host}), so no offer from it is shown.',
-        'ar': 'لم أجد سعراً في الصفحة التي أرسلت رابطها ({host})، لذلك لا يظهر منها أي عرض.',
-        'arabizi': "Ma l2eet se3er 3al page li ba3atla link ({host}), fa ma fi 3ard menna hon.",
+        'en': 'I could not find a price that TechScout can read on the page you linked ({host}), so no offer from it is '
+              'shown.',
+        'ar': 'لم أجد في الصفحة التي أرسلت رابطها ({host}) سعراً يستطيع TechScout قراءته، لذلك لا يظهر منها أي عرض.',
+        'arabizi': "Ma l2eet se3er TechScout byi2dar ye2ro 3al page li ba3atla link ({host}), fa ma fi 3ard menna hon.",
+    },
+    'link_too_long': {
+        'en': ('I did not read the link you sent ({host}): it is too long to be a product link, so its price and stock '
+               'are not checked here.'),
+        'ar': 'لم أقرأ الرابط الذي أرسلته ({host}): إنه أطول من أن يكون رابط منتج، لذلك لم يتم التحقق من سعره وتوفره هنا.',
+        'arabizi': ("Ma 2reet el link li ba3atto ({host}): ktir tawil la ykoun link la product, fa se3ro wel stock "
+                    "taba3o mesh mchakkakin hon."),
+    },
+    'link_denied': {
+        'en': ('I did not open the link you sent ({host}): it is a cart, checkout or account page, which TechScout '
+               'never opens.'),
+        'ar': 'لم أفتح الرابط الذي أرسلته ({host}): إنه صفحة سلة شراء أو دفع أو حساب، ولا يفتح TechScout هذه الصفحات أبداً.',
+        'arabizi': ("Ma fata7et el link li ba3atto ({host}): hayda page la cart aw checkout aw account, w TechScout "
+                    "ma byefta7 hayda el pages abadan."),
+    },
+    'link_off_site': {
+        'en': ('I could not read the link you sent ({host}): it sends you on to a different website, which TechScout '
+               'does not follow, so its price and stock are not checked here.'),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): إنه يحوّلك إلى موقع آخر، ولا يتبع TechScout هذا التحويل، '
+               'لذلك لم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): byeb3atak 3a site tene, w TechScout ma byla7e2 hal "
+                    "ta7wil, fa se3ro wel stock taba3o mesh mchakkakin hon."),
     },
     'links_ignored': {
         'en': ('I did not read {count} more links you sent: TechScout reads at most {max} links to other sellers in one '

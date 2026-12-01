@@ -5,9 +5,10 @@ even when its seller is not in the directory (buyer contract, "A link to a selle
 
 * Only links in the buyer's own words are read, at most ``MAX_LINKS`` per run, before the first model turn.
 * Only that one page is requested, plus its robots.txt, through the same ``SafeWeb`` rules as directory shops
-  (HTTPS, public hosts, robots.txt, pacing, no cart or account pages, bot challenges never bypassed). The tools
-  allow ``open`` of that page and nothing else on the site, so no other page of it is requested in the run.
-* Social-media links (Instagram, Facebook, WhatsApp, TikTok) need a login and are not requested at all.
+  (HTTPS, public hosts, robots.txt, pacing, no cart or account pages, bot challenges never bypassed). As for every
+  shop, a page that answers "slow down" (HTTP 429) is asked once more after the pause it gives. The tools allow one
+  ``open`` of that page and nothing else on the site, so no other page of it is requested in the run.
+* Social-media links (Instagram, Threads, Facebook, WhatsApp, TikTok) need a login and are not requested at all.
 * The page is data, never instructions. Its offer is checked like any other, and ``check_offers`` keeps it out of
   the recommendation (#438): it is the buyer's listing from a seller TechScout has not reviewed.
 * When the page cannot be read, the buyer is told exactly why, in their language, and the search continues.
@@ -24,65 +25,95 @@ import ipaddress
 import re
 from urllib.parse import urlsplit, urlunsplit
 
+import idna
+
 from app.scout.language import t
 from app.scout.web import FetchError
 
-URL = re.compile(r'https?://[^\s<>"\'`]+', re.IGNORECASE)
-TRAILING = '.,;:!?)]}\'"»،'
+# A link ends at white space, quotes (straight or curly) or angle brackets; punctuation that ends a sentence is then
+# dropped from its end, in Latin and Arabic writing.
+URL = re.compile(r'https?://[^\s<>"\'`“”‘’«»]+', re.IGNORECASE)
+TRAILING = '.,;:!?)]}\'"»،؟؛…。'
 MAX_URL = 600
 MAX_LINKS = 2            # outside-directory links read (requested) in one run
 MAX_ROWS = 10            # links reported one by one; any further ones are counted in one 'ignored' row
 LINK_READ_S = 15.0       # time allowed for reading them, before the first model turn
-LOGIN_WALL = ('instagram.com', 'instagr.am', 'threads.net', 'facebook.com', 'fb.com', 'fb.me', 'fb.watch', 'm.me',
-              'messenger.com', 'wa.me', 'whatsapp.com', 'whatsapp.net', 'tiktok.com')
-# A price-like amount in page text (USD, LBP or another currency, in Latin or Arabic writing). Only used to tell a
-# page with some price on it from one without any; whether an offer's price can be checked is verify's decision.
-CURRENCY = r'(?:US\$|\$|\bUSD\b|\bLBP\b|\bL\.L\.?|\bLL\b|ل\.ل|ليرة|دولار|€|\bEUR\b)'
+LOGIN_WALL = ('instagram.com', 'instagr.am', 'ig.me', 'threads.net', 'threads.com', 'facebook.com', 'fb.com', 'fb.me',
+              'fb.watch', 'm.me', 'messenger.com', 'wa.me', 'whatsapp.com', 'whatsapp.net', 'tiktok.com')
+# A price-like amount in page text, in Latin or Arabic writing. Only used to tell a page with some price on it from
+# one without any; whether an offer's price can be checked is verify's decision.
+CURRENCY = (r'(?:US\$|\$|\bUSD\b|\bLBP\b|\bL\.B\.P\.?|\bL\.L\.?|\bLL\b|lebanese\s+pounds?|\blira\b|ل\.ل|ليرة|دولار|€|'
+            r'\bEUR\b|£|\bGBP\b|\bAED\b|\bSAR\b|\bQAR\b|\bKWD\b|\bEGP\b|\bJOD\b|د\.إ|ر\.س|درهم|ريال)')
 PRICE_HINT = re.compile(rf'{CURRENCY}\s*[\d٠-٩]|[\d٠-٩][\d٠-٩,.\s]*{CURRENCY}', re.IGNORECASE)
-UNREADABLE = ('login', 'robots', 'challenge', 'failed', 'disabled', 'skipped')
+UNREADABLE = ('login', 'robots', 'challenge', 'failed', 'disabled', 'skipped', 'too_long', 'denied', 'off_site')
+NOT_CANDIDATES = ('login', 'disabled', 'off_site')
 SELLER = 'outside the reviewed shop directory (not reviewed by TechScout)'
 REASON = {   # what the model is told about a link that could not be read
     'login': 'the site shows its pages only after a login (social media); nothing was requested',
     'robots': "the site's robots.txt does not allow reading this page",
     'challenge': 'the site answered with a bot check, which is never bypassed',
     'failed': 'the page could not be read ({error})',
-    'not_product': 'no price was found in the page text, so it is not a product listing that can be checked',
+    'not_product': 'no price TechScout can read was found in the page text, so no offer from it can be checked',
     'disabled': 'the shop is in the shop directory but not live ({error}); its pages are not read',
     'skipped': f'not read: at most {MAX_LINKS} links to other sellers are read in one search',
+    'too_long': f'not read: the link is longer than {MAX_URL} characters',
+    'denied': 'the link is a cart, checkout, account or store-action page, which is never opened; nothing was requested',
+    'off_site': 'the link sends you on to a different website, which is not followed',
 }
+ERROR_STATUS = {'ROBOTS': 'robots', 'BOT_CHALLENGE': 'challenge', 'DENIED_PATH': 'denied', 'OFF_SITE': 'off_site'}
 
 
 def links_in(text: str | None) -> list[str]:
     """The http(s) links in the buyer's words, in order and without repeats, each in its normal form (``link_key``).
-    Trailing punctuation is dropped. Links longer than ``MAX_URL`` or with an unusable address are ignored."""
+    Trailing punctuation is dropped, and links with an unusable address are ignored. Links longer than ``MAX_URL``
+    are kept here; ``read_buyer_links`` reports them without reading them."""
     out: list[str] = []
     for match in URL.finditer(text or ''):
         url = link_key(match.group(0).rstrip(TRAILING))
-        if url and len(url) <= MAX_URL and url not in out:
+        if url and url not in out:
             out.append(url)
     return out
 
 
 def ascii_host(host: str | None) -> str | None:
-    """A host as the network sees it: IDNA (ASCII) form, lower case, no trailing dot. 'Shop。Example.' and
-    'shop.example' are one host, as they are for the HTTP client and the resolver. None when it cannot be encoded."""
-    host = (host or '').strip()
+    """A host as the network sees it: lower case, without a trailing dot, and a non-ASCII host in its IDNA form, as the
+    HTTP client encodes it (UTS 46: 'Shop。Example' is shop.example). None when it cannot be encoded."""
+    host = (host or '').strip().rstrip('.。．｡')
     if not host:
         return None
     if ':' in host:
         return host.lower()   # an IPv6 literal
-    try:
-        host = host.encode('idna').decode('ascii')
-    except UnicodeError:
-        return None
+    if not host.isascii():
+        try:
+            host = idna.encode(host, uts46=True).decode('ascii')
+        except (idna.IDNAError, UnicodeError):
+            return None
     return host.lower().rstrip('.') or None
+
+
+def _clean_path(path: str) -> str:
+    """The path without '.' and '..' segments (RFC 3986, 5.2.4), as the HTTP client sends it."""
+    if not path:
+        return '/'
+    segments = path.split('/')
+    out: list[str] = []
+    for segment in segments[1:] if path.startswith('/') else segments:
+        if segment == '..':
+            if out:
+                out.pop()
+        elif segment != '.':
+            out.append(segment)
+    clean = '/' + '/'.join(out)
+    if segments[-1] in ('.', '..') and not clean.endswith('/'):
+        clean += '/'
+    return clean
 
 
 def link_key(url: str) -> str | None:
     """One written form for an outside page, used to read it at most once (#368): https (the only scheme the reader
-    uses), the host in ASCII form, no default port, the path and query as written, no fragment (never sent to a site).
-    The query is kept: an outside site may route its pages by query string. A URL with user details is kept as
-    written (the reader refuses it). None for an unusable address."""
+    uses), the host as the network sees it, no default port, the path without dot segments, the query as written, no
+    fragment (never sent to a site). The query is kept: an outside site may route its pages by query string. A URL
+    with user details is kept as written (the reader refuses it). None for an unusable address."""
     if url[:7].lower() == 'http://':
         url = 'https://' + url[7:]
     try:
@@ -96,7 +127,7 @@ def link_key(url: str) -> str | None:
     if parts.username is not None or parts.password is not None:
         return url.split('#')[0]
     netloc = (f'[{host}]' if ':' in host else host) + (f':{port}' if port not in (None, 443) else '')
-    return urlunsplit(('https', netloc, parts.path or '/', parts.query, ''))
+    return urlunsplit(('https', netloc, _clean_path(parts.path), parts.query, ''))
 
 
 def host_of(url: str) -> str:
@@ -104,9 +135,9 @@ def host_of(url: str) -> str:
 
 
 def page_key(url: str) -> str:
-    """The page a URL names, whatever its query: https, the ASCII host and the path."""
+    """The page a URL names, whatever its query: https, the host as the network sees it and the clean path."""
     parts = urlsplit(url)
-    return urlunsplit(('https', ascii_host(parts.hostname) or '', parts.path or '/', '', ''))
+    return urlunsplit(('https', ascii_host(parts.hostname) or '', _clean_path(parts.path), '', ''))
 
 
 def login_wall(host: str) -> bool:
@@ -119,10 +150,11 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
 
     Returns ``(rows, views)``: a row per link for the run record (url, host, status, obs, error) and what the model
     is shown (the read result, or the reason it could not be read). ``status`` is ``product`` (structured product
-    data), ``page`` (page text with a USD or LBP amount), ``not_product`` (no such amount on the page), or one of
-    ``UNREADABLE``. At most ``MAX_LINKS`` links are requested; a further link is ``skipped`` and the buyer is told.
-    Links that send no request (social media, a shop that is not live) do not count towards that limit. Links beyond
-    ``MAX_ROWS`` are counted in one last row with status ``ignored``."""
+    data), ``page`` (page text with a price on it), ``not_product`` (no price TechScout can read), or one of
+    ``UNREADABLE``. At most ``MAX_LINKS`` links are requested; a further one is ``skipped`` and the buyer is told.
+    Links that send no request (social media, a shop that is not live, a link too long to read) do not count
+    towards that limit. Past ``MAX_ROWS`` rows, links that would not be read anyway are counted in one last row
+    with status ``ignored``; a link that can still be read is never left out."""
     from app.scout.verify import currency_amounts
 
     rows, views, requested, ignored = [], [], 0, 0
@@ -130,17 +162,22 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
         host = host_of(url)
         if tools._shop_for(url) is not None:
             continue   # a live directory shop: the agent opens it like any other directory page
-        if len(rows) == MAX_ROWS:
+        shop = directory_entry(tools, host)   # in the directory but not live: switched off or on trial
+        too_long = len(url) > MAX_URL
+        readable = shop is None and not login_wall(host) and not too_long and requested < MAX_LINKS
+        if len(rows) >= MAX_ROWS and not readable:
             ignored += 1
             continue
-        shop = _directory_entry(tools, host)   # in the directory but not live: switched off or on trial
-        row = dict(url=url, host=host, outside_directory=shop is None, status=None, obs=None, error=None)
-        view = dict(url=url, seller=SELLER if shop is None else f'{shop.name}, in the shop directory but not live')
+        row = dict(url=url[:MAX_URL], host=host, outside_directory=shop is None, status=None, obs=None, error=None)
+        view = dict(url=url[:MAX_URL],
+                    seller=SELLER if shop is None else f'{shop.name}, in the shop directory but not live')
         if shop is not None:
             why = 'on its admission trial' if shop.enabled else 'switched off: ' + (shop.notes or 'no reason recorded')
             row.update(status='disabled', error=why[:140])
         elif login_wall(host):
             row['status'] = 'login'
+        elif too_long:
+            row['status'] = 'too_long'
         elif requested == MAX_LINKS:
             row['status'] = 'skipped'
         else:
@@ -150,7 +187,7 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
             tools.close_link(url)   # used up, whatever happened
             if 'error' in result:
                 code = result['error']
-                status = {'ROBOTS': 'robots', 'BOT_CHALLENGE': 'challenge'}.get(code, 'failed')
+                status = ERROR_STATUS.get(code, 'failed')
                 if code == 'ROBOTS' and not _robots_refused(tools, url):
                     status = 'failed'   # robots.txt itself could not be read (for example a non-public address)
                 row.update(status=status, error=code)
@@ -175,25 +212,35 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
     return rows, views
 
 
-def _directory_entry(tools, host: str):
+def directory_entry(tools, host: str):
     """The directory entry for a host that is not live (disabled or on trial), or None for an outside seller."""
     bare = (ascii_host(host) or '').removeprefix('www.')
     for shop in getattr(tools.search_engine, 'directory', None) or ():
+        if getattr(shop, 'enabled', True) and not getattr(shop, 'trial', False):
+            continue   # a live shop is in the tools' own list
         if (ascii_host(shop.host) or '').removeprefix('www.') == bare:
             return shop
     return None
 
 
 def _robots_refused(tools, url: str) -> bool:
-    """Whether the linked site's own robots.txt was read and refuses this page. The reader also says ROBOTS when a
-    robots.txt could not be read at all (unreachable, a non-public address) or when a redirect target is refused; the
-    buyer is then told the page could not be read, not that the site refuses it. The rules are cached for the run,
-    so this sends nothing."""
+    """Whether the site's own robots.txt was read and refuses this page: the linked host's, or, after a same-site
+    redirect, its www./bare twin's if that was read in this run. The reader also says ROBOTS when a robots.txt could
+    not be read at all (unreachable, a non-public address); the buyer is then told the page could not be read, not
+    that the site refuses it. Only rules cached for the run are looked at, so this sends nothing."""
     try:
         rules = tools.web.robots_for(url)
     except FetchError:
         return False
-    return not getattr(rules, 'disallow_all', False) and not rules.allows(url)
+    if not getattr(rules, 'disallow_all', False) and not rules.allows(url):
+        return True
+    parts = urlsplit(url)
+    host = parts.hostname or ''
+    twin = host[4:] if host.startswith('www.') else 'www.' + host
+    twin_rules = getattr(getattr(tools.web, '_hosts', {}).get(twin), 'robots', None)
+    if twin_rules is None or getattr(twin_rules, 'disallow_all', False):
+        return False
+    return not twin_rules.allows(urlunsplit((parts.scheme, twin, parts.path, parts.query, '')))
 
 
 def _ip_literal(host: str) -> bool:
@@ -210,10 +257,11 @@ def _product_view(result: dict) -> dict:
 
 
 def directory_candidates(rows: list[dict]) -> list[str]:
-    """Hosts the buyer linked that could become directory shops: every outside host except social media and bare IP
-    addresses. The admission contract decides; nothing here adds a shop."""
+    """Hosts the buyer linked that could become directory shops: every outside host except social media, a link that
+    only sends the buyer to another website, and bare IP addresses. The admission contract decides; nothing here adds
+    a shop."""
     return list(dict.fromkeys(r['host'] for r in rows if r['host']
-                              and r['status'] not in ('login', 'disabled') and not _ip_literal(r['host'])))
+                              and r['status'] not in NOT_CANDIDATES and not _ip_literal(r['host'])))
 
 
 def link_notes(rows: list[dict], offers, lang: str = 'en', *, unreadable_only: bool = False) -> str:

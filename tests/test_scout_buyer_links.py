@@ -20,7 +20,8 @@ from app.scout import web as web_mod
 from app.scout.agent import RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
 from app.scout.language import detect, t
-from app.scout.links import MAX_LINKS, directory_candidates, links_in, login_wall, page_key
+from app.scout.links import (MAX_LINKS, PRICE_HINT, ascii_host, directory_candidates, links_in, login_wall,
+                             page_key)
 from app.scout.shops import Shop
 from app.scout.web import SafeWeb
 
@@ -72,6 +73,18 @@ def outside_handler(request: httpx2.Request) -> httpx2.Response:
                                        headers=html)
             return httpx2.Response(200, text='User-agent: *\nDisallow: /b\n')
         return httpx2.Response(200, text=jsonld_page('Sony WH-CH520', '31.00'), headers=html)
+    if host == 'bare.example':
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        return httpx2.Response(301, headers={'location': 'https://www.bare.example' + path})
+    if host == 'www.bare.example':
+        if path == '/robots.txt':
+            return httpx2.Response(200, text='User-agent: *\nDisallow: /p/\n')
+        return httpx2.Response(200, text=jsonld_page('Sony WH-CH520', '29.00'), headers=html)
+    if host == 'short.example':   # a link shortener: everything goes to another website
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        return httpx2.Response(302, headers={'location': 'https://seller.example/p/ch520'})
     if host == 'flaky.example':
         if path == '/robots.txt':
             return httpx2.Response(404, text='none')
@@ -337,6 +350,52 @@ class LinkRoundTwoTests(BuyerLinkCase):
         self.assertIn(t('link_robots', host='twin.example'), record['message'])
 
 
+class LinkRoundThreeTests(BuyerLinkCase):
+    """Regressions from the third review of #368."""
+    model_opens = LinkReadOnceTests.model_opens
+    results = LinkReadOnceTests.results
+
+    def test_a_refusal_by_the_www_twin_after_a_redirect_is_named(self):
+        record = self.run_agent('Is this a good deal? https://bare.example/p/ch520', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([(r['status'], r['error']) for r in record['buyer_links']], [('robots', 'ROBOTS')])
+        self.assertIn(t('link_robots', host='bare.example'), record['message'])
+        self.assertNotIn(('www.bare.example', '/p/ch520'), self.seen)
+
+    def test_ten_social_links_do_not_hide_a_readable_seller_link(self):
+        social = ' '.join(f'https://www.instagram.com/p/a{n}' for n in range(10))
+        record = self.run_agent(f'Compare {social} {SELLER}', [finish('Nothing to add.', [], 'no_match')])
+        self.assertEqual([r['status'] for r in record['buyer_links']], ['login'] * 10 + ['product'])
+        self.assertEqual(self.paths('seller.example'), ['/robots.txt', '/p/ch520'])
+        self.assertNotIn(t('links_ignored', count=1, max=2), record['message'])
+
+    def test_a_link_too_long_to_be_a_product_link_is_reported_not_read(self):
+        link = 'https://seller.example/p/' + 'x' * 700
+        record = self.run_agent(f'Is this a good deal? {link}', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([(r['status'], len(r['url'])) for r in record['buyer_links']], [('too_long', 600)])
+        self.assertEqual(self.seen, [])
+        self.assertIn(t('link_too_long', host='seller.example'), record['message'])
+
+    def test_a_cart_link_is_never_requested(self):
+        record = self.run_agent('Is this a good deal? https://seller.example/cart?add=7', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([(r['status'], r['error']) for r in record['buyer_links']], [('denied', 'DENIED_PATH')])
+        self.assertEqual(self.paths('seller.example'), [])
+        self.assertIn(t('link_denied', host='seller.example'), record['message'])
+
+    def test_a_shortener_that_sends_the_buyer_elsewhere_is_not_followed_or_a_candidate(self):
+        record = self.run_agent('Is this a good deal? https://short.example/abc', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([(r['status'], r['error']) for r in record['buyer_links']], [('off_site', 'OFF_SITE')])
+        self.assertEqual(self.paths('seller.example'), [])
+        self.assertEqual(record['directory_candidates'], [])
+        self.assertIn(t('link_off_site', host='short.example'), record['message'])
+
+    def test_the_models_open_of_a_shop_that_is_not_live_says_so(self):
+        record = self.run_agent('New black Sony WH-CH520 headphones', [
+            self.model_opens(['https://off.example/products/ch520']), finish('Nothing.', [], 'no_match')],
+            shops=(ALPHA, SWITCHED_OFF))
+        self.assertEqual([e for _, e, _ in self.results()], ['SHOP_DISABLED'])
+        self.assertFalse([h for h, _ in self.seen if 'off.example' in h])
+
+
 class LinkNoteTests(BuyerLinkCase):
     def test_an_offer_from_page_text_is_shown_with_its_seller_and_no_extra_line(self):
         link = 'https://seller.example/p/plain'
@@ -448,8 +507,13 @@ class LinkParsingTests(unittest.TestCase):
         text = ('Compare (https://seller.example/p/ch520), http://shop.example/item?id=7. and '
                 'https://seller.example/p/ch520 again, plus www.nolink.example')
         self.assertEqual(links_in(text), ['https://seller.example/p/ch520', 'https://shop.example/item?id=7'])
-        self.assertEqual(links_in('https://a.example/' + 'x' * 700), [])   # too long to be a product link
         self.assertEqual(links_in(None), [])
+        # Sentence punctuation in Arabic and curly quotes are not part of a link; dot segments and a default port
+        # do not make another link.
+        self.assertEqual(links_in('هل هذا سعر جيد؟ https://seller.example/p/ch520؟'), [SELLER])
+        self.assertEqual(links_in('“https://seller.example/p/ch520”هل'), [SELLER])
+        self.assertEqual(links_in('https://seller.example/p/./ch520 https://seller.example:443/x/../p/ch520…'),
+                         [SELLER])
 
     def test_at_most_two_outside_links_are_read(self):
         case = BuyerLinkCase()
@@ -473,6 +537,13 @@ class LinkParsingTests(unittest.TestCase):
 
     def test_helpers(self):
         self.assertTrue(login_wall('m.facebook.com') and login_wall('wa.me') and login_wall('www.tiktok.com'))
+        self.assertTrue(login_wall('ig.me') and login_wall('www.threads.com') and login_wall('instagr.am'))
+        self.assertEqual(ascii_host('straße.example'), 'xn--strae-oqa.example')   # as the HTTP client encodes it
+        self.assertEqual(ascii_host('Shop。Example.'), 'shop.example')
+        for text in ('AED 1,200', '1.200 Lebanese pounds', '£45', '450 ريال'):
+            self.assertTrue(PRICE_HINT.search(text), text)
+        for text in ('USB 3.0', 'RAM 8GB', 'Call 03 123456'):
+            self.assertFalse(PRICE_HINT.search(text), text)
         self.assertFalse(login_wall('notfacebook.com') or login_wall('seller.example'))
         self.assertEqual(page_key('https://Seller.Example/p/ch520?variant=2#top'), 'https://seller.example/p/ch520')
         rows = [dict(host='seller.example', status='product'), dict(host='www.instagram.com', status='login'),
