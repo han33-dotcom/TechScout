@@ -41,6 +41,7 @@ from app.scout import verify
 from app.scout import web as web_mod
 from app.scout.agent import RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
+from app.scout.language import t
 from app.scout.pipeline import ScoutPipeline
 from app.scout.shops import Shop
 from app.scout.web import FetchError, SafeWeb
@@ -814,12 +815,13 @@ class LedgerBudgetTests(LedgerCase):
         self.assertEqual((len(record['turns']), len(record['tool_calls'])), (1, 1))
         self.assertGreater(provider.at[1], 0)
         self.assertEqual(provider.at[1:], [len(h.wire.seen)] * 2)
-        # What the buyer sees: nothing confirmed, the honest fallback. (Its wording says "in time", not "budget":
-        # residual risk R10.)
+        # What the buyer sees: nothing confirmed, the honest fallback, naming the spending limit, not time (R10,
+        # fixed in #429).
         self.assertTrue(record['fallback'])
         self.assertFalse(any(o['complete'] or o['tier'] == 'best' for o in record['offers']))
-        self.assertTrue(record['message'].startswith('The assistant could not finish its review'))
-        self.assertIn('The model did not finish', ' '.join(record['warnings']))
+        self.assertTrue(record['message'].startswith(t('fallback_budget', 'en')))
+        self.assertNotIn('in time', record['message'])
+        self.assertIn('the ledger refused a model call (spending limit reached)', ' '.join(record['warnings']))
 
     def test_twin_a_run_within_the_budget_completes(self):
         """The same run at the same cost per call, under the real limits."""

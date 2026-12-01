@@ -223,7 +223,7 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
   [shown by hand on the running demo page](grading/tool-contracts.md#shown-on-the-running-demo-page)
   (PR [#432]).
 - **Limitation.** The interface tests run against the standalone demo page; the integrated UI ([#315])
-  is not wired in. The hand run found misleading fallback wording, filed as #429.
+  is not wired in. The hand run found misleading fallback wording, filed as #429 and fixed.
 
 ## 7. Traces and diagnosis
 

@@ -430,7 +430,7 @@ says USD 42.00.
 
 Both tests were also shown once by hand on the running demo page, after the #289 lock ended. See
 [Shown on the running demo page](#shown-on-the-running-demo-page). No bug that gives a buyer a wrong answer was
-found. The wording issue it showed is filed as #429.
+found. The wording issue it showed was filed as #429 and is fixed.
 
 ## Shown on the running demo page
 
@@ -569,7 +569,10 @@ scout asks each turn twice: the first turn, then the turn that must finish, so t
 ends as `done` with status `no_match`, not as the page's error state. The buyer gets a plain message with no
 offer card and no "$19". The Search button is ready for another try.
 
-![The page after the not-JSON case: "The assistant could not finish its review in time and has no checked listing to show", no offer card](../img/tool-contracts/1-not-json-answer.jpg)
+![The page after the not-JSON case, before #429: "The assistant could not finish its review in time and has no checked listing to show", no offer card](../img/tool-contracts/1-not-json-answer.jpg)
+
+Since #429 the same case reads "The assistant's replies could not be used, so it could not finish its review. It
+has no checked listing to show.", and the warning names the same cause (the screenshot is from before the fix).
 
 The run record shows the retry: two attempts per turn, each `invalid_output`, then `"fallback":true` and
 `"offers":[]`.
@@ -618,9 +621,10 @@ shown as a price.
 
 - All four cases matched the offline tests. No run ended in the page's error state. No offer appeared without a
   read from this run. No unverified amount was shown as a price.
-- **Wording (filed as #429, group 2 under #365).** After the not-JSON case, the message says the assistant
-  "could not finish its review in time", though the cause was malformed replies, not time. The note under it says
-  "the answer lists related listings read in this run", though nothing was read or listed.
+- **Wording (filed as #429, group 2 under #365; fixed).** After the not-JSON case, the message said the assistant
+  "could not finish its review in time", though the cause was malformed replies, not time. The note under it said
+  "the answer lists related listings read in this run", though nothing was read or listed. Both now name the real
+  cause and what is listed (#429).
 - **Retries are not visible to the buyer.** The page shows only the final answer and the footer's model-call count.
   The retries are in the run record. This is a choice about how much to show, not a wrong answer, and is not filed.
 - An empty progress box is shown when no tool step ran (the not-JSON case). This is cosmetic and is noted here only.

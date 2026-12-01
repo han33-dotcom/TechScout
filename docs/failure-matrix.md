@@ -97,10 +97,13 @@ bookings, shop files and store snapshots, and health alerts.
 2. **A 402 is retried.** The agent retries every failed status except `budget_denied` and `cancelled`, so an
    empty provider account gets 4 calls per run, each reserving its bound (F8b). The answer stays honest.
    Retrying on `insufficient_credits` gains nothing, and a later fix could stop it.
-3. **The fallback wording names the wrong cause.** For F6, F7a, F8a and F8b, the buyer reads "could not
-   finish its review in time". That is accurate for a timeout but not for a ledger refusal or an empty
-   account. The warning also says "the answer lists related listings" when it lists none. Not a wrong offer
-   (no amount and no claim), so it is left as an observation (Group 2 or 3 if it is fixed).
+3. **The fallback wording named the wrong cause (fixed in #429).** For F6, F7a, F8a and F8b, the buyer read
+   "could not finish its review in time", which is accurate for a timeout but not for a ledger refusal or an
+   empty account, and the warning said "the answer lists related listings" when it listed none. The fallback
+   now names the cause from the run's model-call statuses, in the buyer's language: the time ran out
+   (`timeout`, `cancelled`), TechScout's spending limit was reached (`budget_denied`), the replies could not
+   be used (`invalid_output` and the like), or the model service failed (for example `insufficient_credits`).
+   The warning names the same cause and what the answer lists (`tests/test_scout_fallback_cause.py`).
 4. **429 episodes are 5 s apart.** In F2, refusals less than `SLOWDOWN_EPISODE_S` (5 s) apart count as one
    episode, so a shop refusing in a burst is slowed but not rested. The test separates turns by 10 s, like
    real model calls. The per-shop request cap bounds the rest.
