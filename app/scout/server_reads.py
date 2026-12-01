@@ -590,7 +590,7 @@ class ServerRunner:
                 raise ServerError(f'job {job_id} is not on the server (state {state})')
             if self.clock() > give_up:
                 try:
-                    self.remote('stop')
+                    self.remote('stop', job_id)
                 except ServerError:
                     pass
                 raise ServerError(f'job {job_id} did not finish in {int(wait_s // 60)} min; it was stopped')
