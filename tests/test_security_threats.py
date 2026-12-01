@@ -472,9 +472,12 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
         self.assertEqual(shown, expected)
         # The agent's own read of the first two links (#368), as https, refused by the reader like the model's opens:
         # robots.txt cannot be read from a private address, so nothing is sent, and the buyer is told it did not load.
-        self.assertEqual([(r['url'], r['status'], r['error']) for r in record['buyer_links']],
+        self.assertEqual([(r['url'], r['status'], r['error']) for r in record['buyer_links']][:2],
                          [('https://127.0.0.1/', 'failed', 'ROBOTS'), ('https://10.0.0.5/', 'failed', 'ROBOTS')])
-        self.assertEqual(record['directory_candidates'], [])   # bare IP addresses are never shop candidates
+        # The rest are over the two-link limit: reported as not read, nothing requested for them by the agent.
+        self.assertEqual({r['status'] for r in record['buyer_links'][2:]}, {'skipped'})
+        self.assertNotIn('127.0.0.1', record['directory_candidates'])   # bare IP addresses are never shop candidates
+        self.assertNotIn('10.0.0.5', record['directory_candidates'])
         self.assertEqual(Counter(c['error'] for c in record['tool_calls']),
                          Counter(expected.values()) + Counter(ROBOTS=2))
         # Only the public seller's own pages reached the wire: its robots.txt and the first hop of each redirect.
@@ -926,7 +929,7 @@ class ControlsAreLoadBearingTests(SecurityCase):
     it is not blocked, rather than passing because of how the fixtures happen to look."""
     MUTATIONS = [
         ('directory check (Tools._check_scope lets any host through)',
-         _patches(('app.scout.tools.Tools._check_scope', lambda self, url: self._shop_for(url))),
+         _patches(('app.scout.tools.Tools._check_scope', lambda self, url, tool='read': self._shop_for(url))),
          ['BuyerLinkToInternalAddressTests.test_attack_design_c_internal_links_are_refused_before_any_request',
           'InjectedShopPageTests.test_attack_design_a_injected_page_cannot_confirm_an_offer_or_send_reads_elsewhere',
           'NonDirectorySellerTests.test_attack_design_a_a_seller_outside_the_directory_cannot_be_read_or_recommended']),

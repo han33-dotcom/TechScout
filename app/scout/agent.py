@@ -443,11 +443,13 @@ class ScoutAgent:
             message = with_contract_notes(message, offers, detect(request.get('text')))
         message += buyer_listing_note(offers, detect(request.get('text')))
         message += link_notes(link_rows, offers, detect(request.get('text')))
+        unread_links = link_notes(link_rows, offers, detect(request.get('text')), unreadable_only=True)
         message = with_catalogue_note(message, tools.searches, shops, detect(request.get('text')))
         status = final.status
         if status == 'clarify' and final.request_kind == 'needs' and final.question:
-            # Asking comes first: picks made before the buyer answers are not shown alongside the question.
-            offers, message = [], final.question
+            # Asking comes first: picks made before the buyer answers are not shown alongside the question. Why a
+            # link they sent could not be read is still said (#368).
+            offers, message = [], final.question + unread_links
         if status == 'offers' and not any(o.tier in ('best', 'alternative') for o in offers):
             status = 'no_match' if not offers else 'checked_unavailable'
         scope_notes = scope_gate.notes(gate, lang)
