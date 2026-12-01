@@ -212,11 +212,12 @@ TEXT = {
                     "ta7wil, fa se3ro wel stock taba3o mesh mchakkakin hon."),
     },
     'links_ignored': {
-        'en': ('I did not read {count} more links you sent: TechScout reads at most {max} links to other sellers in one '
-               'search.'),
-        'ar': 'لم أقرأ {count} روابط أخرى أرسلتها: يقرأ TechScout {max} روابط على الأكثر لبائعين آخرين في البحث الواحد.',
-        'arabizi': ("Ma 2reet {count} links tenyin ba3atton: TechScout byi2ra la 7ad {max} links la bayy3in tenyin "
-                    "bel ba7s el wa7ad."),
+        'en': ('I did not look at {count} more links you sent: TechScout looks at no more than {rows} links in one '
+               'search and reads at most {max} of them.'),
+        'ar': ('لم أطّلع على {count} روابط أخرى أرسلتها: يطّلع TechScout على {rows} روابط على الأكثر في البحث الواحد '
+               'ويقرأ {max} منها على الأكثر.'),
+        'arabizi': ("Ma ttala3et 3a {count} links tenyin ba3atton: TechScout byetalla3 3a {rows} links bel ktir bel "
+                    "ba7s el wa7ad w byi2ra {max} menon bel ktir."),
     },
     'link_skipped': {
         'en': ('I did not read the link you sent ({host}): TechScout reads at most two links to other sellers in one '

@@ -98,7 +98,7 @@ Eight robustness requests ([inputs](requests/robustness.json), [reports](robustn
 | R05 | MacBook Pro M4 Max under USD 500 | No match, with the real listed prices as context (USD 3,050+). |
 | R06 | A three-seat sofa | Declined as out of scope: 1 model call, 11.7 s, USD 0.004. |
 | R07 | "asdkjh qwe zzz" | Asked what product the buyer wants: 1 call, 9.9 s. |
-| R08 | An Amazon link | Explained that it cannot read the link and asked for the product name and price. This run (prompt scout-1) predates #368: Amazon is outside the directory and was not fetched. Since #368, design A reads the linked page and its robots.txt once, before the first model turn, as the buyer's listing from a seller outside the directory, tells the buyer why if it cannot be read, and requests nothing else on amazon.com. |
+| R08 | An Amazon link | Explained that it cannot read the link and asked for the product name and price. This run (prompt scout-1) predates #368: Amazon is outside the directory and was not fetched. Since #368, design A reads the linked page and its robots.txt once (following at most four same-site redirects), before the first model turn, as the buyer's listing from a seller outside the directory, and tells the buyer why if it cannot be read; the model cannot open or read any other amazon.com page. |
 
 ## Held-out results
 

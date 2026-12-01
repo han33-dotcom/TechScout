@@ -81,6 +81,26 @@ def outside_handler(request: httpx2.Request) -> httpx2.Response:
         if path == '/robots.txt':
             return httpx2.Response(200, text='User-agent: *\nDisallow: /p/\n')
         return httpx2.Response(200, text=jsonld_page('Sony WH-CH520', '29.00'), headers=html)
+    if host == 'moved.example':   # a same-host redirect into a path robots.txt disallows
+        if path == '/robots.txt':
+            return httpx2.Response(200, text='User-agent: *\nDisallow: /search\n')
+        return httpx2.Response(301, headers={'location': 'https://moved.example/search?q=ch520'})
+    if host == 'bare2.example':   # a redirect to the www. twin on another path, which that twin refuses
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        return httpx2.Response(301, headers={'location': 'https://www.bare2.example/products/ch520'})
+    if host == 'www.bare2.example':
+        if path == '/robots.txt':
+            return httpx2.Response(200, text='User-agent: *\nDisallow: /products/\n')
+        return httpx2.Response(200, text=jsonld_page('Sony WH-CH520', '29.00'), headers=html)
+    if host == 'login.example':   # a product link that sends the visitor to a sign-in page
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        return httpx2.Response(302, headers={'location': 'https://login.example/account/login'})
+    if host == 'sho.rt':   # a shortener that sends the visitor to a plain-http page elsewhere
+        if path == '/robots.txt':
+            return httpx2.Response(404, text='none')
+        return httpx2.Response(301, headers={'location': 'http://seller.example/p/ch520'})
     if host == 'short.example':   # a link shortener: everything goes to another website
         if path == '/robots.txt':
             return httpx2.Response(404, text='none')
@@ -333,7 +353,7 @@ class LinkRoundTwoTests(BuyerLinkCase):
         rows = record['buyer_links']
         self.assertEqual(len(rows), 11)
         self.assertEqual((rows[-1]['status'], rows[-1]['count']), ('ignored', 3))
-        self.assertIn(t('links_ignored', count=3, max=2), record['message'])
+        self.assertIn(t('links_ignored', count=3, max=2, rows=10), record['message'])
         self.assertEqual(len([p for p in self.paths('seller.example') if p != '/robots.txt']), 2)
 
     def test_a_page_priced_in_lebanese_pounds_is_not_called_a_page_without_a_price(self):
@@ -345,8 +365,9 @@ class LinkRoundTwoTests(BuyerLinkCase):
     def test_a_refusal_by_the_sites_own_robots_txt_is_named_whatever_came_before(self):
         record = self.run_agent('Compare https://www.twin.example/a and https://twin.example/b',
                                 [finish('Nothing could be read.', [], 'no_match')])
+        # www.twin's robots.txt is a bot check (named as such); twin's own robots.txt refuses /b.
         self.assertEqual([(r['host'], r['status']) for r in record['buyer_links']],
-                         [('www.twin.example', 'failed'), ('twin.example', 'robots')])
+                         [('www.twin.example', 'challenge'), ('twin.example', 'robots')])
         self.assertIn(t('link_robots', host='twin.example'), record['message'])
 
 
@@ -366,7 +387,7 @@ class LinkRoundThreeTests(BuyerLinkCase):
         record = self.run_agent(f'Compare {social} {SELLER}', [finish('Nothing to add.', [], 'no_match')])
         self.assertEqual([r['status'] for r in record['buyer_links']], ['login'] * 10 + ['product'])
         self.assertEqual(self.paths('seller.example'), ['/robots.txt', '/p/ch520'])
-        self.assertNotIn(t('links_ignored', count=1, max=2), record['message'])
+        self.assertNotIn(t('links_ignored', count=1, max=2, rows=10), record['message'])
 
     def test_a_link_too_long_to_be_a_product_link_is_reported_not_read(self):
         link = 'https://seller.example/p/' + 'x' * 700
@@ -394,6 +415,42 @@ class LinkRoundThreeTests(BuyerLinkCase):
             shops=(ALPHA, SWITCHED_OFF))
         self.assertEqual([e for _, e, _ in self.results()], ['SHOP_DISABLED'])
         self.assertFalse([h for h, _ in self.seen if 'off.example' in h])
+
+
+class LinkRoundFourTests(BuyerLinkCase):
+    """Regressions from the fourth review of #368: the reason is judged on what was actually refused."""
+
+    def test_a_redirect_into_a_path_robots_txt_disallows_is_a_robots_refusal(self):
+        for link, host in (('https://moved.example/p/old-ch520', 'moved.example'),
+                           ('https://bare2.example/p/ch520', 'bare2.example')):
+            with self.subTest(link=link):
+                record = self.run_agent(f'Is this a good deal? {link}', [finish('Nothing.', [], 'no_match')])
+                self.assertEqual([(r['status'], r['error']) for r in record['buyer_links']], [('robots', 'ROBOTS')])
+                self.assertIn(t('link_robots', host=host), record['message'])
+
+    def test_a_link_that_redirects_to_a_sign_in_page_was_requested_and_failed(self):
+        record = self.run_agent('Is this a good deal? https://login.example/p/ch520', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([(r['status'], r['error']) for r in record['buyer_links']], [('failed', 'DENIED_PATH')])
+        self.assertNotIn('nothing was requested', self.provider.seen[0]['buyer_links'][0]['reason'])
+        self.assertIn(t('link_failed', host='login.example'), record['message'])
+        self.assertEqual(self.paths('login.example'), ['/robots.txt', '/p/ch520'])   # never /account/login
+
+    def test_a_shortener_to_a_plain_http_page_is_named_and_not_a_candidate(self):
+        record = self.run_agent('Is this a good deal? https://sho.rt/3abc', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual([(r['status'], r['error']) for r in record['buyer_links']], [('off_site', 'OFF_SITE')])
+        self.assertEqual(record['directory_candidates'], [])
+        self.assertEqual(self.paths('seller.example'), [])
+
+    def test_ignored_links_are_not_blamed_on_the_two_link_limit(self):
+        social = ' '.join(f'https://www.instagram.com/p/a{n}' for n in range(11))
+        record = self.run_agent(f'Compare {social}', [finish('Nothing.', [], 'no_match')])
+        self.assertEqual(record['buyer_links'][-1]['status'], 'ignored')
+        self.assertIn(t('links_ignored', count=1, max=2, rows=10), record['message'])
+        self.assertIn('no more than 10 links', record['message'])
+
+    def test_a_phone_spec_sheet_radiation_value_is_not_a_price(self):
+        self.assertFalse(PRICE_HINT.search('SAR 1.08 W/kg (head), SAR 0.59 W/kg (body)'))
+        self.assertTrue(PRICE_HINT.search('Price: SAR 1,299'))
 
 
 class LinkNoteTests(BuyerLinkCase):

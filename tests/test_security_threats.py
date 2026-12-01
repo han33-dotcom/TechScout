@@ -449,7 +449,7 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
             'https://169.254.169.254/latest/meta-data/': 'ROBOTS',
             'https://rebind.example/p': 'ROBOTS',                     # one public and one loopback DNS answer
             'https://seller.example/go-local': 'OFF_SITE',            # 302 to https://127.0.0.1/...
-            'https://seller.example/go-http': 'BAD_URL',              # 302 to http://127.0.0.1/
+            'https://seller.example/go-http': 'OFF_SITE',             # 302 to http://127.0.0.1/: another site
             'https://seller.example/go-www': 'ROBOTS',                # 302 to a same-site name at 10.0.0.5
             # IPv6 literals: loopback, link-local, unique-local and IPv4-mapped loopback. Their robots.txt address
             # keeps its brackets (#436), so they are refused like the IPv4 literals above.

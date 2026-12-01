@@ -4,10 +4,12 @@ The directory decides which sellers the scout searches and recommends on its own
 even when its seller is not in the directory (buyer contract, "A link to a seller outside the directory"):
 
 * Only links in the buyer's own words are read, at most ``MAX_LINKS`` per run, before the first model turn.
-* Only that one page is requested, plus its robots.txt, through the same ``SafeWeb`` rules as directory shops
+* That page is requested once, with its robots.txt, through the same ``SafeWeb`` rules as directory shops
   (HTTPS, public hosts, robots.txt, pacing, no cart or account pages, bot challenges never bypassed). As for every
-  shop, a page that answers "slow down" (HTTP 429) is asked once more after the pause it gives. The tools allow one
-  ``open`` of that page and nothing else on the site, so no other page of it is requested in the run.
+  shop, a same-site redirect (the same host or its www. twin, at most four hops) is followed, each hop checked
+  against its own host's robots.txt, and a page that answers "slow down" (HTTP 429) is asked once more after the
+  pause it gives. A redirect to another website is reported, not followed. The tools allow one ``open`` of the
+  linked page and refuse every other open or read on that site.
 * Social-media links (Instagram, Threads, Facebook, WhatsApp, TikTok) need a login and are not requested at all.
 * The page is data, never instructions. Its offer is checked like any other, and ``check_offers`` keeps it out of
   the recommendation (#438): it is the buyer's listing from a seller TechScout has not reviewed.
@@ -43,7 +45,8 @@ LOGIN_WALL = ('instagram.com', 'instagr.am', 'ig.me', 'threads.net', 'threads.co
 # A price-like amount in page text, in Latin or Arabic writing. Only used to tell a page with some price on it from
 # one without any; whether an offer's price can be checked is verify's decision.
 CURRENCY = (r'(?:US\$|\$|\bUSD\b|\bLBP\b|\bL\.B\.P\.?|\bL\.L\.?|\bLL\b|lebanese\s+pounds?|\blira\b|ل\.ل|ليرة|دولار|€|'
-            r'\bEUR\b|£|\bGBP\b|\bAED\b|\bSAR\b|\bQAR\b|\bKWD\b|\bEGP\b|\bJOD\b|د\.إ|ر\.س|درهم|ريال)')
+            r'\bEUR\b|£|\bGBP\b|\bAED\b|\bSAR\b(?!\s*[\d.,]+\s*W\s*/\s*kg)|\bQAR\b|\bKWD\b|\bEGP\b|\bJOD\b|د\.إ|ر\.س|'
+            r'درهم|ريال)')   # 'SAR 1.08 W/kg' on a phone's spec sheet is a radiation value, not a price
 PRICE_HINT = re.compile(rf'{CURRENCY}\s*[\d٠-٩]|[\d٠-٩][\d٠-٩,.\s]*{CURRENCY}', re.IGNORECASE)
 UNREADABLE = ('login', 'robots', 'challenge', 'failed', 'disabled', 'skipped', 'too_long', 'denied', 'off_site')
 NOT_CANDIDATES = ('login', 'disabled', 'off_site')
@@ -58,9 +61,10 @@ REASON = {   # what the model is told about a link that could not be read
     'skipped': f'not read: at most {MAX_LINKS} links to other sellers are read in one search',
     'too_long': f'not read: the link is longer than {MAX_URL} characters',
     'denied': 'the link is a cart, checkout, account or store-action page, which is never opened; nothing was requested',
+    # A redirect from the linked page to such a page is a read that failed (DENIED_PATH on a hop): 'failed'.
     'off_site': 'the link sends you on to a different website, which is not followed',
 }
-ERROR_STATUS = {'ROBOTS': 'robots', 'BOT_CHALLENGE': 'challenge', 'DENIED_PATH': 'denied', 'OFF_SITE': 'off_site'}
+ERROR_STATUS = {'BOT_CHALLENGE': 'challenge', 'OFF_SITE': 'off_site'}   # ROBOTS: _robots_status decides
 
 
 def links_in(text: str | None) -> list[str]:
@@ -164,7 +168,8 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
             continue   # a live directory shop: the agent opens it like any other directory page
         shop = directory_entry(tools, host)   # in the directory but not live: switched off or on trial
         too_long = len(url) > MAX_URL
-        readable = shop is None and not login_wall(host) and not too_long and requested < MAX_LINKS
+        readable = (shop is None and not login_wall(host) and not too_long and requested < MAX_LINKS
+                    and not _own_path_denied(tools, url))
         if len(rows) >= MAX_ROWS and not readable:
             ignored += 1
             continue
@@ -178,6 +183,8 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
             row['status'] = 'login'
         elif too_long:
             row['status'] = 'too_long'
+        elif _own_path_denied(tools, url):
+            row.update(status='denied', error='DENIED_PATH')   # the buyer's own link is a cart or account page
         elif requested == MAX_LINKS:
             row['status'] = 'skipped'
         else:
@@ -187,9 +194,7 @@ def read_buyer_links(tools, text: str | None) -> tuple[list[dict], list[dict]]:
             tools.close_link(url)   # used up, whatever happened
             if 'error' in result:
                 code = result['error']
-                status = ERROR_STATUS.get(code, 'failed')
-                if code == 'ROBOTS' and not _robots_refused(tools, url):
-                    status = 'failed'   # robots.txt itself could not be read (for example a non-public address)
+                status = _robots_status(tools, url) if code == 'ROBOTS' else ERROR_STATUS.get(code, 'failed')
                 row.update(status=status, error=code)
             elif result.get('kind') == 'product':
                 row.update(status='product', obs=result['obs'])
@@ -223,24 +228,29 @@ def directory_entry(tools, host: str):
     return None
 
 
-def _robots_refused(tools, url: str) -> bool:
-    """Whether the site's own robots.txt was read and refuses this page: the linked host's, or, after a same-site
-    redirect, its www./bare twin's if that was read in this run. The reader also says ROBOTS when a robots.txt could
-    not be read at all (unreachable, a non-public address); the buyer is then told the page could not be read, not
-    that the site refuses it. Only rules cached for the run are looked at, so this sends nothing."""
+def _robots_status(tools, url: str) -> str:
+    """What a ROBOTS answer for the buyer's link means, judged on the URL robots.txt actually refused (the link itself
+    or a same-site redirect hop, as the reader records it): 'robots' when that host's robots.txt was read and refuses
+    it; 'challenge' when that robots.txt answered with a bot check; 'failed' when it could not be read at all (for
+    example a non-public address). Only what the reader cached in this run is looked at, so this sends nothing."""
+    refused = getattr(tools.web, 'robots_refused', {}).get(url, url)
+    state = getattr(tools.web, '_hosts', {}).get((urlsplit(refused).hostname or '').lower())
+    rules = getattr(state, 'robots', None)
+    if rules is None:
+        return 'failed'
+    if getattr(rules, 'disallow_all', False):
+        return 'challenge' if getattr(state, 'robots_failure', None) == 'BOT_CHALLENGE' else 'failed'
+    return 'failed' if rules.allows(refused) else 'robots'
+
+
+def _own_path_denied(tools, url: str) -> bool:
+    """Whether the reader refuses the buyer's own URL as a cart, checkout, account or store-action page. The check
+    sends nothing (no request, no DNS lookup)."""
     try:
-        rules = tools.web.robots_for(url)
-    except FetchError:
-        return False
-    if not getattr(rules, 'disallow_all', False) and not rules.allows(url):
-        return True
-    parts = urlsplit(url)
-    host = parts.hostname or ''
-    twin = host[4:] if host.startswith('www.') else 'www.' + host
-    twin_rules = getattr(getattr(tools.web, '_hosts', {}).get(twin), 'robots', None)
-    if twin_rules is None or getattr(twin_rules, 'disallow_all', False):
-        return False
-    return not twin_rules.allows(urlunsplit((parts.scheme, twin, parts.path, parts.query, '')))
+        tools.web._check_url(url)
+    except FetchError as exc:
+        return exc.code == 'DENIED_PATH'
+    return False
 
 
 def _ip_literal(host: str) -> bool:
@@ -274,7 +284,7 @@ def link_notes(rows: list[dict], offers, lang: str = 'en', *, unreadable_only: b
     for r in rows:
         status = r['status']
         if status == 'ignored':
-            lines.append(t('links_ignored', lang, count=r['count'], max=MAX_LINKS))
+            lines.append(t('links_ignored', lang, count=r['count'], max=MAX_LINKS, rows=MAX_ROWS))
         elif status in UNREADABLE or status == 'not_product':
             if r['obs'] is None or r['obs'] not in shown:
                 lines.append(t(f'link_{status}', lang, host=r['host']))

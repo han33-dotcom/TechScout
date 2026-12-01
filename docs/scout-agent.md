@@ -202,7 +202,8 @@ Directory fields that steer reads, besides the platform and URLs:
 - A shop outside the directory is never searched, and the model cannot open or read its pages. A seller outside it is
   never presented as Lebanese. The one exception is a link in the buyer's own words (next point).
 - **A buyer's link to an outside seller is read** (#368, design A, [`app/scout/links.py`](../app/scout/links.py)).
-  Before the first model turn, code reads that one page (plus robots.txt) through `SafeWeb` and passes the result to
+  Before the first model turn, code reads that one page (plus robots.txt, and any same-site redirect hops, each
+  checked against its host's robots.txt) through `SafeWeb` and passes the result to
   the model as `buyer_links`. The link is first written in one normal form (https, the host in ASCII form without a
   trailing dot, no default port, no fragment; the query is kept, because an outside site may route its pages by query
   string). That read uses up the link's allowance, whether it works or not: afterwards `open` of the same page in that

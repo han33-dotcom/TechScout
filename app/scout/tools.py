@@ -145,8 +145,9 @@ class Tools:
         form (``links.link_key``, query included). The allowance is used up by that open, whether the read works or
         not (``close_link``): afterwards an open of a page already read returns its observation without a request,
         and anything else on that site (another page, another query string, the failed page again) is refused.
-        ``read`` is always refused for it. So each linked page is requested once, plus robots.txt (and, as for every
-        shop, once more after a "slow down" answer)."""
+        ``read`` is always refused for it. So each linked page is requested once with its robots.txt, plus any
+        same-site redirect hops (each checked against its host's robots.txt) and, as for every shop, once more after
+        a "slow down" answer."""
         from app.scout.links import link_key, page_key
         key = link_key(url)
         with self._terms_lock:
