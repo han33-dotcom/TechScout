@@ -32,6 +32,7 @@ from app.scout.agent import (CLAIMS_WARNING, TOO_MANY_PICKS_WARNING, RunResult, 
                              buyer_listing_note, fallback_final, snapshot, unsupported_amounts)
 from app.scout.claims import unsupported_claims
 from app.scout.language import detect, t
+from app.scout import scope as scope_gate
 from app.scout.picks import budget_overshoot_note, limit_picks, pick_reason, too_many_picks
 from app.scout.catalog import ShopSearch
 from app.scout.evidence import Evidence, normalize
@@ -279,7 +280,10 @@ class ScoutPipeline:
                 except Exception:  # noqa: BLE001 - a display problem never stops a search
                     pass
 
-        # 1. Understand the request.
+        # 1. Understand the request. The scope gate decides first, in code (#515).
+        gate = scope_gate.classify(request.get('text'))
+        if gate.answer_now:
+            return self._result(ctx, 'out_of_scope', scope_gate.reply(gate, lang), [], [], False)
         brief = ''
         if team:
             orch = self._call(ctx, 'orchestrator', ORCH_PROMPT, dict(request=req), OrchPlan, self.planner, retry=True)
@@ -418,6 +422,9 @@ class ScoutPipeline:
                     text = message.rstrip() + '\n\n' + t('checked_listings', lang) + '\n' + text
         text = link_note + text + unchecked_note(tools.unchecked, {c.url.split('?')[0] for c in cards}, lang)
         text = with_catalogue_note(text, tools.searches, tools.shops, lang)
+        scope_notes = scope_gate.notes(gate, lang)
+        if scope_notes:
+            text = text.rstrip() + '\n' + scope_notes
         if tools.unchecked:
             ctx.warnings.append(f'{len(tools.unchecked)} listing(s) could not be re-checked: the shop asked us to slow down.')
         status = 'impossible' if plan.status == 'impossible' else (
