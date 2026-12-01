@@ -207,9 +207,12 @@ text change what the model writes.
    The recommendation-wording check applies only to outside sellers. A summary that praises the link without
    naming it, while directory offers are also shown, is not caught. The fixed label and the separate group
    still tell the buyer that it is unreviewed.
-10. **R10. The budget fallback names the wrong cause.** When the ledger refuses, the buyer reads "The
-    assistant could not finish its review in time" ([`language.py:67`](../app/scout/language.py#L67)). The
-    run record does show `budget_denied` on every refused call. Same as
+10. **R10. The budget fallback named the wrong cause. Fixed in
+    [#429](https://github.com/han33-dotcom/TechScout/issues/429).** When the ledger refused, the buyer read "The
+    assistant could not finish its review in time". The fallback now says that TechScout's spending limit was
+    reached (`fallback_cause` in [`agent.py`](../app/scout/agent.py), wording in
+    [`language.py`](../app/scout/language.py)), and the run record shows `budget_denied` on every refused call
+    (`test_attack_spend_over_the_ledger_budget_stops_the_run`). Same as
     [Failure Matrix note 3](failure-matrix.md#notes-and-observations).
 11. **R11. IPv6 literal links were refused by accident. Fixed in
     [#436](https://github.com/han33-dotcom/TechScout/issues/436).** The robots.txt address was built

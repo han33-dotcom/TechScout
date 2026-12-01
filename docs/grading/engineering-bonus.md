@@ -219,9 +219,10 @@ directory meant for shops with their own stock. The `shop-admission` CI job itse
 **Incident.** Writing the model against real runs found three gaps, recorded as residual risks and filed as issues:
 R6, a hostile robots.txt with wildcards can stall a run (#437); R9, outside sellers would not be ranked below directory
 sellers once buyer links are read (#438); R11, robots.txt URLs for IPv6 hosts are built without brackets (#436). All three
-are **open**; the impact so far is that the gaps are known, tested where possible and owned, not that they are fixed.
+were fixed on 30 Nov, each with tests (#436 and #437 in PR #463, #438 in PR #461).
 #423 also records one acceptance box as only partly met (R10: the fallback text after a ledger refusal says "in time").
-#429 (fallback wording after malformed replies) is related but was found while demonstrating #386 by hand, not by #423.
+It was fixed together with #429 (fallback wording after malformed replies, found while demonstrating #386 by hand): the
+fallback now names the cause, whether time, the spending limit, unusable replies or the model service.
 
 ## Not claimed
 
