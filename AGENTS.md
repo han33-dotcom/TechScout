@@ -15,9 +15,10 @@ The **scout agent** (`app/scout`) is the only implementation under development. 
 On 1 Dec 2026 the team decided to integrate: the **scout page** (`app/scout/server.py`, hosted
 on AWS per [hosted demo](docs/hosted-demo.md)) is the product buyers and graders use. The team
 made this decision knowing the scout missed its pre-registered threshold on T1 (#381: one
-misleading answer, H03); that failure stays reported. The React app (`frontend/`) and the buyer
-API and run worker around it belong to the retired flow (destination, locations, delivery
-costs). They are not extended or deployed; whether they are removed is still open.
+misleading answer, H03); that failure stays reported. The React app of the retired flow
+(destination, locations, delivery costs) was removed from main on 1 Dec 2026 and is kept at the
+`archive/react-ui` tag. The buyer API and run worker stay in `app/` but are not extended or
+deployed.
 
 The deterministic control flow, the single shopping agent and the two-agent experiment are
 retired. They are kept at the `baseline/pre-scout` and `archive/<branch>` tags for comparison and
@@ -80,7 +81,7 @@ python -m unittest discover -s tests -v
 ```
 Use the configured virtual-environment Python; Windows may use `.venv/Scripts/python.exe`.
 Report exact results and any validation you could not run. CI (`ci.yml`) also runs the suite
-against Postgres, checks the frontend and builds the Docker image; preserve those checks. A
+against Postgres and builds the Docker image; preserve those checks. A
 passing test suite does not prove that the scout gives buyers useful answers.
 
 ## Handoff and Definition of Done

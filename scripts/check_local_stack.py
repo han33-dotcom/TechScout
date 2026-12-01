@@ -3,7 +3,6 @@ from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
-import re
 import tempfile
 from urllib.error import HTTPError
 from urllib.request import urlopen
@@ -26,14 +25,7 @@ def verify_http(project):
         assert json.load(response) == {'status': 'ok', 'database': 'ok'}
     with urlopen(base + '/sources', timeout=5) as response:
         assert any(source['id'] == 'beytech' for source in json.load(response))
-    with urlopen(base + '/', timeout=5) as response:
-        html = response.read().decode()
-        assert '<title>TechScout</title>' in html
-    asset = re.search(r'src="(/assets/[^"]+\.js)"', html).group(1)
-    with urlopen(base + asset, timeout=5) as response:
-        assert 'javascript' in response.headers.get_content_type()
-        assert b'/api/runs' in response.read()  # Buyer bundle includes the owned run API client.
-    for path in ('/api/missing', '/evidence/missing'):
+    for path in ('/', '/api/missing', '/evidence/missing'):
         try:
             with urlopen(base + path, timeout=5):
                 raise AssertionError(f'Unexpected response for {path}')

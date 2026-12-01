@@ -2,13 +2,11 @@
 from contextlib import asynccontextmanager
 import logging
 import os
-from pathlib import Path
 
-from fastapi import FastAPI, Request, HTTPException
+from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
-from fastapi.responses import FileResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
 
 from app.storage import RUN_LEASE, Storage
 from app.buyer_accounts import BuyerAccounts
@@ -17,7 +15,6 @@ from app.buyer_runs import BuyerRunService, RunError
 from app.source_registry import DEFAULT_REGISTRY
 
 log = logging.getLogger('techscout')
-FRONTEND_DIST = Path(__file__).resolve().parent.parent / 'frontend' / 'dist'
 
 
 def create_app(storage: Storage | None = None, *, buyer_service=None, account_service=None,
@@ -75,21 +72,6 @@ def create_app(storage: Storage | None = None, *, buyer_service=None, account_se
         # Operational summary only; evidence snapshots are never served over HTTP.
         return [{'id': s.id, 'name': s.name, 'origin': str(s.origin)}
                 for s in app.state.storage.list_sources(status='active')]
-
-    index = FRONTEND_DIST / 'index.html'
-    if index.is_file():
-        app.mount('/assets', StaticFiles(directory=FRONTEND_DIST / 'assets'), name='frontend-assets')
-
-        @app.get('/', include_in_schema=False)
-        def frontend():
-            return FileResponse(index, headers={'Cache-Control': 'no-cache'})
-
-        @app.get('/{path:path}',include_in_schema=False)
-        def frontend_route(path:str,request:Request):
-            if (path.split('/')[0] in {'api','assets','health','sources','docs','redoc','openapi.json','evidence'}
-                    or '.' in path.rsplit('/',1)[-1] or 'text/html' not in request.headers.get('accept','')):
-                raise HTTPException(404,'Not found')
-            return FileResponse(index,headers={'Cache-Control':'no-cache'})
 
     return app
 
