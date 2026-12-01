@@ -707,11 +707,12 @@ class LedgerBooking:
     def __init__(self, ledger, run_id: str, shops: list, *, catch_up: bool, block: int = BOOK_BLOCK,
                  seconds: float = BOOK_SECONDS, lock_check: Callable[[], dict | None] | None = None,
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep,
-                 wait_s: float = LEDGER_WAIT_S, limits=None):
+                 wait_s: float = LEDGER_WAIT_S, limits=None, discovery: bool = False):
         from app.accounting import SHOP_LIMITS
         self.ledger, self.run_id, self.catch_up, self.block, self.seconds = ledger, run_id, catch_up, block, seconds
         self.lock_check, self.clock, self.sleep, self.wait_s = lock_check, clock, sleep, wait_s
         self.limits = limits or SHOP_LIMITS
+        self.discovery = discovery   # #434: admission reads go to the weekly discovery-reads scope
         self.shops = {_site(s.origin): _ShopBooking(s) for s in shops}
         self._lock_lock, self._lock_checked, self._locked = threading.Lock(), float('-inf'), None
 
@@ -748,8 +749,9 @@ class LedgerBooking:
             started = time.perf_counter()
             try:
                 if entry.job is None:
+                    extra = {'discovery': True} if self.discovery else {}
                     entry.job = self.ledger.open_catalogue(f'catalogue:{self.run_id}:{entry.shop.shop_id}',
-                                                           catch_up=self.catch_up)
+                                                           catch_up=self.catch_up, **extra)
                 tokens = entry.job.book(entry.shop.shop_id, self.block, self.seconds, limits=self.limits)
             except BudgetDenied as exc:
                 if 'workload' not in str(exc):

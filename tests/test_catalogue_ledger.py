@@ -97,6 +97,31 @@ class CatalogueLedgerTests(LedgerCase):
             self.ledger.open_catalogue('catalogue:d2:pagey').book('pagey', 10, 1, limits=wide)   # a new day
         self.assertEqual(self.scope('catalogue:2026-11-30')[0], 10)
 
+    def test_discovery_reads_have_their_own_weekly_scope_that_a_full_catalogue_day_cannot_starve(self):
+        wide = ShopLimits(requests_per_minute=10_000, concurrency=2, max_requests_per_run=100_000)
+        self.assertLessEqual(LIMITS['discovery:reads'][0], 1000)   # a few hundred admission reads a week (#434)
+        self.assertEqual(LIMITS['discovery:reads'][1], 0)          # never paid
+        with mock.patch.dict(LIMITS, {'catalogue': (10, 0, None, '0', 10), 'discovery:reads': (12, 0, None, '0', 12)}):
+            self.ledger.open_catalogue('catalogue:night:pagey').book('pagey', 10, 1, limits=wide)   # the day is full
+            disc = self.ledger.open_catalogue('catalogue:discovery-r1:pagey', discovery=True)
+            disc.book('pagey', 12, 1, limits=wide)
+            self.assertEqual(self.scope('discovery-reads:2026-W48')[0], 12)   # 29 Nov 2026 is in ISO week 48
+            self.assertEqual(self.scope('catalogue:2026-11-29')[0], 10)       # the catalogue day is untouched
+            self.assertEqual(self.scope('project')[0], 22)
+            with self.assertRaisesRegex(BudgetDenied, 'discovery-reads:2026-W48 exhausted: fetches'):
+                disc.book('pagey', 1, 1, limits=wide)
+            self.now = START + timedelta(days=1)                               # Monday 30 Nov: ISO week 49
+            with self.assertRaisesRegex(BudgetDenied, 'discovery-reads:2026-W48 exhausted'):
+                disc.book('pagey', 1, 1, limits=wide)                         # a round counts against its own week
+            self.ledger.open_catalogue('catalogue:discovery-r2:pagey', discovery=True).book('pagey', 3, 1, limits=wide)
+        self.assertEqual(self.scope('discovery-reads:2026-W49')[0], 3)
+        with self.assertRaisesRegex(BudgetDenied, 'reset its scope'):
+            self.ledger.open_catalogue('catalogue:discovery-r1:pagey')          # a job cannot leave its scope
+        with self.assertRaisesRegex(BudgetDenied, 'reset its scope'):
+            self.ledger.open_catalogue('catalogue:night:pagey', discovery=True)
+        with self.assertRaises(ValueError):
+            self.ledger.open_catalogue('catalogue:x:pagey', catch_up=True, discovery=True)
+
     def test_per_shop_limits_hold_across_catalogue_and_other_traffic(self):
         tight = ShopLimits(requests_per_minute=6, concurrency=1, max_requests_per_run=100)
         cat = self.ledger.open_catalogue('catalogue:r:pagey')
@@ -243,6 +268,15 @@ class BookingTests(RefreshCase):
         self.assertEqual(sum(a['status'] == 'booked' for a in attempts), sent)
         self.assertEqual(sum(a['status'] == 'released' for a in attempts), 20 - sent)
         self.assertIsNotNone(stats['ledger_ms_per_request'])
+
+    def test_a_discovery_booking_counts_in_the_weekly_discovery_reads_scope(self):
+        booking = self.booking(catch_up=False, discovery=True)
+        report = self.refresh(self.web(Shops(3), booking), mode='daily')
+        booking.finish('pagey')
+        self.assertEqual(report['status'], 'ok')
+        self.assertGreater(self.scope('discovery-reads:2026-W48')[0], 0)
+        self.assertIsNone(self.scope('catalogue:2026-11-29'))
+        self.assertIsNone(self.scope('catalogue:catch-up'))
 
     def test_an_exhausted_budget_stops_the_shop_and_keeps_what_it_read(self):
         with mock.patch.dict(LIMITS, {'catalogue:catch-up': (10, 0, None, '0', 10)}):

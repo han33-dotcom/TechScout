@@ -44,6 +44,7 @@ class Charge:
 
 
 DISCOVERY_WEEKLY_SEARCHES = 100   # #434: about 50-100 searches a week across Brave and SerpAPI
+DISCOVERY_WEEKLY_READS = 600      # #434: admission reads of candidate shops (about 40 a round, 10-15 pages each)
 
 # fetch attempts, paid attempts, active worker milliseconds, USD, all external calls
 LIMITS = {
@@ -58,6 +59,9 @@ LIMITS = {
     'catalogue:catch-up': (100_000, 0, None, '0', 100_000),   # once, all catch-up passes (~50,000-80,000)
     # Weekly shop discovery (#434): paid web and map searches per ISO week, every engine counted as a call.
     'discovery': (None, DISCOVERY_WEEKLY_SEARCHES, None, '1', DISCOVERY_WEEKLY_SEARCHES),
+    # Its admission reads of candidate shops: booked like catalogue reads, in their own weekly scope
+    # ``discovery-reads:<ISO week>``, so a nightly catalogue run that fills its day cannot starve them.
+    'discovery:reads': (DISCOVERY_WEEKLY_READS, 0, None, '0', DISCOVERY_WEEKLY_READS),
 }
 KINDS = {'model', 'search', 'retrieval', 'embedding', 'work', 'worker'}
 
@@ -66,7 +70,8 @@ KINDS = {'model', 'search', 'retrieval', 'embedding', 'work', 'worker'}
 #   3  catalogue jobs; their page reads are "booked" attempts (one entry per request, settled at
 #      booking), counted by every client's per-shop limits. Older clients still count them.
 #   3+ discovery jobs (#434): searches reserved like any paid call, counted in a weekly
-#      ``discovery:<ISO week>`` scope; nothing else about the stored format changes.
+#      ``discovery:<ISO week>`` scope; their shop reads are booked catalogue-style in a weekly
+#      ``discovery-reads:<ISO week>`` scope; nothing else about the stored format changes.
 POLICY_VERSION = 3
 
 
@@ -89,7 +94,15 @@ BOOK_MAX = 50   # requests booked in one transaction
 
 
 def catalogue_scope(job):
+    if job.get('discovery'):
+        return 'discovery-reads:' + job['week']
     return 'catalogue:catch-up' if job['catch_up'] else 'catalogue:' + job['day']
+
+
+def catalogue_profile(job):
+    if job.get('discovery'):
+        return 'discovery:reads'
+    return 'catalogue:catch-up' if job['catch_up'] else 'catalogue'
 
 
 def check_source_workload(attempts, source, limits, job_id, now):
@@ -229,21 +242,27 @@ class Ledger:
         return Job(self, job_id)
 
     # ---- catalogue page reads (policy 3) ---------------------------------------------------------
-    def open_catalogue(self, job_id, *, catch_up=False):
-        """One job per shop per catalogue run. Daily runs count against the UTC day they started on."""
-        if not isinstance(job_id, str) or not job_id.strip() or type(catch_up) is not bool:
+    def open_catalogue(self, job_id, *, catch_up=False, discovery=False):
+        """One job per shop per catalogue run. Daily runs count against the UTC day they started on.
+        A ``discovery`` job (#434) books its admission reads in the weekly ``discovery-reads`` scope of
+        the ISO week it started in, never in the catalogue's daily scope."""
+        if (not isinstance(job_id, str) or not job_id.strip() or type(catch_up) is not bool
+                or type(discovery) is not bool or (catch_up and discovery)):
             raise ValueError('A stable job ID and an explicit catch-up flag are required')
         with self._transaction(job_id=job_id) as (state, now):
             jobs = state['jobs']
             if job_id in jobs:
                 job = jobs[job_id]
-                if job['kind'] != 'catalogue' or job.get('catch_up') != catch_up:
+                if (job['kind'] != 'catalogue' or job.get('catch_up') != catch_up
+                        or bool(job.get('discovery')) != discovery):
                     raise BudgetDenied('A job cannot reset its scope on resume')
             else:
                 day = datetime.fromtimestamp(now, timezone.utc).date().isoformat()
                 job = jobs[job_id] = dict(kind='catalogue', international=False, day=day, started=now,
                                           cancelled=False, final=False, catch_up=catch_up, booked=0,
                                           policy=POLICY_VERSION)
+                if discovery:
+                    job.update(discovery=True, week=iso_week(day))
             scope = catalogue_scope(job)
         return CatalogueJob(self, job_id, scope)
 
@@ -272,7 +291,7 @@ class Ledger:
             if (live >= limits.concurrency or recent + count > limits.requests_per_minute
                     or job['booked'] + count > limits.max_requests_per_run):
                 raise BudgetDenied('Shared source workload limit')
-            keys = [('project', 'project'), (catalogue_scope(job), 'catalogue:catch-up' if job['catch_up'] else 'catalogue')]
+            keys = [('project', 'project'), (catalogue_scope(job), catalogue_profile(job))]
             for key, profile in keys:
                 used = state['scopes'].setdefault(key, [0, 0, 0, '0', 0])
                 cap = list(LIMITS[profile])
