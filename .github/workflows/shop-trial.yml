@@ -1,0 +1,104 @@
+name: Shop trial
+
+# The same-day trial of shops admitted on trial (#310, #532; runbook docs/server-reads.md). Each run takes
+# ONE step for ONE shop, chosen by `python -m app.scout.server_reads trial` from the shop's evidence record:
+#   1. first full read (catch-up scope), published as its own catalogue run;
+#   2. a live spot-check of 20 catalogue pages, at least 3 hours after the first read;
+#   3. an off-trial PR with the evidence the required `shop-admission` check re-derives, or a `shop-review`
+#      issue saying what failed (a genuine failure, or 3 tries that could not finish).
+# The reads run on the AWS demo server through Systems Manager (Shopify rate-limits GitHub's runners), only
+# in Beirut night hours and outside the nightly catalogue's read window. The state between runs is the branch
+# shop-trial/<shop_id>. Nothing runs while ops/aws-demo/FROZEN exists on main, the repository variable
+# SERVER_READS is "off" or an evaluation lock is active. Shops listed in the variable SHOP_TRIAL_SKIP
+# (comma-separated) are left alone, e.g. while someone trials them by hand.
+# Mode `admit` (manual, night only) collects the admission evidence of a shop marked "github_blocked" on the
+# server and opens the PR that re-enables it on trial; CI re-reads that shop through the server too.
+on:
+  schedule:
+    # Hourly through the Beirut night (UTC+2 in winter: 20:00-04:00 UTC), away from the nightly
+    # catalogue's read window (00:45-03:00 UTC). The planner re-checks both windows.
+    - cron: '20 20,21,22,23 * * *'
+    - cron: '20 3 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'plan (print the next step only), live, or admit (collect the GitHub-blocked shop_id on the server and open its PR)'
+        type: choice
+        options: [plan, live, admit]
+        default: plan
+      shop_id:
+        description: 'only this trial shop (optional)'
+        required: false
+        default: ''
+
+run-name: ${{ format('Shop trial ({0}{1})', inputs.mode || 'scheduled', inputs.shop_id && format(', {0}', inputs.shop_id) || '') }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+  id-token: write
+
+concurrency:
+  group: shop-trial
+  cancel-in-progress: false
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    environment: demo
+    env:
+      MODE: ${{ inputs.mode || 'live' }}
+      SHOP: ${{ inputs.shop_id }}
+      SERVER_READS: ${{ vars.SERVER_READS }}
+      SKIP: ${{ vars.SHOP_TRIAL_SKIP }}
+      AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+      TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: May the server read now?
+        id: guard
+        run: |
+          set +e
+          python -m app.scout.server_reads guard
+          code=$?
+          set -e
+          if [ "$code" -eq 10 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "Skipped: $(python -m app.scout.server_reads guard || true)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then exit "$code"; fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+      - name: One trial step
+        if: steps.guard.outputs.go == 'true' || env.MODE == 'plan'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -o pipefail
+          if [ "$MODE" = admit ]; then
+            [ -n "$SHOP" ] || { echo "::error::admit needs shop_id"; exit 2; }
+            python -m app.scout.server_reads admit "$SHOP" --live 2>&1 | tee var-trial.log
+            exit 0
+          fi
+          args=()
+          if [ "$MODE" = live ]; then args+=(--live); fi
+          if [ -n "$SHOP" ]; then args+=(--shop "$SHOP"); fi
+          if [ -n "$SKIP" ]; then args+=(--skip "$SKIP"); fi
+          set -o pipefail
+          python -m app.scout.server_reads trial "${args[@]}" 2>&1 | tee var-trial.log
+      - name: Summary
+        if: always() && hashFiles('var-trial.log') != ''
+        run: |
+          { echo '## Shop trial'; echo '```'; grep -v -i -E 'postgres|password|passcode' var-trial.log | tail -60; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
