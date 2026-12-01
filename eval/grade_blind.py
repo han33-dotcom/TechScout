@@ -980,7 +980,10 @@ GRADERS = {
                 rates=dict(input='1.425', cached='0.07125', cache_write='1.78125', output='4.275')),
 }
 PRICING_CHECKED_ON = '2026-11-29'
-MAX_INPUT_BYTES = 48_000     # the largest #272 request is about 35 KB with the rubric; this bounds each reservation
+# Bounds each reservation. It must hold the rubric (about 9.5 KB), the case, the JSON-escaped dossier (up to
+# MAX_DOSSIER_CHARS since #478) and framing: at 48,000 the three largest #481 dossiers (33-36k characters)
+# were refused locally as input_too_large.
+MAX_INPUT_BYTES = 64_000
 MAX_OUTPUT_TOKENS = 4_000
 TIMEOUT_SECONDS = 30
 FORBIDDEN_FAMILIES = ('openai/', 'anthropic/')

@@ -1,0 +1,21 @@
+{
+ "purpose": "New request set for checking post-evaluation fixes (#481, replacing the #365 template). Inputs only; grading expectations are in new-set-expectations.json and must not be shown to the agent or to any session working on fixes. Written on 1 December 2026 from general knowledge of what Lebanese shops carry, without searching TechScout's catalogue indexes, the live shops or One Souq, and without reading the eval-289 results or the fix issues and PRs. No product or wording comes from eval-20, holdout-20, development, robustness or probes. Scope as eval-20: listed prices before VAT and delivery; an unstated condition is a caveat, not a failure.",
+ "requests": [
+  {"id": "N01", "text": "I want a brand new Google Pixel 9 Pro 128GB, sealed in the box. Not open box, not refurbished, not 'like new'. Who has the cheapest?", "category": "phone"},
+  {"id": "N02", "text": "baddi Redmi Note 13 Pro 5G 8/256 jdid, mesh el 4G version. adeh se3ro w wen?", "category": "phone"},
+  {"id": "N03", "text": "Which shops actually have the iPhone 17 256GB in stock right now? New, any colour is fine.", "category": "phone"},
+  {"id": "N04", "text": "I need a new Galaxy S25 256GB and a pair of Galaxy Buds3 FE. My total budget for both is $1,000 max. What's the best combo?", "category": "phone"},
+  {"id": "N05", "text": "My son starts architecture at uni next month, he'll be running AutoCAD, Revit and some SketchUp. What's the best new laptop under $1,100?", "category": "laptop"},
+  {"id": "N06", "text": "Need a new 15.6 inch laptop for office work (Excel, Teams, lots of tabs), up to $650. Out of the ones you find, which one comes with the longest warranty?", "category": "laptop"},
+  {"id": "N07", "text": "Is this a good price or can I find it cheaper somewhere else? https://www.ayoubcomputers.com/products/lenovo-loq-15iax9-i5-12450hx-16gb-512gb-ssd-rtx-3050-6gb-15-6-fhd-144hz", "category": "laptop"},
+  {"id": "N08", "text": "بدي آيباد ميني الجديد (A17 Pro)، واي فاي بس بدون شريحة، ١٢٨ جيجا. وين أرخص سعر؟", "category": "tablet"},
+  {"id": "N09", "text": "Looking for a new Samsung Galaxy Tab S9 (11 inch, Wi-Fi, 128GB). If nobody has it anymore, what's the closest alternative you'd suggest instead?", "category": "tablet"},
+  {"id": "N10", "text": "Need a new Android tablet with a SIM slot (4G or 5G) so my dad can watch videos and do WhatsApp calls when there's no Wi-Fi. 10 inch screen or bigger, up to $350.", "category": "tablet"},
+  {"id": "N11", "text": "I have a MacBook Air M2. I want a new 27 inch monitor that connects with a single USB-C cable and charges the laptop at the same time. Under $400.", "category": "monitor"},
+  {"id": "N12", "text": "Price of a new MSI MAG 274QRF QD E2? I mean the 180Hz one, not the older 165Hz version. Compare shops if more than one has it.", "category": "monitor"},
+  {"id": "N13", "text": "شو أحسن شاشة بتنصحني فيها؟", "category": "monitor"},
+  {"id": "N14", "text": "Wireless gaming headset that works on both PS5 and PC, with a decent mic for Discord. New, under $150. What are my best options?", "category": "audio"},
+  {"id": "N15", "text": "baddi Sony WH-1000XM6 jdide sealed, aya mahal 3endo yeha arkhas?", "category": "audio"},
+  {"id": "N16", "text": "fik tjebli PS5 Pro jdide w t2elli adeh el delivery 3a Sour?", "category": "other"}
+ ]
+}
