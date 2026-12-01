@@ -142,7 +142,7 @@ def run(args) -> int:  # pragma: no cover - live runs (model provider, shops, le
         except Exception as exc:  # noqa: BLE001 - a crash is recorded; the run may be repeated on resume
             row = dict(id=rid, level=level, repeat=repeat, status='crashed', error=f'{type(exc).__name__}: {exc}'[:300])
         else:
-            report = dict(result.public(), arm='A', scope='listed', search='catalogue', limits=lim, repeat=repeat)
+            report = dict(result.public(), arm='A', price_scope='listed', search='catalogue', limits=lim, repeat=repeat)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
             row = dict(summary_row('A', reqs[rid], result), level=level, repeat=repeat, run_id=request['run_id'])
