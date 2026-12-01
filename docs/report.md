@@ -222,8 +222,8 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
   through the server endpoint: [tool contracts](grading/tool-contracts.md) (PR [#421]), also
   [shown by hand on the running demo page](grading/tool-contracts.md#shown-on-the-running-demo-page)
   (PR [#432]).
-- **Limitation.** The interface tests run against the standalone demo page; the integrated UI ([#315])
-  is not wired in. The hand run found misleading fallback wording, filed as #429 and fixed.
+- **Limitation.** The interface tests run against the standalone demo page; the scout page in
+  Mohammad's design ([#315]) is still open. The hand run found misleading fallback wording, filed as #429 and fixed.
 
 ## 7. Traces and diagnosis
 
@@ -314,7 +314,7 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
 - **Claim.** Responsibilities, configuration and interfaces are separated and documented, and a
   targeted test catches a broken contract while valid workflows still complete ([#392]).
 - **Evidence.** `app/scout/` by responsibility (agent, pipeline, tools, verify, web, catalogue, server);
-  the offline suite in [`tests/`](../tests/) runs in CI on SQLite and Postgres, with the frontend check and
+  the offline suite in [`tests/`](../tests/) runs in CI on SQLite and Postgres, with
   the Docker build ([`ci.yml`](../.github/workflows/ci.yml)). The shop admission contract is checked by
   code in CI ([#310], PR [#334]). Architecture, API, user route and the broken-contract demonstration:
   [`docs/architecture.md`](architecture.md) (PR [#420]), with the
@@ -356,7 +356,7 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
 - **Unequal evidence across arms.** Baseline dossiers carry less page evidence than TechScout's, so
   baseline misleading counts are upper bounds ([grading limitations](../acceptance/scout/eval-289/grades/README.md#limitations)).
 - **Small n.** 20 fresh requests per arm; every rate carries its interval.
-- **Standalone.** The scout is not yet wired into the FastAPI app, storage and UI ([`AGENTS.md`](../AGENTS.md#project-and-architecture)).
+- **Scout page only.** The hosted scout page is the product; the FastAPI app, storage and buyer API belong to the retired flow and are not wired to the scout ([`AGENTS.md`](../AGENTS.md#project-and-architecture)).
 - `TODO(#308)`: limits found in the #289 runs.
 
 ## Team effort
