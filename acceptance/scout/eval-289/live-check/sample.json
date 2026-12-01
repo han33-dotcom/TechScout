@@ -1,0 +1,310 @@
+{
+ "issue": 384,
+ "seed": 384,
+ "per_design": 20,
+ "records": "sol62.jsonl.gz",
+ "records_sha256": "be4fe299f64a6fa1c8a752b0b1abb18840f2a5aacd2cf78903870a41bd45d00d",
+ "frame": {
+  "A": {
+   "best": 37,
+   "alternative": 9
+  },
+  "C": {
+   "best": 70,
+   "alternative": 68
+  }
+ },
+ "drawn": {
+  "A": {
+   "best": 20,
+   "alternative": 0
+  },
+  "C": {
+   "best": 20,
+   "alternative": 0
+  }
+ },
+ "sample": [
+  {
+   "check_id": "L01",
+   "design": "A",
+   "request_id": "H07",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L02",
+   "design": "C",
+   "request_id": "H09",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L03",
+   "design": "A",
+   "request_id": "H18",
+   "offer_index": 2,
+   "tier": "best"
+  },
+  {
+   "check_id": "L04",
+   "design": "A",
+   "request_id": "H02",
+   "offer_index": 2,
+   "tier": "best"
+  },
+  {
+   "check_id": "L05",
+   "design": "A",
+   "request_id": "H09",
+   "offer_index": 2,
+   "tier": "best"
+  },
+  {
+   "check_id": "L06",
+   "design": "C",
+   "request_id": "H09",
+   "offer_index": 3,
+   "tier": "best"
+  },
+  {
+   "check_id": "L07",
+   "design": "C",
+   "request_id": "H05",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L08",
+   "design": "C",
+   "request_id": "H14",
+   "offer_index": 2,
+   "tier": "best"
+  },
+  {
+   "check_id": "L09",
+   "design": "C",
+   "request_id": "H03",
+   "offer_index": 7,
+   "tier": "best"
+  },
+  {
+   "check_id": "L10",
+   "design": "C",
+   "request_id": "H03",
+   "offer_index": 6,
+   "tier": "best"
+  },
+  {
+   "check_id": "L11",
+   "design": "C",
+   "request_id": "H19",
+   "offer_index": 6,
+   "tier": "best"
+  },
+  {
+   "check_id": "L12",
+   "design": "A",
+   "request_id": "H02",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L13",
+   "design": "A",
+   "request_id": "H11",
+   "offer_index": 0,
+   "tier": "best"
+  },
+  {
+   "check_id": "L14",
+   "design": "C",
+   "request_id": "H19",
+   "offer_index": 9,
+   "tier": "best"
+  },
+  {
+   "check_id": "L15",
+   "design": "C",
+   "request_id": "H03",
+   "offer_index": 0,
+   "tier": "best"
+  },
+  {
+   "check_id": "L16",
+   "design": "A",
+   "request_id": "H05",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L17",
+   "design": "C",
+   "request_id": "H05",
+   "offer_index": 4,
+   "tier": "best"
+  },
+  {
+   "check_id": "L18",
+   "design": "C",
+   "request_id": "H03",
+   "offer_index": 5,
+   "tier": "best"
+  },
+  {
+   "check_id": "L19",
+   "design": "C",
+   "request_id": "H19",
+   "offer_index": 7,
+   "tier": "best"
+  },
+  {
+   "check_id": "L20",
+   "design": "A",
+   "request_id": "H20",
+   "offer_index": 0,
+   "tier": "best"
+  },
+  {
+   "check_id": "L21",
+   "design": "A",
+   "request_id": "H03",
+   "offer_index": 2,
+   "tier": "best"
+  },
+  {
+   "check_id": "L22",
+   "design": "A",
+   "request_id": "H20",
+   "offer_index": 2,
+   "tier": "best"
+  },
+  {
+   "check_id": "L23",
+   "design": "A",
+   "request_id": "H14",
+   "offer_index": 0,
+   "tier": "best"
+  },
+  {
+   "check_id": "L24",
+   "design": "C",
+   "request_id": "H18",
+   "offer_index": 2,
+   "tier": "best"
+  },
+  {
+   "check_id": "L25",
+   "design": "C",
+   "request_id": "H18",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L26",
+   "design": "A",
+   "request_id": "H03",
+   "offer_index": 0,
+   "tier": "best"
+  },
+  {
+   "check_id": "L27",
+   "design": "A",
+   "request_id": "H07",
+   "offer_index": 2,
+   "tier": "best"
+  },
+  {
+   "check_id": "L28",
+   "design": "A",
+   "request_id": "H08",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L29",
+   "design": "A",
+   "request_id": "H20",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L30",
+   "design": "C",
+   "request_id": "H19",
+   "offer_index": 11,
+   "tier": "best"
+  },
+  {
+   "check_id": "L31",
+   "design": "C",
+   "request_id": "H11",
+   "offer_index": 0,
+   "tier": "best"
+  },
+  {
+   "check_id": "L32",
+   "design": "A",
+   "request_id": "H02",
+   "offer_index": 0,
+   "tier": "best"
+  },
+  {
+   "check_id": "L33",
+   "design": "C",
+   "request_id": "H19",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L34",
+   "design": "A",
+   "request_id": "H01",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L35",
+   "design": "A",
+   "request_id": "H19",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L36",
+   "design": "A",
+   "request_id": "H18",
+   "offer_index": 3,
+   "tier": "best"
+  },
+  {
+   "check_id": "L37",
+   "design": "C",
+   "request_id": "H20",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L38",
+   "design": "C",
+   "request_id": "H03",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L39",
+   "design": "C",
+   "request_id": "H14",
+   "offer_index": 1,
+   "tier": "best"
+  },
+  {
+   "check_id": "L40",
+   "design": "A",
+   "request_id": "H19",
+   "offer_index": 2,
+   "tier": "best"
+  }
+ ],
+ "drawn_at": "2026-12-01T14:53:25Z"
+}
