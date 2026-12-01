@@ -18,7 +18,8 @@ admission contract. It is not wired into the FastAPI app, the React UI or the sc
 | `spend_view(reader, days=7)` | `python -m app.scout.overview spend [--days 7]` | Fetch and model spend per catalogue run and per scout run, every budget scope, the campaign budget, dashboard links |
 
 Each command prints one JSON document. It exits 0, or 1 when a source could not be read (the reason is in
-`errors`, and the JSON is still printed).
+`errors`, and the JSON is still printed). That includes a source that cannot even be opened, such as a
+malformed `TECHSCOUT_CATALOG_URL` or `TECHSCOUT_ACCOUNTING_URL`.
 
 The data sources are passed in, so the screens and the tests choose them:
 
@@ -32,7 +33,8 @@ The data sources are passed in, so the screens and the tests choose them:
 
 For products, `latest_files(store, directory)` loads the latest snapshot of every enabled shop from the database
 (the same choice as `catalog_store fetch`), and `folder_files(folder)` reads a local `var/scout-catalog/`
-instead (`--folder`).
+instead (`--folder`). A missing folder or one with no shop files is an error (exit 1), not an empty catalogue.
+A shop file that is not a catalogue file is named in `errors` and the other shops are still searched.
 
 ## Read-only, by construction
 
@@ -40,7 +42,8 @@ instead (`--folder`).
   `pin`, `prune` or lock change.
 - **Ledger:** plain SELECTs on `accounting_state` and `accounting_entries`. The `Ledger` class is not used: its
   read transaction locks the campaign header while it reads, which would hold up the catalogue's bookings.
-- **PostgreSQL:** both databases are opened with `postgresql_readonly`, so the database itself refuses a write.
+- **The databases themselves refuse a write:** on PostgreSQL both are opened with `postgresql_readonly`, and a
+  SQLite URL is opened with `mode=ro`, so a missing SQLite file is reported, never created.
 - **GitHub:** only `gh api --method GET` on issues, issue comments and pull requests.
 - **Files:** read only. The commands print to standard output and write no file.
 
@@ -66,7 +69,7 @@ any write method, and the GitHub reader test checks every `gh` call is a GET.
 | `window` | The days covered (`days`, `since`). The catalogue database keeps 7 days of runs, plus pinned runs. |
 | `evaluation_lock` | `{"active": false}`, the active lock (`issue`, `catalog_run`, `since`), or `null` if unknown |
 | `health_issue` | The alert issue read (#318) |
-| `runs` | Catalogue runs in the window, newest first: mode, trigger, pinned, how many shops it recorded, how many were read fresh, run errors |
+| `runs` | Catalogue runs in the window, newest first: mode, trigger, pinned, how many shops it recorded, how many were read fresh, run errors. A run records its shops when it publishes, so `shops`, `fresh` and `errors` are `null` while it has not finished (`finished_at` null). |
 | `shops[]` | One per directory shop, in directory order: `shop_id`, `name`, `origin`, `platform`, `enabled`, `trial`, `nightly_refresh`, `provenance`, `notes`, and `state` (`live`, `trial` or `disabled`) |
 | `shops[].runs[]` | Per run: `read` (the refresh report: `status`, `reason`, `rows`, `priced`, `partial`, `published` and so on; a missing key was not reported) and `snapshot` (`rows`, `priced`, `fresh`, `fetched_at`; `null` if no file was published) |
 | `shops[].alerts[]` | Health alerts posted by the Catalogue workflow in the window (`check`, `value`, `run_id`). Comments by other authors are not alerts. |

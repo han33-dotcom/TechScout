@@ -16,9 +16,10 @@ amount or count that is not known as null, never 0. The shapes, with an example 
 
 Nothing here writes. The catalogue store is only asked for runs, snapshots and the evaluation lock. The ledger
 is read with plain SELECTs on its two tables, not through ``Ledger``, whose read transaction locks the campaign
-header while it reads and would hold up the catalogue's bookings. On PostgreSQL both databases are opened
-read-only, so the database itself refuses a write. GitHub is read with ``gh api --method GET`` and the
-caller's own login. Decisions stay in GitHub: the issue, the ``shop-review`` label and a pull request.
+header while it reads and would hold up the catalogue's bookings. Both databases are opened read-only
+(PostgreSQL ``postgresql_readonly``, SQLite ``mode=ro``), so the database itself refuses a write and a missing
+SQLite file is not created. GitHub is read with ``gh api --method GET`` and the caller's own login. Decisions
+stay in GitHub: the issue, the ``shop-review`` label and a pull request.
 
 Commands (each prints one JSON document; exit 1 when a source could not be read, with why in ``errors``)::
 
@@ -43,15 +44,15 @@ import sys
 from typing import Callable
 import urllib.parse
 
-from sqlalchemy import create_engine, func, select
+from sqlalchemy import create_engine, func, make_url, select
 
 from app.accounting import LIMITS
 from app.scout import admission as adm
 from app.scout import shops as shop_dir
 from app.scout.catalog_budget import daily_cap
 from app.scout.catalog_health import LABEL as HEALTH_LABEL
-from app.scout.catalog_store import (ENV as CATALOG_ENV, CatalogStore, as_utc, is_fresh, parse_time, redact,
-                                     sqlalchemy_url, utcnow)
+from app.scout.catalog_store import (ENV as CATALOG_ENV, MANIFEST, CatalogStore, as_utc, is_fresh, parse_time,
+                                     redact, shop_files, sqlalchemy_url, utcnow)
 from app.scout.repair import CHECKS, MARKER, REPAIR_PREFIX, AlertError, alert_from_comment
 from app.scout.storefronts import money
 from app.storage import accounting_entries as entries, accounting_state
@@ -92,6 +93,18 @@ def iso(value) -> str | None:
 def amount(value) -> str | None:
     """A known amount as a plain Decimal string; None stays None (unknown)."""
     return None if value is None else format(Decimal(str(value)), 'f')
+
+
+def read_only_url(url: str) -> str:
+    """A SQLite database URL opened read-only (``mode=ro``): a missing file is reported, never created, and a
+    write is refused. Other URLs only get their driver named (``sqlalchemy_url``); PostgreSQL is made read-only
+    on the engine instead."""
+    url = sqlalchemy_url(url)
+    u = make_url(url)
+    if u.get_backend_name() != 'sqlite' or u.database in (None, '', ':memory:'):
+        return url
+    path = 'file:' + urllib.parse.quote(Path(u.database).as_posix(), safe='/:')
+    return u.set(database=path, query={**u.query, 'mode': 'ro', 'uri': 'true'}).render_as_string(hide_password=False)
 
 
 def failure(source: str, exc: BaseException) -> str:
@@ -250,20 +263,30 @@ def shop_history(shop_id: str, runs: list[dict], snaps: dict) -> list[dict]:
     return out
 
 
+def run_summary(run: dict) -> dict:
+    """One catalogue run. Its counts are recorded when it publishes, so they are null while it has not finished."""
+    done = run['finished_at'] is not None
+    return dict(run_id=run['run_id'], started_at=iso(run['started_at']), finished_at=iso(run['finished_at']),
+                mode=run['mode'], trigger=run['trigger'], pinned=bool(run.get('pinned')),
+                shops=len(run['shops']) if done else None,
+                fresh=sum(1 for s in run['shops'].values() if is_fresh(s)) if done else None,
+                errors=len(run['errors']) if done else None)
+
+
 def catalogue_view(directory: list, store, github, *, now: datetime | None = None, days: int = WINDOW_DAYS,
-                   health_issue: int | None = None) -> dict:
+                   health_issue: int | None = None, store_error: str | None = None) -> dict:
     """Every directory shop with its flags, runs and snapshots of the window, alerts and repairs.
 
-    ``store`` is a ``CatalogStore`` (None when the catalogue database is not configured); ``github`` reads
-    issues, comments and pull requests (``GitHubReader``). A source that cannot be read leaves its fields null
-    (unknown), not empty, and says why in ``errors``."""
+    ``store`` is a ``CatalogStore``, or None when it could not be opened (``store_error`` says why; by default,
+    that it is not configured); ``github`` reads issues, comments and pull requests (``GitHubReader``). A source
+    that cannot be read leaves its fields null (unknown), not empty, and says why in ``errors``."""
     now = as_utc(now) or utcnow()
     since = now - timedelta(days=days)
     errors: list[str] = []
     runs = snaps = None
     lock = None
     if store is None:
-        errors.append(f'catalogue: the catalogue database is not configured ({CATALOG_ENV})')
+        errors.append(store_error or f'catalogue: the catalogue database is not configured ({CATALOG_ENV})')
     else:
         try:
             runs = store.runs(since=since)
@@ -295,11 +318,7 @@ def catalogue_view(directory: list, store, github, *, now: datetime | None = Non
         generated_at=iso(now), window=dict(days=days, since=iso(since)),
         evaluation_lock=lock,
         health_issue=None if log is None else log['issue'],
-        runs=None if runs is None else [
-            dict(run_id=r['run_id'], started_at=iso(r['started_at']), finished_at=iso(r['finished_at']),
-                 mode=r['mode'], trigger=r['trigger'], pinned=bool(r.get('pinned')), shops=len(r['shops']),
-                 fresh=sum(1 for s in r['shops'].values() if is_fresh(s)), errors=len(r['errors']))
-            for r in runs],
+        runs=None if runs is None else [run_summary(r) for r in runs],
         shops=shops,
         other_alerts=None if log is None else [a for a in log['alerts'] if a['shop_id'] not in listed],
         not_in_directory=None if runs is None else sorted(seen - listed),
@@ -315,13 +334,25 @@ def latest_files(store, directory: list) -> list[dict]:
 
 
 def folder_files(folder: Path) -> list[dict]:
-    """The shop files of a local catalogue folder (``var/scout-catalog``), with the run each came from."""
-    from app.scout.catalog import CatalogFolder
-    from app.scout.catalog_store import shop_files
-    known = CatalogFolder(folder).shops
-    return [dict(shop_id=p.stem, run_id=(known.get(p.stem) or {}).get('run_id'),
-                 fetched_at=(known.get(p.stem) or {}).get('fetched_at'), body=p.read_bytes())
-            for p in shop_files(Path(folder))]
+    """The shop files of a local catalogue folder (``var/scout-catalog``), with the run each came from when the
+    folder's manifest (``catalog_store fetch``) lists it. Files are not parsed here: ``search_products`` reports a
+    file that is not a catalogue file and takes the read time from the file itself when the manifest has none."""
+    folder = Path(folder)
+    try:
+        manifest = json.loads((folder / MANIFEST).read_text(encoding='utf-8'))
+    except (OSError, ValueError):   # a folder written by a local ``catalog refresh`` has no manifest
+        manifest = None
+    listed = manifest.get('shops') if isinstance(manifest, dict) else None
+    out = []
+    for p in shop_files(folder):
+        entry = listed.get(p.stem) if isinstance(listed, dict) and isinstance(listed.get(p.stem), dict) else {}
+        try:
+            body = p.read_bytes()
+        except OSError:
+            body = b''   # unreadable: reported by search_products like any file that is not a catalogue file
+        out.append(dict(shop_id=p.stem, run_id=entry.get('run_id'), fetched_at=parse_time(entry.get('fetched_at')),
+                        body=body))
+    return out
 
 
 def search_products(files: list[dict], *, title: str | None = None, shop: str | None = None,
@@ -347,6 +378,7 @@ def search_products(files: list[dict], *, title: str | None = None, shop: str | 
         except (ValueError, AttributeError, UnicodeDecodeError):
             errors.append(f"{f['shop_id']}: the snapshot is not a catalogue file")
             continue
+        snapshot = dict(run_id=f['run_id'], fetched_at=iso(f['fetched_at']) or iso(payload.get('fetched_at')))
         for r in rows:
             if not isinstance(r, dict) or not all(w in str(r.get('title') or '').lower() for w in words):
                 continue
@@ -363,7 +395,7 @@ def search_products(files: list[dict], *, title: str | None = None, shop: str | 
             found.append((price, dict(shop_id=f['shop_id'], title=r.get('title'), url=r.get('url'),
                                       price=amount(price), currency=r.get('currency'), in_stock=available,
                                       condition=r.get('condition'), read_at=iso(r.get('read_at')),
-                                      snapshot=dict(run_id=f['run_id'], fetched_at=iso(f['fetched_at'])))))
+                                      snapshot=dict(snapshot))))
     found.sort(key=lambda x: (x[0] is None, x[1]['currency'] or '', x[0] or Decimal(0), x[1]['shop_id'],
                               str(x[1]['title'] or '')))
     return dict(generated_at=iso(as_utc(now) or utcnow()),
@@ -485,7 +517,7 @@ class LedgerReader:
 
     @classmethod
     def from_url(cls, url: str, project: str | None = None) -> 'LedgerReader':
-        engine = create_engine(sqlalchemy_url(url), future=True)
+        engine = create_engine(read_only_url(url), future=True)
         if engine.dialect.name == 'postgresql':
             engine = engine.execution_options(postgresql_readonly=True)   # the database refuses any write
         return cls(engine, project)
@@ -566,15 +598,17 @@ def job_spend(calls: list[dict]) -> dict:
                 unsettled_calls=open_calls, shop_reads=fetches or None, models=sorted(models))
 
 
-def spend_view(reader, *, now: datetime | None = None, days: int = WINDOW_DAYS) -> dict:
+def spend_view(reader, *, now: datetime | None = None, days: int = WINDOW_DAYS,
+               reader_error: str | None = None) -> dict:
     """Spend per catalogue run and per scout run in the window, other jobs by kind, every budget scope against
-    its limit, and the campaign against its USD 500. Null where the ledger could not be read."""
+    its limit, and the campaign against its USD 500. Null where the ledger could not be read; ``reader`` is
+    None when it could not be opened (``reader_error`` says why; by default, that it is not configured)."""
     now = as_utc(now) or utcnow()
     since = now - timedelta(days=days)
     out = dict(generated_at=iso(now), window=dict(days=days, since=iso(since)), campaign=None, budgets=None,
                catalogue_runs=None, scout_runs=None, other_jobs=None, dashboards=DASHBOARDS, errors=[])
     if reader is None:
-        out['errors'].append(f'ledger: the shared ledger is not configured ({LEDGER_URL_ENV})')
+        out['errors'].append(reader_error or f'ledger: the shared ledger is not configured ({LEDGER_URL_ENV})')
         return out
     try:
         data = reader.read(since)
@@ -651,18 +685,29 @@ def spend_view(reader, *, now: datetime | None = None, days: int = WINDOW_DAYS) 
 
 # ---- command line ------------------------------------------------------------------------------------
 def open_store() -> CatalogStore | None:
+    """The catalogue store from ``TECHSCOUT_CATALOG_URL``, opened read-only; None when it is not set."""
     url = os.environ.get(CATALOG_ENV, '').strip()
     if not url:
         return None
-    store = CatalogStore(url)
+    store = CatalogStore(read_only_url(url))
     if store.engine.dialect.name == 'postgresql':
         store.engine = store.engine.execution_options(postgresql_readonly=True)
     return store
 
 
 def open_ledger() -> LedgerReader | None:
+    """The ledger from ``TECHSCOUT_ACCOUNTING_URL``, opened read-only; None when it is not set."""
     url = os.environ.get(LEDGER_URL_ENV, '').strip()
     return LedgerReader.from_url(url, os.environ.get(LEDGER_PROJECT_ENV, '').strip() or None) if url else None
+
+
+def opened(source: str, opener: Callable):
+    """(the source, None), or (None, the reason) when it cannot even be opened (a malformed URL, a missing
+    driver): the command still prints its JSON, with the reason in ``errors``."""
+    try:
+        return opener(), None
+    except Exception as exc:
+        return None, failure(source, exc)
 
 
 def decimal_arg(text: str) -> Decimal:
@@ -692,25 +737,31 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser('spend', help='spend per catalogue run and scout run, against the budget')
     p.add_argument('--days', type=int, default=WINDOW_DAYS, choices=range(1, 32), metavar='1-31')
     args = parser.parse_args(argv)
-    store = None
+    store = reader = None
     try:
         if args.command == 'catalogue':
-            store = open_store()
+            store, why = opened('catalogue', open_store)
             issue = args.issue or (int(os.environ['CATALOG_HEALTH_ISSUE'])
                                    if os.environ.get('CATALOG_HEALTH_ISSUE', '').isdigit() else None)
-            result = catalogue_view(shop_dir.load(), store, GitHubReader(), days=args.days, health_issue=issue)
+            result = catalogue_view(shop_dir.load(), store, GitHubReader(), days=args.days, health_issue=issue,
+                                    store_error=why)
         elif args.command == 'products':
             files, errors = [], []
             if args.folder:
-                files = folder_files(args.folder)
-            elif (store := open_store()) is None:
-                errors.append(f'catalogue: the catalogue database is not configured ({CATALOG_ENV}); '
-                              'or give --folder')
+                if not args.folder.is_dir():
+                    errors.append(f'catalogue: no catalogue folder at {args.folder}; run catalog_store fetch first')
+                elif not (files := folder_files(args.folder)):
+                    errors.append(f'catalogue: no shop files in {args.folder}; run catalog_store fetch first')
             else:
-                try:
-                    files = latest_files(store, shop_dir.load())
-                except Exception as exc:
-                    errors.append(failure('catalogue', exc))
+                store, why = opened('catalogue', open_store)
+                if why or store is None:
+                    errors.append(why or f'catalogue: the catalogue database is not configured ({CATALOG_ENV}); '
+                                         'or give --folder')
+                else:
+                    try:
+                        files = latest_files(store, shop_dir.load())
+                    except Exception as exc:
+                        errors.append(failure('catalogue', exc))
             result = search_products(files, title=args.title, shop=args.shop, min_price=args.min_price,
                                      max_price=args.max_price, currency=args.currency, stock=args.stock,
                                      limit=args.limit)
@@ -718,15 +769,12 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == 'review':
             result = review_queue(GitHubReader())
         else:
-            reader = open_ledger()
-            try:
-                result = spend_view(reader, days=args.days)
-            finally:
-                if reader is not None:
-                    reader.engine.dispose()
+            reader, why = opened('ledger', open_ledger)
+            result = spend_view(reader, days=args.days, reader_error=why)
     finally:
-        if store is not None:
-            store.engine.dispose()
+        for source in (store, reader):
+            if source is not None:
+                source.engine.dispose()
     print(json.dumps(result, indent=1))
     return 1 if result['errors'] else 0
 

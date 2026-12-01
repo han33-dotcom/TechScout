@@ -142,9 +142,9 @@ class FakeGitHub:
     """Stands in for ``GitHubReader``: reads only. Any other call (a comment, a pull request, a label) is a
     write and raises ``WriteAttempted``."""
 
-    def __init__(self, issues=(), comments=(), pulls=(), fail=False):
+    def __init__(self, issues=(), comments=None, pulls=(), fail=False):
         self.issues_ = [ov.issue_record(i) for i in issues]
-        self.comments_ = [ov.comment_record(c) for c in comments]
+        self.comments_ = {n: [ov.comment_record(c) for c in rows] for n, rows in (comments or {}).items()}
         self.pulls_ = [ov.pull_record(p) for p in pulls]
         self.fail, self.calls = fail, []
 
@@ -159,7 +159,7 @@ class FakeGitHub:
 
     def comments(self, number, since):
         self._read('comments', number)
-        return list(self.comments_)
+        return list(self.comments_.get(number, []))   # only that issue's comments
 
     def pulls(self, state='open'):
         self._read('pulls', state)
@@ -170,7 +170,8 @@ class FakeGitHub:
 
 
 def health_github(fail=False) -> FakeGitHub:
-    """The alert log (#318) in the real comment format, a repair comment and repair pull requests."""
+    """The alert log (#318) in the real comment format, a repair comment and repair pull requests. Issue 999 is
+    another alert issue, with one alert of its own."""
     alert = health.Alert('beta', 'read_status', 'rate_limited', 'RUN2', 'The shop ended the run rate limited.')
     whole = health.Alert(None, 'run_deadline', 'unfinished', 'RUN2', 'Late.')
     gone = health.Alert('retired_shop', 'read_status', 'failed', 'RUN2', 'Gone.')
@@ -184,8 +185,9 @@ def health_github(fail=False) -> FakeGitHub:
     pulls = [raw_pull(400, 'repair/beta-read_status-RUN2', body=f'## Task\n\n{marker}\n'),
              raw_pull(401, 'repair/alpha-row_count-norun'),           # no marker: read from the branch name
              raw_pull(402, 'ahmad/367-read-only-data')]                # not a repair
+    other = [raw_comment(7, health.Alert('gamma', 'read_status', 'failed', 'RUN1', 'Failed.').comment())]
     return FakeGitHub(issues=[raw_issue(318, 'Catalogue: nightly health alert log', label='catalogue-health')],
-                      comments=comments, pulls=pulls, fail=fail)
+                      comments={318: comments, 999: other}, pulls=pulls, fail=fail)
 
 
 # ---- catalogue -----------------------------------------------------------------------------------------
@@ -214,7 +216,7 @@ class CatalogueCase(unittest.TestCase):
                                  dict(beta=dict(status='rate_limited', reason='429 on robots.txt'),
                                       delta=dict(status='skipped', rows=None, priced=None)),
                                  only={'alpha', 'beta', 'delta'})
-        self.store = ReadOnlyStore(f'sqlite:///{self.db}')
+        self.store = ReadOnlyStore(ov.read_only_url(f'sqlite:///{self.db}'))   # as open_store opens it
         self.addCleanup(self.store.engine.dispose)
 
     def publish(self, store, when, shop_ids, status, only=None):
@@ -286,9 +288,25 @@ class CatalogueViewTests(CatalogueCase):
         self.assertEqual([], shops['gamma']['alerts'])   # read, and there were none
         self.assertEqual([], shops['alpha']['alerts'])   # its only alert was posted before the window
         self.assertEqual({None, 'retired_shop'}, {a['shop_id'] for a in view['other_alerts']})
-        named = self.view(health_issue=999)   # CATALOG_HEALTH_ISSUE or --issue: that issue's comments are read
-        self.assertEqual(dict(number=999, url=None), named['health_issue'])
-        self.assertEqual(shops['beta']['alerts'], next(s for s in named['shops'] if s['shop_id'] == 'beta')['alerts'])
+
+    def test_a_named_alert_issue_is_the_one_whose_comments_are_read(self):   # CATALOG_HEALTH_ISSUE or --issue
+        github = health_github()
+        named = self.view(github=github, health_issue=999)
+        self.assertEqual([('comments', 999)], [c for c in github.calls if c[0] == 'comments'])
+        self.assertEqual(dict(number=999, url=None), named['health_issue'])   # not an open catalogue-health issue
+        shops = {s['shop_id']: s for s in named['shops']}
+        self.assertEqual([('read_status', 'failed', 'RUN1')],
+                         [(a['check'], a['value'], a['run_id']) for a in shops['gamma']['alerts']])
+        self.assertEqual([], shops['beta']['alerts'])   # #318's alerts are not mixed in
+
+    def test_a_run_still_in_progress_has_unknown_counts(self):
+        started = cs.CatalogStore(f'sqlite:///{self.db}')
+        self.addCleanup(started.engine.dispose)
+        run_id = started.begin(mode='daily', trigger='schedule', now=NOW - timedelta(minutes=10))   # not published
+        run = self.view()['runs'][0]
+        self.assertEqual(run_id, run['run_id'])
+        self.assertEqual(dict(finished_at=None, shops=None, fresh=None, errors=None),
+                         {k: run[k] for k in ('finished_at', 'shops', 'fresh', 'errors')})
 
     def test_a_source_that_cannot_be_read_is_unknown_and_says_why(self):
         view = self.view(store=None, github=health_github(fail=True))
@@ -302,12 +320,14 @@ class CatalogueViewTests(CatalogueCase):
         self.assertIn('github: the gh command is not installed', view['errors'])
 
     def test_a_database_error_leaves_the_runs_unknown(self):
-        empty = cs.CatalogStore(f'sqlite:///{self.tmp / "no-tables.db"}')   # never created: every read fails
+        missing = self.tmp / 'no-such.db'
+        empty = cs.CatalogStore(ov.read_only_url(f'sqlite:///{missing}'))   # every read fails
         self.addCleanup(empty.engine.dispose)
         view = self.view(store=empty)
         self.assertIsNone(view['runs'])
         self.assertIsNone(view['shops'][0]['runs'])
         self.assertTrue(view['errors'][0].startswith('catalogue: OperationalError'), view['errors'])
+        self.assertFalse(missing.exists())   # opened read-only: a missing file is not created
 
     def test_views_are_plain_json_with_utc_times(self):
         assert_plain(self, self.view(), at_least=20)
@@ -366,6 +386,23 @@ class CatalogueNoWriteTests(CatalogueCase):
         self.assertEqual(before, digest(self.db))   # the database file is byte for byte the same
         self.assertEqual({'issues', 'comments', 'pulls'}, {c[0] for c in github.calls})
 
+    def test_a_sqlite_database_is_opened_read_only(self):
+        url = ov.read_only_url(f'sqlite:///{self.db}')
+        self.assertIn('mode=ro', url)
+        store = cs.CatalogStore(url)   # the real class: only the database can refuse here
+        self.addCleanup(store.engine.dispose)
+        with self.assertRaisesRegex(Exception, 'readonly database'):
+            store.begin(mode='daily', trigger='manual')
+        for neon in ('postgresql://u:p@db.example/x', 'postgresql+psycopg://u:p@db.example/x'):   # Neon's form, too
+            self.assertEqual('postgresql+psycopg://u:p@db.example/x', ov.read_only_url(neon))
+        neon = 'postgresql://u:p@db.example/x'   # PostgreSQL is made read-only on the engine (nothing connects here)
+        with mock.patch.dict(os.environ, {cs.ENV: neon, ov.LEDGER_URL_ENV: neon}):
+            engines = [ov.open_store().engine, ov.open_ledger().engine]
+        for engine in engines:
+            self.addCleanup(engine.dispose)
+            self.assertEqual('psycopg', engine.dialect.driver)
+            self.assertIs(True, engine.get_execution_options().get('postgresql_readonly'))
+
     def test_the_github_reader_only_sends_get_requests(self):
         calls = []
 
@@ -423,6 +460,59 @@ class CommandTests(CatalogueCase):
         code, found = self.run_main(['products', '--title', 'iphone'], unset)
         self.assertEqual((1, []), (code, found['products']))
         self.assertIn('TECHSCOUT_CATALOG_URL', found['errors'][0])
+
+    def test_a_corrupt_shop_file_is_reported_and_the_others_are_searched(self):
+        folder = self.tmp / 'no-manifest'   # written by a local catalog refresh: no _snapshot.json
+        folder.mkdir()
+        shop_file(folder, 'alpha', RUN2_AT)
+        (folder / 'beta.json').write_text('{not json', encoding='utf-8')
+        code, found = self.run_main(['products', '--folder', str(folder), '--title', 'iphone 15'], {})
+        self.assertEqual(1, code)
+        self.assertEqual(['beta: the snapshot is not a catalogue file'], found['errors'])
+        self.assertEqual(['Apple iPhone 15 128GB Black', 'Apple iPhone 15 Pro 256GB'],
+                         [p['title'] for p in found['products']])
+        self.assertEqual(dict(run_id=None, fetched_at=RUN2_AT.isoformat()),   # the file's own read time
+                         found['products'][0]['snapshot'])
+
+    def test_a_missing_or_empty_folder_is_an_error_not_an_empty_catalogue(self):
+        (self.tmp / 'empty').mkdir()
+        for folder, why in ((self.tmp / 'no-such-folder', 'no catalogue folder'),
+                            (self.tmp / 'empty', 'no shop files')):
+            code, found = self.run_main(['products', '--folder', str(folder)], {})
+            self.assertEqual(1, code)
+            self.assertEqual([], found['products'])
+            self.assertEqual(1, len(found['errors']))
+            self.assertIn(why, found['errors'][0])
+
+    def test_a_missing_sqlite_database_is_reported_and_not_created(self):
+        ledger, catalogue = self.tmp / 'no-ledger.db', self.tmp / 'no-catalogue.db'
+        env = {ov.LEDGER_URL_ENV: f'sqlite:///{ledger}', ov.LEDGER_PROJECT_ENV: '', cs.ENV: f'sqlite:///{catalogue}'}
+        code, spend = self.run_main(['spend'], env)
+        self.assertEqual(1, code)
+        self.assertTrue(spend['errors'][0].startswith('ledger: OperationalError'), spend['errors'])
+        code, found = self.run_main(['products'], env)
+        self.assertEqual(1, code)
+        self.assertTrue(found['errors'][0].startswith('catalogue: OperationalError'), found['errors'])
+        self.assertEqual((False, False), (ledger.exists(), catalogue.exists()))
+
+    def test_a_malformed_database_url_still_prints_json(self):
+        env = {ov.LEDGER_URL_ENV: 'not-a-url', ov.LEDGER_PROJECT_ENV: '', cs.ENV: 'not-a-url'}
+        code, spend = self.run_main(['spend'], env)
+        self.assertEqual(1, code)
+        self.assertIsNone(spend['campaign'])
+        self.assertEqual(1, len(spend['errors']))
+        self.assertTrue(spend['errors'][0].startswith('ledger: ArgumentError'), spend['errors'])
+        code, found = self.run_main(['products'], env)
+        self.assertEqual(1, code)
+        self.assertTrue(found['errors'][0].startswith('catalogue: ArgumentError'), found['errors'])
+        with mock.patch.object(ov, 'GitHubReader', health_github), mock.patch.object(ov.shop_dir, 'load',
+                                                                                    lambda: DIRECTORY):
+            code, view = self.run_main(['catalogue'], env)
+        self.assertEqual(1, code)
+        self.assertEqual(1, len(view['errors']))
+        self.assertTrue(view['errors'][0].startswith('catalogue: ArgumentError'), view['errors'])
+        self.assertIsNone(view['runs'])
+        self.assertEqual(4, len(view['shops']))
 
 
 # ---- shop-review queue ---------------------------------------------------------------------------------
@@ -609,7 +699,12 @@ class SpendViewTests(LedgerCase):
         self.assertIn('neon.tech', view['dashboards']['database']['url'])
 
     def test_without_the_ledger_spend_is_unknown_never_zero(self):
-        broken = ov.LedgerReader(create_engine(f'sqlite:///{self.tmp / "empty.db"}'))   # no ledger tables
+        empty = self.tmp / 'empty.db'
+        sqlite = create_engine(f'sqlite:///{empty}')   # a database with no ledger tables
+        with sqlite.connect():
+            pass
+        sqlite.dispose()
+        broken = ov.LedgerReader.from_url(f'sqlite:///{empty}')
         self.addCleanup(broken.engine.dispose)
         for view in (self.spend(reader=None), self.spend(reader=broken),
                      self.spend(reader=ov.LedgerReader(self.reader.engine, 'another-campaign'))):
