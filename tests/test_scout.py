@@ -545,6 +545,26 @@ class AgentLoopTests(unittest.TestCase):
         self.assertNotIn('USD 1 ', result.message)
         self.assertEqual(unsupported_amounts('costs $42.00', result.offers, REQ), [])
 
+    def test_user_message_puts_fixed_content_first(self):
+        """#412: the directory and limits (the same in every run) come before the request, the turns grow at the
+        end and "now" is last, so consecutive calls and runs share the longest possible leading text."""
+        fin = dict(status='offers', request_kind='exact', message='Alpha Shop lists it.',
+                   offers=[claim('P1')], question=None, budget_max_usd=None)
+        sent = []
+        for text in ('New black Sony WH-CH520 headphones', 'Sony WH-CH520 in blue'):
+            agent = self.agent([step('open', [dict(tool='open', url='https://alpha.example/products/sony-ch520')]),
+                                step('done', final_=fin)])
+            agent.run(dict(REQ, text=text))
+            sent.append([json.dumps(d, ensure_ascii=False) for d in agent.provider.seen])
+            self.assertEqual([list(d) for d in agent.provider.seen],
+                             [['directory', 'limits', 'request', 'turns', 'now']] * 2)
+        first, second = sent
+        fixed = first[0][:first[0].index('"request"')]
+        self.assertTrue(fixed.startswith('{"directory": [') and '"limits"' in fixed)
+        self.assertTrue(all(s.startswith(fixed) for s in first + second))     # the same in every call of every run
+        turns = first[0][:first[0].index('"turns"')]
+        self.assertTrue(first[1].startswith(turns))                          # a run's calls share the request too
+
     def test_out_of_directory_hosts_are_not_read(self):
         tools = Tools(web(), ShopSearch(web(), [ALPHA]), Evidence(), shops=[ALPHA])
         out = tools.run_one(dict(tool='open', url='https://evil.example/products/x'))
