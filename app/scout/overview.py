@@ -80,14 +80,21 @@ REPAIR_MARK = re.compile(r'<!--\s*' + re.escape(MARKER) + r':\s*(\{.*?\})\s*-->'
 
 # ---- values -------------------------------------------------------------------------------------------
 def iso(value) -> str | None:
-    """A UTC ISO 8601 time, or None when it is not known. Ledger times are epoch seconds; a time written
-    without a zone has no known zone and is dropped."""
-    if value is None or value == '':
-        return None
-    if isinstance(value, (int, float)) and not isinstance(value, bool):
-        return datetime.fromtimestamp(value, timezone.utc).isoformat()
-    when = as_utc(value) if isinstance(value, datetime) else parse_time(value)
+    """A UTC ISO 8601 time from a datetime or an ISO time with a zone (``catalog_store.parse_time``), or None when
+    it is not known. Anything else from a file or GitHub (a number, a time without a zone, junk) is unknown: it is
+    never read as epoch seconds, which would show 1970 or crash."""
+    when = as_utc(value) if isinstance(value, datetime) else parse_time(value) if isinstance(value, str) else None
     return when.isoformat() if when else None
+
+
+def epoch(value) -> str | None:
+    """A ledger time, epoch seconds from the database clock, as UTC ISO 8601; None when it is not a usable number."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    try:
+        return datetime.fromtimestamp(value, timezone.utc).isoformat()
+    except (OverflowError, OSError, ValueError):
+        return None
 
 
 def amount(value) -> str | None:
@@ -98,12 +105,20 @@ def amount(value) -> str | None:
 def read_only_url(url: str) -> str:
     """A SQLite database URL opened read-only (``mode=ro``): a missing file is reported, never created, and a
     write is refused. Other URLs only get their driver named (``sqlalchemy_url``); PostgreSQL is made read-only
-    on the engine instead."""
+    on the engine instead.
+
+    A URL that is already a SQLite URI (``sqlite:///file:PATH?...&uri=true``) keeps its path and is only forced to
+    ``mode=ro``. A path that starts with ``/`` (POSIX, or a Windows share ``//server/share/...``) gets an empty
+    URI authority (``file:///...``), so a server name is never read as the authority."""
     url = sqlalchemy_url(url)
     u = make_url(url)
     if u.get_backend_name() != 'sqlite' or u.database in (None, '', ':memory:'):
         return url
-    path = 'file:' + urllib.parse.quote(Path(u.database).as_posix(), safe='/:')
+    if u.database.startswith('file:') and u.query.get('uri') == 'true':
+        path = u.database
+    else:
+        posix = Path(u.database).as_posix()
+        path = 'file:' + ('//' if posix.startswith('/') else '') + urllib.parse.quote(posix, safe='/:')
     return u.set(database=path, query={**u.query, 'mode': 'ro', 'uri': 'true'}).render_as_string(hide_password=False)
 
 
@@ -379,7 +394,8 @@ def search_products(files: list[dict], *, title: str | None = None, shop: str | 
             errors.append(f"{f['shop_id']}: the snapshot is not a catalogue file")
             continue
         # The file's own time is read with the catalogue's parser: anything but an ISO time with a zone is unknown.
-        snapshot = dict(run_id=f['run_id'], fetched_at=iso(f['fetched_at']) or iso(parse_time(payload.get('fetched_at'))))
+        snapshot = dict(run_id=f['run_id'],
+                        fetched_at=iso(f['fetched_at']) or iso(parse_time(payload.get('fetched_at'))))
         for r in rows:
             if not isinstance(r, dict) or not all(w in str(r.get('title') or '').lower() for w in words):
                 continue
@@ -395,7 +411,7 @@ def search_products(files: list[dict], *, title: str | None = None, shop: str | 
                 continue
             found.append((price, dict(shop_id=f['shop_id'], title=r.get('title'), url=r.get('url'),
                                       price=amount(price), currency=r.get('currency'), in_stock=available,
-                                      condition=r.get('condition'), read_at=iso(r.get('read_at')),
+                                      condition=r.get('condition'), read_at=iso(parse_time(r.get('read_at'))),
                                       snapshot=dict(snapshot))))
     found.sort(key=lambda x: (x[0] is None, x[1]['currency'] or '', x[0] or Decimal(0), x[1]['shop_id'],
                               str(x[1]['title'] or '')))
@@ -651,7 +667,7 @@ def spend_view(reader, *, now: datetime | None = None, days: int = WINDOW_DAYS,
             r['by_shop'][shop_id] = r['by_shop'].get(shop_id, 0) + count
     for r in runs.values():
         r.update(shops=len(r['by_shop']), by_shop=dict(sorted(r['by_shop'].items())),
-                 first_read_at=iso(r['first_read_at']), last_read_at=iso(r['last_read_at']))
+                 first_read_at=epoch(r['first_read_at']), last_read_at=epoch(r['last_read_at']))
     out['catalogue_runs'] = sorted(runs.values(), key=lambda r: r['first_read_at'] or '', reverse=True)
 
     per_job: dict[str, list] = defaultdict(list)
@@ -663,7 +679,7 @@ def spend_view(reader, *, now: datetime | None = None, days: int = WINDOW_DAYS,
         job = data['jobs'].get(job_id) or {}
         spent = job_spend(calls)
         if job.get('kind') == 'buyer':
-            scout.append(dict(run_id=job_id, started_at=iso(job.get('started')), **spent))
+            scout.append(dict(run_id=job_id, started_at=epoch(job.get('started')), **spent))
             continue
         kind = job.get('kind') or 'unknown'
         o = other.setdefault(kind, dict(kind=kind, jobs=0, calls=0, fetches=0, settled_usd=Decimal(0),
@@ -766,6 +782,8 @@ def main(argv: list[str] | None = None) -> int:
             result = search_products(files, title=args.title, shop=args.shop, min_price=args.min_price,
                                      max_price=args.max_price, currency=args.currency, stock=args.stock,
                                      limit=args.limit)
+            if errors:   # the catalogue itself could not be read: unknown, never an empty catalogue
+                result.update(snapshots=None, matches=None, products=None)
             result['errors'] = errors + result['errors']
         elif args.command == 'review':
             result = review_queue(GitHubReader())

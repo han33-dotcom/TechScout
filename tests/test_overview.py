@@ -403,6 +403,29 @@ class CatalogueNoWriteTests(CatalogueCase):
             self.assertEqual('psycopg', engine.dialect.driver)
             self.assertIs(True, engine.get_execution_options().get('postgresql_readonly'))
 
+    def assert_reads_and_refuses_writes(self, url):
+        store = cs.CatalogStore(ov.read_only_url(url))
+        self.addCleanup(store.engine.dispose)
+        self.assertEqual(3, len(store.runs()))   # the fixture's three published runs
+        with self.assertRaisesRegex(Exception, 'readonly database'):
+            store.begin(mode='daily', trigger='manual')
+
+    def test_a_url_that_is_already_a_sqlite_uri_keeps_its_path_and_is_forced_read_only(self):
+        url = f'sqlite:///file:{self.db.as_posix()}?mode=rwc&uri=true'   # SQLAlchemy's documented URI form
+        self.assertNotIn('file%3Afile', ov.read_only_url(url))
+        self.assertIn('mode=ro', ov.read_only_url(url))
+        self.assert_reads_and_refuses_writes(url)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows share paths')
+    def test_a_windows_share_path_keeps_its_server_name(self):
+        drive, rest = os.path.splitdrive(str(self.db.resolve()))
+        share = f"//localhost/{drive.rstrip(':')}$" + rest.replace('\\', '/')
+        if not os.path.exists(share):
+            self.skipTest('the administrative share of this drive is not reachable')
+        for path in (share, share.replace('/', '\\')):   # sqlite://///localhost/C$/... and the backslash form
+            with self.subTest(path=path):
+                self.assert_reads_and_refuses_writes(f'sqlite:///{path}')
+
     def test_the_github_reader_only_sends_get_requests(self):
         calls = []
 
@@ -458,8 +481,15 @@ class CommandTests(CatalogueCase):
         self.assertEqual(1, code)
         self.assertIsNone(spend['campaign'])
         code, found = self.run_main(['products', '--title', 'iphone'], unset)
-        self.assertEqual((1, []), (code, found['products']))
+        self.assert_unread(code, found)
         self.assertIn('TECHSCOUT_CATALOG_URL', found['errors'][0])
+
+    def assert_unread(self, code, found):
+        """The catalogue itself could not be read: exit 1, and unknown (null), never an empty catalogue."""
+        self.assertEqual(1, code)
+        self.assertEqual(dict(snapshots=None, matches=None, products=None),
+                         {k: found[k] for k in ('snapshots', 'matches', 'products')})
+        self.assertTrue(found['errors'])
 
     def test_a_corrupt_shop_file_is_reported_and_the_others_are_searched(self):
         folder = self.tmp / 'no-manifest'   # written by a local catalog refresh: no _snapshot.json
@@ -489,13 +519,30 @@ class CommandTests(CatalogueCase):
                 self.assertTrue(found['products'])
                 self.assertIsNone(found['products'][0]['snapshot']['fetched_at'])
 
+    def test_a_rows_read_time_that_is_not_an_iso_time_is_unknown_not_1970(self):
+        for bad in (0, 1e300):
+            with self.subTest(read_at=bad):
+                folder = self.tmp / f'bad-read-{abs(hash(str(bad)))}'
+                folder.mkdir()
+                shop_file(folder, 'alpha', RUN2_AT)
+                shop_file(folder, 'beta', RUN1_AT)
+                path = folder / 'alpha.json'
+                data = json.loads(path.read_text(encoding='utf-8'))
+                for row in data['rows']:
+                    row['read_at'] = bad
+                path.write_text(json.dumps(data), encoding='utf-8')
+                code, found = self.run_main(['products', '--folder', str(folder), '--title', 'iphone 15'], {})
+                self.assertEqual(0, code)   # printed as JSON, no crash on 1e300
+                read = {p['shop_id']: p['read_at'] for p in found['products']}
+                self.assertIsNone(read['alpha'])
+                self.assertEqual('2026-11-29T01:30:00+00:00', read['beta'])
+
     def test_a_missing_or_empty_folder_is_an_error_not_an_empty_catalogue(self):
         (self.tmp / 'empty').mkdir()
         for folder, why in ((self.tmp / 'no-such-folder', 'no catalogue folder'),
                             (self.tmp / 'empty', 'no shop files')):
             code, found = self.run_main(['products', '--folder', str(folder)], {})
-            self.assertEqual(1, code)
-            self.assertEqual([], found['products'])
+            self.assert_unread(code, found)
             self.assertEqual(1, len(found['errors']))
             self.assertIn(why, found['errors'][0])
 
@@ -506,7 +553,7 @@ class CommandTests(CatalogueCase):
         self.assertEqual(1, code)
         self.assertTrue(spend['errors'][0].startswith('ledger: OperationalError'), spend['errors'])
         code, found = self.run_main(['products'], env)
-        self.assertEqual(1, code)
+        self.assert_unread(code, found)
         self.assertTrue(found['errors'][0].startswith('catalogue: OperationalError'), found['errors'])
         self.assertEqual((False, False), (ledger.exists(), catalogue.exists()))
 
@@ -518,7 +565,7 @@ class CommandTests(CatalogueCase):
         self.assertEqual(1, len(spend['errors']))
         self.assertTrue(spend['errors'][0].startswith('ledger: ArgumentError'), spend['errors'])
         code, found = self.run_main(['products'], env)
-        self.assertEqual(1, code)
+        self.assert_unread(code, found)
         self.assertTrue(found['errors'][0].startswith('catalogue: ArgumentError'), found['errors'])
         with mock.patch.object(ov, 'GitHubReader', health_github), mock.patch.object(ov.shop_dir, 'load',
                                                                                     lambda: DIRECTORY):

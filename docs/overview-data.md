@@ -43,7 +43,8 @@ A shop file that is not a catalogue file is named in `errors` and the other shop
 - **Ledger:** plain SELECTs on `accounting_state` and `accounting_entries`. The `Ledger` class is not used: its
   read transaction locks the campaign header while it reads, which would hold up the catalogue's bookings.
 - **The databases themselves refuse a write:** on PostgreSQL both are opened with `postgresql_readonly`, and a
-  SQLite URL is opened with `mode=ro`, so a missing SQLite file is reported, never created.
+  SQLite URL is opened with `mode=ro`, so a missing SQLite file is reported, never created. A URL that is
+  already a SQLite URI (`sqlite:///file:PATH?uri=true`) keeps its path and is only forced to `mode=ro`.
 - **GitHub:** only `gh api --method GET` on issues, issue comments and pull requests.
 - **Files:** read only. The commands print to standard output and write no file.
 
@@ -154,7 +155,13 @@ most `limit` of them, sorted by currency, then cheapest first.
 ```
 
 A catalogue row is a lead, not an offer: a buyer's offer still needs a page read in that buyer's run.
-`price` is `null` for a URL-only row and for a zero price ("call for price").
+`price` is `null` for a URL-only row and for a zero price ("call for price"). A `read_at` or `fetched_at` that
+is not an ISO time with a zone is `null`.
+
+When the `products` command cannot read the catalogue at all (no database setting, a database that cannot be
+opened or read, a missing or empty `--folder`), `snapshots`, `matches` and `products` are `null`, not `0` and
+`[]`, and `errors` says why. A single unreadable shop file is only named in `errors`; the other shops are still
+searched.
 
 ## Review queue: `review_queue`
 
