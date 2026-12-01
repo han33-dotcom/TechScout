@@ -1,0 +1,68 @@
+name: Catalogue catch-up
+
+# First reads and unfinished catch-up passes, one shop at a time (#538). The nightly catalogue run only
+# refreshes: a shop whose first read is unfinished is skipped there and read here, at the normal per-shop
+# limits, until its pass is complete. Each run reads the queue in order within its time budget, publishes the
+# shops it read as one catalogue run (mode catch-up, trigger catch-up) and stops. Every request is booked in
+# the ledger's weekly catch-up allowance; when it runs out with shops still queued, a catch_up_budget alert
+# goes to the catalogue-health issue. Runs stay clear of the nightly run (01:17-04:15 UTC).
+# Nothing is read while an evaluation lock is active. Logs show shop ids and counts only.
+on:
+  schedule:
+    - cron: '30 5 * * *'
+    - cron: '30 11 * * *'
+    - cron: '30 17 * * *'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'time budget in minutes (reads stop before it)'
+        default: '110'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: catalogue-catch-up
+  cancel-in-progress: false
+
+jobs:
+  catch-up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      TECHSCOUT_ACCOUNTING_URL: ${{ secrets.TECHSCOUT_ACCOUNTING_URL }}
+      TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
+      GITHUB_TOKEN: ${{ github.token }}
+      CATCH_UP_SKIP: ${{ vars.CATCH_UP_SKIP }}
+      MINUTES: ${{ inputs.minutes || '110' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Are the ledger settings present?
+        run: |
+          if [ -z "$TECHSCOUT_ACCOUNTING_URL" ] || [ -z "$TECHSCOUT_ACCOUNTING_PROJECT" ] || [ -z "$TECHSCOUT_CATALOG_URL" ]; then
+            echo "::error::Catalogue or ledger secrets missing; nothing is read."
+            exit 1
+          fi
+      - name: Read and publish the queued shops
+        # Exit 3: an evaluation lock is active. Nothing is read; that is not a failure.
+        run: |
+          set +e
+          python -m app.scout.catalog_catchup run --minutes "$MINUTES" | tee var-catch-up.log
+          code=${PIPESTATUS[0]}
+          set -e
+          {
+            echo "### Catalogue catch-up"
+            echo
+            echo '```'
+            head -80 var-catch-up.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 3 ]; then echo "::notice::An evaluation lock is active; nothing was read."; exit 0; fi
+          exit "$code"

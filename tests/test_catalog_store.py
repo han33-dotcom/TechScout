@@ -354,9 +354,10 @@ class HealthChecks(StoreCase):
         run_id = self.daily(T0, {'alpha': (12, 3), 'beta': (5, 0), 'walled': (40, 1), 'gamma': (80, 80)},
                             status={'alpha': 'budget', 'beta': 'stopped', 'walled': 'skipped'})
         alerts = health.check_run(self.store, run_id)
-        # budget and stopped are read_status alerts only; skipped (nightly_refresh false, #364) is none
+        # stopped is a read_status alert; budget cuts are one named budget alert (#538); skipped (nightly_refresh
+        # false, #364) is none
         self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
-                         [('alpha', 'read_status', 'budget'), ('beta', 'read_status', 'stopped')])
+                         [('beta', 'read_status', 'stopped'), (None, 'budget', 1)])
 
     def test_history_older_than_seven_days_is_not_the_baseline(self):
         self.daily(T0 - timedelta(days=8), {'alpha': (1000, 1000)})
@@ -426,7 +427,8 @@ class HealthChecks(StoreCase):
         run_id = self.killed_run(['alpha', 'beta', 'gamma'], {'alpha': 'ok', 'beta': 'budget', 'gamma': 'stopped'})
         alerts = health.check_run(self.store, run_id, directory=self.directory('alpha', 'beta', 'gamma'))
         self.assertEqual([(a.shop_id, a.check, a.value) for a in alerts],
-                         [('beta', 'read_status', 'budget'), ('gamma', 'read_status', 'stopped')])
+                         [('gamma', 'read_status', 'stopped'), (None, 'budget', 1)])
+        self.assertIn('`beta`', alerts[-1].detail)   # the budget alert names the shops cut off
 
     def test_no_report_at_all_stays_one_run_alert(self):
         run_id = self.killed_run(['alpha', 'beta'], {})
@@ -463,11 +465,15 @@ class HealthChecks(StoreCase):
         self.daily(T0 - timedelta(days=1), {'alpha': (1, 1)})                      # yesterday's
         self.daily(T0 - timedelta(minutes=30), {'alpha': (1, 1)}, trigger='manual')  # today, but manual
         self.assertIsNone(health.automatic_run_today(self.store, now))
-        started = self.store.begin(mode='daily', trigger='schedule', now=T0)        # started, not finished
-        self.assertEqual(health.automatic_run_today(self.store, now)['run_id'], started)
+        started = self.store.begin(mode='daily', trigger='schedule', now=T0)        # started, never finished
+        self.assertIsNone(health.automatic_run_today(self.store, now))   # it failed: the backup goes ahead (#538)
+        empty = self.daily(T0 + timedelta(minutes=10), {'alpha': (1, 1)}, status={'alpha': 'failed'})
+        self.assertIsNone(health.automatic_run_today(self.store, now))   # finished with nothing fresh: failed too
         later = self.daily(T0 + timedelta(minutes=30), {'alpha': (1, 1)})
-        self.assertEqual(health.automatic_run_today(self.store, now + timedelta(hours=2))['run_id'], started)
-        self.assertNotEqual(later, started)
+        self.assertEqual(health.automatic_run_today(self.store, now + timedelta(hours=2))['run_id'], later)
+        again = self.daily(T0 + timedelta(minutes=50), {'alpha': (1, 1)})
+        self.assertEqual(health.automatic_run_today(self.store, now + timedelta(hours=2))['run_id'], later)
+        self.assertNotIn(started, (later, again, empty))
         self.assertIsNone(health.automatic_run_today(self.store, T0 + timedelta(days=1)))
 
     def test_summer_deadline_follows_beirut_time(self):
@@ -531,13 +537,14 @@ class CommandLine(StoreCase):
         report = self.dir / 'r.jsonl'
         report.write_text(json.dumps(dict(shop_id='alpha', status='ok', rows=3, priced=2)), encoding='utf-8')
         summary = self.dir / 'summary.md'
-        code, out, _ = self.run_cli(['publish', str(src), '--report', str(report), '--summary', str(summary)])
+        code, out, _ = self.run_cli(['publish', str(src), '--report', str(report), '--summary', str(summary),
+                                     '--all-shops'])
         self.assertEqual(code, 0)
         run_id = json.loads(out)['run_id']
         table = summary.read_text(encoding='utf-8')
         self.assertIn('| alpha | ok | 3 | 2 | yes |', table)
         self.assertNotIn('https://', table + out)
-        code, out, _ = self.run_cli(['fetch', str(self.dir / 'out')])
+        code, out, _ = self.run_cli(['fetch', str(self.dir / 'out'), '--all-shops'])
         self.assertEqual((code, json.loads(out)['shops']), (0, 1))
         self.assertEqual(self.run_cli(['pin', run_id])[0], 0)
         self.assertTrue(self.store.run(run_id)['pinned'])
@@ -586,9 +593,16 @@ class AutomaticToday(StoreCase):
         self.assertEqual((code, json.loads(out)['run_id']), (0, None))
         self.store.begin(mode='daily', trigger='manual', now=now)
         self.assertEqual(self.run_cli(['automatic-today'])[0], 0)
+        failed = self.store.begin(mode='daily', trigger='schedule', now=now)
+        self.assertEqual(self.run_cli(['automatic-today'])[0], 0)   # started and failed: the backup goes (#538)
+        folder = self.dir / 'good'
+        folder.mkdir()
+        shop_file(folder, 'alpha', 1, 1)
         run_id = self.store.begin(mode='daily', trigger='schedule', now=now)
+        self.store.publish(folder, report={'alpha': dict(status='ok')}, run_id=run_id, now=now)
         code, out, _ = self.run_cli(['automatic-today'])
         self.assertEqual((code, json.loads(out)['run_id']), (health.ALREADY_RAN_EXIT, run_id))
+        self.assertNotEqual(failed, run_id)
         self.assertNotIn('://', out)
 
 
@@ -693,7 +707,7 @@ class Workflow(unittest.TestCase):
         self.assertEqual(trigger_for('workflow_dispatch', 'manual'), 'manual')
         self.assertEqual(trigger_for('workflow_dispatch', None), 'manual')
         # Every reader of the trigger knows only 'schedule' and 'manual': no third value to handle.
-        self.assertEqual(cs.TRIGGERS, ('schedule', 'manual'))
+        self.assertEqual(cs.TRIGGERS, ('schedule', 'manual', 'catch-up'))
 
 
     def test_eval_lock_skips_the_run_cleanly(self):
@@ -709,7 +723,7 @@ class Workflow(unittest.TestCase):
         for step in ('Start the run', 'Download the latest snapshots', 'Refresh the shops'):
             block = text_[text_.index(step):]
             self.assertIn("if: steps.once.outputs.go == 'true'", block.split('- name:')[0] + block[:400])
-        guard = text_[text_.index("Has today's automatic run already started?"):]
+        guard = text_[text_.index("Has today's automatic run already succeeded?"):]
         guard = guard[:guard.index('- name:')]
         self.assertIn("if: steps.lock.outputs.locked == 'false'", guard)   # a locked run never reaches it
         self.assertIn('catalog_health automatic-today', guard)

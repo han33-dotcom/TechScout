@@ -43,6 +43,8 @@ class Charge:
         return sum((money(v) for v in (self.provider, self.gateway, self.payment, self.byok)), Decimal(0))
 
 
+from app.scout.catalog_budget import CATCH_UP_WEEKLY, daily_cap as catalogue_daily_cap  # noqa: E402
+
 DISCOVERY_WEEKLY_SEARCHES = 100   # #434: about 50-100 searches a week across Brave and SerpAPI
 DISCOVERY_WEEKLY_READS = 600      # #434: admission reads of candidate shops (about 40 a round, 10-15 pages each)
 
@@ -55,8 +57,11 @@ LIMITS = {
     'maintenance:international': (100, 10, 900_000, '1', None),
     'buyer': (40, 40, None, '1', 40),
     # Seller catalogue page reads (#324): retrieval only, never paid, no time cap.
-    'catalogue': (25_000, 0, None, '0', 25_000),              # per UTC day, daily refreshes (~10,000; heavy days more, #354)
-    'catalogue:catch-up': (100_000, 0, None, '0', 100_000),   # once, all catch-up passes (~50,000-80,000)
+    # The daily cap is calculated from config/scout-shops.json (#538, ``catalogue_daily_cap``): the
+    # fetch and call bounds here are replaced by it when a read is booked.
+    'catalogue': (None, 0, None, '0', None),                  # per UTC day, nightly refreshes
+    # Catch-up passes and first reads, per ISO week (#538; until then a one-time 100,000).
+    'catalogue:catch-up': (CATCH_UP_WEEKLY, 0, None, '0', CATCH_UP_WEEKLY),
     # Weekly shop discovery (#434): paid web and map searches per ISO week, every engine counted as a call.
     'discovery': (None, DISCOVERY_WEEKLY_SEARCHES, None, '1', DISCOVERY_WEEKLY_SEARCHES),
     # Its admission reads of candidate shops: booked like catalogue reads, in their own weekly scope
@@ -72,6 +77,8 @@ KINDS = {'model', 'search', 'retrieval', 'embedding', 'work', 'worker'}
 #   3+ discovery jobs (#434): searches reserved like any paid call, counted in a weekly
 #      ``discovery:<ISO week>`` scope; their shop reads are booked catalogue-style in a weekly
 #      ``discovery-reads:<ISO week>`` scope; nothing else about the stored format changes.
+#   3+ (#538) catch-up jobs count in a weekly ``catalogue:catch-up:<ISO week>`` scope instead of the one-time
+#      ``catalogue:catch-up``; the daily ``catalogue:<day>`` cap is calculated from the shop directory.
 POLICY_VERSION = 3
 
 
@@ -96,7 +103,9 @@ BOOK_MAX = 50   # requests booked in one transaction
 def catalogue_scope(job):
     if job.get('discovery'):
         return 'discovery-reads:' + job['week']
-    return 'catalogue:catch-up' if job['catch_up'] else 'catalogue:' + job['day']
+    if job['catch_up']:
+        return 'catalogue:catch-up:' + (job.get('week') or iso_week(job['day']))
+    return 'catalogue:' + job['day']
 
 
 def catalogue_profile(job):
@@ -156,6 +165,8 @@ class Ledger:
         if not fixture and (storage.engine.dialect.name != 'postgresql' or clock is not None):
             raise ValueError('Operational accounting requires the central PostgreSQL database clock')
         self.storage, self.project, self.clock = storage, project, clock
+        # The daily catalogue cap (#538): calculated from config/scout-shops.json; tests may set it.
+        self.catalogue_cap = catalogue_daily_cap()
         ping_after_idle(storage.engine)
 
     @classmethod
@@ -243,8 +254,8 @@ class Ledger:
 
     # ---- catalogue page reads (policy 3) ---------------------------------------------------------
     def open_catalogue(self, job_id, *, catch_up=False, discovery=False):
-        """One job per shop per catalogue run. Daily runs count against the UTC day they started on.
-        A ``discovery`` job (#434) books its admission reads in the weekly ``discovery-reads`` scope of
+        """One job per shop per catalogue run. Daily runs count against the UTC day they started on, catch-up
+        runs against the ISO week they started in (#538). A ``discovery`` job (#434) books its admission reads in the weekly ``discovery-reads`` scope of
         the ISO week it started in, never in the catalogue's daily scope."""
         if (not isinstance(job_id, str) or not job_id.strip() or type(catch_up) is not bool
                 or type(discovery) is not bool or (catch_up and discovery)):
@@ -261,8 +272,10 @@ class Ledger:
                 job = jobs[job_id] = dict(kind='catalogue', international=False, day=day, started=now,
                                           cancelled=False, final=False, catch_up=catch_up, booked=0,
                                           policy=POLICY_VERSION)
+                if discovery or catch_up:
+                    job['week'] = iso_week(day)
                 if discovery:
-                    job.update(discovery=True, week=iso_week(day))
+                    job['discovery'] = True
             scope = catalogue_scope(job)
         return CatalogueJob(self, job_id, scope)
 
@@ -297,6 +310,8 @@ class Ledger:
                 cap = list(LIMITS[profile])
                 if profile == 'project':
                     cap[3] = '499'
+                if profile == 'catalogue' and cap[0] is None:
+                    cap[0] = cap[4] = self.catalogue_cap
                 for i, bound in enumerate(cap):
                     if bound is not None and Decimal(str(used[i])) + Decimal(str(values[i])) > Decimal(str(bound)):
                         raise BudgetDenied(f'{key} exhausted: {("fetches", "paid calls", "active time", "spend", "calls")[i]}')
