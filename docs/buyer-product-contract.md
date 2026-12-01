@@ -44,6 +44,10 @@ Default to new. Used, refurbished or open-box offers qualify only when the buyer
 
 Identify the actual merchant as a Lebanese seller. On marketplaces, distinguish the merchant from the platform. Show the current listed price and currency. Prices are before VAT and delivery, and the answer says so. Never present an unknown amount as zero or invent a price. The buyer completes purchases on the retailer's site. Checkout, payment, reservations, retailer account creation and seller messaging are outside TechScout.
 
+## Outside the five categories
+
+TechScout covers phones, laptops, tablets, monitors, and headphones and earbuds. For any other product, such as a game console, TV, camera or smartwatch, the answer says plainly that it isn't covered, names the five categories, and lists no offers. Accessories (cases, chargers, cables, screen protectors and the like) are not covered either, even for a covered device. Asks for delivery fees or quotes, ordering, payment or reservations are declined in one plain sentence, and the in-scope part of the request is still answered. For example, "iPhone 16 price and delivery to Tyre" gets the iPhone prices and a line saying delivery quotes aren't offered. Code makes these decisions, not the model ([#515](https://github.com/han33-dotcom/TechScout/issues/515); see the [scout agent](scout-agent.md#what-code-still-enforces)).
+
 ## Verify before recommending
 
 Read the recommended offer's exact variant, price and stock in the current run, and bind each claim to the page evidence it came from. Out-of-stock exact matches may be shown, labelled as such. Label missing, stale or conflicting facts. Display preliminary and uncertain offers with their status and working product links.

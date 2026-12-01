@@ -32,6 +32,7 @@ from app.scout.claims import unsupported_claims
 from app.scout.language import detect, has_scope_note, t
 from app.scout.order import order_note, ordered, requested_order
 from app.scout.picks import budget_overshoot_note, limit_picks, picks, picks_lines, too_many_picks
+from app.scout import scope as scope_gate
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
@@ -192,6 +193,7 @@ class RunResult:
     observations: list[dict] = field(default_factory=list)
     searches: list[dict] = field(default_factory=list)
     catalog: dict | None = None   # the catalogue run id and each shop's snapshot age (#305)
+    scope: dict | None = None     # the scope gate's decision on the request (#515)
 
     def public(self) -> dict:
         return dict(run_id=self.run_id, request=self.request, status=self.status, message=self.message,
@@ -199,7 +201,8 @@ class RunResult:
                     turns=self.turns, tool_calls=self.tool_calls, model_calls=self.model_calls,
                     retailer_requests=self.retailer_requests, seconds=self.seconds, spend=self.spend,
                     fallback=self.fallback, warnings=self.warnings, prompt_version=PROMPT_VERSION,
-                    observations=self.observations, searches=self.searches, catalog=self.catalog)
+                    observations=self.observations, searches=self.searches, catalog=self.catalog,
+                    scope=self.scope)
 
 
 class ScoutAgent:
@@ -228,6 +231,12 @@ class ScoutAgent:
     def run(self, request: dict) -> RunResult:
         run_id = request.get('run_id') or f'scout-{uuid.uuid4().hex[:12]}'
         start = self.clock()
+        lang = detect(request.get('text'))
+        # The scope gate (#515): code decides, before any search, whether the request is about our five
+        # categories and which asks are declined. Out-of-scope requests are answered here, with no model call.
+        gate = scope_gate.classify(request.get('text'), listed=self.scope == 'listed')
+        if gate.answer_now:
+            return out_of_scope_result(run_id, request, gate, lang, self.web.requests)
         evidence = Evidence()
         tools = Tools(self.web, self.search, evidence, extra_hosts=self.extra_hosts)
         tools.attach_terms = self.scope != 'listed'
@@ -240,6 +249,8 @@ class ScoutAgent:
             limits=dict(max_turns=self.config.max_turns,
                         note='Each turn is one model call; finish before turns run out.'),
             turns=[])
+        if not gate.in_scope:
+            data['request']['scope'] = scope_gate.model_note(gate)
         model_calls: list[dict] = []
         turns: list[dict] = []
         final: Final | None = None
@@ -312,7 +323,10 @@ class ScoutAgent:
         offers = check_offers(final, evidence, shops, request, scope=self.scope)
         # Needs requests: at most three picks, each with a reason; the rest stay as other options (#477).
         offers = limit_picks(offers, final.request_kind)
-        lang = detect(request.get('text'))
+        # Listings outside the five categories are never shown as picks, whatever the model proposed (#515).
+        outside = scope_gate.reject_outside(offers, gate)
+        if outside:
+            warnings.append('Offers outside TechScout categories were excluded: ' + '; '.join(outside))
         message = final.message
         bad = unsupported_amounts(message, offers, request, evidence)
         claims = unsupported_claims(message, offers, request, evidence, shops)
@@ -320,7 +334,7 @@ class ScoutAgent:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
         if claims:
             warnings.append(CLAIMS_WARNING + '; '.join(claims))
-        if bad or claims:
+        if bad or claims or outside:
             message = deterministic_message(final, offers, lang, request.get('text'))
         elif too_many_picks(message, offers, final.request_kind):
             warnings.append(TOO_MANY_PICKS_WARNING)
@@ -338,6 +352,9 @@ class ScoutAgent:
             offers, message = [], final.question
         if status == 'offers' and not any(o.tier in ('best', 'alternative') for o in offers):
             status = 'no_match' if not offers else 'checked_unavailable'
+        scope_notes = scope_gate.notes(gate, lang)
+        if scope_notes:
+            message = message.rstrip() + '\n' + scope_notes
         spend = _spend(model_calls)
         if job is not None:
             spend['ledger_job'] = run_id
@@ -345,7 +362,14 @@ class ScoutAgent:
                          [c.model_dump() for c in final.offers], turns, tools.calls, model_calls,
                          self.web.requests, round(elapsed(), 1), spend, fallback, warnings,
                          observations=snapshot(evidence, final), searches=tools.searches,
-                         catalog=catalog_record(self.search))
+                         catalog=catalog_record(self.search), scope=gate.public())
+
+
+def out_of_scope_result(run_id: str, request: dict, gate, lang: str, requests: int = 0) -> RunResult:
+    """The answer to a request outside TechScout's scope, written by code: no search, no model call, no offers."""
+    return RunResult(run_id, request, 'out_of_scope', scope_gate.reply(gate, lang), None, [], [], [], [], [],
+                     requests, 0.0, _spend([]), warnings=['Answered by the scope gate without a search (#515).'],
+                     scope=gate.public())
 
 
 def snapshot(evidence: Evidence, final: Final) -> list[dict]:
