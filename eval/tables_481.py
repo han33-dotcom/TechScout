@@ -5,6 +5,7 @@ results are after the #365 Group 1 fixes, on a different request set from holdou
 directly comparable with the #289 scores.
 
     python eval/tables_481.py acceptance/scout/after-fixes-481/grades/grades.json --out acceptance/scout/after-fixes-481/grades
+    python eval/tables_481.py <grades.json> --out <dir> --stage fix-forward   # the #391 rerun after #513/#514/#516
 """
 from __future__ import annotations
 
@@ -24,7 +25,20 @@ MEASURES = (('PASS', 'PASS'), ('PARTIAL', 'PARTIAL'), ('FAIL', 'FAIL'), ('mislea
             ('useful', 'Useful answer'), ('refusal', 'Correct refusal'))
 
 
-def tables(data: dict) -> tuple[dict, str]:
+STAGES = {
+    'fixes': dict(title='#481 after fixes: design A on the new request set', row='TechScout A, after fixes',
+                  note='**After fixes, on a different set from holdout-20: not directly comparable with the #289 '
+                       'scores.**'),
+    'fix-forward': dict(title='#481 after fix-forward, not blind: design A on the new request set',
+                        row='TechScout A, after fix-forward (not blind)',
+                        note='**After fix-forward, not blind: the expectations of the set were read when the #488 '
+                             'failures were analysed, and #513, #514 and #516 were written in response. This is not '
+                             'an unseen-set score.**'),
+}
+
+
+def tables(data: dict, stage: str = 'fixes') -> tuple[dict, str]:
+    st = STAGES[stage]
     rows = {r['answer']['request_id']: r for r in data['rows']}
     graded = [rows[i] for i in REQUESTS if i in rows and rows[i]['final']]
     f = [r['final'] for r in graded]
@@ -45,14 +59,13 @@ def tables(data: dict) -> tuple[dict, str]:
                         decided_by=r.get('decided_by'),
                         g1=g1 and g1['verdict'], g2=g2 and g2['verdict']))
     agree = data['agreement']
-    md = ['# #481 after fixes: design A on the new request set', '',
+    md = [f'# {st["title"]}', '',
           f'{n} answers graded blind on {data["meta"]["graded_at"]} with rubric v2 (`eval/grade_blind.py`). '
           'Counts with Wilson 95% intervals. Misleading answers are also FAILs. Useful answers and correct '
-          'refusals are separate measures and are never added to PASS. **After fixes, on a different set from '
-          'holdout-20: not directly comparable with the #289 scores.**', '',
+          'refusals are separate measures and are never added to PASS. ' + st['note'], '',
           '| Design | Graded | ' + ' | '.join(label for _, label in MEASURES) + ' | Not run | Ungraded |',
           '|---|---:|' + '---:|' * len(MEASURES) + '---|---|',
-          f'| TechScout A, after fixes | {n} | ' + ' | '.join(fmt(c[k], n) for k, _ in MEASURES)
+          f'| {st["row"]} | {n} | ' + ' | '.join(fmt(c[k], n) for k, _ in MEASURES)
           + f' | {", ".join(missing) or "-"} | {", ".join(ungraded) or "-"} |', '',
           '## Per request', '', '| Request | Verdict | Misleading | Useful | Correct refusal | g1 | g2 | Decided by |',
           '|---|---|---|---|---|---|---|---|']
@@ -75,8 +88,9 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument('grades')
     p.add_argument('--out')
+    p.add_argument('--stage', choices=sorted(STAGES), default='fixes')
     args = p.parse_args(argv)
-    data, md = tables(json.loads(Path(args.grades).read_text(encoding='utf-8')))
+    data, md = tables(json.loads(Path(args.grades).read_text(encoding='utf-8')), args.stage)
     if args.out:
         out = Path(args.out)
         (out / 'tables.md').write_text(md + '\n', encoding='utf-8')

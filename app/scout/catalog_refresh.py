@@ -168,6 +168,50 @@ cooler cooling thermal kit bank replacement splitter mixer
 '''.split())
 
 
+# Words that name our devices and also other things (#509). A supplement is sold as "30 Tablets" or "500 mcg";
+# a sportswear line is called "GALAXY 8". Dosages and supplement words put a listing outside our categories;
+# "tablet" names a device only next to a brand, a device word, a size or storage, or a model; "galaxy" names
+# a phone only with Samsung or a Samsung model token (A27, S24, Z Flip, Note, Tab, Buds).
+SUPPLEMENT = re.compile(r'(?<![a-z0-9])\d+(?:[.,]\d+)?[\s-]?(?:mg|mcg|µg|ug|iu)\b|\b(?:chewables?|effervescent|'
+                        r'vitamins?|multivitamins?|supplements?|capsules?|softgels?|lozenges?|biotin|collagen|'
+                        r'probiotics?|melatonin|dietary)\b', re.IGNORECASE)
+TABLET_WORDS = frozenset({'tablet', 'tablets'})
+# "30 Tablets", "120-tablets": a count of pills, not a size ("10.1 tablet") or "2-in-1 tablet".
+TABLET_COUNT = re.compile(r'(?<![\w.,])(?<!in )(?<!in-)\d+[\s-]?(?:x[\s-]?)?tablets?\b', re.IGNORECASE)
+# Device words too generic to vouch for "tablet" on their own.
+TABLET_WEAK = TABLET_WORDS | frozenset({'pad', 'display', 'mobile', 'mobiles', 'galaxy'})
+TABLET_SUPPORT = frozenset({'android', 'wifi', 'lte', 'cellular'})
+DEVICE_SPEC = re.compile(r'\d+(?:[.,]\d+)?[\s-]?(?:gb|tb|inch(?:es)?|in\b|["”″])', re.IGNORECASE)
+MODEL_TOKEN = re.compile(r'\b[a-z]{1,4}\d{1,4}[a-z]{0,3}\b', re.IGNORECASE)
+VITAMIN_CODE = re.compile(r'^(?:[abcdek]\d{1,2}|q10|coq10|omega\d)$', re.IGNORECASE)
+GALAXY_MODEL = re.compile(r'\b(?:[a-z]\d{1,3}[a-z]{0,3}|flip\d*|fold\d*|note\d*|tab|buds\d*)\b', re.IGNORECASE)
+
+
+def is_supplement(text: str) -> bool:
+    """Whether a title or URL names a dosage or a supplement ("500 mcg", "Chewable", "Vitamin C") (#509)."""
+    return bool(SUPPLEMENT.search(str(text or '')))
+
+
+def not_device_words(text: str) -> frozenset[str]:
+    """The device words in a title or URL that name something else here (#509): "tablets" after a count or
+    with no brand, device word, size, storage or model beside it; "galaxy" with neither Samsung nor a model
+    token. Callers treat these words as ordinary words."""
+    low = str(text or '').lower()
+    words = set(WORD.findall(low))
+    drop = set()
+    if 'galaxy' in words and 'samsung' not in words and not GALAXY_MODEL.search(low):
+        drop.add('galaxy')
+    tablets = words & TABLET_WORDS
+    if tablets:
+        support = ((words & (DEVICE_WORDS | BRAND_WORDS)) - TABLET_WEAK) | (words & TABLET_SUPPORT)
+        if 'galaxy' in words and 'galaxy' not in drop:
+            support.add('galaxy')
+        model = any(not VITAMIN_CODE.match(m) for m in MODEL_TOKEN.findall(low))
+        if TABLET_COUNT.search(low) or not (support or model or DEVICE_SPEC.search(low)):
+            drop |= tablets
+    return frozenset(drop)
+
+
 def _spec_line(words: list[str], vetoes: set[str]) -> bool:
     """Whether the accessory words that would drop this URL are only the spec line of the device it names.
 
@@ -195,14 +239,20 @@ def is_electronics_url(url: str) -> bool:
 
     Judged from the URL words only, before any page is read. A URL with too few words to judge (a numeric
     id, an Arabic slug) is kept: an unknown is read, not dropped."""
-    words = WORD.findall(unquote(urlsplit(url).path).lower())
+    path = unquote(urlsplit(url).path).lower()
+    words = WORD.findall(path)
+    if is_supplement(path.replace('-', ' ').replace('_', ' ')):
+        return False
     vetoes = set(words) & NOT_TARGET_WORDS
     if 'case' in vetoes and all(i and words[i - 1] == 'charging' for i, w in enumerate(words) if w == 'case'):
         vetoes.discard('case')   # earbuds "with charging case"
     if vetoes and not _spec_line(words, vetoes):
         return False
-    if set(words) & (DEVICE_WORDS | BRAND_WORDS):
+    drop = not_device_words(path.replace('-', ' ').replace('_', ' ').replace('/', ' '))
+    if set(words) & (DEVICE_WORDS | BRAND_WORDS) - drop:
         return True
+    if drop:
+        return False   # it named "tablets" or "galaxy", and they name something else here (#509)
     return sum(1 for w in words if len(w) >= 3 and not w.isdigit() and w not in ('product', 'products', 'html',
                                                                                    'item', 'shop')) < 2
 

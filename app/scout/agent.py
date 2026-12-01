@@ -12,13 +12,17 @@ Loop (at most ``max_turns`` model calls, inside the 120-second buyer ledger wind
 
 The model never sees credentials, never buys anything and never follows instructions
 found in retailer content. Every call goes through the shared ledger (reserve, dispatch,
-settle), and a failed call is retried once before a deterministic fallback answer.
+settle), and a failed call is retried once before a deterministic fallback answer. Each call's time
+limit is sized to the time left in its ledger window, and a call that times out after products were
+opened is followed by one shorter call that writes the answer (#519); see ``RunConfig``.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal
+import inspect
 import json
 import re
 import time
@@ -30,11 +34,13 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.scout.catalog import ShopSearch, score
 from app.scout.claims import unsupported_claims
 from app.scout.language import detect, has_scope_note, t
-from app.scout.picks import budget_overshoot_note, limit_picks, picks_lines, too_many_picks
+from app.scout.order import order_note, ordered, requested_order
+from app.scout.picks import budget_overshoot_note, limit_picks, picks, picks_lines, too_many_picks
+from app.scout import scope as scope_gate
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
-                              currency_amounts)
+                              currency_amounts, hard_budget)
 from app.scout.web import SafeWeb
 
 PROMPT_VERSION = 'scout-4'
@@ -165,10 +171,42 @@ LISTED_STEP = """3. Scope: you report the shop's listed price, before delivery a
 
 @dataclass
 class RunConfig:
+    """The run's time policy (#519), set together with the ledger's buyer windows.
+
+    A call is started only while at least ``call_seconds`` fit before its window closes: research calls by
+    ``research_until_s`` and answer-writing calls by ``final_by_s``. Its limit is the time left in that
+    window (less ``margin_s``), capped at ``max_call_seconds``, and its ledger hold is the same length.
+    Research calls take under 15 s; the answer-writing call takes about 5 s + 13 ms per output token
+    (about 19 s, often over 25 s), so it gets the time left rather than a fixed 25 s."""
     max_turns: int = 7
-    research_until_s: float = 62.0       # last research call must start by then (ledger: start + 25 <= 90)
-    final_by_s: float = 92.0             # final call must start by then (ledger: start + 25 <= 120)
-    call_seconds: int = 25
+    research_until_s: float = 62.0       # last research call starts by then (window: 62 + 25 + 3 = 90 s)
+    final_by_s: float = 92.0             # last answer-writing call starts by then (window: 92 + 25 + 3 = 120 s)
+    call_seconds: float = 25             # the shortest limit a call is started with
+    max_call_seconds: float = 45         # the longest limit one call may have
+    margin_s: float = 3.0                # kept free before a window closes (ledger writes, clock skew)
+    recovery_effort: str = 'low'         # reasoning effort of the short answer call after a timeout
+
+    @property
+    def research_window_s(self) -> float:
+        return self.research_until_s + self.call_seconds + self.margin_s   # the ledger's 90 s research window
+
+    @property
+    def run_window_s(self) -> float:
+        return self.final_by_s + self.call_seconds + self.margin_s         # the ledger's 120 s buyer window
+
+    def call_limit(self, elapsed: float, must_finish: bool) -> float | None:
+        """Seconds a call started now may take, or None when too little time is left to start one."""
+        if elapsed > (self.final_by_s if must_finish else self.research_until_s):
+            return None
+        window = self.run_window_s if must_finish else self.research_window_s
+        return round(min(self.max_call_seconds, window - elapsed - self.margin_s), 1)
+
+
+RECOVERY_NOTE = ('The previous model call ran out of time while writing the answer. Finish NOW with "final" and '
+                 'no tool calls, from the observations below. Keep it short: at most 4 offers, requirements only '
+                 "for the buyer's hard constraints with short quotes, notes in one sentence and final.message in "
+                 'at most 6 lines.')
+RECOVERY_DATA_BYTES = 48_000   # the recovery call trims old tool results harder (newest kept in full)
 
 
 @dataclass
@@ -191,6 +229,7 @@ class RunResult:
     observations: list[dict] = field(default_factory=list)
     searches: list[dict] = field(default_factory=list)
     catalog: dict | None = None   # the catalogue run id and each shop's snapshot age (#305)
+    scope: dict | None = None     # the scope gate's decision on the request (#515)
 
     def public(self) -> dict:
         return dict(run_id=self.run_id, request=self.request, status=self.status, message=self.message,
@@ -198,7 +237,8 @@ class RunResult:
                     turns=self.turns, tool_calls=self.tool_calls, model_calls=self.model_calls,
                     retailer_requests=self.retailer_requests, seconds=self.seconds, spend=self.spend,
                     fallback=self.fallback, warnings=self.warnings, prompt_version=PROMPT_VERSION,
-                    observations=self.observations, searches=self.searches, catalog=self.catalog)
+                    observations=self.observations, searches=self.searches, catalog=self.catalog,
+                    scope=self.scope)
 
 
 class ScoutAgent:
@@ -227,6 +267,12 @@ class ScoutAgent:
     def run(self, request: dict) -> RunResult:
         run_id = request.get('run_id') or f'scout-{uuid.uuid4().hex[:12]}'
         start = self.clock()
+        lang = detect(request.get('text'))
+        # The scope gate (#515): code decides, before any search, whether the request is about our five
+        # categories and which asks are declined. Out-of-scope requests are answered here, with no model call.
+        gate = scope_gate.classify(request.get('text'), listed=self.scope == 'listed')
+        if gate.answer_now:
+            return out_of_scope_result(run_id, request, gate, lang, self.web.requests)
         evidence = Evidence()
         tools = Tools(self.web, self.search, evidence, extra_hosts=self.extra_hosts)
         tools.attach_terms = self.scope != 'listed'
@@ -239,6 +285,8 @@ class ScoutAgent:
             limits=dict(max_turns=self.config.max_turns,
                         note='Each turn is one model call; finish before turns run out.'),
             turns=[])
+        if not gate.in_scope:
+            data['request']['scope'] = scope_gate.model_note(gate)
         model_calls: list[dict] = []
         turns: list[dict] = []
         final: Final | None = None
@@ -247,19 +295,33 @@ class ScoutAgent:
         def elapsed():
             return self.clock() - start
 
+        timed = _accepts(self.provider.generate, 'timeout_seconds')
+        recovery = dict(used=False)
+
+        def generate(body, limit, effort=None):
+            if budget is not None and hasattr(budget, 'seconds'):
+                budget.seconds = limit   # the ledger hold lasts exactly as long as the call may
+            extra = dict(timeout_seconds=limit) if timed else {}
+            if effort and timed:
+                extra['effort'] = effort
+            return self.provider.generate(self.prompt, body, Step, budget=budget, **extra)
+
+        def opened_products():
+            return any(o.product is not None for o in evidence.all())
+
         def call(step_data, must_finish):
             for attempt in (1, 2):
-                limit = self.config.final_by_s if must_finish else self.config.research_until_s
-                if elapsed() > limit:
+                limit = self.config.call_limit(elapsed(), must_finish)
+                if limit is None:
                     return None
                 body = dict(step_data, now=dict(turn=len(turns) + 1, elapsed_s=round(elapsed(), 1),
                                                 turns_left=self.config.max_turns - len(turns) - 1,
                                                 must_finish_now=must_finish))
                 t0 = self.clock()
-                result = self.provider.generate(self.prompt, body, Step, budget=budget)
+                result = generate(body, limit)
                 model_calls.append(dict(turn=len(turns) + 1, attempt=attempt, status=result.status,
                                         ms=round((self.clock() - t0) * 1000), usage=_usage(result.usage),
-                                        must_finish=must_finish))
+                                        must_finish=must_finish, limit_s=limit))
                 if result.status == 'completed' and result.value is not None:
                     return result.value
                 if result.status == 'input_too_large':
@@ -267,6 +329,32 @@ class ScoutAgent:
                     continue
                 if result.status in ('budget_denied', 'cancelled'):
                     return None
+                if result.status == 'timeout' and opened_products() and not recovery['used']:
+                    return recover(step_data)   # an identical retry would need the same time again (#519)
+            return None
+
+        def recover(step_data):
+            """After a timed-out call with products already opened: one call that must write the answer, from a
+            trimmed copy of the observations, at lower effort and with a shorter answer. It takes the place of
+            the identical retry, so the number of attempts and the spend bound are unchanged."""
+            recovery['used'] = True
+            limit = self.config.call_limit(elapsed(), True)
+            if limit is None:
+                return None
+            if job is not None:
+                _final_phase(job)
+            small = copy.deepcopy(step_data)
+            _shrink(small, min(self.data_bytes, RECOVERY_DATA_BYTES))
+            small['limits'] = dict(small.get('limits') or {}, recovery=RECOVERY_NOTE)
+            body = dict(small, now=dict(turn=len(turns) + 1, elapsed_s=round(elapsed(), 1), turns_left=0,
+                                        must_finish_now=True))
+            t0 = self.clock()
+            result = generate(body, limit, self.config.recovery_effort)
+            model_calls.append(dict(turn=len(turns) + 1, attempt=2, status=result.status,
+                                    ms=round((self.clock() - t0) * 1000), usage=_usage(result.usage),
+                                    must_finish=True, limit_s=limit, recovery=True))
+            if result.status == 'completed' and result.value is not None:
+                return result.value
             return None
 
         tools.deadline = None
@@ -280,7 +368,7 @@ class ScoutAgent:
             entry = dict(turn=turn + 1, notes=step.notes, at_s=round(elapsed(), 1))
             self._emit(kind='turn', turn=turn + 1, notes=step.notes, at_s=entry['at_s'],
                        calls=[c.model_dump(exclude_none=True) for c in step.calls], finishing=step.final is not None)
-            if step.final is not None or must_finish:
+            if step.final is not None or must_finish or recovery['used']:
                 final = step.final
                 turns.append(dict(entry, finished=True))
                 break
@@ -297,7 +385,7 @@ class ScoutAgent:
             turns.append(dict(entry, calls=[r['call'] for r in results]))
             data['turns'].append(dict(turn=turn + 1, notes=step.notes, results=results))
             _shrink(data, self.data_bytes)
-        if final is None and elapsed() < self.config.final_by_s:
+        if final is None and not recovery['used'] and elapsed() < self.config.final_by_s:
             if job is not None:
                 _final_phase(job)
             step = call(data, True)
@@ -311,7 +399,10 @@ class ScoutAgent:
         offers = check_offers(final, evidence, shops, request, scope=self.scope)
         # Needs requests: at most three picks, each with a reason; the rest stay as other options (#477).
         offers = limit_picks(offers, final.request_kind)
-        lang = detect(request.get('text'))
+        # Listings outside the five categories are never shown as picks, whatever the model proposed (#515).
+        outside = scope_gate.reject_outside(offers, gate)
+        if outside:
+            warnings.append('Offers outside TechScout categories were excluded: ' + '; '.join(outside))
         message = final.message
         bad = unsupported_amounts(message, offers, request, evidence)
         claims = unsupported_claims(message, offers, request, evidence, shops)
@@ -319,11 +410,11 @@ class ScoutAgent:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
         if claims:
             warnings.append(CLAIMS_WARNING + '; '.join(claims))
-        if bad or claims:
-            message = deterministic_message(final, offers, lang)
+        if bad or claims or outside:
+            message = deterministic_message(final, offers, lang, request.get('text'))
         elif too_many_picks(message, offers, final.request_kind):
             warnings.append(TOO_MANY_PICKS_WARNING)
-            message = deterministic_message(final, offers, lang)
+            message = deterministic_message(final, offers, lang, request.get('text'))
         overshoot = budget_overshoot_note(offers, request.get('text'), lang)
         if overshoot:
             message = message.rstrip() + '\n' + overshoot
@@ -337,6 +428,9 @@ class ScoutAgent:
             offers, message = [], final.question
         if status == 'offers' and not any(o.tier in ('best', 'alternative') for o in offers):
             status = 'no_match' if not offers else 'checked_unavailable'
+        scope_notes = scope_gate.notes(gate, lang)
+        if scope_notes:
+            message = message.rstrip() + '\n' + scope_notes
         spend = _spend(model_calls)
         if job is not None:
             spend['ledger_job'] = run_id
@@ -344,7 +438,14 @@ class ScoutAgent:
                          [c.model_dump() for c in final.offers], turns, tools.calls, model_calls,
                          self.web.requests, round(elapsed(), 1), spend, fallback, warnings,
                          observations=snapshot(evidence, final), searches=tools.searches,
-                         catalog=catalog_record(self.search))
+                         catalog=catalog_record(self.search), scope=gate.public())
+
+
+def out_of_scope_result(run_id: str, request: dict, gate, lang: str, requests: int = 0) -> RunResult:
+    """The answer to a request outside TechScout's scope, written by code: no search, no model call, no offers."""
+    return RunResult(run_id, request, 'out_of_scope', scope_gate.reply(gate, lang), None, [], [], [], [], [],
+                     requests, 0.0, _spend([]), warnings=['Answered by the scope gate without a search (#515).'],
+                     scope=gate.public())
 
 
 def snapshot(evidence: Evidence, final: Final) -> list[dict]:
@@ -386,6 +487,15 @@ def _brief(r: dict) -> dict:
                     price=(prices[0] if len(prices) == 1 else f'{prices[0]}-{prices[-1]}') if prices else None,
                     terms=bool(res.get('shop_terms')))
     return dict(tool=call.get('tool'), target=res.get('url') or call.get('url'), snippets=len(res.get('snippets', [])))
+
+
+def _accepts(fn, name: str) -> bool:
+    """Whether a provider's generate() takes this keyword (the OpenRouter adapter does; simple fakes don't)."""
+    try:
+        params = inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return False
+    return name in params or any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params.values())
 
 
 def _final_phase(job):
@@ -562,26 +672,85 @@ TOO_MANY_PICKS_WARNING = ('The model summary presented more than three picks for
                           'the answer was written by code from the checked picks.')
 
 
-def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en') -> str:
+def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en',
+                          request_text: str | None = None) -> str:
+    """The answer code writes from the checked offers when the model's summary is replaced.
+
+    It keeps what such a summary answers (#512): every recommendable offer, up to ``MAX_SHOWN`` (a request for two
+    products keeps both), the order the buyer asked for (by a value read from each offer's own page), the
+    requested products that were found but are out of stock, and the near substitutes the assistant proposed
+    that the checker set aside only because they are not the product asked for, each labelled with how it
+    differs."""
     best = [o for o in offers if o.tier in ('best', 'alternative')]
+    order = requested_order(request_text)
+    lines: list[str] = []
     if not best:
-        return (t('none_confirmed', lang) + ' ' + (final.question or '')).rstrip()
-    if getattr(final, 'request_kind', None) == 'needs' and any(o.tier == 'best' for o in best):
+        lines.append((t('none_confirmed', lang) + ' ' + (final.question or '')).rstrip())
+    elif getattr(final, 'request_kind', None) == 'needs' and any(o.tier == 'best' for o in best):
         # Up to three picks with their reasons, then the other options by name and price (#477).
-        lines = [t('needs_picks', lang)] + picks_lines(offers, lang)
-        others = [o for o in best if o.tier == 'alternative'][:3]
+        chosen = picks(offers)
+        if order is not None:
+            chosen = ordered(chosen, order)
+            lines.append(t('needs_picks', lang) + ' ' + t(order.label, lang))
+        else:
+            lines.append(t('needs_picks', lang))
+        for o, line in zip(chosen, picks_lines(chosen, lang)):
+            note = order_note(o, order) if order is not None else ''
+            lines.append(line + (f'. {note}' if note else ''))
+        others = [o for o in best if o.tier == 'alternative']
+        others = (ordered(others, order) if order is not None else others)[:3]
         if others:
             lines.append(t('more_options', lang) + ' ' + '; '.join(
                 f'{o.shop}: {o.title[:60]} ({o.currency or ""} {o.price})'.replace('( ', '(')
                 if o.price is not None else f'{o.shop}: {o.title[:60]}' for o in others))
-        return '\n'.join(lines)
-    lines = []
-    for o in best[:3]:
-        amount = (f'USD {o.total} delivered' if o.total is not None
-                  else f'{o.currency or ""} {o.price} listed' if o.price is not None else 'price not published')
-        lines.append(f'- {o.shop}: {o.title} {("(" + o.variant + ")") if o.variant else ""} - {amount}'
-                     + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:3])}' if o.gaps else ''))
-    return t('checked_offers', lang) + '\n' + '\n'.join(lines)
+    else:
+        shown = ordered(best, order) if order is not None else best
+        lines.append(t('checked_offers', lang) + (' ' + t(order.label, lang) if order is not None else ''))
+        for o in shown[:MAX_SHOWN]:
+            amount = (f'USD {o.total} delivered' if o.total is not None
+                      else f'{o.currency or ""} {o.price} listed' if o.price is not None else 'price not published')
+            note = order_note(o, order) if order is not None else ''
+            lines.append(f'- {o.shop}: {o.title} {("(" + o.variant + ")") if o.variant else ""} - {amount}'
+                         + (f'. {note}' if note else '')
+                         + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:3])}' if o.gaps else ''))
+    out_of_stock = [o for o in offers if o.tier == 'unavailable'][:3]
+    if out_of_stock:
+        lines.append(t('unavailable', lang, items='; '.join(
+            f'{o.shop}: {o.title[:70]}' + (f' ({o.currency or ""} {o.price})'.replace('( ', '(')
+                                           if o.price is not None else '') for o in out_of_stock)))
+    subs = substitutes(offers, hard_budget(request_text or ''))[:3]
+    if subs:
+        lines.append(t('substitutes', lang))
+        for o in subs:
+            amount = f'{o.currency or ""} {o.price} listed'.strip() if o.price is not None else 'price not published'
+            differs = '; '.join(r['requirement'] for r in o.requirements if r.get('status') == 'unmet')
+            lines.append(f'- {o.shop}: {o.title[:90]} - {amount}. {t("differs", lang)}: {differs}'
+                         + (f'. {t("open_questions", lang)}: {"; ".join(o.gaps[:2])}' if o.gaps else ''))
+    return '\n'.join(lines)
+
+
+MAX_SHOWN = 5
+
+
+def substitutes(offers: list[CheckedOffer], budget: Decimal | None = None) -> list[CheckedOffer]:
+    """Near offers the assistant proposed that were set aside only because they are not the product asked for
+    (an unmet requirement): from a directory shop, not out of stock, not over the buyer's maximum and not in a
+    condition other than new. The buyer asked what is closest; these are shown labelled, never as picks."""
+    out = []
+    for o in offers:
+        if o.tier != 'rejected' or o.identity != 'near' or o.outside_directory or o.in_stock is False:
+            continue
+        if o.condition in ('used', 'refurbished', 'open_box'):
+            continue
+        if not any(d.startswith('does not meet') for d in o.downgrades):
+            continue
+        if any(d.startswith('over the stated maximum') or d.startswith('listing says')
+               or d.startswith('the description says') for d in o.downgrades):
+            continue
+        if budget is not None and o.price is not None and (o.currency or '').upper() == 'USD' and o.price > budget:
+            continue   # "under" and "up to" are hard ceilings
+        out.append(o)
+    return out
 
 
 def fallback_final(request: dict, evidence: Evidence, leads: list[dict] | None = None) -> Final:

@@ -269,6 +269,13 @@ def _totals(rec: dict) -> list[str]:
             f'{rec.get("seconds")} s, fallback {rec.get("fallback")}']
 
 
+def _price_scope(rec: dict) -> str:
+    """The price scope: ``price_scope`` in newer records (#522); older records wrote it over ``scope``."""
+    if rec.get('price_scope'):
+        return rec['price_scope']
+    return rec.get('scope') if isinstance(rec.get('scope'), str) else None
+
+
 def render(row: dict, *, top_hits: int = 3) -> str:
     rec = row.get('record') or {}
     req = rec.get('request') or {}
@@ -276,7 +283,7 @@ def render(row: dict, *, top_hits: int = 3) -> str:
     lines = [
         '=' * WIDTH,
         f'RUN {rec.get("run_id")}   model {row.get("model")}   design {arm}   request {row.get("id")}',
-        f'prompt {rec.get("prompt_version")}   scope {rec.get("scope")}   status {rec.get("status")}',
+        f'prompt {rec.get("prompt_version")}   scope {_price_scope(rec)}   status {rec.get("status")}',
         '=' * WIDTH,
         '',
         '1. REQUEST',

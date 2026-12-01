@@ -46,6 +46,12 @@ How a product is counted:
   ("Laptops", "Gaming Monitors", "Smartphones", "Headphones"); "Phone Accessories" or "Laptop Bags" do not.
 - Accessories are left out, including those the word lists missed: power banks, monitor arms and light bars,
   ring lights, phone grips, MagSafe wallets, "Apple Pencil for iPad", ear tips, and anything "for <device>".
+- Words that also name other things need support (#509). A dosage or supplement word ("500 mcg", "1000mg",
+  "Chewable", "Effervescent", "Vitamin") and a pill count ("30 Tablets") put a listing out, whatever the shop's
+  category. "Tablet" counts only beside a brand, a device word (iPad, Galaxy Tab, MatePad), a size or storage
+  ("10 inch", "64GB") or a model ("P30"). "Galaxy" counts as a phone only with Samsung or a model token ("A27",
+  "S24", "Z Flip", "Note"); Galaxy Tab and Galaxy Buds stay tablets and earbuds. The catalogue's URL filter
+  (`is_electronics_url`) applies the same rules.
 - Only **priced** products count: "call for price", 0 and blank are left out.
 
 `collect` reads the whole listing (Shopify up to 2,500 products, WooCommerce up to 2,000) and records

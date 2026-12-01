@@ -1,0 +1,1559 @@
+{
+ "run_id": "c388-d01-t90-r2-20261201T002331",
+ "request": {
+  "id": "D01",
+  "text": "Compare two Lebanese shops selling a new Logitech H111 wired 3.5 mm headset. Which is cheaper delivered to Beirut?",
+  "mode": "delivery",
+  "destination": "Beirut",
+  "category": "audio",
+  "run_id": "c388-d01-t90-r2-20261201T002331"
+ },
+ "status": "offers",
+ "message": "Checked offers:\n- Lebanon Stores: Logitech H111 Stereo Headset – 3.5mm Audio & Microphone (Logitech H111 Stereo Headset – 3.5mm Audio Jack with Rotating Microphone) - USD 12.00 listed\n- Martix Stores: Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility — Martix Stores Lebanon (Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility) - USD 10.00 listed. Open questions: stock is not confirmed (the page says \"out of stock\" while its structured data says in stock)\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Phonefinity.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Lebanon Stores",
+   "shop_id": "lebanon_stores",
+   "title": "Logitech H111 Stereo Headset – 3.5mm Audio & Microphone",
+   "variant": "Logitech H111 Stereo Headset – 3.5mm Audio Jack with Rotating Microphone",
+   "url": "www.lebanonstores.com/shop-1/logitech-h111-stereo-headset-35mm-audio-jack-with-rotating-microphone",
+   "price": "12.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Same Logitech H111 headset with a wired 3.5 mm audio connection.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Logitech H111 headset",
+     "status": "met",
+     "quote": "Logitech H111 Stereo Headset",
+     "obs": "P9",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Wired 3.5 mm audio connection",
+     "status": "met",
+     "quote": "the H111 features a standard 3.5mm audio connection",
+     "obs": "P9",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "quote": "NewCondition",
+     "obs": "P9",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P9",
+     "url": "https://www.lebanonstores.com/shop-1/logitech-h111-stereo-headset-35mm-audio-jack-with-rotating-microphone",
+     "read": "https://www.lebanonstores.com/shop-1/logitech-h111-stereo-headset-35mm-audio-jack-with-rotating-microphone",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T00:23:41+00:00",
+     "sha256": "7b00db7a1ec4e06089fb28dcf18b6798a58a63c7b1d653011d39db4e7ea04f07"
+    }
+   ],
+   "seller_basis": "Lebanon Stores: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Martix Stores",
+   "shop_id": "martix",
+   "title": "Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility — Martix Stores Lebanon",
+   "variant": "Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility",
+   "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack",
+   "price": "10.00",
+   "currency": "USD",
+   "in_stock": null,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Same Logitech H111 wired headset with a 3.5 mm jack.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "stock is not confirmed (the page says \"out of stock\" while its structured data says in stock)"
+   ],
+   "requirements": [
+    {
+     "requirement": "Logitech H111 wired headset",
+     "status": "met",
+     "quote": "Logitech H111 Wired Headset",
+     "obs": "P2",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "3.5 mm audio jack",
+     "status": "met",
+     "quote": "3.5mm Audio Jack",
+     "obs": "P2",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "quote": "NewCondition",
+     "obs": "P2",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P2",
+     "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack",
+     "read": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T00:23:40+00:00",
+     "sha256": "a50a9b5a1a90da23c39a8d713a926da4dba0ababa4cae1e70ffbe9f889d3da38"
+    }
+   ],
+   "seller_basis": "Martix Stores: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P2",
+   "variant_id": "LGT-H111-HEADSET",
+   "identity": "exact",
+   "identity_reason": "Same Logitech H111 wired headset with a 3.5 mm jack.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Logitech H111 wired headset",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "Logitech H111 Wired Headset"
+    },
+    {
+     "requirement": "3.5 mm audio jack",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "3.5mm Audio Jack"
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "NewCondition"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P9",
+   "variant_id": "LOGITECH-H111-STEREO-HEADSET",
+   "identity": "exact",
+   "identity_reason": "Same Logitech H111 headset with a wired 3.5 mm audio connection.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Logitech H111 headset",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "Logitech H111 Stereo Headset"
+    },
+    {
+     "requirement": "Wired 3.5 mm audio connection",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "the H111 features a standard 3.5mm audio connection"
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "NewCondition"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Compare listed prices and verify product specs and condition; delivered totals are outside scope.",
+   "at_s": 7.5,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "Logitech H111"
+    },
+    {
+     "tool": "search",
+     "query": "H111 3.5mm"
+    },
+    {
+     "tool": "search",
+     "query": "981-000593"
+    },
+    {
+     "tool": "search",
+     "query": "Logitech H111 Stereo Headset"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Martix Stores and Technodel both list the headset as new at the same price. Check Technodel’s product page for explicit confirmation of the 3.5 mm plug.",
+   "at_s": 18.5,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+     "terms": [
+      "3.5",
+      "audio jack",
+      "connector"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "",
+   "at_s": 33.2,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 1805,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2390,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2431,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2701,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 242,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 6187,
+   "usage": {
+    "actual_usd": "0.004778",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 3931,
+     "output_tokens": 136,
+     "total_tokens": 4067
+    },
+    "latency_ms": 3971,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 8354,
+   "usage": {
+    "actual_usd": "0.025123",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 11885,
+     "output_tokens": 182,
+     "total_tokens": 12067
+    },
+    "latency_ms": 6204,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 14399,
+   "usage": {
+    "actual_usd": "0.032018",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 12527,
+     "output_tokens": 711,
+     "total_tokens": 13238
+    },
+    "latency_ms": 11779,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  }
+ ],
+ "retailer_requests": 17,
+ "seconds": 33.2,
+ "spend": {
+  "settled_usd": "0.061919",
+  "uncertain_usd": "0",
+  "model_calls": 3,
+  "ledger_job": "c388-d01-t90-r2-20261201T002331"
+ },
+ "fallback": false,
+ "warnings": [
+  "The model summary made claims the checked offers do not support: stock: \"in stock\""
+ ],
+ "prompt_version": "scout-4",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:23:40+00:00",
+   "sha256": "1b6dfebd8cca77f926260d0146bc5cf03a9b33000076cc4c9742b416b67dc481",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593",
+    "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+    "vendor": "Logitech",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:23:40+00:00",
+    "variants": [
+     {
+      "variant_id": "RK-MVHFP2VJ",
+      "title": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593",
+      "options": {},
+      "price": "10.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "RK-MVHFP2VJ",
+      "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Logitech H111 wired stereo headset in black for calls, online meetings and everyday listening, with a simple cable connection and no charging."
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T00:23:40+00:00",
+   "sha256": "a50a9b5a1a90da23c39a8d713a926da4dba0ababa4cae1e70ffbe9f889d3da38",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility — Martix Stores Lebanon",
+    "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack",
+    "vendor": "Expert Zone",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:23:40+00:00",
+    "variants": [
+     {
+      "variant_id": "LGT-H111-HEADSET",
+      "title": "Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility",
+      "options": {},
+      "price": "10.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "LGT-H111-HEADSET",
+      "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility online at Martix Stores Lebanon from Expert Zone. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/logitech-h111-stereo-headset-981-000593",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T00:23:40+00:00",
+   "sha256": "65b5b9cf803006ed01fc8b119fddaab584a3476954a9c263eb58254f05c5024d",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "Logitech H111 Stereo Headset 981-000593",
+    "url": "https://outgeeked.net/products/logitech-h111-stereo-headset-981-000593",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:23:40+00:00",
+    "variants": [
+     {
+      "variant_id": "50968139858178",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "11.10",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "OG-PC-0619",
+      "url": "https://outgeeked.net/products/logitech-h111-stereo-headset-981-000593?variant=50968139858178"
+     }
+    ],
+    "description": "The Logitech H111 Stereo Headset 981-000593 is a lightweight wired stereo headset with a unidirectional microphone, 20 Hz - 20 kHz headphone frequency response and a weight of just 74 g.It suits everyday voice calls, online classes, video meetings and casual listening at a home or office desk. If you want a simple, light headset for talking and listening, this is a practical choice. Browse more Logitech products in our range.Highlights Unidirectional microphone Headset frequency response: 20 Hz - 20 kHz Microphone frequency response: 100 Hz - 16 KHz 32 Ohms headphone impedance Lightweight at 2.61 oz (74 g) 5.9 ft cable Best for Video calls and online meetings Online classes and remote learning Casual music and video listening at a desk Office or home setups that need a light, simple headset Specifications Microphone Type Unidirectional Sensitivity (headphone) 32 Ohms Sensitivity (microphone) -58 dBV/µBar, -38 dBV/Pa +/- 4 dB Frequency response (Headset) 20 Hz - 20 kHz Frequency response (Microphone) 100 Hz - 16 KHz Headset height 6.38 in (162 mm) Headset width 5.67 in (144 mm) Headset depth 1.81 in (46 mm) Headset weight 2.61 oz (74 g) Cable depth 5.9 ft (1.8 mm) Compatibility and related partsBefore buying, check that your PC or laptop has a matching audio input and output for this wired headset, and that the 5.9 ft cable reaches comfortably from your device to where you sit. Compare other options in our PC headsets and speakers collection, see the full range of Logitech pro",
+    "extra": {
+     "tags": [
+      "Not New Arrival",
+      "PC Headset",
+      "PC Launch Draft"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:23:40+00:00",
+   "sha256": "b16d2d8dea15fa5c85e2cd714fc4bd9e95114f2f06cb31e92e6b032fb68e9fae",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593",
+    "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+    "vendor": "Logitech",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:23:40+00:00",
+    "variants": [
+     {
+      "variant_id": "RK-MVHFP2VJ",
+      "title": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593",
+      "options": {},
+      "price": "10.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "RK-MVHFP2VJ",
+      "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Logitech H111 wired stereo headset in black for calls, online meetings and everyday listening, with a simple cable connection and no charging."
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T00:23:40+00:00",
+   "sha256": "b49db29eb578d54e1a0c499e2884013a2d59a1e48fc064b9a3ed91627c91acb0",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Logitech, H111 Wired Headset, Stereo Headphones with Noise, Cancelling Microphone, 3.5 mm Audio Jack, PC/Mac/Laptop/Smartphone/Tablet - 981-000593",
+    "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:23:40+00:00",
+    "variants": [
+     {
+      "variant_id": "41750882910340",
+      "title": "Black / Brand New / 2 Years",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "2 Years"
+      },
+      "price": "13.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "981-000593",
+      "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm?variant=41750882910340",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions Height: 6.38 in (162 mm) Width: 5.67 in (144 mm) Depth: 1.81 in (46 mm) Weight: 2.61 oz (74 g) Cable length: 7.71 ft (2.35 m) Technical Specifications Microphone Type: Unidirectional Sensitivity (headphone): 32 Ohms Sensitivity (headphone): 100 dB +/-3 dB Sensitivity (microphone): -58 DVB/µBar, -38 dBV/Pa +/- 4 dB Frequency response (Headset): 20 Hz - 20 kHz Frequency response (Microphone): 100 Hz - 16 KHz Compatibility Windows®, macOS®, or ChromeOS™ and popular calling platforms. Certified Works With Chromebook™. Single 0.13 in (3.5 mm) jack In the Box Stereo Headset User documentation",
+    "extra": {
+     "tags": [
+      "Headphones & Headsets"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack",
+   "shop_id": "martix",
+   "observed_at": "2026-12-01T00:23:40+00:00",
+   "sha256": "a50a9b5a1a90da23c39a8d713a926da4dba0ababa4cae1e70ffbe9f889d3da38",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility — Martix Stores Lebanon",
+    "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack",
+    "vendor": "Expert Zone",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:23:40+00:00",
+    "variants": [
+     {
+      "variant_id": "LGT-H111-HEADSET",
+      "title": "Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility",
+      "options": {},
+      "price": "10.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "LGT-H111-HEADSET",
+      "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphone, Adjustable Lightweight Headband, 3.5mm Audio Jack, Multi-Device Compatibility online at Martix Stores Lebanon from Expert Zone. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:23:40+00:00",
+   "sha256": "b16d2d8dea15fa5c85e2cd714fc4bd9e95114f2f06cb31e92e6b032fb68e9fae",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593",
+    "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+    "vendor": "Logitech",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:23:40+00:00",
+    "variants": [
+     {
+      "variant_id": "RK-MVHFP2VJ",
+      "title": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593",
+      "options": {},
+      "price": "10.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "RK-MVHFP2VJ",
+      "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Logitech H111 wired stereo headset in black for calls, online meetings and everyday listening, with a simple cable connection and no charging."
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T00:23:40+00:00",
+   "sha256": "b49db29eb578d54e1a0c499e2884013a2d59a1e48fc064b9a3ed91627c91acb0",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Logitech, H111 Wired Headset, Stereo Headphones with Noise, Cancelling Microphone, 3.5 mm Audio Jack, PC/Mac/Laptop/Smartphone/Tablet - 981-000593",
+    "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:23:40+00:00",
+    "variants": [
+     {
+      "variant_id": "41750882910340",
+      "title": "Black / Brand New / 2 Years",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "2 Years"
+      },
+      "price": "13.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "981-000593",
+      "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm?variant=41750882910340",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions Height: 6.38 in (162 mm) Width: 5.67 in (144 mm) Depth: 1.81 in (46 mm) Weight: 2.61 oz (74 g) Cable length: 7.71 ft (2.35 m) Technical Specifications Microphone Type: Unidirectional Sensitivity (headphone): 32 Ohms Sensitivity (headphone): 100 dB +/-3 dB Sensitivity (microphone): -58 DVB/µBar, -38 dBV/Pa +/- 4 dB Frequency response (Headset): 20 Hz - 20 kHz Frequency response (Microphone): 100 Hz - 16 KHz Compatibility Windows®, macOS®, or ChromeOS™ and popular calling platforms. Certified Works With Chromebook™. Single 0.13 in (3.5 mm) jack In the Box Stereo Headset User documentation",
+    "extra": {
+     "tags": [
+      "Headphones & Headsets"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://www.lebanonstores.com/shop-1/logitech-h111-stereo-headset-35mm-audio-jack-with-rotating-microphone",
+   "shop_id": "lebanon_stores",
+   "observed_at": "2026-12-01T00:23:41+00:00",
+   "sha256": "7b00db7a1ec4e06089fb28dcf18b6798a58a63c7b1d653011d39db4e7ea04f07",
+   "product": {
+    "shop": "Lebanon Stores",
+    "shop_id": "lebanon_stores",
+    "title": "Logitech H111 Stereo Headset – 3.5mm Audio & Microphone",
+    "url": "https://www.lebanonstores.com/shop-1/logitech-h111-stereo-headset-35mm-audio-jack-with-rotating-microphone",
+    "vendor": "Logitech",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:23:41+00:00",
+    "variants": [
+     {
+      "variant_id": "LOGITECH-H111-STEREO-HEADSET",
+      "title": "Logitech H111 Stereo Headset – 3.5mm Audio Jack with Rotating Microphone",
+      "options": {},
+      "price": "12.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "LOGITECH-H111-STEREO-HEADSET",
+      "url": "www.lebanonstores.com/shop-1/logitech-h111-stereo-headset-35mm-audio-jack-with-rotating-microphone",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Enjoy clear stereo audio and convenient voice communication with the Logitech H111 Stereo Headset. Designed for everyday use, the H111 features a standard 3.5mm audio connection, making it compatible with computers, laptops, tablets, smartphones, and other supported devices."
+   }
+  },
+  {
+   "obs": "P10",
+   "kind": "product",
+   "url": "https://safalb.com/product-logitech-h111-stereo-headset-1608",
+   "shop_id": "safa",
+   "observed_at": "2026-12-01T00:23:41+00:00",
+   "sha256": "72cdc0b4131cebfd95b7664f68cddadd186f492df73fd590558c5a835b5f7339",
+   "product": {
+    "shop": "Safa Computers",
+    "shop_id": "safa",
+    "title": "Logitech H111 Stereo Headset | Safa Computers",
+    "url": "https://safalb.com/product-logitech-h111-stereo-headset-1608",
+    "vendor": "Logitech",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:23:41+00:00",
+    "variants": [
+     {
+      "variant_id": "004739",
+      "title": "Logitech H111 Stereo Headset",
+      "options": {},
+      "price": "10.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "004739",
+      "url": "https://safalb.com/product-logitech-h111-stereo-headset-1608"
+     }
+    ],
+    "description": "- Works with Windows (Not for use with Apple computer hardware) - Sound card with 3.5 mm microphone-in and audio-out ports - Sensitivity: -58 dBV/µBar, -38 dBV/"
+   }
+  },
+  {
+   "obs": "P11",
+   "kind": "product",
+   "url": "https://isolvedit.me/products/logitech-h111-stereo-headset-with-mic-single-3-5mm-jack",
+   "shop_id": "isolvedit",
+   "observed_at": "2026-12-01T00:23:41+00:00",
+   "sha256": "b91945dcf70a7e16c3b54c4ad8c438d3e1361939cf51454c801504fcbec5b916",
+   "product": {
+    "shop": "iSolved IT Solutions",
+    "shop_id": "isolvedit",
+    "title": "Logitech H111 Stereo Headset with Mic (Single 3.5mm Jack)",
+    "url": "https://isolvedit.me/products/logitech-h111-stereo-headset-with-mic-single-3-5mm-jack",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:23:41+00:00",
+    "variants": [
+     {
+      "variant_id": "68472651350127",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "13.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "981-000593",
+      "url": "https://isolvedit.me/products/logitech-h111-stereo-headset-with-mic-single-3-5mm-jack?variant=68472651350127"
+     }
+    ],
+    "description": "A simple stereo headset with mic for calls, classes and music. Key features Single 3.5mm jack for laptops, tablets and phones Rotating noise-cancelling mic Adjustable headband Specifications Brand Logitech Type Headset Part number 981-000593 Condition New, original Original Logitech with warranty. Delivery all over Lebanon with cash on delivery, or pick it up from iSolved IT Solutions in Bourj Hammoud, Beirut. Message us on WhatsApp for any question.",
+    "extra": {
+     "tags": [
+      "Accessories",
+      "Headset",
+      "ibc",
+      "isolvedit",
+      "Logitech",
+      "New"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P12",
+   "kind": "product",
+   "url": "https://safalb.com/product-logitech-h111-stereo-headset-1608",
+   "shop_id": "safa",
+   "observed_at": "2026-12-01T00:23:41+00:00",
+   "sha256": "e52e4968a74c4bdc514fb07586900702c7fd2c7c6e945398d3597a19a400cd67",
+   "product": {
+    "shop": "Safa Computers",
+    "shop_id": "safa",
+    "title": "Logitech H111 Stereo Headset | Safa Computers",
+    "url": "https://safalb.com/product-logitech-h111-stereo-headset-1608",
+    "vendor": "Logitech",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:23:41+00:00",
+    "variants": [
+     {
+      "variant_id": "004739",
+      "title": "Logitech H111 Stereo Headset",
+      "options": {},
+      "price": "10.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "004739",
+      "url": "https://safalb.com/product-logitech-h111-stereo-headset-1608"
+     }
+    ],
+    "description": "- Works with Windows (Not for use with Apple computer hardware) - Sound card with 3.5 mm microphone-in and audio-out ports - Sensitivity: -58 dBV/µBar, -38 dBV/"
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:23:50+00:00",
+   "sha256": "9f21db6c130bfa5ba355e00c809f4db5737a26245a97bfe0b63074bc8c13e435",
+   "excerpt": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593\nFlat $4 Fast Delivery across Lebanon\n🔥 Get exclusive daily tech deals before anyone else.Join Channel\nLight\nToday's offerEnds in--:--:--\nPC Builder· build & check compatibilityNEW\nPrice matchFound it cheaper?We'll match it\nBeirutBadaroSourAbbassiyeh\nBlog\nCompare\nCart\nPC Builder\nAll CategoriesBrands\nAudio▾\nMonitors▾\nHardwareComputer parts▾\nLaptops▾\nGaming▾\nNetworking▾\nDeals\nMy AccountOrdersLBP\nHome›Headsets›Logitech Headsets›Logitech Wired Headset H111 Stereo Business (Black) 981-000593\nLOGITECH ›\nLogitech Wired Headset H111 Stereo Business (Black) 981-000593\n$10\nLogitech H111 wired stereo headset in black, made for calls, meetings and everyday listening at a desk.\n✓Wired stereo headset\n✓Black colour\n✓For calls and listening\n✓No charging needed\n−\n1\n+\n🛒 Add to Cart🤍\nOrder via WhatsApp— Quick & Easy\n●In StockSKU: RK-MVHFP2VJ\n🔕Watch price — get notified on drop🔗\n🛒 Frequently Bought Together\nLogitech\nLogitech Wired Mouse M90 (Black) 910-001793\nMice\n$4\nAdd to Cart\nErgonomic Dark Pink Gel Wrist Mouse Pad\nMouse Pads\n$5\nAdd to Cart\nUSB NUMERIC PAD\nKeyboards\n$4\nAdd to Cart\nAll 3 together\n$13\nAdd All to Cart\nSign in to write a review\n❓ Common Questions\nReal questions customers ask about this product — delivery, warranty, payments & compatibility.\nIs this product available in Lebanon?▾\nYes — it is available at Technodel with delivery across all of Lebanon: same-day to Beirut, Sour, Tripoli and surroundings, and 1–2 days to ev",
+   "quoted": []
+  }
+ ],
+ "searches": [
+  {
+   "query": "Logitech H111",
+   "seconds": 0.84,
+   "local_s": 0.3,
+   "slowest_live": [
+    [
+     "phonefinity",
+     0.81
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "technodel",
+     "title": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593",
+     "price": "10.00",
+     "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593"
+    },
+    {
+     "shop": "martix",
+     "title": "Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphon",
+     "price": "10.00",
+     "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack"
+    },
+    {
+     "shop": "safa",
+     "title": "Logitech H111 Stereo Headset | Safa Computers",
+     "price": "10.00",
+     "url": "https://safalb.com/product-logitech-h111-stereo-headset-1608"
+    },
+    {
+     "shop": "as_store",
+     "title": "Logitech H111 Wired Stereo Headset | AS Store",
+     "price": "10.00",
+     "url": "https://store.as.com.lb/product/logitech-h111-wired-stereo-headset"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LOGITECH H111 Stereo Headset + Microphone",
+     "price": "11.00",
+     "url": "https://abedtahan.com/products/logitech-h111-stereo-headset-microphone"
+    },
+    {
+     "shop": "ifixlb",
+     "title": "Logitech Stereo Headset H111–1 JACK",
+     "price": "11.00",
+     "url": "https://ifixlb.com/product/logitech-stereo-headset-h111-1-jack/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Logitech H111 Stereo Headset 981-000593",
+     "price": "11.10",
+     "url": "https://outgeeked.net/products/logitech-h111-stereo-headset-981-000593"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Logitech H111 Headset | Lebanon | 961Souq",
+     "price": "12.00",
+     "url": "https://961souq.com/products/logitech-h111-headset"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Logitech H111 Stereo Headset – 3.5mm Audio & Microphone",
+     "price": "12.00",
+     "url": "https://www.lebanonstores.com/shop-1/logitech-h111-stereo-headset-35mm-audio-jack-with-rotating-microphone"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Logitech H111 Headset One Jack Lebanon | IT Promax",
+     "price": "12.50",
+     "url": "https://itpromax.store/en/p/logitech-h111-headset-one-jack"
+    },
+    {
+     "shop": "gamma",
+     "title": "Logitech H111 Headset One Jack",
+     "price": "12.50",
+     "url": "https://gammalb.com/product/logitech-h111-headset-one-jack/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Logitech, H111 Wired Headset, Stereo Headphones with Noise, Cancelling Microphon",
+     "price": "13.00",
+     "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Logitech H111 Stereo Headset with Mic (Single 3.5mm Jack)",
+     "price": "13.00",
+     "url": "https://isolvedit.me/products/logitech-h111-stereo-headset-with-mic-single-3-5mm-jack"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Logitech Computer Headset H111 981-000593",
+     "price": "13.32",
+     "url": "https://www.macrotronics.net/products/logitech-computer-headset-h111-981-essential-audio"
+    },
+    {
+     "shop": "itworks",
+     "title": "Logitech Headset Wired H111 Stereo | ITWorks",
+     "price": "13.32",
+     "url": "https://shop.itworkslb.net/products/logitech-headset-wired-h111-stereo-777359"
+    }
+   ]
+  },
+  {
+   "query": "981-000593",
+   "seconds": 1.09,
+   "local_s": 0.29,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.06
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "technodel",
+     "title": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593",
+     "price": "10.00",
+     "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Logitech H111 Stereo Headset 981-000593",
+     "price": "11.10",
+     "url": "https://outgeeked.net/products/logitech-h111-stereo-headset-981-000593"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Logitech, H111 Wired Headset, Stereo Headphones with Noise, Cancelling Microphon",
+     "price": "13.00",
+     "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Logitech Computer Headset H111 981-000593",
+     "price": "13.32",
+     "url": "https://www.macrotronics.net/products/logitech-computer-headset-h111-981-essential-audio"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Logitech H111 STERIO HEADSET PC 981-000593",
+     "price": "16.00",
+     "url": "https://beirutic.com/product/logitech-h111-sterio-headset-pc-981-000593/"
+    },
+    {
+     "shop": "beytech",
+     "title": "Logitech H111 Sterio Headset Pc  981-000593",
+     "price": "15.00",
+     "url": "https://beytech.com.lb/product/logitech-h111-sterio-headset-pc-981-000593/"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Logitech H111 Stereo Headset with Mic (Single 3.5mm Jack)",
+     "price": "13.00",
+     "url": "https://isolvedit.me/products/logitech-h111-stereo-headset-with-mic-single-3-5mm-jack"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "LOGITECH H151 Headset Stereo Single Jack | 981-000589 by Logitech - On Sale | Bu",
+     "price": "20.42",
+     "url": "https://www.zaytounsolutions.com/store/products/23c53c0f-9e7d-4e5b-aa49-fc1d9cd5df9a"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "Logitech H111 Stereo Headset 981-000612",
+     "price": "25.00",
+     "url": "https://jakcomputer.com/products/logitech-h111-stereo-headset"
+    },
+    {
+     "shop": "compuline",
+     "title": "LOGITECH PC960 Corded Stereo Headset BLACK - USB 981-000100 | Compuline Computer",
+     "price": "26.00",
+     "url": "https://compuline-lb.com/en/computers/product/logitech-pc960-corded-stereo-headset-black-usb-981-000100-headset-logitech"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Logitech G333 Black - Gaming Earphones - 981-000924 | Lebanon | 961Souq",
+     "price": "59.00",
+     "url": "https://961souq.com/products/logitech-981-000924-g333-gaming-earphones"
+    },
+    {
+     "shop": "itworks",
+     "title": "Logitech 981-000519 | ITWorks",
+     "price": "89.91",
+     "url": "https://shop.itworkslb.net/products/logitech-981-000519-791069"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "Logitech Headset Wired H111 Stereo",
+     "price": "13.00",
+     "url": "https://techzone.com.lb/product/logitech-headset-wired-h111-stereo-2/"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Logitech Computer Headset H110 981-000271",
+     "price": "13.95",
+     "url": "https://www.macrotronics.net/products/logitech-computer-headset-h110-981-000271"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Logitech H110 PC Stereo Headset 981-000271",
+     "price": "14.00",
+     "url": "https://beirutic.com/product/logitech-h110-pc-stereo-headset-981-000271/"
+    }
+   ]
+  },
+  {
+   "query": "Logitech H111 Stereo Headset",
+   "seconds": 1.4,
+   "local_s": 0.29,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.35
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "technodel",
+     "title": "Logitech Wired Headset H111 Stereo Business (Black) 981-000593",
+     "price": "10.00",
+     "url": "https://technodel.net/product/logitech-logitech-wired-headset-h111-stereo-business-black-981-000593"
+    },
+    {
+     "shop": "martix",
+     "title": "Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphon",
+     "price": "10.00",
+     "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack"
+    },
+    {
+     "shop": "safa",
+     "title": "Logitech H111 Stereo Headset | Safa Computers",
+     "price": "10.00",
+     "url": "https://safalb.com/product-logitech-h111-stereo-headset-1608"
+    },
+    {
+     "shop": "as_store",
+     "title": "Logitech H111 Wired Stereo Headset | AS Store",
+     "price": "10.00",
+     "url": "https://store.as.com.lb/product/logitech-h111-wired-stereo-headset"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LOGITECH H111 Stereo Headset + Microphone",
+     "price": "11.00",
+     "url": "https://abedtahan.com/products/logitech-h111-stereo-headset-microphone"
+    },
+    {
+     "shop": "ifixlb",
+     "title": "Logitech Stereo Headset H111–1 JACK",
+     "price": "11.00",
+     "url": "https://ifixlb.com/product/logitech-stereo-headset-h111-1-jack/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Logitech H111 Stereo Headset 981-000593",
+     "price": "11.10",
+     "url": "https://outgeeked.net/products/logitech-h111-stereo-headset-981-000593"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Logitech H111 Stereo Headset – 3.5mm Audio & Microphone",
+     "price": "12.00",
+     "url": "https://www.lebanonstores.com/shop-1/logitech-h111-stereo-headset-35mm-audio-jack-with-rotating-microphone"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Logitech, H111 Wired Headset, Stereo Headphones with Noise, Cancelling Microphon",
+     "price": "13.00",
+     "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Logitech H111 Stereo Headset with Mic (Single 3.5mm Jack)",
+     "price": "13.00",
+     "url": "https://isolvedit.me/products/logitech-h111-stereo-headset-with-mic-single-3-5mm-jack"
+    },
+    {
+     "shop": "itworks",
+     "title": "Logitech Headset Wired H111 Stereo | ITWorks",
+     "price": "13.32",
+     "url": "https://shop.itworkslb.net/products/logitech-headset-wired-h111-stereo-777359"
+    },
+    {
+     "shop": "electroslab",
+     "title": "HEADSET LOGITECH STEREO H111",
+     "price": "18.00",
+     "url": "https://electroslab.com/products/headset-logitech-stereo-h111"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "Logitech H111 Stereo Headset 981-000612",
+     "price": "25.00",
+     "url": "https://jakcomputer.com/products/logitech-h111-stereo-headset"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "Logitech headset wired H111 Stereo",
+     "price": "25.00",
+     "url": "https://techzone.com.lb/product/logitech-headset-wired-h111-stereo/"
+    },
+    {
+     "shop": "wincell",
+     "title": "Logitech H111 Stereo Headset with 3.5 mm Audio Jack – Black",
+     "price": "30.00",
+     "url": "https://wincell.store/products/logitech-h111-stereo-headset-with-3-5-mm-audio-jack-black"
+    }
+   ]
+  },
+  {
+   "query": "H111 3.5mm",
+   "seconds": 1.73,
+   "local_s": 0.28,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.67
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "martix",
+     "title": "Logitech H111 Wired Headset With Stereo Sound, Noise-Reducing Rotating Microphon",
+     "price": "10.00",
+     "url": "https://martixstores.com/products/logitech-stereo-headset-h111-1-jack"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Logitech H111 Stereo Headset – 3.5mm Audio & Microphone",
+     "price": "12.00",
+     "url": "https://www.lebanonstores.com/shop-1/logitech-h111-stereo-headset-35mm-audio-jack-with-rotating-microphone"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Logitech, H111 Wired Headset, Stereo Headphones with Noise, Cancelling Microphon",
+     "price": "13.00",
+     "url": "https://mobileleb.com/products/logitech-h111-wired-headset-stereo-headphones-with-noise-cancelling-microphone-3-5-mm"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Logitech H111 Stereo Headset with Mic (Single 3.5mm Jack)",
+     "price": "13.00",
+     "url": "https://isolvedit.me/products/logitech-h111-stereo-headset-with-mic-single-3-5mm-jack"
+    },
+    {
+     "shop": "wincell",
+     "title": "Logitech H111 Stereo Headset with 3.5 mm Audio Jack – Black",
+     "price": "30.00",
+     "url": "https://wincell.store/products/logitech-h111-stereo-headset-with-3-5-mm-audio-jack-black"
+    },
+    {
+     "shop": "electroslab",
+     "title": "1pcs - 3.5mm 3pin Straight Pin PCB Screw Terminal",
+     "price": "0.30",
+     "url": "https://electroslab.com/products/3-5mm-3pin-straight-pin-pcb-screw-terminal"
+    },
+    {
+     "shop": "technodel",
+     "title": "3.5mm Female Audio Jack Connector – PJ-316",
+     "price": "0.60",
+     "url": "https://technodel.net/product/35mm-female-audio-jack-connector-pj-316-mvtaqimw"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Traffic 3.5mm Auxiliary Y Splitter Audio Connector",
+     "price": "2.00",
+     "url": "https://www.macrotronics.net/products/traffic-3-5mm-auxiliary-y-splitter-premium-connector"
+    },
+    {
+     "shop": "itworks",
+     "title": "Green Lion Metal Earphone - 3.5mm Audio Jack | ITWorks",
+     "price": "4.85",
+     "url": "https://shop.itworkslb.net/products/green-lion-lion-metal-earphone-35mm-audio-jack"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "GREEN LION STEREO  EERPHONES  3.5MM",
+     "price": "5.00",
+     "url": "https://techzone.com.lb/product/green-lion-stereo-eerphones-3-5mm/"
+    },
+    {
+     "shop": "najem_star",
+     "title": "3.5mm Earphone GH59-11129H",
+     "price": "5.00",
+     "url": "https://najemstarcall.com/product/3-5mm-earphone-gh59-11129h/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Misde A1 AUX Portable Headphones with Dual 3.5mm Jack (A1 AUX)",
+     "price": "7.00",
+     "url": "https://outgeeked.net/products/misde-a1-aux-portable-headphones-with-dual-3-5mm-jack-a1-aux"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Jbl Tune 110 earphones 3.5mm",
+     "price": "7.00",
+     "url": "https://classic-phones.com/products/jbl-tune-110-earphones-3-5mm"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Cellularline Slug StyleColor EarPhones - JACK 3.5 mm Green",
+     "price": "8.00",
+     "url": "https://abedtahan.com/products/cellularline-slug-stylecolor-earphones-jack-3-5-mm-green"
+    },
+    {
+     "shop": "corex",
+     "title": "Wired Earphones HOCO M117 Victory - 3.5mm with Mic, 13mm Driver",
+     "price": "8.00",
+     "url": "https://corexlb.net/products/wired-earphones-hoco-m117-victory-3-5mm"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261130T105604Z-20de33",
+  "pinned_run": "20261130T105604Z-20de33",
+  "runs": [
+   "20261130T105604Z-20de33"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T00:24:04+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+    "search": "catalog"
+   },
+   "outgeeked": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 29.3,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "catalog"
+   },
+   "kaystore": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+    "search": "catalog"
+   },
+   "najem_star": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+    "search": "catalog"
+   },
+   "technodel": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.6,
+    "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.4,
+    "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.3,
+    "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.6,
+    "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+    "search": "catalog"
+   },
+   "compuline": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "44eff469b9f072e16bb3f2d763a21c9c7cd019402c8d18402f8ebf8b8e381185",
+    "search": "catalog"
+   },
+   "dr_pc": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "f61b446fa8ccf7a1ef9d729493a1e779d5f5041522ddc96f6a9adf9ef84e6f59",
+    "search": "catalog"
+   },
+   "gamma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "eb8de2f9eb909e4e53d4d2681eeffe3574ba6819c91d1e77c1266cf48de7f148",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "c0bb2857bed1b3f0571a2fbbc74cac5f7ef4f9936ea37a16d62180b99be49098",
+    "search": "catalog"
+   },
+   "beirutic": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "2cd5ff9c6dd6a9ede3ecfaf8bbcaab43b7ddee93d4cb6581fd1fffcfd40b08f0",
+    "search": "catalog"
+   },
+   "afif_itani": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "10c7aa78ed9e4fe63351c73488b46230f5dbcf4ef29942399f6a73b51e006037",
+    "search": "catalog"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "693df833646d02de778b1d290ddbfb8f20f9e28a19da54bf3820605a89e8049b",
+    "search": "catalog"
+   },
+   "expert_mobile": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "8a6fbff6cf2a43b7c3f3aa9a87fbdf3cb6a1870e363df8134d38e33d9e813f27",
+    "search": "catalog"
+   }
+  },
+  "no_fresh": [
+   "phonefinity"
+  ],
+  "trial_skipped": [
+   "adkom",
+   "antoine_online",
+   "drs_vision",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "hamdan_electronics",
+   "laptops_king",
+   "lordcell",
+   "mobile_x",
+   "phonehub"
+  ],
+  "snapshot": {
+   "action": "fetched",
+   "reason": "catalogue run 20261130T105604Z-20de33 requested",
+   "run_id": "20261130T105604Z-20de33",
+   "shops": 48,
+   "rows": 223789,
+   "priced": 124306,
+   "runs": 1
+  }
+ },
+ "arm": "A",
+ "scope": "listed",
+ "search": "catalogue",
+ "limits": {
+  "level": 90,
+  "research_until_s": 46.5,
+  "final_by_s": 69.0
+ },
+ "repeat": 2
+}

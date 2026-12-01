@@ -1,0 +1,79 @@
+{
+ "source": "shared ledger, read 2026-12-01 after grading",
+ "runs": {
+  "total": {
+   "completed": "1.9035650",
+   "uncertain": "2.9000000"
+  },
+  "jobs": {
+   "scout-n01-a-20261201T084015": {
+    "completed": "0.0607565"
+   },
+   "scout-n02-a-20261201T084057": {
+    "completed": "0.1047495"
+   },
+   "scout-n03-a-20261201T084202": {
+    "completed": "0.0653990",
+    "uncertain": "0.5800000"
+   },
+   "scout-n04-a-20261201T084351": {
+    "completed": "0.2057200"
+   },
+   "scout-n05-a-20261201T084517": {
+    "completed": "0.0494435"
+   },
+   "scout-n05-a-20261201T085953": {
+    "uncertain": "0.5800000",
+    "completed": "0.1167365"
+   },
+   "scout-n06-a-20261201T084616": {
+    "completed": "0.2348725"
+   },
+   "scout-n07-a-20261201T084737": {
+    "completed": "0.2109775"
+   },
+   "scout-n08-a-20261201T084856": {
+    "completed": "0.1325800"
+   },
+   "scout-n09-a-20261201T085013": {
+    "completed": "0.0731515",
+    "uncertain": "0.8700000"
+   },
+   "scout-n10-a-20261201T085213": {
+    "completed": "0.1314145"
+   },
+   "scout-n11-a-20261201T085321": {
+    "completed": "0.1726075"
+   },
+   "scout-n12-a-20261201T085438": {
+    "completed": "0.0956495"
+   },
+   "scout-n13-a-20261201T085528": {
+    "completed": "0.0048405"
+   },
+   "scout-n14-a-20261201T085539": {
+    "completed": "0.0756965",
+    "uncertain": "0.8700000"
+   },
+   "scout-n15-a-20261201T085734": {
+    "completed": "0.1689700"
+   }
+  }
+ },
+ "grading": {
+  "total": {
+   "completed": "0.844595130",
+   "uncertain": "0.58220"
+  },
+  "jobs": 44,
+  "calls": {
+   "completed": 40,
+   "uncertain": 4
+  }
+ },
+ "all": {
+  "settled": "2.748160130",
+  "uncertain": "3.4822000",
+  "upper_bound": "6.230360130"
+ }
+}

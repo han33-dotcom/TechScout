@@ -42,6 +42,10 @@ ENDPOINTS = ('https://openrouter.ai/api/v1/chat/completions',
 # Endpoint capabilities (OpenRouter's supported_parameters names) every request relies on.
 REQUIRED_PARAMETERS = ('response_format', 'structured_outputs', 'max_tokens')
 FRAMING_BYTES = 4096
+# A caller may give one call a longer limit than the configured default (#519: the scout's answer-writing
+# call), never longer than this. The ledger hold is sized by the caller to the same limit.
+CALL_SECONDS_CAP = 60.0
+EFFORTS = ('none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max')
 
 # Explicit "author/slug" IDs only: no ":floor"/":nitro"/":online"/":free" variants, which
 # choose providers or add hosted tools, and no router models (checked below).
@@ -315,9 +319,10 @@ class OpenRouterProvider:
                 raise ProviderUnavailable('OpenRouter requires a backend OPENROUTER_API_KEY')
             endpoint, seconds = self.settings.endpoint, self.settings.timeout_seconds
 
-            def client(payload):
-                return post_json(endpoint, key, payload, transport=transport, seconds=seconds,
+            def client(payload, read_seconds=None):
+                return post_json(endpoint, key, payload, transport=transport, seconds=read_seconds or seconds,
                                  headers={'X-OpenRouter-Metadata': 'enabled'}, parse_float=Decimal)
+        self._timed_client = client is None or getattr(client, 'accepts_read_seconds', False)
         self._client = client
         self.fingerprint = route_fingerprint(self.settings)
 
@@ -332,7 +337,7 @@ class OpenRouterProvider:
                     routing=dict(allow_fallbacks=False, require_parameters=True,
                                  data_collection=s.data_collection, zdr=s.zdr))
 
-    def _payload(self, route, instructions, data, output):
+    def _payload(self, route, instructions, data, output, effort=None):
         s = self.settings
         provider = dict(order=[route.provider], only=[route.provider], allow_fallbacks=False,
                         require_parameters=True, data_collection=s.data_collection)
@@ -344,20 +349,30 @@ class OpenRouterProvider:
                        response_format=dict(type='json_schema', json_schema=dict(
                            name='result', strict=True, schema=_schema(output))),
                        max_tokens=s.max_output_tokens, stream=False, provider=provider)
-        if s.effort:
-            payload['reasoning'] = dict(effort=s.effort)
+        effort = effort or s.effort
+        if effort:
+            payload['reasoning'] = dict(effort=effort)
         return payload
 
-    def generate(self, instructions, data, output, *, budget, cancelled=None):
+    def generate(self, instructions, data, output, *, budget, cancelled=None, timeout_seconds=None, effort=None):
+        """One model call. ``timeout_seconds`` overrides the configured limit for this call only (up to
+        CALL_SECONDS_CAP) and ``effort`` replaces the configured reasoning effort for it (ignored when the
+        route is configured without one); both default to the configuration."""
         s = self.settings
-        deadline = time.monotonic() + s.timeout_seconds  # one deadline for every attempt
+        seconds = s.timeout_seconds if timeout_seconds is None else float(timeout_seconds)
+        if not 0 < seconds <= CALL_SECONDS_CAP:
+            raise ValueError(f'A call limit must be positive and at most {CALL_SECONDS_CAP} s')
+        if effort is not None and effort not in EFFORTS:
+            raise ValueError('Unknown reasoning effort')
+        effort = effort if s.effort else None   # only a route configured with an effort sends one
+        deadline = time.monotonic() + seconds  # one deadline for every attempt
 
         def stopped():
             return bool((cancelled and cancelled()) or getattr(budget, 'cancelled', False))
         attempts, status, value = [], None, None
         for route in s.routes:
             status, value, record = self._attempt(route, len(attempts), instructions, data, output,
-                                                  budget, stopped, deadline)
+                                                  budget, stopped, deadline, effort)
             attempts.append(record)
             if status == 'completed' or not s.allow_fallback or status not in s.fallback_on:
                 break
@@ -368,7 +383,7 @@ class OpenRouterProvider:
             status, value = final['status'], None
         return ModelResult(status, value, self._summary(attempts, final))
 
-    def _attempt(self, route, index, instructions, data, output, budget, stopped, deadline):
+    def _attempt(self, route, index, instructions, data, output, budget, stopped, deadline, effort=None):
         s = self.settings
         rec = dict(index=index, requested_model=route.model, requested_provider=route.provider,
                    actual_model=None, serving_provider=None, provider_verified=None, response_id=None,
@@ -387,7 +402,7 @@ class OpenRouterProvider:
         needed = set(REQUIRED_PARAMETERS) | ({'reasoning'} if s.effort else set())
         if not needed <= set(route.supported_parameters):
             return done('unsupported_parameters')
-        payload = self._payload(route, instructions, data, output)
+        payload = self._payload(route, instructions, data, output, effort)
         if len(json.dumps(payload, ensure_ascii=False).encode('utf-8')) + FRAMING_BYTES > s.max_input_tokens:
             return done('input_too_large')
         reserved = _bound(route.rates, s)
@@ -410,7 +425,10 @@ class OpenRouterProvider:
                 hold.dispatch()
             sent = rec['dispatched'] = True
             started = time.monotonic()
-            kind, reply = _wait(lambda: self._client(payload), deadline, stopped)
+            # The HTTP read may last as long as this call's own limit (it can be longer than the default).
+            read_s = max(1.0, deadline - started + 1)
+            send = (lambda: self._client(payload, read_s)) if self._timed_client else (lambda: self._client(payload))
+            kind, reply = _wait(send, deadline, stopped)
             rec['latency_ms'] = round((time.monotonic() - started) * 1000)
             if kind in ('cancelled', 'timeout'):
                 return done(kind)

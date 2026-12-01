@@ -27,6 +27,12 @@ negated or hedged statement ("I could not verify it is new", "check that it is i
 and is never flagged; a hypothetical spec in advice ("if you need 512GB, ...") or a figure the buyer
 asked for ("you asked for 512GB") is not said of an offer.
 
+A spec, connectivity or feature term the buyer's own request states ("MacBook Air", "Wi-Fi", "not the 165Hz
+version") is the buyer's words, not a claim the model added (#512). It is flagged only when an offer it is said of
+states a conflicting value of the same kind: another storage, RAM, screen or unit figure, a near or different
+model without that tier, or Wi-Fi only against cellular. Stock, condition, identity and price rank are always
+checked: a buyer asking for a "new" phone never makes the model's "it is new" true.
+
 The check only removes: when a claim is unsupported, the caller replaces the summary with the
 deterministic one built from the checked cards. It never edits the model's words. English is checked in
 full; Arabic and Arabizi wording is checked for stock, "new", "sealed", "cheapest", Wi-Fi and features.
@@ -151,6 +157,35 @@ class _Facts:
         self.units = {(Decimal(n).normalize(), u.lower()) for n, u in UNIT.findall(own + ' | ' + described)}
 
 
+# Words just before a term that make it an exclusion, not a claim: "not the 165Hz version", "mesh el 4G".
+EXCLUDED = re.compile(r"(\bnot\b|n't\b|\bno\b|\bnever\b|\bwithout\b|\binstead of\b|\brather than\b|\bexcept\b|"
+                      r"\bmish\b|\bmesh\b|\bmsh\b|(?<!\w)(?:مش|غير|ليس|بدون)(?!\w))[^.;,!?]{0,30}$", re.IGNORECASE)
+
+
+# ---- what the buyer's own request states (#512) ----------------------------------------------
+TIER_ASKED = re.compile(r"(?<![A-Za-z])(pro|max|plus|ultra|mini|lite|fe|air|edge)(?![A-Za-z])"
+                        r"|(?<=[A-Za-z0-9])\+(?![\d+])", re.IGNORECASE)
+
+
+class _Asked:
+    """The spec, connectivity and feature terms the buyer's request itself states."""
+
+    def __init__(self, text: str):
+        self.gb = storage_values(text)
+        self.inch = {float(x) for x in INCH.findall(text)}
+        self.units = {(Decimal(n).normalize(), u.lower()) for n, u in UNIT.findall(text)}
+        self.tiers = {('plus' if m.group(0) == '+' else m.group(0).lower()) for m in TIER_ASKED.finditer(text)
+                      if m.group(0).lower() != 'max' or max_is_tier(text, m.start(), m.end())}
+        self.wifi_only = bool(WIFI_ONLY.search(text))
+        self.wifi = bool(WIFI.search(text))
+        self.cellular = bool(CELLULAR_CLAIM.search(text))
+        self.five_g = bool(FIVE_G.search(text))
+        self.features = {name for name, rx in FEATURES.items() if rx.search(text)}
+
+    def has_inch(self, size: float) -> bool:
+        return any(abs(size - s) < (0.95 if size >= 10 else 0.25) for s in self.inch)
+
+
 def _names(*names: str | None) -> list[str]:
     return [n for n in set(names) if n and len(n) >= 3]
 
@@ -222,6 +257,7 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
     names = _shop_names(offers, shops)
     request_text = request.get('text', '') or ''
     facts = {id(o): _Facts(o, evidence, request_text) for o in offers}
+    asked = _Asked(request_text)
     shown = [o for o in offers if o.tier in SHOWN]
     bad: list[str] = []
     carried: list[list[CheckedOffer]] | None = None   # shops named in the previous sentence
@@ -271,7 +307,8 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
                     bad.append(f'price rank: "{m.group(0).strip()}"')
             if ADVICE.search(clause):
                 continue   # a figure in advice or about the request is not said of an offer
-            bad += _spec_problems(_without_shop_names(clause, names), groups, shown, offers, everyone, facts)
+            bad += _spec_problems(_without_shop_names(clause, names), groups, shown, offers, everyone, facts,
+                                  asked)
         carried = _group(sentence_named, offers) if sentence_named else carried
     return list(dict.fromkeys(bad))
 
@@ -285,28 +322,54 @@ def _without_shop_names(text: str, names: dict[str, list[str]]) -> str:
 
 
 def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[CheckedOffer], everyone: bool,
-                   facts: dict) -> list[str]:
+                   facts: dict, asked: _Asked | None = None) -> list[str]:
     """Storage, RAM, screen size, unit figures and tier words said of an offer must be in that offer's own
-    title, variant or met requirement quotes (other unit figures may also come from its description)."""
+    title, variant or met requirement quotes (other unit figures may also come from its description).
+
+    A term the buyer's request states (``asked``) is the buyer's words: it is flagged only when an offer it is
+    said of conflicts with it (#512)."""
     problems = []
+    asked = asked or _Asked('')
     f = lambda o: facts[id(o)]   # noqa: E731
 
     def holds(test):
         return _holds(groups, shown, everyone, test, offers)
 
+    def ok(test, in_request: bool, conflict, pos: int | None = None) -> bool:
+        if not in_request:
+            return holds(test)
+        if pos is not None and pos >= 0 and EXCLUDED.search(clause[max(0, pos - 40):pos]):
+            return True   # the buyer's own exclusion repeated: "not the older 165Hz version"
+        # The buyer's own term: it fails only when an offer it is said of states something else. With no
+        # checked offer and no shop named, it is said of nothing ("no Tab S9 Wi-Fi 128GB was found").
+        return holds(lambda o: not conflict(o)) or (not groups and not offers)
+
+    def storage_conflict(g):
+        # Storage (64 GB and up) against the offer's storage figures, RAM against its RAM figures.
+        same_kind = lambda o: {x for x in f(o).gb if (x >= 64) == (g >= 64)}   # noqa: E731
+        return lambda o: bool(same_kind(o)) and g not in same_kind(o)
+
     for g in sorted(storage_values(clause)):
-        text = next((m.group(0) for m in GB.finditer(clause) if int(m.group(1)) in (g, g // 1024)), f'{g} GB')
-        if not holds(lambda o: g in f(o).gb):
+        hit = next((m for m in GB.finditer(clause) if int(m.group(1)) in (g, g // 1024)), None)
+        text = hit.group(0) if hit else f'{g} GB'
+        pos = hit.start() if hit else clause.find(str(g))
+        if not ok(lambda o: g in f(o).gb, g in asked.gb, storage_conflict(g), pos):
             problems.append(f'spec: "{text}"')
-    for size in {float(x) for x in INCH.findall(clause)}:
+    sizes: dict[float, int] = {}
+    for m in INCH.finditer(clause):
+        sizes.setdefault(float(m.group(1)), m.start())
+    for size, pos in sizes.items():
         # Nominal sizes: a "13-inch" MacBook Air is listed as 13.6", a "24-inch" monitor as 23.8"; phone and
         # small tablet sizes are written exactly, so 6.1" and 6.7" are different models.
         tolerance = 0.95 if size >= 10 else 0.25
-        if not holds(lambda o: any(abs(size - s) < tolerance for s in f(o).inch)):
+        match = lambda o: any(abs(size - s) < tolerance for s in f(o).inch)   # noqa: E731
+        if not ok(match, asked.has_inch(size), lambda o: bool(f(o).inch) and not match(o), pos):
             problems.append(f'spec: "{size:g} inch"')
-    for n, unit in UNIT.findall(clause):
+    for u in UNIT.finditer(clause):
+        n, unit = u.group(1), u.group(2)
         key = (Decimal(n).normalize(), unit.lower())
-        if not holds(lambda o: key in f(o).units):
+        conflict = lambda o: key not in f(o).units and any(u == key[1] for _, u in f(o).units)   # noqa: E731
+        if not ok(lambda o: key in f(o).units, key in asked.units, conflict, u.start()):
             problems.append(f'spec: "{n} {unit}"')
     for m in TIER.finditer(clause):
         word = 'plus' if m.group(0) == '+' else m.group(0).lower()
@@ -316,7 +379,10 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
             continue
         if OS_EDITION.search(clause[:m.start()]):
             continue   # "Windows 11 Pro" is the operating system's edition, not the device's tier
-        if not holds(lambda o: word in f(o).tiers):
+        # The buyer's tier word conflicts with an offer that is not the exact product and lacks it ("Alpha has
+        # the iPhone 15 Pro" for Alpha's iPhone 15); an exact pick for "my MacBook Air" (a monitor) does not.
+        if not ok(lambda o: word in f(o).tiers, word in asked.tiers,
+                  lambda o: word not in f(o).tiers and o.identity != 'exact', m.start()):
             problems.append(f'spec: "{m.group(0)}"')
 
     def stated(m) -> bool:
@@ -324,17 +390,19 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
 
     only = [m for m in WIFI_ONLY.finditer(clause) if stated(m)]
     for m in only:
-        if not holds(lambda o: f(o).wifi_only):
+        if not ok(lambda o: f(o).wifi_only, asked.wifi_only, lambda o: f(o).cellular):
             problems.append(f'connectivity: "{m.group(0)}"')
-    for rx, test in ((WIFI, lambda o: f(o).wifi), (CELLULAR_CLAIM, lambda o: f(o).cellular),
-                     (FIVE_G, lambda o: f(o).five_g)):
+    for rx, test, in_request, conflict in (
+            (WIFI, lambda o: f(o).wifi, asked.wifi, lambda o: False),
+            (CELLULAR_CLAIM, lambda o: f(o).cellular, asked.cellular, lambda o: f(o).wifi_only),
+            (FIVE_G, lambda o: f(o).five_g, asked.five_g, lambda o: f(o).wifi_only)):
         for m in rx.finditer(clause):
             if not stated(m) or any(a.start() <= m.start() < a.end() for a in only):
                 continue
-            if not holds(test):
+            if not ok(test, in_request, conflict):
                 problems.append(f'connectivity: "{m.group(0)}"')
     for name, rx in FEATURES.items():
         for m in rx.finditer(clause):
-            if stated(m) and not holds(lambda o: name in f(o).features):
+            if stated(m) and not ok(lambda o: name in f(o).features, name in asked.features, lambda o: False):
                 problems.append(f'feature: "{m.group(0)}"')
     return problems

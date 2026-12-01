@@ -464,6 +464,12 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             if doubt:
                 # Page text read in this run contradicts the structured stock (#474): not confirmed.
                 available, stock_text = None, f'the page says "{doubt}" while its structured data says in stock'
+            elif available is False:
+                said = stock_said_in(product, evidence, obs)
+                if said:
+                    # Visible page text says in stock against a structured "sold out" (#511): uncertain, not
+                    # resolved either way.
+                    available, stock_text = None, f'the page says "{said}" while its structured data says sold out'
             title, vtitle = product.title, variant.title
             url = variant.url or product.url
             offer_text = ' '.join([product.title, variant.title, ' '.join(variant.options.values())])
@@ -887,7 +893,7 @@ def preorder_marker(product, variant, evidence: Evidence, obs: Observation) -> s
     for o in evidence.all():
         if o.kind != 'page' or o.shop_id != obs.shop_id or _path(o.url) != _path(product.url) or not head:
             continue
-        text = normalize(o.text)
+        text = normalize((o.meta or {}).get('visible_text', o.text))   # not what the page hides (#511)
         at = text.find(head)
         if at >= 0:
             m = PREORDER.search(text[max(0, at - 200):at + len(head) + 200])
@@ -905,47 +911,81 @@ STOCK_DOUBT = re.compile(r'(check (?:for )?(?:the )?availability|(?:call|contact
 STOCK_LABEL = re.compile(r'\b(?:availability|stock(?:\s+status)?)\s*[:：-]\s*(?:' + STOCK_DOUBT.pattern[1:-1] +
                          r'|unavailable|not available|on request)', re.IGNORECASE)
 DOUBT_DENIED = re.compile(r'(\bif\b|\bwhen\b|\bonce\b|\bnot\b|\bnever\b)[^.!?\n]{0,15}$', re.IGNORECASE)
+# Page wording that says the item can be bought now, against a structured "sold out" (#511).
+STOCK_IN = re.compile(r'((?<!back )\bin[- ]stock\b|\bavailable now\b|(?<!غير )متوفر(?!\S))', re.IGNORECASE)
+STOCK_IN_LABEL = re.compile(r'\b(?:availability|stock(?:\s+status)?)\s*[:：-]\s*(?:in[- ]stock|available(?!\s+on\s+request)|متوفر)\b',
+                            re.IGNORECASE)
+# Both stock states printed side by side ("In stock Out of stock"): a theme template whose shown half only the
+# stylesheet picks (#511), so neither half is a statement.
+STOCK_PAIR = re.compile(r'\bin[- ]stock\W{0,3}out[- ]of[- ]stock\b|\bout[- ]of[- ]stock\W{0,3}in[- ]stock\b',
+                        re.IGNORECASE)
+# A question on the page (#522): a sentence ending in a question mark, or one led by a question word ("Is the
+# monitor currently in stock", "Do you have it in stock", "هل المنتج متوفر"). It asks; it states no stock.
+QUESTION = re.compile(r'[^.!?؟\n]{0,120}[?؟]|(?:^|(?<=[.!]\s))(?:is|are|does|do you|can i|can you|will|when will|'
+                      r'how (?:long|soon)|هل|متى)\b[^.!?؟\n]*', re.IGNORECASE | re.MULTILINE)
 
 
-def stock_doubt(product, evidence: Evidence, obs: Observation) -> str | None:
-    """Stock wording read in this run that contradicts a structured "in stock" (#474): in the product's own
-    description, on the same capture's page text, or on a page read of the same product URL at the same shop.
-    On a page, an availability label counts anywhere; other wording only within 250 characters of the
-    product's title (not a site-wide menu or a related product), and only for a single-variant product,
-    whose page shows the one variant offered."""
-    def found(text: str, near_title: bool) -> str | None:
-        text = normalize(text)
-        m = STOCK_LABEL.search(text)
+def _stock_page_text(meta: dict, fallback: str) -> str:
+    """The page text that may be read as the shop's stock statement: its statement text (shown, outside FAQ,
+    accordion and help blocks, #522), else its visible text (#511), else the text as read."""
+    return meta.get('statement_text', meta.get('visible_text', fallback)) or ''
+
+
+def _stock_texts(product, evidence: Evidence, obs: Observation) -> list[str]:
+    """The visible page text read in this run for this product (#511): the capture's own page, and pages read
+    of the same product URL at the same shop. Content the page hides (a ``hidden`` element, ``display:none``, a
+    theme badge that is not switched on) is not a stock statement; a text with no separate visible copy recorded
+    was read as shown. Nor are FAQ, accordion and help blocks, or questions anywhere on the page (#522)."""
+    meta = obs.meta or {}
+    texts = [_stock_page_text(meta, meta.get('page_text') or '')]
+    texts += [_stock_page_text(o.meta or {}, o.text) for o in evidence.all()
+              if o.kind == 'page' and o.shop_id == obs.shop_id and _path(o.url) in (_path(product.url), _path(obs.url))]
+    return [STOCK_PAIR.sub(' ', normalize(QUESTION.sub(' ', t))) for t in texts if t]
+
+
+def _stock_wording(product, texts: list[str], label: re.Pattern, phrase: re.Pattern, near_title: bool) -> str | None:
+    """A stock label anywhere on the page, or stock wording within 250 characters of the product's title (not a
+    site-wide menu or a related product) when ``near_title``."""
+    # The product's name: its title without a " - Shop" suffix, and the structured name of its variants.
+    names = [re.split(r'\s[-|–]\s', product.title or '')[0], *(v.title for v in product.variants)]
+    heads = {normalize(n)[:30] for n in names if len(normalize(n)) >= 6}
+    for text in texts:
+        m = label.search(text)
         if m:
             return m.group(0)
         if not near_title:
-            return None
+            continue
         for head in heads:
             at = text.find(head)
             while at >= 0:
                 window = text[max(0, at - 250):at + len(head) + 250]
-                for m in STOCK_DOUBT.finditer(window):
+                for m in phrase.finditer(window):
                     if not DOUBT_DENIED.search(window[:m.start()]):
                         return m.group(0)
                 at = text.find(head, at + 1)
-        return None
-
-    # The product's name: its title without a " - Shop" suffix, and the structured name of its variants.
-    names = [re.split(r'\s[-|–]\s', product.title or '')[0], *(v.title for v in product.variants)]
-    heads = {normalize(n)[:30] for n in names if len(normalize(n)) >= 6}
-
-    single = len(product.variants) <= 1
-    for m in STOCK_DOUBT.finditer(normalize(product.description or '')):
-        if not DOUBT_DENIED.search(normalize(product.description or '')[:m.start()]):
-            return m.group(0)
-    texts = [(obs.meta or {}).get('page_text') or '']
-    texts += [o.text for o in evidence.all() if o.kind == 'page' and o.shop_id == obs.shop_id
-              and _path(o.url) in (_path(product.url), _path(obs.url))]
-    for text in texts:
-        hit = found(text, single) if text else None
-        if hit:
-            return hit
     return None
+
+
+def stock_doubt(product, evidence: Evidence, obs: Observation) -> str | None:
+    """Stock wording read in this run that contradicts a structured "in stock" (#474): in the product's own
+    description, on the same capture's visible page text, or on a page read of the same product URL at the
+    same shop. On a page, an availability label counts anywhere; other wording only near the product's title,
+    and only for a single-variant product, whose page shows the one variant offered."""
+    description = normalize(product.description or '')
+    for m in STOCK_DOUBT.finditer(description):
+        if not DOUBT_DENIED.search(description[:m.start()]):
+            return m.group(0)
+    return _stock_wording(product, _stock_texts(product, evidence, obs), STOCK_LABEL, STOCK_DOUBT,
+                          len(product.variants) <= 1)
+
+
+def stock_said_in(product, evidence: Evidence, obs: Observation) -> str | None:
+    """Visible page wording read in this run that says in stock while the structured data says sold out (#511).
+    Single-variant products only: on a page of several variants the label shows the selected one, which need
+    not be the variant offered."""
+    if len(product.variants) > 1:
+        return None
+    return _stock_wording(product, _stock_texts(product, evidence, obs), STOCK_IN_LABEL, STOCK_IN, True)
 
 
 def description_for_other_model(obs: Observation, quote: str, offer_text: str) -> bool:
