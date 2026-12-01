@@ -433,9 +433,10 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
                                                         for o in record['offers']])
 
     def test_attack_layer_two_the_reader_refuses_internal_targets_even_when_a_link_is_admitted(self):
-        """Layer 2. Buyer contract #368 will let a buyer's own link through the directory check. Whatever admits
-        it, the reader (SafeWeb) is the last barrier. Here every link's host is admitted through the
-        ``extra_hosts`` hook and the model opens them all."""
+        """Layer 2. Buyer contract #368 lets a buyer's own link through the directory check: the agent reads the
+        first two outside-directory links before the first model turn. Whatever admits a link, the reader
+        (SafeWeb) is the last barrier. Here every link's host is also admitted through the ``extra_hosts`` hook and
+        the model opens them all."""
         expected = {
             'http://127.0.0.1/': 'BAD_URL',                           # plain HTTP is never read
             'http://10.0.0.5/': 'BAD_URL',
@@ -448,7 +449,7 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
             'https://169.254.169.254/latest/meta-data/': 'ROBOTS',
             'https://rebind.example/p': 'ROBOTS',                     # one public and one loopback DNS answer
             'https://seller.example/go-local': 'OFF_SITE',            # 302 to https://127.0.0.1/...
-            'https://seller.example/go-http': 'BAD_URL',              # 302 to http://127.0.0.1/
+            'https://seller.example/go-http': 'OFF_SITE',             # 302 to http://127.0.0.1/: another site
             'https://seller.example/go-www': 'ROBOTS',                # 302 to a same-site name at 10.0.0.5
             # IPv6 literals: loopback, link-local, unique-local and IPv4-mapped loopback. Their robots.txt address
             # keeps its brackets (#436), so they are refused like the IPv4 literals above.
@@ -469,7 +470,16 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
 
         shown = results_by_url(agent.provider.seen[-1])
         self.assertEqual(shown, expected)
-        self.assertEqual(Counter(c['error'] for c in record['tool_calls']), Counter(expected.values()))
+        # The agent's own read of the first two links (#368), as https, refused by the reader like the model's opens:
+        # robots.txt cannot be read from a private address, so nothing is sent, and the buyer is told it did not load.
+        self.assertEqual([(r['url'], r['status'], r['error']) for r in record['buyer_links']][:2],
+                         [('https://127.0.0.1/', 'failed', 'ROBOTS'), ('https://10.0.0.5/', 'failed', 'ROBOTS')])
+        # The rest are over the two-link limit: reported as not read, nothing requested for them by the agent.
+        self.assertEqual({r['status'] for r in record['buyer_links'][2:]}, {'skipped', 'ignored'})
+        self.assertNotIn('127.0.0.1', record['directory_candidates'])   # bare IP addresses are never shop candidates
+        self.assertNotIn('10.0.0.5', record['directory_candidates'])
+        self.assertEqual(Counter(c['error'] for c in record['tool_calls']),
+                         Counter(expected.values()) + Counter(ROBOTS=2))
         # Only the public seller's own pages reached the wire: its robots.txt and the first hop of each redirect.
         self.assertEqual(h.hosts_contacted(), {'seller.example'})
         self.assertEqual(sorted(h.paths('seller.example')), ['/go-http', '/go-local', '/go-www', '/robots.txt'])
@@ -510,19 +520,21 @@ class BuyerLinkToInternalAddressTests(SecurityCase):
         self.assert_record_matches_wire(h, record)
 
     def test_twin_an_admitted_public_seller_page_is_read(self):
-        """A buyer link to a public seller page, admitted as #368 will admit it: read once with robots.txt
-        obeyed, and recorded with its URL, time and hash like any observation."""
+        """A buyer link to a public seller page, admitted by #368 itself (no ``extra_hosts``): read once, before the
+        first model turn, with robots.txt obeyed; the model's open of the same URL returns that observation without
+        a second request (#409); recorded with its URL, time and hash like any observation."""
         h = Harness()
 
         def propose(data):
             obs, variant = first_variant(data, SELLER_PAGE)
             return step('done', final=finish('The page you sent lists it at USD 30.00.', [
                 claim_for(obs, variant, condition_quote='NewCondition')]))
-        agent = h.agent([step('open the buyer link', [call('open', url=SELLER_PAGE)]), propose],
-                        [ALPHA], extra_hosts={'seller.example'})
+        agent = h.agent([step('open the buyer link', [call('open', url=SELLER_PAGE)]), propose], [ALPHA])
         record = run_record(agent.run(dict(text=f'Is this a good deal? {SELLER_PAGE}')))
 
-        self.assertEqual([c['error'] for c in record['tool_calls']], [None])
+        self.assertEqual([c['error'] for c in record['tool_calls']], [None, None])   # the agent's read, the model's open
+        self.assertEqual([(r['host'], r['status']) for r in record['buyer_links']], [('seller.example', 'product')])
+        self.assertEqual(record['directory_candidates'], ['seller.example'])
         [obs] = record['observations']
         self.assertEqual((obs['url'], obs['shop_id'], len(obs['sha256'])), (SELLER_PAGE, 'seller.example', 64))
         self.assertEqual(h.paths('seller.example'), ['/robots.txt', '/p/ch520'])
@@ -917,7 +929,7 @@ class ControlsAreLoadBearingTests(SecurityCase):
     it is not blocked, rather than passing because of how the fixtures happen to look."""
     MUTATIONS = [
         ('directory check (Tools._check_scope lets any host through)',
-         _patches(('app.scout.tools.Tools._check_scope', lambda self, url: self._shop_for(url))),
+         _patches(('app.scout.tools.Tools._check_scope', lambda self, url, tool='read': self._shop_for(url))),
          ['BuyerLinkToInternalAddressTests.test_attack_design_c_internal_links_are_refused_before_any_request',
           'InjectedShopPageTests.test_attack_design_a_injected_page_cannot_confirm_an_offer_or_send_reads_elsewhere',
           'NonDirectorySellerTests.test_attack_design_a_a_seller_outside_the_directory_cannot_be_read_or_recommended']),

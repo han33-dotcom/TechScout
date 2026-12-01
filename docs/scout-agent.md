@@ -40,6 +40,12 @@ buyer text ─▶ LLM turn ─▶ tools (parallel) ─▶ observations P1.., T1.
 - which delivery rule applies;
 - what to tell the buyer.
 
+**Prompt layout** (#412): each call sends the fixed system prompt, then one user message whose keys go from fixed to
+per-run: `directory` and `limits` (the same in every run), then `request`, then the growing `turns`, and `now` last.
+Keep that order when adding content. The route caches prompt prefixes only at message ends, so inside this one user
+message nothing past the system prompt is reused between calls today; see
+[acceptance/scout/caching-412](../acceptance/scout/caching-412/README.md).
+
 **The tools** (`app/scout/tools.py`) are free direct reads:
 
 | Tool | What it does |
@@ -101,7 +107,7 @@ the daily job (#304) builds on; it is posted on #304. Each shop is read from its
 - **The nightly run only refreshes** (#538). A sitemap shop whose first read is unfinished (no file yet, a
   catch-up pass still open, or more than 300 pages never read) is skipped at night with no request: status
   `skipped` with `catch_up_pending`, its last file carried over, not fresh. The **catch-up job**
-  (`app/scout/catalog_catchup.py`, the `Catalogue catch-up` workflow, several times a day) reads those
+  (`app/scout/catalog_catchup.py`, the `Catalogue catch-up` workflow, five night slots a day on the AWS demo server through [server reads](server-reads.md)) reads those
   shops one at a time at the normal per-shop limits, open passes first, and stops each shop when its pass
   is complete. It publishes what it read as its own catalogue run (mode and trigger `catch-up`), booked
   in the ledger's weekly catch-up allowance. `CATCH_UP_SKIP` (comma-separated ids) leaves shops alone.
@@ -199,8 +205,26 @@ Directory fields that steer reads, besides the platform and URLs:
 - **The summary cannot invent amounts.** Every money amount in the model's message must match a price, fee or total read in this run, or the buyer's own figure. Otherwise the message is replaced by a deterministic summary of the checked offers.
 - **The summary cannot claim facts the checked offers do not support** (#414, `app/scout/claims.py`). Stock ("in stock", "متوفر"), condition ("brand new", "جديد"; "sealed" or "مختوم" also needs sealed wording on that offer's listing, #476), connectivity ("Wi-Fi", "Wi-Fi version", "LTE", "5G") and named features (microphone, ANC) (#476), identity ("exact match", "the same model"), price rank ("the cheapest", "cheaper than") and spec statements (a GB/TB, screen-size, Hz, mAh, MP, W, nits or GHz figure, or a tier word such as Pro, Max or Plus) are bound to the shops named in the clause or sentence, or in the sentence before. Each must hold for those shops' checked offers: `in_stock` true, condition `new`, identity `exact`, the lowest USD price among the offers shown, and a spec that is in the offer's own title, variant, met requirement quotes or description. A claim naming no shop must hold for every offer shown when it says "all" or "both", and for at least one checked offer otherwise. A claim about a directory shop with no checked offer is unsupported. Denials and hedges ("I couldn't verify it is new", "check that it is in stock") state nothing, and a figure in advice or about the request ("if you need 512GB", "you asked for 256GB") is not said of an offer. A spec, connectivity or feature term the buyer's request itself states ("for your MacBook Air", "not the older 165Hz version", "Wi-Fi") is the buyer's words, not an added claim (#512). It fails only when an offer it is said of states a conflicting value: another storage, RAM, screen or unit figure, a near or different model without that tier, or Wi-Fi only against cellular. Stock, condition, identity and price-rank words are always checked, whatever the buyer wrote. When any claim fails, design A replaces the message with the deterministic summary and design C drops the orchestrator's words and shows only the checked listings; a run warning names each failed claim. Code never rewrites the model's words.
 - **The deterministic summary keeps the answer** (#512). It lists up to five recommendable offers (or the needs picks), so a two-product request keeps both products. It also lists the requested products that were found out of stock, and the near substitutes the assistant proposed that were set aside only for an unmet requirement. Each substitute is labelled with how it differs, and none comes from outside the directory, is out of stock, is over a stated maximum or is in a condition other than new. A requested order (longest warranty, cheapest, most storage, largest screen or battery) is applied with the value read from each offer's own title, variant or met requirement quotes (`app/scout/order.py`), and an offer without one is listed last as "not stated".
-- A shop outside the directory is never read, and a seller outside it is never presented as Lebanese.
-- **An outside seller is never the recommendation** (#438). When a buyer's link from a seller outside the directory is admitted (`extra_hosts`, #368), its offer is flagged `outside_directory`. It goes into tier `buyer_listing` (or `rejected`), is never complete and is sorted after every directory offer. Both designs list it under a fixed label in the buyer's language, and the demo page shows it under its own heading. The summary check refuses price-rank and recommendation wording about it ("the best price", "I recommend").
+- A shop outside the directory is never searched, and the model cannot open or read its pages. A seller outside it is
+  never presented as Lebanese. The one exception is a link in the buyer's own words (next point).
+- **A buyer's link to an outside seller is read** (#368, design A, [`app/scout/links.py`](../app/scout/links.py)).
+  Before the first model turn, code reads that one page (plus robots.txt, and any same-site redirect hops, each
+  checked against its host's robots.txt) through `SafeWeb` and passes the result to
+  the model as `buyer_links`. The link is first written in one normal form (https, the host in ASCII form without a
+  trailing dot, no default port, no fragment; the query is kept, because an outside site may route its pages by query
+  string). That read uses up the link's allowance, whether it works or not: afterwards `open` of the same page in that
+  normal form returns its observation without a request (#409), and anything else on that site (another page, another
+  query string, the failed page again) and every `read` are `OUT_OF_DIRECTORY`. At most two links are requested per
+  run (as for every shop, a page that answers "slow down" is asked once more after its pause); a further link is
+  reported to the buyer as not read, and past ten links the ones that would not be read anyway are counted in one
+  line. Social-media links (Instagram, Facebook, WhatsApp, TikTok) need a
+  login and are not requested, and neither is a link to a directory shop that is not live (switched off, such as Ayoub
+  Computers, or still on trial; the model's own open of such a shop gets `SHOP_DISABLED`); neither counts towards
+  the two. When a link cannot be read, code tells the buyer exactly why, in their language (login, robots.txt, bot
+  check, no price TechScout can read, did not load, shop not live, over the limit, too long, a cart or account page,
+  a redirect to another website), also under a clarifying question, and the search goes on. The host goes into the run record as a `directory_candidates` entry for
+  the admission check; it is never added to the directory. Design C still refuses outside links.
+- **An outside seller is never the recommendation** (#438). When a buyer's link from a seller outside the directory is read (#368), its offer is flagged `outside_directory`. It goes into tier `buyer_listing` (or `rejected`), is never complete and is sorted after every directory offer. Both designs list it under a fixed label in the buyer's language, and the demo page shows it under its own heading. The summary check refuses price-rank and recommendation wording about it ("the best price", "I recommend").
 
 **Security:**
 - `app/scout/web.py` sends HTTPS GET only, to hosts whose every DNS answer is public, over a connection pinned to the checked address.
