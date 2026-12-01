@@ -452,8 +452,12 @@ class SitemapShopTests(Harness):
     def test_daily_page_budget(self):
         products = {f'/product/galaxy-a{i:02d}-128gb': (None, jsonld_page(f'Galaxy A{i:02d}', '100.00'))
                     for i in range(10)}
+        # The shop's first read is done (one page); nine new pages appear (#538: a nightly run needs a first read).
+        seen = dict(cr.sitemap_row(self.SHOP, 'https://pagey.example/product/galaxy-a00-128gb', None),
+                    read_at='2026-11-20T10:00:00+00:00', price='100.00', source='page')
+        (self.dir / 'pagey.json').write_text(json.dumps(dict(shop_id='pagey', rows=[seen])), encoding='utf-8')
         report = self.refresh(self.web(self.handler(products)), self.SHOP, max_pages=4)
-        self.assertEqual((report['read'], report['rows'], report['priced']), (4, 10, 4))
+        self.assertEqual((report['read'], report['rows'], report['priced']), (4, 10, 5))
         self.assertIn('page budget', report['reason'])
 
     def test_a_bot_challenge_stops_the_shop_and_keeps_what_was_read(self):
@@ -549,7 +553,7 @@ class SitemapShopTests(Harness):
     def test_no_sitemap_is_skipped(self):
         def handler(request):
             return httpx2.Response(200, text=ALLOW) if request.url.path == '/robots.txt' else httpx2.Response(404)
-        report = self.refresh(self.web(handler), self.SHOP)
+        report = self.refresh(self.web(handler), self.SHOP, mode='catch-up')
         self.assertEqual((report['status'], report['rows']), ('skipped', 0))
         self.assertFalse((self.dir / 'pagey.json').exists())
 
@@ -576,12 +580,12 @@ class RobotsRateLimitTests(Harness):
             self.seen.clear()
 
     def test_the_refresh_retries_robots_and_finishes(self):
-        report = self.refresh(self.web(self.handler([429, 503])), self.SHOP)
+        report = self.refresh(self.web(self.handler([429, 503])), self.SHOP, mode='catch-up')
         self.assertEqual((report['status'], report['rows'], report['priced']), ('ok', 1, 1))
 
     def test_robots_that_stays_refused_is_reported_rate_limited_never_no_index(self):
         web = self.web(self.handler([503] * 50))
-        report = self.refresh(web, self.SHOP)
+        report = self.refresh(web, self.SHOP, mode='catch-up')
         self.assertEqual(report['status'], 'rate_limited')
         search = ShopSearch(web, [self.SHOP], cache_dir=self.dir)
         result = search.search('pixel 9')

@@ -674,7 +674,7 @@ class TermsAndIndexTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         search = ShopSearch(w, [shop], cache_dir=Path(tmp.name))
-        report = search.refresh(shop)
+        report = search.refresh(shop, mode='catch-up')   # a first read (#538: the nightly mode only refreshes)
         self.assertEqual(report['rows'], 1)
         hits = search.search('ipad a16 128gb').hits
         self.assertEqual([h.url for h in hits], ['https://shop.example/product/apple-ipad-a16-128gb-md4a4'])

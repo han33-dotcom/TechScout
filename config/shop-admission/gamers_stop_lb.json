@@ -185,5 +185,194 @@
   },
   "failed": [],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 260 rows, 260 priced; priced products by category: phones 7, laptops 1, monitors 20, audio 111; 138 in the categories that count (each needs at least 5; the shop needs 15)",
+   "rows": 260,
+   "priced": 260,
+   "priced_in_categories": 139,
+   "priced_by_category": {
+    "phones": 7,
+    "laptops": 1,
+    "tablets": 0,
+    "monitors": 20,
+    "audio": 111
+   },
+   "status": "ok",
+   "checked_at": "2026-12-01T00:48:28Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-12-01T10:06:37Z",
+   "results": [
+    {
+     "url": "https://www.gamers-stop.com/products/d",
+     "catalogue_price": "45.00",
+     "live_price": "45.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/hyperx-cloud-stinger-gaming-headset-official-licensed-for-ps4-and-ps5",
+     "catalogue_price": "35.00",
+     "live_price": "35.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/moxom-mini-minimalist-tws-wireless-earbuds-mx-tw64",
+     "catalogue_price": "12.00",
+     "live_price": "12.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/onikuma-b2-wireless-headset-triple-mkde-bluetooth-2-4g-wireless-wired-lightweight-e-sports-gaming-headphone",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/kotion-each-g9000-3-5mm-game-gaming-headset",
+     "catalogue_price": "15.00",
+     "live_price": "15.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/google-chromecast-3rd-generation",
+     "catalogue_price": "35.00",
+     "live_price": "35.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/dirt-4",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/playstation-5-pulse-3d%E2%84%A2-wireless-headset-midnight-black",
+     "catalogue_price": "110.00",
+     "live_price": "110.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/playstation-5-pulse-3d-wireless-headset-1",
+     "catalogue_price": "110.00",
+     "live_price": "110.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/meetion-bth011-tri-mode-wireless-gaming-headset",
+     "catalogue_price": "25.00",
+     "live_price": "25.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/moxom-air-light-wireless-headphones-mx-wl84",
+     "catalogue_price": "20.00",
+     "live_price": "20.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/hyde-nova-tribal-mono-premium-geometric-desk-pad-900-400-4mm",
+     "catalogue_price": "12.00",
+     "live_price": "12.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/mafia-3",
+     "catalogue_price": "20.00",
+     "live_price": "20.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/onikuma-x32-rgb-wired-gaming-headset",
+     "catalogue_price": "15.00",
+     "live_price": "15.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/msi-mag-275qf-27-inch-2k-gaming-monitor-2560-x-1440-qhd-amd-freesync-0-5ms-180hz-hdr-ready-hdmi-dp-port-tilt-adjustable",
+     "catalogue_price": "175.00",
+     "live_price": "175.00",
+     "catalogue_stock": false,
+     "live_stock": false,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/hyperx-cloud-stinger-2-core-gaming-headset-lightweight-over-ear-headset-with-mic-swivel-to-mute-mic-function-dts-headphone-x-spatial-audio-40mm-drivers-black",
+     "catalogue_price": "38.00",
+     "live_price": "38.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/p07-wireless-controller-with-dual-vibration-6-axis-gyro-rgb-modes-macro-m1-m2-turbo-boost-for-ps3-ps4-nintedno-switch-pc-mobile-phones-white",
+     "catalogue_price": "25.00",
+     "live_price": "25.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/koorui-27e6ca-27-inch-fhd-180hz-1500r-va-hdr10-curved-gaming-monitor",
+     "catalogue_price": "140.00",
+     "live_price": "140.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/copy-of-marvels-guardians-of-the-galaxy-playstation-5",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://www.gamers-stop.com/products/p",
+     "catalogue_price": "260.00",
+     "live_price": "260.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
+  }
  }
 }

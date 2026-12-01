@@ -17,8 +17,12 @@ parallel and writes ``var/scout-catalog/<shop_id>.json`` for each (the output co
 
 Catch-up mode reads every page once. Daily mode (the default) reads the URLs that are new or whose sitemap
 ``lastmod`` changed since the previous file, plus a rolling revisit of about a seventh of the other pages,
-oldest first, within a per-shop page budget. The JSON listings (Store API, feed) are cheap and are
-read in full in both modes.
+oldest first. The JSON listings (Store API, feed) are cheap and are read in full in both modes.
+
+The nightly run only refreshes (#538). A sitemap shop whose first read is unfinished (no file yet, a catch-up
+pass still open, or more than ``UNREAD_FIRST_READ`` pages never read) is skipped there with no request and left
+to the catch-up job (``app.scout.catalog_catchup``). Every other shop gets its own nightly allowance, sized from
+its own plan and bounded by its per-shop ceiling (``app.scout.catalog_budget``), so no shop can starve another.
 
 Only priced listings are kept (#348). A listing with no price or a zero price ("call for price", "call for
 availability") is left out and counted in the report as ``no_price``. A sitemap shop's file also lists those
@@ -26,7 +30,10 @@ pages under ``no_price``, so they are not read again unless their sitemap ``last
 have not been read yet stay as URL-only rows until their page is read.
 
 Save-as-it-goes: a sitemap shop's file is written every ``SAVE_EVERY`` page reads, so a stopped or killed
-run keeps what it read. A catch-up pass is recorded in the file (``catch_up: {started, complete}``); until
+run keeps what it read. A file written by a run that did not finish the shop (a save mid-run, a budget, error
+or lock stop, an unfinished catch-up pass) is marked ``partial``: its ``fetched_at`` stays the time the shop was
+last read completely (none if it never was) and ``read_until`` says when it was written, so buyer search never
+takes a partial file for a fresh one (#538). A catch-up pass is recorded in the file (``catch_up: {started, complete}``); until
 it is complete, the next run (catch-up or daily) reads only the pages not read since the pass started.
 
 Every request is booked in the shared ledger before it is sent (``LedgerBooking``, #324) and goes through ``SafeWeb``: robots.txt, public addresses only, one request every 2 s per shop,
@@ -54,17 +61,19 @@ from types import SimpleNamespace
 from typing import Callable
 from urllib.parse import unquote, urlsplit
 
+from app.scout.catalog_budget import (PAGE_CEILING, SITEMAP_MAX_FILES, UNREAD_FIRST_READ, WOO_MAX_PAGES,
+                                      reads_pages, shop_ceiling)
 from app.scout.storefronts import Shopify, WooCommerce, parse_merchant_feed, product_from_html
 from app.scout.web import FEED_MAX_BYTES, LEDGER_CODES, FetchError, SafeWeb, rest_left
 
 MODES = ('catch-up', 'daily')
 PAGE_INTERVAL_S = 2.0            # one request every 2 s per shop (approved for the catch-up pass)
 SHOPIFY_MAX_PAGES = 200          # 250 products a page
-WOO_MAX_PAGES = 200              # 100 products a page
-WOO_PER_PAGE = 100
-DAILY_MAX_PAGES = 3000           # page reads per shop in one daily run (about 100 min at 2 s)
+WOO_PER_PAGE = 100               # WOO_MAX_PAGES (200) pages of 100 products: see catalog_budget
+DAILY_MAX_PAGES = PAGE_CEILING   # page reads per shop in one daily run (about 100 min at 2 s)
 REVISIT_SHARE = 1 / 7            # daily: re-read about a seventh of the known pages, oldest first
-SITEMAP_MAX_FILES = 300          # 961souq alone lists 82 product sitemaps
+RETRY_MIN_S = 300.0              # a shop dropped by the ledger is retried only with this much of the run left
+ALLOWANCE_SLACK = 20             # requests over a shop's planned reads: robots.txt, meta.json, "slow down" retries
 SITEMAP_MAX_URLS = 80_000
 SITEMAP_MAX_BYTES = 60 * 1024 * 1024
 BACKOFF_S = 30.0                 # first pause after a refused "slow down" retry; doubles, up to BACKOFF_MAX_S
@@ -81,6 +90,7 @@ LEDGER_RETRY_S = 5.0
 LEDGER_POOL_RETRY_S = 0.5        # pause before asking again after no ledger connection was free (#400)
 LOCK_CHECK_S = 60.0              # how often a running refresh asks whether an evaluation lock started
 LEDGER_STATUS = {'BUDGET': 'budget', 'LEDGER': 'failed', 'LEDGER_BUSY': 'rate_limited', 'EVAL_LOCK': 'stopped'}
+CATCH_UP_PENDING = 'first read unfinished, left to the catch-up job (#538)'
 
 
 def utc_iso(when: datetime | None = None) -> str:
@@ -113,6 +123,32 @@ def _when(text) -> datetime | None:
     except (TypeError, ValueError):
         return None
     return value if value.tzinfo else None
+
+
+def unread_pages(payload: dict) -> int:
+    """Sitemap URLs in a catalogue file whose page has never been read (URL-only rows)."""
+    rows = payload.get('rows') if isinstance(payload, dict) else None
+    if not isinstance(rows, list):
+        return 0
+    return sum(1 for r in rows if isinstance(r, dict) and r.get('source') == 'sitemap' and not r.get('read_at'))
+
+
+def first_read_left(shop, payload: dict | None) -> str | None:
+    """Why this shop's first read is unfinished, or None (#538). Only sitemap shops have first reads: a feed or a
+    Store API listing is read in full every night. Unfinished means: no catalogue file, a catch-up pass that is
+    not complete, or more than ``UNREAD_FIRST_READ`` pages never read."""
+    if not reads_pages(getattr(shop, 'platform', None), getattr(shop, 'feed_url', None)):
+        return None
+    payload = payload if isinstance(payload, dict) else {}
+    if not payload.get('rows') and not payload.get('no_price'):
+        return 'no catalogue file yet'
+    catch_up = payload.get('catch_up')
+    if isinstance(catch_up, dict) and _when(catch_up.get('started')) and not catch_up.get('complete'):
+        return 'a catch-up pass is not complete'
+    unread = unread_pages(payload)
+    if unread > UNREAD_FIRST_READ:
+        return f'{unread} pages never read'
+    return None
 
 
 def read_since(row: dict | None, started: datetime | None) -> bool:
@@ -295,15 +331,16 @@ def page_row(shop, url: str, lastmod: str | None, page, product) -> dict:
 class Stop(Exception):
     """A shop's refresh ends early with this status (rate_limited, blocked or failed)."""
 
-    def __init__(self, status: str, reason: str):
+    def __init__(self, status: str, reason: str, code: str | None = None):
         super().__init__(reason)
-        self.status, self.reason = status, reason
+        self.status, self.reason, self.code = status, reason, code
 
 
 class ShopRefresh:
     def __init__(self, web: SafeWeb, shop, *, cache_dir: Path, mode: str = 'daily',
                  now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
                  sleep: Callable[[float], None] = time.sleep, max_pages: int | None = None,
+                 allow: Callable[[str, int], None] | None = None, first_read: bool = False,
                  shopify_listing: bool = False):
         if mode not in MODES:
             raise ValueError(f'mode must be one of {MODES}')
@@ -316,6 +353,10 @@ class ShopRefresh:
         self.stats: dict = {}
         self.catch_up: dict | None = None   # the catch-up pass this run belongs to, written to the file
         self.no_price: dict | None = None   # sitemap shops: url -> {lastmod, read_at} of pages with no price
+        self.allow = allow                  # tells the ledger booking this shop's planned reads (its allowance)
+        # The catch-up job's passes (#538): a new pass reads only the pages never read, not the whole shop again.
+        self.first_read = first_read
+        self._last_complete: tuple | None = None   # (fetched_at,) of the previous file, for partial writes
 
     # The previous file is the state daily mode starts from (H3b puts yesterday's snapshot there).
     def previous(self) -> list[dict]:
@@ -337,6 +378,8 @@ class ShopRefresh:
         unfinished = old is not None and not old.get('complete')
         if self.mode == 'catch-up':
             self.catch_up = dict(old) if unfinished else dict(started=utc_iso(self.now()), complete=False)
+            if self.first_read and not unfinished:
+                self.catch_up['first_read'] = True   # this pass reads only pages never read (#538)
         else:
             self.catch_up = dict(old) if old else None
         if self.catch_up and not self.catch_up.get('complete'):
@@ -348,23 +391,38 @@ class ShopRefresh:
         started = time.monotonic()
         before = self.web.host_requests(self.shop.origin + '/')
         out = dict(shop_id=self.shop.shop_id, status='ok', rows=0, priced=0)
+        if self.mode == 'daily':
+            pending = first_read_left(self.shop, self._previous_file())
+            if pending:   # the nightly run only refreshes: no request, the last file carries over (#538)
+                out.update(status='skipped', reason=f'{CATCH_UP_PENDING}: {pending}', catch_up_pending=True,
+                           rows=None, priced=None, requests=0, seconds=0.0, mode=self.mode)
+                return out
         try:
             rows, note = self._read()
             if rows is None:
                 out.update(status='skipped', reason=note)
             else:
-                self._write(rows)
+                # Read to the end of its plan. A catch-up pass with pages left is still partial (#538).
+                complete = not self.stats.get('catch_up_left')
+                self._write(rows, partial=not complete)
                 out.update(rows=len(rows), priced=sum(1 for r in rows if r.get('price') is not None))
+                if not complete:
+                    out['partial'] = True
                 if note:
                     out['reason'] = note
         except Stop as stop:
             out.update(status=stop.status, reason=stop.reason)
+            if stop.code == 'LEDGER':
+                out['ledger_drop'] = True   # retried once at the end of the run (#538)
             partial = getattr(stop, 'rows', None)
             if partial:
-                self._write(partial)
-                out.update(rows=len(partial), priced=sum(1 for r in partial if r.get('price') is not None))
+                self._write(partial, partial=True)
+                out.update(rows=len(partial), priced=sum(1 for r in partial if r.get('price') is not None),
+                           partial=True)
         except FetchError as exc:
             out.update(status='failed', reason=f'{exc.code}: {exc.reason}')
+            if exc.code == 'LEDGER':
+                out['ledger_drop'] = True
         out.update(seconds=round(time.monotonic() - started, 1), mode=self.mode,
                    requests=self.web.host_requests(self.shop.origin + '/') - before, **self.stats)
         return out
@@ -425,7 +483,7 @@ class ShopRefresh:
                 if exc.code in ('RUN_CAP', 'HOST_CAP'):
                     raise Stop('failed', f'{what}: {exc.reason}') from None
                 if exc.code in LEDGER_CODES:
-                    raise Stop(LEDGER_STATUS[exc.code], f'{what}: {exc.reason}') from None
+                    raise Stop(LEDGER_STATUS[exc.code], f'{what}: {exc.reason}', exc.code) from None
                 raise
 
     # ---- Shopify /products.json and the WooCommerce Store API ----------------------------------
@@ -577,7 +635,9 @@ class ShopRefresh:
 
         While a catch-up pass that started at ``started`` is unfinished, pages read since then are not read
         again: catch-up reads the rest, and daily reads new and changed pages, then the rest of the pass."""
-        if self.mode == 'catch-up':
+        if self.mode == 'catch-up' and (self.catch_up or {}).get('first_read'):
+            order = [u for u in entries if not (previous.get(u) or {}).get('read_at')]   # never read (#538)
+        elif self.mode == 'catch-up':
             order = [u for u in entries if not read_since(previous.get(u), started)]
         elif started is not None:
             fresh = [u for u in entries if u not in previous]
@@ -633,6 +693,9 @@ class ShopRefresh:
         self.no_price = no_price
         started = self._pass()
         todo = self.plan(live, previous, started)
+        self.stats['planned_reads'] = len(todo)
+        if self.allow is not None:   # the shop's own allowance: its planned reads, up to its ceiling (#538)
+            self.allow(self.shop.shop_id, len(todo))
         rows = {url: previous.get(url) or sitemap_row(self.shop, url, mod) for url, mod in live.items()}
         if not complete:   # a partial sitemap walk does not prove a product is gone
             for url, row in previous.items():
@@ -684,8 +747,12 @@ class ShopRefresh:
             raise
         self.stats.update(read=read, planned=len(todo), gone=gone, no_price=len(no_price))
         if started is not None:
-            left_in_pass = sum(1 for u in entries if u in rows and u not in unreadable
-                               and not read_since(rows[u], started))
+            if self.catch_up.get('first_read'):   # done once every page has been read at least once
+                left_in_pass = sum(1 for u in entries if u in rows and u not in unreadable
+                                   and not rows[u].get('read_at'))
+            else:
+                left_in_pass = sum(1 for u in entries if u in rows and u not in unreadable
+                                   and not read_since(rows[u], started))
             self.stats['catch_up_left'] = left_in_pass
             if not left_in_pass and complete:
                 self.catch_up.update(complete=True, finished=utc_iso(self.now()))
@@ -704,15 +771,24 @@ class ShopRefresh:
 
     # ---- output ---------------------------------------------------------------------------------
     def _write(self, rows: list[dict], *, partial: bool = False) -> None:
+        """Write the shop's file. ``fetched_at`` is when the shop was last read completely: now for a finished
+        read, else the previous file's (none if it never was), with ``partial`` and ``read_until`` (#538)."""
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        payload = dict(shop_id=self.shop.shop_id, origin=self.shop.origin, fetched_at=utc_iso(self.now()),
+        if partial:
+            if self._last_complete is None:   # the file on disk before this run's first write
+                self._last_complete = (_when(self._previous_file().get('fetched_at')),)
+            fetched = utc_iso(self._last_complete[0]) if self._last_complete[0] else None
+        else:
+            fetched = utc_iso(self.now())
+        payload = dict(shop_id=self.shop.shop_id, origin=self.shop.origin, fetched_at=fetched,
                        mode=self.mode, rows=rows)
         if self.catch_up is not None:
             payload['catch_up'] = dict(self.catch_up)
         if self.no_price is not None:
             payload['no_price'] = self.no_price   # sitemap shops: pages read with no price, not read again
         if partial:
-            payload['partial'] = True   # written mid-run; the run's report says how it ended
+            payload['partial'] = True   # not a complete read; the run's report says how it ended
+            payload['read_until'] = utc_iso(self.now())
         fd, tmp = tempfile.mkstemp(dir=self.cache_dir, prefix=f'.{self.shop.shop_id}.', suffix='.tmp')
         try:
             with os.fdopen(fd, 'w', encoding='utf-8') as f:
@@ -764,13 +840,18 @@ class _ShopBooking:
         self.tokens: list[str] = []
         self.booked = self.used = self.bookings = self.released = 0
         self.ms = 0.0
+        self.ceiling: int | None = None     # nightly: the shop's fixed per-run ceiling (catalog_budget)
+        self.allowance: int | None = None   # nightly: its planned reads plus slack, up to the ceiling
 
 
 class LedgerBooking:
     """Books every catalogue request in the shared ledger before SafeWeb sends it (#324, option B).
 
     One ledger job per shop per run (``catalogue:<run>:<shop_id>``), in the ``catalogue`` scope of the UTC
-    day (daily) or the one-time ``catalogue:catch-up`` scope. Requests are booked ``block`` at a time, one
+    day (daily) or the weekly ``catalogue:catch-up:<ISO week>`` scope (#538). A nightly shop books at most its
+    own allowance: the requests its plan needs (``allow``), never more than its fixed ceiling
+    (``catalog_budget.ceiling``); past it the shop stops with status ``budget``, so no shop can use another
+    shop's share of the day. Requests are booked ``block`` at a time, one
     ledger entry each, so a shop reading one page every 2 s takes the ledger lock about every 20 s. A shop
     limit that is busy (other clients' reads of the same shop) is waited out for up to LEDGER_WAIT_S; an
     exhausted budget stops the shop (status ``budget``) and keeps what it read. Every LOCK_CHECK_S the
@@ -791,13 +872,39 @@ class LedgerBooking:
         self.limits = limits or SHOP_LIMITS
         self.discovery = discovery   # #434: admission reads go to the weekly discovery-reads scope
         self.shops = {_site(s.origin): _ShopBooking(s) for s in shops}
+        if not catch_up and not discovery:   # nightly: every shop's fixed ceiling (#538)
+            for entry in self.shops.values():
+                entry.ceiling = shop_ceiling(entry.shop)
         self._lock_lock, self._lock_checked, self._locked = threading.Lock(), float('-inf'), None
+
+    def _entry(self, shop_id: str) -> _ShopBooking | None:
+        return next((e for e in self.shops.values() if e.shop.shop_id == shop_id), None)
+
+    def allow(self, shop_id: str, pages: int) -> None:
+        """The shop's plan is known: its allowance is the requests made so far, its planned page reads and
+        ``ALLOWANCE_SLACK``, never more than its ceiling. Only nightly runs have allowances."""
+        entry = self._entry(shop_id)
+        if entry is None or entry.ceiling is None:
+            return
+        with entry.lock:
+            entry.allowance = min(entry.ceiling, entry.used + max(0, int(pages)) + ALLOWANCE_SLACK)
+
+    def limit(self, shop_id: str) -> int | None:
+        """The most requests this shop may still book in this run: its allowance, or else its ceiling."""
+        entry = self._entry(shop_id)
+        if entry is None:
+            return None
+        return entry.allowance if entry.allowance is not None else entry.ceiling
 
     def __call__(self, url: str) -> None:
         entry = self.shops.get(_site(url))
         if entry is None:
             raise FetchError('LEDGER', 'this host is not a shop of this catalogue run; nothing was booked')
         with entry.lock:
+            cap = entry.allowance if entry.allowance is not None else entry.ceiling
+            if cap is not None and entry.used >= cap:
+                what = 'nightly allowance' if entry.allowance is not None else 'nightly ceiling'
+                raise FetchError('BUDGET', f"the shop's {what} of {cap} requests is used up (#538)")
             if not entry.tokens:
                 self._refill(entry)
             entry.tokens.pop()
@@ -829,7 +936,11 @@ class LedgerBooking:
                     extra = {'discovery': True} if self.discovery else {}
                     entry.job = self.ledger.open_catalogue(f'catalogue:{self.run_id}:{entry.shop.shop_id}',
                                                            catch_up=self.catch_up, **extra)
-                tokens = entry.job.book(entry.shop.shop_id, self.block, self.seconds, limits=self.limits)
+                block = self.block
+                cap = entry.allowance if entry.allowance is not None else entry.ceiling
+                if cap is not None:   # never book past the shop's own share (unused bookings are returned anyway)
+                    block = max(1, min(block, cap - entry.used))
+                tokens = entry.job.book(entry.shop.shop_id, block, self.seconds, limits=self.limits)
             except BudgetDenied as exc:
                 if 'workload' not in str(exc):
                     raise FetchError('BUDGET', f'the shared ledger refused the read: {exc}') from None
@@ -856,7 +967,7 @@ class LedgerBooking:
 
     def finish(self, shop_id: str) -> dict:
         """Return the shop's unused bookings; the counts for its report line."""
-        entry = next((e for e in self.shops.values() if e.shop.shop_id == shop_id), None)
+        entry = self._entry(shop_id)
         if entry is None:
             return {}
         with entry.lock:
@@ -866,8 +977,11 @@ class LedgerBooking:
                 except Exception:  # noqa: BLE001 - unreleased bookings stay counted, which is conservative
                     pass
                 entry.tokens = []
-            return dict(ledger_booked=entry.booked - entry.released, ledger_bookings=entry.bookings,
-                        ledger_ms_per_request=round(entry.ms / entry.used, 1) if entry.used else None)
+            out = dict(ledger_booked=entry.booked - entry.released, ledger_bookings=entry.bookings,
+                       ledger_ms_per_request=round(entry.ms / entry.used, 1) if entry.used else None)
+            if entry.ceiling is not None:
+                out.update(allowance=entry.allowance, ceiling=entry.ceiling)
+            return out
 
     def close(self) -> None:
         for entry in self.shops.values():
@@ -885,23 +999,56 @@ def catalogue_web(**overrides) -> SafeWeb:
 
 def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'daily', max_pages: int | None = None,
                 now=lambda: datetime.now(timezone.utc), sleep=time.sleep,
-                emit: Callable[[dict], None] | None = None, shopify_listing: bool = False) -> list[dict]:
-    """Refresh the shops in parallel (one thread per shop; pacing is per host). One report per shop."""
-    reports, lock = [], threading.Lock()
+                emit: Callable[[dict], None] | None = None, retry_until: float | None = None,
+                clock: Callable[[], float] = time.monotonic, shopify_listing: bool = False) -> list[dict]:
+    """Refresh the shops in parallel (one thread per shop; pacing is per host). One report per shop.
 
-    def one(shop):
+    A shop that failed because the shared ledger could not be reached (a dropped connection, not a refusal) is
+    tried once more after every other shop has finished, when the ledger is quiet (#538); its report says
+    ``retried`` and keeps the first reason in ``first_try``. Its requests still count in its own allowance.
+    With ``retry_until`` (on ``clock``), the retry reads only as many pages as fit before then, and a shop is
+    not retried with less than ``RETRY_MIN_S`` left (``retry_skipped`` in its report)."""
+    reports, lock = [], threading.Lock()
+    allow = getattr(getattr(web, 'booker', None), 'allow', None)
+
+    def one(shop, pages=max_pages):
         try:
             return ShopRefresh(web, shop, cache_dir=cache_dir, mode=mode, now=now, sleep=sleep,
-                               max_pages=max_pages, shopify_listing=shopify_listing).run()
+                               max_pages=pages, allow=allow, shopify_listing=shopify_listing).run()
         except Exception as exc:  # noqa: BLE001 - one shop never sinks the refresh
             return dict(shop_id=shop.shop_id, status='failed', rows=0, priced=0, seconds=0.0,
                         reason=f'{type(exc).__name__} in the refresh')
 
-    with ThreadPoolExecutor(max_workers=max(1, len(shops))) as pool:
-        for fut in as_completed([pool.submit(one, s) for s in shops]):
-            report = fut.result()
-            with lock:
-                reports.append(report)
-                if emit:
-                    emit(report)
+    def done(report):
+        with lock:
+            reports.append(report)
+            if emit:
+                emit(report)
+
+    def run(batch, first: dict | None = None, pages=max_pages) -> list[dict]:
+        held = []
+        with ThreadPoolExecutor(max_workers=max(1, len(batch))) as pool:
+            for fut in as_completed([pool.submit(one, s, pages) for s in batch]):
+                report = fut.result()
+                if first is None and report.get('ledger_drop'):
+                    held.append(report)   # reported after its one retry
+                    continue
+                if first is not None:
+                    report.update(retried=True, first_try=str(first[report['shop_id']].get('reason') or '')[:200])
+                done(report)
+        return held
+
+    held = run(shops)
+    if held:
+        first = {r['shop_id']: r for r in held}
+        pages = max_pages
+        if retry_until is not None:
+            left = retry_until - clock()
+            if left < RETRY_MIN_S:   # no time left: reported as they ended
+                for report in held:
+                    done(dict(report, retry_skipped='no time left in the run to retry'))
+                return reports
+            fit = max(1, int(left / (PAGE_INTERVAL_S * 1.15)))
+            pages = min(pages, fit) if pages is not None else (fit if mode == 'catch-up' else min(DAILY_MAX_PAGES, fit))
+        run([s for s in shops if s.shop_id in first], first, pages)
     return reports

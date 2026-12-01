@@ -198,7 +198,7 @@ remaining candidates get an `incomplete` record and are collected again next rou
 | every server read, from GitHub (phone is fine) | Settings → Secrets and variables → Actions → Variables: `SERVER_READS` = `off`. Delete it or set `on` to resume. The nightly run then publishes as before; discovery searches but reads no candidate; the trial workflow skips. |
 | everything on the demo server (also stops deploys) | add `ops/aws-demo/FROZEN` on main (see [hosted demo](hosted-demo.md#deploying-from-github)) |
 | on the server itself | `sudo touch /opt/techscout/reads-off` (through Systems Manager); delete it to resume |
-| a running job | `server-read.sh stop` through Systems Manager, or cancel the GitHub run and then stop it |
+| a running job | `server-read.sh stop` through Systems Manager (stops and removes it), or cancel the GitHub run. A container left by a stopped, timed-out or cancelled job never blocks the next start: `start` removes it, keeping its result for `status` if the job's folder is still there |
 | only the trial workflow | Actions → Shop trial → ⋯ → Disable workflow |
 | one shop's trial | add its id to `SHOP_TRIAL_SKIP` |
 | one shop's nightly server read | remove `"github_blocked": true` from its directory entry |

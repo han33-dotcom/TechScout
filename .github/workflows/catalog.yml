@@ -3,7 +3,11 @@ name: Catalogue
 # The daily seller catalogue (#304). An outside timer (ops/catalog-timer, #372) dispatches the run at 01:17 UTC
 # (03:17 Beirut in winter, 04:17 in summer) with trigger 'timer', because GitHub delays or drops `schedule`
 # events under load (#325). GitHub's own cron at 01:47 UTC is the backup. Both are automatic runs (recorded
-# with trigger 'schedule'); an automatic run skips cleanly when today's automatic run already exists.
+# with trigger 'schedule'); an automatic run skips cleanly when today's automatic run already succeeded. A run
+# that started and failed does not count, so the backup goes ahead (#538).
+# The nightly run only refreshes (#538): each shop books at most its own allowance (its plan, up to its fixed
+# ceiling), the daily cap is calculated from config/scout-shops.json, and a shop whose first read is
+# unfinished is skipped here and read by the Catalogue catch-up workflow. Disabled shops are not published.
 # 04:15 UTC runs the watchdog that alerts when the scheduled run had not finished by 06:00 Beirut.
 # Logs and the job summary show counts only: never catalogue rows or connection strings.
 # Every shop request is booked in the shared ledger (#324). While an evaluation lock is active
@@ -74,8 +78,9 @@ jobs:
           fi
           if [ "$code" -ne 0 ]; then exit "$code"; fi
           echo "locked=false" >> "$GITHUB_OUTPUT"
-      - name: Has today's automatic run already started?
-        # The timer and the backup cron both start automatic runs; the later one skips cleanly. Manual runs always go.
+      - name: Has today's automatic run already succeeded?
+        # The timer and the backup cron both start automatic runs; the later one skips cleanly when the first one
+        # finished and published fresh shops. One that failed lets the backup run (#538). Manual runs always go.
         id: once
         if: steps.lock.outputs.locked == 'false'
         run: |
@@ -86,8 +91,8 @@ jobs:
           set -e
           if [ "$code" -eq 4 ]; then
             echo "go=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Today's automatic catalogue run already exists; this run is skipped."
-            echo "Skipped: today's automatic run already exists (catalog_health automatic-today)." >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice::Today's automatic catalogue run already succeeded; this run is skipped."
+            echo "Skipped: today's automatic run already succeeded (catalog_health automatic-today)." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           if [ "$code" -ne 0 ]; then exit "$code"; fi

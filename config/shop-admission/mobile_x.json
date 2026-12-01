@@ -187,5 +187,194 @@
   "unclear": [
    "delivery"
   ]
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 23 rows, 23 priced; priced products by category: tablets 1, audio 19; 19 in the categories that count (each needs at least 5; the shop needs 15)",
+   "rows": 23,
+   "priced": 23,
+   "priced_in_categories": 20,
+   "priced_by_category": {
+    "phones": 0,
+    "laptops": 0,
+    "tablets": 1,
+    "monitors": 0,
+    "audio": 19
+   },
+   "status": "ok",
+   "checked_at": "2026-12-01T13:58:57Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-12-01T18:17:29Z",
+   "results": [
+    {
+     "url": "https://mobilexlb.com/product/soundcore-aeroclip-open-ear-clip-on-earbuds",
+     "catalogue_price": "150.00",
+     "live_price": "150.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/gjby-ca-057-wireless-headphones",
+     "catalogue_price": "25.00",
+     "live_price": "25.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/remax-rb-980hb-anc-wireless-gaming-headphones",
+     "catalogue_price": "40.00",
+     "live_price": "40.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/kr-558-kids-headphones-rgb-light",
+     "catalogue_price": "15.00",
+     "live_price": "15.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/onikuma-x13-rgb-gaming-headset",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/soundcore-q20i-wireless-headphones-hybrid-anc",
+     "catalogue_price": "55.00",
+     "live_price": "55.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/un770-kids-stereo-headset-built-in-mic",
+     "catalogue_price": "15.00",
+     "live_price": "15.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/kotion-each-gs400-ultra-wireless-gaming-headset-rgb-led",
+     "catalogue_price": "45.00",
+     "live_price": "45.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/acefast-yf1-mini-handheld-fan-with-digital-display",
+     "catalogue_price": "18.00",
+     "live_price": "18.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/soundcore-space-one-wireless-headphones-adaptive-anc",
+     "catalogue_price": "110.00",
+     "live_price": "110.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/soundcore-life-u2i-wireless-neckband-headphones",
+     "catalogue_price": "30.00",
+     "live_price": "30.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/soundcore-aerofit-open-ear-earbuds-ultra-light-comfort",
+     "catalogue_price": "95.00",
+     "live_price": "95.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/hoco-mobile-game-auxiliary-button-4-finger-control",
+     "catalogue_price": "9.00",
+     "live_price": "9.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/remax-openbuds-p5-pro-air-conduction-earbuds",
+     "catalogue_price": "35.00",
+     "live_price": "35.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/viplatina-vx10-wireless-display-2-4g-hdmi-2-1",
+     "catalogue_price": "20.00",
+     "live_price": "20.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/haidiko-tab-d09-tablet-128gb-storage",
+     "catalogue_price": "55.00",
+     "live_price": "55.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/remax-rm-708-wired-gaming-headset-rgb-led",
+     "catalogue_price": "25.00",
+     "live_price": "25.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/soundcore-liberty-5-noise-cancelling-earbuds-48h-playtime",
+     "catalogue_price": "120.00",
+     "live_price": "120.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/remax-rb-650hb-wireless-headphones-70h-battery",
+     "catalogue_price": "25.00",
+     "live_price": "25.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://mobilexlb.com/product/soundcore-c30i-open-ear-clip-earbuds",
+     "catalogue_price": "65.00",
+     "live_price": "65.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
+  }
  }
 }

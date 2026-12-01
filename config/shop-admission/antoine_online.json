@@ -157,14 +157,184 @@
  },
  "trial": {
   "first_read": {
-   "passed": false,
-   "reason": "refresh budget, 79614 rows, 2629 priced, 96 priced in our categories (minimum 30)",
-   "rows": 79614,
-   "priced": 2629,
+   "passed": true,
+   "reason": "refresh ok, 79660 rows, 2997 priced, 96 priced in our categories (minimum 30)",
+   "rows": 79660,
+   "priced": 2997,
    "priced_in_categories": 96,
-   "status": "budget",
-   "checked_at": "2026-11-29T22:37:39Z",
-   "catalog_run": "20261129T201344Z-358a42"
+   "status": "ok",
+   "checked_at": "2026-11-30T19:45:22Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": false,
+   "pages": 20,
+   "compared": 20,
+   "matched": 0,
+   "reason": "0 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-11-30T22:47:18Z",
+   "results": [
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/Mon%20premier%20livre%20de%20yoga-Bauermeister%20%20Alex%20%20Waycott%20Flora/9782351813621",
+     "catalogue_price": "15.50",
+     "live_price": "15.50",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%B4%D8%B1%D9%81-%D8%A7%D9%84%D9%8A%D9%81%20%D8%B4%D8%A7%D9%81%D8%A7%D9%83/1000000394375",
+     "catalogue_price": "20.00",
+     "live_price": "20.00",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%B3%D9%84%D9%88%D9%86%D9%8A%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%86%20%D8%AA%D9%81%D9%82%D8%AF%D9%88%D9%86%D9%8A%20-%D9%85%D8%AD%D9%85%D8%AF%20%D8%B1%D8%B6%D8%A7%20%D8%A7%D9%84%D8%AD%D9%83%D9%8A%D9%85%D9%8A/3000000091753",
+     "catalogue_price": "16.00",
+     "live_price": "16.00",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%85%20%D9%84%D8%A8%D9%86%D8%A7%D9%86%20%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1%20%D8%9F%201914-1920-%D8%A8%D8%AD%D8%AB%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%AD/1000000636031",
+     "catalogue_price": "17.00",
+     "live_price": "17.00",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%A7%D9%84%D8%A7%D8%B4%D9%83%D8%A7%D9%84-%D9%85%D8%B9%D8%A7%D8%B1%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%B9%D8%A9/9786056990564",
+     "catalogue_price": "3.00",
+     "live_price": "3.00",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D8%B4%D9%88%D9%82%D8%A9%20%D8%A7%D9%84%D9%89%20%D8%A7%D9%84%D8%AD%D9%85%D9%84-%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9%20%D8%AC%D9%8A%D9%86%20%D8%A7%D9%85/6281072097752",
+     "catalogue_price": "11.00",
+     "live_price": "11.00",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/Moleskine%20Volant%20Notebook%20PL-P-S-SG/8051272890464",
+     "catalogue_price": "17.93",
+     "live_price": "17.93",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/Moleskine%20Classic%20Notebook%20%20Expanded%20%20DT-L-H-BK/8058647628035",
+     "catalogue_price": "30.45",
+     "live_price": "30.45",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/Le%20livre%20sonore%20de%20mes%202%20ans%20-%20Livre%20sonore%20avec%206%20puces%20-%20%C3%80%20partir%20de%202%20ans-L%27AIR%20MOBILE%3B%20Americo%2C%20Tiago%3B%20Americo%2C%20Tiago/9782324025815",
+     "catalogue_price": "13.66",
+     "live_price": "13.66",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/The%20Soulmate%20Experience-A%20Practical%20Guide%20to%20Creating%20Extraordinary%20Relationships-Mali%20Apple%3B%20Apple%20Mali%3B%20Dunn%20Joe/9780984562206",
+     "catalogue_price": "19.90",
+     "live_price": "19.90",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/Baby%20Touch%20%20Vehicles%20Tab%20Book-Ladybird/9780241379097",
+     "catalogue_price": "11.10",
+     "live_price": "11.10",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%B1%D8%A7%D9%82%20%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A-%D9%85%D8%AF%D8%AE%D9%84%20%D8%A5%D9%84%D9%89%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84/3000000038291",
+     "catalogue_price": "12.20",
+     "live_price": "12.20",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%A8%D9%82%D8%B9%D8%A9%20%D8%B6%D9%88%D8%A1%20%D9%88%D8%B3%D8%B7%20%D8%A7%D9%84%D8%B8%D9%84%D9%85%D8%A9-%D8%B9%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%AD%D9%8A%D8%A7%D9%88%D9%8A/9786140126206",
+     "catalogue_price": "8.61",
+     "live_price": "8.61",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%AF%D9%85%D8%A7%D8%BA%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86-%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%B3%20%D8%AC%D9%8A%D9%86%D8%B3%D9%8A%D9%86/9786140116160",
+     "catalogue_price": "12.00",
+     "live_price": "12.00",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/15%20%D8%B4%D9%8A%D8%A6%D8%A7%20%D8%B9%D9%84%D9%8A%D9%83%20%D8%A7%D9%86%20%D8%AA%D8%AA%D8%AE%D9%84%D9%89%20%D8%B9%D9%86%D9%87%D8%A7%20%D9%85%D9%86%20%D8%A7%D8%AC%D9%84%20%D8%A7%D9%86%20%D8%AA%D8%B5%D8%A8%D8%AD%20%D8%B3%D8%B9%D9%8A%D8%AF/6281072092481",
+     "catalogue_price": "10.50",
+     "live_price": "10.50",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D9%85%D8%B9%D8%AC%D9%85%20%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86-%D8%AF.%20%D8%AD%D8%B3%D9%86%20%D8%B9%D8%A8%D8%A7%D8%B3%20%D9%86%D8%B5%D8%B1%20%D8%A7%D9%84%D9%84%D9%87/1000000584660",
+     "catalogue_price": "19.90",
+     "live_price": "19.90",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%B9%D9%86%D8%AF%D9%85%D8%A7%20%D8%AA%D8%AC%D9%85%D8%B9%D9%86%D8%A7%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9/1000000529166",
+     "catalogue_price": "6.95",
+     "live_price": "6.95",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/SOS%20MR.%20PHONE%20-%20BLACK/8059174839611",
+     "catalogue_price": "5.25",
+     "live_price": "5.25",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D8%AC%D8%B1%D9%8A%D9%85%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%84%D8%B9%D8%A8%20%D8%A7%D9%84%D8%AC%D9%88%D9%84%D9%81-%D8%A7%D8%AC%D8%A7%D8%AB%D8%A7%20%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%8A/6281072057589",
+     "catalogue_price": "8.50",
+     "live_price": "8.50",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    },
+    {
+     "url": "https://www.antoineonline.com/intr/en/p/%D9%88%D8%B3%D8%A7%D8%A6%D9%84%20%D8%A7%D9%84%D9%86%D9%82%D9%84%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%20-%20%D8%B9%D8%A8%D8%B1%20%D8%A7%D9%84%D9%85%D8%A7%D8%A1/9786038086612",
+     "catalogue_price": "10.00",
+     "live_price": "10.00",
+     "catalogue_stock": null,
+     "live_stock": null,
+     "match": false
+    }
+   ]
   }
  }
 }
