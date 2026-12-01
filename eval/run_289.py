@@ -99,8 +99,9 @@ def lock_problems(lock: dict, *, models, designs, root: Path = lk.ROOT, git=lk.r
         for path, want in (lock.get(section) or {}).items():
             if hashes.get(path, {}).get('sha256') != want.get('sha256'):
                 problems.append(f'{path} changed since the lock')
-    if lk.registry_sha(root) != (lock.get('shop_directory') or {}).get('sha256'):
-        problems.append(f'{lk.REGISTRY} changed since the lock')
+    directory = lock.get('shop_directory') or {}
+    if lk.locked_directory_sha(lock, root) != directory.get('sha256'):
+        problems.append(f"{directory.get('path') or lk.REGISTRY} changed since the lock")
     if sorted(models) != sorted(lock.get('models') or {}):
         problems.append(f'models {list(models)} are not the locked models {sorted(lock.get("models") or {})}')
     if sorted(designs) != sorted(lock.get('designs') or {}):
@@ -405,6 +406,11 @@ def main(argv=None) -> int:
     args = p.parse_args(argv)
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
+    if args.command == 'run' and not args.smoke and (lk.ROOT / lk.LOCK_PATH).exists():
+        locked = (load_lock(lk.ROOT).get('shop_directory') or {}).get('path')
+        if locked == lk.SHOPS_SNAPSHOT:
+            # #556: the runs read the exact directory exported with the lock, never the live database.
+            os.environ['TECHSCOUT_SHOPS_FILE'] = str(lk.ROOT / lk.SHOPS_SNAPSHOT)
     try:
         if args.command == 'plan':
             return cmd_plan(args)

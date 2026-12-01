@@ -39,14 +39,14 @@ flowchart LR
         health["Health alerts<br/>app/scout/catalog_health.py"]
         repair["Repair agent<br/>catalog-repair.yml, app/scout/repair.py"]
         issue[["catalogue-health issue"]]
-        pr[["Registry-fix pull request<br/>(a person merges)"]]
+        pr[["Shop decision inputs on the alert issue<br/>(a person runs them)"]]
     end
 
     timer["Cloudflare timer<br/>ops/catalog-timer, 01:17 UTC"]
     openrouter[(OpenRouter)]
     ledger[("Shared ledger<br/>app/accounting.py<br/>Neon Postgres")]
     catdb[("Catalogue store<br/>app/scout/catalog_store.py<br/>Neon Postgres")]
-    shops[(Lebanese shops<br/>config/scout-shops.json)]
+    shops[(Lebanese shops<br/>directory: catalog.shops)]
 
     buyer -- "POST /api/runs, GET /api/runs/id" --> server
     server --> loopA & teamC
@@ -88,7 +88,7 @@ flowchart LR
 | Code verifier | `app/scout/verify.py` (`check_offers`) | What the buyer is told is true: price, currency and stock from shop data read in this run, Decimal money, quotes that must occur in the cited observation, identity that can only be downgraded, condition "new" only with evidence, used or refurbished offers excluded without the buyer's opt-in, hard budget ceilings, outlier prices never verified, and summaries whose amounts must match a read price. | Choosing queries or reading pages. |
 | Catalogue-first search | `app/scout/catalog.py` (`ShopSearch`) | Searching each shop's daily snapshot when it is at most 36 h old, asking the others live, one ranking across both, `ensure_snapshot` at run start, the `catalog` record in every run. Shops on trial are skipped. | Offers: a catalogue hit is a lead, and an offer comes from a page read in the run. |
 | Shop readers | `app/scout/storefronts.py`, `app/scout/web.py` (`SafeWeb`), `app/scout/robots.py` | Reading Shopify (UCP catalog interface, storefront JSON), WooCommerce Store API, merchant feeds and schema.org pages. HTTPS GET only (plus the read-only UCP catalog call), public addresses only, robots.txt, per-shop pacing and caps, 429 back-off, bot challenges stop the read, cart, checkout and account paths refused. | Bypassing a challenge or a block. |
-| Shop directory and admission | `config/scout-shops.json`, `app/scout/shops.py`, `app/scout/admission.py`, `config/shop-admission/` | Which shops are read, their platform, `enabled`, `trial` and `nightly_refresh` flags. A new shop joins only by passing the admission contract, checked in CI (`shop-admission` job). | |
+| Shop directory and admission | `app/scout/shop_store.py` (tables `catalog.shops`, `shop_events`, `shop_admissions`, `blocked_hosts`), `app/scout/shops.py`, `app/scout/admission.py` ([shop directory](shop-directory.md)) | Which shops are read, their status (candidate, trial, live, disabled, rejected, blocked), platform and `nightly_refresh` flag, with append-only history. A new shop joins only by passing the [admission contract](shop-admission.md) in code (Shop discovery, Shop trial); team decisions go through the Shop decision workflow. No pull request changes the directory. | |
 | Model provider | `app/openrouter.py`, `app/model_provider.py`, `app/inference.py` | The pinned OpenRouter route from `var/inference.json`, structured output, input-size limits, and the ledger reservation around each call (`JobBudget`). | Retrying beyond what the agent asks. |
 | Shared ledger | `app/accounting.py` (`Ledger`) | Every model call and every catalogue page read is reserved before it is sent and settled after. Per-job limits: a `buyer` job is 40 model calls and USD 1; the `catalogue` scope is 25,000 page reads a day; `maintenance` is 30 paid calls and USD 3 a day. Fail-closed: without the ledger nothing is sent. | |
 | Catalogue store | `app/scout/catalog_store.py` | The `catalog` schema on Neon: runs, gzip snapshots with SHA-256, evaluation locks, pinning and 7-day pruning. `fetch` checks each snapshot's hash before writing it. | The ledger (a separate database login and schema). |
@@ -96,7 +96,7 @@ flowchart LR
 | Catalogue workflow | `.github/workflows/catalog.yml` | The nightly run: lock check, once-a-day guard, ledger check, refresh, publish, health checks, prune; the 04:15 UTC watchdog. | |
 | Cloudflare timer | `ops/catalog-timer` | Dispatching the Catalogue workflow at 01:17 UTC and confirming a run appeared, because GitHub's own cron is delayed or dropped under load. GitHub's cron at 01:47 UTC is the backup. | |
 | Health alerts | `app/scout/catalog_health.py` | `read_status`, `row_count`, `priced_share` and `run_deadline` alerts as one JSON line each on the `catalogue-health` issue, without duplicates. | |
-| Repair agent | `app/scout/repair.py`, `.github/workflows/catalog-repair.yml` | Diagnosing a flagged shop and opening a pull request for a registry fix that passes the code checks, or commenting its diagnosis. Off until `CATALOG_REPAIR_ENABLED` is `true`. | Merging: a person reviews every change. |
+| Repair agent | `app/scout/repair.py`, `.github/workflows/catalog-repair.yml` | Diagnosing a flagged shop and commenting either a registry fix that passes the code checks (as Shop decision inputs) or its diagnosis. Off until `CATALOG_REPAIR_ENABLED` is `true`. | Applying a fix: a person runs the Shop decision workflow. |
 | Overview data | `app/scout/overview.py` ([data shapes](overview-data.md)) | Read-only JSON for the team's screens: the catalogue with alerts and repairs, the shop-review queue with re-derived admission checks, and spend from the ledger. | Any decision or write: those stay in GitHub. |
 | Evaluation runners | `eval/run_scout.py`, `eval/run_289.py`, `eval/scout_lock.py`, `eval/grade_blind.py` | Running request sets for A and C, evaluation locks, blind grading. | |
 
@@ -106,8 +106,8 @@ flowchart LR
 
 | File | What it holds | Who sets it | In git |
 | --- | --- | --- | --- |
-| `config/scout-shops.json` | The shop directory: id, name, origin, platform, provenance, `enabled`, `trial`, `nightly_refresh` | A pull request that passes the `shop-admission` check; repair-agent PRs that a person merges | Yes |
-| `config/shop-admission/` | Admission evidence and the contract's thresholds | The PR author adding a shop | Yes |
+| `config/scout-shops.json`, `config/shop-admission/` | The repository copy of the shop directory and admission evidence, read only with `TECHSCOUT_SHOPS_SOURCE=repo` (tests, local runs) until it is deleted. The live directory is in the catalogue database ([shop directory](shop-directory.md)). | Nobody: the `shop-admission` check fails a pull request that edits them | Yes |
+| `var/shop-directory/` | The directory written from the database on the first read (database source) | `shops.load()`; the demo again when a new catalogue snapshot arrives | No |
 | `config/ucp-agent-profile.json` | The public agent profile named in every Shopify catalog call (catalog search and lookup only) | The team; served through the jsDelivr mirror of this repository | Yes |
 | `config/inference.example.json` | The shape of the inference settings | The team | Yes |
 | `var/inference.json` | The pinned OpenRouter model, serving provider, rates, data-collection setting | Each developer copies it from the team; CI writes it from the `TECHSCOUT_INFERENCE_JSON` secret for the repair agent | No |
@@ -125,6 +125,7 @@ flowchart LR
 | `TECHSCOUT_INFERENCE_JSON` | `catalog-repair.yml` | Repository secret | The repair job stops before any call. |
 | `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` | `app/accounting.py` (`Ledger.configured`) | Each developer's own restricted login, loaded by `scripts/Use-LocalAccounting.ps1`; a repository secret and variable in the workflows | `BudgetDenied`: nothing is sent (fail-closed). The Catalogue workflow stops at "Are the ledger settings present?". |
 | `TECHSCOUT_CATALOG_URL` | `app/scout/catalog_store.py`, `ShopSearch.ensure_snapshot` | Read-only login for developers; writer login as a repository secret for the Catalogue workflow | Runs use the local `var/scout-catalog/` as it is, and shops without a fresh file are asked live. |
+| `TECHSCOUT_SHOPS_SOURCE`, `TECHSCOUT_SHOPS_FILE` | `shops.load()`, the admission helpers | `database` in the workflows and the Docker image; a lock's exported `shops.json` for evaluation runs | `repo`: the files under `config/`. With `database`, a missing database login is an error, never a fallback. |
 | `TECHSCOUT_CATALOG_MAX_AGE_HOURS` | `app/scout/catalog.py` | Optional, for an evaluation window | 36 hours. |
 | `TECHSCOUT_UCP_PROFILE_URL` | `app/scout/storefronts.py` | Optional | The jsDelivr address of `config/ucp-agent-profile.json`. |
 | `TECHSCOUT_DEMO_BIND`, `PORT`, `TECHSCOUT_DEMO_ORIGIN`, `TECHSCOUT_DEMO_PASSCODE` | `app/scout/server.py` (`settings`) | `ops/aws-demo/server-deploy.sh` and Parameter Store for the [hosted demo](hosted-demo.md) | `127.0.0.1:8010`, no passcode. Off loopback the server refuses to start without an origin and a passcode of 12+ characters. |

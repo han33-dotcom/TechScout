@@ -12,7 +12,7 @@ Sources, by section:
 
 | Section | Records |
 |---|---|
-| 1. Boundary | `app/scout` at main `467cf65`; [scout design](../scout-agent.md); [admission contract](../../config/shop-admission/README.md#the-contract); [evaluation lock](../shared-accounting.md#evaluation-lock-324) |
+| 1. Boundary | `app/scout` at main `467cf65`; [scout design](../scout-agent.md); [admission contract](../shop-admission.md#the-contract-version-2-402); [evaluation lock](../shared-accounting.md#evaluation-lock-324) |
 | 2. Rules alone | [rules-only analysis](rules-baseline-analysis.md) (#383); captures in [`acceptance/scout/eval-289/rules-baseline/`](../../acceptance/scout/eval-289/rules-baseline/) |
 | 3. Simpler designs | [#272 results](../../acceptance/scout/eval-20/results.md#totals), [#272 blind re-grade](../../acceptance/scout/eval-20/regrade-blind/summary.md), [#289/#308 report](../../acceptance/scout/eval-289/report.md), [pass 1 tables](../../acceptance/scout/eval-289/grades/tables.md), [pass 2 tables](../../acceptance/scout/eval-289/second-pass/tables.md) |
 | 4. Traced decision | [`acceptance/scout/eval-289/runs/sol62.jsonl.gz`](../../acceptance/scout/eval-289/runs/), [`second-pass/runs/sol62.jsonl.gz`](../../acceptance/scout/eval-289/second-pass/runs/), grades in [`grades/grades.json`](../../acceptance/scout/eval-289/grades/grades.json) and [`second-pass/grades/grades.json`](../../acceptance/scout/eval-289/second-pass/grades/grades.json) |
@@ -66,7 +66,7 @@ mattered).
 | Authority | Who | How it is enforced |
 |---|---|---|
 | **Buying** | the buyer, on the retailer's own site | the scout has no checkout, cart, payment, reservation or account tool; the prompt says so ([`agent.py:62`](../../app/scout/agent.py)); scope gate declines order and payment asks |
-| **Admitting a shop** to `config/scout-shops.json` | the team, through a PR | the [admission contract](../../config/shop-admission/README.md#the-contract) is checked by code in CI (`shop-admission` job, [`ci.yml:88`](../../.github/workflows/ci.yml)); a failed or unclear check goes to a `shop-review` issue that any team member may approve or reject, and CI checks that approval against the issue and the team logins ([`ci.yml:85`](../../.github/workflows/ci.yml)). The agent never adds a shop. |
+| **Admitting a shop** to the [shop directory](../shop-directory.md) (`catalog.shops`) | the contract in code, through the Shop discovery and Shop trial workflows; the team, through the Shop decision workflow | the [admission contract](../shop-admission.md#the-contract-version-2-402) is checked by code (`app/scout/admission.py`): a pass goes on trial and a clean first full read takes it live; a failed or unclear check goes to a `shop-review` issue that any team member may approve (waivable checks only; the contract is re-run in code) or reject with the Shop decision workflow, which records their login in the append-only history. No pull request changes the directory. The agent never adds a shop. |
 | **The evaluation lock** | the team | while a lock is active no catalogue refresh or publish runs and the snapshot stays pinned ([evaluation lock](../shared-accounting.md#evaluation-lock-324)); no scout, prompt or directory change and no tuning on eval-20 or holdout-20 during it (#289) |
 | **Design and integration decisions** | the team | A over C was Hasan's decision on 1 Dec ([report](../../acceptance/scout/eval-289/report.md#4-design-choice-a)); the scout is not wired into the app until the team decides ([`AGENTS.md`](../../AGENTS.md#project-and-architecture)) |
 

@@ -198,8 +198,10 @@ reported as budget-stopped, not as fresh. The team then raised the cap deliberat
 
 ## 10. Shop admission contract checked by code
 
-**What it is.** A shop joins `config/scout-shops.json` only if `app/scout/admission.py` passes it; the same contract runs as
-the required `shop-admission` CI check on PRs that add shops. Failures go to the team as `shop-review` issues.
+**What it is.** A shop joins the [shop directory](../shop-directory.md) (`catalog.shops`, since #556) only if
+`app/scout/admission.py` passes it, run by the Shop discovery and Shop trial workflows; no pull request adds a shop.
+Failures go to the team as `shop-review` issues, decided with the Shop decision workflow (the contract is re-run in code).
+Until #556 the same contract also ran as the required `shop-admission` CI check on PRs that added shops.
 
 **Incident.** **Platza, #339, 29-30 Nov.** Found by the first discovery round from the One Souq store list and checked with
 `python -m app.scout.admission collect`: `own_stock` **fail** (marketplace markers on its own pages, such as inviting sellers

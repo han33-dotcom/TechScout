@@ -113,7 +113,7 @@ the daily job (#304) builds on; it is posted on #304. Each shop is read from its
   in the ledger's weekly catch-up allowance. `CATCH_UP_SKIP` (comma-separated ids) leaves shops alone.
 - **Per-shop allowances** (#538, `app/scout/catalog_budget.py`). Each shop books at most what its own plan
   needs, up to a fixed per-shop ceiling, so one shop cannot starve another; the ledger's daily cap is the
-  sum of the ceilings plus 10%, worked out from `config/scout-shops.json`. See
+  sum of the ceilings plus 10%, worked out from the [shop directory](shop-directory.md). See
   [shared accounting](shared-accounting.md).
 - **Honest status** (#538). A file written by a run that did not finish the shop (a save mid-run, a budget,
   error or lock stop, an unfinished catch-up pass) is marked `partial`, keeps the `fetched_at` of the last
@@ -169,9 +169,9 @@ sitemap-only shops searchable by their real titles:
 
 **Shop terms** (`app/scout/terms.py`) are each shop's published delivery fees, VAT statement and addresses. A daily job extracts them with exact quotes. Code keeps a rule only when its quote occurs on the page and contains the amount. During a buyer run the pages are re-read once per shop and only quotes still present are offered to the model. Delivery evidence is therefore current-run, not cached.
 
-**The shop directory** (`config/scout-shops.json`, `app/scout/shops.py`) lists the enabled shops with their platform and provenance, detected on 27 Nov and re-checked on 29 Nov (#310: GCS, Syscom, Lebanon Stores and Safa disabled with the reason, Zaytoun moved to its www host). Shops known only from frozen evaluation references are deliberately left out. New shops join only through the admission contract checked by code in CI ([`config/shop-admission/`](../config/shop-admission/README.md), `app/scout/admission.py`) and start with `"trial": true`: read by the catalogue, skipped by buyer search and not live for an evaluation lock until a clean first full read (no spot-check since 1 Dec 2026: every price, stock and condition claim is re-read live during the buyer's search). Shops that answer with a bot challenge, block automated reads or report a non-Lebanese country are listed as disabled with the reason. Challenges are never bypassed.
+**The shop directory** (table `catalog.shops` in the catalogue database, read through `app/scout/shops.py`; see [shop directory](shop-directory.md)) lists the enabled shops with their platform and provenance, detected on 27 Nov and re-checked on 29 Nov (#310: GCS, Syscom, Lebanon Stores and Safa disabled with the reason, Zaytoun moved to its www host). Shops known only from frozen evaluation references are deliberately left out. New shops join only through the [admission contract](shop-admission.md), checked by code (`app/scout/admission.py`) in the Shop discovery and Shop trial workflows, never through a pull request, and start on trial: read by the catalogue, skipped by buyer search and not live for an evaluation lock until a clean first full read takes them live (no spot-check since 1 Dec 2026: every price, stock and condition claim is re-read live during the buyer's search). Shops that answer with a bot challenge, block automated reads or report a non-Lebanese country are listed as disabled with the reason. Challenges are never bypassed.
 
-Directory fields that steer reads, besides the platform and URLs:
+Directory fields that steer reads, besides the platform and URLs (as the readers see them; `enabled` and `trial` follow from the shop's status):
 
 | Field | Default | Effect |
 | --- | --- | --- |
@@ -288,7 +288,7 @@ catalogue database on Neon, separate from the ledger. Each run downloads the lat
 (`app/scout/catalog_store.py`: gzip-compressed, SHA-256 of the exact file, row and priced counts), runs
 the health checks and deletes runs older than 7 days. A shop that fails keeps its last snapshot,
 marked not fresh, with its own `fetched_at`. Pinned runs (eval locks) and each shop's newest snapshot
-are never pruned. Only enabled shops of `config/scout-shops.json` are published and fetched as the latest
+are never pruned. Only enabled shops of the [shop directory](shop-directory.md) are published and fetched as the latest
 catalogue: a disabled shop (lebtech) is recorded `retired` in the run and its leftover snapshots drop out
 of `fetch` (#538). The 01:47 UTC backup runs when the timer's run started and failed (never finished, or
 nothing fresh); it skips only when today's automatic run succeeded.
@@ -345,6 +345,6 @@ A manual run: Actions → Catalogue → Run workflow, mode `daily` or `catch-up`
 - **Delivered totals need a published fee.** Shops that compute the fee at checkout (Mobileleb, iSolved, OutGeeked, Classic Phones) stay "fee to confirm", because cart and checkout are never read.
 - **Condition and VAT.** New condition and VAT are often not stated, so they show as open facts.
 - **Blocked shops.** Shops behind bot challenges or blocks (Class Cellulars, Mojitech, PC and Parts, Ayoub, Expert-Zone, DSLR Zone, Carrefour) are not read.
-- **Shop list.** The directory is a fixed, reviewed list, and new shops need a detection run. It lives in `config/scout-shops.json`, separate from `config/sources.json`; merging the two is a team decision.
+- **Shop list.** The directory is a fixed, reviewed list, and new shops need a detection run. It lives in the catalogue database ([shop directory](shop-directory.md)), separate from `config/sources.json`; merging the two is a team decision.
 - **The scout page is the product.** The scout runs from its CLI and its page (hosted per [hosted demo](hosted-demo.md)), not the older buyer UI, API and worker, which belong to the retired flow and are not extended (team decision, 1 Dec 2026).
 - **Summary claims are matched by wording.** The summary check (#414) reads English in full and Arabic and Arabizi stock, "new" and "cheapest" wording; other claim wording in Arabic or Arabizi, and claims phrased in ways the patterns do not list, pass unchecked and stay labelled as the assistant's summary. "It" in a sentence that names no shop is read as the shops of the sentence before, or as "at least one offer". A colour or a feature without a figure (Wi-Fi, 5G) is not checked. How often the #289 summaries made such claims is counted after #308 and #382.

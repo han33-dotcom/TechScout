@@ -587,10 +587,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--catalog', type=Path, default=ROOT / 'var' / 'scout-catalog')
     ap.add_argument('--run-id', required=True, help='the pinned catalogue run; the snapshot must match it')
-    ap.add_argument('--registry', type=Path, default=ROOT / 'config' / 'scout-shops.json')
+    ap.add_argument('--registry', type=Path,
+                    help='a shop directory file (default: this process\'s directory, #556)')
     ap.add_argument('--json', type=Path, help='also write the summary and examples as JSON')
     ap.add_argument('--show', metavar='PRODUCT', help='only list the snapshot listings that match this product')
     args = ap.parse_args(argv)
+    if args.registry is None:
+        from app.scout import shops as shop_dir
+        args.registry = shop_dir.ensure_current() / 'scout-shops.json'
     items, tally, shops = load_snapshot(args.catalog, args.run_id, enabled_shops(args.registry))
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
