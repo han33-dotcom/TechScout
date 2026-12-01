@@ -54,11 +54,15 @@ GitHub job: checks the output, publishes, commits, opens the PR or issue
 | Not while `/opt/techscout/reads-off` exists on the server | server |
 | Not during an evaluation lock | GitHub, then the job, then every ledger booking |
 | One job at a time (container name `techscout-read`) | server |
-| At least 700 MB free before a job starts; the job is capped at 512 MB (no swap), 0.5 CPU, low CPU priority, 256 processes | server |
+| At least 450 MB available before a job starts; the job is capped at 400 MB of RAM plus 400 MB of swap, 0.5 CPU, low CPU priority, 256 processes, and is the first process the kernel kills when memory runs out | server |
 | Trial reads keep clear of the nightly catalogue's window (00:45-03:00 UTC) | GitHub (planner) |
 
-The demo container is capped at 1,500 MB but uses far less; the 700 MB check keeps a read from starting
-when the demo is busy. Reads run at night, when nobody is presenting.
+**Memory, measured on the server (Mohammad, 1 Dec):** 2 GB of RAM and 2 GB of swap. The idle demo container
+uses about 740 MB, leaving about 690 MB available. A read job is one Python process reading one shop at a time
+(a trial step, one candidate, or the few GitHub-blocked shops), so it is capped at 400 MB of RAM plus 400 MB
+of swap, and it carries `--oom-score-adj 800` so the kernel kills it, not the demo, if memory runs out. It
+starts only with at least 450 MB available, which leaves the demo about 50 MB of RAM headroom plus the swap;
+a busy demo (a search running) makes the check refuse the read. Reads run at night, when nobody is presenting.
 
 ## The three uses
 

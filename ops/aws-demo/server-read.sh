@@ -7,7 +7,7 @@
 #   server-read.sh clean <job-id>                    delete the job's files
 #   server-read.sh stop                              stop the running job
 # A job is one container from the demo's own image, at most one at a time, with capped memory and CPU, and
-# only during Beirut night hours (22:00-06:00); it is stopped at 06:00. It gets only the catalogue and
+# only during Beirut night hours (22:00-06:00); it is stopped at 06:00. Memory: see MIN_FREE_MB below. It gets only the catalogue and
 # ledger logins, never the model key or the passcode, and its env file is deleted once the container starts.
 # A file /opt/techscout/reads-off switches server reads off on the server itself.
 set -euo pipefail
@@ -16,8 +16,14 @@ READS=/srv/techscout-reads
 NAME=techscout-read
 OFF="$STATE/reads-off"
 CHUNK=15000            # bytes per piece: 20,000 base64 characters, under SSM's 24,000-character output limit
-MIN_FREE_MB=700        # the demo keeps at least this much
-MEMORY=512m
+# Memory (#532, measured by Mohammad on 1 Dec): the box has 2 GB of RAM and 2 GB of swap; the idle demo
+# container uses about 740 MB and leaves about 690 MB available. A read job (one Python process, one shop
+# at a time) is capped at 400 MB of RAM plus 400 MB of swap, and the kernel kills it before the demo when
+# memory runs out. It starts only with 450 MB available, so the demo keeps at least about 50 MB of RAM
+# headroom plus the swap.
+MIN_FREE_MB=450
+MEMORY=400m
+MEMORY_SWAP=800m       # RAM + swap
 CPUS=0.5
 
 refuse() { echo "refused: $2"; exit "$1"; }
@@ -52,7 +58,7 @@ start)
   # Only the catalogue and ledger logins, from the env file the deploy wrote from Parameter Store.
   grep -E '^(TECHSCOUT_CATALOG_URL|TECHSCOUT_ACCOUNTING_URL|TECHSCOUT_ACCOUNTING_PROJECT)=' "$STATE/demo.env" \
     > "$work/env" || true
-  docker run -d --name "$NAME" --label "techscout.read=$id" --memory "$MEMORY" --memory-swap "$MEMORY" --cpus "$CPUS" --cpu-shares 256 \
+  docker run -d --name "$NAME" --label "techscout.read=$id" --memory "$MEMORY" --memory-swap "$MEMORY_SWAP" --oom-score-adj 800 --cpus "$CPUS" --cpu-shares 256 \
     --pids-limit 256 --log-opt max-size=5m --env-file "$work/env" -v "$work/var:/srv/techscout/var" \
     "$image" timeout -s INT -k 60 "$secs" python -m app.scout.server_reads job "$spec" >/dev/null
   rm -f "$work/env"
