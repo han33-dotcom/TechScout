@@ -118,6 +118,9 @@ per shop, how many shops were searched in the catalogue, `searched_live` and `ol
 - Then every `SafeWeb` rule applies: HTTPS only, no cart, checkout, account or admin paths, robots.txt, public
   DNS answers only, pacing, request caps and size limits.
 - A product the search already received in this run is used as read, with no second request.
+- A URL already opened in this run (by the search's pre-open or an earlier `open`) returns the same
+  observation and a `note` saying so, with no new request. Two opens of one URL at once read it once (#409).
+  `read` is the tool that reads a page again.
 - For Shopify, the agent interface (`/api/ucp/mcp`) is tried first. When the shop does not offer it (`HTTP_4XX`,
   `CATALOG_ERROR`, `BAD_ANSWER`, `ROBOTS`, `REDIRECTS`, `NOT_PRODUCT`), the storefront's product JSON is read
   instead.
@@ -136,7 +139,7 @@ per shop, how many shops were searched in the catalogue, `searched_live` and `ol
 | `description` | string | Product only. At most 1,500 characters of the shop's description, as data. |
 | `extra` | object | Optional, product only. Platform extras the reader kept. |
 | `shop_terms` | object | Optional, product only. The shop's delivery and VAT terms, re-read once per run. Only in the contract v1 scope (`scope='total'`). The default listed-price scope leaves it out. |
-| `note`, `text` | strings | Page only. "No structured product data; read the text." and the first 3,500 characters of the page text. |
+| `note`, `text` | strings | Page only. "No structured product data; read the text." and the first 3,500 characters of the page text. A repeat open of a URL already read in this run (product or page) returns the same observation, and its `note` says nothing was requested again (#409). |
 <!-- /fields -->
 
 **What the agent sees.** The shop's own data with money as strings and an observation id it can cite, or an
