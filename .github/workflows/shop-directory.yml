@@ -4,7 +4,7 @@ name: Shop directory
 #   setup   the migration: creates the tables, the append-only triggers on the history and, once the
 #           shop_writer login exists, its grants. Idempotent; runs with the catalogue writer login.
 #   import  copies config/scout-shops.json and config/shop-admission/ into the database (idempotent), then
-#           checks parity. Runs with the shop_writer login of the "shop-directory" environment.
+#           checks parity. Runs with the shop_writer login, a secret of the main-only "demo" environment.
 #   parity  exit 1 if the database and the repository files differ (any login that can read).
 #   status  shops per status.
 # Nothing here changes a shop while an evaluation lock is active (exit 3). Connection strings are never printed.
@@ -48,7 +48,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && inputs.action == 'import'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: shop-directory
+    environment: demo   # main only; holds TECHSCOUT_SHOPS_WRITER_URL
     env:
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
       TECHSCOUT_SHOPS_WRITER_URL: ${{ secrets.TECHSCOUT_SHOPS_WRITER_URL }}
@@ -62,6 +62,6 @@ jobs:
       - name: Import the repository files, then check parity
         run: |
           if [ -z "$TECHSCOUT_SHOPS_WRITER_URL" ]; then
-            echo "::error::TECHSCOUT_SHOPS_WRITER_URL (environment shop-directory) is not set"; exit 1
+            echo "::error::TECHSCOUT_SHOPS_WRITER_URL (a secret of the demo environment) is not set"; exit 1
           fi
           python -m app.scout.shop_store import --commit "$GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"

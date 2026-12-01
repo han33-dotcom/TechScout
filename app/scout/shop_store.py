@@ -21,7 +21,7 @@ login (``catalog_writer`` owns the schema). On Postgres it also installs trigger
 and TRUNCATE on the two append-only tables, whatever the role, and, once the ``shop_writer`` login exists
 (created in the Neon console, which manages its password), grants it INSERT only on those two tables and
 nothing on the catalogue runs. Its connection string is ``TECHSCOUT_SHOPS_WRITER_URL``, a secret of the
-GitHub environment ``shop-directory`` that only main may use.
+GitHub environment ``demo``, which only main may use (the shop trial and discovery jobs already run in it).
 
 Every change goes through ``ShopDirectory.apply`` (or ``block_host``/``unblock_host``): it checks the move
 against ``ALLOWED``, refuses while an evaluation lock is active, validates the entry with the same rules as
