@@ -314,33 +314,41 @@ def classify(title, categories=()) -> tuple[str | None, bool]:
     The title is judged with the catalogue's own word lists (``catalog_refresh``): a device word, and no
     accessory word unless it is the device's spec line ("16GB RAM 512GB SSD", "with charging case"). The shop's
     own category names decide only when the title names no device ("Dell P2425H 24"" under "Monitors")."""
-    from app.scout.catalog_refresh import BRAND_WORDS, DEVICE_WORDS, NOT_TARGET_WORDS, WORD, _spec_line
+    from app.scout.catalog_refresh import (BRAND_WORDS, DEVICE_WORDS, NOT_TARGET_WORDS, WORD, _spec_line,
+                                           TABLET_COUNT, TABLET_WORDS, is_supplement,
+                                           not_device_words)
     text = str(title or '')
     low = text.lower()
     words = WORD.findall(low)
     wordset = set(words)
-    if ACCESSORY_PHRASE.search(low) or ARABIC_ACCESSORY.search(text) or wordset & NOT_OURS:
+    if (ACCESSORY_PHRASE.search(low) or ARABIC_ACCESSORY.search(text) or wordset & NOT_OURS
+            or is_supplement(text)):
         return None, True
+    # "30 Tablets" of a supplement, a "GALAXY 8" sportswear line: those words name no device here (#509).
+    drop = not_device_words(text)
+    if drop & TABLET_WORDS and TABLET_COUNT.search(low):
+        return None, True   # a pill count: not even a shop category named "Tablets" makes it a device
+    device_words = DEVICE_WORDS - drop
     vetoes = wordset & NOT_TARGET_WORDS
     if 'case' in vetoes and all(i and words[i - 1] == 'charging' for i, w in enumerate(words) if w == 'case'):
         vetoes.discard('case')   # earbuds "with charging case"
     if vetoes and not _spec_line(words, vetoes):
         return None, True
-    device_at = [i for i, w in enumerate(words) if w in DEVICE_WORDS or w in PHONE_BRANDS]
+    device_at = [i for i, w in enumerate(words) if w in device_words or w in PHONE_BRANDS]
     first = device_at[0] if device_at else len(words)
     if wordset & LEADING_ACCESSORY and any(w in LEADING_ACCESSORY for w in words[:first]):
         return None, True
     # "Apple Pencil for iPad", "Ear tips for AirPods Pro": no device before "for", a device after it.
     if any(w in FOR_WORDS for w in words[:first]) and device_at:
         return None, True
-    devices = wordset & DEVICE_WORDS
+    devices = wordset & device_words
     model = any(w.isdigit() or w in PHONE_MODEL_WORDS for w in words)
     known = bool(devices - AMBIGUOUS_WORDS) or bool(devices and wordset & BRAND_WORDS) or (
         bool(wordset & PHONE_BRANDS) and model and not WATTS.search(low))
     if known:
         for table in (TYPE_WORDS, SHORT_TYPE_WORDS, FAMILY_WORDS):
             for cat, vocab in table:
-                if wordset & vocab:
+                if (wordset - drop) & vocab:
                     return cat, False
         if wordset & PHONE_BRANDS:
             return 'phones', False

@@ -196,8 +196,32 @@ Directory fields that steer reads, besides the platform and URLs:
 
 **Ledger:**
 - Every model call is reserved, dispatched and settled in the shared ledger as a `buyer` job.
-- Research calls must start by 62 s and the final call by 92 s, inside the 120 s buyer window.
-- A failed call is retried once. If the model cannot finish, a deterministic fallback lists the products read in this run as unreviewed alternatives.
+- **Time policy (#519), set in `RunConfig` together with the ledger's buyer windows.**
+  - The ledger allows a buyer call to run until 90 s while researching and until 120 s in the final phase.
+  - A research call starts only by 62 s, and the call that must write the answer only by 92 s. Each then
+    still has at least 25 s (62 + 25 + 3 = 90, 92 + 25 + 3 = 120).
+  - A call's limit is the time left in its window, less a 3 s margin, capped at 45 s. Its ledger hold
+    lasts exactly as long, so the hold and the adapter's wait always end together, inside the window.
+  - Why: research calls take under 15 s. The call that writes the answer takes about 4.75 s plus 13 ms per
+    output token, about 19 s for a typical answer of 1,100 tokens. A fixed 25 s, of which about 23.6 s was
+    real wait after the ledger writes, timed out 21 of these calls in 128 runs.
+- **Retry policy.**
+  - A failed call is retried once.
+  - Exception: when a call times out after products were opened, the retry is a recovery call, not the
+    identical request, which would need the same time again. The recovery call must finish now. It gets the
+    observations trimmed to 48 KB (newest in full), `low` reasoning effort and a note asking for a short
+    answer (at most 4 offers, a 6-line message). It gets the time left in the 120 s window.
+  - There is at most one recovery call a run. If it also times out, the run stops.
+  - If the model cannot finish, a deterministic fallback lists the products read in this run as unreviewed
+    alternatives.
+- **Cost bound.**
+  - The recovery call takes the place of the retry, so attempts per call stay at two.
+  - A run now books at most two timed-out calls, against up to four before.
+  - Every attempt is reserved, dispatched and settled in the ledger.
+  - A timed-out call keeps its whole reservation (USD 0.29 on the live route) as uncertain spend. The
+    non-streaming adapter never receives the response or its generation ID, so OpenRouter's real cost
+    cannot be looked up to settle it. Settling would need a streamed request, whose first chunk carries
+    the ID, and a ledger action to settle an `uncertain` entry; both are open on #519.
 - The shop-terms job is a `maintenance` job, batched six shops per call to respect the team's 30 maintenance calls a day.
 
 ## Run it
