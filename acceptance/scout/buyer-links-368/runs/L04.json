@@ -1,0 +1,1973 @@
+{
+ "run_id": "scout-l04-a-20261201T210808",
+ "request": {
+  "id": "L04",
+  "text": "is $98 a good price for this monitor? https://www.pixelzones.com/products/lg-24mr400-b-24-fhd-3-side-borderless-ips-100hz-monitor-with-freesync",
+  "run_id": "scout-l04-a-20261201T210808"
+ },
+ "status": "offers",
+ "message": "Checked offers:\n- Electroslab: Brand New MINIFIRE MF24X3 24-Inch Monitor | FHD IPS | 100Hz | HDMI & USB-C (Default Title) - USD 90.00 listed\n- Mobileleb: Samsung 24\" IPS Essential Monitor S3 100Hz D-Sub, HDMI FHD - LS24D300GAMXUE (Brand New / 1 Year) - USD 99.00 listed\nChecked but out of stock: Sbeity Computer: LG MONITOR 24MR400-B -24″; Phonefinity: LG 24-inch 100Hz Monitor | 24MR400 Price in Lebanon - Phonefinity\nPrices are the listed prices, before VAT and delivery.\nI could not read the link you sent (www.pixelzones.com): the page did not load, so its price and stock are not checked here.\nSearched live: no fresh catalogue was available.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "alternative",
+   "shop": "Electroslab",
+   "shop_id": "electroslab",
+   "title": "Brand New MINIFIRE MF24X3 24-Inch Monitor | FHD IPS | 100Hz | HDMI & USB-C",
+   "variant": "Default Title",
+   "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch?variant=47419537817767",
+   "price": "90.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "near",
+   "identity_reason": "Different brand and model, with the same core display specs at a lower listed price.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "24-inch Full HD IPS display at 100Hz",
+     "status": "met",
+     "quote": "24-Inch Monitor | FHD IPS | 100Hz",
+     "obs": "P4",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P4",
+     "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch",
+     "read": "https://electroslab.com/api/ucp/mcp (search_catalog: LG 24 IPS 100Hz)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:08:25+00:00",
+     "sha256": "d61daf05d832cfa10a20bb5358d3eb86f0ed1514e6fd8b00aba911cdbbec2a25"
+    }
+   ],
+   "seller_basis": "Electroslab: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "alternative",
+   "shop": "Mobileleb",
+   "shop_id": "mobileleb",
+   "title": "Samsung 24\" IPS Essential Monitor S3 100Hz D-Sub, HDMI FHD - LS24D300GAMXUE",
+   "variant": "Brand New / 1 Year",
+   "url": "https://mobileleb.com/products/samsung-24-ips-essential-monitor-s3-100hz-d-sub-hdmi-fhd-ls24d300gamxue?variant=50549896708228",
+   "price": "99.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "near",
+   "identity_reason": "Different brand and model, with the same core display specs and a stated one-year warranty.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "24-inch Full HD IPS display at 100Hz",
+     "status": "met",
+     "quote": "Screen Size: 24 inches Resolution: Full HD (1920 x 1080) Panel Type: IPS Refresh Rate: 100Hz",
+     "obs": "P5",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P5",
+     "url": "https://mobileleb.com/products/samsung-24-ips-essential-monitor-s3-100hz-d-sub-hdmi-fhd-ls24d300gamxue",
+     "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: LG 24 IPS 100Hz)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:08:24+00:00",
+     "sha256": "76a4a23095da95a27e7d39f017d6c051b24e1c1fc3508bc5b25894b775f4e045"
+    }
+   ],
+   "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "Sbeity Computer",
+   "shop_id": "sbeity",
+   "title": "LG MONITOR 24MR400-B -24″",
+   "variant": "LG MONITOR 24MR400-B -24″",
+   "url": "https://sbeitycomputer.com/product/lg-monitor-24mr400-b-24/",
+   "price": null,
+   "currency": "USD",
+   "in_stock": false,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "The listing explicitly identifies the LG 24MR400-B.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "no current price published"
+   ],
+   "requirements": [
+    {
+     "requirement": "LG 24MR400-B",
+     "status": "met",
+     "quote": "MODEL NUMBER: 24MR400-B",
+     "obs": "P7",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P7",
+     "url": "https://sbeitycomputer.com/product/lg-monitor-24mr400-b-24/",
+     "read": "https://sbeitycomputer.com/wp-json/wc/store/v1/products?slug=lg-monitor-24mr400-b-24",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T21:08:32+00:00",
+     "sha256": "23bc1041da693c88fc4b26700b06783ff47f75e02ce1d1e8ac0755d53d48dc65"
+    }
+   ],
+   "seller_basis": "Sbeity Computer: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "Phonefinity",
+   "shop_id": "phonefinity",
+   "title": "LG 24-inch 100Hz Monitor | 24MR400 Price in Lebanon - Phonefinity",
+   "variant": "LG 24-inch 100Hz Monitor | 24MR400",
+   "url": "https://phonefinity.net/products/lg-24%e2%80%b3-100hz-monitor-24mr400/",
+   "price": null,
+   "currency": null,
+   "in_stock": false,
+   "condition": "unknown",
+   "identity": "near",
+   "identity_reason": "Same LG 24MR400 model family and core specs, but the listing omits the -B suffix.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not confirmed: LG 24MR400-B",
+    "no current price published"
+   ],
+   "requirements": [
+    {
+     "requirement": "LG 24MR400-B",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P9",
+     "url": "https://phonefinity.net/products/lg-24%e2%80%b3-100hz-monitor-24mr400/",
+     "read": "https://phonefinity.net/products/lg-24%e2%80%b3-100hz-monitor-24mr400/",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T21:08:54+00:00",
+     "sha256": "2ad07bb500cd84ad9cae237e4fb784cc75f702feb249a7a61c6bed293bcb14a8"
+    }
+   ],
+   "seller_basis": "Phonefinity: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P5",
+   "variant_id": "50549896708228",
+   "identity": "near",
+   "identity_reason": "Different brand and model, with the same core display specs and a stated one-year warranty.",
+   "condition": "new",
+   "condition_quote": "Brand New / 1 Year",
+   "condition_obs": "P5",
+   "requirements": [
+    {
+     "requirement": "24-inch Full HD IPS display at 100Hz",
+     "status": "met",
+     "evidence_obs": "P5",
+     "quote": "Screen Size: 24 inches Resolution: Full HD (1920 x 1080) Panel Type: IPS Refresh Rate: 100Hz"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P4",
+   "variant_id": "47419537817767",
+   "identity": "near",
+   "identity_reason": "Different brand and model, with the same core display specs at a lower listed price.",
+   "condition": "new",
+   "condition_quote": "Brand New",
+   "condition_obs": "P4",
+   "requirements": [
+    {
+     "requirement": "24-inch Full HD IPS display at 100Hz",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "24-Inch Monitor | FHD IPS | 100Hz"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P7",
+   "variant_id": "6577",
+   "identity": "exact",
+   "identity_reason": "The listing explicitly identifies the LG 24MR400-B.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "LG 24MR400-B",
+     "status": "met",
+     "evidence_obs": "P7",
+     "quote": "MODEL NUMBER: 24MR400-B"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P9",
+   "variant_id": "offer-0",
+   "identity": "near",
+   "identity_reason": "Same LG 24MR400 model family and core specs, but the listing omits the -B suffix.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "LG 24MR400-B",
+     "status": "unknown",
+     "evidence_obs": "P9",
+     "quote": "LG 24-inch 100Hz Monitor | 24MR400"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "The buyer’s link was rate-limited. Search the directory for the exact LG model using common model-number spellings.",
+   "at_s": 13.9,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "LG 24MR400-B"
+    },
+    {
+     "tool": "search",
+     "query": "LG 24MR400"
+    },
+    {
+     "tool": "search",
+     "query": "24MR400-B"
+    },
+    {
+     "tool": "search",
+     "query": "LG 24 IPS 100Hz"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Sbeity lists the exact model out of stock. Check one more model-code spelling and verify the nearby LG 120Hz alternative; the Samsung and MINIFIRE listings are already verified.",
+   "at_s": 36.9,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "24MR400"
+    },
+    {
+     "tool": "search",
+     "query": "24MR400B"
+    },
+    {
+     "tool": "open",
+     "url": "https://www.macrotronics.net/products/lg-u4-24-inch-fhd-120hz-monitor-lg-24u411a-b"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "Check whether Phonefinity’s product page confirms the price shown in search, and whether Macrotronics states the condition of the in-stock LG alternative.",
+   "at_s": 71.0,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://phonefinity.net/products/lg-24%e2%80%b3-100hz-monitor-24mr400/",
+     "terms": [
+      "$106",
+      "106.00",
+      "out of stock",
+      "brand new",
+      "24MR400-B"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://www.macrotronics.net/products/lg-u4-24-inch-fhd-120hz-monitor-lg-24u411a-b",
+     "terms": [
+      "brand new",
+      "condition",
+      "NewCondition"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "notes": "The buyer’s page was rate-limited. The same LG model is listed out of stock at two reviewed shops; two in-stock 24-inch FHD IPS 100Hz alternatives provide the clearest price comparison.",
+   "at_s": 106.9,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "open",
+   "ms": 953,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "search",
+   "ms": 9031,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9062,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9093,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 10375,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 6172,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9703,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 3750,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 4188,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 9985,
+   "usage": {
+    "actual_usd": "0.0055482",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 4401,
+     "output_tokens": 144,
+     "total_tokens": 4545
+    },
+    "latency_ms": 4656,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 12640,
+   "usage": {
+    "actual_usd": "0.0207557",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 10328,
+     "output_tokens": 183,
+     "total_tokens": 10511
+    },
+    "latency_ms": 6047,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 24360,
+   "usage": {
+    "actual_usd": "0.0244982",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 11785,
+     "output_tokens": 193,
+     "total_tokens": 11978
+    },
+    "latency_ms": 10484,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 40.4
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 29656,
+   "usage": {
+    "actual_usd": "0.0357232",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 12395,
+     "output_tokens": 1163,
+     "total_tokens": 13558
+    },
+    "latency_ms": 21922,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": true,
+   "limit_s": 39.8
+  }
+ ],
+ "retailer_requests": 192,
+ "seconds": 107.0,
+ "spend": {
+  "settled_usd": "0.0865253",
+  "uncertain_usd": "0",
+  "model_calls": 4,
+  "ledger_job": "scout-l04-a-20261201T210808"
+ },
+ "fallback": false,
+ "warnings": [
+  "The model summary made claims the checked offers do not support: stock: \"in-stock\"; spec: \"24 inch\""
+ ],
+ "prompt_version": "scout-6",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://isolvedit.me/products/lg-ultragear-24g411a-b-24-144hz-monitor",
+   "shop_id": "isolvedit",
+   "observed_at": "2026-12-01T21:08:24+00:00",
+   "sha256": "afe0392849044350b64174a04058d47f6826aadcd589f189978c59bb9b528f74",
+   "product": {
+    "shop": "iSolved IT Solutions",
+    "shop_id": "isolvedit",
+    "title": "LG UltraGear 24G411A-B 24\" Full HD 144Hz Gaming Monitor | 24G411A-B",
+    "url": "https://isolvedit.me/products/lg-ultragear-24g411a-b-24-144hz-monitor",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:08:24+00:00",
+    "variants": [
+     {
+      "variant_id": "68529016176751",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "114.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "24G411A-B",
+      "url": "https://isolvedit.me/products/lg-ultragear-24g411a-b-24-144hz-monitor?variant=68529016176751"
+     }
+    ],
+    "description": "✅ Available – delivery within 24 hours anywhere in LebanonThe LG UltraGear 24G411A-B is a brand-new 24\" Full HD 1920x1080 gaming monitor with a 144Hz (OC) refresh rate and 1ms response time. G-Sync compatible. Ideal for gaming and fast-paced action.LG UltraGear 24G411A-B – Specifications Model LG UltraGear 24G411A-B — 24G411A-B Screen size 24\" Resolution Full HD 1920x1080 Refresh rate 144Hz (OC) Panel IPS Response time 1ms Ports DisplayPort, HDMI Features G-Sync compatible Warranty Official distributor warranty Why buy from iSolved IT Brand-new, original sealed unit Official warranty Delivery within 24 hours anywhere in Lebanon, or pick up from our shop in Bourj Hammoud, Beirut Questions? WhatsApp us on +961 70 611 637 FAQWhat is the price of the LG UltraGear 24G411A-B in Lebanon?$114 at iSolved IT.",
+    "extra": {
+     "tags": [
+      "144Hz",
+      "24\" Monitor",
+      "24G411A-B",
+      "Gaming",
+      "Gaming Monitor",
+      "ibc",
+      "isolvedit",
+      "LG",
+      "LG Lebanon",
+      "Monitors",
+      "New",
+      "seo-title"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/lg-24-ultragear-fhd-180hz-amd-freesync-hdr10-gaming-monitor",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T21:08:24+00:00",
+   "sha256": "f2be34ba7850869b0ef05be403fbf40ee2afacede31c055c1e3331c9fb00be33",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "LG 24” UltraGear™ FHD 180Hz AMD FreeSync™ HDR10 Gaming Monitor 24GS50F-B",
+    "url": "https://mobileleb.com/products/lg-24-ultragear-fhd-180hz-amd-freesync-hdr10-gaming-monitor",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:08:24+00:00",
+    "variants": [
+     {
+      "variant_id": "50549940224132",
+      "title": "Black / Brand New / 1 Year",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "150.00",
+      "compare_at": "180.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "24GS50F-B",
+      "url": "https://mobileleb.com/products/lg-24-ultragear-fhd-180hz-amd-freesync-hdr10-gaming-monitor?variant=50549940224132",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "24\" FHD (1920 x 1080) Display 180Hz Refresh Rate with 1ms MBR AMD FreeSync™, Black Stabilizer, Crosshair, FPS Counter, and DAS OnScreen Control for Gaming & User Defined Key 3-Side Virtually Borderless Design HDMI, DisplayPort, and H/P Out",
+    "extra": {
+     "tags": [
+      "Computer Monitors",
+      "lg monitors",
+      "monitors menu tag"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://www.macrotronics.net/products/lg-24-inch-fhd-180hz-ultra-gear-monitor-lg-24gs50f-b",
+   "shop_id": "macrotronics",
+   "observed_at": "2026-12-01T21:08:25+00:00",
+   "sha256": "746bd146948bf3d37ae3036c3441beb0b22c0eaa9c898e28203ba5d8ab3bf173",
+   "product": {
+    "shop": "Macrotronics",
+    "shop_id": "macrotronics",
+    "title": "LG 24-inch FHD 180Hz Ultra Gear Gaming Monitor LG-24GS50F-B",
+    "url": "https://www.macrotronics.net/products/lg-24-inch-fhd-180hz-ultra-gear-monitor-lg-24gs50f-b",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:08:25+00:00",
+    "variants": [
+     {
+      "variant_id": "53467270873377",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "153.18",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "1007872",
+      "url": "https://www.macrotronics.net/products/lg-24-inch-fhd-180hz-ultra-gear-monitor-lg-24gs50f-b?variant=53467270873377"
+     }
+    ],
+    "description": "Screen Size: 24 inches (23.7\" diagonal) Panel Type: VA LCD Resolution: FHD (1920 x 1080) Aspect Ratio: 16:9 Refresh Rate: 180Hz Response Time: 5ms (GtG), 1ms Motion Blur Reduction (MBR) Brightness: 250 cd/m² (typical) Contrast Ratio: 3000:1 (typical) Color Gamut: NTSC 72% (CIE1931) Viewing Angle: 178° horizontal and vertical",
+    "extra": {
+     "tags": [
+      "Gaming",
+      "Warranty: 1-year"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch",
+   "shop_id": "electroslab",
+   "observed_at": "2026-12-01T21:08:25+00:00",
+   "sha256": "d61daf05d832cfa10a20bb5358d3eb86f0ed1514e6fd8b00aba911cdbbec2a25",
+   "product": {
+    "shop": "Electroslab",
+    "shop_id": "electroslab",
+    "title": "Brand New MINIFIRE MF24X3 24-Inch Monitor | FHD IPS | 100Hz | HDMI & USB-C",
+    "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:08:25+00:00",
+    "variants": [
+     {
+      "variant_id": "47419537817767",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "90.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "01-1-1-4252.001",
+      "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch?variant=47419537817767"
+     }
+    ],
+    "description": "The Brand New MINIFIRE MF24X3 24-Inch Monitor combines a sharp Full HD IPS display with a smooth 100Hz refresh rate, making it a versatile choice for work, study, entertainment, and everyday computing. The IPS panel provides consistent image quality and wide viewing angles for a comfortable desktop experience. Featuring both HDMI and USB-C connectivity, the MF24X3 offers flexible connection options for compatible laptops, desktop computers, and other devices. Its compact 24-inch size makes it especially suitable for home offices, study spaces, professional workstations, and multimedia setups. Key Features Brand: MINIFIRE Model: MF24X3 Condition: Brand New Product: Monitor Screen Size: 24 inches Resolution: Full HD (FHD) Panel Type: IPS Refresh Rate: 100Hz Connectivity: HDMI & USB-C Smooth 100Hz visual performance IPS technology for wide viewing angles Clear Full HD image quality Compact size for desktop workspaces Suitable for work, study, multimedia, and casual gaming Compatible with supported laptops and desktop computers Why Choose This Product? 24-inch Full HD IPS display Smooth 100Hz refresh rate USB-C connectivity for compatible devices HDMI support for flexible connections IPS panel for consistent visuals and viewing angles Excellent size for home and office desks Brand New condition"
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/samsung-24-ips-essential-monitor-s3-100hz-d-sub-hdmi-fhd-ls24d300gamxue",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T21:08:24+00:00",
+   "sha256": "76a4a23095da95a27e7d39f017d6c051b24e1c1fc3508bc5b25894b775f4e045",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Samsung 24\" IPS Essential Monitor S3 100Hz D-Sub, HDMI FHD - LS24D300GAMXUE",
+    "url": "https://mobileleb.com/products/samsung-24-ips-essential-monitor-s3-100hz-d-sub-hdmi-fhd-ls24d300gamxue",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:08:24+00:00",
+    "variants": [
+     {
+      "variant_id": "50549896708228",
+      "title": "Brand New / 1 Year",
+      "options": {
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "99.00",
+      "compare_at": "106.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "LS24D300GAMXUE",
+      "url": "https://mobileleb.com/products/samsung-24-ips-essential-monitor-s3-100hz-d-sub-hdmi-fhd-ls24d300gamxue?variant=50549896708228",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Screen Size: 24 inches Resolution: Full HD (1920 x 1080) Panel Type: IPS Refresh Rate: 100Hz Response Time: 5ms (GTG) Contrast Ratio: 1000:1 Brightness: 250 cd/m² Viewing Angle: 178° (H/V) Connectivity: HDMI 1.4, VGA (D-Sub) Features: Eye Saver Mode, Flicker-Free technology",
+    "extra": {
+     "tags": [
+      "Computer Monitors",
+      "monitors menu tag",
+      "new product",
+      "Samsung Monitors"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/viewsonic-va2432-h-w-2-24-fhd-100hz-ips-monitor-white",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T21:08:25+00:00",
+   "sha256": "4b23f624b97fcb93491a98a81891ff5ce498e428629a850e5f8c887da0a711ae",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "ViewSonic VA2432-H-W-2 24\" FHD 100Hz IPS Monitor (White)",
+    "url": "https://gadgetlb.com/products/viewsonic-va2432-h-w-2-24-fhd-100hz-ips-monitor-white",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:08:25+00:00",
+    "variants": [
+     {
+      "variant_id": "67328536838515",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "105.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "VA2432-H-W-2",
+      "url": "https://gadgetlb.com/products/viewsonic-va2432-h-w-2-24-fhd-100hz-ips-monitor-white?variant=67328536838515"
+     }
+    ],
+    "description": "A Clean White 100Hz IPS Monitor for Modern DesksThe ViewSonic VA2432-H-W-2 pairs a white, three-side frameless design with a 24-inch (23.8-inch viewable) SuperClear IPS panel at Full HD 1920 x 1080. It brightens up any home office or study corner, and the 104% sRGB colour coverage with a 1,300:1 contrast ratio gives photos, videos and documents vivid, natural colour from every angle.A 100Hz refresh rate with variable refresh rate support keeps motion smooth and tear-free, and the 1ms MPRT response time handles casual gaming and fast scrolling with ease. ViewSonic's Eye ProTech combines a flicker-free backlight with a low blue light mode for comfortable all-day viewing.HDMI 1.4 and VGA inputs cover both new and older computers, the slim panel measures under 36 mm deep without its stand, and a 75 x 75 mm VESA mount lets you move it to an arm. Power use is low at around 19W typical.Key Features White Frameless Design: Three-side borderless styling that suits modern spaces. 100Hz with VRR: Smooth, tear-free motion for work and play. 1ms MPRT: Crisp motion with minimal blur. SuperClear IPS: 104% sRGB colour and 178° viewing angles. Eye ProTech: Flicker-free backlight with low blue light mode. HDMI + VGA: Connects to modern and legacy PCs. Specifications Screen Size: 24 inches (23.8\" viewable) Resolution: 1920 x 1080 (Full HD) @ 100Hz Panel: SuperClear IPS, anti-glare, 3H hard coating Brightness: 250 cd/m² (typical) Contrast Ratio: 1,300:1 (typical), 50M:1 dynamic Response Time: 1m",
+    "extra": {
+     "tags": [
+      "Business Monitor",
+      "Full HD Monitor",
+      "ViewSonic",
+      "White Monitor"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://sbeitycomputer.com/product/lg-monitor-24mr400-b-24/",
+   "shop_id": "sbeity",
+   "observed_at": "2026-12-01T21:08:32+00:00",
+   "sha256": "23bc1041da693c88fc4b26700b06783ff47f75e02ce1d1e8ac0755d53d48dc65",
+   "product": {
+    "shop": "Sbeity Computer",
+    "shop_id": "sbeity",
+    "title": "LG MONITOR 24MR400-B -24″",
+    "url": "https://sbeitycomputer.com/product/lg-monitor-24mr400-b-24/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T21:08:32+00:00",
+    "variants": [
+     {
+      "variant_id": "6577",
+      "title": "LG MONITOR 24MR400-B -24″",
+      "options": {},
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "<span>Out of stock</span>",
+      "sku": "0043",
+      "url": "https://sbeitycomputer.com/product/lg-monitor-24mr400-b-24/"
+     }
+    ],
+    "description": "LG MONITOR 24MR400-B -24″\nBRAND: LG\nMODEL NUMBER: 24MR400-B\nSIZE: 24″\nRESOLUTION: FULL HD 1920 x 1080\nRESPONSE TIME: 5MS\nREFRESH RATE: 100HZ\nPORTS: 2xHDMI – 1xVGA\nPANEL TYPE: IPS\nOTHER: FRAMELESS – BLACK"
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://www.macrotronics.net/products/lg-u4-24-inch-fhd-120hz-monitor-lg-24u411a-b",
+   "shop_id": "macrotronics",
+   "observed_at": "2026-12-01T21:08:25+00:00",
+   "sha256": "746bd146948bf3d37ae3036c3441beb0b22c0eaa9c898e28203ba5d8ab3bf173",
+   "product": {
+    "shop": "Macrotronics",
+    "shop_id": "macrotronics",
+    "title": "LG 24-inch FHD 120Hz Business Monitor With Slim Stand LG-24U411A-B",
+    "url": "https://www.macrotronics.net/products/lg-u4-24-inch-fhd-120hz-monitor-lg-24u411a-b",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:08:25+00:00",
+    "variants": [
+     {
+      "variant_id": "53467323040033",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "105.45",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "1007871",
+      "url": "https://www.macrotronics.net/products/lg-u4-24-inch-fhd-120hz-monitor-lg-24u411a-b?variant=53467323040033"
+     }
+    ],
+    "description": "Screen Size: 23.8 inches Panel Type: IPS Resolution: Full HD (1920 × 1080) Refresh Rate: 120Hz max Response Time: 5ms (GtG) / 1ms Motion Blur Reduction (MBR) Brightness: 250 cd/m² (typical) Contrast Ratio: 1500:1 (typical) Color Gamut: 99% sRGB (CIE1931) Viewing Angle: 178° horizontal and vertical Software: LG Switch app support (for screen splitting and layout customization)",
+    "extra": {
+     "tags": [
+      "Warranty: 1-year"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://phonefinity.net/products/lg-24%e2%80%b3-100hz-monitor-24mr400/",
+   "shop_id": "phonefinity",
+   "observed_at": "2026-12-01T21:08:54+00:00",
+   "sha256": "2ad07bb500cd84ad9cae237e4fb784cc75f702feb249a7a61c6bed293bcb14a8",
+   "product": {
+    "shop": "Phonefinity",
+    "shop_id": "phonefinity",
+    "title": "LG 24-inch 100Hz Monitor | 24MR400 Price in Lebanon - Phonefinity",
+    "url": "https://phonefinity.net/products/lg-24%e2%80%b3-100hz-monitor-24mr400/",
+    "vendor": "LG",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T21:08:54+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "LG 24-inch 100Hz Monitor | 24MR400",
+      "options": {},
+      "price": null,
+      "compare_at": null,
+      "currency": null,
+      "available": false,
+      "stock_text": "OutOfStock",
+      "sku": null,
+      "url": "https://phonefinity.net/products/lg-24%e2%80%b3-100hz-monitor-24mr400/"
+     }
+    ],
+    "description": "24\" FHD (1920 x 1080) IPS Display\r\n \t100Hz Refresh Rate &amp; AMD FreeSync\r\n \tDynamic Action Sync &amp; Black Stabilizer\r\n \tReader Mode &amp; Flicker Safe"
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://phonefinity.net/products/lg-24%e2%80%b3-100hz-monitor-24mr400/",
+   "shop_id": "phonefinity",
+   "observed_at": "2026-12-01T21:09:22+00:00",
+   "sha256": "64b5a3d4d3bf092a88f72a1d6c9ad17c085658d816b52bba7d84bc9bfdd4598b",
+   "excerpt": "LG 24-inch 100Hz Monitor | 24MR400 Price in Lebanon - Phonefinity\nSkip to content\n[email protected]\nOnline Only | Cash on Delivery\nOnline Only | Cash on Delivery\nSearch for:\nLogin / Register\nCart\n0\nNo products in the cart.\nReturn to shop\nSearch for:\n0\nCart\nNo products in the cart.\nReturn to shop\nPhones\nTablets\nApple iPads\nAndroid Tablets\nAmazon Kindles\nMacbooks\nSmart\nSmart Watches & Bands\nSmart Scales\nSmart Display\nAudio\nEarphones\nHeadphones\nSpeakers\nMicrophones\nMedia Streaming\nGaming\nPlayStation\nNintendo Switch\nNetworking\nCameras\nAccessories\nCables\nChargers & Power Banks\nMobile & Tablet Covers\nMobile Accessories\nComputer Accessories\nSleeves, Carrying Cases & Backpacks\nUSB Hubs\nPRELOVED\nHome / Computer Accessories\nLG 24-inch 100Hz Monitor | 24MR400\n$106\n24″ FHD (1920 x 1080) IPS Display\n100Hz Refresh Rate & AMD FreeSync\nDynamic Action Sync & Black Stabilizer\nReader Mode & Flicker Safe\nOut of stock\nJoin the waitlist to be emailed when this product becomes available\nDismiss notification\nEnter your email address to join the waitlist for this product\nJoin Waitlist\nCategory: Computer Accessories\nBrand: LG\nDescription\nLooking to enhance your gaming setup? The LG 24″ 100Hz Monitor 24MR400 is your go-to solution. Boasting a 100Hz refresh rate, it ensures buttery-smooth gameplay, free from annoying screen tearing.\nFirst and foremost, let’s talk about performance. With its high refresh rate, this monitor delivers ultra-responsive gaming experiences, providing a competitive edge in fast",
+   "quoted": []
+  }
+ ],
+ "searches": [
+  {
+   "query": "LG 24MR400-B",
+   "seconds": 9.01,
+   "local_s": 0.0,
+   "slowest_live": [
+    [
+     "dr_pc",
+     6.5
+    ],
+    [
+     "afif_itani",
+     4.12
+    ],
+    [
+     "tech_zone",
+     3.94
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 29,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "beirutic": "ROBOTS",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "isolvedit",
+     "title": "LG UltraGear 24G411A-B 24\" Full HD 144Hz Gaming Monitor | 24G411A-B",
+     "price": "114.00",
+     "url": "https://isolvedit.me/products/lg-ultragear-24g411a-b-24-144hz-monitor"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "LG 24” UltraGear™ FHD 180Hz AMD FreeSync™ HDR10 Gaming Monitor 24GS50F-B",
+     "price": "150.00",
+     "url": "https://mobileleb.com/products/lg-24-ultragear-fhd-180hz-amd-freesync-hdr10-gaming-monitor"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "LG 24-inch FHD 180Hz Ultra Gear Gaming Monitor LG-24GS50F-B",
+     "price": "153.18",
+     "url": "https://www.macrotronics.net/products/lg-24-inch-fhd-180hz-ultra-gear-monitor-lg-24gs50f-b"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "LG UltraGear 24\" FHD 180Hz Gaming Monitor (24GS50F-B)",
+     "price": "155.00",
+     "url": "https://isolvedit.me/products/lg-ultragear-24-fhd-180hz-gaming-monitor-24gs50f-b"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "LG 24-inch FHD 120Hz Business Monitor With Slim Stand LG-24U411A-B",
+     "price": "105.45",
+     "url": "https://www.macrotronics.net/products/lg-u4-24-inch-fhd-120hz-monitor-lg-24u411a-b"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "LG UltraGear 24\" Full HD IPS Gaming Monitor 180Hz",
+     "price": "190.00",
+     "url": "https://gadgetlb.com/products/lg-ultragear-24-full-hd-ips-gaming-monitor-180hz"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LG Washer + Dryer 9/5 Kg Front Load 1400RPM Black Steel",
+     "price": "799.00",
+     "url": "https://abedtahan.com/products/lg-washer-dryer-9-5-kg-front-load-1400rpm-black-steel"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LG 25 Cft Refrigerator 2 Doors Stainles Steel",
+     "price": "899.00",
+     "url": "https://abedtahan.com/products/lg-25-cft-refrigerator-2-doors-stainless-steel"
+    }
+   ]
+  },
+  {
+   "query": "LG 24MR400",
+   "seconds": 9.03,
+   "local_s": 0.01,
+   "slowest_live": [
+    [
+     "drs_vision",
+     6.36
+    ],
+    [
+     "dr_pc",
+     5.56
+    ],
+    [
+     "tech_zone",
+     3.98
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 29,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "isolvedit",
+     "title": "LG UltraGear 24G411A-B 24\" Full HD 144Hz Gaming Monitor | 24G411A-B",
+     "price": "114.00",
+     "url": "https://isolvedit.me/products/lg-ultragear-24g411a-b-24-144hz-monitor"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "LG 24” UltraGear™ FHD 180Hz AMD FreeSync™ HDR10 Gaming Monitor 24GS50F-B",
+     "price": "150.00",
+     "url": "https://mobileleb.com/products/lg-24-ultragear-fhd-180hz-amd-freesync-hdr10-gaming-monitor"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LG Washer 13Kg Top Load Inverter Silver",
+     "price": "499.00",
+     "url": "https://abedtahan.com/products/lg-washer-13kg-top-load-inverter-silver"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "LG UltraGear 24\" FHD 180Hz Gaming Monitor (24GS50F-B)",
+     "price": "155.00",
+     "url": "https://isolvedit.me/products/lg-ultragear-24-fhd-180hz-gaming-monitor-24gs50f-b"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LG Washer 9Kg Front Load 1400 RPM Vivace White",
+     "price": "569.00",
+     "url": "https://abedtahan.com/products/lg-washer-9kg-front-load-1400-rpm-vivace-white"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LG Washer 11Kg Front Load 1400RPM Silver",
+     "price": "709.00",
+     "url": "https://abedtahan.com/products/lg-washer-11kg-front-load-1400rpm-silver"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LG Washer + Dryer 9/5 Kg Front Load 1400RPM Black Steel",
+     "price": "799.00",
+     "url": "https://abedtahan.com/products/lg-washer-dryer-9-5-kg-front-load-1400rpm-black-steel"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LG Dryer 9kg Dual Inverter Heat Pump Silver",
+     "price": "839.00",
+     "url": "https://abedtahan.com/products/lg-dryer-9kg-dual-inverter-heat-pump-silver"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "LG 25 Cft Refrigerator 2 Doors Stainles Steel",
+     "price": "899.00",
+     "url": "https://abedtahan.com/products/lg-25-cft-refrigerator-2-doors-stainless-steel"
+    }
+   ]
+  },
+  {
+   "query": "24MR400-B",
+   "seconds": 9.03,
+   "local_s": 0.01,
+   "slowest_live": [
+    [
+     "dr_pc",
+     6.11
+    ],
+    [
+     "tech_zone",
+     4.22
+    ],
+    [
+     "karizma",
+     4.12
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 29,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "beirutic": "ROBOTS",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "sbeity",
+     "title": "LG MONITOR 24MR400-B -24″",
+     "price": null,
+     "url": "https://sbeitycomputer.com/product/lg-monitor-24mr400-b-24/"
+    }
+   ]
+  },
+  {
+   "query": "LG 24 IPS 100Hz",
+   "seconds": 9.08,
+   "local_s": 0.01,
+   "slowest_live": [
+    [
+     "dr_pc",
+     5.8
+    ],
+    [
+     "tech_zone",
+     4.12
+    ],
+    [
+     "drs_vision",
+     3.86
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 29,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "beirutic": "ROBOTS",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "electroslab",
+     "title": "Brand New MINIFIRE MF24X3 24-Inch Monitor | FHD IPS | 100Hz | HDMI & USB-C",
+     "price": "90.00",
+     "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung 24\" IPS Essential Monitor S3 100Hz D-Sub, HDMI FHD - LS24D300GAMXUE",
+     "price": "99.00",
+     "url": "https://mobileleb.com/products/samsung-24-ips-essential-monitor-s3-100hz-d-sub-hdmi-fhd-ls24d300gamxue"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "ViewSonic VA2432-H-W-2 24\" FHD 100Hz IPS Monitor (White)",
+     "price": "105.00",
+     "url": "https://gadgetlb.com/products/viewsonic-va2432-h-w-2-24-fhd-100hz-ips-monitor-white"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Lenovo ThinkVision S24-4e (24-inch FullHD Monitor, 100Hz, IPS, HDMI/VGA) 64B5KAT",
+     "price": "125.00",
+     "url": "https://outgeeked.net/products/lenovo-thinkvision-s24-4e-64b5kat1eu"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo ThinkVision S24-4e 24\" Full HD 100Hz IPS Monitor | 64B5KAT1EU",
+     "price": "126.00",
+     "url": "https://isolvedit.me/products/lenovo-thinkvision-s24-4e-24-100hz-monitor-64b5kat1eu"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Lenovo ThinkVision S24-4E 64B5KAT1EU 24-inch FHD IPS 100Hz 4ms Business Monitor ",
+     "price": "145.00",
+     "url": "https://laptopsking.com/products/lenovo-thinkvision-s24-4e-64b5kat1eu-24-inch-fhd-ips-100hz-4ms-business-monitor"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Brand New Monitor MINIFIRE 24 inch FHD IPS 100HZ HDMI VGA MF24X3AL",
+     "price": "95.00",
+     "url": "https://electroslab.com/products/brand-new-monitor-minifire-24-inch-fhd-ips-100hz-hdmi-vga-mf24x3al"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Lenovo L24-4e (24-inch FullHD Monitor, 100Hz, IPS, 99% sRGB) 68C2KAC1EU",
+     "price": "130.00",
+     "url": "https://outgeeked.net/products/lenovo-l24-4e-68c2kac1eu"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo L24-4e 24\" Full HD 100Hz IPS Monitor | 68C2KAC1EU",
+     "price": "132.00",
+     "url": "https://isolvedit.me/products/lenovo-l24-4e-24-100hz-monitor-68c2kac1eu"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Dell SE2425HM 24\" Full HD 100Hz IPS Monitor | SE2425HM",
+     "price": "150.00",
+     "url": "https://isolvedit.me/products/dell-se2425hm-24-100hz-monitor-se2425hm"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "LG UltraGear 24\" Full HD IPS Gaming Monitor 180Hz",
+     "price": "190.00",
+     "url": "https://gadgetlb.com/products/lg-ultragear-24-full-hd-ips-gaming-monitor-180hz"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo ThinkVision T24d-30 24\" WUXGA 100Hz IPS Monitor | 63FFMAT1EU",
+     "price": "234.00",
+     "url": "https://isolvedit.me/products/lenovo-thinkvision-t24d-30-24-100hz-monitor-63ffmat1eu"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Lenovo ThinkVision T24d-30 63FFMAT1EU 24\" WUXGA 100Hz Ergonomic IPS Monitor  (Ne",
+     "price": "245.00",
+     "url": "https://laptopsking.com/products/lenovo-thinkvision-t24d-30-63ffmat1eu-24-wuxga-100hz-ergonomic-ips-monitor-new"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG LED 24\" 100HZ - MONITOR",
+     "price": "100.00",
+     "url": "https://abedtahan.com/products/samsung-led-24-100hz-monitor"
+    },
+    {
+     "shop": "gamers_stop_lb",
+     "title": "KOORUI G2411P 24\" Fast IPS 200Hz FHD HDR400 Display Gaming Monitor",
+     "price": "120.00",
+     "url": "https://www.gamers-stop.com/products/koorui-g2411p-24-fast-ips-200hz-fhd-hdr400-display-gaming-monitor"
+    }
+   ]
+  },
+  {
+   "query": "24MR400B",
+   "seconds": 6.17,
+   "local_s": 0.0,
+   "slowest_live": [
+    [
+     "dr_pc",
+     6.02
+    ],
+    [
+     "tech_zone",
+     4.34
+    ],
+    [
+     "ifixlb",
+     4.03
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 30,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": []
+  },
+  {
+   "query": "24MR400",
+   "seconds": 7.09,
+   "local_s": 0.0,
+   "slowest_live": [
+    [
+     "drs_vision",
+     5.73
+    ],
+    [
+     "dr_pc",
+     5.12
+    ],
+    [
+     "m2",
+     4.55
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 30,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "phonefinity",
+     "title": "LG 24-inch 100Hz Monitor | 24MR400",
+     "price": "106.00",
+     "url": "https://phonefinity.net/products/lg-24%e2%80%b3-100hz-monitor-24mr400/"
+    },
+    {
+     "shop": "sbeity",
+     "title": "LG MONITOR 24MR400-B -24″",
+     "price": null,
+     "url": "https://sbeitycomputer.com/product/lg-monitor-24mr400-b-24/"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": null,
+  "pinned_run": null,
+  "runs": [],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T21:09:55+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "macrotronics": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istyle_lebanon": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istore_plus": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "outgeeked": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "wincell": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobileleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "jak_computer": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "isolvedit": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "karizma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "electroslab": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "classic_phones": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "corex": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "beytech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "tech_zone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "m2": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "compuone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mediatech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "ifixlb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "najem_star": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "souq_961": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "microcity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itworks": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itpromax": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "lebanon_stores": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "martix": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "zaytoun": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "safa": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "compuline": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "primeleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "dr_pc": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "as_store": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "afif_itani": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "expert_mobile": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "laptops_king": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gadget_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamers_stop_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "adkom": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "drs_vision": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobile_x": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   }
+  },
+  "no_fresh": [
+   "abed_tahan",
+   "adkom",
+   "afif_itani",
+   "as_store",
+   "beirutic",
+   "beytech",
+   "classic_phones",
+   "compuline",
+   "compuone",
+   "corex",
+   "dr_pc",
+   "drs_vision",
+   "electroslab",
+   "expert_mobile",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "gamma",
+   "ifixlb",
+   "isolvedit",
+   "istore_plus",
+   "istyle_lebanon",
+   "itpromax",
+   "itworks",
+   "jak_computer",
+   "karizma",
+   "kaystore",
+   "laptops_king",
+   "lebanon_stores",
+   "m2",
+   "macrotronics",
+   "martix",
+   "mediatech",
+   "microcity",
+   "mobile_x",
+   "mobileleb",
+   "mt_store_xiaomi",
+   "najem_star",
+   "outgeeked",
+   "phonefinity",
+   "primeleb",
+   "safa",
+   "sbeity",
+   "souq_961",
+   "tech_zone",
+   "technodel",
+   "wincell",
+   "zaytoun"
+  ],
+  "trial_skipped": [
+   "bms_samsung_lebanon",
+   "buyrouth",
+   "cinegear",
+   "fawtech",
+   "game_bros_lb",
+   "gametricks",
+   "global_tech",
+   "hamdan_electronics",
+   "house_of_excellence",
+   "mtech",
+   "payless_photo",
+   "pc_station_lb",
+   "phonehub",
+   "sabbagh_tech_shop",
+   "spex"
+  ],
+  "snapshot": {
+   "action": "failed",
+   "reason": "no local catalogue",
+   "error": "TECHSCOUT_CATALOG_URL is not set",
+   "run_id": null
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [
+  {
+   "url": "https://www.pixelzones.com/products/lg-24mr400-b-24-fhd-3-side-borderless-ips-100hz-monitor-with-freesync",
+   "host": "www.pixelzones.com",
+   "outside_directory": true,
+   "status": "failed",
+   "obs": null,
+   "error": "RATE_LIMITED"
+  }
+ ],
+ "directory_candidates": [
+  "www.pixelzones.com"
+ ],
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue"
+}
