@@ -286,7 +286,7 @@ class DemoPageTests(unittest.TestCase):
         page = self.client().get('/').text
         for token in ('--accent:#315ef5', '--bg:#14161b', 'prefers-color-scheme:dark', 'M20 34L44 19L35 43L29 35Z',
                       'name="design" value="A" checked', 'name="design" value="C"',
-                      '<h1>Find the right tech.<span>Compare verified prices from Lebanese retailers.</span></h1>',
+                      'Find better tech.</h1>', 'Compare verified prices from Lebanese retailers.',
                       "Prices are the shops' listed prices, before VAT and delivery.",
                       "Answer in a full sentence, e.g. 'Used is fine, up to $40'"):
             self.assertIn(token, page)
