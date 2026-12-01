@@ -1,16 +1,18 @@
 """The shop admission contract (#310): synthetic shops only, no retailer is contacted.
 
 Covers the contract checks (Lebanese and non-Lebanese shops, a marketplace, a robots-blocked listing, a page
-that tries to instruct the checker), the CI check on registry changes, the trial flag and the spot-check.
+that tries to instruct the checker), the CI check on registry changes and the trial flag (a clean first read;
+no spot-check since 1 Dec 2026).
 """
 from __future__ import annotations
 
 import copy
-from decimal import Decimal
+import io
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest import mock
 
 import httpx2
 
@@ -398,33 +400,40 @@ class CiCheckTests(Base):
         problems = self.check(self.base + [dict(self.entry, origin='https://imposter.example')])
         self.assertTrue(any('evidence record is for' in p for p in problems), problems)
 
-    def test_going_live_needs_a_passing_first_read_and_spot_check(self):
+    def test_going_live_needs_only_a_passing_first_read(self):   # #310: no spot-check since 1 Dec 2026
         record = self.collect(Site())
         adm.write_record(record, self.folder)
         self.base = self.base + [self.entry]
         live = [self.base[0], dict(self.entry, trial=False)]
-        self.assertEqual(2, len(self.check(live)))
-        good_read = dict(status='ok', priced_by_category=dict(phones=20), passed=True)
-        matching = [dict(url=f'u{i}', match=True) for i in range(18)]
-        record['trial'] = dict(first_read=good_read, spot_check=dict(passed=False, results=matching[:10]))
-        adm.write_record(record, self.folder)
-        self.assertEqual(1, len(self.check(live)))
-        record['trial']['spot_check'] = dict(passed=True, results=matching)
+        problems = self.check(live)
+        self.assertEqual(1, len(problems), problems)
+        self.assertIn('without a passing first full read', problems[0])
+        record['trial'] = dict(first_read=dict(status='ok', priced_by_category=dict(phones=20), passed=True))
         adm.write_record(record, self.folder)
         self.assertEqual([], self.check(live))
+        # A failing spot-check left in an older record no longer blocks the shop.
+        record['trial']['spot_check'] = dict(passed=False, results=[dict(url='u', match=False)])
+        adm.write_record(record, self.folder)
+        self.assertEqual([], self.check(live))
+
+    def test_a_finished_first_read_below_the_product_rule_does_not_go_live(self):
+        record = self.collect(Site())
+        self.base = self.base + [self.entry]
+        record['trial'] = dict(first_read=dict(status='rate_limited', priced_by_category=dict(phones=20)))
+        adm.write_record(record, self.folder)
+        self.assertEqual(1, len(self.check([self.base[0], dict(self.entry, trial=False)])))
 
     def test_going_live_rederives_the_trial_results_instead_of_trusting_passed(self):   # #402
         record = self.collect(Site())
         self.base = self.base + [self.entry]
         live = [self.base[0], dict(self.entry, trial=False)]
-        # "passed": true with one page spot-checked, or a first read whose phones are all stray items, fails.
+        # "passed": true on a first read whose counts miss the per-category rule fails.
         record['trial'] = dict(first_read=dict(status='ok', passed=True, priced_by_category=dict(phones=4, audio=4,
-                                                                                             tablets=4)),
-                               spot_check=dict(passed=True, results=[dict(url='u', match=True)]))
+                                                                                             tablets=4)))
         adm.write_record(record, self.folder)
         problems = self.check(live)
-        self.assertEqual(2, len(problems), problems)
-        self.assertTrue(any('at least 15 pages' in p for p in problems), problems)
+        self.assertEqual(1, len(problems), problems)
+        self.assertIn('first full read', problems[0])
 
     def test_a_team_approval_waives_only_waivable_checks(self):
         site = Site(pages={'/pages/delivery': '<html><body>Fast shipping!</body></html>'})
@@ -1028,8 +1037,7 @@ class ProcessTests(Base):
             adm.write_record(dict(shop_id='old_trial', checked_at='2026-11-01T10:00:00Z'), folder)
             adm.write_record(dict(shop_id='new_trial', checked_at='2026-11-28T10:00:00Z'), folder)
             done = dict(shop_id='done_trial', checked_at='2026-11-01T10:00:00Z', trial=dict(
-                first_read=dict(status='ok', priced_by_category=dict(phones=20)),
-                spot_check=dict(results=[dict(url=f'u{i}', match=True) for i in range(15)])))
+                first_read=dict(status='ok', priced_by_category=dict(phones=20))))
             adm.write_record(done, folder)
             registry = [dict(shop_id=s, trial=True) for s in ('old_trial', 'new_trial', 'done_trial')]
             registry.append(dict(shop_id='live', trial=False))
@@ -1141,40 +1149,6 @@ class TrialFlagTests(unittest.TestCase):
 class TrialReadTests(unittest.TestCase):
     ROW = dict(url='https://shop.example/products/a', title='Galaxy A55 phone', price='299.00', available=True)
 
-    def test_compare_page_matches_lowest_price_and_any_stock(self):
-        self.assertTrue(adm.compare_page(self.ROW, [Decimal('349.00'), Decimal('299.00')], [False, True])['match'])
-        self.assertFalse(adm.compare_page(self.ROW, [Decimal('289.00')], [True])['match'])
-        self.assertFalse(adm.compare_page(self.ROW, [Decimal('299.00')], [False])['match'])
-
-    def test_an_unknown_is_never_a_match(self):
-        self.assertFalse(adm.compare_page(self.ROW, [], [True])['match'])
-        self.assertFalse(adm.compare_page(self.ROW, [Decimal('299.00')], [None])['match'])
-        self.assertFalse(adm.compare_page(dict(self.ROW, available=None), [Decimal('299.00')], [True])['match'])
-
-    def test_spot_check_samples_priced_rows_and_applies_the_threshold(self):
-        rows = [dict(self.ROW, url=f'https://shop.example/products/p{i}') for i in range(30)]
-        rows.append(dict(self.ROW, url='https://shop.example/products/unpriced', price=None))
-        seen = []
-
-        def reader(url):
-            seen.append(url)
-            return ([Decimal('299.00')], [True]) if not url.endswith(('p1', 'p2', 'p3')) else ([Decimal('1')], [True])
-        result = adm.spot_check(None, None, rows, pages=20, seed=7, reader=reader)
-        self.assertEqual(20, len(seen))
-        self.assertNotIn('https://shop.example/products/unpriced', seen)
-        self.assertEqual(result['matched'] >= 18, result['passed'])
-
-        def drifting(url):
-            return [Decimal('250.00')], [True]
-        self.assertFalse(adm.spot_check(None, None, rows, pages=20, seed=7, reader=drifting)['passed'])
-
-    def test_spot_check_with_failed_reads_needs_enough_pages_compared(self):
-        results = [dict(url=f'u{i}', error='HTTP_5XX', match=False) for i in range(10)]
-        results += [dict(url=f'v{i}', match=True) for i in range(10)]
-        self.assertFalse(adm.spot_verdict(results)['passed'])
-        results += [dict(url=f'w{i}', match=True) for i in range(5)]
-        self.assertTrue(adm.spot_verdict(results, wanted=25)['passed'])
-
     def test_first_read_needs_an_ok_refresh_and_enough_priced_products(self):
         rows = [dict(self.ROW, url=f'u{i}') for i in range(35)] + [dict(self.ROW, url='x', price=None)]
         self.assertTrue(adm.first_read_check(dict(status='ok'), rows)['passed'])
@@ -1194,10 +1168,11 @@ class TrialReadTests(unittest.TestCase):
         self.assertTrue(adm.first_read_check(dict(status='ok'), two)['passed'])
         self.assertFalse(adm.first_read_check(dict(status='ok'), rows('Galaxy A phone', 20, price='0'))['passed'])
 
-    def test_spot_check_needs_15_pages_whatever_was_asked(self):   # #402: --pages 1 used to pass
-        self.assertFalse(adm.spot_verdict([dict(url='u', match=True)], wanted=1)['passed'])
-        self.assertTrue(adm.spot_verdict([dict(url=f'u{i}', match=True) for i in range(15)], wanted=1)['passed'])
-        self.assertEqual(2, adm.main(['spot-check', 'anything', '--pages', '1']))
+
+    def test_there_is_no_spot_check_command(self):
+        with mock.patch('sys.stderr', new=io.StringIO()):
+            self.assertEqual(2, adm.main(['spot-check', 'anything']))
+        self.assertFalse(hasattr(adm, 'spot_verdict'))
 
 
 if __name__ == '__main__':

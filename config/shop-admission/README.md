@@ -87,7 +87,6 @@ python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenanc
 python -m app.scout.admission decide <shop_id> ...
 python -m app.scout.admission ci --base origin/main [--live]
 python -m app.scout.admission first-read <shop_id> --report <refresh output .jsonl>
-python -m app.scout.admission spot-check <shop_id> [--pages 20]       # at least 15
 python -m app.scout.admission review-issue <shop_id> ... [--open]      # dry run unless --open
 python -m app.scout.admission recheck [<shop_id> ...] [--out var/shop-recheck]
 python -m app.scout.admission trials
@@ -116,15 +115,16 @@ runs these same steps: it calls `collect` and `decide`, proposes passing shops i
    `products` and `own_stock` can be waived; `own_stock` stays waivable until the curated-marketplace
    question (#402 part 7) is settled after 5 December.
 3. Same-day trial: run the shop's first full read (`python -m app.scout.catalog refresh <shop_id>`, then
-   publish it), record it with `first-read` (the product rule on the priced rows), and a few hours later run
-   `spot-check` (about 20 random catalogue pages read live; at least 15 read and 90% matching in price and
-   stock, whatever `--pages` says). When both pass, a PR sets `"trial": false`; CI re-derives both results
-   from the record (the first read's priced counts and the spot-check's page results) rather than trusting
-   their `passed` flags. The Shop trial workflow runs these steps on the AWS demo server, one shop per run, and
+   publish it), record it with `first-read` (the product rule on the priced rows). When it passes, a PR sets
+   `"trial": false`; CI re-derives the result from the record's priced counts rather than trusting its
+   `passed` flag. There is no live spot-check (decided 1 Dec 2026, #310): the scout never shows a buyer a
+   catalogue price, and every price, stock and condition claim is re-read from the live page during the
+   buyer's search, so a catalogue misread is corrected or dropped at answer time. Spot-check results in
+   older records are kept as history and no longer checked. The Shop trial workflow runs these steps on the AWS demo server, one shop per run, and
 opens the off-trial PR or a `shop-review` issue itself ([server reads](../../docs/server-reads.md), #532).
 
-A shop still on trial 14 days after its evidence was collected, without a passing first read and spot-check,
-is flagged as a warning by the CI check and listed by `trials` (exit 1). Finish its trial or remove it.
+A shop still on trial 14 days after its evidence was collected, without a passing first read, is
+flagged as a warning by the CI check and listed by `trials` (exit 1). Finish its trial or remove it.
 
 Trial shops are read by the catalogue but skipped by buyer search (#305) and not counted as live by the
 evaluation lock (`eval/lock_289.py`). New shops get the standard per-shop request limits in the shared

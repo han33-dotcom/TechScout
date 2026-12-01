@@ -9,7 +9,7 @@ project depends on a laptop.
 
 | Runs on the demo server | Stays on GitHub |
 | --- | --- |
-| trial first reads and spot-checks | the schedules, logs and job summaries |
+| trial first reads | the schedules, logs and job summaries |
 | the nightly read of shops marked `"github_blocked": true` | the nightly read of every other shop, publishing, health checks |
 | discovery's admission reads of candidate shops | searches, directory pages, PRs, `shop-review` issues, CI and the admission check |
 | the catalogue catch-up (#538): first reads and unfinished passes, one shop per job | planning the queue, publishing each shop read, the `catch_up_budget` alert |
@@ -73,21 +73,20 @@ a busy demo (a search running) makes the check refuse the read. Reads run at nig
 Hourly in the Beirut night (20:20-23:20 and 03:20 UTC). Each run takes **one step for one shop**, chosen
 from the shop's evidence record the way CI re-derives it, finishing shops before starting new ones:
 
-1. **Off-trial PR** when the first read passes and a spot-check at least 3 hours later passes (15+ pages
-   read, 90% matching). The PR sets `"trial": false` and carries `trial.first_read` and
-   `trial.spot_check` in the record, which the required `shop-admission` check re-derives. A PR opened by the
+1. **Off-trial PR** as soon as the first full read passes. There is no spot-check (decided 1 Dec 2026, #310):
+   the scout never shows a buyer a catalogue price, and every price, stock and condition claim is re-read
+   from the live page during the buyer's search. The PR sets `"trial": false` and carries `trial.first_read`
+   in the record, which the required `shop-admission` check re-derives. A PR opened by the
    workflow token does not start CI by itself, so the workflow starts CI on the branch
    (`workflow_dispatch`; `ci.yml` accepts it and compares the branch with `origin/main`). The author merges.
-2. **`shop-review` issue** when the trial genuinely failed (a finished first read below the product rule, or
-   a spot-check that read 15+ pages and matched less than 90%), or after 3 tries that could not finish
+2. **`shop-review` issue** when the trial genuinely failed (a finished first read below the product rule), or
+   after 3 tries that could not finish
    (rate limits, time-outs). Reads stopped by the ledger budget or an evaluation lock are not counted as tries.
-3. **Spot-check**: 20 random catalogue pages read live, at least 3 hours after the first read; retried an
-   hour after a try that could not read enough pages.
-4. **First full read** in the catch-up scope, published as its own catalogue run (a failed read is not
+3. **First full read** in the catch-up scope, published as its own catalogue run (a failed read is not
    published), then recorded with `first-read`; retried an hour after a read that did not finish.
 
 The state between runs is the branch `shop-trial/<shop_id>`, which holds the shop's record with its `trial`
-section (`first_read`, `spot_check`, `tries`, `review_issue`). A shop is left alone while an open `shop-review`
+section (`first_read`, `tries`, `review_issue`; a `spot_check` left in an older record is ignored). A shop is left alone while an open `shop-review`
 issue names it, while its off-trial PR is open (or was closed for the branch's current commit), or once the
 workflow has sent it to the team. Shops in the repository variable `SHOP_TRIAL_SKIP` (comma-separated ids)
 are left alone too, e.g. while someone trials them by hand.

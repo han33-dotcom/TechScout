@@ -37,9 +37,9 @@ def first(when, status='ok', counts=GOOD_COUNTS, reason='ok'):
                 priced=40, catalog_run='run-1')
 
 
-def spot(when, matched=20, compared=20, errors=0):
+def old_spot(when, matched=20, compared=20):
+    """A spot-check result as older records hold it (before #310 dropped the step on 1 Dec 2026)."""
     results = [dict(url=f'https://s.example/p{i}', match=i < matched) for i in range(compared)]
-    results += [dict(url=f'https://s.example/e{i}', error='RATE_LIMITED', match=False) for i in range(errors)]
     return dict(checked_at=iso(when), results=results, reason='x')
 
 
@@ -102,49 +102,41 @@ class TrialPlannerTests(unittest.TestCase):
         small = first(NIGHT - timedelta(hours=1), counts=dict(GOOD_COUNTS, phones=6))
         self.assertEqual(self.step(dict(first_read=small)).kind, 'review_issue')
 
-    def test_the_spot_check_comes_three_hours_after_the_first_read(self):
-        self.assertEqual(self.step(dict(first_read=first(NIGHT - timedelta(hours=2)))).kind, 'wait')
-        self.assertEqual(self.step(dict(first_read=first(NIGHT - timedelta(hours=3)))).kind, 'spot_check')
+    def test_a_passing_first_read_goes_straight_to_the_off_trial_pr(self):
+        # No spot-check and no waiting (#310, 1 Dec 2026): a clean first read just now is enough.
+        for ago in (timedelta(minutes=1), timedelta(hours=2), timedelta(days=1)):
+            step = self.step(dict(first_read=first(NIGHT - ago)))
+            self.assertEqual(step.kind, 'open_pr', ago)
+            self.assertIn('first full read passed', step.reason)
 
-    def test_a_passing_spot_check_opens_the_pr(self):
+    def test_the_off_trial_pr_needs_no_read_window(self):
+        late = at('2026-12-02T00:40:00')        # 5 min before the catalogue window: no read would start now
+        self.assertEqual(self.step({}, late).kind, 'wait')
+        self.assertEqual(self.step(dict(first_read=first(late - timedelta(hours=1))), late).kind, 'open_pr')
+
+    def test_a_spot_check_left_in_an_older_record_is_ignored(self):
         f = NIGHT - timedelta(hours=5)
-        trial = dict(first_read=first(f), spot_check=spot(f + timedelta(hours=3, minutes=5)))
-        self.assertEqual(self.step(trial).kind, 'open_pr')
+        failing = old_spot(f + timedelta(hours=3), matched=2, compared=20)
+        self.assertEqual(self.step(dict(first_read=first(f), spot_check=failing)).kind, 'open_pr')
+        small = first(f, counts=dict(GOOD_COUNTS, phones=6))
+        self.assertEqual(self.step(dict(first_read=small, spot_check=old_spot(f))).kind, 'review_issue')
 
-    def test_a_spot_check_before_the_three_hours_does_not_count(self):
-        f = NIGHT - timedelta(hours=5)
-        trial = dict(first_read=first(f), spot_check=spot(f + timedelta(hours=1)))
-        self.assertEqual(self.step(trial).kind, 'spot_check')
-
-    def test_a_spot_check_that_read_enough_pages_but_mismatched_goes_to_the_team(self):
-        f = NIGHT - timedelta(hours=5)
-        trial = dict(first_read=first(f), spot_check=spot(f + timedelta(hours=3), matched=15, compared=20))
-        step = self.step(trial)
-        self.assertEqual(step.kind, 'review_issue')
-        self.assertIn('15 of 20', step.reason)
-
-    def test_a_rate_limited_spot_check_is_retried_after_an_hour_then_sent_to_the_team(self):
-        f = NIGHT - timedelta(hours=6)
-        recent = spot(NIGHT - timedelta(minutes=30), compared=0, errors=20)
-        self.assertEqual(self.step(dict(first_read=first(f), spot_check=recent, tries={'spot_check': 1})).kind,
-                         'wait')
-        older = spot(NIGHT - timedelta(hours=2), compared=3, errors=17)
-        self.assertEqual(self.step(dict(first_read=first(f), spot_check=older, tries={'spot_check': 1})).kind,
-                         'spot_check')
-        self.assertEqual(self.step(dict(first_read=first(f), spot_check=older, tries={'spot_check': 3})).kind,
-                         'review_issue')
+    def test_no_step_is_a_spot_check(self):
+        self.assertNotIn('spot_check', sr.ORDER)
+        self.assertFalse(hasattr(sr, 'SPOT_DELAY'))
+        self.assertFalse(hasattr(sr.adm, 'spot_check'))
 
     def test_one_step_per_run_finishing_shops_first(self):
         entries = [dict(shop_id='a', trial=True), dict(shop_id='b', trial=True), dict(shop_id='c', trial=True),
                    dict(shop_id='d', trial=False), dict(shop_id='e', trial=True, enabled=False)]
         f = NIGHT - timedelta(hours=4)
-        trials = {'a': {}, 'b': dict(first_read=first(f)),
-                  'c': dict(first_read=first(f - timedelta(hours=1)), spot_check=spot(f + timedelta(hours=3)))}
+        trials = {'a': {}, 'b': dict(first_read=first(f, counts=dict(GOOD_COUNTS, phones=6))),
+                  'c': dict(first_read=first(f - timedelta(hours=1)))}
         step, steps = sr.plan_trial(entries, trials, now=NIGHT, busy={})
         self.assertEqual((step.kind, step.shop_id), ('open_pr', 'c'))
         self.assertEqual({s.shop_id for s in steps}, {'a', 'b', 'c'})
         step, _ = sr.plan_trial(entries, trials, now=NIGHT, busy={'c': 'off-trial PR open'})
-        self.assertEqual((step.kind, step.shop_id), ('spot_check', 'b'))
+        self.assertEqual((step.kind, step.shop_id), ('review_issue', 'b'))
         step, _ = sr.plan_trial(entries, trials, now=NIGHT, busy={}, skip={'c', 'b'})
         self.assertEqual((step.kind, step.shop_id), ('first_read', 'a'))
         step, _ = sr.plan_trial(entries, trials, now=NIGHT, busy={}, only='a')
@@ -178,14 +170,18 @@ class TrialPlannerTests(unittest.TestCase):
 
     def test_pr_and_issue_texts_name_the_shop_and_the_evidence(self):
         f = NIGHT - timedelta(hours=5)
-        trial = dict(first_read=first(f), spot_check=spot(f + timedelta(hours=3)))
+        trial = dict(first_read=dict(first(f), read_from='aws-demo'))
         entry = dict(shop_id='spex', name='SPEX', origin='https://spexme.com')
         title, body = sr.pr_text('spex', entry, trial, 'run')
         self.assertIn('spex', title)
-        self.assertIn('20 of 20 matched', body)
+        self.assertIn('`run-1`: 40 rows, 40 priced', body)
+        self.assertIn('on the AWS demo server', body)
+        self.assertIn('There is no spot-check', body)
         self.assertIn('#310', body)
-        title, body = sr.issue_text('spex', entry, trial, 'spot-check: 2 of 20', 'run')
+        self.assertNotIn('on the AWS demo server', sr.pr_text('spex', entry, dict(first_read=first(f)), 'run')[1])
+        title, body = sr.issue_text('spex', entry, trial, 'first full read is below the product rule', 'run')
         self.assertTrue(title.startswith('[shop-review] spexme.com'))
+        self.assertNotIn('spot', body.lower())
 
 
 class FakeGitHub:
@@ -291,20 +287,9 @@ class RunTrialTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(store.calls[-1], ('abandon', 'run-9'))
 
-    def test_the_spot_check_verdict_is_re_derived_not_trusted(self):
-        f = NIGHT - timedelta(hours=4)
+    def test_a_passing_first_read_opens_the_off_trial_pr_from_fresh_main(self):
+        f = NIGHT - timedelta(minutes=30)
         github = FakeGitHub({'spex': 'abc'}, {'spex': dict(first_read=first(f))})
-        claimed = dict(spot(NIGHT, matched=10, compared=20), passed=True)
-        with mock.patch('sys.stdout', new=io.StringIO()):
-            sr.run_trial(live=True, only=None, skip=set(), github=github,
-                         runner=self.runner({'spot.json': json.dumps(claimed)}), now=NIGHT, work=self.tmp)
-        saved = json.loads(github.commits[0]['files']['config/shop-admission/spex.json'])
-        self.assertFalse(saved['trial']['spot_check']['passed'])
-        self.assertTrue(github.commits[0]['exists'])
-
-    def test_a_passing_trial_opens_the_off_trial_pr_from_fresh_main(self):
-        f = NIGHT - timedelta(hours=5)
-        github = FakeGitHub({'spex': 'abc'}, {'spex': dict(first_read=first(f), spot_check=spot(f + timedelta(hours=3)))})
         with mock.patch('sys.stdout', new=io.StringIO()):
             sr.run_trial(live=True, only=None, skip=set(), github=github, runner=None, now=NIGHT, work=self.tmp)
         commit = github.commits[0]
@@ -312,9 +297,9 @@ class RunTrialTests(unittest.TestCase):
         self.assertFalse(json.loads(commit['files']['config/scout-shops.json'])['shops'][0]['trial'])
         self.assertEqual(github.prs_opened[0][0], 'spex')
 
-    def test_a_failed_trial_opens_a_shop_review_issue_and_marks_the_branch(self):
-        f = NIGHT - timedelta(hours=5)
-        trial = dict(first_read=first(f), spot_check=spot(f + timedelta(hours=3), matched=10, compared=20))
+    def test_a_failing_first_read_opens_a_shop_review_issue_and_marks_the_branch(self):
+        f = NIGHT - timedelta(hours=1)
+        trial = dict(first_read=first(f, counts=dict(GOOD_COUNTS, phones=6), reason='below the product rule'))
         github = FakeGitHub({'spex': 'abc'}, {'spex': trial})
         with mock.patch('sys.stdout', new=io.StringIO()):
             sr.run_trial(live=True, only=None, skip=set(), github=github, runner=None, now=NIGHT, work=self.tmp)
@@ -429,15 +414,15 @@ class ServerRunnerTests(unittest.TestCase):
                                poll_s=30, opener=opener or mock.Mock())
 
     def test_a_job_runs_and_its_output_comes_back_in_pieces(self):
-        data = archive({'out/spot.json': json.dumps(dict(ok=1)), 'job.log': 'read 20 pages\n'})
+        data = archive({'out/report.jsonl': json.dumps(dict(ok=1)), 'job.log': 'read 20 pages\n'})
         pieces = [data[i:i + 100] for i in range(0, len(data), 100)]
         answers = [('Success', 'started x'), ('Success', 'running'), ('Success', f'done 0 {len(data)}')]
         answers += [('Success', base64.b64encode(p).decode()) for p in pieces] + [('Success', 'cleaned')]
         aws = FakeAws(answers)
         with mock.patch('sys.stderr', new=io.StringIO()):
-            code = self.runner(aws).run_job(dict(job='spot-check'), seconds=600, out_dir=self.tmp / 'o')
+            code = self.runner(aws).run_job(dict(job='first-read'), seconds=600, out_dir=self.tmp / 'o')
         self.assertEqual(code, 0)
-        self.assertEqual(json.loads((self.tmp / 'o' / 'out' / 'spot.json').read_text()), dict(ok=1))
+        self.assertEqual(json.loads((self.tmp / 'o' / 'out' / 'report.jsonl').read_text()), dict(ok=1))
         self.assertIn('/opt/techscout-read.sh clean', aws.last_command)
 
     def test_the_server_down_is_an_error(self):
