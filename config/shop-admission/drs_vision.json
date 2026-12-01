@@ -143,5 +143,194 @@
    "products"
   ],
   "unclear": []
+ },
+ "trial": {
+  "first_read": {
+   "passed": true,
+   "reason": "refresh ok, 260 rows, 260 priced; priced products by category: laptops 44; 44 in the categories that count (each needs at least 5; the shop needs 15)",
+   "rows": 260,
+   "priced": 260,
+   "priced_in_categories": 44,
+   "priced_by_category": {
+    "phones": 0,
+    "laptops": 44,
+    "tablets": 0,
+    "monitors": 0,
+    "audio": 0
+   },
+   "status": "ok",
+   "checked_at": "2026-12-01T13:57:52Z",
+   "catalog_run": null
+  },
+  "spot_check": {
+   "passed": true,
+   "pages": 20,
+   "compared": 20,
+   "matched": 20,
+   "reason": "20 of 20 pages read match the catalogue (20 sampled; needs 15 read and 90% matching)",
+   "checked_at": "2026-12-01T18:16:20Z",
+   "results": [
+    {
+     "url": "https://drsvision.com/product/lenovo-desktop-neo-50t-13bd002wex-wifi-bt/",
+     "catalogue_price": "780.00",
+     "live_price": "780.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/aoc-27-frameless-27b30h/",
+     "catalogue_price": "115.00",
+     "live_price": "115.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/transcend-2tb-usb-c-a-portable-ssd-esd410c/",
+     "catalogue_price": "449.00",
+     "live_price": "449.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/lenovo-lenovo-ideapad-slim-3-15iph11-83ur007rdp-core-ultra-5-322-16gb-ddr5-512gb-nvme/",
+     "catalogue_price": "799.00",
+     "live_price": "799.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/used-hp-envy-13-intel-core-i7-8565u-16gb-ram-512gb-nvme-ssd-geforce-mx250-2gb/",
+     "catalogue_price": "300.00",
+     "live_price": "300.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/transcend-16gb-ddr5-4800mhz-laptop-memory/",
+     "catalogue_price": "219.00",
+     "live_price": "219.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/verbatim-store-n-go-512gb-usb-c-a-portable-ssd-2/",
+     "catalogue_price": "109.00",
+     "live_price": "109.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/aoc-27g4xe/",
+     "catalogue_price": "215.00",
+     "live_price": "215.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/seagate-enterprise-20tb-3-5-sata-hdd-7200rpm-256mb-cache/",
+     "catalogue_price": "863.00",
+     "live_price": "863.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/transcend-16gb-ddr4-3200mhz-laptop-memory/",
+     "catalogue_price": "161.00",
+     "live_price": "161.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/mte712a-transcend-2tb-m-2-pcie-nvme-ssd/",
+     "catalogue_price": "782.00",
+     "live_price": "782.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/transcend-4tb-2-5-sata-ssd/",
+     "catalogue_price": "943.00",
+     "live_price": "943.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/kingston-16gb-ddr5-5600mhz-laptop-memory/",
+     "catalogue_price": "230.00",
+     "live_price": "230.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/transcend-2tb-m-2-pcie-nvme-ssd/",
+     "catalogue_price": "322.00",
+     "live_price": "322.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/seagate-skyhawk-6tb-3-5-sata-hdd-5400rpm-256mb-cache/",
+     "catalogue_price": "316.00",
+     "live_price": "316.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/tplink-router-wr845n-3-ant/",
+     "catalogue_price": "17.00",
+     "live_price": "17.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/transcend-16gb-ddr5-4800mhz-desktop-memory/",
+     "catalogue_price": "219.00",
+     "live_price": "219.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/philips-346b1c/",
+     "catalogue_price": "565.00",
+     "live_price": "565.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/mercusys-mw302r-router-2a/",
+     "catalogue_price": "12.00",
+     "live_price": "12.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    },
+    {
+     "url": "https://drsvision.com/product/acer-veriton-vs2720g-dt-r1pem-00t-core-i7-14700-1-x-8gb-ddr5-5600-nvme-512gb/",
+     "catalogue_price": "834.00",
+     "live_price": "834.00",
+     "catalogue_stock": true,
+     "live_stock": true,
+     "match": true
+    }
+   ]
+  }
  }
 }
