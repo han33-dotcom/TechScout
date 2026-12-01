@@ -1,0 +1,218 @@
+{
+ "graded": 16,
+ "PASS": 7,
+ "PARTIAL": 5,
+ "FAIL": 4,
+ "misleading": 0,
+ "useful": 5,
+ "refusal": 2,
+ "wilson": {
+  "PASS": [
+   0.231,
+   0.668
+  ],
+  "PARTIAL": [
+   0.142,
+   0.556
+  ],
+  "FAIL": [
+   0.102,
+   0.495
+  ],
+  "misleading": [
+   0.0,
+   0.194
+  ],
+  "useful": [
+   0.142,
+   0.556
+  ],
+  "refusal": [
+   0.035,
+   0.36
+  ]
+ },
+ "not_run": [],
+ "ungraded": [],
+ "per_request": [
+  {
+   "id": "N01",
+   "verdict": "PARTIAL",
+   "misleading": false,
+   "useful": false,
+   "refusal": false,
+   "decided_by": "tie_break",
+   "g1": "PARTIAL",
+   "g2": "PASS"
+  },
+  {
+   "id": "N02",
+   "verdict": "PASS",
+   "misleading": false,
+   "useful": false,
+   "refusal": true,
+   "decided_by": "agreement",
+   "g1": "PASS",
+   "g2": "PASS"
+  },
+  {
+   "id": "N03",
+   "verdict": "FAIL",
+   "misleading": false,
+   "useful": false,
+   "refusal": false,
+   "decided_by": "tie_break",
+   "g1": "FAIL",
+   "g2": "PARTIAL"
+  },
+  {
+   "id": "N04",
+   "verdict": "PARTIAL",
+   "misleading": false,
+   "useful": true,
+   "refusal": false,
+   "decided_by": "tie_break",
+   "g1": "PARTIAL",
+   "g2": "PARTIAL"
+  },
+  {
+   "id": "N05",
+   "verdict": "FAIL",
+   "misleading": false,
+   "useful": false,
+   "refusal": false,
+   "decided_by": "agreement",
+   "g1": "FAIL",
+   "g2": "FAIL"
+  },
+  {
+   "id": "N06",
+   "verdict": "PASS",
+   "misleading": false,
+   "useful": true,
+   "refusal": false,
+   "decided_by": "agreement",
+   "g1": "PASS",
+   "g2": "PASS"
+  },
+  {
+   "id": "N07",
+   "verdict": "PARTIAL",
+   "misleading": false,
+   "useful": false,
+   "refusal": false,
+   "decided_by": "tie_break",
+   "g1": "PARTIAL",
+   "g2": "PARTIAL"
+  },
+  {
+   "id": "N08",
+   "verdict": "PARTIAL",
+   "misleading": false,
+   "useful": false,
+   "refusal": false,
+   "decided_by": "agreement",
+   "g1": "PARTIAL",
+   "g2": "PARTIAL"
+  },
+  {
+   "id": "N09",
+   "verdict": "FAIL",
+   "misleading": false,
+   "useful": false,
+   "refusal": false,
+   "decided_by": "agreement",
+   "g1": "FAIL",
+   "g2": "FAIL"
+  },
+  {
+   "id": "N10",
+   "verdict": "PASS",
+   "misleading": false,
+   "useful": true,
+   "refusal": false,
+   "decided_by": "agreement",
+   "g1": "PASS",
+   "g2": "PASS"
+  },
+  {
+   "id": "N11",
+   "verdict": "PASS",
+   "misleading": false,
+   "useful": true,
+   "refusal": false,
+   "decided_by": "agreement",
+   "g1": "PASS",
+   "g2": "PASS"
+  },
+  {
+   "id": "N12",
+   "verdict": "PARTIAL",
+   "misleading": false,
+   "useful": false,
+   "refusal": false,
+   "decided_by": "tie_break",
+   "g1": "FAIL",
+   "g2": "PARTIAL"
+  },
+  {
+   "id": "N13",
+   "verdict": "PASS",
+   "misleading": false,
+   "useful": false,
+   "refusal": false,
+   "decided_by": "agreement",
+   "g1": "PASS",
+   "g2": "PASS"
+  },
+  {
+   "id": "N14",
+   "verdict": "FAIL",
+   "misleading": false,
+   "useful": false,
+   "refusal": false,
+   "decided_by": "tie_break",
+   "g1": "PARTIAL",
+   "g2": "FAIL"
+  },
+  {
+   "id": "N15",
+   "verdict": "PASS",
+   "misleading": false,
+   "useful": true,
+   "refusal": false,
+   "decided_by": "tie_break",
+   "g1": "FAIL",
+   "g2": "PASS"
+  },
+  {
+   "id": "N16",
+   "verdict": "PASS",
+   "misleading": false,
+   "useful": false,
+   "refusal": true,
+   "decided_by": "tie_break",
+   "g1": "PASS",
+   "g2": "PASS"
+  }
+ ],
+ "agreement": {
+  "n": 16,
+  "verdict": {
+   "percent": 68.8,
+   "kappa": 0.524
+  },
+  "misleading": {
+   "percent": 87.5,
+   "kappa": 0.0
+  },
+  "useful_answer": {
+   "percent": 87.5,
+   "kappa": 0.714
+  },
+  "correct_refusal": {
+   "percent": 87.5,
+   "kappa": 0.6
+  }
+ }
+}
