@@ -223,7 +223,7 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
   [shown by hand on the running demo page](grading/tool-contracts.md#shown-on-the-running-demo-page)
   (PR [#432]).
 - **Limitation.** The interface tests run against the standalone demo page; the integrated UI ([#315])
-  is not wired in. The hand run found misleading fallback wording, filed as #429.
+  is not wired in. The hand run found misleading fallback wording, filed as #429 and fixed.
 
 ## 7. Traces and diagnosis
 
@@ -268,9 +268,9 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
   [provider timeout after partial success](failure-matrix.md#harder-variation-1-the-provider-times-out-after-partial-success)
   and [catalogue refresh killed mid-shop](failure-matrix.md#harder-variation-2-a-catalogue-refresh-is-killed-mid-shop),
   with final state read from the fixture ledger and store. Delivered in [#389] (PR [#411]).
-- **Failures found.** Two tests fail on purpose (`expectedFailure`), with issues under #365:
+- **Failures found.** Two tests failed on purpose (`expectedFailure`), with issues under #365:
   [#408] (V2b, no health alert for a shop killed mid-refresh) and [#409] (V1e, a pre-opened product is
-  read twice). Neither gives a buyer a wrong answer.
+  read twice). Neither gives a buyer a wrong answer. Both are fixed and their tests now pass.
 - **Limitation.** Synthetic shops and a scripted model; the fixes wait for the end of the eval lock.
 
 ## 10. Security and human control

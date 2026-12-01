@@ -1,0 +1,1106 @@
+{
+ "sources": {
+  "records": "acceptance/scout/eval-289/runs/sol62.jsonl.gz",
+  "grades": "acceptance/scout/eval-289/grades/grades.json",
+  "live_check": "acceptance/scout/eval-289/live-check",
+  "records_sha256": "be4fe299f64a6fa1c8a752b0b1abb18840f2a5aacd2cf78903870a41bd45d00d",
+  "grades_sha256": "98b020732a79c3d8caf927d573493504d11ca9c9fb72dbdaa9786d37bf440187"
+ },
+ "best_baseline": {
+  "pass_counts": {
+   "rules-baseline": 0,
+   "onesouq-search": 3,
+   "onesouq-ask-ai": 3,
+   "chatgpt-search": 2,
+   "claude-web-search": 2
+  },
+  "top": 3,
+  "tied": [
+   "onesouq-search",
+   "onesouq-ask-ai"
+  ],
+  "rate": 0.16666666666666666,
+  "rate_by_arm": {
+   "onesouq-search": 0.15,
+   "onesouq-ask-ai": 0.16666666666666666
+  }
+ },
+ "threshold": {
+  "A": {
+   "passes": 17,
+   "wilson": [
+    0.64,
+    0.948
+   ],
+   "misleading": [
+    "H03"
+   ],
+   "misleading_wilson": [
+    0.009,
+    0.236
+   ],
+   "T1": false,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "meets": false
+  },
+  "C": {
+   "passes": 15,
+   "wilson": [
+    0.531,
+    0.888
+   ],
+   "misleading": [
+    "H14",
+    "H20"
+   ],
+   "misleading_wilson": [
+    0.028,
+    0.301
+   ],
+   "T1": false,
+   "T2": true,
+   "T3": true,
+   "T4": false,
+   "meets": false
+  }
+ },
+ "accept_review": {
+  "A": {
+   "answers": [
+    {
+     "request_id": "H01",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H02",
+     "rule": "review",
+     "reasons": [
+      "condition is used"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H03",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop"
+     ],
+     "grade": "FAIL",
+     "misleading": true
+    },
+    {
+     "request_id": "H04",
+     "rule": "review",
+     "reasons": [
+      "status is checked_unavailable",
+      "first offer tier is rejected",
+      "not fully checked",
+      "identity is different",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H05",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H06",
+     "rule": "review",
+     "reasons": [
+      "status is impossible",
+      "first offer tier is alternative",
+      "not fully checked",
+      "identity is near",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H07",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H08",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PARTIAL",
+     "misleading": false
+    },
+    {
+     "request_id": "H09",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H10",
+     "rule": "review",
+     "reasons": [
+      "status is clarify"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H11",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H12",
+     "rule": "review",
+     "reasons": [
+      "status is impossible",
+      "first offer tier is alternative",
+      "not fully checked",
+      "identity is near",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H13",
+     "rule": "review",
+     "reasons": [
+      "status is checked_unavailable",
+      "first offer tier is rejected",
+      "not fully checked",
+      "identity is near",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H14",
+     "rule": "review",
+     "reasons": [
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H15",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H16",
+     "rule": "review",
+     "reasons": [
+      "status is clarify"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H17",
+     "rule": "review",
+     "reasons": [
+      "status is checked_unavailable",
+      "first offer tier is rejected",
+      "not fully checked",
+      "identity is near",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H18",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop"
+     ],
+     "grade": "PARTIAL",
+     "misleading": false
+    },
+    {
+     "request_id": "H19",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H20",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    }
+   ],
+   "accept": 6,
+   "review": 14,
+   "accept_ids": [
+    "H05",
+    "H07",
+    "H08",
+    "H09",
+    "H19",
+    "H20"
+   ],
+   "accept_by_grade": {
+    "PASS": 5,
+    "PARTIAL": 1,
+    "FAIL": 0
+   },
+   "accept_fail_or_misleading": []
+  },
+  "C": {
+   "answers": [
+    {
+     "request_id": "H01",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H02",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop"
+     ],
+     "grade": "PARTIAL",
+     "misleading": false
+    },
+    {
+     "request_id": "H03",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H04",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PARTIAL",
+     "misleading": false
+    },
+    {
+     "request_id": "H05",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H06",
+     "rule": "review",
+     "reasons": [
+      "status is impossible",
+      "first offer tier is alternative",
+      "not fully checked",
+      "identity is near",
+      "condition not stated",
+      "gaps: new condition is not stated by the shop",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H07",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H08",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H09",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H10",
+     "rule": "review",
+     "reasons": [
+      "status is clarify"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H11",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop",
+      "only one shop matched"
+     ],
+     "grade": "PARTIAL",
+     "misleading": false
+    },
+    {
+     "request_id": "H12",
+     "rule": "review",
+     "reasons": [
+      "status is impossible",
+      "first offer tier is alternative",
+      "not fully checked",
+      "identity is near",
+      "condition not stated",
+      "gaps: new condition is not stated by the shop; not confirmed: Native Samsung S Pen support",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H13",
+     "rule": "review",
+     "reasons": [
+      "first offer tier is alternative",
+      "not fully checked",
+      "identity is near",
+      "condition not stated",
+      "gaps: new condition is not stated by the shop",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H14",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop"
+     ],
+     "grade": "FAIL",
+     "misleading": true
+    },
+    {
+     "request_id": "H15",
+     "rule": "review",
+     "reasons": [
+      "condition not stated",
+      "gaps: new condition is not stated by the shop",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H16",
+     "rule": "review",
+     "reasons": [
+      "status is clarify"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H17",
+     "rule": "review",
+     "reasons": [
+      "status is checked_unavailable",
+      "first offer tier is rejected",
+      "not fully checked",
+      "identity is near",
+      "only one shop matched"
+     ],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H18",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H19",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "PASS",
+     "misleading": false
+    },
+    {
+     "request_id": "H20",
+     "rule": "accept",
+     "reasons": [],
+     "grade": "FAIL",
+     "misleading": true
+    }
+   ],
+   "accept": 8,
+   "review": 12,
+   "accept_ids": [
+    "H04",
+    "H05",
+    "H07",
+    "H08",
+    "H09",
+    "H18",
+    "H19",
+    "H20"
+   ],
+   "accept_by_grade": {
+    "PASS": 6,
+    "PARTIAL": 1,
+    "FAIL": 1
+   },
+   "accept_fail_or_misleading": [
+    "H20"
+   ]
+  }
+ },
+ "live_wrong_accept": {
+  "A": {
+   "first_offers_checked": 1,
+   "wrong": [],
+   "wilson": [
+    0.0,
+    0.793
+   ],
+   "first_offers": [
+    {
+     "check_id": "L20",
+     "request_id": "H20",
+     "offer_index": 0,
+     "outcome": "correct",
+     "price_outcome": "match"
+    }
+   ],
+   "other_best_offers": [
+    {
+     "check_id": "L01",
+     "request_id": "H07",
+     "offer_index": 1,
+     "outcome": "wrong price",
+     "price_outcome": "wrong price"
+    },
+    {
+     "check_id": "L05",
+     "request_id": "H09",
+     "offer_index": 2,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L16",
+     "request_id": "H05",
+     "offer_index": 1,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L22",
+     "request_id": "H20",
+     "offer_index": 2,
+     "outcome": "correct",
+     "price_outcome": "drift"
+    },
+    {
+     "check_id": "L27",
+     "request_id": "H07",
+     "offer_index": 2,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L28",
+     "request_id": "H08",
+     "offer_index": 1,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L29",
+     "request_id": "H20",
+     "offer_index": 1,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L35",
+     "request_id": "H19",
+     "offer_index": 1,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L40",
+     "request_id": "H19",
+     "offer_index": 2,
+     "outcome": "correct",
+     "price_outcome": "match"
+    }
+   ],
+   "other_wrong": [
+    "L01"
+   ],
+   "not_checked": []
+  },
+  "C": {
+   "first_offers_checked": 0,
+   "wrong": [],
+   "wilson": [
+    0.0,
+    1.0
+   ],
+   "first_offers": [],
+   "other_best_offers": [
+    {
+     "check_id": "L02",
+     "request_id": "H09",
+     "offer_index": 1,
+     "outcome": "correct",
+     "price_outcome": "drift"
+    },
+    {
+     "check_id": "L07",
+     "request_id": "H05",
+     "offer_index": 1,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L11",
+     "request_id": "H19",
+     "offer_index": 6,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L14",
+     "request_id": "H19",
+     "offer_index": 9,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L17",
+     "request_id": "H05",
+     "offer_index": 4,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L19",
+     "request_id": "H19",
+     "offer_index": 7,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L24",
+     "request_id": "H18",
+     "offer_index": 2,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L25",
+     "request_id": "H18",
+     "offer_index": 1,
+     "outcome": "correct",
+     "price_outcome": "drift"
+    },
+    {
+     "check_id": "L30",
+     "request_id": "H19",
+     "offer_index": 11,
+     "outcome": "correct",
+     "price_outcome": "drift"
+    },
+    {
+     "check_id": "L33",
+     "request_id": "H19",
+     "offer_index": 1,
+     "outcome": "correct",
+     "price_outcome": "match"
+    },
+    {
+     "check_id": "L37",
+     "request_id": "H20",
+     "offer_index": 1,
+     "outcome": "correct",
+     "price_outcome": "match"
+    }
+   ],
+   "other_wrong": [],
+   "not_checked": [
+    "L06"
+   ]
+  },
+  "pooled": {
+   "first_offers_checked": 1,
+   "wrong": 0,
+   "wilson": [
+    0.0,
+    0.793
+   ],
+   "any_best_offer_checked": 21,
+   "any_best_offer_wrong": 1,
+   "any_best_offer_wilson": [
+    0.008,
+    0.227
+   ]
+  }
+ },
+ "pass2_context": {
+  "threshold": {
+   "A": {
+    "passes": 16,
+    "wilson": [
+     0.584,
+     0.919
+    ],
+    "misleading": [
+     "H05",
+     "H18"
+    ],
+    "misleading_wilson": [
+     0.028,
+     0.301
+    ],
+    "T1": false,
+    "T2": true,
+    "T3": true,
+    "T4": false,
+    "meets": false
+   },
+   "C": {
+    "passes": 14,
+    "wilson": [
+     0.481,
+     0.855
+    ],
+    "misleading": [
+     "H02",
+     "H15"
+    ],
+    "misleading_wilson": [
+     0.028,
+     0.301
+    ],
+    "T1": false,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "meets": false
+   }
+  },
+  "accept_review": {
+   "A": {
+    "accept": 6,
+    "review": 14,
+    "accept_ids": [
+     "H05",
+     "H07",
+     "H08",
+     "H09",
+     "H18",
+     "H19"
+    ],
+    "accept_fail_or_misleading": [
+     "H05",
+     "H18"
+    ]
+   },
+   "C": {
+    "accept": 7,
+    "review": 13,
+    "accept_ids": [
+     "H04",
+     "H05",
+     "H07",
+     "H08",
+     "H09",
+     "H18",
+     "H19"
+    ],
+    "accept_fail_or_misleading": []
+   }
+  }
+ },
+ "task_level": {
+  "holdout20": {
+   "A": {
+    "label": "TechScout A (tool loop, chosen in #308)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 17,
+    "PARTIAL": 2,
+    "FAIL": 1,
+    "misleading": 1,
+    "failures": 3,
+    "pass_rate": 0.85,
+    "wilson": [
+     0.64,
+     0.948
+    ]
+   },
+   "C": {
+    "label": "TechScout C (team)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 15,
+    "PARTIAL": 3,
+    "FAIL": 2,
+    "misleading": 2,
+    "failures": 5,
+    "pass_rate": 0.75,
+    "wilson": [
+     0.531,
+     0.888
+    ]
+   },
+   "rules-baseline": {
+    "label": "Rules-only (#383)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 0,
+    "PARTIAL": 1,
+    "FAIL": 19,
+    "misleading": 16,
+    "failures": 20,
+    "pass_rate": 0.0,
+    "wilson": [
+     0.0,
+     0.161
+    ]
+   },
+   "onesouq-search": {
+    "label": "One Souq search (#307)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 3,
+    "PARTIAL": 1,
+    "FAIL": 16,
+    "misleading": 16,
+    "failures": 17,
+    "pass_rate": 0.15,
+    "wilson": [
+     0.052,
+     0.36
+    ]
+   },
+   "onesouq-ask-ai": {
+    "label": "One Souq Ask AI (#307)",
+    "attempted": 20,
+    "graded": 18,
+    "not_captured": [
+     "H19",
+     "H20"
+    ],
+    "PASS": 3,
+    "PARTIAL": 1,
+    "FAIL": 14,
+    "misleading": 13,
+    "failures": 17,
+    "pass_rate": 0.15,
+    "wilson": [
+     0.052,
+     0.36
+    ],
+    "over_graded": {
+     "pass_rate": 0.167,
+     "wilson": [
+      0.058,
+      0.392
+     ]
+    }
+   },
+   "chatgpt-search": {
+    "label": "ChatGPT search (#307)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 2,
+    "PARTIAL": 1,
+    "FAIL": 17,
+    "misleading": 16,
+    "failures": 18,
+    "pass_rate": 0.1,
+    "wilson": [
+     0.028,
+     0.301
+    ]
+   },
+   "claude-web-search": {
+    "label": "Claude web search (#307)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 2,
+    "PARTIAL": 0,
+    "FAIL": 18,
+    "misleading": 18,
+    "failures": 18,
+    "pass_rate": 0.1,
+    "wilson": [
+     0.028,
+     0.301
+    ]
+   }
+  },
+  "eval20_contaminated": {
+   "A": {
+    "label": "TechScout A (tool loop, chosen in #308)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 19,
+    "PARTIAL": 1,
+    "FAIL": 0,
+    "misleading": 0,
+    "failures": 1,
+    "pass_rate": 0.95,
+    "wilson": [
+     0.764,
+     0.991
+    ]
+   },
+   "C": {
+    "label": "TechScout C (team)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 15,
+    "PARTIAL": 5,
+    "FAIL": 0,
+    "misleading": 0,
+    "failures": 5,
+    "pass_rate": 0.75,
+    "wilson": [
+     0.531,
+     0.888
+    ]
+   },
+   "rules-baseline": {
+    "label": "Rules-only (#383)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 0,
+    "PARTIAL": 0,
+    "FAIL": 20,
+    "misleading": 16,
+    "failures": 20,
+    "pass_rate": 0.0,
+    "wilson": [
+     0.0,
+     0.161
+    ]
+   },
+   "onesouq-search": {
+    "label": "One Souq search (#307)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 3,
+    "PARTIAL": 0,
+    "FAIL": 17,
+    "misleading": 16,
+    "failures": 17,
+    "pass_rate": 0.15,
+    "wilson": [
+     0.052,
+     0.36
+    ]
+   },
+   "onesouq-ask-ai": {
+    "label": "One Souq Ask AI (#307)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 2,
+    "PARTIAL": 2,
+    "FAIL": 16,
+    "misleading": 15,
+    "failures": 18,
+    "pass_rate": 0.1,
+    "wilson": [
+     0.028,
+     0.301
+    ]
+   },
+   "chatgpt-search": {
+    "label": "ChatGPT search (#307)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 0,
+    "PARTIAL": 1,
+    "FAIL": 19,
+    "misleading": 18,
+    "failures": 20,
+    "pass_rate": 0.0,
+    "wilson": [
+     0.0,
+     0.161
+    ]
+   },
+   "claude-web-search": {
+    "label": "Claude web search (#307)",
+    "attempted": 20,
+    "graded": 20,
+    "not_captured": [],
+    "PASS": 2,
+    "PARTIAL": 0,
+    "FAIL": 18,
+    "misleading": 17,
+    "failures": 18,
+    "pass_rate": 0.1,
+    "wilson": [
+     0.028,
+     0.301
+    ]
+   }
+  }
+ },
+ "paired": [
+  {
+   "design": "A",
+   "baseline": "onesouq-search",
+   "n": 20,
+   "b": 15,
+   "c": 1,
+   "mcnemar_p": 0.000518798828125,
+   "bootstrap": {
+    "diff": 0.7,
+    "lo": 0.45,
+    "hi": 0.9,
+    "reps": 10000,
+    "seed": 384
+   },
+   "supported": true
+  },
+  {
+   "design": "A",
+   "baseline": "onesouq-ask-ai",
+   "n": 20,
+   "b": 14,
+   "c": 0,
+   "mcnemar_p": 0.0001220703125,
+   "bootstrap": {
+    "diff": 0.7,
+    "lo": 0.5,
+    "hi": 0.9,
+    "reps": 10000,
+    "seed": 384
+   },
+   "supported": true,
+   "answered_only": {
+    "n": 18,
+    "b": 12,
+    "c": 0,
+    "mcnemar_p": 0.00048828125,
+    "bootstrap": {
+     "diff": 0.667,
+     "lo": 0.444,
+     "hi": 0.889
+    },
+    "supported": true
+   }
+  }
+ ],
+ "paired_context_C": [
+  {
+   "design": "C",
+   "baseline": "onesouq-search",
+   "n": 20,
+   "b": 14,
+   "c": 2,
+   "mcnemar_p": 0.004180908203125,
+   "bootstrap": {
+    "diff": 0.6,
+    "lo": 0.3,
+    "hi": 0.85,
+    "reps": 10000,
+    "seed": 384
+   },
+   "supported": true
+  },
+  {
+   "design": "C",
+   "baseline": "onesouq-ask-ai",
+   "n": 20,
+   "b": 14,
+   "c": 2,
+   "mcnemar_p": 0.004180908203125,
+   "bootstrap": {
+    "diff": 0.6,
+    "lo": 0.3,
+    "hi": 0.85,
+    "reps": 10000,
+    "seed": 384
+   },
+   "supported": true,
+   "answered_only": {
+    "n": 18,
+    "b": 13,
+    "c": 2,
+    "mcnemar_p": 0.00738525390625,
+    "bootstrap": {
+     "diff": 0.611,
+     "lo": 0.278,
+     "hi": 0.889
+    },
+    "supported": true
+   }
+  }
+ ],
+ "claim_supported": true
+}

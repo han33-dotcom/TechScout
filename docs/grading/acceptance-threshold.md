@@ -195,4 +195,74 @@ holdout-20 answer of each design in part 2, giving the accept and review counts 
 
 ## Part 2: applied to holdout-20 (after #308)
 
-Not written yet.
+Written on 1 December 2026, after the #308 grades and the #384 live check. Nothing above the line was
+changed. The threshold is applied exactly as fixed. It uses the #309 final combined grade of the scored
+pass 1 on holdout-20 (`acceptance/scout/eval-289/grades/grades.json`) and `classify()` from
+`tests/test_acceptance_rule.py`, unchanged, run on the published run results in
+`acceptance/scout/eval-289/runs/sol62.jsonl.gz`. Every number below is recomputed offline by
+[`eval/apply_381_384.py`](../../eval/apply_381_384.py) and pinned by `tests/test_apply_381_384.py`. The full
+tables, including the reason each answer went to review, are in
+[`threshold-381-384/results.md`](../../acceptance/scout/eval-289/threshold-381-384/results.md).
+
+**Best baseline.** The #382 manual arm was dropped before any search was made (note on #381). Among the
+remaining arms, the most holdout-20 PASS is 3, a tie between One Souq search (3 of 20) and One Souq Ask
+AI (3 of 18 answered; H19 and H20 were not captured because of the site's daily limit). T2 uses the
+higher rate, 3/18 = 0.167, so the missing captures cannot make the baseline look weaker. ChatGPT search
+had 2, Claude web search 2 and rules only 0.
+
+### Result: neither design meets the threshold
+
+| | Condition | Design A | Design C |
+|---|---|---|---|
+| **T1** | 0 misleading of 20 | 1 (H03): **fails** | 2 (H14, H20): **fails** |
+| T2 | Wilson lower bound strictly above 0.167 | 0.640: passes | 0.531: passes |
+| T3 | Wilson lower bound at least 0.40 | 0.640: passes | 0.531: passes |
+| **T4** | 0 "accept" answers graded FAIL or misleading | 0 of 6: passes | 1 of 8 (H20): **fails** |
+| | **Meets the threshold** | **no** | **no** |
+
+- **Design A does not meet the threshold.** It fails T1 and passes T2, T3 and T4. PASS 17 of 20, Wilson
+  95% 0.64-0.95. One misleading answer (H03, an unsupported "Windows 11 Pro" claim), Wilson upper bound
+  on the misleading rate 0.24.
+- **Design C does not meet the threshold.** It fails T1 and T4 and passes T2 and T3. PASS 15 of 20, Wilson
+  95% 0.53-0.89. Two misleading answers (H14, an open-box laptop called new; H20, a microphone claim the
+  page did not show). Wilson upper bound on the misleading rate 0.30. H20 was classed "accept".
+
+The threshold is not moved. The repeat pass (#308 second pass, not fresh) gives the same verdict: A has
+2 misleading answers (H05, H18), both classed accept, so A fails T1 and T4 there. C has 2 misleading
+answers (H02, H15), both classed review, so C fails T1 and passes T4 there.
+
+### Accept or review on holdout-20
+
+| Design | Accept | Review | Accept answers by grade (PASS / PARTIAL / FAIL) | Accept graded FAIL or misleading |
+|---|---:|---:|---|---|
+| A | 6 (H05, H07, H08, H09, H19, H20) | 14 | 5 / 1 / 0 | none |
+| C | 8 (H04, H05, H07, H08, H09, H18, H19, H20) | 12 | 6 / 1 / 1 | H20 (misleading) |
+
+Why answers went to review:
+- **A (14):** 5 had a first offer whose condition the shop does not state. 1 was a used offer the buyer
+  had opted into (H02), and 1 had only one shop matched (H14). The other 7 left nothing to act on: 2
+  clarifying questions, 3 "checked, unavailable" and 2 "impossible".
+- **C (12):** 6 had an unstated condition, and 1 had a near alternative first (H13). The other 5 left
+  nothing to act on: 2 clarifying questions, 1 "checked, unavailable" and 2 "impossible".
+
+One accept answer per design was PARTIAL (A H08, C H04). Those are safe, but short of the pass rule.
+
+**How often "accept" answers were in fact wrong.**
+- *By the blind grades:* A 0 of 6, C 1 of 8 (H20, misleading). Pooled, 1 of 14 accept answers were
+  wrong (Wilson 95% 0.01-0.31).
+- *By the #384 live check:* the rule acts on the first offer of an accept answer. The live sample
+  (20 random best-tier offers per design) happened to include only one of those 14 first offers (A
+  H20, L20), and it was correct, so 0 of 1 (Wilson 0.00-0.79). Counting every sampled best-tier offer
+  of an accept answer, 1 of 21 was wrong (Wilson 0.01-0.23). That was L01, A H07's second offer: USD
+  180.00 against 180.01 on the page, a wrong price by the rule, off by USD 0.01. L06 (C H19) could not
+  be checked. The live check is too thin to say more about accept answers, and as fixed above it
+  informs T4 but does not gate it.
+
+### What this means for the buyer
+
+An "accept" answer is not yet safe to act on without review: C accepted a misleading answer on fresh
+requests, and so did A in the repeat pass. A's PASS rate is well above every baseline (T2) and above
+the absolute floor (T3). The #384 paired test also supports "design A does better than the best baseline
+on fresh requests": exact McNemar p < 0.001, and the bootstrap lower bound is above 0, against each tied
+arm ([comparison](../../acceptance/scout/eval-289/threshold-381-384/results.md#384-task-level-comparison-holdout-20)).
+That is a different claim from the threshold. What stops acceptance is the misleading answers.
