@@ -11,7 +11,7 @@ The baseline buyer worker builds its model roles from the pinned runtime route i
 - the backend has no `OPENROUTER_API_KEY` (an OpenAI key is not accepted in its place).
 
 Keep the key in the backend environment only: never in a configuration file, the
-React bundle, a commit or a log. The key lives only inside the transport closure;
+buyer page, a commit or a log. The key lives only inside the transport closure;
 results, ledger records, `repr()` and logs never contain it, and provider error
 text is never copied. It is sent only to the code-owned endpoint allowlist:
 `https://openrouter.ai/api/v1/chat/completions` (default), or the documented

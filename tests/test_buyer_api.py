@@ -6,7 +6,6 @@ import multiprocessing
 from pathlib import Path
 import threading
 import unittest
-from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
@@ -359,28 +358,17 @@ class BuyerApiTests(unittest.TestCase):
         self.assertEqual(late,['rejected'])
         self.assertEqual(self.read(snapshot).current.status,'cancelled')
 
-    def test_payload_limits_and_spa_never_masks_api_or_missing_assets(self):
+    def test_payload_limits_and_unknown_paths_are_not_found(self):
         response=self.client.post('/api/runs',content=b'x'*65537,headers=self.headers)
         self.assertEqual(response.status_code,413)
-        directory=self.storage.snapshots.root.parent/'frontend-dist'
-        directory.mkdir()
-        (directory/'assets').mkdir()
-        (directory/'index.html').write_text('<html>fixture SPA</html>')
-        with patch('app.main.FRONTEND_DIST',directory):
-            app=create_app(self.storage,buyer_service=self.service)
+        app=create_app(self.storage,buyer_service=self.service)
         with TestClient(app,base_url='https://testserver') as client:
-            for path in ('/api/missing','/api/runs','/assets/missing.js','/evidence/secret','/missing.js'):
+            for path in ('/api/missing','/assets/missing.js','/evidence/secret','/missing.js','/comparison/abc'):
                 response=client.get(path,headers={'accept':'text/html'})
                 self.assertEqual(response.status_code,404,response.text)
-                self.assertNotIn('fixture SPA',response.text)
-            self.assertIn('fixture SPA',client.get('/comparison/abc',headers={'accept':'text/html'}).text)
         schema=app.openapi()
         self.assertIn('/api/runs/{run_id}/clarify',schema['paths'])
         self.assertIn('ComparisonWorkspace',schema['components']['schemas'])
-
-    def test_generated_react_contract_matches_current_api(self):
-        from app.api_types import OUTPUT,schema_header
-        self.assertEqual(OUTPUT.read_text(encoding='utf-8').splitlines()[0],schema_header())
 
     def test_stalled_controller_is_closed_at_active_limit_without_late_write(self):
         self.service.limit_ms=50
