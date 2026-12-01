@@ -27,8 +27,8 @@ Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries
    - **Passed:** the shop gets an on-trial registry entry (`"trial": true`, provenance `discovery-<day>`)
      and its evidence record. All passing shops from the round go into one pull request,
      `shops/434-discovery-<day>`. The `shop-admission` CI check re-runs the contract and re-reads the
-     quoted pages. The [same-day trial](../config/shop-admission/README.md#adding-a-shop) (first full
-     read, then a spot-check) follows as for any addition.
+     quoted pages. The [same-day trial](../config/shop-admission/README.md#adding-a-shop) (a first
+     full read; a clean one takes the shop off trial) follows as for any addition.
    - **Failed or unclear:** one `shop-review` issue per candidate, with the check table and the sources
      that found it. At most `--max-issues` (15) issues are opened per round; the report lists the rest.
      Any team member may approve (through `approved.json`, for the waivable checks only) or reject.

@@ -583,7 +583,7 @@ def registry_line(record: dict, today: str) -> str:
     entry.update(provenance=record['provenance_key'], trial=True,
                  notes=(f"Found by the shop discovery agent and admitted by the contract on {today} (#434); "
                         f"evidence in config/shop-admission/{record['shop_id']}.json. On trial until its first "
-                        "full read and live spot-check pass."))
+                        "full read passes."))
     return '    ' + json.dumps(entry, ensure_ascii=False)
 
 
@@ -796,8 +796,8 @@ def publish(rnd: Round, github: GitHub, *, max_issues: int = MAX_ISSUES) -> dict
             if r['outcome'] == 'passed':
                 lines.append(f"- `{r['shop_id']}` {r['record']['origin']} (found by "
                              f"{', '.join(SOURCE_LABELS.get(s, s) for s in r['candidate'].sources)})")
-        lines += ['', 'Next, per shop: first full read, `first-read`, and a live spot-check a few hours later; '
-                  'a PR then sets `"trial": false`. Refs #434.']
+        lines += ['', 'Next, per shop: first full read and `first-read`; when it passes, '
+                  'a PR sets `"trial": false`. Refs #434.']
         paths = ['config/scout-shops.json'] + [f'config/shop-admission/{sid}.json' for sid in passed]
         try:
             out['pr'] = github.open_pr(f'shops/434-discovery-{rnd.today}',
