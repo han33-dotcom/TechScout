@@ -3,9 +3,10 @@ name: Shop trial
 # The same-day trial of shops admitted on trial (#310, #532; runbook docs/server-reads.md). Each run takes
 # ONE step for ONE shop, chosen by `python -m app.scout.server_reads trial` from the shop's evidence record:
 #   1. first full read (catch-up scope), published as its own catalogue run;
-#   2. a live spot-check of 20 catalogue pages, at least 3 hours after the first read;
-#   3. an off-trial PR with the evidence the required `shop-admission` check re-derives, or a `shop-review`
+#   2. an off-trial PR with the evidence the required `shop-admission` check re-derives, or a `shop-review`
 #      issue saying what failed (a genuine failure, or 3 tries that could not finish).
+#   A clean first read goes straight to the off-trial PR: there is no spot-check (#310, 1 Dec 2026), since
+#   buyer-facing price, stock and condition claims are re-read live at search time.
 # The reads run on the AWS demo server through Systems Manager (Shopify rate-limits GitHub's runners), only
 # in Beirut night hours and outside the nightly catalogue's read window. The state between runs is the branch
 # shop-trial/<shop_id>. Nothing runs while ops/aws-demo/FROZEN exists on main, the repository variable

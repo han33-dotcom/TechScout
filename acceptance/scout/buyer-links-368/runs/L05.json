@@ -1,0 +1,2266 @@
+{
+ "run_id": "scout-l05-a-20261201T210958",
+ "request": {
+  "id": "L05",
+  "text": "is this the real new JBL Tune Buds or used? only $40 https://take.app/jetech/p/clvnxdyqr000714ap4518bci4",
+  "run_id": "scout-l05-a-20261201T210958"
+ },
+ "status": "offers",
+ "message": "The $40.00 JETECH LB listing is marked new, not used, in the page’s product data. That’s the seller’s label: I can’t verify that the earbuds are unused or genuine JBL. TechScout hasn’t reviewed this seller, and the price alone doesn’t prove they’re fake or used.\nFor comparison, Classic Phones lists the same model in white at $60.00, and Beytech lists it in black at $115.00. Both show stock online, but neither listing says whether the earbuds are new.\nThese are listed prices before delivery and VAT. Before paying, ask whether the box is factory-sealed and whether the seller will accept a return if the earbuds aren’t genuine.\nI couldn't verify these are new; the shop doesn't say: Classic Phones, Beytech.\nYour link, from a seller TechScout has not reviewed (not a recommendation: its merchant, location and stock have not been checked):\n- take.app: JBL TUNE BUDS PERFECT FIT - JETECH LB | Take App (JBL TUNE BUDS PERFECT FIT) - USD 40.00\nSearched live: no fresh catalogue was available.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Classic Phones",
+   "shop_id": "classic_phones",
+   "title": "Jbl Tune Buds",
+   "variant": "White",
+   "url": "https://www.classic-phones.com/products/jbl-tune-buds?variant=46990441545963",
+   "price": "60.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Same advertised JBL Tune Buds model; no color was requested.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not confirmed: Genuine JBL"
+   ],
+   "requirements": [
+    {
+     "requirement": "Genuine JBL",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New, not used",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P6",
+     "url": "https://www.classic-phones.com/products/jbl-tune-buds",
+     "read": "https://classic-phones.com/api/ucp/mcp (search_catalog: JBLTUNEBUDSBLK)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:10:25+00:00",
+     "sha256": "2117ca048c1e2d36e6df26d7b96e81693acf8eed1fd98c317dbf9ff5d8c60213"
+    }
+   ],
+   "seller_basis": "Classic Phones: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Beytech",
+   "shop_id": "beytech",
+   "title": "JBL Tune Buds – True wireless Noise Cancelling earbuds",
+   "variant": "Color: Black",
+   "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/?attribute_pa_color=black",
+   "price": "115.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Same advertised JBL Tune Buds model; no color was requested.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not confirmed: Genuine JBL"
+   ],
+   "requirements": [
+    {
+     "requirement": "Genuine JBL",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New, not used",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P5",
+     "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/",
+     "read": "https://beytech.com.lb/wp-json/wc/store/v1/products?slug=jbl-tune-buds-true-wireless-noise-cancelling-earbuds",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-01T21:10:27+00:00",
+     "sha256": "582640602b84700a1b176936dd16511676cf12179e47d05fa632fa9365360355"
+    }
+   ],
+   "seller_basis": "Beytech: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "buyer_listing",
+   "shop": "take.app",
+   "shop_id": "take.app",
+   "title": "JBL TUNE BUDS PERFECT FIT - JETECH LB | Take App",
+   "variant": "JBL TUNE BUDS PERFECT FIT",
+   "url": "https://take.app/jetech/p/clvnxdyqr000714ap4518bci4",
+   "price": "40.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "The linked variant is advertised as JBL Tune Buds.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "not confirmed: Genuine JBL",
+    "seller location not established"
+   ],
+   "requirements": [
+    {
+     "requirement": "Genuine JBL",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Listed as new, not used",
+     "status": "met",
+     "quote": "NewCondition",
+     "obs": "P1",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P1",
+     "url": "https://take.app/jetech/p/clvnxdyqr000714ap4518bci4",
+     "read": "https://take.app/jetech/p/clvnxdyqr000714ap4518bci4",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T21:09:59+00:00",
+     "sha256": "c4d94d6df70da24498110b95dde95de657c75f854e70b78c24cf2c3e99faa403"
+    }
+   ],
+   "seller_basis": "the buyer's listing from a seller TechScout has not reviewed: outside the directory, Lebanese location not established",
+   "downgrades": [
+    "seller outside the shop directory: shown as the buyer's listing, never as the recommendation"
+   ],
+   "outside_directory": true
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P6",
+   "variant_id": "46990441545963",
+   "identity": "exact",
+   "identity_reason": "Same advertised JBL Tune Buds model; no color was requested.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Genuine JBL",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "New, not used",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P5",
+   "variant_id": "126372",
+   "identity": "exact",
+   "identity_reason": "Same advertised JBL Tune Buds model; no color was requested.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Genuine JBL",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "New, not used",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P1",
+   "variant_id": "107",
+   "identity": "exact",
+   "identity_reason": "The linked variant is advertised as JBL Tune Buds.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P1",
+   "requirements": [
+    {
+     "requirement": "Genuine JBL",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "Listed as new, not used",
+     "status": "met",
+     "evidence_obs": "P1",
+     "quote": "NewCondition"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "The linked listing is marked new in its product metadata, but that does not verify authenticity. Search reviewed shops for the original Tune Buds for comparison.",
+   "at_s": 18.9,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "JBL Tune Buds"
+    },
+    {
+     "tool": "search",
+     "query": "JBL Tune Buds Perfect Fit"
+    },
+    {
+     "tool": "search",
+     "query": "JBLTUNEBUDSBLK"
+    },
+    {
+     "tool": "search",
+     "query": "JBL Tune Buds ANC"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Beytech has the same advertised model. Check its listing for condition and search the exact SKU and a shorter spelling for more comparisons.",
+   "at_s": 42.6,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "JBLTBUDSBLK"
+    },
+    {
+     "tool": "search",
+     "query": "JBL TuneBuds"
+    },
+    {
+     "tool": "read",
+     "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/",
+     "terms": [
+      "brand new",
+      "NewCondition",
+      "condition",
+      "sealed",
+      "warranty"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "Check whether the Classic Phones listing explicitly says the earbuds are new or sealed.",
+   "at_s": 56.2,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://www.classic-phones.com/products/jbl-tune-buds",
+     "terms": [
+      "brand new",
+      "NewCondition",
+      "sealed",
+      "refurbished",
+      "open box",
+      "warranty"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "notes": "The linked page labels the earbuds new, but it does not verify authenticity or actual condition. Two reviewed shops list the same model.",
+   "at_s": 81.7,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "open",
+   "ms": 1625,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9047,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9125,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9125,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 14032,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 3000,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 3297,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 4344,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 766,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 14640,
+   "usage": {
+    "actual_usd": "0.0061257",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 4588,
+     "output_tokens": 155,
+     "total_tokens": 4743
+    },
+    "latency_ms": 4813,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 9625,
+   "usage": {
+    "actual_usd": "0.0223732",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 10987,
+     "output_tokens": 180,
+     "total_tokens": 11167
+    },
+    "latency_ms": 5469,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 9203,
+   "usage": {
+    "actual_usd": "0.0295507",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 14114,
+     "output_tokens": 116,
+     "total_tokens": 14230
+    },
+    "latency_ms": 4422,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 40.0
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 22562,
+   "usage": {
+    "actual_usd": "0.0369632",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 14223,
+     "output_tokens": 830,
+     "total_tokens": 15053
+    },
+    "latency_ms": 15625,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": true,
+   "limit_s": 45
+  }
+ ],
+ "retailer_requests": 168,
+ "seconds": 81.8,
+ "spend": {
+  "settled_usd": "0.0950128",
+  "uncertain_usd": "0",
+  "model_calls": 4,
+  "ledger_job": "scout-l05-a-20261201T210958"
+ },
+ "fallback": false,
+ "warnings": [],
+ "prompt_version": "scout-6",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://take.app/jetech/p/clvnxdyqr000714ap4518bci4",
+   "shop_id": "take.app",
+   "observed_at": "2026-12-01T21:09:59+00:00",
+   "sha256": "c4d94d6df70da24498110b95dde95de657c75f854e70b78c24cf2c3e99faa403",
+   "product": {
+    "shop": "take.app",
+    "shop_id": "take.app",
+    "title": "JBL TUNE BUDS PERFECT FIT - JETECH LB | Take App",
+    "url": "https://take.app/jetech/p/clvnxdyqr000714ap4518bci4",
+    "vendor": null,
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T21:09:59+00:00",
+    "variants": [
+     {
+      "variant_id": "107",
+      "title": "JBL TUNE BUDS PERFECT FIT",
+      "options": {},
+      "price": "40.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "107",
+      "url": "https://take.app/jetech/p/clvnxdyqr000714ap4518bci4",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "JBL pure bass sound\nBluetooth 5.3 with LE audio support\nMulti-point Connection\nActive Noise Cancelling\n4 Mic technology\nIP54 Dustproof, Water Resistant\nUp to 48 Hours (with Case)\n\nSmartly designed 10mm drivers enhanced by the buds' form factor deliver JBL's Pure Bass Sound so you'll feel every pulsing beat.\n\nBluetooth 5.3 with LE audio support\nThanks to the next generation Bluetooth technology, the JBL Tune Buds earbuds stream audio with low power consumption at high quality. Plus, BT 5.3 allows you to stream synchronized audio independently to each earbud, so that you can use either or both earbuds. Or you can share your video or music content with a friend wearing headphones, as BT 5.3 lets you seamlessly stream audio to multiple listeners. (*) Available via OTA update at a later stage\n\nActive Noise Cancelling with Smart Ambient\nHear more of what you want, less of what you don't. Active Noise Cancelling technology lets you minimize audio distractions. With Ambient Aware, you can tune into your surroundings at any time so that you feel safer when you're out in the world, while TalkThru lets you stop for a quick chat without having to remove your headphones.\n\n4-Mic technology for Crisp, Clear Calls:\nEnjoy hassle-free, hands-free calls in stereo. The Tune Buds are equipped with dual microphones, so you'll always be heard with perfect clarity. Never hesitate to take or make a call again. And with VoiceAware, you can choose how much of your own voice to hear by controlling the a"
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://wincell.store/products/jbl-tune-305c-usb-c-wired-earbuds-with-hi-res-audio",
+   "shop_id": "wincell",
+   "observed_at": "2026-12-01T21:10:18+00:00",
+   "sha256": "a35e3d04e79ef5988b324e9d8b9e2375ef22e9721d0a514b6af0b91341f8a4e7",
+   "product": {
+    "shop": "WinCell",
+    "shop_id": "wincell",
+    "title": "JBL Tune 305C USB-C Wired Earbuds with Hi-Res Audio",
+    "url": "https://wincell.store/products/jbl-tune-305c-usb-c-wired-earbuds-with-hi-res-audio",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:10:18+00:00",
+    "variants": [
+     {
+      "variant_id": "53482484433194",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "30.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/jbl-tune-305c-usb-c-wired-earbuds-with-hi-res-audio?variant=53482484433194"
+     }
+    ],
+    "description": "JBL Tune 305C USB-C Wired Earbuds with Hi-Res Audio Enjoy powerful sound and everyday convenience with the JBL Tune 305C USB-C earphones. Featuring JBL Pure Bass Sound and 12.5mm dynamic drivers, they deliver deep, powerful bass and clear, detailed audio with Hi-Res Audio support. Their USB-C connection provides easy compatibility with a wide range of smartphones, tablets, laptops, and other compatible devices. The built-in microphone and convenient 3-button remote allow you to answer calls, control music playback, adjust volume, and switch between EQ presets. Choose from Default, Bass, or Vocal sound modes to personalize your listening experience. With a lightweight, compact design and tangle-free flat cable, the JBL Tune 305C is perfect for music, calls, work, and everyday use. Key Features: JBL Pure Bass Sound Hi-Res Audio certified 12.5mm dynamic drivers USB-C wired connectivity Built-in microphone for hands-free calls 3-button remote control Volume and music playback controls 3 EQ presets: Default, Bass, and Vocal Tangle-free flat cable Lightweight design (15.3g) Color: Black",
+    "extra": {
+     "tags": [
+      "Audio"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/ugreen-hitune-t6s-hybrid-anc-tws-earbuds-45585",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T21:10:18+00:00",
+   "sha256": "520be8a9a7cb53b9cd37761e305f939a9f1dfda9f8f3a29bfcfb36fb993d9bfd",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "UGREEN HiTune T6S Hybrid ANC TWS Earbuds (45585)",
+    "url": "https://outgeeked.net/products/ugreen-hitune-t6s-hybrid-anc-tws-earbuds-45585",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:10:18+00:00",
+    "variants": [
+     {
+      "variant_id": "50657926086914",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "52.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "45585",
+      "url": "https://outgeeked.net/products/ugreen-hitune-t6s-hybrid-anc-tws-earbuds-45585?variant=50657926086914"
+     }
+    ],
+    "description": "The UGREEN HiTune T6S (45585) is a true wireless earbud built around hybrid active noise cancellation and high-resolution audio. With support for AAC, SBC, and LDAC codecs alongside a Bluetooth 5.4 connection, it delivers deep bass and clear highs whether you are commuting, working in an office, or travelling on public transport. Key Features Hybrid Active Noise Cancellation (ANC) designed to block city, office, and public transport noise LDAC, AAC, and SBC codec support for high-quality audio with deep bass and clear highs 6 microphones with AI noise filtering for clear calls in noisy environments Bluetooth 5.4 with a range of up to 10 metres, quick pairing, and low latency Comfortable, lightweight fit with interchangeable ear tips for all-day wear 6 hours playback per charge; up to 30 hours total with the charging case Fast charging: earbuds reach full charge in approximately 1.5 hours; case in approximately 2 hours USB-C charging port on the case Specifications Model UGREEN HiTune T6S (45585) Colour White Noise Cancellation Hybrid Active Noise Cancellation (ANC) Audio Codecs LDAC, AAC, SBC Microphones 6 microphones with AI noise filtering Bluetooth Version 5.4 Wireless Range Up to 10 metres Earbud Battery Life Up to 6 hours Total Battery Life (with case) Up to 30 hours Earbud Charge Time Approximately 1.5 hours Case Charge Time Approximately 2 hours Charging Port USB-C Warranty 1 year The UGREEN HiTune T6S is available in Lebanon with cash on delivery through OutGeeked. Br",
+    "extra": {
+     "tags": [
+      "Earbuds",
+      "Not New Arrival",
+      "Wireless"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://phonefinity.net/products/jbl-tune-buds-2/",
+   "shop_id": "phonefinity",
+   "observed_at": "2026-12-01T21:10:27+00:00",
+   "sha256": "fa246fceb3d06ac2a9e34b25bd14950228af30c9836320fdfd9aa4aab0789a4d",
+   "product": {
+    "shop": "Phonefinity",
+    "shop_id": "phonefinity",
+    "title": "JBL Tune Buds 2",
+    "url": "https://phonefinity.net/products/jbl-tune-buds-2/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T21:10:27+00:00",
+    "variants": [
+     {
+      "variant_id": "75973",
+      "title": "Color: Turquoise",
+      "options": {
+       "Color": "turquoise"
+      },
+      "price": "80.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": null,
+      "url": "https://phonefinity.net/products/jbl-tune-buds-2/?attribute_pa_color=turquoise"
+     },
+     {
+      "variant_id": "65402",
+      "title": "Color: Black",
+      "options": {
+       "Color": "black"
+      },
+      "price": "80.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": null,
+      "url": "https://phonefinity.net/products/jbl-tune-buds-2/?attribute_pa_color=black"
+     },
+     {
+      "variant_id": "65403",
+      "title": "Color: White",
+      "options": {
+       "Color": "white"
+      },
+      "price": "80.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": null,
+      "url": "https://phonefinity.net/products/jbl-tune-buds-2/?attribute_pa_color=white"
+     }
+    ],
+    "description": "JBL Pure Bass Sound with Spatial Sound\nAdaptive noise cancelling with Smart Ambient\n6 mics for perfect calls and customized call experience\nJBL PURE BASS SOUND WITH SPATIAL SOUND\nJBL Tune Buds 2 earbuds feature 10mm dynamic drivers that deliver powerful JBL Pure Bass sound. And whether you’re listening to your favorite playlist, watching a movie, or playing a game, JBL Spatial Sound transforms the stereo sound from any source or device into a more immersive sound experience.\nADAPTIVE NOISE CANCELLING WITH SMART AMBIENT\nJBL Tune Buds 2 earbuds use Adaptive Noise Cancelling to tune out noises entirely or just let in as much of the outside world you want. Ambient Aware adapts how much of the outside world you want to hear, while TalkThru lets you talk with those around you—all without taking your earbuds out.\n6 MICS FOR PERFECT CALLS AND CUSTOMIZED CALL EXPERIENCE\nTwo beamforming outer mics on each earbud pick up your voice and deliver it as clearly as possible, while one inner mic isolates noise. Environmental noise cancellation and echo suppression algorithms capture every nuance of your voice without any noise or distortion, even if you’re outside on a windy day. Use the JBL Headphones app to customize what you and the people you’re talking to sound like through your earbuds.\nPersoni-Fi 3.0\nHear and feel every note of your playlist. Shape your audio to match your personal listening profile with interactive customization tools that use precise information about you and your pr",
+    "extra": {
+     "attributes": {
+      "Color": [
+       "Black",
+       "Turquoise",
+       "White"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/",
+   "shop_id": "beytech",
+   "observed_at": "2026-12-01T21:10:27+00:00",
+   "sha256": "582640602b84700a1b176936dd16511676cf12179e47d05fa632fa9365360355",
+   "product": {
+    "shop": "Beytech",
+    "shop_id": "beytech",
+    "title": "JBL Tune Buds – True wireless Noise Cancelling earbuds",
+    "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T21:10:27+00:00",
+    "variants": [
+     {
+      "variant_id": "126372",
+      "title": "Color: Black",
+      "options": {
+       "Color": "black"
+      },
+      "price": "115.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In stock",
+      "sku": "JBLTBUDSBLK",
+      "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/?attribute_pa_color=black"
+     },
+     {
+      "variant_id": "126373",
+      "title": "Color: Blue",
+      "options": {
+       "Color": "blue"
+      },
+      "price": "115.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In stock",
+      "sku": "JBLTBUDSBLU",
+      "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/?attribute_pa_color=blue"
+     },
+     {
+      "variant_id": "126374",
+      "title": "Color: purple",
+      "options": {
+       "Color": "purple"
+      },
+      "price": "115.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In stock",
+      "sku": "JBLTBUDSBPUR",
+      "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/?attribute_pa_color=purple"
+     },
+     {
+      "variant_id": "126375",
+      "title": "Color: White",
+      "options": {
+       "Color": "white"
+      },
+      "price": "115.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In stock",
+      "sku": "JBLTBUDSGWHT",
+      "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/?attribute_pa_color=white"
+     }
+    ],
+    "description": "🎧 JBL Tune Buds – Pure Bass, Pure Freedom 🎧\nExperience powerful JBL Pure Bass Sound like never before! The JBL Tune Buds are designed with smart 10mm drivers that deliver deep, immersive bass—so you feel every beat of your music.\n🔹 JBL Pure Bass Sound – Enjoy deep, rich bass powered by expertly designed 10mm drivers.\n🔹 Bluetooth 5.3 with LE Audio – Stream high-quality audio with low power consumption and seamless multi-device connectivity (OTA update available later).\n🔹 Active Noise Cancelling + Smart Ambient – Block out distractions or stay aware of your surroundings with Ambient Aware & TalkThru modes.\n🔹 Crystal-Clear Calls – 4-mic technology ensures your voice is heard loud and clear, plus VoiceAware lets you control how much of your own voice you hear.\n🔹 Up to 48 Hours Battery Life – Get up to 48 hours (12h + 36h in the case) or 10h + 30h with ANC on. Need a quick boost? 15-minute charge = 4 hours of playtime.\n🎶 Immerse yourself in JBL’s legendary sound and enjoy uninterrupted listening anytime, anywhere!",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "JBL"
+      ],
+      "Color": [
+       "Black",
+       "Blue",
+       "purple",
+       "White"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/",
+   "shop_id": "beytech",
+   "observed_at": "2026-12-01T21:10:43+00:00",
+   "sha256": "3fa99e8277f6bbfb4f23a6207643682c3113302f075d56888a400e39c8d0becd",
+   "excerpt": "JBL | Tune Buds | Buy Now Beytech\nSkip to content\nDelivery all over lebanon\nWA: 03252076\nBlog\n01243000\nNewsletter\nSign up for Newsletter\nSign up and never miss any new item's arrival!\nWA: 03252076\nDelivery all over lebanon\nAll\nBaby & Toys\nBeauty & Healthcare\nBooks & Stationery\nDryers\nElectronics\nGift Card\nHome & Kitchen\nHome Appliances\nOur Brands\nPay by link\nSale!\nSports & Outdoors\nWedding list\nSearch for:\nLogin / Register\nCart / USD0.00\nNo products in the cart.\nReturn to shop\nCart\nNo products in the cart.\nReturn to shop\nMENUMENU\nHome Appliances\nCooling, Heating & Air Quality\nAir Conditioners\nAir Coolers\nAir Purifiers\nDehumidifiers\nFans\nHeating & Solar Water Heater\nHumidifiers\nLarge Appliances\nBuilt-in Coffee Makers\nCookers\nDishwashers\nDryers\nFreezers\nHobs\nHoods\nMicrowaves\nOvens\nRefrigerators\nWarming Drawers\nWasher Dryers\nWashing Machines\nTop Loaders\nFront Loaders\nTwin Tub\nWater Dispensers\nWine Coolers & Cigar Humidors\nSmall Appliances\nBreakfast\nElectric Ovens\nFood Preparation\nGarment Care\nGrills\nSpecialty Appliances\nVacuums & Floor Care\nBooks & Stationery\nBooks\nCooking Crafts & Home\nChildren's Books\nEducation & Teaching\nStationery\nBags\nOffice & School Supplies\nElectronics\nMobiles & Tablets\nIpad & Tablets\nLandlines\nMobiles\nMobiles & Tablets Accessories\nHome Audio & Video\nAudio\nAV Accessories\nBlu-Ray & DVD Players\nCameras\nProjectors\nTelevisions\nTV Brackets & Stands\nComputers & Accessories\nComputer Accessories\nComputer Software\nInk&Toners\nLaptops\nMedia Storage\nMonitors\nPrinters",
+   "quoted": []
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/jbl-tune-buds",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T21:10:25+00:00",
+   "sha256": "2117ca048c1e2d36e6df26d7b96e81693acf8eed1fd98c317dbf9ff5d8c60213",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Jbl Tune Buds",
+    "url": "https://www.classic-phones.com/products/jbl-tune-buds",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:10:25+00:00",
+    "variants": [
+     {
+      "variant_id": "44623328280811",
+      "title": "purple",
+      "options": {
+       "Color": "purple"
+      },
+      "price": "70.00",
+      "compare_at": "75.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/jbl-tune-buds?variant=44623328280811"
+     },
+     {
+      "variant_id": "44623329427691",
+      "title": "ghost white",
+      "options": {
+       "Color": "ghost white"
+      },
+      "price": "70.00",
+      "compare_at": "75.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/jbl-tune-buds?variant=44623329427691"
+     },
+     {
+      "variant_id": "44623329460459",
+      "title": "ghost black",
+      "options": {
+       "Color": "ghost black"
+      },
+      "price": "69.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/jbl-tune-buds?variant=44623329460459"
+     },
+     {
+      "variant_id": "45880481939691",
+      "title": "blue",
+      "options": {
+       "Color": "blue"
+      },
+      "price": "69.00",
+      "compare_at": "75.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/jbl-tune-buds?variant=45880481939691"
+     },
+     {
+      "variant_id": "45880484626667",
+      "title": "black",
+      "options": {
+       "Color": "black"
+      },
+      "price": "69.00",
+      "compare_at": "75.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/jbl-tune-buds?variant=45880484626667"
+     },
+     {
+      "variant_id": "46990441545963",
+      "title": "White",
+      "options": {
+       "Color": "White"
+      },
+      "price": "60.00",
+      "compare_at": "75.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/jbl-tune-buds?variant=46990441545963"
+     }
+    ],
+    "description": "JBL Tune Buds Active Noise Cancelling with Smart Ambient JBL Pure Bass Sound Touch Control 4-Mic technology for Crisp, Clear Calls Bluetooth 5.3 with LE audio support IP54 Water Resistant Up to 48 hours of battery life JBL Tune Buds Watch video JBL Pure Bass Sound Smartly designed 10mm drivers enhanced by the buds’ form factor deliver JBL’s Pure Bass Sound so you’ll feel every pulsing beat. Active Noise Cancelling with Smart Ambient Hear more of what you want, less of what you don’t. Active Noise Cancelling technology lets you minimize audio distractions. With Ambient Aware, you can tune into your surroundings at any time so that you feel safer when you’re out in the world, while TalkThru lets you stop for a quick chat without having to remove your headphones. Bluetooth 5.3 with LE audio support * Thanks to the next generation Bluetooth technology, the JBL Tune Buds earbuds stream audio with low power consumption at high quality. Plus, BT 5.3 allows you to stream synchronized audio independently to each earbud, so that you can use either or both earbuds. Or you can share your video or music content with a friend wearing headphones, as BT 5.3 lets you seamlessly stream audio to multiple listeners. (*) Available via OTA update at a later stage",
+    "extra": {
+     "tags": [
+      "Accessories",
+      "Audio",
+      "earbuds",
+      "earphones",
+      "Jbl",
+      "New"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/jbl-tune-buds-2",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T21:10:25+00:00",
+   "sha256": "2117ca048c1e2d36e6df26d7b96e81693acf8eed1fd98c317dbf9ff5d8c60213",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Jbl Tune Buds 2",
+    "url": "https://www.classic-phones.com/products/jbl-tune-buds-2",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:10:25+00:00",
+    "variants": [
+     {
+      "variant_id": "46159756886251",
+      "title": "Black",
+      "options": {
+       "Color": "Black"
+      },
+      "price": "70.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/jbl-tune-buds-2?variant=46159756886251"
+     },
+     {
+      "variant_id": "46159756919019",
+      "title": "White",
+      "options": {
+       "Color": "White"
+      },
+      "price": "78.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/jbl-tune-buds-2?variant=46159756919019"
+     },
+     {
+      "variant_id": "46990440235243",
+      "title": "blue",
+      "options": {
+       "Color": "blue"
+      },
+      "price": "70.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/jbl-tune-buds-2?variant=46990440235243"
+     }
+    ],
+    "description": "JBL Tune Buds 2 JBL Tune Buds 2 JBL Pure Bass Sound with Spatial Sound Adaptive noise cancelling with Smart Ambient 6 mics for perfect calls and customized call experience Gallery Features Specs Reviews Support JBL Pure Bass Sound with Spatial Sound JBL Tune Buds 2 earbuds feature 10mm dynamic drivers that deliver powerful JBL Pure Bass sound. And whether you're listening to your favorite playlist, watching a movie, or playing a game, JBL Spatial Sound transforms the stereo sound from any source or device into a more immersive sound experience. Adaptive noise cancelling with Smart Ambient JBL Tune Buds 2 earbuds use Adaptive Noise Cancelling to tune out noises entirely or just let in as much of the outside world you want. Ambient Aware adapts how much of the outside world you want to hear, while TalkThru lets you talk with those around you—all without taking your earbuds out. 6 mics for perfect calls and customized call experience Two beamforming outer mics on each earbud pick up your voice and deliver it as clearly as possible, while one inner mic isolates noise. Environmental noise cancellation and echo suppression algorithms capture every nuance of your voice without any noise or distortion, even if you're outside on a windy day. Use the JBL Headphones app to customize what you and the people you're talking to sound like through your earbuds. Features Previous Personi-Fi 3.0 Hear and feel every note of your playlist. Shape your audio to match your personal listening profil",
+    "extra": {
+     "tags": [
+      "Accessories",
+      "Audio",
+      "earbuds",
+      "earphones",
+      "Jbl",
+      "New"
+     ]
+    }
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "JBL Tune Buds",
+   "seconds": 9.05,
+   "local_s": 0.05,
+   "slowest_live": [
+    [
+     "sbeity",
+     8.92
+    ],
+    [
+     "ifixlb",
+     8.75
+    ],
+    [
+     "compuone",
+     8.3
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 16,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamers_stop_lb": "SLOW",
+    "gadget_lb": "SLOW",
+    "drs_vision": "SLOW",
+    "karizma": "SLOW",
+    "dr_pc": "SLOW",
+    "laptops_king": "SLOW",
+    "adkom": "SLOW",
+    "tech_zone": "SLOW",
+    "classic_phones": "SLOW",
+    "m2": "TIMEOUT",
+    "gamma": "TIMEOUT",
+    "compuone": "TIMEOUT",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "TIMEOUT",
+    "afif_itani": "TIMEOUT",
+    "sbeity": "TIMEOUT"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "wincell",
+     "title": "JBL Tune 305C USB-C Wired Earbuds with Hi-Res Audio",
+     "price": "30.00",
+     "url": "https://wincell.store/products/jbl-tune-305c-usb-c-wired-earbuds-with-hi-res-audio"
+    },
+    {
+     "shop": "beytech",
+     "title": "JBL Tune Buds – True wireless Noise Cancelling earbuds",
+     "price": "115.00",
+     "url": "https://beytech.com.lb/product/jbl-tune-buds-true-wireless-noise-cancelling-earbuds/"
+    },
+    {
+     "shop": "phonefinity",
+     "title": "JBL Tune Buds 2",
+     "price": "80.00",
+     "url": "https://phonefinity.net/products/jbl-tune-buds-2/"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 110 Wired Earphones White",
+     "price": "12.60",
+     "url": "https://www.macrotronics.net/products/jbl-tune-110-wired-earphones-white"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Jbl Headset Tune 770NC Wireless Bluetooth Copy Purple",
+     "price": "25.00",
+     "url": "https://electroslab.com/products/jbl-headset-tune-770nc-wireless-bluetooth-copy-purple"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "JBL Tune 510BT Black",
+     "price": "29.00",
+     "url": "https://istoreplus.me/products/jbl-tune-510bt-black"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "JBL Tune 520BT Wireless On-Ear Headphones – Black",
+     "price": "37.00",
+     "url": "https://isolvedit.me/products/jbl-tune-520bt-wireless-on-ear-headphones-black"
+    },
+    {
+     "shop": "corex",
+     "title": "JBL Tune 760NC Style Wireless ANC Headphones – A+ Over-Ear",
+     "price": "39.00",
+     "url": "https://corexlb.net/products/jbl-tune-760nc-style-wireless-anc-headphones-a-over-ear"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "JBL Tune 530 BT Wireless On-Ear Headphones with JBL Pure Bass Sound, Bluetooth 6",
+     "price": "43.00",
+     "url": "https://mobileleb.com/products/jbl-tune-530-bt-wireless-on-ear-headphones-with-jbl-pure-bass-sound"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "JBL Tune 530BT Wireless Headphones - Blue",
+     "price": "45.00",
+     "url": "https://abedtahan.com/products/jbl-tune-530bt-wireless-headphones-blue"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "JBL Tune 670NC Available in multiple colors",
+     "price": "70.00",
+     "url": "https://jakcomputer.com/products/jbl-t670ncpur"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 110 Wired Earphones Black",
+     "price": "12.60",
+     "url": "https://www.macrotronics.net/products/jbl-tune-110-wired-earphones-black"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 310C Wired Earphones Black",
+     "price": "19.38",
+     "url": "https://www.macrotronics.net/products/jbl-tune-310c-wired-earphones-black"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Jbl Headset Tune 770NC Wireless Bluetooth Copy White",
+     "price": "25.00",
+     "url": "https://electroslab.com/products/jbl-headset-tune-770nc-wireless-bluetooth-copy-white"
+    },
+    {
+     "shop": "wincell",
+     "title": "JBL Tune 110 Wired In-Ear Headphones – Black",
+     "price": "25.00",
+     "url": "https://wincell.store/products/jbl-tune-110-wired-in-ear-headphones-black"
+    }
+   ]
+  },
+  {
+   "query": "JBLTUNEBUDSBLK",
+   "seconds": 9.05,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "macrotronics",
+     8.14
+    ],
+    [
+     "classic_phones",
+     8.11
+    ],
+    [
+     "karizma",
+     8.08
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 9,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "sbeity": "SLOW",
+    "adkom": "SLOW",
+    "compuone": "SLOW",
+    "beytech": "SLOW",
+    "wincell": "SLOW",
+    "laptops_king": "SLOW",
+    "afif_itani": "SLOW",
+    "gadget_lb": "SLOW",
+    "dr_pc": "SLOW",
+    "gamers_stop_lb": "SLOW",
+    "drs_vision": "SLOW",
+    "tech_zone": "SLOW",
+    "beirutic": "TIMEOUT",
+    "istyle_lebanon": "TIMEOUT",
+    "mediatech": "TIMEOUT",
+    "najem_star": "HTTP_4XX",
+    "phonefinity": "TIMEOUT",
+    "mobileleb": "TIMEOUT",
+    "ifixlb": "TIMEOUT",
+    "gamma": "TIMEOUT",
+    "m2": "TIMEOUT",
+    "abed_tahan": "TIMEOUT",
+    "electroslab": "TIMEOUT"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": []
+  },
+  {
+   "query": "JBL Tune Buds Perfect Fit",
+   "seconds": 9.06,
+   "local_s": 0.03,
+   "slowest_live": [
+    [
+     "outgeeked",
+     8.08
+    ],
+    [
+     "abed_tahan",
+     7.8
+    ],
+    [
+     "karizma",
+     7.74
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 13,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamers_stop_lb": "SLOW",
+    "dr_pc": "SLOW",
+    "afif_itani": "SLOW",
+    "istore_plus": "SLOW",
+    "drs_vision": "SLOW",
+    "gadget_lb": "SLOW",
+    "adkom": "SLOW",
+    "tech_zone": "SLOW",
+    "macrotronics": "SLOW",
+    "compuone": "SLOW",
+    "laptops_king": "SLOW",
+    "jak_computer": "SLOW",
+    "sbeity": "SLOW",
+    "gamma": "TIMEOUT",
+    "beirutic": "TIMEOUT",
+    "m2": "TIMEOUT",
+    "karizma": "TIMEOUT",
+    "najem_star": "HTTP_4XX",
+    "classic_phones": "TIMEOUT"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "wincell",
+     "title": "JBL Tune 305C USB-C Wired Earbuds with Hi-Res Audio",
+     "price": "30.00",
+     "url": "https://wincell.store/products/jbl-tune-305c-usb-c-wired-earbuds-with-hi-res-audio"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Jbl Headset Tune 770NC Wireless Bluetooth Copy Purple",
+     "price": "25.00",
+     "url": "https://electroslab.com/products/jbl-headset-tune-770nc-wireless-bluetooth-copy-purple"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "JBL Tune 520BT Wireless On-Ear Headphones – Black",
+     "price": "37.00",
+     "url": "https://isolvedit.me/products/jbl-tune-520bt-wireless-on-ear-headphones-black"
+    },
+    {
+     "shop": "corex",
+     "title": "JBL Tune 760NC Style Wireless ANC Headphones – A+ Over-Ear",
+     "price": "39.00",
+     "url": "https://corexlb.net/products/jbl-tune-760nc-style-wireless-anc-headphones-a-over-ear"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "JBL Tune 530 BT Wireless On-Ear Headphones with JBL Pure Bass Sound, Bluetooth 6",
+     "price": "43.00",
+     "url": "https://mobileleb.com/products/jbl-tune-530-bt-wireless-on-ear-headphones-with-jbl-pure-bass-sound"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "JBL Tune 530BT Wireless Headphones - Black",
+     "price": "45.00",
+     "url": "https://abedtahan.com/products/jbl-tune-530bt-wireless-headphones-black-1"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Jbl Headset Tune 770NC Wireless Bluetooth Copy White",
+     "price": "25.00",
+     "url": "https://electroslab.com/products/jbl-headset-tune-770nc-wireless-bluetooth-copy-white"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "JBL Tune 530BT Wireless Headphones - Blue",
+     "price": "45.00",
+     "url": "https://abedtahan.com/products/jbl-tune-530bt-wireless-headphones-blue"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "JBL Tune 530BT Wireless Headphones - Beige",
+     "price": "45.00",
+     "url": "https://abedtahan.com/products/jbl-tune-530bt-wireless-headphones-black"
+    },
+    {
+     "shop": "wincell",
+     "title": "JBL Tune 520BT Wireless On-Ear Headphones – Black",
+     "price": "50.00",
+     "url": "https://wincell.store/products/jbl-tune-520bt-wireless-on-ear-headphones-black-1"
+    },
+    {
+     "shop": "wincell",
+     "title": "JBL Tune 520BT Wireless On-Ear Headphones – Black",
+     "price": "50.00",
+     "url": "https://wincell.store/products/jbl-tune-520bt-wireless-on-ear-headphones-black"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "JBL Tune 720BT Wireless Over-Ear Headphones",
+     "price": "51.00",
+     "url": "https://mobileleb.com/products/jbl-tune-720bt-wireless-over-ear-headphones"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "JBL Tune 730BT Wireless Over-Ear Headphones - Blue",
+     "price": "55.00",
+     "url": "https://abedtahan.com/products/jbl-tune-730bt-wireless-over-ear-headphones-blue"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "JBL Tune 760NC - Lightweight, Foldable Over-Ear Wireless Headphones with Active ",
+     "price": "64.00",
+     "url": "https://mobileleb.com/products/jbl-tune-760nc-lightweight-foldable-over-ear-wireless-headphones"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "JBL Tune 770NC - Adaptive Noise Cancelling with Smart Ambient Wireless Over-Ear ",
+     "price": "65.00",
+     "url": "https://mobileleb.com/products/jbl-tune-770nc-adaptive-noise-cancelling"
+    }
+   ]
+  },
+  {
+   "query": "JBL Tune Buds ANC",
+   "seconds": 9.11,
+   "local_s": 0.03,
+   "slowest_live": [
+    [
+     "karizma",
+     8.34
+    ],
+    [
+     "mediatech",
+     7.45
+    ],
+    [
+     "m2",
+     7.11
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 12,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "electroslab": "SLOW",
+    "dr_pc": "SLOW",
+    "laptops_king": "SLOW",
+    "classic_phones": "SLOW",
+    "tech_zone": "SLOW",
+    "compuone": "SLOW",
+    "sbeity": "SLOW",
+    "gamers_stop_lb": "SLOW",
+    "phonefinity": "SLOW",
+    "drs_vision": "SLOW",
+    "corex": "SLOW",
+    "gadget_lb": "SLOW",
+    "ifixlb": "SLOW",
+    "adkom": "SLOW",
+    "istore_plus": "SLOW",
+    "beirutic": "TIMEOUT",
+    "m2": "TIMEOUT",
+    "gamma": "TIMEOUT",
+    "afif_itani": "TIMEOUT",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "wincell",
+     "title": "JBL Tune 305C USB-C Wired Earbuds with Hi-Res Audio",
+     "price": "30.00",
+     "url": "https://wincell.store/products/jbl-tune-305c-usb-c-wired-earbuds-with-hi-res-audio"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "UGREEN HiTune T6S Hybrid ANC TWS Earbuds (45585)",
+     "price": "52.00",
+     "url": "https://outgeeked.net/products/ugreen-hitune-t6s-hybrid-anc-tws-earbuds-45585"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 110 Wired Earphones White",
+     "price": "12.60",
+     "url": "https://www.macrotronics.net/products/jbl-tune-110-wired-earphones-white"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "JBL Tune 520BT Wireless On-Ear Headphones – Black",
+     "price": "37.00",
+     "url": "https://isolvedit.me/products/jbl-tune-520bt-wireless-on-ear-headphones-black"
+    },
+    {
+     "shop": "karizma",
+     "title": "JBL Tune 510BT Wireless On-Ear Headphones",
+     "price": "40.00",
+     "url": "https://www.karizmamegastore.com/products/jbl-tune-510bt-wireless-on-ear-headphones"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "JBL Tune 530BT Wireless Headphones - Black",
+     "price": "45.00",
+     "url": "https://abedtahan.com/products/jbl-tune-530bt-wireless-headphones-black-1"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "JBL Tune 720BT Wireless Over-Ear Headphones",
+     "price": "51.00",
+     "url": "https://mobileleb.com/products/jbl-tune-720bt-wireless-over-ear-headphones"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "JBL Tune 670NC Available in multiple colors",
+     "price": "70.00",
+     "url": "https://jakcomputer.com/products/jbl-t670ncpur"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 310C Wired Earphones Black",
+     "price": "19.38",
+     "url": "https://www.macrotronics.net/products/jbl-tune-310c-wired-earphones-black"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 530BT Wireless on ear Headphones Dark Blue JBLT530BTBLUEU",
+     "price": "39.99",
+     "url": "https://www.macrotronics.net/products/jbl-tune-530bt-wireless-on-ear-headphones-dark-blue-jblt530btblueu"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 530BT Wireless on ear Headphones Beige JBLT530BTBEGEU",
+     "price": "39.99",
+     "url": "https://www.macrotronics.net/products/jbl-tune-530bt-wireless-on-ear-headphones-beige-jblt530btbegeu"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 530BT Wireless on ear Headphones Black JBLT530BTBLKEU",
+     "price": "39.99",
+     "url": "https://www.macrotronics.net/products/jbl-tune-530bt-wireless-on-ear-headphones-black-jblt530btblkeu"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Promate BATON High-Definition Hybrid ANC TWS Earbuds with IntelliTouch",
+     "price": "40.00",
+     "url": "https://isolvedit.me/products/promate-baton-high-definition-hybrid-anc-tws-earbuds-with-intellitouch"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Promate ARIX HD TWS Earbuds with ANC, ENC, and Smart IPS Touch Display",
+     "price": "43.00",
+     "url": "https://isolvedit.me/products/promate-arix-hd-tws-earbuds-with-anc-enc-and-smart-ips-touch-display"
+    },
+    {
+     "shop": "karizma",
+     "title": "JBL TUNE 520BT",
+     "price": "45.00",
+     "url": "https://www.karizmamegastore.com/products/jbl-tune-520bt"
+    }
+   ]
+  },
+  {
+   "query": "JBLTBUDSBLK",
+   "seconds": 3.3,
+   "local_s": 0.05,
+   "slowest_live": [
+    [
+     "dr_pc",
+     2.83
+    ],
+    [
+     "drs_vision",
+     2.16
+    ],
+    [
+     "adkom",
+     1.81
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 25,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gadget_lb": "DEADLINE",
+    "gamma": "TIMEOUT",
+    "laptops_king": "DEADLINE",
+    "beirutic": "TIMEOUT",
+    "afif_itani": "TIMEOUT",
+    "najem_star": "HTTP_4XX",
+    "m2": "TIMEOUT"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": []
+  },
+  {
+   "query": "JBL TuneBuds",
+   "seconds": 4.33,
+   "local_s": 0.03,
+   "slowest_live": [
+    [
+     "dr_pc",
+     3.38
+    ],
+    [
+     "sbeity",
+     2.41
+    ],
+    [
+     "drs_vision",
+     2.22
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 25,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "afif_itani": "TIMEOUT",
+    "m2": "TIMEOUT",
+    "gamma": "TIMEOUT",
+    "laptops_king": "DEADLINE",
+    "najem_star": "HTTP_4XX",
+    "gadget_lb": "DEADLINE",
+    "beirutic": "TIMEOUT"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "classic_phones",
+     "title": "Jbl Tune Buds",
+     "price": "60.00",
+     "url": "https://www.classic-phones.com/products/jbl-tune-buds"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Jbl Tune Buds 2",
+     "price": "70.00",
+     "url": "https://www.classic-phones.com/products/jbl-tune-buds-2"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 110 Wired Earphones White",
+     "price": "12.60",
+     "url": "https://www.macrotronics.net/products/jbl-tune-110-wired-earphones-white"
+    },
+    {
+     "shop": "wincell",
+     "title": "JBL Tune 110 Wired In-Ear Headphones – Black",
+     "price": "25.00",
+     "url": "https://wincell.store/products/jbl-tune-110-wired-in-ear-headphones-black"
+    },
+    {
+     "shop": "gamers_stop_lb",
+     "title": "JBL Tune 500 Wired Headphones",
+     "price": "25.00",
+     "url": "https://www.gamers-stop.com/products/jbl-tune-500-wired-headphones"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Jbl Headset Tune 770NC Wireless Bluetooth Copy Purple",
+     "price": "25.00",
+     "url": "https://electroslab.com/products/jbl-headset-tune-770nc-wireless-bluetooth-copy-purple"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "JBL Tune 510BT Black",
+     "price": "29.00",
+     "url": "https://istoreplus.me/products/jbl-tune-510bt-black"
+    },
+    {
+     "shop": "corex",
+     "title": "JBL Go 4 Portable Bluetooth Speaker (A+ Version)",
+     "price": "32.00",
+     "url": "https://corexlb.net/products/jbl-go-4-portable-bluetooth-speaker-a-version"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "JBL Tune 520BT Wireless On-Ear Headphones – Black",
+     "price": "37.00",
+     "url": "https://isolvedit.me/products/jbl-tune-520bt-wireless-on-ear-headphones-black"
+    },
+    {
+     "shop": "karizma",
+     "title": "JBL Tune 510BT Wireless On-Ear Headphones",
+     "price": "40.00",
+     "url": "https://www.karizmamegastore.com/products/jbl-tune-510bt-wireless-on-ear-headphones"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "JBL Tune 530 BT Wireless On-Ear Headphones with JBL Pure Bass Sound, Bluetooth 6",
+     "price": "43.00",
+     "url": "https://mobileleb.com/products/jbl-tune-530-bt-wireless-on-ear-headphones-with-jbl-pure-bass-sound"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "JBL Tune 530BT Wireless Headphones - Black",
+     "price": "45.00",
+     "url": "https://abedtahan.com/products/jbl-tune-530bt-wireless-headphones-black-1"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "JBL Tune 670NC Available in multiple colors",
+     "price": "70.00",
+     "url": "https://jakcomputer.com/products/jbl-t670ncpur"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "JBL FLIP 7",
+     "price": "127.00",
+     "url": "https://outgeeked.net/products/jbl-flip-7"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "JBL Tune 110 Wired Earphones Black",
+     "price": "12.60",
+     "url": "https://www.macrotronics.net/products/jbl-tune-110-wired-earphones-black"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": null,
+  "pinned_run": null,
+  "runs": [],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T21:11:19+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "macrotronics": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istyle_lebanon": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istore_plus": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "outgeeked": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "wincell": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobileleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "jak_computer": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "isolvedit": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "karizma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "electroslab": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "classic_phones": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "corex": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "beytech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "tech_zone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "m2": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "compuone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mediatech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "ifixlb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "najem_star": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "souq_961": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "microcity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itworks": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itpromax": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "lebanon_stores": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "martix": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "zaytoun": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "safa": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "compuline": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "primeleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "dr_pc": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "as_store": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "afif_itani": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "expert_mobile": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "laptops_king": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gadget_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamers_stop_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "adkom": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "drs_vision": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobile_x": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   }
+  },
+  "no_fresh": [
+   "abed_tahan",
+   "adkom",
+   "afif_itani",
+   "as_store",
+   "beirutic",
+   "beytech",
+   "classic_phones",
+   "compuline",
+   "compuone",
+   "corex",
+   "dr_pc",
+   "drs_vision",
+   "electroslab",
+   "expert_mobile",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "gamma",
+   "ifixlb",
+   "isolvedit",
+   "istore_plus",
+   "istyle_lebanon",
+   "itpromax",
+   "itworks",
+   "jak_computer",
+   "karizma",
+   "kaystore",
+   "laptops_king",
+   "lebanon_stores",
+   "m2",
+   "macrotronics",
+   "martix",
+   "mediatech",
+   "microcity",
+   "mobile_x",
+   "mobileleb",
+   "mt_store_xiaomi",
+   "najem_star",
+   "outgeeked",
+   "phonefinity",
+   "primeleb",
+   "safa",
+   "sbeity",
+   "souq_961",
+   "tech_zone",
+   "technodel",
+   "wincell",
+   "zaytoun"
+  ],
+  "trial_skipped": [
+   "bms_samsung_lebanon",
+   "buyrouth",
+   "cinegear",
+   "fawtech",
+   "game_bros_lb",
+   "gametricks",
+   "global_tech",
+   "hamdan_electronics",
+   "house_of_excellence",
+   "mtech",
+   "payless_photo",
+   "pc_station_lb",
+   "phonehub",
+   "sabbagh_tech_shop",
+   "spex"
+  ],
+  "snapshot": {
+   "action": "failed",
+   "reason": "no local catalogue",
+   "error": "TECHSCOUT_CATALOG_URL is not set",
+   "run_id": null
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [
+  {
+   "url": "https://take.app/jetech/p/clvnxdyqr000714ap4518bci4",
+   "host": "take.app",
+   "outside_directory": true,
+   "status": "product",
+   "obs": "P1",
+   "error": null
+  }
+ ],
+ "directory_candidates": [
+  "take.app"
+ ],
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue"
+}

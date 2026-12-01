@@ -5,7 +5,8 @@ The demo server (#331: EC2 in Frankfurt, one fixed address) reads them without b
 there, and everything else stays on GitHub: schedules, logs, publishing, PRs, ``shop-review`` issues, CI and
 the admission check. What runs on the server:
 
-1. trial first reads and spot-checks (``shop-trial.yml``, one shop per workflow run);
+1. trial first reads (``shop-trial.yml``, one shop per workflow run); a clean first read takes the shop off
+   trial, with no spot-check (#310, 1 Dec 2026);
 2. the nightly read of the shops marked ``"github_blocked": true`` (one step of ``catalog.yml``);
 3. discovery's admission reads of candidate shops (``shop-discovery.yml``);
 4. any catalogue read of named registry shops (``catalogue-start`` / ``catalogue-collect``), for other
@@ -77,13 +78,10 @@ NOT_NOW = 10                              # exit code of `guard` and of skipped 
 NIGHT_START, NIGHT_END = 22, 6            # Beirut local hours
 # The nightly catalogue reads every shop between about 00:50 and 02:45 UTC; trial reads keep clear of it.
 CATALOGUE_QUIET_UTC = (dtime(0, 45), dtime(3, 0))
-SPOT_DELAY = timedelta(hours=3)           # a spot-check comes at least 3 hours after the first read
 RETRY_AFTER = timedelta(hours=1)          # a failed read is tried again after an hour
 MAX_TRIES = 3                             # then the shop goes to the team (shop-review issue)
 FIRST_READ_NEEDS = timedelta(minutes=45)  # a first read starts only with this much window left
-SPOT_NEEDS = timedelta(minutes=15)
 FIRST_READ_MAX = timedelta(hours=2)
-SPOT_MAX = timedelta(minutes=30)
 NIGHTLY_MAX = timedelta(hours=2, minutes=30)
 COLLECT_MAX = timedelta(minutes=20)
 CATALOGUE_MAX = timedelta(hours=4)        # a generic catalogue job; always cut at 06:00 Beirut as well
@@ -183,7 +181,7 @@ def current_guard(now: datetime | None = None) -> str | None:
 # ---- the trial: what to do next ----------------------------------------------------------------------
 @dataclass
 class Step:
-    kind: str                     # first_read | spot_check | open_pr | review_issue | wait
+    kind: str                     # first_read | open_pr | review_issue | wait
     shop_id: str | None = None
     reason: str = ''
 
@@ -201,16 +199,14 @@ def first_read_passes(first: dict) -> bool:
     return first.get('status') == 'ok' and isinstance(counts, dict) and adm.product_rule(counts)['passed']
 
 
-def spot_results(spot: dict) -> list:
-    results = spot.get('results')
-    return results if isinstance(results, list) else []
-
-
 def shop_step(sid: str, trial: dict, *, now: datetime, window: timedelta) -> Step:
-    """The next trial step of one shop, re-derived from its evidence record like CI does."""
-    first, spot = trial.get('first_read') or {}, trial.get('spot_check') or {}
+    """The next trial step of one shop, re-derived from its evidence record like CI does. A clean first full
+    read goes straight to the off-trial PR: there is no spot-check (#310, 1 Dec 2026), because every price,
+    stock and condition claim is re-read from the live page during the buyer's search. A ``spot_check``
+    left in an older record is ignored."""
+    first = trial.get('first_read') or {}
     tries = trial.get('tries') or {}
-    first_at, spot_at = _when(first.get('checked_at')), _when(spot.get('checked_at'))
+    first_at = _when(first.get('checked_at'))
 
     def read(kind: str, reason: str, needs: timedelta) -> Step:
         if window < needs:
@@ -228,27 +224,10 @@ def shop_step(sid: str, trial: dict, *, now: datetime, window: timedelta) -> Ste
         if first_at and now - first_at < RETRY_AFTER:
             return Step('wait', sid, f"first read retry after {first_at + RETRY_AFTER:%H:%M} UTC")
         return read('first_read', f"retry the first read ({first.get('reason')})", FIRST_READ_NEEDS)
-    if first_at is None:
-        return Step('wait', sid, 'first read has no time')
-    current = spot and spot_at is not None and spot_at >= first_at + SPOT_DELAY
-    if current:
-        verdict = adm.spot_verdict(spot_results(spot))
-        if verdict['passed']:
-            return Step('open_pr', sid, f"first read and spot-check pass ({verdict['reason']})")
-        if verdict['compared'] >= adm.SPOT_MIN_COMPARED:
-            return Step('review_issue', sid, f"spot-check: {verdict['reason']}")
-        if int(tries.get('spot_check') or 0) >= MAX_TRIES:
-            return Step('review_issue', sid, f"spot-check could not read enough pages in {tries.get('spot_check')} "
-                                             f"tries ({verdict['reason']})")
-        if now - spot_at < RETRY_AFTER:
-            return Step('wait', sid, f'spot-check retry after {spot_at + RETRY_AFTER:%H:%M} UTC')
-        return read('spot_check', f"retry the spot-check ({verdict['reason']})", SPOT_NEEDS)
-    if now - first_at < SPOT_DELAY:
-        return Step('wait', sid, f'spot-check after {first_at + SPOT_DELAY:%H:%M} UTC')
-    return read('spot_check', 'first read passed; spot-check due', SPOT_NEEDS)
+    return Step('open_pr', sid, f"first full read passed ({first.get('reason')})")
 
 
-ORDER = ('open_pr', 'review_issue', 'spot_check', 'first_read')   # finish shops before starting new ones
+ORDER = ('open_pr', 'review_issue', 'first_read')   # finish shops before starting new ones
 
 
 def plan_trial(entries: list[dict], trials: dict[str, dict], *, now: datetime, busy: dict[str, str],
@@ -314,21 +293,20 @@ def flip_trial(text: str, sid: str) -> str:
 
 
 def pr_text(sid: str, entry: dict, trial: dict, run_url: str) -> tuple[str, str]:
-    first, spot = trial['first_read'], trial['spot_check']
-    verdict = adm.spot_verdict(spot_results(spot))
+    first = trial['first_read']
     counts = ', '.join(f'{k} {v}' for k, v in (first.get('priced_by_category') or {}).items())
     title = f'Take {sid} off trial (#310)'
     body = '\n'.join([
-        f"Part of #310 and #532. Takes **{sid}** ({entry.get('origin')}) off trial. It passed the same-day trial "
-        'on the AWS demo server, with no laptop: a first full read, then a live spot-check at least 3 hours later.',
-        '', '| shop | first full read (catch-up run) | priced, by category | spot-check |', '|---|---|---|---|',
-        f"| {sid} | `{first.get('catalog_run')}`: {first.get('rows')} rows, {first.get('priced')} priced | {counts} | "
-        f"{str(spot.get('checked_at'))[:16].replace('T', ' ')} UTC: {verdict['matched']} of {verdict['compared']} "
-        'matched |', '',
+        f"Part of #310 and #532. Takes **{sid}** ({entry.get('origin')}) off trial. It passed the same-day trial: "
+        f"a clean first full read{' on the AWS demo server' if first.get('read_from') == 'aws-demo' else ''}. "
+        'There is no spot-check (decided 1 Dec 2026): every price, stock and condition claim the scout shows '
+        "a buyer is re-read from the live page during the buyer's search.",
+        '', '| shop | first full read (catch-up run) | checked | priced, by category |', '|---|---|---|---|',
+        f"| {sid} | `{first.get('catalog_run')}`: {first.get('rows')} rows, {first.get('priced')} priced | "
+        f"{str(first.get('checked_at'))[:16].replace('T', ' ')} UTC | {counts} |", '',
         '- **Ledger:** every request was booked in the `catalogue:catch-up` scope, with the standard per-shop '
-        'limits and robots.txt, from the demo server. The evaluation lock was off.',
-        '- **Evidence:** `trial.first_read` and `trial.spot_check` in the record; the required `shop-admission` '
-        'check re-derives both.',
+        'limits and robots.txt. The evaluation lock was off.',
+        '- **Evidence:** `trial.first_read` in the record; the required `shop-admission` check re-derives it.',
         '- **Before merging:** check the counted products by eye (#509: the classifier has known false '
         'positives such as games and grips counted as phones); the first read\'s rows are in its catalogue run.',
         f'- Opened by the Shop trial workflow: {run_url}',
@@ -339,7 +317,7 @@ def pr_text(sid: str, entry: dict, trial: dict, run_url: str) -> tuple[str, str]
 
 def issue_text(sid: str, entry: dict, trial: dict, reason: str, run_url: str) -> tuple[str, str]:
     host = adm.bare_host(str(entry.get('origin', '')))
-    first, spot = trial.get('first_read') or {}, trial.get('spot_check') or {}
+    first = trial.get('first_read') or {}
     title = f'[shop-review] {host}: trial did not pass ({adm._safe(reason, 90)})'
     lines = [f"{adm._safe(entry.get('name', ''), 80)} ({entry.get('origin')}, `{sid}`) passed the admission "
              'contract but not its same-day trial, run on the AWS demo server by the Shop trial workflow (#532).', '',
@@ -347,7 +325,6 @@ def issue_text(sid: str, entry: dict, trial: dict, reason: str, run_url: str) ->
              '| step | result |', '| --- | --- |',
              f"| first full read | {adm._safe(first.get('reason') or 'not run', 300)} "
              f"(run `{first.get('catalog_run')}`) |" if first else '| first full read | not run |',
-             f"| spot-check | {adm._safe(spot.get('reason') or 'not run', 300)} |" if spot else '| spot-check | not run |',
              '', f'Workflow run: {run_url}. The evidence is on the branch `{BRANCH_PREFIX}{sid}`.', '',
              'Any team member may approve or reject. To retry the trial, delete the branch '
              f'`{BRANCH_PREFIX}{sid}` and close this issue; to remove the shop, delete its registry entry.']
@@ -711,25 +688,6 @@ def run_trial(*, live: bool, only: str | None, skip: set[str], github: TrialGitH
         trial['tries'] = tries
         save(f"{sid}: first full read on the demo server: {result['reason']}")
         print(json.dumps(dict(shop_id=sid, **result)))
-        return 0
-    if step.kind == 'spot_check':
-        out = work / 'spot-check'
-        seconds = int(min(window, SPOT_MAX).total_seconds())
-        code = runner.run_job(dict(job='spot-check', shop=entry, pages=adm.SPOT_PAGES), seconds=seconds,
-                              out_dir=out)
-        spot_file = out / 'out' / 'spot.json'
-        if code != 0 or not spot_file.is_file():
-            print(f'{sid}: the server spot-check ended with exit {code} and no result', file=sys.stderr)
-            return 1
-        result = json.loads(spot_file.read_text(encoding='utf-8'))
-        verdict = adm.spot_verdict(spot_results(result))   # re-derived, never the job's own flag
-        result.update(passed=verdict['passed'], compared=verdict['compared'], matched=verdict['matched'],
-                      reason=verdict['reason'], read_from='aws-demo')
-        trial['spot_check'] = result
-        tries['spot_check'] = int(tries.get('spot_check') or 0) + 1
-        trial['tries'] = tries
-        save(f"{sid}: spot-check on the demo server: {verdict['reason']}")
-        print(json.dumps(dict(shop_id=sid, **{k: v for k, v in result.items() if k != 'results'})))
         return 0
     return 0
 
@@ -1218,29 +1176,6 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
             booking.close()
             (out / 'report.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in lines),
                                               encoding='utf-8')
-        return 0
-    if kind == 'spot-check':
-        shop = shop_from_entry(spec['shop'])
-        pages = max(adm.SPOT_MIN_COMPARED, int(spec.get('pages') or adm.SPOT_PAGES))
-        store = CatalogStore.from_env()
-        try:
-            run_id, body = _newest_rows(store, shop.shop_id)
-        finally:
-            store.engine.dispose()
-        if body is None:
-            print(f'server read: {shop.shop_id} has no published catalogue to spot-check', file=sys.stderr)
-            return 1
-        rows = json.loads(body).get('rows') or []
-        booking = LedgerBooking(open_ledger(), f'trial-spot-{stamp}', [shop], catch_up=True,
-                                lock_check=active_eval_lock)
-        try:
-            web = SafeWeb(min_interval_s=3.0, per_host_cap=pages * 3, run_cap=pages * 3, booker=booking)
-            result = adm.spot_check(web, shop, rows, pages=pages)
-        finally:
-            booking.close()
-        result['catalog_run'] = run_id
-        (out / 'spot.json').write_text(json.dumps(result, ensure_ascii=False), encoding='utf-8')
-        print(result['reason'], file=sys.stderr)
         return 0
     if kind == 'reverify':
         record = spec['record']

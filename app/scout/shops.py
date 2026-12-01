@@ -37,8 +37,8 @@ class Shop:
     notes: str = ''
     enabled: bool = True
     # A shop admitted by the contract (#310) starts on trial: its catalogue is read, but buyers' searches
-    # skip it and the evaluation lock does not count it as live, until its first full read and live
-    # spot-check pass and a PR sets this to false.
+    # skip it and the evaluation lock does not count it as live, until its first full read passes and a PR
+    # sets this to false (no spot-check: buyer-facing claims are re-read live at search time).
     trial: bool = False
     # False: the nightly catalogue refresh skips the shop entirely (no request, no ledger booking, no health
     # alert); its last published rows carry over with their own read time, and buyer search still asks it live
