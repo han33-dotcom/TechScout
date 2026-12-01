@@ -1,0 +1,578 @@
+{
+ "contract": 2,
+ "shop_id": "bms_samsung_lebanon",
+ "name": "BMS Samsung Lebanon",
+ "origin": "https://lb.bmsmena.com",
+ "provenance": "shop discovery 2026-12-01 (#434): One Souq store list, LebTech shop list",
+ "provenance_key": "discovery-2026-12-01",
+ "provenance_url": "https://onesouqlb.com/stores",
+ "checked_at": "2026-12-01T03:38:03Z",
+ "site_title": "Samsung Lebanon Official Store - Mobiles, TVs & Appliances - BMS – BMS Samsung Lebanon | BMS Samsung Lebanon",
+ "pages": [
+  {
+   "url": "https://lb.bmsmena.com/",
+   "sha256": "eec7a8a7e1177424e55b12adeedd7e8ea0b6656651a37db1b1672ba983a5496e",
+   "read_at": "2026-12-01T03:38:07Z"
+  },
+  {
+   "url": "https://lb.bmsmena.com/policies/shipping-policy",
+   "sha256": "688eab9bb915296ef358537b4f6bee242ae1a6209f6f44b1c4fc06c83c89d27d",
+   "read_at": "2026-12-01T03:38:14Z"
+  },
+  {
+   "url": "https://lb.bmsmena.com/pages/delivery-installation",
+   "sha256": "f58826c0b35be2b82d0ccc512360dcf49e5d672cb93b7328933934491e559d3e",
+   "read_at": "2026-12-01T03:38:16Z"
+  },
+  {
+   "url": "https://lb.bmsmena.com/ar/pages/delivery-installation",
+   "sha256": "04831aeabe6a27452e9f113c48e239ab492818dcd0176ff4bbade12b726d74b8",
+   "read_at": "2026-12-01T03:38:19Z"
+  },
+  {
+   "url": "https://lb.bmsmena.com/pages/contact",
+   "sha256": "dbf480a28787e63aa4e9e63a23a39bb3c81f0cfc9dd8fa48b8bbd4b39e3336b9",
+   "read_at": "2026-12-01T03:38:21Z"
+  },
+  {
+   "url": "https://lb.bmsmena.com/policies/contact-information",
+   "sha256": "31e1e3829d81f3f56dbd1221d4102771008d909c17be5b750b1b289341e5f40c",
+   "read_at": "2026-12-01T03:38:22Z"
+  },
+  {
+   "url": "https://lb.bmsmena.com/ar/pages/contact",
+   "sha256": "0aad8669b179ab624437f585effd058e85acd0c49c3f2e7725fc94fda9654f63",
+   "read_at": "2026-12-01T03:38:25Z"
+  },
+  {
+   "url": "https://lb.bmsmena.com/pages/faqs",
+   "sha256": "a25c63b2b753a985f94fa34fa990260df9668b87648c04a6de86985cc45220ec",
+   "read_at": "2026-12-01T03:38:26Z"
+  },
+  {
+   "url": "https://lb.bmsmena.com/ar/pages/faqs",
+   "sha256": "849ac2cd20ad43ce92e2cb54e6e809ff8fe03ea1d310bee11a4353f70cd088f0",
+   "read_at": "2026-12-01T03:38:29Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "Beirut",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://lb.bmsmena.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://lb.bmsmena.com/",
+    "quote": "+961 71 234 900",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://lb.bmsmena.com/policies/shipping-policy",
+    "quote": "+961 71 234 900",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://lb.bmsmena.com/pages/delivery-installation",
+    "quote": "+961 71 234 900",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://lb.bmsmena.com/pages/delivery-installation",
+    "quote": "cts ordered from the website will be delivered within 2 to 3 working days in Beirut and within 2 to 5 working days in other Lebanese cities from the date of ord",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://lb.bmsmena.com/ar/pages/delivery-installation",
+    "quote": "+961 71 234 900",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://lb.bmsmena.com/ar/pages/delivery-installation",
+    "quote": "تم تسليم المنتجات المطلوبة من الموقع خلال المدة من 2 الى 3 أيام عمل في مدينة بيروت وخلال المدة من 2 الى 5 أيام عمل في باقي المدن اللبنانية من تاريخ تسجيل الطلب",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://lb.bmsmena.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://lb.bmsmena.com/pages/delivery-installation",
+    "quote": "Products ordered from the website will be delivered within 2 to 3 working days in Beirut and within 2 to 5 working days in other Lebanese cities from the date of order registration and confirmation by the company.",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://lb.bmsmena.com/pages/faqs",
+    "quote": "How long does delivery take in Lebanon?",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://lb.bmsmena.com/ar/pages/faqs",
+    "quote": "How long does delivery take in Lebanon?",
+    "kind": "lebanon",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 155,
+  "in_categories": 29,
+  "by_category": {
+   "phones": 16,
+   "laptops": 0,
+   "tablets": 7,
+   "monitors": 0,
+   "audio": 6
+  },
+  "unpriced_in_categories": 0,
+  "complete": true,
+  "items": [
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-galaxy-s26-5g-12gb-256gb-adh-screen-warranty-free-galaxy-buds-core",
+    "title": "Samsung Galaxy S26 5G 12GB/256GB + ADH Screen Warranty + FREE Galaxy Buds Core",
+    "price": "879.00",
+    "categories": [
+     "Bundles",
+     "black-friday",
+     "bundle",
+     "S26",
+     "ship-mobile-tablet"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-galaxy-s26-ultra-5g-12gb-256gb-free-galaxy-tab-a11-wifi-6gb-128gb",
+    "title": "Samsung Galaxy S26 Ultra 5G 12GB/256GB + FREE Galaxy Tab A11+ WiFi 6GB/128GB",
+    "price": "1429.00",
+    "categories": [
+     "Bundles",
+     "bundle",
+     "S26 Ultra",
+     "ship-mobile-tablet"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-x940n",
+    "title": "Samsung Galaxy Tab S12 Ultra WiFi | SM-X940N",
+    "price": "1300.00",
+    "categories": [
+     "christmas-gift-finder",
+     "gift-for-him",
+     "gift-for-me",
+     "ship-mobile-tablet"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-x840n",
+    "title": "Samsung Galaxy Tab S12+ WiFi | SM-X840N",
+    "price": "1100.00",
+    "categories": [
+     "christmas-gift-finder",
+     "gift-for-her",
+     "gift-for-me",
+     "ship-mobile-tablet"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/smartphones-galaxy-s26-ultra-sm_s948b",
+    "title": "Samsung Galaxy S26 Ultra 5G | SM-S948B",
+    "price": "1300.00",
+    "categories": [
+     "Smartphones",
+     "christmas-gift-finder",
+     "gift-for-her",
+     "gift-for-him",
+     "gift-for-me",
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-galaxy-a08-sm-a085f",
+    "title": "Samsung Galaxy A08 - SM-A085F",
+    "price": "189.00",
+    "categories": [
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-galaxy-a07s-sm-a077f",
+    "title": "Samsung Galaxy A07s - SM-A077F",
+    "price": "170.00",
+    "categories": [
+     "christmas-gift-finder",
+     "gift-for-kids",
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/1-year-extended-warranty-adh-galaxy-s-ultra-tier",
+    "title": "1 Year Extended Warranty + ADH",
+    "price": "60.00",
+    "categories": [
+     "Warranty",
+     "extended-warranty",
+     "S25-Ultra",
+     "S26-Ultra",
+     "Tab-S12-Plus",
+     "Tab-S12-Ultra"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/1-year-extended-warranty-adh-galaxy-s-tier",
+    "title": "1 Year Extended Warranty + ADH",
+    "price": "35.00",
+    "categories": [
+     "Warranty",
+     "extended-warranty",
+     "tier-35",
+     "warranty-addon"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-galaxy-a27-5g-sm-a276b",
+    "title": "Samsung Galaxy A27 5G 128GB - SM-A276B",
+    "price": "329.00",
+    "categories": [
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-accessory-ei-t5600b",
+    "title": "Samsung Galaxy SmartTag2 - EI-T5600B",
+    "price": "20.00",
+    "categories": [
+     "Accessories",
+     "christmas-gift-finder",
+     "gift-for-family",
+     "gift-for-kids",
+     "gift-for-me",
+     "gift-for-parents"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-type-c-earphones-eo-ic100bbegww",
+    "title": "Samsung Type-C Earphones - EO-IC100BBEGWW",
+    "price": "25.00",
+    "categories": [
+     "Accessories",
+     "christmas-gift-finder",
+     "gift-for-her",
+     "gift-for-kids",
+     "ship-mobile-tablet"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-a576b",
+    "title": "Samsung Galaxy A57 5G - SM-A576B",
+    "price": "499.00",
+    "categories": [
+     "christmas-gift-finder",
+     "gift-for-family",
+     "gift-for-kids",
+     "gift-for-parents",
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-galaxy-a37-5g-sm-a376b",
+    "title": "Samsung Galaxy A37 5G | Awesome Intelligence | 6.7\" Super AMOLED - SM-A376B",
+    "price": "449.00",
+    "categories": [
+     "christmas-gift-finder",
+     "gift-for-her",
+     "gift-for-kids",
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-x236b-1",
+    "title": "Samsung Galaxy Tab A11+ LTE (SM-X236B)",
+    "price": "310.00",
+    "categories": [
+     "Smartphones",
+     "ship-mobile-tablet"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-r420n",
+    "title": "Samsung SM-R420N Buds3 FE/SM-R420N",
+    "price": "100.00",
+    "categories": [],
+    "category": "audio"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/smartphones-samsung-galaxy-s26-plus-sm-s947b",
+    "title": "Samsung Galaxy S26+ 5G | Galaxy AI | ProVisual Engine | QHD+ AMOLED 2X - SM-S947B",
+    "price": "1039.00",
+    "categories": [
+     "Smartphones",
+     "christmas-gift-finder",
+     "gift-for-her",
+     "gift-for-him",
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-galaxy-buds4-sm-r540n",
+    "title": "Samsung Galaxy Buds4 SM-R540N | ANC | Hi-Res Audio | BMS Samsung Lebanon",
+    "price": "140.00",
+    "categories": [
+     "christmas-gift-finder",
+     "gift-for-her",
+     "gift-for-kids",
+     "gift-for-me",
+     "ship-mobile-tablet"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-r640n",
+    "title": "Samsung Buds4 Pro - SM-R640NZKAMEA",
+    "price": "180.00",
+    "categories": [
+     "buds",
+     "buds 4",
+     "buds4",
+     "christmas-gift-finder",
+     "gift-for-her",
+     "gift-for-him"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-x230n-1",
+    "title": "Samsung Galaxy Tab A11+ WiFi (SM-X230N)",
+    "price": "245.00",
+    "categories": [
+     "Smartphones",
+     "christmas-gift-finder",
+     "gift-for-family",
+     "gift-for-kids",
+     "ship-mobile-tablet"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-x133n",
+    "title": "Samsung Galaxy Tab A11 WiFi (SM-X133N)",
+    "price": "145.00",
+    "categories": [
+     "christmas-gift-finder",
+     "gift-for-family",
+     "gift-for-kids",
+     "ship-mobile-tablet"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-x135g",
+    "title": "Samsung Galaxy Tab A11 4G LTE - SM-X135G",
+    "price": "165.00",
+    "categories": [
+     "ship-mobile-tablet"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-s731b",
+    "title": "Samsung Galaxy S25 FE 5G (SM-S731B)",
+    "price": "680.00",
+    "categories": [
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-r390n",
+    "title": "Samsung Galaxy Fit3 (SM-R390N)",
+    "price": "50.00",
+    "categories": [
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-r410",
+    "title": "Samsung Galaxy Buds Core (SM-R410N)",
+    "price": "50.00",
+    "categories": [
+     "ship-mobile-tablet"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-a075f",
+    "title": "Samsung Galaxy A07 4G (SM-A075F)",
+    "price": "150.00",
+    "categories": [
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-a175f",
+    "title": "Samsung Galaxy A17 4G (SM-A175F)",
+    "price": "220.00",
+    "categories": [
+     "christmas-gift-finder",
+     "gift-for-kids",
+     "gift-for-parents",
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-a266b",
+    "title": "Samsung Galaxy A26 5G (SM-A266B)",
+    "price": "215.00",
+    "categories": [
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-s938b",
+    "title": "Samsung Galaxy S25 Ultra 5G (SM-S938B)",
+    "price": "1029.00",
+    "categories": [
+     "ship-mobile-tablet"
+    ],
+    "category": "phones"
+   }
+  ],
+  "sample": [
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-galaxy-s26-5g-12gb-256gb-adh-screen-warranty-free-galaxy-buds-core",
+    "title": "Samsung Galaxy S26 5G 12GB/256GB + ADH Screen Warranty + FREE Galaxy Buds Core"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/samsung-galaxy-s26-ultra-5g-12gb-256gb-free-galaxy-tab-a11-wifi-6gb-128gb",
+    "title": "Samsung Galaxy S26 Ultra 5G 12GB/256GB + FREE Galaxy Tab A11+ WiFi 6GB/128GB"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-x940n",
+    "title": "Samsung Galaxy Tab S12 Ultra WiFi | SM-X940N"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/sm-x840n",
+    "title": "Samsung Galaxy Tab S12+ WiFi | SM-X840N"
+   },
+   {
+    "url": "https://lb.bmsmena.com/products/smartphones-galaxy-s26-ultra-sm_s948b",
+    "title": "Samsung Galaxy S26 Ultra 5G | SM-S948B"
+   }
+  ],
+  "readable_sample": 0,
+  "listing_pages": 1
+ },
+ "errors": [],
+ "discovery": {
+  "sources": [
+   "onesouq",
+   "lebtech"
+  ],
+  "refs": [
+   {
+    "source": "onesouq",
+    "ref": "https://onesouqlb.com/stores"
+   },
+   {
+    "source": "lebtech",
+    "ref": "https://lebtechlb.com/shops"
+   }
+  ]
+ },
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "priced products by category: phones 16, tablets 7, audio 6; 29 in the categories that count (each needs at least 5; the shop needs 15); recounted from the priced items in the record (at most 25 kept per category)",
+    "by_category": {
+     "phones": 16,
+     "laptops": 0,
+     "tablets": 7,
+     "monitors": 0,
+     "audio": 6
+    }
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, domain, id, name and phone are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

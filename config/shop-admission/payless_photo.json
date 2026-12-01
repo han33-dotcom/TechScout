@@ -1,0 +1,767 @@
+{
+ "contract": 2,
+ "shop_id": "payless_photo",
+ "name": "Payless Photo",
+ "origin": "https://paylessphotolb.com",
+ "provenance": "shop discovery 2026-12-01 (#434): One Souq store list, LebTech shop list",
+ "provenance_key": "discovery-2026-12-01",
+ "provenance_url": "https://onesouqlb.com/stores",
+ "checked_at": "2026-12-01T03:42:25Z",
+ "site_title": "Payless Photo | Cameras, Home Appliances, Electronics Lebanon – PayLess | PayLess",
+ "pages": [
+  {
+   "url": "https://paylessphotolb.com/",
+   "sha256": "a381321d6c635cbf8e56b276375911d402600268c65014fc333cd1d8275ef6c3",
+   "read_at": "2026-12-01T03:42:29Z"
+  },
+  {
+   "url": "https://paylessphotolb.com/cdn/shop/t/7/assets/shipping.css",
+   "sha256": "9f21ab25949b8668f42124380dddab0e9ce7e48de7e0bd30378fa5927ef30dd7",
+   "read_at": "2026-12-01T03:42:37Z"
+  },
+  {
+   "url": "https://paylessphotolb.com/pages/contact",
+   "sha256": "65391933c04b452f536c42d7ca810922cd799bf6bdf58a91a9f812776f55e296",
+   "read_at": "2026-12-01T03:42:39Z"
+  },
+  {
+   "url": "https://paylessphotolb.com/pages/about-us",
+   "sha256": "7a963230b3fb924c89a81d0890d993bdc7a11b05ff18c91aeec19d89d725e8c5",
+   "read_at": "2026-12-01T03:42:41Z"
+  },
+  {
+   "url": "https://paylessphotolb.com/policies/terms-of-service",
+   "sha256": "e0c4e28fb9bf3c1babe9a6e6c20ad4972ba1cd578b461dc6d62ba63038901686",
+   "read_at": "2026-12-01T03:42:44Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "Bayrut",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://paylessphotolb.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://paylessphotolb.com/",
+    "quote": "+961 70 660 081",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://paylessphotolb.com/",
+    "quote": "Easy Exchange For Damaged Products Get in touch Payless Photos & Electronics, Dora Highway, Center ST. Jack Beirut, Lebanon paylesslebanon@gmail.com +961 70 660",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://paylessphotolb.com/pages/contact",
+    "quote": "+961 70 660 081",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://paylessphotolb.com/pages/contact",
+    "quote": "ack to you as soon as possible Payless Photos & Electronics, Armenia Street, Beirut, Lebanon 70 660 081 paylesslebanon@gmail.com Monday - Saturday: 9:30-18:00 G",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://paylessphotolb.com/pages/about-us",
+    "quote": "+961 70 660 081",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://paylessphotolb.com/pages/about-us",
+    "quote": "e promise behind everything we do. Get in touch Payless Photos & Electronics, Dora Highway, Center ST. Jack Beirut, Lebanon paylesslebanon@gmail.com +961 70 660",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://paylessphotolb.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://paylessphotolb.com/pages/about-us",
+    "quote": "- Fast delivery throughout Lebanon",
+    "kind": "lebanon",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 974,
+  "in_categories": 39,
+  "by_category": {
+   "phones": 12,
+   "laptops": 0,
+   "tablets": 1,
+   "monitors": 9,
+   "audio": 17
+  },
+  "unpriced_in_categories": 0,
+  "complete": true,
+  "items": [
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-kx-tgb110f-dect-cordless-phone-with-caller-id",
+    "title": "Panasonic KX-TGB110F DECT Cordless Phone with Caller ID",
+    "price": "33.00",
+    "categories": [
+     "DESK TELEPHONE",
+     "HOME TELEPHONE",
+     "KX-TGB110",
+     "LANDLINE TELEPHONE",
+     "OFFICE TELEPHONE",
+     "PANASONIC KX SERIES"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/shure-audio-uhf-single-wireless-microphone-u61eth-lavalier",
+    "title": "Shure, Audio UHF Single Wireless Microphone U61ETH (Lavalier)",
+    "price": "40.00",
+    "categories": [
+     "WIRED",
+     "WIRELESS",
+     "WIRELESS AUDIO",
+     "WIRELESS AUDIO MIC",
+     "WIRELESS HEADSET",
+     "WIRELESS MIC"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-corded-phone-kx-tsc62sx",
+    "title": "Panasonic Corded Phone-KX-TSC62SX",
+    "price": "36.00",
+    "categories": [
+     "DESK TELEPHONE",
+     "HOME TELEPHONE",
+     "KX-TSC62SX",
+     "LANDLINE TELEPHONE",
+     "OFFICE TELEPHONE",
+     "PANASONIC TELEPHONE"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-cordless-phone-kx-tgf310",
+    "title": "Panasonic Cordless Phone | KX-TGF310",
+    "price": "145.00",
+    "categories": [
+     "HOME TELEPHONE",
+     "KX-TGF310",
+     "OFFICE TELEPHONE",
+     "PANASONIC TELEPHONE",
+     "TELEPHONE",
+     "TELEPHONE SET"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/jbl-tune-530bt-wireless-headphones",
+    "title": "JBL Tune 530BT Wireless Headphones",
+    "price": "48.00",
+    "categories": [
+     "32MM",
+     "530 BT",
+     "BLUETOOTH HEADPHONES",
+     "CLEAR SOUND HEADSET",
+     "CONTROL BLUETOOTH",
+     "EAR HEADPHONES"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/jbl-tune-730bt-wireless-bluetooth-over-ear-headphones",
+    "title": "JBL Tune 730BT Wireless Bluetooth Over-Ear Headphones",
+    "price": "55.00",
+    "categories": [
+     "730 BT",
+     "Bluetooth",
+     "BLUETOOTH HEADPHONES",
+     "EAR HEADPHONES",
+     "EAR PHONES",
+     "JBL"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/jbl-780nc-wireless-bluetooth-headphone",
+    "title": "JBL Tune 780NC Wireless Bluetooth Headphone",
+    "price": "80.00",
+    "categories": [
+     "BLACK HEADPHONES",
+     "BLUE HEADPHONES",
+     "BLUETOOTH HEADPHONES",
+     "JBL HEADPHONES",
+     "JBL T780 HEADPHONES",
+     "NOISE CANCELING"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-kx-tg3712-twin-cordless-phone-set-2-handsets-caller-id",
+    "title": "Panasonic Twin Cordless Phone Set – 2 Handsets - KX‑TG3712",
+    "price": "89.00",
+    "categories": [
+     "2 HANDSET PHONE",
+     "CALLER ID PHONE",
+     "CORDLESS PHONE",
+     "DIGITAL CORDLESS PHONE",
+     "HOME PHONE",
+     "HOUSE PHONE"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/hollyland-solidcom-se-global-5s-5-person-single-ear-noise-canceling-headset",
+    "title": "Hollyland Solidcom SE Global 5S 5-Person Single-Ear Noise-Canceling Headset 2.4GHz",
+    "price": "675.00",
+    "categories": [
+     "Headset",
+     "holly land",
+     "HOLLYLAND",
+     "hollyland Headset",
+     "HOLLYLAND MARS",
+     "HOLLYLAND SOLIDCOM"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/hollyland-solidcom-se-global-4s-4-person-single-ear-noise-canceling-headset",
+    "title": "Hollyland Solidcom SE Global 4S 4-Person Single-Ear Noise-Canceling Headset 2.4GHz",
+    "price": "550.00",
+    "categories": [
+     "4 PERSON  INTERCOM",
+     "4S",
+     "AUDIO TRANSMISSION",
+     "BROADCAST HEADSET",
+     "COMMUNICATION GEAR",
+     "FILMMAKING AUDIO"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/feelworld-l4-hdmi-livestream-switcher-with-10-1-lcd-monitor",
+    "title": "FeelWorld L4 HDMI Livestream Switcher with 10.1\" LCD Monitor",
+    "price": "625.00",
+    "categories": [
+     "AUDIO MONITOR",
+     "AUDIO VIDEO MONITOR",
+     "COMPACT MONITOR",
+     "FEELWORLD MONITOR",
+     "FULL HD MONITOR",
+     "MONITOR"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/feelworld-lut7s-7-3d-lut-4k-hdmi-and-sdi-monitor",
+    "title": "FeelWorld LUT7S 7\" 3D LUT 4K HDMI and SDI Monitor 2200 nit",
+    "price": "350.00",
+    "categories": [
+     "7 INCH MONITOR",
+     "7 INCH MONITOR LUT7S",
+     "7'' MONITOR",
+     "FEELWORLD 7'' MONITOR",
+     "LUT7S MONITOR",
+     "LUT7S MONITOR FEELWORLD"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/feelworld-10-1-4k-ultrabright-touchscreen-hdmi-monitor",
+    "title": "FeelWorld LUT11H  10.1\" 4K Ultrabright Touchscreen HDMI Monitor",
+    "price": "320.00",
+    "categories": [
+     "10.1'' MONITOR",
+     "10.1'' MONITOR FEELWORLD",
+     "4K VIDEO",
+     "COMPACT MONITOR",
+     "DC OUTPUT",
+     "FEELWORLD"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/feelworld-lut7-7-3d-lut-4k-hdmi-monitor",
+    "title": "FeelWorld LUT7 7\" 3D LUT 4K HDMI Monitor",
+    "price": "260.00",
+    "categories": [
+     "7 INCH MONITOR",
+     "7 INCH MONITOR LUT 7",
+     "7 INCHES MONITOR",
+     "7' MONITOR",
+     "BRAND FEELWORLD",
+     "COMPACT MONITOR"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/feelworld-f5-pro-x-5-5-high-brightness-hdmi-touchscreen-monitor",
+    "title": "FeelWorld F5 Pro X 5.5\" High-Brightness HDMI Touchscreen Monitor",
+    "price": "190.00",
+    "categories": [
+     "1080P60",
+     "4K VIDEO",
+     "5.5 INCH MONITOR",
+     "5.5 MONITOR",
+     "5.5'' FEELWORLD MONITOR",
+     "COMPACT MONITOR"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/godox-skytalk-air-5s-5-person-full-duplex-wireless-intercom-headset-system-2-4-ghz",
+    "title": "Godox SkyTalk Air 5S 5-Person Full-Duplex Wireless Intercom Headset System (2.4 GHz)",
+    "price": "480.00",
+    "categories": [
+     "CLEAR SOUND HEADSET",
+     "HEADSET",
+     "WIRELESS",
+     "WIRELESS AUDIO",
+     "WIRELESS AUDIO MIC",
+     "WIRELESS HEADSET"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/godox-skytalk-air-4s-4-person-full-duplex-wireless-intercom-headset-system-2-4-ghz",
+    "title": "Godox SkyTalk Air 4S 4-Person Full-Duplex Wireless Intercom Headset System (2.4 GHz)",
+    "price": "420.00",
+    "categories": [
+     "20H",
+     "BAG",
+     "BATTERY",
+     "BATTERY CHARGER",
+     "GODOX",
+     "GODOX ACCESSORY"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/lensgo-tc12p-smartphone-teleprompter",
+    "title": "LensGo TC12P Smartphone Teleprompter",
+    "price": "150.00",
+    "categories": [
+     "12 INCH TELEPROMPTER",
+     "DESVIEW TELEPROMPTER",
+     "LENSGO TELEPROMPTER",
+     "PORTABLE TELEPROMPTER",
+     "SMARTPHONE TELEPROMPTER",
+     "TC12 P"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/sony-wh-ch720n-wireless-headphones-blue",
+    "title": "Sony WH-CH720N Wireless Headphones - Blue",
+    "price": "95.00",
+    "categories": [
+     "BLACK HEADPHONES",
+     "BLUE HEADPHONES",
+     "BLUETOOTH HEADPHONES",
+     "CH720N HEADPHONES",
+     "EASY PAIRING HEADPHONES",
+     "GAMING HEADPHONES"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/sony-wh-ch520-wireless-on-ear-headphones-with-microphone-black",
+    "title": "Sony WH-CH520 Wireless On-Ear Headphones- Black",
+    "price": "75.00",
+    "categories": [
+     "50H BATTERY LIFE",
+     "BLACK HEADPHONES",
+     "BLUETOOTH HEADPHONES",
+     "CH520 HEADPHONES",
+     "EASY PAIRING HEADPHONES",
+     "HEADPHONES SONY"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/atomos-shinobi-ii-5-2-hdmi-hdr-monitor",
+    "title": "Atomos Shinobi II 5.2\" HDMI HDR Monitor",
+    "price": "450.00",
+    "categories": [
+     "5 INCH MONITOR",
+     "MONITOR",
+     "MONITOR  HD",
+     "MONITOR SCREEN",
+     "SCREEN MONITOR",
+     "SMALL MONITOR"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-phone-kxt-1612-2-handsets",
+    "title": "Panasonic Phone- KXT-1612 (2 HANDSETS)",
+    "price": "65.00",
+    "categories": [
+     "2 HANDSET PHONE",
+     "CORDLESS PHONE",
+     "DESKTOP PHONE",
+     "KXT-1612",
+     "Panasonic",
+     "PANASONIC COMMUNICATION"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/sennheiser-hd-280-pro-circumaural-closed-back-monitor-headphones",
+    "title": "Sennheiser HD 280 Pro Circumaural Closed-Back Monitor Headphones",
+    "price": "150.00",
+    "categories": [
+     "2 WAY VOICE MONITOR",
+     "280 PRO",
+     "2800W STEAM IRON",
+     "C5 CLOVERLEAF CABLE",
+     "HD280PRO",
+     "HEADPHONES"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/desview-blade-5-pro",
+    "title": "Desview Blade 5 Pro 5.5'' Touchscreen Monitor",
+    "price": "280.00",
+    "categories": [
+     "BLADE 5",
+     "BLADE 5 PRO",
+     "DESVIEW MONITOR",
+     "DESVIEW MONITOR SCREEN",
+     "DESVIEW MONITOR SMALL",
+     "DESVIEW TOUCH SCREEN MONITOR"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-digital-cordless-phone-kx-tg1711",
+    "title": "Panasonic Digital Cordless Phone-KX-TG1711",
+    "price": "37.00",
+    "categories": [
+     "KX-TG1711",
+     "Panasonic",
+     "PANASONIC COMMUNICATION",
+     "PANASONIC CORDLESS PHONE",
+     "PANASONIC KX SERIES",
+     "PANASONIC PHONE"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-phone-kxt-3611",
+    "title": "Panasonic Phone- KXT-3611",
+    "price": "45.00",
+    "categories": [
+     "DESK TELEPHONE",
+     "HOME TELEPHONE",
+     "KXT-3611",
+     "OFFICE TELEPHONE",
+     "Panasonic",
+     "PANASONIC COMMUNICATION"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/shure-audio-uhf-single-wireless-microphone-u61eth-headset",
+    "title": "Shure, Audio UHF Single Wireless Microphone U61ETH (Headset)",
+    "price": "40.00",
+    "categories": [
+     "DUAL WIRELESS MICROPHONES",
+     "ELECTRONICS ACCESSORY",
+     "SHURE",
+     "SINGLE WIRLESS MICROPHONE",
+     "U61ETH",
+     "UHF"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/rapoo-vh350s-virtual-7-1-channels-gaming-headset",
+    "title": "RAPOO VH350S Virtual 7.1 Channels Gaming Headset",
+    "price": "38.00",
+    "categories": [
+     "CHANNELS",
+     "CLEAR SOUND HEADSET",
+     "COOL BACKLIGHT",
+     "COOL LED",
+     "GAMER HEADSET",
+     "GAMING HEADSET"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/rapoo-vh500-virtual-7-1-channels-gaming-headset",
+    "title": "RAPOO VH500 VIRTUAL 7.1 Channels Gaming Headset",
+    "price": "45.00",
+    "categories": [
+     "7.1 CHANNELS",
+     "BLACK",
+     "CLEAR SOUND HEADSET",
+     "COOL LED LIGHT",
+     "GAMER HEADSET",
+     "GAMING HEADSET"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/dareu-eh925-wired-gaming-headset",
+    "title": "Dareu EH925 Wired Gaming Headset",
+    "price": "50.00",
+    "categories": [
+     "CLEAR SOUND HEADSET",
+     "CONSOLE GAMING HEADSET",
+     "DAREU",
+     "DEEP BASS HEADSET",
+     "EH 925",
+     "EH925"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/hollyland-solidcom-se-6s-6-person-single-ear-noise-canceling-headset",
+    "title": "Hollyland Solidcom SE 1.9 GHz  4-Person / 6 Person/ 8 Person Single-Ear Noise-Canceling Headset",
+    "price": "700.00",
+    "categories": [
+     "6 PERSON",
+     "6S",
+     "AUDIO TRANSMISSION",
+     "BROADCAST HEADSET",
+     "COMMUNICATION GEAR",
+     "FILMMAKING AUDIO"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-kx-tg3711-cordless-landline-phone-caller-id-backlit-display",
+    "title": "Panasonic Cordless Landline Phone – KX-TG3711",
+    "price": "50.00",
+    "categories": [
+     "1 HANDSET PHONE",
+     "CALLER ID PHONE",
+     "CORDLESS PHONE",
+     "DIGITAL CORDLESS PHONE",
+     "HOME COMMUNICATION SYSTEM",
+     "HOME OFFICE PHONE"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/headphone-p30",
+    "title": "Gaming Headset – Wired Headphones - P30",
+    "price": "8.00",
+    "categories": [
+     "AUDIO GEAR",
+     "CLEAR SOUND HEADSET",
+     "COMPUTER ACCESSORY",
+     "CONSOLE GAMING HEADSET",
+     "CONTENT CREATION GEAR",
+     "DEEP BASS HEADSET"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-kxt-6811-cordless-phone-handy",
+    "title": "Panasonic Cordless Phone – Single Handset Home System - KX‑TG6811",
+    "price": "60.00",
+    "categories": [
+     "1 HANDSET PHONE",
+     "CALLER ID PHONE",
+     "CORDLESS PHONE",
+     "DECT PHONE",
+     "DIGITAL CORDLESS PHONE",
+     "HOME COMMUNICATION SYSTEM"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-kxt-6711-cordless-phone-handy",
+    "title": "Panasonic Cordless Phone Single Handset -  KX-TG6711",
+    "price": "55.00",
+    "categories": [
+     "CORDLESS PHONE",
+     "DECT PHONE",
+     "DIGITAL CORDLESS PHONE",
+     "HOME COMMUNICATION DEVICE",
+     "HOME PHONE",
+     "KITCHEN OR OFFICE PHONE"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/desview-tp170-portable-teleprompter",
+    "title": "Desview TP170 Portable Teleprompter",
+    "price": "280.00",
+    "categories": [
+     "DESVIEW",
+     "DESVIEW TELEPROMPTER",
+     "IPAD",
+     "PORTABLE TELEPROMPTER",
+     "PROMPTER",
+     "PROMPTING APP"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/desview-r7s-iii-7-monitor",
+    "title": "Desview R7S III 7\" Monitor",
+    "price": "315.00",
+    "categories": [
+     "1920X1080",
+     "7 INCH",
+     "7 INCH MONITOR",
+     "7 INCHES",
+     "7 INCHES MONITOR",
+     "7' MONITOR"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/desview-r7iii-7-monitor",
+    "title": "Desview R7 III 7″ Ultra‑High‑Bright Touchscreen Monitor – 2800 nits, 4K60 Input/Output",
+    "price": "280.00",
+    "categories": [
+     "1920X1080",
+     "7 INCH",
+     "7 INCH MONITOR",
+     "7 INCHES",
+     "7 INCHES MONITOR",
+     "7\" MONITOR"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/smartphone-cage-red",
+    "title": "Smartphone Video Cage – Dual Handle Rig with Mounts for Mic & Light",
+    "price": "25.00",
+    "categories": [
+     "CONTENT CREATOR RIG",
+     "DUAL HANDLE RIG",
+     "FILMING RIG FOR PHONE",
+     "HANDHELD PHONE RIG",
+     "MOBILE FILMMAKING RIG",
+     "MOBILE VIDEO CAGE"
+    ],
+    "category": "phones"
+   }
+  ],
+  "sample": [
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-kx-tgb110f-dect-cordless-phone-with-caller-id",
+    "title": "Panasonic KX-TGB110F DECT Cordless Phone with Caller ID"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/shure-audio-uhf-single-wireless-microphone-u61eth-lavalier",
+    "title": "Shure, Audio UHF Single Wireless Microphone U61ETH (Lavalier)"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-corded-phone-kx-tsc62sx",
+    "title": "Panasonic Corded Phone-KX-TSC62SX"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/panasonic-cordless-phone-kx-tgf310",
+    "title": "Panasonic Cordless Phone | KX-TGF310"
+   },
+   {
+    "url": "https://paylessphotolb.com/products/jbl-tune-530bt-wireless-headphones",
+    "title": "JBL Tune 530BT Wireless Headphones"
+   }
+  ],
+  "readable_sample": 0,
+  "listing_pages": 4
+ },
+ "errors": [
+  "https://paylessphotolb.com/policies/shipping-policy: HTTP_4XX"
+ ],
+ "discovery": {
+  "sources": [
+   "onesouq",
+   "lebtech"
+  ],
+  "refs": [
+   {
+    "source": "onesouq",
+    "ref": "https://onesouqlb.com/stores"
+   },
+   {
+    "source": "lebtech",
+    "ref": "https://lebtechlb.com/shops"
+   }
+  ]
+ },
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "priced products by category: phones 12, tablets 1, monitors 9, audio 17; 38 in the categories that count (each needs at least 5; the shop needs 15); recounted from the priced items in the record (at most 25 kept per category)",
+    "by_category": {
+     "phones": 12,
+     "laptops": 0,
+     "tablets": 1,
+     "monitors": 9,
+     "audio": 17
+    }
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, domain, id, name and phone are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

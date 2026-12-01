@@ -1,0 +1,838 @@
+{
+ "contract": 2,
+ "shop_id": "gametricks",
+ "name": "Gametricks",
+ "origin": "https://gametrickslb.com",
+ "provenance": "shop discovery 2026-12-01 (#434): One Souq store list, LebTech shop list",
+ "provenance_key": "discovery-2026-12-01",
+ "provenance_url": "https://onesouqlb.com/stores",
+ "checked_at": "2026-12-01T03:34:24Z",
+ "site_title": "Gaming Store Lebanon | PS5, Xbox, Nintendo & PC Gear – Gametricks – gametricks | gametricks",
+ "pages": [
+  {
+   "url": "https://gametrickslb.com/",
+   "sha256": "e3cf0d7665210074860484a365f6ceefa97d24f72de0db25bb21a6909b8e1fa1",
+   "read_at": "2026-12-01T03:34:28Z"
+  },
+  {
+   "url": "https://gametrickslb.com/pages/contact",
+   "sha256": "0d1e9859cd617bcad000d7b1942137dd2828af21ef771b3aea922d57c633c36d",
+   "read_at": "2026-12-01T03:34:36Z"
+  },
+  {
+   "url": "https://gametrickslb.com/policies/contact-information",
+   "sha256": "0dd9c5f3211b1d42c8975117cdb8c5b9f0161e91dc196642da47db34d9faad20",
+   "read_at": "2026-12-01T03:34:38Z"
+  },
+  {
+   "url": "https://gametrickslb.com/policies/terms-of-service",
+   "sha256": "4e5a22983e99f7a2b28441a57835d8c8b2f3113f521c944786ff12876b27bdd3",
+   "read_at": "2026-12-01T03:34:39Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "Beirut",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://gametrickslb.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://gametrickslb.com/",
+    "quote": "76 740 766",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://gametrickslb.com/",
+    "quote": "UPS GAMING Desk Upgrade your setup with premium gaming desks from Gametricks Beirut, Lebanon, designed... GAMING Desk GAMING CHAIR Experience ultimate comfort w",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://gametrickslb.com/pages/contact",
+    "quote": "76 740 766",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://gametrickslb.com/pages/contact",
+    "quote": "mber Comment Send Gametricks – Lebanon’s Gaming Authority Since 2014 Serving Beirut and all of Lebanon for over 10 years , we specialize in authentic gaming con",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://gametrickslb.com/policies/contact-information",
+    "quote": "76 740 766",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://gametrickslb.com/policies/contact-information",
+    "quote": "and regulations. Gametricks – Lebanon’s Gaming Authority Since 2014 Serving Beirut and all of Lebanon for over 10 years , we specialize in authentic gaming con",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://gametrickslb.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://gametrickslb.com/",
+    "quote": "WE DELIVER FAST TO ALL LEBANESE CITIES",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://gametrickslb.com/pages/contact",
+    "quote": "WE DELIVER FAST TO ALL LEBANESE CITIES",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://gametrickslb.com/policies/contact-information",
+    "quote": "WE DELIVER FAST TO ALL LEBANESE CITIES",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://gametrickslb.com/policies/terms-of-service",
+    "quote": "WE DELIVER FAST TO ALL LEBANESE CITIES",
+    "kind": "lebanon",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 2500,
+  "in_categories": 244,
+  "by_category": {
+   "phones": 11,
+   "laptops": 1,
+   "tablets": 6,
+   "monitors": 36,
+   "audio": 190
+  },
+  "unpriced_in_categories": 0,
+  "complete": false,
+  "items": [
+   {
+    "url": "https://gametrickslb.com/products/lenovo-legion-r27qe-gen-2-27-qhd-200hz-gaming-monitor",
+    "title": "Lenovo Legion R27qe Gen 2 27-inch QHD 200Hz IPS Gaming Monitor",
+    "price": "195.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/gaming-computer-desk-120-cm-rgb-z-shaped-legs-headset-cup-holders",
+    "title": "Gaming Computer Desk 120 cm – RGB, Z-Shaped Legs, Headset & Cup Holders",
+    "price": "99.00",
+    "categories": [
+     "Gaming Desk",
+     "gaming desk",
+     "gaming furniture",
+     "RGB",
+     "Z-shaped desk"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/blackstar-beam-solo-guitar-headphone-amplifier",
+    "title": "Blackstar BEAM SOLO Guitar Headphone Amplifier",
+    "price": "120.00",
+    "categories": [
+     "Guitar Headphone Amplifier",
+     "Blackstar",
+     "Guitar Headphone Amplifier",
+     "Musical Instruments"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/lenovo-thinkplus-th20-wireless-headset-black",
+    "title": "Lenovo Thinkplus TH20 Wireless Headset – Black",
+    "price": "25.00",
+    "categories": [
+     "Wireless Headphones",
+     "Bluetooth",
+     "Lenovo",
+     "Thinkplus",
+     "Wireless Headphones"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/onikuma-k9-cat-ear-rgb-wired-gaming-headset",
+    "title": "ONIKUMA K9 Cat Ear RGB Wired Gaming Headset",
+    "price": "35.00",
+    "categories": [
+     "Gaming Headsets",
+     "Gaming Accessories",
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/bloody-g260-usb-rgb-virtual-7-1-gaming-headset",
+    "title": "Bloody G260 USB RGB Virtual 7.1 Gaming Headset",
+    "price": "30.00",
+    "categories": [
+     "Gaming Headsets",
+     "Gaming Accessories",
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/bloody-mr590-tri-mode-wireless-gaming-headset-with-dual-enc-microphones",
+    "title": "Bloody MR590 Tri-Mode Wireless Gaming Headset with Dual ENC Microphones",
+    "price": "60.00",
+    "categories": [
+     "Gaming Headsets",
+     "Gaming Accessories",
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/bloody-gr270-rgb-tri-mode-wireless-gaming-headset",
+    "title": "Bloody GR270 RGB Tri-Mode Wireless Gaming Headset",
+    "price": "50.00",
+    "categories": [
+     "Gaming Headsets",
+     "Gaming Accessories",
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/attack-shark-l30-pro-tri-mode-wireless-gaming-headset-black-red",
+    "title": "Attack Shark L30 Pro Tri-Mode Wireless Gaming Headset – Black/Red",
+    "price": "49.00",
+    "categories": [
+     "Gaming Headsets",
+     "Gaming Accessories",
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/akko-verge-s9-ultra-wireless-gaming-headset-white-purple",
+    "title": "Akko Verge S9 Ultra Wireless Gaming Headset – White",
+    "price": "45.00",
+    "categories": [
+     "Gaming Headsets",
+     "2.4GHz Wireless",
+     "gaming audio",
+     "Gaming Headset",
+     "wireless headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/socom-special-forces-with-headset-bundle-playstation-3-ps3",
+    "title": "SOCOM Special Forces with Headset Bundle - PlayStation 3 | PS3",
+    "price": "45.00",
+    "categories": [
+     "Video Game",
+     "PlayStation 3",
+     "PS3"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/medal-of-honor-playstation-3-ps3",
+    "title": "Medal of Honor - PlayStation 3 | PS3",
+    "price": "17.00",
+    "categories": [
+     "Video Game",
+     "PlayStation 3",
+     "PS3",
+     "PS3 Games"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/doyda-i7-pro-max-10-1-android-tablet",
+    "title": "DOYDA I7 Pro Max 16GB/1TB 10.1\" Android Tablet",
+    "price": "95.00",
+    "categories": [
+     "Android Tablets"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://gametrickslb.com/products/oscal-pad-60-kids-wifi-tablet",
+    "title": "OSCAL Pad 60 Kids 4GB/128GB 10.1\" WiFi Tablet",
+    "price": "147.00",
+    "categories": [
+     "Kids Tablets"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://gametrickslb.com/products/doogee-u9-kid-wifi-tablet",
+    "title": "DOOGEE U9 Kid 3GB/64GB 10.1\" WiFi Tablet",
+    "price": "121.00",
+    "categories": [
+     "Kids Tablets"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://gametrickslb.com/products/blackview-tab-20-kids-wifi-tablet",
+    "title": "Blackview Tab 20 Kids 4GB/64GB 10.1\" WiFi Tablet",
+    "price": "133.00",
+    "categories": [
+     "Kids Tablets"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://gametrickslb.com/products/blackview-link-1-kids-wifi-tablet",
+    "title": "Blackview LINK 1 Kids 4GB/64GB 8.68\" WiFi Tablet",
+    "price": "113.00",
+    "categories": [
+     "Kids Tablets"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://gametrickslb.com/products/blackview-tab-a6-kids-wifi-tablet",
+    "title": "Blackview Tab A6 Kids 4GB/128GB 10.1\" WiFi Tablet",
+    "price": "160.00",
+    "categories": [
+     "Kids Tablets"
+    ],
+    "category": "tablets"
+   },
+   {
+    "url": "https://gametrickslb.com/products/koorui-34e6uc-3-inch-curved-ultrawide-wqhd-3440-1440-180hz-1000r-pip-pbp-1msmprt-hdr400-gaming-monitor",
+    "title": "KOORUI 34E6UC 34 -inch Curved Ultrawide WQHD 3440×1440 180Hz 1000R- PIP/PBP, 1ms(MPRT), HDR400 Gaming Monitor",
+    "price": "285.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/moxom-bass-mx-wl06-wireless-and-wired-on-ear-headphones-5-hours-playtime-300-hours-standby-time-quick-rechargeable-battery",
+    "title": "MOXOM BASS MX-WL06 Wireless and Wired On Ear Headphones - 5 Hours Playtime, 300 Hours Standby Time, Quick Rechargeable B",
+    "price": "28.00",
+    "categories": [
+     "Headphones"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/remax-rb-100hb-foldable-wireless-headphone-black",
+    "title": "Remax RB-100HB Foldable Wireless Headphone - Black",
+    "price": "22.00",
+    "categories": [
+     "Headphones"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/remax-rb-705hb-wireless-headphone-black",
+    "title": "Remax RB-705HB Wireless Headphone Black",
+    "price": "30.00",
+    "categories": [
+     "Headphones"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/anker-soundcore-r60i-nc-earbuds",
+    "title": "Anker Soundcore R60i Nc Earbuds",
+    "price": "40.00",
+    "categories": [
+     "Earbuds"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/soundcore-by-anker-space-one-pro-wireless-over-ear-closed-back-headphones-black",
+    "title": "Soundcore by Anker Space One Pro Wireless Over-Ear Closed-Back Headphones - Black",
+    "price": "125.00",
+    "categories": [
+     "Headphones"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/jbl-wave-beam-2-earbuds-wireless-earbuds-with-anc",
+    "title": "JBL Wave Beam 2 Earbuds – Wireless Earbuds With ANC",
+    "price": "62.00",
+    "categories": [
+     "Earbuds"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/jbl-wave-buds-2-true-wireless-earbuds-with-anc",
+    "title": "JBL Wave Buds 2 - True Wireless Earbuds With ANC",
+    "price": "58.00",
+    "categories": [
+     "Earbuds"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/jbl-live-770-nc-wireless-over-ear-headphones-adaptive-noise-cancelling-70h-battery-smart-ambient-bluetooth-5-3",
+    "title": "JBL Live 770NC Wireless Over-Ear Headphones – Adaptive Noise Cancelling, 65H Battery, Bluetooth 5.3",
+    "price": "120.00",
+    "categories": [
+     "Headphones"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/jbl-live-beam-3-true-wireless-noise-cancelling-stick-closed-earbuds",
+    "title": "JBL Live Beam 3 - True wireless noise-cancelling stick-closed earbuds",
+    "price": "120.00",
+    "categories": [
+     "Earbuds"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/koorui-g2722p-27-inch-2k-200hz-qhd-2560-x-1440p-fast-ips-screen-1ms-response-time-hdr-400-gaming-monitor",
+    "title": "KOORUI G2722p 27 Inch 2K 200Hz QHD (2560 x 1440p) Fast IPS Screen, 1ms Response Time, HDR 400 Gaming Monitor",
+    "price": "200.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/koorui-g2741l-27-dual-mode-gaming-monitor-4k-uhd-160hz-fhd-320hz-fast-ips-95-dci-p3-hdr400-hdmi-2-1-dp-1-4-vesa-gaming-monitor",
+    "title": "KOORUI G2741L 27\" Dual Mode Gaming Monitor, 4K UHD 160Hz & FHD 320Hz, Fast IPS, 95% DCI-P3, HDR400, HDMI 2.1/DP 1.4, VES",
+    "price": "325.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-mag-275upd-e14-27-inch-4k-3840-x-2160-uhd-dual-mode-fhd-288hz-4k-uhd-144hz-gaming-monitor",
+    "title": "msi MAG 275UPD E14 27 inch 4K 3840 x 2160 (UHD) Dual Mode FHD 288Hz / 4K UHD 144Hz Gaming Monitor",
+    "price": "325.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-mag-322urdf-e16-32-inch-3840-x-2160-4k-uhd-dual-mode-320hz-gaming-monitor",
+    "title": "msi MAG 322URDF E16 32-inch 3840 x 2160 4K (UHD)  Dual Mode  320Hz Gaming Monitor",
+    "price": "535.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-mag-255xf-25-fhd-300hz-0-5ms-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 255XF 25\" FHD 300Hz 0.5ms Rapid IPS Gaming Monitor",
+    "price": "177.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-mag-274f-27-inch-fhd-200hz-0-5ms-rapid-ips-gaming-monitor",
+    "title": "MSI MAG 274F 27-Inch FHD 200Hz, 0.5ms Rapid IPS  Gaming Monitor",
+    "price": "172.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-mag-275qpf-e21-27-inch-2560-x-1440-qhd-2k-210hz-gaming-monitor",
+    "title": "msi MAG 275QPF E21 27-inch 2560 x 1440 (QHD)  2K 210Hz  Gaming Monitor",
+    "price": "192.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-pro-mp243l-e14-24-inch-ips-fhdgaming-office-monitor-144hz-free-synch-hdr-ready",
+    "title": "msi PRO MP243L E14 24-inch IPS FHDGaming Office Monitor, 144Hz, Free-Synch, HDR Ready",
+    "price": "115.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-mag-255f-e20-24-5-inch-fhd-200hz-0-5ms-hdr-ready-gaming-monitor",
+    "title": "MSI MAG 255F E20 24.5-Inch FHD 200Hz, 0.5ms, HDR Ready, Gaming Monitor",
+    "price": "140.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-mag-255f-x24-24-5inch-240hz-fhd-rapid-ips-adaptive-sync-gaming-monitor",
+    "title": "MSI MAG 255F X24 24.5inch 240Hz FHD Rapid IPS Adaptive Sync Gaming Monitor",
+    "price": "150.00",
+    "categories": [
+     "Gaming Monitors"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/havit-h2040d-3-5mm-gaming-headphones",
+    "title": "Havit H2040d 3.5mm Gaming Headphones",
+    "price": "27.00",
+    "categories": [
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/razer-barracuda-2-4ghz-wireless-bluetooth-gaming-headset-for-pc-playstation-switch-2-android-ios",
+    "title": "Razer Barracuda Wireless Gaming Headset – Bluetooth 5.2",
+    "price": "100.00",
+    "categories": [
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/razer-barracuda-x-2-4ghz-wireless-bluetooth-gaming-headset-for-moblie-pc-playstation-switch-2-android-ios",
+    "title": "Razer Barracuda X Wireless Gaming Headset – Bluetooth 5.2",
+    "price": "95.00",
+    "categories": [
+     "Headphones & Headsets"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/logitech-g-astro-a10-cross-platform-wired-gaming-headset-for-playstation-5-xbox-series-s-x-nintendo-switch-pc-3-5mm-headphone-jack-32mm-drivers-flip-to-mute-mic-over-ear",
+    "title": "Logitech G Astro A10 Cross-Platform Wired Gaming Headset for PlayStation 5, Xbox Series S|X, Nintendo Switch, and PC",
+    "price": "60.00",
+    "categories": [
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/skullcandy-slyr-wired-multi-platform-gaming-headset-with-microphone",
+    "title": "Skullcandy SLYR Wired Multi-Platform Gaming Headset with Microphone - Black DigiHype",
+    "price": "48.00",
+    "categories": [
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/skullcandy-slyr-wired-multi-platform-gaming-headset-with-microphone-green-digihype",
+    "title": "Skullcandy SLYR® Wired Multi-Platform Gaming Headset with Microphone - Green DigiHype",
+    "price": "48.00",
+    "categories": [
+     "Gaming Headset"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-pro-mp276e18-27-inch-fhd-180hz-ips-business-monitor",
+    "title": "MSI PRO MP276E18 27-Inch FHD 180Hz IPS Business Monitor",
+    "price": "165.00",
+    "categories": [
+     "Computer Monitor"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/viewsonic-vx2479-hd-pro-24-180hz-gaming-monitor",
+    "title": "ViewSonic VX2479-HD-PRO 24” 180Hz Gaming Monitor",
+    "price": "180.00",
+    "categories": [
+     "Gaming Monitor"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/msi-pro-mp246e18-24-inch-fhd-180hz",
+    "title": "MSI PRO MP246E18 24-Inch FHD 180Hz",
+    "price": "169.00",
+    "categories": [
+     "Computer Monitor"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/smart-plug-wifi-socket-eu-16a-power-monitor-timing",
+    "title": "Smart Plug WiFi Socket EU 16A Power Monitor Timing",
+    "price": "12.00",
+    "categories": [],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/sonoff-snzb-02wd-zigbee-lcd-temperature-humidity-sensor-smart-climate-monitor",
+    "title": "SONOFF SNZB-02WD Zigbee LCD Temperature Humidity Sensor – Smart Climate Monitor",
+    "price": "23.00",
+    "categories": [],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/xiaomi-mi-door-and-window-sensor-2",
+    "title": "Xiaomi Mi Door and Window Sensor 2",
+    "price": "15.00",
+    "categories": [],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/xiaomi-mi-polarized-glasses-ts-fu006-0100",
+    "title": "Xiaomi Mi Polarized Glasses - Ts- Fu006-0100",
+    "price": "25.00",
+    "categories": [],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/xiaomi-mi-anti-blue-ray-light-unisex-glasses-hmj01ts",
+    "title": "Xiaomi Mi Anti Blue Ray Light Unisex Glasses HMJ01TS",
+    "price": "25.00",
+    "categories": [],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/xiaomi-mi-anti-blue-ray-light-unisex-glasses-hmj02ts",
+    "title": "Xiaomi Mi Anti Blue Ray Light Unisex Glasses HMJ02TS",
+    "price": "27.00",
+    "categories": [],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/xiaomi-mi-kids-anti-blue-ray-protection-glasses-hmj03ts",
+    "title": "Xiaomi Mi Kids Anti Blue Ray Protection Glasses HMJ03TS",
+    "price": "25.00",
+    "categories": [],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/marvels-guardians-of-the-galaxy-playstation-4",
+    "title": "Marvel's Guardians of the Galaxy - PlayStation 4",
+    "price": "34.00",
+    "categories": [],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/assassins-creed-odyssey-playstation-4",
+    "title": "Assassin's Creed Odyssey - Playstation 4",
+    "price": "24.00",
+    "categories": [],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/one-piece-odyssey-playstation-5-ps5",
+    "title": "One Piece Odyssey - PlayStation 5 | PS5",
+    "price": "34.00",
+    "categories": [
+     "Video Game Software"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/marvels-guardians-of-the-galaxy-playstation-5-ps5",
+    "title": "Marvel's Guardians of the Galaxy - PlayStation 5 | PS5",
+    "price": "34.00",
+    "categories": [
+     "Video Game Software"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/super-mario-galaxy-super-mario-galaxy-2-nintendo-switch",
+    "title": "Super Mario Galaxy + Super Mario Galaxy 2 - Nintendo Switch",
+    "price": "62.00",
+    "categories": [],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/super-mario-odyssey-nintendo-switch",
+    "title": "Super Mario Odyssey - Nintendo Switch",
+    "price": "49.00",
+    "categories": [],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/koorui-g2411p-24-fast-ips-200hz-fhd-hdr400-display-gaming-monitor",
+    "title": "KOORUI G2411P 24\" Fast IPS 200Hz FHD HDR400 Display Gaming Monitor",
+    "price": "139.00",
+    "categories": [],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/koorui-g2711p-27-fast-ips-200hz-fhd-hdr400-display-gaming-monitor",
+    "title": "KOORUI G2711P 27\" Fast IPS 200Hz FHD HDR400 Display Gaming Monitor",
+    "price": "165.00",
+    "categories": [],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/koorui-24e6ca-24-inch-fhd-180hz-1ms-1500r-va-display-curved-gaming-monitor",
+    "title": "KOORUI 24E6CA 24 inch FHD 180Hz 1ms 1500R VA Display Curved Gaming Monitor",
+    "price": "140.00",
+    "categories": [],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/koorui-27e6ca-27-inch-fhd-180hz-1500r-va-hdr10-curved-gaming-monitor",
+    "title": "KOORUI 27E6CA 27 Inch FHD 180Hz 1500R VA HDR10 Curved Gaming Monitor",
+    "price": "165.00",
+    "categories": [],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/koorui-27e6qca-27-inch-2k-qhd-2560-x-1440-180hz-hdr10-1500r-curved-gaming-monitor",
+    "title": "KOORUI 27E6QCA 27 inch 2k QHD (2560 x 1440) 180Hz HDR10 1500R Curved Gaming Monitor",
+    "price": "215.00",
+    "categories": [],
+    "category": "monitors"
+   },
+   {
+    "url": "https://gametrickslb.com/products/xiaomi-mi-box-s-4k-ultra-2nd-generation-hd-streaming-media-player-android-tv-box-with-google-assistant-chromecast-built-in",
+    "title": "Xiaomi Mi Box S 4K Ultra 2nd Generation HD",
+    "price": "45.00",
+    "categories": [],
+    "category": "phones"
+   },
+   {
+    "url": "https://gametrickslb.com/products/asus-rog-xbox-ally-7-1080p-120hz-gaming-handheld-touchscreen-amd-ryzen™-z2-a-16gb-ram-512gb-ssd-white",
+    "title": "ASUS ROG Xbox Ally 7” 1080p 120Hz Gaming Handheld Touchscreen AMD Ryzen™ Z2 A 16GB RAM 512GB SSD White",
+    "price": "695.00",
+    "categories": [],
+    "category": "laptops"
+   },
+   {
+    "url": "https://gametrickslb.com/products/kontrolfreek-fps-freek-galaxy-purple-for-xbox-one-and-xbox-series-x-s-controllers",
+    "title": "KontrolFreek FPS Freek Galaxy Purple for Xbox One and Xbox Series X|S Controllers",
+    "price": "10.00",
+    "categories": [],
+    "category": "phones"
+   }
+  ],
+  "sample": [
+   {
+    "url": "https://gametrickslb.com/products/lenovo-legion-r27qe-gen-2-27-qhd-200hz-gaming-monitor",
+    "title": "Lenovo Legion R27qe Gen 2 27-inch QHD 200Hz IPS Gaming Monitor"
+   },
+   {
+    "url": "https://gametrickslb.com/products/gaming-computer-desk-120-cm-rgb-z-shaped-legs-headset-cup-holders",
+    "title": "Gaming Computer Desk 120 cm – RGB, Z-Shaped Legs, Headset & Cup Holders"
+   },
+   {
+    "url": "https://gametrickslb.com/products/blackstar-beam-solo-guitar-headphone-amplifier",
+    "title": "Blackstar BEAM SOLO Guitar Headphone Amplifier"
+   },
+   {
+    "url": "https://gametrickslb.com/products/lenovo-thinkplus-th20-wireless-headset-black",
+    "title": "Lenovo Thinkplus TH20 Wireless Headset – Black"
+   },
+   {
+    "url": "https://gametrickslb.com/products/onikuma-k9-cat-ear-rgb-wired-gaming-headset",
+    "title": "ONIKUMA K9 Cat Ear RGB Wired Gaming Headset"
+   }
+  ],
+  "readable_sample": 0,
+  "listing_pages": 10
+ },
+ "errors": [
+  "https://gametrickslb.com/policies/shipping-policy: HTTP_4XX"
+ ],
+ "discovery": {
+  "sources": [
+   "onesouq",
+   "lebtech"
+  ],
+  "refs": [
+   {
+    "source": "onesouq",
+    "ref": "https://onesouqlb.com/stores"
+   },
+   {
+    "source": "lebtech",
+    "ref": "https://lebtechlb.com/shops"
+   }
+  ]
+ },
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "priced products by category: phones 11, laptops 1, tablets 6, monitors 25, audio 25; 67 in the categories that count (each needs at least 5; the shop needs 15); recounted from the priced items in the record (at most 25 kept per category)",
+    "by_category": {
+     "phones": 11,
+     "laptops": 1,
+     "tablets": 6,
+     "monitors": 25,
+     "audio": 25
+    }
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, domain, id, name and phone are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}

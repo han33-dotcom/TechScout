@@ -1,0 +1,500 @@
+{
+ "contract": 2,
+ "shop_id": "sabbagh_tech_shop",
+ "name": "Sabbagh Tech Shop",
+ "origin": "https://sabbaghtechshop.com",
+ "provenance": "shop discovery 2026-12-01 (#434): One Souq store list, LebTech shop list",
+ "provenance_key": "discovery-2026-12-01",
+ "provenance_url": "https://onesouqlb.com/stores",
+ "checked_at": "2026-12-01T03:43:46Z",
+ "site_title": "Sabbagh Tech Shop | Tech Accessories & Gadgets in Lebanon | Sabbagh Tech Shop",
+ "pages": [
+  {
+   "url": "https://sabbaghtechshop.com/",
+   "sha256": "7f16205cda91f3db9107ba2800f4bd96d322d8d4e12a29327b6f7154f53de3a0",
+   "read_at": "2026-12-01T03:43:50Z"
+  },
+  {
+   "url": "https://sabbaghtechshop.com/policies/shipping-policy",
+   "sha256": "09a1d3a159eb61e528749eab6cc8b22ab3e67cfa77cdf888226df2491fffd36b",
+   "read_at": "2026-12-01T03:43:56Z"
+  },
+  {
+   "url": "https://sabbaghtechshop.com/pages/contact",
+   "sha256": "a47e11524a0bcd1330626db5692f508944a5dbf7036d231ec49e240d7ec1582f",
+   "read_at": "2026-12-01T03:43:58Z"
+  },
+  {
+   "url": "https://sabbaghtechshop.com/pages/about-us",
+   "sha256": "9e3c8bc71352d94530afed2661331e74971295c4ba06eb69ab9a45f70cc6d972",
+   "read_at": "2026-12-01T03:44:00Z"
+  }
+ ],
+ "detected": {
+  "platform": "shopify",
+  "robots": "allow",
+  "country": "LB",
+  "city": "Beirut",
+  "currency": "USD",
+  "catalog_allowed": true
+ },
+ "robots": {
+  "listing_url": "https://sabbaghtechshop.com/products.json?limit=250&page=1",
+  "listing_allowed": true,
+  "disallow_all": false
+ },
+ "evidence": {
+  "lebanese": [
+   {
+    "kind": "phone",
+    "url": "https://sabbaghtechshop.com/",
+    "quote": "71-189531",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://sabbaghtechshop.com/",
+    "quote": "o content Sabbagh Tech Shop | Top Quality | Best Prices Same day delivery in Beirut | 1-3 days outside Beirut We deliver all over Lebanon with Cash on Delivery",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://sabbaghtechshop.com/policies/shipping-policy",
+    "quote": "71-189531",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://sabbaghtechshop.com/policies/shipping-policy",
+    "quote": "o content Sabbagh Tech Shop | Top Quality | Best Prices Same day delivery in Beirut | 1-3 days outside Beirut We deliver all over Lebanon with Cash on Delivery",
+    "where": "text"
+   },
+   {
+    "kind": "phone",
+    "url": "https://sabbaghtechshop.com/pages/contact",
+    "quote": "71-189531",
+    "where": "text"
+   },
+   {
+    "kind": "address",
+    "url": "https://sabbaghtechshop.com/pages/contact",
+    "quote": "o content Sabbagh Tech Shop | Top Quality | Best Prices Same day delivery in Beirut | 1-3 days outside Beirut We deliver all over Lebanon with Cash on Delivery",
+    "where": "text"
+   }
+  ],
+  "currency": [
+   {
+    "url": "https://sabbaghtechshop.com/meta.json",
+    "quote": "\"currency\":\"USD\"",
+    "currency": "USD",
+    "where": "raw"
+   }
+  ],
+  "delivery": [
+   {
+    "url": "https://sabbaghtechshop.com/",
+    "quote": "Same day delivery in Beirut",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/policies/shipping-policy",
+    "quote": "Same day delivery in Beirut",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/pages/contact",
+    "quote": "Same day delivery in Beirut",
+    "kind": "lebanon",
+    "where": "text"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/pages/about-us",
+    "quote": "Same day delivery in Beirut",
+    "kind": "lebanon",
+    "where": "text"
+   }
+  ],
+  "marketplace": []
+ },
+ "products": {
+  "source": "products_json",
+  "counted": 337,
+  "in_categories": 56,
+  "by_category": {
+   "phones": 1,
+   "laptops": 0,
+   "tablets": 0,
+   "monitors": 1,
+   "audio": 54
+  },
+  "unpriced_in_categories": 0,
+  "complete": true,
+  "items": [
+   {
+    "url": "https://sabbaghtechshop.com/products/porodo-soundtec-stereo-bass-3-5mm-wired-earphones-pdwec3bk",
+    "title": "Porodo Soundtec Stereo Bass 3.5mm Wired Earphones | PDWEC3BK",
+    "price": "4.00",
+    "categories": [
+     "Earphones"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/porodo-soundtec-stereo-bass-3-5mm-wired-earphones-pdwec12bk",
+    "title": "Porodo Soundtec Stereo Bass 3.5mm Wired Earphones | PDWEC12BK",
+    "price": "4.00",
+    "categories": [
+     "Earphones"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/xiaomi-smart-doorbell-3s",
+    "title": "Xiaomi Smart Doorbell 3S",
+    "price": "90.00",
+    "categories": [
+     "Doorbell",
+     "Tools-Gadgets"
+    ],
+    "category": "phones"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/hoco-hygrometer-temperature-and-humidity-monitor",
+    "title": "Hoco Hygrometer Temperature and Humidity Monitor",
+    "price": "5.00",
+    "categories": [
+     "Smart Device",
+     "Tools-Gadgets"
+    ],
+    "category": "monitors"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/redmi-buds-8-active-black",
+    "title": "REDMI Buds 8 Active | Black",
+    "price": "28.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/redmi-buds-8-active-blue",
+    "title": "REDMI Buds 8 Active | Blue",
+    "price": "28.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/redmi-buds-8-active-white",
+    "title": "REDMI Buds 8 Active | White",
+    "price": "28.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/green-lion-rhythm-x50-anc-wireless-headphone-black",
+    "title": "Green Lion Rhythm X50 ANC Wireless Headphone | Black",
+    "price": "30.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/green-lion-rhythm-x50-anc-wireless-headphone-brown",
+    "title": "Green Lion Rhythm X50 ANC Wireless Headphone | Brown",
+    "price": "30.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/porodo-soundtec-primo-wireless-headphone-black",
+    "title": "Porodo Soundtec PRIMO Wireless Headphone | Black",
+    "price": "15.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/porodo-soundtec-primo-wireless-headphone",
+    "title": "Porodo Soundtec PRIMO Wireless Headphone | Beige",
+    "price": "15.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/acefast-anc-wireless-headset-h7",
+    "title": "ACEFAST ANC Wireless Headset H7",
+    "price": "22.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/hoco-tws-headset-eq22-singer-anc-enc-black",
+    "title": "Hoco TWS headset “EQ22 Singer” ANC + ENC | Black",
+    "price": "13.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/hoco-tws-headset-eq24-estrella-gold",
+    "title": "Hoco TWS headset “EQ24 Estrella” | Gold",
+    "price": "10.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/acefast-anc-wireless-headset-h8-silver",
+    "title": "ACEFAST ANC Wireless Headset H8 | Silver",
+    "price": "22.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/acefast-anc-wireless-headset-h8-purple",
+    "title": "ACEFAST ANC Wireless Headset H8 | Purple",
+    "price": "22.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/acefast-anc-wireless-headset-h8-golden",
+    "title": "ACEFAST ANC Wireless Headset H8 | Golden",
+    "price": "22.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/philips-true-wireless-headphones-tat1199-white",
+    "title": "Philips True wireless headphones TAT1199 | White",
+    "price": "22.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/philips-true-wireless-headphones-tat1199-dark-blue",
+    "title": "Philips True wireless headphones TAT1199 | Dark Blue",
+    "price": "22.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/philips-true-wireless-headphones-tat1199-black",
+    "title": "Philips True wireless headphones TAT1199 | Black",
+    "price": "22.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/green-lion-cambridge-wireless-earbuds-white",
+    "title": "Green Lion Cambridge Wireless Earbuds | White",
+    "price": "17.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/green-lion-cambridge-wireless-earbuds-black",
+    "title": "Green Lion Cambridge Wireless Earbuds | Black",
+    "price": "17.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/green-lion-denmark-wireless-headphone-green",
+    "title": "Green Lion Denmark Wireless Headphone | Green",
+    "price": "18.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/green-lion-denmark-wireless-headphone-black",
+    "title": "Green Lion Denmark Wireless Headphone | Black",
+    "price": "18.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/green-lion-echo-anc-wireless-headphone-beige",
+    "title": "Green Lion Echo ANC Wireless Headphone | Beige",
+    "price": "20.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/green-lion-echo-anc-wireless-headphone-black",
+    "title": "Green Lion Echo ANC Wireless Headphone | Black",
+    "price": "20.00",
+    "categories": [
+     "Wireless Headphones",
+     "Audio"
+    ],
+    "category": "audio"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/hoco-ea9-clear-sound-clip-on-true-wireless-earbuds-black",
+    "title": "Hoco EA9 Clear Sound Clip-On True Wireless Earbuds | Black",
+    "price": "17.00",
+    "categories": [
+     "Bluetooth Earbuds",
+     "Audio"
+    ],
+    "category": "audio"
+   }
+  ],
+  "sample": [
+   {
+    "url": "https://sabbaghtechshop.com/products/porodo-soundtec-stereo-bass-3-5mm-wired-earphones-pdwec3bk",
+    "title": "Porodo Soundtec Stereo Bass 3.5mm Wired Earphones | PDWEC3BK"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/porodo-soundtec-stereo-bass-3-5mm-wired-earphones-pdwec12bk",
+    "title": "Porodo Soundtec Stereo Bass 3.5mm Wired Earphones | PDWEC12BK"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/xiaomi-smart-doorbell-3s",
+    "title": "Xiaomi Smart Doorbell 3S"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/hoco-hygrometer-temperature-and-humidity-monitor",
+    "title": "Hoco Hygrometer Temperature and Humidity Monitor"
+   },
+   {
+    "url": "https://sabbaghtechshop.com/products/redmi-buds-8-active-black",
+    "title": "REDMI Buds 8 Active | Black"
+   }
+  ],
+  "readable_sample": 0,
+  "listing_pages": 2
+ },
+ "errors": [],
+ "discovery": {
+  "sources": [
+   "onesouq",
+   "lebtech"
+  ],
+  "refs": [
+   {
+    "source": "onesouq",
+    "ref": "https://onesouqlb.com/stores"
+   },
+   {
+    "source": "lebtech",
+    "ref": "https://lebtechlb.com/shops"
+   }
+  ]
+ },
+ "decision": {
+  "passed": true,
+  "checks": {
+   "lebanese": {
+    "state": "pass",
+    "reason": "Lebanese merchant evidence: address, phone"
+   },
+   "currency": {
+    "state": "pass",
+    "reason": "prices in USD"
+   },
+   "delivery": {
+    "state": "pass",
+    "reason": "delivery or pickup in Lebanon is stated"
+   },
+   "platform": {
+    "state": "pass",
+    "reason": "shopify (products_json)"
+   },
+   "robots": {
+    "state": "pass",
+    "reason": "robots.txt allows the listing and the evidence pages"
+   },
+   "products": {
+    "state": "pass",
+    "reason": "priced products by category: phones 1, monitors 1, audio 25; 25 in the categories that count (each needs at least 5; the shop needs 15); recounted from the priced items in the record (at most 25 kept per category)",
+    "by_category": {
+     "phones": 1,
+     "laptops": 0,
+     "tablets": 0,
+     "monitors": 1,
+     "audio": 25
+    }
+   },
+   "own_stock": {
+    "state": "pass",
+    "reason": "no marketplace or classifieds markers on the pages read"
+   },
+   "not_duplicate": {
+    "state": "pass",
+    "reason": "host, domain, id, name and phone are new"
+   },
+   "not_blocked": {
+    "state": "pass",
+    "reason": "not on the blocked list"
+   },
+   "not_evaluation": {
+    "state": "pass",
+    "reason": "not named in the evaluation requests or expectations"
+   }
+  },
+  "failed": [],
+  "unclear": []
+ }
+}
