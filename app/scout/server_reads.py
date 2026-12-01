@@ -736,21 +736,27 @@ def run_trial(*, live: bool, only: str | None, skip: set[str], github: TrialGitH
 
 # ---- catalogue jobs: the nightly step and any named shops ---------------------------------------------
 def catalogue_spec(entries: list[dict], ids: list[str], *, run_id: str, mode: str = 'daily',
-                   max_pages: int | None = None, shopify_listing: bool = True) -> dict:
+                   max_pages: int | None = None, shopify_listing: bool = True, first_read: bool = False) -> dict:
     """The spec of a ``catalogue`` server job for registry shops (enabled, a readable platform). Unknown,
-    disabled or repeated ids are refused, so only directory shops are ever read."""
+    disabled or repeated ids are refused, so only directory shops are ever read. ``first_read`` (catch-up mode
+    only, #538): a new pass reads only the pages never read."""
     from app.scout.catalog_refresh import MODES
     if mode not in MODES or not _RUN.fullmatch(run_id or '') or not ids or len(set(ids)) != len(ids):
         raise ValueError('bad catalogue job')
     if max_pages is not None and not 1 <= max_pages <= 100_000:
         raise ValueError('bad max_pages')
+    if first_read and mode != 'catch-up':
+        raise ValueError('first_read is a catch-up pass')
     known = {e.get('shop_id'): e for e in entries if e.get('enabled', True) is not False
              and e.get('platform') in ('shopify', 'woocommerce', 'html', 'merchant_feed')}
     missing = [i for i in ids if i not in known]
     if missing:
         raise ValueError(f"not enabled registry shops: {', '.join(map(str, missing))[:200]}")
-    return dict(job='catalogue', shops=[known[i] for i in ids], run_id=run_id, mode=mode, max_pages=max_pages,
+    spec = dict(job='catalogue', shops=[known[i] for i in ids], run_id=run_id, mode=mode, max_pages=max_pages,
                 shopify_listing=bool(shopify_listing), start_from_published=True)
+    if first_read:
+        spec['first_read'] = True
+    return spec
 
 
 def blocked_shops(entries: list[dict]) -> list[dict]:
@@ -1206,7 +1212,8 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
             print(json.dumps(lines[-1], ensure_ascii=False), file=sys.stderr, flush=True)
         try:
             refresh_all(catalogue_web(booker=booking), shops, cache_dir=catalog, mode=mode, emit=emit,
-                        max_pages=max_pages, shopify_listing=spec.get('shopify_listing', True) is not False)
+                        max_pages=max_pages, shopify_listing=spec.get('shopify_listing', True) is not False,
+                        first_read=mode == 'catch-up' and spec.get('first_read') is True)
         finally:
             booking.close()
             (out / 'report.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in lines),

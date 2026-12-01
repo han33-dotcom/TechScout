@@ -1000,7 +1000,8 @@ def catalogue_web(**overrides) -> SafeWeb:
 def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'daily', max_pages: int | None = None,
                 now=lambda: datetime.now(timezone.utc), sleep=time.sleep,
                 emit: Callable[[dict], None] | None = None, retry_until: float | None = None,
-                clock: Callable[[], float] = time.monotonic, shopify_listing: bool = False) -> list[dict]:
+                clock: Callable[[], float] = time.monotonic, shopify_listing: bool = False,
+                first_read: bool = False) -> list[dict]:
     """Refresh the shops in parallel (one thread per shop; pacing is per host). One report per shop.
 
     A shop that failed because the shared ledger could not be reached (a dropped connection, not a refusal) is
@@ -1014,7 +1015,8 @@ def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'dail
     def one(shop, pages=max_pages):
         try:
             return ShopRefresh(web, shop, cache_dir=cache_dir, mode=mode, now=now, sleep=sleep,
-                               max_pages=pages, allow=allow, shopify_listing=shopify_listing).run()
+                               max_pages=pages, allow=allow, shopify_listing=shopify_listing,
+                               first_read=first_read).run()
         except Exception as exc:  # noqa: BLE001 - one shop never sinks the refresh
             return dict(shop_id=shop.shop_id, status='failed', rows=0, priced=0, seconds=0.0,
                         reason=f'{type(exc).__name__} in the refresh')
