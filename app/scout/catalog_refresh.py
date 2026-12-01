@@ -6,7 +6,9 @@ parallel and writes ``var/scout-catalog/<shop_id>.json`` for each (the output co
 * Shopify: the product URLs in its products sitemaps (electronics only), then each product's
   ``/products/<handle>.js`` for variants, prices, stock and condition options. Shopify refuses ``/products.json``
   to GitHub's runners (429, Retry-After: 60, across shops) but serves these (#354). Rows of other products read
-  earlier from the full listing are kept as they are.
+  earlier from the full listing are kept as they are. With ``shopify_listing`` (reads on the AWS demo server,
+  #532), the shop's ``/products.json`` listing is read instead, 250 products a request; if Shopify refuses its
+  first page ("slow down"), the shop falls back to the per-product reads above in the same run.
 * WooCommerce: the Store API product listing, 100 a page, until a short page (200-page cap).
 * A shop with a registered merchant feed: the feed, read in one request. A feed that cannot be read is
   reported as ``failed`` and the previous file is kept; it is never silently replaced by a weaker source.
@@ -301,10 +303,12 @@ class Stop(Exception):
 class ShopRefresh:
     def __init__(self, web: SafeWeb, shop, *, cache_dir: Path, mode: str = 'daily',
                  now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
-                 sleep: Callable[[float], None] = time.sleep, max_pages: int | None = None):
+                 sleep: Callable[[float], None] = time.sleep, max_pages: int | None = None,
+                 shopify_listing: bool = False):
         if mode not in MODES:
             raise ValueError(f'mode must be one of {MODES}')
         self.web, self.shop, self.cache_dir, self.mode = web, shop, Path(cache_dir), mode
+        self.shopify_listing = shopify_listing
         self.now, self.sleep = now, sleep
         self.max_pages = max_pages if max_pages is not None else (None if mode == 'catch-up' else DAILY_MAX_PAGES)
         self.path = self.cache_dir / f'{shop.shop_id}.json'
@@ -370,6 +374,8 @@ class ShopRefresh:
         if shop.feed_url:
             return self._feed(), None
         if shop.platform == 'shopify':
+            if self.shopify_listing:
+                return self._shopify_listing()
             return self._sitemap_shop(shopify=True)
         if shop.platform == 'woocommerce':
             return self._listing('store_api')
@@ -423,18 +429,20 @@ class ShopRefresh:
                 raise
 
     # ---- Shopify /products.json and the WooCommerce Store API ----------------------------------
-    def _listing(self, source: str) -> tuple[list[dict] | None, str | None]:
+    def _listing(self, source: str, *, first: list[dict] | None = None) -> tuple[list[dict] | None, str | None]:
         shop, rows = self.shop, []
         if source == 'products_json':
             client, cap = Shopify(self.web, shop), SHOPIFY_MAX_PAGES
-            self._get('meta.json', lambda: client.currency())
+            if first is None:
+                self._get('meta.json', lambda: client.currency())
         else:
             client, cap = WooCommerce(self.web, shop), WOO_MAX_PAGES
         complete, note = False, None
         for page_no in range(1, cap + 1):
             try:
                 if source == 'products_json':
-                    raw = self._get(f'products.json page {page_no}', lambda: client.catalog_page(page_no))
+                    raw = first if page_no == 1 and first is not None else self._get(
+                        f'products.json page {page_no}', lambda: client.catalog_page(page_no))
                     batch, short = client.catalog_hits(raw, read_at=utc_iso(self.now())), not raw
                 else:
                     raw, page = self._get(f'Store API page {page_no}', lambda: client.catalog_page(
@@ -456,6 +464,25 @@ class ShopRefresh:
         if not complete:
             note = f'stopped at the {cap}-page safety cap; the catalogue may be longer'
         return self._priced(_dedupe(rows)), note
+
+    def _shopify_listing(self) -> tuple[list[dict] | None, str | None]:
+        """The full ``/products.json`` listing (from an address Shopify does not throttle, #532). A refused
+        first page ("slow down") falls back to the sitemap and per-product reads in the same run."""
+        client = Shopify(self.web, self.shop)
+        self._get('meta.json', lambda: client.currency())
+        try:
+            first = client.catalog_page(1)
+        except FetchError as exc:
+            if exc.code not in ('RATE_LIMITED', 'RESTING', 'ROBOTS'):
+                raise
+            self.stats['listing'] = f'refused ({exc.code}); read product by product'
+            return self._sitemap_shop(shopify=True)
+        self.stats['listing'] = 'read'
+        started = self._pass()
+        rows, note = self._listing('products_json', first=first)
+        if started is not None and note is None:   # the whole listing was read: the catch-up pass is done
+            self.catch_up.update(complete=True, finished=utc_iso(self.now()))
+        return rows, note
 
     def _priced(self, rows: list[dict]) -> list[dict]:
         """Only listings with a price stay in the catalogue; "call for price" items (price 0 or none) are
@@ -858,14 +885,14 @@ def catalogue_web(**overrides) -> SafeWeb:
 
 def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'daily', max_pages: int | None = None,
                 now=lambda: datetime.now(timezone.utc), sleep=time.sleep,
-                emit: Callable[[dict], None] | None = None) -> list[dict]:
+                emit: Callable[[dict], None] | None = None, shopify_listing: bool = False) -> list[dict]:
     """Refresh the shops in parallel (one thread per shop; pacing is per host). One report per shop."""
     reports, lock = [], threading.Lock()
 
     def one(shop):
         try:
             return ShopRefresh(web, shop, cache_dir=cache_dir, mode=mode, now=now, sleep=sleep,
-                               max_pages=max_pages).run()
+                               max_pages=max_pages, shopify_listing=shopify_listing).run()
         except Exception as exc:  # noqa: BLE001 - one shop never sinks the refresh
             return dict(shop_id=shop.shop_id, status='failed', rows=0, priced=0, seconds=0.0,
                         reason=f'{type(exc).__name__} in the refresh')

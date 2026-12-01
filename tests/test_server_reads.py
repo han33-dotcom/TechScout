@@ -545,5 +545,134 @@ class JobTests(unittest.TestCase):
         self.assertEqual(shop.host, 'x.example')
 
 
+
+SHOPS = [dict(shop_id='shopy', name='Shopy', origin='https://shopy.example', platform='shopify'),
+         dict(shop_id='woo', name='Woo', origin='https://woo.example', platform='woocommerce'),
+         dict(shop_id='off', name='Off', origin='https://off.example', platform='shopify', enabled=False),
+         dict(shop_id='gone', name='Gone', origin='https://gone.example', platform='blocked')]
+
+
+class CatalogueJobTests(unittest.TestCase):
+    """The generic catalogue job other workflows use (the #538 catch-up): registry shops only."""
+
+    def test_the_spec_takes_enabled_registry_shops_only(self):
+        spec = sr.catalogue_spec(SHOPS, ['shopy', 'woo'], run_id='catchup-1', mode='catch-up')
+        self.assertEqual((spec['job'], spec['mode'], spec['shopify_listing']), ('catalogue', 'catch-up', True))
+        self.assertEqual([e['shop_id'] for e in spec['shops']], ['shopy', 'woo'])
+        for ids, kw in ((['off'], {}), (['gone'], {}), (['nope'], {}), ([], {}), (['woo', 'woo'], {}),
+                        (['woo'], dict(mode='weekly')), (['woo'], dict(run_id='bad id')),
+                        (['woo'], dict(max_pages=0))):
+            with self.subTest(ids=ids, kw=kw), self.assertRaises(ValueError):
+                sr.catalogue_spec(SHOPS, ids, **{**dict(run_id='r1'), **kw})
+        self.assertFalse(sr.catalogue_spec(SHOPS, ['woo'], run_id='r', shopify_listing=False)['shopify_listing'])
+
+    def run_job(self, spec):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        calls = {}
+
+        def refresh_all(web, shops, **kw):
+            calls.update(kw, shops=[s.shop_id for s in shops])
+            report = dict(shop_id=shops[0].shop_id, status='ok', rows=1, priced=1)
+            kw['emit'](report)
+            return [report]
+        booking = mock.MagicMock()
+        booking.finish.return_value = {}
+        store = mock.MagicMock()
+        store._newest.return_value = {}
+        encoded = base64.b64encode(json.dumps(spec).encode()).decode()
+        with mock.patch('app.scout.catalog.active_eval_lock', return_value=None), \
+                mock.patch('app.scout.catalog.open_ledger'), \
+                mock.patch('app.scout.catalog_refresh.LedgerBooking', return_value=booking) as lb, \
+                mock.patch('app.scout.catalog_refresh.refresh_all', side_effect=refresh_all), \
+                mock.patch('app.scout.catalog_store.CatalogStore.from_env', return_value=store), \
+                mock.patch('sys.stderr', new=io.StringIO()):
+            self.assertEqual(sr.job_main(encoded, out=tmp), 0)
+        self.assertTrue((tmp / 'report.jsonl').is_file())
+        return calls, lb.call_args.kwargs
+
+    def test_a_catalogue_job_reads_with_its_mode_and_the_shopify_listing(self):
+        calls, booked = self.run_job(sr.catalogue_spec(SHOPS, ['shopy'], run_id='c1', mode='catch-up',
+                                                       max_pages=50))
+        self.assertEqual((calls['mode'], calls['max_pages'], calls['shopify_listing'], calls['shops']),
+                         ('catch-up', 50, True, ['shopy']))
+        self.assertTrue(booked['catch_up'])            # booked in catalogue:catch-up
+
+    def test_nightly_and_first_read_jobs_keep_their_modes(self):
+        calls, booked = self.run_job(dict(job='nightly', shops=SHOPS[:2], run_id='n1'))
+        self.assertEqual((calls['mode'], calls['max_pages'], calls['shopify_listing']), ('daily', None, True))
+        self.assertFalse(booked['catch_up'])
+        calls, booked = self.run_job(dict(job='first-read', shop=SHOPS[0], run_id='f1'))
+        self.assertEqual(calls['mode'], 'catch-up')
+        calls, _ = self.run_job(sr.catalogue_spec(SHOPS, ['shopy'], run_id='c2', shopify_listing=False))
+        self.assertFalse(calls['shopify_listing'])
+
+    def test_catalogue_start_refuses_unknown_shops_and_waits_for_night(self):
+        with mock.patch.object(adm, 'load_registry', return_value=SHOPS), \
+                mock.patch('sys.stderr', new=io.StringIO()) as err:
+            self.assertEqual(sr.main(['catalogue-start', '--run', 'r1', '--shops', 'nope']), 2)
+            self.assertIn('not enabled registry shops', err.getvalue())
+            self.assertEqual(sr.main(['catalogue-start', '--run', 'r1', '--shops', 'woo', '--hours', '9']), 2)
+            with mock.patch.object(sr, 'current_guard', return_value='outside Beirut night hours'), \
+                    mock.patch.object(sr, 'ServerRunner') as runner:
+                self.assertEqual(sr.main(['catalogue-start', '--run', 'r1', '--shops', 'woo']), sr.NOT_NOW)
+                runner.assert_not_called()
+            with mock.patch.object(sr, 'current_guard', return_value=None), \
+                    mock.patch.object(sr, 'night_left', return_value=timedelta(hours=1)), \
+                    mock.patch.object(sr, 'ServerRunner') as runner, mock.patch('sys.stdout', new=io.StringIO()):
+                runner.return_value.start.return_value = 'job-1'
+                self.assertEqual(sr.main(['catalogue-start', '--run', 'r1', '--shops', 'shopy,woo',
+                                          '--mode', 'catch-up', '--product-reads']), 0)
+                spec, = runner.return_value.start.call_args.args
+                self.assertEqual((spec['mode'], spec['shopify_listing']), ('catch-up', False))
+                self.assertEqual(runner.return_value.start.call_args.kwargs['seconds'], 3600)
+
+
+class ShopifyProbeTests(unittest.TestCase):
+    SHOP = shop_dir.Shop('shopy', 'Shopy', 'https://shopy.example', platform='shopify', provenance='test')
+
+    def probe(self, answer):
+        import httpx2
+        from app.scout import web as web_mod
+        from app.scout.web import SafeWeb
+        web_mod._SLOWED.clear()
+        self.addCleanup(web_mod._SLOWED.clear)
+        seen = []
+
+        def handle(request):
+            if request.url.path == '/robots.txt':
+                return httpx2.Response(200, text='User-agent: *\nDisallow: /cart\n')
+            seen.append(request.url.path)
+            return answer(request)
+
+        def factory():
+            return SafeWeb(transport=httpx2.MockTransport(handle), resolver=lambda h, p: ['93.184.216.34'],
+                           min_interval_s=0, clock=lambda: 1000.0, sleep=lambda s: None)
+        records = sr.probe_shopify([self.SHOP], booker=None, web_factory=factory, threads=False)
+        return records, seen
+
+    def test_a_served_listing_is_not_throttled(self):
+        import httpx2
+        records, seen = self.probe(lambda r: httpx2.Response(200, json=dict(products=[dict(handle='a')])))
+        self.assertEqual(len([r for r in records if r['kind'] == 'outcome']), 5)
+        self.assertEqual(seen, ['/products.json'] * 5)
+        self.assertIn('not throttled', sr.probe_summary(records))
+
+    def test_a_429_is_reported_with_its_retry_after(self):
+        import httpx2
+        records, _ = self.probe(lambda r: httpx2.Response(429, headers={'Retry-After': '60'}, text='slow down'))
+        text = sr.probe_summary(records)
+        self.assertIn('throttled or refused: 5 of 5', text)
+        self.assertIn('RATE_LIMITED (Retry-After 60 s)', text)
+
+    def test_the_command_takes_one_to_four_enabled_shopify_shops(self):
+        with mock.patch.object(adm, 'load_registry', return_value=SHOPS), \
+                mock.patch('sys.stderr', new=io.StringIO()), mock.patch.object(sr, 'ServerRunner') as runner:
+            for args in ([], ['woo'], ['off'], ['shopy', 'shopy']):
+                with self.subTest(args=args):
+                    self.assertEqual(sr.main(['shopify-probe', *args]), 2)
+            runner.assert_not_called()
+
+
 if __name__ == '__main__':
     unittest.main()

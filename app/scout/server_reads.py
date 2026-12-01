@@ -7,7 +7,13 @@ the admission check. What runs on the server:
 
 1. trial first reads and spot-checks (``shop-trial.yml``, one shop per workflow run);
 2. the nightly read of the shops marked ``"github_blocked": true`` (one step of ``catalog.yml``);
-3. discovery's admission reads of candidate shops (``shop-discovery.yml``).
+3. discovery's admission reads of candidate shops (``shop-discovery.yml``);
+4. any catalogue read of named registry shops (``catalogue-start`` / ``catalogue-collect``), for other
+   workflows such as the automatic catch-up (#538);
+5. the Shopify ``/products.json`` probe (``shopify-probe.yml`` with ``where: server``).
+
+Shopify shops read on the server use the cheap ``/products.json`` listing (250 products a request) and fall
+back to per-product reads if Shopify refuses its first page (``catalog_refresh``, ``shopify_listing``).
 
 GitHub reaches the server the way deploys do (``demo-deploy.yml``): a short-lived OIDC token for the role
 ``techscout-demo-github-deploy`` and AWS Systems Manager, no SSH. ``ServerRunner`` refreshes that token by
@@ -27,6 +33,11 @@ GitHub side:
     python -m app.scout.server_reads ci-reread --head SHA [--base SHA]   main only: re-read, post a status
     python -m app.scout.server_reads nightly-start --run RUN
     python -m app.scout.server_reads nightly-collect JOB --catalog DIR --report FILE [--wait-minutes N]
+    python -m app.scout.server_reads catalogue-start --run RUN --shops ID,ID [--mode daily|catch-up]
+                                     [--hours H] [--max-pages N] [--product-reads]
+    python -m app.scout.server_reads catalogue-collect JOB --shops ID,ID --catalog DIR --report FILE
+                                     [--wait-minutes N]
+    python -m app.scout.server_reads shopify-probe ID [ID ...]   1-4 Shopify shops, read from the server
 Server side (inside the demo image, started by server-read.sh):
     python -m app.scout.server_reads job <spec>
 """
@@ -75,6 +86,9 @@ FIRST_READ_MAX = timedelta(hours=2)
 SPOT_MAX = timedelta(minutes=30)
 NIGHTLY_MAX = timedelta(hours=2, minutes=30)
 COLLECT_MAX = timedelta(minutes=20)
+CATALOGUE_MAX = timedelta(hours=4)        # a generic catalogue job; always cut at 06:00 Beirut as well
+PROBE_MAX = timedelta(minutes=20)
+PROBE_SHOPS = 4
 REVERIFY_MAX = timedelta(minutes=15)
 STATUS_CONTEXT = 'shop-admission/server'          # the commit status the main-side re-read posts
 SERVER_CHECK_WORKFLOW = 'admission-server.yml'
@@ -720,7 +734,25 @@ def run_trial(*, live: bool, only: str | None, skip: set[str], github: TrialGitH
     return 0
 
 
-# ---- the nightly catalogue's server step --------------------------------------------------------------
+# ---- catalogue jobs: the nightly step and any named shops ---------------------------------------------
+def catalogue_spec(entries: list[dict], ids: list[str], *, run_id: str, mode: str = 'daily',
+                   max_pages: int | None = None, shopify_listing: bool = True) -> dict:
+    """The spec of a ``catalogue`` server job for registry shops (enabled, a readable platform). Unknown,
+    disabled or repeated ids are refused, so only directory shops are ever read."""
+    from app.scout.catalog_refresh import MODES
+    if mode not in MODES or not _RUN.fullmatch(run_id or '') or not ids or len(set(ids)) != len(ids):
+        raise ValueError('bad catalogue job')
+    if max_pages is not None and not 1 <= max_pages <= 100_000:
+        raise ValueError('bad max_pages')
+    known = {e.get('shop_id'): e for e in entries if e.get('enabled', True) is not False
+             and e.get('platform') in ('shopify', 'woocommerce', 'html', 'merchant_feed')}
+    missing = [i for i in ids if i not in known]
+    if missing:
+        raise ValueError(f"not enabled registry shops: {', '.join(map(str, missing))[:200]}")
+    return dict(job='catalogue', shops=[known[i] for i in ids], run_id=run_id, mode=mode, max_pages=max_pages,
+                shopify_listing=bool(shopify_listing), start_from_published=True)
+
+
 def blocked_shops(entries: list[dict]) -> list[dict]:
     return [e for e in entries if e.get('github_blocked') is True and e.get('enabled', True) is not False]
 
@@ -1020,6 +1052,94 @@ def run_admit(sid: str, *, live: bool, github, runner, work: Path) -> int:
     return 0
 
 
+# ---- the Shopify /products.json probe -------------------------------------------------------------------
+def probe_shopify(shops: list, *, booker, web_factory: Callable | None = None, threads: bool = True) -> list[dict]:
+    """Does Shopify throttle this address on ``/products.json``? The catalogue's own pace: one shop at a time,
+    pages 1-2, 2 s apart; then every shop at once, pages 3-5, 2 s apart per shop (what a nightly run with several
+    Shopify shops does). About five requests per shop, booked and read through SafeWeb. One record per request
+    (status, Retry-After; never page bodies) and one per page outcome."""
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+    import httpx2
+    from app.scout.storefronts import Shopify
+    from app.scout.web import FetchError, SafeWeb
+    records: list[dict] = []
+    lock = threading.Lock()
+    phase = threading.local()
+
+    def add(entry):
+        with lock:
+            records.append(entry)
+
+    class Recording(httpx2.BaseTransport):
+        def __init__(self, inner):
+            self.inner = inner
+
+        def handle_request(self, request):
+            started = time.monotonic()
+            entry = dict(kind='request', phase=getattr(phase, 'name', None), host=request.url.host,
+                         path=request.url.raw_path.decode('ascii', 'replace')[:80])
+            try:
+                response = self.inner.handle_request(request)
+            except Exception as exc:  # noqa: BLE001 - recorded, then raised as before
+                add(dict(entry, status=type(exc).__name__, ms=round((time.monotonic() - started) * 1000)))
+                raise
+            add(dict(entry, status=response.status_code, ms=round((time.monotonic() - started) * 1000),
+                     retry_after=(response.headers.get('retry-after') or '')[:20] or None))
+            return response
+
+        def close(self):
+            self.inner.close()
+
+    class RecordingWeb(SafeWeb):
+        def _client(self, address):
+            return Recording(super()._client(address))
+
+    web = (web_factory or (lambda: RecordingWeb(min_interval_s=2.0, per_host_cap=20, run_cap=100,
+                                                max_bytes=40 * 1024 * 1024, booker=booker)))()
+
+    def page(shop, step, page_no):
+        phase.name = step
+        try:
+            raw = Shopify(web, shop).catalog_page(page_no)
+            outcome = f'ok ({len(raw)} products)'
+        except FetchError as exc:
+            asked = getattr(exc, 'retry_after', None)
+            outcome = exc.code + (f' (Retry-After {asked:g} s)' if asked else '')
+        add(dict(kind='outcome', shop=shop.shop_id, phase=step, page=page_no, outcome=outcome))
+
+    for shop in shops:
+        for page_no in (1, 2):
+            page(shop, 'serial', page_no)
+
+    def parallel(shop):
+        for page_no in (3, 4, 5):
+            page(shop, 'parallel', page_no)
+    if threads:
+        with ThreadPoolExecutor(max_workers=len(shops)) as pool:
+            list(pool.map(parallel, shops))
+    else:
+        for shop in shops:
+            parallel(shop)
+    return records
+
+
+def probe_summary(records: list[dict]) -> str:
+    outcomes = [r for r in records if r.get('kind') == 'outcome']
+    refused = [r for r in outcomes if not str(r['outcome']).startswith('ok')]
+    statuses: dict[str, int] = {}
+    for r in records:
+        if r.get('kind') == 'request':
+            statuses[str(r.get('status'))] = statuses.get(str(r.get('status')), 0) + 1
+    verdict = ('not throttled: every /products.json page was served' if outcomes and not refused else
+               f'throttled or refused: {len(refused)} of {len(outcomes)} pages')
+    lines = [f'Shopify /products.json from the demo server: {verdict}',
+             'HTTP statuses: ' + (', '.join(f'{k} x{v}' for k, v in sorted(statuses.items())) or 'none'),
+             '', '| Shop | Phase | Page | Outcome |', '|---|---|---:|---|']
+    lines += [f"| {r['shop']} | {r['phase']} | {r['page']} | {r['outcome']} |" for r in outcomes]
+    return '\n'.join(lines)
+
+
 # ---- inside the demo image on the server ----------------------------------------------------------------
 def shop_from_entry(entry: dict):
     shop = shop_dir.Shop(**{k: v for k, v in entry.items() if k in shop_dir.Shop.__dataclass_fields__})
@@ -1056,14 +1176,19 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
     kind = spec.get('job')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 
-    if kind in ('first-read', 'nightly'):
-        shops = [shop_from_entry(e) for e in (spec['shops'] if kind == 'nightly' else [spec['shop']])]
+    if kind in ('first-read', 'nightly', 'catalogue'):
+        shops = [shop_from_entry(e) for e in (spec['shops'] if kind != 'first-read' else [spec['shop']])]
         run_id = str(spec.get('run_id') or '')
         if not _RUN.fullmatch(run_id):
             raise ValueError('bad run id')
+        mode = {'first-read': 'catch-up', 'nightly': 'daily'}.get(kind) or spec.get('mode')
+        max_pages = spec.get('max_pages') if kind == 'catalogue' else None
+        if mode not in ('daily', 'catch-up') or (max_pages is not None and not isinstance(max_pages, int)):
+            raise ValueError('bad catalogue job')
         catalog = out / 'catalog'
         catalog.mkdir(exist_ok=True)
-        if kind == 'nightly':     # daily planning starts from each shop's last published file
+        if kind == 'nightly' or (kind == 'catalogue' and spec.get('start_from_published', True)):
+            # planning starts from each shop's last published file (daily changes, an unfinished pass)
             store = CatalogStore.from_env()
             try:
                 for shop in shops:
@@ -1072,7 +1197,7 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
                         (catalog / f'{shop.shop_id}.json').write_bytes(body)
             finally:
                 store.engine.dispose()
-        booking = LedgerBooking(open_ledger(), run_id, shops, catch_up=kind == 'first-read',
+        booking = LedgerBooking(open_ledger(), run_id, shops, catch_up=mode == 'catch-up',
                                 lock_check=active_eval_lock)
         lines = []
 
@@ -1080,8 +1205,8 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
             lines.append({**report, **booking.finish(report['shop_id'])})
             print(json.dumps(lines[-1], ensure_ascii=False), file=sys.stderr, flush=True)
         try:
-            refresh_all(catalogue_web(booker=booking), shops, cache_dir=catalog,
-                        mode='catch-up' if kind == 'first-read' else 'daily', emit=emit)
+            refresh_all(catalogue_web(booker=booking), shops, cache_dir=catalog, mode=mode, emit=emit,
+                        max_pages=max_pages, shopify_listing=spec.get('shopify_listing', True) is not False)
         finally:
             booking.close()
             (out / 'report.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in lines),
@@ -1125,6 +1250,20 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
             booking.close()
         (out / 'reverify.json').write_text(json.dumps(dict(problems=problems), ensure_ascii=False), encoding='utf-8')
         print(f'{len(problems)} problem(s)', file=sys.stderr)
+        return 0
+    if kind == 'shopify-probe':
+        shops = [shop_from_entry(e) for e in spec['shops']]
+        if not 1 <= len(shops) <= PROBE_SHOPS or any(s.platform != 'shopify' for s in shops):
+            raise ValueError('bad probe')
+        booking = LedgerBooking(open_ledger(), f'probe-532-{stamp}', shops, catch_up=False,
+                                lock_check=active_eval_lock)
+        try:
+            records = probe_shopify(shops, booker=booking)
+        finally:
+            booking.close()
+        (out / 'probe.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in records),
+                                         encoding='utf-8')
+        print(probe_summary(records), file=sys.stderr)
         return 0
     if kind == 'collect':
         from app.scout import discovery
@@ -1224,6 +1363,70 @@ def main(argv: list[str]) -> int:
         for sid, problems in sorted(results.items()):
             print(f'{sid}: ' + ('ok' if not problems else '; '.join(problems)))
         print(f'{STATUS_CONTEXT}: {state} - {description}')
+        return 0
+    if cmd == 'catalogue-start':
+        run_id, mode = adm._opt(args, '--run'), adm._opt(args, '--mode') or 'daily'
+        ids = [i.strip() for i in (adm._opt(args, '--shops') or '').split(',') if i.strip()]
+        hours, pages = adm._opt(args, '--hours'), adm._opt(args, '--max-pages')
+        product_reads = '--product-reads' in args
+        args = [a for a in args if a != '--product-reads']
+        try:
+            if args or not run_id:
+                raise ValueError('bad arguments')
+            spec = catalogue_spec(adm.load_registry(), ids, run_id=run_id, mode=mode,
+                                  max_pages=int(pages) if pages else None, shopify_listing=not product_reads)
+            limit = timedelta(hours=float(hours)) if hours else CATALOGUE_MAX
+            if not timedelta(minutes=5) <= limit <= CATALOGUE_MAX:
+                raise ValueError('--hours must be between 0.1 and 4')
+        except ValueError as exc:
+            print(f'{exc}\n{USAGE}', file=sys.stderr)
+            return 2
+        reason = current_guard(now)
+        if reason:
+            print(f'not now: {reason}', file=sys.stderr)
+            return NOT_NOW
+        print(ServerRunner().start(spec, seconds=int(min(night_left(now), limit).total_seconds())))
+        return 0
+    if cmd == 'catalogue-collect' and args:
+        job_id = args.pop(0)
+        ids = {i.strip() for i in (adm._opt(args, '--shops') or '').split(',') if i.strip()}
+        catalog, report = adm._opt(args, '--catalog'), adm._opt(args, '--report')
+        wait_min = int(adm._opt(args, '--wait-minutes') or '60')
+        if args or not ids or not catalog or not report or not _RUN.fullmatch(job_id):
+            print(USAGE, file=sys.stderr)
+            return 2
+        out = ROOT / 'var' / 'server-reads' / 'catalogue'
+        code = ServerRunner().wait(job_id, out_dir=out, wait_s=wait_min * 60)
+        if code != 0:
+            print(f'::error::the server read ended with exit {code}; nothing from it is used')
+            return 1
+        merged = merge_nightly(out, Path(catalog), Path(report), ids)
+        print(f'merged from the demo server: {", ".join(merged) or "none"}')
+        return 0
+    if cmd == 'shopify-probe':
+        known = {e.get('shop_id'): e for e in adm.load_registry()
+                 if e.get('enabled', True) is not False and e.get('platform') == 'shopify'}
+        if not 1 <= len(args) <= PROBE_SHOPS or len(set(args)) != len(args) or any(a not in known for a in args):
+            print(f'give 1-{PROBE_SHOPS} enabled Shopify shop ids', file=sys.stderr)
+            return 2
+        reason = current_guard(now)
+        if reason:
+            print(f'not now: {reason}')
+            return NOT_NOW
+        out = ROOT / 'var' / 'server-reads' / 'probe'
+        seconds = int(min(night_left(now), PROBE_MAX).total_seconds())
+        code = ServerRunner().run_job(dict(job='shopify-probe', shops=[known[a] for a in args]), seconds=seconds,
+                                      out_dir=out)
+        path = out / 'out' / 'probe.jsonl'
+        if code != 0 or not path.is_file():
+            print(f'::error::the probe ended with exit {code}')
+            return 1
+        records = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+        text = probe_summary(records)
+        print(text)
+        if os.environ.get('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+                f.write(f'## Shopify probe from the demo server\n\n{text}\n')
         return 0
     if cmd == 'nightly-start':
         run_id = adm._opt(args, '--run')

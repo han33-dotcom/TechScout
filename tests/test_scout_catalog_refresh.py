@@ -211,6 +211,49 @@ class ShopifyTests(Harness):
         self.assertEqual((hits[0].title, hits[0].price, hits[0].available), ('Galaxy S24 2-1', Decimal('650.00'), True))
 
 
+class ShopifyListingTests(Harness):
+    """Read from the AWS demo server (#532), a Shopify shop's /products.json listing is used when Shopify serves
+    it (250 products a request); a refused first page falls back to the per-product reads in the same run."""
+    SHOP = ShopifyTests.SHOP
+
+    def handler(self, pages, *, served=True):
+        inner = shopify_store(galaxies(pages))
+        listing = [dict(title=p['title'], handle=h, vendor=p['vendor'], product_type='Phones', tags=['phone'],
+                        options=p['options'], variants=[dict(v, price=f"{v['price'] / 100:.2f}") for v in p['variants']])
+                   for h, p in galaxies(pages).items()]
+
+        def handle(request):
+            if served and request.url.path == '/products.json':
+                page = int(request.url.params.get('page', '1'))
+                return httpx2.Response(200, json=dict(products=listing if page == 1 else []))
+            return inner(request)
+        return handle
+
+    def test_the_listing_is_read_when_shopify_serves_it(self):
+        report = self.refresh(self.web(self.handler(3)), self.SHOP, mode='catch-up', shopify_listing=True)
+        self.assertEqual((report['status'], report['listing']), ('ok', 'read'))
+        self.assertFalse([p for p in self.seen if p.endswith('.js')])          # no per-product reads
+        self.assertEqual(len([p for p in self.seen if p.startswith('/products.json')]), 2)
+        data = self.file('shopy')
+        row = next(r for r in data['rows'] if r['url'] == 'https://shopy.example/products/galaxy-s24-1-0')
+        self.assertEqual((row['price'], row['source']), ('650.00', 'products_json'))
+        self.assertNotIn('https://shopy.example/products/call-for-price-phone', {r['url'] for r in data['rows']})
+        self.assertTrue(data['catch_up']['complete'])
+
+    def test_a_refused_listing_falls_back_to_per_product_reads(self):
+        report = self.refresh(self.web(self.handler(2, served=False)), self.SHOP, mode='catch-up',
+                              shopify_listing=True)
+        self.assertEqual(report['status'], 'ok')
+        self.assertIn('refused (RATE_LIMITED)', report['listing'])
+        self.assertEqual(len([p for p in self.seen if p.startswith('/products.json')]), 1)   # asked once only
+        self.assertIn('/products/galaxy-s24-2-1.js', self.seen)
+        self.assertEqual(report['priced'], 4)
+
+    def test_without_the_option_the_listing_is_never_asked(self):
+        self.refresh(self.web(self.handler(1)), self.SHOP, mode='catch-up')
+        self.assertFalse([p for p in self.seen if p.startswith('/products.json')])
+
+
 class WooTests(Harness):
     SHOP = Shop('woo', 'Woo', 'https://woo.example', platform='woocommerce', provenance='test')
     ITEMS = [

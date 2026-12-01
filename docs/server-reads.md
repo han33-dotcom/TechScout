@@ -65,7 +65,7 @@ of swap, and it carries `--oom-score-adj 800` so the kernel kills it, not the de
 starts only with at least 450 MB available, which leaves the demo about 50 MB of RAM headroom plus the swap;
 a busy demo (a search running) makes the check refuse the read. Reads run at night, when nobody is presenting.
 
-## The three uses
+## What runs there
 
 ### Shop trial (`.github/workflows/shop-trial.yml`)
 
@@ -109,6 +109,43 @@ so the GitHub side of the run skips them exactly as before) are read on the serv
 
 Both server steps are `continue-on-error`: if either fails, the run publishes exactly as it did before #532
 (the shops' last rows carry over with their own read time). Marked today: `tech_zone`.
+
+### Shopify shops on the server: the cheap listing
+
+Shopify refuses `/products.json` to GitHub's runners (429, `Retry-After: 60`, #354), so on GitHub a Shopify
+shop is read one request per product (sitemap + `/products/<handle>.js`). Every catalogue job on the server
+(trial first reads, the nightly step, `catalogue` jobs) reads a Shopify shop's `/products.json` listing
+instead, 250 products a request, through the same SafeWeb, robots.txt and ledger booking. If Shopify refuses
+the listing's first page ("slow down", or robots.txt disallows it), that shop falls back to the per-product
+reads in the same run; the report line says which (`listing: read` or `listing: refused (...)`). A job can
+ask for per-product reads only (`--product-reads`, `"shopify_listing": false`).
+
+Whether the server is throttled on `/products.json` is measured by the Shopify probe with `where: server`
+(Actions → Shopify probe → Run workflow, from main, in Beirut night hours): one to four shops, pages 1-2 one
+shop at a time and pages 3-5 all shops at once, 2 s apart per shop, about five booked requests per shop. The
+job summary gives each page's outcome and the HTTP statuses with any `Retry-After`.
+
+### Catalogue reads for other workflows (`catalogue-start` / `catalogue-collect`)
+
+A generic entry point for any workflow that needs registry shops read on the server, such as the automatic
+catch-up (#538). The calling job needs `environment: demo`, `id-token: write`, the `AWS_ROLE` and
+`SERVER_READS` env like `catalog.yml`, and must run from main.
+
+```text
+python -m app.scout.server_reads catalogue-start --run RUN_ID --shops ID,ID [--mode daily|catch-up]
+                                 [--hours H] [--max-pages N] [--product-reads]
+    -> prints the job id (exit 0), or exit 10 when the guards say not now, 2 on bad input
+python -m app.scout.server_reads catalogue-collect JOB_ID --shops ID,ID --catalog DIR --report FILE
+                                 [--wait-minutes N]
+    -> waits, then writes DIR/<shop_id>.json and replaces those shops' lines in FILE (JSON lines, each
+       tagged "read_from": "aws-demo"); exit 1 and nothing written if the job failed
+```
+
+Only enabled registry shops with a readable platform are accepted. Each shop starts from its last published
+catalogue file (so daily planning and an unfinished catch-up pass carry on). `catch-up` mode books in
+`catalogue:catch-up`, `daily` in the day's `catalogue` scope. A job runs at most 4 hours (`--hours`) and is
+always stopped at 06:00 Beirut; the server runs one job at a time, so a second start while one runs is
+refused. Publishing the files stays with the caller (`catalog_store`), as in `catalog.yml`.
 
 ### Admitting a GitHub-blocked shop (CI's live re-read)
 
