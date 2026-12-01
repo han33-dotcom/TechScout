@@ -622,8 +622,13 @@ class CommandTests(unittest.TestCase):
     def test_the_workflow_runs_weekly_outside_catalogue_hours_and_skips_during_an_eval_lock(self):
         text = (ROOT / '.github' / 'workflows' / 'shop-discovery.yml').read_text(encoding='utf-8')
         self.assertIn('workflow_dispatch', text)
-        self.assertIn("cron: '0 9 * * 1'", text)
-        self.assertFalse(disc.in_catalogue_hours(datetime(2026, 12, 7, 9, 0, tzinfo=timezone.utc)))
+        # #532: Monday night, so the candidate reads on the demo server fall in Beirut night hours.
+        self.assertIn("cron: '15 20 * * 1'", text)
+        self.assertIn('--shop-reads server', text)
+        monday = datetime(2026, 12, 7, 20, 15, tzinfo=timezone.utc)
+        self.assertFalse(disc.in_catalogue_hours(monday))
+        from app.scout import server_reads
+        self.assertGreater(server_reads.night_left(monday), timedelta(hours=2))
         self.assertIn("MODE: ${{ inputs.mode || 'live' }}", text)   # a scheduled run has no inputs
         self.assertIn('eval-lock status', text)
         self.assertIn('BRAVE_SEARCH_API_KEY', text)

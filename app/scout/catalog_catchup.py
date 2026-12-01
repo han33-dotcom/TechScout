@@ -19,14 +19,18 @@ is skipped there and read here instead:
 4. **Alerts**: when the week's allowance runs out with shops still queued, a ``catch_up_budget`` alert goes
    to the catalogue-health issue (#318).
 
-The selection and the reads run the same way on a GitHub runner (``run``) and on the AWS demo server, where
-the scheduled job runs through the #532 server-read mechanism (``app.scout.server_reads``): Shopify throttles
-GitHub's runners. Nothing here bypasses robots rules or bot challenges: the reads are ``ShopRefresh``'s.
+The selection and the reads run the same way on a GitHub runner (``run``) and on the AWS demo server
+(``server``), where the scheduled job runs through the #532 server-read mechanism: the queue is planned on
+GitHub, each shop is read by its own ``server_reads`` catalogue job (one at a time, the server's one-job rule),
+and GitHub publishes. Shopify throttles GitHub's runners but serves its ``/products.json`` listing to the
+server, so a Shopify shop's first read there takes a few requests. Server reads run only in the Beirut night,
+clear of the nightly catalogue's window, in slots of ``SERVER_SLOT_MIN`` minutes. Nothing here bypasses robots rules or bot challenges: the reads are ``ShopRefresh``'s.
 
 Commands::
 
     python -m app.scout.catalog_catchup plan                 the queue, from the latest published files
     python -m app.scout.catalog_catchup run [--minutes N] [--dry-run]   read and publish here (GitHub runner)
+    python -m app.scout.catalog_catchup server [--minutes N] [--dry-run]   each shop read by a server job (#532)
 """
 from __future__ import annotations
 
@@ -161,6 +165,72 @@ def shop_lines(queue: list[Queued]) -> list[str]:
     return [f'{q.shop_id}: {q.why}' + (' (pass open)' if q.open_pass else '') for q in queue]
 
 
+# ---- on the AWS demo server (#532) -------------------------------------------------------------------
+SERVER_SLOT_MIN = 25        # one scheduled slot: ends before the shop trial's next hourly server job
+SERVER_MIN_LEFT_S = 300     # a shop's server job is not started with less of the slot left
+
+
+def read_report_lines(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+
+
+def run_server(*, runner, store, directory: list, entries: list[dict], work: Path, now: datetime,
+               minutes: float = SERVER_SLOT_MIN, clock: Callable[[], float] = time.monotonic,
+               say: Callable[[str], None] = print) -> tuple[int, list[Queued], list[dict], list]:
+    """The scheduled catch-up on the demo server: the queue is planned here (GitHub), then each shop is read
+    by its own server job (``server_reads`` catalogue job, catch-up mode, never-read pages only, Shopify's
+    listing when Shopify serves it there), one shop at a time, within the slot and clear of the nightly run.
+    Each shop read is published here as its own catch-up run. Returns (exit code, queue, reports, alerts)."""
+    from datetime import timedelta
+    from app.scout import server_reads as sr
+    from app.scout.catalog_store import live_shop_ids
+    latest = work / 'latest'
+    store.fetch(latest, only=live_shop_ids(directory))
+    queue = plan_queue(directory, latest, skip=skipped_ids())
+    say(json.dumps(dict(queued=len(queue), where='aws-demo')))
+    for line in shop_lines(queue):
+        say('  ' + line)
+    if not queue:
+        return 0, queue, [], []
+    window = min(sr.trial_window(now), timedelta(minutes=minutes))
+    if window.total_seconds() < SERVER_MIN_LEFT_S * 2:
+        say(f'not now: {int(window.total_seconds() // 60)} min of the server window left')
+        return sr.NOT_NOW, queue, [], []
+    give_up = clock() + window.total_seconds()
+    pages = page_budget(window.total_seconds() / 60)
+    reports: list[dict] = []
+    for q in queue:
+        left_s = give_up - clock()
+        if pages < MIN_PAGES or left_s < SERVER_MIN_LEFT_S:
+            break
+        run_id = store.begin(mode='catch-up', trigger='catch-up')
+        spec = sr.catalogue_spec(entries, [q.shop_id], run_id=run_id, mode='catch-up', max_pages=pages,
+                                 first_read=True)
+        out = work / q.shop_id
+        try:
+            code = runner.run_job(spec, seconds=int(left_s), out_dir=out)
+        except sr.ServerError:
+            store.abandon(run_id, 'the server catch-up read did not finish (#538)')
+            raise
+        report = next((r for r in read_report_lines(out / 'out' / 'report.jsonl') if r.get('shop_id') == q.shop_id),
+                      None)
+        if code != 0 or report is None:
+            store.abandon(run_id, f'server catch-up job exit {code}, no report line (#538)')
+            say(f'{q.shop_id}: the server job ended with exit {code} and no report line')
+            return 1, queue, reports, []
+        report.update(read_from='aws-demo', catch_up_job=True)
+        say(json.dumps({k: report.get(k) for k in COUNT_KEYS}))
+        say(json.dumps(publish(store, run_id, out / 'out' / 'catalog', [report])))
+        reports.append(report)
+        pages -= int(report.get('read') or 0)
+        if report.get('status') in STOP_STATUSES:
+            break
+    alerts = budget_alerts(queue, reports, run_id=None, now=now)
+    return 0, queue, reports, alerts
+
+
 # ---- command line (GitHub runner) ------------------------------------------------------------------
 def _minutes(args: list[str]) -> float:
     if '--minutes' in args:
@@ -179,7 +249,7 @@ def main(argv: list[str]) -> int:
     from app.scout.catalog_store import CatalogStore, live_shop_ids, redact, ENV
     args = list(argv)
     cmd = args.pop(0) if args else ''
-    if cmd not in ('plan', 'run'):
+    if cmd not in ('plan', 'run', 'server'):
         print(__doc__.split('Commands::')[1], file=sys.stderr)
         return 2
     dry = '--dry-run' in args
@@ -197,6 +267,23 @@ def main(argv: list[str]) -> int:
         directory = shop_dir.load()
         store = CatalogStore.from_env()
         work = Path(tempfile.mkdtemp(prefix='catch-up-'))
+        if cmd == 'server':
+            from app.scout import admission as adm
+            from app.scout import server_reads as sr
+            now = datetime.now(timezone.utc)
+            reason = sr.current_guard(now)
+            if reason:
+                print(f'not now: {reason}')
+                return sr.NOT_NOW
+            code, _, _, alerts = run_server(runner=sr.ServerRunner(), store=store, directory=directory,
+                                            entries=adm.load_registry(), work=work, now=now,
+                                            minutes=minutes if '--minutes' in argv else SERVER_SLOT_MIN)
+            for a in alerts:
+                print(a.line())
+            github = None if dry else github_from_env()
+            if alerts and github is not None:
+                print(json.dumps(post(alerts, github, since=now.replace(hour=0, minute=0))))
+            return code
         store.fetch(work, only=live_shop_ids(directory))
         queue = plan_queue(directory, work, skip=skipped_ids())
         print(json.dumps(dict(queued=len(queue), unread_first_read=UNREAD_FIRST_READ, pages=page_budget(minutes))))

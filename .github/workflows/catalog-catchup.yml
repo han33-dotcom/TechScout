@@ -2,25 +2,40 @@ name: Catalogue catch-up
 
 # First reads and unfinished catch-up passes, one shop at a time (#538). The nightly catalogue run only
 # refreshes: a shop whose first read is unfinished is skipped there and read here, at the normal per-shop
-# limits, until its pass is complete. Each run reads the queue in order within its time budget, publishes the
-# shops it read as one catalogue run (mode catch-up, trigger catch-up) and stops. Every request is booked in
-# the ledger's weekly catch-up allowance; when it runs out with shops still queued, a catch_up_budget alert
-# goes to the catalogue-health issue. Runs stay clear of the nightly run (01:17-04:15 UTC).
-# Nothing is read while an evaluation lock is active. Logs show shop ids and counts only.
+# limits, until its pass is complete. The queue is planned on GitHub; each shop is read by its own job on the
+# AWS demo server (#532, docs/server-reads.md), where Shopify serves its /products.json listing, and GitHub
+# publishes each shop read as a catalogue run (mode and trigger catch-up). Every request is booked in the
+# ledger's weekly catch-up allowance; when it runs out with shops still queued, a catch_up_budget alert goes
+# to the catalogue-health issue.
+# Server reads run only in the Beirut night and outside the nightly catalogue's window (00:45-03:00 UTC), in
+# 25-minute slots at :45, so the shop trial's hourly :20 step finds the server free. Nothing is read while
+# ops/aws-demo/FROZEN exists on main, the variable SERVER_READS is "off" or an evaluation lock is active.
+# Three daytime runs (05:30, 11:30, 17:30 UTC) read on a GitHub runner, clear of the nightly run, so large
+# backlogs clear faster; a manual run can also choose where: github. Logs show shop ids and counts only.
 on:
   schedule:
-    - cron: '30 5 * * *'
-    - cron: '30 11 * * *'
-    - cron: '30 17 * * *'
+    # Beirut night (UTC+2 in winter: 20:00-04:00 UTC); the planner re-checks the night and the nightly window.
+    - cron: '45 20,21,22,23 * * *'
+    - cron: '45 3 * * *'
+    # By day on a GitHub runner (Hasan, 1 Dec): non-Shopify backlogs such as zaytoun clear in about 2 days.
+    - cron: '30 5,11,17 * * *'
   workflow_dispatch:
     inputs:
+      where:
+        description: 'server (the demo server, night only) or github (this runner)'
+        type: choice
+        options: [server, github]
+        default: server
       minutes:
-        description: 'time budget in minutes (reads stop before it)'
-        default: '110'
+        description: 'time budget in minutes (server: at most what is left of the night window)'
+        default: '25'
+
+run-name: ${{ format('Catalogue catch-up ({0})', inputs.where || 'server') }}
 
 permissions:
   contents: read
   issues: write
+  id-token: write   # the demo server's short-lived AWS token (#532)
 
 concurrency:
   group: catalogue-catch-up
@@ -29,14 +44,18 @@ concurrency:
 jobs:
   catch-up:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: ${{ (inputs.where == 'github' || github.event.schedule == '30 5,11,17 * * *') && 150 || 50 }}
+    environment: demo   # the AWS role trusts only this environment (#532)
     env:
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
       TECHSCOUT_ACCOUNTING_URL: ${{ secrets.TECHSCOUT_ACCOUNTING_URL }}
       TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
       GITHUB_TOKEN: ${{ github.token }}
       CATCH_UP_SKIP: ${{ vars.CATCH_UP_SKIP }}
-      MINUTES: ${{ inputs.minutes || '110' }}
+      SERVER_READS: ${{ vars.SERVER_READS }}
+      AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
+      WHERE: ${{ inputs.where || (github.event.schedule == '30 5,11,17 * * *' && 'github' || 'server') }}
+      MINUTES: ${{ inputs.minutes || (github.event.schedule == '30 5,11,17 * * *' && '110' || '25') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,25 +63,31 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Are the ledger settings present?
+      - name: Are the catalogue and ledger settings present?
         run: |
           if [ -z "$TECHSCOUT_ACCOUNTING_URL" ] || [ -z "$TECHSCOUT_ACCOUNTING_PROJECT" ] || [ -z "$TECHSCOUT_CATALOG_URL" ]; then
             echo "::error::Catalogue or ledger secrets missing; nothing is read."
             exit 1
           fi
       - name: Read and publish the queued shops
-        # Exit 3: an evaluation lock is active. Nothing is read; that is not a failure.
+        # Exit 10: the server may not read now (day, frozen, switched off, the nightly window). Exit 3: an
+        # evaluation lock is active. Neither is a failure.
         run: |
           set +e
-          python -m app.scout.catalog_catchup run --minutes "$MINUTES" | tee var-catch-up.log
+          if [ "$WHERE" = "github" ]; then
+            python -m app.scout.catalog_catchup run --minutes "$MINUTES" | tee var-catch-up.log
+          else
+            python -m app.scout.catalog_catchup server --minutes "$MINUTES" | tee var-catch-up.log
+          fi
           code=${PIPESTATUS[0]}
           set -e
           {
-            echo "### Catalogue catch-up"
+            echo "### Catalogue catch-up ($WHERE)"
             echo
             echo '```'
-            head -80 var-catch-up.log
+            grep -v -i -E 'postgres|password|passcode' var-catch-up.log | head -80
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 10 ]; then echo "::notice::The server may not read now; nothing was read."; exit 0; fi
           if [ "$code" -eq 3 ]; then echo "::notice::An evaluation lock is active; nothing was read."; exit 0; fi
           exit "$code"

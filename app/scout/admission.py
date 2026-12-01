@@ -1437,6 +1437,18 @@ def expired_trials(registry: list[dict], *, folder: Path = EVIDENCE_DIR, today: 
 
 
 # ---- the CI check ------------------------------------------------------------------------------------
+def blocked_additions(before: list[dict], after: list[dict]) -> list[str]:
+    """Added or re-enabled shops marked ``github_blocked``: their CI re-read runs on the demo server (#532)."""
+    old = {s['shop_id']: s for s in before}
+    out = []
+    for entry in after:
+        prior = old.get(entry['shop_id'])
+        returning = prior is not None and prior.get('enabled') is False and entry.get('enabled', True) is not False
+        if (prior is None or returning) and entry.get('github_blocked') is True:
+            out.append(entry['shop_id'])
+    return out
+
+
 def registry_at(ref: str, root: Path = ROOT) -> list[dict]:
     out = subprocess.run(['git', 'show', f'{ref}:config/scout-shops.json'], cwd=root, capture_output=True,
                          text=True, encoding='utf-8')
@@ -1452,7 +1464,7 @@ def load_approved(path: Path = APPROVED_PATH) -> list[dict]:
 
 def ci_check(before: list[dict], after: list[dict], *, folder: Path = EVIDENCE_DIR, blocked: list[dict],
              eval_text: str, web: SafeWeb | None = None, approved: list[dict] | None = None,
-             github=None) -> list[str]:
+             github=None, server_reverify: Callable[[dict], list[str]] | None = None) -> list[str]:
     """Problems with a registry change: added shops without passing evidence, and trial flags turned off
     without a passing first read and spot-check. An empty list means the change may merge.
 
@@ -1460,7 +1472,11 @@ def ci_check(before: list[dict], after: list[dict], *, folder: Path = EVIDENCE_D
     ``WAIVABLE`` that failed or stayed unclear may be waived for one shop, naming the issue and who approved.
     ``github`` (``GitHubIssues`` or a fake) confirms the issue exists, carries ``shop-review`` and names the
     shop; the approver must be a team member. Robots, platform, duplicate, blocked and evaluation checks can
-    never be waived."""
+    never be waived.
+
+    A shop marked ``"github_blocked": true`` refuses GitHub's runners, so with ``web`` (``--live``) its
+    re-read runs on the AWS demo server through ``server_reverify`` instead (#532): the same ``reverify``,
+    the same pages, from another address. Without it, or when the server can't read, the check fails."""
     problems = []
     old = {s['shop_id']: s for s in before}
     phones = registry_phones(after, folder)
@@ -1504,7 +1520,12 @@ def ci_check(before: list[dict], after: list[dict], *, folder: Path = EVIDENCE_D
                 problems.append(f'{sid}: fails the admission contract: ' + '; '.join(
                     f'{k}: {verdict["checks"][k]["reason"]}' for k in bad))
                 continue
-            if web is not None:
+            if web is not None and entry.get('github_blocked') is True:
+                if server_reverify is None:
+                    problems.append(f'{sid}: GitHub-blocked shop: its live re-read must run on the demo server (#532)')
+                else:
+                    problems += [f'{sid}: {p}' for p in server_reverify(record)]
+            elif web is not None:
                 problems += [f'{sid}: {p}' for p in reverify(record, web)]
         elif prior.get('trial') and not entry.get('trial'):
             problems += trial_problems(sid, record)
@@ -1705,8 +1726,22 @@ def main(argv: list[str]) -> int:
         web = SafeWeb(min_interval_s=2.0, per_host_cap=60, run_cap=1000, max_bytes=COLLECT_MAX_BYTES) if live else None
         import os
         github = GitHubIssues(os.environ.get('GITHUB_REPOSITORY') or REPO)
+        server_reverify = None
+        if live and blocked_additions(before, after):
+            # #532: re-read on the demo server by admission-server.yml, run from main; this job holds no token.
+            from app.scout import server_reads
+            import os as _os
+            head = _os.environ.get('ADMISSION_HEAD_SHA') or subprocess.run(
+                ['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            base_sha = base if re.fullmatch(r'[0-9a-f]{40}', base or '') else ''
+
+            def gh(*a):
+                return subprocess.run(['gh', *a], cwd=ROOT, check=True, capture_output=True, text=True,
+                                      encoding='utf-8').stdout
+            server_reverify = server_reads.MainSideCheck(head, base_sha, gh=gh, repo=_os.environ.get(
+                'GITHUB_REPOSITORY') or REPO)
         problems = ci_check(before, after, blocked=load_blocked(), eval_text=evaluation_text(), web=web,
-                            approved=load_approved(), github=github)
+                            approved=load_approved(), github=github, server_reverify=server_reverify)
         added = sorted({s['shop_id'] for s in after} - {s['shop_id'] for s in before})
         print(f'admission check: {len(added)} shop(s) added ({", ".join(added) or "none"}); '
               f'{len(problems)} problem(s)')
@@ -1715,6 +1750,13 @@ def main(argv: list[str]) -> int:
         for p in problems:
             print(f'::error::{p}')
         return 1 if problems else 0
+    if cmd == 'blocked-additions':
+        base = _opt(args, '--base')
+        if not base:
+            print(USAGE, file=sys.stderr)
+            return 2
+        print('true' if blocked_additions(registry_at(base), load_registry()) else 'false')
+        return 0
     if cmd == 'trials':
         expired = expired_trials(load_registry())
         for p in expired:
