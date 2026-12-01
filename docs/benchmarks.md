@@ -14,8 +14,8 @@ This page answers five questions for the report:
 2. **How do our 40 evaluation requests relate to those benchmarks' task categories, and what do they
    miss?** The 40 are eval-20 plus holdout-20.
 3. **How would TechScout run on WebMall's offline shops?** This covers the adapter, feasibility, cost
-   and a runbook. The run has not happened yet: it needs Ahmad's approval for the spend and the
-   download.
+   and a runbook. **The team dropped this run on 1 December** (see "Decision: no public benchmark
+   run"); the plan is kept as a record.
 4. **Which other benchmarks are relevant?** Thirteen more were checked in the papers. The most relevant
    get a full section and the rest a short table (see "Other relevant benchmarks").
 5. **Can TechScout run on any of them, or can we only borrow their methods?** One table gives a verdict
@@ -487,7 +487,7 @@ One row per benchmark:
 
 | Benchmark | Verdict | Why | What we would borrow |
 |---|---|---|---|
-| WebMall | Run a subset (planned) | Offline WooCommerce shops, the same platform our readers already handle. 67 of the 91 tasks are answered by offer URLs; the rest need a cart or checkout. Only 14 of the 67 are in our categories. About USD 10-13 and a 4.7 GB download, awaiting approval (see "WebMall run"). | URL-set completion, precision, recall and F1 |
+| WebMall | Could run a subset; **dropped** (1 Dec) | Offline WooCommerce shops, the same platform our readers already handle. 67 of the 91 tasks are answered by offer URLs; the rest need a cart or checkout. Only 14 of the 67 are in our categories, and the shops are English and not Lebanese. See "Decision: no public benchmark run". | URL-set completion, precision, recall and F1 |
 | ShoppingBench | Borrow the method | Data and sandbox are released (Apache 2.0), including a product index of about 1.4 GB (Git LFS); its web-search tool needs a Serper key. But the products come from Lazada (South-East Asia) and agents must use the sandbox's own search tools, so TechScout would need a new adapter. The voucher intent needs a cart. | Rule checks (title similarity, price range, feature overlap); multi-item and budget requests |
 | ShoppingComp | Borrow the method | Data and judge are released, but the products are global and only 13 of the 145 tasks are in our categories (12 product tasks and 1 safety trap, counted by script). See the next section. | Answer-match precision and recall; judge agreement at two levels; safety traps |
 | DeepShop | Borrow the method | Queries need live Amazon-style sites with filters and sorting. TechScout cannot search Amazon. | Judging each attribute, filter and sort separately; difficulty levels; sorts other than price |
@@ -505,9 +505,47 @@ One row per benchmark:
 | AgenticShop | Borrow the method | Personalised curation on the open web. | Checklist dimensions; judge agreement against human-human agreement |
 | BabelArena | Borrow the method | General multilingual agent tasks; no Arabic shopping result. | Empty-search rate and tool calls per language |
 
-No benchmark can be run directly. WebMall is the only one where a run makes sense, and it is ready. The
-others are sources of methods: answer-match precision and recall, judge agreement, pass^k, scripted
-clarifications and safety traps.
+No benchmark can be run directly. WebMall was the only one where a run was possible, and the team
+dropped it (next section). The others are sources of methods: answer-match precision and recall, judge
+agreement, pass^k, scripted clarifications and safety traps.
+
+## Decision: no public benchmark run
+
+Decided by the team on 1 December 2026, before the 5 December submission. TechScout is not scored on any
+public benchmark, WebMall included. Reasons:
+
+- **No benchmark tests our problem.** Every benchmark above uses English or global stores (Amazon,
+  Lazada, Chinese retailers, simulated WooCommerce shops), and most expect an agent that clicks through
+  a site or fills a cart. TechScout searches a reviewed directory of Lebanese shops, often for requests in
+  Arabic or Arabizi, and returns checked offers. A score elsewhere would measure what those stores stock,
+  not how well the scout answers a Lebanese buyer.
+- **WebMall's usable part is too small to support a claim.** Only 14 of its 67 offer tasks fall in our
+  five categories, so one task moves the result by about 7 points. The other 53 would be declined by the
+  scope gate (#516) and score as empty answers.
+- **The baseline the rubric asks for is already met on our own cases.** Design A and C were graded blind
+  against One Souq search, One Souq Ask AI, ChatGPT search, Claude web search and a rules-only search on
+  the same holdout-20 requests (#289, #307, #383). That comparison answers "is it better than what a
+  buyer would use today" directly.
+- **What we take instead is the method:**
+  - judge agreement reported next to every score (#460, #481, #388);
+  - repeated runs to measure consistency (#388: three repeats per time limit);
+  - unachievable and out-of-scope requests (#481 N16);
+  - per-constraint checks in the rubric.
+
+`eval/webmall/` and the run plan below stay in the repository as a record. They are not maintained.
+
+### Checked again on 1 December
+
+A new search for benchmarks closer to our case found none that changes the decision. These were checked
+from their public pages only (abstracts or overviews), not run:
+
+| Benchmark | What it is | Why it doesn't fit |
+|---|---|---|
+| [PrestoAI Arabic E-Commerce Search & Retrieval](https://www.kaggle.com/competitions/presto-ai-arabic-e-commerce-search-retrieval-challenge/overview) (Kaggle) | Arabic queries, with dialect and misspellings, ranked against a fixed product catalogue (nDCG@10) | Tests one retrieval step over its own catalogue, not finding and checking live Lebanese offers. Its market, categories and data terms couldn't be read from the page. The closest in language, so it's worth a look for query wording. |
+| [xPQA](https://arxiv.org/abs/2305.09249) | Product questions in 12 languages, Arabic included, answered from English product information | Tests answering questions about one product, not searching shops |
+| [ComboShoppingBench](https://arxiv.org/abs/2608.09282) | Budgeted baskets with coupons in a simulated store | Needs baskets, coupons and delivery fees, all out of scope |
+| [MMShopBench](https://arxiv.org/abs/2607.29002) | Multi-turn shopping from real logs, with images | Requires images; market not stated |
+| [Amazon-Bench](https://aclanthology.org/2026.acl-long.68/) | Web-agent tasks on Amazon, including account and gift-card actions | Global Amazon, operated by clicking |
 
 ## ShoppingComp: can we run it or use it?
 
@@ -741,8 +779,8 @@ Cart, checkout, payment and vouchers stay out of scope (AGENTS.md). They are not
 
 ## WebMall run
 
-**Status: not yet run.** The adapter is ready and tested offline. Ahmad must approve the paid model
-calls (about USD 10-13) and the download (about 4.7 GB) first.
+**Status: dropped on 1 December, never run** (see "Decision: no public benchmark run"). The adapter was
+built and tested offline; this plan is kept as a record only.
 
 ### Plan
 
