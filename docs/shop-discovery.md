@@ -33,7 +33,7 @@ Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries
      that found it. At most `--max-issues` (15) issues are opened per round; the report lists the rest.
      Any team member may approve (through `approved.json`, for the waivable checks only) or reject.
    - **Retry:** the shop's robots.txt answered with a rate limit or similar, or the shared ledger refused the
-     read (for example when the day's `catalogue` scope is used up). That is not a verdict, so no issue is
+     read (for example when the week's `discovery-reads` scope is used up). That is not a verdict, so no issue is
      opened and the shop is collected again in a later round. After a ledger refusal the round stops reading
      shops and defers the remaining candidates. A round with `--max-searches 0` re-checks the directory
      candidates without spending searches.
@@ -77,8 +77,10 @@ obeyed, public addresses only, paced per host, and bot challenges are reported, 
   fail.
 - **Keys** are sent only in the request (Brave's header, SerpAPI's query string added at the wire). Errors
   carry fixed codes, never the request URL. The report and logs hold counts, hosts and queries, never keys.
-- **Shop reads** for the contract are booked in the shared ledger like catalogue reads: the daily
-  `catalogue` scope and the standard per-shop limits (`SHOP_LIMITS`). They are paced at one request every
+- **Shop reads** for the contract are booked in the shared ledger like catalogue reads, with the standard
+  per-shop limits (`SHOP_LIMITS`), in their own weekly scope `discovery-reads:<ISO week>` (600 reads). They
+  used to share the daily `catalogue` scope, which the nightly catalogue run filled (25,000 of 25,000 on
+  30 Nov and 1 Dec), so every read of the 30 Nov round was refused. They are paced at one request every
   2 s per shop and run one shop at a time. Shopify's edge throttled a parallel burst on 29 Nov.
 - **Timing.** A live round refuses to start between 00:50 and 02:45 UTC, the catalogue's run hours. It also
   refuses during an evaluation lock, which the workflow checks first and skips cleanly on.

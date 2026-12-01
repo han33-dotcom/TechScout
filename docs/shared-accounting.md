@@ -189,11 +189,14 @@ scope and in a weekly scope, `discovery:<ISO week>` (for example `discovery:2026
 | Scope | Paid calls | Spend | All calls |
 | --- | ---: | ---: | ---: |
 | `discovery:<ISO week>` | 100 | $1 | 100 |
+| `discovery-reads:<ISO week>` | 0 (600 fetches) | $0 | 600 |
 
 Searches on a free plan (cost 0) count as calls, not paid calls, so the weekly cap of 100 covers both
 engines. A discovery job cannot carry into the next ISO week under the same ID. A search that fails after
 it was sent keeps its full bound (`uncertain`). The candidates' shop reads for the admission contract are
-booked like catalogue reads, in that day's `catalogue` scope with the standard per-shop limits.
+booked like catalogue reads with the standard per-shop limits, but in their own weekly `discovery-reads`
+scope (600 fetches, never paid), counted against the ISO week the round started in. They never touch the
+daily `catalogue` scope, which the nightly run can fill on its own.
 This is part of policy 3; the stored format does not change.
 
 ## Evaluation lock (#324)
