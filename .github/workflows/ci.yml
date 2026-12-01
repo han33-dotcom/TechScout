@@ -88,12 +88,44 @@ jobs:
   # approved.json is checked against its shop-review issue (read-only token) and the team logins. A shop
   # leaving trial needs a passing first read and a spot-check of at least 15 pages. Trial shops past
   # 14 days are flagged as warnings. Registry changes without additions pass.
-  shop-admission:
+  # A shop marked "github_blocked" refuses GitHub's runners, so its live re-read runs on the AWS demo server
+  # (#532, docs/server-reads.md): only then does shop-admission use the demo environment and its AWS token.
+  admission-scope:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      server: ${{ steps.scope.outputs.server }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Does this change add a GitHub-blocked shop?
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "${BASE_SHA:-origin/main}:config/scout-shops.json" > /tmp/before.json
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          before = {s['shop_id']: s for s in json.load(open('/tmp/before.json'))['shops']}
+          after = json.load(open('config/scout-shops.json'))['shops']
+          def new(e):
+              p = before.get(e['shop_id'])
+              return p is None or (p.get('enabled') is False and e.get('enabled', True) is not False)
+          print('server=' + ('true' if any(new(e) and e.get('github_blocked') is True for e in after) else 'false'))
+          EOF
+
+  shop-admission:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    needs: admission-scope
+    runs-on: ubuntu-latest
+    environment: ${{ needs.admission-scope.outputs.server == 'true' && 'demo' || '' }}
+    permissions:
+      contents: read
       issues: read
+      id-token: write   # only used for a GitHub-blocked shop's re-read on the demo server (#532)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -108,5 +140,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          SERVER_READS: ${{ vars.SERVER_READS }}
+          AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
         # A dispatched run (#532) compares the branch with main.
         run: python -m app.scout.admission ci --base "${BASE_SHA:-origin/main}" --live

@@ -12,6 +12,7 @@ project depends on a laptop.
 | trial first reads and spot-checks | the schedules, logs and job summaries |
 | the nightly read of shops marked `"github_blocked": true` | the nightly read of every other shop, publishing, health checks |
 | discovery's admission reads of candidate shops | searches, directory pages, PRs, `shop-review` issues, CI and the admission check |
+| admission evidence and CI's live re-read of a GitHub-blocked shop | the contract's decision, the PR and the check itself |
 
 The code is `app/scout/server_reads.py` (planner, runner, jobs) and `ops/aws-demo/server-read.sh` (the server
 side).
@@ -104,6 +105,27 @@ so the GitHub side of the run skips them exactly as before) are read on the serv
 
 Both server steps are `continue-on-error`: if either fails, the run publishes exactly as it did before #532
 (the shops' last rows carry over with their own read time). Marked today: `tech_zone`.
+
+### Admitting a GitHub-blocked shop (CI's live re-read)
+
+The required `shop-admission` check re-reads every quoted page and five sampled products of an added shop,
+live. A shop marked `"github_blocked": true` refuses GitHub, so for an added or re-enabled shop with that
+mark the **same re-read** (`admission.reverify`, the same pages, the same seeded product sample) runs on the
+demo server instead (`server_reads.ci_reverify`). The contract is not weakened:
+
+- the check still fails on any quote or product that is gone, and on every way the re-read cannot run
+  (server down, frozen or switched off, an evaluation lock, outside the night, no result);
+- outside Beirut night hours the check fails with "re-run this check in Beirut night hours": re-run CI
+  then (Actions → the PR's CI run → Re-run jobs);
+- only such a PR gives `shop-admission` the `demo` environment and an AWS token (the `admission-scope` job
+  decides); every other PR runs the check exactly as before, on GitHub.
+
+The evidence itself must also come from the server. **Actions → Shop trial → Run workflow, mode `admit`,
+`shop_id`** (night only) collects the shop's admission evidence on the server, decides it on GitHub, and opens
+a PR from `shop-admit/<shop_id>` that re-enables the shop on trial (platform and currency as detected), with CI
+started on it; a shop that does not pass gets a `shop-review` issue instead. After merge the trial runs
+like any other, its nightly reads through the server step. First case: Expert-Zone (#350), marked
+`github_blocked` and still disabled until its `admit` PR merges.
 
 ### Discovery (`.github/workflows/shop-discovery.yml`)
 

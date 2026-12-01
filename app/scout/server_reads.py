@@ -23,6 +23,7 @@ evaluation lock is active.
 GitHub side:
     python -m app.scout.server_reads guard                     exit 0: server reads may run now; 10: not now
     python -m app.scout.server_reads trial [--live] [--shop ID] [--skip ID,ID]
+    python -m app.scout.server_reads admit SHOP_ID [--live]     collect a GitHub-blocked shop, open its PR
     python -m app.scout.server_reads nightly-start --run RUN
     python -m app.scout.server_reads nightly-collect JOB --catalog DIR --report FILE [--wait-minutes N]
 Server side (inside the demo image, started by server-read.sh):
@@ -73,6 +74,8 @@ FIRST_READ_MAX = timedelta(hours=2)
 SPOT_MAX = timedelta(minutes=30)
 NIGHTLY_MAX = timedelta(hours=2, minutes=30)
 COLLECT_MAX = timedelta(minutes=20)
+REVERIFY_MAX = timedelta(minutes=15)
+ADMIT_PREFIX = 'shop-admit/'
 NOT_A_TRY = {'budget', 'stopped'}         # the ledger or an evaluation lock stopped it, not the shop
 SPEC_MAX = 16_000                         # characters of base64 in one SSM command
 BRANCH_PREFIX = 'shop-trial/'
@@ -390,6 +393,28 @@ class TrialGitHub:
             self.git('push', '-q', '--force', 'origin', f'HEAD:refs/heads/{branch}', cwd=tree)
         finally:
             self.git('worktree', 'remove', '--force', str(tree))
+
+    def commit_branch(self, branch: str, files: dict[str, str], message: str) -> None:
+        """One commit on fresh main, pushed to ``branch``."""
+        self.git('fetch', '-q', 'origin', 'main')
+        tree = Path(tempfile.mkdtemp(prefix='shop-admit-'))
+        self.git('worktree', 'add', '-q', '--detach', str(tree), 'origin/main')
+        try:
+            for rel, text in files.items():
+                (tree / rel).write_text(text, encoding='utf-8')
+            self.git('add', '--', *files, cwd=tree)
+            self.git('commit', '-q', '-m', message, cwd=tree)
+            self.git('push', '-q', '--force', 'origin', f'HEAD:refs/heads/{branch}', cwd=tree)
+        finally:
+            self.git('worktree', 'remove', '--force', str(tree))
+
+    def open_pr_from(self, branch: str, title: str, body: str) -> str:
+        url = self.gh('pr', 'create', '--base', 'main', '--head', branch, '--title', title, '--body', body).strip()
+        try:
+            self.gh('workflow', 'run', 'ci.yml', '--ref', branch)
+        except subprocess.CalledProcessError:
+            print(f'::warning::CI could not be started on {branch}; start it from the Actions tab')
+        return url
 
     def open_pr(self, sid: str, title: str, body: str) -> str:
         url = self.gh('pr', 'create', '--base', 'main', '--head', BRANCH_PREFIX + sid, '--title', title,
@@ -777,6 +802,118 @@ class ServerCollector:
             return self._nothing_read(*args)
 
 
+# ---- CI's live re-read and admission of GitHub-blocked shops -------------------------------------------
+def slim_record(record: dict) -> dict:
+    """What ``reverify`` reads: the quotes and their pages, and the products CI would sample (picked here with
+    the same seeded choice, so the server re-reads exactly the pages GitHub would have)."""
+    import random
+    ev = record.get('evidence') or {}
+    items = [i for i in ((record.get('products') or {}).get('items') or []) if isinstance(i, dict) and i.get('url')]
+    sample = random.Random(str(record.get('shop_id'))).sample(items, min(adm.REVERIFY_ITEMS, len(items)))
+    return dict(shop_id=record.get('shop_id'), name=record.get('name'), origin=record.get('origin'),
+                evidence={g: [dict(url=i.get('url'), where=i.get('where'), quote=i.get('quote'))
+                              for i in ev.get(g) or []] for g in ('lebanese', 'currency', 'delivery')},
+                products=dict(items=[dict(url=i['url'], title=i.get('title')) for i in sample]))
+
+
+def ci_reverify(record: dict, *, runner=None, now: datetime | None = None) -> list[str]:
+    """CI's ``--live`` re-read of a GitHub-blocked shop, run on the demo server (#532). Every way it cannot
+    run is a problem, so the check fails rather than passing unread."""
+    now = now or datetime.now(timezone.utc)
+    reason = guard(now, frozen=FROZEN.exists(), switch=os.environ.get(SWITCH_ENV), locked=False)
+    if reason:
+        return [f'GitHub-blocked shop: its live re-read runs on the demo server, which is not reading now '
+                f'({reason}); re-run this check in Beirut night hours (22:00-06:00)']
+    out = ROOT / 'var' / 'server-reads' / f"reverify-{record.get('shop_id')}"
+    try:
+        code = (runner or ServerRunner()).run_job(dict(job='reverify', record=slim_record(record)),
+                                                  seconds=int(REVERIFY_MAX.total_seconds()), out_dir=out)
+    except ServerError as exc:
+        return [f'GitHub-blocked shop: the demo server could not re-read it ({str(exc)[:200]})']
+    path = out / 'out' / 'reverify.json'
+    if code == 3:
+        return ['GitHub-blocked shop: an evaluation lock is active; nothing was re-read']
+    if code != 0 or not path.is_file():
+        return [f'GitHub-blocked shop: the server re-read ended with exit {code} and no result']
+    problems = json.loads(path.read_text(encoding='utf-8')).get('problems')
+    if not isinstance(problems, list):
+        return ['GitHub-blocked shop: the server re-read returned no problem list']
+    return [f'{adm._safe(p, 300)} (read from the demo server)' for p in problems]
+
+
+def admit_line(line: str, record: dict) -> str:
+    """A GitHub-blocked shop's registry line, re-enabled on trial with the platform and currency the
+    collector detected; every other field is kept."""
+    head, body = line[:len(line) - len(line.lstrip())], line.strip()
+    comma = body.endswith(',')
+    entry = json.loads(body.rstrip(','))
+    detected = record.get('detected') or {}
+    entry.pop('enabled', None)
+    entry['trial'] = True
+    if detected.get('platform') in shop_dir.PLATFORMS and detected.get('platform') not in ('blocked', 'unknown'):
+        entry['platform'] = detected['platform']
+    if detected.get('currency') in ('USD', 'LBP'):
+        entry['currency'] = detected['currency']
+    return head + json.dumps(entry, ensure_ascii=False) + (',' if comma else '')
+
+
+def run_admit(sid: str, *, live: bool, github, runner, work: Path) -> int:
+    """Collect a GitHub-blocked shop's admission evidence on the demo server, decide it on GitHub, and open
+    the PR that re-enables it on trial (CI re-reads it through the server), or a shop-review issue."""
+    registry = adm.load_registry()
+    entry = next((e for e in registry if e['shop_id'] == sid), None)
+    if entry is None or entry.get('github_blocked') is not True:
+        print(f'{sid}: not in the directory with "github_blocked": true', file=sys.stderr)
+        return 2
+    if not live:
+        print(f"{sid}: a live run collects {entry['origin']} on the demo server, decides, and opens a PR or an issue")
+        return 0
+    today = datetime.now(timezone.utc).date().isoformat()
+    collector = ServerCollector(runner, f'admit-{today}', work=work)
+    record = collector.collect(sid, entry['origin'], name=entry.get('name') or sid,
+                               provenance=f're-collected on the demo server {today} (#532)',
+                               provenance_key=entry.get('provenance'))
+    if collector.down:
+        print(f'{sid}: {collector.down}', file=sys.stderr)
+        return 1
+    phones = adm.registry_phones(registry)
+    verdict = adm.decide(record, registry=registry, blocked=adm.load_blocked(), eval_text=adm.evaluation_text(),
+                         self_entry=True, known_phones={k: v for k, v in phones.items() if k != sid})
+    record['decision'] = verdict
+    print(json.dumps(dict(shop_id=sid, passed=verdict['passed'], failed=verdict['failed'],
+                          unclear=verdict['unclear'])))
+    if record.get('incomplete'):
+        print(f"{sid}: incomplete ({record['incomplete']}); run again later", file=sys.stderr)
+        return 1
+    if not verdict['passed']:
+        title, body = adm.review_issue(record, verdict)
+        print(f"opened {github.open_issue(title, body + chr(10) * 2 + 'Collected on the demo server (#532).')}")
+        return 0
+    lines = _registry_text().split('\n')
+    hits = [i for i, line in enumerate(lines) if f'"shop_id": "{sid}"' in line]
+    if len(hits) != 1:
+        raise ValueError(f'{sid}: expected one registry line')
+    lines[hits[0]] = admit_line(lines[hits[0]], record)
+    new_text = '\n'.join(lines)
+    json.loads(new_text)
+    title = f'Admit {sid} on trial, read from the demo server (#532)'
+    body = '\n'.join([
+        f"Part of #310 and #532. Re-enables **{sid}** ({entry['origin']}) on trial. GitHub's runners can't read "
+        'this shop, so its admission evidence was collected on the AWS demo server, and the required '
+        '`shop-admission` check re-reads the quoted pages and sampled products there too, in Beirut night hours '
+        'only (re-run CI then if it says the server is not reading).', '',
+        f"- Contract {record.get('contract')}: passed every check; priced products by category: "
+        f"{(record.get('products') or {}).get('by_category')}.",
+        '- Every request was booked in the shared ledger with the standard per-shop limits and robots.txt.',
+        '- Before merging: check the counted products by eye (#509).',
+        f'- Opened by the Shop trial workflow (admit): {_run_url()}'])
+    github.commit_branch(ADMIT_PREFIX + sid, {f'config/shop-admission/{sid}.json':
+                                              json.dumps(record, ensure_ascii=False, indent=1) + '\n',
+                                              'config/scout-shops.json': new_text}, title)
+    print(f'opened {github.open_pr_from(ADMIT_PREFIX + sid, title, body)}')
+    return 0
+
+
 # ---- inside the demo image on the server ----------------------------------------------------------------
 def shop_from_entry(entry: dict):
     shop = shop_dir.Shop(**{k: v for k, v in entry.items() if k in shop_dir.Shop.__dataclass_fields__})
@@ -867,6 +1004,22 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
         (out / 'spot.json').write_text(json.dumps(result, ensure_ascii=False), encoding='utf-8')
         print(result['reason'], file=sys.stderr)
         return 0
+    if kind == 'reverify':
+        record = spec['record']
+        if not _ID.fullmatch(str(record.get('shop_id'))) or not str(record.get('origin', '')).startswith('https://'):
+            raise ValueError('bad record')
+        shop = SimpleNamespace(shop_id=record['shop_id'], origin=record['origin'])
+        booking = LedgerBooking(open_ledger(), f'admission-ci-{stamp}', [shop], catch_up=True,
+                                lock_check=active_eval_lock)
+        try:
+            web = SafeWeb(min_interval_s=2.0, per_host_cap=60, run_cap=1000, max_bytes=adm.COLLECT_MAX_BYTES,
+                          booker=booking)
+            problems = adm.reverify(record, web)
+        finally:
+            booking.close()
+        (out / 'reverify.json').write_text(json.dumps(dict(problems=problems), ensure_ascii=False), encoding='utf-8')
+        print(f'{len(problems)} problem(s)', file=sys.stderr)
+        return 0
     if kind == 'collect':
         from app.scout import discovery
         cand = spec['candidate']
@@ -915,6 +1068,20 @@ def main(argv: list[str]) -> int:
         work = ROOT / 'var' / 'server-reads'
         return run_trial(live=live, only=only, skip=skip, github=TrialGitHub(os.environ.get('GITHUB_REPOSITORY')),
                          runner=ServerRunner() if live else None, now=now, work=work)
+    if cmd == 'admit' and args:
+        sid = args.pop(0)
+        live = '--live' in args
+        args = [a for a in args if a != '--live']
+        if args or not _ID.fullmatch(sid):
+            print(USAGE, file=sys.stderr)
+            return 2
+        if live:
+            reason = current_guard(now)
+            if reason:
+                print(f'not now: {reason}')
+                return NOT_NOW
+        return run_admit(sid, live=live, github=TrialGitHub(os.environ.get('GITHUB_REPOSITORY')),
+                         runner=ServerRunner() if live else None, work=ROOT / 'var' / 'server-reads' / 'admit')
     if cmd == 'nightly-start':
         run_id = adm._opt(args, '--run')
         if args or not run_id or not _RUN.fullmatch(run_id):
