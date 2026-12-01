@@ -1558,11 +1558,25 @@ def recheck(collector: Collector, shops: list[dict], *, out_dir: Path, registry:
                                    provenance_key=shop.get('provenance'))
         verdict = decide(record, registry=registry, blocked=blocked, eval_text=eval_text, self_entry=True,
                          known_phones={k: v for k, v in phones.items() if k != shop['shop_id']})
+        _existing_shop_named_in_evaluation(verdict)
         record['decision'] = verdict
         write_record(record, out_dir)
         summary.append(dict(shop_id=shop['shop_id'], passed=verdict['passed'], failed=verdict['failed'],
                             unclear=verdict['unclear']))
     return summary
+
+
+def _existing_shop_named_in_evaluation(verdict: dict) -> None:
+    """In a re-check, ``not_evaluation`` does not apply. It keeps a NEW shop whose name appears in the evaluation
+    material from joining (tuning on the evaluation). A shop already in the directory is named there because it was
+    searched in those evaluations, so its re-check does not fail on that (#402)."""
+    check = verdict['checks'].get('not_evaluation')
+    if check and check['state'] == 'fail' and 'named in the evaluation' in check.get('reason', ''):
+        verdict['checks']['not_evaluation'] = dict(state='pass', reason='already in the directory; the rule applies '
+                                                                        'to new shops (named in the evaluation because '
+                                                                        'it was searched there)')
+        verdict['failed'] = [c for c in verdict['failed'] if c != 'not_evaluation']
+        verdict['passed'] = all(c['state'] == 'pass' for c in verdict['checks'].values())
 
 
 def recheck_candidates(registry: list[dict], folder: Path = EVIDENCE_DIR) -> list[dict]:
