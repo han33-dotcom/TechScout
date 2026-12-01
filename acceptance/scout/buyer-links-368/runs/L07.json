@@ -1,0 +1,2793 @@
+{
+ "run_id": "scout-l07-a-20261201T211211",
+ "request": {
+  "id": "L07",
+  "text": "how much is the Galaxy A17 8GB 256GB at this shop? https://centrinocell.com/product-category/mobile/samsung/ is it a good deal compared to other shops?",
+  "run_id": "scout-l07-a-20261201T211211"
+ },
+ "status": "offers",
+ "message": "Checked offers:\n- Classic Phones: Samsung galaxy A17 phones (8/256gb) - USD 271.00 listed. Open questions: new condition is not stated by the shop\n- Mobileleb: Samsung Galaxy A17 8GB/256GB (Black / Brand New / 1 Year) - USD 313.00 listed\n- OutGeeked: Samsung Galaxy A17 (Black / 8GB/256GB) - USD 313.00 listed. Open questions: new condition is not stated by the shop\nI couldn't verify these are new; the shop doesn't say: Classic Phones, OutGeeked.\nPrices are the listed prices, before VAT and delivery.\nI read the page you linked (centrinocell.com), but could not confirm its product, price and stock from it.\nSearched live: no fresh catalogue was available.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Classic Phones",
+   "shop_id": "classic_phones",
+   "title": "Samsung galaxy A17 phones",
+   "variant": "8/256gb",
+   "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041644267",
+   "price": "271.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Galaxy A17 with the requested 8GB/256GB configuration; network version not stated.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "8GB RAM / 256GB storage",
+     "status": "met",
+     "quote": "8/256gb",
+     "obs": "P7",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P7",
+     "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones",
+     "read": "https://classic-phones.com/api/ucp/mcp (search_catalog: Galaxy A17 5G 256GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:12:37+00:00",
+     "sha256": "0bcf87341d81cdcef98d948d7e1f8285c08eaf4b5c6aa696ee5bdae3b214d008"
+    }
+   ],
+   "seller_basis": "Classic Phones: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Mobileleb",
+   "shop_id": "mobileleb",
+   "title": "Samsung Galaxy A17 8GB/256GB",
+   "variant": "Black / Brand New / 1 Year",
+   "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb?variant=51111898054788",
+   "price": "313.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Galaxy A17 with the requested 8GB/256GB configuration.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "8GB RAM / 256GB storage",
+     "status": "met",
+     "quote": "Samsung Galaxy A17 8GB/256GB",
+     "obs": "P1",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P1",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb",
+     "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: Galaxy A17 5G 256GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:12:36+00:00",
+     "sha256": "0343111b587ddf1416eff35eda2ae9b6c26dff71123276c1b96a2f3ee35249a6"
+    }
+   ],
+   "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "OutGeeked",
+   "shop_id": "outgeeked",
+   "title": "Samsung Galaxy A17",
+   "variant": "Black / 8GB/256GB",
+   "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452736979202",
+   "price": "313.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Galaxy A17 4G LTE with the requested 8GB/256GB configuration.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "8GB RAM / 256GB storage",
+     "status": "met",
+     "quote": "Black / 8GB/256GB",
+     "obs": "P9",
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P9",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a17",
+     "read": "https://outgeeked.net/api/ucp/mcp (search_catalog: Galaxy A17 5G 256GB)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:12:37+00:00",
+     "sha256": "9150f2712eca0a83daa350fa0df2796eaf3e8d9454381b432946583c0da12dd1"
+    }
+   ],
+   "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P7",
+   "variant_id": "49256041644267",
+   "identity": "exact",
+   "identity_reason": "Galaxy A17 with the requested 8GB/256GB configuration; network version not stated.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "8GB RAM / 256GB storage",
+     "status": "met",
+     "evidence_obs": "P7",
+     "quote": "8/256gb"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P1",
+   "variant_id": "51111898054788",
+   "identity": "exact",
+   "identity_reason": "Galaxy A17 with the requested 8GB/256GB configuration.",
+   "condition": "new",
+   "condition_quote": "Black / Brand New / 1 Year",
+   "condition_obs": "P1",
+   "requirements": [
+    {
+     "requirement": "8GB RAM / 256GB storage",
+     "status": "met",
+     "evidence_obs": "P1",
+     "quote": "Samsung Galaxy A17 8GB/256GB"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P9",
+   "variant_id": "47452736979202",
+   "identity": "exact",
+   "identity_reason": "Galaxy A17 4G LTE with the requested 8GB/256GB configuration.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "8GB RAM / 256GB storage",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "Black / 8GB/256GB"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "T1",
+   "variant_id": "",
+   "identity": "near",
+   "identity_reason": "The linked Galaxy A17 entry shows 8GB RAM and 256GB storage as options but does not confirm their combination at a specific price.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "8GB RAM / 256GB storage in the same variant",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": "$175.00 – $215.00"
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "The linked category page gives a range but no price for the 8GB/256GB configuration. Search reviewed shops for that configuration and distinguish 4G from 5G.",
+   "at_s": 21.5,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "Samsung Galaxy A17 8GB 256GB"
+    },
+    {
+     "tool": "search",
+     "query": "Galaxy A17 4G 256GB"
+    },
+    {
+     "tool": "search",
+     "query": "Galaxy A17 5G 256GB"
+    },
+    {
+     "tool": "search",
+     "query": "Samsung A17 8 256"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check the lower-priced leads for the exact 8GB/256GB variant, since search prices may refer to other configurations.",
+   "at_s": 48.7,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones"
+    },
+    {
+     "tool": "open",
+     "url": "https://istoreplus.me/products/samsung-galaxy-a17"
+    },
+    {
+     "tool": "open",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a17"
+    },
+    {
+     "tool": "open",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a17"
+    },
+    {
+     "tool": "open",
+     "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty"
+    },
+    {
+     "tool": "open",
+     "url": "https://wincell.store/products/samsung-a17"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "The linked category page shows a price range, not a price tied to the requested variant. Reviewed-shop prices are from the specific 8GB/256GB variants.",
+   "at_s": 86.0,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "open",
+   "ms": 7016,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9094,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9125,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9141,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9156,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 11031,
+   "usage": {
+    "actual_usd": "0.0083507",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 5422,
+     "output_tokens": 169,
+     "total_tokens": 5591
+    },
+    "latency_ms": 4953,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 17969,
+   "usage": {
+    "actual_usd": "0.0271232",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 12539,
+     "output_tokens": 267,
+     "total_tokens": 12806
+    },
+    "latency_ms": 10297,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 37328,
+   "usage": {
+    "actual_usd": "0.0556857",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 20064,
+     "output_tokens": 1242,
+     "total_tokens": 21306
+    },
+    "latency_ms": 25172,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 38.3
+  }
+ ],
+ "retailer_requests": 125,
+ "seconds": 86.1,
+ "spend": {
+  "settled_usd": "0.0911596",
+  "uncertain_usd": "0",
+  "model_calls": 3,
+  "ledger_job": "scout-l07-a-20261201T211211"
+ },
+ "fallback": false,
+ "warnings": [
+  "The model summary mentioned amounts that were not verified: $175.00, $215.00",
+  "The model summary made claims the checked offers do not support: condition: \"brand new\""
+ ],
+ "prompt_version": "scout-6",
+ "observations": [
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://centrinocell.com/product-category/mobile/samsung/",
+   "shop_id": "centrinocell.com",
+   "observed_at": "2026-12-01T21:12:18+00:00",
+   "sha256": "a441e1634dc07a47581b7ee5fe7159834669455e35c420690896998c0510512a",
+   "excerpt": "Samsung Mobile Best Price and have warranty by BMS Lebanon\nSkip to navigation\nSkip to main content\nAbout Us\nTrack You Order\nContact Us\nFAQs\nSearch\nHotline 24/7\n+961 3 332 241\n0 items\n$0.00\nWrong menu selected\nWishlist\nSearch\nSamsung\nHome\n/\nMobile\n/\nSamsung\nBrand\nSamsungSamsung 8\nColor\nAwesome LavenderAwesome Lavender 1\nBlackBlack 6\nGreenGreen 1\nGreyGrey 1\nIcyblueIcyblue 1\nJetblackJetblack 1\nLight BlueLight Blue 1\nLight VioletLight Violet 1\nNavyNavy 1\nPeach PinkPeach Pink 1\nTitanium BlackTitanium Black 1\nTitanium GrayTitanium Gray 1\nTitanium SilverblueTitanium Silverblue 1\nTitanium WhitesilverTitanium Whitesilver 1\nWhiteWhite 5\nShowing all 8 results\nFilters\nShow\n9\n12\n18\n24\nDefault sorting\nSort by popularity\nSort by average rating\nSort by latest\nSort by price: low to high\nSort by price: high to low\nSelect options\nThis product has multiple variants. The options may be chosen on the product page\nCompare\nAdd to wishlist\nColor\nBlack\nGreen\nLight Violet\nChoose an option\nBlack\nGreen\nLight Violet\nRAM\n4GB\n6GB\nChoose an option\n4GB\n6GB\nClear\nSamsung Galaxy A07 quantity\nAdd to cart\nSamsung Galaxy A07\nMobile, Samsung\n$110.00 – $130.00Price range: $110.00 through $130.00\nSelect options\nThis product has multiple variants. The options may be chosen on the product page\nCompare\nAdd to wishlist\nColor\nBlack\nGrey\nLight Blue\nChoose an option\nBlack\nGrey\nLight Blue\nCapacity\n128GB\n256GB\nChoose an option\n128GB\n256GB\nRAM\n8GB\n6GB\nChoose an option\n8GB\n6GB\nClear\nSamsung Galaxy A17 quantity\nAdd to cart\nSamsu",
+   "quoted": [
+    {
+     "quote": "$175.00 – $215.00",
+     "found": true
+    }
+   ]
+  },
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T21:12:36+00:00",
+   "sha256": "0343111b587ddf1416eff35eda2ae9b6c26dff71123276c1b96a2f3ee35249a6",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Samsung Galaxy A17 8GB/256GB",
+    "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:36+00:00",
+    "variants": [
+     {
+      "variant_id": "51111898054788",
+      "title": "Black / Brand New / 1 Year",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "313.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "a178256bla",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb?variant=51111898054788",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "51111898087556",
+      "title": "Blue / Brand New / 1 Year",
+      "options": {
+       "Color": "Blue",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "313.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "a178256blu",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb?variant=51111898087556",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "51111898120324",
+      "title": "Grey / Brand New / 1 Year",
+      "options": {
+       "Color": "Grey",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "313.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "a178256gre",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb?variant=51111898120324",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions: 164.4 x 77.9 x 7.5 mm (6.47 x 3.07 x 0.30 in) Weight: 190 g (6.70 oz) Build: Glass front, plastic back, plastic frame SIM: Nano-SIM, Nano-SIM + Nano-SIM IP54 dust protected and water resistant (water splashes) Display Type: Super AMOLED, 90Hz Size: 6.7 inches, 110.2 cm2 (~86.0% screen-to-body ratio) Resolution: 1080 x 2340 pixels, 19.5:9 ratio (~385 ppi density) Protection: Corning Gorilla Glass Victus, Mohs level 5 OS: Android 15, up to 6 major Android upgrades, One UI 7 Chipset: Mediatek Helio G99 (6 nm) CPU: Octa-core (2x2.2 GHz Cortex-A76 & 6x2.0 GHz Cortex-A55) GPU: Mali-G57 MC2 Memory Card slot: microSDXC (uses shared SIM slot) Internal: 256GB 8GB RAM Main Camera: Triple 50 MP, f/1.8, (wide), 1/2.76\", 0.64µm, AF, OIS, 5 MP, f/2.2, (ultrawide), 1/5.0\", 1.12µm, 2 MP, f/2.4, (macro) Features: LED flash, panorama, HDR Video: 1080p@30fps Selfie camera: Single 13 MP, f/2.0, (wide), 1/3.1\", 1.12µm Video: 1080p@30fps Loudspeaker: Yes 3.5mm jack: No WLAN: Wi-Fi 802.11 a/b/g/n/ac, dual-band, Wi-Fi Direct Bluetooth: 5.3, A2DP, LE Positioning: GPS, GALILEO, GLONASS, BDS, QZSS NFC: Yes (market/region dependent) Radio: FM radio (market/region dependent) USB: USB Type-C 2.0 Sensors: Fingerprint (side-mounted), accelerometer, compass Virtual proximity sensing Battery Type: 5000 mAh Charging: 25W wired",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Mobile Phones",
+      "new product",
+      "samsung mobile phones menu tag"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-blue",
+   "shop_id": "abed_tahan",
+   "observed_at": "2026-12-01T21:12:37+00:00",
+   "sha256": "3e9fbc7569c8a5f7f2fe02c07a610ae395003ca1771ad12ffb2ec0fce0005cfe",
+   "product": {
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Blue",
+    "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-blue",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:37+00:00",
+    "variants": [
+     {
+      "variant_id": "45877031862451",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "319.00",
+      "compare_at": "380.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A175 8-256GB BLUE#",
+      "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-blue?variant=45877031862451"
+     }
+    ],
+    "description": "",
+    "extra": {
+     "tags": [
+      "Android",
+      "Anv",
+      "bf2026",
+      "Clearance",
+      "For Her",
+      "For Him",
+      "For Significant Others",
+      "For Tech",
+      "For Teens",
+      "Giftable",
+      "Mobile & Telecommunications",
+      "new-322060",
+      "Not Defined",
+      "smalldelivery",
+      "Smartphones",
+      "Y"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-back",
+   "shop_id": "abed_tahan",
+   "observed_at": "2026-12-01T21:12:37+00:00",
+   "sha256": "3e9fbc7569c8a5f7f2fe02c07a610ae395003ca1771ad12ffb2ec0fce0005cfe",
+   "product": {
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Back",
+    "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-back",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:37+00:00",
+    "variants": [
+     {
+      "variant_id": "45009427103923",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "325.00",
+      "compare_at": "387.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A175FZKOMEA",
+      "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-back?variant=45009427103923"
+     }
+    ],
+    "description": "",
+    "extra": {
+     "tags": [
+      "Android",
+      "Anv",
+      "b2s",
+      "bazar2026",
+      "bf2026",
+      "Eidfitr26",
+      "fday26",
+      "For Her",
+      "For Him",
+      "For Significant Others",
+      "For Tech",
+      "For Teens",
+      "Giftable",
+      "md26",
+      "mday100",
+      "mdaytech",
+      "mdmm26",
+      "Mobile & Telecommunications",
+      "N",
+      "new-322060"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty",
+   "shop_id": "karizma",
+   "observed_at": "2026-12-01T21:12:38+00:00",
+   "sha256": "347ee9a92e18c3bb20cad62ca6a7b3cab0aacb27957925ddd80001ed9d5dd249",
+   "product": {
+    "shop": "Karizma Megastore",
+    "shop_id": "karizma",
+    "title": "Samsung Galaxy A26 256GB/8GB RAM - BMS Official Warranty",
+    "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:38+00:00",
+    "variants": [
+     {
+      "variant_id": "45955696918717",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SAMS-A26-256-8",
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty?variant=45955696918717"
+     }
+    ],
+    "description": "Mid-Range Excellence with Premium Features The Samsung Galaxy A26 brings premium features to the mid-range segment. With 8GB RAM, 256GB storage, and advanced camera capabilities, enjoy flagship-like performance with BMS Official Warranty. Key Features: Storage: 256GB internal storage for extensive content RAM: 8GB RAM for seamless multitasking Display: Super AMOLED display with high refresh rate for smooth scrolling Camera: High-resolution multi-camera system with OIS Battery: Large battery capacity with super-fast charging Performance: Powerful mid-range processor for gaming and productivity 5G: 5G connectivity for future-proof performance Design: Premium glass and metal construction Warranty: BMS Official Warranty included Perfect for users who want premium features including 5G connectivity at a mid-range price point.",
+    "extra": {
+     "tags": [
+      "256GB",
+      "5G",
+      "8GB RAM",
+      "BMS Warranty",
+      "Galaxy A Series",
+      "Samsung",
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/samsung-galaxy-s25fe",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T21:12:35+00:00",
+   "sha256": "b6f37f584dce837382d8a189ec8cdf52cd2c401eb736b2a6e9af87170168f4bf",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "Samsung Galaxy S25FE 8GB/256GB",
+    "url": "https://outgeeked.net/products/samsung-galaxy-s25fe",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:35+00:00",
+    "variants": [
+     {
+      "variant_id": "47452746449154",
+      "title": "Jetblack",
+      "options": {
+       "Colors": "Jetblack"
+      },
+      "price": "656.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "OG-NW-032",
+      "url": "https://outgeeked.net/products/samsung-galaxy-s25fe?variant=47452746449154"
+     },
+     {
+      "variant_id": "47452746481922",
+      "title": "Navy",
+      "options": {
+       "Colors": "Navy"
+      },
+      "price": "656.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "OG-NW-032",
+      "url": "https://outgeeked.net/products/samsung-galaxy-s25fe?variant=47452746481922"
+     },
+     {
+      "variant_id": "47452746514690",
+      "title": "Icy Blue",
+      "options": {
+       "Colors": "Icy Blue"
+      },
+      "price": "656.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "OG-NW-032",
+      "url": "https://outgeeked.net/products/samsung-galaxy-s25fe?variant=47452746514690"
+     },
+     {
+      "variant_id": "47452746547458",
+      "title": "White",
+      "options": {
+       "Colors": "White"
+      },
+      "price": "656.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "OG-NW-032",
+      "url": "https://outgeeked.net/products/samsung-galaxy-s25fe?variant=47452746547458"
+     }
+    ],
+    "description": "Free gifts: a Samsung 45W travel adapter and a Galaxy SmartTag with every Galaxy S25 FE, while stock lasts. Samsung Galaxy S25 FE is a premium-feel Fan Edition smartphone that brings flagship-style display, cameras, and software features to a more accessible price point. It delivers vibrant visuals, solid everyday performance, and long battery life with swift charging support. Display: 6.7\" Dynamic AMOLED 2X, FHD+ (2340 × 1080), 120Hz Chipset: Exynos 2400 (10-core) RAM: 8 GB Storage: 128 GB / 256 GB / 512 GB Rear cameras: 50 MP main + 12 MP ultra-wide + 8 MP telephoto Front camera: 12 MP Battery: 4900 mAh Charging: 45W wired, 15W wireless OS: Android 16 with One UI 8 Network: 5G Protection: IP68 dust/water resistance Shop the Samsung Galaxy S25FE 8GB/256GB in Lebanon at OutGeeked. Stay connected with the best performance with fast nationwide delivery, cash on delivery, and 10-day returns. The best price for Samsung Galaxy S25FE 8GB/256GB is at OutGeeked.net — your trusted tech store in Beirut, Lebanon. Compare models and current prices in our Samsung Galaxy Smartphones collection.",
+    "extra": {
+     "tags": [
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/samsung-galaxy-s25-fe-8gb-256gb",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T21:12:39+00:00",
+   "sha256": "d62a4c6ecbb471a7d762b5886856b022921f438916184cedc1de2fb7bd7c09de",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "Samsung Galaxy S25 FE 8GB/256GB",
+    "url": "https://gadgetlb.com/products/samsung-galaxy-s25-fe-8gb-256gb",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:39+00:00",
+    "variants": [
+     {
+      "variant_id": "63143320846707",
+      "title": "8GB/256GB - Black",
+      "options": {
+       "Title": "8GB/256GB - Black"
+      },
+      "price": "675.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-S731UZKEXAA",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-s25-fe-8gb-256gb?variant=63143320846707"
+     }
+    ],
+    "description": "Flagship Power, Fan Edition Value The Galaxy S25 FE brings flagship-level performance to a sleek, durable build. The Samsung Exynos 2400 deca-core processor delivers fast responsiveness, hardware-accelerated ray tracing for smooth gaming, and effortless multitasking, backed by a 14% larger vapor chamber to keep things cool under load. The 6.7-inch Dynamic AMOLED 2X display runs at up to 120Hz with FHD+ resolution, delivering bright, vibrant visuals for streaming, browsing, and gaming. A ProVisual Engine-powered triple camera system anchors the photography experience: a 50MP main lens, 12MP ultra-wide, and 8MP telephoto lens capture professional-quality stills and video, while the 12MP front camera handles detailed, vibrant selfies. Generative AI editing tools, noise reduction, and personalized filters make content creation quick and easy. A 4,900mAh battery delivers up to 28 hours of video playback, with 65% fast charging in just 30 minutes. The phone is protected by Corning Gorilla Glass Victus+, an Armor Aluminum frame, and IP68 water and dust resistance, and stays connected with 5G, Wi-Fi 6E, Bluetooth 5.4, NFC, and Samsung DeX support. ProVisual Engine Camera System: Real-time color, detail, and HDR optimization for vibrant, lifelike photos AI-Powered Editing: Generative Edit, Auto Trim, My Filters, and Audio Eraser built in Immersive Display: 6.7\" Dynamic AMOLED 2X, FHD+, 120Hz refresh rate Long-Lasting Battery: 4,900mAh with 65% fast charging in 30 minutes Powerful Perf",
+    "extra": {
+     "tags": [
+      "256GB",
+      "5G",
+      "8GB",
+      "Black",
+      "Galaxy S25 FE",
+      "Mobile Phones",
+      "Samsung"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-01T21:12:37+00:00",
+   "sha256": "0bcf87341d81cdcef98d948d7e1f8285c08eaf4b5c6aa696ee5bdae3b214d008",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Samsung galaxy A17 phones",
+    "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:37+00:00",
+    "variants": [
+     {
+      "variant_id": "49256041578731",
+      "title": "4/128gb",
+      "options": {
+       "Size": "4/128gb"
+      },
+      "price": "189.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041578731"
+     },
+     {
+      "variant_id": "49256041611499",
+      "title": "6/128gb",
+      "options": {
+       "Size": "6/128gb"
+      },
+      "price": "215.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041611499"
+     },
+     {
+      "variant_id": "49256041644267",
+      "title": "8/256gb",
+      "options": {
+       "Size": "8/256gb"
+      },
+      "price": "271.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041644267"
+     }
+    ],
+    "description": "Samsung Galaxy A17 Description The Samsung Galaxy A17 is a versatile smartphone designed to deliver a smooth, reliable, and enjoyable mobile experience for everyday use. Combining a modern design with a bright display, capable cameras, dependable performance, and long-lasting battery life, the Galaxy A17 is an excellent choice for communication, entertainment, photography, social media, and productivity. Its large display provides an immersive viewing experience for watching videos, browsing websites, using social media, and enjoying your favorite applications. The sleek design makes the phone comfortable to use while giving it a stylish and modern appearance. The Galaxy A17 is equipped with a capable camera system that allows you to capture detailed photos and memorable moments in different lighting conditions. Its front camera is ideal for selfies and video calls, while the rear camera setup provides flexibility for everyday photography. With dependable processing performance and efficient software, the Galaxy A17 handles everyday tasks smoothly, including messaging, web browsing, streaming, social networking, and multitasking. Its generous battery capacity is designed to keep you connected throughout the day, while fast charging support helps you get back to using your device quickly. Samsung's software experience provides an intuitive interface with useful features designed to make everyday smartphone use easier and more convenient. The Galaxy A17 is also built with pract",
+    "extra": {
+     "tags": [
+      "Mobile Phones",
+      "New",
+      "Samsung"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://istoreplus.me/products/samsung-galaxy-a17",
+   "shop_id": "istore_plus",
+   "observed_at": "2026-12-01T21:12:35+00:00",
+   "sha256": "39b7cd6ac70456251047b5152ca50efae54c66f6fc991eab25abe6cd3b8d4091",
+   "product": {
+    "shop": "iStore Plus",
+    "shop_id": "istore_plus",
+    "title": "Samsung Galaxy A17",
+    "url": "https://istoreplus.me/products/samsung-galaxy-a17",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:35+00:00",
+    "variants": [
+     {
+      "variant_id": "49772224086231",
+      "title": "Black / 4/128GB",
+      "options": {
+       "Color": "Black",
+       "Memory": "4/128GB"
+      },
+      "price": "210.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/samsung-galaxy-a17?variant=49772224086231"
+     },
+     {
+      "variant_id": "49772224118999",
+      "title": "Black / 6/128GB",
+      "options": {
+       "Color": "Black",
+       "Memory": "6/128GB"
+      },
+      "price": "235.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/samsung-galaxy-a17?variant=49772224118999"
+     },
+     {
+      "variant_id": "49772224151767",
+      "title": "Black / 8/256GB",
+      "options": {
+       "Color": "Black",
+       "Memory": "8/256GB"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/samsung-galaxy-a17?variant=49772224151767"
+     },
+     {
+      "variant_id": "49772224184535",
+      "title": "Light Blue / 4/128GB",
+      "options": {
+       "Color": "Light Blue",
+       "Memory": "4/128GB"
+      },
+      "price": "210.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/samsung-galaxy-a17?variant=49772224184535"
+     },
+     {
+      "variant_id": "49772224217303",
+      "title": "Light Blue / 6/128GB",
+      "options": {
+       "Color": "Light Blue",
+       "Memory": "6/128GB"
+      },
+      "price": "235.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/samsung-galaxy-a17?variant=49772224217303"
+     },
+     {
+      "variant_id": "49772224250071",
+      "title": "Light Blue / 8/256GB",
+      "options": {
+       "Color": "Light Blue",
+       "Memory": "8/256GB"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/samsung-galaxy-a17?variant=49772224250071"
+     },
+     {
+      "variant_id": "49772224282839",
+      "title": "Gray / 4/128GB",
+      "options": {
+       "Color": "Gray",
+       "Memory": "4/128GB"
+      },
+      "price": "210.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/samsung-galaxy-a17?variant=49772224282839"
+     },
+     {
+      "variant_id": "49772224315607",
+      "title": "Gray / 6/128GB",
+      "options": {
+       "Color": "Gray",
+       "Memory": "6/128GB"
+      },
+      "price": "235.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/samsung-galaxy-a17?variant=49772224315607"
+     },
+     {
+      "variant_id": "49772224348375",
+      "title": "Gray / 8/256GB",
+      "options": {
+       "Color": "Gray",
+       "Memory": "8/256GB"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://istoreplus.me/products/samsung-galaxy-a17?variant=49772224348375"
+     }
+    ],
+    "description": "Samsung Galaxy A17 Stylish Everyday Smartphone with Smooth Display, Powerful Performance & Long-Lasting BatteryNow Available at iStorePlus Lebanon Enjoy reliable performance and an immersive viewing experience with the Samsung Galaxy A17. Designed for everyday use, the Galaxy A17 combines a vibrant display, capable performance, versatile cameras, and a long-lasting battery in a slim and stylish smartphone. Whether you're browsing, streaming, taking photos, staying connected, or using your favorite apps, the Galaxy A17 delivers a dependable experience. Key Features 📱 Immersive Super AMOLED Display – Enjoy vibrant colors, deep contrast, and sharp details for videos, photos, browsing, and social media. ⚡ Smooth 90Hz Refresh Rate – Experience smoother scrolling and fluid animations while navigating apps and content. 📸 Versatile Camera System – Capture detailed photos and memorable moments with the multi-camera setup. 🤳 High-Resolution Front Camera – Take clear selfies and enjoy high-quality video calls. 🔋 Long-Lasting Battery – The large battery provides dependable power throughout the day for everyday activities. ⚡ Fast Charging Support – Quickly recharge your phone when you need additional power. 🛡️ Durable Corning® Gorilla® Glass – Added protection helps the display withstand everyday scratches and wear. 💧 IP54 Resistance – Provides protection against dust and splashes for added everyday durability. 🔐 Samsung Knox Security – Helps protect your personal information and device a",
+    "extra": {
+     "tags": [
+      "Electronic",
+      "Samsung",
+      "Smart Phone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/samsung-galaxy-a17",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T21:12:37+00:00",
+   "sha256": "9150f2712eca0a83daa350fa0df2796eaf3e8d9454381b432946583c0da12dd1",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "Samsung Galaxy A17",
+    "url": "https://outgeeked.net/products/samsung-galaxy-a17",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:37+00:00",
+    "variants": [
+     {
+      "variant_id": "47452736913666",
+      "title": "Black / 4GB/128GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "4GB/128GB"
+      },
+      "price": "211.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452736913666"
+     },
+     {
+      "variant_id": "47452736946434",
+      "title": "Black / 6GB/128GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "6GB/128GB"
+      },
+      "price": "245.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452736946434"
+     },
+     {
+      "variant_id": "47452736979202",
+      "title": "Black / 8GB/256GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "8GB/256GB"
+      },
+      "price": "313.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452736979202"
+     },
+     {
+      "variant_id": "47452737011970",
+      "title": "Blue / 4GB/128GB",
+      "options": {
+       "Color": "Blue",
+       "Storage": "4GB/128GB"
+      },
+      "price": "211.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452737011970"
+     },
+     {
+      "variant_id": "47452737044738",
+      "title": "Blue / 6GB/128GB",
+      "options": {
+       "Color": "Blue",
+       "Storage": "6GB/128GB"
+      },
+      "price": "245.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452737044738"
+     },
+     {
+      "variant_id": "47452737077506",
+      "title": "Blue / 8GB/256GB",
+      "options": {
+       "Color": "Blue",
+       "Storage": "8GB/256GB"
+      },
+      "price": "313.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452737077506"
+     },
+     {
+      "variant_id": "47452737110274",
+      "title": "Gray / 4GB/128GB",
+      "options": {
+       "Color": "Gray",
+       "Storage": "4GB/128GB"
+      },
+      "price": "211.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452737110274"
+     },
+     {
+      "variant_id": "47452737143042",
+      "title": "Gray / 6GB/128GB",
+      "options": {
+       "Color": "Gray",
+       "Storage": "6GB/128GB"
+      },
+      "price": "245.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452737143042"
+     },
+     {
+      "variant_id": "47452737175810",
+      "title": "Gray / 8GB/256GB",
+      "options": {
+       "Color": "Gray",
+       "Storage": "8GB/256GB"
+      },
+      "price": "313.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/samsung-galaxy-a17?variant=47452737175810"
+     }
+    ],
+    "description": "The Samsung Galaxy A17 (4G LTE) is available at OutGeeked in Black, Blue and Gray, in 4GB/128GB, 6GB/128GB and 8GB/256GB. Pick your options above to see the price, then pay cash on delivery anywhere in Lebanon. Why Galaxy A17 Display: 6.7-inch FHD+ Super AMOLED at 90Hz, protected by Gorilla Glass Victus+. Camera: 50MP main camera with OIS for steadier video and up to 2.5x brighter low-light photos, plus 5MP Ultra Wide, 2MP Macro and a 13MP selfie camera. Battery: 5,000 mAh with up to 18 hours of video playback. Performance: MediaTek G99 octa-core processor (2.2GHz) and 4G LTE. Slim design: 7.5 mm and 190 g, with Key Island 2.0 and IP54 splash protection. Built to last: 6 OS upgrades and 6 years of security updates. Good to know Colours: Blue is the shade Samsung calls Light Blue. Storage: add a microSD card up to 2TB (it uses the second SIM slot). Protect it: Galaxy A17 cases. Genuine Samsung, available now at OutGeeked.",
+    "extra": {
+     "tags": [
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P10",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/samsung-galaxy-a17",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T21:12:39+00:00",
+   "sha256": "d62a4c6ecbb471a7d762b5886856b022921f438916184cedc1de2fb7bd7c09de",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "Samsung Galaxy A17",
+    "url": "https://gadgetlb.com/products/samsung-galaxy-a17",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:39+00:00",
+    "variants": [
+     {
+      "variant_id": "63054614069619",
+      "title": "Black / 4GB/128GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "4GB/128GB"
+      },
+      "price": "218.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A176-BLK-4-128GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a17?variant=63054614069619"
+     },
+     {
+      "variant_id": "63054614102387",
+      "title": "Black / 6GB/128GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "6GB/128GB"
+      },
+      "price": "254.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A176-BLK-6-128GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a17?variant=63054614102387"
+     },
+     {
+      "variant_id": "63054614135155",
+      "title": "Black / 8GB/256GB",
+      "options": {
+       "Color": "Black",
+       "Storage": "8GB/256GB"
+      },
+      "price": "320.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A176-BLK-8-256GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a17?variant=63054614135155"
+     },
+     {
+      "variant_id": "63054614167923",
+      "title": "Blue / 4GB/128GB",
+      "options": {
+       "Color": "Blue",
+       "Storage": "4GB/128GB"
+      },
+      "price": "218.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A176-BLU-4-128GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a17?variant=63054614167923"
+     },
+     {
+      "variant_id": "63054614200691",
+      "title": "Blue / 6GB/128GB",
+      "options": {
+       "Color": "Blue",
+       "Storage": "6GB/128GB"
+      },
+      "price": "254.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A176-BLU-6-128GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a17?variant=63054614200691"
+     },
+     {
+      "variant_id": "63054614233459",
+      "title": "Blue / 8GB/256GB",
+      "options": {
+       "Color": "Blue",
+       "Storage": "8GB/256GB"
+      },
+      "price": "320.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A176-BLU-8-256GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a17?variant=63054614233459"
+     },
+     {
+      "variant_id": "63054614266227",
+      "title": "Gray / 4GB/128GB",
+      "options": {
+       "Color": "Gray",
+       "Storage": "4GB/128GB"
+      },
+      "price": "218.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A176-GRY-4-128GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a17?variant=63054614266227"
+     },
+     {
+      "variant_id": "63054614298995",
+      "title": "Gray / 6GB/128GB",
+      "options": {
+       "Color": "Gray",
+       "Storage": "6GB/128GB"
+      },
+      "price": "254.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A176-GRY-6-128GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a17?variant=63054614298995"
+     },
+     {
+      "variant_id": "63054614331763",
+      "title": "Gray / 8GB/256GB",
+      "options": {
+       "Color": "Gray",
+       "Storage": "8GB/256GB"
+      },
+      "price": "320.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SM-A176-GRY-8-256GB",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a17?variant=63054614331763"
+     }
+    ],
+    "description": "Vivid Display, Versatile Cameras, All-Day PowerThe Samsung Galaxy A17 5G pairs a 6.7\" Super AMOLED display running at 90Hz with a slim, durable 7.5mm frame protected by Corning Gorilla Glass Victus and IP54 splash resistance — sharp visuals in a design built to handle everyday life.Its triple-camera setup (50MP wide, 5MP ultra-wide, 2MP macro) captures detailed shots in any scene, with optical image stabilization keeping low-light photos and video clear. An octa-core processor (2.4GHz + 2GHz) with 4–6GB RAM and 128–256GB storage (expandable up to 2TB) handles multitasking, streaming, and gaming smoothly, backed by a 5,000mAh battery rated for up to 18 hours of video playback.Samsung backs the A17 5G with up to 6 OS upgrades and 6 years of security updates, and connectivity covers 5G, dual-SIM, Wi-Fi, and Bluetooth 5.3.",
+    "extra": {
+     "tags": [
+      "Galaxy A17",
+      "Samsung",
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P11",
+   "kind": "product",
+   "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty",
+   "shop_id": "karizma",
+   "observed_at": "2026-12-01T21:12:38+00:00",
+   "sha256": "347ee9a92e18c3bb20cad62ca6a7b3cab0aacb27957925ddd80001ed9d5dd249",
+   "product": {
+    "shop": "Karizma Megastore",
+    "shop_id": "karizma",
+    "title": "Samsung Galaxy A17 BMS Official Warranty",
+    "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:38+00:00",
+    "variants": [
+     {
+      "variant_id": "46553643352253",
+      "title": "Black / 128GB/4RAM",
+      "options": {
+       "Color": "Black",
+       "STORAGE": "128GB/4RAM"
+      },
+      "price": "225.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SAMS-A17-256-8",
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty?variant=46553643352253"
+     },
+     {
+      "variant_id": "46553643450557",
+      "title": "Black / 128GB/6RAM",
+      "options": {
+       "Color": "Black",
+       "STORAGE": "128GB/6RAM"
+      },
+      "price": "235.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty?variant=46553643450557"
+     },
+     {
+      "variant_id": "46553643483325",
+      "title": "Black / 256GB/8RAM",
+      "options": {
+       "Color": "Black",
+       "STORAGE": "256GB/8RAM"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty?variant=46553643483325"
+     },
+     {
+      "variant_id": "46553643385021",
+      "title": "Silver / 128GB/4RAM",
+      "options": {
+       "Color": "Silver",
+       "STORAGE": "128GB/4RAM"
+      },
+      "price": "225.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SAMS-A17-256-11",
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty?variant=46553643385021"
+     },
+     {
+      "variant_id": "46553643516093",
+      "title": "Silver / 128GB/6RAM",
+      "options": {
+       "Color": "Silver",
+       "STORAGE": "128GB/6RAM"
+      },
+      "price": "235.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty?variant=46553643516093"
+     },
+     {
+      "variant_id": "46553643548861",
+      "title": "Silver / 256GB/8RAM",
+      "options": {
+       "Color": "Silver",
+       "STORAGE": "256GB/8RAM"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty?variant=46553643548861"
+     },
+     {
+      "variant_id": "46553643417789",
+      "title": "Navy / 128GB/4RAM",
+      "options": {
+       "Color": "Navy",
+       "STORAGE": "128GB/4RAM"
+      },
+      "price": "225.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SAMS-A17-256-14",
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty?variant=46553643417789"
+     },
+     {
+      "variant_id": "46553643581629",
+      "title": "Navy / 128GB/6RAM",
+      "options": {
+       "Color": "Navy",
+       "STORAGE": "128GB/6RAM"
+      },
+      "price": "235.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty?variant=46553643581629"
+     },
+     {
+      "variant_id": "46553643614397",
+      "title": "Navy / 256GB/8RAM",
+      "options": {
+       "Color": "Navy",
+       "STORAGE": "256GB/8RAM"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty?variant=46553643614397"
+     }
+    ],
+    "description": "Maximum Storage and Performance The Samsung Galaxy A17 Experience flagship-level multitasking with ample storage, backed by BMS Official Warranty. Key Features: Display: Super AMOLED display with high refresh rate Camera: Advanced camera system with enhanced night mode Battery: All-day battery with fast charging technology Performance: Smooth performance for demanding apps and gaming Design: Premium build quality and modern aesthetics OS: Latest Samsung One UI with exclusive features Warranty: BMS Official Warranty for peace of mind Ideal for power users who need maximum storage and RAM in the A17 series.",
+    "extra": {
+     "tags": [
+      "256GB",
+      "8GB RAM",
+      "BMS Warranty",
+      "Galaxy A Series",
+      "Samsung",
+      "Smartphone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P12",
+   "kind": "product",
+   "url": "https://wincell.store/products/samsung-a17",
+   "shop_id": "wincell",
+   "observed_at": "2026-12-01T21:12:36+00:00",
+   "sha256": "ad7b73a63082d364e95381875baa9c26d790199ee18c9b96f42958deea231440",
+   "product": {
+    "shop": "WinCell",
+    "shop_id": "wincell",
+    "title": "Samsung a17",
+    "url": "https://wincell.store/products/samsung-a17",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:12:36+00:00",
+    "variants": [
+     {
+      "variant_id": "53451635360042",
+      "title": "Blue / 128GB/4GR",
+      "options": {
+       "Color": "Blue",
+       "storage": "128GB/4GR"
+      },
+      "price": "225.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/samsung-a17?variant=53451635360042"
+     },
+     {
+      "variant_id": "53451635392810",
+      "title": "Blue / 128GB/6GR",
+      "options": {
+       "Color": "Blue",
+       "storage": "128GB/6GR"
+      },
+      "price": "260.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/samsung-a17?variant=53451635392810"
+     },
+     {
+      "variant_id": "53451635425578",
+      "title": "Blue / 256GB/8GR",
+      "options": {
+       "Color": "Blue",
+       "storage": "256GB/8GR"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/samsung-a17?variant=53451635425578"
+     },
+     {
+      "variant_id": "53451635458346",
+      "title": "Silver / 128GB/4GR",
+      "options": {
+       "Color": "Silver",
+       "storage": "128GB/4GR"
+      },
+      "price": "225.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/samsung-a17?variant=53451635458346"
+     },
+     {
+      "variant_id": "53451635491114",
+      "title": "Silver / 128GB/6GR",
+      "options": {
+       "Color": "Silver",
+       "storage": "128GB/6GR"
+      },
+      "price": "260.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/samsung-a17?variant=53451635491114"
+     },
+     {
+      "variant_id": "53451635523882",
+      "title": "Silver / 256GB/8GR",
+      "options": {
+       "Color": "Silver",
+       "storage": "256GB/8GR"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/samsung-a17?variant=53451635523882"
+     },
+     {
+      "variant_id": "53451635556650",
+      "title": "Black / 128GB/4GR",
+      "options": {
+       "Color": "Black",
+       "storage": "128GB/4GR"
+      },
+      "price": "225.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/samsung-a17?variant=53451635556650"
+     },
+     {
+      "variant_id": "53451635589418",
+      "title": "Black / 128GB/6GR",
+      "options": {
+       "Color": "Black",
+       "storage": "128GB/6GR"
+      },
+      "price": "260.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/samsung-a17?variant=53451635589418"
+     },
+     {
+      "variant_id": "53451635622186",
+      "title": "Black / 256GB/8GR",
+      "options": {
+       "Color": "Black",
+       "storage": "256GB/8GR"
+      },
+      "price": "330.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/samsung-a17?variant=53451635622186"
+     }
+    ],
+    "description": "",
+    "extra": {
+     "tags": [
+      "Phones"
+     ]
+    }
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "Galaxy A17 5G 256GB",
+   "seconds": 9.03,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "m2",
+     6.17
+    ],
+    [
+     "karizma",
+     5.89
+    ],
+    [
+     "compuone",
+     5.55
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 27,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "dr_pc": "SLOW",
+    "drs_vision": "SLOW",
+    "beirutic": "ROBOTS",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 8GB/256GB",
+     "price": "313.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Blue",
+     "price": "319.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-blue"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Back",
+     "price": "325.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-back"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy Tab A11+ 11\" 5G 8GB/256GB, X236",
+     "price": "360.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-tab-a11-11-5g-8gb-256gb-x236"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy S21+ 5G, 8GB/256GB - Open Box",
+     "price": "290.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-s21-5g-8gb256gb-open-box"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Samsung galaxy A17 phones",
+     "price": "189.00",
+     "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones"
+    },
+    {
+     "shop": "electroslab",
+     "title": "Xiaomi Redmi Note 14 8GB/256GB Blue – 5G Smartphone",
+     "price": "195.00",
+     "url": "https://electroslab.com/products/xiaomi-redmi-note-14-8-256gb"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Samsung Galaxy A17",
+     "price": "210.00",
+     "url": "https://istoreplus.me/products/samsung-galaxy-a17"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy A17",
+     "price": "211.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a17"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy A17",
+     "price": "218.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a17"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A17 BMS Official Warranty",
+     "price": "225.00",
+     "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 4GB/128GB",
+     "price": "211.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-4gb-128gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 4GB- 128GB Storage - Black",
+     "price": "215.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-4gb-128gb-storage-black"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 4GB- 128GB Storage - Grey",
+     "price": "215.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-4gb-128gb-storage-grey"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 6GB/128GB",
+     "price": "245.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-6gb-128gb"
+    }
+   ]
+  },
+  {
+   "query": "Samsung Galaxy A17 8GB 256GB",
+   "seconds": 9.08,
+   "local_s": 0.01,
+   "slowest_live": [
+    [
+     "dr_pc",
+     8.55
+    ],
+    [
+     "afif_itani",
+     6.41
+    ],
+    [
+     "drs_vision",
+     6.33
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 29,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 8GB/256GB",
+     "price": "313.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Blue",
+     "price": "319.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-blue"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Back",
+     "price": "325.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-back"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A26 256GB/8GB RAM - BMS Official Warranty",
+     "price": "330.00",
+     "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a26-256gb-8gb-ram-bms-official-warranty"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy S25FE 8GB/256GB",
+     "price": "656.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-s25fe"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy S25 FE 8GB/256GB",
+     "price": "675.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-s25-fe-8gb-256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy Tab A11+ - 11\"- 8GB- 256GB Storage - Grey",
+     "price": "295.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-tab-a11-11-8gb-256gb-storage-grey"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy Tab A11+ - 11\"- 8GB- 256GB Storage - Grey",
+     "price": "295.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-tab-a11-11-8gb-256gb-storage-grey-1"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy Tab A11+ 11\" 5G 8GB/256GB, X236",
+     "price": "360.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-tab-a11-11-5g-8gb-256gb-x236"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A27 8GB/256GB",
+     "price": "375.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a27-8gb-256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A37- 8GB- 256GB Storage - Green",
+     "price": "445.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a37-8gb-256gb-storage-green"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A57 8GB/256GB",
+     "price": "479.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a57-8gb-256gb"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy S25 FE 8GB/256GB",
+     "price": "655.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-s25-fe-8gb-256gb"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy S26 FE 8GB/256GB",
+     "price": "768.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-s26-fe-8gb-256gb"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy S26 FE 8GB/256GB",
+     "price": "775.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-s26-fe-8gb256gb"
+    }
+   ]
+  },
+  {
+   "query": "Samsung A17 8 256",
+   "seconds": 9.08,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "m2",
+     6.19
+    ],
+    [
+     "jak_computer",
+     6.17
+    ],
+    [
+     "karizma",
+     6.17
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 27,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "drs_vision": "SLOW",
+    "dr_pc": "SLOW",
+    "beirutic": "ROBOTS",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "classic_phones",
+     "title": "Samsung galaxy A17 phones",
+     "price": "189.00",
+     "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Samsung Galaxy A17",
+     "price": "210.00",
+     "url": "https://istoreplus.me/products/samsung-galaxy-a17"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy A17",
+     "price": "211.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a17"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 4GB/128GB",
+     "price": "211.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-4gb-128gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 4GB- 128GB Storage - Black",
+     "price": "215.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-4gb-128gb-storage-black"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy A17",
+     "price": "218.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a17"
+    },
+    {
+     "shop": "wincell",
+     "title": "Samsung a17",
+     "price": "225.00",
+     "url": "https://wincell.store/products/samsung-a17"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A17 BMS Official Warranty",
+     "price": "225.00",
+     "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 6GB/128GB",
+     "price": "245.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-6gb-128gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 6GB- 128GB Storage - Blue",
+     "price": "249.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-6gb-128gb-storage-blue"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 8GB/256GB",
+     "price": "313.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Blue",
+     "price": "319.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-blue"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Back",
+     "price": "325.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-back"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Samsung galaxy flip 8 phones",
+     "price": "1019.00",
+     "url": "https://www.classic-phones.com/products/samsung-galaxy-flip-8-phones"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Samsung galaxy z fold 8 phones",
+     "price": "1680.00",
+     "url": "https://www.classic-phones.com/products/samsung-galaxy-z-fold-8-phones"
+    }
+   ]
+  },
+  {
+   "query": "Galaxy A17 4G 256GB",
+   "seconds": 9.12,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "gamma",
+     7.47
+    ],
+    [
+     "afif_itani",
+     6.49
+    ],
+    [
+     "karizma",
+     6.0
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 29,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "dr_pc": "SLOW",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 8GB/256GB",
+     "price": "313.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Blue",
+     "price": "319.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-blue"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 8GB- 256GB Storage - Back",
+     "price": "325.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-8gb-256gb-storage-back"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Samsung galaxy A17 phones",
+     "price": "189.00",
+     "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Samsung Galaxy A17",
+     "price": "210.00",
+     "url": "https://istoreplus.me/products/samsung-galaxy-a17"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy A17",
+     "price": "211.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-a17"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy A17",
+     "price": "218.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a17"
+    },
+    {
+     "shop": "karizma",
+     "title": "Samsung Galaxy A17 BMS Official Warranty",
+     "price": "225.00",
+     "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a17-256gb-8gb-ram-bms-official-warranty"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 4GB/128GB",
+     "price": "211.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-4gb-128gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 4GB- 128GB Storage - Black",
+     "price": "215.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-4gb-128gb-storage-black"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 4GB- 128GB Storage - Grey",
+     "price": "215.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-4gb-128gb-storage-grey"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy A17- 4GB- 128GB Storage - Light Blue",
+     "price": "215.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-a17-4gb-128gb-storage-light-blue"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A07 4G 6GB/128GB",
+     "price": "220.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a07-4g-6gb-128gb"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy A17 6GB/128GB",
+     "price": "245.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-6gb-128gb"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Oppo A6K 4G 6GB/256GB",
+     "price": "258.00",
+     "url": "https://outgeeked.net/products/oppo-a6k-4g-6gb-256gb"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": null,
+  "pinned_run": null,
+  "runs": [],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T21:13:37+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "macrotronics": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istyle_lebanon": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istore_plus": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "outgeeked": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "wincell": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobileleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "jak_computer": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "isolvedit": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "karizma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "electroslab": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "classic_phones": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "corex": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "beytech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "tech_zone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "m2": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "compuone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mediatech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "ifixlb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "najem_star": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "souq_961": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "microcity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itworks": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itpromax": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "lebanon_stores": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "martix": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "zaytoun": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "safa": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "compuline": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "primeleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "dr_pc": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "as_store": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "afif_itani": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "expert_mobile": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "laptops_king": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gadget_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamers_stop_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "adkom": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "drs_vision": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobile_x": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   }
+  },
+  "no_fresh": [
+   "abed_tahan",
+   "adkom",
+   "afif_itani",
+   "as_store",
+   "beirutic",
+   "beytech",
+   "classic_phones",
+   "compuline",
+   "compuone",
+   "corex",
+   "dr_pc",
+   "drs_vision",
+   "electroslab",
+   "expert_mobile",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "gamma",
+   "ifixlb",
+   "isolvedit",
+   "istore_plus",
+   "istyle_lebanon",
+   "itpromax",
+   "itworks",
+   "jak_computer",
+   "karizma",
+   "kaystore",
+   "laptops_king",
+   "lebanon_stores",
+   "m2",
+   "macrotronics",
+   "martix",
+   "mediatech",
+   "microcity",
+   "mobile_x",
+   "mobileleb",
+   "mt_store_xiaomi",
+   "najem_star",
+   "outgeeked",
+   "phonefinity",
+   "primeleb",
+   "safa",
+   "sbeity",
+   "souq_961",
+   "tech_zone",
+   "technodel",
+   "wincell",
+   "zaytoun"
+  ],
+  "trial_skipped": [
+   "bms_samsung_lebanon",
+   "buyrouth",
+   "cinegear",
+   "fawtech",
+   "game_bros_lb",
+   "gametricks",
+   "global_tech",
+   "hamdan_electronics",
+   "house_of_excellence",
+   "mtech",
+   "payless_photo",
+   "pc_station_lb",
+   "phonehub",
+   "sabbagh_tech_shop",
+   "spex"
+  ],
+  "snapshot": {
+   "action": "failed",
+   "reason": "no local catalogue",
+   "error": "TECHSCOUT_CATALOG_URL is not set",
+   "run_id": null
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [
+  {
+   "url": "https://centrinocell.com/product-category/mobile/samsung/",
+   "host": "centrinocell.com",
+   "outside_directory": true,
+   "status": "page",
+   "obs": "T1",
+   "error": null
+  }
+ ],
+ "directory_candidates": [
+  "centrinocell.com"
+ ],
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue"
+}

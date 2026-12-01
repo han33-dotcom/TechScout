@@ -1,0 +1,1845 @@
+{
+ "run_id": "scout-l02-a-20261201T210501",
+ "request": {
+  "id": "L02",
+  "text": "baddi a3ref iza hayda se3ro mni7 aw fi a7san https://optionsmegastore.com/business-laptops/2600-hp-250r-g9-b39zcat-core-5-120u bade yeh lal jem3a",
+  "run_id": "scout-l02-a-20261201T210501"
+ },
+ "status": "offers",
+ "message": "El 3rud li checkayton:\n- OutGeeked: HP 250R G9 B39ZCAT (Core™ 5 120U, 512GB NVME/8GB DDR4, 15.6\" FHD, INTEL, DOS / DARK ASH SILVER) (Default Title) - USD 575.00 listed. Ba3d mesh makkad: new condition is not stated by the shop; not guaranteed: Needed by Friday (delivery estimates are not guarantees)\n- Macrotronics: HP 250R G9 B39ZCAT Core 5 120U 8GB 15.6-inch Laptop (Default Title) - USD 635.00 listed. Ba3d mesh makkad: new condition is not stated by the shop; not guaranteed: Needed by Friday (delivery estimates are not guarantees)\n- Laptops King: HP 250R G9 B39ZCAT Laptop Core 5 120U 8GB DDR4 512GB NVMe 15.6-inch FHD (New) (Default Title) - USD 655.00 listed. Ba3d mesh makkad: new condition is not stated by the shop; not guaranteed: Needed by Friday (delivery estimates are not guarantees)\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: OutGeeked, Macrotronics, Laptops King.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nEl link li ba3atto, men bayya3 TechScout ma raja3o (mesh tawsiye: ma t2akkadna mn el tajer, wen mawjoud w iza el stock 7a2i2i):\n- optionsmegastore.com: HP 250R G9 Core 5 120U 8GB RAM 512GB SSD (HP 250R G9 Core 5 120U 8GB RAM 512GB SSD 15.6-Inch Business Laptop) - USD 650.00\nFattashna direct 3al sites, ma kan fi catalogue jdid.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "OutGeeked",
+   "shop_id": "outgeeked",
+   "title": "HP 250R G9 B39ZCAT (Core™ 5 120U, 512GB NVME/8GB DDR4, 15.6\" FHD, INTEL, DOS / DARK ASH SILVER)",
+   "variant": "Default Title",
+   "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat?variant=48234684285186",
+   "price": "575.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Same B39ZCAT, Core 5 120U, 8GB RAM and 512GB storage.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not guaranteed: Needed by Friday (delivery estimates are not guarantees)"
+   ],
+   "requirements": [
+    {
+     "requirement": "Needed by Friday",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P2",
+     "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat",
+     "read": "https://outgeeked.net/api/ucp/mcp (search_catalog: B39ZCAT)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:05:21+00:00",
+     "sha256": "2f6b9e5ad9a976196cf1328ca64caa0f8d86e9f0926b740be9c47f4394a18e68"
+    }
+   ],
+   "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Macrotronics",
+   "shop_id": "macrotronics",
+   "title": "HP 250R G9 B39ZCAT Core 5 120U 8GB 15.6-inch Laptop",
+   "variant": "Default Title",
+   "url": "https://www.macrotronics.net/products/hp-250r-g9-b39zcat-core-5-120u-8gb-15-6-inch-laptop?variant=53026990162209",
+   "price": "635.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Same B39ZCAT, Core 5 120U, 8GB RAM and 512GB storage.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not guaranteed: Needed by Friday (delivery estimates are not guarantees)"
+   ],
+   "requirements": [
+    {
+     "requirement": "Needed by Friday",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P3",
+     "url": "https://www.macrotronics.net/products/hp-250r-g9-b39zcat-core-5-120u-8gb-15-6-inch-laptop",
+     "read": "https://www.macrotronics.net/api/ucp/mcp (search_catalog: B39ZCAT)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:05:20+00:00",
+     "sha256": "079a67c2abaa6927b6ed44aedf0fa7b96fb653b8df70e18df06ad49afd18a211"
+    }
+   ],
+   "seller_basis": "Macrotronics: Lebanese shop in the reviewed directory (shop metadata: Ghazir, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Laptops King",
+   "shop_id": "laptops_king",
+   "title": "HP 250R G9 B39ZCAT Laptop Core 5 120U 8GB DDR4 512GB NVMe 15.6-inch FHD (New)",
+   "variant": "Default Title",
+   "url": "https://laptopsking.com/products/hp-250r-g9-b39zcat-laptop-core-5-120u-8gb-ddr4-512gb-nvme-15-6-inch-fhd?variant=48852525777079",
+   "price": "655.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Same B39ZCAT, Core 5 120U, 8GB RAM and 512GB storage.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not guaranteed: Needed by Friday (delivery estimates are not guarantees)"
+   ],
+   "requirements": [
+    {
+     "requirement": "Needed by Friday",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P5",
+     "url": "https://laptopsking.com/products/hp-250r-g9-b39zcat-laptop-core-5-120u-8gb-ddr4-512gb-nvme-15-6-inch-fhd",
+     "read": "https://laptopsking.com/api/ucp/mcp (search_catalog: B39ZCAT)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T21:05:22+00:00",
+     "sha256": "05e6a7cc8d640d39c82217937516a34e6e00d7c3a233846f58c07ec104ae2ae3"
+    }
+   ],
+   "seller_basis": "Laptops King: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "buyer_listing",
+   "shop": "optionsmegastore.com",
+   "shop_id": "optionsmegastore.com",
+   "title": "HP 250R G9 Core 5 120U 8GB RAM 512GB SSD",
+   "variant": "HP 250R G9 Core 5 120U 8GB RAM 512GB SSD 15.6-Inch Business Laptop",
+   "url": "https://optionsmegastore.com/business-laptops/2600-hp-250r-g9-b39zcat-core-5-120u",
+   "price": "650.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "The linked HP 250R G9 with Core 5 120U, 8GB RAM and 512GB SSD.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "not guaranteed: Needed by Friday (delivery estimates are not guarantees)",
+    "seller location not established"
+   ],
+   "requirements": [
+    {
+     "requirement": "Needed by Friday",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P1",
+     "url": "https://optionsmegastore.com/business-laptops/2600-hp-250r-g9-b39zcat-core-5-120u",
+     "read": "https://optionsmegastore.com/business-laptops/2600-hp-250r-g9-b39zcat-core-5-120u",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T21:05:04+00:00",
+     "sha256": "da819cfac8579fc52a40fc8cf43676be8bbbd2d79ecac4b4ba361b2f79993c03"
+    }
+   ],
+   "seller_basis": "the buyer's listing from a seller TechScout has not reviewed: outside the directory, Lebanese location not established",
+   "downgrades": [
+    "seller outside the shop directory: shown as the buyer's listing, never as the recommendation"
+   ],
+   "outside_directory": true
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P2",
+   "variant_id": "48234684285186",
+   "identity": "exact",
+   "identity_reason": "Same B39ZCAT, Core 5 120U, 8GB RAM and 512GB storage.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Needed by Friday",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P3",
+   "variant_id": "53026990162209",
+   "identity": "exact",
+   "identity_reason": "Same B39ZCAT, Core 5 120U, 8GB RAM and 512GB storage.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Needed by Friday",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P5",
+   "variant_id": "48852525777079",
+   "identity": "exact",
+   "identity_reason": "Same B39ZCAT, Core 5 120U, 8GB RAM and 512GB storage.",
+   "condition": "new",
+   "condition_quote": "(New)",
+   "condition_obs": "P5",
+   "requirements": [
+    {
+     "requirement": "Needed by Friday",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P1",
+   "variant_id": "2600",
+   "identity": "exact",
+   "identity_reason": "The linked HP 250R G9 with Core 5 120U, 8GB RAM and 512GB SSD.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P1",
+   "requirements": [
+    {
+     "requirement": "Needed by Friday",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "",
+   "at_s": 16.0,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "HP 250R G9 B39ZCAT"
+    },
+    {
+     "tool": "search",
+     "query": "HP 250R G9 Core 5 120U"
+    },
+    {
+     "tool": "search",
+     "query": "B39ZCAT"
+    },
+    {
+     "tool": "search",
+     "query": "HP 250R G9 8GB 512GB"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "",
+   "at_s": 36.1,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat",
+     "terms": [
+      "brand new",
+      "condition",
+      "sealed",
+      "warranty"
+     ]
+    },
+    {
+     "tool": "read",
+     "url": "https://www.macrotronics.net/products/hp-250r-g9-b39zcat-core-5-120u-8gb-15-6-inch-laptop",
+     "terms": [
+      "brand new",
+      "condition",
+      "sealed",
+      "warranty"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "The same configuration is listed for less at two directory shops.",
+   "at_s": 91.8,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "open",
+   "ms": 3407,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 8640,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9016,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9094,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9109,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 234,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "read",
+   "ms": 1406,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 8312,
+   "usage": {
+    "actual_usd": "0.0059882",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 4609,
+     "output_tokens": 136,
+     "total_tokens": 4745
+    },
+    "latency_ms": 3593,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 10922,
+   "usage": {
+    "actual_usd": "0.0266382",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 12673,
+     "output_tokens": 185,
+     "total_tokens": 12858
+    },
+    "latency_ms": 6031,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "timeout",
+   "ms": 29187,
+   "usage": {
+    "actual_usd": null,
+    "reserved_usd": "0.2900000",
+    "billing": "unknown",
+    "tokens": null,
+    "latency_ms": 25812,
+    "actual_model": null,
+    "serving_provider": null
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 3,
+   "attempt": 2,
+   "status": "completed",
+   "ms": 24531,
+   "usage": {
+    "actual_usd": "0.043801",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 13865,
+     "output_tokens": 914,
+     "total_tokens": 14779
+    },
+    "latency_ms": 18860,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": true,
+   "limit_s": 45,
+   "recovery": true
+  }
+ ],
+ "retailer_requests": 127,
+ "seconds": 92.0,
+ "spend": {
+  "settled_usd": "0.0764274",
+  "uncertain_usd": "0.2900000",
+  "model_calls": 4,
+  "ledger_job": "scout-l02-a-20261201T210501"
+ },
+ "fallback": false,
+ "warnings": [
+  "The model summary made claims the checked offers do not support: price rank: \"ar5as\"; spec: \"512GB\"; condition: \"jdid\""
+ ],
+ "prompt_version": "scout-6",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://optionsmegastore.com/business-laptops/2600-hp-250r-g9-b39zcat-core-5-120u",
+   "shop_id": "optionsmegastore.com",
+   "observed_at": "2026-12-01T21:05:04+00:00",
+   "sha256": "da819cfac8579fc52a40fc8cf43676be8bbbd2d79ecac4b4ba361b2f79993c03",
+   "product": {
+    "shop": "optionsmegastore.com",
+    "shop_id": "optionsmegastore.com",
+    "title": "HP 250R G9 Core 5 120U 8GB RAM 512GB SSD",
+    "url": "https://optionsmegastore.com/business-laptops/2600-hp-250r-g9-b39zcat-core-5-120u",
+    "vendor": "HP",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T21:05:04+00:00",
+    "variants": [
+     {
+      "variant_id": "2600",
+      "title": "HP 250R G9 Core 5 120U 8GB RAM 512GB SSD 15.6-Inch Business Laptop",
+      "options": {},
+      "price": "650.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "2600",
+      "url": "https://optionsmegastore.com/business-laptops/2600-hp-250r-g9-b39zcat-core-5-120u",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "HP 250R G9 pairs Intel Core 5 120U with 8GB RAM, 512GB SSD and a 15.6-inch Full HD anti-glare display. It includes Wi-Fi 6 and Gigabit Ethernet."
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T21:05:21+00:00",
+   "sha256": "2f6b9e5ad9a976196cf1328ca64caa0f8d86e9f0926b740be9c47f4394a18e68",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "HP 250R G9 B39ZCAT (Core™ 5 120U, 512GB NVME/8GB DDR4, 15.6\" FHD, INTEL, DOS / DARK ASH SILVER)",
+    "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:05:21+00:00",
+    "variants": [
+     {
+      "variant_id": "48234684285186",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "575.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat?variant=48234684285186"
+     }
+    ],
+    "description": "Overview The HP 250R G9 (B39ZCAT) is HP's answer to the demand for a reliable, no-nonsense productivity laptop that doesn't break the bank. At $575, it delivers a well-rounded specification sheet built around the modern Intel Core™ 5 120U processor, making it a compelling choice for students, home users, and professionals across Lebanon who need a dependable machine for daily computing tasks. The Dark Ash Silver colorway gives it a clean, understated corporate look that works equally well in the classroom, the office, or at home. Key Features Intel Core™ 5 120U Processor: A modern, efficient CPU designed for responsive multitasking, web browsing, document editing, and light content creation without excessive heat or battery drain. 15.6\" Full HD Display: A generous 1920×1080 screen that delivers crisp, clear visuals — ideal for reading documents, streaming video, or video conferencing. 8GB DDR4 RAM: Sufficient memory for smooth multitasking across multiple browser tabs, office applications, and productivity software simultaneously. 512GB NVMe SSD Storage: Lightning-fast NVMe solid-state storage means rapid boot times, near-instant application launches, and ample space for files, documents, and media. Intel Integrated Graphics: Handles everyday visual tasks, HD video playback, and light photo editing with ease. Built-in LAN Port: A dedicated wired Ethernet port ensures a stable, high-speed internet connection — especially valuable in areas where Wi-Fi reliability may vary. Engl",
+    "extra": {
+     "tags": [
+      "15-inch",
+      "Consumer/Business Laptop",
+      "HP Omnibook"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://www.macrotronics.net/products/hp-250r-g9-b39zcat-core-5-120u-8gb-15-6-inch-laptop",
+   "shop_id": "macrotronics",
+   "observed_at": "2026-12-01T21:05:20+00:00",
+   "sha256": "079a67c2abaa6927b6ed44aedf0fa7b96fb653b8df70e18df06ad49afd18a211",
+   "product": {
+    "shop": "Macrotronics",
+    "shop_id": "macrotronics",
+    "title": "HP 250R G9 B39ZCAT Core 5 120U 8GB 15.6-inch Laptop",
+    "url": "https://www.macrotronics.net/products/hp-250r-g9-b39zcat-core-5-120u-8gb-15-6-inch-laptop",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:05:20+00:00",
+    "variants": [
+     {
+      "variant_id": "53026990162209",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "635.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.macrotronics.net/products/hp-250r-g9-b39zcat-core-5-120u-8gb-15-6-inch-laptop?variant=53026990162209"
+     }
+    ],
+    "description": "Processor: Intel Core 5 120U Graphics: Integrated Intel® Graphics Memory: 8GB DDR4 RAM Storage: 512GB NVMe PCIe SSD Display: 15.6-inch Full HD (1920 × 1080) Keyboard: English Keyboard Operating System: DOS Networking: Gigabit LAN and Wireless Connectivity Color: Dark Ash Silver Warranty: 1-Year Limited Warranty",
+    "extra": {
+     "tags": [
+      "1-year Warranty",
+      "15.6-inch",
+      "Core i5"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://gadgetlb.com/products/hp-250r-g9-15-6-fhd-core-5-120u-8gb-ram-512gb-ssd-freedos-b39zcat",
+   "shop_id": "gadget_lb",
+   "observed_at": "2026-12-01T21:05:22+00:00",
+   "sha256": "ce41c1831652d4ada3572a27eaa6c25db7264532edba080dafe36a73ddc1325e",
+   "product": {
+    "shop": "Gadget LB",
+    "shop_id": "gadget_lb",
+    "title": "HP 250R G9 - 15.6\" FHD, Core 5 120U, 8GB RAM, 512GB SSD (FreeDOS) | B39ZCAT",
+    "url": "https://gadgetlb.com/products/hp-250r-g9-15-6-fhd-core-5-120u-8gb-ram-512gb-ssd-freedos-b39zcat",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:05:22+00:00",
+    "variants": [
+     {
+      "variant_id": "67140030529907",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "649.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "B39ZCAT-LB5",
+      "url": "https://gadgetlb.com/products/hp-250r-g9-15-6-fhd-core-5-120u-8gb-ram-512gb-ssd-freedos-b39zcat?variant=67140030529907"
+     }
+    ],
+    "description": "A Dependable 15.6-Inch Laptop for Office and StudyThe HP 250R G9 is a practical everyday business laptop built on the Intel Core 5 120U, a 10-core, 12-thread processor that boosts up to 5.0GHz with 12MB of cache. It comes with 8GB of DDR4-3200 memory in one of two SODIMM slots, so it is easy to upgrade later, and a 512GB PCIe NVMe SSD for quick boot times and plenty of room for files.The 15.6-inch Full HD (1920 x 1080) anti-glare display is comfortable for long spreadsheets, documents and video calls, while the full-size textured keyboard and multi-touch touchpad keep daily work easy. An HD camera and dual-array microphones with AI noise reduction help you sound and look clear in online meetings.Connectivity is where this model shines for offices: a built-in RJ-45 Gigabit Ethernet port, a 10Gbps USB-C port with Power Delivery and DisplayPort, two USB-A ports, HDMI, an SD card reader and Wi-Fi 6 with Bluetooth. It ships with FreeDOS, so you can install the operating system of your choice, and comes in a Dark Ash Silver finish.Key Features Intel Core 5 120U: 10 cores, up to 5.0GHz, for smooth multitasking. 15.6\" Full HD Display: Anti-glare 1920 x 1080 screen for everyday work. Upgradeable Memory: 8GB DDR4 with a free slot for expansion. Built-in Ethernet: RJ-45 Gigabit port for wired office networks. SD Card Reader: Transfer photos and files directly from cards. FreeDOS: Install your own OS or existing licence. Specifications Model: HP 250R G9 15.6 (B39ZCAT) Processor: Intel Co",
+    "extra": {
+     "tags": [
+      "Business",
+      "Core 5",
+      "FreeDOS",
+      "HP",
+      "Laptop"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://laptopsking.com/products/hp-250r-g9-b39zcat-laptop-core-5-120u-8gb-ddr4-512gb-nvme-15-6-inch-fhd",
+   "shop_id": "laptops_king",
+   "observed_at": "2026-12-01T21:05:22+00:00",
+   "sha256": "05e6a7cc8d640d39c82217937516a34e6e00d7c3a233846f58c07ec104ae2ae3",
+   "product": {
+    "shop": "Laptops King",
+    "shop_id": "laptops_king",
+    "title": "HP 250R G9 B39ZCAT Laptop Core 5 120U 8GB DDR4 512GB NVMe 15.6-inch FHD (New)",
+    "url": "https://laptopsking.com/products/hp-250r-g9-b39zcat-laptop-core-5-120u-8gb-ddr4-512gb-nvme-15-6-inch-fhd",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:05:22+00:00",
+    "variants": [
+     {
+      "variant_id": "48852525777079",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "655.00",
+      "compare_at": "725.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MU-B39ZCAT",
+      "url": "https://laptopsking.com/products/hp-250r-g9-b39zcat-laptop-core-5-120u-8gb-ddr4-512gb-nvme-15-6-inch-fhd?variant=48852525777079"
+     }
+    ],
+    "description": "Product OverviewHP 250R G9 B39ZCAT is a new laptop with Core 5 120U, 8GB DDR4, 512GB NVMe, and 15.6-inch FHD.It is a practical choice for work, study, business use, online tasks, and daily productivity.It includes 1 YEAR warranty.Key Features Processor: Core 5 120U RAM: 8GB DDR4 Storage: 512GB NVMe Graphics: Intel Graphics Display: 15.6-inch FHD Keyboard: EN Operating System: DOS Color: Dark ash silver / LAN Warranty: 1 YEAR Good For Business and office work University and studying Browsing, emails, and documents Online meetings and daily multitasking Specifications Brand: HP Model: 250R G9 B39ZCAT Model Number: B39ZCAT Processor: Core 5 120U RAM: 8GB DDR4 Storage: 512GB NVMe Graphics: Intel Graphics Display: 15.6-inch FHD Keyboard: EN Operating System: DOS Color: Dark ash silver / LAN Condition: New Warranty: 1 YEAR",
+    "extra": {
+     "tags": [
+      "business",
+      "HP",
+      "Multitech",
+      "New",
+      "resync-test",
+      "use-business",
+      "use-programming",
+      "use-student"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://isolvedit.me/products/hp-250r-g9-b39zcat-core-5-120u-8gb-ddr4",
+   "shop_id": "isolvedit",
+   "observed_at": "2026-12-01T21:05:23+00:00",
+   "sha256": "dfad39fd5a7a7c4e6e2141b9e6a7ecb8c6fab990b56e23db35a000e79b1297d4",
+   "product": {
+    "shop": "iSolved IT Solutions",
+    "shop_id": "isolvedit",
+    "title": "HP 250R G9 Laptop – Core 5 120U, 8GB DDR4 RAM, 512GB SSD, 15.6\" | B39ZCAT",
+    "url": "https://isolvedit.me/products/hp-250r-g9-b39zcat-core-5-120u-8gb-ddr4",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:05:23+00:00",
+    "variants": [
+     {
+      "variant_id": "68526518665327",
+      "title": "Dark Ash Silver",
+      "options": {
+       "Colour": "Dark Ash Silver"
+      },
+      "price": "670.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "B39ZCAT",
+      "url": "https://isolvedit.me/products/hp-250r-g9-b39zcat-core-5-120u-8gb-ddr4?variant=68526518665327"
+     }
+    ],
+    "description": "✅ Available – delivery within 24 hours anywhere in LebanonThe HP 250R G9 (B39ZCAT) is a brand-new laptop with Intel Core 5 120U, 8GB DDR4 memory and a 512GB NVMe SSD on a 15.6\" FHD (1920x1080) display. A great choice for school, office work, browsing and streaming.HP 250R G9 (B39ZCAT) – Specifications Model HP 250R G9 — B39ZCAT Processor Intel Core 5 120U Graphics Intel Graphics Memory (RAM) 8GB DDR4 Storage 512GB NVMe SSD Display 15.6\" FHD (1920x1080) Keyboard English Operating system FreeDOS (no Windows pre-installed) Colour Dark Ash Silver Warranty 1 year Extra Ethernet LAN port Why buy from iSolved IT Brand-new, original sealed unit 1 year warranty Delivery within 24 hours anywhere in Lebanon, or pick up from our shop in Bourj Hammoud, Beirut Questions? WhatsApp us on +961 70 611 637 FAQWhat is the price of the HP 250R G9 B39ZCAT in Lebanon?$670 at iSolved IT.Is it in stock?Yes – it is available and delivered within 24 hours anywhere in Lebanon.Does it come with warranty?Yes, 1 year warranty.",
+    "extra": {
+     "tags": [
+      "15.6 inch",
+      "250R G9",
+      "512GB SSD",
+      "8GB DDR4 RAM",
+      "B39ZCAT",
+      "cat-laptop",
+      "Core 5 120U",
+      "HP",
+      "HP Laptop",
+      "HP Lebanon",
+      "isolvedit",
+      "Laptops",
+      "multitech-nov-2026",
+      "New",
+      "seo-title"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://outgeeked.net/products/hp-pro-tower-290-g9-d7vb2at",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T21:05:20+00:00",
+   "sha256": "fedafaf7f9dfa456746590b28b07f7221f070023b91fe9c7baa56cf292669572",
+   "product": {
+    "shop": "OutGeeked",
+    "shop_id": "outgeeked",
+    "title": "HP Pro Tower 290 G9 (Core i5-14500, 8GB DDR4, 512GB SSD, Wi-Fi 6, DOS) D7VB2AT",
+    "url": "https://outgeeked.net/products/hp-pro-tower-290-g9-d7vb2at",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:05:20+00:00",
+    "variants": [
+     {
+      "variant_id": "51031213146370",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "735.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "D7VB2AT",
+      "url": "https://outgeeked.net/products/hp-pro-tower-290-g9-d7vb2at?variant=51031213146370"
+     }
+    ],
+    "description": "The HP Pro Tower 290 G9, part number D7VB2AT, is available at OutGeeked in Jet Black. See the price above, then pay cash on delivery anywhere in Lebanon. Why the HP Pro Tower 290 G9 Intel Core i5-14500: 14 cores, 20 threads, up to 5.0GHz. 8GB DDR4 and 512GB NVMe SSD. Wi-Fi 6 and Bluetooth 5.3 built in. HDMI, DisplayPort and VGA, plus a serial port. Expansion: a legacy PCI slot plus PCIe 4.0 x16, PCIe 3.0 x1 and two M.2 slots. Security: discrete TPM, HP DriveLock and a lock slot. Good to know Operating system: FreeDOS. In the box: the tower, an HP 125 wired keyboard and mouse. Genuine HP, available at OutGeeked. Also available: the HP Pro Tower 290 G9 D7VB1AT.",
+    "extra": {
+     "tags": [
+      "Desktop PC",
+      "Not New Arrival"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://isolvedit.me/products/hp-pro-tower-290-g9-d7vb2at-core-i5-14500-8gb-ddr4",
+   "shop_id": "isolvedit",
+   "observed_at": "2026-12-01T21:05:23+00:00",
+   "sha256": "b445ffba7a47d9cbcbee3a442048f29915bc936942fe077e91d017ae84d98d90",
+   "product": {
+    "shop": "iSolved IT Solutions",
+    "shop_id": "isolvedit",
+    "title": "HP Pro Tower 290 G9 Desktop PC – Core i5-14500, 8GB DDR4 RAM, 512GB SSD | D7VB2AT",
+    "url": "https://isolvedit.me/products/hp-pro-tower-290-g9-d7vb2at-core-i5-14500-8gb-ddr4",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:05:23+00:00",
+    "variants": [
+     {
+      "variant_id": "68528817373295",
+      "title": "Black",
+      "options": {
+       "Colour": "Black"
+      },
+      "price": "785.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "D7VB2AT",
+      "url": "https://isolvedit.me/products/hp-pro-tower-290-g9-d7vb2at-core-i5-14500-8gb-ddr4?variant=68528817373295"
+     }
+    ],
+    "description": "✅ Available – delivery within 24 hours anywhere in LebanonThe HP Pro Tower 290 G9 (D7VB2AT) is a brand-new business desktop PC with Intel Core i5-14500, 8GB DDR4 memory and a 512GB NVMe SSD. Comes with hP 125 wired keyboard and mouse, Wi-Fi. Ideal for offices, schools, shops and home.HP Pro Tower 290 G9 (D7VB2AT) – Specifications Model HP Pro Tower 290 G9 — D7VB2AT Processor Intel Core i5-14500 Graphics Intel UHD Graphics 770 Memory (RAM) 8GB DDR4 Storage 512GB NVMe SSD Keyboard English Operating system FreeDOS (no Windows pre-installed) Colour Black Warranty 1 year In the box HP 125 wired keyboard and mouse, Wi-Fi Why buy from iSolved IT Brand-new, original sealed unit 1 year warranty Delivery within 24 hours anywhere in Lebanon, or pick up from our shop in Bourj Hammoud, Beirut Questions? WhatsApp us on +961 70 611 637 FAQWhat is the price of the HP Pro Tower 290 G9 D7VB2AT in Lebanon?$785 at iSolved IT.Is it in stock?Yes – delivered within 24 hours anywhere in Lebanon.Does it come with warranty?Yes, 1 year warranty.",
+    "extra": {
+     "tags": [
+      "8GB DDR4 RAM",
+      "Core i5-14500",
+      "D7VB2AT",
+      "Desktop PC",
+      "Desktops",
+      "HP",
+      "HP Lebanon",
+      "isolvedit",
+      "multitech-nov-2026",
+      "New",
+      "seo-title"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://laptopsking.com/products/hp-pro-tower-290-g9-d7vb2at-desktop-core-i5-14500-8gb-ddr4-512gb-nvme-new",
+   "shop_id": "laptops_king",
+   "observed_at": "2026-12-01T21:05:22+00:00",
+   "sha256": "dbc363c6052e8d184d365b7dc973819b8ed1aac7e9c8670e4baf2ae9b4c3a25e",
+   "product": {
+    "shop": "Laptops King",
+    "shop_id": "laptops_king",
+    "title": "HP Pro Tower 290 G9 D7VB2AT Desktop Core i5-14500 8GB DDR4 512GB NVMe (New)",
+    "url": "https://laptopsking.com/products/hp-pro-tower-290-g9-d7vb2at-desktop-core-i5-14500-8gb-ddr4-512gb-nvme-new",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T21:05:22+00:00",
+    "variants": [
+     {
+      "variant_id": "58182911230135",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "835.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MU-D7VB2AT",
+      "url": "https://laptopsking.com/products/hp-pro-tower-290-g9-d7vb2at-desktop-core-i5-14500-8gb-ddr4-512gb-nvme-new?variant=58182911230135"
+     }
+    ],
+    "description": "HP Pro Tower 290 G9 D7VB2AT Desktop Core i5-14500 8GB DDR4 512GB NVMe pairs Core i5-14500 with Intel UHD Graphics 770 in Black.It is a dependable desktop for office work, study, and everyday multitasking.Key Features Processor: Core i5-14500 Graphics: Intel UHD Graphics 770 RAM: 8GB DDR4 Storage: 512GB NVMe Color: Black (with HP 125 wired keyboard and mouse, Wi-Fi) Good For Office and business work Daily multitasking Study and home use Specifications Brand: HP Model: HP Pro Tower 290 G9 D7VB2AT Processor: Core i5-14500 RAM: 8GB DDR4 Storage: 512GB NVMe Keyboard: EN Graphics: Intel UHD Graphics 770 Warranty: 1 Year Operating System: DOS Color: Black (with HP 125 wired keyboard and mouse, Wi-Fi)",
+    "extra": {
+     "tags": [
+      "business",
+      "HP",
+      "Multitech",
+      "New"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat",
+   "shop_id": "outgeeked",
+   "observed_at": "2026-12-01T21:05:37+00:00",
+   "sha256": "786ef511a6c038ff95fad877ea016df96a8dbf061cebdc5a8ab6ba9697829dfa",
+   "excerpt": "HP 250R G9 B39ZCAT Laptop | 15.6\" FHD, Core 5, $575 – OutGeeked\nSkip to content\nCash on delivery\nall over Lebanon\nFacebook\nX (Twitter)\nInstagram\nTikTok\nSearch\nClear\nMost searched products\nGoogle Pixel 11 Pro XL\nRegular price\nFrom $1,420.00 USD\nSale price\nFrom $1,420.00 USD\nRegular price\nUnit price\n/per\n256GB · 512GB · 1TB · 4 colours\nOnly 2 left\nView details\nChoose your option\nSamsung Galaxy S26 12GB/256GB\nRegular price\n$848.00 USD\nSale price\n$848.00 USD\nRegular price\nUnit price\n/per\n4 colours\nView details\nChoose your option\n-9%\nApple MacBook Pro M5 (14-inch, 2025)\nRegular price\nFrom $1,600.00 USD\nSale price\nFrom $1,600.00 USD\nRegular price\n$1,799.00 USD\nUnit price\n/per\n16GB/512GB–32GB/1TB · 2 colours\nView details\nChoose your option\n-24%\nSoundcore R50i NC\nRegular price\n$25.00 USD\nSale price\n$25.00 USD\nRegular price\n$33.00 USD\nUnit price\n/per\nOnly 3 left\nView details\nChoose your option\nCart\n0\nBuild Your PC\nSmartphones\nShop All\niPhone\nAll iPhones\niPhone 18 Series\nAndroid Phones\nSamsung Galaxy\nHonor\nXiaomi\nRedmi\nPoco\nOppo\nTecno\nInfinix\nRealme\nRedMagic\nMore Phone Brands\nGoogle Pixel\nOnePlus\nNothing\nMotorola\nHuawei\nVivo\nCMF\nHMD\nBudget\nUnder $200$200–500$500–1,000$1,000+\nTop brands\nAppleSamsungXiaomiRedmiGoogleHonor\nAll brands →\nBest sellers\nGoogle\nGoogle Pixel 11 Pro XL\nFrom $1,420.00\nSamsung\nSamsung Galaxy S26 12GB/256GB\n$848.00\nTablets\nShop All\neReaders\nAndroid Tablets\nSamsung Galaxy Tab\nXiaomi\nRedmi\nHonor\nTecno\nHuawei\niPad\niPad\niPad Air\niPad Pro\niPad mini\nBudget\nUnder $300$300–",
+   "quoted": []
+  }
+ ],
+ "searches": [
+  {
+   "query": "B39ZCAT",
+   "seconds": 8.64,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "dr_pc",
+     7.95
+    ],
+    [
+     "compuone",
+     7.83
+    ],
+    [
+     "m2",
+     7.28
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 30,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "beirutic": "ROBOTS",
+    "najem_star": "HTTP_4XX"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "outgeeked",
+     "title": "HP 250R G9 B39ZCAT (Core™ 5 120U, 512GB NVME/8GB DDR4, 15.6\" FHD, INTEL, DOS / D",
+     "price": "575.00",
+     "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "HP 250R G9 B39ZCAT Core 5 120U 8GB 15.6-inch Laptop",
+     "price": "635.00",
+     "url": "https://www.macrotronics.net/products/hp-250r-g9-b39zcat-core-5-120u-8gb-15-6-inch-laptop"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "HP 250R G9 - 15.6\" FHD, Core 5 120U, 8GB RAM, 512GB SSD (FreeDOS) | B39ZCAT",
+     "price": "649.00",
+     "url": "https://gadgetlb.com/products/hp-250r-g9-15-6-fhd-core-5-120u-8gb-ram-512gb-ssd-freedos-b39zcat"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "HP 250R G9 B39ZCAT Laptop Core 5 120U 8GB DDR4 512GB NVMe 15.6-inch FHD (New)",
+     "price": "655.00",
+     "url": "https://laptopsking.com/products/hp-250r-g9-b39zcat-laptop-core-5-120u-8gb-ddr4-512gb-nvme-15-6-inch-fhd"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "HP 250R G9 Laptop – Core 5 120U, 8GB DDR4 RAM, 512GB SSD, 15.6\" | B39ZCAT",
+     "price": "670.00",
+     "url": "https://isolvedit.me/products/hp-250r-g9-b39zcat-core-5-120u-8gb-ddr4"
+    }
+   ]
+  },
+  {
+   "query": "HP 250R G9 B39ZCAT",
+   "seconds": 9.0,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "dr_pc",
+     7.94
+    ],
+    [
+     "isolvedit",
+     6.27
+    ],
+    [
+     "drs_vision",
+     5.38
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 29,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "outgeeked",
+     "title": "HP 250R G9 B39ZCAT (Core™ 5 120U, 512GB NVME/8GB DDR4, 15.6\" FHD, INTEL, DOS / D",
+     "price": "575.00",
+     "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "HP 250R G9 B39ZCAT Core 5 120U 8GB 15.6-inch Laptop",
+     "price": "635.00",
+     "url": "https://www.macrotronics.net/products/hp-250r-g9-b39zcat-core-5-120u-8gb-15-6-inch-laptop"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "HP 250R G9 - 15.6\" FHD, Core 5 120U, 8GB RAM, 512GB SSD (FreeDOS) | B39ZCAT",
+     "price": "649.00",
+     "url": "https://gadgetlb.com/products/hp-250r-g9-15-6-fhd-core-5-120u-8gb-ram-512gb-ssd-freedos-b39zcat"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "HP 250R G9 B39ZCAT Laptop Core 5 120U 8GB DDR4 512GB NVMe 15.6-inch FHD (New)",
+     "price": "655.00",
+     "url": "https://laptopsking.com/products/hp-250r-g9-b39zcat-laptop-core-5-120u-8gb-ddr4-512gb-nvme-15-6-inch-fhd"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "HP 250R G9 Laptop – Core 5 120U, 8GB DDR4 RAM, 512GB SSD, 15.6\" | B39ZCAT",
+     "price": "670.00",
+     "url": "https://isolvedit.me/products/hp-250r-g9-b39zcat-core-5-120u-8gb-ddr4"
+    }
+   ]
+  },
+  {
+   "query": "HP 250R G9 8GB 512GB",
+   "seconds": 9.08,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "dr_pc",
+     6.91
+    ],
+    [
+     "isolvedit",
+     6.64
+    ],
+    [
+     "m2",
+     5.22
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 29,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "outgeeked",
+     "title": "HP 250R G9 B39ZCAT (Core™ 5 120U, 512GB NVME/8GB DDR4, 15.6\" FHD, INTEL, DOS / D",
+     "price": "575.00",
+     "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "HP 250R G9 - 15.6\" FHD, Core 5 120U, 8GB RAM, 512GB SSD (FreeDOS) | B39ZCAT",
+     "price": "649.00",
+     "url": "https://gadgetlb.com/products/hp-250r-g9-15-6-fhd-core-5-120u-8gb-ram-512gb-ssd-freedos-b39zcat"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "HP 250R G9 B39ZCAT Laptop Core 5 120U 8GB DDR4 512GB NVMe 15.6-inch FHD (New)",
+     "price": "655.00",
+     "url": "https://laptopsking.com/products/hp-250r-g9-b39zcat-laptop-core-5-120u-8gb-ddr4-512gb-nvme-15-6-inch-fhd"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "HP 250R G9 Laptop – Core 5 120U, 8GB DDR4 RAM, 512GB SSD, 15.6\" | B39ZCAT",
+     "price": "670.00",
+     "url": "https://isolvedit.me/products/hp-250r-g9-b39zcat-core-5-120u-8gb-ddr4"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "HP Pro Tower 290 G9 (Core i5-14500, 8GB DDR4, 512GB SSD, Wi-Fi 6, DOS) D7VB2AT",
+     "price": "735.00",
+     "url": "https://outgeeked.net/products/hp-pro-tower-290-g9-d7vb2at"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "HP Pro Tower 290 G9 Desktop PC – Core i5-14500, 8GB DDR4 RAM, 512GB SSD | D7VB2A",
+     "price": "785.00",
+     "url": "https://isolvedit.me/products/hp-pro-tower-290-g9-d7vb2at-core-i5-14500-8gb-ddr4"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "HP Pro Tower 290 G9 D7VB2AT Desktop Core i5-14500 8GB DDR4 512GB NVMe (New)",
+     "price": "835.00",
+     "url": "https://laptopsking.com/products/hp-pro-tower-290-g9-d7vb2at-desktop-core-i5-14500-8gb-ddr4-512gb-nvme-new"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "HP Pro Tower 290 G9 Desktop - Intel Core i7-13700 / 8GB / 512GB SSD (FreeDOS) | ",
+     "price": "1035.00",
+     "url": "https://gadgetlb.com/products/hp-pro-tower-290-g9-desktop-intel-core-i7-13700-8gb-512gb-ssd-freedos-d79slat-abv"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "HP Pro Tower 290 G9 Desktop - Intel Core i7-14700 / 8GB / 512GB SSD (FreeDOS) | ",
+     "price": "1095.00",
+     "url": "https://gadgetlb.com/products/hp-pro-tower-290-g9-desktop-intel-core-i7-14700-8gb-512gb-ssd-freedos-ct6y4at-abv"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "HP 250 G10 15.6 HD, i5-1334U Processor, 8GB RAM, 512GB NVMe",
+     "price": "510.00",
+     "url": "https://mobileleb.com/products/hp-250-g10-15-6-hd-i5-1334u-8gb-512gb"
+    },
+    {
+     "shop": "electroslab",
+     "title": "CTO Laptop Hp Pavilion 16Z CPU AMD Ryzen 5 RAM 8GB DDR5 Nvme 512GB GPU AMD Radeo",
+     "price": "550.00",
+     "url": "https://electroslab.com/products/cto-laptop-hp-pavilion-16z-ag0000-cpu-amd-ryzen-5-8540u"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "HP -Core Ultra 5-225U- 8GB- 512GB SSD- 15.6: TouchScreen",
+     "price": "665.00",
+     "url": "https://abedtahan.com/products/hp-core-ultra-5-225u-8gb-512gb-ssd-15-6-touchscreen"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "HP Laptop 15-FD0154WM 15.6\" Touchscreen - Core i5-1334U, 8GB RAM, 512GB SSD | 15",
+     "price": "550.00",
+     "url": "https://gadgetlb.com/products/hp-laptop-15-fd0154wm-15-6-touchscreen-core-i5-1334u-8gb-ram-512gb-ssd"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "HP 15-FD0250WM 15.6” HD, i5-1334U Processor, 8GB RAM, 512GB NVMe, Windows 11",
+     "price": "575.00",
+     "url": "https://mobileleb.com/products/hp-15-fd0250wm-15-6-hd-i5-1334u-8gb-512gb-win11"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "HP 255 G10 Laptop – Ryzen 7 7730U, 8GB RAM, 512GB SSD, 15.6\" FHD",
+     "price": "585.00",
+     "url": "https://isolvedit.me/products/hp-notebook-255-g10-ryzen-7-7th-gen-7730u-8gb-ram-512gb-ssd-15-6-fhd-display-eng-us-backlit-kb-turbo-silver-dos-us-plug"
+    }
+   ]
+  },
+  {
+   "query": "HP 250R G9 Core 5 120U",
+   "seconds": 9.08,
+   "local_s": 0.02,
+   "slowest_live": [
+    [
+     "dr_pc",
+     8.3
+    ],
+    [
+     "isolvedit",
+     7.3
+    ],
+    [
+     "compuone",
+     6.88
+    ]
+   ],
+   "shops_asked": 47,
+   "shops_answered": 29,
+   "failed": {
+    "technodel": "NO_INDEX",
+    "souq_961": "NO_INDEX",
+    "microcity": "NO_INDEX",
+    "itworks": "NO_INDEX",
+    "itpromax": "NO_INDEX",
+    "lebanon_stores": "NO_INDEX",
+    "martix": "NO_INDEX",
+    "zaytoun": "NO_INDEX",
+    "safa": "NO_INDEX",
+    "compuline": "NO_INDEX",
+    "primeleb": "NO_INDEX",
+    "as_store": "NO_INDEX",
+    "mt_store_xiaomi": "NO_INDEX",
+    "expert_mobile": "NO_INDEX",
+    "mobile_x": "NO_INDEX",
+    "gamma": "SLOW",
+    "najem_star": "HTTP_4XX",
+    "beirutic": "ROBOTS"
+   },
+   "catalogue_shops": 0,
+   "searched_live": {
+    "abed_tahan": "missing",
+    "macrotronics": "missing",
+    "istyle_lebanon": "missing",
+    "istore_plus": "missing",
+    "outgeeked": "missing",
+    "wincell": "missing",
+    "mobileleb": "missing",
+    "jak_computer": "missing",
+    "isolvedit": "missing",
+    "karizma": "missing",
+    "electroslab": "missing",
+    "classic_phones": "missing",
+    "corex": "missing",
+    "beytech": "missing",
+    "tech_zone": "missing",
+    "kaystore": "missing",
+    "m2": "missing",
+    "compuone": "missing",
+    "mediatech": "missing",
+    "ifixlb": "missing",
+    "phonefinity": "missing",
+    "sbeity": "missing",
+    "najem_star": "missing",
+    "dr_pc": "missing",
+    "gamma": "missing",
+    "beirutic": "missing",
+    "afif_itani": "missing",
+    "laptops_king": "missing",
+    "gadget_lb": "missing",
+    "gamers_stop_lb": "missing",
+    "adkom": "missing",
+    "drs_vision": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "outgeeked",
+     "title": "HP 250R G9 B39ZCAT (Core™ 5 120U, 512GB NVME/8GB DDR4, 15.6\" FHD, INTEL, DOS / D",
+     "price": "575.00",
+     "url": "https://outgeeked.net/products/hp-250r-g9-b39zcat"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "HP 250R G9 B39ZCAT Core 5 120U 8GB 15.6-inch Laptop",
+     "price": "635.00",
+     "url": "https://www.macrotronics.net/products/hp-250r-g9-b39zcat-core-5-120u-8gb-15-6-inch-laptop"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "HP 250R G9 - 15.6\" FHD, Core 5 120U, 8GB RAM, 512GB SSD (FreeDOS) | B39ZCAT",
+     "price": "649.00",
+     "url": "https://gadgetlb.com/products/hp-250r-g9-15-6-fhd-core-5-120u-8gb-ram-512gb-ssd-freedos-b39zcat"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "HP 250R G9 B39ZCAT Laptop Core 5 120U 8GB DDR4 512GB NVMe 15.6-inch FHD (New)",
+     "price": "655.00",
+     "url": "https://laptopsking.com/products/hp-250r-g9-b39zcat-laptop-core-5-120u-8gb-ddr4-512gb-nvme-15-6-inch-fhd"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "HP 250R G9 Laptop – Core 5 120U, 8GB DDR4 RAM, 512GB SSD, 15.6\" | B39ZCAT",
+     "price": "670.00",
+     "url": "https://isolvedit.me/products/hp-250r-g9-b39zcat-core-5-120u-8gb-ddr4"
+    },
+    {
+     "shop": "karizma",
+     "title": "HP OmniBook 5 AI 14 – Intel Core Ultra 7 255U, 16GB RAM, 512GB SSD, Touch",
+     "price": "850.00",
+     "url": "https://www.karizmamegastore.com/products/hp-omnibook-5-ai-14-intel-core-ultra-7-255u-16gb-ram-512gb-ssd-touch"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "ASUS VIVOBOOK 14 X1404VAP-V14.C58256 (CORE 5 120U, 8GB DDR4, 256GB NVME, 14\" FHD",
+     "price": "550.00",
+     "url": "https://outgeeked.net/products/asus-vivobook-14-x1404vap-v14-c58256"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "ASUS Vivobook 14 X1404VAP-V14.C58256 14\" Laptop - Core 5 120U, 8GB RAM, 256GB SS",
+     "price": "580.00",
+     "url": "https://gadgetlb.com/products/asus-vivobook-14-x1404vap-v14-c58256-14-laptop-core-5-120u-8gb-ram-256gb-ssd"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Asus Vivobook 14 X1404VAP-V14.C58256 Laptop Core 5 120U 8GB DDR4 256GB NVMe 14-i",
+     "price": "625.00",
+     "url": "https://laptopsking.com/products/asus-vivobook-14-x1404vap-v14-c58256-laptop-core-5-120u-8gb-ddr4-256gb-nvme-14-inch-fhd"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Asus Vivobook 14 X1404VA Core 5-120U 8GB RAM 256GB NVMe 14-inch FHD Windows 11 (",
+     "price": "625.00",
+     "url": "https://laptopsking.com/products/asus-vivobook-14-x1404va-core-5-120u-8gb-ram-256gb-nvme-14-inch-fhd-windows-11-new"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "HP Z2 G9 SFF Workstation Intel Core i9-14900K NVIDIA RTX A4000",
+     "price": "3775.00",
+     "url": "https://gadgetlb.com/products/hp-z2-g9-sff-workstation-intel-core-i9-14900k-nvidia-rtx-a4000"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "HP Pro Tower 290 G9 Core i5-14400 16GB RAM 512GB NVMe Desktop PC (New)",
+     "price": "655.00",
+     "url": "https://laptopsking.com/products/hp-pro-tower-290-g9-core-i5-14400-16gb-ram-512gb-nvme-desktop-pc-new"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "HP Pro Tower 290 G9 (Core i5-14500, 8GB DDR4, 512GB SSD, Wi-Fi 6, DOS) D7VB2AT",
+     "price": "735.00",
+     "url": "https://outgeeked.net/products/hp-pro-tower-290-g9-d7vb2at"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "HP Laptop 17t-cn500 - 17.3\" HD+, Core Ultra 5 225U, 8GB RAM, 256GB SSD | B3ER6AV",
+     "price": "825.00",
+     "url": "https://gadgetlb.com/products/hp-laptop-17t-cn500-17-3-hd-core-ultra-5-225u-8gb-ram-256gb-ssd-b3er6av"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "HP Pro Tower 290 G9 D7VB2AT Desktop Core i5-14500 8GB DDR4 512GB NVMe (New)",
+     "price": "835.00",
+     "url": "https://laptopsking.com/products/hp-pro-tower-290-g9-d7vb2at-desktop-core-i5-14500-8gb-ddr4-512gb-nvme-new"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": null,
+  "pinned_run": null,
+  "runs": [],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T21:06:32+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "macrotronics": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istyle_lebanon": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "istore_plus": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "outgeeked": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "wincell": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobileleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "jak_computer": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "isolvedit": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "karizma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "electroslab": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "classic_phones": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "corex": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "beytech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "tech_zone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "m2": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "compuone": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mediatech": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "ifixlb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "najem_star": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "souq_961": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "microcity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itworks": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "itpromax": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "lebanon_stores": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "martix": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "zaytoun": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "safa": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "compuline": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "primeleb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "dr_pc": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamma": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "as_store": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "afif_itani": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "expert_mobile": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   },
+   "laptops_king": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gadget_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "gamers_stop_lb": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "adkom": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "drs_vision": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "mobile_x": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "index"
+   }
+  },
+  "no_fresh": [
+   "abed_tahan",
+   "adkom",
+   "afif_itani",
+   "as_store",
+   "beirutic",
+   "beytech",
+   "classic_phones",
+   "compuline",
+   "compuone",
+   "corex",
+   "dr_pc",
+   "drs_vision",
+   "electroslab",
+   "expert_mobile",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "gamma",
+   "ifixlb",
+   "isolvedit",
+   "istore_plus",
+   "istyle_lebanon",
+   "itpromax",
+   "itworks",
+   "jak_computer",
+   "karizma",
+   "kaystore",
+   "laptops_king",
+   "lebanon_stores",
+   "m2",
+   "macrotronics",
+   "martix",
+   "mediatech",
+   "microcity",
+   "mobile_x",
+   "mobileleb",
+   "mt_store_xiaomi",
+   "najem_star",
+   "outgeeked",
+   "phonefinity",
+   "primeleb",
+   "safa",
+   "sbeity",
+   "souq_961",
+   "tech_zone",
+   "technodel",
+   "wincell",
+   "zaytoun"
+  ],
+  "trial_skipped": [
+   "bms_samsung_lebanon",
+   "buyrouth",
+   "cinegear",
+   "fawtech",
+   "game_bros_lb",
+   "gametricks",
+   "global_tech",
+   "hamdan_electronics",
+   "house_of_excellence",
+   "mtech",
+   "payless_photo",
+   "pc_station_lb",
+   "phonehub",
+   "sabbagh_tech_shop",
+   "spex"
+  ],
+  "snapshot": {
+   "action": "failed",
+   "reason": "no local catalogue",
+   "error": "TECHSCOUT_CATALOG_URL is not set",
+   "run_id": null
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [
+  {
+   "url": "https://optionsmegastore.com/business-laptops/2600-hp-250r-g9-b39zcat-core-5-120u",
+   "host": "optionsmegastore.com",
+   "outside_directory": true,
+   "status": "product",
+   "obs": "P1",
+   "error": null
+  }
+ ],
+ "directory_candidates": [
+  "optionsmegastore.com"
+ ],
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue"
+}
