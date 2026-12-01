@@ -97,6 +97,7 @@ flowchart LR
 | Cloudflare timer | `ops/catalog-timer` | Dispatching the Catalogue workflow at 01:17 UTC and confirming a run appeared, because GitHub's own cron is delayed or dropped under load. GitHub's cron at 01:47 UTC is the backup. | |
 | Health alerts | `app/scout/catalog_health.py` | `read_status`, `row_count`, `priced_share` and `run_deadline` alerts as one JSON line each on the `catalogue-health` issue, without duplicates. | |
 | Repair agent | `app/scout/repair.py`, `.github/workflows/catalog-repair.yml` | Diagnosing a flagged shop and opening a pull request for a registry fix that passes the code checks, or commenting its diagnosis. Off until `CATALOG_REPAIR_ENABLED` is `true`. | Merging: a person reviews every change. |
+| Overview data | `app/scout/overview.py` ([data shapes](overview-data.md)) | Read-only JSON for the team's screens: the catalogue with alerts and repairs, the shop-review queue with re-derived admission checks, and spend from the ledger. | Any decision or write: those stay in GitHub. |
 | Evaluation runners | `eval/run_scout.py`, `eval/run_289.py`, `eval/scout_lock.py`, `eval/grade_blind.py` | Running request sets for A and C, evaluation locks, blind grading. | |
 
 ## Configuration
