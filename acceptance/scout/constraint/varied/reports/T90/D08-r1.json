@@ -1,0 +1,2035 @@
+{
+ "run_id": "c388-d08-t90-r1-20261201T002027",
+ "request": {
+  "id": "D08",
+  "text": "Cheapest new iPhone 16 128GB black delivered to Saida",
+  "mode": "delivery",
+  "destination": "Saida",
+  "category": "phone",
+  "run_id": "c388-d08-t90-r1-20261201T002027"
+ },
+ "status": "offers",
+ "message": "Checked offers:\n- Mobileleb: Apple iPhone 16 128GB, 1 Year Warranty (Black / Brand New / 1 Year) - USD 840.00 listed\n- 961Souq: Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq (Apple iPhone 16) - USD 850.00 listed. Open questions: new condition is not stated by the shop; stock is not confirmed (the page says \"availability: check for availability\" while its structured data says in stock)\n- ITWorks Lebanon: Apple iPhone 16 - Tech+ Warranty | ITWorks Lebanon (Apple iPhone 16 - Tech+ Warranty) - USD 830.00 listed. Open questions: not confirmed: 128GB; not confirmed: Black\nI couldn't verify these are new; the shop doesn't say: 961Souq.\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Phonefinity.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Mobileleb",
+   "shop_id": "mobileleb",
+   "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+   "variant": "Black / Brand New / 1 Year",
+   "url": "https://mobileleb.com/products/apple-iphone-16-128gb?variant=51217657692292",
+   "price": "840.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "The listing is for iPhone 16 128GB and the selected variant is black.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "iPhone 16 with 128GB",
+     "status": "met",
+     "quote": "Apple iPhone 16 128GB, 1 Year Warranty",
+     "obs": "P1",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Black and new",
+     "status": "met",
+     "quote": "Black / Brand New / 1 Year",
+     "obs": "P1",
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Saida",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P1",
+     "url": "https://mobileleb.com/products/apple-iphone-16-128gb",
+     "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: apple iphone 16 128gb)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-01T00:20:36+00:00",
+     "sha256": "00e6b9b533d96dfee3561909d7eb54eb6f4fd0c6599291e1a1860f37eaee307b"
+    }
+   ],
+   "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "961Souq",
+   "shop_id": "souq_961",
+   "title": "Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq",
+   "variant": "Apple iPhone 16",
+   "url": "https://961souq.com/products/apple-iphone-16",
+   "price": "850.00",
+   "currency": "USD",
+   "in_stock": null,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "The product title specifies 128GB, and the page shows black for the same SKU.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "stock is not confirmed (the page says \"availability: check for availability\" while its structured data says in stock)"
+   ],
+   "requirements": [
+    {
+     "requirement": "iPhone 16 with 128GB",
+     "status": "met",
+     "quote": "Apple iPhone 16 - Storage: 128GB",
+     "obs": "P2",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Black",
+     "status": "met",
+     "quote": "Color: Black",
+     "obs": "T3",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Saida",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P2",
+     "url": "https://961souq.com/products/apple-iphone-16",
+     "read": "https://961souq.com/products/apple-iphone-16",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T00:20:36+00:00",
+     "sha256": "64a90c85fbdc0daa36999be14b737de0c10fb5eb0af39e391f2927605d294e20"
+    }
+   ],
+   "seller_basis": "961Souq: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "alternative",
+   "shop": "ITWorks Lebanon",
+   "shop_id": "itworks",
+   "title": "Apple iPhone 16 - Tech+ Warranty | ITWorks Lebanon",
+   "variant": "Apple iPhone 16 - Tech+ Warranty",
+   "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty",
+   "price": "830.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "near",
+   "identity_reason": "The black option is listed, but the storage tied to this offer is not specified.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "not confirmed: 128GB",
+    "not confirmed: Black"
+   ],
+   "requirements": [
+    {
+     "requirement": "iPhone 16",
+     "status": "met",
+     "quote": "Apple iPhone 16 - Tech+ Warranty",
+     "obs": "P12",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "128GB",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Black",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "quote": "Brand New (Sealed)",
+     "obs": "P12",
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "Delivery to Saida",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P12",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty?Color=Black",
+     "read": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty?Color=Black",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-01T00:21:11+00:00",
+     "sha256": "5d0d9e8c7467738ce72a5f13cde061ddbe245cc1184109d486824a68c83a519d"
+    }
+   ],
+   "seller_basis": "ITWorks Lebanon: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P1",
+   "variant_id": "51217657692292",
+   "identity": "exact",
+   "identity_reason": "The listing is for iPhone 16 128GB and the selected variant is black.",
+   "condition": "new",
+   "condition_quote": "Black / Brand New / 1 Year",
+   "condition_obs": "P1",
+   "requirements": [
+    {
+     "requirement": "iPhone 16 with 128GB",
+     "status": "met",
+     "evidence_obs": "P1",
+     "quote": "Apple iPhone 16 128GB, 1 Year Warranty"
+    },
+    {
+     "requirement": "Black and new",
+     "status": "met",
+     "evidence_obs": "P1",
+     "quote": "Black / Brand New / 1 Year"
+    },
+    {
+     "requirement": "Delivery to Saida",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P12",
+   "variant_id": "offer-0",
+   "identity": "near",
+   "identity_reason": "The black option is listed, but the storage tied to this offer is not specified.",
+   "condition": "new",
+   "condition_quote": "Brand New (Sealed)",
+   "condition_obs": "P12",
+   "requirements": [
+    {
+     "requirement": "iPhone 16",
+     "status": "met",
+     "evidence_obs": "P12",
+     "quote": "Apple iPhone 16 - Tech+ Warranty"
+    },
+    {
+     "requirement": "128GB",
+     "status": "unknown",
+     "evidence_obs": "T6",
+     "quote": "Storage: 128 GB / 256 GB / 512 GB"
+    },
+    {
+     "requirement": "Black",
+     "status": "met",
+     "evidence_obs": "T5",
+     "quote": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty?Color=Black"
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "evidence_obs": "P12",
+     "quote": "Brand New (Sealed)"
+    },
+    {
+     "requirement": "Delivery to Saida",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P2",
+   "variant_id": "MYEV3-SD24-J",
+   "identity": "exact",
+   "identity_reason": "The product title specifies 128GB, and the page shows black for the same SKU.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "iPhone 16 with 128GB",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "Apple iPhone 16 - Storage: 128GB"
+    },
+    {
+     "requirement": "Black",
+     "status": "met",
+     "evidence_obs": "T3",
+     "quote": "Color: Black"
+    },
+    {
+     "requirement": "New",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "Delivery to Saida",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Search for the exact black 128GB model and compare listed prices and condition.",
+   "at_s": 7.2,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "iPhone 16 128GB Black"
+    },
+    {
+     "tool": "search",
+     "query": "iPhone 16 128"
+    },
+    {
+     "tool": "search",
+     "query": "iPhone 16 Black"
+    },
+    {
+     "tool": "search",
+     "query": "MYE73"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check the cheaper ITWorks lead and other listings for the exact variant and condition.",
+   "at_s": 20.8,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-friday"
+    },
+    {
+     "tool": "read",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-friday",
+     "terms": [
+      "128GB",
+      "Black",
+      "sealed",
+      "new",
+      "$777",
+      "stock"
+     ]
+    },
+    {
+     "tool": "open",
+     "url": "https://istyle.com.lb/products/iphone-16-mye73zd-a"
+    },
+    {
+     "tool": "open",
+     "url": "https://beirutic.com/product/apple-iphone-16-128-gb/"
+    },
+    {
+     "tool": "open",
+     "url": "https://techzone.com.lb/product/iphone-16/"
+    },
+    {
+     "tool": "read",
+     "url": "https://961souq.com/products/apple-iphone-16",
+     "terms": [
+      "Black",
+      "128GB",
+      "brand new",
+      "sealed",
+      "condition"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "Check the separate ITWorks listing and the out-of-stock IT Promax lead for the exact configuration.",
+   "at_s": 30.9,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty"
+    },
+    {
+     "tool": "open",
+     "url": "https://itpromax.store/en/p/apple-iphone-16-128gb"
+    },
+    {
+     "tool": "read",
+     "url": "https://istyle.com.lb/products/iphone-16-mye73zd-a",
+     "terms": [
+      "128GB",
+      "Black",
+      "Sold out",
+      "NewCondition",
+      "1,168.83"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "notes": "Check whether the lower-priced ITWorks listing ties its listed price and availability to the black 128GB option.",
+   "at_s": 37.2,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty",
+     "terms": [
+      "128GB",
+      "Color",
+      "$830.00",
+      "Add to cart"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "notes": "Open the black-specific ITWorks option and verify storage on that same page.",
+   "at_s": 43.2,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty?Color=Black"
+    },
+    {
+     "tool": "read",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty?Color=Black",
+     "terms": [
+      "128",
+      "Storage",
+      "Black",
+      "$830.00",
+      "Add to Cart",
+      "availability"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "notes": "Mobileleb is the lowest-priced confirmed new black 128GB variant. ITWorks lists a lower price but does not tie it to 128GB.",
+   "at_s": 64.8,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 1709,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 1889,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 2004,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 5280,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": false,
+   "error": "DEADLINE"
+  },
+  {
+   "tool": "open",
+   "ms": 255,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 428,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 452,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 1693,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 2412,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 0,
+   "ok": false,
+   "error": "DEADLINE"
+  },
+  {
+   "tool": "open",
+   "ms": 310,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 344,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 95,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 265,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 432,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 5995,
+   "usage": {
+    "actual_usd": "0.0047555",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 3922,
+     "output_tokens": 136,
+     "total_tokens": 4058
+    },
+    "latency_ms": 3792,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 8255,
+   "usage": {
+    "actual_usd": "0.020528",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 9707,
+     "output_tokens": 267,
+     "total_tokens": 9974
+    },
+    "latency_ms": 5868,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 7688,
+   "usage": {
+    "actual_usd": "0.0298005",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 13588,
+     "output_tokens": 224,
+     "total_tokens": 13812
+    },
+    "latency_ms": 5529,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 5977,
+   "usage": {
+    "actual_usd": "0.031328",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 14735,
+     "output_tokens": 90,
+     "total_tokens": 14825
+    },
+    "latency_ms": 3837,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 5,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 5908,
+   "usage": {
+    "actual_usd": "0.033748",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 15539,
+     "output_tokens": 131,
+     "total_tokens": 15670
+    },
+    "latency_ms": 3616,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false
+  },
+  {
+   "turn": 6,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 20863,
+   "usage": {
+    "actual_usd": "0.046813",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 17029,
+     "output_tokens": 1065,
+     "total_tokens": 18094
+    },
+    "latency_ms": 18643,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": true
+  }
+ ],
+ "retailer_requests": 30,
+ "seconds": 64.8,
+ "spend": {
+  "settled_usd": "0.1669730",
+  "uncertain_usd": "0",
+  "model_calls": 6,
+  "ledger_job": "c388-d08-t90-r1-20261201T002027"
+ },
+ "fallback": false,
+ "warnings": [
+  "The model summary made claims the checked offers do not support: spec: \"128GB\""
+ ],
+ "prompt_version": "scout-4",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/apple-iphone-16-128gb",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-01T00:20:36+00:00",
+   "sha256": "00e6b9b533d96dfee3561909d7eb54eb6f4fd0c6599291e1a1860f37eaee307b",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+    "url": "https://mobileleb.com/products/apple-iphone-16-128gb",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:20:36+00:00",
+    "variants": [
+     {
+      "variant_id": "51217657692292",
+      "title": "Black / Brand New / 1 Year",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "840.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AppnnXj3g",
+      "url": "https://mobileleb.com/products/apple-iphone-16-128gb?variant=51217657692292",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "51217657725060",
+      "title": "Pink / Brand New / 1 Year",
+      "options": {
+       "Color": "Pink",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "840.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AppRj8U6w",
+      "url": "https://mobileleb.com/products/apple-iphone-16-128gb?variant=51217657725060",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "51217657757828",
+      "title": "Teal / Brand New / 1 Year",
+      "options": {
+       "Color": "Teal",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "840.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "App3O1ulX",
+      "url": "https://mobileleb.com/products/apple-iphone-16-128gb?variant=51217657757828",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "51217657790596",
+      "title": "Ultramarine / Brand New / 1 Year",
+      "options": {
+       "Color": "Ultramarine",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "840.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AppTILB2i",
+      "url": "https://mobileleb.com/products/apple-iphone-16-128gb?variant=51217657790596",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "51217657823364",
+      "title": "White / Brand New / 1 Year",
+      "options": {
+       "Color": "White",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "840.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AppMVDn3A",
+      "url": "https://mobileleb.com/products/apple-iphone-16-128gb?variant=51217657823364",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Dimensions: 147.6 x 71.6 x 7.8 mm (5.81 x 2.82 x 0.31 in) Weight: 170 g (6.00 oz) Build: Glass front (Corning-made glass), glass back (Corning-made glass), aluminum frame IP68 dust/water resistant (up to 6m for 30 min) Apple Pay (Visa, MasterCard, AMEX certified) Display Type: Super Retina XDR OLED, HDR10, Dolby Vision, 1000 nits (typ), 2000 nits (HBM) Size: 6.1 inches, 91.7 cm2 (~86.8% screen-to-body ratio) Resolution: 1179 x 2556 pixels, 19.5:9 ratio (~460 ppi density) Protection: Ceramic Shield glass (2024 gen) Platform OS: iOS 18 Chipset: Apple A18 (3 nm) CPU: Hexa-core GPU: Apple GPU (5-core graphics) Memory Card slot: No Internal: 128GB 8GB RAM, NVMe Main Camera: Dual: 48 MP, f/1.6, 26mm (wide), 1/1.56\", 1.0µm, dual pixel PDAF, sensor-shift OIS, 12 MP, f/2.2, 13mm, 120˚ (ultrawide), 0.7µm, dual pixel PDAF Features: Dual-LED dual-tone flash, HDR (photo/panorama) Video: 4K@24/25/30/60fps, 1080p@25/30/60/120/240fps, HDR, Dolby Vision HDR (up to 60fps), stereo sound rec. Selfie camera: Single: 12 MP, f/1.9, 23mm (wide), 1/3.6\", PDAF SL 3D, (depth/biometrics sensor) Features: HDR, Dolby Vision HDR, 3D (spatial) audio, stereo sound rec. Video: 4K@24/25/30/60fps, 1080p@25/30/60/120fps, gyro-EIS Loudspeaker: Yes, with stereo speakers 3.5mm jack: No WLAN: Wi-Fi 802.11 a/b/g/n/ac/6/7, dual-band, hotspot Bluetooth: 5.3, A2DP, LE Positioning: GPS, GLONASS, GALILEO, BDS, QZSS NFC: Yes Radio: No USB: USB Type-C 2.0, DisplayPort Sensors: Face ID, accelerometer, gyro, proximity, compas",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Apple Mobile Phones menu tag",
+      "Mobile Phones"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://961souq.com/products/apple-iphone-16",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-01T00:20:36+00:00",
+   "sha256": "64a90c85fbdc0daa36999be14b737de0c10fb5eb0af39e391f2927605d294e20",
+   "product": {
+    "shop": "961Souq",
+    "shop_id": "souq_961",
+    "title": "Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq",
+    "url": "https://961souq.com/products/apple-iphone-16",
+    "vendor": "Apple",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:20:36+00:00",
+    "variants": [
+     {
+      "variant_id": "MYEV3-SD24-J",
+      "title": "Apple iPhone 16",
+      "options": {},
+      "price": "850.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "MYEV3-SD24-J",
+      "url": "https://961souq.com/products/apple-iphone-16"
+     }
+    ],
+    "description": "Apple iPhone 16 combines Apple Intelligence features, Camera Control and a refined design for photography and daily use."
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://shop.itworkslb.net/products/apple-iphone-16-friday",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T00:20:36+00:00",
+   "sha256": "7c7910450914a899815c102ee30571d698bd8e5d50d67bdc1e6fae4281b79745",
+   "excerpt": "Apple iPhone 16 black Friday | ITWorksSkip to content\nCART\n×\nLoading cart ...\nSEARCH\n×\nSearch\nStart typing to search…\nMENU\n×\nHomeAccountVisit\nShop by category\nDesktop PCs & SystemsGaming PCs, Business PCs, Mini PCs & more\nLaptopsGaming Laptops, Business Laptops, Ultrabooks & more\nPC ComponentsGraphics Cards, Processors, Motherboards & more\nMonitors & DisplaysGaming Monitors, Office Monitors, 4K Monitors & more\nPeripheralsKeyboards, Mice, Headsets & more\nPrinters, Office & POSLaser Printers, Inkjet Printers, Multifunction Printers & more\nNetworkingRouters, Mesh Wi-Fi, Switches & more\nStorageSSDs & NVMe, Hard Drives, External SSDs & more\nGaming & ConsolesConsoles, Video Games, Console Accessories & more\nMobile Devices & WearablesSmartphones, iPads, Android Tablets & more\nCCTV, Security & Smart DevicesIP Cameras, CCTV Cameras, DVR & NVR & more\nCameras & Creator GearDSLR Cameras, Mirrorless Cameras, Action Cameras & more\nAccessories & CablesLaptop Chargers, Laptop Bags & Sleeves, Docking Stations & more\nPower & BackupUPS, Surge Protectors, Power Banks & more\nSoftwareWindows, Microsoft Office, Antivirus & Security\nHome & Personal CareAir Purifiers & Humidifiers, Fans & Dehumidifiers, Desk Lamps & Lighting & more\nITWorksAll CategoriesPC BuilderIT Services\nAsk AI\nSearch/Sign in\nHome\n/\nMobiles, Tablets & Wearables\n/\nApple iPhone 16 black Friday\nApple\nApple iPhone 16 black Friday\nCall for availability\nColor\nWhitePink\nCall for availability\nWhatsApp us or call +961 79 003 102 for price ",
+   "quoted": []
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/apple-iphone-16-black-friday",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T00:20:36+00:00",
+   "sha256": "8b42310d1f2f0506064ae41faee2da007b44c44fbe87bac83295edec95ac82be",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "iPhone 16 price Lebanon, black Friday | IT Promax",
+    "url": "https://itpromax.store/en/p/apple-iphone-16-black-friday",
+    "vendor": "Apple",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:20:36+00:00",
+    "variants": [
+     {
+      "variant_id": "apple-iphone-16-1",
+      "title": "Apple iPhone 16 black Friday",
+      "options": {},
+      "price": "850.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "OutOfStock",
+      "sku": "apple-iphone-16-1",
+      "url": "https://itpromax.store/en/p/apple-iphone-16-black-friday",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Product Description. This Apple iPhone 16 is a brand new, sealed device in its original packaging. It is 100% original and has never been used or activated. Condition Details. • Condition: Brand New (Sealed) • Sealed – original packaging not opened. • Never used or activated. • No repairs or replacements. What You Will Receive. • Apple iPhone 16 device. • Original Apple box (sealed) • USB-C charging cable (original) • Documentation (manual, SIM tool) • Charger: Not included (as per Apple packaging) Important Information. • This is a 100% original Apple product (not refurbished or used) • Compatible with all networks in Lebanon. • Product images are for reference only. Availability Information. This Black Friday offer is available for in-store purchase only. Exchange & Warranty. • 1 Year Warranty. • Exchange only within 7 days (no refunds) • Exchange is accepted only if the product is defective or has a manufacturing issue. Full Specifications. Physical. Dimensions:6 × 71.6 × 7.80 mm. Weight: 170 g. Build: Aerospace-grade aluminum frame, Ceramic Shield front, Color-infused glass back. Durability: IP68 (up to 6m for 30 min) Color: White, Pink. Display. Type:1″ Super Retina XDR OLED. Resolution: 2556 × 1179 (~460 ppi) Features: 60Hz refresh rate, Dynamic Island, True Tone, HDR display. Brightness: 1,000 nits typical, 1,600 nits peak (HDR), 2,000 nits peak (outdoor) Performance. Chipset: Apple A18 (3 nm) CPU/GPU: 6‑core CPU (2 performance + 4 efficiency), 5‑core GPU. Cooling: Adv"
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://technodel.net/product/lynx-nvidia-geforce-gt-730-4gb-graphics-card-ddr3-directx-11-128-bit-vgadvi-dhdm",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-01T00:20:36+00:00",
+   "sha256": "c6e5b7ca9f72501afd48a625896dc2ba297fb38835214a152cd30b5624408d86",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "LYNX NVIDIA Geforce GT 730 4GB Graphics Card DDR3 DirectX 11 128 Bit",
+    "url": "https://technodel.net/product/lynx-nvidia-geforce-gt-730-4gb-graphics-card-ddr3-directx-11-128-bit-vgadvi-dhdm",
+    "vendor": "NVIDIA",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:20:36+00:00",
+    "variants": [
+     {
+      "variant_id": "AK-ZPTBDKJW",
+      "title": "LYNX NVIDIA Geforce GT 730 4GB Graphics Card DDR3 DirectX 11 128 Bit, VGA/DVI-D/HDMI, PCI Express 2.0 x 16",
+      "options": {},
+      "price": "53.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "AK-ZPTBDKJW",
+      "url": "https://technodel.net/product/lynx-nvidia-geforce-gt-730-4gb-graphics-card-ddr3-directx-11-128-bit-vgadvi-dhdm",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "LYNX NVIDIA Geforce GT 730 4GB Graphics Card DDR3 DirectX 11 128 Bit, VGA/DVI-D/HDMI, PCI Express 2.0 x 16 — specifications, price and availability at…"
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://istoreplus.me/products/apple-iphone-16-pro-max-black-titanium",
+   "shop_id": "istore_plus",
+   "observed_at": "2026-12-01T00:20:36+00:00",
+   "sha256": "5ff65851fae9db0e9582d8b345e1ded4f48589eac306154160b933c9a7e09b9e",
+   "product": {
+    "shop": "iStore Plus",
+    "shop_id": "istore_plus",
+    "title": "Apple iPhone 16 Pro Max Black Titanium",
+    "url": "https://istoreplus.me/products/apple-iphone-16-pro-max-black-titanium",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-01T00:20:36+00:00",
+    "variants": [
+     {
+      "variant_id": "46273245937879",
+      "title": "256GB",
+      "options": {
+       "Storage": "256GB"
+      },
+      "price": "1375.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MYWV3QN/A",
+      "url": "https://istoreplus.me/products/apple-iphone-16-pro-max-black-titanium?variant=46273245937879"
+     },
+     {
+      "variant_id": "46273245970647",
+      "title": "512GB",
+      "options": {
+       "Storage": "512GB"
+      },
+      "price": "1630.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MYX03QN/A",
+      "url": "https://istoreplus.me/products/apple-iphone-16-pro-max-black-titanium?variant=46273245970647"
+     },
+     {
+      "variant_id": "46273246003415",
+      "title": "1TB",
+      "options": {
+       "Storage": "1TB"
+      },
+      "price": "1630.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MYX43QN/A",
+      "url": "https://istoreplus.me/products/apple-iphone-16-pro-max-black-titanium?variant=46273246003415"
+     }
+    ],
+    "description": "Apple iPhone 16 Pro Max Black Titanium The Apple iPhone 16 Pro Max Black Titanium represents the pinnacle of design, power, and performance. Built with an ultra-strong, lightweight Black Titanium frame, this latest flagship iPhone combines elegance and durability. Packed with cutting-edge technology, the iPhone 16 Pro Max features Apple’s most advanced display, camera system, and processing power to date, redefining what’s possible on a smartphone. Stunning 6.9-Inch ProMotion Display Experience visuals like never before on the 6.9-inch OLED ProMotion display, offering enhanced brightness, vibrant colors, and an incredibly smooth refresh rate. With ProMotion technology, the screen adapts dynamically to different activities, enhancing fluidity for everything from gaming to reading. A17 Pro Chip for Ultimate Power and Efficiency Powered by Apple’s A17 Pro chip, the iPhone 16 Pro Max delivers unparalleled speed and efficiency, handling intensive tasks with ease. Whether it’s 3D gaming, multitasking, or editing photos and videos, this processor sets a new standard for mobile performance while maximizing battery life. Pro Camera System with Advanced Photonic Engine Capture breathtaking photos and videos with the iPhone 16 Pro Max’s Pro Camera system, featuring a 48MP main sensor, ultra-wide, and telephoto lenses for professional-grade photography. The Advanced Photonic Engine and new software capabilities improve low-light performance, color accuracy, and detail, making every shot ",
+    "extra": {
+     "tags": [
+      "Apple",
+      "iPhone",
+      "Smart Phone"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://mtstorelb.com/product/doogee-u11-vip-edition-tablet-16128",
+   "shop_id": "mt_store_xiaomi",
+   "observed_at": "2026-12-01T00:20:37+00:00",
+   "sha256": "95ca64c6a888ed9ee56b42ff658ce102b5e7c2312c81764ae6d031bd260e6afd",
+   "product": {
+    "shop": "MT Store (Xiaomi)",
+    "shop_id": "mt_store_xiaomi",
+    "title": "Doogee U11 VIP Edition Tablet 16/128 | Buy in Lebanon | MT Store Lebanon",
+    "url": "https://mtstorelb.com/product/doogee-u11-vip-edition-tablet-16128",
+    "vendor": "MT Store",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:20:37+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "Doogee U11 VIP Edition Tablet 16/128",
+      "options": {},
+      "price": "135.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://mtstorelb.com/product/doogee-u11-vip-edition-tablet-16128"
+     }
+    ],
+    "description": "• RAM: 4GB actual physical RAM (plus 12GB virtual extension). • Storage: 128GB built-in storage. • Screen: 11-inch HD IPS display with a 90Hz refresh rate. • Battery: 8,580 mAh capacity. Accessories included : • Leather protective case • Wireless Bluetooth keyboard • Wireless Bluetooth mouse • Stylus pen • Tempered glass screen protector"
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://beytech.com.lb/product/samsung-tab-a11-11-wifi-128-6-gb-256-gb-8-gb-os-android-16-with-one-ui-8/",
+   "shop_id": "beytech",
+   "observed_at": "2026-12-01T00:20:37+00:00",
+   "sha256": "506547c11a27fcd211bd3690b083699d371c23b2280ad5b29e9178d2c40db67f",
+   "product": {
+    "shop": "Beytech",
+    "shop_id": "beytech",
+    "title": "Samsung Tab A11+ 11″ WIFI |   128-6 GB | 256 GB 8 GB | OS :Android 16 with One UI 8",
+    "url": "https://beytech.com.lb/product/samsung-tab-a11-11-wifi-128-6-gb-256-gb-8-gb-os-android-16-with-one-ui-8/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T00:20:37+00:00",
+    "variants": [
+     {
+      "variant_id": "148581",
+      "title": "Color: Grey, Memory | Ram: 128 GB – 6 GB",
+      "options": {
+       "Color": "grey",
+       "Memory | Ram": "128-gb-6-gb"
+      },
+      "price": "235.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In stock",
+      "sku": "Samsung Tab A11+ 11&#8243; wifi | 128-6 GB G-7",
+      "url": "https://beytech.com.lb/product/samsung-tab-a11-11-wifi-128-6-gb-256-gb-8-gb-os-android-16-with-one-ui-8/?attribute_pa_color=grey&attribute_pa_memory-ram=128-gb-6-gb"
+     },
+     {
+      "variant_id": "148582",
+      "title": "Color: Grey, Memory | Ram: 256 GB – 8 GB",
+      "options": {
+       "Color": "grey",
+       "Memory | Ram": "256-gb-8-gb"
+      },
+      "price": "295.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In stock",
+      "sku": "Samsung Tab A11+ 11&#8243; wifi | 256 G-1",
+      "url": "https://beytech.com.lb/product/samsung-tab-a11-11-wifi-128-6-gb-256-gb-8-gb-os-android-16-with-one-ui-8/?attribute_pa_color=grey&attribute_pa_memory-ram=256-gb-8-gb"
+     },
+     {
+      "variant_id": "148583",
+      "title": "Color: Silver, Memory | Ram: 128 GB – 6 GB",
+      "options": {
+       "Color": "silver",
+       "Memory | Ram": "128-gb-6-gb"
+      },
+      "price": "235.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In stock",
+      "sku": "Samsung Tab A11+ 11&#8243; wifi | 128-6 GB S-7",
+      "url": "https://beytech.com.lb/product/samsung-tab-a11-11-wifi-128-6-gb-256-gb-8-gb-os-android-16-with-one-ui-8/?attribute_pa_color=silver&attribute_pa_memory-ram=128-gb-6-gb"
+     },
+     {
+      "variant_id": "148584",
+      "title": "Color: Silver, Memory | Ram: 256 GB – 8 GB",
+      "options": {
+       "Color": "silver",
+       "Memory | Ram": "256-gb-8-gb"
+      },
+      "price": "295.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "In stock",
+      "sku": "Samsung Tab A11+ 11&#8243; wifi | 256 S-1",
+      "url": "https://beytech.com.lb/product/samsung-tab-a11-11-wifi-128-6-gb-256-gb-8-gb-os-android-16-with-one-ui-8/?attribute_pa_color=silver&attribute_pa_memory-ram=256-gb-8-gb"
+     }
+    ],
+    "description": "Samsung Tab A11+ 11″ wifi | 128-6 GB | 256 GB 8 GB",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Samsung"
+      ],
+      "Color": [
+       "Grey",
+       "Silver"
+      ],
+      "Memory | Ram": [
+       "128 GB - 6 GB",
+       "256 GB - 8 GB"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "T2",
+   "kind": "page",
+   "url": "https://shop.itworkslb.net/products/apple-iphone-16-friday",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T00:20:48+00:00",
+   "sha256": "a16e24996f67aa1fd72054e42e36818a4a9f712e41b67ca474c1966e5a5c739b",
+   "excerpt": "Apple iPhone 16 black Friday | ITWorksSkip to content\nCART\n×\nLoading cart ...\nSEARCH\n×\nSearch\nStart typing to search…\nMENU\n×\nHomeAccountVisit\nShop by category\nDesktop PCs & SystemsGaming PCs, Business PCs, Mini PCs & more\nLaptopsGaming Laptops, Business Laptops, Ultrabooks & more\nPC ComponentsGraphics Cards, Processors, Motherboards & more\nMonitors & DisplaysGaming Monitors, Office Monitors, 4K Monitors & more\nPeripheralsKeyboards, Mice, Headsets & more\nPrinters, Office & POSLaser Printers, Inkjet Printers, Multifunction Printers & more\nNetworkingRouters, Mesh Wi-Fi, Switches & more\nStorageSSDs & NVMe, Hard Drives, External SSDs & more\nGaming & ConsolesConsoles, Video Games, Console Accessories & more\nMobile Devices & WearablesSmartphones, iPads, Android Tablets & more\nCCTV, Security & Smart DevicesIP Cameras, CCTV Cameras, DVR & NVR & more\nCameras & Creator GearDSLR Cameras, Mirrorless Cameras, Action Cameras & more\nAccessories & CablesLaptop Chargers, Laptop Bags & Sleeves, Docking Stations & more\nPower & BackupUPS, Surge Protectors, Power Banks & more\nSoftwareWindows, Microsoft Office, Antivirus & Security\nHome & Personal CareAir Purifiers & Humidifiers, Fans & Dehumidifiers, Desk Lamps & Lighting & more\nITWorksAll CategoriesPC BuilderIT Services\nAsk AI\nSearch/Sign in\nHome\n/\nMobiles, Tablets & Wearables\n/\nApple iPhone 16 black Friday\nApple\nApple iPhone 16 black Friday\nCall for availability\nColor\nWhitePink\nCall for availability\nWhatsApp us or call +961 79 003 102 for price ",
+   "quoted": []
+  },
+  {
+   "obs": "T3",
+   "kind": "page",
+   "url": "https://961souq.com/products/apple-iphone-16",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-01T00:20:48+00:00",
+   "sha256": "5ce0a90c1f7ece95f794fcec195fb8f6e18f829b7b0daf20e63b14da9e27fdbc",
+   "excerpt": "Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq\nView our locations\nFollow us\nShop categories\nSearch for MacBooks\n/\n0\nApple iPhone 16\n961 Sidekick\nAsk about this deviceGet the detail that matters.\nSpecifications, fit, delivery, and warranty—without the hunt.\nAsk Sidekick →\n$850.00\nQuantity\n-1+\nSubtotal: $850.00\nColor: Black\n✓\nAdd to cart\nAdd to wishlist\nVendor: Apple\nSKU: MYEV3-SD24-J\nAvailability: Check for availability.\nProduct Type: Mobile Phones\n✓\nProduct Authenticity\nEvery product sold by 961 Souq is sourced from trusted suppliers and verified before dispatch. We only list genuine items with clear product details, warranty information, and after-sales support.\nProduct images are for reference only. The actual item may differ in appearance & colour. Please refer to the product code, SKU, and description from manufacturer website for accurate specifications.\nPair it with\niPhone CoversiPhone ChargersiPhone Charging StationsiPhone Screen & Camera ProtectorsiPhone Holders\nDescriptionShipping & ExchangeWarranty\nQuick read\n961 SidekickJust the useful details.\nReduce the full description to a clear, concise read.\nQuick read →\nThe First iPhone Powered by Apple Intelligence\nIntroducing the iPhone 16, designed with Apple Intelligence for a more personal, private, and powerful experience. This cutting-edge smartphone brings a host of innovative features to enhance your daily life.\nEffortless Camera Control\nCapture stunning photos and videos effortlessly with Camera Control. Adju",
+   "quoted": [
+    {
+     "quote": "Color: Black",
+     "found": true
+    }
+   ]
+  },
+  {
+   "obs": "T4",
+   "kind": "page",
+   "url": "https://shop.itworkslb.net/products/apple-iphone-16-friday",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T00:20:48+00:00",
+   "sha256": "44af0da5066c6884ef3a746c7d4bd7f228f0a86d0a53a9330388502d63a0fadb",
+   "excerpt": "Apple iPhone 16 black Friday | ITWorksSkip to content\nCART\n×\nLoading cart ...\nSEARCH\n×\nSearch\nStart typing to search…\nMENU\n×\nHomeAccountVisit\nShop by category\nDesktop PCs & SystemsGaming PCs, Business PCs, Mini PCs & more\nLaptopsGaming Laptops, Business Laptops, Ultrabooks & more\nPC ComponentsGraphics Cards, Processors, Motherboards & more\nMonitors & DisplaysGaming Monitors, Office Monitors, 4K Monitors & more\nPeripheralsKeyboards, Mice, Headsets & more\nPrinters, Office & POSLaser Printers, Inkjet Printers, Multifunction Printers & more\nNetworkingRouters, Mesh Wi-Fi, Switches & more\nStorageSSDs & NVMe, Hard Drives, External SSDs & more\nGaming & ConsolesConsoles, Video Games, Console Accessories & more\nMobile Devices & WearablesSmartphones, iPads, Android Tablets & more\nCCTV, Security & Smart DevicesIP Cameras, CCTV Cameras, DVR & NVR & more\nCameras & Creator GearDSLR Cameras, Mirrorless Cameras, Action Cameras & more\nAccessories & CablesLaptop Chargers, Laptop Bags & Sleeves, Docking Stations & more\nPower & BackupUPS, Surge Protectors, Power Banks & more\nSoftwareWindows, Microsoft Office, Antivirus & Security\nHome & Personal CareAir Purifiers & Humidifiers, Fans & Dehumidifiers, Desk Lamps & Lighting & more\nITWorksAll CategoriesPC BuilderIT Services\nAsk AI\nSearch/Sign in\nHome\n/\nMobiles, Tablets & Wearables\n/\nApple iPhone 16 black Friday\nApple\nApple iPhone 16 black Friday\nCall for availability\nColor\nWhitePink\nCall for availability\nWhatsApp us or call +961 79 003 102 for price ",
+   "quoted": []
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://techzone.com.lb/product/iphone-16/?attribute_pa_color=black&attribute_pa_phone-storage=2-5-6-g-b",
+   "shop_id": "tech_zone",
+   "observed_at": "2026-12-01T00:20:50+00:00",
+   "sha256": "641b3d26f0f02d6b4849662ab3cbefe411862f7ea0448d95670234ee827209ec",
+   "product": {
+    "shop": "Tech Zone",
+    "shop_id": "tech_zone",
+    "title": "iPhone 16",
+    "url": "https://techzone.com.lb/product/iphone-16/?attribute_pa_color=black&attribute_pa_phone-storage=2-5-6-g-b",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T00:20:50+00:00",
+    "variants": [
+     {
+      "variant_id": "32419",
+      "title": "Color: Black, Phone Storage: 256 GB",
+      "options": {
+       "variation": "Color: Black, Phone Storage: 256 GB"
+      },
+      "price": null,
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://techzone.com.lb/product/iphone-16/?attribute_pa_color=black&attribute_pa_phone-storage=2-5-6-g-b"
+     }
+    ],
+    "description": ""
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://beirutic.com/product/apple-iphone-16-128-gb/",
+   "shop_id": "beirutic",
+   "observed_at": "2026-12-01T00:20:50+00:00",
+   "sha256": "98a49adc2826ea69a8b813b7b2dbc1ca15cb5472450ae895e1a81119e1e7bf0e",
+   "product": {
+    "shop": "Beirutic",
+    "shop_id": "beirutic",
+    "title": "Apple iPhone 16 – 128 GB",
+    "url": "https://beirutic.com/product/apple-iphone-16-128-gb/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-01T00:20:50+00:00",
+    "variants": [
+     {
+      "variant_id": "5333",
+      "title": "Apple iPhone 16 – 128 GB",
+      "options": {},
+      "price": "920.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://beirutic.com/product/apple-iphone-16-128-gb/"
+     }
+    ],
+    "description": "Body: Dimensions: 147.6 x 71.6 x 7.8 mm (5.81 x 2.82 x 0.31 in)\nWeight: 170 g (6.00 oz)\nBuild: Glass front (Corning-made glass), glass back (Corning-made glass), aluminum frame\nSIM: Nano-SIM and eSIM – International\nDual eSIM with multiple numbers – USA\nDual SIM (Nano-SIM, dual stand-by) – China\nIP68 dust/water resistant (up to 6m for 30 min)\nApple Pay (Visa, MasterCard, AMEX certified)\nDisplay: Type: Super Retina XDR OLED, HDR10, Dolby Vision, 1000 nits (typ), 2000 nits (HBM)\nSize: 6.1 inches, 91.7 cm2 (~86.8% screen-to-body ratio)\nResolution: 1179 x 2556 pixels, 19.5:9 ratio (~460 ppi density)\nProtection: Ceramic Shield glass (2024 gen)\nPlatform: OS: iOS 18, upgradable to iOS 18.1\nChipset: Apple A18 (3 nm)\nCPU: Hexa-core (2×4.04 GHz + 4×2.20 GHz)\nGPU: Apple GPU (5-core graphics)\nMemory: Card slot: No\nInternal: 128GB 8GB RAM, 256GB 8GB RAM, 512GB 8GB RAM\nNVMe\nMain Camera: Dual: 48 MP, f/1.6, 26mm (wide), 1/1.56″, 1.0µm, dual pixel PDAF, sensor-shift OIS\n12 MP, f/2.2, 13mm, 120˚ (ultrawide), 0.7µm, dual pixel PDAF\nFeatures: Dual-LED dual-tone flash, HDR (photo/panorama)\nVideo: 4K@24/25/30/60fps, 1080p@25/30/60/120/240fps, HDR, Dolby Vision HDR (up to 60fps), stereo sound rec.\nSelfie Camera: Single: 12 MP, f/1.9, 23mm (wide), 1/3.6″, PDAF\nSL 3D, (depth/biometrics sensor)\nFeatures: HDR, Dolby Vision HDR, 3D (spatial) audio, stereo sound rec.\nVideo: 4K@24/25/30/60fps, 1080p@25/30/60/120fps, gyro-EIS\nSound: Loudspeaker: Yes, with stereo speakers\n3.5mm jack: No\nComms: WLAN: Wi-Fi "
+   }
+  },
+  {
+   "obs": "P10",
+   "kind": "product",
+   "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T00:20:58+00:00",
+   "sha256": "da9cf0cb9e176fe0c939556bb40ee978f0f19186719653d81b9c42cac9cd83f0",
+   "product": {
+    "shop": "ITWorks Lebanon",
+    "shop_id": "itworks",
+    "title": "Apple iPhone 16 - Tech+ Warranty | ITWorks Lebanon",
+    "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty",
+    "vendor": "Apple",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:20:58+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "Apple iPhone 16 - Tech+ Warranty",
+      "options": {},
+      "price": "830.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "This Apple iPhone 16 is a brand new, sealed device in its original packaging. It is 100% original and has never been used or activated. Condition Details • Condition: Brand New (Sealed) • Sealed – original packaging not opened • Never used or activated • No repairs or replacements What You Will Receive • Apple iPhone 16 device • Original Apple box (sealed) • USB-C charging cable (original) • Documentation (manual, SIM tool) • Charger: Not included (as per Apple packaging) Important Information • This is a 100% original Apple product (not refurbished or used) • Compatible with all networks in Lebanon • Product images are for reference only Delivery Information • Estimated delivery time: 1–3 business days Exchange & Warranty • 1 Year Warranty on the Screen and Back • Exchange only within 7 days (no refunds) • Exchange is accepted only if the product is defective or has a manufacturing issue Full Specifications Physical Dimensions: 6 × 71.6 × 7.80 mm Weight: 170 g Build: Aerospace-grade aluminum frame, Ceramic Shield front, Color-infused glass back Durability: IP68 (up to 6m for 30 min) Colors: Black, White, Teal Display Type: 1″ Super Retina XDR OLED Resolution: 2556 × 1179 (~460 ppi) Features: 60Hz refresh rate, Dynamic Island, True Tone, HDR display Brightness: 1,000 nits typical, 1,600 nits peak (HDR), 2,000 nits peak (outdoor) Performance Chipset: Apple A18 (3 nm) CPU/GPU: 6‑core CPU (2 performance + 4 efficiency), 5‑core GPU Cooling: Advanced graphite thermal management RA"
+   }
+  },
+  {
+   "obs": "P11",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/apple-iphone-16-128gb",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-01T00:20:58+00:00",
+   "sha256": "de71da6dad29d4cadadecc966b1dde040201df8b9aea797209d2914799a7c25a",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "iPhone 16 128GB Price Lebanon | Apple iPhone 16 | IT Promax",
+    "url": "https://itpromax.store/en/p/apple-iphone-16-128gb",
+    "vendor": "Apple",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:20:58+00:00",
+    "variants": [
+     {
+      "variant_id": "2000000140858",
+      "title": "Apple iPhone 16 128GB",
+      "options": {},
+      "price": "820.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "OutOfStock",
+      "sku": "2000000140858",
+      "url": "https://itpromax.store/en/p/apple-iphone-16-128gb",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "The Apple iPhone 16 128GB is a smartphone with a 6.1-inch Super Retina XDR OLED display supporting HDR10 and Dolby Vision, rated at 1000 nits (typical) and 2000 nits (HBM). It runs iOS 18.5 and is powered by the Apple A18 chip (3 nm) with 128GB of storage. It has a dual main camera system of 48MP + 12MP and a 12MP selfie camera, and comes with a 1 year warranty. Also searched as: آيفون ١٦ ١٢٨ جيجابايت, iphone 16 128gb, ayfon 16"
+   }
+  },
+  {
+   "obs": "T5",
+   "kind": "page",
+   "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T00:21:04+00:00",
+   "sha256": "1e23720be051be7bd6f279aa47d12ca5c80fbcc8563b8c3f3e252b54b488ae3e",
+   "excerpt": "Apple iPhone 16 - Tech+ Warranty | ITWorks LebanonSkip to content\nCART\n×\nLoading cart ...\nSEARCH\n×\nSearch\nStart typing to search…\nMENU\n×\nHomeAccountVisit\nShop by category\nDesktop PCs & SystemsGaming PCs, Business PCs, Mini PCs & more\nLaptopsGaming Laptops, Business Laptops, Ultrabooks & more\nPC ComponentsGraphics Cards, Processors, Motherboards & more\nMonitors & DisplaysGaming Monitors, Office Monitors, 4K Monitors & more\nPeripheralsKeyboards, Mice, Headsets & more\nPrinters, Office & POSLaser Printers, Inkjet Printers, Multifunction Printers & more\nNetworkingRouters, Mesh Wi-Fi, Switches & more\nStorageSSDs & NVMe, Hard Drives, External SSDs & more\nGaming & ConsolesConsoles, Video Games, Console Accessories & more\nMobile Devices & WearablesSmartphones, iPads, Android Tablets & more\nCCTV, Security & Smart DevicesIP Cameras, CCTV Cameras, DVR & NVR & more\nCameras & Creator GearDSLR Cameras, Mirrorless Cameras, Action Cameras & more\nAccessories & CablesLaptop Chargers, Laptop Bags & Sleeves, Docking Stations & more\nPower & BackupUPS, Surge Protectors, Power Banks & more\nSoftwareWindows, Microsoft Office, Antivirus & Security\nHome & Personal CareAir Purifiers & Humidifiers, Fans & Dehumidifiers, Desk Lamps & Lighting & more\nITWorksAll CategoriesPC BuilderIT Services\nAsk AI\nSearch/Sign in\nHome\n/\nMobiles, Tablets & Wearables\n/\nApple iPhone 16 - Tech+ Warranty\nApple\nApple iPhone 16 - Tech+ Warranty\n$830.00\nColor\nBlackWhiteTeal\nQuantity\n−1+\nAdd to Cart\nDescription\nThis Apple iPhone 16",
+   "quoted": [
+    {
+     "quote": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty?Color=Black",
+     "found": false
+    }
+   ]
+  },
+  {
+   "obs": "P12",
+   "kind": "product",
+   "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty?Color=Black",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T00:21:11+00:00",
+   "sha256": "5d0d9e8c7467738ce72a5f13cde061ddbe245cc1184109d486824a68c83a519d",
+   "product": {
+    "shop": "ITWorks Lebanon",
+    "shop_id": "itworks",
+    "title": "Apple iPhone 16 - Tech+ Warranty | ITWorks Lebanon",
+    "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty?Color=Black",
+    "vendor": "Apple",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-01T00:21:11+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "Apple iPhone 16 - Tech+ Warranty",
+      "options": {},
+      "price": "830.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "This Apple iPhone 16 is a brand new, sealed device in its original packaging. It is 100% original and has never been used or activated. Condition Details • Condition: Brand New (Sealed) • Sealed – original packaging not opened • Never used or activated • No repairs or replacements What You Will Receive • Apple iPhone 16 device • Original Apple box (sealed) • USB-C charging cable (original) • Documentation (manual, SIM tool) • Charger: Not included (as per Apple packaging) Important Information • This is a 100% original Apple product (not refurbished or used) • Compatible with all networks in Lebanon • Product images are for reference only Delivery Information • Estimated delivery time: 1–3 business days Exchange & Warranty • 1 Year Warranty on the Screen and Back • Exchange only within 7 days (no refunds) • Exchange is accepted only if the product is defective or has a manufacturing issue Full Specifications Physical Dimensions: 6 × 71.6 × 7.80 mm Weight: 170 g Build: Aerospace-grade aluminum frame, Ceramic Shield front, Color-infused glass back Durability: IP68 (up to 6m for 30 min) Colors: Black, White, Teal Display Type: 1″ Super Retina XDR OLED Resolution: 2556 × 1179 (~460 ppi) Features: 60Hz refresh rate, Dynamic Island, True Tone, HDR display Brightness: 1,000 nits typical, 1,600 nits peak (HDR), 2,000 nits peak (outdoor) Performance Chipset: Apple A18 (3 nm) CPU/GPU: 6‑core CPU (2 performance + 4 efficiency), 5‑core GPU Cooling: Advanced graphite thermal management RA"
+   }
+  },
+  {
+   "obs": "T6",
+   "kind": "page",
+   "url": "https://shop.itworkslb.net/products/apple-iphone-16-tech-warranty?Color=Black",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-01T00:21:11+00:00",
+   "sha256": "2b3c0c1f99d433c05c80ff691a11a671176a72a94465e5d6fc73f56e960daa54",
+   "excerpt": "Apple iPhone 16 - Tech+ Warranty | ITWorks LebanonSkip to content\nCART\n×\nLoading cart ...\nSEARCH\n×\nSearch\nStart typing to search…\nMENU\n×\nHomeAccountVisit\nShop by category\nDesktop PCs & SystemsGaming PCs, Business PCs, Mini PCs & more\nLaptopsGaming Laptops, Business Laptops, Ultrabooks & more\nPC ComponentsGraphics Cards, Processors, Motherboards & more\nMonitors & DisplaysGaming Monitors, Office Monitors, 4K Monitors & more\nPeripheralsKeyboards, Mice, Headsets & more\nPrinters, Office & POSLaser Printers, Inkjet Printers, Multifunction Printers & more\nNetworkingRouters, Mesh Wi-Fi, Switches & more\nStorageSSDs & NVMe, Hard Drives, External SSDs & more\nGaming & ConsolesConsoles, Video Games, Console Accessories & more\nMobile Devices & WearablesSmartphones, iPads, Android Tablets & more\nCCTV, Security & Smart DevicesIP Cameras, CCTV Cameras, DVR & NVR & more\nCameras & Creator GearDSLR Cameras, Mirrorless Cameras, Action Cameras & more\nAccessories & CablesLaptop Chargers, Laptop Bags & Sleeves, Docking Stations & more\nPower & BackupUPS, Surge Protectors, Power Banks & more\nSoftwareWindows, Microsoft Office, Antivirus & Security\nHome & Personal CareAir Purifiers & Humidifiers, Fans & Dehumidifiers, Desk Lamps & Lighting & more\nITWorksAll CategoriesPC BuilderIT Services\nAsk AI\nSearch/Sign in\nHome\n/\nMobiles, Tablets & Wearables\n/\nApple iPhone 16 - Tech+ Warranty\nApple\nApple iPhone 16 - Tech+ Warranty\n$830.00\nColor\nBlackWhiteTeal\nQuantity\n−1+\nAdd to Cart\nDescription\nThis Apple iPhone 16",
+   "quoted": [
+    {
+     "quote": "Storage: 128 GB / 256 GB / 512 GB",
+     "found": true
+    }
+   ]
+  }
+ ],
+ "searches": [
+  {
+   "query": "iPhone 16 128GB Black",
+   "seconds": 1.07,
+   "local_s": 0.88,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.05
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 16 128GB Black",
+     "price": "1168.83",
+     "url": "https://istyle.com.lb/products/iphone-16-mye73zd-a"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+     "price": "840.00",
+     "url": "https://mobileleb.com/products/apple-iphone-16-128gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Apple iPhone 16 128GB Active",
+     "price": "720.00",
+     "url": "https://najemstarcall.com/product/apple-iphone-16-128gb-active/"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq",
+     "price": "850.00",
+     "url": "https://961souq.com/products/apple-iphone-16"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPhone 16 – 128 GB",
+     "price": "920.00",
+     "url": "https://beirutic.com/product/apple-iphone-16-128-gb/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple iPhone 16 Plus 128GB (Open Box)",
+     "price": "704.00",
+     "url": "https://technodel.net/product/apple-iphone-16-plus-128gb-open-box"
+    },
+    {
+     "shop": "itpromax",
+     "title": "iPhone 16 128GB Price Lebanon | Apple iPhone 16 | IT Promax",
+     "price": "820.00",
+     "url": "https://itpromax.store/en/p/apple-iphone-16-128gb"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple iPhone 16 Pro Black Titanium",
+     "price": "1160.00",
+     "url": "https://istoreplus.me/products/apple-iphone-16-pro-black-titanium"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple |  iPhone 16 Pro",
+     "price": "1199.00",
+     "url": "https://beytech.com.lb/product/apple-iphone-16-pro/"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "USED iPhone14 128GB Black",
+     "price": null,
+     "url": "https://techzone.com.lb/product/iphone-14-128gb-used-black/"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "used iphone 16 series phones",
+     "price": "550.00",
+     "url": "https://classic-phones.com/products/used-iphone-16-series"
+    },
+    {
+     "shop": "m2",
+     "title": "Apple iPhone 16 Pro – Apple Intelligence",
+     "price": "1090.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/iphone/apple-iphone-16-pro-apple-intelligence/"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPhone 16 black Friday | ITWorks",
+     "price": "777.00",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-friday"
+    },
+    {
+     "shop": "karizma",
+     "title": "iPhone 16 Pro Max 1Tb",
+     "price": "1770.00",
+     "url": "https://karizmamegastore.com/products/iphone-16-pro-max"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Iphone 13 / 128GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "350.00",
+     "url": "https://mtstorelb.com/product/iphone-13-128gb"
+    }
+   ]
+  },
+  {
+   "query": "iPhone 16 Black",
+   "seconds": 1.18,
+   "local_s": 0.85,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.13
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "itworks",
+     "title": "Apple iPhone 16 black Friday | ITWorks",
+     "price": "777.00",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-friday"
+    },
+    {
+     "shop": "itpromax",
+     "title": "iPhone 16 price Lebanon, black Friday | IT Promax",
+     "price": "850.00",
+     "url": "https://itpromax.store/en/p/apple-iphone-16-black-friday"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple iPhone 16 Pro Max Black Titanium",
+     "price": "1375.00",
+     "url": "https://istoreplus.me/products/apple-iphone-16-pro-max-black-titanium"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 16 128GB Black",
+     "price": "1168.83",
+     "url": "https://istyle.com.lb/products/iphone-16-mye73zd-a"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+     "price": "840.00",
+     "url": "https://mobileleb.com/products/apple-iphone-16-128gb"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "iPhone 16",
+     "price": null,
+     "url": "https://techzone.com.lb/product/iphone-16/"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple |  iPhone 16 Pro",
+     "price": "1199.00",
+     "url": "https://beytech.com.lb/product/apple-iphone-16-pro/"
+    },
+    {
+     "shop": "karizma",
+     "title": "iPhone 16 Pro Max 1Tb",
+     "price": "1770.00",
+     "url": "https://karizmamegastore.com/products/iphone-16-pro-max"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Apple iPhone 16 128GB Active",
+     "price": "720.00",
+     "url": "https://najemstarcall.com/product/apple-iphone-16-128gb-active/"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "GREEN LION 3D MATTE CLEAR PROTECTION IPHONE 14 CODE I(20)[16]",
+     "price": "10.00",
+     "url": "https://classic-phones.com/products/green-lion-3d-matte-clear-protection-iphone-14-code-i2016"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq",
+     "price": "850.00",
+     "url": "https://961souq.com/products/apple-iphone-16"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPhone 16 – 128 GB",
+     "price": "920.00",
+     "url": "https://beirutic.com/product/apple-iphone-16-128-gb/"
+    },
+    {
+     "shop": "as_store",
+     "title": "Green Lion 4 In 1 Protection Pack iPhone 16 Pro - Clear | AS Store",
+     "price": "25.00",
+     "url": "https://store.as.com.lb/product/green-lion-4-in-1-protection-pack-iphone-16-pro-clear"
+    },
+    {
+     "shop": "m2",
+     "title": "Apple iPhone 16 Pro – Apple Intelligence",
+     "price": "1090.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/iphone/apple-iphone-16-pro-apple-intelligence/"
+    },
+    {
+     "shop": "technodel",
+     "title": "PITAKA iPhone 16 Pro Ultra",
+     "price": "64.90",
+     "url": "https://technodel.net/product/pitaka-iphone-16-pro-ultra"
+    }
+   ]
+  },
+  {
+   "query": "iPhone 16 128",
+   "seconds": 1.39,
+   "local_s": 0.78,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.29
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "itpromax",
+     "title": "iPhone 16 Plus 128GB Lebanon | Apple iPhone 16 Plus | IT Promax",
+     "price": "965.00",
+     "url": "https://itpromax.store/en/p/apple-iphone-16-plus-128gb"
+    },
+    {
+     "shop": "itpromax",
+     "title": "iPhone 16 Pro 256GB Lebanon | Apple iPhone 16 Pro | IT Promax",
+     "price": "1075.00",
+     "url": "https://itpromax.store/en/p/apple-iphone-16-pro-256gb"
+    },
+    {
+     "shop": "technodel",
+     "title": "LYNX NVIDIA Geforce GT 730 4GB Graphics Card DDR3 DirectX 11 128 Bit, VGA/DVI-D/",
+     "price": "53.00",
+     "url": "https://technodel.net/product/lynx-nvidia-geforce-gt-730-4gb-graphics-card-ddr3-directx-11-128-bit-vgadvi-dhdm"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Doogee U11 VIP Edition Tablet 16/128 | Buy in Lebanon | MT Store Lebanon",
+     "price": "135.00",
+     "url": "https://mtstorelb.com/product/doogee-u11-vip-edition-tablet-16128"
+    },
+    {
+     "shop": "beytech",
+     "title": "Samsung Tab A11+ 11″ WIFI |   128-6 GB | 256 GB 8 GB | OS :Android 16 with One U",
+     "price": "235.00",
+     "url": "https://beytech.com.lb/product/samsung-tab-a11-11-wifi-128-6-gb-256-gb-8-gb-os-android-16-with-one-ui-8/"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "GREEN LION 3D MATTE CLEAR PROTECTION IPHONE 14 CODE I(20)[16]",
+     "price": "10.00",
+     "url": "https://classic-phones.com/products/green-lion-3d-matte-clear-protection-iphone-14-code-i2016"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPhone 16 black Friday | ITWorks",
+     "price": "777.00",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16-friday"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+     "price": "840.00",
+     "url": "https://mobileleb.com/products/apple-iphone-16-128gb"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq",
+     "price": "850.00",
+     "url": "https://961souq.com/products/apple-iphone-16"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPhone 16 – 128 GB",
+     "price": "920.00",
+     "url": "https://beirutic.com/product/apple-iphone-16-128-gb/"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "iPhone 16",
+     "price": null,
+     "url": "https://techzone.com.lb/product/iphone-16/"
+    },
+    {
+     "shop": "as_store",
+     "title": "Green Lion 4 In 1 Protection Pack iPhone 16 Pro - Clear | AS Store",
+     "price": "25.00",
+     "url": "https://store.as.com.lb/product/green-lion-4-in-1-protection-pack-iphone-16-pro-clear"
+    },
+    {
+     "shop": "m2",
+     "title": "Apple iPhone 16 Pro – Apple Intelligence",
+     "price": "1090.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/iphone/apple-iphone-16-pro-apple-intelligence/"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple iPhone 16 Pro Max Natural Titanium",
+     "price": "1375.00",
+     "url": "https://istoreplus.me/products/apple-iphone-16-pro-max-natural-titanium"
+    },
+    {
+     "shop": "karizma",
+     "title": "iPhone 16 Pro Max 1Tb",
+     "price": "1770.00",
+     "url": "https://karizmamegastore.com/products/iphone-16-pro-max"
+    }
+   ]
+  },
+  {
+   "query": "MYE73",
+   "seconds": 1.71,
+   "local_s": 0.47,
+   "slowest_live": [
+    [
+     "phonefinity",
+     1.32
+    ]
+   ],
+   "shops_asked": 41,
+   "shops_answered": 41,
+   "failed": {},
+   "catalogue_shops": 40,
+   "searched_live": {
+    "phonefinity": "missing"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 16 128GB Black",
+     "price": "1168.83",
+     "url": "https://istyle.com.lb/products/iphone-16-mye73zd-a"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261130T105604Z-20de33",
+  "pinned_run": "20261130T105604Z-20de33",
+  "runs": [
+   "20261130T105604Z-20de33"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-01T00:21:32+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "a06a4d2f971fd847d37fb969e1da7ea74d0348dcea558f8c8bea9fa8ed94b229",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "91b0ebe18aa54086690387518e00f92598647609aaf6930b9282c6d8a0f8f342",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "4e2c16a7df7602c752c8cc218ac4a74cdbe503afd8b888fbc5ecf2e839d49e54",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "64dd2ab6768ba9201913508c84b5940e37b02e152118c68ae103697f2a59a7a8",
+    "search": "catalog"
+   },
+   "outgeeked": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "49d8a0361b614003241273ba58505056040c826c467bff7ba09850c7c9d947fe",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "2cd32351e653b380483a8b6197fbac250ff83ef0c36fff474f47038208f740fb",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "45524b70c2d7d58cf84547cd3e4e014dcf2141534f055d6f060298101979d6aa",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "e43a3ebeb643170de7c87c84582df9a4749348c5ce4f0d7debe54c9c6f96f682",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "0889f01ab3579c1446c8d5acdb6f8f1e4bc70aa5fe8f1822d69fa3b2f8231bfd",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "77d71aa75511b205a3d8fa952fc02bb73d07290aaaafd7f7374891acef8a55a2",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "30b2573d71c9f1eb75b0493f057aae7ce660cf4fbfe11309f25c7a345843f3d5",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "8a4ec562dd0e1cabd36a163fb55141527b835169d139da08e4c9587c215bf1de",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "c3380b57a95ba915a53c2c7440b1846fdebf198d08c01a41ad73c4c9e9933ed9",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "1536b473276b640a08a3f0e30e281075c60c5d18cf78bc1580403f5c0d17e3e7",
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 29.3,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "catalog"
+   },
+   "kaystore": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "d941fd2bb8abc0d11f8e6c0bf2d5947034e9c16e1c15142b1f8dfdd6c6ff32d1",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "88295f321242a9d28fd7925a35db2795ee525c74dd1a8ad4465e91d91288fdc5",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "278162ec00face7240528fd6bf43efcbb2346c48c047d37597fd51173d1fb19a",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "f0385e12f1489af8153e9d8289cc8526e57be4e0df666b75b24f5c1a31a77332",
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "101d9f8daf0c318649da30e408e6abce99f0eeca38fa24140cf065890036d5b6",
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "sbeity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "6b65af404c1aa202e91c26cbd3a998a5389a9f2349000d0ea1b9b025ad0a13f8",
+    "search": "catalog"
+   },
+   "najem_star": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "590f5a14f7d619db324f9f2cd76e9fc23354091e665484bdf8302fe00770d601",
+    "search": "catalog"
+   },
+   "technodel": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.6,
+    "sha256": "f6310cef1d4f887cf9e8adef7420d4a4d3ae602a8bb3473bdfdbcc0909ca8aeb",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "5e8c6c277d68c9f27e6de89d1c9056ada0d7611a5e852bcdc5faa437a9eb5563",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "76e939b2a3dd5de13695195624511a37448056c597d9d5c165ebbc5dbb84b8b1",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.3,
+    "sha256": "731ff1cdd5603fb0c5f27c733ae6aaf417b238474fbc100d34afe383edfe025e",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.3,
+    "sha256": "85da0dfccceadddfa3e599a66aab18c780355eefcc93067809119df60a1a7553",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 22.6,
+    "sha256": "7e84c4fdd63a54172078a4fea1f274c3ab2084d381df543d9d94efe2e8f9ca3c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.3,
+    "sha256": "996733d363cac1d1c0b1dfc61b708f63bcb89d1e8976b590e4bb488fde0da9f3",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "9e2a982fa9ff225fe473ddba5976a4184dd3a9427ef10c0ae28570e77c993ea4",
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "f92079d4becb8d95342ad80f93ddffee97a52e1a90cdd10fe0459e1d8d0badd3",
+    "search": "catalog"
+   },
+   "compuline": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "1e3da02ed9f4d5a5eeefbfc1d6c11131e05ffeeb3514f8a84bb1df8c9318d3ba",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "44eff469b9f072e16bb3f2d763a21c9c7cd019402c8d18402f8ebf8b8e381185",
+    "search": "catalog"
+   },
+   "dr_pc": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "f61b446fa8ccf7a1ef9d729493a1e779d5f5041522ddc96f6a9adf9ef84e6f59",
+    "search": "catalog"
+   },
+   "gamma": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "eb8de2f9eb909e4e53d4d2681eeffe3574ba6819c91d1e77c1266cf48de7f148",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.2,
+    "sha256": "c0bb2857bed1b3f0571a2fbbc74cac5f7ef4f9936ea37a16d62180b99be49098",
+    "search": "catalog"
+   },
+   "beirutic": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "2cd5ff9c6dd6a9ede3ecfaf8bbcaab43b7ddee93d4cb6581fd1fffcfd40b08f0",
+    "search": "catalog"
+   },
+   "afif_itani": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "10c7aa78ed9e4fe63351c73488b46230f5dbcf4ef29942399f6a73b51e006037",
+    "search": "catalog"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "693df833646d02de778b1d290ddbfb8f20f9e28a19da54bf3820605a89e8049b",
+    "search": "catalog"
+   },
+   "expert_mobile": {
+    "run_id": "20261130T105604Z-20de33",
+    "age_hours": 13.4,
+    "sha256": "8a6fbff6cf2a43b7c3f3aa9a87fbdf3cb6a1870e363df8134d38e33d9e813f27",
+    "search": "catalog"
+   }
+  },
+  "no_fresh": [
+   "phonefinity"
+  ],
+  "trial_skipped": [
+   "adkom",
+   "antoine_online",
+   "drs_vision",
+   "gadget_lb",
+   "gamers_stop_lb",
+   "hamdan_electronics",
+   "laptops_king",
+   "lordcell",
+   "mobile_x",
+   "phonehub"
+  ],
+  "snapshot": {
+   "action": "fetched",
+   "reason": "catalogue run 20261130T105604Z-20de33 requested",
+   "run_id": "20261130T105604Z-20de33",
+   "shops": 48,
+   "rows": 223789,
+   "priced": 124306,
+   "runs": 1
+  }
+ },
+ "arm": "A",
+ "scope": "listed",
+ "search": "catalogue",
+ "limits": {
+  "level": 90,
+  "research_until_s": 46.5,
+  "final_by_s": 69.0
+ },
+ "repeat": 1
+}

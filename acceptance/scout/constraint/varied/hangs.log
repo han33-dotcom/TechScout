@@ -1,0 +1,4 @@
+2026-12-01T00:17:10Z hung: D07 T90 repeat 1 started about 00:03:57 and wrote no row for about 13 min; the process held 11 ledger (Postgres) connections while the ledger reported blocked=false; killed by hand (PID 8092), no report written, the run is repeated on resume
+2026-12-01T00:46:34Z runner exit 4
+2026-12-01T07:57:58Z budget raised by Hasan to USD 14 total (runs capped at USD 11, grading USD 3); resuming for repeat 3 and the missing repeat-2 cells (D05 T60 r2 crashed at 00:35 with 'connection is lost'; D08 T60 r2 and D08 T90 r2 not started before the cap)
+2026-12-01T08:26:28Z runner exit 0
