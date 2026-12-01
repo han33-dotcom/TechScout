@@ -24,6 +24,7 @@ GitHub side:
     python -m app.scout.server_reads guard                     exit 0: server reads may run now; 10: not now
     python -m app.scout.server_reads trial [--live] [--shop ID] [--skip ID,ID]
     python -m app.scout.server_reads admit SHOP_ID [--live]     collect a GitHub-blocked shop, open its PR
+    python -m app.scout.server_reads ci-reread --head SHA [--base SHA]   main only: re-read, post a status
     python -m app.scout.server_reads nightly-start --run RUN
     python -m app.scout.server_reads nightly-collect JOB --catalog DIR --report FILE [--wait-minutes N]
 Server side (inside the demo image, started by server-read.sh):
@@ -75,6 +76,10 @@ SPOT_MAX = timedelta(minutes=30)
 NIGHTLY_MAX = timedelta(hours=2, minutes=30)
 COLLECT_MAX = timedelta(minutes=20)
 REVERIFY_MAX = timedelta(minutes=15)
+STATUS_CONTEXT = 'shop-admission/server'          # the commit status the main-side re-read posts
+SERVER_CHECK_WORKFLOW = 'admission-server.yml'
+SERVER_CHECK_WAIT = timedelta(minutes=40)
+_SHA = re.compile(r'[0-9a-f]{40}')
 ADMIT_PREFIX = 'shop-admit/'
 NOT_A_TRY = {'budget', 'stopped'}         # the ledger or an evaluation lock stopped it, not the shop
 SPEC_MAX = 16_000                         # characters of base64 in one SSM command
@@ -810,10 +815,29 @@ def slim_record(record: dict) -> dict:
     ev = record.get('evidence') or {}
     items = [i for i in ((record.get('products') or {}).get('items') or []) if isinstance(i, dict) and i.get('url')]
     sample = random.Random(str(record.get('shop_id'))).sample(items, min(adm.REVERIFY_ITEMS, len(items)))
-    return dict(shop_id=record.get('shop_id'), name=record.get('name'), origin=record.get('origin'),
+    origin = str(record.get('origin') or '')
+
+    def own(url) -> bool:     # the record comes from a PR: the server reads only the shop's own pages
+        return isinstance(url, str) and url.startswith('https://') and adm.same_site(url, origin)
+    return dict(shop_id=record.get('shop_id'), name=record.get('name'), origin=origin,
                 evidence={g: [dict(url=i.get('url'), where=i.get('where'), quote=i.get('quote'))
-                              for i in ev.get(g) or []] for g in ('lebanese', 'currency', 'delivery')},
-                products=dict(items=[dict(url=i['url'], title=i.get('title')) for i in sample]))
+                              for i in ev.get(g) or [] if i.get('where') == 'url' or own(i.get('url'))]
+                          for g in ('lebanese', 'currency', 'delivery')},
+                products=dict(items=[dict(url=i['url'], title=i.get('title')) for i in sample if own(i['url'])]))
+
+
+def foreign_pages(record: dict) -> list[str]:
+    """Quoted pages or sampled products that are not on the shop's own site: not read, a problem."""
+    slim = slim_record(record)
+    kept = {i['url'] for g in slim['evidence'].values() for i in g} | {i['url'] for i in slim['products']['items']}
+    ev = record.get('evidence') or {}
+    urls = {i.get('url') for g in ('lebanese', 'currency', 'delivery') for i in ev.get(g) or []
+            if i.get('where') != 'url'}
+    import random
+    items = [i for i in ((record.get('products') or {}).get('items') or []) if isinstance(i, dict) and i.get('url')]
+    urls |= {i['url'] for i in random.Random(str(record.get('shop_id'))).sample(items, min(adm.REVERIFY_ITEMS,
+                                                                                         len(items)))}
+    return [f'{adm._safe(u, 120)} is not on the shop\'s own site; not read' for u in sorted(map(str, urls - kept))]
 
 
 def ci_reverify(record: dict, *, runner=None, now: datetime | None = None) -> list[str]:
@@ -838,7 +862,89 @@ def ci_reverify(record: dict, *, runner=None, now: datetime | None = None) -> li
     problems = json.loads(path.read_text(encoding='utf-8')).get('problems')
     if not isinstance(problems, list):
         return ['GitHub-blocked shop: the server re-read returned no problem list']
-    return [f'{adm._safe(p, 300)} (read from the demo server)' for p in problems]
+    return foreign_pages(record) + [f'{adm._safe(p, 300)} (read from the demo server)' for p in problems]
+
+
+# ---- the main-side re-read and the PR check that waits for it ------------------------------------------
+def ci_reread(head: str, base: str, *, show: Callable[[str, str], str | None],
+              reverify: Callable[[dict], list[str]] = ci_reverify) -> dict[str, list[str]]:
+    """Main side (``admission-server.yml``): the GitHub-blocked shops a commit adds or re-enables, each with
+    the problems of its server re-read. The commit's files are read as data; none of its code runs."""
+    before = json.loads(show(base, 'config/scout-shops.json') or '{"shops": []}')['shops']
+    after = json.loads(show(head, 'config/scout-shops.json') or '{"shops": []}')['shops']
+    out = {}
+    for sid in adm.blocked_additions(before, after):
+        if not _ID.fullmatch(str(sid)):
+            out[str(sid)[:60]] = ['not a valid shop id']
+            continue
+        text = show(head, f'config/shop-admission/{sid}.json')
+        out[sid] = ['no evidence record'] if text is None else reverify(json.loads(text))
+    return out
+
+
+def status_of(results: dict[str, list[str]]) -> tuple[str, str]:
+    """The commit status (state, description of at most 140 characters) for the re-read's results."""
+    bad = {sid: p for sid, p in results.items() if p}
+    if not results:
+        return 'success', 'no GitHub-blocked shop is added'
+    if not bad:
+        return 'success', f"re-read on the demo server: {', '.join(sorted(results))[:90]}"
+    sid, problems = sorted(bad.items())[0]
+    return 'failure', f'{sid}: {problems[0]}'[:140]
+
+
+class MainSideCheck:
+    """PR side of ``shop-admission`` for a GitHub-blocked shop. It holds no AWS token: it dispatches
+    ``admission-server.yml`` on main for the PR's head commit, then waits for that run's commit status, which
+    must come from that workflow, run from main by dispatch."""
+
+    def __init__(self, head: str, base: str | None, *, repo: str, gh: Callable[..., str],
+                 clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+                 sleep: Callable[[float], None] = time.sleep, wait: timedelta = SERVER_CHECK_WAIT,
+                 poll_s: float = 30.0):
+        if not _SHA.fullmatch(head) or (base and not _SHA.fullmatch(base)):
+            raise ValueError('head and base must be full commit ids')
+        self.head, self.base, self.repo, self.gh = head, base or '', repo, gh
+        self.clock, self.sleep, self.wait, self.poll_s = clock, sleep, wait, poll_s
+        self.result: list[str] | None = None
+
+    def __call__(self, record: dict) -> list[str]:
+        if self.result is not None:
+            return []           # one run checks every blocked shop; its verdict is reported once
+        self.result = self._run()
+        return self.result
+
+    def _trusted(self, target_url: str) -> bool:
+        m = re.search(r'/actions/runs/(\d+)', target_url or '')
+        if not m:
+            return False
+        run = json.loads(self.gh('api', f'repos/{self.repo}/actions/runs/{m.group(1)}'))
+        return (str(run.get('path', '')).endswith(f'.github/workflows/{SERVER_CHECK_WORKFLOW}')
+                and run.get('head_branch') == 'main' and run.get('event') == 'workflow_dispatch')
+
+    def _run(self) -> list[str]:
+        started = self.clock()
+        self.gh('workflow', 'run', SERVER_CHECK_WORKFLOW, '--repo', self.repo, '--ref', 'main',
+                '-f', f'head_sha={self.head}', '-f', f'base_sha={self.base}')
+        print(f'shop-admission: started {SERVER_CHECK_WORKFLOW} on main for {self.head[:12]}; waiting for its '
+              f'"{STATUS_CONTEXT}" status', file=sys.stderr)
+        while self.clock() - started < self.wait:
+            self.sleep(self.poll_s)
+            statuses = json.loads(self.gh('api', f'repos/{self.repo}/commits/{self.head}/statuses?per_page=100')
+                                  or '[]')
+            for st in statuses:     # newest first
+                when = _when(st.get('created_at'))
+                if st.get('context') != STATUS_CONTEXT or when is None or when < started - timedelta(seconds=60):
+                    continue
+                if st.get('state') == 'pending':
+                    break
+                if not self._trusted(st.get('target_url', '')):
+                    continue
+                if st.get('state') == 'success':
+                    return []
+                return [f"the re-read on the demo server failed: {st.get('description')} ({st.get('target_url')})"]
+        return [f'the re-read on the demo server did not report within {int(self.wait.total_seconds() // 60)} '
+                f'min; see the "{SERVER_CHECK_WORKFLOW}" runs, then re-run this check']
 
 
 def admit_line(line: str, record: dict) -> str:
@@ -1082,6 +1188,43 @@ def main(argv: list[str]) -> int:
                 return NOT_NOW
         return run_admit(sid, live=live, github=TrialGitHub(os.environ.get('GITHUB_REPOSITORY')),
                          runner=ServerRunner() if live else None, work=ROOT / 'var' / 'server-reads' / 'admit')
+    if cmd == 'ci-reread':
+        head, base = adm._opt(args, '--head'), adm._opt(args, '--base') or ''
+        if args or not head or not _SHA.fullmatch(head) or (base and not _SHA.fullmatch(base)):
+            print(USAGE, file=sys.stderr)
+            return 2
+        env = os.environ
+        if env.get('GITHUB_REF', 'refs/heads/main') != 'refs/heads/main':
+            print('ci-reread runs only from main', file=sys.stderr)
+            return 2
+        gh = TrialGitHub(env.get('GITHUB_REPOSITORY'))
+        gh.git('fetch', '-q', 'origin', head)
+        base_ref = base or 'origin/main'
+        if base:
+            gh.git('fetch', '-q', 'origin', base)
+
+        def show(ref, path):
+            done = subprocess.run(['git', 'show', f'{ref}:{path}'], cwd=ROOT, capture_output=True, text=True,
+                                  encoding='utf-8')
+            return done.stdout if done.returncode == 0 else None
+        repo = env.get('GITHUB_REPOSITORY') or adm.REPO
+
+        def post(state, description):
+            gh.run(['gh', 'api', '-X', 'POST', f'repos/{repo}/statuses/{head}', '-f', f'state={state}',
+                    '-f', f'context={STATUS_CONTEXT}', '-f', f'description={description}',
+                    '-f', f'target_url={_run_url()}'], check=True, capture_output=True, text=True)
+        post('pending', 're-reading GitHub-blocked shops on the demo server')
+        try:
+            results = ci_reread(head, base_ref, show=show)
+        except Exception as exc:  # noqa: BLE001 - always leave a final status
+            post('error', f'the re-read could not run ({type(exc).__name__})')
+            raise
+        state, description = status_of(results)
+        post(state, description)
+        for sid, problems in sorted(results.items()):
+            print(f'{sid}: ' + ('ok' if not problems else '; '.join(problems)))
+        print(f'{STATUS_CONTEXT}: {state} - {description}')
+        return 0
     if cmd == 'nightly-start':
         run_id = adm._opt(args, '--run')
         if args or not run_id or not _RUN.fullmatch(run_id):

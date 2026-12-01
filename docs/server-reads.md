@@ -115,14 +115,28 @@ Both server steps are `continue-on-error`: if either fails, the run publishes ex
 The required `shop-admission` check re-reads every quoted page and five sampled products of an added shop,
 live. A shop marked `"github_blocked": true` refuses GitHub, so for an added or re-enabled shop with that
 mark the **same re-read** (`admission.reverify`, the same pages, the same seeded product sample) runs on the
-demo server instead (`server_reads.ci_reverify`). The contract is not weakened:
+demo server instead. The AWS token never reaches PR code:
+
+1. The PR's `shop-admission` job (no environment, no token) dispatches `admission-server.yml` **on main**
+   with the PR's head commit, then waits up to 40 minutes for the commit status `shop-admission/server`.
+2. `admission-server.yml` runs main's code in the `demo` environment. It reads the PR's registry and evidence
+   record as data (`git show`), runs the re-read on the server (`server_reads.ci_reread`), and posts the
+   status: pending, then success or failure with the first problem.
+3. The PR check accepts only a status whose run is `admission-server.yml`, on `main`, started by dispatch,
+   and newer than its own dispatch.
+
+So the `demo` environment can be limited to `main` (Settings → Environments → demo → Deployment branches and
+tags → Selected → `main`). Every workflow that uses it runs from main: deploys, the trial, the nightly
+catalogue, discovery and this re-read.
+
+The contract is not weakened:
 
 - the check still fails on any quote or product that is gone, and on every way the re-read cannot run
-  (server down, frozen or switched off, an evaluation lock, outside the night, no result);
-- outside Beirut night hours the check fails with "re-run this check in Beirut night hours": re-run CI
-  then (Actions → the PR's CI run → Re-run jobs);
-- only such a PR gives `shop-admission` the `demo` environment and an AWS token (the `admission-scope` job
-  decides); every other PR runs the check exactly as before, on GitHub.
+  (server down, frozen or switched off, an evaluation lock, outside the night, no status in time);
+- the server reads only pages on the shop's own site; any other quoted page or product is a problem, not read;
+- outside Beirut night hours the status fails with "re-run this check in Beirut night hours": re-run the
+  PR's CI then (Actions → the PR's CI run → Re-run jobs);
+- every PR without such a shop runs the check exactly as before, on GitHub.
 
 The evidence itself must also come from the server. **Actions → Shop trial → Run workflow, mode `admit`,
 `shop_id`** (night only) collects the shop's admission evidence on the server, decides it on GitHub, and opens

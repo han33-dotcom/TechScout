@@ -1728,8 +1728,18 @@ def main(argv: list[str]) -> int:
         github = GitHubIssues(os.environ.get('GITHUB_REPOSITORY') or REPO)
         server_reverify = None
         if live and blocked_additions(before, after):
+            # #532: re-read on the demo server by admission-server.yml, run from main; this job holds no token.
             from app.scout import server_reads
-            server_reverify = server_reads.ci_reverify
+            import os as _os
+            head = _os.environ.get('ADMISSION_HEAD_SHA') or subprocess.run(
+                ['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            base_sha = base if re.fullmatch(r'[0-9a-f]{40}', base or '') else ''
+
+            def gh(*a):
+                return subprocess.run(['gh', *a], cwd=ROOT, check=True, capture_output=True, text=True,
+                                      encoding='utf-8').stdout
+            server_reverify = server_reads.MainSideCheck(head, base_sha, gh=gh, repo=_os.environ.get(
+                'GITHUB_REPOSITORY') or REPO)
         problems = ci_check(before, after, blocked=load_blocked(), eval_text=evaluation_text(), web=web,
                             approved=load_approved(), github=github, server_reverify=server_reverify)
         added = sorted({s['shop_id'] for s in after} - {s['shop_id'] for s in before})

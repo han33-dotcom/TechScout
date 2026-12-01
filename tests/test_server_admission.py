@@ -118,6 +118,101 @@ class CiReverifyTests(unittest.TestCase):
                                                              quote='+961 1 234567')])
 
 
+class MainSideTests(unittest.TestCase):
+    """#532 point 4: the server re-read runs from main; the PR check only dispatches it and waits."""
+    HEAD, BASE = 'a' * 40, 'b' * 40
+
+    def test_pages_off_the_shop_s_site_are_not_read_and_are_problems(self):
+        rec = record(items=3)
+        rec['evidence']['delivery'].append(dict(url='https://elsewhere.example/x', where='text', quote='q'))
+        rec['products']['items'].append(dict(url='http://169.254.169.254/latest', title='t'))
+        slim = sr.slim_record(rec)
+        urls = {i['url'] for g in slim['evidence'].values() for i in g} | {i['url'] for i in slim['products']['items']}
+        self.assertFalse(any('elsewhere' in u or '169.254' in u for u in urls))
+        problems = sr.foreign_pages(rec)
+        self.assertTrue(any('elsewhere.example' in p for p in problems))
+        self.assertTrue(any('169.254' in p for p in problems))
+        self.assertEqual(sr.foreign_pages(record()), [])
+
+    def test_ci_reread_reads_the_commit_s_files_as_data(self):
+        files = {
+            (self.BASE, 'config/scout-shops.json'): json.dumps(dict(shops=[dict(shop_id='ez', enabled=False,
+                                                                                github_blocked=True)])),
+            (self.HEAD, 'config/scout-shops.json'): json.dumps(dict(shops=[
+                dict(shop_id='ez', github_blocked=True, trial=True), dict(shop_id='plain', trial=True),
+                dict(shop_id='gone', github_blocked=True, trial=True)])),
+            (self.HEAD, 'config/shop-admission/ez.json'): json.dumps(record()),
+        }
+        seen = []
+        results = sr.ci_reread(self.HEAD, self.BASE, show=lambda ref, path: files.get((ref, path)),
+                               reverify=lambda rec: seen.append(rec['shop_id']) or [])
+        self.assertEqual(seen, ['ez'])
+        self.assertEqual(results, {'ez': [], 'gone': ['no evidence record']})
+        self.assertEqual(sr.status_of(results)[0], 'failure')
+        self.assertEqual(sr.status_of({'ez': []}), ('success', 're-read on the demo server: ez'))
+        self.assertEqual(sr.status_of({})[0], 'success')
+        self.assertLessEqual(len(sr.status_of({'ez': ['x' * 500]})[1]), 140)
+
+    def check(self, statuses, runs):
+        calls = []
+        clock = [datetime(2026, 12, 1, 21, 0, tzinfo=timezone.utc)]
+
+        def gh(*args):
+            calls.append(args)
+            if args[0] == 'workflow':
+                return ''
+            if '/statuses' in args[1]:
+                return json.dumps(statuses.pop(0) if statuses else [])
+            return json.dumps(runs[args[1].rsplit('/', 1)[1]])
+
+        def sleep(s):
+            clock[0] += sr.timedelta(seconds=s)
+        check = sr.MainSideCheck(self.HEAD, self.BASE, repo='o/r', gh=gh, clock=lambda: clock[0], sleep=sleep,
+                                 wait=sr.timedelta(minutes=5))
+        return check, calls
+
+    def status(self, state, run='7', minutes=1):
+        return dict(context=sr.STATUS_CONTEXT, state=state, description=f'd-{state}',
+                    target_url=f'https://github.com/o/r/actions/runs/{run}',
+                    created_at=f'2026-12-01T21:{minutes:02d}:00Z')
+
+    GOOD = {'7': dict(path='.github/workflows/admission-server.yml', head_branch='main', event='workflow_dispatch')}
+
+    def test_it_dispatches_on_main_and_waits_for_a_trusted_success(self):
+        check, calls = self.check([[self.status('pending')], [self.status('success', minutes=2)]], self.GOOD)
+        with mock.patch('sys.stderr', new=io.StringIO()):
+            self.assertEqual(check(record()), [])
+        self.assertEqual(calls[0][:4], ('workflow', 'run', 'admission-server.yml', '--repo'))
+        self.assertIn('--ref', calls[0])
+        self.assertEqual(calls[0][calls[0].index('--ref') + 1], 'main')
+        self.assertIn(f'head_sha={self.HEAD}', calls[0])
+        self.assertEqual(check(record('other')), [])     # one run, reported once
+
+    def test_a_failure_is_a_problem(self):
+        check, _ = self.check([[self.status('failure')]], self.GOOD)
+        with mock.patch('sys.stderr', new=io.StringIO()):
+            problems = check(record())
+        self.assertIn('d-failure', problems[0])
+
+    def test_a_status_from_another_workflow_or_branch_is_ignored(self):
+        bad = {'8': dict(path='.github/workflows/ci.yml', head_branch='main', event='workflow_dispatch'),
+               '9': dict(path='.github/workflows/admission-server.yml', head_branch='pr', event='workflow_dispatch')}
+        check, _ = self.check([[self.status('success', run='8')], [self.status('success', run='9')]], bad)
+        with mock.patch('sys.stderr', new=io.StringIO()):
+            problems = check(record())
+        self.assertIn('did not report within 5 min', problems[0])
+
+    def test_an_old_status_does_not_count(self):
+        old = dict(self.status('success'), created_at='2026-12-01T20:00:00Z')
+        check, _ = self.check([[old]] * 20, self.GOOD)
+        with mock.patch('sys.stderr', new=io.StringIO()):
+            self.assertIn('did not report', check(record())[0])
+
+    def test_only_full_commit_ids(self):
+        with self.assertRaises(ValueError):
+            sr.MainSideCheck('main', '', repo='o/r', gh=mock.Mock())
+
+
 class AdmitTests(unittest.TestCase):
     def test_admit_line_re_enables_on_trial_and_keeps_other_fields(self):
         line = ('    {"shop_id": "ez", "platform": "blocked", "enabled": false, "nightly_refresh": false, '
