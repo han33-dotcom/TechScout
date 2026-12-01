@@ -64,10 +64,11 @@ from app.scout import shops as shop_dir
 from app.scout.web import FetchError, SafeWeb
 
 ROOT = Path(__file__).resolve().parents[2]
-EVIDENCE_DIR = ROOT / 'config' / 'shop-admission'
+# config/ in repo mode; the folder written from the catalogue database in database mode (#556, shops.py).
+EVIDENCE_DIR = shop_dir.directory_dir() / 'shop-admission'
 BLOCKED_PATH = EVIDENCE_DIR / 'blocked.json'
 APPROVED_PATH = EVIDENCE_DIR / 'approved.json'   # the team's decisions on shop-review exceptions
-REGISTRY_PATH = ROOT / 'config' / 'scout-shops.json'
+REGISTRY_PATH = shop_dir.directory_dir() / 'scout-shops.json'
 CATALOG_DIR = ROOT / 'var' / 'scout-catalog'
 # The frozen evaluation requests and their expectations. Only the shop's host and name are searched for.
 EVALUATION_FILES = ('acceptance/scout/requests/eval-20.json', 'acceptance/scout/requests/eval-20-expectations.json',
@@ -972,10 +973,12 @@ class Collector:
 
 # ---- the decision (no network) -----------------------------------------------------------------------
 def load_registry(path: Path = REGISTRY_PATH) -> list[dict]:
+    shop_dir.ensure_current()   # database mode: written from the database once per process
     return json.loads(Path(path).read_text(encoding='utf-8'))['shops']
 
 
 def load_blocked(path: Path = BLOCKED_PATH) -> list[dict]:
+    shop_dir.ensure_current()
     path = Path(path)
     return json.loads(path.read_text(encoding='utf-8')).get('blocked', []) if path.exists() else []
 
@@ -1248,6 +1251,7 @@ def record_path(shop_id: str, folder: Path = EVIDENCE_DIR) -> Path:
 
 
 def read_record(shop_id: str, folder: Path = EVIDENCE_DIR) -> dict | None:
+    shop_dir.ensure_current()
     path = record_path(shop_id, folder)
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
 
@@ -1419,6 +1423,7 @@ def registry_at(ref: str, root: Path = ROOT) -> list[dict]:
 
 
 def load_approved(path: Path = APPROVED_PATH) -> list[dict]:
+    shop_dir.ensure_current()
     path = Path(path)
     return json.loads(path.read_text(encoding='utf-8')).get('approved', []) if path.exists() else []
 

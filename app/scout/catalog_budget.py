@@ -32,8 +32,10 @@ import json
 import math
 from pathlib import Path
 
+from app.scout import shops as shop_dir
+
 ROOT = Path(__file__).resolve().parents[2]
-REGISTRY = ROOT / 'config' / 'scout-shops.json'
+REGISTRY = shop_dir.directory_dir() / 'scout-shops.json'   # config/ in repo mode (#556)
 
 PAGE_CEILING = 3000        # product page reads a night for one sitemap shop (about 100 min at 2 s)
 SITEMAP_MAX_FILES = 300    # sitemap files read in one walk (961souq alone lists 82 product sitemaps)
@@ -80,5 +82,7 @@ def daily_cap_for(entries) -> int:
 @lru_cache(maxsize=1)
 def daily_cap(path: str | None = None) -> int:
     """The daily cap worked out from ``config/scout-shops.json`` (read once per process)."""
+    if path is None:
+        shop_dir.ensure_current()
     raw = json.loads(Path(path or REGISTRY).read_text(encoding='utf-8'))
     return daily_cap_for(raw['shops'])
