@@ -107,7 +107,7 @@ the daily job (#304) builds on; it is posted on #304. Each shop is read from its
 - **The nightly run only refreshes** (#538). A sitemap shop whose first read is unfinished (no file yet, a
   catch-up pass still open, or more than 300 pages never read) is skipped at night with no request: status
   `skipped` with `catch_up_pending`, its last file carried over, not fresh. The **catch-up job**
-  (`app/scout/catalog_catchup.py`, the `Catalogue catch-up` workflow, several times a day) reads those
+  (`app/scout/catalog_catchup.py`, the `Catalogue catch-up` workflow, five night slots a day on the AWS demo server through [server reads](server-reads.md)) reads those
   shops one at a time at the normal per-shop limits, open passes first, and stops each shop when its pass
   is complete. It publishes what it read as its own catalogue run (mode and trigger `catch-up`), booked
   in the ledger's weekly catch-up allowance. `CATCH_UP_SKIP` (comma-separated ids) leaves shops alone.
