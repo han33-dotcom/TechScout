@@ -406,7 +406,10 @@ class ShopSearch:
         self.weights = weights   # how distinctive each word is; built by warm() or passed in
         self.agent_interface = True   # read Shopify shops through their published agent interface
         self.web = web
-        listed = [s for s in (shops if shops is not None else shop_dir.load()) if s.enabled]
+        # Every directory entry, including disabled and trial shops: a buyer's link to one is not an outside
+        # seller's (#368).
+        self.directory = list(shops if shops is not None else shop_dir.load())
+        listed = [s for s in self.directory if s.enabled]
         # Shops still on their same-day admission trial (#310) are not searched for buyers yet.
         self.trial_skipped = sorted(s.shop_id for s in listed if getattr(s, 'trial', False))
         self.shops = [s for s in listed if not getattr(s, 'trial', False)]

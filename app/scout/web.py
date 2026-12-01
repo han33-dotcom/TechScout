@@ -193,6 +193,7 @@ class _HostState:
     robots_lock: threading.Lock = field(default_factory=threading.Lock)
     robots_retry_at: float = float('-inf')   # robots.txt failed for a passing reason: not asked again before this
     robots_error: str | None = None
+    robots_failure: str | None = None   # why robots.txt could not be read when it disallows the host (#368)
 
 
 class SafeWeb:
@@ -215,6 +216,7 @@ class SafeWeb:
         # request in the shared ledger this way (#324).
         self.booker = booker
         self._hosts: dict[str, _HostState] = defaultdict(_HostState)
+        self.robots_refused: dict[str, str] = {}   # a URL asked for -> the URL robots.txt refused (itself or a hop)
         self._lock = threading.Lock()
         self.requests = 0
         self.log: list[dict] = []
@@ -226,6 +228,7 @@ class SafeWeb:
         for one read (a merchant feed), never above FEED_MAX_BYTES."""
         self._check_url(url)
         if self.obey_robots and not self.robots_for(url, deadline=deadline).allows(url):
+            self.robots_refused[url] = url
             raise FetchError('ROBOTS', "the shop's robots.txt does not allow this page")
         chain = [url]
         started = self._clock()
@@ -237,11 +240,13 @@ class SafeWeb:
             target = page_or_next
             if len(chain) > MAX_REDIRECTS:
                 raise FetchError('REDIRECTS', 'too many redirects')
-            self._check_url(target)
             if not same_site(url, target):
-                # A redirect to another site would credit that site's page to the shop that was asked.
+                # A redirect to another site would credit that site's page to the shop that was asked. Checked
+                # first, so a redirect elsewhere is named as such whatever else is wrong with the target.
                 raise FetchError('OFF_SITE', 'the shop redirected to a different website')
+            self._check_url(target)
             if self.obey_robots and not self.robots_for(target, deadline=deadline).allows(target):
+                self.robots_refused[url] = target
                 raise FetchError('ROBOTS', "the shop's robots.txt does not allow the redirect target")
             chain.append(target)
 
@@ -290,6 +295,7 @@ class SafeWeb:
                     raise FetchError(state.robots_error, ROBOTS_LATER) from None
                 else:
                     state.robots = robots_rules.DISALLOW_ALL
+                    state.robots_failure = exc.code
             return state.robots
 
     def host_requests(self, url: str) -> int:

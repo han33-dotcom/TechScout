@@ -23,13 +23,15 @@ ARABIZI_WORDS = {
     'w', 'aw', 'la', 'ya', 'yalla', 'se3er', 'sa3er', 'si3er',
     'mosta3mal', 'mesta3mal', 'ma3', 'men', 'mn', 'ana', 'enta', 'inta', 'hiye', 'huwe', 'bas', 'kamen',
 }
+LINK = re.compile(r'https?://\S+', re.IGNORECASE)
 ENGLISH_HINTS = {'the', 'and', 'with', 'for', 'what', 'how', 'much', 'price', 'need', 'want', 'is', 'are', 'new',
                  'find', 'me', 'compare', 'cheapest', 'which', 'under', 'around', 'up', 'to'}
 
 
 def detect(text: str | None) -> str:
-    """'ar' for Arabic script, 'arabizi' for Lebanese Arabic in Latin letters, else 'en'."""
-    text = text or ''
+    """'ar' for Arabic script, 'arabizi' for Lebanese Arabic in Latin letters, else 'en'. Links are not words: a
+    pasted product address ("…/galaxy-a55-5g-8gb") never decides the language (#368)."""
+    text = LINK.sub(' ', text or '')
     letters = [c for c in text if c.isalpha()]
     if letters and sum(1 for c in letters if ARABIC_LETTER.match(c)) * 2 >= len(letters):
         return 'ar'
@@ -138,6 +140,97 @@ TEXT = {
         'en': 'I could not read the listing you linked in this search, so its price and stock are not checked here.',
         'ar': 'لم أتمكن من قراءة المنتج الذي أرسلت رابطه في هذا البحث، لذلك لم يتم التحقق من سعره وتوفره هنا.',
         'arabizi': 'Ma 2deret e2ra el listing li ba3atlo link, fa se3ro wel stock taba3o mesh mchakkakin hon.',
+    },
+    # Why a buyer's link to a seller outside the directory was not shown (#368). Code writes these lines.
+    'link_login': {
+        'en': ('I could not read the link you sent ({host}): that site shows its pages only after a login, so its '
+               'price and stock are not checked here.'),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): هذا الموقع لا يعرض صفحاته إلا بعد تسجيل الدخول، '
+               'لذلك لم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): hayda el site ma byfarje l pages illa ba3d el login, "
+                    "fa se3ro wel stock taba3o mesh mchakkakin hon."),
+    },
+    'link_robots': {
+        'en': ("I could not read the link you sent ({host}): the site's robots.txt does not allow automated reading of "
+               "that page, so its price and stock are not checked here."),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): ملف robots.txt في هذا الموقع لا يسمح بالقراءة الآلية '
+               'لهذه الصفحة، لذلك لم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): el robots.txt taba3 el site ma byesma7 bel 2raye "
+                    "el automatic la hal page, fa se3ro wel stock taba3o mesh mchakkakin hon."),
+    },
+    'link_challenge': {
+        'en': ('I could not read the link you sent ({host}): the site answered with a bot check, which TechScout never '
+               'bypasses, so its price and stock are not checked here.'),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): ردّ الموقع بفحص للتحقق من البرامج الآلية، ولا يتجاوزه '
+               'TechScout أبداً، لذلك لم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): el site radd b bot check, w TechScout ma byetkhatta "
+                    "abadan, fa se3ro wel stock taba3o mesh mchakkakin hon."),
+    },
+    'link_failed': {
+        'en': ('I could not read the link you sent ({host}): the page did not load, so its price and stock are not '
+               'checked here.'),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): لم يتم تحميل الصفحة، لذلك لم يتم التحقق من سعره '
+               'وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): el page ma t7ammalet, fa se3ro wel stock taba3o "
+                    "mesh mchakkakin hon."),
+    },
+    'link_disabled': {
+        'en': ("I could not read the link you sent ({host}): this shop is not live in TechScout's shop directory "
+               "(switched off or still on trial), so its page is not read and its price and stock are not checked here."),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): هذا المتجر غير مفعّل حالياً في دليل متاجر TechScout '
+               '(موقوف أو ما زال قيد التجربة)، لذلك لا تتم قراءة صفحته ولم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): hayda el mahal mesh mfa33al halla2 b list el "
+                    "mahallet taba3 TechScout (maw2uf aw ba3do 3al tajrbe), fa ma men2ra el page taba3o w se3ro wel "
+                    "stock mesh mchakkakin hon."),
+    },
+    'link_not_product': {
+        'en': 'I could not find a price that TechScout can read on the page you linked ({host}), so no offer from it is '
+              'shown.',
+        'ar': 'لم أجد في الصفحة التي أرسلت رابطها ({host}) سعراً يستطيع TechScout قراءته، لذلك لا يظهر منها أي عرض.',
+        'arabizi': "Ma l2eet se3er TechScout byi2dar ye2ro 3al page li ba3atla link ({host}), fa ma fi 3ard menna hon.",
+    },
+    'link_too_long': {
+        'en': ('I did not read the link you sent ({host}): it is too long to be a product link, so its price and stock '
+               'are not checked here.'),
+        'ar': 'لم أقرأ الرابط الذي أرسلته ({host}): إنه أطول من أن يكون رابط منتج، لذلك لم يتم التحقق من سعره وتوفره هنا.',
+        'arabizi': ("Ma 2reet el link li ba3atto ({host}): ktir tawil la ykoun link la product, fa se3ro wel stock "
+                    "taba3o mesh mchakkakin hon."),
+    },
+    'link_denied': {
+        'en': ('I did not open the link you sent ({host}): it is a cart, checkout or account page, which TechScout '
+               'never opens.'),
+        'ar': 'لم أفتح الرابط الذي أرسلته ({host}): إنه صفحة سلة شراء أو دفع أو حساب، ولا يفتح TechScout هذه الصفحات أبداً.',
+        'arabizi': ("Ma fata7et el link li ba3atto ({host}): hayda page la cart aw checkout aw account, w TechScout "
+                    "ma byefta7 hayda el pages abadan."),
+    },
+    'link_off_site': {
+        'en': ('I could not read the link you sent ({host}): it sends you on to a different website, which TechScout '
+               'does not follow, so its price and stock are not checked here.'),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): إنه يحوّلك إلى موقع آخر، ولا يتبع TechScout هذا التحويل، '
+               'لذلك لم يتم التحقق من سعره وتوفره هنا.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): byeb3atak 3a site tene, w TechScout ma byla7e2 hal "
+                    "ta7wil, fa se3ro wel stock taba3o mesh mchakkakin hon."),
+    },
+    'links_ignored': {
+        'en': ('I did not look at {count} more links you sent: TechScout looks at no more than {rows} links in one '
+               'search and reads at most {max} of them.'),
+        'ar': ('لم أطّلع على {count} روابط أخرى أرسلتها: يطّلع TechScout على {rows} روابط على الأكثر في البحث الواحد '
+               'ويقرأ {max} منها على الأكثر.'),
+        'arabizi': ("Ma ttala3et 3a {count} links tenyin ba3atton: TechScout byetalla3 3a {rows} links bel ktir bel "
+                    "ba7s el wa7ad w byi2ra {max} menon bel ktir."),
+    },
+    'link_skipped': {
+        'en': ('I did not read the link you sent ({host}): TechScout reads at most two links to other sellers in one '
+               'search.'),
+        'ar': ('لم أقرأ الرابط الذي أرسلته ({host}): يقرأ TechScout رابطين على الأكثر لبائعين آخرين في البحث '
+               'الواحد.'),
+        'arabizi': ("Ma 2reet el link li ba3atto ({host}): TechScout byi2ra la 7ad linkayn la bayy3in tenyin "
+                    "bel ba7s el wa7ad."),
+    },
+    'link_no_offer': {
+        'en': 'I read the page you linked ({host}), but could not confirm its product, price and stock from it.',
+        'ar': 'قرأت الصفحة التي أرسلت رابطها ({host})، لكن لم أتمكن من تأكيد المنتج وسعره وتوفره منها.',
+        'arabizi': "2reet el page li ba3atla link ({host}), bas ma 2deret akked el product w se3ro wel stock menna.",
     },
     'confirmed': {
         'en': 'Confirmed offers (the product you asked for, new, in stock):',
