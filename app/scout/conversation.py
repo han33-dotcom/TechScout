@@ -77,7 +77,7 @@ REMOVE_MAX = re.compile(r"\b(?:no|without\s+a?|remove\s+the|drop\s+the|forget\s+
                         r"\b(?:ensa|insa|ensaha)\s+(?:l\s?|el\s?)?(?:si3r|se3er|budget|7add?|sa2f)\b|"
                         r"\b(?:ma\s+3ad|ma3ad)\s+(?:fi\s+)?(?:budget|7add?|sa2f|limit)\b|"
                         r"(?:ما\s+عاد|ما\s+في|بلا|بدون|بلاش)\s+(?:في\s+)?(?:سقف|ميزانية|حد)(?!\w)|"
-                        r"(?:انسى|إنسى|انسَ)\s+(?:موضوع\s+)?(?:السعر|الميزانية|السقف)(?!\w)|\b(?:budget|price)\s+(?:doesn't|does\s+not|don't)\s+matter\b|\bany\s+price\b|"
+                        r"(?:انسى|إنسى|انسَ)\s+(?:موضوع\s+)?(?:السعر|الميزانية|السقف)(?!\w)|\b(?:budget|price)\s+(?:doesn't|does\s+not|don't)\s+matter\b|\bany\s+price\s+(?:is\s+)?(?:fine|ok|okay|works)\b|"
                         r"\b(?:ma\s+fi|mafi|bala|bidoun)\s+(?:budget|7add|limit)\b|\b(?:budget|el\s?si3r)\s+(?:mesh|mish|msh)\s+"
                         r"(?:mhem|muhim|mhim)\b|(?:بلا|بدون|ما في)\s+(?:ميزانية|حد)(?!\w)|(?:السعر|الميزانية)\s+(?:مش|غير)\s+مهم\w*",
                         re.IGNORECASE)
@@ -354,35 +354,61 @@ def _translated(quote: str) -> bool:
 
 MAX_AMOUNT = Decimal('1000000')   # no buyer means a maximum above this; larger numbers are refused
 MONEY_TEXT = re.compile(r'^[1-9]\d{0,6}(?:\.\d{1,2})?$|^0\.(?:[1-9]\d?|0[1-9])$')
-# A clause ends at a line break, ! ? ؟ ; or a full stop followed by a space.
-_CLAUSE_END = re.compile(r'[!?؟;\n]|\.(?=\s|$)')
-_QUESTION_START = re.compile(r'^\s*(?:is|are|was|were|do|does|did|would|could|should|can|will|any|anything|hal|fi|'
-                             r'هل|في\s+شي)\b', re.IGNORECASE)
-# A negation just before the words that matter: "I can't go to", "never said", "ما بدي".
-NEGATION = re.compile(r"(?:\bnot\b|n't\b|\bnever\b|\bnor\b|\bno\s+way\b|\bma\b|\bmesh\b|\bmish\b|\bmsh\b|"
-                      r"(?<!\w)(?:ما|مش|مو|لا|ليس|مني)(?!\w))[^.!?؟\n]{0,25}$", re.IGNORECASE)
-# Words that state the new maximum right before its amount: a ceiling word or a clear raise.
-LIMIT_LEAD = re.compile(
-    r"(?:\bgo(?:ing)?\s+(?:up\s+)?to|\bup\s+to|\bstretch(?:\s+(?:it|that|to))*|\b(?:raise|increase|bump|push|extend)"
-    r"(?:\s+(?:it|that|this|my|the|budget|max(?:imum)?|limit|cap|ceiling|up))*\s+to|\bmake\s+it|\bchange\s+(?:it|that|"
-    r"the\s+\w+)\s+to|\b(?:new|my)\s+(?:max(?:imum)?|budget|limit|cap)\s+(?:is\s+)?(?:now\s+)?|\b(?:max(?:imum)?|budget|"
-    r"limit|cap|ceiling)\s+(?:is\s+now|is|now|of|at|to)|\bas\s+high\s+as|\bspend\s+(?:up\s+to\s+)?|\bunder|\bbelow|"
-    r"\bat\s+most|\bno\s+more\s+than|\bnot\s+(?:more|over)\s+than|\bless\s+than|\bmax(?:imum)?|\btops|"
-    r"\b(?:etla3|tla3)\s+(?:la|l)|\b(?:3all?[ie]\w*|kabbir\w*|zid\w*|zayy?d\w*)(?:\s+\w+){0,3}\s+(?:la|l)|"
-    r"\bkhalli(?:ha|h|ya)?|\bta7t|\bta7et|\bla7ad|\bla\s?7ad|\bbel\s+ktir|\baktar\s+shi|"
-    r"(?<!\w)(?:لحد|لغاية|تحت|خليها|خلّيها|أقل\s+من|اقل\s+من|بالكتير|(?:ارفع|إرفع|زيد|زيّد|علّي|كبّر)\S*(?:\s+\S+){0,2}\s+(?:ل|لـ)))"
+
+# Looser changes are judged phrase by phrase, never on the whole message and never on the reader's quote alone: a
+# phrase ends at . ! ? ؟ ; , ، a line break, or before "but" / "bas" / "laken" / "لكن" / "بس" ("laptop under $700, do you
+# have any Dell?" is two phrases, and only the second is a question).
+_PHRASE_END = re.compile(r'[!?؟;,،\n]|\.(?=\s|$)|(?=\s(?:but|bas|laken|walakin)\b)|(?=\s(?:لكن|بس)(?!\w))',
+                         re.IGNORECASE)
+# A phrase is a question when it ends in a question mark, opens with is/are/do/does, or puts a modal before the thing
+# asked about ("would used be fine", "could it be refurbished"). "Can you find me a used one" is a request, not a
+# question.
+_QUESTION_START = re.compile(r'^\s*(?:(?:is|are|was|were|do|does|did|hal|هل)\b|(?:would|could|should|will|can)\s+'
+                             r'(?:(?:a|an|the)\s+)?(?:used|refurb\w*|open[- ]?box|second[- ]?hand|it|that|this|they|these|'
+                             r'those|the\s+price|the\s+budget)\b)', re.IGNORECASE)
+# A negation in the few words just before the words that matter: "I can't go to", "never said no budget", "ما بدي".
+_NEG_WORD = re.compile(r"(?:\bnot\b|n't\b|\bnever\b|\bnor\b|\bno\s+way\b|\bma\b|\bmesh\b|\bmish\b|\bmsh\b|"
+                       r"(?<!\w)(?:ما|مش|مو|ليس)(?!\w))", re.IGNORECASE)
+# The buyer's own words raising their own maximum, right before the amount: "I can go to $1200", "raise it to",
+# "make it", "my new max is", "fiyyi etla3 la", "3allile l 7ad la", "khalliha", "بقدر اطلع ل", "ارفع السقف ل".
+RAISE_OWN = re.compile(
+    r"(?:\b(?:i|we)(?:'m|'d|'ll|\s+am|\s+can|\s+could|\s+would|\s+will)?\s+(?:can\s+|could\s+|now\s+|also\s+|even\s+)?"
+    r"(?:be\s+)?(?:willing\s+to\s+|able\s+to\s+|ok(?:ay)?\s+to\s+|happy\s+to\s+|fine\s+to\s+)?(?:go|stretch|spend|pay|do)"
+    r"(?:\s+up)?\s+(?:to|till|until)"
+    r"|\b(?:raise|increase|bump|push|extend|up)\s+(?:it|that|my\s+budget|the\s+budget|my\s+max(?:imum)?|the\s+max(?:imum)?|"
+    r"the\s+limit|my\s+limit|the\s+cap)?\s*(?:up\s+)?to"
+    r"|\bmake\s+it|\bchange\s+(?:it|that|the\s+(?:budget|max(?:imum)?|limit))\s+to"
+    r"|\b(?:my\s+)?new\s+(?:max(?:imum)?|budget|limit|cap)\s+(?:is\s+)?|\bmy\s+(?:max(?:imum)?|budget|limit|cap)\s+is\s+now"
+    r"|\bfiyy?[ie]\s+(?:etla3|tla3|edfa3)\s+(?:la|l)|\b(?:3all?[ie]\w*|zid\w*|zayy?d\w*)(?:\s+\w+){0,3}\s+(?:la|l)"
+    r"|\bkhalli(?:ha|h|ya)?"
+    r"|(?<!\w)(?:بقدر|فيي|فيني|بفيني)\s+(?:اطلع|إطلع|ادفع|أدفع|اوصل|أوصل)\s+(?:ل|لـ)"
+    r"|(?<!\w)(?:ارفع|إرفع|زيد|زيّد|علّي|كبّر)\S*(?:\s+\S+){0,2}\s+(?:ل|لـ)|(?<!\w)(?:خليها|خلّيها))"
     r"\s*(?:\$|usd|us\$)?\s*$", re.IGNORECASE)
 # "$1200 max", "1200 tops", "1200 is my new limit".
 LIMIT_TRAIL = re.compile(r"^\s?(?:\$|usd|dollars?|دولار)?\s*(?:max(?:imum)?\b|tops\b|at\s+most\b|is\s+(?:my|the)\s+(?:new\s+)?"
                          r"(?:max(?:imum)?|limit|budget|cap)\b|bel\s+ktir\b|ka7ad\s+a2sa\b|(?:كحد\s+أقصى|بالكتير))",
                          re.IGNORECASE)
+# Someone else's price or limit, another shop's offer, or an old limit: never the buyer's new maximum.
+THIRD_PARTY = re.compile(r"\b(?:another|other)\s+(?:shop|store|site|website|place|seller|offer)s?\b|"
+                         r"\b(?:found|saw|seen|spotted|listed|selling|sells|costs?|priced)\b|"
+                         r"\b(?:friend|brother|sister|cousin|dad|father|mom|mother|wife|husband|someone|somebody|he|she|they|"
+                         r"his|her|their)(?:'s)?\b|\b(?:hate|wouldn'?t|don'?t\s+want|won'?t)\s+to\s+(?:spend|pay)\b|"
+                         r"\b(?:last|previous|old|was)\b", re.IGNORECASE)
+# "Around 800", "800ish", "٨٠٠ تقريبا": an around-word directly by the amount.
+AROUND_BEFORE = re.compile(r"(?:\baround|\babout|\bapprox\w*|\broughly|\bideally|\bclose\s+to|\bmore\s+or\s+less|"
+                           r"\bgive\s+or\s+take|~|\b7awale|\b7awali|\bta2riban|\btaqriban|(?<!\w)حوالي|(?<!\w)حوالى|"
+                           r"(?<!\w)تقريبا|(?<!\w)تقريباً)\s*(?:\$|usd|us\$)?\s*$", re.IGNORECASE)
+AROUND_AFTER = re.compile(r"^\s?(?:\$|usd|dollars?|دولار)?\s*(?:-?ish\b|or\s+so\b|ta2riban\b|taqriban\b|تقريبا|تقريباً)",
+                          re.IGNORECASE)
 _LBP_AFTER = re.compile(r"^\s?(?:lbp|l\.?\s?l\.?|lira|liras|lebanese|thousand\s+l|million\s+l|k\s?lbp|ل\.?\s?ل|ليرة|ليره|"
                         r"الف|ألف|مليون|alf\s+lira|malyon)", re.IGNORECASE)
-# Clear words that bring a rejected offer back: "add it again", "bring the Sony back", "rajje3o".
+
+# Clear words that bring a rejected offer back: "add it again", "bring the Sony back", "rajje3o", "ضيفو من جديد".
 UNDO = re.compile(r"\b(?:back|again|restore|bring|re-?add|add|undo|changed?\s+my\s+mind|reconsider|"
                   r"include\s+(?:it|them)|min\s+jdid|mn\s+jdid|zid\w*|"
                   r"rje3\w*|rajje3\w*|raje3\w*|arje3\w*|rajj3\w*|ballek\w*)\b|(?<!\w)(?:رجّع\S*|رجع\S*|ارجع\S*|إرجع\S*|"
                   r"ضيف\S*|ضيّف\S*|زيد\S*|من\s+جديد|أعد\S*|اعد\S*|غيّرت\s+رأيي|غيرت\s+رأيي)", re.IGNORECASE)
+
 # Clear words that drop a need or an exact model: "I don't need 5G any more", "any model is fine".
 DROP_NEED = re.compile(r"(?:\b(?:don'?t|do\s+not|no\s+longer|not)\s+(?:really\s+)?(?:need|want|care|require)\b|"
                        r"\bdoesn'?t\s+matter\b|\bnot\s+(?:needed|necessary|important|a\s+must)\b|\bforget\b|\bwithout\b|"
@@ -390,32 +416,48 @@ DROP_NEED = re.compile(r"(?:\b(?:don'?t|do\s+not|no\s+longer|not)\s+(?:really\s+
                        r"\bmesh\s+(?:lazem|darure|daroure|mhem)\b|\bma\s+fi\s+da3e\b|\bbala\b|\bay\b|\bayya\b|"
                        r"(?<!\w)(?:ما\s+بدي|مش\s+ضروري|مش\s+لازم|بلا|بدون|انسى|ما\s+في\s+داعي|أي|اي))", re.IGNORECASE)
 
+# A hedge makes a raise unclear: "maybe go to $1300", "perhaps 1200", "بلكي ١٢٠٠".
+HEDGE = re.compile(r"\b(?:maybe|perhaps|might|possibly|probably|if\s+(?:needed|i\s+have\s+to|necessary)|ymken|yimken|"
+                   r"yemken|momken|mumkin|balki|ballki)\b|(?<!\w)(?:يمكن|ممكن|بلكي|ربما)(?!\w)", re.IGNORECASE)
+
+# Words that widen a model on purpose: "just the iPhone 16", "any iPhone 16", "the regular one".
+MODEL_OPEN = re.compile(r"\b(?:just|only|plain|regular|normal|base|any|whatever|doesn'?t\s+matter|not\s+necessarily|"
+                        r"ay|ayya|bas)\b|(?<!\w)(?:بس|أي|اي|عادي|مش\s+شرط)(?!\w)", re.IGNORECASE)
+
+# Words that point at an offer without naming it: "it", "that one", "the second", "l tene", "هيدا".
+POINTER = re.compile(r"\b(?:it|that|this|them|those|these|one|first|second|third|fourth|last|1st|2nd|3rd|4th|awwal|tene|"
+                     r"tenye|talet|tlet|akhir|hayda|hayde|yeh|yeha)\b|#\d|(?<!\w)(?:هيدا|هيدي|ياه|ياها|الأول|الاول|التاني|"
+                     r"الثاني|التالت|الثالث|الأخير|الاخير)(?!\w)", re.IGNORECASE)
+
 
 def _digits(text: str) -> str:
     return _ARABIC_DOLLAR.sub('USD', unicodedata.normalize('NFKC', text or '').translate(_EASTERN_DIGITS))
 
 
-def _clause(text: str, pos: int) -> tuple[int, int]:
+def _phrase(text: str, pos: int) -> tuple[int, int]:
+    """Start and end of the phrase around ``pos``; the end is the index of the closing mark (or len)."""
     start = 0
-    for m in _CLAUSE_END.finditer(text, 0, pos):
-        start = m.end()
-    after = _CLAUSE_END.search(text, pos)
+    for m in _PHRASE_END.finditer(text, 0, pos):
+        start = m.end() if m.end() > m.start() else m.start()
+    after = _PHRASE_END.search(text, pos)
     return start, after.start() if after else len(text)
 
 
-def _in_question(text: str, pos: int) -> bool:
-    start, end = _clause(text, pos)
-    return (end < len(text) and text[end] in '?؟') or bool(_QUESTION_START.match(text[start:]))
+def _question_at(text: str, pos: int) -> bool:
+    p0, p1 = _phrase(text, pos)
+    return (p1 < len(text) and text[p1] in '?؟') or bool(_QUESTION_START.match(text[p0:]))
+
+
+def _negated_before(text: str, pos: int, p0: int, words: int = 3) -> bool:
+    """A negation among the last ``words`` words before ``pos`` in its phrase ("don't bring the Sony back")."""
+    words = text[p0:pos].split()[-words:]
+    return bool(_NEG_WORD.search(' '.join(words)))
 
 
 def _sites(message: str, amount: Decimal) -> list[tuple[int, int]]:
     """Where ``amount`` is written in the message (Eastern digits and thousands commas read)."""
     text = _digits(message)
     return [(m.start(), m.end()) for m in _NUMBER.finditer(text) if _money(m.group()) == amount]
-
-
-def _negated(text: str, start: int, clause_start: int) -> bool:
-    return bool(NEGATION.search(text[clause_start:start]))
 
 
 def _site_lbp(message: str, amount: Decimal) -> bool:
@@ -426,61 +468,100 @@ def _site_lbp(message: str, amount: Decimal) -> bool:
 
 
 def _site_around(message: str, amount: Decimal) -> bool:
-    """An "around" word right before the amount (or "-ish" after it): a target, never a maximum."""
+    """An around-word directly by the amount ("around $800", "800ish"): a target, never a maximum. A word further
+    away ("I looked around, nothing over $70") does not count."""
     text = _digits(message)
     for s, e in _sites(message, amount):
-        c0, _ = _clause(text, s)
-        if AROUND.search(text[max(c0, s - 22):s]) or re.match(r'^\s?(?:\$|usd)?\s*-?ish\b', text[e:], re.IGNORECASE):
+        p0, _ = _phrase(text, s)
+        if AROUND_BEFORE.search(text[p0:s]) or AROUND_AFTER.match(text[e:]):
             return True
     return False
 
 
-def _all_questions(message: str, amount: Decimal) -> bool:
-    text = _digits(message)
-    sites = _sites(message, amount)
-    return bool(sites) and all(_in_question(text, s) for s, _ in sites)
-
-
-# A hedge makes a raise unclear: "maybe go to $1300", "perhaps 1200", "بلكي ١٢٠٠".
-HEDGE = re.compile(r"\b(?:maybe|perhaps|might|possibly|probably|if\s+(?:needed|i\s+have\s+to|necessary)|ymken|yimken|"
-                   r"yemken|momken|mumkin|balki|ballki)\b|(?<!\w)(?:يمكن|ممكن|بلكي|ربما)(?!\w)", re.IGNORECASE)
-# Words that narrow a model on purpose: "just the iPhone 16", "any iPhone 16", "the regular one".
-MODEL_OPEN = re.compile(r"\b(?:just|only|plain|regular|normal|base|any|whatever|doesn'?t\s+matter|not\s+necessarily|"
-                        r"ay|ayya|bas)\b|(?<!\w)(?:بس|أي|اي|عادي|مش\s+شرط)(?!\w)", re.IGNORECASE)
-
-
-def _clear_limit(message: str, amount: Decimal) -> bool:
-    """The buyer clearly states ``amount`` as the maximum in this message: a ceiling or raise phrase right before it
-    ("can go to $1200", "under 1200", "etla3 la 1200$") or right after it ("$1200 max"), not negated, not in a
-    question and not "around" (review of #629)."""
+def _clear_raise(message: str, amount: Decimal) -> bool:
+    """The buyer clearly raises their own maximum to ``amount`` in this message (review of #629): in the amount's own
+    phrase, which is not a question, not hedged and names no other shop or person, either their own raise words come
+    right before it ("I can go to $1200", "make it", "fiyyi etla3 la"), or a ceiling word that code reads itself
+    ("under $1200", "$1200 max") states it. Anything else is asked about with one tap."""
+    from app.scout.verify import hard_budget as _hb
     text = _digits(message)
     for s, e in _sites(message, amount):
-        c0, _ = _clause(text, s)
-        if _in_question(text, s) or AROUND.search(text[max(c0, s - 22):s]) or HEDGE.search(text[max(c0, s - 40):s]):
+        p0, p1 = _phrase(text, s)
+        phrase = text[p0:p1]
+        if _question_at(text, s) or HEDGE.search(phrase) or AROUND_BEFORE.search(text[p0:s]):
             continue
-        lead = LIMIT_LEAD.search(text[c0:s])
-        if lead and not _negated(text, c0 + lead.start(), c0):
+        own = RAISE_OWN.search(text[p0:s])
+        if own and not _negated_before(text, p0 + own.start(), p0):
             return True
-        if LIMIT_TRAIL.match(text[e:]) and not _negated(text, s, c0):
+        if THIRD_PARTY.search(phrase) or _negated_before(text, s, p0):
+            continue
+        if LIMIT_TRAIL.match(text[e:]):
             return True
+        try:
+            if _hb(phrase) == amount:
+                return True
+        except (InvalidOperation, ValueError):
+            pass
     return False
 
 
-def _clear_words(rx, message: str, quote: str) -> bool:
-    """``rx`` matches, unnegated and outside a question, in the clause of the message the quote comes from."""
+def _code_max(message: str) -> Decimal | None:
+    """The strictest maximum code itself reads in the message's plain phrases (not questions, not someone else's
+    price), or None."""
+    from app.scout.verify import hard_budget as _hb
+    text = _digits(message)
+    found, pos = [], 0
+    while pos <= len(text):
+        p0, p1 = _phrase(text, pos)
+        phrase = text[p0:p1]
+        if phrase.strip() and not _question_at(text, p0 if p0 < len(text) else pos) and not THIRD_PARTY.search(phrase):
+            try:
+                amount = _hb(phrase)
+            except (InvalidOperation, ValueError):
+                amount = None
+            if amount is not None and amount <= MAX_AMOUNT:
+                found.append(amount)
+        if p1 >= len(text):
+            break
+        pos = p1 + 1
+    return min(found) if found else None
+
+
+def _operative(rx, message: str, quote: str) -> re.Match | None:
+    """The match of ``rx`` inside the quote, where the quote sits in a phrase that is not a question and the match is
+    not negated by the words just before it. The quote must carry the clear words itself, so a one-word quote such as
+    "the" can never remove, drop or bring back anything."""
     text = _norm(message)
     q = _norm(quote)
     at = text.find(q)
-    if at < 0:
+    if not q or at < 0:
+        return None
+    # Matched on the whole message (so "no budget phones" is not "no budget"), kept only inside the quote.
+    for m in rx.finditer(text):
+        if m.start() < at or m.end() > at + len(q):
+            continue
+        p0, _ = _phrase(text, m.start())
+        if _question_at(text, m.start()) or _negated_before(text, m.start(), min(p0, m.start()), words=6):
+            continue
+        return m
+    return None
+
+
+def _clear_words(rx, message: str, quote: str) -> bool:
+    return _operative(rx, message, quote) is not None
+
+
+def _names(quote: str, target: str, others: list[str]) -> bool:
+    """The quote names the target (a word of its title or rejection) or points at it ("it", "the second"), and names
+    no other shown offer."""
+    words = _tokens(quote) - GENERIC
+    own = _tokens(target) - GENERIC
+    other = set().union(*[_tokens(o) - GENERIC for o in others]) - own if others else set()
+    if words & other:
         return False
-    c0, c1 = _clause(text, at)
-    c1 = max(c1, at + len(q))
-    if _in_question(text, at):
-        return False
-    for m in rx.finditer(text, c0, c1):
-        if not _negated(text, m.start(), c0):
-            return True
-    return False
+    # "Buds" names "Buds3", "galaxy" names "Galaxy": a word that starts a title word counts (three letters or more).
+    named = any(w == o or (len(w) >= 3 and o.startswith(w)) for w in words for o in own)
+    return named or bool(POINTER.search(_norm(quote))) or _translated(quote)
 
 
 def _is_question(text: str) -> bool:
@@ -828,9 +909,12 @@ def _apply_simple(b: Brief, turn: int, c: Change, offers: Mapping, message: str 
             return 'bad_value'
         if v is None and b.exact_model and not _clear_words(DROP_NEED, message, c.quote):
             return 'removal_not_explicit'   # dropping the model loosens the identity check
-        if (v is not None and b.exact_model and _tokens(v) < _tokens(b.exact_model)
-                and not (_clear_words(MODEL_OPEN, message, c.quote) or _clear_words(DROP_NEED, message, c.quote))):
-            return 'removal_not_explicit'   # "iPhone 16" for "iPhone 16 Pro 256GB" drops words: only on clear words
+        if v is not None and b.exact_model and not _tokens(v) >= _tokens(b.exact_model):
+            dropped = _tokens(b.exact_model) - _tokens(v)
+            widened = _clear_words(MODEL_OPEN, message, c.quote) or _clear_words(DROP_NEED, message, c.quote)
+            restated = dropped & _tokens(c.quote)
+            if (_tokens(v) < _tokens(b.exact_model) and not widened) or restated:
+                return 'removal_not_explicit'   # "iPhone 16" for "iPhone 16 Pro 256GB": only on clear words
         if v is not None:
             # Every word of the model must be the buyer's: in this quote or in the model it replaces
             # ("iPhone 16 128GB" then "actually 256GB" gives "iPhone 16 256GB", never "Pro Max").
@@ -853,7 +937,9 @@ def _apply_simple(b: Brief, turn: int, c: Change, offers: Mapping, message: str 
     elif f == 'condition':
         if v not in CONDITIONS:
             return 'bad_value'
-        if v == 'used_ok' and (used_said(c.quote) is not True or used_said(message) is not True):
+        at = _norm(message).find(_norm(c.quote))
+        if v == 'used_ok' and (used_said(c.quote) is not True or used_said(message) is not True
+                               or (at >= 0 and _question_at(_norm(message), at))):
             return 'not_an_opt_in'   # questions, refusals, "I own a used one" never open it
         b.condition = v
     elif f == 'order':
@@ -914,6 +1000,12 @@ def _apply_rejection(b: Brief, c: Change, offers: Mapping, source: dict, message
     v = dict(v)
     if 'offer' in v and v['offer'] not in offers:
         return 'unknown_offer'
+    if 'offer' in v and v['scope'] in ('brand', 'model'):
+        title = str(offers[v['offer']].get('title', '')).split()
+        words = ' '.join(title[:1] if v['scope'] == 'brand' else title[:3]).strip()
+        if not words:
+            return 'bad_value'
+        v = dict(words=words, scope=v['scope'])   # "no HP" with the HP card named: every HP offer, not one card
     if 'words' in v:
         # Stricter, so it applies at once as a removable chip. Its words must still be the buyer's, a shown card's
         # ("not the Samsung"), or a translation of an Arabic-script quote ("شاومي" -> "Xiaomi").
@@ -928,6 +1020,10 @@ def _apply_rejection(b: Brief, c: Change, offers: Mapping, source: dict, message
             return 'not_in_list'
         if not _clear_words(UNDO, message, c.quote):
             return 'undo_not_explicit'   # bringing an offer back is looser: only on the buyer's clear words
+        target = (str(offers.get(v['offer'], {}).get('title', '')) + ' ' + v['offer']) if 'offer' in v else v['words']
+        others = [str(o.get('title', '')) for k, o in offers.items() if k != v.get('offer')]
+        if not _names(c.quote, target, others):
+            return 'undo_not_explicit'   # "show me the JBL again" never brings the Sony back
         b.rejected.remove(existing[0])
         b.sources.pop(f'rejected/{key}', None)
         return None
@@ -982,7 +1078,7 @@ def _apply_requirement(b: Brief, c: Change, source: dict, message: str = '') -> 
     found = [r for r in items if text and _norm(r['text']) == _norm(text)]
     if not found:
         return 'not_in_list'
-    if found[0]['hard'] and not _clear_words(DROP_NEED, message, c.quote):
+    if found[0]['hard'] and not (_clear_words(DROP_NEED, message, c.quote) and _names(c.quote, found[0]['text'], [])):
         return 'removal_not_explicit'
     items.remove(found[0])
     b.sources.pop(f'requirements/{found[0]["text"]}', None)
@@ -992,17 +1088,12 @@ def _apply_requirement(b: Brief, c: Change, source: dict, message: str = '') -> 
 def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change]) -> None:
     """The hard maximum, checked against the buyer's whole message, never only the quote the reader chose.
 
-    A first or lower maximum is stricter and applies at once. A raise applies only when the message states the amount
-    as the maximum ("can go to $1200", "under $1200", "$1200 max"), not negated, not in a question and not "around";
-    otherwise Scout asks. A removal needs clear words outside a question. "Around" is a target. An amount the message
-    writes in Lebanese pounds is never converted. A maximum only asked about ("anything under $500?") sets nothing."""
+    A first or lower maximum is stricter and applies at once. A raise applies only on the buyer's clear words in the
+    amount's own phrase (`_clear_raise`); otherwise Scout asks with one tap. A removal needs its clear words inside the
+    quote, outside a question and not negated. "Around" right by the amount is a target. An amount the message writes
+    in Lebanese pounds is never converted."""
     b = out.brief
-    try:
-        code_max = None if _is_question(message) else hard_budget(message)
-    except (InvalidOperation, ValueError):
-        code_max = None
-    if code_max is not None and code_max > MAX_AMOUNT:
-        code_max = None
+    code_max = _code_max(message)
     proposed = None      # the amount the reader's change set, or 'remove'
     set_now: list[tuple[Decimal, Change]] = []
 
@@ -1030,17 +1121,15 @@ def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change])
         if amount not in _usd_amounts(c.quote):
             out.refused.append((c, 'amount_not_in_quote'))
             continue
-        if _site_around(message, amount) and not _clear_limit(message, amount):
+        if _site_around(message, amount) and not _clear_raise(message, amount):
             # "Around 800" is a target. It never sets or removes a maximum.
             b.target_usd = _mtext(amount)
             b.sources['target_usd'] = dict(turn=turn, quote=c.quote.strip())
             out.refused.append((c, 'around_is_a_target'))
             continue
-        if _all_questions(message, amount):
-            out.refused.append((c, 'question_not_a_limit'))
-            continue
         held = _money(b.max_usd) if b.max_usd is not None else None
-        if held is None or amount <= held or _clear_limit(message, amount):
+        # Stricter (a first or lower maximum) applies at once, even from a question: a missing limit is the danger.
+        if held is None or amount <= held or _clear_raise(message, amount):
             b.max_usd = _mtext(amount)
             b.sources['max_usd'] = dict(turn=turn, quote=c.quote.strip())
             out.applied.append(c)

@@ -427,7 +427,16 @@ class ReviewFindingsTests(unittest.TestCase):
         out = self.at_1000('my budget is around $1200', C('max_usd', '1200', 'budget is around $1200'))
         self.assertEqual((out.brief.max_usd, out.brief.target_usd), ('1000', '1200'))
         out = self.at_1000('do you have anything under $1500?', C('max_usd', '1500', 'under $1500'))
-        self.assertEqual((out.brief.max_usd, out.refused[0][1]), ('1000', 'question_not_a_limit'))
+        self.assertEqual((out.brief.max_usd, out.refused[0][1], out.ask.kind), ('1000', 'raise_not_explicit', 'raise_max'))
+        # A first maximum is stricter than none: it applies even from a question, so a limit is never lost.
+        for message, quote, amount in (('laptop under $700, do you have any Dell?', 'under $700', '700'),
+                                       ('بدي لابتوب تحت ٧٠٠ دولار، عندكن ديل؟', 'تحت ٧٠٠ دولار', '700'),
+                                       ('baddi laptop ta7t 700$, fi Dell?', 'ta7t 700$', '700'),
+                                       ('any brand is fine, not a cent over $70', 'not a cent over $70', '70')):
+            self.assertEqual(turn(Brief(), 1, message, C('max_usd', amount, quote)).brief.max_usd, amount, message)
+        # An around-word away from the amount is not "around".
+        out = turn(Brief(), 1, 'I looked around, nothing over $70 please', C('max_usd', '70', 'nothing over $70'))
+        self.assertEqual((out.brief.max_usd, out.brief.target_usd), ('70', None))
 
     def test_a_partial_quote_never_turns_lbp_into_dollars(self):
         for message, quote in (('under 90000000 LBP', 'under 90000000'), ('max 90,000,000 ل.ل', 'max 90,000,000')):
@@ -507,6 +516,73 @@ class ReviewFindingsTests(unittest.TestCase):
         ask(b, 'raise_max', 1, dict(field='max_usd', op='set', value='1500'))
         self.assertEqual(turn(b, 2, 'yes?').brief.max_usd, '1000')
         self.assertEqual(turn(b, 2, 'yes').brief.max_usd, '1500')
+
+
+class SecondReviewTests(unittest.TestCase):
+    """The second adversarial review of #629: looser changes judged phrase by phrase, with their clear words inside
+    the reader's quote; stricter ones never lost; the first search unchanged."""
+    SHOWN = {'o1': {'title': 'Sony WH-CH720N'}, 'o2': {'title': 'JBL Tune 770NC'}, 'o3': {'title': 'Samsung Galaxy Buds3'}}
+
+    def test_someone_elses_price_or_another_shop_never_raises_the_maximum(self):
+        for message, quote in (('I saw the Pro Max $1300 at another shop', 'Pro Max $1300'),
+                               ("my friend's budget is 1300", 'budget is 1300'), ("I'd hate to spend $1300", 'spend $1300'),
+                               ('I found one under $1300 on another site', 'under $1300'),
+                               ('the iPhone 15 Pro Max 1300 one looks nice', 'Pro Max 1300'),
+                               ('is the Sony under $1300?', 'under $1300'), ('is the JBL more than $1300?', 'more than $1300')):
+            out = turn(laptop_under_1000(), 2, message, C('max_usd', '1300', quote))
+            self.assertEqual((out.brief.max_usd, out.ask.kind), ('1000', 'raise_max'), message)
+        for message, quote in (('I can go to $1300', 'go to $1300'), ('ok 3allile l 7ad la 1300$', '3allile l 7ad la 1300$'),
+                               ('make it 1300', 'make it 1300'), ('my new max is $1300', 'new max is $1300'),
+                               ('بقدر اطلع ل ١٣٠٠ دولار', 'بقدر اطلع ل ١٣٠٠ دولار'), ('$1300 max', '$1300 max')):
+            self.assertEqual(turn(laptop_under_1000(), 2, message, C('max_usd', '1300', quote)).brief.max_usd, '1300', message)
+
+    def test_a_removal_needs_its_words_in_the_quote_outside_a_question(self):
+        for message, quote in (('is there any price difference between the two?', 'any price'),
+                               ('which is the lightest?', 'the'), ('no budget phones please', 'no budget')):
+            self.assertEqual(turn(laptop_under_1000(), 2, message, C('max_usd', None, quote)).brief.max_usd, '1000', message)
+        for message, quote in (('لا، ما في ميزانية', 'ما في ميزانية'), ("honestly I don't mind, no budget", 'no budget'),
+                               ('forget the budget, I need the best one', 'forget the budget')):
+            self.assertIsNone(turn(laptop_under_1000(), 2, message, C('max_usd', None, quote)).brief.max_usd, message)
+
+    def test_an_undo_names_the_offer_it_brings_back(self):
+        b = Brief(subject='headphones', rejected=[{'offer': 'o1', 'scope': 'listing'}, {'offer': 'o3', 'scope': 'listing'}])
+        for message, quote in (('show me the JBL again, not the Sony', 'show me the JBL again'),
+                               ('go back to the cheaper ones, the Sony is still out', 'go back to the cheaper ones'),
+                               ('the Sony and JBL: bring back the JBL. the Sony stays out', 'bring back the JBL'),
+                               ("don't bring the Sony back", 'bring the Sony back'), ('which is the lightest?', 'the')):
+            out = turn(b, 3, message, C('rejected', {'offer': 'o1', 'scope': 'listing'}, quote, 'remove'), offers=self.SHOWN)
+            self.assertEqual(len(out.brief.rejected), 2, message)
+        for message, quote, offer in (('bring the Sony back', 'bring the Sony back', 'o1'),
+                                      ('ghlotet, rajje3 l Buds 3al list', 'rajje3 l Buds 3al list', 'o3'),
+                                      ('add it again', 'add it again', 'o1')):
+            out = turn(b, 3, message, C('rejected', {'offer': offer, 'scope': 'listing'}, quote, 'remove'), offers=self.SHOWN)
+            self.assertEqual(len(out.brief.rejected), 1, message)
+
+    def test_a_brand_rejection_named_by_its_card_hides_the_whole_brand(self):
+        out = turn(laptop_under_1000(), 2, 'Please stop showing me Samsung products',
+                   C('rejected', {'offer': 'o3', 'scope': 'brand'}, 'stop showing me Samsung products', 'add'), offers=self.SHOWN)
+        self.assertEqual(out.brief.rejected, [{'words': 'Samsung', 'scope': 'brand'}])
+        self.assertTrue(out.brief.is_rejected('o9', 'Samsung Galaxy Buds FE'))
+
+    def test_needs_and_models_drop_only_on_their_own_clear_words(self):
+        b = Brief(subject='phone', requirements=[{'text': '5G', 'hard': True}], exact_model='iPhone 16 Pro 256GB')
+        for message, quote in (('I need 5G, any brand is fine', 'I need 5G'), ('must have 5G, without a case is ok', 'must have 5G'),
+                               ('which is the lightest?', 'the')):
+            out = turn(b, 2, message, C('requirements', {'text': '5G'}, quote, 'remove'))
+            self.assertEqual(out.brief.requirements, [{'text': '5G', 'hard': True}], message)
+        for message, quote, new in (('I want the iPhone 16 Pro 256GB only', 'iPhone 16 Pro 256GB only', 'iPhone 16'),
+                                    ('iPhone 16 Pro 256GB, any color', 'iPhone 16 Pro 256GB, any color', 'iPhone 16 Pro')):
+            self.assertEqual(turn(b, 2, message, C('exact_model', new, quote)).brief.exact_model, 'iPhone 16 Pro 256GB', message)
+
+    def test_used_from_a_question_never_opens_and_the_first_search_rule_is_unchanged(self):
+        from app.scout.verify import accepts_used
+        for message, quote in (('would used be fine?', 'used be fine'), ('would used be fine', 'used be fine'),
+                               ('is used ok?', 'used ok')):
+            self.assertEqual(turn(Brief(), 1, message, C('condition', 'used_ok', quote)).brief.condition, 'new_only', message)
+        # The evaluated first search keeps today's rule: a modal request for a used item is an opt-in.
+        for text in ('Can you find me a used iPhone 13 under $400', 'Would love a refurbished ThinkPad, used is fine',
+                     'will take a used one, under $300'):
+            self.assertTrue(accepts_used(text), text)
 
 
 class StorageTests(unittest.TestCase):

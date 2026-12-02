@@ -211,8 +211,7 @@ NEW_ONLY = re.compile(r"\b(?:only|just|strictly)\s+(?:brand[- ]?)?new\b|"
                       r"\bبس\s+جديد\w*|\bجديد\w*\s+(?:بس|فقط)(?!\w)|\bفقط\s+جديد\w*", re.IGNORECASE)
 # A clause ends at a line break, ! ? ؟ ; or a full stop followed by a space ("$999.99" does not end one).
 CLAUSE_END = re.compile(r'[!?؟;\n]|\.(?=\s|$)')
-QUESTION_START = re.compile(r'^\s*(?:is|are|was|were|do|does|did|would|could|should|can|will|hal|هل)\b',
-                            re.IGNORECASE)
+QUESTION_START = re.compile(r'^\s*(?:is|are|was|were|does|did|hal|هل)\b', re.IGNORECASE)
 CLAUSE_BREAK = re.compile(r'[,،]|\bbut\b|\blaken\b|\bbass?\b|(?:لكن|بس)(?!\w)', re.IGNORECASE)
 
 
