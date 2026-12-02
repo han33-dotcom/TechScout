@@ -22,7 +22,7 @@ from eval import grade_links as gl
 
 MAX_BYTES = {'single': 24_000, 'card': 44_000}   # dossier size in UTF-8 bytes (Arabic takes two a letter)
 PAGE_CHARS = (2400, 1400, 900, 500, 250)         # text shown per page: the largest that fits, the same for every page
-NAMES = [re.compile(r'bclaude[s-]?codeb', re.I)] + gb.NAME_PATTERNS + [re.compile(p, re.I) for p in (
+NAMES = [re.compile(r'\bclaude[\s-]?code\b', re.I)] + gb.NAME_PATTERNS + [re.compile(p, re.I) for p in (
     r'\bcodex(?:[\s-]?cli)?\b', r'\bfable[\s-]?\d[\d.]*', r'\bastra\b', r'\bopus[\s-]?\d[\d.]*', r'\bhaiku[\s-]?\d[\d.]*', r'\bperplexity(?:\.ai)?')]
 CITATION = re.compile('【[^】]*】|.*?|' + r'\bcite(?:turn\d+[a-z]+\d+)+|\bturn\d+(?:search|view|news|image)\d+', re.S)
 EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿⬀-⯿️⃣​]')
