@@ -6,18 +6,15 @@ no scout code builds the request. Only the ledger, the HTTP transport and the us
     python -m eval.control_611 plan  --requests <file>
     python -m eval.control_611 smoke --out var/control-611-smoke --stop-usd 1 --live          # one paid call
     python -m eval.control_611 run   --requests <file> --sha256 <hash> --out <dir> --stop-usd <usd> --live [--ids ..]
-    python -m eval.control_611 judge --requests <file> --out <dir> --id C01 --options 2 --asked budget none
-    python -m eval.control_611 judge --requests <file> --out <dir> --id S01 --ask-again yes
-    python -m eval.control_611 say   --requests <file> --id C01 --turn 2 --options 2 --asked budget   # any product
     python -m eval.control_611 status --out <dir>
     python -m eval.control_611 export --out <dir> --to <folder>     # finished items as #612 transcripts
 
 The harness never looks for a request file: it reads only the one it is given (the format of eval/comparison_610.py).
-``run`` sends every turn that can be sent and leaves an item waiting where the buyer's next line depends on the
-reply. A person records with ``judge`` what the reply showed and asked; the next ``run`` sends the line that follows.
-The rules that pick the line are ``single_follow_up`` and ``card_line``, the same for every product; ``say`` prints
-the line for a product run by hand. Item text and replies are written only under ``--out``, which must be outside
-the repository or under ``var/``.
+Buyer replies are picked by code, with the same rules for every arm (#610, Amendment 1). What a reply showed and asked
+is read by the shared code of #613, never by a person: a caller passes it as ``reader`` to ``Runner`` (or ``main``) and
+items run to their end. Without a reader, ``run`` leaves an item waiting after a reply that decides the next line; the
+shared code fills it with ``judge`` and the next ``run`` goes on. ``single_follow_up`` and ``card_line`` then pick the
+words. Item text and replies are written only under ``--out``, which must be outside the repository or under ``var/``.
 
 Search is OpenRouter's server tool ``openrouter:web_search`` with the provider's own search, pinned to OpenAI. Each
 call reserves its hold in the shared ledger before it is sent and is settled from OpenRouter's reported cost. A cost
@@ -357,7 +354,7 @@ def history(rec: dict) -> list[dict]:
 
 def judge(item: dict, rec: dict, *, ask_again: bool | None = None, options: int | None = None, asked=(),
           stated=()) -> None:
-    """Record what the last reply showed and asked, as a person read it."""
+    """Record what the shared code read in the last reply. Called by the reader only; there is no command for it."""
     if not waiting(rec):
         raise Stop(f'{item["id"]}: no reply is waiting')
     if item['kind'] == 'single':
@@ -375,10 +372,11 @@ def judge(item: dict, rec: dict, *, ask_again: bool | None = None, options: int 
 
 
 class Runner:
-    def __init__(self, store: Store, *, send, hold, stop_usd: Decimal, clock=time.monotonic):
+    def __init__(self, store: Store, *, send, hold, stop_usd: Decimal, reader=None, clock=time.monotonic):
         if not stop_usd.is_finite() or stop_usd <= 0:
             raise Stop('--stop-usd must be positive')
         self.store, self.send, self.hold, self.stop_usd, self.clock = store, send, hold, stop_usd, clock
+        self.reader = reader      # reader(item, rec) calls judge(); the same code for every arm
         self.run_id = uuid.uuid4().hex[:12]
 
     def attempt(self, rec: dict) -> str:
@@ -477,7 +475,15 @@ class Runner:
         rec = self.store.get(item)
         rec['stopped'] = None
         try:
-            while not finished(rec) and not waiting(rec):
+            while not finished(rec):
+                if waiting(rec):
+                    if self.reader is None:
+                        break
+                    self.reader(item, rec)
+                    if waiting(rec):
+                        raise Stop(f'{item["id"]}: the reader recorded nothing')
+                    self.store.put(rec)
+                    continue
                 if not rec['turns'] or rec['turns'][-1]['status'] is not None:
                     rec['turns'].append(new_turn(next_line(item, rec)))
                 self.turn(rec)
@@ -501,7 +507,7 @@ def transcript(rec: dict) -> dict:
         links = [s['url'] for s in t['reply']['sources'] if not s.get('uncited')] if ok else []
         turns.append(dict(buyer=t['say'], reply=t['reply']['text'] if ok else '', links=list(dict.fromkeys(links)),
                           status=t['status'], sent_at=last['sent'], replied_at=last['received'] or last['sent'],
-                          sources=t['reply']['sources'] if ok else [],
+                          sources=t['reply']['sources'] if ok else [], judgment=t['judgment'],
                           cost_usd=str(sum((Decimal(a['booked_usd']) for a in sends), Decimal(0))),
                           sends=[{k: a[k] for k in ('sent', 'received', 'status', 'billing', 'notes')}
                                  for a in sends]))
@@ -525,52 +531,32 @@ def smoke_report(rec: dict) -> list[str]:
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description='Same-model control for comparison #610 (#611)')
     sub = ap.add_subparsers(dest='cmd', required=True)
-    cmds = {c: sub.add_parser(c) for c in ('plan', 'smoke', 'run', 'judge', 'say', 'status', 'export')}
-    for c in ('plan', 'run', 'judge', 'say'):
+    cmds = {c: sub.add_parser(c) for c in ('plan', 'smoke', 'run', 'status', 'export')}
+    for c in ('plan', 'run'):
         cmds[c].add_argument('--requests', type=Path, required=True)
         cmds[c].add_argument('--sha256', required=c == 'run')
-    for c in ('smoke', 'run', 'judge', 'status', 'export'):
+    for c in ('smoke', 'run', 'status', 'export'):
         cmds[c].add_argument('--out', type=Path, required=True)
     for c in ('smoke', 'run'):
         cmds[c].add_argument('--stop-usd', type=Decimal, required=True)
         cmds[c].add_argument('--live', action='store_true', help='required: this spends money')
     cmds['run'].add_argument('--ids', nargs='+')
-    for c in ('judge', 'say'):
-        cmds[c].add_argument('--id', required=True)
-        cmds[c].add_argument('--options', type=int)
-        cmds[c].add_argument('--asked', nargs='*', default=[])
-        cmds[c].add_argument('--stated', nargs='*', default=[])
-    cmds['judge'].add_argument('--ask-again', choices=('yes', 'no'))
     cmds['export'].add_argument('--to', type=Path, required=True)
-    cmds['say'].add_argument('--turn', type=int, required=True)
     return ap
 
 
-def main(argv=None, *, client=None, hold=ledger_hold) -> int:
+def main(argv=None, *, client=None, hold=ledger_hold, reader=None) -> int:
     args = parser().parse_args(argv)
     try:
         if args.cmd == 'smoke':
             items = items_of(SMOKE)
         elif args.cmd not in ('status', 'export'):
             items = load(args.requests, args.sha256)
-        if args.cmd in ('judge', 'say') and args.id not in items:
-            raise Stop('no such item')
         if args.cmd == 'plan':
             singles = sum(i['kind'] == 'single' for i in items.values())
             low = singles + TURNS * (len(items) - singles)
             print(f'{singles} singles, {len(items) - singles} cards: {low} to {low + singles} turns, each held at '
                   f'USD {HOLD_USD} while it runs; a failed send is resent once')
-            return 0
-        if args.cmd == 'say':
-            if hasattr(sys.stdout, 'reconfigure'):
-                sys.stdout.reconfigure(encoding='utf-8')
-            item = items[args.id]
-            if item['kind'] == 'card':
-                print(card_line(item, args.turn, args.options or 0, args.asked, args.stated))
-            elif args.turn in (1, 2):
-                print(item['text'] if args.turn == 1 else single_follow_up(item['language']))
-            else:
-                raise Stop('a single request has at most two turns')
             return 0
         store = Store(args.out)
         if args.cmd == 'status':
@@ -589,14 +575,6 @@ def main(argv=None, *, client=None, hold=ledger_hold) -> int:
                 to.put(transcript(r))
             print(f'{len(done)} exported, {len(records) - len(done)} unfinished left out')
             return 0
-        if args.cmd == 'judge':
-            with Lock(store):
-                item = items[args.id]
-                rec = store.get(item)
-                judge(item, rec, ask_again=None if args.ask_again is None else args.ask_again == 'yes',
-                      options=args.options, asked=args.asked, stated=args.stated)
-                store.put(rec)
-            return 0
         if not args.live:
             raise Stop("nothing sent: a paid run needs --live and Hasan's yes in the session")
         if client is None:
@@ -608,7 +586,7 @@ def main(argv=None, *, client=None, hold=ledger_hold) -> int:
         if any(i not in items for i in ids):
             raise Stop('no such item')
         with Lock(store):
-            runner = Runner(store, send=client, hold=hold, stop_usd=args.stop_usd)
+            runner = Runner(store, send=client, hold=hold, stop_usd=args.stop_usd, reader=reader)
             if args.cmd == 'smoke':      # exactly one send, never a resend
                 rec = store.get(items['S00'])
                 if rec['turns']:
