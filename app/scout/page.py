@@ -298,9 +298,9 @@ async function start(body,refused){
  try{r=await fetch('/api/runs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});j=await r.json()}
  catch(e){busy(false);refused('Could not reach the demo server.');return}
  if(!r.ok){busy(false);refused(detail(j)||'Could not start the search.');return}
- $('reply').value='';grow($('reply'));$('state').textContent='';$('state2').textContent='';
+ $('reply').value='';$('state').textContent='';$('state2').textContent='';
  live={id:j.run_id,text:(j.turns[0]||{}).text||body.text,turns:j.turns,status:'queued',events:[],result:null,error:null};
- showLive(false);timer=setInterval(()=>poll(j.run_id),1500)}
+ showLive(false);grow($('reply'));timer=setInterval(()=>poll(j.run_id),1500)}
 $('f').addEventListener('submit',ev=>{ev.preventDefault();$('state').textContent='Starting...';start({text:$('text').value},m=>{$('state').textContent=m})});
 $('f2').addEventListener('submit',ev=>{ev.preventDefault();const v=$('reply').value;if(!v.trim())return;$('state2').textContent='Starting...';
  start(follows?{text:v,follows:follows}:{text:v},m=>{$('state2').textContent=m})});
