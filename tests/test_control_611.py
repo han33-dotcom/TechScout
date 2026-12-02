@@ -297,7 +297,7 @@ class Money(Case):
                  (usage('0.05', None), D('0.05'), ['search_count_missing']),
                  (usage('0.026', None), None, ['search_count_missing', 'search_fee_unconfirmed']),
                  (usage('0.05', 2, is_byok=True), None, ['cost_unknown']),
-                 (usage('0.05', 2, cost=None), None, ['cost_unknown']),
+                 (dict(usage(), cost=None), None, ['cost_unknown']),
                  (usage('0.05', 2, total_tokens=1), None, ['cost_unknown'])]
         for u, cost, notes in cases:
             with self.subTest(u=u):
