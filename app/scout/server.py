@@ -173,7 +173,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                allowed_hosts=(f'{HOST}:{PORT}', f'localhost:{PORT}'), public_origin: str | None = None,
                passcode: str | None = None, refresh_catalog: bool = False, catalog_factory=None,
                admin=None, admin_github=None, admin_sessions=None, admin_sources: dict | None = None,
-               conversations=None) -> FastAPI:
+               conversations=None, conversation_reader=None) -> FastAPI:
     """provider: the design A model provider; providers: providers by role ('loop' for design A, 'planner'
     and 'verifier' for design C). Missing ones are made on first use. Tests may pass agent_factory (a
     runner for every design) or web_factory (a (web, search) pair for each run).
@@ -184,8 +184,10 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     (catalog_factory makes the ShopSearch that fetches; tests pass a fake).
     admin: an admin.AdminConfig adds the team console at /admin (app/scout/admin.py); None leaves it out.
     Tests pass admin_github (the GitHub calls), admin_sessions and admin_sources (the console's data).
-    conversations: None (the default, TECHSCOUT_CONVERSATION off) leaves the conversation API out; True or a
-    conversation_api.ConversationService mounts it (app/scout/conversation_api.py)."""
+    conversations: None (the default, TECHSCOUT_CONVERSATION off) leaves the conversation API out; True mounts it
+    with the real turns (conversation_turn.ScoutTurns: the reader, then a search with this app's runner, catalogue
+    and ledger); a conversation_api.ConversationService mounts that one (tests). conversation_reader: the reader's
+    model provider (tests); by default one is made on first use at the reader's limits (#587 task 3.4b)."""
     app = FastAPI(title='TechScout scout', docs_url=None, redoc_url=None, openapi_url=None)
     runs: dict[str, dict] = {}
     lock = threading.Lock()
@@ -230,6 +232,21 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         web, search = shop_access()
         return build_runner(design, state['providers'], budget_factory=budget_factory,
                             team_budget_factory=team_budget_factory, web=web, search=search)
+
+    def conversation_turns():
+        """The turn runner of the conversation API: the reader for each typed message, and the same search runner,
+        catalogue refresh and shared ledger as a search from today's page."""
+        from app.scout.conversation_turn import ScoutTurns
+
+        def search_runner():
+            if refresh_catalog:
+                refresh()   # kept when fresh; a failed fetch is reported and the search asks shops live
+            return make_runner('A')
+
+        def reader_budget(run_id: str):
+            return budget_factory(run_id)[0] if budget_factory is not None else None
+        return ScoutTurns(reader_provider=conversation_reader or LazyReader(), runner_factory=search_runner,
+                          reader_budget=reader_budget)
 
     def work(run_id: str, request: dict):
         record = runs[run_id]
@@ -442,6 +459,8 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
 
     if conversations:
         from app.scout import conversation_api
+        if conversations is True:
+            conversations = conversation_api.ConversationService(runner=conversation_turns())
         conversation_api.mount(app, conversations)
 
     return app
@@ -452,6 +471,26 @@ OFFER_TIERS = ('best', 'alternative')
 OFFER_FIELDS = ('tier', 'shop', 'shop_id', 'title', 'variant', 'url', 'price', 'currency', 'in_stock', 'condition',
                 'identity', 'complete', 'gaps', 'seller_basis')
 MAX_OFFERS = 300
+
+
+class LazyReader:
+    """The reader's model provider, made on the first typed message (at the reader's limits), so a server whose
+    conversation switch is off, or that only takes clicks, never loads the model key for it."""
+
+    def __init__(self):
+        self._provider = None
+        self._lock = threading.Lock()
+
+    def _get(self):
+        with self._lock:
+            if self._provider is None:
+                from app.scout.conversation_reader import READER_INPUT_BYTES, READER_OUTPUT_TOKENS, READER_SECONDS
+                self._provider = make_provider(READER_INPUT_BYTES, READER_OUTPUT_TOKENS, READER_SECONDS)
+            return self._provider
+
+    def generate(self, instructions, data, output, *, budget, cancelled=None, timeout_seconds=None, effort=None):
+        return self._get().generate(instructions, data, output, budget=budget, cancelled=cancelled,
+                                    timeout_seconds=timeout_seconds, effort=effort)
 
 
 def public_origin_parts(origin: str) -> str:
