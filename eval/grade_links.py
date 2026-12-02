@@ -256,16 +256,17 @@ class Evidence:
             fh.write(json.dumps(row, ensure_ascii=False) + '\n')
 
     def near(self, url: str, at: datetime) -> list[dict]:
-        """Attempts on a link within 60 minutes of a reply, best first: opened, then a person's, then nearest."""
-        rows = [r for r in self.rows if r['url'] == url and abs(utc(r['read_at']) - at) <= WINDOW]
+        """Attempts on a link in the 60 minutes after a reply, best first: opened, then a person's, then nearest."""
+        rows = [r for r in self.rows if r['url'] == url and timedelta(0) <= utc(r['read_at']) - at <= WINDOW]
         return sorted(rows, key=lambda r: (r['status'] != 'opened', r['by'] != 'person', abs(utc(r['read_at']) - at)))
 
     def best(self, url: str, at: datetime) -> dict | None:
-        """The attempt a reply is graded on. A later read stands in, marked late, when none was in time."""
+        """The attempt a reply is graded on. A later read stands in, marked late, when none was in time. A read made
+        before the reply (for another product, hours earlier) never counts: prices and stock change."""
         rows = self.near(url, at)
         if rows:
             return dict(rows[0], late=False)
-        rows = sorted((r for r in self.rows if r['url'] == url), key=lambda r: abs(utc(r['read_at']) - at))
+        rows = sorted((r for r in self.rows if r['url'] == url and utc(r['read_at']) >= at), key=lambda r: abs(utc(r['read_at']) - at))
         return dict(rows[0], late=True) if rows else None
 
     def host_reads(self, host: str, day: str) -> int:
@@ -275,8 +276,8 @@ class Evidence:
 # ---------------------------------------------------------------- the reader ----------------------
 
 def wanted(transcripts: list[dict], evidence: Evidence, now: datetime) -> list[dict]:
-    """Links still to open, each with the replies that showed it. One read serves every product that showed the
-    same link in the same hour. A link never read in its hour is still read, and is marked late."""
+    """Links still to open, each with the replies that showed it. One read serves every reply it follows
+    by at most 60 minutes, so products that ran hours apart each get their own. A link never read in its hour is still read, and is marked late."""
     out: dict[str, dict] = {}
     for t in transcripts:
         for n, turn in enumerate(t['turns'], 1):

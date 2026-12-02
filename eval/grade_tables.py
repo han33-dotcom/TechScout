@@ -25,12 +25,15 @@ if str(ROOT) not in sys.path:
 
 from eval import comparison_610 as c610  # noqa: E402
 from eval import grade_blind as gb  # noqa: E402
+from eval import grade_links as gl  # noqa: E402
 from eval import grade_marks as gm  # noqa: E402
 from eval.live_check_sample import mcnemar_exact, paired_bootstrap, wilson  # noqa: E402
 
 ARMS = c610.MAIN + c610.DEFAULTS
 ALPHA = 0.05
 VIEWS = ('sealed', 'found')
+APPS = dict(scout='TechScout', control='Same model, web search, no TechScout', chatgpt_strongest='Codex',
+            chatgpt_default='Codex', claude_strongest='Claude Code', claude_default='Claude Code')
 REFUSALS = ('not_found', 'declined')
 
 
@@ -181,7 +184,7 @@ def with_hand(rows: list[dict], hand: dict[str, dict]) -> list[dict]:
 
 
 def results(graded: list[dict], items: dict[str, dict], hand: dict[str, dict] | None = None) -> dict:
-    out = dict(gaps=gaps(graded), views={})
+    out = dict(gaps=gaps(graded), names=names(graded), time_gaps=time_gaps(graded), views={})
     for r in graded:
         r['expect'] = items[r['item']]['expect']
     sets = {v: resolve(graded, items, v) for v in VIEWS}
@@ -206,6 +209,31 @@ def results(graded: list[dict], items: dict[str, dict], hand: dict[str, dict] | 
                     for a in ARMS if any(r['arm'] == a for r in graded)}
     out['decided_by'] = dict(Counter(r['decided_by'] for r in graded))
     out['code_checks'] = dict(Counter(f.split(':')[-1].strip() for r in graded if r['final'] for f in r['final']['flags']))
+    return out
+
+
+def names(graded: list[dict]) -> dict[str, str]:
+    """Each product as it is reported: the app, then every model and effort its runs recorded."""
+    out = {}
+    for a in ARMS:
+        ran = sorted({f'{r.get("model") or "model not recorded"}, {r.get("effort") or "effort not recorded"}'
+                      for r in graded if r['arm'] == a})
+        if ran:
+            out[a] = f'{APPS[a]} ({"; ".join(ran)})'
+    return out
+
+
+def time_gaps(graded: list[dict]) -> dict[str, dict]:
+    """Minutes from Scout's run 1 of an item to the other product's (negative: the other ran first)."""
+    at = {(r['arm'], r['item']): gl.utc(r['started']) for r in graded if r['run'] == 1 and r.get('started')}
+    out = {}
+    for a in ARMS[1:]:
+        items = {i: round((t - at['scout', i]).total_seconds() / 60, 1) for (arm, i), t in sorted(at.items())
+                 if arm == a and ('scout', i) in at}
+        if items:
+            v = list(items.values())
+            out[a] = dict(median=statistics.median(v), low=min(v), high=max(v),
+                          over_60=sum(abs(x) > 60 for x in v), n=len(v), items=items)
     return out
 
 
@@ -235,10 +263,19 @@ def _table(head: list[str], rows: list[list]) -> list[str]:
 
 
 def markdown(res: dict) -> str:
-    g = res['gaps']
+    g, shown = res['gaps'], res['names']
     out = ['# Comparison results', '',
            f'{g["graded"]} of {g["planned"]} planned items are graded. Not run: {g["not_run"] or "none"}. Waiting: '
            f'{g["waiting"] or "none"}. Ranges are Wilson 95%, with the simple formula beside them. Run 1 is the result.', '']
+    out += ['The ChatGPT and Claude products were run in the command-line apps Codex and Claude Code. They can differ from '
+            'the chat apps: nothing here is a claim about chatgpt.com or claude.ai.', '']
+    if res['time_gaps']:
+        out += ['## Time between the runs', '',
+                'Prices and stock change, so a good pick shown by one product can be out of date for another.', '']
+        out += _table(['Product', 'Items', 'Minutes after Scout (median)', 'Earliest to latest', 'More than 60 minutes apart'],
+                      [[shown[a], v['n'], v['median'], f'{v["low"]} to {v["high"]}', v['over_60']]
+                       for a, v in res['time_gaps'].items()])
+        out += ['Per item: `time_gaps` in results.json.', '']
     titles = dict(sealed='As sealed', found='With "nothing" items that some product answered made answerable',
                   hand='With the hand grades where they differ')
     for view, part in res['views'].items():
@@ -255,35 +292,35 @@ def markdown(res: dict) -> str:
                 continue
             out += [f'### {name.capitalize()}', '']
             out += _table(['Product', 'PASS', 'PARTIAL', 'FAIL', 'Correct refusals', 'No answer'],
-                          [[a, cell(x['passed']), x['verdicts']['PARTIAL'], x['verdicts']['FAIL'],
+                          [[shown[a], cell(x['passed']), x['verdicts']['PARTIAL'], x['verdicts']['FAIL'],
                             cell(x['refusals']) + (f'; {x["beyond_scope"]} served beyond scope' if x['beyond_scope'] else ''),
                             x['no_answer']] for a, x in p['arms'].items()])
             out += _table(['Product', 'Success@1', 'Success@3', 'Precision@3 (approximate range)', 'Picks shown', 'No pick'],
-                          [[a, cell(x['success1']), cell(x['success3']), cell(x['precision3']), x['precision3']['shown'],
+                          [[shown[a], cell(x['success1']), cell(x['success3']), cell(x['precision3']), x['precision3']['shown'],
                             x['precision3']['no_pick']] for a, x in p['arms'].items()])
             out += _table(['Product', 'Items with a wrong claim', 'Replies', 'Wrong', 'Items with an unsupported claim',
                            'Replies', 'Unsupported', 'Seconds per reply (median, longest)', 'Seconds in all (median)',
                            'Questions'],
-                          [[a, cell(x['wrong']['items']), f'{x["wrong"]["replies"]["k"]}/{x["replies"]}', x['wrong']['total'],
+                          [[shown[a], cell(x['wrong']['items']), f'{x["wrong"]["replies"]["k"]}/{x["replies"]}', x['wrong']['total'],
                             cell(x['unsupported']['items']), f'{x["unsupported"]["replies"]["k"]}/{x["replies"]}',
                             x['unsupported']['total'], f'{x["seconds"]["median"]}, {x["seconds"]["longest"]}',
                             x['seconds']['total_median'], x['questions']] for a, x in p['arms'].items()])
             if name == 'cards':
-                out += _table(['Product', *gm.POINTS], [[a, *(f'{x["points"][c]["k"]}/{x["points"][c]["n"]}' for c in gm.POINTS)]
+                out += _table(['Product', *gm.POINTS], [[shown[a], *(f'{x["points"][c]["k"]}/{x["points"][c]["n"]}' for c in gm.POINTS)]
                                                        for a, x in p['arms'].items()])
             for by in next(iter(p['arms'].values()))['by']:
                 groups = sorted({k for x in p['arms'].values() for k in x['by'][by]})
                 out += _table([f'PASS by {by}', *groups],
-                              [[a, *(f'{x["by"][by][k]["k"]}/{x["by"][by][k]["n"]}' if k in x['by'][by] else '–'
+                              [[shown[a], *(f'{x["by"][by][k]["k"]}/{x["by"][by][k]["n"]}' if k in x['by'][by] else '–'
                                      for k in groups)] for a, x in p['arms'].items()])
             out += _table(['pass^3', 'All items run three times', 'The same four', 'Incomplete'],
-                          [[a, cell(x['all']), cell(x['same_four']), x['all']['incomplete']] for a, x in p['pass3'].items()])
+                          [[shown[a], cell(x['all']), cell(x['same_four']), x['all']['incomplete']] for a, x in p['pass3'].items()])
             out += _table(['Scout against', 'n', 'Only Scout passes', 'Only the other passes', 'McNemar p', 'Holm p',
                            'Difference (95%)', 'Claim allowed'],
-                          [[x['arm'], x['n'], x['scout_only'], x['other_only'], f'{x["p"]:.3f}', f'{x["holm"]:.3f}',
+                          [[shown[x['arm']], x['n'], x['scout_only'], x['other_only'], f'{x["p"]:.3f}', f'{x["holm"]:.3f}',
                             f'{pct(x["difference"])} ({pct(x["low"])} to {pct(x["high"])})', x['claim']] for x in p['paired']])
     out += ['## Links, by how the reader found them', '',
-            *(f'- {a}: {dict(sorted(v.items()))}' for a, v in res['links'].items()), '',
+            *(f'- {shown[a]}: {dict(sorted(v.items()))}' for a, v in res['links'].items()), '',
             f'Decided by: {res["decided_by"]}. Checks made by code: {res["code_checks"]}.', '']
     if 'hand' in res:
         h = res['hand']

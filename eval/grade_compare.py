@@ -144,7 +144,7 @@ def run(dossiers: dict[str, gm.Dossier], graders: dict[str, gb.Grader], *, instr
             final, how = gm.judge(gm.Marks.model_validate(decisions[i]), d), 'person_decided'
         rows.append(dict(id=i, **d.key, language=d.case['language'], expect=d.case['expect'], final=final, decided_by=how,
                          graders=js, marks={g: (marks[(i, g)].model_dump() if marks.get((i, g)) else None) for g in js},
-                         cut=d.cut, links=dict(Counter(x['status'] for x in d.links.values())),
+                         cut=d.cut, model=d.model, effort=d.effort, started=d.turns[0]['sent_at'], links=dict(Counter(x['status'] for x in d.links.values())),
                          late_links=sum(x['late'] for x in d.links.values()),
                          seconds=[(gl.utc(t['replied_at']) - gl.utc(t['sent_at'])).total_seconds() for t in d.turns]))
     return rows
