@@ -44,6 +44,32 @@ shop page again first.
 
 Approval covers the technical choices below. Paid runs still need Hasan's yes in the session that runs them.
 
+### Revision, 2 Dec 2026 evening
+
+Agreed after the first build steps ([#581](https://github.com/han33-dotcom/TechScout/issues/581), [#582](https://github.com/han33-dotcom/TechScout/issues/582)). Rows 1-5 are Hasan's decisions; rows 6-13 are Ahmad's, as the owner
+of Scout ([#579](https://github.com/han33-dotcom/TechScout/issues/579)). **Where this section differs from Part 2, this section wins.** The aim: the original design's speed and
+certainty on simple replies, with a model run that can handle any mix of requests in the turns that need judgment.
+
+| # | Change | Who | Replaces | Issue |
+|---|---|---|---|---|
+| 1 | **One multi-step run per buyer message** for turns that need judgment. It reuses the existing tool loop and may re-check shown offers, search, compare or ask, in any order, within today's turn limits (120 s, $1, 40 calls, 220 shop requests). The reader updates the list first and code guards it; every claim is checked on pages read in that run; earlier offers are leads, not evidence. | Hasan | Section 1's table as the main path. The table stays as the fallback, behind a switch. | [#585](https://github.com/han33-dotcom/TechScout/issues/585) |
+| 2 | **Budget first.** A broad request with no budget gets the budget question, written by code. At most two questions; "Just show me options" always works; exact models and links are searched at once. | Hasan | "use first, then budget" (section 1, row 4) | [#585](https://github.com/han33-dotcom/TechScout/issues/585) |
+| 3 | **Clear loosening applies at once** ("I can go to $1200", "used is fine"); an unclear change is asked, with a tap or a typed yes; a stricter change applies at once. | Hasan | none: matches section 2, built in [#621](https://github.com/han33-dotcom/TechScout/pull/621) | [#582](https://github.com/han33-dotcom/TechScout/issues/582) |
+| 4 | **Spare offers.** Later turns may show any offer the search already opened, not only the three shown, each re-read before it is shown. The first search makes no extra reads. | Hasan | re-reading only the shown survivors (section 1, row 6) | [#587](https://github.com/han33-dotcom/TechScout/issues/587) |
+| 5 | **Simulated buyers:** 25-30 conversations on synthetic shops, up to USD 5. The USD 12 stop for the conversation tests ([#591](https://github.com/han33-dotcom/TechScout/issues/591)) stays separate. | Hasan | none | [#626](https://github.com/han33-dotcom/TechScout/issues/626) |
+| 6 | **Two paths.** Thanks, yes/no and clicks skip the run (Hasan). Simple typed reactions take the code path too: "not that one", "I like the first", "the second one", "I'll take it". The reader resolves the offer; code re-checks the remaining offers and replies in fixed words, so no model-written claim is made. Only when the action is on that fixed list, every reference resolves to a card and the reader finds nothing else in the message; otherwise the run handles it. | Ahmad | the run for every typed message | [#585](https://github.com/han33-dotcom/TechScout/issues/585), [#587](https://github.com/han33-dotcom/TechScout/issues/587) |
+| 7 | **Re-check before searching.** When the run handles a reaction, it tries the spare offers first and searches only if none fits. | Ahmad | none | [#585](https://github.com/han33-dotcom/TechScout/issues/585) |
+| 8 | **Quick lane in the core.** Code turns and turns that only re-check offers don't wait behind another buyer's search: two quick turns beside one search, as section 6 planned. | Ahmad | 2.2b "first to be cut" | [#584](https://github.com/han33-dotcom/TechScout/issues/584) |
+| 9 | **Undo on every applied change, and a "Got it" line.** Each change the list takes shows with an Undo ("Max raised to $1,200 · Undo"), so a clear loosening applied at once is one click from reversed. After each buyer message the page shows what was understood, from the chips ("Got it: max $600 · not 2 · new only"). | Ahmad | Undo for rejections only | [#587](https://github.com/han33-dotcom/TechScout/issues/587), [#590](https://github.com/han33-dotcom/TechScout/issues/590) |
+| 10 | **Verified cards as they are checked.** Each offer that passes the checker is sent to the page as an event, after progress lines. Model-written words still appear only after the checker has passed them; there is no word-by-word streaming. | Ahmad | "Replies appear whole" | [#624](https://github.com/han33-dotcom/TechScout/issues/624), [#584](https://github.com/han33-dotcom/TechScout/issues/584), [#590](https://github.com/han33-dotcom/TechScout/issues/590) |
+| 11 | **Search while asking.** When code asks the budget question and the message names a category, a search starts at once; the answer then filters its offers. On a first message that search is today's evaluated run on the buyer's exact words. Offers are re-read before they are shown, and the search counts toward the limits. | Ahmad | wait for the answer, then search | [#625](https://github.com/han33-dotcom/TechScout/issues/625) |
+| 12 | **Wishes rank the offers.** Preferences ("lighter", "good battery") decide the order among suitable offers. Each such claim cites a page read in that run; otherwise Scout says "not stated". | Ahmad | preferences kept but unused | [#587](https://github.com/han33-dotcom/TechScout/issues/587) |
+| 13 | **Wider testing.** Beyond the 25-30 simulated chats: 100 or more if the money allows, and walkthroughs by Arabic and Arabizi speakers. The main measure is whether the buyer reaches a suitable choice, and in how many turns. Each paid run, and any money beyond USD 5, still needs Hasan's yes in the session that runs it. | Ahmad | none | [#626](https://github.com/han33-dotcom/TechScout/issues/626), [#591](https://github.com/han33-dotcom/TechScout/issues/591) |
+
+Unchanged: one buyer message is one run for evidence; code guards the list; the first message keeps today's evaluated
+prompt and input byte-identical (task 1.1), with the conversation part added from the second message on; the limits; the
+switch stays off until [#591](https://github.com/han33-dotcom/TechScout/issues/591)'s go.
+
 ---
 
 # Part 1: Feasibility
@@ -172,6 +198,8 @@ tests, the report must say "works in offline tests; live follow-up quality not m
 # Part 2: Design
 
 ## 1. Turns
+
+*Revised on 2 Dec 2026 evening (see the revision table at the top): a multi-step run handles turns that need judgment, and code handles simple reactions. The table below is the fallback.*
 
 **Chosen:** a separate **reader** (one small model call, strict output) before every typed message. Clicks skip it. It
 returns the intent, proposed list changes each with the buyer's exact quote, the offers referred to, and at most one
