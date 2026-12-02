@@ -33,9 +33,15 @@ EOF
 mv "$STATE/demo.env.new" "$STATE/demo.env"
 chmod 600 "$STATE/demo.env"
 
+# Access log (#609): the deploy reads it to see whether someone is watching a search right now. Caddy
+# redacts the Authorization header, so the passcode never reaches the log; docker rotates it (20 MB x 3).
 cat > "$STATE/Caddyfile" <<EOF
 $HOST {
 	encode gzip
+	log {
+		output stdout
+		format json
+	}
 	reverse_proxy demo:8080
 }
 EOF
@@ -44,6 +50,26 @@ aws ecr get-login-password --region "$REGION" | docker login --username AWS --pa
 docker pull -q "$IMAGE"
 docker pull -q "$CADDY_IMAGE"
 docker network inspect techscout >/dev/null 2>&1 || docker network create techscout >/dev/null
+
+# A deploy never interrupts a demo (#609). The page polls /api/runs/<id> every 1.5 s while a search runs or
+# is on screen, so a poll in the last 90 s means someone is watching one. Wait up to DEMO_WAIT_MINUTES
+# (default 15) for a quiet minute and a half, then give up without touching the running page.
+# DEMO_FORCE=1 restarts anyway (a broken page, or a rollback during the session).
+watched() {
+  docker inspect caddy >/dev/null 2>&1 || return 1
+  docker logs --since 90s caddy 2>&1 | grep -q '"uri":"/api/runs'
+}
+if [ "${DEMO_FORCE:-0}" != 1 ] && docker inspect demo >/dev/null 2>&1; then
+  deadline=$(( $(date +%s) + ${DEMO_WAIT_MINUTES:-15} * 60 ))
+  while watched; do
+    if [ "$(date +%s)" -ge "$deadline" ]; then
+      echo "a search is being watched on the page; not restarting (set DEMO_FORCE=1 to override)" >&2
+      exit 3
+    fi
+    echo "a search is being watched on the page; waiting before the restart"
+    sleep 30
+  done
+fi
 
 docker rm -f demo >/dev/null 2>&1 || true
 docker run -d --name demo --network techscout --restart unless-stopped \
@@ -57,7 +83,24 @@ docker run -d --name caddy --network techscout --restart unless-stopped \
   -v caddy-data:/data -v caddy-config:/config \
   --log-opt max-size=20m --log-opt max-file=3 "$CADDY_IMAGE" >/dev/null
 
-sleep 5
+# Back up: the page answers on its own port (401: it asks for the passcode) within two minutes.
+up=no
+for _ in $(seq 1 40); do
+  code=$(docker exec demo python -c "import urllib.request as u
+try: u.urlopen('http://127.0.0.1:8080/', timeout=3)
+except u.HTTPError as e: print(e.code)
+except Exception: print(0)
+else: print(200)" 2>/dev/null || echo 0)
+  [ "$code" = 401 ] && { up=yes; break; }
+  sleep 3
+done
+[ "$up" = yes ] || { echo "the page did not come back on port 8080" >&2; docker logs --tail 40 demo 2>&1 | grep -v -i -E 'key|passcode|postgres' >&2; exit 1; }
+# Catalogue warm (#609): the snapshot cached on the disk survives the restart, so the first search reads it
+# instead of every shop live. Report how many shops it covers and when it was last written.
+snaps=$(find "$DATA/scout-catalog" -maxdepth 1 -name '*.json' 2>/dev/null | wc -l)
+newest=$(TZ=UTC find "$DATA/scout-catalog" -maxdepth 1 -name '*.json' -printf '%TY-%Tm-%Td %TH:%TM UTC\n' 2>/dev/null | sort | tail -1)
+echo "catalogue cache: $snaps shop snapshots, newest ${newest:-none}"
 docker ps --format '{{.Names}} {{.Status}}'
+docker stats --no-stream --format '{{.Name}} memory {{.MemUsage}} ({{.MemPerc}})' demo caddy
 docker logs --tail 20 demo 2>&1 | grep -v -i -E 'key|passcode|postgres' || true
 docker image prune -f >/dev/null
