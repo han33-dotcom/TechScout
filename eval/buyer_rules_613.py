@@ -200,7 +200,7 @@ def _own_label(text: str) -> str:
     bold = [x for m in BOLD.finditer(text) for x in m.groups() if x and not MONEY.search(x)
             and not (x.rstrip().endswith(':') and not name_tokens(x)[0])]
     if bold:
-        return _clean(bold[-1])
+        return _clean(([x for x in bold if name_tokens(x)[0]] or bold)[-1])
     text = _clean(text)
     cuts = [m.end() for m in CUT.finditer(text)]
     for c in reversed(cuts):
@@ -234,7 +234,7 @@ def options(reply: str) -> list[str]:
             rule = re.fullmatch(r'[\s|:-]+', line)
             if not header and not rule:
                 header = cells
-            elif FIELD.match(_clean(cells[0]) + ' '):           # products side by side: the header names them
+            elif FIELD.match(_clean(cells[0]) + ' ') or re.match(r'\W*(?:price|cost|السعر|سعر|se3e?r)', _clean(cells[0]), re.I):           # products side by side: the header names them
                 for name, cell in zip(header[1:], cells[1:]):
                     if MONEY.search(cell) or any(product_link(m.group(2) or m.group(3)) for m in LINK.finditer(cell)):
                         add(_clean(without_links(name)))

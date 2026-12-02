@@ -190,6 +190,12 @@ Codex's install script, which was not retried). Seven made-up messages; one repl
 - **Buyer rules on the 7 replies:** 2 would have chosen a wrong line (29%, Wilson 8% to 64%), both counting one product as
   two; a third counted nine for five. Fixed, so this no longer measures anything.
 
+**Four more made-up messages, 00:23 to 00:25 Beirut (Hasan's yes):** one Arabic and one Arabizi opening to each strongest
+model, with the rules as fixed above. All answered in the buyer's language, with searches, in 25 to 32 s. All four lines
+would have been chosen rightly (0 of 4, Wilson 0% to 49%), because only "at least two" matters there; in three of them the
+names or the exact count were wrong. Two causes were fixed afterwards. No reply asked a question, so **the matching of
+questions to facts is untested on real replies**, and so is a single pick in Arabic or Arabizi.
+
 ## Scout
 
 `ScoutHook` marks the place: an object with `send(arm, text, session, cwd, seconds) -> Reply`. It refuses until #610 and
