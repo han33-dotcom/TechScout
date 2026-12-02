@@ -847,6 +847,8 @@ border-radius:8px;background:var(--bg);font-weight:400}
 <script nonce="{{nonce}}">
 'use strict';
 const CSRF=document.querySelector('meta[name=csrf]').content;
+// Mark this browser as a team member's, so the main page shows its Team console link here only.
+try{localStorage.setItem('techscout-team','1')}catch(e){}
 const main=document.getElementById('main');
 // Every value from the server, GitHub or a shop page is set as text, never parsed as HTML.
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){

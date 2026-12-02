@@ -342,6 +342,18 @@ class HeaderTests(ConsoleCase):
         self.assertEqual(client.post('/admin/login', headers={'Origin': 'null'},
                                      follow_redirects=False).status_code, 403)
 
+    def test_the_team_link_shows_only_in_browsers_the_console_marked(self):
+        client = self.app()
+        buyer = client.get('/').text
+        # hidden by default: every buyer and grader sees the page without it
+        self.assertIn('<a class="nav" id="team-link" href="/admin" hidden>', buyer)
+        self.assertIn('<div class="settings-row" id="team-row" hidden>', buyer)
+        self.assertIn("localStorage.getItem('techscout-team')==='1'", buyer)
+        # the console marks the browser only once a team member is signed in
+        self.assertNotIn("setItem('techscout-team'", client.get('/admin').text)
+        self.sign_in(client)
+        self.assertIn("localStorage.setItem('techscout-team','1')", client.get('/admin').text)
+
     def test_the_buyer_page_keeps_its_own_policy(self):
         page = self.app().get('/')
         self.assertIn("script-src 'unsafe-inline'", page.headers['content-security-policy'])

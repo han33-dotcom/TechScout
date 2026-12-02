@@ -11,7 +11,11 @@ The team console is a second view of the scout demo page, for the three of us on
 From it, a team member can approve, reject or block a flagged shop. The decision runs as the existing
 [Shop decision workflow](shop-directory.md) under that member's own GitHub login.
 
-Buyers never sign in. The search page (`/`) is unchanged.
+Buyers never sign in. The search page (`/`) shows a **Team console** link, in the sidebar and in Settings, only
+in a browser where a team member has signed in to the console at least once: the console sets
+`techscout-team` in that browser's local storage. The first time on a new browser, open `/admin` by its
+address. The marker only decides what is shown; the GitHub sign-in decides who gets in, so a copied marker
+leads a stranger to a sign-in that refuses them.
 
 Code: [`app/scout/admin.py`](../app/scout/admin.py), mounted by `create_app` in
 [`app/scout/server.py`](../app/scout/server.py). Data: [`app/scout/overview.py`](../app/scout/overview.py)
