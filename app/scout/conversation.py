@@ -211,13 +211,19 @@ class Brief:
         return '\n'.join(lines)
 
     def is_rejected(self, offer_id: str | None, title: str = '') -> bool:
-        """True when the buyer rejected this offer, or its model or brand by words in its title."""
+        """True when the buyer rejected this offer, or its model or brand by words in its title. Words match as tokens
+        or written together, so "WH-1000XM5" also rejects "WH1000XM5", "Buds3" "Buds 3", "iPhone 15" "iPhone15"."""
         words = _tokens(title)
+        pieces = _pieces(title)
         for r in self.rejected:
             if 'offer' in r and r['offer'] == offer_id:
                 return True
-            if 'words' in r and _tokens(r['words']) and _tokens(r['words']) <= words:
-                return True
+            if 'words' in r and _tokens(r['words']):
+                if _tokens(r['words']) <= words:
+                    return True
+                want = _pieces(r['words'])
+                if want and any(pieces[i:i + len(want)] == want for i in range(len(pieces) - len(want) + 1)):
+                    return True
         return False
 
     def chips(self) -> list[dict]:
@@ -305,6 +311,12 @@ def _tokens(text: str) -> set[str]:
     t = _UNIT_SPACE.sub(r'\1\2', t)
     parts = set(_TOKEN.findall(t)) | set(_TOKEN.findall(t.replace('-', '')))
     return {p[:-1] if len(p) > 3 and p.endswith('s') and not p.endswith('ss') else p for p in parts}
+
+
+def _pieces(text: str) -> list[str]:
+    """Runs of letters and runs of digits, casefolded, whatever separates them: "WH-1000XM5" and "WH1000XM5" are both
+    wh, 1000, xm, 5; "iPhone15" is iphone, 15; "Buds 3" is buds, 3."""
+    return re.findall(r'[^\W\d_]+|\d+', _norm(text))
 
 
 def _same(word: str, other: str) -> bool:
@@ -1101,7 +1113,8 @@ def apply_action(brief: Brief, turn: int, action: dict, offers=frozenset()) -> O
     """A buyer click: like, reject, undo_reject, choose (an offer id in ``offers``) or remove_chip.
 
     A click is the buyer's own action, so it needs no quote. Removing the maximum asks "sure?" first (``confirmed:
-    true`` removes it). New only is not a chip that can be removed."""
+    true`` removes it). New only is not a chip that can be removed. ``offers`` may map ids to cards with a title: then
+    "not this brand" or "not this model" rejects the brand or model by its words, as a typed rejection does."""
     out = Outcome(brief=copy.deepcopy(brief))
     b = out.brief
     b.pending = None
@@ -1122,7 +1135,15 @@ def apply_action(brief: Brief, turn: int, action: dict, offers=frozenset()) -> O
             b.liked = [o for o in b.liked if o != offer]
             if b.chosen == offer:
                 b.chosen = None
-            b.rejected = [r for r in b.rejected if r.get('offer') != offer] + [dict(offer=offer, scope=scope)]
+            b.rejected = [r for r in b.rejected if r.get('offer') != offer] + [dict(offer=offer, scope='listing')]
+            if scope in ('brand', 'model'):
+                title = str((offers.get(offer) or {}).get('title', '') if isinstance(offers, Mapping) else '').split()
+                words = ' '.join(title[:1] if scope == 'brand' else title[:3]).strip()
+                if not words:
+                    raise BriefError('a brand or model rejection needs the card\'s title')
+                rej = dict(words=words, scope=scope)
+                if all(_reject_key(r) != _reject_key(rej) for r in b.rejected):
+                    b.rejected.append(rej)
         elif kind == 'undo_reject':
             b.rejected = [r for r in b.rejected if r.get('offer') != offer]
         else:

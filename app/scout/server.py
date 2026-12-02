@@ -40,6 +40,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provider
 from app.scout.agent import RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
+from app.scout.conversation_api import switched_on
 from app.scout.page import PAGE
 from app.scout.pipeline import ScoutPipeline
 from app.scout import shops as shop_dir
@@ -171,7 +172,8 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                agent_factory=None, web_factory=None, runs_dir=RUNS,
                allowed_hosts=(f'{HOST}:{PORT}', f'localhost:{PORT}'), public_origin: str | None = None,
                passcode: str | None = None, refresh_catalog: bool = False, catalog_factory=None,
-               admin=None, admin_github=None, admin_sessions=None, admin_sources: dict | None = None) -> FastAPI:
+               admin=None, admin_github=None, admin_sessions=None, admin_sources: dict | None = None,
+               conversations=None) -> FastAPI:
     """provider: the design A model provider; providers: providers by role ('loop' for design A, 'planner'
     and 'verifier' for design C). Missing ones are made on first use. Tests may pass agent_factory (a
     runner for every design) or web_factory (a (web, search) pair for each run).
@@ -181,7 +183,9 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     refresh_catalog: fetch the latest catalogue snapshot at start-up and check it before each search
     (catalog_factory makes the ShopSearch that fetches; tests pass a fake).
     admin: an admin.AdminConfig adds the team console at /admin (app/scout/admin.py); None leaves it out.
-    Tests pass admin_github (the GitHub calls), admin_sessions and admin_sources (the console's data)."""
+    Tests pass admin_github (the GitHub calls), admin_sessions and admin_sources (the console's data).
+    conversations: None (the default, TECHSCOUT_CONVERSATION off) leaves the conversation API out; True or a
+    conversation_api.ConversationService mounts it (app/scout/conversation_api.py)."""
     app = FastAPI(title='TechScout scout', docs_url=None, redoc_url=None, openapi_url=None)
     runs: dict[str, dict] = {}
     lock = threading.Lock()
@@ -436,6 +440,10 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                                                        **(admin_sources or {})),
                         github=admin_github, sessions=admin_sessions)
 
+    if conversations:
+        from app.scout import conversation_api
+        conversation_api.mount(app, conversations)
+
     return app
 
 
@@ -495,6 +503,7 @@ def settings(environ=os.environ) -> dict:
     return dict(host=host, port=port, passcode=passcode, public_origin=public_origin,
                 allowed_hosts=(f'{HOST}:{port}', f'localhost:{port}'),
                 refresh_catalog=bool(environ.get(CATALOG_URL_ENV, '').strip()),
+                conversations=True if switched_on(environ) else None,
                 admin=admin_settings(environ, origin=public_origin or f'http://{HOST}:{port}',
                                      loopback=is_loopback(host)))
 

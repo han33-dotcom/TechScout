@@ -90,7 +90,8 @@ Each run:
    `shop-review` issue and shops in the variable `CATCH_UP_SKIP` are left alone.
 3. **Reads one shop at a time**, each in its own server job, at the standard per-shop limits, until the slot, its
    page budget or the week's allowance runs out. A job gets the pages that fit in the time left and stops itself a
-   minute before its limit, so it always reports. While another job holds the server, the queue waits.
+   minute before its limit, so it always reports. While another job holds the server, or too little memory is
+   free, the queue asks again every minute until its slot ends. Low memory to the end of the slot is an error.
 4. **Publishes each shop** as its own catalogue run (mode and trigger `catch-up`): fresh when complete, partial and
    not fresh otherwise.
 5. **Checks a trial shop's complete read straight away** with the product rule. It goes live through the shop
