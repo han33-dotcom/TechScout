@@ -189,7 +189,8 @@ def _clean(label: str) -> str:
 
 def _own_label(text: str) -> str:
     """The name written before a price or link: the bold part, or the last clause."""
-    bold = [x for m in BOLD.finditer(text) for x in m.groups() if x and not MONEY.search(x)]
+    bold = [x for m in BOLD.finditer(text) for x in m.groups() if x and not MONEY.search(x)
+            and not (x.rstrip().endswith(':') and not name_tokens(x)[0])]
     if bold:
         return _clean(bold[-1])
     text = _clean(text)
