@@ -132,3 +132,67 @@ work on the same key can move, so it was stopped after D01-r1 and changed to the
 | `first/grades.json` | Verdicts, reasons and the Success@k basis |
 | `first/catalogue.json` | The pinned catalogue run |
 | `first/spend-start.json`, `first/spend-end.json` | Route, start and end of spend |
+| `after-608/`, `after-608-final/` | The #608 re-runs, in the same layout (see below) |
+
+## After #608: re-runs on the development requests
+
+The first results above are kept as they were. The re-runs used the same runner, model route, settings and pinned
+catalogue run (`20261202T011807Z-428b59`), on 2-3 Dec 2026 (23:12-23:45 UTC). **Development requests only, graded by
+the builder, not blind; never a headline.** The re-run budget was USD 2.00, so not every request ran three times.
+
+| Folder | Code | Runs | PASS |
+|---|---|---|---|
+| `after-608/` | `edea258` (fixes 1-4 below) | D01-D05 twice, D06-D08 once (stopped after D05-r2 to re-run on the final code) | 8 / 13 |
+| `after-608-final/` | `966507c` (all fixes) | D04, D06, D07, D08 once | 3 / 4 |
+
+Verdicts and reasons: `after-608/grades.json`, `after-608-final/grades.json`.
+
+| Request | First (3 runs, `394a3e1`) | After fixes 1-4 | After all fixes |
+|---|---|---|---|
+| D01 | 3 / 3 | 2 / 2 | - |
+| D02 | 3 / 3 | 2 / 2 | - |
+| D03 | 3 / 3 | 1 / 2 (ledger refused the answer call) | - |
+| D04 | 1 / 3 | 1 / 2 (fallback) | 1 / 1 |
+| D05 | 0 / 3 | 1 / 2 (summary replaced for "1 TB") | - |
+| D06 | 3 / 3 | 0 / 1 (no pick found) | 1 / 1 |
+| D07 | 2 / 3 | 1 / 1 | 0 / 1 (searches cut at the deadline) |
+| D08 | 3 / 3 | 0 / 1 (fallback) | 1 / 1 |
+
+What changed for the failures listed above:
+
+- **D05 (failure 1):** the explanation is kept when it is the only problem (`after-608` D05-r1 passes with "Apple never
+  made an 11-inch iPad Pro M4 with 32 GB of RAM ..."). D05-r2 was replaced for another reason (`spec: "1 TB"`).
+- **D04 (failure 2):** the summaries flagged for "listed as new" and "at least 512 GB" are now kept, and the Laptops
+  King "(New)" title tag is read as new (`after-608-final` D04-r1 shows it as new and passes; `after-608` D04-r1
+  passes with the model's three reasoned picks).
+- **Slow shop (failure 4):** not exercised by the re-runs. Gamma answered within the live wait in almost every
+  re-run search (it was SLOW only in the last search turn of `after-608` D03-r1, with no search after it), so no later
+  search had a shop to leave out. The rule is shown by the offline test only (`tests/test_scout_608.py`,
+  `SlowShopTests`).
+
+What the re-runs found that the first runs did not:
+
+- **Searches that take 30-70 s.** In the re-runs the in-thread local catalogue lookup took 22-70 s per search (the
+  `local_s` of most searches), against 0.2-36 s in the first runs. D04-r2 and D08-r1 (`after-608`) fell back because
+  the answer call could not start in time. Fix 5 stops waiting for a turn's tools at the research deadline:
+  `after-608-final` D08-r1 answered (Mobileleb USD 840.00) with turn-1 searches of 39-44 s, and D07-r1 ended at
+  76.9 s with three searches cut, but no product read, so no answer (FAIL). The cause is CPU: the local lookup scores
+  every title that shares a query word (21 001 candidates for "iPhone 16 128GB Black"), and several searches run in
+  parallel threads. Offline on this laptop one such search took 0.5 s at 22:50 UTC and 11.7 s at 23:55 UTC (with the
+  index load taking 145 s), so the laptop itself was slower during the re-runs; scout test modules were also running
+  during part of `after-608` round 2. The lookup is in `app/scout/catalog.py`, outside #608's files: **not fixed**.
+- **A fallback's lead list was replaced (fix 6).** In `after-608` D04-r2 and D08-r1 the summary check read the lead
+  titles in code's own fallback text as spec claims and replaced it with "No suitable offer could be confirmed".
+- **The ledger refused an answer call** (`after-608` D03-r2, `budget_denied`, not sent): the reservation came about
+  16 s after the call was set up and its hold no longer fitted the run's 120 s window. Not fixed (ledger timing).
+
+### Spend of the re-runs
+
+| Item | USD settled | USD uncertain |
+|---|---:|---:|
+| `after-608/`, 13 runs | 0.783 | 0 |
+| `after-608-final/`, 4 runs | 0.236 | 0 |
+| The runner stopped after D05-r2 (in the 5 s gap before D06-r2, no report) | at most one call | - |
+| **Total** | **1.019** | **0** |
+
+The cap was USD 2.00; the final runs counted the first re-run's 0.78 plus 0.29 for the stopped runner against it.
