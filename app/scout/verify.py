@@ -252,21 +252,27 @@ def accepts_used(request_text: str) -> bool:
     line). A refusal ("not used", "ma baddi mosta3mal", "بلا مستعمل"), a question ("is the second one
     used?"), something the buyer owns ("I have a used laptop") and "used" as a verb ("used for editing")
     never open it (#581)."""
-    text = request_text or ''
+    return used_said(request_text) is True
+
+
+def used_said(text: str | None) -> bool | None:
+    """The latest thing the text says about a not-new condition: True accepts, False refuses or asks for new
+    only, None says nothing (no mention, or only questions, ownership and the verb). See ``accepts_used``."""
+    text = text or ''
     marks = sorted([(m.start(), 'used', m) for m in USED_WANTED.finditer(text)] +
                    [(m.start(), 'new', m) for m in NEW_ONLY.finditer(text)], key=lambda x: x[0])
-    accepted = False
+    said = None
     for _, kind, m in marks:
         start, end = _clause(text, m.start())
         if (end < len(text) and text[end] in '?؟') or QUESTION_START.match(text[start:]):
             continue   # a question about condition is not an answer to it
         if kind == 'new':
-            accepted = False
+            said = False
             continue
         verdict = _used_mention(text[start:m.start()], text[m.end():end], m.group())
         if verdict is not None:
-            accepted = verdict
-    return accepted
+            said = verdict
+    return said
 DEADLINE = re.compile(r'\b(by|before|within|tomorrow|today|tonight|deadline|same[- ]day|next[- ]day|'
                       r'monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d+\s?(?:days?|hours?))\b',
                       re.IGNORECASE)
