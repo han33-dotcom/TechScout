@@ -34,6 +34,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import threading
 from types import SimpleNamespace
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -236,6 +237,7 @@ class Evidence:
     def __init__(self, folder: Path):
         self.folder = Path(folder)
         self.rows: list[dict] = []
+        self.lock = threading.Lock()
         path = self.folder / 'index.jsonl'
         if path.exists():
             for line in path.read_text(encoding='utf-8').splitlines():
@@ -249,14 +251,14 @@ class Evidence:
         if body is not None:
             row['file'] = f'pages/{page_id(row["url"], row["read_at"])}.gz'
             (self.folder / row['file']).write_bytes(gzip.compress(body, mtime=0))
-        self.rows.append(row)
-        with (self.folder / 'index.jsonl').open('a', encoding='utf-8', newline='\n') as fh:
+        with self.lock, (self.folder / 'index.jsonl').open('a', encoding='utf-8', newline='\n') as fh:
+            self.rows.append(row)
             fh.write(json.dumps(row, ensure_ascii=False) + '\n')
 
     def near(self, url: str, at: datetime) -> list[dict]:
-        """Attempts on a link within 60 minutes of a reply, best first: opened, then nearest."""
+        """Attempts on a link within 60 minutes of a reply, best first: opened, then a person's, then nearest."""
         rows = [r for r in self.rows if r['url'] == url and abs(utc(r['read_at']) - at) <= WINDOW]
-        return sorted(rows, key=lambda r: (r['status'] != 'opened', abs(utc(r['read_at']) - at)))
+        return sorted(rows, key=lambda r: (r['status'] != 'opened', r['by'] != 'person', abs(utc(r['read_at']) - at)))
 
     def best(self, url: str, at: datetime) -> dict | None:
         """The attempt a reply is graded on. A later read stands in, marked late, when none was in time."""
@@ -267,7 +269,7 @@ class Evidence:
         return dict(rows[0], late=True) if rows else None
 
     def host_reads(self, host: str, day: str) -> int:
-        return sum(r.get('requested', False) for r in self.rows if r['host'] == host and r['read_at'][:10] == day)
+        return sum(r['attempts'] for r in self.rows if r['requested'] and r['host'] == host and r['read_at'][:10] == day)
 
 
 # ---------------------------------------------------------------- the reader ----------------------
@@ -333,30 +335,26 @@ def read_links(transcripts: list[dict], evidence: Evidence, *, web: SafeWeb | No
     for link in wanted(transcripts, evidence, now()):
         by_host[link['host']].append(link['url'])
     day = now().date().isoformat()
-    counts: Counter = Counter()
+    statuses: list[str] = []
 
     def host_job(item):
         host, urls = item
         left = HOST_DAILY_CAP - evidence.host_reads(host, day)
-        out = []
         for url in urls:
-            if left <= 0:
-                out.append((dict(url=url, host=host, read_at=now().isoformat(timespec='seconds'), status='host_cap',
+            if left > 0:
+                row, body = open_link(web, url, now)
+                left -= row['attempts'] if row['requested'] else 0
+            else:
+                row, body = dict(url=url, host=host, read_at=now().isoformat(timespec='seconds'), status='host_cap',
                                  reason='the host had its reads for the day', requested=False, final_url=None, http=None,
-                                 sha256=None, facts=None, attempts=0, by='reader'), None))
-                continue
-            row, body = open_link(web, url, now)
-            left -= row['attempts']
-            out.append((row, body))
-        return out
+                                 sha256=None, facts=None, attempts=0, by='reader'), None
+            evidence.add(row, body)          # saved link by link: an interrupted read loses nothing
+            emit(f'{row["status"]}: {host}')
+            statuses.append(row['status'])
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        for rows in ex.map(host_job, by_host.items()):
-            for row, body in rows:          # written by this thread only, as each host finishes
-                evidence.add(row, body)
-                counts[row['status']] += 1
-                emit(f'{row["status"]}: {row["host"]}')
-    return counts
+        list(ex.map(host_job, by_host.items()))
+    return Counter(statuses)
 
 
 # ---------------------------------------------------------------- links a person opens ------------
