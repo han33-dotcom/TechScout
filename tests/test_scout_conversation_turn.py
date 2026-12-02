@@ -160,7 +160,10 @@ class FirstMessageTests(unittest.TestCase):
         self.assertEqual(out['brief']['exact_model'], 'Sony WH-CH520')
         self.assertEqual((out['searched'], out['shop_requests']), (True, 7))
         self.assertEqual(Decimal(out['spend_usd']), Decimal('0.004') + Decimal('0.21'))   # reader + search
-        self.assertIn(dict(kind='card', offer='o1'), events)
+        self.assertIn(dict(type='offer', id='o1', entry=out['offers']['o1']), events)   # the API's shape (#584)
+        self.assertIn(dict(type='progress', kind='searching'), events)
+        from app.scout.conversation_api import _check_event
+        self.assertTrue(all(_check_event(e) is not None for e in events))   # none is dropped by the API
         self.assertNotIn('secret notes', json.dumps(events))   # the model's notes never reach the page
 
     def test_a_broad_request_without_a_budget_gets_codes_budget_question_once(self):

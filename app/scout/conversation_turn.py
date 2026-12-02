@@ -591,7 +591,7 @@ class ScoutTurns:
             request = first_search_request(plan.text or '', run_id, self.design)
         else:
             request = self.search_request(conversation, b, plan.text, run_id)
-        emit(dict(kind='progress', step='searching'))
+        emit(dict(type='progress', kind='searching'))   # the API's event shapes (#584)
         runner = self.runner_factory()
         cap = SEARCH_CAP_USD if allowance is None else min(SEARCH_CAP_USD, Decimal(str(allowance)))
         inner_factory = getattr(runner, 'budget_factory', None)
@@ -600,7 +600,7 @@ class ScoutTurns:
             # and the run ends with its honest fallback answer (#584 limits).
             runner.budget_factory = lambda run_id: _capped(inner_factory(run_id), cap)
         try:
-            runner.on_event = lambda e: emit(dict(kind='progress', step='searching', detail=_progress(e)))
+            runner.on_event = lambda e: emit(dict(type='progress', kind='searching'))   # never the model's notes
         except AttributeError:
             pass
         try:
@@ -613,7 +613,7 @@ class ScoutTurns:
         public = result.public() if hasattr(result, 'public') else dict(result)
         offers, shown = merge_offers(conversation.get('offers') or {}, public, b, self.clock())
         for oid in shown:
-            emit(dict(kind='card', offer=oid))
+            emit(dict(type='offer', id=oid, entry=offers[oid]))
         spent = public.get('spend') if isinstance(public.get('spend'), dict) else None
         if spent is None or spent.get('settled_usd') in (None, ''):
             spend = plan.spend + cap   # no cost reported: counted at its whole allowance, never zero
