@@ -24,17 +24,18 @@ READER_EFFORT = 'low'          # a short classification: low reasoning keeps it 
 # The whole request as the provider measures it (payload bytes + its framing allowance), which is also what the
 # ledger reserves for each attempt, so it is kept as small as is safe. The largest request reader_data can build
 # (12 offers with 120-character titles, 6 earlier messages of 600 characters, a 1500-character message and a brief
-# at every structural limit, 50 rejections included), written in a 2-byte script such as Arabic, measured 52,918
+# at every structural limit, with its newest 12 rejections), written in a 2-byte script such as Arabic, measured 42,240
 # bytes with this prompt and schema; the limit is about 20% above it. Text heavier than 2 bytes a character (emoji,
 # or text full of quotes, which JSON escapes twice) can pass it: that read then fails as input_too_large and changes
 # nothing. `test_the_largest_request_fits_the_limit` checks the margin.
-READER_INPUT_BYTES = 63_500
+READER_INPUT_BYTES = 51_000
 READER_OUTPUT_TOKENS = 1_200   # the design's 600, plus room for the route's reasoning tokens
 # Measured on the visible run (#583): two reader calls timed out before being sent, because the shared ledger's
 # reservation (a remote database) took over 12 s and the provider's deadline starts before the reservation.
 # A typical answer still takes about 4 s.
 READER_SECONDS = 20
 MAX_OFFERS = 12
+MAX_REJECTIONS_SHOWN = 12   # the reader sees the newest rejections; code enforces all of them
 MAX_MESSAGES = 6
 MAX_TEXT = 600
 
@@ -224,6 +225,9 @@ def reader_data(brief: Brief, offers: list[dict], recent: list[dict], message: s
     view = brief.to_dict()
     for key in ('sources', 'questions_asked', 'pending'):
         view.pop(key, None)
+    # Only the newest rejections: enough to read "bring it back" or "not that brand either". Code still applies every
+    # rejection in the list, whatever the reader sees, so this only keeps the request (and its reservation) small.
+    view['rejected'] = view['rejected'][-MAX_REJECTIONS_SHOWN:]
     pending = None
     if brief.pending is not None:
         pending = dict(question={'used': 'condition'}.get(brief.pending.kind, brief.pending.kind),

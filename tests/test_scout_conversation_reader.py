@@ -264,6 +264,14 @@ class CodeChecksTests(unittest.TestCase):
 
 
 class ReaderDataTests(unittest.TestCase):
+    def test_the_reader_sees_the_newest_rejections_and_code_keeps_them_all(self):
+        brief = Brief(subject='headphones', rejected=[dict(words=f'Brand{n}', scope='brand') for n in range(20)])
+        data = reader_data(brief, OFFERS, [], 'thanks')
+        self.assertEqual([r['words'] for r in data['list']['rejected']], [f'Brand{n}' for n in range(8, 20)])
+        t = read_turn(Scripted(answer('acknowledge')), brief, 2, 'thanks', OFFERS, [])
+        self.assertEqual(len(t.outcome.brief.rejected), 20)
+        self.assertTrue(t.outcome.brief.is_rejected('o9', 'Brand0 X1'))
+
     def test_the_reader_sees_the_list_without_quotes_and_capped_context(self):
         brief = headphones_under_130()
         brief.sources['max_usd'] = dict(turn=1, quote='under $130')
