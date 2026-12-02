@@ -1,0 +1,2141 @@
+{
+ "run_id": "d607-d05-r3-20261202T230326",
+ "request": {
+  "id": "D05",
+  "text": "I want the new iPad Pro M4 11-inch with 32 GB of RAM and 512 GB storage, delivered to Tripoli.",
+  "mode": "delivery",
+  "destination": "Tripoli",
+  "category": "tablet",
+  "run_id": "d607-d05-r3-20261202T230326"
+ },
+ "status": "impossible",
+ "message": "Checked offers:\n- ITWorks Lebanon: Apple iPad Pro M4 11inch 2024 | ITWorks Lebanon (Apple iPad Pro M4 11inch 2024) - USD 920.00 listed\n- IT Promax: Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax (Apple iPad Pro M4 11inch 2024) - USD 1135.00 listed\n- Mobileleb: Apple iPad Pro 11-Inch M5 512GB, Wi-Fi (Silver / Brand New / 1 Year) - USD 1315.00 listed\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Mtech, Najem Star Call, Phonefinity (+1).\nSearched in an older catalogue (no fresh one, and the shop has no live search): AS Store, Zaytoun Solutions.\nTechScout doesn't quote delivery fees: it compares the shops' listed prices, and you buy on the shop's own site.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "alternative",
+   "shop": "ITWorks Lebanon",
+   "shop_id": "itworks",
+   "title": "Apple iPad Pro M4 11inch 2024 | ITWorks Lebanon",
+   "variant": "Apple iPad Pro M4 11inch 2024",
+   "url": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024",
+   "price": "920.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "near",
+   "identity_reason": "Same 11-inch M4 model, but with 8 GB of RAM and no verified price for the 512 GB option.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "11-inch iPad Pro M4",
+     "status": "met",
+     "quote": "Apple iPad Pro M4 11-inch (2024)",
+     "obs": "P6",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "512 GB storage at the listed price",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    },
+    {
+     "requirement": "32 GB RAM",
+     "status": "unmet",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "quote": "Condition: Brand New (Sealed)",
+     "obs": "P6",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P6",
+     "url": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024",
+     "read": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-02T23:03:56+00:00",
+     "sha256": "9a35198faf8eea8bb476fef1cdf7f0cb0cd3b3454704800850306a92d0b5e1a9"
+    }
+   ],
+   "seller_basis": "ITWorks Lebanon: Lebanese shop in the reviewed directory",
+   "downgrades": [
+    "does not meet: 32 GB RAM"
+   ],
+   "outside_directory": false
+  },
+  {
+   "tier": "alternative",
+   "shop": "IT Promax",
+   "shop_id": "itpromax",
+   "title": "Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax",
+   "variant": "Apple iPad Pro M4 11inch 2024",
+   "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024",
+   "price": "1135.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "near",
+   "identity_reason": "Same M4 model, screen size and storage, but with 8 GB of RAM.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "11-inch iPad Pro M4",
+     "status": "met",
+     "quote": "Apple iPad Pro M4 11-inch (2024)",
+     "obs": "P5",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "512 GB storage",
+     "status": "met",
+     "quote": "size: 512GB",
+     "obs": "T1",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "32 GB RAM",
+     "status": "unmet",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "quote": "Condition: Brand New (Sealed)",
+     "obs": "P5",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P5",
+     "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024",
+     "read": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-02T23:03:46+00:00",
+     "sha256": "1721a4b8d668ecb73d30717d7dc91321575c0c9f97a1f4d32ecceeed8c3f302f"
+    }
+   ],
+   "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+   "downgrades": [
+    "does not meet: 32 GB RAM"
+   ],
+   "outside_directory": false
+  },
+  {
+   "tier": "alternative",
+   "shop": "Mobileleb",
+   "shop_id": "mobileleb",
+   "title": "Apple iPad Pro 11-Inch M5 512GB, Wi-Fi",
+   "variant": "Silver / Brand New / 1 Year",
+   "url": "https://mobileleb.com/products/apple-ipad-pro-11-inch-m5-512gb-wi-fi?variant=51370689986692",
+   "price": "1315.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "near",
+   "identity_reason": "Same screen size and storage, but with an M5 chip and less than 32 GB of RAM.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "11-inch iPad Pro",
+     "status": "met",
+     "quote": "Apple iPad Pro 11-Inch",
+     "obs": "P4",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "M4 chip",
+     "status": "unmet",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "512 GB storage",
+     "status": "met",
+     "quote": "Storage 512GB",
+     "obs": "P4",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "32 GB RAM",
+     "status": "unmet",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "quote": "Silver / Brand New / 1 Year",
+     "obs": "P4",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P4",
+     "url": "https://mobileleb.com/products/apple-ipad-pro-11-inch-m5-512gb-wi-fi",
+     "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: apple ipad pro 11 inch m5 512gb wi fi)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-02T23:03:46+00:00",
+     "sha256": "23564b86b444836ce9366ac65ae52cc344dee1e62f5531c56988fa4b71a35acf"
+    }
+   ],
+   "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [
+    "does not meet: M4 chip; 32 GB RAM"
+   ],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P5",
+   "variant_id": "apple-ipad-pro-m4-11-inch-2024",
+   "identity": "near",
+   "identity_reason": "Same M4 model, screen size and storage, but with 8 GB of RAM.",
+   "condition": "new",
+   "condition_quote": "Condition: Brand New (Sealed)",
+   "condition_obs": "P5",
+   "requirements": [
+    {
+     "requirement": "11-inch iPad Pro M4",
+     "status": "met",
+     "evidence_obs": "P5",
+     "quote": "Apple iPad Pro M4 11-inch (2024)"
+    },
+    {
+     "requirement": "512 GB storage",
+     "status": "met",
+     "evidence_obs": "T1",
+     "quote": "size: 512GB"
+    },
+    {
+     "requirement": "32 GB RAM",
+     "status": "unmet",
+     "evidence_obs": "T1",
+     "quote": "RAM: 8 GB (256/512GB)"
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "evidence_obs": "P5",
+     "quote": "Condition: Brand New (Sealed)"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P6",
+   "variant_id": "offer-0",
+   "identity": "near",
+   "identity_reason": "Same 11-inch M4 model, but with 8 GB of RAM and no verified price for the 512 GB option.",
+   "condition": "new",
+   "condition_quote": "Condition: Brand New (Sealed)",
+   "condition_obs": "P6",
+   "requirements": [
+    {
+     "requirement": "11-inch iPad Pro M4",
+     "status": "met",
+     "evidence_obs": "P6",
+     "quote": "Apple iPad Pro M4 11-inch (2024)"
+    },
+    {
+     "requirement": "512 GB storage at the listed price",
+     "status": "unknown",
+     "evidence_obs": "T2",
+     "quote": "$920.00 | Storage | 256GB512GB"
+    },
+    {
+     "requirement": "32 GB RAM",
+     "status": "unmet",
+     "evidence_obs": "T2",
+     "quote": "RAM: 8 GB (256/512GB)"
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "evidence_obs": "P6",
+     "quote": "Condition: Brand New (Sealed)"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P4",
+   "variant_id": "51370689986692",
+   "identity": "near",
+   "identity_reason": "Same screen size and storage, but with an M5 chip and less than 32 GB of RAM.",
+   "condition": "new",
+   "condition_quote": "Silver / Brand New / 1 Year",
+   "condition_obs": "P4",
+   "requirements": [
+    {
+     "requirement": "11-inch iPad Pro",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "Apple iPad Pro 11-Inch"
+    },
+    {
+     "requirement": "M4 chip",
+     "status": "unmet",
+     "evidence_obs": "P4",
+     "quote": "Apple M5 9-Core CPU"
+    },
+    {
+     "requirement": "512 GB storage",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "Storage 512GB"
+    },
+    {
+     "requirement": "32 GB RAM",
+     "status": "unmet",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "New condition",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "Silver / Brand New / 1 Year"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "The 11-inch iPad Pro M4 was never made with 32 GB of RAM. Search for the matching 512 GB model (8 GB RAM) and the 1 TB and 2 TB models (16 GB RAM).",
+   "at_s": 10.9,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "iPad Pro M4 11 512GB"
+    },
+    {
+     "tool": "search",
+     "query": "iPad Pro 11 512GB 2024"
+    },
+    {
+     "tool": "search",
+     "query": "iPad Pro M4 11 1TB"
+    },
+    {
+     "tool": "search",
+     "query": "iPad Pro M4 11 2TB"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Apple never offered this configuration. Check the exact 512 GB listings and the storage variants on the broader 11-inch M4 listings.",
+   "at_s": 28.6,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://isolvedit.me/products/apple-ipad-pro-m4-11-512gb-wifi"
+    },
+    {
+     "tool": "open",
+     "url": "https://istoreplus.me/products/ipad-pro-m4-11-inch-silver-wifi"
+    },
+    {
+     "tool": "open",
+     "url": "https://outgeeked.net/products/apple-ipad-pro-m4-11-inch-2024"
+    },
+    {
+     "tool": "open",
+     "url": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024"
+    },
+    {
+     "tool": "read",
+     "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024",
+     "terms": [
+      "512GB",
+      "1TB",
+      "2TB",
+      "RAM",
+      "storage"
+     ]
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "Verify the storage tied to the ITWorks listing and look for an 11-inch Pro with 16 GB of RAM as a higher-memory alternative.",
+   "at_s": 38.4,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024",
+     "terms": [
+      "size:",
+      "512GB",
+      "RAM:",
+      "$920"
+     ]
+    },
+    {
+     "tool": "search",
+     "query": "iPad Pro 11 M4 16GB RAM"
+    },
+    {
+     "tool": "search",
+     "query": "iPad Pro 11 M4 MVVF3"
+    },
+    {
+     "tool": "open",
+     "url": "https://technodel.net/product/apple-ipad-pro-11-inch-m5-wi-fi-1tb"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "notes": "",
+   "at_s": 64.2,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 8703,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 8703,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9000,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 9000,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "read",
+   "ms": 390,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 1094,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 766,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 938,
+   "ok": false,
+   "error": "HTTP_4XX"
+  },
+  {
+   "tool": "search",
+   "ms": 3704,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 3704,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 8219,
+   "usage": {
+    "actual_usd": "0.0069357",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 4784,
+     "output_tokens": 187,
+     "total_tokens": 4971
+    },
+    "latency_ms": 3938,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 8781,
+   "usage": {
+    "actual_usd": "0.0249132",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 11619,
+     "output_tokens": 276,
+     "total_tokens": 11895
+    },
+    "latency_ms": 5203,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 8671,
+   "usage": {
+    "actual_usd": "0.0294632",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 13571,
+     "output_tokens": 243,
+     "total_tokens": 13814
+    },
+    "latency_ms": 5141,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 4,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 22062,
+   "usage": {
+    "actual_usd": "0.0479532",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 16775,
+     "output_tokens": 1291,
+     "total_tokens": 18066
+    },
+    "latency_ms": 16203,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 44.9
+  }
+ ],
+ "retailer_requests": 45,
+ "seconds": 64.2,
+ "spend": {
+  "settled_usd": "0.1092653",
+  "uncertain_usd": "0",
+  "model_calls": 4,
+  "ledger_job": "d607-d05-r3-20261202T230326"
+ },
+ "fallback": false,
+ "warnings": [
+  "The model summary made claims the checked offers do not support: spec: \"8 GB\"; spec: \"16 GB\"; spec: \"1 TB\"; spec: \"2 TB\"; spec: \"256 GB\""
+ ],
+ "prompt_version": "scout-6",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://961souq.com/products/skinarma-zeta-ipad-pro-11-m4-m5",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-02T23:03:45+00:00",
+   "sha256": "a998c12562e90897e852330354178004870f62ba16c696cda6933c22cd597d15",
+   "product": {
+    "shop": "961Souq",
+    "shop_id": "souq_961",
+    "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | Lebanon | 961Souq",
+    "url": "https://961souq.com/products/skinarma-zeta-ipad-pro-11-m4-m5",
+    "vendor": "Skinarma",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-02T23:03:45+00:00",
+    "variants": [
+     {
+      "variant_id": "SK-PDP11M5-ZETAGRY-SD26-P",
+      "title": "Skinarma ZETA iPad Pro 11\" (M4-M5)",
+      "options": {},
+      "price": "55.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "SK-PDP11M5-ZETAGRY-SD26-P",
+      "url": "https://961souq.com/products/skinarma-zeta-ipad-pro-11-m4-m5"
+     }
+    ],
+    "description": "Reliable protection is delivered through the Skinarma ZETA iPad Pro 11\" case, where simplicity and functionality are combined in a clean, modern design."
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh3g4qa-a",
+   "shop_id": "istyle_lebanon",
+   "observed_at": "2026-12-02T23:03:45+00:00",
+   "sha256": "465a1188e3fe924c9d780d24d91ee1cac182641b9e0b955ef7fd588f8578d1fa",
+   "product": {
+    "shop": "iSTYLE Lebanon",
+    "shop_id": "istyle_lebanon",
+    "title": "11-inch iPad Air Wi-Fi 1TB - Space Grey (M4)",
+    "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh3g4qa-a",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-02T23:03:45+00:00",
+    "variants": [
+     {
+      "variant_id": "42598231801954",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "1645.02",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "MH3G4QA/A",
+      "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh3g4qa-a?variant=42598231801954"
+     }
+    ],
+    "description": "The 11-inch iPad Air. Now supercharged by the Apple M4 chip. Powerfully capable and affordable. It features a stunning Liquid Retina display, a 12MP Center Stage front camera for great video calls, iPadOS, and blazing-fast Wi-Fi 7 and 5G. And it works with Apple Pencil Pro, Magic Keyboard for iPad Air, and more, so you can multitask, study, work, play, and create with ease.",
+    "extra": {
+     "tags": [
+      "03.03.2026"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5",
+   "shop_id": "as_store",
+   "observed_at": "2026-12-02T23:03:45+00:00",
+   "sha256": "32e5867adf04aa4fdf914e8b5a1081b90a9926b3407ab9fa63447ada4af17a2a",
+   "product": {
+    "shop": "AS Store",
+    "shop_id": "as_store",
+    "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | AS Store",
+    "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5",
+    "vendor": "Skinarma",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-02T23:03:45+00:00",
+    "variants": [
+     {
+      "variant_id": "9529",
+      "title": "Skinarma ZETA iPad Pro 11\" (M4-M5)",
+      "options": {},
+      "price": "61.05",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "9529",
+      "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5",
+      "condition": "NewCondition"
+     },
+     {
+      "variant_id": "9529",
+      "title": "Skinarma ZETA iPad Pro 11\" (M4-M5)",
+      "options": {},
+      "price": "61.05",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "9529",
+      "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Reliable protection is delivered through the Skinarma ZETA iPad Pro 11\" case, where simplicity and functionality are combined in a clean, modern design."
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/apple-ipad-pro-11-inch-m5-512gb-wi-fi",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-02T23:03:46+00:00",
+   "sha256": "23564b86b444836ce9366ac65ae52cc344dee1e62f5531c56988fa4b71a35acf",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Apple iPad Pro 11-Inch M5 512GB, Wi-Fi",
+    "url": "https://mobileleb.com/products/apple-ipad-pro-11-inch-m5-512gb-wi-fi",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-02T23:03:46+00:00",
+    "variants": [
+     {
+      "variant_id": "51370689986692",
+      "title": "Silver / Brand New / 1 Year",
+      "options": {
+       "Color": "Silver",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "1315.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AIP11M5512SI",
+      "url": "https://mobileleb.com/products/apple-ipad-pro-11-inch-m5-512gb-wi-fi?variant=51370689986692",
+      "condition": "Brand New"
+     },
+     {
+      "variant_id": "51370690019460",
+      "title": "Space Gray / Brand New / 1 Year",
+      "options": {
+       "Color": "Space Gray",
+       "Product Condition": "Brand New",
+       "Warranty Validity": "1 Year"
+      },
+      "price": "1315.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "AIP11M5512SG",
+      "url": "https://mobileleb.com/products/apple-ipad-pro-11-inch-m5-512gb-wi-fi?variant=51370690019460",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "11″ Ultra Retina XDR OLED Touchscreen 2420 x 1668 Screen Resolution (264 ppi) Apple M5 9-Core CPU Storage 512GB 10-Core GPU | 16-Core Neural Engine Wi-Fi 7 | Bluetooth 6 Front & Rear 12MP Cameras 40 Gb/s Thunderbolt Connectivity",
+    "extra": {
+     "tags": [
+      "Apple",
+      "apple ipad menu tag",
+      "Apple Tablets menu tag",
+      "IOS Tablets menu tag",
+      "new product",
+      "Tablet Computers",
+      "Tablets & iPads"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-02T23:03:46+00:00",
+   "sha256": "1721a4b8d668ecb73d30717d7dc91321575c0c9f97a1f4d32ecceeed8c3f302f",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax",
+    "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024",
+    "vendor": "Apple",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-02T23:03:46+00:00",
+    "variants": [
+     {
+      "variant_id": "apple-ipad-pro-m4-11-inch-2024",
+      "title": "Apple iPad Pro M4 11inch 2024",
+      "options": {},
+      "price": "1135.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "apple-ipad-pro-m4-11-inch-2024",
+      "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Product Description. This Apple iPad Pro M4 11-inch (2024) is a brand new, sealed device in its original packaging. It is 100% original and has never been used or activated. Condition Details. • Condition: Brand New (Sealed) • Sealed – original packaging not opened. • Never used or activated. • No repairs or replacements. What You Will Receive. • Apple iPad Pro M4 11-inch (2024) device. • Original Apple box (sealed) • USB-C charging cable (original) • Documentation (manual, SIM tool if cellular model) • Charger: 20W USB-C power adapter included (as per Apple packaging for iPad Pro) Important Information. • This is a 100% original Apple product (not refurbished or used) • Product images are for reference only. Delivery Information. • Delivery available across all regions in Lebanon. • Estimated delivery time: 1–3 business days. • Customers are contacted before delivery to confirm order details. Exchange & Warranty. • 1 Year Warranty. • Exchange only within 7 days (no refunds) • Exchange is accepted only if the product is defective or has a manufacturing issue. Full Specifications. Physical. Dimensions: 249.7 × 177.5 × 5.3 mm. Weight: 444 g. Build: Recycled aluminum unibody enclosure. Durability: Splash and dust resistant. Colors: Silver, Space Black. Display. Type: 11″ Ultra Retina XDR Tandem OLED. Resolution: 2420 × 1668 (~264 ppi) Features: ProMotion (10–120Hz), P3 wide color, True Tone, antireflective coating, hover support for Apple Pencil Pro. Brightness: 1,000 nits typic"
+   }
+  },
+  {
+   "obs": "T1",
+   "kind": "page",
+   "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-02T23:03:55+00:00",
+   "sha256": "7642218ee9a385206da7dfb9022f672090abf0257ea57aeb644b2b7d398349a0",
+   "excerpt": "Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax\nSkip to content\nDelivery across Lebanon within 3 days\n+961 70 012 451\nEnglish\nEN\nENEnglish\nعالعربية\nFRFrançais\nSearch products\nSearch with a photo\nLog in\n0\nCart\n0\nitems in cart\nSearch products\nSearch with a photo\nAll categories\nComputers & Office Tech\nComputer Accessories\nLaptops & Computers\nKeyboards, Mice & Webcams\nNetworking & Wi-Fi\nStorage & Memory\nMonitors\nPrinters & Ink\nAll of Computers & Office Tech\nTV, Audio & Cameras\nCameras & Drones\nHeadphones & Earbuds\nSpeakers & Home Audio\nSmart Home & Security\nTVs & Streaming\nAll of TV, Audio & Cameras\nGaming\nConsoles & Games\nControllers & Gaming Accessories\nGaming Chairs & Desks\nAll of Gaming\nPhones & Tablets\nChargers, Cables & Power Banks\nPhone Accessories\nTablets & iPads\nSmart Watches & Wearables\nCases & Screen Protectors\nSmartphones\nphone cooler\nAll of Phones & Tablets\nHome Appliances\nLarge Appliances\nKitchen Appliances\nVacuums & Irons\nHeating & Cooling\nAll of Home Appliances\nStationery & Books\nStationery & Office Supplies\nArt & Crafts\nBooks\nAll of Stationery & Books\nTools, DIY & Power\nHand Tools & Hardware\nPower Tools\nElectrical & Lighting Supplies\nSolar, Batteries & Inverters\nAll of Tools, DIY & Power\nAll categories\nComputers & Office Tech\nComputer Accessories\nLaptops & Computers\nKeyboards, Mice & Webcams\nNetworking & Wi-Fi\nStorage & Memory\nMonitors\nPrinters & Ink\nAll of Computers & Office Tech\nTV, Audio & Cameras\nCameras & Drones\nHeadphones & Earbuds\nSpeakers & Home Audio\n",
+   "quoted": [
+    {
+     "quote": "size: 512GB",
+     "found": true
+    },
+    {
+     "quote": "RAM: 8 GB (256/512GB)",
+     "found": true
+    }
+   ]
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-02T23:03:56+00:00",
+   "sha256": "9a35198faf8eea8bb476fef1cdf7f0cb0cd3b3454704800850306a92d0b5e1a9",
+   "product": {
+    "shop": "ITWorks Lebanon",
+    "shop_id": "itworks",
+    "title": "Apple iPad Pro M4 11inch 2024 | ITWorks Lebanon",
+    "url": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024",
+    "vendor": "Apple",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-02T23:03:56+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "Apple iPad Pro M4 11inch 2024",
+      "options": {},
+      "price": "920.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "This Apple iPad Pro M4 11-inch (2024) is a brand new, sealed device in its original packaging. It is 100% original and has never been used or activated. Condition Details • Condition: Brand New (Sealed) • Sealed – original packaging not opened • Never used or activated • No repairs or replacements What You Will Receive • Apple iPad Pro M4 11-inch (2024) device • Original Apple box (sealed) • USB-C charging cable (original) • Documentation (manual, SIM tool if cellular model) • Charger: 20W USB-C power adapter included (as per Apple packaging for iPad Pro) Important Information • This is a 100% original Apple product (not refurbished or used) • Product images are for reference only Delivery Information • Estimated delivery time: 1–3 business days Exchange & Warranty • 1 Year Warranty • Exchange only within 7 days (no refunds) • Exchange is accepted only if the product is defective or has a manufacturing issue Full Specifications Physical Dimensions: 249.7 × 177.5 × 5.3 mm Weight: 444 g Build: Recycled aluminum unibody enclosure Durability: Splash and dust resistant Colors: Silver, Space Black Display Type: 11″ Ultra Retina XDR Tandem OLED Resolution: 2420 × 1668 (~264 ppi) Features: ProMotion (10–120Hz), P3 wide color, True Tone, antireflective coating, hover support for Apple Pencil Pro Brightness: 1,000 nits typical (SDR), 1,600 nits peak (HDR), 1,000 nits full‑screen HDR Performance Chipset: Apple M4 (second‑generation 3 nm) CPU/GPU: 9‑core CPU (3P+6E) + 10‑core GPU (256/51"
+   }
+  },
+  {
+   "obs": "T2",
+   "kind": "page",
+   "url": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024",
+   "shop_id": "itworks",
+   "observed_at": "2026-12-02T23:04:05+00:00",
+   "sha256": "e94bb15f7046797a47d1425b1c235d8fd46aa6bbf6c6536b1a94dacaac33a4bd",
+   "excerpt": "Apple iPad Pro M4 11inch 2024 | ITWorks LebanonSkip to content\nCART\n×\nLoading cart ...\nSEARCH\n×\nSearch\nStart typing to search…\nMENU\n×\nHomeAccountVisit\nShop by category\nDesktop PCs & SystemsGaming PCs, Business PCs, Mini PCs & more\nLaptopsGaming Laptops, Business Laptops, Ultrabooks & more\nPC ComponentsGraphics Cards, Processors, Motherboards & more\nMonitors & DisplaysGaming Monitors, Office Monitors, 4K Monitors & more\nPeripheralsKeyboards, Mice, Headsets & more\nPrinters, Office & POSLaser Printers, Inkjet Printers, Multifunction Printers & more\nNetworkingRouters, Mesh Wi-Fi, Switches & more\nStorageSSDs & NVMe, Hard Drives, External SSDs & more\nGaming & ConsolesConsoles, Video Games, Console Accessories & more\nMobile Devices & WearablesSmartphones, iPads, Android Tablets & more\nCCTV, Security & Smart DevicesIP Cameras, CCTV Cameras, DVR & NVR & more\nCameras & Creator GearDSLR Cameras, Mirrorless Cameras, Action Cameras & more\nAccessories & CablesLaptop Chargers, Laptop Bags & Sleeves, Docking Stations & more\nPower & BackupUPS, Surge Protectors, Power Banks & more\nSoftwareWindows, Microsoft Office, Antivirus & Security\nHome & Personal CareAir Purifiers & Humidifiers, Fans & Dehumidifiers, Desk Lamps & Lighting & more\nITWorksAll CategoriesPC BuilderIT Services\nAsk AI\nSearch/Sign in\nHome\n/\nMobiles, Tablets & Wearables\n/\nApple iPad Pro M4 11inch 2024\nApple\nApple iPad Pro M4 11inch 2024\n$920.00\nStorage\n256GB512GB\nQuantity\n−1+\nAdd to Cart\nDescription\nThis Apple iPad Pro M4 11-inch ",
+   "quoted": [
+    {
+     "quote": "$920.00 | Storage | 256GB512GB",
+     "found": true
+    },
+    {
+     "quote": "RAM: 8 GB (256/512GB)",
+     "found": true
+    }
+   ]
+  }
+ ],
+ "searches": [
+  {
+   "query": "iPad Pro M4 11 2TB",
+   "seconds": 7.06,
+   "local_s": 1.76,
+   "slowest_live": [
+    [
+     "gamma",
+     6.99
+    ],
+    [
+     "karizma",
+     2.05
+    ],
+    [
+     "mtech",
+     1.83
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 61,
+   "failed": {
+    "karizma": "RATE_LIMITED",
+    "classic_phones": "RATE_LIMITED"
+   },
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad Pro M4 13\" 2TB 5G",
+     "price": "1299.00",
+     "url": "https://isolvedit.me/products/apple-ipad-pro-m4-13-2tb-5g"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "as_store",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | AS Store",
+     "price": "61.05",
+     "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "iPad Pro M4 11-inch Silver WiFi",
+     "price": "915.00",
+     "url": "https://istoreplus.me/products/ipad-pro-m4-11-inch-silver-wifi"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPad Pro M4 11″- 256GB",
+     "price": "930.00",
+     "url": "https://beirutic.com/product/apple-ipad-pro-m4-11-256gb/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax",
+     "price": "1135.00",
+     "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPad Pro M4 (11-inch, 2024) | Ultra Retina XDR Display, Pro Camera System ",
+     "price": "970.00",
+     "url": "https://outgeeked.net/products/apple-ipad-pro-m4-11-inch-2024"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple iPad Pro 11\" M5 Wi-Fi 2TB",
+     "price": "1890.00",
+     "url": "https://technodel.net/product/apple-ipad-pro-11-inch-m5-wi-fi-2tb"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple iPad pro” M4 256 GB",
+     "price": "919.00",
+     "url": "https://beytech.com.lb/product/apple-ipad-pro-11-13-m4-256-gb/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi",
+     "price": "705.00",
+     "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Air M4 11\" 128GB Wifi Gray",
+     "price": "715.00",
+     "url": "https://abedtahan.com/products/ipad-air-m4-11-128gb-wifi-gray"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPad Air M4 11 Inch | ITWorks Lebanon",
+     "price": "730.00",
+     "url": "https://shop.itworkslb.net/products/apple-ipad-air-m4-11-inch"
+    },
+    {
+     "shop": "spex",
+     "title": "Apple iPad Air 11-inch (M4) Space Gray",
+     "price": "730.00",
+     "url": "https://spexme.com/products/apple-ipad-air-11-inch-m3-128gb"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPad Air 11-inch (M4, 2026) Wi-Fi",
+     "price": "749.00",
+     "url": "https://gadgetlb.com/products/apple-ipad-air-11-inch-m4-2026-wi-fi"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Apple iPad Air M4 11 Inch",
+     "price": "798.00",
+     "url": "https://kaystore.com/product/apple-ipad-air-m4-11-inch/"
+    }
+   ]
+  },
+  {
+   "query": "iPad Pro M4 11 1TB",
+   "seconds": 7.41,
+   "local_s": 1.59,
+   "slowest_live": [
+    [
+     "gamma",
+     7.33
+    ],
+    [
+     "tech_zone",
+     2.28
+    ],
+    [
+     "karizma",
+     2.19
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 61,
+   "failed": {
+    "classic_phones": "RATE_LIMITED",
+    "karizma": "RATE_LIMITED"
+   },
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPad Pro M4 (11-inch, 2024) | Ultra Retina XDR Display, Pro Camera System ",
+     "price": "970.00",
+     "url": "https://outgeeked.net/products/apple-ipad-pro-m4-11-inch-2024"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "11-inch iPad Air Wi-Fi 1TB - Space Grey (M4)",
+     "price": "1645.02",
+     "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh3g4qa-a"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "as_store",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | AS Store",
+     "price": "61.05",
+     "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "iPad Pro M4 11-inch Silver WiFi",
+     "price": "915.00",
+     "url": "https://istoreplus.me/products/ipad-pro-m4-11-inch-silver-wifi"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPad Pro M4 11″- 256GB",
+     "price": "930.00",
+     "url": "https://beirutic.com/product/apple-ipad-pro-m4-11-256gb/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax",
+     "price": "1135.00",
+     "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad Pro M4 11\" 256gb Wifi",
+     "price": "799.00",
+     "url": "https://isolvedit.me/products/apple-ipad-pro-m4-11-256gb-wifi"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple iPad Pro 11\" M5 Wi-Fi 1TB",
+     "price": "1701.00",
+     "url": "https://technodel.net/product/apple-ipad-pro-11-inch-m5-wi-fi-1tb"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple iPad pro” M4 256 GB",
+     "price": "919.00",
+     "url": "https://beytech.com.lb/product/apple-ipad-pro-11-13-m4-256-gb/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi",
+     "price": "705.00",
+     "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Air M4 11\" 128GB Wifi Gray",
+     "price": "715.00",
+     "url": "https://abedtahan.com/products/ipad-air-m4-11-128gb-wifi-gray"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPad Air M4 11 Inch | ITWorks Lebanon",
+     "price": "730.00",
+     "url": "https://shop.itworkslb.net/products/apple-ipad-air-m4-11-inch"
+    },
+    {
+     "shop": "spex",
+     "title": "Apple iPad Air 11-inch (M4) Space Gray",
+     "price": "730.00",
+     "url": "https://spexme.com/products/apple-ipad-air-11-inch-m3-128gb"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPad Air 11-inch (M4, 2026) Wi-Fi",
+     "price": "749.00",
+     "url": "https://gadgetlb.com/products/apple-ipad-air-11-inch-m4-2026-wi-fi"
+    }
+   ]
+  },
+  {
+   "query": "iPad Pro 11 512GB 2024",
+   "seconds": 7.88,
+   "local_s": 1.8,
+   "slowest_live": [
+    [
+     "gamma",
+     7.72
+    ],
+    [
+     "tech_zone",
+     3.42
+    ],
+    [
+     "najem_star",
+     2.88
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 61,
+   "failed": {
+    "karizma": "RATE_LIMITED",
+    "classic_phones": "RATE_LIMITED"
+   },
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPad Pro M4 (11-inch, 2024) | Ultra Retina XDR Display, Pro Camera System ",
+     "price": "970.00",
+     "url": "https://outgeeked.net/products/apple-ipad-pro-m4-11-inch-2024"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax",
+     "price": "1135.00",
+     "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad Pro 11-Inch M5 512GB, Wi-Fi",
+     "price": "1315.00",
+     "url": "https://mobileleb.com/products/apple-ipad-pro-11-inch-m5-512gb-wi-fi"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Pro M5 11\" 512GB - WiFi - Silver",
+     "price": "1320.00",
+     "url": "https://abedtahan.com/products/ipad-pro-m5-11-512gb-wifi-silver"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple iPad Pro 11\" M5 Wi-Fi 512GB",
+     "price": "1344.00",
+     "url": "https://technodel.net/product/apple-ipad-pro-11-inch-m5-wi-fi-512gb"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "11-inch iPad Pro 4th Gen. Wi-Fi 512GB - Silver",
+     "price": "876.90",
+     "url": "https://istyle.com.lb/products/11-inch-ipad-pro-4th-gen-wi-fi-512gb-silver"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad Pro M4 11\" 512gb Wifi",
+     "price": "922.00",
+     "url": "https://isolvedit.me/products/apple-ipad-pro-m4-11-512gb-wifi"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "iPad Pro M4 11-inch Silver WiFi",
+     "price": "915.00",
+     "url": "https://istoreplus.me/products/ipad-pro-m4-11-inch-silver-wifi"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPad Pro 11-inch (M5, 2025) Wi-Fi",
+     "price": "1170.00",
+     "url": "https://gadgetlb.com/products/apple-ipad-pro-11-inch-m5-2025-wi-fi"
+    },
+    {
+     "shop": "m2",
+     "title": "Apple 11-inch iPad Pro M5 chip Wi-Fi",
+     "price": "1190.00",
+     "url": "https://www.m2.com.lb/shop/apple/ipad/ipad-tablets/apple-11-inch-ipad-pro-m5-chip-wi-fi/"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Apple iPad Pro M5 11 Inch",
+     "price": "1281.00",
+     "url": "https://kaystore.com/product/apple-ipad-pro-m5-11-inch/"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPad Pro M4 11inch 2024 | ITWorks Lebanon",
+     "price": "920.00",
+     "url": "https://shop.itworkslb.net/products/apple-ipad-pro-m4-11inch-2024"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "as_store",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | AS Store",
+     "price": "61.05",
+     "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPad Pro M4 11″- 256GB",
+     "price": "930.00",
+     "url": "https://beirutic.com/product/apple-ipad-pro-m4-11-256gb/"
+    }
+   ]
+  },
+  {
+   "query": "iPad Pro M4 11 512GB",
+   "seconds": 8.39,
+   "local_s": 1.75,
+   "slowest_live": [
+    [
+     "gamma",
+     8.09
+    ],
+    [
+     "tech_zone",
+     2.84
+    ],
+    [
+     "najem_star",
+     2.38
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 61,
+   "failed": {
+    "karizma": "RESTING",
+    "classic_phones": "RATE_LIMITED"
+   },
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad Pro M4 11\" 512gb Wifi",
+     "price": "922.00",
+     "url": "https://isolvedit.me/products/apple-ipad-pro-m4-11-512gb-wifi"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "iPad Pro M4 11-inch Silver WiFi",
+     "price": "915.00",
+     "url": "https://istoreplus.me/products/ipad-pro-m4-11-inch-silver-wifi"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPad Pro M4 (11-inch, 2024) | Ultra Retina XDR Display, Pro Camera System ",
+     "price": "970.00",
+     "url": "https://outgeeked.net/products/apple-ipad-pro-m4-11-inch-2024"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "11-inch iPad Air Wi-Fi 512GB - Blue (M4)",
+     "price": "1278.72",
+     "url": "https://istyle.com.lb/products/11-inch-ipad-air-m4-mh3c4qa-a"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "as_store",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | AS Store",
+     "price": "61.05",
+     "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPad Pro M4 11″- 256GB",
+     "price": "930.00",
+     "url": "https://beirutic.com/product/apple-ipad-pro-m4-11-256gb/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax",
+     "price": "1135.00",
+     "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad Pro 11-Inch M5 512GB, Wi-Fi",
+     "price": "1315.00",
+     "url": "https://mobileleb.com/products/apple-ipad-pro-11-inch-m5-512gb-wi-fi"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Pro M5 11\" 512GB - WiFi - Silver",
+     "price": "1320.00",
+     "url": "https://abedtahan.com/products/ipad-pro-m5-11-512gb-wifi-silver"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple iPad Pro 11\" M5 Wi-Fi 512GB",
+     "price": "1344.00",
+     "url": "https://technodel.net/product/apple-ipad-pro-11-inch-m5-wi-fi-512gb"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple iPad pro” M4 256 GB",
+     "price": "919.00",
+     "url": "https://beytech.com.lb/product/apple-ipad-pro-11-13-m4-256-gb/"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPad Air M4 11 Inch | ITWorks Lebanon",
+     "price": "730.00",
+     "url": "https://shop.itworkslb.net/products/apple-ipad-air-m4-11-inch"
+    },
+    {
+     "shop": "spex",
+     "title": "Apple iPad Air 11-inch (M4) Space Gray",
+     "price": "730.00",
+     "url": "https://spexme.com/products/apple-ipad-air-11-inch-m3-128gb"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPad Air 11-inch (M4, 2026) Wi-Fi",
+     "price": "749.00",
+     "url": "https://gadgetlb.com/products/apple-ipad-air-11-inch-m4-2026-wi-fi"
+    }
+   ]
+  },
+  {
+   "query": "iPad Pro 11 M4 MVVF3",
+   "seconds": 3.02,
+   "local_s": 0.78,
+   "slowest_live": [
+    [
+     "gamma",
+     2.99
+    ],
+    [
+     "tech_zone",
+     1.24
+    ],
+    [
+     "najem_star",
+     0.94
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 61,
+   "failed": {
+    "classic_phones": "RATE_LIMITED",
+    "karizma": "RESTING"
+   },
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "souq_961",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "as_store",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | AS Store",
+     "price": "61.05",
+     "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "iPad Pro M4 11-inch Silver WiFi",
+     "price": "915.00",
+     "url": "https://istoreplus.me/products/ipad-pro-m4-11-inch-silver-wifi"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPad Pro M4 11″- 256GB",
+     "price": "930.00",
+     "url": "https://beirutic.com/product/apple-ipad-pro-m4-11-256gb/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax",
+     "price": "1135.00",
+     "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad Pro M4 11\" 256gb Wifi",
+     "price": "799.00",
+     "url": "https://isolvedit.me/products/apple-ipad-pro-m4-11-256gb-wifi"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPad Pro M4 (11-inch, 2024) | Ultra Retina XDR Display, Pro Camera System ",
+     "price": "970.00",
+     "url": "https://outgeeked.net/products/apple-ipad-pro-m4-11-inch-2024"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple iPad pro” M4 256 GB",
+     "price": "919.00",
+     "url": "https://beytech.com.lb/product/apple-ipad-pro-11-13-m4-256-gb/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi",
+     "price": "705.00",
+     "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Air M4 11\" 128GB Wifi Gray",
+     "price": "715.00",
+     "url": "https://abedtahan.com/products/ipad-air-m4-11-128gb-wifi-gray"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple iPad Air 11\" M4 Wi-Fi 128GB 2026",
+     "price": "725.00",
+     "url": "https://technodel.net/product/apple-ipad-air-11-inch-m4-wi-fi-128gb-2026"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPad Air M4 11 Inch | ITWorks Lebanon",
+     "price": "730.00",
+     "url": "https://shop.itworkslb.net/products/apple-ipad-air-m4-11-inch"
+    },
+    {
+     "shop": "spex",
+     "title": "Apple iPad Air 11-inch (M4) Space Gray",
+     "price": "730.00",
+     "url": "https://spexme.com/products/apple-ipad-air-11-inch-m3-128gb"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPad Air 11-inch (M4, 2026) Wi-Fi",
+     "price": "749.00",
+     "url": "https://gadgetlb.com/products/apple-ipad-air-11-inch-m4-2026-wi-fi"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Apple iPad Air M4 11 Inch",
+     "price": "798.00",
+     "url": "https://kaystore.com/product/apple-ipad-air-m4-11-inch/"
+    }
+   ]
+  },
+  {
+   "query": "iPad Pro 11 M4 16GB RAM",
+   "seconds": 3.16,
+   "local_s": 0.86,
+   "slowest_live": [
+    [
+     "gamma",
+     3.08
+    ],
+    [
+     "tech_zone",
+     1.81
+    ],
+    [
+     "najem_star",
+     1.31
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 60,
+   "failed": {
+    "karizma": "RESTING",
+    "mtech": "RATE_LIMITED",
+    "classic_phones": "RATE_LIMITED"
+   },
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "souq_961",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "as_store",
+     "title": "Skinarma ZETA iPad Pro 11\" (M4-M5) | AS Store",
+     "price": "61.05",
+     "url": "https://store.as.com.lb/product/skinarma-zeta-ipad-pro-11-m4-m5"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "iPad Pro M4 11-inch Silver WiFi",
+     "price": "915.00",
+     "url": "https://istoreplus.me/products/ipad-pro-m4-11-inch-silver-wifi"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPad Pro M4 11″- 256GB",
+     "price": "930.00",
+     "url": "https://beirutic.com/product/apple-ipad-pro-m4-11-256gb/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Apple iPad Pro M4 11 inch 2024 Lebanon | IT Promax",
+     "price": "1135.00",
+     "url": "https://itpromax.store/en/p/apple-ipad-pro-m4-11inch-2024"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Apple iPad Pro M4 11\" 256gb Wifi",
+     "price": "799.00",
+     "url": "https://isolvedit.me/products/apple-ipad-pro-m4-11-256gb-wifi"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Apple iPad Pro M4 (11-inch, 2024) | Ultra Retina XDR Display, Pro Camera System ",
+     "price": "970.00",
+     "url": "https://outgeeked.net/products/apple-ipad-pro-m4-11-inch-2024"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "Apple MacBook Pro MW2U3LL/A - Apple M4 10-Core - 10-Core GPU | 16-Core Neural En",
+     "price": "0.10",
+     "url": "https://jakcomputer.com/products/apple-macbook-pro-mw2u3ll-a"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple iPad pro” M4 256 GB",
+     "price": "919.00",
+     "url": "https://beytech.com.lb/product/apple-ipad-pro-11-13-m4-256-gb/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPad Air 11-Inch M4 128GB, Wi-Fi",
+     "price": "705.00",
+     "url": "https://mobileleb.com/products/apple-ipad-air-11-inch-m4-128gb-wi-fi"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "iPad Air M4 11\" 128GB Wifi Gray",
+     "price": "715.00",
+     "url": "https://abedtahan.com/products/ipad-air-m4-11-128gb-wifi-gray"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple iPad Air 11\" M4 Wi-Fi 128GB 2026",
+     "price": "725.00",
+     "url": "https://technodel.net/product/apple-ipad-air-11-inch-m4-wi-fi-128gb-2026"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPad Air M4 11 Inch | ITWorks Lebanon",
+     "price": "730.00",
+     "url": "https://shop.itworkslb.net/products/apple-ipad-air-m4-11-inch"
+    },
+    {
+     "shop": "spex",
+     "title": "Apple iPad Air 11-inch (M4) Space Gray",
+     "price": "730.00",
+     "url": "https://spexme.com/products/apple-ipad-air-11-inch-m3-128gb"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPad Air 11-inch (M4, 2026) Wi-Fi",
+     "price": "749.00",
+     "url": "https://gadgetlb.com/products/apple-ipad-air-11-inch-m4-2026-wi-fi"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261202T011807Z-428b59",
+  "pinned_run": "20261202T011807Z-428b59",
+  "runs": [
+   "20261202T011807Z-428b59"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-02T23:04:30+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.0,
+    "sha256": "33715d96c6ae87691edeb7926d788fc2877b8f7cf6b6dfc9d3c21a41d1ac7037",
+    "search": "catalog"
+   },
+   "adkom": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "1cac53b39497c355f04bb46851b5fd93b4d0182b8f04b6e9991e41b73c4f0ea4",
+    "search": "catalog"
+   },
+   "afif_itani": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "76407e5dae5a15fd65098e5a4210e7734b1c52c253753e3b3e67c8f446986452",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 44.6,
+    "sha256": "5b02eba01aeb84cb005bb75eb66a374bba408e653142e9113d57265fe5bc13c2",
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "0627d6358af59cf8b8ed8e00cba2cf81c462ce6458cfa7a5b478aee6a7ca6106",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "c15a8f0f13b4ab446c544f2e2b83c29cb21e7058144c20b5664478bf5749084d",
+    "search": "catalog"
+   },
+   "bms_samsung_lebanon": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 33.1,
+    "sha256": "fe8cce1fa2eef372159e1c137c44e64d881397b4d5d1fec77f7ac5d6905d1f99",
+    "search": "catalog"
+   },
+   "buyrouth": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "5989322c83b1de66a13078e760f70789dc2f40eb7b3213363705360f0da7df9d",
+    "search": "catalog"
+   },
+   "cinegear": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "b5ddfe52897502abbf7382f578944b5a141c68843c0e278fa349c5313bd39a0d",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 44.9,
+    "sha256": "f9ec9743aa004bc78f10a11892a21ffbfcf992038967574f5daa9280024c1591",
+    "search": "live"
+   },
+   "compuline": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "fc9f902e45dbebc63a8f844fc7e82c3a54c32a18459fb62a9d09546e123e6194",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "da62676075c708ebdef76bca56f858c77ab0e25f7559819cc6a7833aa4329509",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "c82ef851ecaf5301870aab7dc21f2f0411accd3cd2f7d6c23273a4bf92af87d1",
+    "search": "catalog"
+   },
+   "dr_pc": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "a55550392ab1c51023815f31933b87ddcdbfd9739aab40f06510cb3081e54851",
+    "search": "catalog"
+   },
+   "drs_vision": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "04f62fe333a9613a3c237f152a2e608ce9a307e4ff879f43c92b1335a5914ca1",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "92f90979158b09aea22553cd1bda6c73e86b79edfb47fe464c558ca910273c55",
+    "search": "catalog"
+   },
+   "expert_mobile": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "f2ba7e24ed5413128946a772d56e914f50260a52cde6c0218ed9dda32117697c",
+    "search": "catalog"
+   },
+   "fawtech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "88354befab7e9c70bf12a3c70bfc9dcc202140043bde02a59755dccaa8266d1a",
+    "search": "catalog"
+   },
+   "gadget_lb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.2,
+    "sha256": "406265a0b4d918e928cd09e4a2e6a1f523b67986d482a3a6a461771a7f7ea544",
+    "search": "catalog"
+   },
+   "game_bros_lb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "2b776e658c94a2a06c5fd4dcef018aac205dba19c52760d084e0270c07573095",
+    "search": "catalog"
+   },
+   "gamers_stop_lb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "81f8212d17391f18a2c48b061f25241a81c9c7b2bbdd408caf07111d0d4f9ff9",
+    "search": "catalog"
+   },
+   "gametricks": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "451d6ca6b08a1e0e0ba212412da85c57fc85554da59331816833f99a03ab1029",
+    "search": "catalog"
+   },
+   "gamma": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.7,
+    "sha256": "da2dd58665fba69d6ebb6036b28bd1db21a97094aea8d9df1e6896af707af714",
+    "search": "live"
+   },
+   "global_tech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.4,
+    "sha256": "82a7f0f8e368f226947b08e7b8770bdf84513663e488e6f31da5ce7cb392d99a",
+    "search": "catalog"
+   },
+   "hamdan_electronics": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "be4ac313f517ea5b685feeebb21b2e03acb4859d9818920f346c55b5eb208a50",
+    "search": "catalog"
+   },
+   "house_of_excellence": {
+    "run_id": null,
+    "age_hours": 20.0,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "e02070f149a2704994e17deb85b7fe56b723cbcf8af206f386249d83cf0ffac5",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "21bfb302275817ce5f9c3684004db152324c5f3eaf7488b98b949c6f692c67d4",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "593a946eaf4e8f75684c727e532a4f450b83277dcf83d6f10c9fe3c0166a4516",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "98f599d27783aa5bc6d4883cd6449872526422d3372743697c5ffc070269dd54",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "4e9dd6a0ee657b58185da1229b45e4ac78051a9663bb8a13f20fd1f0fedc4f1a",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "3e532082095f2da84c3116cf2b610d57be12dbb82a0faeb1dafff6d3accfa240",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.0,
+    "sha256": "8a8ee845e75eaded34df31e46254c8dab01e423ccf646fdf0eea96248ddd7a6f",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.5,
+    "sha256": "5d0dcfa5549595355619770c210f752cb76abc957988bd471346294a79d3a530",
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "a0ad3d5e57a1d37fab3981a34e701f7b456e4d00929f3325248050b9e825901e",
+    "search": "catalog"
+   },
+   "laptops_king": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.4,
+    "sha256": "7a6fc6532a06f90773e85d508cc0cc9ca6fc131c1ec5530b3cae5628dc861ecd",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.4,
+    "sha256": "0da7b6df8034c6bd283b82b747c82a1d142641210ee3f00d618c873426910168",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "52c403ae6170019a62e92b34f220a8beb973bc6dcf670d2d3c6f68f9256771c6",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "c74c80ea909f7f5fb864dd59a2f8e56404b8682a93fabee7547269e06a4fe28c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.4,
+    "sha256": "6c613a2ffedfd27ace816770508ed41045ead0441c0978f84f22909708efbc7e",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "929b136e33087852d0904c419823ecec0ffa5f1adcb7b9f8e75d1e293b1c62f6",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "f38f1d1cd13023df656ab8a6690f73ce23790fc72000f6257016cacd392df6cb",
+    "search": "catalog"
+   },
+   "mobile_x": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "d10fe02baff7ea2572f914b3ff84b8b5e581dbf735f5677b1f6ea4c6863b20a2",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 20.4,
+    "sha256": "68336a948efa92e25e96f931ea5704d9e0931896143272706314dfdc4f4b2d17",
+    "search": "catalog"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "20148e73d5a8db3148df3ef305471798e5e6aebdd9bdac66dc8a5c50427c1235",
+    "search": "catalog"
+   },
+   "mtech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 37.2,
+    "sha256": "ce2ec57b2a1550480caf1b6f05b965007105b9b8574cb9d0b8b9c0d80cce3cb7",
+    "search": "live"
+   },
+   "najem_star": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.7,
+    "sha256": "d63b0084ada75eafa18aa9b4c2015267ca990b3329d770c87ca5ef449ae25972",
+    "search": "live"
+   },
+   "outgeeked": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.0,
+    "sha256": "46d15755ccf2eeb021826b6bbcb29d6247df1259ab368bb5aeb52428700391c0",
+    "search": "catalog"
+   },
+   "payless_photo": {
+    "run_id": null,
+    "age_hours": 1.9,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "pc_station_lb": {
+    "run_id": null,
+    "age_hours": 1.9,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonehub": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "3d116e5b55d5e1cf078164a01a3109fa0dac78426b01ac7e72e558b598d7e7bd",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "152a872bf2771d839d1b10e5ceb14d238ab0d1d75b985cbab7867ba2fa9e479a",
+    "search": "catalog"
+   },
+   "sabbagh_tech_shop": {
+    "run_id": null,
+    "age_hours": 1.9,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "a0ea54d5671edb4388006124e8f87ffb4f58dad20d90bfb36721d9c9992fa668",
+    "search": "catalog"
+   },
+   "sbeity": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "b22e87052c9cdce122868d1a6c38063f7adaa4eb2ced8d3460062822c7c6a1ec",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 20.2,
+    "sha256": "c4d46b044dafb7623c41653af8cf04859eb096e93aa363044b56070df51e75ad",
+    "search": "catalog"
+   },
+   "spex": {
+    "run_id": null,
+    "age_hours": 1.9,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 76.0,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "61c9c93e2305f5f4777f91116ce16950b4169760c19826fe33a02363162d0c6c",
+    "search": "catalog"
+   },
+   "top_accessories": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "64a3eacba9b9b381c17602ebd9039055a1b0cb97960d6d12a6c760916785a90b",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "65850303d977139f043c530d995a90863195857e8050ab2daf963ce24806b1b8",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 44.6,
+    "sha256": "67569892dfa7a8e9dbe7e5eb796dd2684b265fdc6752fa15b4b72e1022dd410c",
+    "search": "index"
+   }
+  },
+  "no_fresh": [
+   "as_store",
+   "classic_phones",
+   "gamma",
+   "karizma",
+   "mtech",
+   "najem_star",
+   "phonefinity",
+   "tech_zone",
+   "zaytoun"
+  ],
+  "trial_skipped": [],
+  "snapshot": {
+   "action": "fetched",
+   "reason": "catalogue run 20261202T011807Z-428b59 requested",
+   "run_id": "20261202T011807Z-428b59",
+   "shops": 57,
+   "rows": 156678,
+   "priced": 137757,
+   "runs": 1
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [
+   "delivery"
+  ],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [],
+ "directory_candidates": [],
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue",
+ "run": 3,
+ "route": {
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "effort": "medium",
+  "data_collection": "deny",
+  "pricing_checked_on": "2026-12-02"
+ }
+}
