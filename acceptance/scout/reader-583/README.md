@@ -89,6 +89,6 @@ and Arabizi. The sealed file is kept by hand: its hash shows that it hasn't chan
 ## Speaker check
 
 Hasan checked all 80 Arabic and Arabizi messages and the 20 such lines in the conversations on 2 Dec 2026: 89 of 100 were
-good as drafted. Nine of the 11 corrections are applied (one to all three languages). The other two ask for Lebanese pounds
-to be converted. The approved design says to ask for USD and never convert, so those expected answers follow the design
-unless Hasan changes that decision.
+good as drafted. Nine of the 11 corrections are applied (one to all three languages). The other two asked for Lebanese pounds
+to be converted. Hasan then decided (2 Dec 2026): Scout asks for dollars, as in the approved design, so those expected
+answers stay as drafted.
