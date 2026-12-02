@@ -211,6 +211,23 @@ class Cards(Case):
                                 'Blue. Line 5.'])
         self.assertEqual(len(self.rec('C01')['turns']), 5)
 
+    def test_shared_reader_runs_items_to_their_end(self):
+        def reader(item, rec):
+            if item['kind'] == 'single':
+                c.judge(item, rec, ask_again='S02' == item['id'])
+            else:
+                c.judge(item, rec, options=2, asked=['none'])
+
+        def run(item, reader):
+            return c.Runner(self.store, send=self.send, hold=lambda job: Hold(self.log, job), stop_usd=D(50),
+                            reader=reader).item(self.items[item])
+        self.assertEqual([run(i, reader) for i in ('S01', 'S02', 'C01')], ['done'] * 3)
+        self.assertEqual([len(self.rec(i)['turns']) for i in ('S01', 'S02', 'C01')], [1, 2, 5])
+        self.store.path('S01').unlink()
+        with self.assertRaises(c.Stop):
+            run('S01', lambda item, rec: None)
+        self.assertEqual(self.rec('S01')['turns'][0]['status'], 'ok')
+
     def test_unanswered_turn_still_gets_the_next_line(self):
         self.replies = [TimeoutError(), TimeoutError()]
         self.run_item('C01')
@@ -364,18 +381,20 @@ class Commands(Case):
         code, text = self.call(*base, '--sha256', self.sha, '--live', '--ids', 'S01', 'C01')
         self.assertEqual((code, len(self.sent)), (0, 2))
         self.assertNotIn('kettle', text)
-        self.assertEqual(self.call('judge', '--requests', self.file, '--out', self.out, '--id', 'S01',
-                                   '--ask-again', 'no')[0], 0)
+        self.judge('S01', ask_again=False)
+        self.call(*base, '--sha256', self.sha, '--live', '--ids', 'S01')
         self.assertIn('S01 done', self.call('status', '--out', self.out)[1])
         self.assertFalse((self.out / 'run.lock').exists())
         (self.out / 'run.lock').touch()
         self.assertEqual(self.call(*base, '--sha256', self.sha, '--live')[0], 1)
 
-    def test_plan_and_say(self):
+    def test_plan(self):
         self.assertIn('2 singles, 1 cards: 7 to 9 turns', self.call('plan', '--requests', self.file)[1])
-        self.assertEqual(self.call('say', '--requests', self.file, '--id', 'C01', '--turn', 2, '--options', 1,
-                                   '--asked', 'size')[1].strip(), 'Small. That one.')
-        self.assertEqual(self.call('say', '--requests', self.file, '--id', 'S01', '--turn', 3)[0], 1)
+
+    def test_no_command_lets_a_person_pick_a_reply(self):
+        for cmd in ('judge', 'say'):
+            with self.assertRaises(SystemExit):
+                self.call(cmd, '--requests', self.file, '--out', self.out, '--id', 'S01')
 
     def test_export_for_the_graders(self):
         r = reply()

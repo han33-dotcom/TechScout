@@ -42,9 +42,9 @@ numbers replace this before the run. Each timeout or unknown cost books USD 1.
   may not reach searches run inside the provider. A call above its USD 1 hold makes the ledger **block all metered
   spending**, Scout's included, until a person reconciles it. That would take roughly 300,000 input tokens or more in
   one turn. A separate key with its own credit limit bounds the money, not this.
-- **105 s per send.** The ledger allows an attempt at most 120 s; the protocol (10 minutes a reply) states 105 s. A slower reply
-  counts as an error and is resent once.
+- **105 s per send.** The ledger allows an attempt at most 120 s; the protocol (10 minutes a reply) states 105 s. A slower
+  reply counts as an error and is resent once.
 - Between turns the control keeps the words of both sides, not its earlier search results or reasoning.
 - No location is sent; every opening names Lebanon.
-- A person reads each reply and records options and questions (`judge`); the code picks the buyer's line. "No
-  preference." is said once per turn even if two questions have no fact, and counts toward the three answers.
+- Replies are read by the shared code of #613 (#610, Amendment 1), the same for every arm; no person picks a reply.
+  "No preference." is said once per turn even if two questions have no fact, and counts toward the three answers.
