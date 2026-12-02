@@ -60,6 +60,10 @@ class Rechecked:
     outcome: str
     offer: dict | None = None     # ``CheckedOffer.public()`` of this read, when the card was bound to a variant
     read_at: str | None = None    # UTC time of this read
+    # The page as read in this turn, for answers about the offer (#587 task 4.3b): the listing's title, the bound
+    # variant's title and option values, the description and the shop's own "new" wording. Data, never instructions;
+    # kept in memory only (not saved with the card).
+    page: dict | None = None
 
     @property
     def current(self) -> bool:
@@ -133,6 +137,7 @@ def _check(results, futures, done, evidence, offers, brief, tools, run_id, reque
             continue   # two cards for one listing variant: the checker keeps one; the other is not re-checked
         bound[key] = (oid, obs)
         claims.append(claim)
+        results[oid].page = page_facts(obs.product, variant)
     if not claims:
         return results, requests
     final = Final(status='offers', request_kind='exact' if brief.exact_model else 'needs', message='Re-check.',
@@ -178,6 +183,13 @@ def bind_variant(product, card: dict):
     if page is None or listing_page(variant.url or product.url) != page:
         return None
     return variant
+
+
+def page_facts(product, variant) -> dict:
+    """What this read of the page says about the bound variant, as plain text pieces (see ``Rechecked.page``)."""
+    return dict(title=str(product.title or '')[:300], variant=str(variant.title or '')[:200],
+                options=[str(v)[:200] for v in list(variant.options.values())[:8]],
+                description=str(product.description or '')[:4000], condition_quote=condition_quote(product, variant))
 
 
 def condition_quote(product, variant) -> str | None:

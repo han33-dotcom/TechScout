@@ -37,6 +37,7 @@ from app.scout.agent import listing_page
 from app.scout.conversation import (Brief, BriefError, Change, Outcome, apply_action, apply_turn, ask, carry_language,
                                     checker_request, first_search_request, turn_scope)
 from app.scout.conversation_reader import read_turn
+from app.scout import conversation_answer as ca
 from app.scout import conversation_recheck as rc
 
 TIERS_SHOWN = ('best', 'alternative')
@@ -93,6 +94,10 @@ REPLIES = {
                      'والضريبة. اشتريه من موقع المحل: {url}',
                'arabizi': 'Ikhtiyar mni7: {title} 3and {shop}. Reje3t fa7asto halla2 ({read_at}): {price}, el se3er '
                           'el ma3rud 2abel el delivery wel TVA. Eshtri men site el ma7al: {url}'},
+    # The final card's facts as read in this turn: stock only when the shop says so now, "new" only with its wording.
+    'choose_facts': {'en': 'Stock: {stock}. Condition: {condition}. Nothing is ordered here.',
+                     'ar': 'التوفر: {stock}. الحالة: {condition}. ما في شي انطلب من هون.',
+                     'arabizi': 'El tawaffor: {stock}. El 7ale: {condition}. Ma fi shi ntalab men hon.'},
     'choose_failed': {'en': "I couldn't re-check {title} at {shop} just now, so it is not a current option. Try again "
                             'or pick another.',
                       'ar': 'ما قدرت إرجع إفحص {title} عند {shop} هلق، فما بعتبره خيار حالي. جرّب كمان مرة أو نقّي غيره.',
@@ -305,6 +310,7 @@ class Plan:
     spend: Decimal = Decimal('0')
     offers: dict | None = None    # the cards after this turn's re-check (None: unchanged)
     shop_requests: int = 0        # shop requests made while preparing (the re-check)
+    card: dict | None = None      # the final card of a confirmed choice (#587 task 4.3a)
 
 
 class Prepared:
@@ -483,6 +489,8 @@ class ScoutTurns:
                 return self._choose(conversation, b, n, oid, reading)
         if intent == 'acknowledge' and not out.applied:
             return Plan(QUICK, 'reply', b, n, reply=REPLIES['thanks'][lang], reading=reading)
+        if intent == 'ask_offers' and conversation.get('offers'):
+            return self._answer(conversation, b, n, text, references, reading)
         if intent in ('feedback', 'reply') and out.applied and not any(
                 c.field in ('subject', 'exact_model', 'use', 'requirements', 'preferences') for c in out.applied):
             return self._refine_or_search(conversation, b, n, text, reading)
@@ -519,8 +527,11 @@ class ScoutTurns:
             now = offers[oid]['offer']
             reply = REPLIES['choose'][lang].format(title=title, shop=shop, read_at=offers[oid]['read_at'],
                                                    price=_price_text(now), url=now.get('url', ''))
+            stock, condition = ca.facts(now, r.page, 'stock', lang), ca.facts(now, r.page, 'condition', lang)
+            reply += '\n' + REPLIES['choose_facts'][lang].format(stock=stock, condition=condition)
+            card = final_card(oid, offers[oid], r.page, lang)
             return Plan(QUICK, 'reply', b, n, reply=reply, shown=[oid], reading=reading, offers=offers,
-                        shop_requests=requests)
+                        shop_requests=requests, card=card)
         if r.current:   # read and checked, but the list no longer allows it
             r.outcome = rc.NOT_SUITABLE
             offers[oid].update(state='unavailable', recheck=dict(offers[oid]['recheck'], outcome=rc.NOT_SUITABLE))
@@ -530,6 +541,53 @@ class ScoutTurns:
         else:
             reply = REPLIES['choose_gone'][lang].format(title=title, shop=shop, reason=RECHECK_REASON[r.outcome][lang])
         return Plan(QUICK, 'reply', b, n, reply=reply, reading=reading, offers=offers, shop_requests=requests)
+
+    def _answer(self, conversation: dict, b: Brief, n: int, text: str, references, reading=None) -> Plan:
+        """A question about cards on screen ("which is lighter?", "the second one's battery?", "compare the first two"),
+        answered without a search (#585 3.2, #587 4.3b): the cards named (else the current options, at most three) are
+        re-read in this turn and the answer is written by code from that read only (``conversation_answer``). A card
+        that cannot be re-checked or no longer fits is named as not current, with no price. Only when nothing could be
+        read at all does the turn search."""
+        offers = conversation.get('offers') or {}
+        refs = [r for r in dict.fromkeys(references or ()) if r in offers]
+        if not refs:
+            refs = sorted((oid for oid, e in offers.items() if e.get('state') == 'current'),
+                          key=lambda k: offers[k].get('number', 0))
+        wanted = [oid for oid in refs if not card_rejected(b, oid, offers[oid], conversation)]
+        if refs and not wanted:
+            return Plan(QUICK, 'reply', b, n, reply=REPLIES['rejected_choice'][_lang(b)], reading=reading)
+        wanted = wanted[:rc.RECHECK_OFFERS]
+        if not wanted:
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
+        results, new, requests = self.recheck(conversation, b, wanted, n)
+        after = dict(conversation, offers=new)
+        current = []
+        for oid in wanted:
+            r = results[oid]
+            if r.current and suitable(b, oid, new[oid], after):
+                current.append(oid)
+            elif r.current:
+                r.outcome = rc.NOT_SUITABLE
+                new[oid].update(state='unavailable', recheck=dict(new[oid]['recheck'], outcome=rc.NOT_SUITABLE))
+        if all(results[oid].outcome == rc.FAILED for oid in wanted):
+            # Nothing could be read in this turn: no answer can cite a page, so the list searches again.
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=new, shop_requests=requests)
+        lang = _lang(b)
+        lines = []
+        if current:
+            rows = [dict(number=new[oid].get('number'), title=_offer_title(new[oid]), shop=new[oid]['offer'].get('shop', ''),
+                         offer=new[oid]['offer'], page=results[oid].page) for oid in current]
+            lines.append(ca.compose(lang, text, rows, max(new[oid].get('read_at') or '' for oid in current)))
+        gone = [oid for oid in wanted if oid not in current]
+        if gone:
+            lines.append(REPLIES['not_current'][lang])
+            for oid in gone:
+                e = new[oid]
+                lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
+                                                    shop=(e.get('offer') or {}).get('shop', ''),
+                                                    reason=RECHECK_REASON[results[oid].outcome][lang]))
+        return Plan(QUICK, 'answer', b, n, reply='\n'.join(lines), shown=current, reading=reading, offers=new,
+                    shop_requests=requests)
 
     def _refine_or_search(self, conversation: dict, b: Brief, n: int, text: str | None, reading=None) -> Plan:
         """A rejection or a stricter limit: the checked cards that still fit, then spare ones (revision row 4), up to
@@ -577,6 +635,8 @@ class ScoutTurns:
             if plan.kind == 'failed':
                 kind = 'notice'
             message = self._message(plan, kind, plan.reply, plan.shown, b)
+            if plan.card is not None:
+                message['card'] = plan.card
             offers = copy.deepcopy(conversation.get('offers') or {})
             if plan.offers is not None:
                 for oid in plan.shown:   # each card re-checked in this turn, as an event (revision row 10)
@@ -660,6 +720,23 @@ class ScoutTurns:
         if run is not None:
             out['run'] = run
         return out
+
+
+def final_card(oid: str, entry: dict, page: dict | None, lang: str) -> dict:
+    """The final card of a confirmed choice (#587 task 4.3a), from the read in this turn only: the shop, the price read
+    now (listed before delivery and VAT), stock as the shop states it now, condition as evidenced, the link, and that
+    buying happens on the shop's site. Nothing is ordered or reserved."""
+    o = entry['offer']
+    quote = (page or {}).get('condition_quote')
+    condition = o.get('condition') if o.get('condition') in ('new', 'used', 'refurbished', 'open_box') else 'unknown'
+    if condition == 'new' and not quote:
+        condition = 'unknown'   # "new" only with the shop's own wording read now
+    return dict(offer=oid, number=entry.get('number'), title=_offer_title(entry), shop=o.get('shop', ''),
+                price=o.get('price'), currency=o.get('currency'), price_note='listed price before delivery and VAT',
+                in_stock=True if o.get('in_stock') is True else None, condition=condition,
+                condition_quote=quote[:60] if condition == 'new' else None, url=o.get('url'),
+                read_at=entry.get('read_at'), buy_note="Buying happens on the shop's site; Scout orders nothing.",
+                facts=dict(stock=ca.facts(o, page, 'stock', lang), condition=ca.facts(o, page, 'condition', lang)))
 
 
 def merge_offers(existing: dict, public: dict, b: Brief, now: datetime) -> tuple[dict, list[str]]:
