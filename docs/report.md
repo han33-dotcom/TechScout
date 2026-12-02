@@ -222,8 +222,8 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
   through the server endpoint: [tool contracts](grading/tool-contracts.md) (PR [#421]), also
   [shown by hand on the running demo page](grading/tool-contracts.md#shown-on-the-running-demo-page)
   (PR [#432]).
-- **Limitation.** The interface tests run against the standalone demo page; the integrated UI ([#315])
-  is not wired in. The hand run found misleading fallback wording, filed as #429 and fixed.
+- **Limitation.** The interface tests run against the standalone demo page; the scout page in
+  Mohammad's design ([#315]) is still open. The hand run found misleading fallback wording, filed as #429 and fixed.
 
 ## 7. Traces and diagnosis
 
@@ -270,8 +270,10 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
   with final state read from the fixture ledger and store. Delivered in [#389] (PR [#411]).
 - **Failures found.** Two tests failed on purpose (`expectedFailure`), with issues under #365:
   [#408] (V2b, no health alert for a shop killed mid-refresh) and [#409] (V1e, a pre-opened product is
-  read twice). Neither gives a buyer a wrong answer. Both are fixed and their tests now pass.
-- **Limitation.** Synthetic shops and a scripted model; the fixes wait for the end of the eval lock.
+  read twice). Neither gives a buyer a wrong answer. Both are fixed (PRs [#468], [#542]) and their tests
+  now pass.
+- **Limitation.** Synthetic shops and a scripted model; both fixes landed after the #289 lock, so the scored
+  runs predate them.
 
 ## 10. Security and human control
 
@@ -312,7 +314,7 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
 - **Claim.** Responsibilities, configuration and interfaces are separated and documented, and a
   targeted test catches a broken contract while valid workflows still complete ([#392]).
 - **Evidence.** `app/scout/` by responsibility (agent, pipeline, tools, verify, web, catalogue, server);
-  the offline suite in [`tests/`](../tests/) runs in CI on SQLite and Postgres, with the frontend check and
+  the offline suite in [`tests/`](../tests/) runs in CI on SQLite and Postgres, with
   the Docker build ([`ci.yml`](../.github/workflows/ci.yml)). The shop admission contract is checked by
   code in CI ([#310], PR [#334]). Architecture, API, user route and the broken-contract demonstration:
   [`docs/architecture.md`](architecture.md) (PR [#420]), with the
@@ -354,7 +356,7 @@ requests between the chosen design and the best baseline, `TODO(#384)`.
 - **Unequal evidence across arms.** Baseline dossiers carry less page evidence than TechScout's, so
   baseline misleading counts are upper bounds ([grading limitations](../acceptance/scout/eval-289/grades/README.md#limitations)).
 - **Small n.** 20 fresh requests per arm; every rate carries its interval.
-- **Standalone.** The scout is not yet wired into the FastAPI app, storage and UI ([`AGENTS.md`](../AGENTS.md#project-and-architecture)).
+- **Scout page only.** The hosted scout page is the product; the FastAPI app, storage and buyer API belong to the retired flow and are not wired to the scout ([`AGENTS.md`](../AGENTS.md#project-and-architecture)).
 - `TODO(#308)`: limits found in the #289 runs.
 
 ## Team effort
@@ -398,8 +400,9 @@ marked.
 - UI stopgap and two-turn demo page [#313] (PR [#342]).
 - Threat model and security tests [#390] (PR [#423]); engineering bonus evidence [#393] (PR [#462]);
   outside sellers ranked below directory sellers [#438] (PR [#461]).
-- Open: admission follow-ups [#402], model per step [#413], prompt caching [#412], read-only data view
-  [#367].
+- Open: admission follow-ups [#402], prompt caching [#412], read-only data view [#367].
+- Not done: model per step [#413], since it would change which model handles each step after the #289
+  scoring, and there was no time to measure that properly.
 - Earlier pipeline: safe source gate (PRs [#32], [#33]), shopping workflow (PR [#35]), held-out protocol
   (PR [#130]), OpenRouter adapter (PR [#131]), live verification (PR [#112]), grounded writer
   (PR [#115]), accounts and delivery quotes (PRs [#208], [#209], [#215], [#224]).
@@ -550,3 +553,5 @@ Each line names an observation, where it would show up, and what we would then s
 [#460]: https://github.com/han33-dotcom/TechScout/pull/460
 [#461]: https://github.com/han33-dotcom/TechScout/pull/461
 [#462]: https://github.com/han33-dotcom/TechScout/pull/462
+[#468]: https://github.com/han33-dotcom/TechScout/pull/468
+[#542]: https://github.com/han33-dotcom/TechScout/pull/542

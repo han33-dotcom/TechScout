@@ -1,5 +1,6 @@
 """A team member's decision on a shop (#556), offline: SQLite, synthetic shops, no GitHub."""
 from datetime import timedelta
+from pathlib import Path
 import unittest
 from unittest import mock
 
@@ -76,6 +77,31 @@ class Approve(DecisionCase):
                 self.decide('approve', checks=[])
             self.assertEqual(self.decide('approve', checks=['products'])['status'], 'live')
 
+    def test_a_trial_shop_without_a_finished_first_read_never_goes_live(self):
+        self.candidate(status='trial', decision=PASS)
+        with mock.patch.object(adm, 'decide', return_value=PASS):
+            for trial in ({}, dict(first_read=dict(status='error', passed=False)), dict(retried_by=PERSON)):
+                self.shops.record_admission('alpha', dict(record('alpha'), decision=PASS, trial=trial),
+                                            kind='trial', actor=BOT)
+                with self.subTest(trial=trial), self.assertRaisesRegex(sd.DecisionError, 'has not finished'):
+                    self.decide('approve', checks=['products'])
+        self.assertEqual(self.shops.shop('alpha')['status'], 'trial')
+        self.assertEqual(self.shops.approvals(), [])
+
+    def test_the_first_read_is_re_derived_and_its_passed_flag_is_not_trusted(self):
+        self.candidate(status='trial', decision=PASS)
+
+        def save(counts):
+            first = dict(status='ok', passed=True, priced_by_category=counts)
+            self.shops.record_admission('alpha', dict(record('alpha'), decision=PASS, trial=dict(first_read=first)),
+                                        kind='trial', actor=BOT)
+        with mock.patch.object(adm, 'decide', return_value=PASS):
+            save(dict(phones=2))
+            with self.assertRaisesRegex(sd.DecisionError, 'products'):
+                self.decide('approve')
+            save({c: 20 for c in adm.CATEGORIES})
+            self.assertEqual(self.decide('approve')['status'], 'live')
+
     def test_only_team_members_decide_and_every_decision_has_a_reason_and_an_issue(self):
         self.candidate()
         with self.assertRaisesRegex(sd.DecisionError, 'not a team member'):
@@ -112,6 +138,9 @@ class OtherDecisions(DecisionCase):
         out = self.decide('set', fields=dict(nightly_refresh=False, github_blocked=True),
                           reason='the firewall refuses GitHub runners')
         self.assertEqual(out['changes'], dict(nightly_refresh=[True, False], github_blocked=[False, True]))
+        for field in ('origin', 'name', 'provenance', 'currency'):
+            with self.subTest(field=field), self.assertRaisesRegex(sd.DecisionError, 'cannot be set'):
+                self.decide('set', fields={field: 'https://other.test'})
         with self.assertRaisesRegex(sd.DecisionError, 'JSON object'):
             self.decide('set', fields={})
 
@@ -144,6 +173,15 @@ class OtherDecisions(DecisionCase):
         self.assertIsNone(sd.review_issue_ok(1, 'o/r', run=run(['shop-review'])))
         self.assertIsNone(sd.review_issue_ok(1, 'o/r', run=run(['catalogue-health'])))
         self.assertIn('not labelled', sd.review_issue_ok(1, 'o/r', run=run(['bug'])))
+
+
+class Workflows(unittest.TestCase):
+    def test_a_failing_command_piped_to_tee_fails_the_step(self):
+        for name in ('shop-directory.yml', 'shop-decision.yml'):
+            text = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / name).read_text(encoding='utf-8')
+            for step in text.split('run: |')[1:]:
+                if '| tee' in step:
+                    self.assertIn('set -o pipefail', step.split('| tee')[0], name)
 
 
 class Guard(unittest.TestCase):

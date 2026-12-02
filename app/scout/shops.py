@@ -32,7 +32,7 @@ DIR_ENV = 'TECHSCOUT_SHOPS_DIR'
 FILE_ENV = 'TECHSCOUT_SHOPS_FILE'   # an exact directory file, e.g. the one exported with an evaluation lock
 SOURCES = ('repo', 'database')
 # #556: the workflows and the Docker image set TECHSCOUT_SHOPS_SOURCE=database; tests and local runs without
-# it read config/ until those files are deleted (part E).
+# it read config/ until those files are deleted (stage E, #576).
 DEFAULT_SOURCE = 'repo'
 PLATFORMS = ('shopify', 'woocommerce', 'merchant_feed', 'html', 'blocked', 'unknown')
 

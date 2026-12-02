@@ -32,8 +32,9 @@ force pushes.
 
 ## 1. Required CI test gate
 
-**What it is.** The `test` job in [`ci.yml`](../../.github/workflows/ci.yml) runs the frontend typecheck,
-interaction tests and production build, then the Python suite on SQLite and on Postgres. It is a required
+**What it is.** The `test` job in [`ci.yml`](../../.github/workflows/ci.yml) runs the Python suite on SQLite and on
+Postgres (until 1 Dec 2026 it also ran the frontend typecheck, interaction tests and build; the React UI is
+now kept at `archive/react-ui`). It is a required
 check, so a PR cannot merge while it fails. On a pull request it tests the PR merged with current `main`.
 
 **Incidents.**

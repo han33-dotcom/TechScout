@@ -85,12 +85,14 @@ The Shop directory workflow (`shop-directory.yml`, manual, main only) runs `setu
 
 ## Migration
 
-1. `setup` (Shop directory workflow), then the `shop_writer` login (Neon console) and `setup` again for its
+1. `setup` (Shop directory workflow), then the `shop_writer` login, created with SQL
+   (`CREATE ROLE shop_writer LOGIN PASSWORD ...`) so it is not in `neon_superuser`, as roles made in the Neon
+   console are, and `setup` again for its
    grants; the secret `TECHSCOUT_SHOPS_WRITER_URL` in the `demo` environment.
 2. `import` copies `config/scout-shops.json`, every evidence record, `approved.json` (as waivers) and
    `blocked.json`, then checks parity. It is idempotent.
 3. The cut-over (#561) points the workflows and the Docker image at the database and moves the writers.
-4. After one clean nightly run on the database, the repository files are deleted.
+4. After one clean nightly run on the database, the repository files are deleted (stage E, its own issue #576).
 
 Rollback before step 4: revert the cut-over; the files are still identical. After step 4: `export` writes the
 file back, and a pull request restores it with the cut-over reverted.

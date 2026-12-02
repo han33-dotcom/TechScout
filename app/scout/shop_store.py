@@ -19,7 +19,8 @@ may not create tables, so these are created only by ``setup``):
 ``setup`` is the migration: idempotent, run from main by ``shop-directory.yml`` with the catalogue writer
 login (``catalog_writer`` owns the schema). On Postgres it also installs triggers that refuse UPDATE, DELETE
 and TRUNCATE on the two append-only tables, whatever the role, and, once the ``shop_writer`` login exists
-(created in the Neon console, which manages its password), grants it INSERT only on those two tables and
+(created with SQL, ``CREATE ROLE shop_writer LOGIN PASSWORD ...``, not in the Neon console, whose roles join
+``neon_superuser``), grants it INSERT only on those two tables and
 nothing on the catalogue runs. Its connection string is ``TECHSCOUT_SHOPS_WRITER_URL``, a secret of the
 GitHub environment ``demo``, which only main may use (the shop trial and discovery jobs already run in it).
 
