@@ -385,6 +385,53 @@ class ReviewFindingsTests(unittest.TestCase):
         self.assertGreaterEqual(Decimal(out['spend_usd']), Decimal('1.00'))
 
 
+class AllowanceTests(unittest.TestCase):
+    """The API (#584) tells a search what it may spend; every model call's reservation counts against it."""
+
+    def test_reservations_past_the_allowance_are_refused(self):
+        from app.scout.conversation_turn import CappedBudget
+
+        class Ledger:
+            seconds, held = 30, []
+
+            def reserve_spend(self, amount):
+                self.held.append(amount)
+                return object()
+        inner = Ledger()
+        capped = CappedBudget(inner, Decimal('0.50'))
+        self.assertIsNotNone(capped.reserve_spend(Decimal('0.30')))
+        self.assertIsNone(capped.reserve_spend(Decimal('0.30')))   # 0.60 would pass the allowance
+        self.assertIsNotNone(capped.reserve_spend(Decimal('0.20')))
+        capped.seconds = 12                                          # the agent sets the hold time on the ledger budget
+        self.assertEqual((inner.seconds, inner.held), (12, [Decimal('0.30'), Decimal('0.20')]))
+        self.assertIsNone(CappedBudget(None, Decimal('1')).reserve_spend(None))
+
+    def test_the_runner_gets_a_capped_budget_and_the_reader_cost_is_reported(self):
+        made = []
+
+        class Runner(FakeRunner):
+            budget_factory = None
+
+            def run(self, request):
+                made.append(self.budget_factory('r1'))
+                return super().run(request)
+        runner = Runner()
+        runner.budget_factory = lambda run_id: (None, None)
+        t, _ = turns(answer('show_options'), runner=runner)
+        p = t.prepare(conversation(headphones_under_130(), THREE, EARLIER), dict(n=2, text='more', action=None))
+        self.assertEqual(p.spend_usd, '0.004')
+        p.search_allowance_usd = Decimal('0.40')
+        out = p.run(lambda e: None, lambda: False)
+        self.assertEqual(made[0][0]._cap, Decimal('0.40'))
+        self.assertEqual(Decimal(out['spend_usd']), Decimal('0.004') + Decimal('0.21'))
+
+    def test_a_failed_search_counts_its_whole_allowance(self):
+        t, _ = turns(answer('show_options'), runner=FakeRunner(error=TimeoutError()))
+        p = t.prepare(conversation(headphones_under_130(), THREE, EARLIER), dict(n=2, text='more', action=None))
+        p.search_allowance_usd = Decimal('0.40')
+        self.assertEqual(Decimal(p.run(lambda e: None, lambda: False)['spend_usd']), Decimal('0.404'))
+
+
 class AgentConversationTests(unittest.TestCase):
     """The real tool loop on synthetic shops: a later search sees the conversation and code drops rejected offers."""
 

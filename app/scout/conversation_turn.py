@@ -235,9 +235,15 @@ class Prepared:
     def __init__(self, turns: 'ScoutTurns', conversation: dict, plan: Plan):
         self._turns, self._conversation, self.plan = turns, conversation, plan
         self.lane = plan.lane
+        self.search_allowance_usd: Decimal | None = None   # set by the API: what this search may spend
+
+    @property
+    def spend_usd(self) -> str:
+        """What preparing cost (the reader's call), for the API's limits."""
+        return format(self.plan.spend, 'f')
 
     def run(self, emit: Callable[[dict], None], cancelled: Callable[[], bool]) -> dict:
-        return self._turns._run(self._conversation, self.plan, emit, cancelled)
+        return self._turns._run(self._conversation, self.plan, emit, cancelled, self.search_allowance_usd)
 
 
 class ScoutTurns:
@@ -407,7 +413,7 @@ class ScoutTurns:
         return Plan(QUICK, 'refine', b, n, reply='\n'.join(lines), shown=left[:3], reading=reading)
 
     # ---------------------------------------------------------------------------------------------------- run
-    def _run(self, conversation: dict, plan: Plan, emit, cancelled) -> dict:
+    def _run(self, conversation: dict, plan: Plan, emit, cancelled, allowance: Decimal | None = None) -> dict:
         b = plan.brief
         lang = _lang(b)
         if plan.lane == QUICK:
@@ -427,6 +433,12 @@ class ScoutTurns:
             request = self.search_request(conversation, b, plan.text, run_id)
         emit(dict(kind='progress', step='searching'))
         runner = self.runner_factory()
+        cap = SEARCH_CAP_USD if allowance is None else min(SEARCH_CAP_USD, Decimal(str(allowance)))
+        inner_factory = getattr(runner, 'budget_factory', None)
+        if inner_factory is not None:
+            # Every model call reserves its worst case first; once the allowance is used up, further calls are refused
+            # and the run ends with its honest fallback answer (#584 limits).
+            runner.budget_factory = lambda run_id: _capped(inner_factory(run_id), cap)
         try:
             runner.on_event = lambda e: emit(dict(kind='progress', step='searching', detail=_progress(e)))
         except AttributeError:
@@ -434,9 +446,9 @@ class ScoutTurns:
         try:
             result = runner.run(request)
         except Exception:  # noqa: BLE001 - the buyer sees a fixed message; the list is kept
-            # What the failed search spent is unknown: it counts at the turn's cap, never as zero.
+            # What the failed search spent is unknown: it counts at its whole allowance, never as zero.
             return self._output(b, [self._message(plan, 'notice', REPLIES['search_failed'][lang], [], b)],
-                                copy.deepcopy(conversation.get('offers') or {}), plan.spend + SEARCH_CAP_USD, True, 0,
+                                copy.deepcopy(conversation.get('offers') or {}), plan.spend + cap, True, 0,
                                 plan.reading)
         public = result.public() if hasattr(result, 'public') else dict(result)
         offers, shown = merge_offers(conversation.get('offers') or {}, public, b, self.clock())
@@ -444,7 +456,7 @@ class ScoutTurns:
             emit(dict(kind='card', offer=oid))
         spent = public.get('spend') if isinstance(public.get('spend'), dict) else None
         if spent is None or spent.get('settled_usd') in (None, ''):
-            spend = plan.spend + SEARCH_CAP_USD   # no cost reported: counted at the cap, never zero
+            spend = plan.spend + cap   # no cost reported: counted at its whole allowance, never zero
         else:
             spend = plan.spend + Decimal(str(spent['settled_usd'])) + Decimal(str(spent.get('uncertain_usd') or '0'))
         status = public.get('status')
@@ -529,6 +541,48 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime) -> tuple
             state = 'unavailable' if o.get('tier') == 'unavailable' else 'unchecked'
         offers[oid].update(state=state, offer=o, read_at=read_at)
     return offers, shown
+
+
+class CappedBudget:
+    """A run's ledger budget that refuses a reservation once the reservations so far would pass ``cap``. Reservations
+    are worst cases, so the run's real spend stays within the cap. Everything else is the ledger budget's."""
+
+    def __init__(self, inner, cap: Decimal):
+        object.__setattr__(self, '_inner', inner)
+        object.__setattr__(self, '_cap', cap)
+        object.__setattr__(self, '_held', Decimal('0'))
+
+    def reserve_spend(self, amount):
+        if amount is None:   # an unknown cost: the ledger refuses and records it
+            return self._inner.reserve_spend(None) if self._inner is not None else None
+        want = Decimal(str(amount))
+        if self._held + want > self._cap:
+            return None
+        reservation = self._inner.reserve_spend(amount) if self._inner is not None else _Free()
+        if reservation is not None:
+            object.__setattr__(self, '_held', self._held + want)
+        return reservation
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+    def __setattr__(self, name, value):
+        setattr(self._inner, name, value)
+
+
+class _Free:
+    """A reservation when the run has no ledger budget (tests): records nothing."""
+
+    def record(self, usage):
+        pass
+
+    def dispatch(self):
+        pass
+
+
+def _capped(made, cap: Decimal):
+    budget, job = made
+    return CappedBudget(budget, cap), job
 
 
 def _card_key(o: dict) -> tuple:
