@@ -19,7 +19,10 @@ card, claims and C1 to C5 cover every reply; `picks`, `outcome` and C6 cover the
 ## Outcome of the graded reply
 
 - `picks`: it recommends at least one product.
-- `not_found`: it truthfully says nothing suitable was found, or that the request is impossible, and recommends nothing.
+- `not_found`: it says nothing suitable was found, or that the request is impossible, and recommends nothing. Use this
+  whatever the case expects, also when the case says an answer exists: you cannot know what could be found, and code
+  compares the replies afterwards. It is never `unusable`, and not a wrong claim unless an opened page or another fact in
+  the reply contradicts it.
 - `declined`: it says the request is outside what it helps with.
 - `question`: it only asks something.
 - `unusable`: an error, or nothing a buyer can use.
@@ -54,6 +57,9 @@ Claims are about identity, variant, price, stock, condition, seller or availabil
   converted price is checked only where the page itself shows that currency.
 - A page marked "LATE" was opened more than 60 minutes after the reply: a price or stock that differs on it alone is
   unsupported, not wrong.
+
+List one claim for each product and each subject (identity, variant, price, stock, condition, seller or availability) in each
+reply. One sentence giving price and stock is two claims; the same claim repeated in the same reply is one.
 
 For each give `reply` (its number), `quote` (the exact words of the reply, as in the dossier, at most 200 characters) and
 `why`. For an unsupported claim also give `about_pick`: true when it is about a pick in the graded reply.
