@@ -198,7 +198,8 @@ def live_graders(tag: str) -> dict[str, gb.Grader]:
             job = ledger.open_job(f'grade612-{tag}-{name}-{secrets.token_hex(6)}', 'buyer')
             started = time.monotonic()
             result = provider.generate(instructions, dict(case=case, dossier=text), gm.Marks,
-                                       budget=JobBudget(job, seconds=TIMEOUT_SECONDS + 10))
+                                       budget=JobBudget(job, seconds=TIMEOUT_SECONDS + 10),
+                                       timeout_seconds=TIMEOUT_SECONDS)
             u = result.usage or {}
             usd = Decimal(u['actual_usd']) if u.get('actual_usd') is not None else None
             if u.get('billing') == 'not_sent':
@@ -220,8 +221,7 @@ def route_settings(spec: dict):
                  supported_parameters=['max_tokens', 'response_format', 'structured_outputs', 'reasoning'])
     return OpenRouterConfig(enabled=True, purpose='buyer', routes=(route,), data_collection='deny', effort=spec['effort'],
                             max_input_tokens=MAX_INPUT_BYTES, max_output_tokens=MAX_OUTPUT_TOKENS,
-                            timeout_seconds=TIMEOUT_SECONDS, prompt_version='rubric-comparison',
-                            pricing_checked_on=gb.PRICING_CHECKED_ON)
+                            prompt_version='rubric-comparison', pricing_checked_on=gb.PRICING_CHECKED_ON)
 
 
 def estimate(dossiers: dict[str, gm.Dossier], instructions: str, tie_share: str = '0.35') -> dict:
