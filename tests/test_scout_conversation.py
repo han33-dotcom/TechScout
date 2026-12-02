@@ -399,6 +399,116 @@ class CheckerReadsTheBriefTests(unittest.TestCase):
         self.assertEqual(b.checker_text(), 'iPhone 16 128GB\n5G\nunder $1000\ncheapest')
 
 
+class ReviewFindingsTests(unittest.TestCase):
+    """The adversarial review of #629: a loosening is judged on the buyer's whole message, never only the quote the
+    reader chose, and bad reader output is refused, never a crash."""
+
+    def at_1000(self, message, *changes):
+        return turn(laptop_under_1000(), 2, message, *changes)
+
+    def test_product_words_or_partial_quotes_never_raise_the_maximum(self):
+        for message, quote, amount in (
+                ('what about the iPhone 15 Pro Max for 1300', 'iPhone 15 Pro Max for 1300', '1300'),
+                ('the S24 Ultra with up to 1TB is 1300', 'up to 1TB is 1300', '1300'),
+                ("I can't go to 1200", 'go to 1200', '1200'),
+                ('The 1200 one is more than I want', 'The 1200 one is more', '1200'),
+                ("don't go higher than 1000, 1300 is too much", 'higher than 1000, 1300', '1300'),
+                ('show me the Dell instead, the 1300 one', 'instead, the 1300', '1300'),
+                ('ال 1200 غالي علي', 'ال 1200 غالي علي', '1200'),
+                ('under $900 or maybe go to $1300', 'go to $1300', '1300')):
+            out = self.at_1000(message, C('max_usd', amount, quote))
+            # Never raised; "under $900" in the last message is a stricter maximum code reads and holds.
+            self.assertLessEqual(Decimal(out.brief.max_usd), Decimal('1000'), message)
+            self.assertIn('raise_not_explicit', [r for _, r in out.refused], message)
+
+    def test_around_and_questions_never_set_a_maximum(self):
+        out = self.at_1000('the Pro Max is around $1300', C('max_usd', '1300', 'Pro Max is around $1300'))
+        self.assertEqual((out.brief.max_usd, out.brief.target_usd), ('1000', '1300'))
+        out = self.at_1000('my budget is around $1200', C('max_usd', '1200', 'budget is around $1200'))
+        self.assertEqual((out.brief.max_usd, out.brief.target_usd), ('1000', '1200'))
+        out = self.at_1000('do you have anything under $1500?', C('max_usd', '1500', 'under $1500'))
+        self.assertEqual((out.brief.max_usd, out.refused[0][1]), ('1000', 'question_not_a_limit'))
+
+    def test_a_partial_quote_never_turns_lbp_into_dollars(self):
+        for message, quote in (('under 90000000 LBP', 'under 90000000'), ('max 90,000,000 ل.ل', 'max 90,000,000')):
+            out = self.at_1000(message, C('max_usd', quote.split()[-1].replace(',', ''), quote))
+            self.assertEqual((out.brief.max_usd, out.refused[0][1], out.ask.kind), ('1000', 'lbp_not_converted', 'budget_usd'))
+
+    def test_questions_negations_and_budget_products_never_remove_the_maximum(self):
+        for message, quote in (('should I forget the budget?', 'forget the budget'), ('any budget phones?', 'any budget'),
+                               ('I never said no budget', 'no budget'), ('no budget phones please', 'no budget')):
+            self.assertEqual(self.at_1000(message, C('max_usd', None, quote)).brief.max_usd, '1000', message)
+
+    def test_an_undo_needs_the_buyers_clear_words(self):
+        b = Brief(subject='headphones', rejected=[{'offer': 'o1', 'scope': 'listing'}, {'words': 'Samsung', 'scope': 'brand'}])
+        out = turn(b, 3, 'not the Sony, I hate it. and no Samsung either',
+                   C('rejected', {'offer': 'o1', 'scope': 'listing'}, 'the Sony', 'remove'),
+                   C('rejected', {'words': 'Samsung', 'scope': 'brand'}, 'no Samsung', 'remove'))
+        self.assertEqual(len(out.brief.rejected), 2)
+        self.assertEqual({r for _, r in out.refused}, {'undo_not_explicit'})
+        out = turn(b, 3, "don't bring the Sony back", C('rejected', {'offer': 'o1', 'scope': 'listing'}, 'the Sony back', 'remove'))
+        self.assertEqual(len(out.brief.rejected), 2)
+
+    def test_a_no_to_codes_question_keeps_the_readers_stricter_change(self):
+        out = self.at_1000('my budget was $800 but now under $700', C('max_usd', '700', 'under $700'))
+        self.assertEqual((out.brief.max_usd, out.ask), ('700', None))   # the reader's stricter amount stands
+        self.assertEqual(turn(out.brief, 3, 'no').brief.max_usd, '700')
+
+    def test_used_opens_only_when_the_whole_message_accepts_it(self):
+        for message, quote in (('used is fine? no.', 'used is fine'), ('would used be fine', 'used be fine')):
+            out = turn(Brief(), 1, message, C('condition', 'used_ok', quote))
+            self.assertEqual(out.brief.condition, 'new_only', message)
+
+    def test_bad_reader_output_is_refused_never_a_crash(self):
+        b = laptop_under_1000()
+        for changes in ([C('order', {'key': 'price'}, 'cheapest first')], [C('subject', ['laptop'], 'cheapest first')],
+                        [None], [C('max_usd', 5, 'cheapest first')]):
+            turn(b, 2, 'cheapest first', *changes)
+        self.assertEqual(apply_turn(b, 2, 'x', 5, OFFERS).brief.max_usd, '1000')
+        self.assertEqual(apply_turn(b, 2, None, None, None).brief.max_usd, '1000')
+        huge = 'phone under $1' + '0' * 30
+        self.assertEqual(turn(b, 2, huge, C('max_usd', '1' + '0' * 30, '$1' + '0' * 30)).brief.max_usd, '1000')
+        self.assertEqual(buyer_terms(dict(text=huge)).max_usd, None)
+
+    def test_a_tampered_brief_never_raises_anything_but_brief_error(self):
+        good = Brief().to_dict()
+        for patch in (dict(order=['price']), dict(pending={}), dict(max_usd='1e3'), dict(max_usd='0.001'),
+                      dict(questions_asked=True),
+                      dict(pending=dict(id='q1', kind='check_max', turn=1, change=dict(field='max_usd', value='5'), previous=5))):
+            with self.assertRaises(BriefError, msg=str(patch)):
+                Brief.from_dict({**good, **patch})
+        with self.assertRaises(BriefError):
+            Brief.from_list(dict(good, pending={'question': ['x'], 'change': None}), 2)
+
+    def test_looser_needs_and_models_need_clear_words(self):
+        b = Brief(subject='phone', requirements=[{'text': '5G', 'hard': True}], exact_model='iPhone 16 Pro 256GB')
+        self.assertEqual(turn(b, 2, 'I really need 5G', C('requirements', {'text': '5G'}, '5G', 'remove')).brief.requirements,
+                         [{'text': '5G', 'hard': True}])
+        self.assertEqual(turn(b, 2, "I don't need 5G any more", C('requirements', {'text': '5G'}, "don't need 5G",
+                                                                  'remove')).brief.requirements, [])
+        self.assertEqual(turn(b, 2, '5G is nice', C('requirements', {'text': '5G', 'hard': False}, '5G', 'add')
+                              ).brief.requirements, [{'text': '5G', 'hard': True}])
+        self.assertEqual(turn(b, 2, 'iPhone 16', C('exact_model', 'iPhone 16', 'iPhone 16')).brief.exact_model,
+                         'iPhone 16 Pro 256GB')
+        self.assertEqual(turn(b, 2, 'just the iPhone 16, any storage', C('exact_model', 'iPhone 16', 'just the iPhone 16')
+                              ).brief.exact_model, 'iPhone 16')
+        self.assertEqual(turn(b, 2, 'what about it in blue?', C('exact_model', None, 'it in blue')).brief.exact_model,
+                         'iPhone 16 Pro 256GB')
+        out = turn(Brief(), 1, 'بدي ايفون', C('exact_model', 'iPhone 15 256GB', 'بدي ايفون'))
+        self.assertEqual((out.brief.exact_model, out.refused[0][1]), (None, 'number_not_in_quote'))
+
+    def test_a_set_language_is_kept_by_a_short_reply(self):
+        b = turn(Brief(), 1, 'مرحبا').brief
+        self.assertEqual(turn(b, 2, 'ok 800$', C('max_usd', '800', '800$')).brief.language, 'ar')
+        self.assertEqual(turn(Brief(), 1, 'baddi laptop', C('subject', 'laptop', 'laptop')).brief.language, 'arabizi')
+
+    def test_a_message_with_a_question_mark_is_never_a_yes(self):
+        b = laptop_under_1000()
+        ask(b, 'raise_max', 1, dict(field='max_usd', op='set', value='1500'))
+        self.assertEqual(turn(b, 2, 'yes?').brief.max_usd, '1000')
+        self.assertEqual(turn(b, 2, 'yes').brief.max_usd, '1500')
+
+
 class StorageTests(unittest.TestCase):
     def test_a_brief_survives_json_and_back(self):
         brief = laptop_under_1000()

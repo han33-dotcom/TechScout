@@ -211,7 +211,8 @@ NEW_ONLY = re.compile(r"\b(?:only|just|strictly)\s+(?:brand[- ]?)?new\b|"
                       r"\bبس\s+جديد\w*|\bجديد\w*\s+(?:بس|فقط)(?!\w)|\bفقط\s+جديد\w*", re.IGNORECASE)
 # A clause ends at a line break, ! ? ؟ ; or a full stop followed by a space ("$999.99" does not end one).
 CLAUSE_END = re.compile(r'[!?؟;\n]|\.(?=\s|$)')
-QUESTION_START = re.compile(r'^\s*(?:is|are|was|were|does|did|hal|هل)\b', re.IGNORECASE)
+QUESTION_START = re.compile(r'^\s*(?:is|are|was|were|do|does|did|would|could|should|can|will|hal|هل)\b',
+                            re.IGNORECASE)
 CLAUSE_BREAK = re.compile(r'[,،]|\bbut\b|\blaken\b|\bbass?\b|(?:لكن|بس)(?!\w)', re.IGNORECASE)
 
 
@@ -325,7 +326,9 @@ def dec(value) -> Decimal | None:
         d = Decimal(str(value).replace(',', '').replace('$', '').strip())
     except (InvalidOperation, ValueError):
         return None
-    return d.quantize(Decimal('0.01')) if d >= 0 else None
+    if d < 0 or not d.is_finite() or d >= Decimal('1e15'):
+        return None   # not a believable price; quantize would also fail on it
+    return d.quantize(Decimal('0.01'))
 
 
 # The left number must not end a model name: "S24+ 256GB" is a Galaxy S24+, not 24 GB of RAM.

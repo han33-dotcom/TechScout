@@ -281,7 +281,8 @@ class ScoutAgent:
     def run(self, request: dict) -> RunResult:
         run_id = request.get('run_id') or f'scout-{uuid.uuid4().hex[:12]}'
         start = self.clock()
-        lang = detect(request.get('text'))
+        terms = buyer_terms(request)   # in a conversation: the brief's terms and language (#582)
+        lang = terms.language if terms.from_brief else detect(request.get('text'))
         # The scope gate (#515): code decides, before any search, whether the request is about our five
         # categories and which asks are declined. Out-of-scope requests are answered here, with no model call.
         gate = scope_gate.classify(request.get('text'), listed=self.scope == 'listed')
@@ -427,9 +428,6 @@ class ScoutAgent:
         if outside:
             warnings.append('Offers outside TechScout categories were excluded: ' + '; '.join(outside))
         message = final.message
-        terms = buyer_terms(request)   # in a conversation: the brief's terms and language (#582)
-        if terms.from_brief:
-            lang = terms.language
         bad = unsupported_amounts(message, offers, request, evidence)
         claims = unsupported_claims(message, offers, request, evidence, shops)
         if bad:

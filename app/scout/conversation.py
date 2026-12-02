@@ -71,8 +71,9 @@ RAISE = re.compile(r"\b(?:raise|increase|stretch|extend|bump|push|higher|more|go
                    r"l\s?7add?|sa2f|s2af)\b|(?:ارفع|إرفع|زيد|زيّد|زود|كبّر|كبر|علّي|علي|خليها|خلّيها|أعلى|اعلى|لحد|سقف)(?!\w)",
                    re.IGNORECASE)
 # The buyer drops the maximum: "no budget", "price doesn't matter", "ma fi budget", "السعر مش مهم".
-REMOVE_MAX = re.compile(r"\b(?:no|any|without\s+a?|remove\s+the|drop\s+the|forget\s+(?:about\s+)?the)\s+(?:budget|limit|"
-                        r"max(?:imum)?|cap|ceiling|price(?:\s+limit)?)\b|\bno\s+(?:more\s+)?(?:limit|cap|ceiling)\b|"
+REMOVE_MAX = re.compile(r"\b(?:no|without\s+a?|remove\s+the|drop\s+the|forget\s+(?:about\s+)?the)\s+(?:budget|limit|"
+                        r"max(?:imum)?|cap|ceiling|price(?:\s+limit)?)\b(?!\s+(?:phones?|laptops?|tablets?|monitors?|"
+                        r"headphones?|earbuds?|options?|ones?|models?|brands?|devices?|picks?))|\bno\s+(?:more\s+)?(?:limit|cap|ceiling)\b|"
                         r"\b(?:ensa|insa|ensaha)\s+(?:l\s?|el\s?)?(?:si3r|se3er|budget|7add?|sa2f)\b|"
                         r"\b(?:ma\s+3ad|ma3ad)\s+(?:fi\s+)?(?:budget|7add?|sa2f|limit)\b|"
                         r"(?:ما\s+عاد|ما\s+في|بلا|بدون|بلاش)\s+(?:في\s+)?(?:سقف|ميزانية|حد)(?!\w)|"
@@ -177,12 +178,15 @@ class Brief:
             raise BriefError(f'unknown fields: {sorted(unknown)}')
         data = copy.deepcopy(data)
         pending = data.pop('pending', None)
-        brief = cls(**data)
-        if pending is not None:
-            if not isinstance(pending, dict) or set(pending) - {'id', 'kind', 'turn', 'change', 'previous'}:
-                raise BriefError('bad pending question')
-            brief.pending = Question(**pending)
-        validate(brief)
+        try:
+            brief = cls(**data)
+            if pending is not None:
+                if not isinstance(pending, dict) or set(pending) != {'id', 'kind', 'turn', 'change', 'previous'}:
+                    raise BriefError('bad pending question')
+                brief.pending = Question(**pending)
+            validate(brief)
+        except TypeError as exc:
+            raise BriefError(f'bad brief: {exc}') from None
         return brief
 
     @classmethod
@@ -194,7 +198,8 @@ class Brief:
         raw = data.get('pending')
         brief = cls.from_dict({k: copy.deepcopy(v) for k, v in data.items() if k != 'pending'})
         if raw is not None:
-            if not isinstance(raw, dict) or set(raw) != {'question', 'change'} or raw['question'] not in LIST_QUESTIONS:
+            if (not isinstance(raw, dict) or set(raw) != {'question', 'change'} or not isinstance(raw['question'], str)
+                    or raw['question'] not in LIST_QUESTIONS):
                 raise BriefError('bad pending question')
             ask(brief, LIST_QUESTIONS[raw['question']], turn - 1, raw['change'])
         return brief
@@ -347,6 +352,137 @@ def _translated(quote: str) -> bool:
     return bool(_ARABIC_SCRIPT.search(quote)) and len(_ARABIC_SCRIPT.findall(quote)) >= len(_LATIN.findall(quote))
 
 
+MAX_AMOUNT = Decimal('1000000')   # no buyer means a maximum above this; larger numbers are refused
+MONEY_TEXT = re.compile(r'^[1-9]\d{0,6}(?:\.\d{1,2})?$|^0\.(?:[1-9]\d?|0[1-9])$')
+# A clause ends at a line break, ! ? ؟ ; or a full stop followed by a space.
+_CLAUSE_END = re.compile(r'[!?؟;\n]|\.(?=\s|$)')
+_QUESTION_START = re.compile(r'^\s*(?:is|are|was|were|do|does|did|would|could|should|can|will|any|anything|hal|fi|'
+                             r'هل|في\s+شي)\b', re.IGNORECASE)
+# A negation just before the words that matter: "I can't go to", "never said", "ما بدي".
+NEGATION = re.compile(r"(?:\bnot\b|n't\b|\bnever\b|\bnor\b|\bno\s+way\b|\bma\b|\bmesh\b|\bmish\b|\bmsh\b|"
+                      r"(?<!\w)(?:ما|مش|مو|لا|ليس|مني)(?!\w))[^.!?؟\n]{0,25}$", re.IGNORECASE)
+# Words that state the new maximum right before its amount: a ceiling word or a clear raise.
+LIMIT_LEAD = re.compile(
+    r"(?:\bgo(?:ing)?\s+(?:up\s+)?to|\bup\s+to|\bstretch(?:\s+(?:it|that|to))*|\b(?:raise|increase|bump|push|extend)"
+    r"(?:\s+(?:it|that|this|my|the|budget|max(?:imum)?|limit|cap|ceiling|up))*\s+to|\bmake\s+it|\bchange\s+(?:it|that|"
+    r"the\s+\w+)\s+to|\b(?:new|my)\s+(?:max(?:imum)?|budget|limit|cap)\s+(?:is\s+)?(?:now\s+)?|\b(?:max(?:imum)?|budget|"
+    r"limit|cap|ceiling)\s+(?:is\s+now|is|now|of|at|to)|\bas\s+high\s+as|\bspend\s+(?:up\s+to\s+)?|\bunder|\bbelow|"
+    r"\bat\s+most|\bno\s+more\s+than|\bnot\s+(?:more|over)\s+than|\bless\s+than|\bmax(?:imum)?|\btops|"
+    r"\b(?:etla3|tla3)\s+(?:la|l)|\b(?:3all?[ie]\w*|kabbir\w*|zid\w*|zayy?d\w*)(?:\s+\w+){0,3}\s+(?:la|l)|"
+    r"\bkhalli(?:ha|h|ya)?|\bta7t|\bta7et|\bla7ad|\bla\s?7ad|\bbel\s+ktir|\baktar\s+shi|"
+    r"(?<!\w)(?:لحد|لغاية|تحت|خليها|خلّيها|أقل\s+من|اقل\s+من|بالكتير|(?:ارفع|إرفع|زيد|زيّد|علّي|كبّر)\S*(?:\s+\S+){0,2}\s+(?:ل|لـ)))"
+    r"\s*(?:\$|usd|us\$)?\s*$", re.IGNORECASE)
+# "$1200 max", "1200 tops", "1200 is my new limit".
+LIMIT_TRAIL = re.compile(r"^\s?(?:\$|usd|dollars?|دولار)?\s*(?:max(?:imum)?\b|tops\b|at\s+most\b|is\s+(?:my|the)\s+(?:new\s+)?"
+                         r"(?:max(?:imum)?|limit|budget|cap)\b|bel\s+ktir\b|ka7ad\s+a2sa\b|(?:كحد\s+أقصى|بالكتير))",
+                         re.IGNORECASE)
+_LBP_AFTER = re.compile(r"^\s?(?:lbp|l\.?\s?l\.?|lira|liras|lebanese|thousand\s+l|million\s+l|k\s?lbp|ل\.?\s?ل|ليرة|ليره|"
+                        r"الف|ألف|مليون|alf\s+lira|malyon)", re.IGNORECASE)
+# Clear words that bring a rejected offer back: "add it again", "bring the Sony back", "rajje3o".
+UNDO = re.compile(r"\b(?:back|again|restore|bring|re-?add|add|undo|changed?\s+my\s+mind|reconsider|"
+                  r"include\s+(?:it|them)|min\s+jdid|mn\s+jdid|zid\w*|"
+                  r"rje3\w*|rajje3\w*|raje3\w*|arje3\w*|rajj3\w*|ballek\w*)\b|(?<!\w)(?:رجّع\S*|رجع\S*|ارجع\S*|إرجع\S*|"
+                  r"ضيف\S*|ضيّف\S*|زيد\S*|من\s+جديد|أعد\S*|اعد\S*|غيّرت\s+رأيي|غيرت\s+رأيي)", re.IGNORECASE)
+# Clear words that drop a need or an exact model: "I don't need 5G any more", "any model is fine".
+DROP_NEED = re.compile(r"(?:\b(?:don'?t|do\s+not|no\s+longer|not)\s+(?:really\s+)?(?:need|want|care|require)\b|"
+                       r"\bdoesn'?t\s+matter\b|\bnot\s+(?:needed|necessary|important|a\s+must)\b|\bforget\b|\bwithout\b|"
+                       r"\bskip\b|\bdrop\b|\bremove\b|\bno\s+need\b|\bwhatever\b|\bany\b|\bma\s+baddi\b|"
+                       r"\bmesh\s+(?:lazem|darure|daroure|mhem)\b|\bma\s+fi\s+da3e\b|\bbala\b|\bay\b|\bayya\b|"
+                       r"(?<!\w)(?:ما\s+بدي|مش\s+ضروري|مش\s+لازم|بلا|بدون|انسى|ما\s+في\s+داعي|أي|اي))", re.IGNORECASE)
+
+
+def _digits(text: str) -> str:
+    return _ARABIC_DOLLAR.sub('USD', unicodedata.normalize('NFKC', text or '').translate(_EASTERN_DIGITS))
+
+
+def _clause(text: str, pos: int) -> tuple[int, int]:
+    start = 0
+    for m in _CLAUSE_END.finditer(text, 0, pos):
+        start = m.end()
+    after = _CLAUSE_END.search(text, pos)
+    return start, after.start() if after else len(text)
+
+
+def _in_question(text: str, pos: int) -> bool:
+    start, end = _clause(text, pos)
+    return (end < len(text) and text[end] in '?؟') or bool(_QUESTION_START.match(text[start:]))
+
+
+def _sites(message: str, amount: Decimal) -> list[tuple[int, int]]:
+    """Where ``amount`` is written in the message (Eastern digits and thousands commas read)."""
+    text = _digits(message)
+    return [(m.start(), m.end()) for m in _NUMBER.finditer(text) if _money(m.group()) == amount]
+
+
+def _negated(text: str, start: int, clause_start: int) -> bool:
+    return bool(NEGATION.search(text[clause_start:start]))
+
+
+def _site_lbp(message: str, amount: Decimal) -> bool:
+    """The amount is written in Lebanese pounds in the message itself, whatever part of it was quoted."""
+    text = _digits(message)
+    found = [_LBP_AFTER.match(text[e:]) is not None for _, e in _sites(message, amount)]
+    return bool(found) and all(found)
+
+
+def _site_around(message: str, amount: Decimal) -> bool:
+    """An "around" word right before the amount (or "-ish" after it): a target, never a maximum."""
+    text = _digits(message)
+    for s, e in _sites(message, amount):
+        c0, _ = _clause(text, s)
+        if AROUND.search(text[max(c0, s - 22):s]) or re.match(r'^\s?(?:\$|usd)?\s*-?ish\b', text[e:], re.IGNORECASE):
+            return True
+    return False
+
+
+def _all_questions(message: str, amount: Decimal) -> bool:
+    text = _digits(message)
+    sites = _sites(message, amount)
+    return bool(sites) and all(_in_question(text, s) for s, _ in sites)
+
+
+# A hedge makes a raise unclear: "maybe go to $1300", "perhaps 1200", "بلكي ١٢٠٠".
+HEDGE = re.compile(r"\b(?:maybe|perhaps|might|possibly|probably|if\s+(?:needed|i\s+have\s+to|necessary)|ymken|yimken|"
+                   r"yemken|momken|mumkin|balki|ballki)\b|(?<!\w)(?:يمكن|ممكن|بلكي|ربما)(?!\w)", re.IGNORECASE)
+# Words that narrow a model on purpose: "just the iPhone 16", "any iPhone 16", "the regular one".
+MODEL_OPEN = re.compile(r"\b(?:just|only|plain|regular|normal|base|any|whatever|doesn'?t\s+matter|not\s+necessarily|"
+                        r"ay|ayya|bas)\b|(?<!\w)(?:بس|أي|اي|عادي|مش\s+شرط)(?!\w)", re.IGNORECASE)
+
+
+def _clear_limit(message: str, amount: Decimal) -> bool:
+    """The buyer clearly states ``amount`` as the maximum in this message: a ceiling or raise phrase right before it
+    ("can go to $1200", "under 1200", "etla3 la 1200$") or right after it ("$1200 max"), not negated, not in a
+    question and not "around" (review of #629)."""
+    text = _digits(message)
+    for s, e in _sites(message, amount):
+        c0, _ = _clause(text, s)
+        if _in_question(text, s) or AROUND.search(text[max(c0, s - 22):s]) or HEDGE.search(text[max(c0, s - 40):s]):
+            continue
+        lead = LIMIT_LEAD.search(text[c0:s])
+        if lead and not _negated(text, c0 + lead.start(), c0):
+            return True
+        if LIMIT_TRAIL.match(text[e:]) and not _negated(text, s, c0):
+            return True
+    return False
+
+
+def _clear_words(rx, message: str, quote: str) -> bool:
+    """``rx`` matches, unnegated and outside a question, in the clause of the message the quote comes from."""
+    text = _norm(message)
+    q = _norm(quote)
+    at = text.find(q)
+    if at < 0:
+        return False
+    c0, c1 = _clause(text, at)
+    c1 = max(c1, at + len(q))
+    if _in_question(text, at):
+        return False
+    for m in rx.finditer(text, c0, c1):
+        if not _negated(text, m.start(), c0):
+            return True
+    return False
+
+
 def _is_question(text: str) -> bool:
     return _norm(text).rstrip().endswith(('?', '؟'))
 
@@ -391,6 +527,8 @@ def _ceiling_word(quote: str) -> bool:
 
 def answer_word(message: str) -> str | None:
     """'yes' or 'no' when the whole message is one (a polite word may follow), else None."""
+    if '?' in message or '؟' in message:
+        return None   # "eh?", "yes?" ask back; they do not answer
     words = _PUNCT.sub(' ', _norm(message)).split()
     polite = {p for q in POLITE for p in q.split()}
     for n in range(len(words), 0, -1):
@@ -415,8 +553,8 @@ def carry_language(previous: str | None, message: str) -> str:
     arabizi = (sum(w in ARABIZI_WORDS or w in ARABIZI_MORE for w in words)
                + len(ARABIZI_DIGIT_WORD.findall(LINK.sub(' ', message))))
     english = sum(w in ENGLISH_CLEAR for w in words)
-    if arabizi >= 2 and arabizi > english:
-        return 'arabizi'
+    if (arabizi >= 2 and arabizi > english) or (arabizi >= 1 and english == 0 and len(words) >= 2):
+        return 'arabizi'   # "baddi laptop": one clear Arabizi word and no English one
     if previous not in LANGUAGES or (english >= 2 and english > arabizi):
         return 'en'
     return previous
@@ -424,7 +562,8 @@ def carry_language(previous: str | None, message: str) -> str:
 
 def started(brief: 'Brief') -> bool:
     """True once the conversation has said anything: a first message is read for its language from scratch."""
-    return bool(brief.subject or brief.exact_model or brief.use or brief.max_usd or brief.target_usd
+    return bool(brief.language != 'en' or brief.subject or brief.exact_model or brief.use or brief.max_usd
+                or brief.target_usd
                 or brief.condition != 'new_only' or brief.requirements or brief.preferences or brief.order
                 or brief.rejected or brief.liked or brief.chosen or brief.pending or brief.questions_asked
                 or brief.sources)
@@ -470,8 +609,9 @@ def _valid_rejection(r) -> bool:
 
 def validate(brief: Brief) -> None:
     """Raise BriefError if the brief breaks a structural rule."""
-    def money_ok(v):
-        return v is None or (isinstance(v, str) and _money(v) is not None and ',' not in v)
+    def money_ok(v):   # plain Decimal text as code stores it: "960", "999.99"; never "1e3", "0.001" or "1,000"
+        return v is None or (isinstance(v, str) and bool(MONEY_TEXT.match(v)) and _money(v) is not None
+                             and _money(v) <= MAX_AMOUNT)
     def text_ok(v):
         return isinstance(v, str) and 0 < len(v) <= MAX_ITEM
     checks = [
@@ -486,13 +626,14 @@ def validate(brief: Brief) -> None:
             for r in brief.requirements), 'requirements'),
         (isinstance(brief.preferences, list) and len(brief.preferences) <= MAX_ITEMS
          and all(map(text_ok, brief.preferences)), 'preferences'),
-        (brief.order is None or brief.order in ORDERS, 'order'),
+        (brief.order is None or (isinstance(brief.order, str) and brief.order in ORDERS), 'order'),
+        (brief.pending is None or isinstance(brief.pending, Question), 'pending'),
         (isinstance(brief.rejected, list) and len(brief.rejected) <= 50 and all(map(_valid_rejection, brief.rejected)),
          'rejected'),
         (isinstance(brief.liked, list) and all(isinstance(o, str) and OFFER_ID.match(o) for o in brief.liked), 'liked'),
         (brief.chosen is None or (isinstance(brief.chosen, str) and OFFER_ID.match(brief.chosen)), 'chosen'),
         (brief.language in LANGUAGES, 'language'),
-        (isinstance(brief.questions_asked, int) and brief.questions_asked >= 0, 'questions_asked'),
+        (type(brief.questions_asked) is int and brief.questions_asked >= 0, 'questions_asked'),
         (isinstance(brief.sources, dict) and all(
             isinstance(s, dict) and set(s) == {'turn', 'quote'} and isinstance(s['turn'], int) and s['turn'] >= 0
             and isinstance(s['quote'], str) and len(s['quote']) <= MAX_QUOTE for s in brief.sources.values()),
@@ -506,13 +647,15 @@ def validate(brief: Brief) -> None:
 
 
 def _validate_question(q: Question) -> None:
-    if not (isinstance(q.id, str) and QUESTION_ID.match(q.id)) or q.kind not in QUESTION_KINDS:
+    if not (isinstance(q.id, str) and QUESTION_ID.match(q.id)) or not isinstance(q.kind, str) or q.kind not in QUESTION_KINDS:
         raise BriefError('bad question id or kind')
     if not isinstance(q.turn, int) or q.turn < 0:
         raise BriefError('bad question turn')
     p = q.previous
+    if p is not None and not isinstance(p, dict):
+        raise BriefError('bad previous value')
     if p is not None:
-        source = p.get('source') if isinstance(p, dict) else None
+        source = p.get('source')
         if (q.kind != 'check_max' or set(p) - {'value', 'source'}
                 or not (p.get('value') is None or (isinstance(p['value'], str) and _money(p['value']) is not None
                                                   and ',' not in p['value']))
@@ -525,7 +668,7 @@ def _validate_question(q: Question) -> None:
         if c is not None:
             raise BriefError(f'a {q.kind} question is open: it proposes no change')
         return
-    if not isinstance(c, dict) or set(c) - {'field', 'value', 'op'}:
+    if not isinstance(c, dict) or set(c) - {'field', 'value', 'op'} or not isinstance(c.get('field'), str):
         raise BriefError('a yes/no question needs one change')
     fieldname, value = c.get('field'), c.get('value')
     if q.kind == 'used' and (fieldname, value) != ('condition', 'used_ok'):
@@ -590,7 +733,9 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
     Clicks and chip removals go through ``apply_action`` instead."""
     out = Outcome(brief=copy.deepcopy(brief))
     b = out.brief
-    offers = offers or {}
+    offers = offers if isinstance(offers, Mapping) else {}
+    changes = list(changes) if isinstance(changes, (list, tuple)) else []
+    message = message if isinstance(message, str) else ''
     pending, b.pending = b.pending, None
     asked_just_before = pending is not None and pending.turn == turn - 1
     b.language = carry_language(b.language if started(brief) else None, message)
@@ -617,7 +762,7 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
         elif c.field == 'max_usd':
             max_changes.append(c)
         else:
-            reason = _apply_simple(b, turn, c, offers)
+            reason = _apply_simple(b, turn, c, offers, message)
             if reason:
                 out.refused.append((c, reason))
             else:
@@ -632,6 +777,9 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
     if said is False and b.condition == 'used_ok':
         b.condition = 'new_only'
         b.sources['condition'] = dict(turn=turn, quote=message.strip()[:MAX_QUOTE])
+        for c in [c for c in out.applied if c.field == 'condition' and c.value == 'used_ok']:
+            out.applied.remove(c)
+            out.refused.append((c, 'closed_by_the_message'))
     elif said is True and b.condition == 'new_only':
         out.want('used', dict(field='condition', op='set', value='used_ok'))
     if out._wanted is not None:
@@ -663,43 +811,55 @@ def _text_value(v) -> str | None:
     return v.strip() if isinstance(v, str) and 0 < len(v.strip()) <= MAX_ITEM else None
 
 
-def _apply_simple(b: Brief, turn: int, c: Change, offers: Mapping) -> str | None:
+def _apply_simple(b: Brief, turn: int, c: Change, offers: Mapping, message: str = '') -> str | None:
     """Every field but the maximum. Returns a refusal reason, or None when applied (newest wins)."""
     source = dict(turn=turn, quote=c.quote.strip())
     v = c.value
     f = c.field
     if f == 'subject':
-        if v is not None and v not in SUBJECTS:
+        if v is not None and (not isinstance(v, str) or v not in SUBJECTS):
             return 'not_a_category'
+        if v is None and not _clear_words(DROP_NEED, message, c.quote):
+            return 'removal_not_explicit'
         b.subject = v
     elif f == 'exact_model':
         v = _text_value(v) if v is not None else None
         if c.value is not None and v is None:
             return 'bad_value'
+        if v is None and b.exact_model and not _clear_words(DROP_NEED, message, c.quote):
+            return 'removal_not_explicit'   # dropping the model loosens the identity check
+        if (v is not None and b.exact_model and _tokens(v) < _tokens(b.exact_model)
+                and not (_clear_words(MODEL_OPEN, message, c.quote) or _clear_words(DROP_NEED, message, c.quote))):
+            return 'removal_not_explicit'   # "iPhone 16" for "iPhone 16 Pro 256GB" drops words: only on clear words
         if v is not None:
             # Every word of the model must be the buyer's: in this quote or in the model it replaces
             # ("iPhone 16 128GB" then "actually 256GB" gives "iPhone 16 256GB", never "Pro Max").
+            if not _numbers(v) <= _numbers(c.quote) | _numbers(b.exact_model or ''):
+                return 'number_not_in_quote'
             if not (_said(v, c.quote, b.exact_model or '') or (_translated(c.quote) and not _new_tier(v, c.quote, b))):
                 return 'model_words_not_said'
         b.exact_model = v
     elif f == 'target_usd':
         if v is not None:
             amount = _money(v)
-            if _only_lbp(c.quote):
+            if amount is None or amount > MAX_AMOUNT:
+                return 'bad_value'
+            if _only_lbp(c.quote) or _site_lbp(message, amount):
                 return 'lbp_not_converted'
-            if amount is None or amount not in _usd_amounts(c.quote):
+            if amount not in _usd_amounts(c.quote):
                 return 'amount_not_in_quote'
             v = _mtext(amount)
         b.target_usd = v
     elif f == 'condition':
         if v not in CONDITIONS:
             return 'bad_value'
-        if v == 'used_ok' and used_said(c.quote) is not True:
+        if v == 'used_ok' and (used_said(c.quote) is not True or used_said(message) is not True):
             return 'not_an_opt_in'   # questions, refusals, "I own a used one" never open it
         b.condition = v
     elif f == 'order':
         # The order must be one code reads in the quote itself ("cheapest", "longest warranty").
-        if v is not None and (v not in ORDERS or getattr(requested_order(c.quote), 'key', None) != v):
+        if v is not None and (not isinstance(v, str) or v not in ORDERS
+                              or getattr(requested_order(c.quote), 'key', None) != v):
             return 'order_not_said'
         b.order = v
     elif f in ('liked', 'chosen'):
@@ -718,9 +878,9 @@ def _apply_simple(b: Brief, turn: int, c: Change, offers: Mapping) -> str | None
         b.sources[f'{f}/{v}'] = source
         return None
     elif f == 'rejected':
-        return _apply_rejection(b, c, offers, source)
+        return _apply_rejection(b, c, offers, source, message)
     elif f == 'requirements':
-        return _apply_requirement(b, c, source)
+        return _apply_requirement(b, c, source, message)
     else:   # use, preferences
         v = _text_value(v)
         if v is None:
@@ -746,7 +906,7 @@ def _apply_simple(b: Brief, turn: int, c: Change, offers: Mapping) -> str | None
     return None
 
 
-def _apply_rejection(b: Brief, c: Change, offers: Mapping, source: dict) -> str | None:
+def _apply_rejection(b: Brief, c: Change, offers: Mapping, source: dict, message: str = '') -> str | None:
     """A typed rejection is stricter and applies at once; an undo ("add the Sony again") is the buyer's clear words."""
     v = c.value
     if not isinstance(v, Mapping) or not _valid_rejection(dict(v)):
@@ -766,6 +926,8 @@ def _apply_rejection(b: Brief, c: Change, offers: Mapping, source: dict) -> str 
     if c.op == 'remove':
         if not existing:
             return 'not_in_list'
+        if not _clear_words(UNDO, message, c.quote):
+            return 'undo_not_explicit'   # bringing an offer back is looser: only on the buyer's clear words
         b.rejected.remove(existing[0])
         b.sources.pop(f'rejected/{key}', None)
         return None
@@ -780,7 +942,7 @@ def _apply_rejection(b: Brief, c: Change, offers: Mapping, source: dict) -> str 
     return None
 
 
-def _apply_requirement(b: Brief, c: Change, source: dict) -> str | None:
+def _apply_requirement(b: Brief, c: Change, source: dict, message: str = '') -> str | None:
     """Hard needs reject offers, so their words must be the buyer's own."""
     v = c.value
     items = b.requirements
@@ -794,7 +956,7 @@ def _apply_requirement(b: Brief, c: Change, source: dict) -> str | None:
         hard = v['hard'] and (_said(text, c.quote) or _translated(c.quote))
         found = [r for r in items if _norm(r['text']) == _norm(text)]
         if found:
-            found[0]['hard'] = hard
+            found[0]['hard'] = found[0]['hard'] or hard   # a hard need is dropped only by clear words, never softened
         elif len(items) >= MAX_ITEMS:
             return 'list_full'
         else:
@@ -820,69 +982,96 @@ def _apply_requirement(b: Brief, c: Change, source: dict) -> str | None:
     found = [r for r in items if text and _norm(r['text']) == _norm(text)]
     if not found:
         return 'not_in_list'
+    if found[0]['hard'] and not _clear_words(DROP_NEED, message, c.quote):
+        return 'removal_not_explicit'
     items.remove(found[0])
     b.sources.pop(f'requirements/{found[0]["text"]}', None)
     return None
 
 
 def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change]) -> None:
-    """The hard maximum. A first or lower maximum is stricter and applies at once; a raise or a removal needs the
-    buyer's clear words in this turn, otherwise Scout asks; "around" is a target."""
+    """The hard maximum, checked against the buyer's whole message, never only the quote the reader chose.
+
+    A first or lower maximum is stricter and applies at once. A raise applies only when the message states the amount
+    as the maximum ("can go to $1200", "under $1200", "$1200 max"), not negated, not in a question and not "around";
+    otherwise Scout asks. A removal needs clear words outside a question. "Around" is a target. An amount the message
+    writes in Lebanese pounds is never converted. A maximum only asked about ("anything under $500?") sets nothing."""
     b = out.brief
-    current = _money(b.max_usd) if b.max_usd is not None else None
-    previous = dict(value=b.max_usd, source=b.sources.get('max_usd'))
-    code_max = None if _is_question(message) else hard_budget(message)
+    try:
+        code_max = None if _is_question(message) else hard_budget(message)
+    except (InvalidOperation, ValueError):
+        code_max = None
+    if code_max is not None and code_max > MAX_AMOUNT:
+        code_max = None
     proposed = None      # the amount the reader's change set, or 'remove'
+    set_now: list[tuple[Decimal, Change]] = []
 
     for c in changes:
         if c.value is None:                                   # remove the maximum
-            if REMOVE_MAX.search(c.quote):
+            if b.max_usd is None:
+                out.refused.append((c, 'not_in_list'))
+            elif _clear_words(REMOVE_MAX, message, c.quote):
                 b.max_usd = None
                 b.sources.pop('max_usd', None)
                 out.applied.append(c)
                 proposed = 'remove'
             else:
                 out.refused.append((c, 'removal_not_explicit'))
-                if current is not None:
-                    out.want('remove_max', dict(field='max_usd', op='set', value=None))
+                out.want('remove_max', dict(field='max_usd', op='set', value=None))
             continue
         amount = _money(c.value)
-        if amount is None:
-            out.refused.append((c, 'bad_value'))
-            continue
-        if _only_lbp(c.quote):
+        if amount is not None and (_only_lbp(c.quote) or _site_lbp(message, amount)):
             out.refused.append((c, 'lbp_not_converted'))       # never converted: ask for USD
             out.want('budget_usd')
+            continue
+        if amount is None or amount > MAX_AMOUNT:
+            out.refused.append((c, 'bad_value'))
             continue
         if amount not in _usd_amounts(c.quote):
             out.refused.append((c, 'amount_not_in_quote'))
             continue
-        if AROUND.search(c.quote) and not _ceiling_word(c.quote):
+        if _site_around(message, amount) and not _clear_limit(message, amount):
             # "Around 800" is a target. It never sets or removes a maximum.
             b.target_usd = _mtext(amount)
             b.sources['target_usd'] = dict(turn=turn, quote=c.quote.strip())
             out.refused.append((c, 'around_is_a_target'))
             continue
+        if _all_questions(message, amount):
+            out.refused.append((c, 'question_not_a_limit'))
+            continue
         held = _money(b.max_usd) if b.max_usd is not None else None
-        if held is None or amount <= held or _ceiling_word(c.quote) or RAISE.search(c.quote):
+        if held is None or amount <= held or _clear_limit(message, amount):
             b.max_usd = _mtext(amount)
             b.sources['max_usd'] = dict(turn=turn, quote=c.quote.strip())
             out.applied.append(c)
+            set_now.append((amount, c))
             proposed = amount
         else:
             out.refused.append((c, 'raise_not_explicit'))
             out.want('raise_max', dict(field='max_usd', op='set', value=_mtext(amount)))
 
-    # Code reads a maximum the reader missed, or a different one: the stricter holds meanwhile and Scout asks
-    # whether code's reading is the maximum. "Yes" sets it; "no" puts back the maximum from before.
-    if code_max is not None and proposed != code_max:
+    # Two maximums in one message ("under $900 or go to $1300"): the stricter holds and Scout asks about the other.
+    if len({a for a, _ in set_now}) > 1:
+        low, low_c = min(set_now, key=lambda x: x[0])
+        high = max(a for a, _ in set_now)
+        b.max_usd = _mtext(low)
+        b.sources['max_usd'] = dict(turn=turn, quote=low_c.quote.strip())
+        proposed = low
+        out.want('raise_max', dict(field='max_usd', op='set', value=_mtext(high)))
+
+    # Code reads a maximum the reader missed, or a stricter one than the reader's: the stricter holds meanwhile and
+    # Scout asks whether code's reading is the maximum ("yes" sets it; "no" puts back the list as the reader left
+    # it). When the reader set a maximum at or below code's reading, the reader's stricter amount stands.
+    if code_max is not None and not (isinstance(proposed, Decimal) and proposed <= code_max):
+        previous = dict(value=b.max_usd, source=b.sources.get('max_usd'))
         held = _money(b.max_usd) if b.max_usd is not None else None
         stricter = code_max if held is None else min(code_max, held)
         if held != stricter:
             b.max_usd = _mtext(stricter)
             b.sources['max_usd'] = dict(turn=turn, quote=message.strip()[:MAX_QUOTE])
-        out._wanted = None   # this question comes first: it guards a hard limit
-        out.want('check_max', dict(field='max_usd', op='set', value=_mtext(code_max)), previous)
+        if not (held is not None and code_max == held):
+            out._wanted = None   # this question comes first: it guards a hard limit
+            out.want('check_max', dict(field='max_usd', op='set', value=_mtext(code_max)), previous)
 
 
 # ---------------------------------------------------------------------------------------------------------
