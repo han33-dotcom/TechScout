@@ -20,6 +20,9 @@ check              alert when                                                   
                    names every shop cut off and why
 ``catch_up_budget``  the week's catch-up allowance ran out with shops still queued     how many shops
                    (posted by the catch-up job, ``app.scout.catalog_catchup``)         are still queued
+``catch_up_stuck``  shops in the reading queue failed several reads in a row (#575)    how many shops
+``not_fresh``      live shops whose newest catalogue is not a complete read: one       how many shops
+                   comment names every one, its reason and its read time (#575)
 =================  ==================================================================  ================
 
 A shop cut off by the budget appears in the one ``budget`` alert, not in a ``read_status`` alert of its own.
@@ -240,6 +243,36 @@ def catch_up_budget_alert(week: str, queued: list[str], run_id: str | None = Non
                  'sooner if the allowance is raised in app/scout/catalog_budget.py.')
 
 
+def stuck_alert(stuck: dict[str, str]) -> Alert:
+    """Shops in the reading queue whose reads keep failing (#575): {shop_id: last reason}."""
+    lines = '\n'.join(f'- `{sid}`: {why[:200]}' for sid, why in sorted(stuck.items()))
+    return Alert(None, 'catch_up_stuck', len(stuck), None,
+                 f'{len(stuck)} shop(s) in the reading queue failed several reads in a row with no progress. They are '
+                 f'still tried, after every other shop:\n\n{lines}\n\n')
+
+
+def not_fresh_alert(store: CatalogStore, run: dict, directory: list) -> Alert | None:
+    """Every live shop whose newest snapshot is not a complete read, or that has none (#575)."""
+    newest = {}
+    for s in store.snapshots():   # newest first
+        newest.setdefault(s.shop_id, s)
+    lines = []
+    for shop in sorted(directory, key=lambda s: s.shop_id):
+        if not getattr(shop, 'enabled', True) or getattr(shop, 'trial', False):
+            continue
+        snap = newest.get(shop.shop_id)
+        if snap is not None and snap.fresh:
+            continue
+        entry = run['shops'].get(shop.shop_id) or {}
+        why = entry.get('reason') or entry.get('status') or 'not read in this run'
+        last = snap.fetched_at.isoformat(timespec='minutes') if snap is not None and snap.fetched_at else 'none'
+        lines.append(f'- `{shop.shop_id}`: {str(why)[:160]} (catalogue read time: {last})')
+    if not lines:
+        return None
+    return Alert(None, 'not_fresh', len(lines), run['run_id'],
+                 f'{len(lines)} live shop(s) are not fresh after this run:\n\n' + '\n'.join(lines) + '\n\n')
+
+
 def succeeded(run: dict) -> bool:
     """A run that finished, was not abandoned and published at least one fresh shop."""
     return (run['finished_at'] is not None and not is_abandoned(run)
@@ -392,7 +425,10 @@ def main(argv: list[str] | None = None, store: CatalogStore | None = None, githu
         if args.command == 'check':
             directory = directory if directory is not None else load_directory()
             alerts = check_run(store, args.run, directory=directory)
-            since = store.run(args.run)['started_at'] - timedelta(hours=1)
+            run = store.run(args.run)
+            stale = not_fresh_alert(store, run, directory) if directory is not None and run['finished_at'] else None
+            alerts += [stale] if stale is not None else []
+            since = run['started_at'] - timedelta(hours=1)
         else:
             alerts = check_deadline(store)
             since = beirut_midnight(utcnow())

@@ -53,6 +53,13 @@ class Approve(DecisionCase):
                          (f'github:{PERSON}', 'candidate', 'trial'))
         self.assertIn('issues/335', event['evidence_ref'])
 
+    def test_a_shop_discovery_rejected_can_still_be_approved_by_the_team(self):
+        self.candidate(status='rejected')
+        with mock.patch.object(adm, 'decide', return_value=failing('products')):
+            self.decide('approve', checks=['products'])
+        self.assertEqual([(e['from_status'], e['to_status']) for e in self.shops.events('alpha')][:2],
+                         [('candidate', 'trial'), ('rejected', 'candidate')])
+
     def test_the_contract_is_re_run_and_every_open_check_must_be_waived(self):
         self.candidate()
         with mock.patch.object(adm, 'decide', return_value=failing('products', unclear=['delivery'])):

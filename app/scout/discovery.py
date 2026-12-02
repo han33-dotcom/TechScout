@@ -16,8 +16,8 @@ A round has four steps:
    check. The agent never decides that a shop is admitted. Shop reads are booked in the shared ledger
    like catalogue reads, so the standard per-shop limits apply.
 4. **Record.** Every checked candidate's evidence goes into the shop directory database (#556). A shop that
-   passes goes on trial there at once, with no pull request; failed and unclear candidates are recorded as
-   candidates and each gets a ``shop-review`` issue, decided by a team member with the Shop decision
+   passes goes on trial there at once, with no pull request; one that clearly fails is recorded as rejected
+   (#575); an unclear one becomes a candidate with a ``shop-review`` issue, decided by a team member with the Shop decision
    workflow. A candidate whose reads were rate-limited is retried next round.
 
 Paid searches are reserved in the shared ledger before they are sent (``discovery:<ISO week>`` scope, at
@@ -532,7 +532,25 @@ def outcome_of(record: dict, decision: dict) -> str:
         return 'passed'
     if record.get('incomplete') or ledger_refused(record):
         return 'retry'          # rate-limited, resting or refused by the ledger: collect again in a later round
-    return 'failed' if decision['failed'] else 'review'
+    return 'failed' if clear_failure(record, decision) else 'review'
+
+
+# Read failures that say nothing about the shop. A 404, a 410 or a robots rule is an answer; a 403 is in the
+# record's ``refused`` list, because ``errors`` has one code for every 4xx.
+UNREAD_CODES = ('TIMEOUT', 'DEADLINE', 'NETWORK', 'DNS', 'HTTP_5XX', 'RATE_LIMITED', 'RESTING', 'BOT_CHALLENGE', 'TOO_LARGE',
+                'RUN_CAP', 'HOST_CAP', 'JSON', 'server:')
+
+
+def clear_failure(record: dict, decision: dict) -> bool:
+    """A check failed on what the shop's pages say (#575). When the only failures are ones a page that could not
+    be read would also cause, and a page could not be read, it is unclear and goes to the team."""
+    failed = set(decision['failed'])
+    products = record.get('products') or {}
+    unread = (bool(record.get('refused')) or bool((record.get('robots') or {}).get('disallow_all'))   # unreadable
+              or (products.get('source') == 'sitemap' and not products.get('complete')   # a sitemap was not read
+                  and not any(str(e).endswith('.xml: HTTP_4XX') for e in record.get('errors') or []))   # (a 404 is an answer)
+              or any(code in str(e) for e in record.get('errors') or [] for code in UNREAD_CODES))
+    return bool(failed - {'platform', 'robots', 'products'}) or bool(failed and not unread)
 
 
 SOURCE_LABELS = {
@@ -576,7 +594,7 @@ def admit(candidates: list[Candidate], collector, *, today: str, registry: list[
     return results
 
 
-def directory_fields(record: dict, today: str, *, passed: bool) -> dict:
+def directory_fields(record: dict, today: str, *, passed: bool, rejected=()) -> dict:
     """The shop directory fields of a checked candidate (#556)."""
     detected = record.get('detected') or {}
     platform = detected.get('platform')
@@ -587,7 +605,8 @@ def directory_fields(record: dict, today: str, *, passed: bool) -> dict:
         fields['currency'] = detected['currency']
     fields['notes'] = (f"Found by the shop discovery agent on {today} (#434) and "
                        + ('admitted by the contract; on trial until its first full read passes.' if passed else
-                          'not admitted by the contract; waiting for the team on its shop-review issue.'))
+                          'not admitted by the contract; waiting for the team on its shop-review issue.'
+                          if not rejected else f"rejected: it failed the contract ({', '.join(rejected)})."))
     return fields
 
 
@@ -690,10 +709,15 @@ def discover(config: dict, *, mode: str, today: str, sources: dict, engines: dic
 
 
 # ---- recording the round in the shop directory (#556) ------------------------------------------------
+def failure_reasons(result: dict) -> str:
+    decision = result['record']['decision']
+    return '; '.join(f"{name}: {decision['checks'][name]['reason']}" for name in decision['failed'])
+
+
 def write_directory(rnd: Round, writer) -> dict:
-    """Record every checked candidate's evidence; a pass goes on trial, a failure or unclear result becomes a
-    candidate waiting for the team. A refusal (a duplicate origin, a blocked host) is reported, not raised."""
-    out = dict(trial=[], candidates=[], errors=[])
+    """Record every checked candidate's evidence; a pass goes on trial, a clear failure is rejected with its
+    reason (#575), an unclear result becomes a candidate waiting for the team. A refusal (a duplicate origin, a blocked host) is reported, not raised."""
+    out = dict(trial=[], candidates=[], rejected=[], errors=[])
     checked = [r for r in rnd.results if r['outcome'] in ('passed', 'failed', 'review')]
     if not checked:
         return out
@@ -702,18 +726,20 @@ def write_directory(rnd: Round, writer) -> dict:
                           'searches; decided by the contract in app/scout/admission.py, evidence in '
                           'catalog.shop_admissions')
     for r in checked:
-        passed = r['outcome'] == 'passed'
+        status, reason = {
+            'passed': ('trial', 'passed the admission contract (discovery round)'),
+            'failed': ('rejected', f'failed the admission contract: {failure_reasons(r)}'[:900]),
+            'review': ('candidate', 'the admission contract is unclear on it; waiting for the team')}[r['outcome']]
         try:
             admission = writer.record(r['shop_id'], r['record'], kind='collect')
-            writer.move(r['shop_id'], 'trial' if passed else 'candidate',
-                        'passed the admission contract (discovery round)' if passed else
-                        f"did not pass the admission contract ({r['outcome']}); waiting for the team",
-                        fields=directory_fields(r['record'], rnd.today, passed=passed),
+            writer.move(r['shop_id'], status, reason,
+                        fields=directory_fields(r['record'], rnd.today, passed=status == 'trial',
+                                                rejected=r['record']['decision']['failed'] if status == 'rejected' else ()),
                         evidence_ref=f'admission {admission}')
         except Exception as exc:  # noqa: BLE001 - one shop's refusal never loses the rest of the round
             out['errors'].append(f"{r['shop_id']}: {type(exc).__name__}: {str(exc)[:200]}")
             continue
-        out['trial' if passed else 'candidates'].append(r['shop_id'])
+        out[{'candidate': 'candidates'}.get(status, status)].append(r['shop_id'])
     return out
 
 
@@ -725,8 +751,7 @@ def _safe(text, limit: int = 200) -> str:
 def review_issue(result: dict, today: str) -> tuple[str, str]:
     record, cand = result['record'], result['candidate']
     d = record['decision']
-    verb = 'failed' if result['outcome'] == 'failed' else 'unclear on'
-    title = f"[shop-review] {cand.host}: {verb} the admission contract ({', '.join(d['failed'] + d['unclear'])})"
+    title = f"[shop-review] {cand.host}: unclear on the admission contract ({', '.join(d['failed'] + d['unclear'])})"
     lines = [f"The shop discovery agent (#434) found {_safe(record['name'], 80)} ({record['origin']}) on {today} "
              f"and ran it through the admission contract (`app/scout/admission.py`). It did not pass.", '',
              '| Check | State | Reason |', '| --- | --- | --- |']
@@ -774,7 +799,8 @@ class GitHub:
         return self._gh('issue', 'create', '--title', title, '--body', body, '--label', 'shop-review').strip()
 
 def publish(rnd: Round, github: GitHub, *, writer=None, max_issues: int = MAX_ISSUES) -> dict:
-    """Record the round in the shop directory database (#556), then open the shop-review issues."""
+    """Record the round in the shop directory database (#556), then open a shop-review issue for each unclear
+    candidate (#575); clear failures are recorded as rejected, without an issue."""
     out = dict(directory=None, issues=[], not_opened=[])
     if any(r['outcome'] in ('passed', 'failed', 'review') for r in rnd.results):
         try:
@@ -784,7 +810,7 @@ def publish(rnd: Round, github: GitHub, *, writer=None, max_issues: int = MAX_IS
             out['directory'] = write_directory(rnd, writer)
         except Exception as exc:  # noqa: BLE001 - reported; the issues below still open
             out['directory_error'] = f'{type(exc).__name__}: {str(exc)[:200]}'
-    for r in [r for r in rnd.results if r['outcome'] in ('failed', 'review')]:
+    for r in [r for r in rnd.results if r['outcome'] == 'review']:
         if len(out['issues']) >= max_issues or out.get('issue_error'):
             out['not_opened'].append(r['candidate'].host)
             continue
