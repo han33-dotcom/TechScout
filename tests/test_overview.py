@@ -797,5 +797,39 @@ class SpendViewTests(LedgerCase):
         assert_plain(self, self.spend(), at_least=15)
 
 
+
+class TrialCheckTests(unittest.TestCase):
+    """A trial shop whose first full read finished below the product rule needs a products waiver to go live
+    (shop_decision.approve); the review queue must offer it even when the admission contract passed (#616)."""
+
+    VERDICT = {'failed': [], 'unclear': [], 'passed': True, 'checks': {}}
+
+    def record(self, **first):
+        return {'name': 'Gamma', 'origin': 'https://gamma.example', 'trial': {'first_read': first}}
+
+    def test_a_trial_shop_below_the_product_rule_gets_a_failed_products_check(self):
+        record = self.record(status='ok', reason='too few phones', priced_by_category={'phones': 2})
+        review = ov.shop_review('gamma', record, self.VERDICT, {'shop_id': 'gamma', 'trial': True}, [])
+        self.assertEqual([(c['check'], c['state']) for c in review['checks']], [('products', 'failed')])
+        self.assertEqual(review['checks'][0]['evidence']['first_read']['priced_by_category'], {'phones': 2})
+
+    def test_no_trial_check_when_the_read_passed_did_not_finish_or_the_shop_is_not_on_trial(self):
+        big = {c: 500 for c in ov.adm.CATEGORIES}
+        cases = [(self.record(status='ok', priced_by_category=big), {'trial': True}),
+                 (self.record(status='failed', reason='timeout'), {'trial': True}),
+                 (self.record(status='ok', priced_by_category={}), {'trial': False}),
+                 (self.record(status='ok', priced_by_category={}), None)]
+        for record, entry in cases:
+            with self.subTest(entry=entry, first=record['trial']['first_read']):
+                self.assertEqual(ov.shop_review('gamma', record, self.VERDICT, entry, [])['checks'], [])
+
+    def test_a_contract_products_failure_is_not_listed_twice(self):
+        verdict = {'failed': ['products'], 'unclear': [], 'passed': False,
+                   'checks': {'products': {'state': 'failed', 'reason': 'few', 'by_category': {}}}}
+        record = self.record(status='ok', priced_by_category={})
+        review = ov.shop_review('gamma', record, verdict, {'trial': True}, [])
+        self.assertEqual([c['check'] for c in review['checks']], ['products'])
+
+
 if __name__ == '__main__':
     unittest.main()

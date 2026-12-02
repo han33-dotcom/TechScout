@@ -31,7 +31,10 @@ REVIEW = {
                     'checked_at': '2026-11-29T12:00:00+00:00',
                     'checks': [{'check': 'delivery', 'state': 'unclear', 'reason': 'no delivery statement',
                                 'evidence': [{'url': 'https://cedarphones.example/pages/shipping',
-                                              'quote': 'We ship worldwide within 5 days.'}]}],
+                                              'quote': 'We ship worldwide within 5 days.'}]},
+                               # platform, robots and products evidence is one object, not a list of quotes
+                               {'check': 'products', 'state': 'unclear', 'reason': 'counted from a partial sitemap',
+                                'evidence': {'by_category': {'phones': 31}, 'source': 'sitemap', 'incomplete': True}}],
                     'passed_checks': ['lebanese', 'currency'], 'passed': False, 'pages_read': [],
                     'in_directory': None, 'waivers': []}],
          'note': None, 'recommendation': {'source': 'issue description', 'author': 'bot', 'text': 'Proposed: approve.'},
@@ -328,6 +331,9 @@ class HeaderTests(ConsoleCase):
         self.assertNotEqual(nonce, re.search(r"'nonce-([^']+)'", client.get('/admin').headers[
             'content-security-policy']).group(1))
         self.assertNotIn('innerHTML', html.text)
+        # object evidence (platform, robots, products) is rendered on its own, not mapped as a list (#616)
+        self.assertIn('if(!Array.isArray(ev))', html.text)
+        self.assertIn('could not be shown', html.text)   # one bad item never hides the queue
         self.assertIn('<meta name="referrer" content="same-origin">', html.text)
         self.assertNotIn('no-referrer"', html.text)
 

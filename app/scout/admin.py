@@ -871,8 +871,14 @@ function failed(e){main.replaceChildren(el('p',{cls:'error',role:'alert',text:St
 function checkBlock(c){return el('div',{cls:'check'},
  el('div',{cls:'row'},el('span',{cls:'pill '+(c.state==='failed'?'failed':'unclear'),text:c.state}),el('b',{text:c.check})),
  el('p',{text:c.reason||''}),
- (c.evidence||[]).map(e=>typeof e==='object'&&e?el('div',{},e.url?link(e.url,e.url):null,e.quote?el('blockquote',{text:e.quote}):null,
-   e.quote||e.url?null:el('pre',{text:JSON.stringify(e,null,1)})):el('pre',{text:String(e)})));}
+ evidenceOf(c.evidence));}
+// Quoted checks carry a list of {url, quote}; platform, robots and products carry one object of what was detected
+// or counted; duplicate, blocked and evaluation checks carry none (their reason is the evidence).
+function evidenceOf(ev){
+ if(ev===null||ev===undefined)return null;
+ if(!Array.isArray(ev))return el('pre',{text:typeof ev==='object'?JSON.stringify(ev,null,1):String(ev)});
+ return ev.map(e=>typeof e==='object'&&e?el('div',{},e.url?link(e.url,e.url):null,e.quote?el('blockquote',{text:e.quote}):null,
+   e.quote||e.url?null:el('pre',{text:JSON.stringify(e,null,1)})):el('pre',{text:String(e)}));}
 function decisionForm(item,shop){
  const sid=shop?shop.shop_id:'';const open=shop?(shop.checks||[]).map(c=>c.check):[];
  const waivable=open.filter(c=>['lebanese','currency','delivery','products','own_stock'].includes(c));
@@ -924,7 +930,8 @@ async function showReview(fresh){loading();try{const r=await api('/admin/api/rev
  const head=el('div',{cls:'row'},el('p',{cls:'muted',text:'Open shop-review issues, oldest first. Read at '+when(r.generated_at)+'.'}),
   el('button',{cls:'btn ghost',type:'button',text:'Refresh'}));head.querySelector('button').addEventListener('click',()=>showReview(true));
  const list=r.items===null?[el('p',{cls:'error',text:'The review queue could not be read.'})]:
-  (r.items.length?r.items.map(reviewItem):[el('p',{cls:'done',text:'Nothing to review. Every flagged shop has been decided.'})]);
+  (r.items.length?r.items.map(i=>{try{return reviewItem(i);}catch(e){   // one bad item never hides the others
+   return el('article',{cls:'card'},el('p',{cls:'error',text:'#'+i.number+' could not be shown ('+e.message+'). Open it on GitHub: '}),link(i.url,i.url));}}):[el('p',{cls:'done',text:'Nothing to review. Every flagged shop has been decided.'})]);
  main.replaceChildren(head,errors(r.errors)||'',...list);}catch(e){failed(e);}}
 
 // ---- health ----

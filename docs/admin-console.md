@@ -85,12 +85,13 @@ workflow there).
 
 ### 1. Create the GitHub App (once)
 
-Any team member can create the app. Go to GitHub → **Settings** → **Developer settings** → **GitHub Apps**
+**Done on 2 Dec 2026:** Ahmad created [`techscout-team-console`](https://github.com/apps/techscout-team-console)
+(Client ID `Iv23liZF15oOMB5o0AXe`). To create another one (for example a local test app), go to GitHub → **Settings** → **Developer settings** → **GitHub Apps**
 → **New GitHub App**, and set:
 
 - **Name:** `TechScout team console` (it must be unique on GitHub, so add a suffix if needed).
 - **Homepage URL:** the demo's address.
-- **Callback URLs:** `https://18-199-4-148.sslip.io/admin/callback`, plus
+- **Redirect URIs** (the callback URLs; leave wildcard matching off): `https://18-199-4-148.sslip.io/admin/callback`, plus
   `http://127.0.0.1:8010/admin/callback` for local use.
 - **Expire user authorization tokens:** on. Leave **Request user authorization (OAuth) during installation**
   off.
@@ -102,14 +103,23 @@ Any team member can create the app. Go to GitHub → **Settings** → **Develope
   - Metadata: Read-only (required by GitHub).
 
   No organization or account permissions.
-- **Where can this app be installed:** Only on this account.
+- **Where can this app be installed:** Any account, when the creator is not the repository owner (otherwise
+  Only on this account).
 
-Then generate a **client secret**, and note the **Client ID** (it starts with `Iv`).
+Then, under **Credentials**:
+
+- **Client secrets:** generate one, copy it at once (GitHub never shows it again) and send it privately to whoever
+  deploys. Keep exactly one; delete extras.
+- **Key pairs:** generate one private key. GitHub refuses to install an app without one, although the console
+  never uses it. Keep the `.pem` file outside the repository and share it with no one.
+
+Note the **Client ID** (it starts with `Iv`); it is not secret.
 
 ### 2. Install it on the repository
 
 The repository owner (Hasan) installs the app on `han33-dotcom/TechScout` only. If someone else created the
-app, it must allow installation on any account first; the owner then installs it from the app's public page.
+app, it must allow installation on any account first; the owner then installs it from the app's public page
+(**Install** → their account → **Only select repositories** → TechScout).
 
 ### 3. Settings
 
