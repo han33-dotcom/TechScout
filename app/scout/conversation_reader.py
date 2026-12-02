@@ -20,10 +20,20 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from app.scout.conversation import (Brief, BriefError, Change, Outcome, answer_word, apply_turn)
 
 READER_VERSION = 'reader-1'
-READER_EFFORT = 'low'          # a short classification: low reasoning keeps it inside its 12 s
-READER_INPUT_BYTES = 40_000    # prompt + schema + data (the data itself is capped at about 8 KB)
+READER_EFFORT = 'low'          # a short classification: low reasoning keeps it fast (about 4 s)
+# The whole request as the provider measures it (payload bytes + its framing allowance), which is also what the
+# ledger reserves for each attempt, so it is kept as small as is safe. The largest request reader_data can build
+# (12 offers with 120-character titles, 6 earlier messages of 600 characters, a 1500-character message and a brief
+# at every structural limit, 50 rejections included), written in a 2-byte script such as Arabic, measured 52,918
+# bytes with this prompt and schema; the limit is about 20% above it. Text heavier than 2 bytes a character (emoji,
+# or text full of quotes, which JSON escapes twice) can pass it: that read then fails as input_too_large and changes
+# nothing. `test_the_largest_request_fits_the_limit` checks the margin.
+READER_INPUT_BYTES = 63_500
 READER_OUTPUT_TOKENS = 1_200   # the design's 600, plus room for the route's reasoning tokens
-READER_SECONDS = 12
+# Measured on the visible run (#583): two reader calls timed out before being sent, because the shared ledger's
+# reservation (a remote database) took over 12 s and the provider's deadline starts before the reservation.
+# A typical answer still takes about 4 s.
+READER_SECONDS = 20
 MAX_OFFERS = 12
 MAX_MESSAGES = 6
 MAX_TEXT = 600
@@ -32,8 +42,21 @@ INTENTS = ('need', 'reply', 'show_options', 'feedback', 'ask_offers', 'choose', 
 # Code's questions in the reader test's words (#583): what must be asked.
 TEST_QUESTION = {'raise_max': 'max_usd', 'check_max': 'max_usd', 'remove_max': 'max_usd', 'budget_usd': 'currency',
                  'reference': 'reference'}
-RETRY = {'invalid_output', 'malformed_response', 'transport_error', 'timeout', 'rate_limited', 'server_error',
-         'input_too_large'}
+# Retried once: faults a second identical request can clear (statuses of `app/openrouter.py`). A timeout (our deadline
+# or HTTP 408), a rate limit (429), the serving provider down (502, 503: provider_unavailable) and any other 5xx
+# (http_500, http_504, ...), a dropped connection, a reply that could not be parsed, an answer cut short (token limit
+# or a failure mid-generation: incomplete) and an answer that broke the schema (invalid_output).
+# Never retried, because a second request would repeat them or must not override them: budget_denied, cancelled,
+# access_denied, insufficient_credits, invalid_request, unavailable (404), model_mismatch, unsupported_parameters,
+# input_too_large, refused, and unknown_usage (the provider answered without a known cost: the whole reservation
+# stays held, and a retry would hold a second one for a reporting fault that tends to repeat).
+RETRY = frozenset({'timeout', 'rate_limited', 'provider_unavailable', 'transport_error', 'malformed_response',
+                   'incomplete', 'invalid_output'})
+
+
+def retried(status) -> bool:
+    """True for a transient status (see RETRY): the read is tried once more."""
+    return isinstance(status, str) and (status in RETRY or status.startswith('http_5'))
 
 
 class ReaderChange(BaseModel):
@@ -62,8 +85,15 @@ class ReaderChange(BaseModel):
             else:
                 value = dict(text=self.value_text)
         elif f == 'rejected':
-            value = (dict(offer=self.offer, scope=self.scope or 'listing') if self.offer
-                     else dict(words=self.words, scope=self.scope or 'brand'))
+            # A brand or model rejection keeps its words even when the model also names a card: an offer id would
+            # turn "no Samsung" into one listing. Brand or model with only an offer id stays as it is; code turns it
+            # into words from the card's title.
+            if self.scope in ('brand', 'model') and self.words and self.words.strip():
+                value = dict(words=self.words, scope=self.scope)
+            elif self.offer:
+                value = dict(offer=self.offer, scope=self.scope or 'listing')
+            else:
+                value = dict(words=self.words, scope=self.scope or 'brand')
         elif f in ('liked', 'chosen'):
             value = self.offer or self.value_text
         else:
@@ -134,8 +164,10 @@ OUTPUT
     op add, value_text the need in short English, hard true. To change one: op replace, replace_from the old text
     from list.requirements, replace_to the new. op remove, value_text, to drop one.
   * preferences add: a soft wish ("lighter", "good battery", "healthy battery"), value_text short English.
-  * rejected add: offer = the id of a shown offer, scope "listing"; or a whole brand: words = the brand ("Xiaomi"),
-    scope "brand"; or a model: words, scope "model". rejected remove (same value) brings it back.
+  * rejected add: one listing: offer = the id of a shown offer, scope "listing", words null. A whole brand: words =
+    the brand ("Xiaomi"), scope "brand", offer null; a model: words = the model, scope "model", offer null. A brand or
+    model rejection uses words with offer null even when a shown offer has that brand ("no Samsung at all").
+    rejected remove (same value) brings it back.
   * liked add: offer id. chosen set: offer id.
   * order set: value_text one of price, warranty, storage, screen, battery, only when the buyer asks to sort by it.
   Report a change only when the buyer says it in THIS message. Fields already in list need no change unless changed.
@@ -153,7 +185,8 @@ EXAMPLES (message -> output, abbreviated: unused slots omitted)
   subject set tablet (quote "a tablet").
 With offers o1 "Lenovo IdeaPad 5", o2 "HP Pavilion 15": "the HP is too heavy for me" -> feedback; references [o2];
   rejected add offer o2 scope listing (quote "the HP is too heavy for me"); preferences add lighter (quote "too heavy").
-"ما بدي شي من لينوفو" -> feedback; rejected add words "Lenovo" scope brand (quote "ما بدي شي من لينوفو"); language ar.
+"ما بدي شي من لينوفو" -> feedback; rejected add words "Lenovo" scope brand offer null (quote "ما بدي شي من لينوفو");
+  language ar.
 "تحت ٤٠ مليون ليرة" -> unclear; changes []; question currency; language ar.
 pending {question: condition, change: condition set used_ok}: "eh" -> reply; condition set used_ok (quote "eh").
 "which of them has the longer battery?" -> ask_offers; references = the ids compared.
@@ -204,7 +237,7 @@ def reader_data(brief: Brief, offers: list[dict], recent: list[dict], message: s
 
 def read_message(provider, brief: Brief, offers: list[dict], recent: list[dict], message: str, *,
                  budget=None) -> Reading:
-    """One reader call, with one retry on a timeout or an invalid answer. Never raises on the model's output."""
+    """One reader call, retried once on a transient fault or an invalid answer. Never raises on the model's output."""
     data = reader_data(brief, offers, recent, message)
     ids = {o['id'] for o in offers[:MAX_OFFERS]}
     calls, status = [], 'not_sent'
@@ -222,25 +255,28 @@ def read_message(provider, brief: Brief, offers: list[dict], recent: list[dict],
             continue
         status = result.status
         calls.append(dict(attempt=attempt, status=status, usage=result.usage))
-        if status == 'completed' and result.value is not None:
+        if status == 'completed':
             try:
+                if not isinstance(result.value, BaseModel):
+                    raise TypeError('the answer is not a parsed model output')
                 out = ReaderOutput.model_validate(result.value.model_dump())
                 changes = [c.to_change() for c in out.changes]
-            except (ValidationError, BriefError, TypeError, ValueError):
+            except (ValidationError, BriefError, TypeError, ValueError, AttributeError, KeyError):
                 status = 'invalid_output'
                 calls[-1]['status'] = status
                 continue
             refs = [r for r in dict.fromkeys(out.references) if r in ids]
             return Reading(out.intent, refs, out.question, out.language, changes, False, 'completed', calls,
                            [r for r in out.references if r not in ids])
-        if status not in RETRY:
-            break   # budget refused, cancelled: never retried
+        if not retried(status):
+            break   # budget refused, cancelled, a request the provider rejects: never retried
     return Reading(None, [], None, None, [], True, status, calls)
 
 
 def interpret(brief: Brief, turn: int, message: str, offers: list[dict], reading: Reading) -> TurnReading:
-    """Apply a reading with code's rules. A failed reading leaves the list as it was."""
-    shown = {o['id']: o for o in offers}
+    """Apply a reading with code's rules. A failed reading leaves the list as it was. Changes can name only the
+    cards the reader was shown (the first MAX_OFFERS), as references can."""
+    shown = {o['id']: o for o in offers[:MAX_OFFERS]}
     if reading.failed:
         out = Outcome(brief=copy.deepcopy(brief))
         return TurnReading(None, [], None, out, reading)

@@ -7,7 +7,8 @@ Usage (paid: each item is one reader call, about USD 0.005-0.01; needs Hasan's y
 Only `acceptance/scout/reader-583/messages-visible.json` is read. The sealed half is test A of #591 and is run by
 the tester, not here: this script has no option to load it. Results on the visible half are development results
 (the builder saw these items); they are never a test A result. Every call is reserved and settled in the shared
-ledger as a buyer job. The run stops before the first call that could pass ``--cap``.
+ledger as a buyer job. The run stops before the first item whose two attempts, each counted at its whole ledger
+reservation, could pass ``--cap``.
 """
 from __future__ import annotations
 
@@ -52,10 +53,35 @@ def spent(calls: list[dict]) -> Decimal:
     return total
 
 
-def run(provider, items: list[dict], *, cap: Decimal, budget_factory=None, worst_call: Decimal = Decimal('0.03'),
+# Used only when the provider states no reservation bound: above one attempt's whole reservation at the reader's
+# limits (about USD 0.17 at 63,500 input bytes and 1,200 output tokens on the configured route).
+DEFAULT_WORST_ATTEMPT = Decimal('0.25')
+
+
+def worst_attempt(provider) -> Decimal | None:
+    """The most one reader attempt can count: the ledger reservation the provider holds for it, which stays spent in
+    full when the actual cost is unknown (a timeout after sending, unknown usage). Summed over the provider's routes,
+    since a fallback route reserves again. None when the provider states no bound."""
+    from app.openrouter import _bound
+    settings = getattr(provider, 'settings', None)
+    routes = getattr(settings, 'routes', None)
+    if not routes:
+        return None
+    try:
+        return sum((_bound(r.rates, settings) for r in routes), Decimal(0))
+    except (AttributeError, TypeError, ArithmeticError):
+        return None
+
+
+def run(provider, items: list[dict], *, cap: Decimal, budget_factory=None, worst_call: Decimal | None = None,
         log=print, run_tag: str = 'run') -> dict:
+    """Read and mark each item. ``worst_call`` is the most one attempt can count (default: the provider's own
+    reservation bound, else DEFAULT_WORST_ATTEMPT); the run stops before an item whose two attempts could pass
+    ``cap``. Spend counts each attempt's actual cost when known and its reservation when not."""
     from app.scout.conversation_reader import read_turn
     from eval.reader_583 import mark, verdict
+    if worst_call is None:
+        worst_call = worst_attempt(provider) or DEFAULT_WORST_ATTEMPT
     marks, rows, total = [], [], Decimal(0)
     for item in items:
         if total + worst_call * 2 > cap:   # a read may retry once
@@ -113,12 +139,15 @@ def main(argv=None) -> int:
         items = [i for i in items if i['id'] in set(args.only)]
     items = [i for i in items if i['id'] in args.first] + [i for i in items if i['id'] not in args.first]
     route = provider.settings.routes[0]
+    worst = worst_attempt(provider) or DEFAULT_WORST_ATTEMPT
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     started = datetime.now(timezone.utc)
-    report = run(provider, items, cap=args.cap, budget_factory=ledger_budget, run_tag=started.strftime('%Y%m%dT%H%M%S'))
+    report = run(provider, items, cap=args.cap, budget_factory=ledger_budget, worst_call=worst,
+                 run_tag=started.strftime('%Y%m%dT%H%M%S'))
     report = dict(issue=585, test='#583 visible half (development, not test A)', reader=READER_VERSION,
                   commit=commit, model=route.model, serving_provider=route.provider, effort=READER_EFFORT,
-                  limits=dict(input_bytes=READER_INPUT_BYTES, output_tokens=READER_OUTPUT_TOKENS, seconds=READER_SECONDS),
+                  limits=dict(input_bytes=READER_INPUT_BYTES, output_tokens=READER_OUTPUT_TOKENS, seconds=READER_SECONDS,
+                              worst_attempt_usd=str(worst)),
                   started=started.isoformat(), finished=datetime.now(timezone.utc).isoformat(), cap_usd=str(args.cap),
                   **report)
     args.out.write_text(json.dumps(report, indent=1, ensure_ascii=False, default=str), encoding='utf-8')
