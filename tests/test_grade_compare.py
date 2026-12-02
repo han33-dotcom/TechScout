@@ -135,6 +135,19 @@ class Reader(Folder):
         self.read(ts, web({'/p/1': PAGE}, seen=seen))
         self.assertEqual([u for u in seen if 'robots' not in u], ['https://shop.example/p/1'])
 
+    def test_a_read_before_the_reply_never_counts(self):
+        early, t = transcript(arm='chatgpt_strongest'), transcript()
+        for turn in early['turns']:       # ran three hours before Scout
+            for k in ('sent_at', 'replied_at'):
+                turn[k] = (gl.utc(turn[k]) - timedelta(hours=3)).isoformat()
+        for ts, minutes in (([early], -170), ([early, t], 5)):
+            counts = self.read(ts, web({'/p/1': PAGE}, minutes=minutes), minutes=minutes)
+            self.assertEqual(counts, {'opened': 1})
+        reads = [self.dossier(x).links['L1']['reads'] for x in (early, t)]
+        self.assertEqual([len(r) for r in reads], [1, 1])
+        self.assertNotEqual(reads[0][0]['read_at'], reads[1][0]['read_at'])
+        self.assertFalse(reads[0][0]['late'] or reads[1][0]['late'])
+
     def test_refusals_are_respected_and_not_retried(self):
         seen = []
         row = self.status({'/robots.txt': 'User-agent: *\nDisallow: /p/', '/p/1': PAGE}, seen=seen)
@@ -213,11 +226,11 @@ class Reader(Folder):
 
 class Blinding(Folder):
     def test_names_markup_and_tracking_are_gone(self):
-        reply = ('## ✅ TechScout and ChatGPT (GPT-6.2 Astra), Claude Opus 5.5\n\n1. **Gadget** [$400](https://shop.example/p/1'
+        reply = ('## ✅ TechScout and ChatGPT (GPT-6.2 Astra) in Codex CLI, Claude Code Opus 5.5\n\n1. **Gadget** [$400](https://shop.example/p/1'
                  '?utm_source=chatgpt.com) 【4†source】 citeturn0search1\n| a | b |\n|---|---|\n')
         d = self.dossier(transcript(reply))
         self.assertEqual(gm.leaks(d.text), [])
-        for gone in ('utm_source', '**', '##  ', '✅', 'source】', 'turn0', '|---', 'scout'):
+        for gone in ('utm_source', '**', '##  ', '✅', 'codex', ' code ', 'source】', 'turn0', '|---', 'scout'):
             self.assertNotIn(gone, d.text.lower().replace('[redacted]', ''))
         self.assertIn('Gadget $400 [L1]', d.text)
         self.assertNotIn('scout', json.dumps(d.case).lower())
@@ -532,6 +545,18 @@ class Numbers(unittest.TestCase):
         self.assertEqual(res['views']['sealed']['singles']['arms']['scout']['n'], 1)
         self.assertEqual((res['gaps']['graded'], res['gaps']['waiting']), (1, {'person': 1}))
         self.assertEqual(sum(res['gaps']['not_run'].values()), 258)
+
+    def test_apps_and_time_gaps_are_named(self):
+        rows = [dict(row(), model='m', effort='medium', started=AT.isoformat()),
+                dict(row(arm='chatgpt_default'), model='Sol 6.2', effort='High', started=(AT - timedelta(hours=5)).isoformat()),
+                dict(row(arm='claude_strongest'), started=(AT + timedelta(minutes=10)).isoformat())]
+        res = self.results(rows)
+        self.assertEqual(res['time_gaps']['chatgpt_default']['items'], {'S01': -300.0})
+        self.assertEqual([res['time_gaps'][a]['over_60'] for a in ('chatgpt_default', 'claude_strongest')], [1, 0])
+        text = gt.markdown(res)
+        for word in ('Codex (Sol 6.2, High)', 'Claude Code (model not recorded, effort not recorded)', '-300.0',
+                     'nothing here is a claim about chatgpt.com', 'out of date'):
+            self.assertIn(word, text)
 
     def test_hand_grades(self):
         rows = [row(item=i) for i in SINGLES[:3]]

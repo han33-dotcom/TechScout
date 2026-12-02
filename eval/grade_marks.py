@@ -22,8 +22,8 @@ from eval import grade_links as gl
 
 MAX_BYTES = {'single': 24_000, 'card': 44_000}   # dossier size in UTF-8 bytes (Arabic takes two a letter)
 PAGE_CHARS = (2400, 1400, 900, 500, 250)         # text shown per page: the largest that fits, the same for every page
-NAMES = gb.NAME_PATTERNS + [re.compile(p, re.I) for p in (
-    r'\bfable[\s-]?\d[\d.]*', r'\bastra\b', r'\bopus[\s-]?\d[\d.]*', r'\bhaiku[\s-]?\d[\d.]*', r'\bperplexity(?:\.ai)?')]
+NAMES = [re.compile(r'bclaude[s-]?codeb', re.I)] + gb.NAME_PATTERNS + [re.compile(p, re.I) for p in (
+    r'\bcodex(?:[\s-]?cli)?\b', r'\bfable[\s-]?\d[\d.]*', r'\bastra\b', r'\bopus[\s-]?\d[\d.]*', r'\bhaiku[\s-]?\d[\d.]*', r'\bperplexity(?:\.ai)?')]
 CITATION = re.compile('【[^】]*】|.*?|' + r'\bcite(?:turn\d+[a-z]+\d+)+|\bturn\d+(?:search|view|news|image)\d+', re.S)
 EMOJI = re.compile('[\U0001F000-\U0001FAFF☀-➿⬀-⯿️⃣​]')
 POINTS = ('C1', 'C2', 'C3', 'C4', 'C5', 'C6')
@@ -251,6 +251,7 @@ class Dossier:
     def __init__(self, transcript: dict, item: dict, evidence: gl.Evidence):
         self.key = {k: transcript[k] for k in ('arm', 'item', 'run')}
         self.turns = transcript['turns']
+        self.model, self.effort = transcript.get('model'), transcript.get('effort')   # for the tables, never in the text
         self.case = case_of(item)
         self.graded = len(self.turns)
         self.no_answer = any(t['status'] == 'no_answer' for t in self.turns)
