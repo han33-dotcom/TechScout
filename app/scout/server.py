@@ -399,7 +399,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     return app
 
 
-# Colour tokens and brand mark from the React workspace (frontend/src/styles.css and App.tsx).
+# Colour tokens and brand mark from the retired React workspace (archive/react-ui: frontend/src/styles.css and App.tsx).
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">

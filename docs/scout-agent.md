@@ -221,8 +221,10 @@ Directory fields that steer reads, besides the platform and URLs:
   login and are not requested, and neither is a link to a directory shop that is not live (switched off, such as Ayoub
   Computers, or still on trial; the model's own open of such a shop gets `SHOP_DISABLED`); neither counts towards
   the two. When a link cannot be read, code tells the buyer exactly why, in their language (login, robots.txt, bot
-  check, no price TechScout can read, did not load, shop not live, over the limit, too long, a cart or account page,
-  a redirect to another website), also under a clarifying question, and the search goes on. The host goes into the run record as a `directory_candidates` entry for
+  check, the site asked to slow down, no price TechScout can read, a list of products rather than one, did not load,
+  shop not live, over the limit, too long, a cart or account page, a redirect to another website). For a linked
+  product page the model also gets up to 4,000 characters of its page text (stock wording, what is in the box, tax
+  notes) (#565), also under a clarifying question, and the search goes on. The host goes into the run record as a `directory_candidates` entry for
   the admission check; it is never added to the directory. Design C still refuses outside links.
 - **An outside seller is never the recommendation** (#438). When a buyer's link from a seller outside the directory is read (#368), its offer is flagged `outside_directory`. It goes into tier `buyer_listing` (or `rejected`), is never complete and is sorted after every directory offer. Both designs list it under a fixed label in the buyer's language, and the demo page shows it under its own heading. The summary check refuses price-rank and recommendation wording about it ("the best price", "I recommend").
 
@@ -346,5 +348,5 @@ A manual run: Actions → Catalogue → Run workflow, mode `daily` or `catch-up`
 - **Condition and VAT.** New condition and VAT are often not stated, so they show as open facts.
 - **Blocked shops.** Shops behind bot challenges or blocks (Class Cellulars, Mojitech, PC and Parts, Ayoub, Expert-Zone, DSLR Zone, Carrefour) are not read.
 - **Shop list.** The directory is a fixed, reviewed list, and new shops need a detection run. It lives in `config/scout-shops.json`, separate from `config/sources.json`; merging the two is a team decision.
-- **The scout page is the product.** The scout runs from its CLI and its page (hosted per [hosted demo](hosted-demo.md)), not the older buyer UI, API and worker, which belong to the retired flow and are not extended (team decision, 1 Dec 2026).
+- **The scout page is the product.** The scout runs from its CLI and its page (hosted per [hosted demo](hosted-demo.md)), not the older buyer API and worker, which belong to the retired flow and are not extended (team decision, 1 Dec 2026). The older React UI was removed from main and is kept at the `archive/react-ui` tag.
 - **Summary claims are matched by wording.** The summary check (#414) reads English in full and Arabic and Arabizi stock, "new" and "cheapest" wording; other claim wording in Arabic or Arabizi, and claims phrased in ways the patterns do not list, pass unchecked and stay labelled as the assistant's summary. "It" in a sentence that names no shop is read as the shops of the sentence before, or as "at least one offer". A colour or a feature without a figure (Wi-Fi, 5G) is not checked. How often the #289 summaries made such claims is counted after #308 and #382.

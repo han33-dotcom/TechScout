@@ -189,6 +189,22 @@ TEXT = {
         'ar': 'لم أجد في الصفحة التي أرسلت رابطها ({host}) سعراً يستطيع TechScout قراءته، لذلك لا يظهر منها أي عرض.',
         'arabizi': "Ma l2eet se3er TechScout byi2dar ye2ro 3al page li ba3atla link ({host}), fa ma fi 3ard menna hon.",
     },
+    'link_slowed': {
+        'en': ('I could not read the link you sent ({host}): the site asked TechScout to slow down, so its page was not '
+               'read in this search and its price and stock are not checked here. Try again later.'),
+        'ar': ('لم أتمكن من قراءة الرابط الذي أرسلته ({host}): طلب الموقع من TechScout الإبطاء، لذلك لم تُقرأ صفحته في '
+               'هذا البحث ولم يتم التحقق من سعره وتوفره هنا. حاول مرة أخرى لاحقاً.'),
+        'arabizi': ("Ma 2deret e2ra el link li ba3atto ({host}): el site talab men TechScout ykhaffef, fa ma n2aret "
+                    "el page bhal ba7s w se3ro wel stock taba3o mesh mchakkakin hon. Jarreb ba3dein."),
+    },
+    'link_list_page': {
+        'en': ('The page you linked ({host}) lists several products or a price range, not one product with one price, '
+               'so no offer from it is shown. Send the link of the exact product to compare it.'),
+        'ar': ('الصفحة التي أرسلت رابطها ({host}) تعرض عدة منتجات أو مجالاً من الأسعار، لا منتجاً واحداً بسعر واحد، '
+               'لذلك لا يظهر منها أي عرض. أرسل رابط المنتج نفسه لمقارنته.'),
+        'arabizi': ("El page li ba3atla link ({host}) fiya kaza product aw majal as3ar, mesh product wa7ad b se3er "
+                    "wa7ad, fa ma fi 3ard menna hon. Ba3atle link el product bel zabet la 2arno."),
+    },
     'link_too_long': {
         'en': ('I did not read the link you sent ({host}): it is too long to be a product link, so its price and stock '
                'are not checked here.'),
@@ -351,12 +367,12 @@ TEXT = {
     # Offers from a seller outside the shop directory (a buyer's link, #368/#438). Code always writes this line
     # above them, so the label never depends on the model; they are never the recommendation.
     'buyer_listing': {
-        'en': ("Your link, from a seller TechScout has not reviewed (not a recommendation: its merchant, location "
-               "and stock have not been checked):"),
-        'ar': ('الرابط الذي أرسلته، من بائع لم يراجعه TechScout (ليس توصية: لم يتم التحقق من التاجر وموقعه '
-               'وتوفر المنتج):'),
-        'arabizi': ("El link li ba3atto, men bayya3 TechScout ma raja3o (mesh tawsiye: ma t2akkadna mn el tajer, "
-                    "wen mawjoud w iza el stock 7a2i2i):"),
+        'en': ("Your link, from a seller TechScout has not reviewed (not a recommendation: the merchant and where it "
+               "is have not been checked; price and stock are as shown on its page):"),
+        'ar': ('الرابط الذي أرسلته، من بائع لم يراجعه TechScout (ليس توصية: لم يتم التحقق من التاجر وموقعه؛ '
+               'السعر والتوفر كما يظهران في صفحته):'),
+        'arabizi': ("El link li ba3atto, men bayya3 TechScout ma raja3o (mesh tawsiye: ma t2akkadna mn el tajer w "
+                    "wen mawjoud; el se3er wel stock metel ma mbayyanin 3al page taba3o):"),
     },
     # Appended to a buyer-link row (#438) when the page read in this run showed the item out of stock.
     'buyer_listing_out_of_stock': {

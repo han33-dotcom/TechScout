@@ -9,11 +9,11 @@ $env:TECHSCOUT_COOKIE_SECURE = '0'  # loopback HTTP only
 uvicorn app.main:app --reload
 ```
 
-Start the [buyer worker](buyer-api.md) against the same database to process searches. Live searches require the [shared ledger](shared-accounting.md) and backend provider configuration. Keep keys out of frontend environment files, `VITE_` variables and backups.
+Start the [buyer worker](buyer-api.md) against the same database to process searches. Live searches require the [shared ledger](shared-accounting.md) and backend provider configuration. Keep keys out of client code, environment files committed to the repository and backups.
 
-## Frontend
+## Buyer page
 
-Use Node 22.12 or newer. Run `npm --prefix frontend ci` and `npm --prefix frontend run dev`. Vite proxies API requests to `http://127.0.0.1:8000`. Set `TECHSCOUT_API_ORIGIN` for another origin. To serve bundled assets through FastAPI, run `npm --prefix frontend run build` and restart the API.
+The buyer page is the scout demo page: `python -m app.scout.server` (http://127.0.0.1:8010). The React UI of the retired flow was removed on 1 Dec 2026 and is kept at the `archive/react-ui` tag.
 
 ## Database and evidence
 
