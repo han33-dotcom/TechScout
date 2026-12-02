@@ -171,6 +171,14 @@ def _seller(words: str, url: str) -> bool:
     return bool(short) and short in re.sub(r'\W', '', urlsplit(url).netloc)
 
 
+def _slug(url: str) -> str:
+    """The product named by a link's address when it holds a model code such as "m240"; plain numbers are left out."""
+    words = re.split(r'[-_/+. ]+', unquote(urlsplit(url).path.rstrip('/').rsplit('/', 1)[-1]).casefold())
+    kept = [w for w in words if w and not w.isdigit()]
+    coded = [w for w in kept if re.fullmatch(r'[a-z]{1,3}\d{1,4}[a-z]{0,2}', w)]
+    return ' '.join(kept[:6]) if coded and set(coded) & set(kept[:6]) else ''
+
+
 def _cell(cells: list[str]) -> str:
     """The cell of a row that names the product: one linked to a product, then one with a model number, then the first."""
     for c in cells:
@@ -211,6 +219,8 @@ def options(reply: str) -> list[str]:
         key = name_tokens(MONEY.sub(' ', label))
         if not key[1] and not key[0]:
             return
+        if found and not key[0] and re.search(r'\b(?:it|same|them|one)\b', label, re.I):
+            return                             # "a listing showed it at $7": a product already named
         if not any(same_product(key, k) for k in found):
             found.append(key)
             names.append(label)
@@ -264,8 +274,12 @@ def options(reply: str) -> list[str]:
             label = ''
             if kind == 'link' and name_tokens(words)[0] and not _seller(words, url):
                 label = _clean(words)
+            elif kind == 'link' and _slug(url):
+                label = _slug(url)
             elif not field and re.search(r'[^\W\d]{2}', piece) and not (named and SELLER.match(_own_label(piece))):
                 label = _own_label(piece)
+                if kind == 'link' and piece.rstrip(' *_').endswith(':') and not name_tokens(label)[0]:
+                    label = ''                             # "Backup seller: [shop](...)"
                 if named and not name_tokens(label)[0]:        # "and $20 more": still the same product
                     label = ''
                 elif not named and current and not name_tokens(label)[0]:

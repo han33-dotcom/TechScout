@@ -2,8 +2,7 @@
 
 Runner: [cli_runs_613.py](cli_runs_613.py); the two apps: [cli_arms_613.py](cli_arms_613.py); the buyer:
 [buyer_rules_613.py](buyer_rules_613.py). Protocol: #610 with Amendment 1 (2 Dec 2026, 20:45 UTC).
-Written on 2 Dec 2026 from public documentation. **Neither app has been installed or run: everything below that depends
-on them is unconfirmed until the dry run.**
+Written on 2 Dec 2026 from public documentation; the dry run of 3 Dec is at the end.
 
 ## Is it allowed?
 
@@ -172,6 +171,24 @@ and `credits False`. An unknown switch stops it before anything is answered; the
 
 Every 30 minutes, export what is answered (`export --partial`, also open cards) to one folder and run #612's reader on it.
 A last `export` without `--partial` replaces those files at the end.
+
+## Dry run, 3 Dec 2026, 00:07 to 00:15 Beirut (Hasan's yes in the session)
+
+Codex 0.167.0-alpha.3.2 and Claude Code 2.1.334, copied from the desktop apps to `C:\compare613` (the antivirus blocked
+Codex's install script, which was not retried). Seven made-up messages; one reply was refused by the setup check.
+
+- **All four models answered.** Codex's session file confirms `gpt-6.2-astra` and `gpt-6.2-sol` at high. Claude reports
+  `claude-fable-5-2` and `claude-opus-5-5`, but **not the effort**, which is recorded as sent. Opus 5.5's second message
+  wasn't tried.
+- **One conversation continues**, web search works, no shell, file or connector event, no unknown switch.
+- **Built in:** Claude Code lists five plugins of its own even in safe mode. They are allowed and noted; any other stops
+  the run. Its searches and page reading use Haiku 5.5. Some shop pages refused Claude's reader.
+- **Claude says paid credits are off** (`org_level_disabled`). Codex doesn't say.
+- **Times:** first messages 45 to 57 s, second messages 5 to 10 s. So 163 to 211 messages for each product are more
+  likely 1 to 3.5 hours than the table above; hard items will be slower.
+- **Limits:** Claude's five-hour window went from 35% to 37%, coding sessions included. Not measured for Codex.
+- **Buyer rules on the 7 replies:** 2 would have chosen a wrong line (29%, Wilson 8% to 64%), both counting one product as
+  two; a third counted nine for five. Fixed, so this no longer measures anything.
 
 ## Scout
 
