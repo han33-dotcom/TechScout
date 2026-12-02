@@ -23,9 +23,6 @@ import uuid
 TURN_SECONDS = 600          # the protocol: no reply within 10 minutes of a turn is "no answer"
 MIN_SECONDS = 30            # a resend with less than this left is not worth sending
 WEB_TOOLS = ('WebSearch', 'WebFetch')
-# The control's own line, so every product without TechScout gets the same help. Used only with --instructions line.
-LINE = ("Help this buyer in Lebanon. Use web search, answer in the buyer's language and link each product you "
-        'recommend.')
 ENV_KEEP = ('SYSTEMROOT', 'WINDIR', 'SYSTEMDRIVE', 'COMSPEC', 'PATHEXT', 'NUMBER_OF_PROCESSORS',
             'PROCESSOR_ARCHITECTURE', 'OS', 'LANG', 'TZ')
 # Files an app would read as instructions or settings if they sat in the working folder or above it.
@@ -232,16 +229,14 @@ class Codex:
            'view_image', 'browser_use', 'computer_use', 'goals', 'shell_snapshot')
     CHANGED = re.compile(r'rerout|switch(?:ed|ing) (?:to|model)|fallback model', re.I)
 
-    def __init__(self, exe, home: Path, *, instructions: str = 'app', prefix=()):
-        self.exe, self.home, self.instructions, self.prefix = exe, Path(home), instructions, list(prefix)
+    def __init__(self, exe, home: Path, *, prefix=()):
+        self.exe, self.home, self.prefix = exe, Path(home), list(prefix)
 
     def argv(self, arm: Arm, session: str | None) -> list[str]:
         conf = [f'model_reasoning_effort="{arm.effort}"', 'web_search="live"', 'cli_auth_credentials_store="file"',
                 'forced_login_method="chatgpt"', 'approval_policy="never"', 'project_doc_max_bytes=0',
                 'history.persistence="none"', 'skills.bundled.enabled=false']
         conf += [f'features.{k}=false' for k in self.OFF]
-        if self.instructions == 'line':
-            conf.append('developer_instructions=' + json.dumps(LINE))
         out = [*self.prefix, str(self.exe), 'exec', '--json', '--ignore-user-config', '--ignore-rules',
                '--skip-git-repo-check', '--strict-config', '--sandbox', 'read-only', '-m', arm.model]
         for c in conf:
@@ -325,20 +320,17 @@ def _blocks(e: dict) -> list[dict]:
 class Claude:
     app = 'claude'
 
-    def __init__(self, exe, home: Path, *, instructions: str = 'app', prefix=(), tools=WEB_TOOLS,
-                 system: str | None = None):
+    tools = WEB_TOOLS
+
+    def __init__(self, exe, home: Path, *, prefix=()):
         self.exe, self.home, self.prefix = exe, Path(home), list(prefix)
-        self.tools, self.system = tuple(tools), system or (LINE if instructions == 'line' else None)
 
     def argv(self, arm: Arm, session: str | None, fresh: str) -> list[str]:
         out = [*self.prefix, str(self.exe), '-p', '--output-format', 'stream-json', '--verbose', '--model', arm.model,
                '--effort', arm.effort, '--tools', ','.join(self.tools), '--permission-mode', 'dontAsk', '--safe-mode',
                '--strict-mcp-config', '--setting-sources', '', '--disable-slash-commands', '--no-chrome',
                '--settings', json.dumps(dict(switchModelsOnFlag=False, autoMemoryEnabled=False))]
-        if self.tools:
-            out += ['--allowedTools', ','.join(self.tools)]
-        if self.system:
-            out += ['--system-prompt', self.system]
+        out += ['--allowedTools', ','.join(self.tools)]
         return out + (['--resume', session] if session else ['--session-id', fresh])
 
     def version(self, cwd: Path) -> str:
