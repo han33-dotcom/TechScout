@@ -46,7 +46,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.scout.conversation import OFFER_ID, QUESTION_ID, Brief, BriefError, apply_action
+from app.scout.conversation import CHANGE_ID, OFFER_ID, QUESTION_ID, Brief, BriefError, apply_action
 from app.scout.conversation_store import (Conflict, Conversation, ConversationCorrupt, ConversationStore, StoreError,
                                           utc_now, _stamp)
 
@@ -79,8 +79,8 @@ MAX_EVENTS = 200
 MAX_EVENT_BYTES = 20_000
 MAX_SPEND_USD = Decimal('100')         # a runner reporting more than this for one turn is broken, not believed
 MESSAGE_KINDS = ('question', 'options', 'answer', 'notice')
-ACTIONS = ('like', 'reject', 'choose', 'undo_reject', 'remove_chip', 'show_options', 'answer')
-ACTION_KEYS = {'type', 'offer', 'scope', 'key', 'confirmed', 'question', 'value'}
+ACTIONS = ('like', 'reject', 'choose', 'undo_reject', 'remove_chip', 'show_options', 'answer', 'undo')
+ACTION_KEYS = {'type', 'offer', 'scope', 'key', 'confirmed', 'question', 'value', 'change'}
 MAX_ACTION_BYTES = 1000
 MAX_RECENT_CREATES = 1000
 MONEY = re.compile(r'\d{1,6}(?:\.\d{1,12})?')
@@ -837,6 +837,19 @@ def _check_action(conv: Conversation, action: dict) -> dict:
             raise _Refused(422, 'invalid action')
         if brief.pending is None or brief.pending.id != q:
             raise _Refused(422, 'That question is no longer open.')
+    elif kind == 'undo':
+        # Undo one change the list took (#587 task 4.1b): a change code recorded, which the list still holds.
+        from app.scout import conversation_undo
+        change = action.get('change')
+        if set(action) != {'type', 'change'} or not isinstance(change, str) or not CHANGE_ID.fullmatch(change):
+            raise _Refused(422, 'invalid action')
+        rec = conversation_undo.find(conv.to_dict(), change)
+        try:
+            if rec is None:
+                raise BriefError('unknown change')
+            conversation_undo.undo(brief, rec, conv.turn + 1)
+        except BriefError:
+            raise _Refused(422, "That change can't be undone any more.") from None
     else:
         try:
             apply_action(brief, conv.turn + 1, action, offers=frozenset(conv.offers))

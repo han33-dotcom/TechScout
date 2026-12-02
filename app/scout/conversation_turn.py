@@ -39,6 +39,7 @@ from app.scout.conversation import (Brief, BriefError, Change, Outcome, apply_ac
 from app.scout.conversation_reader import read_turn
 from app.scout import conversation_answer as ca
 from app.scout import conversation_recheck as rc
+from app.scout import conversation_undo as cu
 
 TIERS_SHOWN = ('best', 'alternative')
 # A search that fails, or reports no cost, may still have spent up to the turn's cap: counted, never zero.
@@ -78,6 +79,10 @@ QUESTIONS = {
     'reference': {'en': 'Which option do you mean? Tap it or tell me its number.',
                   'ar': 'أي خيار بتقصد؟ كبسة عليه أو قلّي رقمه.',
                   'arabizi': 'Aya option ba2sod? Dos 3leh aw 2elle ra2mo.'},
+    # Undoing a change that would loosen the list is confirmed with one tap, like any loosening (#587 task 4.1b).
+    'undo_change': {'en': 'Undo "{change}"? That lets more offers through.',
+                    'ar': 'رجّع "{change}"؟ هيك بيمرق عروض أكتر.',
+                    'arabizi': 'Rajje3 "{change}"? Hek bimre2 3orod aktar.'},
     'clarify': {'en': 'Sorry, I did not get that. What would you like to change?',
                 'ar': 'عذراً، ما فهمت. شو بدك تغيّر؟', 'arabizi': 'Sorry, ma fhemt. Shu baddak tghayyer?'},
 }
@@ -196,6 +201,9 @@ def question_text(brief: Brief, conversation: dict) -> str:
         fill['model'] = value or ''
     elif kind == 'soft':
         fill['need'] = value or ''
+    elif kind == 'undo_change':
+        rec = cu.find(conversation, value)
+        fill['change'] = rec.get('text', '') if rec else ''
     return QUESTIONS.get(kind, QUESTIONS['clarify'])[lang].format(**fill)
 
 
@@ -334,7 +342,8 @@ class Prepared:
         return self.plan.shop_requests
 
     def run(self, emit: Callable[[dict], None], cancelled: Callable[[], bool]) -> dict:
-        return self._turns._run(self._conversation, self.plan, emit, cancelled, self.search_allowance_usd)
+        out = self._turns._run(self._conversation, self.plan, emit, cancelled, self.search_allowance_usd)
+        return with_changes(self._conversation, out, self.plan.turn)
 
 
 class ScoutTurns:
@@ -401,6 +410,8 @@ class ScoutTurns:
         kind = action.get('type') if isinstance(action, dict) else None
         if kind == 'show_options':
             return Plan(SEARCH, 'search', brief, n, text=None)
+        if kind == 'undo':
+            return self._undo(conversation, brief, n, action.get('change'), None, confirmed=False)
         if kind == 'answer':
             # A one-tap answer to the pending question: "yes"/"no", or an open question's value ("Studying").
             q = brief.pending
@@ -498,10 +509,35 @@ class ScoutTurns:
             return Plan(QUICK, 'reply', b, n, reply=REPLIES['noted'][lang], reading=reading)
         if out.answered == 'yes':
             asked = before.pending.kind if before.pending is not None else None
+            if asked == 'undo_change':   # the one tap that confirms a looser undo
+                return self._undo(conversation, b, n, (before.pending.change or {}).get('value'), reading,
+                                  confirmed=True)
             if asked in ('check_max', 'soft'):
                 return self._refine_or_search(conversation, b, n, text, reading)   # stricter, or a wish
             return Plan(SEARCH, 'search', b, n, text=text, reading=reading)          # a looser list: search again
         return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
+
+    def _undo(self, conversation: dict, b: Brief, n: int, change_id, reading, *, confirmed: bool) -> Plan:
+        """Undo one change the list took (#587 task 4.1b). A stricter or neutral undo applies at once; one that would
+        loosen the list (a higher or no maximum, used items, an offer back, a hard need or the model dropped) is asked
+        with one tap first, and a yes applies it, as every loosening is (revision row 13)."""
+        lang = _lang(b)
+        rec = cu.find(conversation, change_id)
+        try:
+            if rec is None:
+                raise BriefError('unknown change')
+            restored = cu.undo(b, rec, n)
+        except BriefError:
+            return Plan(QUICK, 'reply', b, n, reply=cu.NOT_UNDOABLE[lang], reading=reading)
+        if cu.loosens(b, restored):
+            if not confirmed:
+                ask(b, 'undo_change', n, dict(field='undo', op='set', value=rec['id']))
+                return self._question(b, n, conversation, reading)
+            return Plan(SEARCH, 'search', restored, n, text=None, reading=reading)   # a looser list: search again
+        if rec['field'] in ('use', 'preferences', 'liked', 'order', 'target_usd'):
+            return Plan(QUICK, 'reply', restored, n, reply=cu.UNDONE[lang].format(got_it=cu.got_it(restored)),
+                        reading=reading)
+        return self._refine_or_search(conversation, restored, n, None, reading)   # stricter: re-check the cards
 
     def _question(self, b: Brief, n: int, conversation: dict, reading=None) -> Plan:
         return Plan(QUICK, 'ask', b, n, reply=question_text(b, conversation), reading=reading)
@@ -720,6 +756,23 @@ class ScoutTurns:
         if run is not None:
             out['run'] = run
         return out
+
+
+def with_changes(conversation: dict, out: dict, turn: int) -> dict:
+    """Add to the turn's first Scout message each change the list took in this turn, with its undo action, and the
+    "Got it" line: what the list now holds, from its chips (#587 task 4.1b, revision row 9)."""
+    messages = out.get('messages') or []
+    if not messages:
+        return out
+    try:
+        before = Brief.from_dict(conversation.get('brief') or Brief().to_dict())
+        after = Brief.from_dict(out['brief'])
+    except (BriefError, KeyError, TypeError):
+        return out
+    offers = dict(conversation.get('offers') or {}, **(out.get('offers') or {}))
+    messages[0]['changes'] = cu.changes(before, after, turn, offers)
+    messages[0]['got_it'] = cu.got_it(after)
+    return out
 
 
 def final_card(oid: str, entry: dict, page: dict | None, lang: str) -> dict:
