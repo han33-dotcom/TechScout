@@ -29,6 +29,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal, InvalidOperation, ROUND_DOWN
+import hashlib
 import json
 import logging
 import os
@@ -61,6 +62,7 @@ MAX_SEARCHES = 8
 MAX_SHOP_REQUESTS = 600
 CONVERSATION_USD = Decimal('1.50')
 DAY_USD = Decimal('5')         # the whole page, per UTC day; the ledger stays the final guard
+CREATE_RESEND_SECONDS = 600   # a create resent after a lost reply is answered with the same conversation this long
 SEARCH_RESERVE_USD = Decimal('1.00')   # the turn cap: a search turn may spend up to this (ledger buyer job)
 # A search reserves what the conversation and the day have left, up to the turn cap, and the runner is told that
 # allowance (``Prepared.search_allowance_usd``) and stays within it. Below this, a search is refused: too little is left
@@ -129,9 +131,10 @@ class TurnFailed(RuntimeError):
     """A runner may raise this (from prepare or run) to state what the failed turn spent; any other exception leaves
     the turn's reservation uncertain."""
 
-    def __init__(self, message: str = 'turn failed', *, spend_usd: str | None = None):
+    def __init__(self, message: str = 'turn failed', *, spend_usd: str | None = None, shop_requests: int = 0):
         super().__init__(message)
         self.spend_usd = spend_usd
+        self.shop_requests = shop_requests if type(shop_requests) is int and shop_requests >= 0 else 0
 
 
 class NullRunner:
@@ -208,6 +211,7 @@ class DaySpend:
     def __init__(self, path: Path, clock: Callable[[], datetime]):
         self.path, self.clock = path, clock
         self.day, self.settled, self.uncertain = self._today(), Decimal('0'), Decimal('0')
+        self.inflight = Decimal('0')   # reservations of turns still running, whatever day they were made on
         try:
             data = json.loads(path.read_text(encoding='utf-8'))
             settled, uncertain = _dec(data.get('settled_usd')), _dec(data.get('uncertain_usd'))
@@ -224,9 +228,11 @@ class DaySpend:
         return self.clock().date().isoformat()
 
     def _roll(self) -> None:
+        """A new UTC day starts with the reservations still in flight: their spend is booked when they end, which is
+        now the new day, so they count against it from the start (review of #584: a search running at midnight)."""
         today = self._today()
         if today != self.day:
-            self.day, self.settled, self.uncertain = today, Decimal('0'), Decimal('0')
+            self.day, self.settled, self.uncertain = today, Decimal('0'), self.inflight
 
     def left(self) -> Decimal:
         self._roll()
@@ -264,21 +270,19 @@ class DaySpend:
         except StoreError:
             self.uncertain = before
             raise
+        self.inflight += amount
         return self.day
 
     def settle(self, day: str, reserved: Decimal, spent: Decimal | None) -> None:
-        """End a reservation: the actual spend replaces it, or it stays uncertain when the spend is unknown.
-        Spend from a reservation made on an earlier day is counted today."""
+        """End a reservation: the actual spend replaces it, or it stays uncertain (today) when the spend is unknown.
+        A reservation made on an earlier day was carried into today when the day changed, so it is ended the same
+        way."""
         self._roll()
+        self.inflight = max(Decimal('0'), self.inflight - reserved)
         if spent is None:
-            if day != self.day:
-                self.uncertain += reserved
-            else:
-                return
-        else:
-            if day == self.day:
-                self.uncertain = max(Decimal('0'), self.uncertain - reserved)
-            self.settled += spent
+            return
+        self.uncertain = max(Decimal('0'), self.uncertain - reserved)
+        self.settled += spent
         try:
             self._write()
         except StoreError as exc:   # the memory figure stays right; the next write tries again
@@ -448,7 +452,11 @@ class ConversationService:
         text = _clean_text(text)
         with self._lock:
             seen = self._created.get(client_id)
-            if seen is not None:
+            now = time.monotonic()
+            digest = hashlib.sha256(text.encode('utf-8')).hexdigest()
+            if seen is not None and seen[2] == digest and now - seen[3] < CREATE_RESEND_SECONDS:
+                # A resend after a lost reply: the same browser, the same words, moments later. Anyone else sending
+                # this client id gets a new conversation, never this one's key.
                 return dict(conversation=seen[0], key=seen[1], turn=1)
             self._check_capacity()
             try:
@@ -456,7 +464,7 @@ class ConversationService:
             except StoreError:
                 raise _Refused(503, DISK_REFUSED) from None
             self._accept(conv, text=text, action=None, client_id=client_id)
-            self._created[client_id] = (conv.id, key)
+            self._created[client_id] = (conv.id, key, digest, now)
             while len(self._created) > MAX_RECENT_CREATES:
                 self._created.pop(next(iter(self._created)))
             return dict(conversation=conv.id, key=key, turn=1)
@@ -608,7 +616,9 @@ class ConversationService:
         return True
 
     def _prepare(self, turn: _Turn) -> None:
-        if turn.cancelled.is_set():   # pragma: no cover - Stop removes a waiting turn from the queue itself
+        if turn.cancelled.is_set():
+            # Stop arrived after a worker took the turn but before it started: end it here, nothing was spent.
+            self._finish(turn, notice=STOPPED, spend=Decimal('0'))
             return
 
         def running(c: Conversation):
@@ -663,14 +673,11 @@ class ConversationService:
             if refusal is not None:
                 self._finish(turn, notice=refusal, spend=spend)
                 return
-            old_day = turn.day
 
         def queued(c: Conversation):
             c.status = 'queued'
             c.running = dict(c.running or {}, kind='search', reserved_usd=_mtext(reserve), day=day)
             c.counters['spend_uncertain_usd'] = _mtext(Decimal(c.counters['spend_uncertain_usd']) + extra)
-        if day != old_day:   # pragma: no cover - a turn crossing midnight: count the whole reservation today
-            self.day.settle(old_day, turn.reserved, None)
         turn.lane, turn.day, turn.reserved = 'search', day, reserve
         try:
             turn.prepared.search_allowance_usd = max(Decimal('0'), reserve - used)   # the runner stays within it
@@ -694,10 +701,12 @@ class ConversationService:
                 return
             self.emit(turn, dict(type='progress', kind='searching'))
         failed = SEARCH_FAILED if turn.lane == 'search' else QUICK_FAILED
+        turn.search_started = turn.lane == 'search'   # counts toward the search limit however it ends
         try:
             output = turn.prepared.run(lambda e: self.emit(turn, e), turn.cancelled.is_set)
         except Exception as exc:  # noqa: BLE001
             log.warning('run failed: %s', type(exc).__name__)
+            turn.failed_shop_requests = getattr(exc, 'shop_requests', 0) if isinstance(exc, TurnFailed) else 0
             self._finish(turn, notice=failed, spend=_dec(getattr(exc, 'spend_usd', None)))
             return
         checked, spend = _check_output(output)
@@ -763,6 +772,9 @@ class ConversationService:
                 else:
                     c.brief = dict(c.brief_done)
                     c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=notice, at=now))
+                    if getattr(turn, 'search_started', False):   # a failed or refused search still counts
+                        c.counters['searches'] += 1
+                        c.counters['shop_requests'] += getattr(turn, 'failed_shop_requests', 0)
                 uncertain = Decimal(c.counters['spend_uncertain_usd']) - turn.reserved
                 if spend is None:
                     uncertain += turn.reserved    # unknown spend stays uncertain: never zero
@@ -801,7 +813,7 @@ def _clean_text(text: str) -> str:
 def _check_action(conv: Conversation, action: dict) -> dict:
     """A click, checked before anything is queued: known type and keys, a known offer or chip, the open question."""
     try:
-        raw = json.dumps(action, ensure_ascii=False)
+        raw = json.dumps(action, ensure_ascii=False, allow_nan=False)   # NaN would make the state unreadable
         raw.encode('utf-8')
     except (TypeError, ValueError, UnicodeEncodeError, RecursionError):
         raise _Refused(422, 'invalid action') from None
@@ -860,7 +872,7 @@ def _check_output(output) -> tuple[dict | None, Decimal | None]:
             return None, spend
         if spend is None:
             return None, None
-        json.dumps([clean, offers], ensure_ascii=False).encode('utf-8')
+        json.dumps([clean, offers, brief], ensure_ascii=False, allow_nan=False).encode('utf-8')
     except (KeyError, TypeError, ValueError, BriefError, UnicodeEncodeError, RecursionError):
         return None, spend
     return dict(brief=brief, messages=clean, offers=offers, spend_usd=_mtext(spend), searched=searched,
@@ -871,7 +883,7 @@ def _check_event(event) -> dict | None:
     if not isinstance(event, dict):
         return None
     try:
-        if len(json.dumps(event, ensure_ascii=False).encode('utf-8')) > MAX_EVENT_BYTES:
+        if len(json.dumps(event, ensure_ascii=False, allow_nan=False).encode('utf-8')) > MAX_EVENT_BYTES:
             return None
     except (TypeError, ValueError, UnicodeEncodeError, RecursionError):
         return None

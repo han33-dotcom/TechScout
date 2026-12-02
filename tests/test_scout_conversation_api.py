@@ -521,7 +521,7 @@ class LimitTests(ApiCase):
         s = self.wait(cid, key)
         self.assertEqual(s['messages'][-1]['text'], api.SEARCH_FAILED)
         c = self.stored(cid).counters
-        self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd'], c['searches']), ('0.07', '0', 0))
+        self.assertEqual((c['spend_settled_usd'], c['spend_uncertain_usd'], c['searches']), ('0.07', '0', 1))   # a failed search still counts
         self.assertEqual((self.service.day.settled, self.service.day.uncertain), (Decimal('0.07'), Decimal('0')))
 
     def test_reservations_are_held_while_turns_run(self):
@@ -918,6 +918,65 @@ class MiddlewareTests(ApiCase):
         ok = guarded.get('/api/conversations', auth=('anyone', self.PASSCODE))
         self.assertEqual(ok.status_code, 200)
         self.assertEqual(ok.headers['cache-control'], 'no-store')
+
+
+class ReviewFindingsTests(ApiCase):
+    """Confirmed findings of the adversarial review of the API, one test each."""
+
+    def test_a_reservation_running_at_midnight_counts_against_the_new_day(self):
+        clock = Clock(datetime(2026, 12, 3, 23, 58, tzinfo=timezone.utc))
+        day = api.DaySpend(self.root / 'day.json', clock)
+        old = day.reserve(Decimal('1.00'))
+        clock.t = datetime(2026, 12, 4, 0, 1, tzinfo=timezone.utc)
+        self.assertEqual(day.left(), Decimal('4.00'))   # the search still running is counted today
+        for _ in range(4):
+            day.reserve(Decimal('1.00'))
+        self.assertEqual(day.left(), Decimal('0'))
+        day.settle(old, Decimal('1.00'), Decimal('1.00'))
+        self.assertLessEqual(day.settled + day.uncertain, api.DAY_USD)
+
+    def test_stop_just_after_a_worker_took_the_turn_ends_it(self):
+        with TemporaryDirectory() as d:
+            svc = api.ConversationService(ConversationStore(Path(d) / 'c', clock=Clock()), FakeRunner())
+            r = svc.create('I want a laptop under $1000', 'c1')
+            turn = svc._next(svc._quick)
+            svc.stop(r['conversation'], r['key'], 1)
+            svc._prepare(turn)
+            self.assertNotIn(r['conversation'], svc._active)
+            self.assertEqual(svc.day.left(), api.DAY_USD)   # nothing was spent: the reservation is released
+            conv = svc.store.get(r['conversation'])
+            self.assertEqual(conv.status, 'idle')
+            svc.message(r['conversation'], r['key'], api.MessageBody(text='hello', client_id='c2', expects=conv.version))
+
+    def test_a_failed_search_still_counts_toward_the_search_limit(self):
+        self.runner.add(Step('search', run_error=api.TurnFailed('timeout', spend_usd='0.05', shop_requests=40)))
+        cid, key = self.start()
+        self.wait(cid, key)
+        c = self.stored(cid).counters
+        self.assertEqual((c['searches'], c['shop_requests']), (1, 40))
+
+    def test_values_that_are_not_json_numbers_are_refused_everywhere(self):
+        self.runner.add(Step(offers={'o1': {'number': 1, 'state': 'current', 'offer': {'price': float('nan')}}},
+                             emits=[dict(type='offer', id='o1', entry={'price': float('inf')})]))
+        cid, key = self.start()
+        s = self.wait(cid, key)
+        self.assertEqual(self.client.get(f'/api/conversations/{cid}', headers={api.KEY_HEADER: key}).status_code, 200)
+        self.assertEqual(s['offers'], {})
+        raw = '{"client_id": "n1", "expects": %d, "action": {"type": "remove_chip", "key": NaN}}' % s['version']
+        r = self.client.post(f'/api/conversations/{cid}/messages', content=raw,
+                             headers={**SAME, api.KEY_HEADER: key, 'content-type': 'application/json'})
+        self.assertEqual(r.status_code, 422)
+        self.assertEqual(self.client.get(f'/api/conversations/{cid}', headers={api.KEY_HEADER: key}).status_code, 200)
+
+    def test_a_create_with_someone_elses_client_id_never_returns_their_key(self):
+        r1 = self.client.post('/api/conversations', json=dict(text='laptop under $900', client_id='victim-1'),
+                              headers=SAME).json()
+        same = self.client.post('/api/conversations', json=dict(text='laptop under $900', client_id='victim-1'),
+                                headers=SAME).json()
+        self.assertEqual(same['key'], r1['key'])   # a resend after a lost reply is still free
+        other = self.client.post('/api/conversations', json=dict(text='attacker text', client_id='victim-1'),
+                                 headers=SAME).json()
+        self.assertNotEqual((other['conversation'], other['key']), (r1['conversation'], r1['key']))
 
 
 if __name__ == '__main__':
