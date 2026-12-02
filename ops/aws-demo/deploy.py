@@ -26,6 +26,8 @@ PREFIX = '/techscout-demo/'
 ALLOWED = {
     'OPENROUTER_API_KEY', 'TECHSCOUT_INFERENCE_JSON', 'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT',
     'TECHSCOUT_CATALOG_URL', 'TECHSCOUT_DEMO_PASSCODE', 'TECHSCOUT_CATALOG_MAX_AGE_HOURS',
+    # The team console (docs/admin-console.md): all three or none.
+    'TECHSCOUT_ADMIN_LOGINS', 'TECHSCOUT_GITHUB_APP_CLIENT_ID', 'TECHSCOUT_GITHUB_APP_CLIENT_SECRET',
 }
 # Without the ledger login every search is refused (fail-closed); a deploy without it only proves the page.
 LEDGER = {'TECHSCOUT_ACCOUNTING_URL', 'TECHSCOUT_ACCOUNTING_PROJECT'}

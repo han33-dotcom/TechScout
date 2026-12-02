@@ -170,7 +170,8 @@ def build_runner(design: str, providers: dict, *, budget_factory=ledger_budget, 
 def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, team_budget_factory=team_budget,
                agent_factory=None, web_factory=None, runs_dir=RUNS,
                allowed_hosts=(f'{HOST}:{PORT}', f'localhost:{PORT}'), public_origin: str | None = None,
-               passcode: str | None = None, refresh_catalog: bool = False, catalog_factory=None) -> FastAPI:
+               passcode: str | None = None, refresh_catalog: bool = False, catalog_factory=None,
+               admin=None, admin_github=None, admin_sessions=None, admin_sources: dict | None = None) -> FastAPI:
     """provider: the design A model provider; providers: providers by role ('loop' for design A, 'planner'
     and 'verifier' for design C). Missing ones are made on first use. Tests may pass agent_factory (a
     runner for every design) or web_factory (a (web, search) pair for each run).
@@ -178,7 +179,9 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     public_origin: the https origin a hosted page is served from; its host joins allowed_hosts.
     passcode: when set, every request needs it as the HTTP Basic password (any user name).
     refresh_catalog: fetch the latest catalogue snapshot at start-up and check it before each search
-    (catalog_factory makes the ShopSearch that fetches; tests pass a fake)."""
+    (catalog_factory makes the ShopSearch that fetches; tests pass a fake).
+    admin: an admin.AdminConfig adds the team console at /admin (app/scout/admin.py); None leaves it out.
+    Tests pass admin_github (the GitHub calls), admin_sessions and admin_sources (the console's data)."""
     app = FastAPI(title='TechScout scout', docs_url=None, redoc_url=None, openapi_url=None)
     runs: dict[str, dict] = {}
     lock = threading.Lock()
@@ -278,8 +281,9 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         response = await call_next(request)
         response.headers['Cache-Control'] = 'no-store'
         response.headers['X-Content-Type-Options'] = 'nosniff'
-        response.headers['Content-Security-Policy'] = ("default-src 'self'; script-src 'unsafe-inline'; "
-                                                       "style-src 'unsafe-inline'; img-src 'self' data:")
+        if 'content-security-policy' not in response.headers:   # the console sets its own, stricter one
+            response.headers['Content-Security-Policy'] = ("default-src 'self'; script-src 'unsafe-inline'; "
+                                                           "style-src 'unsafe-inline'; img-src 'self' data:")
         return response
 
     def start_up():
@@ -323,7 +327,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                 raise HTTPException(422, 'This conversation is too long for one search; start a new search.')
             run_id = f'scout-{time.strftime("%Y%m%dT%H%M%S", time.gmtime())}-{uuid.uuid4().hex[:6]}'
             runs[run_id] = dict(status='queued', events=[], result=None, error=None, design=design, turns=turns,
-                                follows=body.follows)
+                                follows=body.follows, started=time.time())
         request = dict(text=request_text, run_id=run_id, design=design,
                        **({'follows': body.follows} if body.follows else {}))
         pool.submit(work, run_id, request)
@@ -397,6 +401,41 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         return dict(status=record['status'], events=record['events'][-60:], result=record['result'],
                     error=record['error'], design=record['design'], turns=record['turns'], follows=record['follows'])
 
+    if admin is not None:
+        from app.scout import admin as console
+        started_at = time.time()
+
+        def server_status() -> dict:
+            """Settings present (never their values), the catalogue check and whether a search is running."""
+            catalog = state.get('catalog') or {}
+            with lock:
+                busy = any(r['status'] in ('queued', 'running') for r in runs.values())
+            return dict(started_at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(started_at)), busy=busy,
+                        provider_configured=bool(os.environ.get('OPENROUTER_API_KEY', '').strip()),
+                        ledger_configured=bool(os.environ.get('TECHSCOUT_ACCOUNTING_URL', '').strip()),
+                        catalog_configured=bool(os.environ.get(CATALOG_URL_ENV, '').strip()),
+                        shops_source=shop_dir.source(),
+                        catalog={k: catalog[k] for k in ('action', 'run_id', 'pinned', 'reason', 'error',
+                                                         'directory_error') if k in catalog})
+
+        def recent_runs() -> list[dict]:
+            """This server's searches (running or finished) and saved runs, newest first, once per run id."""
+            with lock:
+                live = [dict(run_id=k, source='this server', when=time.strftime(
+                            '%Y-%m-%dT%H:%M:%SZ', time.gmtime(r.get('started', started_at))),
+                             design=r['design'], text=buyer_text(r['turns']), status=r['status'], error=r['error'],
+                             result=r['result']) for k, r in runs.items()]
+            seen = {r['run_id'] for r in live}
+            saved = [dict(run_id=r['run_id'], source='saved', when=time.strftime('%Y-%m-%dT%H:%M:%SZ',
+                                                                              time.gmtime(r['when'])),
+                          design=None, text=r['text'], status='done', error=None, result=r['data'])
+                     for r in saved_index() if r['run_id'] not in seen]
+            return sorted(live + saved, key=lambda r: r['when'], reverse=True)
+
+        console.install(app, admin, console.AdminData(server_status=server_status, recent_runs=recent_runs,
+                                                       **(admin_sources or {})),
+                        github=admin_github, sessions=admin_sessions)
+
     return app
 
 
@@ -451,10 +490,13 @@ def settings(environ=os.environ) -> dict:
         raise SystemExit(f'Refusing to listen on {host} without {PASSCODE_ENV}: every search spends money')
     if not is_loopback(host) and origin is None:
         raise SystemExit(f'Set {ORIGIN_ENV} to the public https origin when listening on {host}')
-    return dict(host=host, port=port, passcode=passcode,
-                public_origin=public_origin_parts(origin) if origin else None,
+    from app.scout.admin import admin_settings
+    public_origin = public_origin_parts(origin) if origin else None
+    return dict(host=host, port=port, passcode=passcode, public_origin=public_origin,
                 allowed_hosts=(f'{HOST}:{port}', f'localhost:{port}'),
-                refresh_catalog=bool(environ.get(CATALOG_URL_ENV, '').strip()))
+                refresh_catalog=bool(environ.get(CATALOG_URL_ENV, '').strip()),
+                admin=admin_settings(environ, origin=public_origin or f'http://{HOST}:{port}',
+                                     loopback=is_loopback(host)))
 
 
 def main():

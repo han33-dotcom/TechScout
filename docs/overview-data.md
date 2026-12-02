@@ -286,10 +286,9 @@ Without the ledger (no setting, no connection, another campaign in the database)
 
 ## Deliberately left out
 
-- **The screens.** No FastAPI route, React page or scout wiring. The screens are #315's step; the scout is not
-  wired into the app until the team decides (AGENTS.md).
-- **Decisions.** No approve, reject, merge, label or comment action. The view links to the issue or pull
-  request where the team decides.
+- **The screens and decisions.** This module has none. The [team console](admin-console.md) (`/admin` on the
+  demo server) shows these views and sends approve, reject or block through the Shop decision workflow as the
+  signed-in member; this module stays read-only.
 - **Database health and model credits.** Not rebuilt: `dashboards` links to the Neon console and OpenRouter.
 - **Scheduling.** Every call is one fresh read. There is no cache, no polling and no recurring job.
 - **History beyond 7 days.** The catalogue database prunes older runs (pinned runs aside), so `--days` goes up

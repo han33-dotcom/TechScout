@@ -34,6 +34,7 @@ a{color:var(--blue)}
 .new svg,.nav svg{width:17px;height:17px;flex:none}
 .side-nav{display:grid;gap:4px}
 .nav{display:flex;align-items:center;gap:11px;padding:10px 12px;min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--muted);text-align:left}
+a.nav{text-decoration:none}
 .nav[aria-current=page]{background:var(--surface);color:var(--text);font-weight:650;box-shadow:0 1px 3px #0000000c}
 .nav-label{color:var(--muted);margin:0 9px 8px;font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase}
 .recent-label{margin-top:21px}
@@ -154,6 +155,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 <symbol id="i-offers" viewBox="0 0 24 24"><path d="m20 13-7 7a2 2 0 0 1-3 0l-7-7V3h10l7 7a2 2 0 0 1 0 3Z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
 <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></symbol>
 <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" stroke-width="2"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
@@ -180,6 +182,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 <button class="nav" type="button" data-page="offers"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-offers"/></svg>Offers</button>
 <button class="nav" type="button" data-page="history"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-history"/></svg>History</button>
 <button class="nav" type="button" data-page="settings"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><use href="#i-settings"/></svg>Settings</button>
+<a class="nav" id="team-link" href="/admin" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><use href="#i-shield"/></svg>Team console</a>
 </nav>
 <h2 class="nav-label recent-label">Recent searches</h2>
 <div id="recent"><span class="recent">No searches yet</span></div>
@@ -256,6 +259,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 <div class="settings-row"><span><strong>Shops</strong><small>Lebanese shops in TechScout's directory. You buy on the shop's own site.</small></span><span>Lebanon</span></div>
 <div class="settings-row"><span><strong>Products</strong><small>Phones, laptops, tablets, monitors, and headphones and earbuds</small></span><span>5 categories</span></div>
 <div class="settings-row"><span><strong>Account</strong><small>The demo keeps no account; finished searches are kept on the server for replay</small></span><span>Guest</span></div>
+<div class="settings-row" id="team-row" hidden><span><strong>Team console</strong><small>For the TechScout team: shops to review, health, searches and spend. GitHub sign-in.</small></span><a href="/admin">Open</a></div>
 </section>
 </div>
 <div class="chat-bottom" id="chat-bottom" hidden>
@@ -293,6 +297,10 @@ function applyTheme(t){if(t==='light'||t==='dark')document.documentElement.datas
 function setTheme(t){applyTheme(t);try{localStorage.setItem('techscout-theme',t)}catch(e){}}
 let theme='system';try{theme=localStorage.getItem('techscout-theme')||'system'}catch(e){}
 if(theme!=='light'&&theme!=='dark')theme='system';applyTheme(theme);
+// The team console marks a browser after a team member signs in there (app/scout/admin.py). Only those browsers
+// show its link; the sign-in, not this marker, decides who gets in.
+let team=false;try{team=localStorage.getItem('techscout-team')==='1'}catch(e){}
+if(team){$('team-link').hidden=false;$('team-row').hidden=false}
 $('theme').addEventListener('change',()=>setTheme($('theme').value));
 $('theme-toggle').addEventListener('click',()=>setTheme(isDark($('theme').value)?'light':'dark'));
 dark.addEventListener('change',()=>applyTheme($('theme').value));
