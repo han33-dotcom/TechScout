@@ -596,7 +596,9 @@ class ScoutTurns:
             return Plan(QUICK, 'reply', b, n, reply=REPLIES['thanks'][lang], reading=reading)
         if intent == 'ask_offers' and conversation.get('offers'):
             return self._answer(conversation, b, n, text, references, reading)
-        if intent in ('feedback', 'reply') and out.applied and not any(
+        # Section 1 row 6: a rejection, a sort or a stricter limit ("make it $960 instead", read as a need) refines
+        # the cards already checked; a new product, model, use, need or wish searches.
+        if intent in ('feedback', 'reply', 'need') and out.applied and not any(
                 c.field in ('subject', 'exact_model', 'use', 'requirements', 'preferences') for c in out.applied):
             return self._refine_or_search(conversation, b, n, text, reading)
         if out.answered == 'no':
@@ -930,6 +932,18 @@ def with_changes(conversation: dict, out: dict, turn: int) -> dict:
     except (BriefError, KeyError, TypeError):
         return out
     offers = dict(conversation.get('offers') or {}, **(out.get('offers') or {}))
+    # A card the list rejects is shown as rejected, whatever state it had (a rejection applied without a search left
+    # it 'current'); a card whose rejection was undone is 'earlier': it is shown again only after a re-check.
+    marked = {}
+    for oid, e in offers.items():
+        rejected = card_rejected(after, oid, dict(e, state=None), dict(conversation, offers=offers))
+        if rejected and e.get('state') != 'rejected':
+            marked[oid] = dict(e, state='rejected')
+        elif not rejected and e.get('state') == 'rejected':
+            marked[oid] = dict(e, state='earlier')
+    if marked:
+        out['offers'] = dict(out.get('offers') or {}, **marked)
+        offers.update(marked)
     messages[0]['changes'] = cu.changes(before, after, turn, offers)
     messages[0]['got_it'] = cu.got_it(after)
     return out
