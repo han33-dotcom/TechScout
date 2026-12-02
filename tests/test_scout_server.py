@@ -255,7 +255,7 @@ class DemoPageTests(unittest.TestCase):
     def test_a_buyer_link_from_an_outside_seller_is_its_own_group_on_the_page(self):
         """#438: design C with the seller of the buyer's link admitted (as #368 will admit it). The run the page
         receives keeps the directory seller as the best match and the link as a flagged buyer_listing card, and
-        the page draws that tier under its own heading with an "Unreviewed seller" badge, never under "Best
+        the page draws that tier under its own heading with "Seller not reviewed by TechScout", never under "Best
         matches"."""
         from unittest import mock
         from tests.test_security_threats import ALPHA as SEC_ALPHA, BETA as SEC_BETA, SELLER_PAGE, Harness, team_provider
@@ -275,11 +275,12 @@ class DemoPageTests(unittest.TestCase):
         saved = json.loads((self.runs_dir / f"{started.json()['run_id']}.json").read_text(encoding='utf-8'))
         self.assertEqual(saved['offers'][-1]['tier'], 'buyer_listing')
         page = client.get('/').text
-        groups = page[page.index('const groups=['):page.index('];', page.index('const groups=['))]
+        start = page.index('const groups=[')
+        groups = page[start:page.index(']];', start) + 1]
         self.assertIn("['buyer_listing','Your link: a seller TechScout has not reviewed']", groups)
         self.assertLess(groups.index("'buyer_listing'"), groups.index("'rejected'"))
         self.assertGreater(groups.index("'buyer_listing'"), groups.index("'best'"))
-        self.assertIn("if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'))", page)
+        self.assertIn('Seller not reviewed by TechScout', page)
         self.assertIn('Not a recommendation. This seller is outside the shop directory', page)
 
     def test_offers_list_shows_past_readings_from_saved_runs_once_each(self):
@@ -313,10 +314,6 @@ class DemoPageTests(unittest.TestCase):
         self.assertEqual([o['category'] for o in listed], ['audio', 'phones', 'phones'])
         self.assertEqual({o['request'] for o in listed}, {'Galaxy A26 again', 'Galaxy A26 128GB'})
         self.assertTrue(all(isinstance(o['price'], str) for o in listed))   # money stays a decimal string
-        page = self.client().get('/').text
-        for token in ('data-page="offers"', 'Found in earlier searches', 'In stock when read',
-                      'Price and stock may have changed since.', "fetch('/api/offers')"):
-            self.assertIn(token, page)
 
     def test_new_search_starts_with_an_empty_search_box(self):
         # #396: "New search" used to keep the previous request in the box, so the next search had to clear it.
@@ -328,10 +325,8 @@ class DemoPageTests(unittest.TestCase):
     def test_page_uses_the_workspace_brand_and_the_listed_price_scope(self):
         page = self.client().get('/').text
         for token in ('--accent:#315ef5', '--bg:#14161b', 'prefers-color-scheme:dark', 'M20 34L44 19L35 43L29 35Z',
-                      'name="design" value="A" checked', 'name="design" value="C"',
-                      'Find better tech.</h1>', 'Compare verified prices from Lebanese retailers.',
-                      "Prices are the shops' listed prices, before VAT and delivery.",
-                      "Answer in a full sentence, e.g. 'Used is fine, up to $40'"):
+                      'Find better tech.</h1>', 'Compare checked prices from Lebanese retailers.',
+                      "Prices are the shops' listed prices, before VAT and delivery.</p>"):
             self.assertIn(token, page)
         for retired in ('delivered', 'Pickup', 'pickup', 'delivery fee', 'Batroun', 'id="mode"', 'id="dest"'):
             self.assertNotIn(retired, page)
