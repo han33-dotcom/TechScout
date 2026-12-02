@@ -59,7 +59,9 @@ Use the virtual-environment Python.
 1. **Secrets** (first time, and whenever one changes). Write a file **outside the repository**, for example
    `C:\Users\<you>\techscout-demo.secrets`, with one `NAME=value` per line:
    `OPENROUTER_API_KEY`, `TECHSCOUT_DEMO_PASSCODE`, `TECHSCOUT_ACCOUNTING_URL`,
-   `TECHSCOUT_ACCOUNTING_PROJECT`, `TECHSCOUT_CATALOG_URL` and `TECHSCOUT_INFERENCE_JSON`. A value written as
+   `TECHSCOUT_ACCOUNTING_PROJECT`, `TECHSCOUT_CATALOG_URL` and `TECHSCOUT_INFERENCE_JSON`, and for the
+   [team console](admin-console.md) `TECHSCOUT_ADMIN_LOGINS`, `TECHSCOUT_GITHUB_APP_CLIENT_ID` and
+   `TECHSCOUT_GITHUB_APP_CLIENT_SECRET` (all three or none). A value written as
    `@inference.json` is read from that file next to it. The demo's `inference.json` uses the graded
    route from `acceptance/scout/eval-289/run-lock.json` (`openai/gpt-6.2-sol`, effort `medium`); because
    effort is set, `route.supported_parameters` must include `reasoning`, or every model call returns

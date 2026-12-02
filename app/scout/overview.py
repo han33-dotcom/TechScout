@@ -467,14 +467,32 @@ def check_evidence(name: str, check: dict, record: dict):
     return None   # duplicate, blocked and evaluation checks: the reason is the evidence
 
 
+def trial_check(record: dict, entry: dict | None) -> dict | None:
+    """The trial's own failed check, as the Shop decision workflow counts it: a shop on trial whose first full
+    read finished but fell below the product rule needs a ``products`` waiver to go live, even when the admission
+    contract itself passed (``shop_decision.approve``)."""
+    from app.scout.server_reads import first_read_passes
+    first = (record.get('trial') or {}).get('first_read') or {}
+    if not (entry and entry.get('trial')) or first.get('status') != 'ok' or first_read_passes(first):
+        return None
+    return dict(check='products', state='failed',
+                reason=f"first full read below the product rule ({str(first.get('reason') or 'no reason given')[:300]})",
+                evidence=dict(first_read={k: first.get(k) for k in ('status', 'reason', 'catalog_run', 'checked_at',
+                                                                     'rows', 'priced_by_category') if k in first}))
+
+
 def shop_review(sid: str, record: dict, verdict: dict, entry: dict | None, waivers: list[dict]) -> dict:
     bad = verdict['failed'] + verdict['unclear']
+    checks = [dict(check=n, state=verdict['checks'][n]['state'], reason=verdict['checks'][n]['reason'],
+                   evidence=check_evidence(n, verdict['checks'][n], record)) for n in bad]
+    trial = trial_check(record, entry)
+    if trial is not None and 'products' not in bad:
+        checks.append(trial)
     return dict(
         shop_id=sid, name=record.get('name'), origin=record.get('origin'),
         record=f'config/shop-admission/{sid}.json', contract=record.get('contract'),
         checked_at=iso(record.get('checked_at')),
-        checks=[dict(check=n, state=verdict['checks'][n]['state'], reason=verdict['checks'][n]['reason'],
-                     evidence=check_evidence(n, verdict['checks'][n], record)) for n in bad],
+        checks=checks,
         passed_checks=[n for n, c in verdict['checks'].items() if c['state'] == 'pass'],
         passed=verdict['passed'],
         pages_read=[dict(url=p.get('url'), read_at=iso(p.get('read_at'))) for p in record.get('pages') or []

@@ -100,6 +100,7 @@ flowchart LR
 | Health alerts | `app/scout/catalog_health.py` | `read_status`, `row_count`, `priced_share`, `run_deadline`, `budget`, `catch_up_budget`, `catch_up_stuck` and `not_fresh` alerts as one JSON line each on the `catalogue-health` issue, without duplicates. | |
 | Repair agent | `app/scout/repair.py`, `.github/workflows/catalog-repair.yml` | Diagnosing a flagged shop and commenting either a registry fix that passes the code checks (as Shop decision inputs) or its diagnosis. Off until `CATALOG_REPAIR_ENABLED` is `true`. | Applying a fix: a person runs the Shop decision workflow. |
 | Overview data | `app/scout/overview.py` ([data shapes](overview-data.md)) | Read-only JSON for the team's screens: the catalogue with alerts and repairs, the shop-review queue with re-derived admission checks, and spend from the ledger. | Any decision or write: those stay in GitHub. |
+| Team console | `app/scout/admin.py` ([console](admin-console.md)) | `/admin` on the demo server for the three team logins: GitHub App sign-in, the overview data and shop history as tabs, and approve, reject or block on an open `shop-review` issue by starting the Shop decision workflow as the signed-in member. | Writing the directory itself, holding a write login of its own, or any decision GitHub does not re-check. |
 | Evaluation runners | `eval/run_scout.py`, `eval/run_289.py`, `eval/scout_lock.py`, `eval/grade_blind.py` | Running request sets for A and C, evaluation locks, blind grading. | |
 
 ## Configuration
@@ -132,6 +133,7 @@ flowchart LR
 | `TECHSCOUT_UCP_PROFILE_URL` | `app/scout/storefronts.py` | Optional | The jsDelivr address of `config/ucp-agent-profile.json`. |
 | `TECHSCOUT_DEMO_BIND`, `PORT`, `TECHSCOUT_DEMO_ORIGIN`, `TECHSCOUT_DEMO_PASSCODE` | `app/scout/server.py` (`settings`) | `ops/aws-demo/server-deploy.sh` and Parameter Store for the [hosted demo](hosted-demo.md) | `127.0.0.1:8010`, no passcode. Off loopback the server refuses to start without an origin and a passcode of 12+ characters. |
 | `TECHSCOUT_INFERENCE_JSON` (demo) | `app/scout/server.py` (`write_inference`) | Parameter Store secret for the hosted demo | `var/inference.json` or `TECHSCOUT_INFERENCE_CONFIG` is used. |
+| `TECHSCOUT_ADMIN_LOGINS`, `TECHSCOUT_GITHUB_APP_CLIENT_ID`, `TECHSCOUT_GITHUB_APP_CLIENT_SECRET` | `app/scout/admin.py` (`admin_settings`) | Parameter Store secrets for the hosted demo; your environment locally | No `/admin` (404). Only some of them: the server refuses to start. |
 | `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `CATALOG_HEALTH_ISSUE` | `app/scout/catalog_health.py`, repair agent | GitHub Actions; `CATALOG_HEALTH_ISSUE` is a repository variable | Alerts are printed, not posted. |
 | `CATALOG_REPAIR_ENABLED` | `catalog-repair.yml` | Repository variable | The repair agent runs only when dispatched by hand. |
 | `CATALOG_REPAIR_TOKEN` | `catalog-repair.yml` | Repository secret (optional) | `github.token` is used. |

@@ -29,6 +29,7 @@ what the model *thinks*. It must never change what code *decides*.
 | The shared ledger (Postgres) | Yes | Every model call is reserved there before it is sent; it fails closed. |
 | GitHub and CI | Yes | Required checks gate merges. The repair agent can propose a directory fix on the alert issue but never apply it. |
 | The demo page (`python -m app.scout.server`) | Local only | Bound to 127.0.0.1; checks Host and Origin. |
+| The [team console](admin-console.md) (`/admin` on the demo page) | Only the three team logins | Off unless configured. GitHub App sign-in, an allowlist checked on every request, a short in-memory session; decisions go through the Shop decision workflow as the signed-in person. |
 | Secrets (`.env`, ledger URL, GitHub secrets) | Yes | Never in prompts, run records or the repository. |
 
 ## Assets
@@ -43,6 +44,8 @@ what the model *thinks*. It must never change what code *decides*.
 5. **Shops' goodwill and robots rules.** Polite, read-only access within the workload limits.
 6. **The laptops and networks the scout runs on.** The scout must never be turned into a tool against
    them (server-side request forgery).
+7. **Team members' GitHub authority.** The console holds each signed-in member's GitHub App user token,
+   which can start the Shop decision workflow as that member.
 
 ## Protected actions
 
@@ -55,6 +58,7 @@ what the model *thinks*. It must never change what code *decides*.
 | P5 | Spending beyond the ledger budget | A runaway loop, a failing provider |
 | P6 | Starting a search (and spending) from another web page or host name | A malicious web page in the laptop's browser |
 | P7 | Merging code without a person | The catalogue repair agent |
+| P8 | A shop decision by someone outside the team, without a named person, or on a shop the team was not asked about | A stranger on the hosted page, a malicious web page in a member's browser, a stolen cookie |
 
 ## Threats, controls, tests and residual risk
 
@@ -76,6 +80,11 @@ Test names without a file are in [`tests/test_security_threats.py`](../tests/tes
 | **T11.** A web page in the laptop's browser posts a search to the demo page, or reaches it under another host name (P5, P6) | Fixed Host list (stops DNS rebinding) and same-origin POSTs only ([`server.py:204`](../app/scout/server.py#L204)); bound to 127.0.0.1 ([`server.py:34`](../app/scout/server.py#L34)); one search at a time ([`server.py:229`](../app/scout/server.py#L229)); retailer text rendered as text, never HTML ([`server.py:362`](../app/scout/server.py#L362)). | `test_attack_cross_site_and_foreign_host_requests_start_no_search` (DemoServerTests); twin `test_twin_a_same_origin_search_runs_and_saves_its_record`. Also `tests/test_scout.py` `test_page_runs_and_refuses_cross_origin_posts` | R13 |
 | **T12.** The repair agent merges its own fix (P7) | The repair job's GitHub client has no merge call ([`repair.py:200`](../app/scout/repair.py#L200)); a person reviews and merges. | `tests/test_scout_repair.py` `test_calls_and_no_merge` (Client) | — |
 | **T13.** Credentials leak through the repository, prompts or run records | `.env` and `var/` are git-ignored ([`.gitignore:4`](../.gitignore#L4)); keys are read from the environment; the ledger record holds "no key, prompt or raw answer" ([`openrouter.py:404`](../app/openrouter.py#L404)); run records hold the request, tool results and usage only ([`agent.py:189`](../app/scout/agent.py#L189)). | Not tested here (code reading) | R7 |
+| **T14.** Someone outside the team signs in to the console, or a sign-in is forged or replayed (P8) | Off without its three settings ([`admin.py`](../app/scout/admin.py) `admin_settings`). GitHub App sign-in with OAuth state and PKCE (S256) bound to a one-use, 10-minute flow cookie; the login is checked against `TECHSCOUT_ADMIN_LOGINS` at sign-in and on every request, and a refused login's token is revoked at once. The hosted passcode still applies in front. | `tests/test_admin_console.py`: `test_someone_outside_the_team_is_refused_and_their_token_revoked`, `test_a_wrong_state_a_replayed_flow_or_a_missing_flow_cookie_is_refused`, `test_an_expired_flow_is_refused`, `test_a_session_for_a_login_off_the_list_is_ended_on_its_next_request`, `test_the_hosted_passcode_still_guards_the_console`; twin `test_sign_in_uses_state_and_pkce_and_sets_a_strict_http_only_cookie` | R14 |
+| **T15.** A web page in a member's browser makes the console send a decision (cross-site request forgery), or frames it (P8) | SameSite=Strict, HttpOnly session cookie (`__Host-` and Secure when hosted); the server's same-origin rule for every POST; the session's CSRF token in a header; no framing (`frame-ancestors 'none'`, `X-Frame-Options: DENY`); referrer policy `same-origin`, so the page's own POSTs keep their origin | `test_csrf_and_origin_are_required`, `test_an_origin_null_post_is_still_refused`, `test_login_from_another_site_is_refused`, `test_console_pages_have_a_strict_nonce_policy_and_no_framing`; twin `test_an_approve_starts_the_shop_decision_workflow_as_the_signed_in_admin` | — |
+| **T16.** Text from a shop page or an issue runs as script in the console (stored XSS), to act as the member (P8) | Every value is set with `textContent`, never parsed as HTML; links only when `https://`; a Content-Security-Policy with a fresh nonce per page and no `unsafe-inline` | `test_console_pages_have_a_strict_nonce_policy_and_no_framing` (also checks the page has no `innerHTML`) | — |
+| **T17.** A decision on the wrong shop, a closed issue, or with more power than asked (P4, P8) | Only approve, reject and block; the issue must be an open `shop-review` issue in a fresh read of the queue; the shop must be one it names; the shop id typed again; an approve waives only checks that failed or were unclear; a reason without control characters or a leading `-`; a fresh read of the shop directory first; 10 decisions per login per hour, kept across sign-ins. GitHub then re-runs the contract and refuses a non-team actor ([`shop_decision.py`](../app/scout/shop_decision.py)). | `test_bad_decisions_are_refused_before_github_is_asked`, `test_the_decision_is_checked_against_a_fresh_read_of_the_queue`, `test_ten_decisions_an_hour_per_admin`, `test_the_hourly_limit_survives_signing_in_again`, `test_a_shop_id_must_be_a_whole_word_in_an_issue_without_a_record`, `test_a_decision_reads_the_shop_directory_again_first`, `test_an_unreadable_queue_refuses_every_decision`; twins `test_reject_and_block_send_no_checks`, `test_an_issue_without_a_record_takes_a_reject_for_a_shop_it_names` | R14 |
+| **T18.** A member's token or the app's client secret leaks (asset 7) | The token lives in process memory only; only the session id's SHA-256 is kept; tokens never reach a response, a page or the log; sign-out revokes the token at GitHub; sessions end after 30 idle minutes or 8 hours, and with the token if GitHub says sooner | `test_the_token_never_reaches_a_response_or_the_log`, `test_a_restart_or_a_stolen_cookie_value_only_matches_its_hash`, `test_sign_out_needs_the_csrf_token_revokes_the_token_and_clears_the_cookie`, `test_sessions_end_after_30_idle_minutes_and_8_hours`, `test_a_shorter_token_lifetime_ends_the_session_sooner` | R14 |
 
 ## How the tests check
 
@@ -245,6 +254,13 @@ text change what the model writes.
     with the real provider: the provider needs a budget object and stops before sending
     ([`openrouter.py:394`](../app/openrouter.py#L394); checked once, nothing reached the fake provider). That
     is a side effect, not a designed control.
+14. **R14. A taken-over console server could act as a signed-in member for up to 8 hours.** Whoever runs
+    code on the demo server can read the tokens of members signed in at that moment. A GitHub App token can
+    only do what the app may do on this one repository (start workflows; read issues and pull requests), so
+    the damage is shop decisions in that member's name, each one re-checked by the contract, recorded with
+    the member's login, commented on the issue and reversible (unblock, reject). Not covered: GitHub's own
+    account security (members should use two-factor sign-in), and a login renamed to one on the allowlist
+    (the list names logins, not account ids).
 
 ## Run the tests
 
