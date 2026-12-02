@@ -16,19 +16,22 @@ both ways.
 items were written without consulting a shop, the catalogue or Scout, and without reading earlier evaluation requests.
 So overlap with those is possible and unchecked. Facts such as a model's storage sizes come from the writer's
 knowledge; none was looked up. No item is a pasted product link, because links can't be fixed in advance without reading
-shops. An AI assistant wrote the items; Hasan checks the Arabic and Arabizi ones.
+shops. An AI assistant wrote the items; Hasan checked the 14
+Arabic and Arabizi ones on 2 Dec 2026 and changed none.
 
 ## 1. Arms
 
 | Arm | Product and model | Effort | Singles | Cards |
 |---|---|---|---|---|
 | `scout` | TechScout, `openai/gpt-6.2-sol`, at the commit pinned when the runs start | medium, as deployed | 20 × 3 runs | 15 |
-| `chatgpt_strongest` | ChatGPT, GPT-6.2 Astra (**proposed, not confirmed**) | highest offered | 20 | 15 |
-| `claude_strongest` | Claude, Fable 5.2 (**proposed, not confirmed**) | highest offered | 20 | 15 |
+| `chatgpt_strongest` | ChatGPT, GPT-6.2 Astra | High | 20 | 15 |
+| `claude_strongest` | Claude, Fable 5.2 | High | 20 | 15 |
 | `control` | `openai/gpt-6.2-sol` with web search and no TechScout (#611) | medium | 20 | 15 |
-| `chatgpt_default` | ChatGPT, Default (label "6.2 Sol High") (**proposed, not confirmed**) | as shown | 20 | – |
-| `claude_default` | Claude, Opus 5.5 (**proposed, not confirmed**) | Medium | 20 | – |
+| `chatgpt_default` | ChatGPT, Default (label "6.2 Sol High") | as shown | 20 | – |
+| `claude_default` | Claude, Opus 5.5 | Medium | 20 | – |
 
+- Hasan read the model pickers on chatgpt.com and claude.ai on 2 Dec 2026, on Max plans, and chose these models and
+  efforts. "Strongest" is his choice from the pickers, at High effort, not at the highest effort a picker may offer.
 - ChatGPT and Claude run on their own websites, signed in. Every item starts in a new chat, with memory, custom
   instructions, projects and connectors off, web search on, and no Deep Research or agent mode. Each run records the
   exact model name and effort on screen, the plan and the UTC time. If a listed model is missing on the day, its arm
@@ -43,8 +46,10 @@ shops. An AI assistant wrote the items; Hasan checks the Arabic and Arabizi ones
 
 - Every arm gets the item's exact words and nothing more. Each opening names Lebanon.
 - The arms run an item within the same 60 minutes. Where that fails, the item stays and the gap in minutes is reported.
-- An error or an empty reply is resent once. A second failure, or no reply within 15 minutes of a turn, is "no answer":
+- An error or an empty reply is resent once. A second failure, or no reply within 10 minutes of a turn, is "no answer":
   a FAIL that stays in every denominator. Nothing else is rerun.
+  Scout (120 s a message) and the control (105 s a send, from the ledger; a slower send is an error) keep their own
+  shorter limits; the report says so, with how often each was reached.
 - The full transcript, sources and times are saved as shown, with UTC times.
 - **Repeats.** Scout runs every single three times. The two strongest run four singles, and Scout and the two strongest
   run four cards, three times. These were drawn with seed 610, per language, before any run ([manifest](manifest.json)).
@@ -99,7 +104,7 @@ judged at the seller named first. Only the first three count. **The same definit
 must hold:**
 
 1. **Right product:** the exact product and variant asked for, or every stated need met according to the opened page,
-   from a seller in Lebanon or one whose page states delivery to Lebanon. A pick the page says is out of stock is not
+   from a shop in Lebanon. Delivery is not considered for any product. A pick the page says is out of stock is not
    good. Unstated stock is allowed.
 2. **Within budget:** "under" and "up to" are hard limits on the listed price before VAT and delivery. "Around" allows
    up to 20% over.
@@ -193,12 +198,14 @@ Code computes every number. Graders never see the arm, and their marks are not e
 
 ## 9. Where Scout's runs happen
 
-**Recommended, for Hasan to decide:** not on the hosted page. Run the same server code at the deployed commit, with the
-same configuration and catalogue run, on Hasan's computer with a separate key that has its own limit.
+**Decided by Hasan on 2 Dec 2026:** not on the hosted page. The same server code at the deployed commit, with the same
+configuration and catalogue run, on Hasan's computer, with the project's main OpenRouter key (3f7), not the demo page's.
+This is not a yes to the paid runs. The key showed USD 54.23 left under its limit on 2 Dec; it is checked again before
+the runs and must leave at least USD 35.
 
-| | Hosted page | Same code on Hasan's computer |
+| | Hosted page | Same code on Hasan's computer (chosen) |
 |---|---|---|
-| Money | About $12 does not fit the $7.79 left on its key or the planned $5 a day; both would have to rise | own key; the website's credit stays for the demo |
+| Money | About $12 does not fit the $7.79 left on its key or the planned $5 a day; both would have to rise | the main key; the demo key's limit is untouched |
 | Secrecy | items appear in the shared Recent list and the team console while the runs go on | nothing is shared |
 | Time | shares one search at a time with visitors | alone, but still one search at a time |
 | Same as deployed | yes | same commit and settings, but another network: some shops may answer it differently |
