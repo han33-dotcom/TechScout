@@ -7,8 +7,10 @@ other. The browser keeps a separate write key; only its SHA-256 is stored.
 
 After a restart, ``recover`` marks every turn that was queued or running as ``interrupted`` and puts back the buyer's
 list as it was when the last turn completed. Nothing is rerun or charged by itself: the page offers "Try again".
-Conversations untouched for 30 days are deleted by ``purge``. Times are UTC. A file that fails validation is reported
-as corrupt and never half-read. Nothing here calls a model, a shop or a database.
+Each conversation is recovered on its own: one that cannot be saved is reported and the others still are.
+Conversations untouched for 30 days are deleted by ``purge``. Times are UTC. A file that fails validation (including
+one nested too deeply to read) is reported as corrupt and never half-read. Nothing here calls a model, a shop or a
+database.
 """
 from __future__ import annotations
 
@@ -31,12 +33,17 @@ from app.scout.conversation import Brief, BriefError
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DIR = ROOT / 'var' / 'scout-conversations'
 DIR_ENV = 'TECHSCOUT_CONVERSATIONS_DIR'
-ID = re.compile(r'^[0-9a-f]{32}$')
+ID = re.compile(r'[0-9a-f]{32}')       # always used with fullmatch: '$' would accept a trailing newline
 STATUSES = ('idle', 'queued', 'running', 'interrupted', 'limit')
 ROLES = ('buyer', 'scout')
 KEEP_DAYS = 30
 MAX_BYTES = 1_000_000          # a run record is about 65 KB; a 30-message conversation stays well under this
+# Recovery only flips the status and puts back the last completed list, which can be a little longer than the list in
+# progress. It may go this far over MAX_BYTES so a conversation at the cap is still marked interrupted; reads accept it.
+RECOVERY_MAX_BYTES = MAX_BYTES + MAX_BYTES // 10
 MAX_CLIENT_IDS = 20
+MAX_CLIENT_ID = 128
+READ_ATTEMPTS = 4              # Windows: a file being replaced can refuse a read for a moment
 _COUNTERS = {'messages': 0, 'searches': 0, 'shop_requests': 0, 'spend_settled_usd': '0', 'spend_uncertain_usd': '0'}
 
 
@@ -103,6 +110,8 @@ class Conversation:
         try:
             conv = cls(**copy.deepcopy(data))
             _validate(conv)
+        except (RecursionError, MemoryError):   # nested too deeply to copy: a hostile or broken file, not a crash
+            raise ConversationCorrupt('nested too deeply') from None
         except (TypeError, ValueError, BriefError) as exc:
             if isinstance(exc, ConversationCorrupt):
                 raise
@@ -119,17 +128,30 @@ class Conversation:
         return Brief.from_dict(self.brief)
 
     def seen_client_id(self, client_id: str) -> int | None:
-        """The turn an earlier request with this client id created, so a resend is answered, not repeated."""
-        return next((c['turn'] for c in self.client_ids if c['client_id'] == client_id), None)
+        """The turn an earlier request with this client id created, so a resend is answered, not repeated.
+        Only ever a turn number or None, even if the list was changed in memory after it was read."""
+        for c in self.client_ids:
+            if isinstance(c, dict) and c.get('client_id') == client_id:
+                return c['turn'] if type(c.get('turn')) is int else None
+        return None
 
     def remember_client_id(self, client_id: str, turn: int) -> None:
+        if not _client_id_ok(dict(client_id=client_id, turn=turn)):
+            raise ValueError('a client id is 1 to 128 characters and its turn a whole number')
         self.client_ids = [c for c in self.client_ids if c['client_id'] != client_id] + [
             dict(client_id=client_id, turn=turn)]
         self.client_ids = self.client_ids[-MAX_CLIENT_IDS:]
 
 
+def _client_id_ok(x) -> bool:
+    """One remembered request: a short non-empty text id and the turn it created (a bool is not a turn here)."""
+    return (isinstance(x, dict) and set(x) == {'client_id', 'turn'}
+            and isinstance(x['client_id'], str) and 0 < len(x['client_id']) <= MAX_CLIENT_ID
+            and type(x['turn']) is int and x['turn'] >= 0)
+
+
 def _validate(c: Conversation) -> None:
-    if not isinstance(c.id, str) or not ID.match(c.id):
+    if not isinstance(c.id, str) or not ID.fullmatch(c.id):
         raise ConversationCorrupt('bad id')
     if type(c.version) is not int or c.version < 1:
         raise ConversationCorrupt('bad version')
@@ -160,10 +182,19 @@ def _validate(c: Conversation) -> None:
         if not (isinstance(c.counters[name], str) and re.fullmatch(r'\d+(?:\.\d+)?', c.counters[name])):
             raise ConversationCorrupt('bad spend')   # Decimal text, never a float
     if not isinstance(c.client_ids, list) or len(c.client_ids) > MAX_CLIENT_IDS or not all(
-            isinstance(x, dict) and set(x) == {'client_id', 'turn'} for x in c.client_ids):
+            map(_client_id_ok, c.client_ids)):
         raise ConversationCorrupt('bad client ids')
     if (c.running is None) != (c.status not in ('queued', 'running')):
         raise ConversationCorrupt('running does not match status')
+
+
+@dataclass
+class Recovery:
+    """What ``recover`` did. Each conversation is handled on its own: one that could not be saved keeps its stored file
+    and is listed in ``failed`` with the reason, and the others are still recovered. Corrupt files are only listed."""
+    recovered: list[str] = field(default_factory=list)
+    failed: dict[str, str] = field(default_factory=dict)
+    corrupt: list[str] = field(default_factory=list)
 
 
 class ConversationStore:
@@ -176,29 +207,40 @@ class ConversationStore:
         self._lock = threading.RLock()
 
     def _path(self, conversation_id: str) -> Path:
-        if not isinstance(conversation_id, str) or not ID.match(conversation_id):
+        if not isinstance(conversation_id, str) or not ID.fullmatch(conversation_id):
             raise KeyError('unknown conversation')   # never a path outside the folder
         return self.root / f'{conversation_id}.json'
 
     # -- reading -----------------------------------------------------------------------------------------
     def get(self, conversation_id: str) -> Conversation | None:
-        """The conversation, or None when there is none. A corrupt file raises ConversationCorrupt."""
+        """The conversation, or None when there is none. A corrupt file raises ConversationCorrupt.
+        Reads take the store's lock, so a read in this process never meets a save half-way through replacing the file
+        (on Windows that refuses the read, or the save). A read refused by another program is tried a few times."""
         try:
             path = self._path(conversation_id)
         except KeyError:
             return None
-        try:
-            raw = path.read_bytes()
-        except FileNotFoundError:
-            return None
-        except OSError as exc:
-            raise ConversationCorrupt(f'unreadable: {type(exc).__name__}') from None
-        if len(raw) > MAX_BYTES:
+        with self._lock:
+            for attempt in range(READ_ATTEMPTS):
+                try:
+                    raw = path.read_bytes()
+                    break
+                except FileNotFoundError:
+                    return None
+                except PermissionError:
+                    if attempt == READ_ATTEMPTS - 1:
+                        raise ConversationCorrupt('unreadable: PermissionError') from None
+                    time.sleep(0.05 * (attempt + 1))
+                except OSError as exc:
+                    raise ConversationCorrupt(f'unreadable: {type(exc).__name__}') from None
+        if len(raw) > RECOVERY_MAX_BYTES:
             raise ConversationCorrupt('too large')
         try:
             data = json.loads(raw.decode('utf-8'))
         except (UnicodeDecodeError, ValueError):
             raise ConversationCorrupt('not JSON') from None
+        except (RecursionError, MemoryError):   # e.g. '[' * 100000: never let one file break every listing
+            raise ConversationCorrupt('nested too deeply') from None
         conv = Conversation.from_dict(data)
         if conv.id != conversation_id:
             raise ConversationCorrupt('id does not match the file name')
@@ -207,7 +249,7 @@ class ConversationStore:
     def all_ids(self) -> list[str]:
         if not self.root.is_dir():
             return []
-        return sorted(p.stem for p in self.root.glob('*.json') if ID.match(p.stem))
+        return sorted(p.stem for p in self.root.glob('*.json') if ID.fullmatch(p.stem))
 
     def recent(self, limit: int = 100) -> list[dict]:
         """The shared Recent list: newest first, with the buyer's first message. Corrupt files are skipped."""
@@ -244,18 +286,24 @@ class ConversationStore:
         """Write ``conv`` if the stored version is still ``expects``; returns it with the next version.
         Raises Conflict with the stored conversation when it changed since, and StoreError when nothing could be
         written (the stored file is then unchanged)."""
+        return self._save(conv, expects=expects, limit=MAX_BYTES)
+
+    def _save(self, conv: Conversation, *, expects: int, limit: int) -> Conversation:
         with self._lock:
             current = self.get(conv.id)
             if current is None:
                 raise KeyError('unknown conversation')
             if current.version != expects:
                 raise Conflict(current)
-            new = Conversation.from_dict(conv.to_dict())   # validates before anything is written
+            try:
+                new = Conversation.from_dict(conv.to_dict())   # validates before anything is written
+            except (RecursionError, MemoryError):
+                raise ConversationCorrupt('nested too deeply') from None
             new.version = expects + 1
             new.updated_at = _stamp(max(self.clock(), _parse(current.updated_at)))
             new.created_at = current.created_at
             new.key_hash = current.key_hash               # the write key never changes after creation
-            self._write(new)
+            self._write(new, limit=limit)
             return new
 
     def update(self, conversation_id: str, change: Callable[[Conversation], None], *, expects: int | None = None
@@ -269,9 +317,13 @@ class ConversationStore:
             change(conv)
             return self.save(conv, expects=version)
 
-    def _write(self, conv: Conversation) -> None:
-        data = json.dumps(conv.to_dict(), ensure_ascii=False, indent=1, sort_keys=True).encode('utf-8')
-        if len(data) > MAX_BYTES:
+    def _write(self, conv: Conversation, *, limit: int = MAX_BYTES) -> None:
+        try:
+            data = json.dumps(conv.to_dict(), ensure_ascii=False, indent=1, sort_keys=True).encode('utf-8')
+        except (ValueError, TypeError, RecursionError, MemoryError) as exc:
+            # e.g. a lone surrogate ('laptop \ud83d') has no UTF-8 form: refuse before any file is touched
+            raise StoreError(f'conversation could not be encoded: {type(exc).__name__}') from None
+        if len(data) > limit:
             raise StoreError('conversation too large to save')
         path = self._path(conv.id)
         tmp = path.with_name(f'.{conv.id}.{secrets.token_hex(4)}.tmp')
@@ -297,28 +349,36 @@ class ConversationStore:
             raise StoreError(f'could not save the conversation: {type(exc).__name__}') from None
 
     # -- lifecycle ---------------------------------------------------------------------------------------
-    def recover(self) -> list[str]:
+    def recover(self) -> Recovery:
         """After a restart: every queued or running turn becomes ``interrupted`` and the list goes back to the last
-        completed turn. Nothing is rerun or charged. Returns the ids changed. Corrupt files are left as they are."""
-        changed = []
+        completed turn. Nothing is rerun or charged. Each conversation is handled on its own, so one that cannot be
+        saved (read-only file, full disk) never stops the others; it is listed in ``failed``. A conversation at the
+        size cap still recovers (see RECOVERY_MAX_BYTES). Corrupt files are left as they are and listed in
+        ``corrupt``. Stray temporary files are always removed."""
+        result = Recovery()
         with self._lock:
             for cid in self.all_ids():
                 try:
                     conv = self.get(cid)
                 except ConversationCorrupt:
+                    result.corrupt.append(cid)
                     continue
                 if conv is None or conv.status not in ('queued', 'running'):
                     continue
                 conv.status, conv.running = 'interrupted', None
                 conv.brief = copy.deepcopy(conv.brief_done)
-                self.save(conv, expects=conv.version)
-                changed.append(cid)
+                try:
+                    self._save(conv, expects=conv.version, limit=RECOVERY_MAX_BYTES)
+                except (StoreError, ConversationCorrupt, KeyError) as exc:
+                    result.failed[cid] = str(exc) or type(exc).__name__
+                    continue
+                result.recovered.append(cid)
             for tmp in self.root.glob('.*.tmp') if self.root.is_dir() else []:
                 try:
                     tmp.unlink()   # a write a crash cut short; its conversation file is the last complete one
                 except OSError:
                     pass
-        return changed
+        return result
 
     def purge(self, days: int = KEEP_DAYS) -> list[str]:
         """Delete conversations untouched for ``days`` days. Returns their ids."""

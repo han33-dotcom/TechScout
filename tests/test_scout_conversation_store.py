@@ -9,7 +9,8 @@ import unittest
 from unittest import mock
 
 from app.scout.conversation import Brief
-from app.scout.conversation_store import (Conflict, ConversationCorrupt, ConversationStore, StoreError, key_hash)
+from app.scout.conversation_store import (MAX_BYTES, RECOVERY_MAX_BYTES, Conflict, Conversation, ConversationCorrupt,
+                                          ConversationStore, StoreError, key_hash)
 
 T0 = datetime(2026, 12, 3, 9, 0, tzinfo=timezone.utc)
 
@@ -105,6 +106,30 @@ class VersionTests(StoreCase):
             conv.remember_client_id(f'x{n}', n)
         self.assertEqual(len(conv.client_ids), 20)
 
+    def test_client_ids_must_be_short_text_with_a_whole_turn(self):
+        conv, _ = self.store.create()
+        good = conv.to_dict()
+        for bad in (dict(client_id='', turn=1), dict(client_id=5, turn=1), dict(client_id='x' * 129, turn=1),
+                    dict(client_id=None, turn=1), dict(client_id='c', turn=True), dict(client_id='c', turn=-1),
+                    dict(client_id='c', turn='3'), dict(client_id='c', turn=1.0)):
+            with self.assertRaises(ConversationCorrupt, msg=repr(bad)):
+                Conversation.from_dict(dict(good, client_ids=[bad]))
+        Conversation.from_dict(dict(good, client_ids=[dict(client_id='x' * 128, turn=0)]))   # the longest allowed
+        for client_id, turn in (('', 1), ('x' * 129, 1), (7, 1), ('c', True), ('c', -1)):
+            with self.assertRaises(ValueError):
+                conv.remember_client_id(client_id, turn)
+        conv.client_ids = [dict(client_id='c', turn='3')]   # changed in memory after it was read
+        self.assertIsNone(conv.seen_client_id('c'))
+
+    def test_bool_is_never_a_version_turn_or_counter(self):
+        conv, _ = self.store.create()
+        good = conv.to_dict()
+        for bad in (dict(good, version=True), dict(good, turn=True), dict(good, turn=False),
+                    dict(good, counters=dict(good['counters'], messages=True)),
+                    dict(good, messages=[dict(turn=True, role='buyer', text='hi', at='2026-12-03T09:00:00Z')])):
+            with self.assertRaises(ConversationCorrupt):
+                Conversation.from_dict(bad)
+
 
 class FailureTests(StoreCase):
     def test_a_failed_write_leaves_the_last_saved_file_and_no_temporary_file(self):
@@ -151,6 +176,76 @@ class FailureTests(StoreCase):
         with self.assertRaises(KeyError):
             self.store.update('../x', lambda c: None)
 
+    def test_an_id_with_a_trailing_newline_is_not_an_id(self):
+        conv, _ = self.store.create()
+        self.assertIsNone(self.store.get(conv.id + '\n'))
+        with self.assertRaises(KeyError):
+            self.store._path(conv.id + '\n')
+        with self.assertRaises(ConversationCorrupt):
+            Conversation.from_dict(dict(conv.to_dict(), id=conv.id + '\n'))
+
+    def test_a_lone_surrogate_is_refused_and_the_saved_file_is_kept(self):
+        conv, _ = self.store.create()
+        conv.messages.append(dict(turn=1, role='buyer', text='laptop \ud83d', at='2026-12-03T09:00:00Z'))
+        with self.assertRaises(StoreError):
+            self.store.save(conv, expects=1)
+        kept = self.store.get(conv.id)
+        self.assertEqual((kept.version, kept.messages), (1, []))
+        self.assertEqual(list(Path(self.tmp.name).glob('.*.tmp')), [])
+
+    def test_deeply_nested_files_are_corrupt_and_never_break_the_others(self):
+        good, _ = self.store.create()
+        good.status, good.running = 'running', dict(turn=1, kind='search', started_at='2026-12-03T09:00:00Z')
+        self.store.save(good, expects=1)
+        brackets, _ = self.store.create()
+        deep_offer, _ = self.store.create()
+        (Path(self.tmp.name) / f'{brackets.id}.json').write_text('[' * 100000 + ']' * 100000, encoding='utf-8')
+        nested = {}
+        for _ in range(600):
+            nested = {'x': nested}
+        data = dict(deep_offer.to_dict(), offers={'o1': nested}, status='running',
+                    running=dict(turn=1, kind='search', started_at='2026-12-03T09:00:00Z'))
+        (Path(self.tmp.name) / f'{deep_offer.id}.json').write_text(json.dumps(data), encoding='utf-8')
+        for cid in (brackets.id, deep_offer.id):
+            with self.assertRaises(ConversationCorrupt):
+                self.store.get(cid)
+        self.assertEqual([r['id'] for r in self.store.recent()], [good.id])
+        result = self.store.recover()
+        self.assertEqual(result.recovered, [good.id])
+        self.assertEqual(sorted(result.corrupt), sorted([brackets.id, deep_offer.id]))
+        self.clock.t = T0 + timedelta(days=31)
+        self.assertEqual(self.store.purge(), [good.id])
+
+
+class WindowsReadTests(StoreCase):
+    def test_a_read_waits_for_a_save_in_progress(self):
+        conv, _ = self.store.create()
+        done = threading.Event()
+        reader = threading.Thread(target=lambda: (self.store.get(conv.id), done.set()))
+        with self.store._lock:          # a save holds the lock while it replaces the file
+            reader.start()
+            self.assertFalse(done.wait(0.2))
+        reader.join(5)
+        self.assertTrue(done.is_set())
+
+    def test_a_read_refused_for_a_moment_is_tried_again(self):
+        conv, _ = self.store.create()
+        real, refusals = Path.read_bytes, []
+
+        def flaky(path):
+            if len(refusals) < 2:
+                refusals.append(path)
+                raise PermissionError('in use')
+            return real(path)
+        with mock.patch.object(Path, 'read_bytes', flaky), \
+                mock.patch('app.scout.conversation_store.time.sleep') as slept:
+            self.assertEqual(self.store.get(conv.id).id, conv.id)
+        self.assertEqual((len(refusals), slept.call_count), (2, 2))
+        with mock.patch.object(Path, 'read_bytes', side_effect=PermissionError('in use'), autospec=True), \
+                mock.patch('app.scout.conversation_store.time.sleep'):
+            with self.assertRaises(ConversationCorrupt):
+                self.store.get(conv.id)
+
 
 class RestartTests(StoreCase):
     def test_a_turn_running_at_a_restart_is_interrupted_and_the_list_is_put_back(self):
@@ -162,12 +257,58 @@ class RestartTests(StoreCase):
         idle, _ = self.store.create()
         (Path(self.tmp.name) / f'.{conv.id}.dead.tmp').write_text('half', encoding='utf-8')
         restarted = ConversationStore(Path(self.tmp.name), clock=self.clock)
-        self.assertEqual(restarted.recover(), [conv.id])
+        result = restarted.recover()
+        self.assertEqual((result.recovered, result.failed, result.corrupt), ([conv.id], {}, []))
         back = restarted.get(conv.id)
         self.assertEqual((back.status, back.running, back.brief_obj().max_usd), ('interrupted', None, '1000'))
         self.assertEqual(restarted.get(idle.id).status, 'idle')
         self.assertEqual(list(Path(self.tmp.name).glob('.*.tmp')), [])
-        self.assertEqual(restarted.recover(), [])   # nothing is rerun or changed twice
+        self.assertEqual(restarted.recover().recovered, [])   # nothing is rerun or changed twice
+
+    def _running(self, **fields):
+        conv, _ = self.store.create()
+        conv.status, conv.running = 'running', dict(turn=1, kind='search', started_at='2026-12-03T09:00:00Z')
+        for name, value in fields.items():
+            setattr(conv, name, value)
+        return self.store.save(conv, expects=1)
+
+    def test_one_conversation_that_cannot_be_saved_never_stops_the_others(self):
+        ids = sorted(self._running().id for _ in range(3))
+        stuck = ids[0]                                   # the first one read, so a stop there would skip the rest
+        (Path(self.tmp.name) / f'.{stuck}.dead.tmp').write_text('half', encoding='utf-8')
+        write = ConversationStore._write
+
+        def read_only(store, conv, **kw):              # as a read-only file or a full disk would
+            if conv.id == stuck:
+                raise StoreError('could not save the conversation: PermissionError')
+            return write(store, conv, **kw)
+        with mock.patch.object(ConversationStore, '_write', read_only):
+            result = self.store.recover()
+        self.assertEqual(result.recovered, ids[1:])
+        self.assertEqual(list(result.failed), [stuck])
+        self.assertIn('PermissionError', result.failed[stuck])
+        self.assertEqual(self.store.get(stuck).status, 'running')   # its stored file is unchanged
+        self.assertEqual([self.store.get(i).status for i in ids[1:]], ['interrupted', 'interrupted'])
+        self.assertEqual(list(Path(self.tmp.name).glob('.*.tmp')), [])
+        self.assertEqual(self.store.recover().recovered, [stuck])   # a later recovery picks it up
+
+    def test_a_conversation_at_the_size_cap_is_still_recovered(self):
+        # the last completed list is longer than the one in progress, so recovery makes the file a little larger
+        done = Brief(subject='laptop', liked=[f'o{n}' for n in range(1, 2001)]).to_dict()
+        conv = self._running(brief_done=done)
+        path = Path(self.tmp.name) / f'{conv.id}.json'
+        pad = MAX_BYTES - path.stat().st_size - 200
+        conv.messages = [dict(turn=1, role='buyer', text='x' * pad, at='2026-12-03T09:00:00Z')]
+        conv = self.store.save(conv, expects=2)
+        self.assertLessEqual(path.stat().st_size, MAX_BYTES)
+        result = self.store.recover()
+        self.assertEqual((result.recovered, result.failed), ([conv.id], {}))
+        self.assertTrue(MAX_BYTES < path.stat().st_size <= RECOVERY_MAX_BYTES)
+        back = self.store.get(conv.id)                 # still readable, and the list is back
+        self.assertEqual((back.status, len(back.brief_obj().liked)), ('interrupted', 2000))
+        back.turn = 2
+        with self.assertRaises(StoreError):            # the headroom is for recovery only
+            self.store.save(back, expects=back.version)
 
 
 class PurgeAndRecentTests(StoreCase):
