@@ -110,12 +110,12 @@ class FieldsExistTests(unittest.TestCase):
                 self.assertIn(name, offer, name)
 
     def test_the_buyer_page_renders_the_fields_the_rule_reads(self):
-        for name in ('tier', 'complete', 'identity', 'in_stock', 'price', 'currency', 'condition', 'gaps',
-                     'seller_basis'):
+        # #589: `complete` and `seller_basis` stay in the saved run; the card no longer shows them.
+        for name in ('tier', 'identity', 'in_stock', 'price', 'currency', 'condition', 'gaps'):
             self.assertIn(f'o.{name}', PAGE, name)
         for name in ('status', 'warnings', 'fallback'):
             self.assertIn(f'r.{name}', PAGE, name)
-        for label in ('Fully checked', 'Exact match', 'In stock online', 'New (stated by shop)',
+        for label in ('Exact match', "fact('In stock')", "new:['New']",
                       'Condition not stated', 'Best matches'):
             self.assertIn(label, PAGE, label)
 
