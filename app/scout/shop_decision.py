@@ -34,8 +34,14 @@ from app.scout import admission as adm
 from app.scout import catalog_store as cs
 from app.scout import shop_store as ss
 from app.scout import shops as shop_dir
+from app.scout.server_reads import first_read_passes
 
 DECISIONS = ('approve', 'reject', 'block', 'unblock', 'set', 'retry-trial')
+
+
+# What ``set`` may change. Identity (name, origin, provenance, country, city, currency) is the admission contract's.
+SETTABLE = frozenset({'platform', 'feed_url', 'search_url', 'notes', 'categories', 'nightly_refresh',
+                      'github_blocked'})
 
 
 class DecisionError(ss.DirectoryError):
@@ -65,8 +71,13 @@ def approve(directory: ss.ShopDirectory, sid: str, checks: list[str], *, issue: 
                           eval_text=adm.evaluation_text() if eval_text is None else eval_text, known_phones=phones)
     open_checks = set(decision['failed']) | set(decision['unclear'])
     first = (record.get('trial') or {}).get('first_read') or {}
-    if shop['status'] == 'trial' and first and first.get('passed') is False:
-        open_checks.add('products')   # the first full read fell below the product rule
+    if shop['status'] == 'trial':
+        # A trial shop goes live only on a first full read that finished; a waiver covers its product count only.
+        if first.get('status') != 'ok':
+            raise DecisionError(f'{sid}: its first full read has not finished; it cannot go live (retry-trial reads '
+                                'it again)')
+        if not first_read_passes(first):
+            open_checks.add('products')   # the first full read fell below the product rule
     missing = sorted(open_checks - set(checks))
     if missing:
         raise DecisionError(f'{sid}: {", ".join(missing)} still fail or are unclear and are not waived')
@@ -127,6 +138,9 @@ def set_fields(directory: ss.ShopDirectory, sid: str, fields: dict, *, issue: in
                source_commit: str | None = None) -> dict:
     if not isinstance(fields, dict) or not fields:
         raise DecisionError('--fields must be a JSON object of directory fields')
+    refused = sorted(set(fields) - SETTABLE)
+    if refused:
+        raise DecisionError(f"{sid}: {', '.join(refused)} cannot be set (allowed: {', '.join(sorted(SETTABLE))})")
     if directory.shop(sid) is None:
         raise DecisionError(f'{sid}: not in the shop directory database')
     event = directory.apply(sid, fields=fields, reason=reason, actor=f'github:{login}', source_commit=source_commit,
