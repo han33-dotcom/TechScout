@@ -2,9 +2,10 @@ name: Shop discovery
 
 # The weekly shop discovery agent (#434, docs/shop-discovery.md). It finds candidate Lebanese shops from
 # directories, team suggestions and searches, and runs each one through the admission contract
-# (app/scout/admission.py). Shops that pass are proposed on trial in a pull request; failed and unclear ones
-# get shop-review issues. Paid searches are booked in the shared ledger (weekly cap of 100).
-# Weekly on Mondays at 20:15 UTC (22:15 Beirut in winter), well clear of the catalogue's run hours
+# (app/scout/admission.py). Shops that pass go on trial; clear failures are recorded as rejected; unclear ones
+# get shop-review issues (#575). Paid searches are booked in the shared ledger (weekly cap of 100).
+# Weekly on Mondays: the Cloudflare timer (ops/catalog-timer, #575) starts it at 20:15 UTC (22:15 Beirut in
+# winter); GitHub's own schedule at 21:45 is the backup, and skips when a live round succeeded that day. Well clear of the catalogue's run hours
 # (00:50-02:45 UTC). A scheduled round is live with the default limits. Candidate shop pages are read on the
 # AWS demo server (#532, docs/server-reads.md), which reads only in Beirut night hours (22:00-06:00) and never
 # while ops/aws-demo/FROZEN exists or the variable SERVER_READS is "off": then the round still searches, but
@@ -13,7 +14,7 @@ name: Shop discovery
 # Logs and the summary show counts only: never keys or connection strings.
 on:
   schedule:
-    - cron: '15 20 * * 1'
+    - cron: '45 21 * * 1'   # backup
   workflow_dispatch:
     inputs:
       mode:
@@ -21,6 +22,11 @@ on:
         type: choice
         options: [dry-run, live]
         default: dry-run
+      trigger:
+        description: 'manual, or timer when the outside timer starts the weekly round'
+        type: choice
+        options: [manual, timer]
+        default: manual
       max_searches:
         description: 'paid searches in this round (the ledger caps the week at 100)'
         default: '60'
@@ -28,9 +34,10 @@ on:
         description: 'candidates read through the admission contract'
         default: '40'
 
-run-name: ${{ format('Shop discovery ({0})', inputs.mode || 'weekly, live') }}
+run-name: ${{ format('Shop discovery ({0}, {1})', inputs.trigger || 'backup', inputs.mode || 'live') }}
 
 permissions:
+  actions: read     # the backup asks whether the round already ran
   contents: read    # shops are recorded in the catalogue database, not committed (#556)
   issues: write
   id-token: write   # the demo server's short-lived AWS token (#532)
@@ -81,9 +88,22 @@ jobs:
           fi
           if [ "$code" -ne 0 ]; then exit "$code"; fi
           echo "locked=false" >> "$GITHUB_OUTPUT"
+      - name: Has this week's round already run?
+        # GitHub's own schedule is the backup. The round is skipped when a live one succeeded in the last 20 hours.
+        id: once
+        if: steps.lock.outputs.locked == 'false' && github.event_name == 'schedule'
+        run: |
+          since=$(date -u -d '20 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          done=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow shop-discovery.yml --status success \
+            --created ">=$since" --json displayTitle --jq '[.[] | select(.displayTitle | contains("live"))] | length')
+          if [ "$done" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::This week's discovery round already ran; this backup run is skipped."
+            echo "Skipped: this week's round already ran." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Are the ledger and search settings present?
         # Every paid search and shop read is booked in the shared ledger: without it nothing is sent (fail-closed).
-        if: steps.lock.outputs.locked == 'false' && env.MODE == 'live'
+        if: steps.lock.outputs.locked == 'false' && steps.once.outputs.skip != 'true' && env.MODE == 'live'
         run: |
           missing=""
           for name in TECHSCOUT_ACCOUNTING_URL TECHSCOUT_ACCOUNTING_PROJECT BRAVE_SEARCH_API_KEY BRAVE_USD_PER_SEARCH; do
@@ -95,7 +115,7 @@ jobs:
             exit 1
           fi
       - name: Run the round
-        if: steps.lock.outputs.locked == 'false'
+        if: steps.lock.outputs.locked == 'false' && steps.once.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -120,7 +140,9 @@ jobs:
               print(f"- Note: {note}")
           pub = r.get('published') or {}
           if pub:
-              print(f"- Pull request: {pub.get('pr')}; shop-review issues: {len(pub.get('issues', []))}")
+              d = pub.get('directory') or {}
+              print(f"- On trial: {len(d.get('trial', []))}; rejected: {len(d.get('rejected', []))}; "
+                    f"shop-review issues: {len(pub.get('issues', []))}")
           EOF
           fi
       - uses: actions/upload-artifact@v4

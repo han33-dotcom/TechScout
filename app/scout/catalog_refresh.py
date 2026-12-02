@@ -90,6 +90,7 @@ LEDGER_RETRY_S = 5.0
 LEDGER_POOL_RETRY_S = 0.5        # pause before asking again after no ledger connection was free (#400)
 LOCK_CHECK_S = 60.0              # how often a running refresh asks whether an evaluation lock started
 LEDGER_STATUS = {'BUDGET': 'budget', 'LEDGER': 'failed', 'LEDGER_BUSY': 'rate_limited', 'EVAL_LOCK': 'stopped'}
+OUT_OF_TIME = 'out_of_time'       # a status: the job's own deadline, not the shop (#575)
 CATCH_UP_PENDING = 'first read unfinished, left to the catch-up job (#538)'
 
 
@@ -341,11 +342,15 @@ class ShopRefresh:
                  now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
                  sleep: Callable[[float], None] = time.sleep, max_pages: int | None = None,
                  allow: Callable[[str, int], None] | None = None, first_read: bool = False,
-                 shopify_listing: bool = False):
+                 shopify_listing: bool = False, deadline: float | None = None,
+                 clock: Callable[[], float] = time.monotonic):
         if mode not in MODES:
             raise ValueError(f'mode must be one of {MODES}')
         self.web, self.shop, self.cache_dir, self.mode = web, shop, Path(cache_dir), mode
         self.shopify_listing = shopify_listing
+        self.deadline, self.clock = deadline, clock   # stop reading here and report, before the job is killed (#575)
+        self.cut = False                              # the plan was cut by a page budget or the deadline
+        self.known_pages_only = False                 # no sitemap: an open first read resumed from its known pages
         self.now, self.sleep = now, sleep
         self.max_pages = max_pages if max_pages is not None else (None if mode == 'catch-up' else DAILY_MAX_PAGES)
         self.path = self.cache_dir / f'{shop.shop_id}.json'
@@ -403,7 +408,7 @@ class ShopRefresh:
                 out.update(status='skipped', reason=note)
             else:
                 # Read to the end of its plan. A catch-up pass with pages left is still partial (#538).
-                complete = not self.stats.get('catch_up_left')
+                complete = not self.stats.get('catch_up_left') and not self.known_pages_only
                 self._write(rows, partial=not complete)
                 out.update(rows=len(rows), priced=sum(1 for r in rows if r.get('price') is not None))
                 if not complete:
@@ -451,9 +456,18 @@ class ShopRefresh:
         return out
 
     # ---- reads with back-off -------------------------------------------------------------------
+    def _time_left(self) -> float:
+        return math.inf if self.deadline is None else self.deadline - self.clock()
+
+    def _out_of_time(self, what: str) -> Stop:
+        self.cut = True
+        return Stop(OUT_OF_TIME, f"{what}: the job's time ran out; the rest waits for the next job")
+
     def _get(self, what: str, read: Callable):
         """Run one read, waiting out "slow down" answers; a blocking shop stops the refresh."""
         while True:
+            if self._time_left() <= 0:
+                raise self._out_of_time(what)
             try:
                 result = read()
                 self.forbidden, self.clean = 0, self.clean + 1
@@ -472,6 +486,8 @@ class ShopRefresh:
                                                    '(Retry-After); it is not asked again in this run') from None
                     pause = min(BACKOFF_MAX_S, BACKOFF_S * 2 ** (self.slowdowns - 1))
                     pause = max(pause, asked, rest_left(self.shop.origin + '/', self.web._clock()))
+                    if pause >= self._time_left():
+                        raise self._out_of_time(f'{what}: asked to slow down for {round(pause)} s') from None
                     self.sleep(pause)
                     continue
                 if exc.code == 'BOT_CHALLENGE':
@@ -661,7 +677,10 @@ class ShopRefresh:
             known.sort(key=lambda u: previous[u].get('read_at') or '')
             revisit = known[:math.ceil(len(known) * REVISIT_SHARE)]
             order = fresh + changed + unread + revisit
-        return order[:self.max_pages] if self.max_pages is not None else order
+        if self.max_pages is not None and len(order) > self.max_pages:
+            self.cut = True
+            return order[:self.max_pages]
+        return order
 
     def _sitemap_shop(self, *, shopify: bool = False) -> tuple[list[dict] | None, str | None]:
         """Product URLs from the sitemaps, then each planned product read: its HTML page, or for a Shopify
@@ -679,9 +698,16 @@ class ShopRefresh:
                 page = self.web.get(url, accept='html', timeout=30)
                 return page, product_from_html(page, self.shop)[0]
         entries, complete = self.sitemap_entries()
+        previous = {r['url']: r for r in self.previous()}
+        if not entries and self.mode == 'catch-up' and self.first_read:
+            # The sitemap is gone or unreadable: an unfinished first read goes on from the pages it already
+            # knows (#575). That does not prove today's product list, so the read is never published fresh.
+            entries = {u: r.get('lastmod') for u, r in previous.items()
+                       if r.get('source') == 'sitemap' and not r.get('read_at') and _site(u) == _site(self.shop.origin)}
+            complete, self.known_pages_only = False, bool(entries)
+            self.stats['known_pages_only'] = self.known_pages_only
         if not entries:
             return None, 'no readable feed or product sitemap'
-        previous = {r['url']: r for r in self.previous()}
         no_price = self._no_price(previous)
         for url in no_price:
             previous.pop(url, None)
@@ -707,6 +733,9 @@ class ShopRefresh:
         unreadable: set[str] = set()   # robots or the URL rules forbid it: done for this pass
         try:
             for url in todo:
+                if self._time_left() <= 0:   # stop and report before the job is killed
+                    self.cut = True
+                    break
                 try:
                     page, product = self._get('product page', lambda: read_product(url))
                 except FetchError as exc:
@@ -754,14 +783,21 @@ class ShopRefresh:
                 left_in_pass = sum(1 for u in entries if u in rows and u not in unreadable
                                    and not read_since(rows[u], started))
             self.stats['catch_up_left'] = left_in_pass
-            if not left_in_pass and complete:
+            # A first read is done once every known page was tried; a few pages that failed are ordinary nightly
+            # work (UNREAD_FIRST_READ), and a pass that could never complete would be queued for ever (#575).
+            tried = self.catch_up.get('first_read') and not self.cut and left_in_pass <= UNREAD_FIRST_READ
+            if (not left_in_pass and complete) or tried:
                 self.catch_up.update(complete=True, finished=utc_iso(self.now()))
         left = len(todo) - read
+        if self.cut:
+            self.stats['cut'] = True
         note = None
         if self.mode == 'daily' and self.max_pages is not None and len(todo) == self.max_pages:
             note = f'daily page budget of {self.max_pages} reached; the rest is read on later days'
         if not complete:
             note = ((note + '; ') if note else '') + 'the sitemap walk stopped at its cap; earlier rows were kept'
+        if self.known_pages_only:
+            note += '; no readable sitemap: only pages already known were read'
         if left and not note:
             note = f'{left} planned pages could not be read'
         if self.stats.get('catch_up_left'):
@@ -1001,7 +1037,7 @@ def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'dail
                 now=lambda: datetime.now(timezone.utc), sleep=time.sleep,
                 emit: Callable[[dict], None] | None = None, retry_until: float | None = None,
                 clock: Callable[[], float] = time.monotonic, shopify_listing: bool = False,
-                first_read: bool = False) -> list[dict]:
+                first_read: bool = False, deadline: float | None = None) -> list[dict]:
     """Refresh the shops in parallel (one thread per shop; pacing is per host). One report per shop.
 
     A shop that failed because the shared ledger could not be reached (a dropped connection, not a refusal) is
@@ -1016,7 +1052,7 @@ def refresh_all(web: SafeWeb, shops: list, *, cache_dir: Path, mode: str = 'dail
         try:
             return ShopRefresh(web, shop, cache_dir=cache_dir, mode=mode, now=now, sleep=sleep,
                                max_pages=pages, allow=allow, shopify_listing=shopify_listing,
-                               first_read=first_read).run()
+                               first_read=first_read, deadline=deadline, clock=clock).run()
         except Exception as exc:  # noqa: BLE001 - one shop never sinks the refresh
             return dict(shop_id=shop.shop_id, status='failed', rows=0, priced=0, seconds=0.0,
                         reason=f'{type(exc).__name__} in the refresh')

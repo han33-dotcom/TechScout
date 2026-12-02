@@ -189,8 +189,8 @@ class CatchUpJob(Case):
         (self.dir / 'c.json').write_text(json.dumps(dict(rows=rows(c, 10), catch_up=dict(
             started='2026-11-30T00:00:00+00:00', complete=False))), encoding='utf-8')
         queue = cu.plan_queue([a, b, c, d, w, shop('off', enabled=False)], self.dir)
-        self.assertEqual([q.shop_id for q in queue], ['c', 'b', 'a', 'd'])
-        self.assertEqual([q.shop_id for q in cu.plan_queue([a, b, c, d], self.dir, skip={'b', 'c'})], ['a', 'd'])
+        self.assertEqual([q.shop_id for q in queue], ['c', 'b', 'd', 'a'])   # a's backlog is larger than a slot
+        self.assertEqual([q.shop_id for q in cu.plan_queue([a, b, c, d], self.dir, skip={'b', 'c'})], ['d', 'a'])
         self.assertEqual(cu.skipped_ids({'CATCH_UP_SKIP': ' x, y ,'}), {'x', 'y'})
 
     def test_one_shop_at_a_time_each_stopped_when_complete_within_the_job_budget(self):
@@ -271,6 +271,81 @@ class CatchUpJob(Case):
         self.assertFalse(snaps['two'].fresh)
         self.assertIsNone(snaps['two'].fetched_at)   # never read completely: no read time
         self.assertIsNone(health.automatic_run_today(store))   # a catch-up run is not the nightly run
+
+
+# ---- a job's own time limit, and shops whose sitemap is gone (#575) -----------------------------------------
+class TimeLimit(Case):
+    def test_a_job_stops_before_its_time_limit_and_reports_what_it_read(self):
+        # zaytoun, 2 Dec: 600 pages in a 20-minute job. It was killed at the limit, with no report (exit 137).
+        s = shop('zay')
+        site = Site({'zay': 40})
+
+        def slow(request):
+            if request.url.path.startswith('/product/'):
+                self.clock.t += 2
+            return site(request)
+        report = self.refresh(self.web(slow), s, mode='catch-up', first_read=True, deadline=self.clock() + 21,
+                              clock=self.clock)
+        self.assertEqual((report['status'], report['partial'], report['cut']), ('ok', True, True))
+        self.assertEqual(report['read'], 11)
+        self.assertEqual(report['catch_up_left'], 29)
+        self.assertFalse(self.file('zay')['catch_up']['complete'])
+        self.assertIsNone(self.file('zay')['fetched_at'])
+        again = self.refresh(self.web(site), s, mode='catch-up', first_read=True)   # the next job reads the rest
+        self.assertEqual((again['read'], again.get('partial'), site.reads('zay')), (29, None, 40))
+
+    def test_a_listing_out_of_time_is_not_the_shops_failure(self):
+        report = self.refresh(self.web(lambda r: httpx2.Response(200, text='[]')), shop('w', 'woocommerce'),
+                              mode='catch-up', deadline=self.clock() - 1, clock=self.clock)
+        self.assertEqual(report['status'], cr.OUT_OF_TIME)
+        self.assertIsNone(cu.made_progress(report))
+
+    def test_a_shop_that_keeps_asking_to_slow_down_does_not_outlast_the_job(self):
+        report = self.refresh(self.web(lambda r: httpx2.Response(429, headers={'retry-after': '300'})), shop('p'),
+                              mode='catch-up', first_read=True, deadline=self.clock() + 120, clock=self.clock)
+        self.assertEqual(report['status'], cr.OUT_OF_TIME)
+
+
+class KnownPages(Case):
+    def test_a_first_read_resumes_from_its_known_pages_when_the_sitemap_is_gone_and_is_never_fresh(self):
+        # as_store, 2 Dec: "no readable feed or product sitemap" with 433 pages known and never read.
+        s = shop('as')
+        site = Site({'as': 340})
+        paths = list(site.products['as'])
+        url = lambda q: f'https://as.example{q}'   # noqa: E731
+        rows = [dict(cr.sitemap_row(s, url(q), None), read_at='2026-11-28T01:00:00+00:00', source='page', price='1.00')
+                for q in paths[:10]] + [cr.sitemap_row(s, url(q), None) for q in paths[10:]]
+        self.dir.mkdir(parents=True)
+        (self.dir / 'as.json').write_text(json.dumps(dict(shop_id='as', rows=rows, fetched_at='2026-11-28T01:00:00+00:00')),
+                                          encoding='utf-8')
+        gone = lambda r: httpx2.Response(404) if r.url.path.endswith('.xml') else site(r)   # noqa: E731
+        report = self.refresh(self.web(gone), s, mode='catch-up', first_read=True, max_pages=200)
+        self.assertEqual((report['read'], report['catch_up_left'], report['partial']), (200, 130, True))
+        self.assertFalse(self.file('as')['catch_up']['complete'])
+        report = self.refresh(self.web(gone), s, mode='catch-up', first_read=True)
+        self.assertEqual((report['status'], report['read'], report['partial']), ('ok', 130, True))
+        self.assertIn('no readable sitemap', report['reason'])
+        self.assertIsNone(cr.first_read_left(s, self.file('as')))          # it leaves the queue ...
+        self.assertFalse(cs.is_fresh(report))                              # ... and is not called fresh
+        self.assertEqual(self.file('as')['fetched_at'], '2026-11-28T01:00:00+00:00')
+        self.assertEqual(len(self.file('as')['rows']), 340)
+        # the nightly run reads nothing for it and says so
+        self.assertEqual(self.refresh(self.web(gone), s)['status'], 'skipped')
+
+    def test_with_no_known_page_it_is_reported_as_before(self):
+        report = self.refresh(self.web(lambda r: httpx2.Response(404)), shop('p'), mode='catch-up', first_read=True)
+        self.assertEqual((report['status'], report['reason']), ('skipped', 'no readable feed or product sitemap'))
+        self.assertIs(cu.made_progress(report), False)
+
+    def test_a_few_pages_that_always_fail_do_not_keep_a_first_read_open_for_ever(self):
+        s = shop('p')
+        site = Site({'p': 12})
+        bad = list(site.products['p'])[0]
+        flaky = lambda r: httpx2.Response(500) if r.url.path == bad else site(r)   # noqa: E731
+        report = self.refresh(self.web(flaky), s, mode='catch-up', first_read=True)
+        self.assertEqual((report['read'], report['catch_up_left'], report['partial']), (11, 1, True))
+        self.assertIsNone(cr.first_read_left(s, self.file('p')))   # the nightly run takes the last page
+        self.assertFalse(cs.is_fresh(report))
 
 
 # ---- 6. honest status ------------------------------------------------------------------------------------

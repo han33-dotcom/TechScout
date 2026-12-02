@@ -29,8 +29,8 @@ environment, which only `main` may use; it may insert history but never change o
 
 | Change | Written by |
 | --- | --- |
-| A checked candidate: on trial if it passed, `candidate` otherwise (with its `shop-review` issue) | Shop discovery (`shop-discovery.yml`) |
-| Trial record; trial to live after a clean first full read (no by-eye product check, no spot-check) | Shop trial (`shop-trial.yml`) |
+| A checked candidate: on trial if it passed, `rejected` with its reason if it clearly failed, `candidate` if unclear (with its `shop-review` issue) | Shop discovery (`shop-discovery.yml`) |
+| Trial record; trial to live after a clean first full read (no by-eye product check, no spot-check) | the reading queue (`catalog-catchup.yml`, #575) |
 | A GitHub-blocked shop back on trial after its evidence passed on the demo server | Shop trial, mode `admit` |
 | Approve (waive checks; the contract is re-run in code), reject, block, unblock, set fields, retry a trial | Shop decision (`shop-decision.yml`), run by a team member with the issue number |
 | A field fix the catalogue repair agent proposes | the agent comments the Shop decision inputs; a team member runs them |

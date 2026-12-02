@@ -498,6 +498,7 @@ class SafeWeb:
             raise FetchError('HTTP_5XX', f'the shop answered {status}')
         content_type = response.headers.get('content-type', '').split(';')[0].strip().lower()
         if _challenge(status, content_type, body):
+            entry['challenge'] = True
             raise FetchError('BOT_CHALLENGE', 'the shop answered with a bot challenge; it is not bypassed')
         return Page(original, url, status, content_type, body, hashlib.sha256(body).hexdigest(),
                     self._wall(), round((self._clock() - started) * 1000))
