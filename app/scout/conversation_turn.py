@@ -32,6 +32,8 @@ from app.scout.conversation import (Brief, BriefError, Change, Outcome, apply_ac
 from app.scout.conversation_reader import read_turn
 
 TIERS_SHOWN = ('best', 'alternative')
+# A search that fails, or reports no cost, may still have spent up to the turn's cap: counted, never zero.
+SEARCH_CAP_USD = Decimal('1.00')
 MAX_EARLIER_LEADS = 12
 QUICK, SEARCH = 'quick', 'search'
 
@@ -86,6 +88,15 @@ REPLIES = {
                'ar': 'حدّثت لائحتك. هول بعدن مناسبين، متل ما فحصتهن قبل (ما رجعت فحصتهن بعد):',
                'arabizi': 'Hadasset el list. Hawdi ba3don mnes, metl ma fa7asthon 2abel (ma reje3t fa7asthon ba3d):'},
     'noted': {'en': 'Noted.', 'ar': 'تمام.', 'arabizi': 'Tamem.'},
+    'rejected_choice': {'en': 'That one is on your "not this" list. Undo it first if you want it.',
+                        'ar': 'هيدا من اللي رفضتهن. رجّعه أول إذا بدك ياه.',
+                        'arabizi': 'Hayda men li rafadton. Rajj3o awwal iza baddak yeh.'},
+    'out_of_scope': {'en': "I compare phones, laptops, tablets, monitors and headphones from shops in Lebanon. I can't "
+                           "deliver, take orders or payment: buying happens on the shop's site.",
+                     'ar': 'بقارن تلفونات ولابتوبات وتابلتات وشاشات وسماعات من محلات بلبنان. ما فيني وصّل أو آخد طلبات أو '
+                           'دفع: الشرا بيصير على موقع المحل.',
+                     'arabizi': "Bqaren telefonet, laptops, tablets, screens w headphones men ma7alet b Lebnen. Ma fiye "
+                                "wassel aw e5od orders aw daf3: el shira bisir 3a site el ma7al."},
     'stopped': {'en': 'Stopped. Your list is kept.', 'ar': 'وقّفت. لائحتك محفوظة.', 'arabizi': 'Wa22aft. El list mahfouza.'},
     'search_failed': {'en': 'The search could not finish. Your list is kept; try again.',
                       'ar': 'ما قدر البحث يخلص. لائحتك محفوظة، جرّب مرة تانية.',
@@ -159,13 +170,26 @@ def quick_replies(brief: Brief) -> list[dict]:
             dict(text=no, action=dict(type='answer', question=q.id, value='no'))]
 
 
-def suitable(brief: Brief, oid: str, entry: dict) -> bool:
+def card_rejected(brief: Brief, oid: str, entry: dict, conversation: dict | None = None) -> bool:
+    """A card the buyer rejected: by its id, by brand or model words, by its stored state, or because it is the page of
+    a rejected listing found again under another variant or query."""
+    o = entry.get('offer') or {}
+    if entry.get('state') == 'rejected' or brief.is_rejected(oid, str(o.get('title') or '')):
+        return True
+    page = listing_page(o.get('url'))
+    if page is None or conversation is None:
+        return False
+    return any(listing_page((e.get('offer') or {}).get('url')) == page and brief.is_rejected(k, '')
+               for k, e in (conversation.get('offers') or {}).items() if k != oid)
+
+
+def suitable(brief: Brief, oid: str, entry: dict, conversation: dict | None = None) -> bool:
     """A card already checked that still fits the list: shown as a current option, not rejected, within the maximum,
     and new unless the buyer opted into used items. Its price and condition are those read when it was checked."""
     o = entry.get('offer') or {}
     if entry.get('state') != 'current' or o.get('tier') not in TIERS_SHOWN:
         return False
-    if brief.is_rejected(oid, str(o.get('title') or '')):
+    if card_rejected(brief, oid, entry, conversation):
         return False
     if brief.max_usd is not None:
         price = o.get('price')
@@ -260,7 +284,9 @@ class ScoutTurns:
                 changes = [Change('use', 'add', value.strip(), value.strip())]
             out = apply_turn(brief, n, value.strip(), changes, offers)
             return self._after(conversation, brief, out, n, value.strip(), reading=None, intent='reply')
-        out = apply_action(brief, n, action, set(offers))
+        if kind == 'choose' and isinstance(action.get('offer'), str) and action['offer'] in offers:
+            return self._choose(conversation, copy.deepcopy(brief), n, action['offer'])
+        out = apply_action(brief, n, action, {k: dict(title=_offer_title(e)) for k, e in offers.items()})
         b = out.brief
         if out.ask is not None:
             return self._question(b, n, conversation)
@@ -281,6 +307,9 @@ class ScoutTurns:
                        asked=tr.outcome.ask.kind if tr.outcome.ask else None)
         spend = _reader_spend(tr.reading.calls)
         first = is_first(conversation, n)
+        if tr.reading.language in ('en', 'ar', 'arabizi') and tr.outcome.brief.language != tr.reading.language \
+                and not first:
+            tr.outcome.brief.language = tr.reading.language   # replies only: the reader sees Arabizi code may miss
         if tr.reading.failed:
             b = copy.deepcopy(brief)
             b.language = carry_language(brief.language if not first else None, text)
@@ -306,6 +335,9 @@ class ScoutTurns:
             gate = turn_scope(text, about_shown_offers=about_shown)
             if gate.answer_now:
                 return Plan(QUICK, 'reply', b, n, reply=scope_gate.reply(gate, lang), reading=reading)
+            if intent == 'out_of_scope' and not out.applied and out.ask is None:
+                # Delivery, payment, chit-chat or another product kind the regex gate misses: code's reply, no search.
+                return Plan(QUICK, 'reply', b, n, reply=REPLIES['out_of_scope'][lang], reading=reading)
         if out.ask is not None:
             return self._question(b, n, conversation, reading)
         if intent == 'unclear':
@@ -315,7 +347,7 @@ class ScoutTurns:
         if first:
             # Budget first (revision row 2): a broad request with no budget gets code's budget question, once. An
             # exact model, a link, "just show me" or a stated budget goes straight to today's search.
-            broad = (b.subject is not None and b.exact_model is None and b.max_usd is None and b.target_usd is None
+            broad = (b.exact_model is None and b.max_usd is None and b.target_usd is None
                      and intent == 'need' and 'http' not in text.lower())
             if broad and b.questions_asked == 0:
                 ask(b, 'budget', n)
@@ -345,6 +377,10 @@ class ScoutTurns:
     def _choose(self, conversation: dict, b: Brief, n: int, oid: str, reading=None) -> Plan:
         entry = (conversation.get('offers') or {}).get(oid) or {}
         o = entry.get('offer') or {}
+        if card_rejected(b, oid, entry, conversation):
+            if b.chosen == oid:
+                b.chosen = None
+            return Plan(QUICK, 'reply', b, n, reply=REPLIES['rejected_choice'][_lang(b)], reading=reading)
         if b.chosen != oid:
             try:
                 b = apply_action(b, n, dict(type='choose', offer=oid), set(conversation.get('offers') or {})).brief
@@ -357,7 +393,8 @@ class ScoutTurns:
     def _refine_or_search(self, conversation: dict, b: Brief, n: int, text: str | None, reading=None) -> Plan:
         """A rejection or a stricter limit: the checked cards that still fit, if any; otherwise a new search."""
         offers = conversation.get('offers') or {}
-        left = sorted((oid for oid, e in offers.items() if suitable(b, oid, e)), key=lambda k: offers[k].get('number', 0))
+        left = sorted((oid for oid, e in offers.items() if suitable(b, oid, e, conversation)),
+                      key=lambda k: offers[k].get('number', 0))
         if not left:
             return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
         lang = _lang(b)
@@ -397,14 +434,19 @@ class ScoutTurns:
         try:
             result = runner.run(request)
         except Exception:  # noqa: BLE001 - the buyer sees a fixed message; the list is kept
+            # What the failed search spent is unknown: it counts at the turn's cap, never as zero.
             return self._output(b, [self._message(plan, 'notice', REPLIES['search_failed'][lang], [], b)],
-                                copy.deepcopy(conversation.get('offers') or {}), plan.spend, True, 0, plan.reading)
+                                copy.deepcopy(conversation.get('offers') or {}), plan.spend + SEARCH_CAP_USD, True, 0,
+                                plan.reading)
         public = result.public() if hasattr(result, 'public') else dict(result)
         offers, shown = merge_offers(conversation.get('offers') or {}, public, b, self.clock())
         for oid in shown:
             emit(dict(kind='card', offer=oid))
-        spend = plan.spend + Decimal(public.get('spend', {}).get('settled_usd') or '0') \
-            + Decimal(public.get('spend', {}).get('uncertain_usd') or '0')
+        spent = public.get('spend') if isinstance(public.get('spend'), dict) else None
+        if spent is None or spent.get('settled_usd') in (None, ''):
+            spend = plan.spend + SEARCH_CAP_USD   # no cost reported: counted at the cap, never zero
+        else:
+            spend = plan.spend + Decimal(str(spent['settled_usd'])) + Decimal(str(spent.get('uncertain_usd') or '0'))
         status = public.get('status')
         kind = 'question' if status == 'clarify' else ('options' if shown else 'answer')
         if plan.kind == 'first_search' and b.language is None:
@@ -421,12 +463,12 @@ class ScoutTurns:
         for oid, e in sorted(offers.items(), key=lambda kv: kv[1].get('number', 0)):
             o = e.get('offer') or {}
             row = dict(title=_offer_title(e), shop=o.get('shop'), url=o.get('url'))
-            if b.is_rejected(oid, str(o.get('title') or '')):
+            if card_rejected(b, oid, e, conversation):
                 excluded.append(row)
             elif len(earlier) < MAX_EARLIER_LEADS:
                 earlier.append(dict(row, price_usd=o.get('price'), read_at=e.get('read_at'),
                                     note='lead, not evidence: open it again before proposing it'))
-        text = b.checker_text() or (latest or '')
+        text = model_text(b) or (latest or '')
         request = checker_request(b, text, run_id, self.design)
         request['conversation'] = dict(latest_message=(latest or '')[:1500], earlier_offers=earlier, excluded=excluded,
                                        rejected_words=[r['words'] for r in b.rejected if 'words' in r])
@@ -456,7 +498,7 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime) -> tuple
     for e in offers.values():
         if e.get('state') == 'current':
             e['state'] = 'earlier'
-    by_url = {(e.get('offer') or {}).get('url'): oid for oid, e in offers.items()}
+    by_url = {_card_key(e.get('offer') or {}): oid for oid, e in offers.items()}
     # A rejected listing stays rejected when a search finds its page again with another variant or query.
     rejected_pages = {listing_page((e.get('offer') or {}).get('url')) for oid, e in offers.items()
                       if b.is_rejected(oid, '')} - {None}
@@ -464,14 +506,19 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime) -> tuple
     shown = []
     read_at = _stamp(now)
     for o in public.get('offers') or []:
+        if not isinstance(o, dict):
+            continue
         url = o.get('url')
-        oid = by_url.get(url)
+        key = _card_key(o)
+        oid = by_url.get(key)
+        if oid in shown:
+            continue   # the same card twice in one search: the first (better tier) stays
         if oid is None:
             nxt = max(numbers, default=0) + 1
             numbers.append(nxt)
             oid = f'o{nxt}'
             offers[oid] = dict(number=nxt)
-            by_url[url] = oid
+            by_url[key] = oid
         rejected = b.is_rejected(oid, str(o.get('title') or '')) or listing_page(url) in rejected_pages
         if o.get('tier') in TIERS_SHOWN and not rejected:
             state = 'current'
@@ -482,6 +529,30 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime) -> tuple
             state = 'unavailable' if o.get('tier') == 'unavailable' else 'unchecked'
         offers[oid].update(state=state, offer=o, read_at=read_at)
     return offers, shown
+
+
+def _card_key(o: dict) -> tuple:
+    """One card per listing variant: a product page sells several variants (colours, storage)."""
+    return (o.get('url'), o.get('variant'), None if o.get('url') else o.get('title'))
+
+
+def model_text(b: Brief) -> str:
+    """What a later search asks the model for, from the list only (buyer words and fixed code wording): the product,
+    its use, hard needs, wishes and limits. The checker still reads its own terms from the brief."""
+    lines = []
+    if b.exact_model:
+        lines.append(b.exact_model)
+    elif b.subject:
+        lines.append(b.subject)
+    if b.use:
+        lines.append('for ' + ', '.join(b.use))
+    lines += [r['text'] for r in b.requirements if r['hard']]
+    soft = [r['text'] for r in b.requirements if not r['hard']] + list(b.preferences)
+    if soft:
+        lines.append('preferably ' + ', '.join(soft))
+    rest = b.checker_text().split('\n')
+    lines += [x for x in rest if x and x not in lines]
+    return '\n'.join(lines)
 
 
 def _change_view(c) -> dict | None:

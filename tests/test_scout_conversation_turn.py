@@ -295,6 +295,96 @@ class SearchFailureTests(unittest.TestCase):
                          ('earlier', '90.00', 4))
 
 
+class ReviewFindingsTests(unittest.TestCase):
+    """Confirmed findings of the adversarial review of the turn module, one test each."""
+
+    def test_a_brand_click_rejects_every_card_of_that_brand(self):
+        offers = dict(THREE, o4=dict(number=4, state='current', offer=offer(4, 'JBL Live 670NC', '99.00'),
+                                     read_at='2026-12-02T17:00:00Z'))
+        t, runner = turns()
+        conv = conversation(headphones_under_130(), offers, EARLIER)
+        out = t.prepare(conv, dict(n=2, text=None, action=dict(type='reject', offer='o2', scope='brand'))).run(
+            lambda e: None, lambda: False)
+        self.assertEqual(out['messages'][0]['offers'], ['o1', 'o3'])
+        b = Brief.from_dict(out['brief'])
+        self.assertTrue(b.is_rejected('o9', 'JBL Tune 670NC'))
+        leads = t.search_request(conversation(b, offers, EARLIER), b, 'more', 'r')['conversation']['earlier_offers']
+        self.assertFalse(any('JBL' in x['title'] for x in leads))
+
+    def test_a_rejected_listing_refound_under_a_variant_is_never_a_lead_or_a_choice(self):
+        b = headphones_under_130()
+        b.rejected = [{'offer': 'o1', 'scope': 'listing'}]
+        again = dict(offer(1, 'Sony WH-CH720N', '105.00'), url='https://shop.example/p/1?variant=22')
+        offers, _ = merge_offers(THREE, dict(offers=[again]), b, NOW)
+        conv = conversation(b, offers, EARLIER)
+        t, _ = turns()
+        new_id = [k for k, e in offers.items() if e['offer']['url'].endswith('variant=22')][0]
+        leads = t.search_request(conv, b, 'more', 'r')['conversation']['earlier_offers']
+        self.assertFalse(any('variant=22' in (x['url'] or '') for x in leads))
+        out = t.prepare(conv, dict(n=3, text=None, action=dict(type='choose', offer=new_id))).run(lambda e: None, lambda: False)
+        self.assertIsNone(out['brief']['chosen'])
+        self.assertIn('not this', out['messages'][0]['text'])
+
+    def test_a_card_rejected_by_words_cannot_be_chosen_typed_or_clicked(self):
+        b = headphones_under_130()
+        b.rejected = [{'words': 'JBL', 'scope': 'brand'}]
+        conv = conversation(b, THREE, EARLIER)
+        t, _ = turns(answer('choose', [], references=['o2']))
+        typed = t.prepare(conv, dict(n=2, text="ok I'll take number 2", action=None)).run(lambda e: None, lambda: False)
+        clicked = turns()[0].prepare(conv, dict(n=2, text=None, action=dict(type='choose', offer='o2'))).run(
+            lambda e: None, lambda: False)
+        for out in (typed, clicked):
+            self.assertIsNone(out['brief']['chosen'])
+
+    def test_model_words_match_however_the_shop_spells_them(self):
+        for words, title in (('Sony WH-1000XM5', 'Sony WH1000XM5 Wireless'), ('Galaxy Buds3', 'Samsung Galaxy Buds 3'),
+                             ('iPhone 15', 'Apple iPhone15 128GB')):
+            self.assertTrue(Brief(rejected=[{'words': words, 'scope': 'model'}]).is_rejected(None, title), title)
+        self.assertFalse(Brief(rejected=[{'words': 'iPhone 1', 'scope': 'model'}]).is_rejected(None, 'Apple iPhone 15'))
+        self.assertFalse(Brief(rejected=[{'words': 'iPhone 15', 'scope': 'model'}]).is_rejected(None, 'Apple iPhone 16 15W'))
+
+    def test_a_later_search_tells_the_model_the_product_and_its_use(self):
+        t, runner = turns(answer('need', [ch('subject', 'set', 'laptop', value_text='laptop'),
+                                          ch('use', 'add', 'video editing', value_text='video editing')]),
+                          answer('reply', [ch('max_usd', 'set', '800$', value_text='800')]))
+        out = t.prepare(conversation(), dict(n=1, text='I want a laptop for video editing', action=None)).run(
+            lambda e: None, lambda: False)
+        conv = conversation(Brief.from_dict(out['brief']), messages=[dict(turn=1, role='buyer', text='x'), out['messages'][0]])
+        t.prepare(conv, dict(n=2, text='800$', action=None)).run(lambda e: None, lambda: False)
+        text = runner.requests[0]['text']
+        for part in ('laptop', 'video editing', 'under $800'):
+            self.assertIn(part, text)
+
+    def test_an_out_of_scope_later_message_gets_codes_reply_without_a_search(self):
+        for message in ('فيك توصللي ياها عزحلة بكرا؟', 'fik tewsala 3a zahle bokra?', 'tell me a joke', 'hello how are you'):
+            t, runner = turns(answer('out_of_scope'))
+            p = t.prepare(conversation(headphones_under_130(), THREE, EARLIER), dict(n=2, text=message, action=None))
+            self.assertEqual(p.lane, 'quick', message)
+            p.run(lambda e: None, lambda: False)
+            self.assertEqual(runner.requests, [], message)
+
+    def test_two_variants_on_one_page_are_two_cards(self):
+        black = offer(5, 'Sony WH-CH720N', '110.00')
+        white = dict(offer(5, 'Sony WH-CH720N', '112.00', tier='alternative'), variant='White')
+        offers, current = merge_offers({}, dict(offers=[black, white]), Brief(), NOW)
+        self.assertEqual(current, ['o1', 'o2'])
+        self.assertEqual(offers['o1']['offer']['price'], '110.00')
+
+    def test_a_broad_request_with_no_category_gets_the_budget_question(self):
+        t, _ = turns(answer('need', [ch('use', 'add', 'for gaming', value_text='gaming')]))
+        self.assertEqual(t.prepare(conversation(), dict(n=1, text='I need something for gaming', action=None)).plan.kind, 'ask')
+
+    def test_a_failed_or_unpriced_search_never_counts_as_free(self):
+        t, _ = turns(answer('show_options'), runner=FakeRunner(error=TimeoutError()))
+        out = t.prepare(conversation(headphones_under_130(), THREE, EARLIER), dict(n=2, text='more', action=None)).run(
+            lambda e: None, lambda: False)
+        self.assertGreaterEqual(Decimal(out['spend_usd']), Decimal('1.00'))
+        t, _ = turns(answer('show_options'), runner=FakeRunner(Result(spend=None)))
+        out = t.prepare(conversation(headphones_under_130(), THREE, EARLIER), dict(n=2, text='more', action=None)).run(
+            lambda e: None, lambda: False)
+        self.assertGreaterEqual(Decimal(out['spend_usd']), Decimal('1.00'))
+
+
 class AgentConversationTests(unittest.TestCase):
     """The real tool loop on synthetic shops: a later search sees the conversation and code drops rejected offers."""
 
