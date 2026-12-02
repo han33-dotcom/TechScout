@@ -377,6 +377,34 @@ class Commands(Case):
                                    '--asked', 'size')[1].strip(), 'Small. That one.')
         self.assertEqual(self.call('say', '--requests', self.file, '--id', 'S01', '--turn', 3)[0], 1)
 
+    def test_export_for_the_graders(self):
+        r = reply()
+        cites = r['choices'][0]['message']['annotations']
+        cites.append(dict(type='url_citation', url_citation=dict(url='https://seen.example/', uncited=True, title='',
+                                                                 start_index=0, end_index=0)))
+        self.replies = [TimeoutError(), r]
+        self.run_item('S01')
+        self.judge('S01', ask_again=False)
+        self.replies = [TimeoutError(), KeyboardInterrupt()]
+        with self.assertRaises(KeyboardInterrupt):
+            self.run_item('S02')
+        self.run_item('S02')
+        self.run_item('C01')
+        to = self.out.parent / 'transcripts'
+        self.assertIn('2 exported, 1 unfinished', self.call('export', '--out', self.out, '--to', to)[1])
+        a, b = (json.loads((to / f'{i}.json').read_text('utf-8')) for i in ('S01', 'S02'))
+        self.assertEqual((a['format'], a['arm'], a['item'], a['run'], a['language'], a['departures']),
+                         (1, 'control', 'S01', 1, 'en', []))
+        t = a['turns'][0]
+        self.assertEqual((t['buyer'], t['reply'], t['links'], t['status']),
+                         ('A kettle in Lebanon.', 'Buy it: https://shop.example/a.', ['https://shop.example/a'], 'ok'))
+        self.assertEqual(([s['status'] for s in t['sends']], t['cost_usd']), (['timeout', 'ok'], '1.05'))
+        self.assertLessEqual(t['sent_at'], t['replied_at'])
+        self.assertEqual((b['turns'][0]['status'], b['turns'][0]['reply'], b['turns'][0]['links']),
+                         ('no_answer', '', []))
+        self.assertEqual(b['departures'], ['turn 1: a send stopped the run (sending)'])
+        self.assertEqual(self.call('export', '--out', self.out, '--to', self.out)[0], 1)
+
     def test_smoke_is_one_call_and_never_resends(self):
         self.assertEqual(self.call('smoke', '--out', self.out, '--stop-usd', 1)[0], 1)
         self.replies = [TimeoutError()]

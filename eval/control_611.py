@@ -10,6 +10,7 @@ no scout code builds the request. Only the ledger, the HTTP transport and the us
     python -m eval.control_611 judge --requests <file> --out <dir> --id S01 --ask-again yes
     python -m eval.control_611 say   --requests <file> --id C01 --turn 2 --options 2 --asked budget   # any product
     python -m eval.control_611 status --out <dir>
+    python -m eval.control_611 export --out <dir> --to <folder>     # finished items as #612 transcripts
 
 The harness never looks for a request file: it reads only the one it is given (the format of eval/comparison_610.py).
 ``run`` sends every turn that can be sent and leaves an item waiting where the buyer's next line depends on the
@@ -274,9 +275,10 @@ class Store:
 
     def put(self, rec: dict) -> None:
         self.out.mkdir(parents=True, exist_ok=True)
-        tmp = self.path(rec['id']).with_suffix('.tmp')
+        target = self.path(rec.get('id') or rec['item'])
+        tmp = target.with_suffix('.tmp')
         tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=1) + '\n', 'utf-8')
-        os.replace(tmp, self.path(rec['id']))
+        os.replace(tmp, target)
 
     def all(self) -> list[dict]:
         return [json.loads(p.read_text('utf-8')) for p in sorted(self.out.glob('*.json'))]
@@ -489,6 +491,26 @@ class Runner:
         return 'done' if rec['done'] else 'waiting'
 
 
+def transcript(rec: dict) -> dict:
+    """A finished item in the graders' format (eval/grade_links.py, #612). Links in the text are found there."""
+    turns, departures = [], []
+    for n, t in enumerate(rec['turns'], 1):
+        sends = [a for a in t['attempts'] if a['status'] != 'not_sent']
+        last, ok = sends[-1], t['status'] == 'ok'
+        # A page the model consulted without citing was not shown to the buyer.
+        links = [s['url'] for s in t['reply']['sources'] if not s.get('uncited')] if ok else []
+        turns.append(dict(buyer=t['say'], reply=t['reply']['text'] if ok else '', links=list(dict.fromkeys(links)),
+                          status=t['status'], sent_at=last['sent'], replied_at=last['received'] or last['sent'],
+                          sources=t['reply']['sources'] if ok else [],
+                          cost_usd=str(sum((Decimal(a['booked_usd']) for a in sends), Decimal(0))),
+                          sends=[{k: a[k] for k in ('sent', 'received', 'status', 'billing', 'notes')}
+                                 for a in sends]))
+        departures += [f'turn {n}: a send stopped the run ({a["status"]})' for a in sends
+                       if a['status'] == 'sending' or a['status'] in SETUP_FAULTS]
+    return dict(format=1, arm='control', item=rec['id'], run=1, language=rec['language'], model=MODEL, effort=EFFORT,
+                turns=turns, departures=departures, started=rec['started'], finished=rec['finished'])
+
+
 def smoke_report(rec: dict) -> list[str]:
     """What the one paid call confirmed. No reply text."""
     a = rec['turns'][0]['attempts'][-1]
@@ -503,11 +525,11 @@ def smoke_report(rec: dict) -> list[str]:
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description='Same-model control for comparison #610 (#611)')
     sub = ap.add_subparsers(dest='cmd', required=True)
-    cmds = {c: sub.add_parser(c) for c in ('plan', 'smoke', 'run', 'judge', 'say', 'status')}
+    cmds = {c: sub.add_parser(c) for c in ('plan', 'smoke', 'run', 'judge', 'say', 'status', 'export')}
     for c in ('plan', 'run', 'judge', 'say'):
         cmds[c].add_argument('--requests', type=Path, required=True)
         cmds[c].add_argument('--sha256', required=c == 'run')
-    for c in ('smoke', 'run', 'judge', 'status'):
+    for c in ('smoke', 'run', 'judge', 'status', 'export'):
         cmds[c].add_argument('--out', type=Path, required=True)
     for c in ('smoke', 'run'):
         cmds[c].add_argument('--stop-usd', type=Decimal, required=True)
@@ -519,6 +541,7 @@ def parser() -> argparse.ArgumentParser:
         cmds[c].add_argument('--asked', nargs='*', default=[])
         cmds[c].add_argument('--stated', nargs='*', default=[])
     cmds['judge'].add_argument('--ask-again', choices=('yes', 'no'))
+    cmds['export'].add_argument('--to', type=Path, required=True)
     cmds['say'].add_argument('--turn', type=int, required=True)
     return ap
 
@@ -528,7 +551,7 @@ def main(argv=None, *, client=None, hold=ledger_hold) -> int:
     try:
         if args.cmd == 'smoke':
             items = items_of(SMOKE)
-        elif args.cmd != 'status':
+        elif args.cmd not in ('status', 'export'):
             items = load(args.requests, args.sha256)
         if args.cmd in ('judge', 'say') and args.id not in items:
             raise Stop('no such item')
@@ -555,6 +578,16 @@ def main(argv=None, *, client=None, hold=ledger_hold) -> int:
                 print(r['id'], 'done' if r['done'] else 'waiting' if waiting(r) else 'open',
                       ' '.join(t['status'] or 'interrupted' for t in r['turns']), r['stopped'] or '')
             print(f'USD {store.spent()} booked or held')
+            return 0
+        if args.cmd == 'export':
+            to = Store(args.to)
+            if to.out == store.out:
+                raise Stop('--to must be another folder: the graders refuse any other JSON')
+            records = store.all()
+            done = [r for r in records if r['done']]
+            for r in done:
+                to.put(transcript(r))
+            print(f'{len(done)} exported, {len(records) - len(done)} unfinished left out')
             return 0
         if args.cmd == 'judge':
             with Lock(store):
