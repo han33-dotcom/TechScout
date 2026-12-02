@@ -205,6 +205,7 @@ class LaterMessageTests(unittest.TestCase):
         self.assertEqual(out['brief']['chosen'], 'o1')
         self.assertIn('https://shop.example/p/1', out['messages'][0]['text'])
         self.assertIn('before delivery and VAT', out['messages'][0]['text'])
+        self.assertNotIn('110', out['messages'][0]['text'])   # an earlier price is never restated as current
         self.assertEqual(runner.requests, [])
 
     def test_thanks_gets_a_fixed_reply(self):

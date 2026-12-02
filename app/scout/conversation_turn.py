@@ -76,23 +76,26 @@ REPLIES = {
                'arabizi': "Ma 2deret e2ra risaltak halla2. Jarreb kamen marra."},
     'thanks': {'en': "You're welcome. Tell me if you want to change anything.",
                'ar': 'أهلا وسهلا. قلّي إذا بدك تغيّر شي.', 'arabizi': 'Ahla w sahla. 2elle iza baddak tghayyer shi.'},
-    'choose': {'en': 'Good choice: {title} at {shop}, USD {price} (listed price before delivery and VAT). Buy it on the '
-                     "shop's site: {url}",
-               'ar': 'اختيار منيح: {title} عند {shop}، {price} دولار (السعر المعروض قبل التوصيل والضريبة). اشتريه من موقع '
-                     'المحل: {url}',
-               'arabizi': 'Ikhtiyar mni7: {title} 3and {shop}, {price}$ (el se3er 2abel el delivery wel TVA). Eshtri men '
-                          'site el ma7al: {url}'},
-    'refine': {'en': 'Updated your list. Still suitable from what I checked:', 'ar': 'حدّثت لائحتك. بعدن مناسبين من اللي فحصته:',
-               'arabizi': 'Hadasset el list. Ba3don mnes from li fa7asto:'},
+    'choose': {'en': "Good choice: {title} at {shop}. I checked it at {read_at}; the shop's page has the current price "
+                     "(listed before delivery and VAT) and stock. Buy it on the shop's site: {url}",
+               'ar': 'اختيار منيح: {title} عند {shop}. فحصته الساعة {read_at}؛ السعر الحالي (قبل التوصيل والضريبة) '
+                     'والتوفر على صفحة المحل. اشتريه من موقع المحل: {url}',
+               'arabizi': 'Ikhtiyar mni7: {title} 3and {shop}. Fa7asto el se3a {read_at}; el se3er el 7ali (2abel el '
+                          'delivery wel TVA) wel stock 3a sahfet el ma7al. Eshtri men site el ma7al: {url}'},
+    'refine': {'en': 'Updated your list. These cards still fit it, as checked earlier (not re-checked yet):',
+               'ar': 'حدّثت لائحتك. هول بعدن مناسبين، متل ما فحصتهن قبل (ما رجعت فحصتهن بعد):',
+               'arabizi': 'Hadasset el list. Hawdi ba3don mnes, metl ma fa7asthon 2abel (ma reje3t fa7asthon ba3d):'},
     'noted': {'en': 'Noted.', 'ar': 'تمام.', 'arabizi': 'Tamem.'},
     'stopped': {'en': 'Stopped. Your list is kept.', 'ar': 'وقّفت. لائحتك محفوظة.', 'arabizi': 'Wa22aft. El list mahfouza.'},
     'search_failed': {'en': 'The search could not finish. Your list is kept; try again.',
                       'ar': 'ما قدر البحث يخلص. لائحتك محفوظة، جرّب مرة تانية.',
                       'arabizi': 'El ba7es ma 2eder yekhlas. El list mahfouza, jarreb kamen marra.'},
 }
-REFINE_LINE = {'en': '{number}. {title} at {shop}, USD {price} (checked {read_at})',
-               'ar': '{number}. {title} عند {shop}، {price} دولار (تم الفحص {read_at})',
-               'arabizi': '{number}. {title} 3and {shop}, {price}$ (checked {read_at})'}
+# Prices are on the cards, with the time each was read; a code reply never restates an earlier price as current
+# (AGENTS.md evidence rule). Re-reading the cards before a refine is #587 task 4.2.
+REFINE_LINE = {'en': '{number}. {title} at {shop} (checked {read_at})',
+               'ar': '{number}. {title} عند {shop} (تم الفحص {read_at})',
+               'arabizi': '{number}. {title} 3and {shop} (checked {read_at})'}
 
 
 def _lang(brief: Brief) -> str:
@@ -347,9 +350,8 @@ class ScoutTurns:
                 b = apply_action(b, n, dict(type='choose', offer=oid), set(conversation.get('offers') or {})).brief
             except BriefError:
                 return Plan(QUICK, 'reply', b, n, reply=QUESTIONS['reference'][_lang(b)], reading=reading)
-        price = _money_text(o['price']) if o.get('price') is not None else '?'
-        reply = REPLIES['choose'][_lang(b)].format(title=_offer_title(entry), shop=o.get('shop', ''), price=price,
-                                                   url=o.get('url', ''))
+        reply = REPLIES['choose'][_lang(b)].format(title=_offer_title(entry), shop=o.get('shop', ''),
+                                                   read_at=entry.get('read_at', ''), url=o.get('url', ''))
         return Plan(QUICK, 'reply', b, n, reply=reply, shown=[oid], reading=reading)
 
     def _refine_or_search(self, conversation: dict, b: Brief, n: int, text: str | None, reading=None) -> Plan:
@@ -364,7 +366,7 @@ class ScoutTurns:
             e = offers[oid]
             o = e.get('offer') or {}
             lines.append(REFINE_LINE[lang].format(number=e.get('number'), title=_offer_title(e), shop=o.get('shop', ''),
-                                                  price=_money_text(o['price']), read_at=e.get('read_at', '')))
+                                                  read_at=e.get('read_at', '')))
         return Plan(QUICK, 'refine', b, n, reply='\n'.join(lines), shown=left[:3], reading=reading)
 
     # ---------------------------------------------------------------------------------------------------- run
