@@ -274,6 +274,10 @@ class ServerBusy(ServerRefused):
     """Another read job is running: the server runs one at a time."""
 
 
+class ServerLowMemory(ServerBusy):
+    """Too little memory is free for a read now; the demo comes first (#575). It may be free in a minute."""
+
+
 class ServerRunner:
     """Runs one read job on the demo server through SSM and brings its output back.
 
@@ -379,7 +383,8 @@ class ServerRunner:
         try:
             out = self.remote('start', job_id, str(int(seconds)), encoded)
         except ServerError as exc:
-            kind = ServerBusy if 'another read job is running' in str(exc) else ServerRefused
+            kind = (ServerBusy if 'another read job is running' in str(exc) else
+                    ServerLowMemory if re.search(r'refused: only \d+ MB free', str(exc)) else ServerRefused)
             raise kind(str(exc)) from None
         print(f'server: {out.strip()}', file=sys.stderr)
         return job_id
