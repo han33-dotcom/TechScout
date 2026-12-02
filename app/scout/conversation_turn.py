@@ -46,6 +46,18 @@ TIERS_SHOWN = ('best', 'alternative')
 SEARCH_CAP_USD = Decimal('1.00')
 MAX_EARLIER_LEADS = 12
 QUICK, SEARCH = 'quick', 'search'
+# Which path a typed message takes (#585, design revision row 1). 'table' (the default) is the one-step decision table of
+# design section 1, the fallback; 'run' adds the run's steps that are built so far: a reaction the table would answer
+# with a new search first re-checks the spare offers the searches already opened (revision row 7) and searches only if
+# none fits. Set by TECHSCOUT_CONVERSATION_TURNS; anything but 'run' keeps the table.
+TURNS_ENV = 'TECHSCOUT_CONVERSATION_TURNS'
+TURN_MODES = ('table', 'run')
+
+
+def turn_mode(environ) -> str:
+    """The configured path for typed messages: 'run' only when asked for exactly; otherwise the table."""
+    value = str(environ.get(TURNS_ENV, '') or '').strip().lower()
+    return value if value in TURN_MODES else 'table'
 
 # Fixed questions in the buyer's language. {amount}, {model}, {need}, {new}, {offer} come from the change asked.
 QUESTIONS = {
@@ -357,7 +369,10 @@ class ScoutTurns:
     be re-checked (each says "couldn't re-check")."""
 
     def __init__(self, *, reader_provider, runner_factory: Callable[[], object], reader_budget=None, clock=utc_now,
-                 design: str = 'A', shop_access: Callable[[], tuple] | None = None):
+                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = 'table'):
+        if mode not in TURN_MODES:
+            raise ValueError(f'unknown turn mode {mode!r}')
+        self.mode = mode
         self.reader_provider = reader_provider
         self.runner_factory = runner_factory
         self.reader_budget = reader_budget
@@ -515,6 +530,10 @@ class ScoutTurns:
             if asked in ('check_max', 'soft'):
                 return self._refine_or_search(conversation, b, n, text, reading)   # stricter, or a wish
             return Plan(SEARCH, 'search', b, n, text=text, reading=reading)          # a looser list: search again
+        if self.mode == 'run' and intent == 'feedback' and b.subject == before.subject \
+                and b.exact_model == before.exact_model:
+            # Revision row 7: a reaction ("like the first, but lighter") tries the spare offers first.
+            return self._refine_or_search(conversation, b, n, text, reading, spare_only=True)
         return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
 
     def _undo(self, conversation: dict, b: Brief, n: int, change_id, reading, *, confirmed: bool) -> Plan:
@@ -625,11 +644,16 @@ class ScoutTurns:
         return Plan(QUICK, 'answer', b, n, reply='\n'.join(lines), shown=current, reading=reading, offers=new,
                     shop_requests=requests)
 
-    def _refine_or_search(self, conversation: dict, b: Brief, n: int, text: str | None, reading=None) -> Plan:
+    def _refine_or_search(self, conversation: dict, b: Brief, n: int, text: str | None, reading=None, *,
+                          spare_only: bool = False) -> Plan:
         """A rejection or a stricter limit: the checked cards that still fit, then spare ones (revision row 4), up to
         three, each re-read in this turn (#587 tasks 4.2 and 4.2b). The ones that pass are shown with the price read
         now; if none passes, or none is left to try, a new search."""
-        candidates = refine_candidates(b, conversation)[:rc.RECHECK_OFFERS]
+        candidates = refine_candidates(b, conversation)
+        if spare_only:   # only offers not on screen: the buyer asked for something other than what is shown
+            offers = conversation.get('offers') or {}
+            candidates = [oid for oid in candidates if offers[oid].get('state') != 'current']
+        candidates = candidates[:rc.RECHECK_OFFERS]
         if not candidates:
             return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
         results, offers, requests = self.recheck(conversation, b, candidates, n)
