@@ -258,3 +258,6 @@ SHA-256 are unchanged. Reason: the runs must need no manual work.
   An item without enough grades is graded again; if that fails it is a reported gap. The number decided this way is
   reported.
 - Mohammad's hand check stays a check: it never changes the main table.
+- **Three points the rules left open:** an honest "not found" for an item another product answered with a good pick is
+  PARTIAL. A card with any unanswered turn is a FAIL with no picks. A page first read more than 60 minutes after the
+  reply is kept and marked late; a price or stock difference seen only there is unsupported, not wrong.
