@@ -447,7 +447,15 @@ class Money(Folder):
     def test_rubric_wording_from_the_pilot(self):
         text = ' '.join(gb.rubric_instructions(gc.RUBRIC).split())
         self.assertIn('never `unusable`', text)
+        self.assertIn('not a wrong claim unless an opened page', text)     # the wrong-claim rule still holds
         self.assertIn('one claim for each product and each subject', text)
+
+    def test_estimate_is_conservative(self):
+        e = gc.estimate(self.dossiers(4), 'rubric')
+        low = sum((1500 * 4 * Decimal(s['rates']['output']) / 1_000_000 * (Decimal('0.35') if g == 'tie' else 1)
+                   for g, s in gc.GRADERS.items()), Decimal(0))
+        self.assertGreater(Decimal(e['total_usd']) + Decimal('0.01'), low)
+        self.assertGreater(Decimal(e['high_usd']), Decimal(e['total_usd']))
 
     def test_prices_bound_the_hold(self):
         self.assertEqual(gc.GRADERS['g1']['rates']['input'], '4.00')

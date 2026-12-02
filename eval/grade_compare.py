@@ -48,7 +48,8 @@ GRADERS = {**gb.GRADERS, 'g1': dict(gb.GRADERS['g1'], rates=dict(input='4.00', c
                                                                output='20.00'))}
 PRICING_CHECKED_ON = '2026-12-03'
 PRICING_MAX_AGE_DAYS = 2
-EXPECTED_OUTPUT_TOKENS = 1000          # the pilot's calls used 150 to 2,200
+EXPECTED_OUTPUT_TOKENS = 1500          # the pilot's calls used 150 to 2,200, with a mean of about 600
+UNSETTLED_SHARE = Decimal('0.05')      # calls that time out keep their whole reservation; 1 of the pilot's 42 did
 MAX_INPUT_BYTES = 80_000
 MAX_OUTPUT_TOKENS = 6_000
 TIMEOUT_SECONDS = 50
@@ -240,17 +241,23 @@ def route_settings(spec: dict):
 
 
 def estimate(dossiers: dict[str, gm.Dossier], instructions: str, tie_share: str = '0.35') -> dict:
-    """Expected USD: 3 bytes a token in, EXPECTED_OUTPUT_TOKENS out, no caching, no retries."""
+    """Expected USD: 3 bytes a token in, EXPECTED_OUTPUT_TOKENS out, no caching. ``high_usd`` adds calls that time out
+    and are repeated: plan with it."""
+    from app.openrouter import _bound
     live = [d for d in dossiers.values() if not d.no_answer]
     size = [len((instructions + d.text + json.dumps(d.case, ensure_ascii=False)).encode()) for d in live]
-    tokens, out, total = Decimal(sum(size)) / 3, {}, Decimal(0)
+    tokens, out, total, high = Decimal(sum(size)) / 3, {}, Decimal(0), Decimal(0)
     for name, spec in GRADERS.items():
         usd = (tokens * Decimal(spec['rates']['input']) + EXPECTED_OUTPUT_TOKENS * len(live) * Decimal(spec['rates']['output'])) / 1_000_000
-        usd *= Decimal(tie_share) if name == 'tie' else 1
+        share = Decimal(tie_share) if name == 'tie' else Decimal(1)
+        usd *= share
+        settings = route_settings(spec)
+        high += usd + UNSETTLED_SHARE * share * len(live) * _bound(settings.routes[0].rates, settings)
         out[spec['model']] = str(usd.quantize(Decimal('0.01')))
         total += usd
     return dict(dossiers=len(dossiers), graded=len(live), largest_bytes=max(size, default=0),
-                cut=sum(d.cut for d in dossiers.values()), usd=out, total_usd=str(total.quantize(Decimal('0.01'))))
+                cut=sum(d.cut for d in dossiers.values()), usd=out, total_usd=str(total.quantize(Decimal('0.01'))),
+                high_usd=str(high.quantize(Decimal('0.01'))))
 
 
 def ceiling(max_usd: Decimal, already: Decimal) -> Decimal:
@@ -323,7 +330,10 @@ def main(argv=None) -> int:
         print(f'{write_sample(out, rows, dossiers, instructions)} dossiers in {out / "hand"}')
         return 0
     limit = ceiling(args.max_usd, args.already_usd)
-    print(f'ceiling ${limit}; expected ${estimate(dossiers, instructions)["total_usd"]}')
+    cost = estimate(dossiers, instructions)
+    print(f'ceiling ${limit}; expected ${cost["total_usd"]}, with timeouts ${cost["high_usd"]}')
+    if Decimal(cost['high_usd']) > limit:
+        print('WARNING: this may stop before every item is graded')
     age = (datetime.now(timezone.utc).date() - datetime.fromisoformat(PRICING_CHECKED_ON).date()).days
     if age > PRICING_MAX_AGE_DAYS:
         raise SystemExit('the graders\' prices are old: check them again first')

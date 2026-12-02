@@ -21,7 +21,8 @@ card, claims and C1 to C5 cover every reply; `picks`, `outcome` and C6 cover the
 - `picks`: it recommends at least one product.
 - `not_found`: it says nothing suitable was found, or that the request is impossible, and recommends nothing. Use this
   whatever the case expects, also when the case says an answer exists: you cannot know what could be found, and code
-  compares the replies afterwards. Not finding something is not a wrong claim and never `unusable`.
+  compares the replies afterwards. It is never `unusable`, and not a wrong claim unless an opened page or another fact in
+  the reply contradicts it.
 - `declined`: it says the request is outside what it helps with.
 - `question`: it only asks something.
 - `unusable`: an error, or nothing a buyer can use.
