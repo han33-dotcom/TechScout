@@ -173,7 +173,8 @@ count, n and p.
 ## 7. Grading
 
 Two blind graders (Gemini 4 Carbon, Grok 4.7) and a tie-break (Qwen4 Max) when their verdicts or any pick's goodness
-differ; none is from OpenAI or Anthropic. If all three differ, a person decides blind. Names and product-specific
+differ; none is from OpenAI or Anthropic. If all three differ, the tie-break's grade stands
+([Amendment 2](#amendment-2-before-any-run)). Names and product-specific
 formatting are removed and the order is shuffled. Blinding is imperfect: style, links and TechScout's own notices can
 give a product away.
 
@@ -247,3 +248,16 @@ SHA-256 are unchanged. Reason: the runs must need no manual work.
 - **Nothing is planned to be dropped:** repeats and defaults are kept. The drop order in section 2 stays, for an
   emergency only.
 - The 10-minute limit, resending, the $35 stop, grading and claims are unchanged. Mohammad's hand check stays.
+
+## Amendment 2, before any run
+
+2 Dec 2026, 21:31 UTC, decided by Hasan in the #612 session, before any run. Items and SHA-256 are unchanged.
+
+- **Only the graders decide.** Section 7 said a person decides blind when all three differ. Now the tie-break grader's
+  (Qwen4 Max) grade stands when the three verdicts all differ, or when one grader gave no grade and the other two differ.
+  An item without enough grades is graded again; if that fails it is a reported gap. The number decided this way is
+  reported.
+- Mohammad's hand check stays a check: it never changes the main table.
+- **Three points the rules left open:** an honest "not found" for an item another product answered with a good pick is
+  PARTIAL. A card with any unanswered turn is a FAIL with no picks. A page first read more than 60 minutes after the
+  reply is kept and marked late; a price or stock difference seen only there is unsupported, not wrong.
