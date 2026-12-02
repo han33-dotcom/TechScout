@@ -1,6 +1,7 @@
 # The ChatGPT and Claude arms, run automatically (#613)
 
-Runner: [cli_runs_613.py](cli_runs_613.py); the two apps: [cli_arms_613.py](cli_arms_613.py). Protocol: #610.
+Runner: [cli_runs_613.py](cli_runs_613.py); the two apps: [cli_arms_613.py](cli_arms_613.py); the buyer:
+[buyer_rules_613.py](buyer_rules_613.py). Protocol: #610 with Amendment 1 (2 Dec 2026, 20:45 UTC).
 Written on 2 Dec 2026 from public documentation. **Neither app has been installed or run: everything below that depends
 on them is unconfirmed until the dry run.**
 
@@ -14,17 +15,12 @@ on them is unconfirmed until the dry run.**
 Both forbid getting around limits. The runner waits for a reset; it never switches account, plan, model or key. The
 "not for public repositories" warning on the Codex page is about CI with a stored sign-in, which this doesn't do.
 
-## Differences from the protocol, to settle in #610 before the first message
+## What Amendment 1 settles
 
-1. Sealed text: ChatGPT and Claude "on their own websites". Hasan's later decision: command-line apps.
-2. Sealed text: "High" for the strongest, "not the highest". The task for this runner said highest. The code keeps
-   **High** (`ARMS`). To change it: `xhigh` or `max` there, before the first message.
-3. `--instructions` has no default. `app`: the app's own prompt and the buyer's words only (the protocol's "nothing
-   more"). `line`: the control's fixed line; it replaces Claude Code's prompt and is added to Codex's. Recommended:
-   `line`, because both built-in prompts are for coding and may make shopping answers shorter or linkless, which would
-   flatter Scout. The protocol must say which.
-4. One message takes at most 10 minutes, as sealed, in #611 and #612 too; a timeout isn't resent.
-5. ChatGPT's "Default (6.2 Sol High)" is run as `gpt-6.2-sol` at `high`.
+Command-line apps, not websites. Astra and Fable 5.2 at High, Opus 5.5 at Medium; "Default" is Sol 6.2 at High and is
+called that. The buyer's words go alone: no instructions are added. Both built-in prompts are for coding and may make
+shopping answers shorter or linkless, which could flatter Scout; the report must say so. Ten minutes a reply, in #611 and
+#612 too. The exact command and app versions are saved. The amendment approves no run.
 
 ## Models
 
@@ -52,21 +48,22 @@ Both forbid getting around limits. The runner waits for a reset; it never switch
 
 ## The buyer, with nobody typing
 
-The line is chosen by `control_611.card_line`, the same code for every product. It needs a reading of each reply:
-which products it shows, what it asks, and which facts the next line already states. One fixed model
-(`claude-sonnet-5-5`, medium, no tools) reads, without being told who wrote the reply. Code accepts a read only if every
-product and question is quoted word for word from the reply and every fact exists on the card. Two reads; a third when
-they differ in anything that changes the line; then two of three, or (cards) the middle option count and the first
-read's questions. Every read is saved. If no usable read comes back, the item waits; no line is invented.
+`buyer_rules_613.read` is fixed code and word lists, the same for every arm, as Amendment 1 says. The line then comes from
+`control_611.card_line`. Its hash is frozen with the run; every read is saved.
 
-- **Error rate: not known yet.** `reader-check` measures it on 18 labelled made-up replies, written by the author of the
-  prompt, so it is optimistic and its range is wide. The share of replies where two reads differ is reported by
-  `status`; two reads can also agree and both be wrong. A person can check a sample of the saved reads afterwards.
-- A wrong read changes what the buyer says next and so the rest of that card. It can hit any product.
-- The reader is an Anthropic model, also for Claude's replies. It makes no judgement of quality. The graders are neither
-  Anthropic's nor OpenAI's.
-- Choices made here: an offer of more help isn't a question; "no preference" is said once a turn.
-- The control uses the same reader: `read-control`, then `control_611 run`, five times.
+- **Options:** distinct products shown with a price or a product link. Suitability isn't judged: an over-budget product
+  with a price counts. A price after "under", "budget", "below" and the like is a limit, not an offer. Same numbers and
+  mostly the same words are one product; another storage size is another product.
+- **Questions:** sentences ending in "?" or "؟", so "Want me to check other shops?" gets "No preference." and "Tell me your
+  budget." gets nothing. A fact matches by its name or, if the name says nothing, its words.
+- **Left out:** a fact the line already states (all its numbers and half its other words).
+- **Control:** `read-control`, then `control_611 run`, five times. Scout: the same `judge`.
+
+**Error rate (made-up replies only).** Labelled by the author of the rules. 24 replies: 2 wrong at first. 18 more, written
+after the rules: 2 wrong at first (11%, Wilson 3% to 33%). All 42 are right after fixes, so they no longer measure
+anything. Real replies are longer and the cards' facts are unseen: expect more errors, mostly in Arabizi spellings,
+unusual layouts and questions without "?". A wrong choice changes the rest of that card, for any product. It is
+recorded with `wrong` as a departure and never corrected; the item stays.
 
 ## Limits to state in the report
 
@@ -79,6 +76,7 @@ read's questions. Every read is saved. If no usable read comes back, the item wa
   recorded it, and its format isn't documented; if it is missing, the record says "not confirmed".
 - After a failed send in a card, the app may keep the unanswered message; the record says so.
 - Codex's web search can't be confirmed as on except by its search events. Five first answers without one stop the run.
+- The buyer rules' errors, and how many departures were found.
 - Blinding: `blind` removes arm, model, times and tool events; style and any self-naming in a reply remain.
 - The sealed items reach OpenAI and Anthropic on a personal plan; whether they may train on them depends on Hasan's
   privacy settings there. Turn that off first.
@@ -86,7 +84,7 @@ read's questions. Every read is saved. If no usable read comes back, the item wa
 ## Time and plan use (estimates, not measured)
 
 `plan` gives 326 messages (422 if every single needs its follow-up): 143 to 171 for each strongest arm, 20 to 40 for each
-default. On a conversation no-go, 96 to 192. The reader adds about 560 short calls on the Claude plan.
+default. On a conversation no-go, 96 to 192.
 
 | Minutes a message | Both products side by side | Strongest, run 1 only (95 to 115 each) |
 |---|---|---|
@@ -94,7 +92,7 @@ default. On a conversation no-go, 96 to 192. The reader adds about 560 short cal
 | 3 | 8 to 10.5 h | 5 to 6 h |
 | 5 | 13.5 to 17.5 h | 8 to 9.5 h |
 
-Add about 1 hour for the reader and any pause. `--at-once 2` about halves it and reaches limits sooner; try it only after
+Add any pause. `--at-once 2` about halves it and reaches limits sooner; try it only after
 the dry run.
 
 - **Codex:** Pro "currently [has] no five-hour limit"; a weekly one may apply. On Plus, Astra is 6 to 50 messages per five
@@ -153,15 +151,15 @@ $env:CLAUDE_CONFIG_DIR = 'C:\compare613\claude'; claude auth login
 $env:CODEX_HOME = 'C:\compare613\codex'; codex login status; $env:CLAUDE_CONFIG_DIR = 'C:\compare613\claude'; claude auth status
 ```
 
-9. Say yes in the session, and the session runs the dry run: two made-up messages for each arm (8 in all), then
-   the reader check (about 45 short calls). It uses plan usage. Without `--live` the same commands send nothing.
+9. Say yes in the session, and the session runs the dry run: two made-up messages for each arm (8 in all). It uses plan
+   usage. Without `--live` the same command only prints the app's command.
 
 ```powershell
-python -m eval.cli_runs_613 dry --arm claude_strongest --instructions line --work C:\compare613\work --claude-home C:\compare613\claude --claude "$env:USERPROFILE\.local\bin\claude.exe" --live
+python -m eval.cli_runs_613 dry --arm claude_strongest --work C:\compare613\work --claude-home C:\compare613\claude --claude "$env:USERPROFILE\.local\bin\claude.exe" --live
 ```
 
 ```powershell
-python -m eval.cli_runs_613 dry --arm chatgpt_strongest --instructions line --work C:\compare613\work --codex-home C:\compare613\codex --codex "$env:LOCALAPPDATA\Programs\OpenAI\Codex\bin\codex.exe" --live
+python -m eval.cli_runs_613 dry --arm chatgpt_strongest --work C:\compare613\work --codex-home C:\compare613\codex --codex "$env:LOCALAPPDATA\Programs\OpenAI\Codex\bin\codex.exe" --live
 ```
 
 10. Keep the laptop plugged in and awake for the run. If it sleeps, a message may count as "no answer".
@@ -172,4 +170,4 @@ and `credits False`. An unknown switch stops it before anything is answered; the
 ## Scout
 
 `ScoutHook` marks the place: an object with `send(arm, text, session, cwd, seconds) -> Reply`. It refuses until #610 and
-#587 settle where and how Scout runs. The records, the buyer, the reader and the export are then the same.
+#587 settle where and how Scout runs. The records, the buyer rules and the export are then the same.

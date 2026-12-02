@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 
 # Latin entries are whole words (a final s is allowed); Arabic entries are stems. Arabizi spellings sit with English.
 TOPICS = {
-    'budget': 'budget price spend spending cost afford pay amount maximum limit ceiling how-much dollar usd '
+    'budget': 'budget price spend spending cost afford pay amount maximum limit ceiling dollar usd '
               'mizeniye mizaniye mizeniyye mizanye mizaniyye budgetak 2adde-badak-tedfa3 tedfa3 se3er se3r '
               'ميزاني سعر تدفع تصرف مبلغ بحدود',
     'use': 'use usage purpose task activity activities work study school university gaming game games need-it-for '
@@ -51,17 +51,19 @@ MONEY = re.compile(r'(?:US)?\$ ?\d[\d,]*(?:\.\d+)?|(?<![\w.])\d[\d,]*(?:\.\d+)? 
 LINK = re.compile(r'\[([^\]\n]*)\]\(<?(https?://[^\s)>]+)>?[^)\n]*\)|<?(https?://[^\s<>"\'`|\\^{}\])]+)')
 # A price after one of these is the buyer's limit or a difference, not an offer.
 LIMIT = re.compile(r"(?:under|up to|within|below|over|above|max(?:imum)?|less than|more than|budget(?: of| is)?|limit(?: of| is)?|"
-                   r"around|about|ceiling(?: of)?|your|save|saves|cheaper by|extra|shipping|delivery|"
+                   r"ceiling(?: of)?|your|save|saves|cheaper by|extra|shipping|delivery|"
                    r"تحت|لحد|حدود|ميزاني\w*|أقل من|أكتر من|فوق|ta7t|la7ad|la 7ad|7dud|aktar men|a2al men)"
-                   r"(?: the| a| your)?[\s:~≈]*$", re.I)
+                   r"(?: the| a| your| about| around)?[\s:~≈]*$", re.I)
 FIELD = re.compile(r'^\W*(?:price|cost|link|url|shop|store|seller|retailer|where(?: to buy)?|buy|listing|source|sources|available|'
                    r'availability|stock|specs?|why|note|condition|warranty|السعر|الرابط|المحل|المتجر|الحالة|se3er|el se3er|'
-                   r'se3ro|link el|l link|ma7al)\b\W', re.I)
+                   r'se3ro|link el|l link|ma7al)\b[^\w:]*(?::|\s[-–]\s|$)', re.I)
 NOT_PRODUCT = re.compile(r'/(?:search|s|category|categories|product-category|collections?|tags?|brands?|blogs?|news|reviews?|'
                          r'articles?|about|contact|help|cart)(?:/[^/]*)?/?$', re.I)
 ITEM = re.compile(r'^\s*(?:#{1,6}\s+|\d{1,2}[.)]\s+|[-*•]\s+(?=\*\*))')
 CUT = re.compile(r'(?:[.!?؟;:،]\s|\s[–—]\s|\n|(?<!\w)(?:and|or|while|versus|vs|w|aw|أو|او)\s|\sو(?=\w))', re.I)
 SELLER = re.compile(r'^\W*(?:from|at|in|men|min|bel|3end|من|عند|في|also at|or from)\b', re.I)
+FOLLOWS = re.compile(r'\W*(?:(?:you (?:can|could) (?:get|buy)|gets you|buys|there is|is)\s+(?:an?\s|the\s)?|the\s)\s*(.+?)'
+                     r'(?=\s(?:from|at|or|and|sold)\s|[,;.]\s|[,;.]?$)', re.I)
 BOLD = re.compile(r'\*\*(.+?)\*\*|__(.+?)__')
 
 
@@ -181,7 +183,7 @@ def options(reply: str) -> list[str]:
     """Names of the distinct products shown with a price or a product link, in order."""
     found: list[tuple] = []
     names: list[str] = []
-    current = ''
+    current, header = '', []
 
     def add(label: str) -> None:
         key = name_tokens(MONEY.sub(' ', label))
@@ -197,9 +199,17 @@ def options(reply: str) -> list[str]:
         if line.strip().startswith('|'):                       # a table: the first cell names the product
             cells = [c for c in line.strip().strip('|').split('|')]
             links = [u for m in LINK.finditer(line) if (u := m.group(2) or m.group(3)) and product_link(u)]
-            if (MONEY.search(line) or links) and cells:
+            rule = re.fullmatch(r'[\s|:-]+', line)
+            if not header and not rule:
+                header = cells
+            elif FIELD.match(_clean(cells[0]) + ' '):           # products side by side: the header names them
+                for name, cell in zip(header[1:], cells[1:]):
+                    if MONEY.search(cell) or any(product_link(m.group(2) or m.group(3)) for m in LINK.finditer(cell)):
+                        add(_clean(without_links(name)))
+            elif MONEY.search(line) or links:
                 add(_clean(without_links(cells[0])) or _clean(without_links(cells[min(1, len(cells) - 1)])))
             continue
+        header = []
         # Links become their words, so that a name inside a link is read as a name.
         marks, text, last = [], '', 0
         for m in LINK.finditer(line):
@@ -223,8 +233,8 @@ def options(reply: str) -> list[str]:
             if re.fullmatch(r'\s*\*\*[^*]+\*\*:?\s*', line) and not field:
                 current = _clean(text)
             continue
-        before, named = 0, ''
-        for start, end, kind, url, words in marks:
+        before, named, ahead = 0, '', False
+        for n, (start, end, kind, url, words) in enumerate(marks):
             if start < before:
                 continue
             piece = text[before:start]
@@ -237,6 +247,11 @@ def options(reply: str) -> list[str]:
                     label = ''
                 elif not named and current and not name_tokens(label)[0]:
                     label = current
+            if kind == 'price' and not field and (ahead or not name_tokens(label)[0] and not named and not current):
+                following = text[end:marks[n + 1][0] if n + 1 < len(marks) else len(text)]
+                name = FOLLOWS.match(following)            # "for $260 you can get the ..."
+                if name and name_tokens(name.group(1))[0]:
+                    label, ahead = _clean(name.group(1)), True
             if not label:
                 label = named or current
             if not label and kind == 'link':

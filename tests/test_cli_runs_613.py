@@ -7,10 +7,10 @@ import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-import threading
 import unittest
 from unittest import mock
 
+from eval import buyer_rules_613 as rules
 from eval import cli_arms_613 as apps
 from eval import cli_runs_613 as runs
 from eval import comparison_610 as c610
@@ -78,27 +78,6 @@ def claude(text='Buy https://shop.example/a', *, session='s-1', model=FABLE.mode
     return dict(dict(events=events), **kw)
 
 
-def read(options=0, asked=(), words='Buy'):
-    return json.dumps(dict(products=[dict(name=f'P{i}', quote=words) for i in range(options)],
-                           questions=[dict(quote=words, fact=f) for f in asked]))
-
-
-class FakeReader:
-    """The reader's app: answers by what is asked, with quotes that exist."""
-
-    def __init__(self, reads=(), stated=()):
-        self.reads, self.given, self.calls, self.lock = list(reads), list(stated), [], threading.Lock()
-
-    def send(self, arm, text, session, cwd, seconds):
-        with self.lock:
-            self.calls.append((arm, text, session))
-            if text.startswith(runs.STATED_PROMPT):
-                out = json.dumps(dict(stated=self.given))
-            else:
-                out = self.reads.pop(0) if self.reads else read()
-        return out if isinstance(out, apps.Reply) else apps.Reply('ok', out, received='now', model='m')
-
-
 class Base(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
@@ -127,13 +106,11 @@ class Base(unittest.TestCase):
         cwd.mkdir(exist_ok=True)
         return self.app(name, *steps, **kw).send(arm, 'مرحبا / hello', session, cwd, seconds)
 
-    def runner(self, *steps, name='codex', reads=(), stated=(), now=None, sleep=None, clock=None):
+    def runner(self, *steps, name='codex', now=None, sleep=None, clock=None):
         self.store = store = runs.Store(self.dir / 'out')
         folders = runs.Folders(self.dir / 'work')
         waiter = runs.Waiter(store.out / 'pauses.jsonl', **({'now': now, 'sleep': sleep} if now else {}))
-        self.reader_app = FakeReader(reads, stated)
-        reader = runs.Reader(self.reader_app, folders, store.out / 'stated.json', waiter)
-        return runs.Runner(store, ITEMS, {name: self.app(name, *steps)}, reader, folders, waiter, emit=lambda *_: None,
+        return runs.Runner(store, ITEMS, {name: self.app(name, *steps)}, folders, waiter, emit=lambda *_: None,
                            **({'clock': clock} if clock else {}))
 
     def rec(self, key):
@@ -191,12 +168,11 @@ class Apps(Base):
         for no in ('--system-prompt', '--fallback-model', '--bare'):       # bare mode can't use a plan
             self.assertNotIn(no, args)
 
-    def test_fixed_line_is_the_controls(self):
-        self.assertEqual(apps.LINE, c611.LINE)
-        self.send('claude', claude(), instructions='line')
-        self.assertIn(apps.LINE, self.log('claude')[0]['args'])
-        self.send('codex', codex(), instructions='line')
-        self.assertIn('developer_instructions=' + json.dumps(apps.LINE), self.log('codex')[0]['args'])
+    def test_no_instructions_are_sent(self):
+        for arm in apps.ARMS.values():
+            command = ' '.join(runs.command(arm))
+            self.assertNotIn('developer_instructions', command)
+            self.assertNotIn('system-prompt', command)
 
     def test_wrong_model(self):
         self.assertEqual(self.send('codex', codex(model='gpt-6.2-sol')).status, 'wrong_model')
@@ -337,22 +313,23 @@ class Plan(unittest.TestCase):
 
 class Running(Base):
     def test_single(self):
-        r = self.runner(codex('Buy it'), reads=[read(1), read(1)])
+        r = self.runner(codex('Buy the **Kova M5** for $99.'))
         self.assertEqual(r.run([[S]]), 1)
         rec = self.rec(S)
-        self.assertEqual((rec['done'], len(rec['turns']), rec['turns'][0]['reads']['agreement']), (True, 1, 'agree'))
+        self.assertEqual((rec['done'], len(rec['turns']), rec['turns'][0]['read']['options']), (True, 1, 1))
         self.assertEqual(gl.validate(runs.transcript(rec)), [])
 
     def test_single_question_gets_the_fixed_line_once(self):
-        r = self.runner(codex('Buy? which'), codex('Buy?'), reads=[read(0, ['none'])] * 2)
+        r = self.runner(codex('Which size?'), codex('Which color?'))
         r.run([[S]])
         rec = self.rec(S)
         self.assertEqual([t['say'] for t in rec['turns']], [SINGLE['text'], c611.SHOW_ONE['ar']])
         self.assertEqual(self.log('codex')[1]['args'][-3:], ['resume', 't-1', '-'])
-        self.assertEqual(len(self.reader_app.calls), 2)      # the second reply is graded as it stands
+        self.assertEqual(len(rec['turns']), 2)               # the second reply is graded as it stands
 
     def test_card_lines_and_one_conversation(self):
-        r = self.runner(*[codex('Buy')] * 5, reads=[read(2, ['budget'])] * 2 + [read()] * 6)
+        first = codex('**Kova M5** $7 or **Orla 3** $8. What is your budget?')
+        r = self.runner(first, *[codex('Buy')] * 4)
         r.run([[C]])
         rec = self.rec(C)
         self.assertEqual([t['say'] for t in rec['turns']],
@@ -364,14 +341,14 @@ class Running(Base):
         self.assertEqual(rec['departures'], [])
         self.assertEqual(gl.validate(runs.transcript(rec)), [])
 
-    def test_a_fact_the_line_states_is_left_out(self):
-        reads = [read(1, ['budget', 'none', 'color'])] * 2 + [read()] * 6
-        r = self.runner(*[codex('Buy')] * 5, reads=reads, stated=['color'])
+    def test_at_most_three_answers_in_order(self):
+        first = codex('The **Kova M5** is $7. Which color? Is it a gift? What is your budget?')
+        r = self.runner(first, *[codex('Buy')] * 4)
         r.run([[C]])
-        self.assertEqual(self.rec(C)['turns'][1]['say'], 'Up to $9. No preference. That one.')
+        self.assertEqual(self.rec(C)['turns'][1]['say'], 'Blue. No preference. Up to $9. That one.')
 
     def test_error_is_resent_once_then_answered(self):
-        r = self.runner(codex_fail('stream disconnected'), codex('Buy'), reads=[read(1)] * 2)
+        r = self.runner(codex_fail('stream disconnected'), codex('Buy'))
         r.run([[S]])
         t = runs.transcript(self.rec(S))
         self.assertEqual(t['turns'][0]['status'], 'ok')
@@ -406,7 +383,7 @@ class Running(Base):
 
     def test_missing_turn_in_a_card(self):
         steps = [codex('Buy'), codex_fail('x'), codex_fail('x'), codex('Buy'), codex('Buy'), codex('Buy')]
-        r = self.runner(*steps, reads=[read(1)] * 2 + [read()] * 4)
+        r = self.runner(*steps)
         r.run([[C]])
         rec = self.rec(C)
         self.assertEqual([t['status'] for t in rec['turns']], ['ok', 'no_answer', 'ok', 'ok', 'ok'])
@@ -414,7 +391,7 @@ class Running(Base):
         self.assertEqual(gl.validate(runs.transcript(rec)), [])
 
     def test_unanswered_opening_starts_a_new_conversation(self):
-        r = self.runner(codex_fail('x'), codex_fail('x'), *[codex('Buy')] * 4, reads=[read()] * 6)
+        r = self.runner(codex_fail('x'), codex_fail('x'), *[codex('Buy')] * 4)
         r.run([[C]])
         self.assertTrue(any('opens a new conversation' in d for d in self.rec(C)['departures']))
 
@@ -423,7 +400,7 @@ class Running(Base):
 
         def sleep(s):
             t[0] += timedelta(seconds=s)
-        r = self.runner(codex_fail('You’ve hit your usage limit. Try again later.'), codex('Buy'), reads=[read(1)] * 2,
+        r = self.runner(codex_fail('You’ve hit your usage limit. Try again later.'), codex('Buy'),
                         now=lambda: t[0], sleep=sleep)
         with redirect_stdout(io.StringIO()):
             r.run([[S]])
@@ -437,12 +414,12 @@ class Running(Base):
         r = self.runner(codex_fail('You’ve hit your usage limit. Try again at Dec 9th, 2036 9:00 AM.'))
         with redirect_stdout(io.StringIO()), self.assertRaises(c611.Stop):
             r.run([[S]])
-        r = self.runner(codex('Buy'), reads=[read(1)] * 2)
+        r = self.runner(codex('Buy'))
         self.assertEqual(r.run([[S]]), 1)
         self.assertEqual([a['status'] for a in self.rec(S)['turns'][0]['attempts']], ['limit', 'ok'])
 
     def test_interrupted_message(self):
-        r = self.runner(codex('Buy'), reads=[read(1)] * 2)
+        r = self.runner(codex('Buy'))
         rec = r.store.load(S, SINGLE, ASTRA)
         out = dict(sent='2026-12-03T10:00:00Z', received=None, status='sending', session=None, seconds=0)
         rec['turns'] = [dict(c611.new_turn(SINGLE['text']), attempts=[out])]
@@ -453,10 +430,10 @@ class Running(Base):
         self.assertTrue(any('interrupted' in d for d in t['departures']))
 
     def test_resume_sends_nothing_twice(self):
-        r = self.runner(codex('Buy'), codex('Buy'), codex_fail('401 Unauthorized'), reads=[read()] * 4)
+        r = self.runner(codex('Buy'), codex('Buy'), codex_fail('401 Unauthorized'))
         with self.assertRaises(c611.Stop):
             r.run([[C]])                  # the sign-in ends after two messages
-        r = self.runner(*[codex('Buy')] * 3, reads=[read()] * 4)
+        r = self.runner(*[codex('Buy')] * 3)
         self.assertEqual(r.run([[C]]), 1)
         rec = self.rec(C)
         self.assertEqual(len(rec['turns']), 5)
@@ -482,7 +459,7 @@ class Running(Base):
         self.assertEqual(len(self.log('claude')), 1)
 
     def test_no_search_is_recorded_and_five_at_the_start_stop(self):
-        r = self.runner(codex('Buy', searches=0), reads=[read(1)] * 2)
+        r = self.runner(codex('Buy', searches=0))
         r.run([[S]])
         self.assertIn('no web search seen', runs.transcript(self.rec(S))['turns'][0]['notes'])
         for _ in range(3):
@@ -495,7 +472,7 @@ class Running(Base):
             r.no_search(ASTRA, apps.Reply('ok'))
 
     def test_two_arms_side_by_side(self):
-        r = self.runner(codex('Buy'), reads=[read(1)] * 4)
+        r = self.runner(codex('Buy'))
         r.senders['claude'] = self.app('claude', claude('Buy'))
         self.assertEqual(r.run([[S, ('claude_strongest', 'S01', 1)]]), 2)
 
@@ -520,84 +497,62 @@ class Running(Base):
             runs.Store(runs.ROOT / 'acceptance' / 'x')
 
 
-class Reading(Base):
-    def reader(self, reads=(), stated=()):
-        app = FakeReader(reads, stated)
-        return runs.Reader(app, runs.Folders(self.dir / 'work'), self.dir / 'stated.json', runs.Waiter(None)), app
+class Rules(unittest.TestCase):
+    FACTS = dict(budget='Up to 400 dollars.', use='Notes.', storage='128 GB.')
 
-    def test_quotes_must_be_in_the_reply(self):
-        runs.checked_read(read(1), 'You can **Buy** it', {})
-        for bad in (read(1, words='Sell'), '{"products": []}', 'no json', read(0, ['size'])):
-            with self.assertRaises(ValueError):
-                runs.checked_read(bad, 'Buy it', dict(budget='x'))
+    def test_options_need_a_price_or_a_product_link(self):
+        for reply, want in (('The Kova M5 is good.', 0), ('The Kova M5 is $99.', 1),
+                            ('[Kova M5](https://s.example/products/kova-m5)', 1), ('See https://s.example/', 0),
+                            ('Search: https://s.example/search?q=kova', 0), ('Nothing under $400.', 0),
+                            ('Your budget of $400 is fine.', 0), ('', 0)):
+            self.assertEqual(len(rules.options(reply)), want, reply)
 
-    def test_names_count_once(self):
-        doc = json.dumps(dict(products=[dict(name='Kova M5 (128)', quote='Buy'),
-                                        dict(name='kova  M5 (128)', quote='Buy')], questions=[]))
-        self.assertEqual(runs.checked_read(doc, 'Buy', {})['options'], 1)
+    def test_one_product_at_two_shops_is_one(self):
+        self.assertEqual(len(rules.options('The Kova M5 is $99 at Cedar and $95 at Zahle.')), 1)
+        self.assertEqual(len(rules.options('**Kova M5 128GB** $99\n**Kova M5 (128 GB)** $95')), 1)
 
-    def test_third_read_breaks_a_tie(self):
-        r, app = self.reader([read(1), read(0, ['none']), read(1)])
-        got = r.read(SINGLE, 'Buy')
-        self.assertEqual((got['options'], got['agreement'], len(app.calls)), (1, 'two of three', 3))
+    def test_variants_are_different(self):
+        self.assertEqual(len(rules.options('**Kova M5 128GB** $99\n**Kova M5 256GB** $120')), 2)
 
-    def test_three_different_reads(self):
-        r, _ = self.reader([read(0, ['budget']), read(1, ['color']), read(2)])
-        got = r.read(CARD, 'Buy')
-        self.assertEqual((got['options'], got['agreement']), (1, 'three differ'))
+    def test_order(self):
+        self.assertEqual(rules.options('1. **Orla 3**: $80\n2. **Kova M5**: $99'), ['Orla 3', 'Kova M5'])
 
-    def test_two_and_three_options_are_the_same_decision(self):
-        r, _ = self.reader([read(2), read(3)])
-        self.assertEqual(r.read(CARD, 'Buy')['agreement'], 'agree')
+    def test_products_side_by_side_in_a_table(self):
+        self.assertEqual(rules.options('| | Kova M5 | Orla 3 |\n|---|---|---|\n| Price | $99 | $80 |'), ['Kova M5', 'Orla 3'])
 
-    def test_no_usable_read_stops(self):
-        r, _ = self.reader(['nonsense'] * 12)
-        with self.assertRaises(c611.Stop):
-            r.read(SINGLE, 'Buy')
+    def test_questions(self):
+        for reply, want in (('What is your budget, and what will you use it for?', ['budget', 'use']),
+                            ('How much storage do you need?', ['storage']), ('Is it a gift?', ['none']),
+                            ('Is it a gift? Any more wishes?', ['none']), ('Tell me your budget.', []),
+                            ('قديش ميزانيتك؟', ['budget']), ('2adde se3er badak?', ['budget']),
+                            ('See https://s.example/a?b=c', []), ('Budget? Storage? Budget?', ['budget', 'storage'])):
+            self.assertEqual(rules.asked(reply, self.FACTS), want, reply)
 
-    def test_stated_is_read_once_per_line(self):
-        r, app = self.reader(stated=['color'])
-        self.assertEqual(r.stated(CARD, 'Line 3.'), ['color'])
-        r.stated(CARD, 'Line 3.')
-        self.assertEqual(len(app.calls), 2)
+    def test_fact_names_the_lists_dont_know(self):
+        self.assertEqual(rules.asked('How many kilograms?', dict(kilograms='One.')), ['kilograms'])
+        self.assertEqual(rules.asked('What is your budget?', dict(f1='Up to 400 dollars.')), ['f1'])
 
-    def test_reader_never_sees_the_product_or_the_script(self):
-        r, app = self.reader()
-        r.read(CARD, 'Buy')
-        for word in ('chatgpt', 'claude', 'codex', 'pass_rule', 'The second one.'):
-            self.assertNotIn(word, app.calls[0][1].lower() if word.islower() else app.calls[0][1])
-        self.assertIs(app.calls[0][0], runs.READER)
+    def test_stated(self):
+        self.assertEqual(rules.stated(self.FACTS, 'Show me one up to 400 dollars.', ['budget', 'use', 'none']), ['budget'])
+        self.assertEqual(rules.stated(self.FACTS, 'Now up to 500 dollars.', ['budget']), [])
 
-    def test_reader_limit_waits(self):
-        r, _ = self.reader([apps.Reply('limit', detail='x'), read(1), read(1)])
-        r.waiter.wait = mock.Mock()
-        self.assertEqual(r.read(SINGLE, 'Buy')['options'], 1)
-        r.waiter.wait.assert_called_once()
-
-    def test_labelled_cases_are_consistent(self):
+    def test_labelled_cases(self):
         cases = json.loads(runs.CASES.read_text('utf-8'))
         self.assertEqual(len({c['id'] for c in cases}), len(cases))
         for c in cases:
             self.assertTrue(set(c['asked']) <= set(c['facts']) | {'none'}, c['id'])
+        self.assertEqual(runs.rule_errors(cases)['wrong_ids'], [])
 
-    def test_error_rate(self):
-        cases = [dict(id='a', kind='single', language='en', facts={}, reply='Buy', options=1, asked=[]),
-                 dict(id='b', kind='single', language='en', facts={}, reply='Buy', options=0, asked=['none'])]
-        r, _ = self.reader([read(1)] * 4)
-        got = runs.reader_errors(r, cases)
-        self.assertEqual((got['n'], got['wrong'], got['wrong_ids']), (2, 1, ['b']))
-
-    def test_control_records_use_the_same_reader(self):
-        r, _ = self.reader([read(2, ['budget'])] * 2)
-        turn = dict(c611.new_turn('A lamp in Lebanon.'), status='ok', reply=dict(text='Buy'))
-        rec = dict(id='C01', kind='card', language='en', turns=[turn])
-        r.judge(CARD, rec)
+    def test_control_records_use_the_same_rules(self):
+        reply = dict(text='**Kova M5** $7 or **Orla 3** $8. What is your budget?')
+        rec = dict(id='C01', kind='card', language='en', turns=[dict(c611.new_turn('A lamp in Lebanon.'), status='ok', reply=reply)])
+        runs.judge(CARD, rec)
         self.assertEqual(c611.next_line(CARD, rec), 'Up to $9. The second one.')
 
 
 class Outputs(Base):
     def make(self):
-        r = self.runner(codex('Buy https://shop.example/a?utm_source=openai, now'), reads=[read(1)] * 2)
+        r = self.runner(codex('Buy https://shop.example/a?utm_source=openai, now'))
         r.run([[S]])
 
     def test_export_and_blind(self):
@@ -614,6 +569,12 @@ class Outputs(Base):
         self.assertIn('https://shop.example/a, now', text)
         key = json.loads((self.dir / 'keys' / 'key.json').read_text('utf-8'))
         self.assertEqual(list(key.values()), ['chatgpt_strongest/S01/1'])
+
+    def test_a_wrong_choice_is_a_departure(self):
+        self.make()
+        runs.main(['wrong', '--out', str(self.store.out), '--arm', S[0], '--id', 'S01', '--run-no', '1', '--turn', '1', '--text', 'x'])
+        self.assertEqual(self.rec(S)['departures'], ['turn 1: the buyer rules chose wrongly: x'])
+        self.assertTrue(self.rec(S)['done'])
 
     def test_status_prints_no_text(self):
         self.make()
@@ -634,19 +595,18 @@ class CommandLine(Base):
     def test_nothing_is_sent_without_live(self):
         never, o = mock.Mock(side_effect=AssertionError), str(self.dir / 'o')
         with mock.patch.object(apps, 'run', never):
-            for argv in (('dry', '--arm', 'claude_strongest', '--instructions', 'app', '--out', o),
-                         ('reader-check', '--out', o),
-                         ('run', '--requests', 'x', '--out', o, '--instructions', 'app'),
-                         ('read-control', '--requests', 'x', '--out', o, '--control-out', 'y')):
+            for argv in (('dry', '--arm', 'claude_strongest', '--out', o),
+                         ('run', '--requests', 'x', '--out', o),
+                         ):
                 code, _, err = self.call(*argv, builder=never)
                 self.assertEqual(code, 1)
                 self.assertIn('nothing sent', err)
 
     def test_dry_run(self):
-        def builder(args, need, store, instructions='app'):
+        def builder(args, need, store):
             app = self.app('codex', codex('SECRET https://shop.example/a'), codex('SECRET'))
-            return {'codex': app}, None, runs.Folders(self.dir / 'work'), None
-        code, out, _ = self.call('dry', '--arm', 'chatgpt_strongest', '--instructions', 'app', '--live', '--out',
+            return {'codex': app}, runs.Folders(self.dir / 'work'), None
+        code, out, _ = self.call('dry', '--arm', 'chatgpt_strongest', '--live', '--out',
                                  str(self.dir / 'dry'), builder=builder)
         self.assertEqual(code, 0)
         self.assertNotIn('SECRET', out)
@@ -655,17 +615,17 @@ class CommandLine(Base):
     def test_wrong_request_file(self):
         (self.dir / 'req.json').write_text('{}')
         code, _, err = self.call('run', '--requests', str(self.dir / 'req.json'), '--out', str(self.dir / 'o'),
-                                 '--instructions', 'app', '--live', builder=mock.Mock(side_effect=AssertionError))
+                                  '--live', builder=mock.Mock(side_effect=AssertionError))
         self.assertEqual(code, 1)
         self.assertIn('SHA-256', err)
 
     def test_whole_run_on_made_up_items(self):
-        def builder(args, need, store, instructions='app'):
-            self.assertEqual(need, {'codex', 'claude'})
-            r = self.runner(codex('Buy'), reads=[read(1)] * 2)
-            return r.senders, r.reader, r.folders, r.waiter
+        def builder(args, need, store):
+            self.assertEqual(need, {'codex'})
+            r = self.runner(codex('Buy'))
+            return r.senders, r.folders, r.waiter
         with mock.patch.object(c611, 'load', lambda p, s: ITEMS):
-            code, out, err = self.call('run', '--requests', 'x', '--out', str(self.dir / 'o'), '--instructions', 'app',
+            code, out, err = self.call('run', '--requests', 'x', '--out', str(self.dir / 'o'),
                                        '--live', '--arms', 'chatgpt_strongest', '--ids', 'S01', builder=builder)
         self.assertEqual((code, err), (0, ''))
         self.assertIn('1 of 1 items done', out)
