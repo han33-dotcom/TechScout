@@ -221,6 +221,16 @@ class SearchStateTests(unittest.TestCase):
         self.assertIn('The search was lost before it finished', got['answer'])
         self.assertFalse(got['dot'])
 
+    def test_a_bare_answer_refusal_shows_no_text_but_other_refusals_do(self):
+        from app.scout.server import VAGUE_ANSWER
+        def said(detail):
+            return node("globalThis.fetch=async()=>({ok:false,status:422,json:async()=>({detail:%s})});follows='run-1';"
+                        "$('reply').value='yes';$('f2').handlers.submit({preventDefault(){}});await settle();"
+                        "console.log(JSON.stringify([$('state2').textContent,$('reply').value,$('go2').disabled]))"
+                        % json.dumps(detail))
+        self.assertEqual(said(VAGUE_ANSWER), ['', 'yes', False])
+        self.assertEqual(said('Too long.')[0], 'Too long.')
+
     def test_the_filter_narrows_recent_searches(self):
         got = node(self.STATE + self.saved() + "$('recent-find').click();$('recent-q').value='old 11';renderRecent();const a=state().rows;"
                    "$('recent-q').handlers.keydown({key:'Escape'});console.log(JSON.stringify([a,state().rows.length,$('recent-q').hidden]))")

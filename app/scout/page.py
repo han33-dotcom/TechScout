@@ -303,7 +303,8 @@ async function start(body,refused){
  showLive(false);grow($('reply'));timer=setInterval(()=>poll(j.run_id),1500)}
 $('f').addEventListener('submit',ev=>{ev.preventDefault();$('state').textContent='Starting...';start({text:$('text').value},m=>{$('state').textContent=m})});
 $('f2').addEventListener('submit',ev=>{ev.preventDefault();const v=$('reply').value;if(!v.trim())return;$('state2').textContent='Starting...';
- start(follows?{text:v,follows:follows}:{text:v},m=>{$('state2').textContent=m})});
+ // #628 item 34: no text when the server refuses a bare "yes"; the conversation (#579) ends that refusal.
+ start(follows?{text:v,follows:follows}:{text:v},m=>{$('state2').textContent=m.startsWith('Answer in words')?'':m;$('reply').focus()})});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-new')){openRun=null;renderRecent();replyMode(null);$('text').value='';grow($('text'));$('state').textContent='';show('home',false);$('text').focus()}
  else if(b.dataset.page)show(b.dataset.page==='scout'?($('conv').childElementCount?'chat':'home'):b.dataset.page);});
