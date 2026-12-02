@@ -345,6 +345,10 @@ class KnownPages(Case):
         report = self.refresh(self.web(flaky), s, mode='catch-up', first_read=True)
         self.assertEqual((report['read'], report['catch_up_left'], report['partial']), (11, 1, True))
         self.assertIsNone(cr.first_read_left(s, self.file('p')))   # the nightly run takes the last page
+        self.assertIn('first read done; 1 pages left to the nightly run', report['reason'])
+        self.assertEqual(cu.queue_left([cu.Queued('p', 'x', 0, True)], [report]), [])   # not "still queued"
+        nightly = self.refresh(self.web(flaky), s)
+        self.assertEqual((nightly['status'], cs.is_fresh(nightly)), ('ok', True))   # as_store, 2 Dec
         self.assertFalse(cs.is_fresh(report))
 
 

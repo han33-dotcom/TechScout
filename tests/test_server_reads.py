@@ -535,7 +535,8 @@ class JobLimits(unittest.TestCase):
         specs = [json.loads(base64.b64decode(a[3])) for a in sent]
         self.assertEqual((specs[0]['seconds'], 'seconds' in specs[1]), (1203, False))
         for text, kind in (('refused: another read job is running', sr.ServerBusy),
-                           ('refused: only 300 MB free', sr.ServerRefused)):
+                           ('exit 5: refused: only 300 MB free; the demo keeps 450 MB', sr.ServerLowMemory),
+                           ('refused: server reads are switched off', sr.ServerRefused)):
             with mock.patch.object(runner, 'remote', side_effect=sr.ServerError(text)), \
                     self.assertRaises(sr.ServerError) as caught:
                 runner.start(dict(job='catalogue'), seconds=60)
