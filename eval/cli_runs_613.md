@@ -196,6 +196,19 @@ would have been chosen rightly (0 of 4, Wilson 0% to 49%), because only "at leas
 names or the exact count were wrong. Two causes were fixed afterwards. No reply asked a question, so **the matching of
 questions to facts is untested on real replies**, and so is a single pick in Arabic or Arabizi.
 
+**Last change to the rules, 3 Dec 2026, before any run.** Four vague openings (sent by the orchestrating session) showed two of
+Claude's replies read as 8 options where a shop, a review source or an advice line had been counted. Now a name must look like a
+product's (a model code, a name with a number, or a known brand or line); shop, collection, category, blog, review and
+search pages are not product links; several products in one shop's row all count. They read as: ChatGPT English 2 options, asks
+budget and use; ChatGPT Arabizi 0, budget and one without a fact; Claude English 6 (MacBook Neo, Air and Pro, IdeaPad Slim 3,
+MSI Modern 15 H, Lenovo V15); Claude Arabizi 0. Claude asked in both with "Tell me", which is no question under Amendment 1.
+
+- **Error rate on fresh made-up replies:** 14 written before the fix: old rules 7 wrong, new rules 1 wrong at first. 14 more written
+  and read once after the last fix: 1 wrong (7%, Wilson 1% to 31%), left as it is. All are the rule author's, shorter and
+  cleaner than real replies.
+- **Known gaps:** an unknown brand without a number or code isn't seen; a price increase or other amount near a product can
+  count; "Tell me your budget" gets no answer, which cost Claude its answer in both replies, so it may disadvantage Claude.
+
 ## Scout
 
 `ScoutHook` marks the place: an object with `send(arm, text, session, cwd, seconds) -> Reply`. It refuses until #610 and

@@ -47,22 +47,25 @@ FILLER = set('a an the and or for of with your my its it is are this that i you 
              'best top pick option recommended recommendation buy get here about around only one main overall budget '
              'value cheapest cheaper alternative second first third model product laptop phone tablet monitor'.split())
 MONEY = re.compile(r'(?:US)?\$ ?\d[\d,]*(?:\.\d+)?|(?<![\w.])\d[\d,]*(?:\.\d+)? ?(?:\$|USD\b|US dollars?\b|dollars?\b|'
-                   r'دولار|LBP\b|L\.L\.|ل\.ل)|\bUSD ?\d[\d,]*(?:\.\d+)?|(?<![\w.])\d[\d,]* ?dolar\b', re.I)
+                   r'دولار|LBP\b|L\.L\.|ل\.ل)|\b(?:USD|LBP) ?\d[\d,]*(?:\.\d+)?|(?<![\w.])\d[\d,]* ?dolar\b', re.I)
 LINK = re.compile(r'\[([^\]\n]*)\]\(<?(https?://[^\s)>]+)>?[^)\n]*\)|<?(https?://[^\s<>"\'`|\\^{}\])]+)')
 # A price after one of these is the buyer's limit or a difference, not an offer.
 LIMIT = re.compile(r"(?:under|up to|within|below|over|above|max(?:imum)?|less than|more than|budget(?: of| is)?|limit(?: of| is)?|"
-                   r"ceiling(?: of)?|your|save|saves|cheaper by|extra|shipping|delivery|"
+                   r"ceiling(?: of)?|your|save|saves|increase of|up by|higher by|zeyed|ziyede|زيادة|زايد|cheaper by|extra|shipping|delivery|"
                    r"تحت|لحد|حدود|ميزاني\w*|أقل من|أكتر من|فوق|ta7t|la7ad|la 7ad|7dud|aktar men|a2al men)"
-                   r"(?: the| a| your| about| around)?[\s:~≈]*$", re.I)
+                   r"(?: the| a| your| about| around| el| l| ال)?[\s:~≈]*$", re.I)
 FIELD = re.compile(r'^\W*(?:price|cost|link|url|shop|store|seller|retailer|where(?: to buy)?|buy|listing|source|sources|available|'
                    r'availability|stock|specs?|why|note|condition|warranty|السعر|الرابط|المحل|المتجر|الحالة|se3er|el se3er|'
                    r'se3ro|link el|l link|ma7al)\b[^\w:]*(?::|\s[-–]\s|$)', re.I)
-NOT_PRODUCT = re.compile(r'/(?:search|s|category|categories|product-category|collections?|tags?|brands?|blogs?|news|reviews?|'
-                         r'articles?|about|contact|help|cart)(?:/[^/]*)?/?$', re.I)
+# Segments of an address that make it a list, search, shop or reading page; "products" or "p" after one makes it a product.
+NOT_PRODUCT = set('search s c category categories product-category collections collection tag tags product-tag brand brands '
+                  'vendors blog blogs news review reviews article articles features feature guide guides best best-picks '
+                  'about contact help cart stores store-locator deals offers pages page'.split())
+PRODUCT_PATH = {'product', 'products', 'p', 'item', 'items', 'dp'}
 ITEM = re.compile(r'^\s*(?:#{1,6}\s+|\d{1,2}[.)]\s+|[-*•]\s+(?=\*\*))')
 CUT = re.compile(r'(?:[.!?؟;:،]\s|\s[–—]\s|\n|(?<!\w)(?:and|or|while|versus|vs|w|aw|أو|او)\s|\sو(?=\w))', re.I)
 SELLER = re.compile(r'^\W*(?:from|at|in|men|min|bel|3end|من|عند|في|also at|or from)\b', re.I)
-FOLLOWS = re.compile(r'\W*(?:(?:you (?:can|could) (?:get|buy)|gets you|buys|there is|is)\s+(?:an?\s|the\s)?|the\s)\s*(.+?)'
+FOLLOWS = re.compile(r'\W*(?:(?:you (?:can|could) (?:get|buy)|gets you|buys|there is|is|,? ?[A-Z][\w’ -]{0,30}? (?:has|sells|lists|offers))\s+(?:an?\s|the\s)?|the\s)\s*(.+?)'
                      r'(?=\s(?:from|at|or|and|sold)\s|[,;.]\s|[,;.]?$)', re.I)
 BOLD = re.compile(r'\*\*(.+?)\*\*|__(.+?)__')
 
@@ -142,7 +145,51 @@ def stated(facts: dict, line: str, keys) -> list[str]:
 
 def product_link(url: str) -> bool:
     parts = urlsplit(url)
-    return len(parts.path.strip('/')) > 2 and not NOT_PRODUCT.search(parts.path)
+    path = [x for x in unquote(parts.path).casefold().split('/') if x]
+    if not path or len(''.join(path)) <= 2 or re.search(r'(?:^|&)(?:q|s|search|query|page)=', parts.query):
+        return False
+    for n, x in enumerate(path):
+        if x in PRODUCT_PATH and n + 1 < len(path):
+            return True
+    return not any(x in NOT_PRODUCT or x.startswith(('q-', 'best-')) for x in path)
+
+
+# What makes a name a product's: a model code ("M185", "27UP850"), a name with a number ("Slim 3"), or a known brand or line.
+BRANDS = re.compile(
+    r"(?<!\w)(?:iPhone|iPad|MacBook|AirPods|iMac|Galaxy|Pixel|Redmi|Xiaomi|Poco|OnePlus|Oppo|Vivo|Realme|Honor|Huawei|"
+    r"Nokia|Motorola|Tecno|Infinix|Nothing Phone|Lenovo|ThinkPad|IdeaPad|ThinkBook|Legion|Yoga|Dell|Latitude|Inspiron|XPS|"
+    r"Vostro|Alienware|HP|EliteBook|ProBook|Pavilion|Omen|Victus|Envy|Asus|Vivobook|Zenbook|TUF|ROG|Acer|Aspire|Nitro|Swift|"
+    r"Predator|MSI|Gigabyte|Surface|LG|UltraGear|Odyssey|ViewSonic|BenQ|AOC|Philips|Sony|Bose|JBL|Sennheiser|Beats|"
+    r"Soundcore|Anker|Jabra|Samsung|Logitech|Keychron|آيفون|ايفون|آيباد|ايباد|ماك ?بوك|إيربودز|ايربودز|سامسونج|سامسونغ|"
+    r"جالكسي|غالاكسي|شاومي|لينوفو|ديل|هواوي|سوني)(?!\w)", re.I)
+CODE = re.compile(r'(?<![\w$])(?:[A-Z]{1,5}-?\d{1,5}(?:[A-Z]{0,4}|[a-z])|\d{2}[A-Z]{1,3}\d{2,4}[A-Z]{0,3})(?![\w%])')
+NUMBERED = re.compile(r"(?<!\w)([A-Z][A-Za-z'’]+) \d{1,3}[a-z]{0,2}(?![\w.,]*\d)(?! ?(?:GB|TB|GHz|Hz|inch|in\b|months?|days?|hours?|"
+                      r"years?|%|\"|″|”|reviews?|stars?|shops?|stores?|options?|models?|laptops?|phones?))(?!\w)")
+NOT_NAMES = set("""under over from about top best step core gen day days option options budget windows android ios usb wi bluetooth hdmi page
+page january february march april may june july august september october november december vat the for around only
+these those find found check part pick picks within another first last next all any with and but iza men ma fi el bi
+wifi ryzen ultra i3 i5 i7 i9 reviews best""".split())
+SPEC = re.compile(r'^(?:USB|HDMI|DDR|RAM|SSD|WIFI|WI|IP|DP|RTX|GTX|MX\d|BT|A\d{1,2}X|LPDDR|PD|UHD|QHD|FHD|VAT|LBP|USD|GEN)-?\d', re.I)
+
+
+def numbered(label: str) -> bool:
+    """A model code, or a name with a number."""
+    text = MONEY.sub(' ', label)
+    return any(not SPEC.match(m.group(0)) for m in CODE.finditer(text)) \
+        or any(m.group(1).casefold() not in NOT_NAMES for m in NUMBERED.finditer(text))
+
+
+def looks_like_product(label: str) -> bool:
+    return numbered(label) or bool(BRANDS.search(MONEY.sub(' ', label)))
+
+
+def last_mention(text: str) -> str:
+    """The last clause of a text that names a product, or ''."""
+    cuts = [0] + [m.end() for m in CUT.finditer(text)] + [len(text)]
+    for a, b in reversed(list(zip(cuts, cuts[1:]))):
+        if looks_like_product(text[a:b]):
+            return _clean(text[a:b])
+    return ''
 
 
 def name_tokens(label: str) -> tuple[frozenset, frozenset]:
@@ -154,6 +201,8 @@ def name_tokens(label: str) -> tuple[frozenset, frozenset]:
 
 
 def same_product(a, b) -> bool:
+    if (a[1] ^ b[1]) & {'pro', 'max', 'ultra', 'fe', 'xl', 'mini', 'lite'}:
+        return False
     if a[0] and b[0]:
         shared = a[1] & b[1]
         if not (a[0] <= b[0] or b[0] <= a[0]):
@@ -180,14 +229,13 @@ def _slug(url: str) -> str:
 
 
 def _cell(cells: list[str]) -> str:
-    """The cell of a row that names the product: one linked to a product, then one with a model number, then the first."""
+    """The cell of a row that names the product: one linked to a product, then the first that looks like one."""
     for c in cells:
         for m in LINK.finditer(c):
-            if m.group(2) and product_link(m.group(2)) and m.group(1) and not _seller(m.group(1), m.group(2)):
+            if m.group(2) and product_link(m.group(2)) and m.group(1) and looks_like_product(m.group(1)) \
+                    and not _seller(m.group(1), m.group(2)):
                 return _clean(m.group(1))
-    plain = [_clean(without_links(c)) for c in cells]
-    coded = [c for c in plain if not MONEY.search(c) and any(re.search(r'[^\W\d]', t) for t in name_tokens(c)[0])]
-    return (coded or [c for c in plain if c])[0] if any(plain) else ''
+    return next((x for c in cells if looks_like_product(x := _clean(without_links(c)))), '')
 
 
 def _clean(label: str) -> str:
@@ -209,6 +257,76 @@ def _own_label(text: str) -> str:
     return text
 
 
+def _marks(line: str) -> tuple[str, list[tuple]]:
+    """(the line with links as their words, its prices and product links in order)."""
+    marks, text, last = [], '', 0
+    for m in LINK.finditer(line):
+        text += line[last:m.start()]
+        url = m.group(2) or m.group(3)
+        start = len(text)
+        text += m.group(1) or ''
+        if product_link(url):
+            marks.append((start, len(text), 'link', url, m.group(1) or ''))
+        last = m.end()
+    text += line[last:]
+    for m in MONEY.finditer(text):
+        if not LIMIT.search(text[:m.start()]):
+            marks.append((m.start(), m.end(), 'price', '', ''))
+    return text, sorted(marks)
+
+
+def _line(line: str, current: str) -> tuple[list[str], str]:
+    """(names of the products a line shows with a price or product link, the product later lines speak of).
+    A name must look like a product's: shops, sources and advice are left out."""
+    text, marks = _marks(line)
+    clean = _clean(text)
+    if not marks:
+        title = ITEM.match(line) or re.fullmatch(r'\s*\*\*[^*]+\*\*:?\s*', line)
+        if title and not FIELD.match(clean + ' '):
+            bold = [x for m in BOLD.finditer(line) for x in m.groups() if x]
+            name = _clean(bold[0]) if bold else clean
+            return [], name if looks_like_product(name) and len(name.split()) <= 14 else ''
+        if re.match(r'\W*(?:sources?|references?|المصادر|مصادر)\b', clean, re.I):
+            return [], ''
+        return [], current
+    out, before, named, ahead = [], 0, '', False
+    for n, (start, end, kind, url, words) in enumerate(marks):
+        if start < before:
+            continue
+        piece, label = text[before:start], ''
+        if kind == 'link':
+            if numbered(words) and not _seller(words, url):
+                label = _clean(words)
+            elif _slug(url):
+                label = _slug(url)
+            elif named:
+                label = named                     # "View the ThinkPad", "specifications": already named
+            elif looks_like_product(words) and not _seller(words, url):
+                label = _clean(words)
+            elif looks_like_product(piece) and not named:
+                label = _own_label(piece)
+                label = label if looks_like_product(label) else last_mention(piece)
+            elif set(urlsplit(url).path.casefold().split('/')) & PRODUCT_PATH:
+                label = named or current           # a product page without a name of its own
+        else:
+            following = text[end:marks[n + 1][0] if n + 1 < len(marks) else len(text)]
+            after = FOLLOWS.match(following)       # "for $260 you can get the ..."
+            if looks_like_product(piece) and not ahead:
+                label = _own_label(piece)
+                label = label if looks_like_product(label) else last_mention(piece)
+            elif after and looks_like_product(after.group(1)) and (ahead or not named):
+                label, ahead = _clean(after.group(1)), True
+            else:
+                label = named or current
+        if label:
+            out.append(label)
+            named = label
+        before = end
+    if ITEM.match(line) and not FIELD.match(clean + ' '):
+        current = named
+    return out, current
+
+
 def options(reply: str) -> list[str]:
     """Names of the distinct products shown with a price or a product link, in order."""
     found: list[tuple] = []
@@ -217,88 +335,32 @@ def options(reply: str) -> list[str]:
 
     def add(label: str) -> None:
         key = name_tokens(MONEY.sub(' ', label))
-        if not key[1] and not key[0]:
-            return
-        if found and not key[0] and re.search(r'\b(?:it|same|them|one)\b', label, re.I):
-            return                             # "a listing showed it at $7": a product already named
-        if not any(same_product(key, k) for k in found):
+        if (key[0] or key[1]) and not any(same_product(key, k) for k in found):
             found.append(key)
             names.append(label)
 
     for line in reply.splitlines():
         if not line.strip():
             continue
-        if line.strip().startswith('|'):                       # a table: the first cell names the product
-            cells = [c for c in line.strip().strip('|').split('|')]
-            links = [u for m in LINK.finditer(line) if (u := m.group(2) or m.group(3)) and product_link(u)]
-            rule = re.fullmatch(r'[\s|:-]+', line)
-            if not header and not rule:
-                header = cells
-            elif FIELD.match(_clean(cells[0]) + ' ') or re.match(r'\W*(?:price|cost|السعر|سعر|se3e?r)', _clean(cells[0]), re.I):           # products side by side: the header names them
-                for name, cell in zip(header[1:], cells[1:]):
-                    if MONEY.search(cell) or any(product_link(m.group(2) or m.group(3)) for m in LINK.finditer(cell)):
-                        add(_clean(without_links(name)))
-            elif MONEY.search(line) or links:
-                add(_cell(cells))
+        if not line.strip().startswith('|'):
+            header = []
+            shown, current = _line(line, current)
+            for x in shown:
+                add(x)
             continue
-        header = []
-        # Links become their words, so that a name inside a link is read as a name.
-        marks, text, last = [], '', 0
-        for m in LINK.finditer(line):
-            text += line[last:m.start()]
-            url = m.group(2) or m.group(3)
-            start = len(text)
-            text += m.group(1) or ''
-            if product_link(url):
-                marks.append((start, len(text), 'link', url, m.group(1) or ''))
-            last = m.end()
-        text += line[last:]
-        for m in MONEY.finditer(text):
-            if not LIMIT.search(text[:m.start()]):
-                marks.append((m.start(), m.end(), 'price', '', ''))
-        marks.sort()
-        field, head = bool(FIELD.match(_clean(text) + ' ')), bool(ITEM.match(line)) and not FIELD.match(_clean(text) + ' ')
-        if head and not marks:
-            if not (re.search(r':\*\*|\*\*:', line) and not name_tokens(text)[0]):
-                current = _clean(text)
-            continue
-        if not marks:
-            if re.fullmatch(r'\s*\*\*[^*]+\*\*:?\s*', line) and not field:
-                current = '' if ':' in line and not name_tokens(text)[0] else _clean(text)
-            continue
-        before, named, ahead = 0, '', False
-        for n, (start, end, kind, url, words) in enumerate(marks):
-            if start < before:
-                continue
-            piece = text[before:start]
-            label = ''
-            if kind == 'link' and name_tokens(words)[0] and not _seller(words, url):
-                label = _clean(words)
-            elif kind == 'link' and _slug(url):
-                label = _slug(url)
-            elif not field and re.search(r'[^\W\d]{2}', piece) and not (named and SELLER.match(_own_label(piece))):
-                label = _own_label(piece)
-                if kind == 'link' and piece.rstrip(' *_').endswith(':') and not name_tokens(label)[0]:
-                    label = ''                             # "Backup seller: [shop](...)"
-                if named and not name_tokens(label)[0]:        # "and $20 more": still the same product
-                    label = ''
-                elif not named and current and not name_tokens(label)[0]:
-                    label = current
-            if kind == 'price' and not field and (ahead or not name_tokens(label)[0] and not named and not current):
-                following = text[end:marks[n + 1][0] if n + 1 < len(marks) else len(text)]
-                name = FOLLOWS.match(following)            # "for $260 you can get the ..."
-                if name and name_tokens(name.group(1))[0]:
-                    label, ahead = _clean(name.group(1)), True
-            if not label:
-                label = named or current
-            if not label and kind == 'link':
-                label = re.sub(r'[-_/]+', ' ', unquote(urlsplit(url).path.rstrip('/').rsplit('/', 1)[-1]))
-            if label:
-                add(label)
-                named = label
-            before = end
-        if head and named:
-            current = named
+        cells = line.strip().strip('|').split('|')
+        priced = [c for c in cells if _marks(c)[1]]
+        if not header:
+            header = cells
+        elif any(looks_like_product(without_links(h)) for h in header[1:]):   # side by side: the header names them
+            for name, cell in zip(header[1:], cells[1:]):
+                if _marks(cell)[1] and _clean(without_links(name)):
+                    add(_clean(without_links(name)))
+        elif priced:
+            inside = [x for c in priced for x in _line(c, '')[0]]
+            for x in inside or [_cell(cells)]:
+                if x:
+                    add(x)
     return names
 
 
