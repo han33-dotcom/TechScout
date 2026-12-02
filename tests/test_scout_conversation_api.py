@@ -202,19 +202,30 @@ class SwitchTests(unittest.TestCase):
             self.assertEqual(r.status_code, 404)
             self.assertFalse(Path(tmp, 'scout-conversations').exists())
 
-    def test_switched_on_with_true_uses_the_configured_folder_and_the_null_runner(self):
+    def test_switched_on_with_true_uses_the_configured_folder_and_the_real_turns(self):
+        # Only the wiring: posting here would make a real reader provider. The connected flow is tested with scripted
+        # models in test_scout_conversation_connected.py (#587 task 3.4b).
+        from app.scout.conversation_turn import ScoutTurns
         with TemporaryDirectory() as tmp:
             with mock.patch.dict('os.environ', {'TECHSCOUT_CONVERSATIONS_DIR': tmp}):
                 app = create_app(budget_factory=None, team_budget_factory=None, runs_dir=Path(tmp) / 'runs',
                                  allowed_hosts=('testserver',), conversations=True)
             service = app.state.conversations
             self.addCleanup(service.close, 2)
-            self.assertIsInstance(service.runner, api.NullRunner)
+            self.assertIsInstance(service.runner, ScoutTurns)
+            self.assertEqual(Path(service.store.root), Path(tmp))
+            self.assertIsNone(service.runner.reader_provider._provider)   # no model provider until a message is read
+
+    def test_the_null_runner_answers_a_plain_notice_and_spends_nothing(self):
+        with TemporaryDirectory() as tmp:
+            service = api.ConversationService(ConversationStore(Path(tmp)), api.NullRunner())
+            app = create_app(budget_factory=None, team_budget_factory=None, runs_dir=Path(tmp) / 'runs',
+                             allowed_hosts=('testserver',), conversations=service)
+            self.addCleanup(service.close, 2)
             client = TestClient(app)
             r = client.post('/api/conversations', json=dict(text='a laptop for school', client_id='c1'), headers=SAME)
             self.assertEqual(r.status_code, 202)
             cid = r.json()['conversation']
-            self.assertTrue(Path(tmp, f'{cid}.json').exists())
             for _ in range(500):
                 s = client.get(f'/api/conversations/{cid}').json()
                 if s['status'] == 'idle':
