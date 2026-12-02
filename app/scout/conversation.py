@@ -10,10 +10,11 @@ the reader test (#583, `eval/reader_583.py`). Code in this module decides whethe
 - the quote must be in this buyer message, and every number or amount in the value must be in the quote;
 - **a stricter change applies at once**: a first or lower maximum, new only, a rejection, a new hard need. It is shown
   as a removable chip, so a misreading costs the buyer one click. A stricter change is never lost to a word list;
-- **a looser change** (a raise, a removal of the maximum, used items, an undo, dropping a hard need, widening a model)
-  applies only on the buyer's clear words, inside the reader's quote, in a phrase that is not a question, not hedged,
-  not negated and not about another person or shop. Otherwise Scout asks with one tap; it is never silently dropped;
-- "around" right by the amount is a target and never sets or removes a maximum; a maximum in LBP is never converted;
+- **a looser change** (a raise, a removal of the maximum, used items, an undo, dropping a hard need, widening or
+  dropping the exact model) is never applied from typed words: Scout asks with one tap, showing the change, and a
+  "yes" applies it (review of #629, round 4: four rounds of word lists in three languages kept loosening limits on
+  conditions, exceptions and spellings; a confirmation cannot);
+- the reader decides between a maximum and a target ("around"); a maximum in LBP is never converted;
 - "yes" and "no" count only as answers to the one pending question, from a fixed list in three languages;
 - if code reads a stricter maximum the reader missed, the stricter one holds and Scout asks.
 
@@ -243,11 +244,10 @@ class Brief:
 @dataclass
 class Outcome:
     """What a buyer turn did to the brief: the new brief, the changes that counted, the ones refused with a reason
-    code, the hard needs kept only as soft ones, and at most one question Scout must ask (also ``brief.pending``)."""
+    code, and at most one question Scout must ask (also ``brief.pending``)."""
     brief: Brief
     applied: list[Change] = field(default_factory=list)
     refused: list[tuple[Change, str]] = field(default_factory=list)
-    softened: list[Change] = field(default_factory=list)
     ask: Question | None = None
     answered: str | None = None   # 'yes' | 'no' when the message answered the pending question
     _wanted: tuple | None = field(default=None, repr=False)   # the first question a rule wants; asked at the end
@@ -361,59 +361,37 @@ def _quote_at(message: str, quote: str) -> tuple[str, int, int]:
     return text, at, at + len(q)
 
 
-def _operative(rx, message: str, quote: str) -> re.Match | None:
-    """The match of ``rx`` inside the quote (matched on the whole message, so "no budget phones" is not "no budget"),
-    where its phrase is not a question and the words just before it do not negate it. The quote must carry the clear
-    words itself, so a one-word quote such as "the" can never remove, drop or bring back anything."""
-    text, at, end = _quote_at(message, quote)
-    if at < 0:
-        return None
-    for m in rx.finditer(text):
-        if m.start() < at or m.end() > end:
-            continue
-        p0, _ = W.phrase_at(text, m.start())
-        if W.is_question_at(text, m.start()) or W.negated_before(text, m.start(), p0):
-            continue
-        return m
-    return None
-
-
-def _clear(rx, message: str, quote: str) -> bool:
-    """The quote carries ``rx``'s clear words, in a phrase that is neither hedged nor about someone else."""
-    m = _operative(rx, message, quote)
-    if m is None:
-        return False
-    text = _norm(message)
-    p0, p1 = W.phrase_at(text, m.start())
-    return not (W.HEDGE.search(text[p0:p1]) or W.THIRD_PARTY.search(text[p0:p1]))
-
-
-def _names(quote: str, target: str, others: list[str]) -> bool:
-    """The quote names the target (a word of its title or rejection, in any script) or points at it ("it", "the
-    second", "rajje3o"), and names no other shown offer."""
-    words = (_tokens(quote) | W.translate(quote)) - GENERIC
-    own = _tokens(target) - GENERIC
-    other = set().union(*[_tokens(o) - GENERIC for o in others]) - own if others else set()
-    if any(_same(w, o) or (len(w) >= 3 and o.startswith(w)) for w in words for o in other):
-        return False
-    named = any(w == o or (len(w) >= 3 and o.startswith(w)) or _same(w, o) for w in words for o in own)
-    return named or bool(W.POINTER.search(_norm(quote)))
-
-
 def answer_word(message: str) -> str | None:
     """'yes' or 'no' when the whole message is one (a polite word may follow), else None."""
     if not isinstance(message, str) or '?' in message or '؟' in message:
         return None   # "eh?", "yes?" ask back; they do not answer
-    words = _PUNCT.sub(' ', _norm(message)).split()
-    polite = {p for q in W.POLITE for p in q.split()}
+    words = _bare(message).split()
+    polite = {p for q in W.POLITE for p in _bare(q).split()}
     for n in range(len(words), 0, -1):
         head, tail = ' '.join(words[:n]), words[n:]
         if all(w in polite for w in tail):
-            if head in W.YES:
+            if head in _YES:
                 return 'yes'
-            if head in W.NO:
+            if head in _NO:
                 return 'no'
     return None
+
+
+def _bare(text: str) -> str:
+    """Normalised, punctuation as spaces: "yes, that's fine" and the list's "yes that's fine" compare equal."""
+    return ' '.join(_PUNCT.sub(' ', _norm(text)).split())
+
+
+_YES = frozenset(_bare(y) for y in W.YES)
+_NO = frozenset(_bare(n) for n in W.NO)
+
+
+def refuses_used(message: str) -> bool:
+    """The message refuses used items. "No objection" phrases ("ما عندي مانع بالمستعمل") are taken out first, so their
+    own negation is not read as a refusal; a refusal elsewhere in the message still counts."""
+    if not isinstance(message, str):
+        return False
+    return used_said(W.NO_OBJECTION.sub(' ', W.fold(message))) is False
 
 
 def carry_language(previous: str | None, message: str) -> str:
@@ -424,7 +402,8 @@ def carry_language(previous: str | None, message: str) -> str:
     conversation already had."""
     message = message if isinstance(message, str) else ''
     found = detect(message)
-    if found == 'ar' or ARABIC_WORD.search(W.fold(message)):
+    arabic_words = [w for w in re.findall(r'[\u0600-\u06FF]{2,}', W.fold(message))]
+    if found == 'ar' or ARABIC_WORD.search(W.fold(message)) or len(arabic_words) >= 1:
         return 'ar'
     if found == 'arabizi':
         return found
@@ -486,46 +465,19 @@ def _site_lbp(message: str, amount: Decimal) -> bool:
     return bool(sites) and all(a.currency == 'LBP' for a in sites)
 
 
+def _amount_said(amount: Decimal, quote: str) -> bool:
+    """The amount is the buyer's: read in the quote, or the quote writes a number in a form the amount reader does not
+    know ("two grand", "5amsmiye", "1.500"). Only a quote with no number at all is refused: for a stricter maximum,
+    a misread form must never lose the limit."""
+    if amount in W.money_in(quote):
+        return True
+    q = W.fold(quote)
+    return bool(re.search(r'\d', q) or W._WORDS.search(q) or W.SPOKEN_NUMBER.search(q))
+
+
 def _only_lbp(text: str) -> bool:
     found = {a.currency for a in W.amounts(text)}
     return 'LBP' in found and 'USD' not in found
-
-
-def _site_around(message: str, amount: Decimal) -> bool:
-    """An around-word directly by the amount ("around $800", "800ish"): a target, never a maximum. Not when a ceiling
-    word also states it ("about $500 max")."""
-    text = W.fold(message)
-    for a in _sites(message, amount):
-        p0, _ = W.phrase_at(text, a.start)
-        before = text[p0:a.start]
-        if W.LIMIT_TRAIL.match(text, a.end) or W.RAISE_OWN.search(before) or hard_budget(text[p0:a.end + 12]) == amount:
-            continue
-        if W.AROUND_BEFORE.search(before) or W.AROUND_AFTER.match(text, a.end):
-            return True
-    return False
-
-
-def _clear_raise(message: str, amount: Decimal) -> bool:
-    """The buyer clearly raises their own maximum to ``amount`` (reviews of #629). In the amount's own phrase, which is
-    not a question, not hedged, not "around", names no other person or shop and has no negation before the amount,
-    either their own raise words come right before it ("I can go to $1200", "make it", "fiyyi etla3 la", "بقدر اطلع
-    ل"), or a ceiling word code reads itself states it ("under $1200", "$1200 max"). Anything else is asked."""
-    text = W.fold(message)
-    for a in _sites(message, amount):
-        p0, p1 = W.phrase_at(text, a.start)
-        phrase, before = text[p0:p1], text[p0:a.start]
-        if (W.is_question_at(text, a.start) or W.HEDGE.search(phrase) or W.THIRD_PARTY.search(phrase)
-                or W.AROUND_BEFORE.search(before) or W.AROUND_AFTER.match(text, a.end)
-                or W.NEG_WORD.search(W.NOT_A_NEGATION.sub(' ', before))):
-            continue
-        if W.RAISE_OWN.search(before) or W.LIMIT_TRAIL.match(text, a.end):
-            return True
-        try:
-            if hard_budget(phrase) == amount:
-                return True
-        except (InvalidOperation, ValueError):
-            pass
-    return False
 
 
 def _code_max(message: str) -> Decimal | None:
@@ -537,7 +489,7 @@ def _code_max(message: str) -> Decimal | None:
         p0, p1 = W.phrase_at(text, pos)
         phrase = text[p0:p1]
         if phrase.strip() and not W.is_question_at(text, p0) and not W.THIRD_PARTY.search(phrase) \
-                and not W.HEDGE.search(phrase):
+                and not W.HEDGE.search(phrase) and not W.NOT_THE_PRODUCT.search(phrase):
             try:
                 amount = hard_budget(phrase)
             except (InvalidOperation, ValueError):
@@ -734,8 +686,20 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
                     out.refused.append((c, 'answered_pending_question'))
             return out
 
+    # A looser change the buyer states right after Scout asked about exactly it ("eh, 1200$", "eh 3ade iza mosta3mal")
+    # answers that question: it applies like a "yes".
+    answering = pending.change if (pending is not None and pending.change is not None and asked_just_before) else None
     max_changes = []
     for c in changes:
+        if answering is not None and isinstance(c, Change) and _common_refusal(c, message) is None \
+                and dict(field=c.field, op=c.op, value=c.value) == dict(field=answering.get('field'),
+                                                                       op=answering.get('op', 'set'),
+                                                                       value=answering.get('value')) \
+                and not refuses_used(message):
+            _apply_answer(b, pending, turn, message, 'yes')
+            out.answered = 'yes'
+            out.applied.append(c)
+            continue
         reason = _common_refusal(c, message)
         if reason:
             out.refused.append((c, reason))
@@ -749,11 +713,12 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
                 out.applied.append(c)
 
     # 2. The maximum: the reader's proposal against what code reads in the message.
-    _apply_maximum(out, turn, message, max_changes)
+    budget_asked = asked_just_before and pending.kind in ('budget', 'budget_usd')
+    _apply_maximum(out, turn, message, max_changes, budget_asked)
 
     # 3. Used items: a refusal or "only new" in the message closes them, whatever the reader proposed. Code never
     #    opens them on its own reading (a missed acceptance costs a question; a misread refusal would cost a promise).
-    if used_said(message) is False and b.condition == 'used_ok':
+    if refuses_used(message) and b.condition == 'used_ok':
         b.condition = 'new_only'
         b.sources['condition'] = dict(turn=turn, quote=message.strip()[:MAX_QUOTE])
         for c in [c for c in out.applied if c.field == 'condition' and c.value == 'used_ok']:
@@ -801,8 +766,8 @@ def _apply_simple(out: Outcome, turn: int, c: Change, offers: Mapping, message: 
     if f == 'subject':
         if v is not None and (not isinstance(v, str) or v not in SUBJECTS):
             return 'not_a_category'
-        if v is None and not _clear(W.DROP_NEED, message, c.quote):
-            return 'removal_not_explicit'
+        if v is None:
+            return 'loosening_not_applied'   # dropping the category is looser; the buyer can remove the chip
         b.subject = v
     elif f == 'exact_model':
         reason = _model_change(out, c, message)
@@ -825,13 +790,10 @@ def _apply_simple(out: Outcome, turn: int, c: Change, offers: Mapping, message: 
         if not isinstance(v, str) or v not in CONDITIONS:
             return 'bad_value'
         if v == 'used_ok':
-            text, at, _ = _quote_at(message, c.quote)
-            said = used_said(message)
-            if (used_said(c.quote) is not True or said is not True or W.is_question_at(text, at)
-                    or W.UNSURE.search(text[slice(*W.phrase_at(text, at))])):
-                if said is not False:   # a question or a hedge about used items: ask; a refusal: nothing
-                    out.want('used', dict(field='condition', op='set', value='used_ok'))
-                return 'not_an_opt_in'   # questions, refusals, "I own a used one" never open it
+            # Looser: never opened from typed words. Scout asks, unless the message refuses used items.
+            if not refuses_used(message):
+                out.want('used', dict(field='condition', op='set', value='used_ok'))
+            return 'loosening_asked'
         b.condition = v
     elif f == 'order':
         # The order must be one code reads in the quote itself ("cheapest", "longest warranty").
@@ -885,9 +847,8 @@ def _apply_simple(out: Outcome, turn: int, c: Change, offers: Mapping, message: 
 
 def _model_change(out: Outcome, c: Change, message: str) -> str | None:
     """An exact model. Its words and numbers must be the buyer's. A different model the buyer names replaces it (newest
-    wins). Dropping it, or only dropping words from it ("iPhone 16" for "iPhone 16 Pro 256GB"), widens what counts as
-    the right product, so it needs clear words: "just the iPhone 16", "any storage", "not the Pro". Naming a dropped
-    word plainly ("the iPhone 16 Pro 256GB only") keeps it. Otherwise Scout asks with one tap."""
+    wins), unless the phrase is a question or a doubt ("is the 256GB in stock?"). Dropping the model, or only dropping
+    words from it ("iPhone 16" for "iPhone 16 Pro 256GB"), widens what counts as the right product: Scout asks."""
     b = out.brief
     v = _text_value(c.value) if c.value is not None else None
     if c.value is not None and v is None:
@@ -902,23 +863,12 @@ def _model_change(out: Outcome, c: Change, message: str) -> str | None:
     if old is None:
         return None
     new_words = _tokens(v) if v else set()
-    dropped = _tokens(old) - new_words
-    if not dropped or (new_words - _tokens(old)):
-        return None   # nothing dropped, or a different model the buyer names
-    text, at, end = _quote_at(message, c.quote)
-    plain, negated = False, False
-    for m in re.finditer(r'\w+', text[at:end]):
-        word = _tokens(m.group())
-        if word and any(_same(next(iter(word)), d) for d in dropped):
-            p0, _ = W.phrase_at(text, at + m.start())
-            if W.negated_before(text, at + m.start(), p0, words=3):
-                negated = True
-            else:
-                plain = True
-    widened = _clear(W.MODEL_OPEN, message, c.quote) or _clear(W.DROP_NEED, message, c.quote)
-    if plain or not (negated or widened):
+    if v is None or new_words < _tokens(old):
         out.want('widen_model', dict(field='exact_model', op='set', value=v))
-        return 'removal_not_explicit'
+        return 'loosening_asked'
+    text, at, _ = _quote_at(message, c.quote)
+    if at >= 0 and (W.is_question_at(text, at) or W.UNSURE.search(text[slice(*W.phrase_at(text, at))])):
+        return 'question_not_a_change'
     return None
 
 
@@ -953,15 +903,8 @@ def _apply_rejection(out: Outcome, c: Change, offers: Mapping, source: dict, mes
     if c.op == 'remove':
         if not existing:
             return 'not_in_list'
-        target = (str(offers.get(v['offer'], {}).get('title', '')) + ' ' + v['offer']) if 'offer' in v else v['words']
-        others = [str(o.get('title', '')) for k, o in offers.items() if k != v.get('offer')]
-        if not (_clear(W.UNDO, message, c.quote) and _names(c.quote, target, others)):
-            if _names(c.quote, target, others):
-                out.want('undo', dict(field='rejected', op='remove', value=existing[0]))
-            return 'undo_not_explicit'   # bringing an offer back is looser: only on the buyer's clear words
-        b.rejected.remove(existing[0])
-        b.sources.pop(f'rejected/{key}', None)
-        return None
+        out.want('undo', dict(field='rejected', op='remove', value=existing[0]))
+        return 'loosening_asked'   # bringing an offer back is looser: Scout asks, naming it
     if existing:
         return None
     b.rejected.append(v)
@@ -984,9 +927,7 @@ def _apply_requirement(out: Outcome, c: Change, source: dict, message: str) -> s
         text = _text_value(v['text'])
         if text is None:
             return 'bad_value'
-        hard = v['hard'] and (_said(text, c.quote) or _translated(c.quote))
-        if v['hard'] and not hard:
-            out.softened.append(c)   # kept as a soft need: words the buyer did not say never reject offers
+        hard = v['hard']   # stricter: a hard need applies as read; the buyer sees it and can remove it
         found = [r for r in items if _norm(r['text']) == _norm(text)]
         if found:
             found[0]['hard'] = found[0]['hard'] or hard   # a hard need is dropped only by clear words, never softened
@@ -1005,8 +946,10 @@ def _apply_requirement(out: Outcome, c: Change, source: dict, message: str) -> s
         found = [r for r in items if _norm(r['text']) == _norm(old)]
         if not found:
             return 'not_in_list'
-        if found[0]['hard'] and not (_said(new, c.quote) or _translated(c.quote)):
-            return 'requirement_words_not_said'
+        text_, at, _ = _quote_at(message, c.quote)
+        if found[0]['hard'] and at >= 0 and (W.is_question_at(text_, at)
+                                             or W.UNSURE.search(text_[slice(*W.phrase_at(text_, at))])):
+            return 'question_not_a_change'   # "maybe 8GB is enough?" never swaps a hard 16GB need
         b.sources.pop(f'requirements/{found[0]["text"]}', None)
         found[0]['text'] = new
         b.sources[f'requirements/{new}'] = source
@@ -1015,22 +958,18 @@ def _apply_requirement(out: Outcome, c: Change, source: dict, message: str) -> s
     found = [r for r in items if text and _norm(r['text']) == _norm(text)]
     if not found:
         return 'not_in_list'
-    if found[0]['hard'] and not (_clear(W.DROP_NEED, message, c.quote) and _names(c.quote, found[0]['text'], [])):
-        if _names(c.quote, found[0]['text'], []):
-            out.want('drop_need', dict(field='requirements', op='remove', value=dict(text=found[0]['text'])))
-        return 'removal_not_explicit'
+    if found[0]['hard']:
+        out.want('drop_need', dict(field='requirements', op='remove', value=dict(text=found[0]['text'])))
+        return 'loosening_asked'   # dropping a hard need is looser: Scout asks
     items.remove(found[0])
     b.sources.pop(f'requirements/{found[0]["text"]}', None)
     return None
 
 
-def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change]) -> None:
-    """The hard maximum, checked against the buyer's whole message, never only the quote the reader chose.
-
-    A first or lower maximum is stricter and applies at once, even from a question: a lost limit is the danger. A
-    raise applies only on the buyer's clear words (`_clear_raise`); otherwise Scout asks with one tap. A removal needs
-    its clear words inside the quote, outside a question, unhedged and not negated. "Around" right by the amount is a
-    target. An amount the message writes in Lebanese pounds is never converted: Scout asks for dollars."""
+def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change], budget_asked: bool = False) -> None:
+    """The hard maximum. A first or lower maximum is stricter and applies at once, even from a question: a lost limit
+    is the danger. A raise or a removal is looser and is never applied from typed words: Scout asks with one tap. An
+    amount the message writes in Lebanese pounds is never converted: Scout asks for dollars."""
     b = out.brief
     code_max = _code_max(message)
     proposed = None      # the amount the reader's change set, or 'remove'
@@ -1040,13 +979,8 @@ def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change])
         if c.value is None:                                   # remove the maximum
             if b.max_usd is None:
                 out.refused.append((c, 'not_in_list'))
-            elif _clear(W.REMOVE_MAX, message, c.quote):
-                b.max_usd = None
-                b.sources.pop('max_usd', None)
-                out.applied.append(c)
-                proposed = 'remove'
             else:
-                out.refused.append((c, 'removal_not_explicit'))
+                out.refused.append((c, 'loosening_asked'))
                 out.want('remove_max', dict(field='max_usd', op='set', value=None))
             continue
         amount = _money(c.value)
@@ -1059,24 +993,20 @@ def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change])
                 out.want('budget_usd')
             out.refused.append((c, 'bad_value'))
             continue
-        if amount not in W.money_in(c.quote):
+        if not _amount_said(amount, c.quote):
             out.refused.append((c, 'amount_not_in_quote'))
             continue
-        if _site_around(message, amount):
-            # "Around 800" is a target. It never sets or removes a maximum.
-            b.target_usd = _mtext(amount)
-            b.sources['target_usd'] = dict(turn=turn, quote=c.quote.strip())
-            out.refused.append((c, 'around_is_a_target'))
-            continue
         held = _money(b.max_usd) if b.max_usd is not None else None
-        if held is None or amount <= held or _clear_raise(message, amount):
+        # The answer to Scout's own open budget question ("what is your new maximum?") is the buyer's choice of
+        # maximum, so it applies even when it is higher.
+        if held is None or amount <= held or budget_asked:
             b.max_usd = _mtext(amount)
             b.sources['max_usd'] = dict(turn=turn, quote=c.quote.strip())
             out.applied.append(c)
             set_now.append((amount, c))
             proposed = amount
         else:
-            out.refused.append((c, 'raise_not_explicit'))
+            out.refused.append((c, 'loosening_asked'))
             out.want('raise_max', dict(field='max_usd', op='set', value=_mtext(amount)))
 
     # Two maximums in one message ("under $900 or go to $1300"): the stricter holds and Scout asks about the other.
@@ -1090,7 +1020,7 @@ def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change])
 
     # Code reads a stricter maximum than the list holds, which the reader missed: it holds meanwhile and Scout asks
     # ("yes" keeps it; "no" puts back the list as the reader left it). Code never raises or sets a looser maximum.
-    if code_max is not None and proposed != 'remove' and not (isinstance(proposed, Decimal) and proposed <= code_max):
+    if code_max is not None and not (isinstance(proposed, Decimal) and proposed <= code_max):
         held = _money(b.max_usd) if b.max_usd is not None else None
         if held is None or code_max < held:
             previous = dict(value=b.max_usd, source=b.sources.get('max_usd'))

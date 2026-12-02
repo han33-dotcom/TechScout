@@ -175,28 +175,25 @@ USED_WANTED = re.compile(r'(\bused\b|pre-?owned|refurb\w*|renewed|open[- ]?box|s
 # A refusal a few words before the mention, in the same sentence: English, Arabizi ("ma baddi", "bala",
 # "mesh") and Arabic ("ما بدي", "بلا"). Whole words only, so "صغير" (small) is not "غير" (#581).
 USED_REFUSED = re.compile(r"(\bno\b|\bnot\b|\bnon\b|\bnever\b|n't|\bwithout\b|\bavoid\b|\bexcept\b|\bexclude\w*|"
-                          r"\bhate\b|\bdislike\b|\bnot\s+a\s+fan\b|\brefuse\b|\bremove\b|\bdrop\b|"
-                          r"\bma\b|\bmish\b|\bmesh\b|\bmsh\b|\bbala\b|\bbi?doun\b|\bbi?dun\b|\bla2\b|\bshil\b|\bsheel\b|"
-                          r"\b(?:ما|لا|بلا|مش|مو|بدون|غير|ليس|بلاها|شيل\S*|احذف\S*|بعّد\S*)\b).{0,24}$", re.IGNORECASE)
-_PROBLEM = r'm[aeiou]?(?:sh|ch)k[aeiou]?l[aeiou]?h?'   # Arabizi "meshkle", "mechkle", "mushkle", "moshkle"
+                          r"\bma\b|\bmish\b|\bmesh\b|\bmsh\b|\bbala\b|\bbi?doun\b|\bbi?dun\b|\bla2\b|"
+                          r"\b(?:ما|لا|بلا|مش|مو|بدون|غير|ليس)\b).{0,24}$", re.IGNORECASE)
+_PROBLEM = r'm[aeiu]?(?:sh|ch)k[aeiu]?l[aeiu]?h?'   # Arabizi "meshkle", "mechkle", "mushkle"
 # Negative words that accept: "no problem with used", "I don't mind refurbished", "ma fi mechkle".
 USED_FINE = re.compile(r"\bno\s+(?:problem|issue|worries)\b|\bnot\s+an?\s+(?:problem|issue)\b|"
                        r"n't\s+(?:be\s+)?an?\s+(?:problem|issue)\b|n't\s+mind\b|\bnot\s+mind\b|n't\s+matter\b|"
                        r"\bnot\s+matter\b|n't\s+care\b|\bnot\s+against\b|"
                        rf"\b(?:ma|mesh|mish|msh)\s+(?:(?:fi|fih|3ande|3andi|3indi)\s+)?{_PROBLEM}\b|"
                        rf"\bmafi\s+{_PROBLEM}\b|\b(?:ma|mesh|mish|msh)\s+(?:bt?e?fre2|far2a|fer2a)\b|"
-                       r"(?:\bما\s+(?:في|فيه|فيها|عندي)\s+|\bمش\s+|\bلا\s+)(?:مشكل\w*|مانع)|\bما\s+(?:بتفرق|بيفرق)\w*|"
-                       r"\bمش\s+فارق\w*|\b(?:ma|mesh)\s+(?:3ande|3andi)\s+mane3\b|\bma\s+bt?e?fre2\b|\bwhy\s+not\b",
+                       r"(?:\bما\s+(?:في|فيه|فيها|عندي)\s+|\bمش\s+|\bلا\s+)مشكل\w*|\bما\s+بتفرق\w*|\bمش\s+فارق\w*",
                        re.IGNORECASE)
 # Acceptance right after the mention: "used is fine", "refurbished works", "mosta3mal 3ade".
 FINE_AFTER = re.compile(r"^[\s,:-]{0,3}(?:(?:is|are|'s|would|will|be|also|too|totally|perfectly)\s+){0,3}"
                         r"(?:fine|ok|okay|good|acceptable|accepted|allowed|alright|works?|welcome|3ade|3adi|"
                         r"maashi|mashi|عادي|ماشي|مقبول\w*)(?!\w)", re.IGNORECASE)
 # Refusal right after the mention: "used is not ok", "used isn't fine", "mosta3mal la2", "مستعمل لا".
-REFUSED_AFTER = re.compile(r"^\s*(?:(?:is|are|would\s+be|'s)\s+(?:not|never|a\s+no)\b|(?:is|are|would|wo)n't\b|"
-                           r"(?:not|never)\s+(?:ok|okay|fine|acceptable)\b|la2?\b|(?:mesh|mish|msh)\b|"
-                           r"ma\s+(?:baddi|badde|bade|bado|badda|bisir|bysir|byenfa3|bimshi|byemshe|byemshi|biswa)\b|"
-                           r"(?:لا|مش|مو)(?!\w)|ما\s+(?:بدي|بدّي|بيصير|بينفع|بيمشي|بيزبط)(?!\w))", re.IGNORECASE)
+REFUSED_AFTER = re.compile(r"^\s*(?:(?:is|are|would\s+be|'s)\s+(?:not|never)\b|(?:is|are|would|wo)n't\b|"
+                           r"(?:not|never)\s+(?:ok|okay|fine|acceptable)\b|la2\b|(?:mesh|mish|msh)\b|"
+                           r"(?:لا|مش|مو)(?!\w))", re.IGNORECASE)
 # "I have a used laptop", "my used phone", "3ande laptop mosta3mal": what the buyer owns, not what they accept.
 OWNED_BEFORE = re.compile(r"(?:\b(?:i|we)\s+(?:already\s+)?(?:have|own|had|got|bought)|\bi've\s+got|\bmy|\bour|"
                           r"\b(?:3ande|3andi|3indi|ma3e|ma3i)|\b(?:عندي|معي))\s+"
@@ -211,8 +208,7 @@ NEW_ONLY = re.compile(r"\b(?:only|just|strictly)\s+(?:brand[- ]?)?new\b|"
                       r"\b(?:brand[- ]?)?new\s+(?:(?:ones?|items?|condition)\s+)?only\b|"
                       r"\b(?:must|has\s+to|have\s+to|needs?\s+to|should)\s+be\s+(?:brand[- ]?)?new\b|"
                       r"\bnothing\s+but\s+new\b|\bbass?\s+(?:shi\s+)?jd(?:i|ee)de?\b|\bjd(?:i|ee)de?\s+(?:bass?|fa2at|faqat)\b|"
-                      r"\bبس\s+(?:ال)?جديد\w*|\b(?:ال)?جديد\w*\s+(?:بس|فقط)(?!\w)|\bفقط\s+(?:ال)?جديد\w*|"
-                      r"\b(?:rja3|rje3|raje3)\s+3al\s+jdid\b|\bsealed\s+only\b", re.IGNORECASE)
+                      r"\bبس\s+جديد\w*|\bجديد\w*\s+(?:بس|فقط)(?!\w)|\bفقط\s+جديد\w*", re.IGNORECASE)
 # A clause ends at a line break, ! ? ؟ ; or a full stop followed by a space ("$999.99" does not end one).
 CLAUSE_END = re.compile(r'[!?؟;\n]|\.(?=\s|$)')
 QUESTION_START = re.compile(r'^\s*(?:is|are|was|were|does|did|hal|هل)\b', re.IGNORECASE)
@@ -260,13 +256,10 @@ def accepts_used(request_text: str) -> bool:
     return used_said(request_text) is True
 
 
-_APOSTROPHES = str.maketrans({'’': "'", '‘': "'", 'ʼ': "'"})
-
-
 def used_said(text: str | None) -> bool | None:
     """The latest thing the text says about a not-new condition: True accepts, False refuses or asks for new
     only, None says nothing (no mention, or only questions, ownership and the verb). See ``accepts_used``."""
-    text = (text or '').translate(_APOSTROPHES)
+    text = text or ''
     marks = sorted([(m.start(), 'used', m) for m in USED_WANTED.finditer(text)] +
                    [(m.start(), 'new', m) for m in NEW_ONLY.finditer(text)], key=lambda x: x[0])
     said = None

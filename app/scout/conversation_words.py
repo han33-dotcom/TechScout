@@ -6,9 +6,9 @@ here is used one way only (review of #629, round 3):
 
 - for a STRICTER change (a first or lower maximum, new only, a rejection, a hard need) code only checks that the
   amount or words are the buyer's; a list that misses a phrasing must never lose such a change;
-- for a LOOSER change (a raise, a removal, used items, an undo, dropping a need, widening a model) a list decides
-  whether the buyer said it clearly. A miss there only means Scout asks with one tap, so these lists prefer precision:
-  any question, hedge, negation or other person's words make the change unclear.
+- a LOOSER change (a raise, a removal, used items, an undo, dropping a need, widening a model) is never decided by a
+  list: Scout always asks with one tap (review of #629, round 4). Lists only tell code when its own reading of a
+  maximum is someone else's price, a minimum or an accessory, and when a sideways change sits in a question.
 
 Nothing here calls a model, a shop or a database.
 """
@@ -39,13 +39,13 @@ def norm(text: str | None) -> str:
 
 MAX_AMOUNT = Decimal('1000000')
 # A number: thousands groups with , ، or ٬ ("1,500", "١،٢٠٠", "١٬٠٠٠"), or plain digits; an optional decimal part.
-_NUM = re.compile(r'(?<![\w.])(\d{1,3}(?:[,،٬]\d{3})+|\d+)(?:\.(\d+))?')
+_NUM = re.compile(r'(?<![0-9.,a-z])(\d{1,3}(?:[,،٬]\d{3})+|\d+)(?:\.(\d+))?', re.IGNORECASE)
 # A multiplier written right after a number: "1.5k", "2 alf", "٢ الف", "40 million".
 _MULT = re.compile(r"\s?(?:(k)(?![a-z])|(alf|alef|elf|alaf|ألف|الف|آلاف|الاف|thousand|grand)(?!\w)|"
                    r"(million|millions|mil|malyon|malayin|malyoun|مليون|ملايين)(?!\w))", re.IGNORECASE)
 # Units that make a number something other than money ("16GB", "15 inch", "65w charger"). Arabizi "w" (and) after a
 # space is not watts.
-_UNIT = re.compile(r"\s?(?:gb|tb|mb|inch(?:es)?|in\b|\"|hz|mah|mp|mm|cm|%|kg|g\b|years?|months?|days?|hours?|hrs?|"
+_UNIT = re.compile(r"\s?(?:gb|tb|mb|inch(?:es)?|\"|hz|mah|mp|mm|cm|%|kg|g\b|years?|months?|days?|hours?|hrs?|"
                    r"sims?|cores?|jiga|giga|tera|انش|إنش|جيغا|جيجا|تيرا|غيغا|ميغا|سنة|سنين|شهر|اشهر|يوم|ساعة)(?![a-z])"
                    r"|w(?:att)?s?\b", re.IGNORECASE)
 # Number words. Values are what one word means; "alf w mitein" and "ألف وخمسمية" add up.
@@ -75,7 +75,7 @@ _JOIN = re.compile(r"^\s*(?:w|wa|و|and)\s*$", re.IGNORECASE)
 _USD_BEFORE = re.compile(r'(?:\$|usd|us\$)\s*$', re.IGNORECASE)
 _USD_AFTER = re.compile(r'\s?(?:\$|usd\b|us\$|dollars?\b|dollar\b|دولار\w*|dolar\w*|doular\w*)', re.IGNORECASE)
 # Lebanese pounds right after an amount: "LBP", "L.L.", "lira", "ليرة", "ل.ل" (never "لل" = "for the").
-_LBP_AFTER = re.compile(r"\s?(?:lbp\b|l\.\s?l\.?|lira\b|liras\b|lebanese\b|lera\b|ليرة|ليره|لبناني|ل\.\s?ل\.?|ل\s+ل(?!\w))",
+_LBP_AFTER = re.compile(r"\s?(?:lbp\b|l\.\s?l\.?|lira\b|liras\b|lera\b|ليرة|ليره|ل\.\s?ل\.?|ل\s+ل(?!\w))",
                         re.IGNORECASE)
 
 
@@ -109,7 +109,10 @@ def amounts(text: str) -> list[Amount]:
         elif _UNIT.match(t, end) and not (_UNIT.match(t, end).group().strip().lower().startswith('w')
                                           and t[end:end + 1] == ' '):
             continue   # a size or a count, not money ("65w" is watts; "600 w khafif" is "600 and light")
-        found.append(Amount(value, m.start(), end, _currency(t, m.start(), end)))
+        currency = _currency(t, m.start(), end)
+        if currency is None and mult and mult.group(3):
+            currency = 'LBP'   # "40 million", "malyoun": nobody budgets millions of dollars for a phone
+        found.append(Amount(value, m.start(), end, currency))
     words = [(Decimal(WORD_NUMBERS[w.group(1).lower()] if w.group(1).lower() in WORD_NUMBERS else WORD_NUMBERS[w.group(1)]),
               w.start(), w.end()) for w in _WORDS.finditer(t)]
     i = 0
@@ -126,11 +129,23 @@ def amounts(text: str) -> list[Amount]:
 
 
 def _currency(t: str, start: int, end: int) -> str | None:
+    if _USD_BEFORE.search(t[max(0, start - 6):start]):
+        return 'USD'
     if _LBP_AFTER.match(t, end):
         return 'LBP'
-    if _USD_BEFORE.search(t[max(0, start - 6):start]) or _USD_AFTER.match(t, end):
+    if _USD_AFTER.match(t, end):
         return 'USD'
     return None
+
+
+# A number written in words the amount reader does not sum ("two grand", "eight hundred and fifty", "khamsin"): enough
+# to show the buyer wrote an amount, so a stricter maximum read by the reader is not lost.
+SPOKEN_NUMBER = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|"
+                           r"forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|grand|million|k|"
+                           r"wa7ad|tnen|tlete|arba3a|khamse|sette|sab3a|tmene|tes3a|3ashra|3eshrin|tletin|arb3in|khamsin|"
+                           r"settin|sab3in|tmenin|tes3in|nos|noss|rob3|alf|alfen|miye|mitein|malyon|malyoun)\b|"
+                           r"(?<!\w)(?:واحد|اتنين|تلاتة|اربعة|خمسة|ستة|سبعة|تمانية|تسعة|عشرة|عشرين|تلاتين|اربعين|خمسين|ستين|"
+                           r"سبعين|تمانين|تسعين|مية|مئة|ألف|الف|آلاف|ونص|نص|ربع|مليون)", re.IGNORECASE)
 
 
 def money_in(quote: str) -> set[Decimal]:
@@ -153,15 +168,6 @@ _QUESTION_START = re.compile(
     r"|tell\s+me|is\s+there|are\s+there|fi\s+shi|fi\s+(?:3andak|3andkon)|momken\s+t\w+|mumkin\s+t\w+"
     r"|(?:هل|شو|ايش|إيش|كم|قديش|قدي|وين|ليش|كيف|عندك|عندكن|عندكم|فيك|فيكن|بتعرف|بتقدر|في\s+شي|في\s+عندك|ممكن\s+ت\S*)(?!\w))",
     re.IGNORECASE)
-# A negation (straight apostrophes after ``fold``).
-NEG_WORD = re.compile(r"(?:\bnot\b|n't\b|\bnever\b|\bnor\b|\bno\s+way\b|\bma\b|\bmesh\b|\bmish\b|\bmsh\b|\bmush\b|"
-                      r"(?<!\w)(?:ما|مش|مو|ليس|مب)(?!\w))", re.IGNORECASE)
-# Negative words that do not negate what follows: "no problem, bring it back", "ما في مشكلة رجعلي ياه".
-NOT_A_NEGATION = re.compile(
-    r"\bno\s+(?:problem|issue|worries)\b|\b(?:do|does)n't\s+matter\b|\bdon't\s+mind\b|\bnot\s+a\s+problem\b|"
-    r"\bwhy\s+not\b|\b(?:ma|mesh|mish)\s+(?:fi\s+|3ande\s+|3andi\s+)?m[aeiou]?(?:sh|ch)k[aeiou]?l[aeiou]?h?\b|"
-    r"\bmafi\s+m[aeiou]?(?:sh|ch)k\w*\b|\b(?:ma|mesh)\s+(?:3ande|3andi)\s+mane3\b|"
-    r"(?:ما\s+(?:في|فيه|عندي)\s+|مش\s+|لا\s+)(?:مشكل\w*|مانع)|ما\s+بيفرق\w*|ما\s+بتفرق\w*|ليش\s+لا", re.IGNORECASE)
 # A hedge or a condition: "maybe", "if needed", "اذا لزم الأمر", "iza lezem".
 HEDGE = re.compile(r"\b(?:maybe|perhaps|might|possibly|probably|if\s+(?:needed|necessary|i\s+(?:have|must|need)\w*|"
                    r"need\s+be|it'?s\s+\w+|there'?s\s+\w+|nothing|no\s+\w+|i\s+find)|only\s+if|in\s+case|unless|ymken|"
@@ -181,8 +187,18 @@ THIRD_PARTY = re.compile(
     r"\b(?:rfi2i|rfi2e|sa7be|sa7bi|khayye|kheye|khayyi|e5te|ekhte|ukhte|bayye|baye|emme|mame|mart\w*|jawz\w*|huwe|hiye|"
     r"honne|ma7al|site|shefet|shift|l2it|le2et|la2a|la2et|ken|kenet|kenou|se3r[oa]|bi\s?se3er|3am\s+yby3\w*|byby3\w*|"
     r"2al|2alet|2alo|bi2ool|bi2oul)\b|"
-    r"(?<!\w)(?:رفيقي|رفيقتي|صاحبي|خيي|أخي|اخي|اختي|أختي|بيي|ابي|أبي|امي|أمي|مرتي|جوزي|هو|هي|هني|محل|موقع|شفت|لقيت|"
-    r"لقيتو|كان|كانت|كانو|بيبيع|عم\s+يبيع\S*|سعره|سعرها|بسعر|قال|قالت|قالو|بقول|اشترى|اشترت|دفع)(?!\w)",
+    r"(?<!\w)(?:رفيقي|رفيقتي|صاحبي|خيي|أخي|اخي|اختي|أختي|بيي|ابي|أبي|امي|أمي|مرتي|جوزي|هو|هي|هني|\S*محل\S*|موقع|شفت|"
+    r"لقيت|لقيتو|كان|كانت|كانو|\S*بيبيع\S*|عم\s+يبيع\S*|سعره|سعرها|بسعر|قال|قالت|قالو|بقول|اشترى|اشترت|دفع|صار|صارت|"
+    r"نزل|نزلت|خصم|الخصم|عرض|حسم)(?!\w)",
+    re.IGNORECASE)
+
+
+NOT_THE_PRODUCT = re.compile(
+    r"\b(?:nothing|not)\s+(?:under|below|less\s+than)\b|\bat\s+least\b|\bminimum\b|\bmin\b|"
+    r"\b(?:mouse|case|cover|charger|cable|accessor\w*|screen\s+protector|bag|sleeve|adapter|stand|earphones?\s+too|"
+    r"monthly|per\s+month|a\s+month|installments?|down\s+payment|deposit|shipping|delivery|plus\s+a|and\s+a)\b|"
+    r"\b(?:msh|mesh|mish)\s+a2al\b|\bma\s+baddi\s+shi\s+ta7t\b|\bkfar\b|\bcharj\b|\btaqsit\b|\bshahri\b|"
+    r"(?<!\w)(?:مش\s+أقل|مش\s+اقل|ما\s+بدي\s+شي\s+تحت|على\s+الأقل|عالأقل|كفر|شاحن|تقسيط|شهري|بالشهر|توصيل)(?!\w)",
     re.IGNORECASE)
 
 
@@ -199,91 +215,6 @@ def is_question_at(text: str, pos: int) -> bool:
     p0, p1 = phrase_at(text, pos)
     return (p1 < len(text) and text[p1] in '?؟') or bool(_QUESTION_START.match(text[p0:]))
 
-
-def negated_before(text: str, pos: int, p0: int, words: int = 6) -> bool:
-    """A negation among the last ``words`` words before ``pos`` in its phrase, after blanking negative words that do
-    not negate ("no problem", "ما في مشكلة")."""
-    window = ' '.join(text[p0:pos].split()[-words:])
-    window = NOT_A_NEGATION.sub(' ', window)
-    return bool(NEG_WORD.search(window))
-
-
-# -------------------------------------------------------------------------------------------------- looser changes
-
-# The buyer's own words raising their own maximum, right before the amount (the amount may follow a currency sign).
-RAISE_OWN = re.compile(
-    r"(?:\b(?:i|we)(?:'m|'d|'ll|\s+am|\s+can|\s+could|\s+would|\s+will)?\s+(?:can\s+|could\s+|now\s+|also\s+|even\s+)?"
-    r"(?:be\s+)?(?:willing\s+to\s+|able\s+to\s+|ok(?:ay)?\s+to\s+|happy\s+to\s+|fine\s+to\s+)?(?:go|stretch|spend|pay|do)"
-    r"(?:\s+up)?\s+(?:to|till|until)"
-    r"|\b(?:raise|increase|bump|push|extend)\s+(?:it|that|my\s+budget|the\s+budget|my\s+max(?:imum)?|the\s+max(?:imum)?|"
-    r"the\s+limit|my\s+limit|the\s+cap)?\s*(?:up\s+)?to"
-    r"|\bmake\s+it|\bchange\s+(?:it|that|the\s+(?:budget|max(?:imum)?|limit))\s+to"
-    r"|\b(?:my\s+)?new\s+(?:max(?:imum)?|budget|limit|cap)\s+(?:is\s+)?|\bmy\s+(?:max(?:imum)?|budget|limit|cap)\s+is\s+now"
-    r"|\b(?:fiyy?[ie]|fini|fine|fina|fiyna|ba2der|ba2dar|bi2der|men2der|n2der|bi2dar)\s+(?:2?e?tla3|n?tla3|2?e?dfa3|"
-    r"n?edfa3|ed3a|2?e?wsal)\s*(?:la|l|ta|7atta|lal)?"
-    r"|\b(?:3all?[ie]\w*|zid\w*|zayy?d\w*|kabbir\w*)(?:\s+\w+){0,3}\s+(?:la|l)|\b(?:5|kh)alli(?:ha|h|ya|ye)?|\b7ott?(?:ha|o)?"
-    r"|\baktar\s+shi|\bbel\s+ktir"
-    r"|(?<!\w)(?:بقدر|منقدر|بنقدر|فيي|فيني|فينا|بفيني|يمكنني|أستطيع|استطيع|بستطيع)\s+(?:[أا]ن\s+)?(?:[أاإ]طلع|نطلع|"
-    r"[أاإ]دفع|ندفع|[أاإ]وصل|نوصل)\s*(?:ل|لـ|لل|حتى|لحد|لغاية)?"
-    r"|(?<!\w)(?:خلي|خلّي|حط|حطّ)\s+(?:ال)?(?:سقف|ميزانية|حد|ماكس)\S*\s*(?:على\s+|ل\s*)?"
-    r"|(?<!\w)(?:ارفع|إرفع|زيد|زيّد|زود|علّي|علي|كبّر)\S*(?:\s+\S+){0,2}\s+(?:ل|لـ|حتى)|(?<!\w)(?:خليها|خلّيها|خليه|خلّيه|"
-    r"حطها|حطّها)|(?<!\w)(?:بالكتير|أقصى\s+شي|اقصى\s+شي|اكتر\s+شي))"
-    r"\s*(?:\$|usd|us\$)?\s*$", re.IGNORECASE)
-# "$1200 max", "1200 tops", "1200 is my new limit", "٩٠٠ كحد أقصى".
-LIMIT_TRAIL = re.compile(r"\s?(?:\$|usd|dollars?|دولار)?\s*(?:max(?:imum)?\b|tops\b|at\s+most\b|is\s+(?:my|the)\s+(?:new\s+)?"
-                         r"(?:max(?:imum)?|limit|budget|cap)\b|bel\s+ktir\b|ka7ad\s+a2sa\b|(?:كحد\s+أقصى|كحد\s+اقصى|بالكتير))",
-                         re.IGNORECASE)
-# "Around 800", "800ish", "٨٠٠ تقريبا": an around-word directly by the amount ("thinking about $500" is not one).
-AROUND_BEFORE = re.compile(r"(?<!thinking )(?<!talking )(?<!asking )(?<!know )(?<!think )(?<!worried )(?<!heard )"
-                           r"(?:\baround|\babout|\bapprox\w*|\broughly|\bideally|\bclose\s+to|\bmore\s+or\s+less|"
-                           r"\bgive\s+or\s+take|~|\b7awale|\b7awali|\bta2riban|\btaqriban|(?<!\w)حوالي|(?<!\w)حوالى|"
-                           r"(?<!\w)تقريبا|(?<!\w)تقريباً|(?<!\w)بحدود)\s*(?:\$|usd|us\$)?\s*$", re.IGNORECASE)
-AROUND_AFTER = re.compile(r"\s?(?:\$|usd|dollars?|دولار)?\s*(?:-?ish\b|or\s+so\b|ta2riban\b|taqriban\b|تقريبا|تقريباً)",
-                          re.IGNORECASE)
-# The buyer drops the maximum ("no budget", "price doesn't matter", "ما عاد في سقف"); never "no BIG budget".
-_BIG = r"(?!\s+(?:big|large|high|huge|much|great|massive|كبيرة|كبير|عالية|عالي|كتير|كثير|ضخمة|kbire|kbir|3alye|ktir))"
-REMOVE_MAX = re.compile(
-    r"\b(?:no|without\s+a?|remove\s+the|drop\s+the|forget\s+(?:about\s+)?(?:the|my))\s+(?:budget|limit|max(?:imum)?|cap|"
-    r"ceiling|price(?:\s+limit)?)\b" + _BIG + r"(?!\s+(?:phones?|laptops?|tablets?|monitors?|headphones?|earbuds?|options?|"
-    r"ones?|models?|brands?|devices?|picks?|difference))"
-    r"|\bno\s+(?:more\s+)?(?:limit|cap|ceiling)\b" + _BIG +
-    r"|\b(?:budget|price)\s+(?:doesn't|does\s+not|don't)\s+matter\b|\bany\s+price\s+(?:is\s+)?(?:fine|ok|okay|works)\b|"
-    r"\bprice\s+is\s+no\s+(?:object|issue|problem)\b|\bbudget\s+is\s+open\b"
-    r"|\b(?:ensa|insa|ensaha)\s+(?:l\s?|el\s?)?(?:si3r|se3er|budget|7add?|sa2f)\b"
-    r"|\b(?:ma\s+3ad|ma3ad|ma\s+fi|mafi|bala|bidoun|ma\s+3ande|ma\s+3andi)\s+(?:fi\s+)?(?:budget|7add?|sa2f|limit)\b" + _BIG +
-    r"|\b(?:budget|el\s?si3r|el\s?se3er)\s+(?:mesh|mish|msh)\s+(?:mhem|muhim|mhim|moshkle|mushkle|mechkle)\b|"
-    r"\bbudget\s+maftou7\b"
-    r"|(?<!\w)(?:ما\s+عاد|ما\s+في|ما\s+عندي|بلا|بدون|بلاش)\s+(?:في\s+)?(?:سقف|ميزانية|حد)(?:\s+محدد\S*)?(?!\w)" + _BIG +
-    r"|(?<!\w)(?:انسى|إنسى|انسَ)\s+(?:موضوع\s+)?(?:السعر|الميزانية|السقف)(?!\w)|(?<!\w)الميزانية\s+مفتوحة|"
-    r"(?<!\w)(?:السعر|الميزانية)\s+(?:مش|غير)\s+(?:مهم\S*|مشكلة)|(?<!\w)مش\s+مهم\s+السعر", re.IGNORECASE)
-# Clear words that bring a rejected offer back ("add it again", "bring the Sony back", "rajje3o", "ضيفو من جديد").
-UNDO = re.compile(
-    r"\b(?:back|again|restore|bring|re-?add|add|undo|include|put|changed?\s+my\s+mind|reconsider|after\s+all|"
-    r"on\s+second\s+thoughts?|min\s+jdid|mn\s+jdid|kamen\s+marra|marra\s+tenye|marra\s+tenya|zid\w*|rja3\w*|rje3\w*|"
-    r"rajje3\w*|raje3\w*|arje3\w*|rajj3\w*|farji\w*|7ott\w*|ghayyaret\s+ra2y\w*|ghayart\s+ra2y\w*|ballek\w*)\b|"
-    r"(?<!\w)(?:رجّع\S*|رجع\S*|ارجع\S*|إرجع\S*|ضيف\S*|ضيّف\S*|زيد\S*|حط\S*|حطّ\S*|من\s+جديد|مرة\s+(?:تانية|ثانية|تنية)|"
-    r"كمان\s+مرة|أعد\S*|اعد\S*|غيّرت\s+رأيي|غيرت\s+رأيي|فرجيني\S*)", re.IGNORECASE)
-# Clear words that drop a hard need ("5G isn't important any more", "mesh lezem 5G", "ما عاد بدي 5G").
-DROP_NEED = re.compile(
-    r"\b(?:don't|do\s+not|no\s+longer|doesn't|does\s+not|not)\s+(?:really\s+)?(?:need|want|care|require|matter)\w*\b|"
-    r"\b(?:isn't|is\s+not|not)\s+(?:that\s+)?(?:important|needed|necessary|required|essential|a\s+must)\b|"
-    r"\b(?:is\s+)?optional\b|\bno\s+longer\s+(?:needed|necessary|required)\b|\bforget\s+(?:about\s+)?(?:the\s+)?|"
-    r"\bskip\s+(?:the\s+)?|\bdrop\s+(?:the\s+)?|\bremove\s+(?:the\s+)?|\bno\s+need\s+for\b|\bwhatever\b|"
-    r"\bma\s+(?:3ad\s+)?(?:baddi|badde|bade)\b|\bmesh\s+(?:lezem|lazem|darure|daroure|daroori|mhem|muhim|mhim)\b|"
-    r"\bma\s+(?:3ad\s+)?(?:fi\s+da3e|lezem|lazem)\b|"
-    r"(?<!\w)(?:ما\s+(?:عاد\s+)?بدي|مش\s+ضروري|مش\s+لازم|مش\s+مهم|ما\s+في\s+داعي|انسى|شيل|ما\s+عاد\s+لازم)(?!\w)", re.IGNORECASE)
-# Words that widen an exact model on purpose: "just the iPhone 16", "the regular one", "l 3adi".
-MODEL_OPEN = re.compile(r"\b(?:just|only|plain|regular|normal|base|standard|any|whatever|doesn't\s+matter|"
-                        r"not\s+necessarily|3adi|3ade|3eade|bas)\b|(?<!\w)(?:بس|أي|اي|عادي|العادي|مش\s+شرط)(?!\w)",
-                        re.IGNORECASE)
-# Words that point at an offer without naming it; an undo word with an object suffix points too ("rajje3o", "رجعها").
-POINTER = re.compile(r"\b(?:it|that|this|them|those|these|one|first|second|third|fourth|last|1st|2nd|3rd|4th|awwal|tene|"
-                     r"tenye|talet|tlet|akhir|hayda|hayde|yeh|yeha|yehon)\b|#\d|\b\w+3(?:o|ha|on|hon)\b|"
-                     r"(?<!\w)(?:هيدا|هيدي|ياه|ياها|ياهن|الأول|الاول|التاني|الثاني|التالت|الثالث|الأخير|الاخير)(?!\w)|"
-                     r"(?<!\w)\S+(?:عو|عها|عهن|عوا)(?!\w)|"
-                     r"(?<!\w)(?:ضيف|ضيّف|رجّع|رجع|حط|حطّ|رفضت|شلت|شيلت|زيد)(?:و|ه|ها|هن|ون|ولي|هالي|يلي)(?!\w)|"
-                     r"(?<!\w)(?:اللي|يلي|الي)\s+\S+(?:تو|تها|تن|ته)(?!\w)|"
-                     r"\b(?:zido|zidha|7otto|7otha|7ottha|daifo|deyfo|rje3o|rja3o|ma3o)\b", re.IGNORECASE)
 
 # -------------------------------------------------------------------------------------------------- brands
 
@@ -338,8 +269,18 @@ YES = ('yes', 'yeah', 'yep', 'yup', 'sure', 'of course', 'yes please', 'ok', 'ok
        'tab3an', 'eh tab3an', 'eh akid', 'eh mashi', 'mashi', 'maashi', 'tayeb', 'tayyeb', 'tayyib', 'tamam', 'yalla',
        'eh yalla', 'ok tayeb', 'نعم', 'اي', 'إي', 'ايه', 'إيه', 'أيوه', 'ايوه', 'ايوا', 'ايوة', 'أيوة', 'أكيد', 'اكيد',
        'اي اكيد', 'إي أكيد', 'اي خليها', 'اي عادي', 'طبعا', 'طبعاً', 'ماشي', 'تمام', 'اوكي', 'أوكي', 'اكيد ليش لا', 'ليش لا',
-       'يلا', 'يللا')
+       'يلا', 'يللا', "yes that's fine", 'yes go ahead', 'yeah sure', 'sure why not', 'yes do it', 'go for it',
+       'sounds good', "that's fine", 'fine', 'no problem', 'آه', 'اه', 'أوك', 'اوك', 'ايه اكيد', 'اه اكيد', 'eh eh',
+       'ok tamam', 'eh walla', 'akid akid', 'ma fi mechkle', 'ma fi meshkle', 'ma fi moshkle', 'mafi mechkle',
+       'ما في مشكلة', 'مش مشكلة', 'yes sure', 'yes ok', 'yes okay', 'okay sure', 'ok sure')
 NO = ('no', 'nope', 'nah', 'not really', 'no no', 'no thanks', 'la', 'la2', 'la la', 'la2 la2', 'la ma baddi',
       'la2 ma baddi', 'ma baddi', 'la shukran', 'لا', 'لأ', 'لاء', 'لا لا', 'كلا', 'لا ما بدي', 'ما بدي', 'لا شكرا')
+# "I have no objection": its own negation is not a refusal of used items. Taken out before the refusal check only; it
+# never opens used items (that always asks).
+NO_OBJECTION = re.compile(
+    r"\b(?:i\s+)?(?:don'?t|do\s+not)\s+mind\b|\bno\s+problem\b|\bnot\s+a\s+problem\b|\bdoesn'?t\s+matter\b|"
+    r"\bma\s*(?:3ande|3andi|fi)\s+(?:mene3|mani3|mane3)\b|\b(?:ma\s*fi|mafi|msh|mish|mesh)\s+(?:moshkle|mechkle|meshkle|mishkle)\b|"
+    r"(?<!\w)(?:ما\s+عندي\s+مانع|ما\s+في\s+مانع|ما\s+فيه\s+مانع|ما\s+في\s+مشكلة|مش\s+مشكلة|ما\s+بتفرق)(?!\w)",
+    re.IGNORECASE)
 POLITE = ('please', 'thanks', 'thank you', 'shukran', 'merci', 'fine', '3ade', '3adi', 'شكرا', 'شكراً', 'عادي', 'pls',
           'plz', 'mersi', 'habibi')
