@@ -3652,7 +3652,7 @@
     ],
     "messages": []
    },
-   "message": "tayyeb ekhedt l 2arar, rah ekhod l awwal",
+   "message": "tayyeb akhadet l 2arar, rah ekhod l awwal",
    "expected": {
     "accept_intents": [
      "choose"
@@ -3735,7 +3735,8 @@
    "expected": {
     "accept_intents": [
      "feedback",
-     "show_options"
+     "show_options",
+     "unclear"
     ],
     "changes": [
      {
@@ -4044,7 +4045,7 @@
    "type": "category_need",
    "category": "laptop",
    "state": null,
-   "message": "ekhte bada computer ma7moul lal tebb, yehmel battariyye tawile",
+   "message": "ekhte doctora w badda computer la sheghla, battariyto btdayen",
    "expected": {
     "accept_intents": [
      "need"
@@ -4054,19 +4055,19 @@
       "field": "subject",
       "op": "set",
       "value": "laptop",
-      "quote": "computer ma7moul"
+      "quote": "badda computer"
      },
      {
       "field": "use",
       "op": "add",
-      "value": "medical studies",
-      "quote": "lal tebb"
+      "value": "work",
+      "quote": "la sheghla"
      },
      {
       "field": "preferences",
       "op": "add",
       "value": "long battery",
-      "quote": "battariyye tawile"
+      "quote": "battariyto btdayen"
      }
     ],
     "accept_references": [

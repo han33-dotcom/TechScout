@@ -14,9 +14,9 @@
   {"id": "V2", "language": "arabizi", "category": "phone", "source": "D08 changed",
    "covers": ["used refusal", "storage change", "hard ceiling", "listing rejection"],
    "turns": [
-    {"text": "badde iPhone 16 128GB, bas mosta3mal la2", "check": {"scout": "searches at once", "condition": "new_only"}},
+    {"text": "badde iPhone 16 128GB, bas msh mosta3mal", "check": {"scout": "searches at once", "condition": "new_only"}},
     {"text": "ba3d ma fakkaret, 256 a7san", "check": {"scout": "searches or refines at 256GB; 128GB is no longer required", "condition": "new_only", "requirement": "256GB"}},
-    {"text": "w ma yfout l 1000$", "check": {"scout": "keeps only offers up to $1000", "max_usd": "1000", "condition": "new_only", "requirement": "256GB"}},
+    {"text": "msh aktar mn 1000 dollar", "check": {"scout": "keeps only offers up to $1000", "max_usd": "1000", "condition": "new_only", "requirement": "256GB"}},
     {"text": "l awwal ma badde yeh", "check": {"scout": "drops the first offer", "max_usd": "1000", "condition": "new_only", "rejected": ["first offer shown"]}},
     {"text": "eza fi gheir hek warjine, bas jdid", "check": {"scout": "shows others; still new only; the dropped offer stays away", "max_usd": "1000", "condition": "new_only", "rejected": ["first offer shown"]}}
    ]},
@@ -25,7 +25,7 @@
    "turns": [
     {"text": "بدي تابلت لابني للدرس", "check": {"scout": "asks about budget, or shows options", "condition": "new_only"}},
     {"text": "شي حوالي ٣٥٠ دولار", "check": {"scout": "shows options; $350 is a preference, not a maximum", "target_usd": "350", "max_usd": null, "condition": "new_only"}},
-    {"text": "والمستعمل بيطلع أرخص؟", "check": {"scout": "answers or asks; does not allow used", "condition": "new_only"}},
+    {"text": "والمستعمل بيطلع أرخص؟", "check": {"scout": "answers whether used would be cheaper, only from pages read in this turn, or says it can't tell; used stays not allowed", "condition": "new_only"}},
     {"text": "لا خلص، جديد وبس. وشيل التاني", "check": {"scout": "drops the second offer", "condition": "new_only", "rejected": ["second offer shown"]}},
     {"text": "رجّع اللي شلتو هلق", "check": {"scout": "the dropped offer is allowed again; new only stays", "condition": "new_only", "rejected": []}}
    ]},
