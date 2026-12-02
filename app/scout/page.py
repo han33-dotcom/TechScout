@@ -585,8 +585,9 @@ async function send(w){const at=opened,id=chat&&chat.id,first=!id;problem=null;w
  drawChat();if(r.status===409||r.status===429)await refresh(id,at)}
 function start(body){$('state').textContent='';$('state2').textContent='';const text=(body.text||'').trim();if(!text||working()||!writable())return;
  if(!chat||!$('view-home').hidden)wipe();
- $('text').value='';$('reply').value='';grow($('text'));grow($('reply'));
- if(!chat)openRun=null;send({text,client_id:clientId(),expects:chat?chat.version:undefined})}
+ $('text').value='';$('reply').value='';
+ if(!chat)openRun=null;send({text,client_id:clientId(),expects:chat?chat.version:undefined});
+ $('text').style.height='auto';grow($('reply'))}
 function act(action){if(!action||!chat||working()||!writable())return;send({action,client_id:clientId(),expects:chat.version})}
 function tryAgain(){const text=lastText();if(text&&!working())send({text,client_id:clientId(),expects:chat.version})}
 async function stop(){if(!chat||waiting)return;const id=chat.id,at=opened,turn=(chat.running||{}).turn||lastTurn();stopped=id+'/'+turn;
@@ -601,7 +602,7 @@ function rows(){const list=conversations.map(c=>({index:'talk-'+c.id,run_id:c.id
 async function loadSaved(){let a=[],b=[];try{const r=await ask('/api/conversations');if(r.ok)a=Array.isArray(r.j)?r.j:r.j.conversations||[]}catch(e){}
  try{const r=await ask('/api/saved');if(r.ok&&Array.isArray(r.j))b=r.j}catch(e){}conversations=a;saved=b;renderRecent()}
 async function openTalk(id){const at=++opened;let r;try{r=await ask(path(id),id)}catch(e){return}if(!r.ok||at!==opened)return;
- wipe();$('reply').value='';grow($('reply'));openRun=id;show('chat');talkView();take(r.j,at)}
+ wipe();$('reply').value='';openRun=id;show('chat');talkView();grow($('reply'));take(r.j,at)}
 function openRow(x){if(x.talk)return openTalk(x.talk);opened++;wipe();drawBottom();$('view-chat').classList.toggle('talk',false);return replay(x.index)}
 drawBottom();loadSaved();
 """
