@@ -28,6 +28,7 @@ from pathlib import Path
 import random
 import secrets
 import sys
+import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,7 @@ class Spend(gb.Spend):
 
     def __init__(self, ceiling: Decimal, path: Path):
         super().__init__(ceiling)
+        self.settled = threading.Condition(self.lock)
         self.path, held = path, {}
         if path.exists():
             for line in path.read_text(encoding='utf-8').splitlines():
@@ -76,7 +78,16 @@ class Spend(gb.Spend):
             fh.write(json.dumps(row) + '\n')
 
     def start(self, bound: Decimal) -> str:
-        self.hold(bound)
+        with self.settled:
+            # Holds of calls in flight clear when they settle, usually for far less: wait for them. Only money really
+            # spent (or of unknown cost) stops the run.
+            while not self.stopped and self.held and self.known + self.uncertain + self.held + bound > self.ceiling:
+                self.settled.wait()
+            if not self.stopped and self.known + self.uncertain + self.held + bound > self.ceiling:
+                self.stopped = f'USD ceiling {self.ceiling} reached (spent {self.known}, uncertain {self.uncertain})'
+            if self.stopped:
+                raise gb.BudgetStop(self.stopped)
+            self.held += bound
         i = secrets.token_hex(8)
         self._write(event='hold', id=i, usd=str(bound))
         return i
@@ -88,6 +99,7 @@ class Spend(gb.Spend):
             self.held -= bound
             self.known += known
             self.uncertain += unsure
+            self.settled.notify_all()
         self._write(event='end', id=i, known=str(known), uncertain=str(unsure), status=call.status)
 
 

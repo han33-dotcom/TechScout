@@ -7,6 +7,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import time
 import unittest
 
 import httpx2
@@ -379,6 +380,24 @@ class Money(Folder):
         rows, spend = self.run_all(call, '5')
         self.assertEqual((len(calls), spend.known), (8, Decimal('0.80')))
         self.assertEqual({r['decided_by'] for r in rows}, {'agreement'})
+
+    def test_holds_in_flight_are_waited_for(self):
+        # Six workers hold 0.60 at once under a ceiling of 0.25, but the real cost is 0.08 in all.
+        def call(*a):
+            time.sleep(0.01)
+            return gb.Call(marks(), 'completed', Decimal('0.01'))
+        spend = gc.Spend(Decimal('0.25'), self.tmp / 'spend.jsonl')
+        rows = gc.run(self.dossiers(4), self.graders(call), instructions='r', cache=gc.Cache(None), spend=spend, workers=6)
+        self.assertEqual({r['decided_by'] for r in rows}, {'agreement'})
+        self.assertEqual((spend.known, spend.held, spend.stopped), (Decimal('0.08'), 0, None))
+
+    def test_waiting_calls_end_when_the_money_is_gone(self):
+        spend = gc.Spend(Decimal('0.25'), self.tmp / 'spend.jsonl')
+        rows = gc.run(self.dossiers(4), self.graders(lambda *a: gb.Call(marks(), 'completed', Decimal('0.10'))),
+                      instructions='r', cache=gc.Cache(None), spend=spend, workers=6)
+        self.assertLessEqual(spend.known, Decimal('0.25'))
+        self.assertTrue(spend.stopped)
+        self.assertIn('ungraded', {r['decided_by'] for r in rows})
 
     def test_unknown_cost_counts_in_full(self):
         def broken(*a):
