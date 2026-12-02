@@ -28,6 +28,7 @@ from pathlib import Path
 import random
 import secrets
 import sys
+import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,8 +42,14 @@ from eval import grade_marks as gm  # noqa: E402
 
 RUBRIC = ROOT / 'acceptance' / 'scout' / 'rubric-comparison.md'
 PLAN_USD = Decimal(35)
-GRADERS = gb.GRADERS                   # Gemini 4 Carbon, Grok 4.7, Qwen4 Max: the routes of #309
-PRICING_MAX_AGE_DAYS = 7
+# The routes of #309. Rates are USD per million tokens at each pinned provider, read from OpenRouter's endpoint list on
+# 3 Dec 2026: Gemini costs twice what it did on 29 Nov.
+GRADERS = {**gb.GRADERS, 'g1': dict(gb.GRADERS['g1'], rates=dict(input='4.00', cached='0.20', cache_write='0.375',
+                                                               output='20.00'))}
+PRICING_CHECKED_ON = '2026-12-03'
+PRICING_MAX_AGE_DAYS = 2
+EXPECTED_OUTPUT_TOKENS = 1500          # the pilot's calls used 150 to 2,200, with a mean of about 600
+UNSETTLED_SHARE = Decimal('0.05')      # calls that time out keep their whole reservation; 1 of the pilot's 42 did
 MAX_INPUT_BYTES = 80_000
 MAX_OUTPUT_TOKENS = 6_000
 TIMEOUT_SECONDS = 50
@@ -54,6 +61,7 @@ class Spend(gb.Spend):
 
     def __init__(self, ceiling: Decimal, path: Path):
         super().__init__(ceiling)
+        self.settled = threading.Condition(self.lock)
         self.path, held = path, {}
         if path.exists():
             for line in path.read_text(encoding='utf-8').splitlines():
@@ -71,7 +79,16 @@ class Spend(gb.Spend):
             fh.write(json.dumps(row) + '\n')
 
     def start(self, bound: Decimal) -> str:
-        self.hold(bound)
+        with self.settled:
+            # Holds of calls in flight clear when they settle, usually for far less: wait for them. Only money really
+            # spent (or of unknown cost) stops the run.
+            while not self.stopped and self.held and self.known + self.uncertain + self.held + bound > self.ceiling:
+                self.settled.wait()
+            if not self.stopped and self.known + self.uncertain + self.held + bound > self.ceiling:
+                self.stopped = f'USD ceiling {self.ceiling} reached (spent {self.known}, uncertain {self.uncertain})'
+            if self.stopped:
+                raise gb.BudgetStop(self.stopped)
+            self.held += bound
         i = secrets.token_hex(8)
         self._write(event='hold', id=i, usd=str(bound))
         return i
@@ -83,6 +100,7 @@ class Spend(gb.Spend):
             self.held -= bound
             self.known += known
             self.uncertain += unsure
+            self.settled.notify_all()
         self._write(event='end', id=i, known=str(known), uncertain=str(unsure), status=call.status)
 
 
@@ -219,21 +237,27 @@ def route_settings(spec: dict):
                  supported_parameters=['max_tokens', 'response_format', 'structured_outputs', 'reasoning'])
     return OpenRouterConfig(enabled=True, purpose='buyer', routes=(route,), data_collection='deny', effort=spec['effort'],
                             max_input_tokens=MAX_INPUT_BYTES, max_output_tokens=MAX_OUTPUT_TOKENS,
-                            prompt_version='rubric-comparison', pricing_checked_on=gb.PRICING_CHECKED_ON)
+                            prompt_version='rubric-comparison', pricing_checked_on=PRICING_CHECKED_ON)
 
 
 def estimate(dossiers: dict[str, gm.Dossier], instructions: str, tie_share: str = '0.35') -> dict:
-    """Expected USD: 3 bytes a token in, 1,500 tokens out, no caching, no retries."""
+    """Expected USD: 3 bytes a token in, EXPECTED_OUTPUT_TOKENS out, no caching. ``high_usd`` adds calls that time out
+    and are repeated: plan with it."""
+    from app.openrouter import _bound
     live = [d for d in dossiers.values() if not d.no_answer]
     size = [len((instructions + d.text + json.dumps(d.case, ensure_ascii=False)).encode()) for d in live]
-    tokens, out, total = Decimal(sum(size)) / 3, {}, Decimal(0)
+    tokens, out, total, high = Decimal(sum(size)) / 3, {}, Decimal(0), Decimal(0)
     for name, spec in GRADERS.items():
-        usd = (tokens * Decimal(spec['rates']['input']) + 1500 * len(live) * Decimal(spec['rates']['output'])) / 1_000_000
-        usd *= Decimal(tie_share) if name == 'tie' else 1
+        usd = (tokens * Decimal(spec['rates']['input']) + EXPECTED_OUTPUT_TOKENS * len(live) * Decimal(spec['rates']['output'])) / 1_000_000
+        share = Decimal(tie_share) if name == 'tie' else Decimal(1)
+        usd *= share
+        settings = route_settings(spec)
+        high += usd + UNSETTLED_SHARE * share * len(live) * _bound(settings.routes[0].rates, settings)
         out[spec['model']] = str(usd.quantize(Decimal('0.01')))
         total += usd
     return dict(dossiers=len(dossiers), graded=len(live), largest_bytes=max(size, default=0),
-                cut=sum(d.cut for d in dossiers.values()), usd=out, total_usd=str(total.quantize(Decimal('0.01'))))
+                cut=sum(d.cut for d in dossiers.values()), usd=out, total_usd=str(total.quantize(Decimal('0.01'))),
+                high_usd=str(high.quantize(Decimal('0.01'))))
 
 
 def ceiling(max_usd: Decimal, already: Decimal) -> Decimal:
@@ -306,8 +330,11 @@ def main(argv=None) -> int:
         print(f'{write_sample(out, rows, dossiers, instructions)} dossiers in {out / "hand"}')
         return 0
     limit = ceiling(args.max_usd, args.already_usd)
-    print(f'ceiling ${limit}; expected ${estimate(dossiers, instructions)["total_usd"]}')
-    age = (datetime.now(timezone.utc).date() - datetime.fromisoformat(gb.PRICING_CHECKED_ON).date()).days
+    cost = estimate(dossiers, instructions)
+    print(f'ceiling ${limit}; expected ${cost["total_usd"]}, with timeouts ${cost["high_usd"]}')
+    if Decimal(cost['high_usd']) > limit:
+        print('WARNING: this may stop before every item is graded')
+    age = (datetime.now(timezone.utc).date() - datetime.fromisoformat(PRICING_CHECKED_ON).date()).days
     if age > PRICING_MAX_AGE_DAYS:
         raise SystemExit('the graders\' prices are old: check them again first')
     if not args.live:
