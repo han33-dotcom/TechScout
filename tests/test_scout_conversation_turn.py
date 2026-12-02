@@ -1,12 +1,17 @@
 """What Scout does with each buyer message or click (#585 tasks 3.2 and 3.3), offline: a scripted reader, a fake or
 scripted search runner and synthetic shops. No paid model, no real shop."""
 import json
+import time
 import unittest
 from datetime import datetime, timezone
 from decimal import Decimal
 
+import httpx2
+
 from app.scout.agent import CONVERSATION_NOTE, RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
+from app.scout.shops import Shop
+from app.scout.web import SafeWeb
 from app.scout.conversation import Brief, BriefError, ask, first_search_request
 from app.scout.conversation_turn import QUESTIONS, ScoutTurns, merge_offers, question_text
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real catalogue cache (#326)
@@ -14,12 +19,72 @@ from tests.test_scout import ALPHA, BETA, GAMMA, ScriptedProvider, claim, step, 
 from tests.test_scout_conversation_reader import Scripted, answer, ch
 
 NOW = datetime(2026, 12, 2, 18, 0, tzinfo=timezone.utc)
+READ = datetime(2026, 12, 2, 18, 0, 5, tzinfo=timezone.utc)   # when the synthetic shop answers a re-read
+SHOP = Shop('alpha', 'Alpha Shop', 'https://shop.example', platform='shopify', country='LB', city='Beirut',
+            currency='USD', provenance='test')
 
 
 def offer(n, title, price, shop='Alpha Shop', tier='best', condition='new'):
     return dict(tier=tier, shop=shop, shop_id=shop.split()[0].lower(), title=title, variant='Black',
-                url=f'https://shop.example/p/{n}', price=price, currency='USD', in_stock=True, condition=condition,
-                identity='exact', identity_reason='same model', complete=True, gaps=[], requirements=[], evidence=[])
+                url=f'https://shop.example/products/p{n}', price=price, currency='USD', in_stock=True,
+                condition=condition, identity='exact', identity_reason='same model', complete=True, gaps=[],
+                requirements=[], evidence=[])
+
+
+class Shelf:
+    """A synthetic Shopify shop at https://shop.example ('alpha' in a test directory) whose product pages a re-check
+    reads (#587 task 4.2). Each product is ``/products/p<n>``; its ``.js`` answer is built by ``put``. Pages in
+    ``failing`` answer 500, and every request is recorded. No network."""
+
+    def __init__(self):
+        self.products, self.failing, self.seen = {}, set(), []
+        self.robots = None     # robots.txt text; None answers 404 (everything allowed)
+        self.delay = 0.0       # seconds each product answer takes
+
+    def put(self, n, title, price, *, variant='Black', available=True, condition=None, description='', others=()):
+        variants = [dict(id=n * 10 + 1, title=variant, option1=variant, price=int(Decimal(price) * 100),
+                         available=available, sku=f'SKU{n}')]
+        variants += [dict(id=n * 10 + 2 + i, title=v, option1=v, price=int(Decimal(price) * 100), available=True)
+                     for i, v in enumerate(others)]
+        options = [dict(name='Color')]
+        if condition is not None:
+            options.append(dict(name='Condition'))
+            for v in variants:
+                v['option2'] = condition
+                v['title'] = f"{v['title']} / {condition}"
+        self.products[f'p{n}'] = dict(id=n, title=title, vendor='Test', type='Audio', options=options,
+                                      description=description, variants=variants)
+        return self
+
+    def stocking(self, *offers):
+        for o in offers:
+            self.put(int(o['url'].rsplit('/p', 1)[1]), o['title'], o['price'], variant=o['variant'])
+        return self
+
+    def handler(self, request):
+        self.seen.append(str(request.url))
+        path = request.url.path
+        if path == '/robots.txt' and self.robots is not None:
+            return httpx2.Response(200, text=self.robots)
+        if request.url.host != 'shop.example' or path == '/robots.txt' or path.startswith('/api/'):
+            return httpx2.Response(404, text='none')
+        if path.startswith('/products/') and path.endswith('.js'):
+            if self.delay:
+                time.sleep(self.delay)
+            handle = path[len('/products/'):-3]
+            if handle in self.failing:
+                return httpx2.Response(500, text='down')
+            if handle in self.products:
+                return httpx2.Response(200, json=self.products[handle])
+        return httpx2.Response(404, text='not found')
+
+    def access(self):
+        web = SafeWeb(transport=httpx2.MockTransport(self.handler), resolver=lambda h, p: ['93.184.216.34'],
+                      sleep=lambda s: None, min_interval_s=0, wall_clock=lambda: READ)
+        return web, ShopSearch(web, [SHOP])
+
+    def reads(self):
+        return [u for u in self.seen if u.endswith('.js')]
 
 
 class Result:
@@ -59,9 +124,17 @@ THREE = shown(offer(1, 'Sony WH-CH720N', '110.00'), offer(2, 'JBL Tune 770NC', '
 EARLIER = [dict(turn=1, role='buyer', text='headphones under $130'), dict(turn=1, role='scout', text='Here are three.')]
 
 
-def turns(*reader_steps, runner=None):
+def default_shelf():
+    """The shown cards (and a fourth JBL) still on sale at the prices they were shown with."""
+    return Shelf().stocking(*(e['offer'] for e in THREE.values()), offer(4, 'JBL Live 670NC', '99.00'))
+
+
+def turns(*reader_steps, runner=None, shelf=None):
     runner = runner or FakeRunner()
-    t = ScoutTurns(reader_provider=Scripted(*reader_steps), runner_factory=lambda: runner, clock=lambda: NOW)
+    shelf = shelf or default_shelf()
+    t = ScoutTurns(reader_provider=Scripted(*reader_steps), runner_factory=lambda: runner, clock=lambda: NOW,
+                   shop_access=shelf.access)
+    t.shelf = shelf
     return t, runner
 
 
@@ -87,7 +160,10 @@ class FirstMessageTests(unittest.TestCase):
         self.assertEqual(out['brief']['exact_model'], 'Sony WH-CH520')
         self.assertEqual((out['searched'], out['shop_requests']), (True, 7))
         self.assertEqual(Decimal(out['spend_usd']), Decimal('0.004') + Decimal('0.21'))   # reader + search
-        self.assertIn(dict(kind='card', offer='o1'), events)
+        self.assertIn(dict(type='offer', id='o1', entry=out['offers']['o1']), events)   # the API's shape (#584)
+        self.assertIn(dict(type='progress', kind='searching'), events)
+        from app.scout.conversation_api import _check_event
+        self.assertTrue(all(_check_event(e) is not None for e in events))   # none is dropped by the API
         self.assertNotIn('secret notes', json.dumps(events))   # the model's notes never reach the page
 
     def test_a_broad_request_without_a_budget_gets_codes_budget_question_once(self):
@@ -179,8 +255,9 @@ class LaterMessageTests(unittest.TestCase):
         self.assertEqual(p.lane, 'search')
         out = p.run(lambda e: None, lambda: False)
         sent = runner.requests[0]['conversation']
-        self.assertEqual({x['url'] for x in sent['excluded']},
-                         {'https://shop.example/p/1', 'https://shop.example/p/2', 'https://shop.example/p/3'})
+        self.assertEqual({x['url'] for x in sent['excluded']}, {'https://shop.example/products/p1',
+                                                                'https://shop.example/products/p2',
+                                                                'https://shop.example/products/p3'})
         self.assertEqual(sent['earlier_offers'], [])
         # The Sony came back from the search: code keeps it rejected; the new Anker is card 4.
         self.assertEqual(out['messages'][0]['offers'], ['o4'])
@@ -200,12 +277,15 @@ class LaterMessageTests(unittest.TestCase):
         self.assertEqual(sent['conversation']['latest_message'], 'with noise cancelling')
 
     def test_choosing_an_offer_replies_with_its_shop_link_and_no_search(self):
-        t, runner = turns(answer('choose', [ch('chosen', 'set', "I'll take the first", offer='o1')], references=['o1']))
+        shelf = default_shelf().put(1, 'Sony WH-CH720N', '105.00')   # the price changed since it was shown
+        t, runner = turns(answer('choose', [ch('chosen', 'set', "I'll take the first", offer='o1')], references=['o1']),
+                          shelf=shelf)
         out = t.prepare(self.conv(), dict(n=2, text="I'll take the first", action=None)).run(lambda e: None, lambda: False)
         self.assertEqual(out['brief']['chosen'], 'o1')
-        self.assertIn('https://shop.example/p/1', out['messages'][0]['text'])
+        self.assertIn('https://shop.example/products/p1', out['messages'][0]['text'])
         self.assertIn('before delivery and VAT', out['messages'][0]['text'])
-        self.assertNotIn('110', out['messages'][0]['text'])   # an earlier price is never restated as current
+        self.assertIn('USD 105', out['messages'][0]['text'])   # the price re-read in this turn
+        self.assertNotIn('110', out['messages'][0]['text'])    # an earlier price is never restated as current
         self.assertEqual(runner.requests, [])
 
     def test_thanks_gets_a_fixed_reply(self):
@@ -282,7 +362,7 @@ class SearchFailureTests(unittest.TestCase):
 
     def test_a_rejected_listing_found_again_with_another_variant_stays_rejected(self):
         b = Brief(rejected=[{'offer': 'o1', 'scope': 'listing'}])
-        again = dict(offer(1, 'Sony WH-CH720N', '105.00'), url='https://www.SHOP.example/p/1/?variant=22&utm=x')
+        again = dict(offer(1, 'Sony WH-CH720N', '105.00'), url='https://www.SHOP.example/products/p1/?variant=22&utm=x')
         offers, current = merge_offers(THREE, dict(offers=[again]), b, NOW)
         self.assertEqual(current, [])
         self.assertTrue(all(e['state'] != 'current' for e in offers.values()))
@@ -314,7 +394,7 @@ class ReviewFindingsTests(unittest.TestCase):
     def test_a_rejected_listing_refound_under_a_variant_is_never_a_lead_or_a_choice(self):
         b = headphones_under_130()
         b.rejected = [{'offer': 'o1', 'scope': 'listing'}]
-        again = dict(offer(1, 'Sony WH-CH720N', '105.00'), url='https://shop.example/p/1?variant=22')
+        again = dict(offer(1, 'Sony WH-CH720N', '105.00'), url='https://shop.example/products/p1?variant=22')
         offers, _ = merge_offers(THREE, dict(offers=[again]), b, NOW)
         conv = conversation(b, offers, EARLIER)
         t, _ = turns()
