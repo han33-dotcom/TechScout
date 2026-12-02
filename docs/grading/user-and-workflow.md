@@ -55,7 +55,7 @@ with a buyer who asks ChatGPT, Claude or One Souq.
 **Records.** The catalogue snapshot pinned for the #289 evaluation, run `20261130T105604Z-20de33`
 (shop files fetched between 29 Nov 2026 19:03 UTC and 30 Nov 2026 11:12 UTC), was read only, without
 changing it. Of its 48 shop files, 47 are
-enabled in [`config/scout-shops.json`](../../config/scout-shops.json). Together they hold 222,662 rows.
+enabled in the [shop directory](../shop-directory.md). Together they hold 222,662 rows.
 
 **Command** (committed output: [`price-spread/20261130T105604Z-20de33.md`](price-spread/20261130T105604Z-20de33.md),
 [JSON](price-spread/20261130T105604Z-20de33.json)):

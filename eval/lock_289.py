@@ -36,7 +36,8 @@ ISSUE = 289
 LOCK_DIR = 'acceptance/scout/eval-289'
 LOCK_PATH = f'{LOCK_DIR}/run-lock.json'
 REQUESTS_DIR = 'acceptance/scout/requests'
-REGISTRY = 'config/scout-shops.json'
+REGISTRY = 'config/scout-shops.json'   # the directory before #556; the #289 locks of November 2026 name it
+SHOPS_SNAPSHOT = f'{LOCK_DIR}/shops.json'   # the directory a lock exports from the database (#556)
 CATALOG_DIR = 'var/scout-catalog'
 MODELS = ('sol62',)
 DESIGNS = ('A', 'C')
@@ -113,8 +114,33 @@ def input_hashes(root: Path = ROOT) -> dict[str, dict]:
     return {p: file_hashes(root / p) for p in paths}
 
 
+def directory_path(root: Path = ROOT) -> Path:
+    """The shop directory a new lock pins: the repository file, or (database source, #556) the database's
+    directory as written for this process. ``commit_lock`` then exports it next to the lock (``SHOPS_SNAPSHOT``)."""
+    from app.scout import shops
+    if shops.source() == 'database':
+        return shops.ensure_current() / 'scout-shops.json'
+    return root / REGISTRY
+
+
 def registry_sha(root: Path = ROOT) -> str:
-    return file_hashes(root / REGISTRY)['sha256']
+    return file_hashes(directory_path(root))['sha256']
+
+
+def locked_directory_sha(lock: dict, root: Path = ROOT) -> str | None:
+    """The SHA-256 of the directory a lock pinned, read the way the lock stored it: its exported snapshot
+    (``SHOPS_SNAPSHOT``, #556), the repository file, or, once that file is gone from the checkout, the file at
+    the locked commit in git history (the #289 locks of November 2026)."""
+    path = (lock.get('shop_directory') or {}).get('path') or REGISTRY
+    if (root / path).is_file():
+        return file_hashes(root / path)['sha256']
+    commit = lock.get('candidate_commit')
+    if not commit:
+        return None
+    done = subprocess.run(['git', 'show', f'{commit}:{path}'], cwd=root, capture_output=True)
+    if done.returncode != 0:
+        return None
+    return hashlib.sha256(done.stdout.replace(b'\r\n', b'\n')).hexdigest()
 
 
 # ---- run order -----------------------------------------------------------------------------------------
@@ -205,7 +231,7 @@ def limits() -> dict:
 def registry_flags(root: Path = ROOT) -> dict:
     """Directory flags that change how shops are read or searched during the runs."""
     from app.scout import shops
-    listed = shops.load(root / REGISTRY)
+    listed = shops.load(directory_path(root))
     return dict(trial=sorted(s.shop_id for s in listed if s.enabled and getattr(s, 'trial', False)),
                 nightly_refresh_off=sorted(s.shop_id for s in listed
                                            if s.enabled and not getattr(s, 'nightly_refresh', True)),
@@ -251,7 +277,8 @@ def runs_in_progress(store, now: datetime) -> list[str]:
 def live_shops(root: Path = ROOT) -> list[str]:
     from app.scout import shops
     # A shop on trial (#310) is read by the catalogue but not searched for buyers, so it is not live.
-    return sorted(s.shop_id for s in shops.load(root / REGISTRY) if s.enabled and not getattr(s, 'trial', False))
+    return sorted(s.shop_id for s in shops.load(directory_path(root))
+                  if s.enabled and not getattr(s, 'trial', False))
 
 
 def iso(value) -> str | None:
@@ -292,6 +319,14 @@ def catalogue_section(store, run_id: str, live: list[str], now: datetime | None 
                 fresh_only_by_window=sorted(k for k, a in ages.items() if a is not None and limit < a <= window_limit))
 
 
+def directory_section(root: Path = ROOT) -> dict:
+    from app.scout import shops
+    if shops.source() == 'database':
+        return dict(path=SHOPS_SNAPSHOT, source='catalog.shops (#556)', sha256=registry_sha(root),
+                    runs_read=f'TECHSCOUT_SHOPS_FILE={SHOPS_SNAPSHOT}')
+    return dict(path=REGISTRY, sha256=registry_sha(root))
+
+
 def build_lock(catalog_run: str, store, *, root: Path = ROOT, git=run_git, now: datetime | None = None) -> dict:
     hashes = input_hashes(root)
     problems = published_problems(hashes)
@@ -316,7 +351,7 @@ def build_lock(catalog_run: str, store, *, root: Path = ROOT, git=run_git, now: 
         inputs={req: hashes[req] for _, req, _ in SETS} | {MANIFEST: hashes[MANIFEST]},
         expectations={exp: hashes[exp] for _, _, exp in SETS},
         published={p: dict(sha256=sha, git_blob=blob, issue=f'#{issue}') for p, (sha, blob, issue) in PUBLISHED.items()},
-        shop_directory=dict(path=REGISTRY, sha256=registry_sha(root)),
+        shop_directory=directory_section(root),
         shops_live=live,
         shop_flags=registry_flags(root),
         catalogue=catalogue,
@@ -377,6 +412,12 @@ def commit_lock(lock: dict, *, root: Path = ROOT, git=run_git, cli=catalog_cli) 
         raise LockError(f'eval-lock start failed: {(done.stderr or "").strip()[-300:]}')
     path = root / LOCK_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
+    if lock['shop_directory']['path'] == SHOPS_SNAPSHOT:
+        # #556: the exact directory the runs read, exported from the database with the lock.
+        data = directory_path(root).read_bytes()
+        if file_hashes(directory_path(root))['sha256'] != lock['shop_directory']['sha256']:
+            raise LockError('the shop directory changed between the dry run and the lock; run again')
+        (root / SHOPS_SNAPSHOT).write_bytes(data)
     path.write_text(json.dumps(lock, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 
 

@@ -1,10 +1,11 @@
-# Shop admission evidence (#310, #402)
+# Shop admission contract (#310, #402, #556)
 
-A shop joins `config/scout-shops.json` only by passing the admission contract in
-[`app/scout/admission.py`](../../app/scout/admission.py), checked by code in CI (`shop-admission` job in
-`.github/workflows/ci.yml`, a required check), not by an agent's judgement. Each candidate has one evidence
-record here, `<shop_id>.json`: the pages read (URL, SHA-256, time), short quotes from them, the catalogue
-listing that was counted (with the priced products per category), and the provenance. No secrets.
+A shop joins the shop directory only by passing the admission contract in
+[`app/scout/admission.py`](../app/scout/admission.py), run in code by the Shop discovery and Shop trial
+workflows from `main`, never by an agent's judgement. The directory and every candidate's evidence record live
+in the catalogue database ([shop directory](shop-directory.md)): the pages read (URL, SHA-256, time), short
+quotes from them, the catalogue listing that was counted (with the priced products per category), and the
+provenance. No secrets. No pull request adds, admits or takes a shop live.
 
 ## The contract (version 2, #402)
 
@@ -20,7 +21,7 @@ A shop passes only if every check passes. An `unclear` check (no evidence found)
 | `products` | a category counts only with at least **5 priced** products in it, and the shop has at least **15 priced** products across the categories that count (below) |
 | `own_stock` | no marketplace or classifieds markers ("become a seller", "join as a vendor", "be a partner", "Sold by:", "post an ad", multi-vendor plugins, seller or vendor store sitemaps); "Trade-in: sell with us" is not a marker |
 | `not_duplicate` | host, shop id and name are new, and so are its domain (`shop.com` against `shop.com.lb` or `lb.shop.com`), a close spelling of its name, and its phone numbers (matched against the evidence records of the shops already listed) |
-| `not_blocked` | the host, or a domain it is a subdomain of, is not in [`blocked.json`](blocked.json) |
+| `not_blocked` | the host, or a domain it is a subdomain of, is not on the blocked list (`catalog.blocked_hosts`) |
 | `not_evaluation` | the host and name do not occur in the frozen evaluation requests or expectations, and the provenance is not evaluation material |
 
 ### The product rule
@@ -85,46 +86,40 @@ Shopify the shipping policy and contact page are always tried.
 ```text
 python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT --provenance-key KEY
 python -m app.scout.admission decide <shop_id> ...
-python -m app.scout.admission ci --base origin/main [--live]
+python -m app.scout.admission guard --base origin/main           # the shop-admission CI check
 python -m app.scout.admission first-read <shop_id> --report <refresh output .jsonl>
 python -m app.scout.admission review-issue <shop_id> ... [--open]      # dry run unless --open
 python -m app.scout.admission recheck [<shop_id> ...] [--out var/shop-recheck]
 python -m app.scout.admission trials
 ```
 
-`collect`, `recheck`, catalogue reads and registry additions are refused while an evaluation lock is active
-(`python -m app.scout.catalog_store eval-lock status` exits 3). CI cannot see the catalogue database, so the
-freeze is enforced locally and by the team; do not merge additions during a lock.
+`collect` and `decide` read the directory and evidence from this process's source
+(`TECHSCOUT_SHOPS_SOURCE`, [shop directory](shop-directory.md)). `collect`, `recheck`, catalogue reads and every
+directory change are refused while an evaluation lock is active (`python -m app.scout.catalog_store eval-lock
+status` exits 3); the database refuses directory changes itself during a lock.
 
 ## Adding a shop
 
-Candidates are found by hand or by the weekly [shop discovery agent](../../docs/shop-discovery.md) (#434), which
-runs these same steps: it calls `collect` and `decide`, proposes passing shops in an on-trial PR and opens a
-`shop-review` issue for each failure.
+1. **Found and checked.** The weekly [shop discovery agent](shop-discovery.md) (#434) finds candidates (team
+   suggestions included), runs `collect` and `decide`, and records every checked candidate's evidence. A shop
+   that passes goes on trial at once.
+2. **An exception.** A failed or unclear check makes the shop a `candidate` with its `shop-review` issue,
+   posted in the team channel. Any member decides with the **Shop decision** workflow and the issue number:
+   `approve` with the waived checks (the contract is re-run in code; every check still failing or unclear must
+   be named, and only `lebanese`, `currency`, `delivery`, `products` and `own_stock` can be waived), `reject`
+   or `block`. The decider is the GitHub login that runs the workflow and must be a team login
+   (`han33-dotcom`, `Ahmad860187`, `MohamadNasrallah`).
+3. **Same-day trial.** The Shop trial workflow runs the shop's first full read on the AWS demo server
+   ([server reads](server-reads.md), #532) and records it with the product rule on the priced rows. A clean
+   first read takes the shop live directly. There is no by-eye product check and no live spot-check (decided
+   1 Dec 2026, #310, #556): the scout never shows a buyer a catalogue price, and every price, stock and
+   condition claim is re-read from the live page during the buyer's search, so a catalogue misread is
+   corrected or dropped at answer time. A first read below the rule, or three that could not finish, opens a
+   `shop-review` issue; the team approves (waiving `products` takes it live), rejects (disables it) or retries
+   the trial with the Shop decision workflow. Any member may disable a live shop the same way.
 
-1. `collect` writes the record. If it passes, add the shop to the registry with `"trial": true` and
-   `"provenance"` set to the record's `provenance_key`, in a PR linked to #310. CI re-runs the contract,
-   re-reads each quoted page and a few recorded products. The author merges once the required checks pass
-   (auto-merge is off).
-2. A failed or unclear check is an exception: open its `shop-review` issue with
-   `review-issue <shop_id> --open` (it skips hosts that already have one; without `--open` it only prints the
-   issue), and post it in the team channel. Any member may approve or reject (close it). An approval is an
-   entry in [`approved.json`](approved.json): `shop_id`, `issue`, `approved_by` and the waived `checks`. CI
-   checks that the issue exists, carries the `shop-review` label and names the shop, and that the approver is
-   a team login (`han33-dotcom`, `Ahmad860187`, `MohamadNasrallah`). Only `lebanese`, `currency`, `delivery`,
-   `products` and `own_stock` can be waived; `own_stock` stays waivable until the curated-marketplace
-   question (#402 part 7) is settled after 5 December.
-3. Same-day trial: run the shop's first full read (`python -m app.scout.catalog refresh <shop_id>`, then
-   publish it), record it with `first-read` (the product rule on the priced rows). When it passes, a PR sets
-   `"trial": false`; CI re-derives the result from the record's priced counts rather than trusting its
-   `passed` flag. There is no live spot-check (decided 1 Dec 2026, #310): the scout never shows a buyer a
-   catalogue price, and every price, stock and condition claim is re-read from the live page during the
-   buyer's search, so a catalogue misread is corrected or dropped at answer time. Spot-check results in
-   older records are kept as history and no longer checked. The Shop trial workflow runs these steps on the AWS demo server, one shop per run, and
-opens the off-trial PR or a `shop-review` issue itself ([server reads](../../docs/server-reads.md), #532).
-
-A shop still on trial 14 days after its evidence was collected, without a passing first read, is
-flagged as a warning by the CI check and listed by `trials` (exit 1). Finish its trial or remove it.
+A shop still on trial 14 days after its evidence was collected, without a passing first read, is listed by
+`trials` (exit 1). Finish its trial or reject it.
 
 Trial shops are read by the catalogue but skipped by buyer search (#305) and not counted as live by the
 evaluation lock (`eval/lock_289.py`). New shops get the standard per-shop request limits in the shared
@@ -134,6 +129,6 @@ ledger (`SHOP_LIMITS`), which apply to every catalogue shop.
 
 `recheck` collects fresh evidence for enabled directory shops with no record under the current contract (the
 shops added before the contract, and those collected under contract 1), writes the records to
-`var/shop-recheck/` and prints whether each passes now. It changes neither the directory nor the committed
-records; a shop that no longer passes goes to a `shop-review` issue. It reads each shop's pages live, so run it
+`var/shop-recheck/` and prints whether each passes now. It changes neither the directory nor the recorded
+evidence; a shop that no longer passes goes to a `shop-review` issue. It reads each shop's pages live, so run it
 once outside an evaluation lock, and again periodically.

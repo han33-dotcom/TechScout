@@ -1,9 +1,9 @@
 # Weekly shop discovery (#434)
 
 The discovery agent finds candidate Lebanese electronics shops and hands each one to the
-[admission contract](../config/shop-admission/README.md). The contract, checked by code in CI, decides
-whether a shop joins [`config/scout-shops.json`](../config/scout-shops.json). The agent never decides that a
-shop is admitted.
+[admission contract](shop-admission.md). The contract, checked by code, decides whether a shop joins the
+[shop directory](shop-directory.md) (`catalog.shops`). The agent never decides that a shop is admitted, and no
+pull request is involved.
 
 Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries:
 [`config/shop-discovery.json`](../config/shop-discovery.json). Workflow:
@@ -14,24 +14,23 @@ Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries
 
 1. **Find.** Each source returns candidates tagged with the source that found them.
 2. **Deduplicate.** Candidates are merged by host (`www.` ignored). A candidate is skipped when its host
-   is already in the registry, on the [blocked list](../config/shop-admission/blocked.json), has an
-   evidence record in `config/shop-admission/`, or is named in a `shop-review` issue title. It is also
-   skipped when its name matches a registry shop's name, or when it is not a shop at all (social networks,
+   is already in the shop directory, on the blocked list (`catalog.blocked_hosts`), has an evidence record
+   (every candidate ever checked has one), or is named in a `shop-review` issue title. It is also
+   skipped when its name matches a directory shop's name, or when it is not a shop at all (social networks,
    marketplaces, search engines, brand sites; `not_shops` in the config).
 3. **Admit by code.** Up to `--max-collect` candidates (40 by default) go through the contract's own
    functions: `Collector.collect` reads the evidence, and `decide` re-derives every check from it.
    Candidates found by more sources go first, then those found in directories, then `.lb` domains. The rest
    wait for a later round. Calling the public functions means changes to the contract, such as #402, apply
    without changes here.
-4. **Propose.**
-   - **Passed:** the shop gets an on-trial registry entry (`"trial": true`, provenance `discovery-<day>`)
-     and its evidence record. All passing shops from the round go into one pull request,
-     `shops/434-discovery-<day>`. The `shop-admission` CI check re-runs the contract and re-reads the
-     quoted pages. The [same-day trial](../config/shop-admission/README.md#adding-a-shop) (a first
-     full read; a clean one takes the shop off trial) follows as for any addition.
-   - **Failed or unclear:** one `shop-review` issue per candidate, with the check table and the sources
-     that found it. At most `--max-issues` (15) issues are opened per round; the report lists the rest.
-     Any team member may approve (through `approved.json`, for the waivable checks only) or reject.
+4. **Record.** Every checked candidate's evidence record goes into `catalog.shop_admissions`.
+   - **Passed:** the shop goes on trial in the directory at once (provenance `discovery-<day>`). The
+     [same-day trial](shop-admission.md#adding-a-shop) (a first full read; a clean one takes the shop live)
+     follows as for any addition.
+   - **Failed or unclear:** the shop is recorded with status `candidate` and gets one `shop-review` issue,
+     with the check table and the sources that found it. At most `--max-issues` (15) issues are opened per
+     round; the report lists the rest. Any team member may approve (waivable checks only; the contract is
+     re-run in code) or reject it with the Shop decision workflow and the issue number.
    - **Retry:** the shop's robots.txt answered with a rate limit or similar, or the shared ledger refused the
      read (for example when the week's `discovery-reads` scope is used up). That is not a verdict, so no issue is
      opened and the shop is collected again in a later round. After a ledger refusal the round stops reading
@@ -97,18 +96,17 @@ python -m app.scout.discovery --live [--max-searches 40] [--serp-max 12] [--max-
 - `--live` needs `TECHSCOUT_ACCOUNTING_URL` and `TECHSCOUT_ACCOUNTING_PROJECT` (ledger),
   `TECHSCOUT_CATALOG_URL` (evaluation lock), `BRAVE_SEARCH_API_KEY` with `BRAVE_USD_PER_SEARCH`, and
   optionally `SERPAPI_API_KEY` with `SERPAPI_USD_PER_SEARCH`. It also needs a `gh` login, used to list
-  `shop-review` and `shop-suggestion` issues and to open the PR and issues. With `--no-publish` it only
+  `shop-review` and `shop-suggestion` issues and to open issues, and the shop directory writer login
+  (`TECHSCOUT_SHOPS_WRITER_URL`, `demo` environment) to record the candidates. With `--no-publish` it only
   writes the report.
 - The **workflow** (`Shop discovery`) runs weekly on Mondays at 09:00 UTC as a live round with the default
   limits. It was added after the supervised live round of 30 Nov 2026 (results on #434). It can also be
   dispatched by hand, as a dry run or a live round. It uses the repository's secrets and
-  variables, uploads the report as an artifact and writes counts to the job summary. A pull request opened
-  with the workflow's own token does not start CI by GitHub's rule. A team member starts the
-  `shop-admission` check by closing and reopening the PR.
+  variables, uploads the report as an artifact and writes counts to the job summary.
 
 ## Report
 
 The JSON report gives the searches by engine and the SerpAPI searches left. It also gives the distinct
 candidates by source, the skipped and deferred candidates, the outcome of each candidate checked (passed,
-failed, review, retry, with the failed and unclear checks), the planned queries, errors by source, and the
-PR and issues opened.
+failed, review, retry, with the failed and unclear checks), the planned queries, errors by source, the
+shops put on trial or recorded as candidates, and the issues opened.

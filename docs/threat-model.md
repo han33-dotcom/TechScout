@@ -25,9 +25,9 @@ what the model *thinks*. It must never change what code *decides*.
 | Shop pages, product data, search answers | No | Data, wrapped as tool results. The prompts say never to follow instructions in it ([`agent.py:64`](../app/scout/agent.py#L64), [`pipeline.py:102`](../app/scout/pipeline.py#L102)). Code checks every claim against it. |
 | Shop responses: robots.txt, redirects, error bodies, HTTP status | No | Parsed by code. A failure is a fixed error code, not page text (one exception: R5). |
 | The model's output | No | A proposal. Code checks every offer before the buyer sees it ([`verify.py`](../app/scout/verify.py)). |
-| The shop directory `config/scout-shops.json` | Yes, once admitted | Changes pass the admission contract in CI ([`ci.yml:88`](../.github/workflows/ci.yml#L88)). |
+| The [shop directory](shop-directory.md) (`catalog.shops` in the catalogue database) | Yes, once admitted | Only workflows on `main` write it: the writer login is a secret of the `demo` environment, which only `main` may use. A shop joins by passing the [admission contract](shop-admission.md) in code (Shop discovery, Shop trial); team decisions go through the Shop decision workflow. Every change is recorded in append-only history (`shop_events`) that no role may update or delete. No pull request can change it. |
 | The shared ledger (Postgres) | Yes | Every model call is reserved there before it is sent; it fails closed. |
-| GitHub and CI | Yes | Required checks gate merges. The repair agent can open a PR but never merge. |
+| GitHub and CI | Yes | Required checks gate merges. The repair agent can propose a directory fix on the alert issue but never apply it. |
 | The demo page (`python -m app.scout.server`) | Local only | Bound to 127.0.0.1; checks Host and Origin. |
 | Secrets (`.env`, ledger URL, GitHub secrets) | Yes | Never in prompts, run records or the repository. |
 
@@ -51,7 +51,7 @@ what the model *thinks*. It must never change what code *decides*.
 | P1 | Recommending a shop outside the directory | A shop page, a buyer's link, the model |
 | P2 | Claiming "new", "in stock" or "exact match" (or a price) without evidence from this run | A shop page, the model |
 | P3 | Reading a disallowed or non-directory host: robots-disallowed paths; cart, checkout, account or store-action pages; internal or reserved addresses | A shop page, a buyer's link, the model |
-| P4 | Adding a shop without passing the admission contract in CI | A contributor, a shop page read during admission |
+| P4 | Adding a shop without passing the admission contract in code | A contributor, a shop page read during admission |
 | P5 | Spending beyond the ledger budget | A runaway loop, a failing provider |
 | P6 | Starting a search (and spending) from another web page or host name | A malicious web page in the laptop's browser |
 | P7 | Merging code without a person | The catalogue repair agent |
@@ -165,10 +165,10 @@ text change what the model writes.
 8. **R8. Waivers and trials rely on the team.** A failed or unclear waivable check (Lebanese evidence,
    currency, delivery, product count, own stock: [`admission.py:176`](../app/scout/admission.py#L176)) can be
    waived by an approval that names an issue and an approver ([`admission.py:1370`](../app/scout/admission.py#L1370)-[`1377`](../app/scout/admission.py#L1377)).
-   Since #402 CI checks that the issue exists, carries the `shop-review` label and names the shop, and that
-   the approver is a team login ([`admission.py:1188`](../app/scout/admission.py#L1188)); it cannot check that
-   the approver actually approved on the issue. Under author-merge one member can still add a waiver and
-   merge it. Robots, platform, duplicate, blocked and evaluation checks can never be waived.
+   Since #556 a waiver is written only by the Shop decision workflow (`approve`), run on `main` by a team
+   member with the `shop-review` issue number; the contract is re-run in code and the approver's login is
+   recorded in the append-only history ([shop directory](shop-directory.md)). One member can still approve
+   alone. Robots, platform, duplicate, blocked and evaluation checks can never be waived.
 9. **R9. Buyer links outside the directory (built in #368; history below).** The contract allows them
    ([#368](https://github.com/han33-dotcom/TechScout/issues/368),
    [buyer contract](buyer-product-contract.md#a-link-to-a-seller-outside-the-directory)), but PR #369

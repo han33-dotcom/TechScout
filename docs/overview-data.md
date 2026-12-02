@@ -5,8 +5,9 @@ as plain JSON: the catalogue, the shop-review queue and spend. This page is the 
 screens (#315): what each call returns, an example of each, and what is deliberately left out.
 
 The module makes no decision and writes nothing. Accepting, rejecting or stalling a shop stays in GitHub: the
-`shop-review` issue, its label and a pull request against `config/scout-shops.json` that CI checks against the
-admission contract. It is not wired into the FastAPI app, the React UI or the scout (AGENTS.md).
+`shop-review` issue, its label and the Shop decision workflow, which re-runs the admission contract in code and
+records the decision in the catalogue database ([shop directory](shop-directory.md)). It is not wired into the
+FastAPI app, the React UI or the scout (AGENTS.md).
 
 ## Entry point
 
@@ -25,11 +26,11 @@ The data sources are passed in, so the screens and the tests choose them:
 
 | Source | Real one (what the commands use) | Setting |
 | --- | --- | --- |
-| Shop directory | `shops.load()`: `config/scout-shops.json` | none |
+| Shop directory | `shops.load()`: the catalogue database, written to `var/shop-directory/` on the first read, or `config/` with the repository source | `TECHSCOUT_SHOPS_SOURCE` (`database` or `repo`), `TECHSCOUT_SHOPS_FILE` |
 | Catalogue store | `CatalogStore` (runs, snapshots, evaluation lock) | `TECHSCOUT_CATALOG_URL` (the read-only developer login is enough) |
 | Ledger | `LedgerReader.from_url(url, project)` | `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` |
 | GitHub | `GitHubReader()`: `gh api --method GET` with your own `gh` login | `GITHUB_REPOSITORY` (default `han33-dotcom/TechScout`); `CATALOG_HEALTH_ISSUE` or `--issue` for the alert issue (default: the open issue labelled `catalogue-health`, #318) |
-| Admission records | `config/shop-admission/*.json`, `approved.json`, `blocked.json` | none |
+| Admission records | The admission helpers (`admission.read_record`, `load_approved`, `load_blocked`): evidence records, team waivers and blocked hosts from the same source as the directory (`catalog.shop_admissions`, `catalog.blocked_hosts`) | as for the shop directory |
 
 For products, `latest_files(store, directory)` loads the latest snapshot of every enabled shop from the database
 (the same choice as `catalog_store fetch`), and `folder_files(folder)` reads a local `var/scout-catalog/`
@@ -46,7 +47,8 @@ A shop file that is not a catalogue file is named in `errors` and the other shop
   SQLite URL is opened with `mode=ro`, so a missing SQLite file is reported, never created. A URL that is
   already a SQLite URI (`sqlite:///file:PATH?uri=true`) keeps its path and is only forced to `mode=ro`.
 - **GitHub:** only `gh api --method GET` on issues, issue comments and pull requests.
-- **Files:** read only. The commands print to standard output and write no file.
+- **Files:** read only. The commands print to standard output and write no file of their own (with the
+  database source, the shared reader writes the directory to `var/shop-directory/` on the first read).
 
 The tests check this. The catalogue and ledger tests record every SQL statement, allow only SELECT, and
 compare the SQLite file (and the ledger snapshot) before and after. The fake store and fake GitHub raise on
@@ -169,16 +171,17 @@ One item per open issue or pull request labelled `shop-review`, oldest first. Th
 purpose, so a reviewer reads the evidence before anyone's recommendation:
 
 1. `number`, `kind` (`issue` or `pull_request`), `title`, `url` (where the team decides), `opened_at`, `updated_at`.
-2. `shops[]`: every shop with a committed evidence record (`config/shop-admission/<shop_id>.json`) that the
-   issue names, by host, by shop id in backticks or by record path. For each:
+2. `shops[]`: every shop with an evidence record that the issue names, by host, by shop id in backticks or by
+   record path. `record` is the path in the directory's file layout (`config/shop-admission/<shop_id>.json`);
+   with the database source the record comes from `catalog.shop_admissions`. For each:
    - `checks[]`: the failed checks, then the unclear ones, each with `state`, `reason` and `evidence`. The
      checks are re-derived offline with `admission.decide`; the verdict stored in the record is not trusted.
      Evidence is the quoted text and its URL (`lebanese`, `currency`, `delivery`, `own_stock`), what was
      detected (`platform`), the robots result (`robots`) or the recount per category (`products`). The
      duplicate, blocked and evaluation checks carry their reason only.
    - `passed_checks`, `passed`, `pages_read`, `in_directory` (`enabled`, `trial`, or `null` when the shop is not
-     listed) and `waivers` (entries of `approved.json` for this shop).
-3. `note`: set when the issue names no committed record (the evidence is then only in the issue).
+     listed) and `waivers` (the team's waivers for this shop, from the Shop decision workflow's `approve`).
+3. `note`: set when the issue names no stored record (the evidence is then only in the issue).
 4. `recommendation`: the issue's own text. Whoever opened it (the discovery agent or a teammate) writes the
    proposal there.
 5. `comments`: how many comments the issue has (the discussion stays on GitHub).
@@ -222,7 +225,7 @@ purpose, so a reviewer reads the evidence before anyone's recommendation:
 ```
 
 If GitHub cannot be read, `items` is `null` (not `[]`) and `errors` says why. Many review issues name a shop
-whose record was never committed (the shop was not added); those carry the `note`, and their evidence is in the
+whose record was never stored (older issues, from before discovery recorded every candidate); those carry the `note`, and their evidence is in the
 issue text.
 
 ## Spend: `spend_view`

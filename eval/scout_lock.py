@@ -28,6 +28,19 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
 
 
+def directory() -> dict:
+    """The shop directory this lock pins: the repository file, or (#556) the catalogue database's directory,
+    exported next to the lock as ``acceptance/scout/shops.json`` (runs read it with TECHSCOUT_SHOPS_FILE)."""
+    from app.scout import shops
+    if shops.source() != 'database':
+        return dict(path='config/scout-shops.json', sha256=sha(ROOT / 'config' / 'scout-shops.json'))
+    current = shops.ensure_current() / 'scout-shops.json'
+    out = ROOT / 'acceptance' / 'scout' / 'shops.json'
+    out.write_bytes(current.read_bytes())
+    return dict(path='acceptance/scout/shops.json', source='catalog.shops (#556)', sha256=sha(out),
+                runs_read='TECHSCOUT_SHOPS_FILE=acceptance/scout/shops.json')
+
+
 def main() -> int:
     inference = json.loads((ROOT / 'var' / 'inference.json').read_text(encoding='utf-8-sig'))['inference']
     route = inference['route']
@@ -54,7 +67,7 @@ def main() -> int:
         limits=dict(max_turns=agent.RunConfig.max_turns, research_until_s=agent.RunConfig.research_until_s,
                     final_by_s=agent.RunConfig.final_by_s, search_seconds=SEARCH_SECONDS,
                     ledger='shared buyer job per run (120 s window, USD 1 cap)'),
-        shop_directory=dict(path='config/scout-shops.json', sha256=sha(ROOT / 'config' / 'scout-shops.json')),
+        shop_directory=directory(),
         catalog_indexes=indexes, shop_terms=shop_terms,
         inputs={p: sha(ROOT / p) for p in INPUTS},
         order=['confirmation (C01, C02, C03, C07, C05, C06)', 'frozen 20 in primary-inputs.json order'],

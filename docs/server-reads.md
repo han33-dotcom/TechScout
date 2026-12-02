@@ -11,9 +11,9 @@ project depends on a laptop.
 | --- | --- |
 | trial first reads | the schedules, logs and job summaries |
 | the nightly read of shops marked `"github_blocked": true` | the nightly read of every other shop, publishing, health checks |
-| discovery's admission reads of candidate shops | searches, directory pages, PRs, `shop-review` issues, CI and the admission check |
+| discovery's admission reads of candidate shops | searches, directory pages, the contract's decision, the shop directory writes, `shop-review` issues |
 | the catalogue catch-up (#538): first reads and unfinished passes, one shop per job | planning the queue, publishing each shop read, the `catch_up_budget` alert |
-| admission evidence and CI's live re-read of a GitHub-blocked shop | the contract's decision, the PR and the check itself |
+| admission evidence of a GitHub-blocked shop | the contract's decision and the shop directory write |
 
 The code is `app/scout/server_reads.py` (planner, runner, jobs) and `ops/aws-demo/server-read.sh` (the server
 side).
@@ -28,7 +28,7 @@ GitHub job (environment demo, id-token: write)
   -- SSM, every 30 s --> server-read.sh status <job>      running | done <exit> <bytes>
   -- SSM, one piece at a time --> server-read.sh chunk <job> <n>   (out/ and job.log, tar.gz, base64)
   -- SSM --> server-read.sh clean <job>
-GitHub job: checks the output, publishes, commits, opens the PR or issue
+GitHub job: checks the output, publishes, writes the shop directory or opens the issue
 ```
 
 - **Access.** The same path as deploys: a short-lived OIDC token for `techscout-demo-github-deploy`, trusted
@@ -73,22 +73,20 @@ a busy demo (a search running) makes the check refuse the read. Reads run at nig
 Hourly in the Beirut night (20:20-23:20 and 03:20 UTC). Each run takes **one step for one shop**, chosen
 from the shop's evidence record the way CI re-derives it, finishing shops before starting new ones:
 
-1. **Off-trial PR** as soon as the first full read passes. There is no spot-check (decided 1 Dec 2026, #310):
-   the scout never shows a buyer a catalogue price, and every price, stock and condition claim is re-read
-   from the live page during the buyer's search. The PR sets `"trial": false` and carries `trial.first_read`
-   in the record, which the required `shop-admission` check re-derives. A PR opened by the
-   workflow token does not start CI by itself, so the workflow starts CI on the branch
-   (`workflow_dispatch`; `ci.yml` accepts it and compares the branch with `origin/main`). The author merges.
+1. **Live** as soon as the first full read passes: the workflow moves the shop from `trial` to `live` in the
+   [shop directory](shop-directory.md), with the first read in its trial record. No pull request, no by-eye
+   product check and no spot-check (agreed 1 Dec 2026, #310): the scout never shows a buyer a catalogue
+   price, and every price, stock and condition claim is re-read from the live page during the buyer's search.
 2. **`shop-review` issue** when the trial genuinely failed (a finished first read below the product rule), or
    after 3 tries that could not finish
    (rate limits, time-outs). Reads stopped by the ledger budget or an evaluation lock are not counted as tries.
 3. **First full read** in the catch-up scope, published as its own catalogue run (a failed read is not
    published), then recorded with `first-read`; retried an hour after a read that did not finish.
 
-The state between runs is the branch `shop-trial/<shop_id>`, which holds the shop's record with its `trial`
-section (`first_read`, `tries`, `review_issue`; a `spot_check` left in an older record is ignored). A shop is left alone while an open `shop-review`
-issue names it, while its off-trial PR is open (or was closed for the branch's current commit), or once the
-workflow has sent it to the team. Shops in the repository variable `SHOP_TRIAL_SKIP` (comma-separated ids)
+The state between runs is the shop's trial record in `catalog.shop_admissions` (`first_read`, `tries`,
+`review_issue`; a `spot_check` left in an older record is ignored). A shop is left alone while an open
+`shop-review` issue names it, or once the workflow has sent it to the team; the Shop decision workflow's
+`retry-trial` puts it back. Shops in the repository variable `SHOP_TRIAL_SKIP` (comma-separated ids)
 are left alone too, e.g. while someone trials them by hand.
 
 Manual run: Actions → Shop trial → Run workflow. `plan` prints every trial shop's state and the step a live
@@ -97,8 +95,8 @@ limits it to one shop.
 
 ### Nightly catalogue (`.github/workflows/catalog.yml`)
 
-Shops with `"github_blocked": true` in `config/scout-shops.json` (which also need `"nightly_refresh": false`,
-so the GitHub side of the run skips them exactly as before) are read on the server:
+Shops with `github_blocked` set in the [shop directory](shop-directory.md) (which also need `nightly_refresh`
+off, so the GitHub side of the run skips them exactly as before) are read on the server:
 
 1. *Start the server read of GitHub-blocked shops* starts one job for all of them, in daily mode from each
    shop's last published file, booked in the day's `catalogue` scope, and returns at once.
@@ -147,47 +145,27 @@ catalogue file (so daily planning and an unfinished catch-up pass carry on). `ca
 always stopped at 06:00 Beirut; the server runs one job at a time, so a second start while one runs is
 refused. Publishing the files stays with the caller (`catalog_store`), as in `catalog.yml`.
 
-### Admitting a GitHub-blocked shop (CI's live re-read)
+### Admitting a GitHub-blocked shop
 
-The required `shop-admission` check re-reads every quoted page and five sampled products of an added shop,
-live. A shop marked `"github_blocked": true` refuses GitHub, so for an added or re-enabled shop with that
-mark the **same re-read** (`admission.reverify`, the same pages, the same seeded product sample) runs on the
-demo server instead. The AWS token never reaches PR code:
+A shop with `github_blocked` set refuses GitHub, so its admission evidence must come from the server.
+**Actions → Shop trial → Run workflow, mode `admit`, `shop_id`** (night only) collects the evidence on the
+server, decides the contract in code on GitHub, and, if it passes, puts the shop back on trial in the
+[shop directory](shop-directory.md) (platform and currency as detected), with the evidence record in
+`catalog.shop_admissions`. A shop that does not pass gets a `shop-review` issue instead. The trial then runs
+like any other, its nightly reads through the server step. First case: Expert-Zone (#350).
 
-1. The PR's `shop-admission` job (no environment, no token) dispatches `admission-server.yml` **on main**
-   with the PR's head commit, then waits up to 40 minutes for the commit status `shop-admission/server`.
-2. `admission-server.yml` runs main's code in the `demo` environment. It reads the PR's registry and evidence
-   record as data (`git show`), runs the re-read on the server (`server_reads.ci_reread`), and posts the
-   status: pending, then success or failure with the first problem.
-3. The PR check accepts only a status whose run is `admission-server.yml`, on `main`, started by dispatch,
-   and newer than its own dispatch.
-
-So the `demo` environment can be limited to `main` (Settings → Environments → demo → Deployment branches and
-tags → Selected → `main`). Every workflow that uses it runs from main: deploys, the trial, the nightly
-catalogue, discovery and this re-read.
-
-The contract is not weakened:
-
-- the check still fails on any quote or product that is gone, and on every way the re-read cannot run
-  (server down, frozen or switched off, an evaluation lock, outside the night, no status in time);
-- the server reads only pages on the shop's own site; any other quoted page or product is a problem, not read;
-- outside Beirut night hours the status fails with "re-run this check in Beirut night hours": re-run the
-  PR's CI then (Actions → the PR's CI run → Re-run jobs);
-- every PR without such a shop runs the check exactly as before, on GitHub.
-
-The evidence itself must also come from the server. **Actions → Shop trial → Run workflow, mode `admit`,
-`shop_id`** (night only) collects the shop's admission evidence on the server, decides it on GitHub, and opens
-a PR from `shop-admit/<shop_id>` that re-enables the shop on trial (platform and currency as detected), with CI
-started on it; a shop that does not pass gets a `shop-review` issue instead. After merge the trial runs
-like any other, its nightly reads through the server step. First case: Expert-Zone (#350), marked
-`github_blocked` and still disabled until its `admit` PR merges.
+No pull request is involved, so there is no PR-side re-read any more: `admission-server.yml`, the commit
+status `shop-admission/server` and `server_reads.ci_reread` are gone. Every workflow that uses the `demo`
+environment runs from main (deploys, the trial, the nightly catalogue, discovery, Shop decision), so the
+environment stays limited to `main` (Settings → Environments → demo → Deployment branches and tags →
+Selected → `main`).
 
 ### Discovery (`.github/workflows/shop-discovery.yml`)
 
 The weekly round now starts on Mondays at 20:15 UTC (22:15 Beirut), so its candidate reads fall in the night.
 Searches and directory pages are still read from GitHub. With `--shop-reads server`, each candidate's
-admission `collect` runs as its own server job; `decide`, the on-trial PR and the `shop-review` issues stay on
-GitHub. If the server is frozen, switched off or outside the night, the round still searches, but no candidate
+admission `collect` runs as its own server job; `decide`, the shop directory writes and the `shop-review`
+issues stay on GitHub. If the server is frozen, switched off or outside the night, the round still searches, but no candidate
 is read: all of them wait for the next round (the summary says why). If the server fails during a round, the
 remaining candidates get an `incomplete` record and are collected again next round.
 
@@ -201,7 +179,7 @@ remaining candidates get an `incomplete` record and are collected again next rou
 | a running job | `server-read.sh stop` through Systems Manager (stops and removes it), or cancel the GitHub run. A container left by a stopped, timed-out or cancelled job never blocks the next start: `start` removes it, keeping its result for `status` if the job's folder is still there |
 | only the trial workflow | Actions → Shop trial → ⋯ → Disable workflow |
 | one shop's trial | add its id to `SHOP_TRIAL_SKIP` |
-| one shop's nightly server read | remove `"github_blocked": true` from its directory entry |
+| one shop's nightly server read | Shop decision workflow, `set` with `github_blocked` false |
 
 ## Checking it
 

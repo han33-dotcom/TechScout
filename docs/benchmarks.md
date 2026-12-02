@@ -827,7 +827,7 @@ The following decisions were fixed before any run:
 
 **The problem.** `SafeWeb` (`app/scout/web.py`) reads only https, on port 443, at public addresses. That
 is the scout's guard against server-side request forgery, and it refuses `http://localhost:8081` on
-purpose. The shop directory (`config/scout-shops.json`) lists only reviewed Lebanese shops.
+purpose. The [shop directory](shop-directory.md) lists only reviewed Lebanese shops.
 
 **The solution.** `eval/webmall/` handles both through constructor arguments the scout already accepts.
 It edits none of `web.py`, `catalog.py`, `storefronts.py`, `verify.py` or `tools.py`:
