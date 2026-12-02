@@ -78,7 +78,7 @@ class FakeRunner:
 
     def __init__(self, steps=()):
         self.steps = list(steps)
-        self.seen = []
+        self.seen, self.prepared = [], []
         self.lock = threading.Lock()
 
     def add(self, *steps):
@@ -94,7 +94,9 @@ class FakeRunner:
             step.prepare_gate.wait(10)
         if step.prepare_error is not None:
             raise step.prepare_error
-        return FakePrepared(step, conversation, turn)
+        prepared = FakePrepared(step, conversation, turn)
+        self.prepared.append(prepared)
+        return prepared
 
 
 class ApiCase(unittest.TestCase):
@@ -569,6 +571,18 @@ class LimitTests(ApiCase):
         self.assertEqual(restarted.day.left(), Decimal('5'))
         cid2, key2 = self.start('a tablet', 'c5')
         self.wait(cid2, key2)
+
+    def test_a_search_reserves_what_is_left_and_the_runner_is_told(self):
+        self.runner.add(Step(spend='0.60'))
+        cid, key = self.start()
+        s = self.wait(cid, key)
+        search = self.runner.add(Step('search', prepare_spend='0.01', spend='0.20'))
+        self.send(cid, key, 'show me options', expects=s['version'])
+        s = self.wait(cid, key)
+        self.assertTrue(search.ran.is_set())
+        prepared = self.runner.prepared[-1]
+        self.assertEqual(prepared.search_allowance_usd, Decimal('0.89'))   # 1.50 - 0.60 left, less the reader's 0.01
+        self.assertEqual(s['limits']['spend_left_usd'], '0.70')
 
     def test_the_day_cap_blocks_a_search_reservation(self):
         self.service.day.reserve(Decimal('4.50'))   # other turns hold most of today's money

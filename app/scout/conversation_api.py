@@ -62,6 +62,10 @@ MAX_SHOP_REQUESTS = 600
 CONVERSATION_USD = Decimal('1.50')
 DAY_USD = Decimal('5')         # the whole page, per UTC day; the ledger stays the final guard
 SEARCH_RESERVE_USD = Decimal('1.00')   # the turn cap: a search turn may spend up to this (ledger buyer job)
+# A search reserves what the conversation and the day have left, up to the turn cap, and the runner is told that
+# allowance (``Prepared.search_allowance_usd``) and stays within it. Below this, a search is refused: too little is left
+# for a useful search. Reserving the whole cap would allow only two or three searches in a $1.50 conversation.
+MIN_SEARCH_RESERVE_USD = Decimal('0.25')
 QUICK_RESERVE_USD = Decimal('0.30')    # a quick turn (reader, re-read, short writing call): measured at most ~$0.04
 # Lanes (section 6, revision row 8).
 SEARCH_LANES = 1
@@ -636,18 +640,21 @@ class ConversationService:
     def _to_search(self, turn: _Turn, conv: Conversation) -> None:
         """Check the search limits, raise the reservation to the turn cap and queue the turn in the search lane."""
         spend = _dec(getattr(turn.prepared, 'spend_usd', None))
-        extra = SEARCH_RESERVE_USD - turn.reserved
         with self._lock:
             c = conv.counters
+            by_money = CONVERSATION_USD - _spent(c) + turn.reserved   # this turn's quick reservation is already counted
+            by_day = self.day.left() + turn.reserved
+            reserve = min(SEARCH_RESERVE_USD, by_money, by_day)
+            used = spend if spend is not None else QUICK_RESERVE_USD   # unknown prepare cost: its whole reservation
             refusal = None
             if c['searches'] >= MAX_SEARCHES:
                 refusal = SEARCHES_USED
             elif c['shop_requests'] >= MAX_SHOP_REQUESTS:
                 refusal = SHOPS_USED
-            elif _spent(c) + extra > CONVERSATION_USD:
-                refusal = MONEY_USED
-            elif self.day.left() < extra:
-                refusal = DAY_USED
+            elif reserve - used < MIN_SEARCH_RESERVE_USD:   # what the search itself could spend
+                refusal = DAY_USED if by_day < by_money else MONEY_USED
+            reserve = max(reserve, turn.reserved)
+            extra = reserve - turn.reserved
             if refusal is None:
                 try:
                     day = self.day.reserve(extra)
@@ -660,11 +667,15 @@ class ConversationService:
 
         def queued(c: Conversation):
             c.status = 'queued'
-            c.running = dict(c.running or {}, kind='search', reserved_usd=_mtext(SEARCH_RESERVE_USD), day=day)
+            c.running = dict(c.running or {}, kind='search', reserved_usd=_mtext(reserve), day=day)
             c.counters['spend_uncertain_usd'] = _mtext(Decimal(c.counters['spend_uncertain_usd']) + extra)
         if day != old_day:   # pragma: no cover - a turn crossing midnight: count the whole reservation today
             self.day.settle(old_day, turn.reserved, None)
-        turn.lane, turn.day, turn.reserved = 'search', day, SEARCH_RESERVE_USD
+        turn.lane, turn.day, turn.reserved = 'search', day, reserve
+        try:
+            turn.prepared.search_allowance_usd = max(Decimal('0'), reserve - used)   # the runner stays within it
+        except AttributeError:   # pragma: no cover - a runner object that takes no attributes
+            pass
         if not self._write_status(turn, queued):
             return
         with self._lock:
