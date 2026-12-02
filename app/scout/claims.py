@@ -43,7 +43,7 @@ from decimal import Decimal
 import re
 
 from app.scout.evidence import Evidence
-from app.scout.verify import (FIVE_G_ONLY, GB, NEW_MARKETING, CheckedOffer, max_is_tier, storage_values,
+from app.scout.verify import (FIVE_G_ONLY, buyer_terms, GB, NEW_MARKETING, CheckedOffer, max_is_tier, storage_values,
                               tier_words)
 
 SHOWN = ('best', 'alternative')
@@ -255,7 +255,7 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
 
     ``shops`` is the shop directory: a claim about a directory shop with no checked offer is unsupported."""
     names = _shop_names(offers, shops)
-    request_text = request.get('text', '') or ''
+    request_text = buyer_terms(request).text   # in a conversation: the brief's words, never Scout's (#582)
     facts = {id(o): _Facts(o, evidence, request_text) for o in offers}
     asked = _Asked(request_text)
     shown = [o for o in offers if o.tier in SHOWN]

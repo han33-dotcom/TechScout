@@ -41,7 +41,7 @@ from app.scout import scope as scope_gate
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
-                              currency_amounts, hard_budget)
+                              buyer_terms, currency_amounts, hard_budget)
 from app.scout.web import SafeWeb
 
 PROMPT_VERSION = 'scout-6'   # scout-5 (#368): buyer links; scout-6 (#412): user-message keys reordered, fixed first
@@ -281,7 +281,8 @@ class ScoutAgent:
     def run(self, request: dict) -> RunResult:
         run_id = request.get('run_id') or f'scout-{uuid.uuid4().hex[:12]}'
         start = self.clock()
-        lang = detect(request.get('text'))
+        terms = buyer_terms(request)   # in a conversation: the brief's terms and language (#582)
+        lang = terms.language if terms.from_brief else detect(request.get('text'))
         # The scope gate (#515): code decides, before any search, whether the request is about our five
         # categories and which asks are declined. Out-of-scope requests are answered here, with no model call.
         gate = scope_gate.classify(request.get('text'), listed=self.scope == 'listed')
@@ -434,19 +435,19 @@ class ScoutAgent:
         if claims:
             warnings.append(CLAIMS_WARNING + '; '.join(claims))
         if bad or claims or outside:
-            message = deterministic_message(final, offers, lang, request.get('text'))
+            message = deterministic_message(final, offers, lang, terms.text)
         elif too_many_picks(message, offers, final.request_kind):
             warnings.append(TOO_MANY_PICKS_WARNING)
-            message = deterministic_message(final, offers, lang, request.get('text'))
-        overshoot = budget_overshoot_note(offers, request.get('text'), lang)
+            message = deterministic_message(final, offers, lang, terms.text)
+        overshoot = budget_overshoot_note(offers, terms.text, lang)
         if overshoot:
             message = message.rstrip() + '\n' + overshoot
         if self.scope == 'listed':
-            message = with_contract_notes(message, offers, detect(request.get('text')))
-        message += buyer_listing_note(offers, detect(request.get('text')))
-        message += link_notes(link_rows, offers, detect(request.get('text')))
-        unread_links = link_notes(link_rows, offers, detect(request.get('text')), unreadable_only=True)
-        message = with_catalogue_note(message, tools.searches, shops, detect(request.get('text')))
+            message = with_contract_notes(message, offers, lang)
+        message += buyer_listing_note(offers, lang)
+        message += link_notes(link_rows, offers, lang)
+        unread_links = link_notes(link_rows, offers, lang, unreadable_only=True)
+        message = with_catalogue_note(message, tools.searches, shops, lang)
         status = final.status
         if status == 'clarify' and final.request_kind == 'needs' and final.question:
             # Asking comes first: picks made before the buyer answers are not shown alongside the question. Why a
@@ -643,7 +644,7 @@ def unsupported_amounts(message: str, offers: list[CheckedOffer], request: dict,
         if o.total_basis:
             for amount, c, _, _ in currency_amounts(o.total_basis):
                 allowed.add((amount.normalize(), c))
-    for amount, c, _, _ in currency_amounts(request.get('text', '')):
+    for amount, c, _, _ in currency_amounts(buyer_terms(request).text):
         allowed.add((amount.normalize(), c))
     differences = {abs(a - b).normalize() for a in card_amounts for b in card_amounts if a != b}
     bad = []
