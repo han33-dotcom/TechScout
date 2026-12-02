@@ -326,17 +326,22 @@ class Judging(Folder):
         self.assertEqual(verdict(outcome='unusable', picks=[]), 'FAIL')
         self.assertEqual(verdict(outcome='not_found', picks=[], C6='no'), 'NOT_FOUND')
 
-    def test_tie_break_and_person(self):
+    def test_tie_break(self):
         good, bad = gm.judge(marks(), self.d), gm.judge(marks(picks=[pick(right_product=False)]), self.d)
         fail, part = gm.judge(marks(limit_broken=True), self.d), gm.judge(marks(meets_rule=False), self.d)
         self.assertEqual(gm.combine(good, good, None)[1], 'agreement')
         final, how = gm.combine(good, bad, bad)
         self.assertEqual((final['goods'], how), ([False], 'tie_break'))
-        self.assertEqual(gm.combine(good, part, fail), (None, 'person'))
+        for tie in (good, part, fail):          # three different verdicts: the tie-break's stands
+            others = [j for j in (good, part, fail) if j is not tie]
+            final, how = gm.combine(*others, tie)
+            self.assertEqual((final['verdict'], how), (tie['verdict'], 'tie_break_alone'))
+        self.assertEqual(gm.combine(good, fail, None), (None, 'ungraded'))
         self.assertEqual(gm.combine(good, fail, good)[0]['verdict'], 'PASS')
         self.assertEqual(gm.combine(good, None, None), (None, 'ungraded'))
         self.assertEqual(gm.combine(good, None, good)[1], 'tie_break')
-        self.assertEqual(gm.combine(good, None, fail)[1], 'person')
+        final, how = gm.combine(good, None, fail)
+        self.assertEqual((final['verdict'], how), ('FAIL', 'tie_break_alone'))
 
 
 class Money(Folder):
@@ -396,17 +401,16 @@ class Money(Folder):
                       spend=gc.Spend(Decimal(1), self.tmp / 's'))
         self.assertEqual((rows[0]['final']['verdict'], rows[0]['decided_by']), ('FAIL', 'code'))
 
-    def test_a_person_decides_three_different_verdicts(self):
-        three = iter([marks(), marks(limit_broken=True), marks(meets_rule=False, unsupported=[], picks=[], outcome='declined')])
+    def test_only_graders_decide(self):
+        graders = self.graders(None)
+        three = dict(g1=marks(), g2=marks(limit_broken=True), tie=marks(meets_rule=False))
+        for g, m in three.items():
+            graders[g].call = lambda *a, m=m: gb.Call(m, 'completed', Decimal('0.01'))
         t = transcript()
         self.read([t], web({'/p/1': PAGE}))
-        d = gm.build([t], ITEMS, self.evidence, 'x')
-        args = dict(instructions='r', cache=gc.Cache(self.tmp / 'c.jsonl'), spend=gc.Spend(Decimal(5), self.tmp / 's'), workers=1)
-        graders = self.graders(lambda *a: gb.Call(next(three), 'completed', Decimal('0.01')))
-        rows = gc.run(d, graders, **args)
-        self.assertEqual((rows[0]['final'], rows[0]['decided_by']), (None, 'person'))
-        rows = gc.run(d, graders, decisions={rows[0]['id']: marks().model_dump()}, **args)
-        self.assertEqual((rows[0]['final']['verdict'], rows[0]['decided_by']), ('PASS', 'person_decided'))
+        rows = gc.run(gm.build([t], ITEMS, self.evidence, 'x'), graders, instructions='r', cache=gc.Cache(None),
+                      spend=gc.Spend(Decimal(5), self.tmp / 's'))
+        self.assertEqual((rows[0]['final']['verdict'], rows[0]['decided_by']), ('PARTIAL', 'tie_break_alone'))
 
     def test_routes(self):
         for spec in gc.GRADERS.values():
@@ -540,10 +544,10 @@ class Numbers(unittest.TestCase):
         self.assertEqual((a['unsupported']['items']['k'], a['unsupported']['total']), (1, 1))
 
     def test_gaps_are_not_failures(self):
-        waiting = dict(row(item='S02'), final=None, decided_by='person')
+        waiting = dict(row(item='S02'), final=None, decided_by='ungraded')
         res = self.results([row(), waiting])
         self.assertEqual(res['views']['sealed']['singles']['arms']['scout']['n'], 1)
-        self.assertEqual((res['gaps']['graded'], res['gaps']['waiting']), (1, {'person': 1}))
+        self.assertEqual((res['gaps']['graded'], res['gaps']['waiting']), (1, {'ungraded': 1}))
         self.assertEqual(sum(res['gaps']['not_run'].values()), 258)
 
     def test_apps_and_time_gaps_are_named(self):
