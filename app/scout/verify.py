@@ -168,21 +168,105 @@ def says_new(quote: str | None, own_values=()) -> bool:
         return True
     q = normalize(quote)
     return q in ('new', 'جديد') and q in {normalize(v) for v in own_values if v}
-# The buyer's own words that accept a condition other than new, in English, Arabic and Arabizi.
+# The buyer's own words that mention a condition other than new, in English, Arabic and Arabizi.
 USED_WANTED = re.compile(r'(\bused\b|pre-?owned|refurb\w*|renewed|open[- ]?box|second[- ]?hand|مستعمل\w*|'
                          r'm[ou]sta3mal\w*|mesta3mal\w*|\boccasion\b)', re.IGNORECASE)
+# A refusal a few words before the mention, in the same sentence: English, Arabizi ("ma baddi", "bala",
+# "mesh") and Arabic ("ما بدي", "بلا"). Whole words only, so "صغير" (small) is not "غير" (#581).
 USED_REFUSED = re.compile(r"(\bno\b|\bnot\b|\bnon\b|\bnever\b|n't|\bwithout\b|\bavoid\b|\bexcept\b|\bexclude\w*|"
-                          r'مش|بدون|غير)[^.!?\n]{0,24}$', re.IGNORECASE)
+                          r"\bma\b|\bmish\b|\bmesh\b|\bmsh\b|\bbala\b|\bbi?doun\b|\bbi?dun\b|\bla2\b|"
+                          r"\b(?:ما|لا|بلا|مش|مو|بدون|غير|ليس)\b).{0,24}$", re.IGNORECASE)
+_PROBLEM = r'm[aeiu]?(?:sh|ch)k[aeiu]?l[aeiu]?h?'   # Arabizi "meshkle", "mechkle", "mushkle"
+# Negative words that accept: "no problem with used", "I don't mind refurbished", "ma fi mechkle".
+USED_FINE = re.compile(r"\bno\s+(?:problem|issue|worries)\b|\bnot\s+an?\s+(?:problem|issue)\b|"
+                       r"n't\s+(?:be\s+)?an?\s+(?:problem|issue)\b|n't\s+mind\b|\bnot\s+mind\b|n't\s+matter\b|"
+                       r"\bnot\s+matter\b|n't\s+care\b|\bnot\s+against\b|"
+                       rf"\b(?:ma|mesh|mish|msh)\s+(?:(?:fi|fih|3ande|3andi|3indi)\s+)?{_PROBLEM}\b|"
+                       rf"\bmafi\s+{_PROBLEM}\b|\b(?:ma|mesh|mish|msh)\s+(?:bt?e?fre2|far2a|fer2a)\b|"
+                       r"(?:\bما\s+(?:في|فيه|فيها|عندي)\s+|\bمش\s+|\bلا\s+)مشكل\w*|\bما\s+بتفرق\w*|\bمش\s+فارق\w*",
+                       re.IGNORECASE)
+# Acceptance right after the mention: "used is fine", "refurbished works", "mosta3mal 3ade".
+FINE_AFTER = re.compile(r"^[\s,:-]{0,3}(?:(?:is|are|'s|would|will|be|also|too|totally|perfectly)\s+){0,3}"
+                        r"(?:fine|ok|okay|good|acceptable|accepted|allowed|alright|works?|welcome|3ade|3adi|"
+                        r"maashi|mashi|عادي|ماشي|مقبول\w*)(?!\w)", re.IGNORECASE)
+# Refusal right after the mention: "used is not ok", "used isn't fine", "mosta3mal la2", "مستعمل لا".
+REFUSED_AFTER = re.compile(r"^\s*(?:(?:is|are|would\s+be|'s)\s+(?:not|never)\b|(?:is|are|would|wo)n't\b|"
+                           r"(?:not|never)\s+(?:ok|okay|fine|acceptable)\b|la2\b|(?:mesh|mish|msh)\b|"
+                           r"(?:لا|مش|مو)(?!\w))", re.IGNORECASE)
+# "I have a used laptop", "my used phone", "3ande laptop mosta3mal": what the buyer owns, not what they accept.
+OWNED_BEFORE = re.compile(r"(?:\b(?:i|we)\s+(?:already\s+)?(?:have|own|had|got|bought)|\bi've\s+got|\bmy|\bour|"
+                          r"\b(?:3ande|3andi|3indi|ma3e|ma3i)|\b(?:عندي|معي))\s+"
+                          r"(?:(?:an?|the|this|that|one|some|another|old|current)\s+){0,2}(?:\w+\s+)?$",
+                          re.IGNORECASE)
+# "used" as a verb: "used for editing", "I used to have", "I've always used Macs", "will be used daily".
+VERB_BEFORE = re.compile(r"\b(?:i|we|they|you|he|she|i've|we've|you've|i'd|be|been|being|get|got|gets|getting)\s+"
+                         r"(?:(?:always|mostly|mainly|only|never|already|just|usually|previously)\s+)?$", re.IGNORECASE)
+VERB_AFTER = re.compile(r"^\s+(?:to|for|as|daily|mostly|mainly|primarily|heavily|every\s+day)\b", re.IGNORECASE)
+# The buyer closes the opt-in: "only new", "new only", "must be new", "bas jdid", "جديد فقط".
+NEW_ONLY = re.compile(r"\b(?:only|just|strictly)\s+(?:brand[- ]?)?new\b|"
+                      r"\b(?:brand[- ]?)?new\s+(?:(?:ones?|items?|condition)\s+)?only\b|"
+                      r"\b(?:must|has\s+to|have\s+to|needs?\s+to|should)\s+be\s+(?:brand[- ]?)?new\b|"
+                      r"\bnothing\s+but\s+new\b|\bbass?\s+(?:shi\s+)?jd(?:i|ee)de?\b|\bjd(?:i|ee)de?\s+(?:bass?|fa2at|faqat)\b|"
+                      r"\bبس\s+جديد\w*|\bجديد\w*\s+(?:بس|فقط)(?!\w)|\bفقط\s+جديد\w*", re.IGNORECASE)
+# A clause ends at a line break, ! ? ؟ ; or a full stop followed by a space ("$999.99" does not end one).
+CLAUSE_END = re.compile(r'[!?؟;\n]|\.(?=\s|$)')
+QUESTION_START = re.compile(r'^\s*(?:is|are|was|were|does|did|hal|هل)\b', re.IGNORECASE)
+CLAUSE_BREAK = re.compile(r'[,،]|\bbut\b|\blaken\b|\bbass?\b|(?:لكن|بس)(?!\w)', re.IGNORECASE)
+
+
+def _clause(text: str, pos: int) -> tuple[int, int]:
+    """Start and end of the clause around ``pos``; the end is the index of the closing mark (or len)."""
+    start = 0
+    for m in CLAUSE_END.finditer(text, 0, pos):
+        start = m.end()
+    after = CLAUSE_END.search(text, pos)
+    return start, after.start() if after else len(text)
+
+
+def _used_mention(before: str, after: str, word: str) -> bool | None:
+    """True if this mention accepts a not-new item, False if it refuses one, None if it says neither."""
+    if word.lower() == 'used' and (VERB_AFTER.match(after) or VERB_BEFORE.search(before)):
+        return None
+    # "no problem" is not a refusal: blank it out (same length, so positions still line up).
+    blanked = USED_FINE.sub(lambda f: '§' * len(f.group()), before)
+    if OWNED_BEFORE.search(blanked):
+        return None
+    fine_after = bool(FINE_AFTER.match(after) or USED_FINE.match(after.lstrip(' ,:-')))
+    refusal = USED_REFUSED.search(blanked)
+    if refusal:
+        # The nearer word decides: "not new, no problem with used" accepts.
+        if any(f.start() > refusal.start() for f in USED_FINE.finditer(before)):
+            return True
+        # "not used, refurbished is fine": the refusal belongs to an earlier item.
+        if fine_after and CLAUSE_BREAK.search(blanked, refusal.end(1)):
+            return True
+        return False
+    return False if REFUSED_AFTER.match(after) and not fine_after else True
 
 
 def accepts_used(request_text: str) -> bool:
     """True when the buyer says a used, refurbished or open-box item is acceptable.
 
-    New is the default. A mention that is refused ("not used", "no refurbished") is not an opt-in."""
-    for m in USED_WANTED.finditer(request_text or ''):
-        if not USED_REFUSED.search(request_text[:m.start()]):
-            return True
-    return False
+    New is the default. Mentions are read in order and the latest one that says something wins, so a
+    later "no, only new" withdraws an earlier "used is fine" (the request is the buyer's turns, one per
+    line). A refusal ("not used", "ma baddi mosta3mal", "بلا مستعمل"), a question ("is the second one
+    used?"), something the buyer owns ("I have a used laptop") and "used" as a verb ("used for editing")
+    never open it (#581)."""
+    text = request_text or ''
+    marks = sorted([(m.start(), 'used', m) for m in USED_WANTED.finditer(text)] +
+                   [(m.start(), 'new', m) for m in NEW_ONLY.finditer(text)], key=lambda x: x[0])
+    accepted = False
+    for _, kind, m in marks:
+        start, end = _clause(text, m.start())
+        if (end < len(text) and text[end] in '?؟') or QUESTION_START.match(text[start:]):
+            continue   # a question about condition is not an answer to it
+        if kind == 'new':
+            accepted = False
+            continue
+        verdict = _used_mention(text[start:m.start()], text[m.end():end], m.group())
+        if verdict is not None:
+            accepted = verdict
+    return accepted
 DEADLINE = re.compile(r'\b(by|before|within|tomorrow|today|tonight|deadline|same[- ]day|next[- ]day|'
                       r'monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d+\s?(?:days?|hours?))\b',
                       re.IGNORECASE)
