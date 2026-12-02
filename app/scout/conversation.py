@@ -222,8 +222,12 @@ class Brief:
                 if _tokens(r['words']) <= words:
                     return True
                 want = _pieces(r['words'])
-                if want and any(pieces[i:i + len(want)] == want for i in range(len(pieces) - len(want) + 1)):
-                    return True
+                tries = [want]
+                if r.get('scope') == 'model' and len(want) > 2 and any(p.isdigit() for p in want[1:]):
+                    tries.append(want[1:])   # "Apple iPhone 15" also rejects "iPhone 15 128GB": the brand is optional
+                for w in tries:
+                    if w and any(pieces[i:i + len(w)] == w for i in range(len(pieces) - len(w) + 1)):
+                        return True
         return False
 
     def chips(self) -> list[dict]:
@@ -311,6 +315,16 @@ def _tokens(text: str) -> set[str]:
     t = _UNIT_SPACE.sub(r'\1\2', t)
     parts = set(_TOKEN.findall(t)) | set(_TOKEN.findall(t.replace('-', '')))
     return {p[:-1] if len(p) > 3 and p.endswith('s') and not p.endswith('ss') else p for p in parts}
+
+
+def model_words(title: list[str]) -> list[str]:
+    """A card's model, from its title words: up to the first word with a number ("Apple iPhone 15", "Sony WH-CH720N"),
+    at most four words; the first three when no word has a number. Words after it ("Wireless", "Over-Ear") vary by
+    shop and would let the same model through."""
+    for i, word in enumerate(title[:4]):
+        if re.search(r'\d', word):
+            return title[:i + 1]
+    return title[:3]
 
 
 def _pieces(text: str) -> list[str]:
@@ -956,7 +970,7 @@ def _apply_rejection(out: Outcome, c: Change, offers: Mapping, source: dict, mes
         return 'unknown_offer'
     if 'offer' in v and v['scope'] in ('brand', 'model'):
         title = str(offers[v['offer']].get('title', '')).split()
-        words = ' '.join(title[:1] if v['scope'] == 'brand' else title[:3]).strip()
+        words = ' '.join(title[:1] if v['scope'] == 'brand' else model_words(title)).strip()
         if not words:
             return 'bad_value'
         v = dict(words=words, scope=v['scope'])   # "no HP" with the HP card named: every HP offer, not one card
@@ -1138,7 +1152,7 @@ def apply_action(brief: Brief, turn: int, action: dict, offers=frozenset()) -> O
             b.rejected = [r for r in b.rejected if r.get('offer') != offer] + [dict(offer=offer, scope='listing')]
             if scope in ('brand', 'model'):
                 title = str((offers.get(offer) or {}).get('title', '') if isinstance(offers, Mapping) else '').split()
-                words = ' '.join(title[:1] if scope == 'brand' else title[:3]).strip()
+                words = ' '.join(title[:1] if scope == 'brand' else model_words(title)).strip()
                 if not words:
                     raise BriefError('a brand or model rejection needs the card\'s title')
                 rej = dict(words=words, scope=scope)

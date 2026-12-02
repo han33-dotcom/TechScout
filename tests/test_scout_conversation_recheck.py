@@ -143,7 +143,12 @@ class ConditionTests(unittest.TestCase):
         return run(t, c, dict(n=2, text=None, action=dict(type='reject', offer='o3')))[1]
 
     def test_new_needs_the_shops_own_words_in_this_read(self):
-        cases = (('stated in the description', dict(description='Brand new and factory sealed.'), 'Black', 'new'),
+        cases = (('in the free-text description only: never read as a condition (review of #587)',
+                  dict(description='Brand new and factory sealed.'), 'Black', 'unknown'),
+                 ('description words about something else', dict(description='Includes a brand new carrying case.'),
+                  'Black', 'unknown'),
+                 ('open box called brand new', dict(description='Box opened for inspection only, otherwise brand new.'),
+                  'Black', 'unknown'),
                  ('stated as the variant condition', dict(condition='Brand New'), 'Black / Brand New', 'new'),
                  ('not stated: never carried over from the earlier card', {}, 'Black', 'unknown'),
                  ('denied by the shop', dict(description='This unit is not brand new.'), 'Black', 'unknown'),
@@ -337,6 +342,29 @@ class LimitsTests(unittest.TestCase):
         p = t.prepare(conv(), REJECT_O2)
         self.assertEqual(p.lane, 'search')
         self.assertEqual(shelf.reads(), [])
+
+
+class ReviewFindingsTests(unittest.TestCase):
+    """Confirmed findings of the adversarial review of the re-check, one test each."""
+
+    def test_a_fault_after_the_reads_still_counts_them(self):
+        shelf = default_shelf()
+        t, _ = turns(shelf=shelf)
+        with mock.patch.object(rc, 'check_offers', side_effect=RuntimeError('boom')):
+            p, out, _ = run(t, conv())
+        self.assertEqual(p.shop_requests, len(shop_reads(shelf)))
+        self.assertGreater(p.shop_requests, 0)
+
+    def test_a_model_rejected_by_click_stays_out_however_the_title_is_worded(self):
+        from app.scout.conversation import apply_action
+        b = Brief(subject='phone')
+        cards = {'o1': {'title': 'Apple iPhone 15 128GB'}, 'o2': {'title': 'Sony WH-CH720N Wireless Headphones'}}
+        b = apply_action(b, 2, dict(type='reject', offer='o1', scope='model'), cards).brief
+        b = apply_action(b, 2, dict(type='reject', offer='o2', scope='model'), cards).brief
+        for title in ('iPhone 15 128GB', 'Apple iPhone 15 256GB Blue', 'Sony WH-CH720N Over-Ear Headphones'):
+            self.assertTrue(b.is_rejected(None, title), title)
+        for title in ('iPhone 16 128GB', 'Samsung Galaxy S24', 'Sony WH-1000XM5'):
+            self.assertFalse(b.is_rejected(None, title), title)
 
 
 class ApiCountsTests(ApiCase):

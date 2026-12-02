@@ -104,6 +104,13 @@ def recheck(access: Callable[[], tuple] | None, conversation: dict, brief, oids:
     pool.shutdown(wait=False, cancel_futures=True)
     requests = (web.requests - before) if not pending else allowance
 
+    try:
+        return _check(results, futures, done, evidence, offers, brief, tools, run_id, requests, checker_request)
+    except Exception:  # noqa: BLE001 - a fault after the reads: nothing is re-checked, the reads still count
+        return {oid: Rechecked(oid, FAILED) for oid in oids}, requests
+
+
+def _check(results, futures, done, evidence, offers, brief, tools, run_id, requests, checker_request):
     claims, bound = [], {}
     for oid, future in futures.items():
         if future not in done:
@@ -175,15 +182,17 @@ def bind_variant(product, card: dict):
 
 def condition_quote(product, variant) -> str | None:
     """The shop's own wording, in this read, that the item is new: one of the variant's own option or condition values
-    ("Brand New", "New"), or condition words in the listing's title, variant or description that no nearby word denies.
-    ``None`` when the shop states no new condition here: the checker then leaves the condition unknown."""
+    ("Brand New", "New"), or condition words in the listing's title or variant that no nearby word denies. Never the
+    free-text description: with no model reading it, "sealed ear cushions", "a brand new case" or "otherwise brand new"
+    would turn into a confirmed "new" (review of #587). ``None`` when the shop states no new condition here: the checker
+    then leaves the condition unknown, with its usual caveat."""
     published = variant.condition or product.condition or ''
     own_values = [*variant.options.values(), *variant.title.split('/'), published]
     for value in own_values:
         value = (value or '').strip()
         if value and says_new(value, own_values):
             return value[:200]
-    for text in (product.title, variant.title, *variant.options.values(), product.description):
+    for text in (product.title, variant.title, *variant.options.values()):
         text = text or ''
         for m in NEW_CONDITION.finditer(text):
             if CONDITION_DENIAL.search(text[max(0, m.start() - 40):m.start()]):
