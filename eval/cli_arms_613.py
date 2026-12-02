@@ -176,7 +176,7 @@ SETUP = re.compile(r'not logged in|log ?in again|please run /login|invalid api k
                    r'unknown (?:option|field|configuration|feature)|unexpected argument|unrecognized|'
                    r'error (?:loading|parsing) config', re.I)
 DAYS = ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')
-DATED = re.compile(r'try again at ([A-Z][a-z]{2}) (\d{1,2})(?:st|nd|rd|th), (\d{4}) (\d{1,2}):(\d{2}) ([AP]M)')
+DATED = re.compile(r'[Tt]ry again at ([A-Z][a-z]{2}) (\d{1,2})(?:st|nd|rd|th), (\d{4}) (\d{1,2}):(\d{2}) ([AP]M)')
 CLOCK = re.compile(r'(?:try again at|resets(?: at)?) (?:(mon|tue|wed|thu|fri|sat|sun)\w* )?(\d{1,2})(?::(\d{2}))? ?'
                    r'([ap]m)', re.I)
 

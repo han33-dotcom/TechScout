@@ -519,7 +519,7 @@ def reader_errors(reader: Reader, cases: list[dict]) -> dict:
         want = dict(options=c['options'], asked=c['asked'])
         rows.append((decision(c['kind'], got) == decision(c['kind'], want), got['agreement'], c['id']))
     wrong = [r[2] for r in rows if not r[0]]
-    from eval.grade_tables import wilson
+    from eval.live_check_sample import wilson
     return dict(n=len(rows), wrong=len(wrong), wrong_ids=wrong, wilson=wilson(len(wrong), len(rows)),
                 agreement=dict(Counter(r[1] for r in rows)))
 
