@@ -169,7 +169,8 @@ def build_runner(design: str, providers: dict, *, budget_factory=ledger_budget, 
 def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, team_budget_factory=team_budget,
                agent_factory=None, web_factory=None, runs_dir=RUNS,
                allowed_hosts=(f'{HOST}:{PORT}', f'localhost:{PORT}'), public_origin: str | None = None,
-               passcode: str | None = None, refresh_catalog: bool = False, catalog_factory=None) -> FastAPI:
+               passcode: str | None = None, refresh_catalog: bool = False, catalog_factory=None,
+               admin=None, admin_github=None, admin_sessions=None, admin_sources: dict | None = None) -> FastAPI:
     """provider: the design A model provider; providers: providers by role ('loop' for design A, 'planner'
     and 'verifier' for design C). Missing ones are made on first use. Tests may pass agent_factory (a
     runner for every design) or web_factory (a (web, search) pair for each run).
@@ -177,7 +178,9 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     public_origin: the https origin a hosted page is served from; its host joins allowed_hosts.
     passcode: when set, every request needs it as the HTTP Basic password (any user name).
     refresh_catalog: fetch the latest catalogue snapshot at start-up and check it before each search
-    (catalog_factory makes the ShopSearch that fetches; tests pass a fake)."""
+    (catalog_factory makes the ShopSearch that fetches; tests pass a fake).
+    admin: an admin.AdminConfig adds the team console at /admin (app/scout/admin.py); None leaves it out.
+    Tests pass admin_github (the GitHub calls), admin_sessions and admin_sources (the console's data)."""
     app = FastAPI(title='TechScout scout', docs_url=None, redoc_url=None, openapi_url=None)
     runs: dict[str, dict] = {}
     lock = threading.Lock()
@@ -277,8 +280,9 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         response = await call_next(request)
         response.headers['Cache-Control'] = 'no-store'
         response.headers['X-Content-Type-Options'] = 'nosniff'
-        response.headers['Content-Security-Policy'] = ("default-src 'self'; script-src 'unsafe-inline'; "
-                                                       "style-src 'unsafe-inline'; img-src 'self' data:")
+        if 'content-security-policy' not in response.headers:   # the console sets its own, stricter one
+            response.headers['Content-Security-Policy'] = ("default-src 'self'; script-src 'unsafe-inline'; "
+                                                           "style-src 'unsafe-inline'; img-src 'self' data:")
         return response
 
     def start_up():
@@ -322,7 +326,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                 raise HTTPException(422, 'This conversation is too long for one search; start a new search.')
             run_id = f'scout-{time.strftime("%Y%m%dT%H%M%S", time.gmtime())}-{uuid.uuid4().hex[:6]}'
             runs[run_id] = dict(status='queued', events=[], result=None, error=None, design=design, turns=turns,
-                                follows=body.follows)
+                                follows=body.follows, started=time.time())
         request = dict(text=request_text, run_id=run_id, design=design,
                        **({'follows': body.follows} if body.follows else {}))
         pool.submit(work, run_id, request)
@@ -395,6 +399,41 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
             raise HTTPException(404, 'unknown run')
         return dict(status=record['status'], events=record['events'][-60:], result=record['result'],
                     error=record['error'], design=record['design'], turns=record['turns'], follows=record['follows'])
+
+    if admin is not None:
+        from app.scout import admin as console
+        started_at = time.time()
+
+        def server_status() -> dict:
+            """Settings present (never their values), the catalogue check and whether a search is running."""
+            catalog = state.get('catalog') or {}
+            with lock:
+                busy = any(r['status'] in ('queued', 'running') for r in runs.values())
+            return dict(started_at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(started_at)), busy=busy,
+                        provider_configured=bool(os.environ.get('OPENROUTER_API_KEY', '').strip()),
+                        ledger_configured=bool(os.environ.get('TECHSCOUT_ACCOUNTING_URL', '').strip()),
+                        catalog_configured=bool(os.environ.get(CATALOG_URL_ENV, '').strip()),
+                        shops_source=shop_dir.source(),
+                        catalog={k: catalog[k] for k in ('action', 'run_id', 'pinned', 'reason', 'error',
+                                                         'directory_error') if k in catalog})
+
+        def recent_runs() -> list[dict]:
+            """This server's searches (running or finished) and saved runs, newest first, once per run id."""
+            with lock:
+                live = [dict(run_id=k, source='this server', when=time.strftime(
+                            '%Y-%m-%dT%H:%M:%SZ', time.gmtime(r.get('started', started_at))),
+                             design=r['design'], text=buyer_text(r['turns']), status=r['status'], error=r['error'],
+                             result=r['result']) for k, r in runs.items()]
+            seen = {r['run_id'] for r in live}
+            saved = [dict(run_id=r['run_id'], source='saved', when=time.strftime('%Y-%m-%dT%H:%M:%SZ',
+                                                                              time.gmtime(r['when'])),
+                          design=None, text=r['text'], status='done', error=None, result=r['data'])
+                     for r in saved_index() if r['run_id'] not in seen]
+            return sorted(live + saved, key=lambda r: r['when'], reverse=True)
+
+        console.install(app, admin, console.AdminData(server_status=server_status, recent_runs=recent_runs,
+                                                       **(admin_sources or {})),
+                        github=admin_github, sessions=admin_sessions)
 
     return app
 
@@ -771,24 +810,24 @@ function art(o){const t=((o.title||'')+' '+(o.variant||'')).toLowerCase();
  if(/headphone|earbud|buds|airpods|headset|earphone|wh-|wf-/.test(t))return 'p-audio';
  if(/laptop|notebook|macbook|thinkpad|ideapad|vivobook|zenbook|legion|inspiron|pavilion|aspire/.test(t))return 'p-laptop';
  if(/phone|iphone|galaxy|redmi|pixel|xiaomi|honor|oppo|vivo|realme/.test(t))return 'p-phone';return null}
-function card(o,found){const c=el('article','card');const a=art(o);if(a){const f=el('div','art');f.appendChild(sym(a));c.appendChild(f)}
-   c.appendChild(el('div','shop',o.shop));c.appendChild(el('div','title',o.title+(o.variant&&o.variant!=='Default Title'?' - '+o.variant:'')));
-   c.appendChild(el('div','price',o.price?(o.currency||'')+' '+o.price:'No price'));c.appendChild(el('div','basis',o.price?(found?'listed price on '+day(o.read_at)+', before VAT and delivery':'listed price, before VAT and delivery'):'the shop shows no price'));
-   const bs=el('div','badges');
-   if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'));if(o.complete)bs.appendChild(badge('Fully checked','ok'));bs.appendChild(badge(o.in_stock===true?(found?'In stock when read':'In stock online'):o.in_stock===false?(found?'Out of stock when read':'Out of stock'):'Stock not published',o.in_stock===true?'ok':o.in_stock===false?'bad':'warn'));
-   bs.appendChild(badge(o.condition==='new'?'New (stated by shop)':o.condition==='unknown'?'Condition not stated':o.condition,o.condition==='new'?'ok':o.condition==='unknown'?'warn':'bad'));
-   bs.appendChild(badge(o.identity==='exact'?'Exact match':o.identity==='near'?'Close alternative':'Different product',o.identity==='exact'?'ok':'warn'));c.appendChild(bs);
-   if(o.identity_reason&&o.identity!=='exact')c.appendChild(el('div','title',"Assistant's note (not a checked fact): "+o.identity_reason));
-   if((o.gaps||[]).length){const ul=el('ul','gaps');for(const g of o.gaps)ul.appendChild(el('li','',g));c.appendChild(ul)}
-   if((o.downgrades||[]).length)c.appendChild(el('div','meta','Checks: '+o.downgrades.join('; ')));
-   const mt=el('div','meta',o.seller_basis);for(const ev of o.evidence||[]){mt.appendChild(document.createTextNode(' - read '+ev.observed_at+' ('+ev.source+')'))}c.appendChild(mt);
-   const go=link(o.url,'Open at '+o.shop);go.classList.add('view');if(found){c.appendChild(el('div','found','Found '+day(o.read_at)+' in the search “'+o.request+'”. Price and stock may have changed since.'));const row=el('div','card-actions');row.appendChild(go);const r=el('button','view','Replay search');r.type='button';r.addEventListener('click',()=>replay(o.saved));row.appendChild(r);c.appendChild(row)}else c.appendChild(go);return c}
-function day(iso){const d=new Date(iso);return isNaN(d)?String(iso||'').slice(0,10):d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
-async function loadOffers(){try{offerList=await (await fetch('/api/offers')).json()}catch(e){offerList=offerList||[]}showOffers()}
-function showOffers(){const box=$('offer-list');box.textContent='';const items=(offerList||[]).filter(o=>!offerFilter||o.category===offerFilter);
- $('offers-count').textContent=items.length+(items.length===1?' offer':' offers');
- if(!items.length){box.appendChild(el('div','empty',offerList&&offerList.length?'No offers in this category yet. Search for one on Ask Scout.':'Offers checked in your searches will appear here.'));return}
- const cards=el('div','cards');for(const o of items)cards.appendChild(card(o,true));box.appendChild(cards)}
+function card(o,found){const c=el('article','card');const a=art(o);if(a){const f=el('div','art');f.appendChild(sym(a));c.appendChild(f)}
+   c.appendChild(el('div','shop',o.shop));c.appendChild(el('div','title',o.title+(o.variant&&o.variant!=='Default Title'?' - '+o.variant:'')));
+   c.appendChild(el('div','price',o.price?(o.currency||'')+' '+o.price:'No price'));c.appendChild(el('div','basis',o.price?(found?'listed price on '+day(o.read_at)+', before VAT and delivery':'listed price, before VAT and delivery'):'the shop shows no price'));
+   const bs=el('div','badges');
+   if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'));if(o.complete)bs.appendChild(badge('Fully checked','ok'));bs.appendChild(badge(o.in_stock===true?(found?'In stock when read':'In stock online'):o.in_stock===false?(found?'Out of stock when read':'Out of stock'):'Stock not published',o.in_stock===true?'ok':o.in_stock===false?'bad':'warn'));
+   bs.appendChild(badge(o.condition==='new'?'New (stated by shop)':o.condition==='unknown'?'Condition not stated':o.condition,o.condition==='new'?'ok':o.condition==='unknown'?'warn':'bad'));
+   bs.appendChild(badge(o.identity==='exact'?'Exact match':o.identity==='near'?'Close alternative':'Different product',o.identity==='exact'?'ok':'warn'));c.appendChild(bs);
+   if(o.identity_reason&&o.identity!=='exact')c.appendChild(el('div','title',"Assistant's note (not a checked fact): "+o.identity_reason));
+   if((o.gaps||[]).length){const ul=el('ul','gaps');for(const g of o.gaps)ul.appendChild(el('li','',g));c.appendChild(ul)}
+   if((o.downgrades||[]).length)c.appendChild(el('div','meta','Checks: '+o.downgrades.join('; ')));
+   const mt=el('div','meta',o.seller_basis);for(const ev of o.evidence||[]){mt.appendChild(document.createTextNode(' - read '+ev.observed_at+' ('+ev.source+')'))}c.appendChild(mt);
+   const go=link(o.url,'Open at '+o.shop);go.classList.add('view');if(found){c.appendChild(el('div','found','Found '+day(o.read_at)+' in the search “'+o.request+'”. Price and stock may have changed since.'));const row=el('div','card-actions');row.appendChild(go);const r=el('button','view','Replay search');r.type='button';r.addEventListener('click',()=>replay(o.saved));row.appendChild(r);c.appendChild(row)}else c.appendChild(go);return c}
+function day(iso){const d=new Date(iso);return isNaN(d)?String(iso||'').slice(0,10):d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+async function loadOffers(){try{offerList=await (await fetch('/api/offers')).json()}catch(e){offerList=offerList||[]}showOffers()}
+function showOffers(){const box=$('offer-list');box.textContent='';const items=(offerList||[]).filter(o=>!offerFilter||o.category===offerFilter);
+ $('offers-count').textContent=items.length+(items.length===1?' offer':' offers');
+ if(!items.length){box.appendChild(el('div','empty',offerList&&offerList.length?'No offers in this category yet. Search for one on Ask Scout.':'Offers checked in your searches will appear here.'));return}
+ const cards=el('div','cards');for(const o of items)cards.appendChild(card(o,true));box.appendChild(cards)}
 function render(r,ctx){const box=$('answer');const p=el('div');
  const checked=(r.warnings||[]).some(w=>w.includes('not verified'))||r.fallback;
  p.appendChild(el('div','ev',r.status==='clarify'?'TechScout needs one more detail':checked?'Summary of the checked offers':"Assistant's summary - the offer cards below are the checked facts"));
@@ -859,10 +898,13 @@ def settings(environ=os.environ) -> dict:
         raise SystemExit(f'Refusing to listen on {host} without {PASSCODE_ENV}: every search spends money')
     if not is_loopback(host) and origin is None:
         raise SystemExit(f'Set {ORIGIN_ENV} to the public https origin when listening on {host}')
-    return dict(host=host, port=port, passcode=passcode,
-                public_origin=public_origin_parts(origin) if origin else None,
+    from app.scout.admin import admin_settings
+    public_origin = public_origin_parts(origin) if origin else None
+    return dict(host=host, port=port, passcode=passcode, public_origin=public_origin,
                 allowed_hosts=(f'{HOST}:{port}', f'localhost:{port}'),
-                refresh_catalog=bool(environ.get(CATALOG_URL_ENV, '').strip()))
+                refresh_catalog=bool(environ.get(CATALOG_URL_ENV, '').strip()),
+                admin=admin_settings(environ, origin=public_origin or f'http://{HOST}:{port}',
+                                     loopback=is_loopback(host)))
 
 
 def main():

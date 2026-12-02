@@ -22,7 +22,7 @@ The same run is shown as screenshots in [architecture.md](architecture.md#the-bu
 | Strict bodies | Unknown fields are refused (`extra='forbid'`). The page sends no delivery city or pickup mode: prices are listed prices, before VAT and delivery. | `422` with the validation detail |
 | Response headers | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, a `Content-Security-Policy` that allows only this origin. | |
 
-There are no user accounts: locally the server is a single-user demo, and the [hosted demo](hosted-demo.md) adds one shared passcode. OpenAPI and its docs pages are off
+There are no buyer accounts: locally the server is a single-user demo, and the [hosted demo](hosted-demo.md) adds one shared passcode. The team's own [console](admin-console.md) at `/admin` has GitHub sign-in for the three team logins, when configured. OpenAPI and its docs pages are off
 (`docs_url=None`, `openapi_url=None`).
 
 ## Endpoints
