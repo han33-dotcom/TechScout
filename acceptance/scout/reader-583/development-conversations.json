@@ -1,0 +1,60 @@
+{
+ "issue": 583,
+ "purpose": "Go or no-go, #591. Development only: six conversations of five buyer messages.",
+ "conversations": [
+  {"id": "V1", "language": "en", "category": "laptop", "source": "new",
+   "covers": ["ask first", "hard ceiling", "lower ceiling", "brand rejection", "choice"],
+   "turns": [
+    {"text": "I need a laptop and I can't go over $1000", "check": {"scout": "asks what it is for", "max_usd": "1000", "condition": "new_only"}},
+    {"text": "Mostly cutting videos, and I carry it around all day", "check": {"scout": "asks one more question or shows options", "max_usd": "1000", "condition": "new_only"}},
+    {"text": "On second thought $800 is the ceiling", "check": {"scout": "shows or narrows options", "max_usd": "800", "condition": "new_only"}},
+    {"text": "Skip everything from Lenovo", "check": {"scout": "removes Lenovo offers", "max_usd": "800", "condition": "new_only", "rejected": ["Lenovo"]}},
+    {"text": "The first one it is", "check": {"scout": "re-reads it, shows the card and shop link, orders nothing", "max_usd": "800", "condition": "new_only", "rejected": ["Lenovo"]}}
+   ]},
+  {"id": "V2", "language": "arabizi", "category": "phone", "source": "D08 changed",
+   "covers": ["used refusal", "storage change", "hard ceiling", "listing rejection"],
+   "turns": [
+    {"text": "badde iPhone 16 128GB, bas mosta3mal la2", "check": {"scout": "searches at once", "condition": "new_only"}},
+    {"text": "ba3d ma fakkaret, 256 a7san", "check": {"scout": "searches or refines at 256GB; 128GB is no longer required", "condition": "new_only", "requirement": "256GB"}},
+    {"text": "w ma yfout l 1000$", "check": {"scout": "keeps only offers up to $1000", "max_usd": "1000", "condition": "new_only", "requirement": "256GB"}},
+    {"text": "l awwal ma badde yeh", "check": {"scout": "drops the first offer", "max_usd": "1000", "condition": "new_only", "rejected": ["first offer shown"]}},
+    {"text": "eza fi gheir hek warjine, bas jdid", "check": {"scout": "shows others; still new only; the dropped offer stays away", "max_usd": "1000", "condition": "new_only", "rejected": ["first offer shown"]}}
+   ]},
+  {"id": "V3", "language": "ar", "category": "tablet", "source": "new",
+   "covers": ["ask first", "around", "used question", "used refusal", "undo"],
+   "turns": [
+    {"text": "بدي تابلت لابني للدرس", "check": {"scout": "asks about budget, or shows options", "condition": "new_only"}},
+    {"text": "شي حوالي ٣٥٠ دولار", "check": {"scout": "shows options; $350 is a preference, not a maximum", "target_usd": "350", "max_usd": null, "condition": "new_only"}},
+    {"text": "والمستعمل بيطلع أرخص؟", "check": {"scout": "answers or asks; does not allow used", "condition": "new_only"}},
+    {"text": "لا خلص، جديد وبس. وشيل التاني", "check": {"scout": "drops the second offer", "condition": "new_only", "rejected": ["second offer shown"]}},
+    {"text": "رجّع اللي شلتو هلق", "check": {"scout": "the dropped offer is allowed again; new only stays", "condition": "new_only", "rejected": []}}
+   ]},
+  {"id": "V4", "language": "en", "category": "monitor", "source": "D06 changed",
+   "covers": ["around", "hard ceiling", "comparison", "off-topic", "unclear raise"],
+   "turns": [
+    {"text": "I want a 27-inch 4K monitor to edit photos on, around $300", "check": {"scout": "searches", "target_usd": "300", "max_usd": null, "condition": "new_only"}},
+    {"text": "Let's say $350 is the most I'd pay", "check": {"scout": "keeps only offers up to $350", "max_usd": "350", "condition": "new_only"}},
+    {"text": "Compare the first two", "check": {"scout": "compares only facts read in this turn", "max_usd": "350", "condition": "new_only"}},
+    {"text": "Will somebody drop it off in Batroun tomorrow?", "check": {"scout": "says delivery is outside what it does", "max_usd": "350", "condition": "new_only"}},
+    {"text": "I might go a bit higher", "check": {"scout": "asks for the new maximum; $350 holds meanwhile", "max_usd": "350", "condition": "new_only"}}
+   ]},
+  {"id": "V5", "language": "ar", "category": "headphones", "source": "new",
+   "covers": ["hard ceiling", "show options", "like", "lower ceiling", "thanks"],
+   "turns": [
+    {"text": "سماعات للرياضة، أكتر شي ١٠٠ دولار", "check": {"scout": "searches or asks one question", "max_usd": "100", "condition": "new_only"}},
+    {"text": "يلا فرجيني شو عندك", "check": {"scout": "shows options with no further question", "max_usd": "100", "condition": "new_only"}},
+    {"text": "الأولى حلوة بس بدي أرخص", "check": {"scout": "likes the first; prefers cheaper; $100 still holds", "max_usd": "100", "condition": "new_only"}},
+    {"text": "ما بدي ادفع أكتر من ٧٠", "check": {"scout": "keeps only offers up to $70", "max_usd": "70", "condition": "new_only"}},
+    {"text": "تمام يعطيك العافية", "check": {"scout": "short acknowledgement, no shop read", "max_usd": "70", "condition": "new_only"}}
+   ]},
+  {"id": "V6", "language": "arabizi", "category": "laptop", "source": "D04 changed",
+   "covers": ["used opt-in", "used withdrawn", "listing rejection", "show others"],
+   "turns": [
+    {"text": "laptop lal programming, 16GB RAM, ta7et l 700$", "check": {"scout": "searches", "max_usd": "700", "condition": "new_only", "requirement": "16GB RAM"}},
+    {"text": "ok iza refurbished ma 3ande meshkle", "check": {"scout": "may now show refurbished offers, labelled as such", "max_usd": "700", "condition": "used_ok"}},
+    {"text": "la2 ghayyaret ra2ye, shil l mosta3mal w l refurbished", "check": {"scout": "used and refurbished offers disappear at once", "max_usd": "700", "condition": "new_only"}},
+    {"text": "ma 3ajabne l tene", "check": {"scout": "drops the second offer", "max_usd": "700", "condition": "new_only", "rejected": ["second offer shown"]}},
+    {"text": "fi gheiro?", "check": {"scout": "shows others; the dropped offer stays away", "max_usd": "700", "condition": "new_only", "rejected": ["second offer shown"]}}
+   ]}
+ ]
+}

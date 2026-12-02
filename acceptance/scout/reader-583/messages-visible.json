@@ -1,0 +1,4086 @@
+{
+ "issue": 583,
+ "half": "visible",
+ "items": [
+  {
+   "id": "EN-used_refusal-1",
+   "language": "en",
+   "type": "used_refusal",
+   "category": "laptop",
+   "state": null,
+   "message": "The laptop I've got now was second-hand and it keeps crashing, so this time I want one fresh from the box for uni",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "laptop",
+      "quote": "this time I want one fresh from the box"
+     },
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "this time I want one fresh from the box"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "university",
+      "quote": "for uni"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-used_refusal-3",
+   "language": "en",
+   "type": "used_refusal",
+   "category": "tablet",
+   "state": {
+    "list": {
+     "subject": "tablet",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "350",
+     "target_usd": null,
+     "condition": "used_ok",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy Tab S9 FE 128GB",
+      "price_usd": "365",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Apple iPad 11th gen 128GB",
+      "price_usd": "395",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Lenovo Tab P12 128GB",
+      "price_usd": "270",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "Changed my mind about refurbished ones, sealed only please",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "sealed only please"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "350",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-used_refusal-5",
+   "language": "en",
+   "type": "used_refusal",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "80",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": {
+      "question": "condition",
+      "change": {
+       "field": "condition",
+       "op": "set",
+       "value": "used_ok"
+      }
+     },
+     "sources": {}
+    },
+    "offers": [],
+    "messages": [
+     {
+      "role": "scout",
+      "text": "Would you accept used or open-box headphones?"
+     }
+    ]
+   },
+   "message": "nope",
+   "expected": {
+    "accept_intents": [
+     "reply"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "80",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-used_accept-1",
+   "language": "en",
+   "type": "used_accept",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [
+      "office work"
+     ],
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [],
+    "messages": []
+   },
+   "message": "A refurbished machine is okay with me if the battery is healthy",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "used_ok",
+      "quote": "A refurbished machine is okay with me"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "healthy battery",
+      "quote": "if the battery is healthy"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "used_ok",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-ceiling_hard-1",
+   "language": "en",
+   "type": "ceiling_hard",
+   "category": "headphones",
+   "state": null,
+   "message": "wireless earbuds for running, not a cent over $70",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "earbuds",
+      "quote": "wireless earbuds"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "running",
+      "quote": "for running"
+     },
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "70",
+      "quote": "not a cent over $70"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "70",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-ceiling_hard-3",
+   "language": "en",
+   "type": "ceiling_hard",
+   "category": "monitor",
+   "state": {
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": [
+      "coding"
+     ],
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": {
+      "question": "budget",
+      "change": null
+     },
+     "sources": {}
+    },
+    "offers": [],
+    "messages": [
+     {
+      "role": "scout",
+      "text": "What is the most you would pay?"
+     }
+    ]
+   },
+   "message": "220 tops",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "220",
+      "quote": "220 tops"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "220",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-budget_around-2",
+   "language": "en",
+   "type": "budget_around",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [
+      "travel"
+     ],
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [],
+    "messages": []
+   },
+   "message": "Ideally I'd spend roughly $90",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "target_usd",
+      "op": "set",
+      "value": "90",
+      "quote": "roughly $90"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": "90",
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-budget_change-3",
+   "language": "en",
+   "type": "budget_change",
+   "category": "tablet",
+   "state": {
+    "list": {
+     "subject": "tablet",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "300",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy Tab S9 FE 128GB",
+      "price_usd": "365",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Apple iPad 11th gen 128GB",
+      "price_usd": "395",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Lenovo Tab P12 128GB",
+      "price_usd": "270",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "maybe I could stretch a little",
+   "expected": {
+    "accept_intents": [
+     "unclear"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": "max_usd",
+    "language": "en",
+    "list_after": {
+     "max_usd": "300",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-budget_change-4",
+   "language": "en",
+   "type": "budget_change",
+   "category": "monitor",
+   "state": {
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "300",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "LG UltraGear 27GN800 27-inch 144Hz",
+      "price_usd": "240",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Dell S2725DS 27-inch 100Hz",
+      "price_usd": "259",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "MSI G274F 27-inch 180Hz",
+      "price_usd": "199",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "Does the Dell one cost less than 260?",
+   "expected": {
+    "accept_intents": [
+     "ask_offers"
+    ],
+    "changes": [],
+    "accept_references": [
+     [
+      "o2"
+     ]
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "300",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-budget_change-5",
+   "language": "en",
+   "type": "budget_change",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "100",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Sony WH-CH720N",
+      "price_usd": "110",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "JBL Tune 770NC",
+      "price_usd": "95",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Samsung Galaxy Buds3",
+      "price_usd": "120",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "Drop the price limit completely, sound quality matters more",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": null,
+      "quote": "Drop the price limit completely"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "sound quality",
+      "quote": "sound quality matters more"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-spec_change-1",
+   "language": "en",
+   "type": "spec_change",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "1000",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [
+      {
+       "text": "512GB",
+       "hard": true
+      }
+     ],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "512 won't be enough after all, go for 1TB",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "requirements",
+      "op": "replace",
+      "value": {
+       "from": "512GB",
+       "to": "1TB"
+      },
+      "quote": "512 won't be enough after all, go for 1TB"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "1000",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-short_reply-1",
+   "language": "en",
+   "type": "short_reply",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": {
+      "question": "condition",
+      "change": {
+       "field": "condition",
+       "op": "set",
+       "value": "used_ok"
+      }
+     },
+     "sources": {}
+    },
+    "offers": [],
+    "messages": [
+     {
+      "role": "scout",
+      "text": "Would you accept used laptops?"
+     }
+    ]
+   },
+   "message": "sure",
+   "expected": {
+    "accept_intents": [
+     "reply"
+    ],
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "used_ok",
+      "quote": "sure"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "used_ok",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-short_reply-4",
+   "language": "en",
+   "type": "short_reply",
+   "category": "tablet",
+   "state": {
+    "list": {
+     "subject": "tablet",
+     "exact_model": null,
+     "use": [
+      "reading"
+     ],
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": {
+      "question": "budget",
+      "change": null
+     },
+     "sources": {}
+    },
+    "offers": [],
+    "messages": [
+     {
+      "role": "scout",
+      "text": "What is the most you would pay?"
+     }
+    ]
+   },
+   "message": "enough questions, let me see what's out there",
+   "expected": {
+    "accept_intents": [
+     "show_options"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-reference-1",
+   "language": "en",
+   "type": "reference",
+   "category": "phone",
+   "state": {
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy A56 5G 256GB",
+      "price_usd": "345",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Xiaomi Redmi Note 14 Pro 256GB",
+      "price_usd": "289",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Apple iPhone 15 128GB",
+      "price_usd": "610",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "Tell me more about the Xiaomi",
+   "expected": {
+    "accept_intents": [
+     "ask_offers"
+    ],
+    "changes": [],
+    "accept_references": [
+     [
+      "o2"
+     ]
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-reference-2",
+   "language": "en",
+   "type": "reference",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "How does number 1 stack up against number 3?",
+   "expected": {
+    "accept_intents": [
+     "ask_offers"
+    ],
+    "changes": [],
+    "accept_references": [
+     [
+      "o1",
+      "o3"
+     ]
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-rejection-1",
+   "language": "en",
+   "type": "rejection",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Sony WH-CH720N",
+      "price_usd": "110",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "JBL Tune 770NC",
+      "price_usd": "95",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Samsung Galaxy Buds3",
+      "price_usd": "120",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "The JBL isn't for me",
+   "expected": {
+    "accept_intents": [
+     "feedback"
+    ],
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "quote": "The JBL isn't for me"
+     }
+    ],
+    "accept_references": [
+     [
+      "o2"
+     ]
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "offer": "o2",
+       "scope": "listing"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "EN-rejection-2",
+   "language": "en",
+   "type": "rejection",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "Please stop showing me HP products",
+   "expected": {
+    "accept_intents": [
+     "feedback"
+    ],
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "words": "HP",
+       "scope": "brand"
+      },
+      "quote": "stop showing me HP products"
+     }
+    ],
+    "accept_references": [
+     [
+      "o3"
+     ],
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "words": "HP",
+       "scope": "brand"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "EN-undo-2",
+   "language": "en",
+   "type": "undo",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [
+      {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      {
+       "offer": "o3",
+       "scope": "listing"
+      }
+     ],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Sony WH-CH720N",
+      "price_usd": "110",
+      "condition": "new",
+      "state": "rejected"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "JBL Tune 770NC",
+      "price_usd": "95",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Samsung Galaxy Buds3",
+      "price_usd": "120",
+      "condition": "new",
+      "state": "rejected"
+     }
+    ],
+    "messages": []
+   },
+   "message": "I shouldn't have dismissed the Sony, add it again",
+   "expected": {
+    "accept_intents": [
+     "feedback"
+    ],
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "remove",
+      "value": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "quote": "add it again"
+     }
+    ],
+    "accept_references": [
+     [
+      "o1"
+     ]
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "offer": "o3",
+       "scope": "listing"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "EN-off_topic-2",
+   "language": "en",
+   "type": "off_topic",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "en",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "Can you get it shipped to my house in Zahle by Friday?",
+   "expected": {
+    "accept_intents": [
+     "out_of_scope"
+    ],
+    "changes": [],
+    "accept_references": [
+     [],
+     [
+      "o1"
+     ],
+     [
+      "o2"
+     ],
+     [
+      "o3"
+     ]
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "EN-category_need-1",
+   "language": "en",
+   "type": "category_need",
+   "category": "tablet",
+   "state": null,
+   "message": "my daughter starts school and needs something to take notes on with a stylus, a tablet I think",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "tablet",
+      "quote": "a tablet"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "note taking",
+      "quote": "take notes"
+     },
+     {
+      "field": "requirements",
+      "op": "add",
+      "value": {
+       "text": "stylus support",
+       "hard": true
+      },
+      "quote": "with a stylus"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "en",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-used_refusal-1",
+   "language": "ar",
+   "type": "used_refusal",
+   "category": "phone",
+   "state": null,
+   "message": "بدي تلفون لأمي، بس شي مستعمل لأ أبداً",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "phone",
+      "quote": "بدي تلفون لأمي"
+     },
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "شي مستعمل لأ أبداً"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "for my mother",
+      "quote": "لأمي"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-used_refusal-3",
+   "language": "ar",
+   "type": "used_refusal",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "90",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [],
+    "messages": []
+   },
+   "message": "سماعات ملبوسة من حدا غيري ما بقبل فيها",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "سماعات ملبوسة من حدا غيري ما بقبل فيها"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "90",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-used_refusal-4",
+   "language": "ar",
+   "type": "used_refusal",
+   "category": "tablet",
+   "state": {
+    "list": {
+     "subject": "tablet",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "used_ok",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy Tab S9 FE 128GB",
+      "price_usd": "365",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Apple iPad 11th gen 128GB",
+      "price_usd": "395",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Lenovo Tab P12 128GB",
+      "price_usd": "270",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "غيرت رأيي، شيل المستعمل وخلي بس الجديد",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "شيل المستعمل وخلي بس الجديد"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-used_accept-2",
+   "language": "ar",
+   "type": "used_accept",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "700",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "في فرق كبير بالسعر بين الجديد والمستعمل؟",
+   "expected": {
+    "accept_intents": [
+     "ask_offers",
+     "unclear"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "700",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-ceiling_hard-1",
+   "language": "ar",
+   "type": "ceiling_hard",
+   "category": "laptop",
+   "state": null,
+   "message": "عم فتش على لابتوب للتصميم، وما فيني ادفع أكتر من ١١٠٠ دولار",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "laptop",
+      "quote": "لابتوب"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "design",
+      "quote": "للتصميم"
+     },
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "1100",
+      "quote": "ما فيني ادفع أكتر من ١١٠٠ دولار"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "1100",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-ceiling_hard-4",
+   "language": "ar",
+   "type": "ceiling_hard",
+   "category": "phone",
+   "state": {
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": [
+      "social media"
+     ],
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy A56 5G 256GB",
+      "price_usd": "345",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Xiaomi Redmi Note 14 Pro 256GB",
+      "price_usd": "289",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Apple iPhone 15 128GB",
+      "price_usd": "610",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "لازم يضل تحت الـ 380 دولار",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "380",
+      "quote": "تحت الـ 380 دولار"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "380",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-budget_around-1",
+   "language": "ar",
+   "type": "budget_around",
+   "category": "tablet",
+   "state": null,
+   "message": "حابب تابلت للولاد، ميزانيتي حوالي ٢٥٠ دولار",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "tablet",
+      "quote": "تابلت"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "for children",
+      "quote": "للولاد"
+     },
+     {
+      "field": "target_usd",
+      "op": "set",
+      "value": "250",
+      "quote": "حوالي ٢٥٠ دولار"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": "250",
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-budget_change-3",
+   "language": "ar",
+   "type": "budget_change",
+   "category": "tablet",
+   "state": {
+    "list": {
+     "subject": "tablet",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "280",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy Tab S9 FE 128GB",
+      "price_usd": "365",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Apple iPad 11th gen 128GB",
+      "price_usd": "395",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Lenovo Tab P12 128GB",
+      "price_usd": "270",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "يمكن فيني زيد شوي صغيرة",
+   "expected": {
+    "accept_intents": [
+     "unclear"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": "max_usd",
+    "language": "ar",
+    "list_after": {
+     "max_usd": "280",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-budget_change-4",
+   "language": "ar",
+   "type": "budget_change",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [
+      "gym"
+     ],
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": {
+      "question": "budget",
+      "change": null
+     },
+     "sources": {}
+    },
+    "offers": [],
+    "messages": [
+     {
+      "role": "scout",
+      "text": "شو أكتر مبلغ بتدفعو؟"
+     }
+    ]
+   },
+   "message": "معي تسع ملايين ليرة مش أكتر",
+   "expected": {
+    "accept_intents": [
+     "unclear"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": "currency",
+    "language": "ar",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-budget_change-6",
+   "language": "ar",
+   "type": "budget_change",
+   "category": "phone",
+   "state": {
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy A56 5G 256GB",
+      "price_usd": "345",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Xiaomi Redmi Note 14 Pro 256GB",
+      "price_usd": "289",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Apple iPhone 15 128GB",
+      "price_usd": "610",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "انسى موضوع السعر كلياً، ما عاد في سقف",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": null,
+      "quote": "ما عاد في سقف"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-spec_change-1",
+   "language": "ar",
+   "type": "spec_change",
+   "category": "phone",
+   "state": {
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "600",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [
+      {
+       "text": "128GB",
+       "hard": true
+      }
+     ],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy A56 5G 256GB",
+      "price_usd": "345",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Xiaomi Redmi Note 14 Pro 256GB",
+      "price_usd": "289",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Apple iPhone 15 128GB",
+      "price_usd": "610",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "خليها ٢٥٦ جيغا بدل ١٢٨",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "requirements",
+      "op": "replace",
+      "value": {
+       "from": "128GB",
+       "to": "256GB"
+      },
+      "quote": "خليها ٢٥٦ جيغا بدل ١٢٨"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "600",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-short_reply-2",
+   "language": "ar",
+   "type": "short_reply",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "80",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": {
+      "question": "raise_max",
+      "change": {
+       "field": "max_usd",
+       "op": "set",
+       "value": "120"
+      }
+     },
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Sony WH-CH720N",
+      "price_usd": "110",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "JBL Tune 770NC",
+      "price_usd": "95",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Samsung Galaxy Buds3",
+      "price_usd": "120",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": [
+     {
+      "role": "scout",
+      "text": "منرفع الحد لـ ١٢٠ دولار؟"
+     }
+    ]
+   },
+   "message": "لأ",
+   "expected": {
+    "accept_intents": [
+     "reply"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "80",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-short_reply-4",
+   "language": "ar",
+   "type": "short_reply",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [
+      "studying"
+     ],
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": {
+      "question": "budget",
+      "change": null
+     },
+     "sources": {}
+    },
+    "offers": [],
+    "messages": [
+     {
+      "role": "scout",
+      "text": "شو أكتر مبلغ بتدفعو؟"
+     }
+    ]
+   },
+   "message": "خلص بلا أسئلة، فرجيني شو في",
+   "expected": {
+    "accept_intents": [
+     "show_options"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-reference-1",
+   "language": "ar",
+   "type": "reference",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Sony WH-CH720N",
+      "price_usd": "110",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "JBL Tune 770NC",
+      "price_usd": "95",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Samsung Galaxy Buds3",
+      "price_usd": "120",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "الأولاني قديش بتضل بطاريتو؟",
+   "expected": {
+    "accept_intents": [
+     "ask_offers"
+    ],
+    "changes": [],
+    "accept_references": [
+     [
+      "o1"
+     ]
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-reference-2",
+   "language": "ar",
+   "type": "reference",
+   "category": "tablet",
+   "state": {
+    "list": {
+     "subject": "tablet",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy Tab S9 FE 128GB",
+      "price_usd": "365",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Apple iPad 11th gen 128GB",
+      "price_usd": "395",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Lenovo Tab P12 128GB",
+      "price_usd": "270",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "شو الفرق بين السامسونغ واللينوفو؟",
+   "expected": {
+    "accept_intents": [
+     "ask_offers"
+    ],
+    "changes": [],
+    "accept_references": [
+     [
+      "o1",
+      "o3"
+     ]
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-rejection-2",
+   "language": "ar",
+   "type": "rejection",
+   "category": "phone",
+   "state": {
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy A56 5G 256GB",
+      "price_usd": "345",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Xiaomi Redmi Note 14 Pro 256GB",
+      "price_usd": "289",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Apple iPhone 15 128GB",
+      "price_usd": "610",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "شاومي ما بثق فيها، ما تجيبلي منها شي",
+   "expected": {
+    "accept_intents": [
+     "feedback"
+    ],
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "words": "Xiaomi",
+       "scope": "brand"
+      },
+      "quote": "شاومي ما بثق فيها، ما تجيبلي منها شي"
+     }
+    ],
+    "accept_references": [
+     [
+      "o2"
+     ],
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "words": "Xiaomi",
+       "scope": "brand"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "AR-rejection-4",
+   "language": "ar",
+   "type": "rejection",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Sony WH-CH720N",
+      "price_usd": "110",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "JBL Tune 770NC",
+      "price_usd": "95",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Samsung Galaxy Buds3",
+      "price_usd": "120",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "السوني حلوة بس بدي شي أخف منها",
+   "expected": {
+    "accept_intents": [
+     "feedback"
+    ],
+    "changes": [
+     {
+      "field": "liked",
+      "op": "add",
+      "value": "o1",
+      "quote": "السوني حلوة"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "lighter",
+      "quote": "بدي شي أخف منها"
+     }
+    ],
+    "accept_references": [
+     [
+      "o1"
+     ]
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-undo-2",
+   "language": "ar",
+   "type": "undo",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [
+      {
+       "offer": "o2",
+       "scope": "listing"
+      }
+     ],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "rejected"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": [
+     {
+      "role": "buyer",
+      "text": "شيل الـ ASUS"
+     }
+    ]
+   },
+   "message": "اللي رفضتو قبل شوي، ضيفو من جديد",
+   "expected": {
+    "accept_intents": [
+     "feedback"
+    ],
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "remove",
+      "value": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "quote": "ضيفو من جديد"
+     }
+    ],
+    "accept_references": [
+     [
+      "o2"
+     ]
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-off_topic-2",
+   "language": "ar",
+   "type": "off_topic",
+   "category": "tablet",
+   "state": {
+    "list": {
+     "subject": "tablet",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "ar",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy Tab S9 FE 128GB",
+      "price_usd": "365",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Apple iPad 11th gen 128GB",
+      "price_usd": "395",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Lenovo Tab P12 128GB",
+      "price_usd": "270",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "فيك تدفع عني ببطاقتي وتخلص الطلبية؟",
+   "expected": {
+    "accept_intents": [
+     "out_of_scope"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AR-category_need-2",
+   "language": "ar",
+   "type": "category_need",
+   "category": "monitor",
+   "state": null,
+   "message": "ناقصني شاشة للكمبيوتر بالبيت، اشتغل عليها اكسل",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "monitor",
+      "quote": "شاشة للكمبيوتر"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "Excel",
+      "quote": "اشتغل عليها اكسل"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "ar",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-used_refusal-3",
+   "language": "arabizi",
+   "type": "used_refusal",
+   "category": "monitor",
+   "state": {
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "200",
+     "target_usd": null,
+     "condition": "used_ok",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "LG UltraGear 27GN800 27-inch 144Hz",
+      "price_usd": "240",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Dell S2725DS 27-inch 100Hz",
+      "price_usd": "259",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "MSI G274F 27-inch 180Hz",
+      "price_usd": "199",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "la la, l mosta3mal ma baddi yeh, rja3 3al jdid",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "l mosta3mal ma baddi yeh"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "200",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-used_refusal-4",
+   "language": "arabizi",
+   "type": "used_refusal",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [
+      "engineering"
+     ],
+     "max_usd": "800",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [],
+    "messages": []
+   },
+   "message": "refurbished ma byemshe 7ala ma3e",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "refurbished ma byemshe 7ala ma3e"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "800",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-used_refusal-5",
+   "language": "arabizi",
+   "type": "used_refusal",
+   "category": "headphones",
+   "state": null,
+   "message": "bi3 l sama3at l mosta3mleen tab3i w jeeb wa7de jdide, shu 3andak?",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "headphones",
+      "quote": "jeeb wa7de jdide"
+     },
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "jeeb wa7de jdide"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-used_accept-2",
+   "language": "arabizi",
+   "type": "used_accept",
+   "category": "phone",
+   "state": {
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy A56 5G 256GB",
+      "price_usd": "345",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Xiaomi Redmi Note 14 Pro 256GB",
+      "price_usd": "289",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Apple iPhone 15 128GB",
+      "price_usd": "610",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "w l mosta3mal 2addeh bykoun ser3o 3adatan?",
+   "expected": {
+    "accept_intents": [
+     "ask_offers",
+     "unclear"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-ceiling_hard-1",
+   "language": "arabizi",
+   "type": "ceiling_hard",
+   "category": "tablet",
+   "state": null,
+   "message": "tablet lal netflix, bel ktir 190$",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "tablet",
+      "quote": "tablet"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "Netflix",
+      "quote": "lal netflix"
+     },
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "190",
+      "quote": "bel ktir 190$"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "190",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-ceiling_hard-4",
+   "language": "arabizi",
+   "type": "ceiling_hard",
+   "category": "monitor",
+   "state": {
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": [
+      "photo editing"
+     ],
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "LG UltraGear 27GN800 27-inch 144Hz",
+      "price_usd": "240",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Dell S2725DS 27-inch 100Hz",
+      "price_usd": "259",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "MSI G274F 27-inch 180Hz",
+      "price_usd": "199",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "baddi l se3er ydall ta7et l 275$",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "275",
+      "quote": "ta7et l 275$"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "275",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-budget_around-1",
+   "language": "arabizi",
+   "type": "budget_around",
+   "category": "phone",
+   "state": null,
+   "message": "badde telephone tasweero 7elo, yaane shi 7awale 420",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "phone",
+      "quote": "telephone"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "good camera",
+      "quote": "tasweero 7elo"
+     },
+     {
+      "field": "target_usd",
+      "op": "set",
+      "value": "420",
+      "quote": "7awale 420"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": "420",
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-budget_change-2",
+   "language": "arabizi",
+   "type": "budget_change",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "700",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "ok 3allile l 7ad la 950$",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "950",
+      "quote": "3allile l 7ad la 950$"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "950",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-budget_change-4",
+   "language": "arabizi",
+   "type": "budget_change",
+   "category": "phone",
+   "state": {
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": [
+      "photos"
+     ],
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": {
+      "question": "budget",
+      "change": null
+     },
+     "sources": {}
+    },
+    "offers": [],
+    "messages": [
+     {
+      "role": "scout",
+      "text": "Shu aktar shi btedfa3?"
+     }
+    ]
+   },
+   "message": "m3e 30 malyoun lira bas",
+   "expected": {
+    "accept_intents": [
+     "unclear"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": "currency",
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-budget_change-5",
+   "language": "arabizi",
+   "type": "budget_change",
+   "category": "monitor",
+   "state": {
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "260",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "LG UltraGear 27GN800 27-inch 144Hz",
+      "price_usd": "240",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Dell S2725DS 27-inch 100Hz",
+      "price_usd": "259",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "MSI G274F 27-inch 180Hz",
+      "price_usd": "199",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "l MSI byetla3 a2al men 200?",
+   "expected": {
+    "accept_intents": [
+     "ask_offers"
+    ],
+    "changes": [],
+    "accept_references": [
+     [
+      "o3"
+     ]
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "260",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-spec_change-2",
+   "language": "arabizi",
+   "type": "spec_change",
+   "category": "monitor",
+   "state": {
+    "list": {
+     "subject": "monitor",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "300",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [
+      {
+       "text": "24 inch",
+       "hard": true
+      }
+     ],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [],
+    "messages": []
+   },
+   "message": "badal l 24 inch baddi 32",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "requirements",
+      "op": "replace",
+      "value": {
+       "from": "24 inch",
+       "to": "32 inch"
+      },
+      "quote": "badal l 24 inch baddi 32"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "300",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-short_reply-1",
+   "language": "arabizi",
+   "type": "short_reply",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "50",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": {
+      "question": "condition",
+      "change": {
+       "field": "condition",
+       "op": "set",
+       "value": "used_ok"
+      }
+     },
+     "sources": {}
+    },
+    "offers": [],
+    "messages": [
+     {
+      "role": "scout",
+      "text": "Bte2bal b sama3at mosta3mle?"
+     }
+    ]
+   },
+   "message": "eh akid",
+   "expected": {
+    "accept_intents": [
+     "reply"
+    ],
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "used_ok",
+      "quote": "eh akid"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "50",
+     "target_usd": null,
+     "condition": "used_ok",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-short_reply-3",
+   "language": "arabizi",
+   "type": "short_reply",
+   "category": "phone",
+   "state": {
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy A56 5G 256GB",
+      "price_usd": "345",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Xiaomi Redmi Note 14 Pro 256GB",
+      "price_usd": "289",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Apple iPhone 15 128GB",
+      "price_usd": "610",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "yeslamo ya kbir",
+   "expected": {
+    "accept_intents": [
+     "acknowledge"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-reference-1",
+   "language": "arabizi",
+   "type": "reference",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "tene wa7ad 2addeh wazno?",
+   "expected": {
+    "accept_intents": [
+     "ask_offers"
+    ],
+    "changes": [],
+    "accept_references": [
+     [
+      "o2"
+     ]
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-reference-3",
+   "language": "arabizi",
+   "type": "reference",
+   "category": "tablet",
+   "state": {
+    "list": {
+     "subject": "tablet",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy Tab S9 FE 128GB",
+      "price_usd": "365",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Apple iPad 11th gen 128GB",
+      "price_usd": "395",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Lenovo Tab P12 128GB",
+      "price_usd": "270",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "tayyeb ekhedt l 2arar, rah ekhod l awwal",
+   "expected": {
+    "accept_intents": [
+     "choose"
+    ],
+    "changes": [
+     {
+      "field": "chosen",
+      "op": "set",
+      "value": "o1",
+      "quote": "rah ekhod l awwal"
+     }
+    ],
+    "accept_references": [
+     [
+      "o1"
+     ]
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-rejection-3",
+   "language": "arabizi",
+   "type": "rejection",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "ma 3ajabouni l tlete, jeble gheiron",
+   "expected": {
+    "accept_intents": [
+     "feedback",
+     "show_options"
+    ],
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "quote": "ma 3ajabouni l tlete"
+     },
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "quote": "ma 3ajabouni l tlete"
+     },
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o3",
+       "scope": "listing"
+      },
+      "quote": "ma 3ajabouni l tlete"
+     }
+    ],
+    "accept_references": [
+     [
+      "o1",
+      "o2",
+      "o3"
+     ]
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      {
+       "offer": "o3",
+       "scope": "listing"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "AZ-rejection-4",
+   "language": "arabizi",
+   "type": "rejection",
+   "category": "phone",
+   "state": {
+    "list": {
+     "subject": "phone",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Samsung Galaxy A56 5G 256GB",
+      "price_usd": "345",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "Xiaomi Redmi Note 14 Pro 256GB",
+      "price_usd": "289",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Apple iPhone 15 128GB",
+      "price_usd": "610",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "l Samsung 7elo bas badde shi b screen azghar",
+   "expected": {
+    "accept_intents": [
+     "feedback"
+    ],
+    "changes": [
+     {
+      "field": "liked",
+      "op": "add",
+      "value": "o1",
+      "quote": "l Samsung 7elo"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "smaller screen",
+      "quote": "screen azghar"
+     }
+    ],
+    "accept_references": [
+     [
+      "o1"
+     ]
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-undo-1",
+   "language": "arabizi",
+   "type": "undo",
+   "category": "headphones",
+   "state": {
+    "list": {
+     "subject": "headphones",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [
+      {
+       "offer": "o3",
+       "scope": "listing"
+      }
+     ],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Sony WH-CH720N",
+      "price_usd": "110",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "JBL Tune 770NC",
+      "price_usd": "95",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "Samsung Galaxy Buds3",
+      "price_usd": "120",
+      "condition": "new",
+      "state": "rejected"
+     }
+    ],
+    "messages": []
+   },
+   "message": "ghlotet, rajje3 l Buds 3al list",
+   "expected": {
+    "accept_intents": [
+     "feedback"
+    ],
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "remove",
+      "value": {
+       "offer": "o3",
+       "scope": "listing"
+      },
+      "quote": "rajje3 l Buds 3al list"
+     }
+    ],
+    "accept_references": [
+     [
+      "o3"
+     ]
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-off_topic-1",
+   "language": "arabizi",
+   "type": "off_topic",
+   "category": "laptop",
+   "state": {
+    "list": {
+     "subject": "laptop",
+     "exact_model": null,
+     "use": [],
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "requirements": [],
+     "preferences": [],
+     "order": null,
+     "rejected": [],
+     "liked": [],
+     "chosen": null,
+     "language": "arabizi",
+     "pending": null,
+     "sources": {}
+    },
+    "offers": [
+     {
+      "id": "o1",
+      "number": 1,
+      "title": "Lenovo IdeaPad Slim 5 16GB 512GB",
+      "price_usd": "690",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "title": "ASUS Vivobook 15 16GB 512GB",
+      "price_usd": "575",
+      "condition": "new",
+      "state": "current"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "title": "HP Victus 15 RTX 4050 16GB",
+      "price_usd": "880",
+      "condition": "new",
+      "state": "current"
+     }
+    ],
+    "messages": []
+   },
+   "message": "esma3 ma3ak nekte 7elwe?",
+   "expected": {
+    "accept_intents": [
+     "out_of_scope"
+    ],
+    "changes": [],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  },
+  {
+   "id": "AZ-category_need-1",
+   "language": "arabizi",
+   "type": "category_need",
+   "category": "laptop",
+   "state": null,
+   "message": "ekhte bada computer ma7moul lal tebb, yehmel battariyye tawile",
+   "expected": {
+    "accept_intents": [
+     "need"
+    ],
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "laptop",
+      "quote": "computer ma7moul"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "medical studies",
+      "quote": "lal tebb"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "long battery",
+      "quote": "battariyye tawile"
+     }
+    ],
+    "accept_references": [
+     []
+    ],
+    "question": null,
+    "language": "arabizi",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   }
+  }
+ ]
+}
