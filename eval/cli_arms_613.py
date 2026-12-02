@@ -274,7 +274,8 @@ class Codex:
                 if what == 'agent_message':
                     answer.append(str(item.get('text') or ''))
                 elif what == 'web_search':
-                    r.searches += 1
+                    # Opening and searching within a page are web_search items too; only real searches count.
+                    r.searches += (item.get('action') or {}).get('type', 'search') == 'search'
                     r.events.append({k: item.get(k) for k in ('type', 'query', 'action', 'results') if item.get(k)})
                 elif what in ('command_execution', 'file_change', 'mcp_tool_call', 'collab_tool_call'):
                     r.events.append(dict(type=what))
@@ -396,7 +397,13 @@ class Claude:
         bad = []
         if set(e.get('tools') or []) != set(self.tools):
             bad.append('tools ' + ','.join(sorted(e.get('tools') or ['none'])))
-        bad += [k for k in ('mcp_servers', 'plugins', 'skills') if e.get(k)]
+        bad += [k for k in ('mcp_servers', 'skills', 'slash_commands') if e.get(k)]
+        # The app lists its own built-in plugins even with everything off; any other plugin is a fault.
+        own = [p for p in e.get('plugins') or [] if isinstance(p, dict) and p.get('path') == 'builtin'
+               and str(p.get('source')).endswith('@builtin')]
+        if len(own) != len(e.get('plugins') or []):
+            bad.append('plugins')
+        r.notes += ['built-in plugins: ' + ', '.join(sorted(str(p.get('name')) for p in own))] if own else []
         if e.get('apiKeySource') not in (None, 'none'):
             bad.append('an API key is in use')
         if e.get('model') != arm.model:

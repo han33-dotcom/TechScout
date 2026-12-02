@@ -199,6 +199,17 @@ class Apps(Base):
             e = dict(type='item.completed', item=dict(type=what))
             self.assertEqual(self.send('codex', codex(extra=[e])).status, 'setup', what)
 
+    def test_built_in_plugins_are_noted_and_others_refused(self):
+        own = dict(name='cc-plugin-privacy', path='builtin', source='cc-plugin-privacy@builtin')
+        r = self.send('claude', claude(init=dict(plugins=[own])))
+        self.assertEqual((r.status, r.notes), ('ok', ['built-in plugins: cc-plugin-privacy']))
+        for p in (dict(own, path='C:/x'), dict(own, source='x@market')):
+            self.assertEqual(self.send('claude', claude(init=dict(plugins=[own, p]))).status, 'setup')
+
+    def test_opening_a_page_is_not_a_search(self):
+        e = dict(type='item.completed', item=dict(type='web_search', query='', action=dict(type='open_page')))
+        self.assertEqual(self.send('codex', codex(extra=[e])).searches, 1)
+
     def test_no_init_event_is_a_setup_fault(self):
         step = claude()
         step['events'] = step['events'][1:]

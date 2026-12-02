@@ -156,9 +156,30 @@ def name_tokens(label: str) -> tuple[frozenset, frozenset]:
 def same_product(a, b) -> bool:
     if a[0] and b[0]:
         shared = a[1] & b[1]
-        return (a[0] <= b[0] or b[0] <= a[0]) and 2 * len(shared) >= min(len(a[1]), len(b[1])) + (len(a[1]) > 1 < len(b[1]))
+        if not (a[0] <= b[0] or b[0] <= a[0]):
+            return False
+        if any(re.search(r'[^\W\d]', t) and len(t) > 2 for t in a[0] & b[0]):
+            return True            # a shared model code such as "m330"
+        return 2 * len(shared) >= min(len(a[1]), len(b[1])) + (len(a[1]) > 1 < len(b[1]))
     small, large = sorted((a[1], b[1]), key=len)
     return bool(small) and 2 * len(small & large) >= len(small) + (len(small) > 1)
+
+
+def _seller(words: str, url: str) -> bool:
+    """A link whose words are the shop's own name."""
+    short = re.sub(r'\W', '', words.casefold())
+    return bool(short) and short in re.sub(r'\W', '', urlsplit(url).netloc)
+
+
+def _cell(cells: list[str]) -> str:
+    """The cell of a row that names the product: one linked to a product, then one with a model number, then the first."""
+    for c in cells:
+        for m in LINK.finditer(c):
+            if m.group(2) and product_link(m.group(2)) and m.group(1) and not _seller(m.group(1), m.group(2)):
+                return _clean(m.group(1))
+    plain = [_clean(without_links(c)) for c in cells]
+    coded = [c for c in plain if not MONEY.search(c) and any(re.search(r'[^\W\d]', t) for t in name_tokens(c)[0])]
+    return (coded or [c for c in plain if c])[0] if any(plain) else ''
 
 
 def _clean(label: str) -> str:
@@ -207,7 +228,7 @@ def options(reply: str) -> list[str]:
                     if MONEY.search(cell) or any(product_link(m.group(2) or m.group(3)) for m in LINK.finditer(cell)):
                         add(_clean(without_links(name)))
             elif MONEY.search(line) or links:
-                add(_clean(without_links(cells[0])) or _clean(without_links(cells[min(1, len(cells) - 1)])))
+                add(_cell(cells))
             continue
         header = []
         # Links become their words, so that a name inside a link is read as a name.
@@ -227,11 +248,12 @@ def options(reply: str) -> list[str]:
         marks.sort()
         field, head = bool(FIELD.match(_clean(text) + ' ')), bool(ITEM.match(line)) and not FIELD.match(_clean(text) + ' ')
         if head and not marks:
-            current = _clean(text)
+            if not (re.search(r':\*\*|\*\*:', line) and not name_tokens(text)[0]):
+                current = _clean(text)
             continue
         if not marks:
             if re.fullmatch(r'\s*\*\*[^*]+\*\*:?\s*', line) and not field:
-                current = _clean(text)
+                current = '' if ':' in line and not name_tokens(text)[0] else _clean(text)
             continue
         before, named, ahead = 0, '', False
         for n, (start, end, kind, url, words) in enumerate(marks):
@@ -239,7 +261,7 @@ def options(reply: str) -> list[str]:
                 continue
             piece = text[before:start]
             label = ''
-            if kind == 'link' and name_tokens(words)[0]:
+            if kind == 'link' and name_tokens(words)[0] and not _seller(words, url):
                 label = _clean(words)
             elif not field and re.search(r'[^\W\d]{2}', piece) and not (named and SELLER.match(_own_label(piece))):
                 label = _own_label(piece)
