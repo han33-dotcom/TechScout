@@ -232,7 +232,9 @@ class StorageTests(unittest.TestCase):
                       dict(subject='fridge'), dict(hacked=True), dict(rejected=[{'offer': 'x', 'scope': 'listing'}]),
                       dict(pending=dict(id='q1', kind='soft', turn=1, change=dict(field='max_usd', value='9'),
                                         previous=None)),
-                      dict(sources={'max_usd': {'turn': 1, 'quote': 'x' * 400}})):
+                      dict(sources={'max_usd': {'turn': 1, 'quote': 'x' * 400}}),
+                      dict(pending=dict(id='q1', kind='check_max', turn=1, change=dict(field='max_usd', value='500'),
+                                        previous=dict(value='lots', source=None)))):
             with self.assertRaises(BriefError, msg=str(patch)):
                 Brief.from_dict({**good, **patch})
 

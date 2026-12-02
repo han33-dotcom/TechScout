@@ -327,6 +327,16 @@ def _validate_question(q: Question) -> None:
         raise BriefError('bad question id or kind')
     if not isinstance(q.turn, int) or q.turn < 0:
         raise BriefError('bad question turn')
+    p = q.previous
+    if p is not None:
+        source = p.get('source') if isinstance(p, dict) else None
+        if (q.kind != 'check_max' or set(p) - {'value', 'source'}
+                or not (p.get('value') is None or (isinstance(p['value'], str) and _money(p['value']) is not None
+                                                  and ',' not in p['value']))
+                or not (source is None or (isinstance(source, dict) and set(source) == {'turn', 'quote'}
+                                           and isinstance(source['turn'], int) and isinstance(source['quote'], str)
+                                           and len(source['quote']) <= MAX_QUOTE))):
+            raise BriefError('bad previous value')
     c = q.change
     if q.kind in ('use', 'budget', 'budget_usd', 'clarify'):
         if c is not None:
