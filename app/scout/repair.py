@@ -1,11 +1,10 @@
 """Repair agent for catalogue health alerts (#311).
 
 When the daily catalogue job posts an alert on the ``catalogue-health`` issue (#318), this agent reads
-the failing shop's errors and counts from the catalogue database, its entry in
-``config/scout-shops.json`` and a few of its pages, and asks the model for a diagnosis. A registry
-change that passes the code checks becomes a pull request with an offline fixture test, for a person
-to review. Anything else (a code problem in the catalogue reader, a transient failure, too little
-evidence) becomes a diagnosis comment on the alert issue. Nothing is ever merged here.
+the failing shop's errors and counts from the catalogue database, its entry in the shop directory
+and a few of its pages, and asks the model for a diagnosis. A directory change that passes the code
+checks becomes a comment with the Shop decision inputs a team member runs. Anything else (a code problem in the catalogue reader, a transient failure, too little
+evidence) becomes a diagnosis comment on the alert issue. The directory is never changed here.
 Design, budget and review: ``docs/catalog-repair.md``.
 
 Commands::
@@ -13,7 +12,7 @@ Commands::
     python -m app.scout.repair scan --since 2026-11-30T01:00:00Z     alerts posted on the issue since then
     python -m app.scout.repair comment --id 1234567890               one alert comment (issue_comment)
     python -m app.scout.repair alert --line '{"shop_id": ...}'       one alert by hand
-    add --dry-run to diagnose without a branch, pull request or comment
+    add --dry-run to diagnose without a comment
 
 The model proposes; code decides:
 
@@ -42,9 +41,7 @@ import math
 import os
 from pathlib import Path
 import re
-import subprocess
 import sys
-import tempfile
 import time
 from typing import Callable, Literal
 import urllib.error
@@ -62,10 +59,6 @@ from app.scout.catalog_store import (ENV as CATALOG_ENV, NOT_IN_REPORT, CatalogS
 from app.scout.pages import jsonld_products, offers_of, parse_html
 from app.scout.web import LEDGER_CODES, FetchError, SafeWeb, same_site
 
-ROOT = Path(__file__).resolve().parents[2]
-REGISTRY = Path('config') / 'scout-shops.json'
-FIXTURES = Path('tests') / 'fixtures' / 'registry-repairs'
-FIXTURE_TEST = 'tests.test_scout_registry_repairs'
 ALERT_AUTHOR = 'github-actions[bot]'
 ALERT_PREFIX = 'Catalogue health alert:'
 REPAIR_PREFIX = 'Catalogue repair:'
@@ -99,7 +92,6 @@ READ_SECONDS = 60         # time bound booked per shop request (as the catalogue
 EXCERPT = 1200            # characters of page text shown to the model per page
 DATA_LIMIT = 20_000       # bytes of JSON data per model call
 HISTORY_DAYS = 7
-REJECTED_DAYS = 7         # a repair a person closed unmerged is not proposed again for a week
 # Shops that refuse only this runner (docs/catalog-repair.md, "Shops that refuse only GitHub"). A shop whose
 # catalogue read succeeded this recently and that now refuses the repair's reads is never disabled.
 RECENT_OK_DAYS = 14
@@ -124,8 +116,6 @@ UNREPORTED_REASON = ('the refresh was killed or cut short before this shop wrote
 RUNNER_REFUSAL = 'refused_from_runner'   # the outcome action of that case
 SHOP_ID = re.compile(r'^[a-z0-9][a-z0-9_-]{0,79}$')
 RUN_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9-]{0,39}$')
-DETECT_MARKERS = ('cdn.shopify.com', 'mage/', 'magento', 'woocommerce')   # what shops.detect looks for
-PUBLIC_TEST_ADDRESS = '93.184.216.34'
 
 
 class AlertError(ValueError):
@@ -152,14 +142,6 @@ class Alert:
     def line(self) -> str:
         return json.dumps(dict(shop_id=self.shop_id, check=self.check, value=self.value, run_id=self.run_id),
                           ensure_ascii=False)
-
-    @property
-    def slug(self) -> str:
-        return f'{self.shop_id}-{self.check}-{self.run_id or "norun"}'
-
-    @property
-    def branch(self) -> str:
-        return f'repair/{self.slug}'
 
     def marker(self) -> str:
         key = json.dumps(dict(shop_id=self.shop_id, check=self.check, run_id=self.run_id), sort_keys=True)
@@ -206,7 +188,7 @@ def alert_from_comment(body: str, author: str | None, url: str | None = None) ->
 
 # ---- GitHub -----------------------------------------------------------------------------------------
 class RepairGitHub(GitHub):
-    """The issue and pull-request calls of the repair job. There is deliberately no merge call."""
+    """The issue calls of the repair job. There is deliberately no pull request or merge call."""
 
     @staticmethod
     def _comment(c: dict) -> dict:
@@ -230,32 +212,6 @@ class RepairGitHub(GitHub):
     def get_comment(self, comment_id: int) -> dict:
         return self._comment(self._call('GET', f'/repos/{self.repo}/issues/comments/{int(comment_id)}'))
 
-    @staticmethod
-    def _pull(p: dict) -> dict:
-        return dict(number=p.get('number'), head=(p.get('head') or {}).get('ref') or '', state=p.get('state'),
-                    url=p.get('html_url'), merged=bool(p.get('merged_at')), closed_at=p.get('closed_at'))
-
-    def pulls(self) -> list[dict]:
-        out = []
-        for page in (1, 2, 3):
-            q = urllib.parse.urlencode(dict(state='all', per_page=100, page=page, sort='created', direction='desc'))
-            batch = self._call('GET', f'/repos/{self.repo}/pulls?{q}')
-            out += [self._pull(p) for p in batch]
-            if len(batch) < 100:
-                break
-        return out
-
-    def pulls_from(self, branch: str) -> list[dict]:
-        """Every pull request, open or closed, whose head is this repository's ``branch``."""
-        owner = self.repo.split('/', 1)[0]
-        q = urllib.parse.urlencode(dict(state='all', head=f'{owner}:{branch}', per_page=10))
-        return [self._pull(p) for p in self._call('GET', f'/repos/{self.repo}/pulls?{q}')]
-
-    def create_pull(self, *, title: str, body: str, head: str, base: str) -> dict:
-        pr = self._call('POST', f'/repos/{self.repo}/pulls',
-                        dict(title=title, body=body, head=head, base=base, draft=False, maintainer_can_modify=True))
-        return dict(number=pr['number'], url=pr['html_url'])
-
 
 def github_from_env() -> RepairGitHub | None:
     token, repo = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
@@ -263,23 +219,7 @@ def github_from_env() -> RepairGitHub | None:
 
 
 def already_handled(alert: Alert, github, issue: int | None, *, now: datetime) -> str | None:
-    """Why this alert needs no new work: a PR for it, an open repair of the same shop and check, one a
-    person rejected (closed unmerged) in the last REJECTED_DAYS, or a repair comment already on the issue.
-    None when it is new. A pushed repair branch with no pull request is not a reason to skip: an attempt
-    pushed it and then could not open the pull request, so ``Repairer.recover_branch`` deletes it and the
-    repair runs again."""
-    prefix = f'repair/{alert.shop_id}-{alert.check}-'
-    for pr in github.pulls():
-        if pr['head'] == alert.branch:
-            return f"pull request #{pr['number']} already handles this alert"
-        if not pr['head'].startswith(prefix):
-            continue
-        if pr['state'] == 'open':
-            return f"open pull request #{pr['number']} already repairs this shop's {alert.check}"
-        closed = parse_time(pr.get('closed_at'))
-        if not pr.get('merged') and closed and now - closed < timedelta(days=REJECTED_DAYS):
-            return (f"pull request #{pr['number']} for this shop's {alert.check} was closed unmerged on "
-                    f'{closed:%Y-%m-%d}; not proposed again for {REJECTED_DAYS} days')
+    """Why this alert needs no new work: a repair comment for it is already on the issue. None when it is new."""
     if issue is not None:
         marker = alert.marker()
         for c in github.comment_records(issue, since=now - timedelta(days=30)):
@@ -373,7 +313,7 @@ def call_reservation(provider) -> Decimal | None:
 # ---- reading the shop --------------------------------------------------------------------------------
 @dataclass
 class Evidence:
-    """What this repair run read: the detection probes (kept, reduced, for the fixture) and the pages."""
+    """What this repair run read: the detection probes (their answer codes, no bodies) and the pages."""
     origin: str
     robots: dict | None = None
     robots_rules: object | None = None
@@ -399,28 +339,6 @@ def _path(url: str) -> str:
     return (parts.path or '/') + (f'?{parts.query}' if parts.query else '')
 
 
-def reduce_body(path: str, content_type: str, body: bytes) -> str:
-    """Only what ``shops.detect`` reads from a probe answer, so a fixture holds no retailer page text."""
-    if path.startswith('/meta.json') or path.startswith('/wp-json/'):
-        try:
-            data = json.loads(body)
-        except ValueError:
-            return ''
-        if path.startswith('/meta.json'):
-            if not isinstance(data, dict):
-                return 'null'
-            return json.dumps({k: data[k] if data[k] is None or isinstance(data[k], bool) else str(data[k])[:80]
-                               for k in ('myshopify_domain', 'country', 'city', 'currency', 'name') if k in data},
-                              ensure_ascii=False)
-        if not isinstance(data, list):
-            return 'null'
-        first = data[0] if data and isinstance(data[0], dict) else None
-        return json.dumps([] if not data else
-                          [{'prices': {'currency_code': ((first or {}).get('prices') or {}).get('currency_code')}}])
-    text = body.decode('utf-8', 'replace').lower()
-    return '<html><body>' + ' '.join(m for m in DETECT_MARKERS if m in text) + '</body></html>'
-
-
 def _logged_status(web: SafeWeb, before: int, path: str) -> dict:
     """``{'status': n}`` for the HTTP status of the last request SafeWeb sent since log entry ``before``,
     or ``{}`` when it sent none or got no status. A robots.txt request made on the way to another page is
@@ -431,7 +349,7 @@ def _logged_status(web: SafeWeb, before: int, path: str) -> dict:
 
 
 class RecordingWeb:
-    """The two SafeWeb calls ``shops.detect`` makes, recording each answer for the evidence and fixture.
+    """The two SafeWeb calls ``shops.detect`` makes, recording each answer for the evidence.
     A refused read keeps its HTTP status next to its code, so a 403 or 429 is told apart from a 404."""
 
     def __init__(self, web: SafeWeb, evidence: Evidence, after: Callable[[], None] = lambda: None):
@@ -463,8 +381,7 @@ class RecordingWeb:
             raise
         finally:
             self.after()
-        self.evidence.responses.append(dict(path=path, status=page.status, content_type=page.content_type,
-                                            body=reduce_body(path, page.content_type, page.body)))
+        self.evidence.responses.append(dict(path=path, status=page.status, content_type=page.content_type))
         return page
 
 
@@ -743,7 +660,7 @@ class RepairStep(BaseModel):
 
 
 PROMPT = f"""You are TechScout's catalogue repair agent. Every night a job reads the catalogue of each
-Lebanese electronics shop listed in config/scout-shops.json. A health check raised an alert for one
+Lebanese electronics shop listed in the shop directory. A health check raised an alert for one
 shop. Diagnose the cause and, only when the evidence supports it, propose a small change to that shop's
 registry entry. Code checks every proposal and a person reviews it; nothing is merged automatically.
 
@@ -939,52 +856,17 @@ def validate_changes(entry: dict, changes: list[Change], evidence: Evidence, ale
     return out, problems
 
 
-def _shop_line(lines: list[str], shop_id: str) -> int:
-    pattern = re.compile(r'^\s*\{"shop_id": ' + re.escape(json.dumps(shop_id)) + r'[,}]')
-    found = [i for i, line in enumerate(lines) if pattern.match(line)]
-    if len(found) != 1:
-        raise RepairError("the shop's registry line was not found exactly once")
-    return found[0]
-
-
-def apply_changes(text: str, shop_id: str, changes: dict) -> str:
-    """Rewrite only the shop's own line of config/scout-shops.json (one shop per line), keeping its key
-    order, separators and line ending; then check the whole file still loads and nothing else moved."""
-    lines = text.splitlines(keepends=True)
-    i = _shop_line(lines, shop_id)
-    line = lines[i]
-    stripped = line.rstrip('\r\n')
-    ending = line[len(stripped):]
-    indent = stripped[:len(stripped) - len(stripped.lstrip())]
-    body = stripped.strip()
-    comma = body.endswith(',')
-    entry = json.loads(body[:-1] if comma else body)
-    for name, value in changes.items():
-        if value is None:
-            entry.pop(name, None)
-        else:
-            entry[name] = value
-    lines[i] = indent + json.dumps(entry, ensure_ascii=False) + (',' if comma else '') + ending
-    new = ''.join(lines)
-    before, after = json.loads(text), json.loads(new)
-    if {k: v for k, v in before.items() if k != 'shops'} != {k: v for k, v in after.items() if k != 'shops'}:
-        raise RepairError('the registry header changed')
-    if [s for s in before['shops'] if s.get('shop_id') != shop_id] != \
-            [s for s in after['shops'] if s.get('shop_id') != shop_id]:
-        raise RepairError('another registry entry changed')
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / 'scout-shops.json'
-        path.write_bytes(new.encode('utf-8'))
-        try:
-            shop_dir.load(path)
-        except (ValueError, TypeError) as exc:
-            raise RepairError(f'the patched registry does not load: {exc}') from None
-    return new
+def check_entry(entry: dict, changes: dict) -> None:
+    """The changed entry must still meet the directory's own rules (``shops.check``)."""
+    try:
+        shop_dir.check(shop_dir.from_row({k: v for k, v in (entry | changes).items() if v is not None}))
+    except (ValueError, TypeError) as exc:
+        raise RepairError(f'the changed directory entry is not valid: {exc}') from None
 
 
 def database_fix_text(alert: Alert, changes: dict) -> str:
-    """With the shop directory in the catalogue database (#556) a registry fix is not a pull request: the
-    comment names the Shop decision workflow inputs a team member runs to apply it."""
+    """The shop directory is in the catalogue database (#556): the comment names the Shop decision workflow
+    inputs a team member runs to apply the fix."""
     fields = {k: v for k, v in changes.items() if k != 'enabled'}
     steps = []
     if fields:
@@ -995,104 +877,11 @@ def database_fix_text(alert: Alert, changes: dict) -> str:
             'so a team member applies it with the Shop decision workflow: ' + '; then '.join(steps))
 
 
-# ---- the offline fixture -----------------------------------------------------------------------------
-def build_fixture(alert: Alert, entry: dict, changes: dict, evidence: Evidence) -> dict:
-    """The reduced capture of this run's detection reads and the registry fields the fix sets. The test
-    module replays the capture offline and checks the registry still agrees with it."""
-    detected = evidence.detected or {}
-    return dict(
-        alert=json.loads(alert.line()), shop_id=alert.shop_id, origin=entry['origin'], captured_at=evidence.read_at,
-        change={k: [entry.get(k, DEFAULTS.get(k)), v] for k, v in changes.items()},
-        expect={k: v for k, v in changes.items() if k != 'notes'},
-        detected={k: detected[k] for k in ('platform', 'robots', 'hint', 'error') if k in detected},
-        robots=evidence.robots, responses=evidence.responses)
-
-
-def _error_response(code: str):
-    import httpx2
-    if code == 'HTTP_4XX':
-        return httpx2.Response(404, text='not found')
-    if code == 'BOT_CHALLENGE':
-        return httpx2.Response(202, text='<html></html>', headers={'content-type': 'text/html'})
-    return httpx2.Response(503, text='unavailable')
-
-
-def replay_web(fixture: dict) -> SafeWeb:
-    """A SafeWeb that answers from a fixture's reduced capture, offline."""
-    import httpx2
-    robots = fixture.get('robots') or {}
-    answers = {r['path']: r for r in fixture.get('responses') or []}
-
-    def handler(request):
-        path = _path(str(request.url))
-        if path == '/robots.txt':
-            if 'error' in robots:
-                return _error_response(robots['error'])
-            if robots.get('disallow_all'):
-                return _error_response('BOT_CHALLENGE')
-            text = 'User-agent: *\n' + ''.join(f"{'Allow' if allow else 'Disallow'}: {pattern}\n"
-                                               for allow, pattern in robots.get('rules') or [])
-            if robots.get('crawl_delay'):
-                text += f"Crawl-delay: {robots['crawl_delay']}\n"
-            return httpx2.Response(200, text=text)
-        answer = answers.get(path)
-        if answer is None:
-            return httpx2.Response(404, text='not found')
-        if 'error' in answer:
-            return _error_response(answer['error'])
-        return httpx2.Response(answer['status'], text=answer['body'],
-                               headers={'content-type': answer.get('content_type') or 'application/octet-stream'})
-    return SafeWeb(transport=httpx2.MockTransport(handler), resolver=lambda h, p: [PUBLIC_TEST_ADDRESS],
-                   sleep=lambda s: None, min_interval_s=0)
-
-
-def replay_detect(fixture: dict) -> dict:
-    return shop_dir.detect(replay_web(fixture), fixture['origin'])
-
-
-def check_fixture(fixture: dict, shops: list) -> list[str]:
-    """Problems between a repair fixture and the registry; empty when they agree."""
-    shop = next((s for s in shops if s.shop_id == fixture['shop_id']), None)
-    if shop is None:
-        return ['the shop is not in the registry']
-    problems = []
-    if shop.origin != fixture['origin']:
-        problems.append('the shop origin differs from the capture')
-    for name, value in (fixture.get('expect') or {}).items():
-        if getattr(shop, name, None) != value:
-            problems.append(f'{name} is {getattr(shop, name, None)!r} in the registry, the repair set {value!r}')
-    detected = replay_detect(fixture).get('platform')
-    if detected != (fixture.get('detected') or {}).get('platform'):
-        problems.append(f"replayed detection gives {detected}, the capture recorded "
-                        f"{(fixture.get('detected') or {}).get('platform')}")
-    expect = fixture.get('expect') or {}
-    if 'platform' in expect and expect['platform'] != detected:
-        problems.append('the repaired platform is not the detected one')
-    if expect.get('enabled') is False and not shop.notes.strip():
-        problems.append('a disabled shop needs notes with the reason')
-    web = replay_web(fixture)
-    for name in ('feed_url', 'search_url'):
-        if expect.get(name):
-            probe = expect[name].replace('{q}', 'test')
-            try:
-                allowed = web.robots_for(probe).allows(probe)
-            except FetchError:
-                allowed = False
-            if not allowed:
-                problems.append(f'{name} is not allowed by the captured robots.txt')
-    return problems
-
-
-def load_fixtures(root: Path = ROOT) -> list[tuple[Path, dict]]:
-    folder = Path(root) / FIXTURES
-    return [(p, json.loads(p.read_text(encoding='utf-8'))) for p in sorted(folder.glob('*.json'))]
-
-
 # ---- outcomes and their GitHub text ------------------------------------------------------------------
 @dataclass
 class Outcome:
     alert: Alert
-    status: str            # pr_opened, commented, dry_run, skipped, budget_denied, model_failed, failed
+    status: str            # commented, dry_run, skipped, budget_denied, model_failed, failed
     reason: str = ''
     url: str | None = None
     action: str | None = None
@@ -1149,92 +938,44 @@ def _quote(text: str) -> str:
     return '\n'.join('> ' + line for line in (text or 'No diagnosis.').split('\n'))
 
 
-def pr_text(alert: Alert, entry: dict, changes: dict, step: RepairStep, evidence: Evidence, calls: list[dict],
-            job: str | None, tests: str, fixture: Path, issue: int | None = None) -> tuple[str, str]:
-    origin = entry['origin']
-    what = 'disable' if changes.get('enabled') is False else 'update'
-    title = f"Catalogue repair: {what} {alert.shop_id} registry entry after {alert.check} alert"
-    where = f'the catalogue-health issue (#{issue})' if issue else 'the catalogue-health issue'
-    source = (f'on {where}' if alert.source == 'issue'
-              else f'given by hand (manual dispatch); it was not found on {where}')
-    if alert.comment_url and str(alert.comment_url).startswith('https://github.com/'):
-        source += f' ([alert comment]({alert.comment_url}))'
-    rows = ['| Field | Before | After |', '| --- | --- | --- |']
-    for name, value in changes.items():
-        before = entry.get(name, DEFAULTS.get(name))
-        cells = [clean_text(json.dumps(v, ensure_ascii=False), 300).replace('|', '/') for v in (before, value)]
-        rows.append(f'| `{name}` | `{cells[0]}` | `{cells[1]}` |')
-    body = '\n'.join([
-        '## Task', '',
-        f'Repair of the `{alert.shop_id}` registry entry after the `{alert.check}` catalogue health alert '
-        f'of run `{alert.run_id or "none"}`, posted {source}. Related to #311.', '',
-        '```json', alert.line(), '```', '',
-        '## Diagnosis', '', _quote(clean_text(step.diagnosis, 1200, origin)), '',
-        '## Changes', '', *rows, '',
-        f'- `config/scout-shops.json`: only the `{alert.shop_id}` line changes.',
-        f'- `{fixture.as_posix()}`: the reduced capture of this run\'s detection reads (robots.txt rules, the '
-        'fields detection reads from each probe; no page text), replayed offline by the test.', '',
-        f'## Evidence (read through SafeWeb at {evidence.read_at})', '',
-        *_evidence_lines(evidence, step.evidence, origin), '',
-        '## Verification', '',
-        f'- `python -m unittest {FIXTURE_TEST} -v`: {tests}',
-        '- The patched directory loads (`app.scout.shops.load`); every other entry and the header are unchanged.',
-        '- Code checks: allowed fields only, platform equal to this run\'s detection, URLs on the shop\'s own '
-        'site and allowed by robots.txt.', '',
-        '## Review', '',
-        'Opened by the catalogue repair job (`app/scout/repair.py`, #311); it never merges. Check the '
-        'evidence against the shop before merging, or close this pull request to reject the change.',
-        _spend_line(calls, job), '',
-        alert.marker(), ''])
-    return title, body
-
-
 def comment_text(alert: Alert, entry: dict, step: RepairStep | None, evidence: Evidence, calls: list[dict],
-                 job: str | None, why: str) -> str:
+                 job: str | None, why: str, changes: dict | None = None) -> str:
     origin = entry['origin']
-    parts = [f'{REPAIR_PREFIX} no registry change for `{alert.shop_id}` after the `{alert.check}` alert of run '
-             f'`{alert.run_id or "none"}`.', '']
+    parts = [f'{REPAIR_PREFIX} diagnosis of `{alert.shop_id}` after the `{alert.check}` alert of run '
+             f'`{alert.run_id or "none"}`' + ('.' if alert.source == 'issue' else ', given by hand (manual '
+                                              'dispatch); it was not found on the catalogue-health issue.'), '']
     if step is not None:
         parts += ['**Diagnosis**', '', _quote(clean_text(step.diagnosis, 1200, origin)), '']
         if step.action == 'adapter_issue' and step.adapter_note:
             note = clean_text(step.adapter_note, 2500, origin)
             parts += ['**Suggested catalogue reader change** (for the owners of `app/scout/catalog_refresh.py` '
                       'and `app/scout/storefronts.py`; text only, not applied):', '', '```text', note, '```', '']
-    parts += [f'**Why no pull request:** {why}', '', '**Evidence read in this repair**', '',
+    if changes:
+        parts += ['| Field | Before | After |', '| --- | --- | --- |']
+        for name, value in changes.items():
+            before, after = (clean_text(json.dumps(v, ensure_ascii=False), 300).replace('|', '/')
+                             for v in (entry.get(name, DEFAULTS.get(name)), value))
+            parts.append(f'| `{name}` | `{before}` | `{after}` |')
+        parts.append('')
+    parts += [f'**Outcome:** {why}', '', '**Evidence read in this repair**', '',
               *_evidence_lines(evidence, step.evidence if step else [], origin), '',
               _spend_line(calls, job), '', alert.marker(), '']
     return '\n'.join(parts)
 
 
 # ---- the repair job ----------------------------------------------------------------------------------
-def git_runner(root: Path) -> Callable[..., str]:
-    def run(*args: str) -> str:
-        done = subprocess.run(['git', *args], cwd=root, capture_output=True, text=True, timeout=120)
-        if done.returncode != 0:
-            raise RepairError(f'git {args[0]} failed')
-        return done.stdout
-    return run
-
-
-def fixture_test_runner(root: Path) -> Callable[[], tuple[bool, str]]:
-    def run() -> tuple[bool, str]:
-        done = subprocess.run([sys.executable, '-m', 'unittest', FIXTURE_TEST, '-v'], cwd=root,
-                              capture_output=True, text=True, timeout=600)
-        tail = [line for line in done.stderr.splitlines() if line.startswith(('Ran ', 'OK', 'FAILED'))]
-        return done.returncode == 0, ' '.join(tail) or f'exit {done.returncode}'
-    return run
-
-
 def default_web(booker) -> SafeWeb:
     return SafeWeb(min_interval_s=1.0, per_host_cap=MAX_PAGES, run_cap=MAX_PAGES, booker=booker)
 
 
+def load_directory() -> list[dict]:
+    return json.loads(shop_dir.directory_file().read_text(encoding='utf-8'))['shops']
+
+
 @dataclass
 class Repairer:
-    root: Path = ROOT
     github: object | None = None
-    git: Callable[..., str] | None = None
-    run_tests: Callable[[], tuple[bool, str]] | None = None
+    directory: Callable[[], list[dict]] = load_directory   # the shop directory's entries; tests pass their own
     provider_factory: Callable[[], object] = make_provider
     ledger_factory: Callable[[], object] | None = None
     store: CatalogStore | None = None
@@ -1250,16 +991,8 @@ class Repairer:
         from app.accounting import Ledger
         return Ledger.configured()
 
-    def registry(self) -> tuple[str, list[dict]]:
-        path = self.root / REGISTRY
-        if shop_dir.source() == 'database':   # #556: the directory written from the catalogue database
-            path = shop_dir.ensure_current() / 'scout-shops.json'
-        text = path.read_bytes().decode('utf-8')
-        return text, json.loads(text)['shops']
-
-    def _entry(self, alert: Alert) -> tuple[str, dict | None]:
-        text, entries = self.registry()
-        return text, next((e for e in entries if e.get('shop_id') == alert.shop_id), None)
+    def _entry(self, alert: Alert) -> dict | None:
+        return next((e for e in self.directory() if e.get('shop_id') == alert.shop_id), None)
 
     def quick_skip(self, alert: Alert) -> Outcome | None:
         """The skips decided from the alert, the registry and the alerted run alone, with no GitHub call,
@@ -1268,9 +1001,9 @@ class Repairer:
         report line (``not in report``, #408). ``scan`` drops these before its cap."""
         if alert.shop_id is None:
             return Outcome(alert, 'skipped', 'a whole-run alert is not a shop registry problem')
-        _, entry = self._entry(alert)
+        entry = self._entry(alert)
         if entry is None:
-            return Outcome(alert, 'skipped', 'the shop is not in config/scout-shops.json')
+            return Outcome(alert, 'skipped', 'the shop is not in the shop directory')
         if entry.get('enabled', True) is False:
             return Outcome(alert, 'skipped', 'the shop is already disabled')
         if alert.check == 'run_deadline':
@@ -1286,9 +1019,9 @@ class Repairer:
         early = self.quick_skip(alert)
         if early is not None:
             return early
-        text, entry = self._entry(alert)
-        if entry is None:   # the registry changed in between
-            return Outcome(alert, 'skipped', 'the shop is not in config/scout-shops.json')
+        entry = self._entry(alert)
+        if entry is None:   # the directory changed in between
+            return Outcome(alert, 'skipped', 'the shop is not in the shop directory')
         if self.store is None and not (self.no_catalogue and self.dry_run):
             return Outcome(alert, 'skipped', 'no catalogue database: the evaluation lock state is unknown')
         if self.store is not None:
@@ -1298,39 +1031,14 @@ class Repairer:
                 return Outcome(alert, 'skipped', f'the evaluation lock could not be checked ({type(exc).__name__})')
             if lock:
                 return Outcome(alert, 'skipped', f"evaluation lock #{lock.get('issue')} is active; no repairs until it ends")
-        replaced = False
         if self.github is not None and not self.dry_run:
             why = already_handled(alert, self.github, self.issue, now=now)
             if why:
                 return Outcome(alert, 'skipped', why)
-            try:
-                why, replaced = self.recover_branch(alert)
-            except RepairError as exc:
-                return Outcome(alert, 'failed', 'an earlier attempt left the repair branch without a pull request, '
-                                                f'and it could not be deleted ({exc})')
-            if why:
-                return Outcome(alert, 'skipped', why)
-        out = self._diagnose(alert, entry, text, now)
-        if replaced:
-            out.reason = (f'{out.reason}; the repair branch an earlier attempt pushed without a pull request '
-                          'was deleted first')
-        return out
+        return self._diagnose(alert, entry, now)
 
-    def recover_branch(self, alert: Alert) -> tuple[str | None, bool]:
-        """The alert's repair branch on the remote, if any. With a pull request from it (``pulls`` lists
-        only the latest ones), the alert is handled. Without one, an earlier attempt pushed it and could
-        not open the pull request: it is this repair's own branch, so it is deleted and the repair runs
-        again. Returns a reason to skip, and whether a branch was deleted."""
-        if self.git is None or not self.git('ls-remote', '--heads', 'origin', alert.branch).strip():
-            return None, False
-        found = self.github.pulls_from(alert.branch)
-        if found:
-            return f"pull request #{found[0]['number']} already handles this alert", False
-        self.git('push', 'origin', '--delete', alert.branch)
-        return None, True
-
-    def _diagnose(self, alert: Alert, entry: dict, text: str, now: datetime) -> Outcome:
-        """Read the shop, ask the model, check its answer; then comment or open a pull request."""
+    def _diagnose(self, alert: Alert, entry: dict, now: datetime) -> Outcome:
+        """Read the shop, ask the model, check its answer; then comment."""
         try:
             provider = self.provider_factory()
         except Exception as exc:  # noqa: BLE001 - InferenceUnavailable, ProviderUnavailable: nothing was sent
@@ -1404,15 +1112,15 @@ class Repairer:
         changes, problems = validate_changes(entry, step.changes, evidence, alert, f'{now:%Y-%m-%d}')
         if not problems:
             try:
-                new_text = apply_changes(text, alert.shop_id, changes)
-            except (RepairError, ValueError) as exc:
+                check_entry(entry, changes)
+            except RepairError as exc:
                 problems = [str(exc)]
         if problems:
             out = self._comment(alert, entry, step, evidence, 'the proposed change failed the code checks: '
                                 + '; '.join(problems), base)
             out.problems = problems
             return out
-        return self._pull_request(alert, entry, text, new_text, changes, step, evidence, base)
+        return self._comment(alert, entry, step, evidence, database_fix_text(alert, changes), base, changes)
 
     def _runner_refusal(self, alert, entry, evidence, refusal, good, facts, base, *, proposed=False) -> Outcome:
         """A shop that read successfully in the last RECENT_OK_DAYS days and now refuses this runner: a
@@ -1429,129 +1137,15 @@ class Repairer:
             out.problems = [core]
         return out
 
-    def _comment(self, alert, entry, step, evidence, why, base) -> Outcome:
-        body = comment_text(alert, entry, step, evidence, base['calls'], base['job'], why)
+    def _comment(self, alert, entry, step, evidence, why, base, changes=None) -> Outcome:
+        body = comment_text(alert, entry, step, evidence, base['calls'], base['job'], why, changes)
         out = Outcome(alert, 'commented', why, action=step.action if step else None,
-                      diagnosis=step.diagnosis if step else '', body=body, **base)
+                      diagnosis=step.diagnosis if step else '', body=body, changes=changes or {}, **base)
         if self.dry_run or self.github is None or self.issue is None:
             out.status = 'dry_run'
             return out
         self.github.comment(self.issue, body)
         return out
-
-    def _pull_request(self, alert, entry, text, new_text, changes, step, evidence, base) -> Outcome:
-        if shop_dir.source() == 'database':
-            return replace(self._comment(alert, entry, step, evidence, database_fix_text(alert, changes), base),
-                           changes=changes)
-        fixture_rel = FIXTURES / f'{alert.slug}.json'
-        fixture = build_fixture(alert, entry, changes, evidence)
-        out = Outcome(alert, 'pr_opened', 'registry fix proposed', action=step.action, diagnosis=step.diagnosis,
-                      changes=changes, **base)
-        if self.dry_run or self.github is None or self.git is None:
-            out.status = 'dry_run'
-            out.body = pr_text(alert, entry, changes, step, evidence, base['calls'], base['job'],
-                               'not run (dry run)', fixture_rel, self.issue)[1]
-            return out
-        git, registry, fixture_path = self.git, self.root / REGISTRY, self.root / fixture_rel
-        # A clean tree (no untracked files either) is what makes the cleanup below safe: it discards only
-        # what this repair wrote.
-        if git('status', '--porcelain').strip():
-            return replace(out, status='failed', reason='the working tree is not clean')
-        start = git('rev-parse', '--abbrev-ref', 'HEAD').strip()
-        if not start or start == 'HEAD':
-            return replace(out, status='failed', reason='run from a branch, not a detached HEAD')
-        base_commit = git('rev-parse', 'HEAD').strip()
-        # An earlier repair fixture of the same shop is superseded by this capture (it would contradict it).
-        superseded = {p: p.read_bytes() for p, f in load_fixtures(self.root) if f.get('shop_id') == alert.shop_id}
-
-        def restore():
-            registry.write_bytes(text.encode('utf-8'))
-            fixture_path.unlink(missing_ok=True)
-            for path, data in superseded.items():
-                path.write_bytes(data)
-
-        def attempt() -> tuple[Outcome, bool]:
-            """Patch, test, commit, push and open the pull request; True once the pull request is open."""
-            registry.write_bytes(new_text.encode('utf-8'))
-            for path in superseded:
-                path.unlink()
-            fixture_path.parent.mkdir(parents=True, exist_ok=True)
-            fixture_path.write_bytes((json.dumps(fixture, ensure_ascii=False, indent=1) + '\n').encode('utf-8'))
-            ok, report = (self.run_tests or fixture_test_runner(self.root))()
-            if not ok:
-                restore()
-                why = f'the offline fixture test failed ({report})'
-                return replace(self._comment(alert, entry, step, evidence, why, base), changes=changes), False
-            title, body = pr_text(alert, entry, changes, step, evidence, base['calls'], base['job'], report,
-                                  fixture_rel, self.issue)
-            git('add', '-A', '--', REGISTRY.as_posix(), FIXTURES.as_posix())
-            git('commit', '-m', title, '-m', f'Catalogue health alert {alert.line()}')
-            git('push', 'origin', alert.branch)
-            try:
-                pr = self.github.create_pull(title=title, body=body, head=alert.branch, base=start)
-            except Exception as exc:  # noqa: BLE001 - reported by HTTP status or type only
-                return self._not_opened(alert, out, body, exc)
-            out.url, out.body = pr['url'], body
-            return out, True
-
-        try:
-            git('checkout', '-b', alert.branch)
-        except RepairError as exc:
-            return replace(out, status='failed', reason=str(exc))
-        result, opened, stuck = None, False, None
-        try:
-            result, opened = attempt()
-        except RepairError as exc:
-            result = replace(out, status='failed', reason=str(exc))
-        finally:
-            try:
-                self._leave_branch(alert.branch, start, base_commit, restore, keep=opened)
-            except RepairError as exc:
-                stuck = str(exc)
-        if stuck:
-            return replace(result, status='failed',
-                           reason=f'{result.reason}; then {stuck}, so the working tree may not be clean')
-        return result
-
-    def _not_opened(self, alert: Alert, out: Outcome, body: str, exc: Exception) -> tuple[Outcome, bool]:
-        """The branch is pushed, but creating its pull request failed. If GitHub shows a pull request from
-        the branch after all, it is kept. If GitHub answered with an error and shows none, the failure is
-        confirmed: the pushed branch is deleted, so a later attempt is not skipped because of it. When the
-        outcome is unknown (no answer, or the lookup failed) the branch is kept; the next attempt finds it
-        without a pull request and replaces it (``recover_branch``)."""
-        what = f'HTTP {exc.code}' if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
-        try:
-            found = self.github.pulls_from(alert.branch)
-        except Exception:  # noqa: BLE001 - unknown, so the branch stays
-            found = None
-        if found:
-            out.url, out.body = found[0]['url'], body
-            return out, True
-        if found is not None and isinstance(exc, urllib.error.HTTPError):
-            try:
-                self.git('push', 'origin', '--delete', alert.branch)
-            except RepairError:
-                return replace(out, status='failed', reason=f'GitHub refused the pull request ({what}) and the pushed '
-                               'branch could not be deleted; the next attempt deletes it and starts again'), False
-            return replace(out, status='failed', reason=f'GitHub refused the pull request ({what}); the pushed branch '
-                           'was deleted, so the alert can be retried'), False
-        return replace(out, status='failed', reason=f'the pull request was not confirmed ({what}); the pushed branch '
-                       'was kept, and the next attempt replaces it if no pull request exists'), False
-
-    def _leave_branch(self, branch: str, start: str, base_commit: str, restore: Callable[[], None], *,
-                      keep: bool) -> None:
-        """Return to the branch the run started from. A branch with an open pull request is kept. Otherwise
-        the repair's files, index and local branch are discarded: a commit that was never pushed leaves the
-        index at the repair commit, which a plain checkout refuses to leave. Only what this repair wrote
-        is lost, since it started from a clean tree."""
-        git = self.git
-        if keep:
-            git('checkout', start)
-            return
-        restore()
-        git('checkout', '--force', start)
-        git('reset', '--hard', base_commit)
-        git('branch', '-D', branch)
 
 
 # ---- command line ------------------------------------------------------------------------------------
@@ -1631,7 +1225,7 @@ def main(argv: list[str] | None = None, *, repairer: Repairer | None = None, git
     p.add_argument('--no-catalogue', action='store_true', help='development: no catalogue database (dry runs only)')
     for p in sub.choices.values():
         p.add_argument('--issue', type=int)
-        p.add_argument('--dry-run', action='store_true', help='diagnose only: no branch, pull request or comment')
+        p.add_argument('--dry-run', action='store_true', help='diagnose only: no comment')
         p.add_argument('--summary', type=Path, help='append a Markdown table of outcomes (for $GITHUB_STEP_SUMMARY)')
     args = parser.parse_args(argv)
     url = os.environ.get(CATALOG_ENV)
@@ -1640,7 +1234,7 @@ def main(argv: list[str] | None = None, *, repairer: Repairer | None = None, git
         issue = _issue(args, github)
         if repairer is None:
             store = CatalogStore.from_env() if (url or '').strip() else None
-            repairer = Repairer(github=github, git=git_runner(ROOT), store=store)
+            repairer = Repairer(github=github, store=store)
         repairer.issue, repairer.dry_run = issue, args.dry_run
         repairer.no_catalogue = bool(getattr(args, 'no_catalogue', False))
         if repairer.no_catalogue and not args.dry_run:
