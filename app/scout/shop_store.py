@@ -1,6 +1,6 @@
 """The shop directory in the catalogue database (#556): shops, their admissions and every change to them.
 
-The directory used to be ``config/scout-shops.json`` with evidence in ``config/shop-admission/``, changed
+The directory used to be files in the repository (``config/``, deleted in #576), changed
 through pull requests. It is data, so it moves to the catalogue database (Neon, schema ``catalog``), and the
 history below replaces the pull request as the record of who changed what, when and why.
 
@@ -32,7 +32,7 @@ Commands (the connection string comes from an environment variable and is never 
 
     setup [--url-env NAME]                         create the tables and the append-only triggers
     import --registry FILE --evidence DIR [--actor A] [--commit SHA]
-                                                   one-time, idempotent import of the repository files
+                                                   idempotent import of a directory in the file layout
     parity --registry FILE --evidence DIR          exit 1 if the database differs from the files
     export [--out FILE]                            the directory in the file's format (sorted by shop id)
     materialize --to DIR                           DIR/scout-shops.json and DIR/shop-admission/ from the database
@@ -299,7 +299,7 @@ class ShopDirectory:
         return rows
 
     def latest_record(self, shop_id: str) -> dict | None:
-        """The newest evidence record of a shop (not a waiver), as ``config/shop-admission/<id>.json`` was."""
+        """The newest evidence record of a shop (not a waiver), as the repository file was."""
         rows = [r for r in self.admissions(shop_id) if r['kind'] != 'waiver']
         return rows[-1]['record'] if rows else None
 
@@ -470,9 +470,9 @@ class ShopDirectory:
     # ---- the one-time import -----------------------------------------------------------------------
     def import_repo(self, registry: Path, evidence_dir: Path, *, actor: str, source_commit: str | None,
                     now: datetime | None = None) -> dict:
-        """Copy ``config/scout-shops.json`` and ``config/shop-admission/`` into the database. Idempotent: a
-        second run with the same files changes nothing. A file entry that differs from its row is brought
-        in line (with an ``import`` event), so the files stay the source until the cut-over."""
+        """Copy a directory in the file layout (``scout-shops.json`` and ``shop-admission/``) into the database:
+        the one-time import of 2 Dec 2026, or a restore. Idempotent: a second run with the same files changes
+        nothing. A file entry that differs from its row is brought in line (with an ``import`` event)."""
         at = (source_commit or 'working tree')[:12]
         doc = json.loads(Path(registry).read_text(encoding='utf-8'))
         shop_dir.load(registry)   # the file itself must pass the directory rules
@@ -537,7 +537,7 @@ class ShopDirectory:
         return summary
 
     def parity(self, registry: Path, evidence_dir: Path) -> list[str]:
-        """Differences between the database and the repository files; empty when they agree."""
+        """Differences between the database and a directory in the file layout; empty when they agree."""
         problems = []
         file_doc = json.loads(Path(registry).read_text(encoding='utf-8'))
         mine = {s.shop_id: asdict(s) for s in shop_dir.load(registry)}
@@ -621,7 +621,7 @@ def dumps_directory(doc: dict) -> str:
 
 
 def materialize(directory: ShopDirectory, to: Path) -> dict:
-    """Write the database's directory in the repository's layout under ``to``: ``scout-shops.json`` and
+    """Write the database's directory in the file layout under ``to``: ``scout-shops.json`` and
     ``shop-admission/`` (each shop's newest evidence record, ``approved.json``, ``blocked.json``). Jobs run
     this after checkout so every reader keeps reading the same paths; evidence files the database does not
     hold are removed first, so nothing stale is left behind."""
@@ -660,8 +660,8 @@ def main(argv: list[str]) -> int:
     p.add_argument('--url-env', default=READ_ENV)
     for name in ('import', 'parity'):
         p = sub.add_parser(name)
-        p.add_argument('--registry', type=Path, default=ROOT / 'config' / 'scout-shops.json')
-        p.add_argument('--evidence', type=Path, default=ROOT / 'config' / 'shop-admission')
+        p.add_argument('--registry', type=Path, required=True)
+        p.add_argument('--evidence', type=Path, required=True)
         if name == 'import':
             p.add_argument('--actor')
             p.add_argument('--commit')
@@ -701,7 +701,7 @@ def main(argv: list[str]) -> int:
             problems = directory.parity(args.registry, args.evidence)
             for line in problems:
                 print(line)
-            print(f'{len(problems)} difference(s) between the database and the repository files')
+            print(f'{len(problems)} difference(s) between the database and the files')
             return 1 if problems else 0
         if args.cmd == 'export':
             out = dumps_directory(directory.export())

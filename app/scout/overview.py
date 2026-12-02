@@ -4,7 +4,7 @@ Four read functions return plain, JSON-safe data: money as Decimal strings, time
 amount or count that is not known as null, never 0. The shapes, with an example of each, are in
 ``docs/overview-data.md``.
 
-* ``catalogue_view``: every shop in ``config/scout-shops.json`` with its flags, its catalogue runs and snapshot
+* ``catalogue_view``: every shop in the shop directory with its flags, its catalogue runs and snapshot
   counts of the last 7 days (``catalog_store``), its health alerts on the ``catalogue-health`` issue (#318),
   and its open repair pull requests and repair comments (``repair``).
 * ``search_products``: the products of the latest snapshots, by title words, shop, price and stock.
@@ -423,7 +423,7 @@ def search_products(files: list[dict], *, title: str | None = None, shop: str | 
 
 # ---- shop-review queue -------------------------------------------------------------------------------
 def evidence_records(folder: Path = adm.EVIDENCE_DIR) -> dict[str, dict]:
-    """The committed admission records, ``config/shop-admission/<shop_id>.json`` (the approval and blocked
+    """The admission records written from ``catalog.shop_admissions``, one file per shop (the approval and blocked
     lists in the same folder are not records)."""
     out = {}
     for path in sorted(Path(folder).glob('*.json')):
@@ -444,7 +444,7 @@ def named_shops(issue: dict, records: dict[str, dict]) -> list[str]:
     for sid, record in records.items():
         host = adm.bare_host(str(record.get('origin', '')))
         if (host and re.search(r'(?<![a-z0-9-])' + re.escape(host) + r'(?![a-z0-9-]|\.[a-z0-9])', text)) \
-                or f'`{sid}`' in text or f'shop-admission/{sid}.json' in text:
+                or f'`{sid}`' in text or f'shop-admission/{sid}.json' in text:   # older issues name the file
             found.append(sid)
     return found
 
@@ -490,7 +490,7 @@ def shop_review(sid: str, record: dict, verdict: dict, entry: dict | None, waive
         checks.append(trial)
     return dict(
         shop_id=sid, name=record.get('name'), origin=record.get('origin'),
-        record=f'config/shop-admission/{sid}.json', contract=record.get('contract'),
+        record=f'catalog.shop_admissions: {sid}', contract=record.get('contract'),
         checked_at=iso(record.get('checked_at')),
         checks=checks,
         passed_checks=[n for n, c in verdict['checks'].items() if c['state'] == 'pass'],
@@ -508,7 +508,7 @@ def review_queue(github, *, folder: Path = adm.EVIDENCE_DIR, registry: list[dict
                  now: datetime | None = None) -> dict:
     """The open ``shop-review`` issues. Per shop the issue names: the failed and unclear checks and their
     evidence first, then the issue's own text (the opener's recommendation), and the link where the team
-    decides. Records, registry, blocked list and approvals default to the committed files."""
+    decides. Records, registry, blocked list and approvals default to this process's directory."""
     now = as_utc(now) or utcnow()
     try:
         issues = github.issues(REVIEW_LABEL, 'open')

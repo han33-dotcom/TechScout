@@ -64,7 +64,7 @@ from app.scout import shops as shop_dir
 from app.scout.web import FetchError, SafeWeb
 
 ROOT = Path(__file__).resolve().parents[2]
-# config/ in repo mode; the folder written from the catalogue database in database mode (#556, shops.py).
+# The folder written from the catalogue database for this process (#556, shops.py).
 EVIDENCE_DIR = shop_dir.directory_dir() / 'shop-admission'
 BLOCKED_PATH = EVIDENCE_DIR / 'blocked.json'
 APPROVED_PATH = EVIDENCE_DIR / 'approved.json'   # the team's decisions on shop-review exceptions
@@ -1004,7 +1004,7 @@ class Collector:
 
 # ---- the decision (no network) -----------------------------------------------------------------------
 def load_registry(path: Path = REGISTRY_PATH) -> list[dict]:
-    shop_dir.ensure_current()   # database mode: written from the database once per process
+    shop_dir.ensure_current()   # written from the database once per process
     return json.loads(Path(path).read_text(encoding='utf-8'))['shops']
 
 
@@ -1445,14 +1445,6 @@ def blocked_additions(before: list[dict], after: list[dict]) -> list[str]:
     return out
 
 
-def registry_at(ref: str, root: Path = ROOT) -> list[dict]:
-    out = subprocess.run(['git', 'show', f'{ref}:config/scout-shops.json'], cwd=root, capture_output=True,
-                         text=True, encoding='utf-8')
-    if out.returncode != 0:
-        return []
-    return json.loads(out.stdout)['shops']
-
-
 def load_approved(path: Path = APPROVED_PATH) -> list[dict]:
     shop_dir.ensure_current()
     path = Path(path)
@@ -1490,7 +1482,7 @@ def ci_check(before: list[dict], after: list[dict], *, folder: Path = EVIDENCE_D
         returning = prior is not None and prior.get('enabled') is False and entry.get('enabled', True) is not False
         if prior is None or returning:
             if record is None:
-                problems.append(f'{sid}: added without an evidence record in config/shop-admission/{sid}.json')
+                problems.append(f'{sid}: added without an evidence record')
                 continue
             if record.get('origin') != entry.get('origin') or record.get('shop_id') != sid:
                 problems.append(f'{sid}: the evidence record is for {record.get("origin")}, '
@@ -1712,8 +1704,8 @@ def main(argv: list[str]) -> int:
             print(json.dumps(dict(shop_id=sid, **d), ensure_ascii=False))
         return 0
     if cmd == 'guard':
-        # #556: the shop directory lives in the catalogue database. A PR may not add or change the old
-        # directory files; deleting them (the last step of #556) is allowed.
+        # #556, #576: the shop directory lives in the catalogue database and the old directory files are
+        # gone. A PR may not bring them back (or change them, on a branch from before); deleting is allowed.
         base = _opt(args, '--base')
         if not base:
             print(USAGE, file=sys.stderr)

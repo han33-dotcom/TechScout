@@ -67,8 +67,9 @@ def code_problems(lock: dict, code: Path, *, git=lk.run_git) -> list[str]:
         for path, want in (lock.get(section) or {}).items():
             if hashes.get(path, {}).get('sha256') != want.get('sha256'):
                 problems.append(f'{path} in {code} differs from the lock')
-    if lk.registry_sha(code) != (lock.get('shop_directory') or {}).get('sha256'):
-        problems.append(f'{lk.REGISTRY} in {code} differs from the lock')
+    directory = lock.get('shop_directory') or {}
+    if lk.locked_directory_sha(lock, code) != directory.get('sha256'):
+        problems.append(f'{directory.get("path") or lk.REGISTRY} in {code} differs from the lock')
     want = (lock.get('models') or {}).get(MODEL) or {}
     try:
         got = lk.model_section(MODEL, code)
