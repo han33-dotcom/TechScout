@@ -53,7 +53,7 @@ def spent(calls: list[dict]) -> Decimal:
 
 
 def run(provider, items: list[dict], *, cap: Decimal, budget_factory=None, worst_call: Decimal = Decimal('0.03'),
-        log=print) -> dict:
+        log=print, run_tag: str = 'run') -> dict:
     from app.scout.conversation_reader import read_turn
     from eval.reader_583 import mark, verdict
     marks, rows, total = [], [], Decimal(0)
@@ -62,7 +62,8 @@ def run(provider, items: list[dict], *, cap: Decimal, budget_factory=None, worst
             log(f'stopped before {item["id"]}: USD {total} spent, cap {cap}')
             break
         brief, offers, recent = item_inputs(item)
-        budget, job = budget_factory(f'reader583-{item["id"]}') if budget_factory else (None, None)
+        # One ledger job per call, unique per run: a job id the ledger has seen is refused (budget_denied).
+        budget, job = budget_factory(f'reader583-{run_tag}-{item["id"]}') if budget_factory else (None, None)
         reading = read_turn(provider, brief, 2, item['message'], offers, recent, budget=budget)
         if job is not None and hasattr(job, 'close'):
             job.close()
@@ -91,6 +92,7 @@ def main(argv=None) -> int:
     ap.add_argument('--cap', type=Decimal, default=Decimal('1.00'), help='stop before spending more (USD)')
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--only', nargs='*', help='item ids to run (default: all 60 visible items)')
+    ap.add_argument('--first', nargs='*', default=[], help='run these item ids first (when the cap may stop the run)')
     args = ap.parse_args(argv)
     sys.path.insert(0, str(ROOT))
     from app.scout.__main__ import ledger_budget
@@ -109,10 +111,11 @@ def main(argv=None) -> int:
         validate_item(item)
     if args.only:
         items = [i for i in items if i['id'] in set(args.only)]
+    items = [i for i in items if i['id'] in args.first] + [i for i in items if i['id'] not in args.first]
     route = provider.settings.routes[0]
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     started = datetime.now(timezone.utc)
-    report = run(provider, items, cap=args.cap, budget_factory=ledger_budget)
+    report = run(provider, items, cap=args.cap, budget_factory=ledger_budget, run_tag=started.strftime('%Y%m%dT%H%M%S'))
     report = dict(issue=585, test='#583 visible half (development, not test A)', reader=READER_VERSION,
                   commit=commit, model=route.model, serving_provider=route.provider, effort=READER_EFFORT,
                   limits=dict(input_bytes=READER_INPUT_BYTES, output_tokens=READER_OUTPUT_TOKENS, seconds=READER_SECONDS),

@@ -98,7 +98,8 @@ OUTPUT
   reply: the message is only a yes or no to the pending question ("yes", "sure", "eh", "la2", "no thanks").
   show_options: wants options now, or other/more options ("just show me", "show me others").
   feedback: likes, rejects or brings back an offer, or narrows what is shown ("not the JBL", "no Samsung", "add the
-    Sony back").
+    Sony back"). A reaction to a shown offer that asks for something like it but different is feedback too ("the
+    Sony is nice but I want a lighter one", "like the first, with a bigger screen").
   ask_offers: a question about the shown offers, or a comparison ("tell me more about the Xiaomi", "which is lighter?").
   choose: picks an offer to buy ("I'll take the second one").
   acknowledge: thanks or ok with nothing else.
@@ -106,6 +107,8 @@ OUTPUT
     unrelated to choosing a device.
   unclear: you cannot tell what the buyer wants changed, or which offer they mean: then set question.
   When a message both states a need and reacts to offers, pick the intent of its main request; report all changes.
+  A message that states what the buyer wants and then asks what is available ("I want a new one, what do you have?")
+  is need, not show_options: show_options is only for "show me now" or "show me others" with nothing new stated.
 - references: ids of the shown offers the message is about ("the second one" = number 2; "the Xiaomi" = the offer whose
   title says Xiaomi; "it" = the only or last-discussed offer). Only ids from offers; [] when none.
 - changes: one per thing the buyer states or changes, each with fields
@@ -125,7 +128,8 @@ OUTPUT
     question "max_usd".
   * condition set: "used_ok" only when the buyer accepts used, refurbished or open-box for this purchase ("used is
     fine", "mosta3mal 3ade"); "new_only" when they refuse used or want new only ("ma baddi mosta3mal", "بس جديد",
-    "fresh from the box"). Owning a used device, or asking whether an offer is used, is not a change.
+    "fresh from the box", asking for a new one: "bade wa7de jdide", "بدي واحد جديد"). Owning or selling a used
+    device, or asking whether an offer is used, is not itself a change; what they want next may be.
   * requirements: a hard need the device must meet ("at least 16GB RAM", "with a stylus", "must have 5G"):
     op add, value_text the need in short English, hard true. To change one: op replace, replace_from the old text
     from list.requirements, replace_to the new. op remove, value_text, to drop one.
