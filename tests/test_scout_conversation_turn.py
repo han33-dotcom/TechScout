@@ -1,0 +1,333 @@
+"""What Scout does with each buyer message or click (#585 tasks 3.2 and 3.3), offline: a scripted reader, a fake or
+scripted search runner and synthetic shops. No paid model, no real shop."""
+import json
+import unittest
+from datetime import datetime, timezone
+from decimal import Decimal
+
+from app.scout.agent import CONVERSATION_NOTE, RunConfig, ScoutAgent
+from app.scout.catalog import ShopSearch
+from app.scout.conversation import Brief, BriefError, ask, first_search_request
+from app.scout.conversation_turn import QUESTIONS, ScoutTurns, merge_offers, question_text
+from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real catalogue cache (#326)
+from tests.test_scout import ALPHA, BETA, GAMMA, ScriptedProvider, claim, step, web
+from tests.test_scout_conversation_reader import Scripted, answer, ch
+
+NOW = datetime(2026, 12, 2, 18, 0, tzinfo=timezone.utc)
+
+
+def offer(n, title, price, shop='Alpha Shop', tier='best', condition='new'):
+    return dict(tier=tier, shop=shop, shop_id=shop.split()[0].lower(), title=title, variant='Black',
+                url=f'https://shop.example/p/{n}', price=price, currency='USD', in_stock=True, condition=condition,
+                identity='exact', identity_reason='same model', complete=True, gaps=[], requirements=[], evidence=[])
+
+
+class Result:
+    def __init__(self, **kw):
+        self.kw = kw
+
+    def public(self):
+        return dict(dict(run_id='scout-x', status='offers', message='Checked offers below.', offers=[],
+                         spend=dict(settled_usd='0.21', uncertain_usd='0'), retailer_requests=7), **self.kw)
+
+
+class FakeRunner:
+    def __init__(self, result=None, error=None):
+        self.result, self.error, self.requests, self.on_event = result or Result(), error, [], None
+
+    def run(self, request):
+        self.requests.append(json.loads(json.dumps(request)))
+        if self.on_event:
+            self.on_event(dict(kind='turn', turn=1, at_s=1.0, notes='secret notes'))
+        if self.error:
+            raise self.error
+        return self.result
+
+
+def conversation(brief=None, offers=None, messages=None):
+    return dict(id='c' * 32, brief=(brief or Brief()).to_dict(), offers=offers or {}, messages=messages or [])
+
+
+def shown(*rows):
+    """Cards on screen: o1.. as current options from an earlier search."""
+    return {f'o{i}': dict(number=i, state='current', offer=o, read_at='2026-12-02T17:00:00Z')
+            for i, o in enumerate(rows, start=1)}
+
+
+THREE = shown(offer(1, 'Sony WH-CH720N', '110.00'), offer(2, 'JBL Tune 770NC', '95.00'),
+              offer(3, 'Samsung Galaxy Buds3', '120.00'))
+EARLIER = [dict(turn=1, role='buyer', text='headphones under $130'), dict(turn=1, role='scout', text='Here are three.')]
+
+
+def turns(*reader_steps, runner=None):
+    runner = runner or FakeRunner()
+    t = ScoutTurns(reader_provider=Scripted(*reader_steps), runner_factory=lambda: runner, clock=lambda: NOW)
+    return t, runner
+
+
+def headphones_under_130():
+    b = Brief(subject='headphones', max_usd='130', language='en')
+    b.sources['max_usd'] = dict(turn=1, quote='under $130')
+    return b
+
+
+class FirstMessageTests(unittest.TestCase):
+    def test_an_exact_model_is_todays_search_on_the_exact_words(self):
+        t, runner = turns(answer('need', [ch('exact_model', 'set', 'Sony WH-CH520 black', value_text='Sony WH-CH520')]),
+                          runner=FakeRunner(Result(offers=[offer(1, 'Sony WH-CH520', '42.00')])))
+        p = t.prepare(conversation(), dict(n=1, text='  Sony WH-CH520 black ', action=None))
+        self.assertEqual((p.lane, p.plan.kind), ('search', 'first_search'))
+        events = []
+        out = p.run(events.append, lambda: False)
+        sent = runner.requests[0]
+        expected = first_search_request('Sony WH-CH520 black', sent['run_id'])
+        self.assertEqual(sent, expected)   # byte for byte today's request: no brief, no conversation
+        self.assertEqual((out['messages'][0]['kind'], out['messages'][0]['offers']), ('options', ['o1']))
+        self.assertEqual(out['offers']['o1']['state'], 'current')
+        self.assertEqual(out['brief']['exact_model'], 'Sony WH-CH520')
+        self.assertEqual((out['searched'], out['shop_requests']), (True, 7))
+        self.assertEqual(Decimal(out['spend_usd']), Decimal('0.004') + Decimal('0.21'))   # reader + search
+        self.assertIn(dict(kind='card', offer='o1'), events)
+        self.assertNotIn('secret notes', json.dumps(events))   # the model's notes never reach the page
+
+    def test_a_broad_request_without_a_budget_gets_codes_budget_question_once(self):
+        t, runner = turns(answer('need', [ch('subject', 'set', 'laptop', value_text='laptop')]),
+                          answer('reply', [ch('max_usd', 'set', '800$', value_text='800')]))
+        p = t.prepare(conversation(), dict(n=1, text='I want a laptop', action=None))
+        self.assertEqual((p.lane, p.plan.kind), ('quick', 'ask'))
+        out = p.run(lambda e: None, lambda: False)
+        self.assertEqual(out['messages'][0]['text'], QUESTIONS['budget']['en'])
+        self.assertFalse(out['searched'])
+        conv = conversation(Brief.from_dict(out['brief']), messages=[dict(turn=1, role='buyer', text='I want a laptop'),
+                                                                     out['messages'][0]])
+        p2 = t.prepare(conv, dict(n=2, text='800$', action=None))
+        self.assertEqual(p2.lane, 'search')
+        p2.run(lambda e: None, lambda: False)
+        sent = runner.requests[0]
+        self.assertEqual((sent['brief']['max_usd'], sent['brief']['subject']), ('800', 'laptop'))
+        self.assertIn('under $800', sent['text'])
+
+    def test_a_stated_budget_or_just_show_me_searches_at_once(self):
+        t, _ = turns(answer('need', [ch('subject', 'set', 'laptop', value_text='laptop'),
+                                     ch('max_usd', 'set', 'under $700', value_text='700')]))
+        p = t.prepare(conversation(), dict(n=1, text='laptop under $700', action=None))
+        self.assertEqual(p.plan.kind, 'first_search')
+        t, _ = turns(answer('show_options', [ch('subject', 'set', 'laptop', value_text='laptop')]))
+        self.assertEqual(t.prepare(conversation(), dict(n=1, text='just show me laptops', action=None)).plan.kind,
+                         'first_search')
+
+    def test_a_failed_read_on_the_first_message_still_searches_todays_way(self):
+        t, runner = turns('invalid_request')
+        p = t.prepare(conversation(), dict(n=1, text='Sony WH-CH520', action=None))
+        self.assertEqual(p.plan.kind, 'first_search')
+        p.run(lambda e: None, lambda: False)
+        self.assertNotIn('brief', runner.requests[0])
+
+    def test_an_out_of_scope_first_message_goes_to_todays_scope_gate(self):
+        t, _ = turns(answer('out_of_scope'))
+        self.assertEqual(t.prepare(conversation(), dict(n=1, text='a fridge please', action=None)).plan.kind, 'first_search')
+
+
+class LaterMessageTests(unittest.TestCase):
+    def conv(self, brief=None, offers=THREE):
+        return conversation(brief or headphones_under_130(), offers, EARLIER)
+
+    def test_a_raise_is_asked_with_one_tap_and_yes_searches_with_the_new_maximum(self):
+        t, runner = turns(answer('need', [ch('max_usd', 'set', 'I can go to $200', value_text='200')]))
+        p = t.prepare(self.conv(), dict(n=2, text='I can go to $200', action=None))
+        out = p.run(lambda e: None, lambda: False)
+        msg = out['messages'][0]
+        self.assertEqual((p.lane, msg['kind'], msg['text']), ('quick', 'question', 'Raise your maximum to $200?'))
+        self.assertEqual(out['brief']['max_usd'], '130')
+        yes = msg['quick_replies'][0]['action']
+        conv = self.conv(Brief.from_dict(out['brief']))
+        p2 = t.prepare(conv, dict(n=3, text=None, action=yes))
+        self.assertEqual(p2.lane, 'search')
+        p2.run(lambda e: None, lambda: False)
+        self.assertEqual(runner.requests[0]['brief']['max_usd'], '200')
+        no = t.prepare(conv, dict(n=3, text=None, action=msg['quick_replies'][1]['action']))
+        self.assertEqual((no.lane, no.plan.brief.max_usd), ('quick', '130'))
+
+    def test_a_tap_on_an_old_question_is_refused(self):
+        b = headphones_under_130()
+        ask(b, 'used', 1, dict(field='condition', op='set', value='used_ok'))
+        t, _ = turns()
+        with self.assertRaises(BriefError):
+            t.prepare(self.conv(b), dict(n=2, text=None, action=dict(type='answer', question='q9', value='yes')))
+
+    def test_a_rejection_with_cards_left_refines_without_a_search(self):
+        t, runner = turns(answer('feedback', [ch('rejected', 'add', 'not the JBL', offer='o2', scope='listing')],
+                                 references=['o2']))
+        p = t.prepare(self.conv(), dict(n=2, text='not the JBL', action=None))
+        out = p.run(lambda e: None, lambda: False)
+        self.assertEqual((p.lane, out['messages'][0]['kind'], out['messages'][0]['offers']), ('quick', 'options', ['o1', 'o3']))
+        self.assertNotIn('JBL', out['messages'][0]['text'])
+        self.assertEqual(runner.requests, [])
+
+    def test_a_stricter_maximum_keeps_only_cards_within_it(self):
+        t, _ = turns(answer('feedback', [ch('max_usd', 'set', 'under $100', value_text='100')]))
+        out = t.prepare(self.conv(), dict(n=2, text='actually under $100', action=None)).run(lambda e: None, lambda: False)
+        self.assertEqual(out['messages'][0]['offers'], ['o2'])
+
+    def test_when_nothing_is_left_a_search_runs_without_the_rejected_offers(self):
+        b = headphones_under_130()
+        b.rejected = [{'offer': 'o1', 'scope': 'listing'}, {'offer': 'o3', 'scope': 'listing'}]
+        t, runner = turns(answer('feedback', [ch('rejected', 'add', 'not the JBL either', offer='o2', scope='listing')]),
+                          runner=FakeRunner(Result(offers=[offer(1, 'Sony WH-CH720N', '110.00'),
+                                                           offer(4, 'Anker Soundcore Q20i', '60.00')])))
+        p = t.prepare(self.conv(b), dict(n=2, text='not the JBL either', action=None))
+        self.assertEqual(p.lane, 'search')
+        out = p.run(lambda e: None, lambda: False)
+        sent = runner.requests[0]['conversation']
+        self.assertEqual({x['url'] for x in sent['excluded']},
+                         {'https://shop.example/p/1', 'https://shop.example/p/2', 'https://shop.example/p/3'})
+        self.assertEqual(sent['earlier_offers'], [])
+        # The Sony came back from the search: code keeps it rejected; the new Anker is card 4.
+        self.assertEqual(out['messages'][0]['offers'], ['o4'])
+        self.assertEqual((out['offers']['o1']['state'], out['offers']['o4']['state']), ('rejected', 'current'))
+
+    def test_a_later_search_sends_the_list_and_earlier_offers_only_as_leads(self):
+        t, runner = turns(answer('need', [ch('requirements', 'add', 'with noise cancelling',
+                                             value_text='noise cancelling', hard=True)]))
+        t.prepare(self.conv(), dict(n=2, text='with noise cancelling', action=None)).run(lambda e: None, lambda: False)
+        sent = runner.requests[0]
+        self.assertEqual(sent['brief']['requirements'], [{'text': 'noise cancelling', 'hard': True}])
+        self.assertIn('noise cancelling', sent['text'])
+        self.assertNotIn('Here are three', sent['text'])   # Scout's words never reach the request
+        leads = sent['conversation']['earlier_offers']
+        self.assertEqual(len(leads), 3)
+        self.assertTrue(all('not evidence' in x['note'] for x in leads))
+        self.assertEqual(sent['conversation']['latest_message'], 'with noise cancelling')
+
+    def test_choosing_an_offer_replies_with_its_shop_link_and_no_search(self):
+        t, runner = turns(answer('choose', [ch('chosen', 'set', "I'll take the first", offer='o1')], references=['o1']))
+        out = t.prepare(self.conv(), dict(n=2, text="I'll take the first", action=None)).run(lambda e: None, lambda: False)
+        self.assertEqual(out['brief']['chosen'], 'o1')
+        self.assertIn('https://shop.example/p/1', out['messages'][0]['text'])
+        self.assertIn('before delivery and VAT', out['messages'][0]['text'])
+        self.assertEqual(runner.requests, [])
+
+    def test_thanks_gets_a_fixed_reply(self):
+        t, runner = turns(answer('acknowledge'))
+        out = t.prepare(self.conv(), dict(n=2, text='thanks!', action=None)).run(lambda e: None, lambda: False)
+        self.assertEqual(out['messages'][0]['text'], "You're welcome. Tell me if you want to change anything.")
+        self.assertEqual(runner.requests, [])
+
+    def test_a_delivery_or_payment_request_is_declined_by_code(self):
+        t, runner = turns(answer('out_of_scope'))
+        p = t.prepare(self.conv(), dict(n=2, text='can you deliver it to Zahle and take payment?', action=None))
+        self.assertEqual(p.lane, 'quick')
+        self.assertEqual(runner.requests, [])
+
+    def test_a_failed_read_leaves_the_list_and_asks_to_try_again(self):
+        t, runner = turns('timeout', 'timeout')
+        out = t.prepare(self.conv(), dict(n=2, text='cheaper ones?', action=None)).run(lambda e: None, lambda: False)
+        self.assertEqual((out['messages'][0]['kind'], out['brief']['max_usd']), ('notice', '130'))
+        self.assertEqual(runner.requests, [])
+
+    def test_an_unclear_reference_asks_which_option(self):
+        t, _ = turns(answer('unclear', question='reference'))
+        out = t.prepare(self.conv(), dict(n=2, text='that one', action=None)).run(lambda e: None, lambda: False)
+        self.assertEqual(out['messages'][0]['text'], QUESTIONS['reference']['en'])
+
+    def test_questions_are_written_in_the_buyers_language(self):
+        b = Brief(subject='laptop', max_usd='600', language='arabizi')
+        ask(b, 'raise_max', 3, dict(field='max_usd', op='set', value='690'))
+        self.assertEqual(question_text(b, {}), 'Ballesh el max la 690$?')
+        b.language = 'ar'
+        self.assertEqual(question_text(b, {}), 'رفّع الحد الأقصى لـ 690$؟')
+        for kind, langs in QUESTIONS.items():
+            self.assertEqual(set(langs), {'en', 'ar', 'arabizi'}, kind)
+
+
+class ClickTests(unittest.TestCase):
+    def conv(self, brief=None):
+        return conversation(brief or headphones_under_130(), THREE, EARLIER)
+
+    def test_reject_click_refines_and_show_options_searches(self):
+        t, runner = turns()
+        out = t.prepare(self.conv(), dict(n=2, text=None, action=dict(type='reject', offer='o1'))).run(
+            lambda e: None, lambda: False)
+        self.assertEqual(out['messages'][0]['offers'], ['o2', 'o3'])
+        self.assertEqual(t.prepare(self.conv(), dict(n=2, text=None, action=dict(type='show_options'))).lane, 'search')
+        self.assertEqual(runner.requests, [])
+
+    def test_removing_the_maximum_asks_first(self):
+        t, _ = turns()
+        out = t.prepare(self.conv(), dict(n=2, text=None, action=dict(type='remove_chip', key='max_usd'))).run(
+            lambda e: None, lambda: False)
+        self.assertEqual((out['brief']['max_usd'], out['messages'][0]['text']), ('130', 'Remove your maximum price?'))
+
+    def test_a_click_on_an_unknown_card_is_refused(self):
+        t, _ = turns()
+        with self.assertRaises(BriefError):
+            t.prepare(self.conv(), dict(n=2, text=None, action=dict(type='like', offer='o9')))
+
+
+class SearchFailureTests(unittest.TestCase):
+    def test_a_search_error_keeps_the_list_and_offers(self):
+        t, _ = turns(answer('need', [ch('requirements', 'add', 'with ANC', value_text='ANC', hard=True)]),
+                     runner=FakeRunner(error=RuntimeError('boom')))
+        conv = conversation(headphones_under_130(), THREE, EARLIER)
+        out = t.prepare(conv, dict(n=2, text='with ANC', action=None)).run(lambda e: None, lambda: False)
+        self.assertEqual(out['messages'][0]['kind'], 'notice')
+        self.assertEqual(out['offers'], THREE)
+
+    def test_stop_before_the_search_runs_nothing(self):
+        t, runner = turns(answer('show_options'))
+        conv = conversation(headphones_under_130(), THREE, EARLIER)
+        out = t.prepare(conv, dict(n=2, text='show me more', action=None)).run(lambda e: None, lambda: True)
+        self.assertEqual((out['searched'], runner.requests), (False, []))
+
+    def test_a_rejected_listing_found_again_with_another_variant_stays_rejected(self):
+        b = Brief(rejected=[{'offer': 'o1', 'scope': 'listing'}])
+        again = dict(offer(1, 'Sony WH-CH720N', '105.00'), url='https://www.SHOP.example/p/1/?variant=22&utm=x')
+        offers, current = merge_offers(THREE, dict(offers=[again]), b, NOW)
+        self.assertEqual(current, [])
+        self.assertTrue(all(e['state'] != 'current' for e in offers.values()))
+
+    def test_card_ids_are_stable_across_searches(self):
+        offers, current = merge_offers(THREE, dict(offers=[offer(2, 'JBL Tune 770NC', '90.00'),
+                                                           offer(7, 'Sony WH-1000XM5', '129.00')]), Brief(), NOW)
+        self.assertEqual(current, ['o2', 'o4'])
+        self.assertEqual((offers['o1']['state'], offers['o2']['offer']['price'], offers['o4']['number']),
+                         ('earlier', '90.00', 4))
+
+
+class AgentConversationTests(unittest.TestCase):
+    """The real tool loop on synthetic shops: a later search sees the conversation and code drops rejected offers."""
+
+    def test_the_model_sees_the_conversation_and_a_rejected_listing_is_left_out(self):
+        fin = dict(status='offers', request_kind='exact', message='Alpha Shop has the black pair at USD 42.',
+                   offers=[claim('P1')], question=None, budget_max_usd=None)
+        provider = ScriptedProvider([
+            step('search', [dict(tool='search', query='sony wh-ch520', shop_ids=['alpha'])]),
+            step('open', [dict(tool='open', url='https://alpha.example/products/sony-ch520')]),
+            step('done', final_=fin)])
+        prompts = []
+        original = provider.generate
+
+        def generate(instructions, data, output, *, budget, cancelled=None):
+            prompts.append(instructions)
+            return original(instructions, data, output, budget=budget, cancelled=cancelled)
+        provider.generate = generate
+        w = web()
+        agent = ScoutAgent(provider, web=w, search=ShopSearch(w, [ALPHA, BETA, GAMMA]), config=RunConfig(max_turns=5))
+        b = Brief(subject='headphones', exact_model='Sony WH-CH520', language='en')
+        t = ScoutTurns(reader_provider=Scripted(), runner_factory=lambda: agent, clock=lambda: NOW)
+        conv = conversation(b, shown(dict(offer(1, 'Sony WH-CH520 Wireless Headphones', '42.00'),
+                                          url='https://alpha.example/products/sony-ch520')), EARLIER)
+        conv['offers']['o1']['state'] = 'earlier'
+        b.rejected = [{'offer': 'o1', 'scope': 'listing'}]
+        conv['brief'] = b.to_dict()
+        request = t.search_request(conv, b, 'show me others', 'scout-test')
+        result = agent.run(request)
+        self.assertTrue(prompts and all(p.endswith(CONVERSATION_NOTE) for p in prompts))
+        self.assertEqual(provider.seen[0]['request']['conversation']['excluded'][0]['url'],
+                         'https://alpha.example/products/sony-ch520')
+        self.assertEqual([o.url for o in result.offers], [])
+        self.assertTrue(any('rejected earlier' in w for w in result.warnings))
+
+
+if __name__ == '__main__':
+    unittest.main()
