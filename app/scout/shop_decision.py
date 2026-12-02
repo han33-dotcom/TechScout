@@ -34,6 +34,7 @@ from app.scout import admission as adm
 from app.scout import catalog_store as cs
 from app.scout import shop_store as ss
 from app.scout import shops as shop_dir
+from app.scout.repair import shop_url_problem
 from app.scout.server_reads import first_read_passes
 
 DECISIONS = ('approve', 'reject', 'block', 'unblock', 'set', 'retry-trial')
@@ -141,8 +142,13 @@ def set_fields(directory: ss.ShopDirectory, sid: str, fields: dict, *, issue: in
     refused = sorted(set(fields) - SETTABLE)
     if refused:
         raise DecisionError(f"{sid}: {', '.join(refused)} cannot be set (allowed: {', '.join(sorted(SETTABLE))})")
-    if directory.shop(sid) is None:
+    shop = directory.shop(sid)
+    if shop is None:
         raise DecisionError(f'{sid}: not in the shop directory database')
+    for name in ('feed_url', 'search_url'):   # null clears the field
+        problem = shop_url_problem(name, fields[name], shop['origin']) if fields.get(name) is not None else None
+        if problem:
+            raise DecisionError(f'{sid}: {problem}')
     event = directory.apply(sid, fields=fields, reason=reason, actor=f'github:{login}', source_commit=source_commit,
                             evidence_ref=issue_ref(issue))
     return dict(shop_id=sid, changes=event['changes'] if event else {})
