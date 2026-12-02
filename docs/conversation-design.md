@@ -333,10 +333,10 @@ checked them, and the model adapter doesn't stream.
 | Files | Owner |
 |---|---|
 | `app/scout/agent.py`, `verify.py`, `claims.py`, `conversation.py`, `conversation_reader.py` | Ahmad |
-| `app/scout/server.py`, `conversation_store.py`, deployment files | Mohammad |
-| `app/scout/page.py`, catalogue and shop files, test messages and results, report, `GRADING.md` | Hasan |
+| `app/scout/server.py`, `conversation_store.py`, `page.py`, catalogue and shop files, test messages and results | Hasan |
+| Deployment files, report, `GRADING.md`, `eval/` graders | Mohammad |
 
-Mohammad first moves `PAGE` unchanged from `server.py` into `page.py`; Hasan then redesigns it and builds the chat view on
+Hasan first moves `PAGE` unchanged from `server.py` into `page.py`, then redesigns it and builds the chat view on
 made-up data until the API is ready. The page audit's decisions so far fit: one "Recent searches" list, "New search" starts a
 new conversation, Offers and Settings removed.
 
@@ -373,7 +373,7 @@ Tests fix who grades: Hasan grades and Ahmad fixes, so the tester did not write 
 | 1.2 | The list and its rules | Ahmad | [#582](https://github.com/han33-dotcom/TechScout/issues/582) | 0.1 |
 | 1.3 | Checker uses the list; language and scope carry over | Ahmad | [#582](https://github.com/han33-dotcom/TechScout/issues/582) | 0.2, 1.1, 1.2 |
 | 1.4 | Test messages and pass rules | Hasan | [#583](https://github.com/han33-dotcom/TechScout/issues/583) | 0.1, Arabic and Arabizi checkers |
-| 2.1–2.3 | Saved conversations, limits, API (off) | Mohammad | [#584](https://github.com/han33-dotcom/TechScout/issues/584) | 1.2 |
+| 2.1–2.3 | Saved conversations, limits, API (off) | Hasan | [#584](https://github.com/han33-dotcom/TechScout/issues/584) | 1.2 |
 | 3.1 | Reader | Ahmad | [#585](https://github.com/han33-dotcom/TechScout/issues/585) | 1.2 |
 | 3.2 | Ask, search, refine or answer | Ahmad | [#585](https://github.com/han33-dotcom/TechScout/issues/585) | 1.3, 3.1 |
 | 3.3, 3.4a | Searches use the list; offline tests | Ahmad | [#585](https://github.com/han33-dotcom/TechScout/issues/585) | 3.2 |
@@ -383,16 +383,16 @@ Tests fix who grades: Hasan grades and Ahmad fixes, so the tester did not write 
 | 4.2 | Re-read offers | Ahmad | [#587](https://github.com/han33-dotcom/TechScout/issues/587) | 3.3 |
 | 4.3 | Refine, compare, choose | Ahmad | [#587](https://github.com/han33-dotcom/TechScout/issues/587) | 4.1, 4.2 |
 | 4.4 | End-to-end offline conversations | Ahmad | [#587](https://github.com/han33-dotcom/TechScout/issues/587) | 3.4b, 4.3 |
-| 5.1a | Move the page into its own file | Mohammad | [#588](https://github.com/han33-dotcom/TechScout/issues/588) | – |
+| 5.1a | Move the page into its own file | Hasan | [#588](https://github.com/han33-dotcom/TechScout/issues/588) | – |
 | 5.1b | Page redesign | Hasan | [#589](https://github.com/han33-dotcom/TechScout/issues/589) | 5.1a, page audit |
 | 5.2–5.4 | Chat screens, chat page, browser tests | Hasan | [#590](https://github.com/han33-dotcom/TechScout/issues/590) | 5.1b; connecting: 2.3, 4.3 |
 | 6.1 | Gate: paid tests B and C | Hasan | [#591](https://github.com/han33-dotcom/TechScout/issues/591) | 1.4, 4.4, [#575](https://github.com/han33-dotcom/TechScout/issues/575), [#576](https://github.com/han33-dotcom/TechScout/issues/576), paid yes |
 | 6.2 | Fixes; re-runs | Ahmad; Hasan | [#592](https://github.com/han33-dotcom/TechScout/issues/592); [#591](https://github.com/han33-dotcom/TechScout/issues/591) | 6.1 |
-| 6.3–6.5 | Load check, switch on, remove the old answer flow | Mohammad | [#593](https://github.com/han33-dotcom/TechScout/issues/593) | 5.4, 6.2, [#575](https://github.com/han33-dotcom/TechScout/issues/575) |
+| 6.3–6.5 | Load check (measured by Mohammad), switch on, remove the old answer flow | Hasan | [#593](https://github.com/han33-dotcom/TechScout/issues/593) | 5.4, 6.2, [#575](https://github.com/han33-dotcom/TechScout/issues/575) |
 | 7.1 | Docs brought up to date | Ahmad | [#594](https://github.com/han33-dotcom/TechScout/issues/594) | 6.5, [#575](https://github.com/han33-dotcom/TechScout/issues/575), [#576](https://github.com/han33-dotcom/TechScout/issues/576) |
 
-Then [#396](https://github.com/han33-dotcom/TechScout/issues/396) (Mohammad), [#394](https://github.com/han33-dotcom/TechScout/issues/394) and [#395](https://github.com/han33-dotcom/TechScout/issues/395) (Hasan), [#398](https://github.com/han33-dotcom/TechScout/issues/398) (Ahmad) and [#397](https://github.com/han33-dotcom/TechScout/issues/397) (all), in that order. The switch stays off until 6.4.
-`server.py` changes go through Mohammad, including any [#576](https://github.com/han33-dotcom/TechScout/issues/576) needs; [#576](https://github.com/han33-dotcom/TechScout/issues/576) and 2.3 don't run at the same time.
+Then [#396](https://github.com/han33-dotcom/TechScout/issues/396) (Mohammad), [#394](https://github.com/han33-dotcom/TechScout/issues/394) and [#395](https://github.com/han33-dotcom/TechScout/issues/395) (Mohammad), [#398](https://github.com/han33-dotcom/TechScout/issues/398) (Ahmad) and [#397](https://github.com/han33-dotcom/TechScout/issues/397) (all), in that order. The switch stays off until 6.4.
+`server.py` changes go through Hasan, including any [#576](https://github.com/han33-dotcom/TechScout/issues/576) needs; [#576](https://github.com/han33-dotcom/TechScout/issues/576) and 2.3 don't run at the same time.
 
 ---
 
