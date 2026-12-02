@@ -576,6 +576,17 @@ class Outputs(Base):
         self.assertEqual(self.rec(S)['departures'], ['turn 1: the buyer rules chose wrongly: x'])
         self.assertTrue(self.rec(S)['done'])
 
+    def test_partial_export_for_the_link_reader(self):
+        r = self.runner(codex('The **Kova M5** is $7: https://shop.example/a'), codex_fail('401 Unauthorized'))
+        with self.assertRaises(c611.Stop):
+            r.run([[C]])
+        out = str(self.store.out)
+        for extra, n in (([], 0), (['--partial'], 1)):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(runs.main(['export', '--out', out, '--to', str(self.dir / f'p{n}'), *extra]), 0)
+            got = gl.load(self.dir / f'p{n}')
+            self.assertEqual([len(t['turns']) for t in got], [1] * n)
+
     def test_status_prints_no_text(self):
         self.make()
         buf = io.StringIO()

@@ -168,6 +168,11 @@ python -m eval.cli_runs_613 dry --arm chatgpt_strongest --work C:\compare613\wor
 The dry run must show, for each arm: `ok` twice, the right model and effort, at least one search, no isolation message,
 and `credits False`. An unknown switch stops it before anything is answered; the switch is then fixed, not ignored.
 
+## During the run: links within 60 minutes
+
+Every 30 minutes, export what is answered (`export --partial`, also open cards) to one folder and run #612's reader on it.
+A last `export` without `--partial` replaces those files at the end.
+
 ## Scout
 
 `ScoutHook` marks the place: an object with `send(arm, text, session, cwd, seconds) -> Reply`. It refuses until #610 and

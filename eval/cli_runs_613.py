@@ -8,7 +8,7 @@
     python -m eval.cli_runs_613 control run <control_611 options>         # the #611 arm (paid) with the same rules
     python -m eval.cli_runs_613 wrong --out <dir> --arm .. --id C01 --run-no 1 --turn 2 --text ".."   # a departure
     python -m eval.cli_runs_613 status --out <dir>
-    python -m eval.cli_runs_613 export --out <dir> --to <folder>          # #612 transcripts (checked)
+    python -m eval.cli_runs_613 export --out <dir> --to <folder> [--partial]   # #612 transcripts (checked)
     python -m eval.cli_runs_613 blind  --out <dir> --to <folder> --key <file>   # no arm, model, time or tool event
 
 ``<setup>`` is ``--work <folder> --codex-home <folder> --claude-home <folder> --codex <codex.exe> --claude <claude.exe>``.
@@ -333,6 +333,8 @@ def transcript(rec: dict) -> dict:
     app opened without showing them stay in ``events``."""
     turns, departures = [], list(rec['departures'])
     for n, t in enumerate(rec['turns'], 1):
+        if t['status'] is None:                 # still open (--partial)
+            break
         ok = t['status'] == 'ok'
         counted = [a for a in t['attempts'] if a['status'] in COUNTED]
         last, text = counted[-1], t['reply']['text'] if ok else ''
@@ -435,6 +437,8 @@ def parser() -> argparse.ArgumentParser:
     cmds['run'].add_argument('--at-once', type=int, default=1, choices=(1, 2, 3), help='items at the same time')
     for c in ('export', 'blind'):
         cmds[c].add_argument('--to', type=Path, required=True)
+    cmds['export'].add_argument('--partial', action='store_true',
+                                help='answered messages of open items too, so their links are read in time')
     cmds['blind'].add_argument('--key', type=Path, required=True)
     return ap
 
@@ -519,7 +523,8 @@ def live(args, store: Store, builder) -> int:
 
 def outputs(args, store: Store) -> int:
     records = store.all()
-    done = [transcript(r) for r in records if r['done']]
+    partial = args.cmd == 'export' and args.partial
+    done = [transcript(r) for r in records if r['done'] or partial and any(t['status'] for t in r['turns'])]
     problems = [f'{gl.name_of(t)}: {p}' for t in done for p in gl.validate(t)]
     if problems:
         raise Stop('; '.join(problems))
