@@ -153,6 +153,18 @@ request_kind: "exact", "needs" or "link". budget_max_usd: the buyer's hard maxim
 """
 
 
+# Added to the prompt only for a later search in a conversation (#585 task 3.3). The first search never carries a
+# brief, so its prompt and input stay exactly the evaluated ones (#582 task 1.1).
+CONVERSATION_NOTE = """
+Conversation: request.conversation is present, so this is a later search in a conversation with the buyer.
+- request.text holds only what the buyer still asks for; request.conversation.latest_message is their newest message.
+- request.conversation.earlier_offers were found in earlier turns. They are leads, not evidence: open a product again
+  before you propose it, and never quote an earlier price, stock or condition.
+- Never propose a product listed in request.conversation.excluded (the buyer rejected it), and never a product of a
+  brand or model in request.conversation.rejected_words.
+"""
+
+
 def listed_prompt() -> str:
     """The loop's prompt for the listed-price scope: no delivery or VAT research, and proof for a
     requirement must come from the offered product's own listing."""
@@ -282,6 +294,8 @@ class ScoutAgent:
         run_id = request.get('run_id') or f'scout-{uuid.uuid4().hex[:12]}'
         start = self.clock()
         terms = buyer_terms(request)   # in a conversation: the brief's terms and language (#582)
+        conversation = request.get('conversation') if terms.from_brief and isinstance(request.get('conversation'),
+                                                                                         dict) else None
         lang = terms.language if terms.from_brief else detect(request.get('text'))
         # The scope gate (#515): code decides, before any search, whether the request is about our five
         # categories and which asks are declined. Out-of-scope requests are answered here, with no model call.
@@ -308,6 +322,8 @@ class ScoutAgent:
             request={k: request.get(k) for k in ('text', 'mode', 'destination', 'category') if request.get(k)},
             **({'buyer_links': link_views} if link_views else {}),   # per run, like the request (#368)
             turns=[])
+        if conversation is not None:
+            data['request']['conversation'] = conversation
         if not gate.in_scope:
             data['request']['scope'] = scope_gate.model_note(gate)
         model_calls: list[dict] = []
@@ -327,7 +343,8 @@ class ScoutAgent:
             extra = dict(timeout_seconds=limit) if timed else {}
             if effort and timed:
                 extra['effort'] = effort
-            return self.provider.generate(self.prompt, body, Step, budget=budget, **extra)
+            prompt = self.prompt + CONVERSATION_NOTE if conversation is not None else self.prompt
+            return self.provider.generate(prompt, body, Step, budget=budget, **extra)
 
         def opened_products():
             return any(o.product is not None for o in evidence.all())
@@ -434,7 +451,12 @@ class ScoutAgent:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
         if claims:
             warnings.append(CLAIMS_WARNING + '; '.join(claims))
-        if bad or claims or outside:
+        dropped = excluded_offers(offers, request, conversation)
+        if dropped:
+            offers = [o for o in offers if o not in dropped]
+            warnings.append('Offers the buyer rejected earlier in the conversation were left out: '
+                            + '; '.join(o.title for o in dropped))
+        if bad or claims or outside or dropped:
             message = deterministic_message(final, offers, lang, terms.text)
         elif too_many_picks(message, offers, final.request_kind):
             warnings.append(TOO_MANY_PICKS_WARNING)
@@ -467,6 +489,29 @@ class ScoutAgent:
                          observations=snapshot(evidence, final), searches=tools.searches,
                          catalog=catalog_record(self.search), scope=gate.public(), buyer_links=link_rows,
                          directory_candidates=directory_candidates(link_rows))
+
+
+def excluded_offers(offers: list[CheckedOffer], request: dict, conversation: dict | None) -> list[CheckedOffer]:
+    """Offers a conversation's buyer rejected: the listing (by its URL) or its brand or model (by the brief's words).
+    Code decides, whatever the model proposed (#585 task 3.3)."""
+    if conversation is None:
+        return []
+    from app.scout.conversation import Brief
+    brief = Brief.from_dict(request['brief'])   # already validated by buyer_terms
+    pages = {listing_page(x.get('url')) for x in conversation.get('excluded') or [] if isinstance(x, dict)}
+    pages.discard(None)
+    return [o for o in offers if listing_page(o.url) in pages or brief.is_rejected(None, o.title)]
+
+
+def listing_page(url) -> str | None:
+    """A listing's page, ignoring its query and fragment: "?variant=11" is the same product page, so a rejected listing
+    stays rejected when a search finds it with another variant or tracking query."""
+    from urllib.parse import urlsplit
+    if not isinstance(url, str) or not url:
+        return None
+    parts = urlsplit(url.strip())
+    host = (parts.hostname or '').lower().removeprefix('www.')
+    return f'{host}{parts.path.rstrip("/").lower()}' if host else None
 
 
 def out_of_scope_result(run_id: str, request: dict, gate, lang: str, requests: int = 0) -> RunResult:
