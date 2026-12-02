@@ -224,6 +224,66 @@ class SlowShopTests(unittest.TestCase):
         self.assertEqual(seen, [[None], [['beta']]])
 
 
+class ToolDeadlineTests(unittest.TestCase):
+    """After-608 re-run, D08-r1 (acceptance/scout/development-607/after-608/reports/D08-r1.json): four parallel
+    searches took 31-72 s in their local catalogue lookup, which no deadline stops. The answer call could only start
+    at 95 s, the model did not finish, and the run fell back. A turn's tools now stop being waited for at the
+    research deadline."""
+
+    class FakeTools:
+        def __init__(self, delays):
+            self.delays = delays
+
+        def run_one(self, call):
+            import time
+            time.sleep(self.delays[call['query']])
+            return dict(call=call, result=dict(hits=[], query=call['query']))
+
+        def run_many(self, calls):   # pragma: no cover - only without a deadline
+            return [self.run_one(c) for c in calls]
+
+    def test_a_call_past_the_deadline_is_reported_and_not_waited_for(self):
+        import time
+        from app.scout import agent as agent_module
+        tools = self.FakeTools({'fast': 0.0, 'stuck': 3.0})
+        old = agent_module.TOOL_GRACE_S
+        agent_module.TOOL_GRACE_S = 0.1
+        self.addCleanup(setattr, agent_module, 'TOOL_GRACE_S', old)
+        started = time.monotonic()
+        out = agent_module.run_until(tools, [dict(tool='search', query='fast', url=None),
+                                             dict(tool='search', query='stuck', url=None)], time.monotonic() + 0.3)
+        self.assertLess(time.monotonic() - started, 1.5)
+        self.assertEqual(out[0]['result'], dict(hits=[], query='fast'))
+        self.assertEqual(out[1]['result']['error'], 'DEADLINE')
+        self.assertEqual(out[1]['call'], dict(tool='search', query='stuck'))   # in call order, as the model sent it
+
+    def test_without_a_deadline_every_call_is_waited_for(self):
+        from app.scout import agent as agent_module
+        out = agent_module.run_until(self.FakeTools({'a': 0.0}), [dict(tool='search', query='a')], None)
+        self.assertEqual(out[0]['result']['query'], 'a')
+
+    def test_a_fallback_keeps_codes_list_of_leads(self):
+        """The same run: code's fallback text named the leads ("Apple iPhone 16 128GB ..."); the summary check read
+        "128GB" as a spec claim and replaced it with "No suitable offer could be confirmed", dropping the leads."""
+        w = web()
+        agent = ScoutAgent(ScriptedProvider([step('search', [dict(tool='search', query='sony wh-ch520 64GB')]),
+                                             'timeout', 'timeout']),
+                           web=w, search=ShopSearch(w, [ALPHA, BETA, GAMMA]), config=RunConfig(max_turns=2))
+        from app.scout import agent as agent_module
+        real = agent_module.fallback_final
+
+        def with_lead(request, evidence, leads=None, *, cause='time'):
+            return real(request, evidence.__class__(), [dict(shop='Alpha Shop', title='Sony WH-CH520 64GB edition',
+                                                             url='https://alpha.example/products/sony-ch520')],
+                        cause=cause)
+        agent_module.fallback_final = with_lead
+        self.addCleanup(setattr, agent_module, 'fallback_final', real)
+        result = agent.run(dict(text='New Sony WH-CH520 headphones', mode='delivery', destination='Batroun'))
+        self.assertTrue(result.fallback)
+        self.assertIn('Alpha Shop: Sony WH-CH520 64GB edition', result.message)
+        self.assertFalse(any(w.startswith(CLAIMS_WARNING) for w in result.warnings), result.warnings)
+
+
 class FailedReadRecordTests(unittest.TestCase):
     """#607 runs had 1 to 8 failed shop reads a run (RATE_LIMITED, ROBOTS, HTTP_4XX, RESTING), but the record's
     tool-call list holds only timings and codes in completion order, so which page failed could not be told. The

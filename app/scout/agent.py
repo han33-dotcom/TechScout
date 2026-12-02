@@ -448,8 +448,11 @@ class ScoutAgent:
         if outside:
             warnings.append('Offers outside TechScout categories were excluded: ' + '; '.join(outside))
         message = final.message
-        bad = unsupported_amounts(message, offers, request, evidence)
-        claims = unsupported_claims(message, offers, request, evidence, shops, status=final.status)
+        # The fallback's message is code's own text (fallback_text): it names unchecked leads as unchecked and states
+        # no amount, so it is not checked as a model summary. Checking it read the lead titles' figures ("128GB") as
+        # spec claims and replaced it with a line that drops the leads (#608, D08 after-608 r1).
+        bad = [] if fallback else unsupported_amounts(message, offers, request, evidence)
+        claims = [] if fallback else unsupported_claims(message, offers, request, evidence, shops, status=final.status)
         if bad:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
         if claims:
@@ -505,6 +508,35 @@ def call_record(r: dict) -> dict:
     return dict(r['call'], error=error) if error else r['call']
 
 
+TOOL_GRACE_S = 2.0   # how long past the research deadline a turn's tools may still finish
+
+
+def run_until(tools: Tools, calls: list[dict], deadline: float | None) -> list[dict]:
+    """Run one turn's tool calls in parallel and stop waiting at the run's research deadline (#608).
+
+    Shop reads already stop at the deadline, but a search's local catalogue lookup does not: in the after-608
+    re-run of D08 four parallel searches took 31-72 s, the answer call could only start at 95 s, and the run fell
+    back. A call not finished by the deadline (plus ``TOOL_GRACE_S``) is reported to the model as DEADLINE and the run
+    goes on; its thread is not waited for. Whatever it reads later is never shown to the model, so it cannot be cited.
+    Calls not started yet are cancelled."""
+    if deadline is None:
+        return tools.run_many(calls)
+    from concurrent.futures import ThreadPoolExecutor, wait
+    pool = ThreadPoolExecutor(max_workers=max(1, min(6, len(calls))))
+    futures = [pool.submit(tools.run_one, c) for c in calls]
+    wait(futures, timeout=max(0.0, deadline + TOOL_GRACE_S - time.monotonic()))
+    pool.shutdown(wait=False, cancel_futures=True)
+    out = []
+    for c, f in zip(calls, futures):
+        if f.done() and not f.cancelled() and f.exception() is None:
+            out.append(f.result())
+        else:
+            out.append(dict(call={k: v for k, v in c.items() if v not in (None, [], '')},
+                            result=dict(error='DEADLINE', reason='this call did not finish before the time for '
+                                                                 'research ran out; it was not waited for')))
+    return out
+
+
 def run_searches(tools: Tools, calls: list[dict], slow: set[str]) -> list[dict]:
     """Run one turn's tool calls. A shop that did not answer a search in time (SLOW) is not asked again by this run's
     later searches (#608): in the #607 development runs one shop was SLOW in most runs and held every search to the
@@ -518,7 +550,7 @@ def run_searches(tools: Tools, calls: list[dict], slow: set[str]) -> list[dict]:
         else:
             asked.append(c)
     before = len(tools.searches)
-    results = tools.run_many(asked)
+    results = run_until(tools, asked, tools.deadline)
     for original, sent, r in zip(calls, asked, results):
         if sent is not original:
             r['call'] = {k: v for k, v in original.items() if v not in (None, [], '')}
