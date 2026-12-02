@@ -82,6 +82,8 @@ CHECKS = {
     'run_deadline': 'the whole scheduled run finished late or not at all (not a shop problem)',
     'budget': 'the shared ledger cut shops off in the run (value: how many; not a shop registry problem)',
     'catch_up_budget': "the week's catch-up allowance ran out with shops queued (not a shop registry problem)",
+    'catch_up_stuck': 'shops in the reading queue that keep failing (value: how many; whole-run report)',
+    'not_fresh': 'live shops whose newest catalogue is not a complete read (value: how many; whole-run report)',
 }
 EDITABLE = ('platform', 'feed_url', 'search_url', 'enabled', 'notes')
 DEFAULTS = dict(platform='unknown', feed_url=None, search_url=None, enabled=True, notes='')

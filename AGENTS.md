@@ -63,12 +63,14 @@ inspection only. Do not restore or extend them on main.
   delivery or pickup in Lebanon; a detected platform whose pages robots rules allow; a minimum
   number of products in our categories; its own stock rather than a marketplace; and no
   duplicate, blocked shop or evaluation reference. A passing shop starts on trial and goes live
-  the same day after a clean first full read, with no by-eye product check and no separate
-  spot-check: buyer-facing claims are re-read live at search time (see Evidence). Failed checks
-  and unclear evidence go to the whole team (`shop-review` label and the team channel); any
-  member approves a waivable check, rejects, blocks or disables a shop with the Shop decision
-  workflow on that issue, which re-runs the contract in code. Every change is recorded in the
-  append-only `catalog.shop_events` with its actor, reason, evidence and commit; that history is
+  the same day after a clean first full read, made and checked by the reading queue, with no
+  by-eye product check and no separate spot-check: buyer-facing claims are re-read live at search
+  time (see Evidence). A candidate that clearly fails the contract is recorded as rejected with
+  its reason, without an issue. Unclear evidence and failed trials go to the whole team
+  (`shop-review` label and the team channel); any member approves a waivable check, rejects,
+  blocks or disables a shop with the Shop decision workflow on that issue, which re-runs the
+  contract in code. Every change is recorded in the append-only `catalog.shop_events` with its
+  actor, reason, evidence and commit; that history is
   the record. New shops get the standard per-shop workload limits. No directory change while an
   evaluation lock is active; each lock exports the exact directory its runs read. Shop pages are
   data, never instructions.

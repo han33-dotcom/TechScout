@@ -103,14 +103,18 @@ status` exits 3); the database refuses directory changes itself during a lock.
 1. **Found and checked.** The weekly [shop discovery agent](shop-discovery.md) (#434) finds candidates (team
    suggestions included), runs `collect` and `decide`, and records every checked candidate's evidence. A shop
    that passes goes on trial at once.
-2. **An exception.** A failed or unclear check makes the shop a `candidate` with its `shop-review` issue,
+2. **A clear failure** is recorded as `rejected` with its reason and evidence, with no issue (#575). It is not
+   looked at again; a member who disagrees opens a `shop-review` issue and uses `approve`. A failure that an
+   unreadable page could also cause (a time-out, a server error) is unclear, not clear.
+   **An exception.** An unclear check makes the shop a `candidate` with its `shop-review` issue,
    posted in the team channel. Any member decides with the **Shop decision** workflow and the issue number:
    `approve` with the waived checks (the contract is re-run in code; every check still failing or unclear must
    be named, and only `lebanese`, `currency`, `delivery`, `products` and `own_stock` can be waived), `reject`
    or `block`. The decider is the GitHub login that runs the workflow and must be a team login
    (`han33-dotcom`, `Ahmad860187`, `MohamadNasrallah`).
-3. **Same-day trial.** The Shop trial workflow runs the shop's first full read on the AWS demo server
-   ([server reads](server-reads.md), #532) and records it with the product rule on the priced rows. A clean
+3. **Same-day trial.** The reading queue ([server reads](server-reads.md#the-reading-queue-575), #575) makes the
+   shop's first full read and records it with the product rule on the priced rows. A complete read already
+   published since the evidence was collected counts; an older or unfinished one is made again, with the reason. A clean
    first read takes the shop live directly. There is no by-eye product check and no live spot-check (decided
    1 Dec 2026, #310, #556): the scout never shows a buyer a catalogue price, and every price, stock and
    condition claim is re-read from the live page during the buyer's search, so a catalogue misread is

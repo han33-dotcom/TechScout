@@ -1,38 +1,26 @@
 name: Shop trial
 
-# The same-day trial of shops admitted on trial (#310, #532; runbook docs/server-reads.md). Each run takes
-# ONE step for ONE shop, chosen by `python -m app.scout.server_reads trial` from the shop's evidence record:
-#   1. first full read (catch-up scope), published as its own catalogue run;
-#   2. the shop goes live in the shop directory database (#556), or a `shop-review` issue says what failed
-#      (a genuine failure, or 3 tries that could not finish).
-#   A clean first read takes the shop live directly: there is no spot-check (#310, 1 Dec 2026), since
-#   buyer-facing price, stock and condition claims are re-read live at search time.
-# The reads run on the AWS demo server through Systems Manager (Shopify rate-limits GitHub's runners), only
-# in Beirut night hours and outside the nightly catalogue's read window. The state between runs is the trial
-# record in catalog.shop_admissions. Nothing runs while ops/aws-demo/FROZEN exists on main, the repository
-# variable SERVER_READS is "off" or an evaluation lock is active. Shops listed in the variable SHOP_TRIAL_SKIP
-# (comma-separated) are left alone, e.g. while someone trials them by hand.
-# Mode `admit` (manual, night only) collects the admission evidence of a shop marked "github_blocked" on the
-# server and, if it passes, puts it back on trial in the shop directory database.
+# The trial has no reading job or schedule of its own any more (#575): the reading queue (catalog-catchup.yml)
+# reads trial shops with every other unfinished shop, checks each complete first read and moves the shop live or
+# opens a shop-review issue. This manual workflow is left for two things:
+#   plan    print the reading queue and each trial shop's next step; reads and writes nothing;
+#   admit   (Beirut night only) collect the admission evidence of a shop marked "github_blocked" on the AWS demo
+#           server and, if it passes, put it back on trial in the shop directory database (#532, #556).
+# Runbook: docs/server-reads.md.
 on:
-  schedule:
-    # Hourly through the Beirut night (UTC+2 in winter: 20:00-04:00 UTC), away from the nightly
-    # catalogue's read window (00:45-03:00 UTC). The planner re-checks both windows.
-    - cron: '20 20,21,22,23 * * *'
-    - cron: '20 3 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'plan (print the next step only), live, or admit (collect the GitHub-blocked shop_id on the server and put it on trial)'
+        description: 'plan (print the queue and the trial shops), or admit (collect the GitHub-blocked shop_id on the server and put it on trial)'
         type: choice
-        options: [plan, live, admit]
+        options: [plan, admit]
         default: plan
       shop_id:
-        description: 'only this trial shop (optional)'
+        description: 'admit: the shop'
         required: false
         default: ''
 
-run-name: ${{ format('Shop trial ({0}{1})', inputs.mode || 'scheduled', inputs.shop_id && format(', {0}', inputs.shop_id) || '') }}
+run-name: ${{ format('Shop trial ({0}{1})', inputs.mode, inputs.shop_id && format(', {0}', inputs.shop_id) || '') }}
 
 permissions:
   contents: read    # the trial is recorded in the catalogue database, not committed (#556)
@@ -46,13 +34,13 @@ concurrency:
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 60
     environment: demo
     env:
-      MODE: ${{ inputs.mode || 'live' }}
+      MODE: ${{ inputs.mode }}
       SHOP: ${{ inputs.shop_id }}
       SERVER_READS: ${{ vars.SERVER_READS }}
-      SKIP: ${{ vars.SHOP_TRIAL_SKIP }}
+      CATCH_UP_SKIP: ${{ vars.CATCH_UP_SKIP }}
       AWS_ROLE: arn:aws:iam::994939974220:role/techscout-demo-github-deploy
       TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
       TECHSCOUT_SHOPS_SOURCE: database   # the shop directory is in the catalogue database (#556)
@@ -62,41 +50,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: May the server read now?
-        id: guard
-        run: |
-          set +e
-          python -m app.scout.server_reads guard
-          code=$?
-          set -e
-          if [ "$code" -eq 10 ]; then
-            echo "go=false" >> "$GITHUB_OUTPUT"
-            echo "Skipped: $(python -m app.scout.server_reads guard || true)" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [ "$code" -ne 0 ]; then exit "$code"; fi
-          echo "go=true" >> "$GITHUB_OUTPUT"
-      - name: One trial step
-        if: steps.guard.outputs.go == 'true' || env.MODE == 'plan'
+      - name: Plan or admit
         run: |
           set -o pipefail
           if [ "$MODE" = admit ]; then
             [ -n "$SHOP" ] || { echo "::error::admit needs shop_id"; exit 2; }
+            set +e
             python -m app.scout.server_reads admit "$SHOP" --live 2>&1 | tee var-trial.log
-            exit 0
+            code=${PIPESTATUS[0]}
+            set -e
+            if [ "$code" -eq 10 ]; then echo "::notice::The server may not read now."; exit 0; fi
+            exit "$code"
           fi
-          args=()
-          if [ "$MODE" = live ]; then args+=(--live); fi
-          if [ -n "$SHOP" ]; then args+=(--shop "$SHOP"); fi
-          if [ -n "$SKIP" ]; then args+=(--skip "$SKIP"); fi
-          set -o pipefail
-          python -m app.scout.server_reads trial "${args[@]}" 2>&1 | tee var-trial.log
+          python -m app.scout.catalog_catchup plan 2>&1 | tee var-trial.log
       - name: Summary
         if: always() && hashFiles('var-trial.log') != ''
         run: |
