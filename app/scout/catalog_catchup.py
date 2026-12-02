@@ -16,6 +16,7 @@ is skipped there and read here instead, and so is a trial shop of any platform w
    20 minutes and was killed at the limit: exit 137, no report.)
 4. **Publish and decide.** Each shop read is published as its own catalogue run (mode and trigger ``catch-up``):
    fresh when complete, else partial and not fresh. A trial shop's complete read is checked straight away.
+   A server that is busy or low on memory is waited for within the slot; no shop is blamed.
 5. **Failures don't block.** A shop whose job fails is recorded in its run and skipped; the rest are still read.
    ``STUCK_AFTER`` failures in a row with no progress post a ``catch_up_stuck`` alert on #318.
 6. **Budget.** When the week's allowance runs out with shops queued, a ``catch_up_budget`` alert is posted.
@@ -56,7 +57,7 @@ STUCK_AFTER = 3             # failed reads in a row with no progress: reported o
 RECENT = timedelta(minutes=45)   # --unless-recent: the queue ran this recently, so a backup start skips
 HISTORY = timedelta(days=7)      # runs read for each shop's failures (runs are kept 7 days)
 SKIPPED = 10                # exit code: nothing to do now, not a failure (server_reads.NOT_NOW)
-BUSY_WAIT_S = 60            # another job holds the server: ask again after this long
+BUSY_WAIT_S = 60            # another job holds the server, or its memory is low: ask again after this long
 READABLE = ('shopify', 'woocommerce', 'html', 'merchant_feed')
 MIN_PAGES = 30              # a shop is not started with fewer pages than this left in the job
 SECONDS_PER_PAGE = PAGE_INTERVAL_S * 1.15   # pacing plus the ledger and the page itself
@@ -190,7 +191,8 @@ def read_queue(web, shops: list, *, cache_dir: Path, pages: int, now=lambda: dat
 
 def queue_left(queue: list[Queued], reports: list[dict]) -> list[str]:
     """Shops still waiting after the job: not started, or started and not complete."""
-    done = {r['shop_id'] for r in reports if r.get('status') == 'ok' and not r.get('partial')}
+    done = {r['shop_id'] for r in reports if r.get('status') == 'ok'
+            and (not r.get('partial') or r.get('pass_complete'))}
     return [q.shop_id for q in queue if q.shop_id not in done]
 
 
@@ -312,21 +314,28 @@ def run_queue(*, reader, store, directory: list, trials, work: Path, now: dateti
     reports, failed, code, server_errors = [], {}, 0, 0
 
     for q in queue:
-        sid, run_id = q.shop_id, None
+        sid, run_id, waited, low_memory = q.shop_id, None, '', False
         try:
             while True:
                 left_s = give_up - clock()
                 pages = page_budget(left_s / 60)
                 if pages < MIN_PAGES or left_s < SERVER_MIN_LEFT_S:
                     if run_id:
-                        store.abandon(run_id, 'the server stayed busy with another job (#575)')
+                        store.abandon(run_id, f'the server could not start a read: {waited[:150]} (#575)')
+                    if low_memory:   # visible, and no shop's fault
+                        say(f'::error::the demo server had too little free memory until the slot ended: {waited[:200]}')
+                        code = 1
                     say('the slot is used up; the rest waits for the next run')
                     break
                 run_id = run_id or store.begin(mode='catch-up', trigger='catch-up')
                 try:
                     exit_code, report, folder = reader.read(sid, run_id=run_id, pages=pages, seconds=int(left_s),
                                                             out=work / sid)
-                except sr.ServerBusy:   # discovery or another job: wait for the server
+                except sr.ServerBusy as exc:   # another job, or too little free memory: wait within the slot
+                    low_memory = isinstance(exc, sr.ServerLowMemory)
+                    if not waited:
+                        say(f'{sid}: waiting for the server: {str(exc)[-200:]}')
+                    waited = str(exc)
                     sleep(BUSY_WAIT_S)
                     continue
                 if exit_code != 0 or report is None:
