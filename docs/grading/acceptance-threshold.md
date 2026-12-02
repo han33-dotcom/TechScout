@@ -166,6 +166,9 @@ below against real scout output built from synthetic shops.
 | Reviewed Lebanese seller | `offers[0].seller_basis` contains "Lebanese shop in the reviewed directory" | Seller line under the card |
 | Corroborated by a second shop | at least two distinct `shop_id` among `best`-tier offers with a price | Two or more cards under "Best matches" |
 
+Since the page redesign ([#589](https://github.com/han33-dotcom/TechScout/issues/589)) the page no longer shows the
+"Fully checked" badge, the seller line or a note about the hidden summary; the fields stay in the saved run.
+
 **Review: check before buying** in every other case. The reason is named from the field that failed:
 
 | Situation | Field signal | What the buyer should check |
