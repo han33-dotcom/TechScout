@@ -144,6 +144,25 @@ class OtherDecisions(DecisionCase):
         with self.assertRaisesRegex(sd.DecisionError, 'JSON object'):
             self.decide('set', fields={})
 
+    def test_set_refuses_urls_off_the_shop_s_own_site(self):
+        self.candidate(status='trial', decision=PASS)
+        refused = dict(feed_url=('https://other.test/feed.xml', 'https://alpha.test.other.test/feed', '',
+                                 'http://alpha.test/feed.xml', 'https://alpha.test@other.test/feed', 7,
+                                 'https://user:pw@alpha.test/feed', 'https://alpha.test:8443/feed',
+                                 'https://alpha.test:bad/feed', 'https://alpha.test/cart'),
+                       search_url=('https://other.test/s?q={q}', 'https://alpha.test/s',
+                                   'https://alpha.test/s?q={q}&r={q}'))
+        for name, urls in refused.items():
+            for url in urls:
+                with self.subTest(name=name, url=url), self.assertRaises(sd.DecisionError):
+                    self.decide('set', fields={name: url})
+        self.assertIsNone(self.shops.shop('alpha')['feed_url'])
+        ok = dict(feed_url='https://www.alpha.test/feed.xml', search_url='https://alpha.test/search?q={q}')
+        self.decide('set', fields=ok)
+        self.assertEqual({k: self.shops.shop('alpha')[k] for k in ok}, ok)
+        self.decide('set', fields=dict(feed_url=None, search_url=None))
+        self.assertIsNone(self.shops.shop('alpha')['search_url'])
+
     def test_retry_trial_clears_the_trial_record(self):
         self.candidate(status='trial', decision=PASS)
         self.shops.record_admission('alpha', dict(record('alpha'), trial=dict(tries=dict(first_read=3))),
