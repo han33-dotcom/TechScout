@@ -1003,13 +1003,20 @@ class Collector:
 
 
 # ---- the decision (no network) -----------------------------------------------------------------------
+def _ensure(path: Path) -> None:
+    """Write this process's directory from the database (once) before one of its own files is read; a file or
+    folder given by the caller is read as it is."""
+    if Path(path) in (REGISTRY_PATH, BLOCKED_PATH, APPROVED_PATH, EVIDENCE_DIR):
+        shop_dir.ensure_current()
+
+
 def load_registry(path: Path = REGISTRY_PATH) -> list[dict]:
-    shop_dir.ensure_current()   # written from the database once per process
+    _ensure(path)
     return json.loads(Path(path).read_text(encoding='utf-8'))['shops']
 
 
 def load_blocked(path: Path = BLOCKED_PATH) -> list[dict]:
-    shop_dir.ensure_current()
+    _ensure(path)
     path = Path(path)
     return json.loads(path.read_text(encoding='utf-8')).get('blocked', []) if path.exists() else []
 
@@ -1282,7 +1289,7 @@ def record_path(shop_id: str, folder: Path = EVIDENCE_DIR) -> Path:
 
 
 def read_record(shop_id: str, folder: Path = EVIDENCE_DIR) -> dict | None:
-    shop_dir.ensure_current()
+    _ensure(folder)
     path = record_path(shop_id, folder)
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
 
@@ -1446,7 +1453,7 @@ def blocked_additions(before: list[dict], after: list[dict]) -> list[str]:
 
 
 def load_approved(path: Path = APPROVED_PATH) -> list[dict]:
-    shop_dir.ensure_current()
+    _ensure(path)
     path = Path(path)
     return json.loads(path.read_text(encoding='utf-8')).get('approved', []) if path.exists() else []
 

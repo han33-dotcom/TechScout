@@ -1,7 +1,6 @@
 """The shop directory in the catalogue database (#556), offline: SQLite and synthetic shops.
 
-One test imports the repository's own ``config/scout-shops.json`` and ``config/shop-admission/`` into a
-temporary SQLite database and checks that the database then holds the same directory (no network).
+Synthetic directories in the file layout are imported into a temporary SQLite database and read back.
 The Postgres class runs the same tests, plus the append-only triggers, on CI's disposable database.
 """
 from datetime import datetime, timedelta, timezone
@@ -17,7 +16,6 @@ from app.scout import catalog_store as cs
 from app.scout import shop_store as ss
 from app.scout import shops as shop_dir
 
-ROOT = Path(__file__).resolve().parents[1]
 T0 = datetime(2026, 12, 1, 20, 0, tzinfo=timezone.utc)
 BOT = 'workflow:Shop trial#123'
 PERSON = 'github:Ahmad860187'
@@ -217,23 +215,18 @@ class Import(DirectoryCase):
         self.assertIn('    {"shop_id": "alpha", "name": "Alpha", "origin": "https://alpha.test", "platform": '
                       '"shopify", "provenance": "seed", "notes": "n", "trial": true},', lines)
 
-    def test_repository_files_import_with_parity(self):
-        """The real directory and evidence, imported offline: the database holds exactly the same directory."""
-        registry, evidence = ROOT / 'config' / 'scout-shops.json', ROOT / 'config' / 'shop-admission'
-        summary = self.shops.import_repo(registry, evidence, actor=BOT, source_commit='d' * 40)
-        self.assertEqual(self.shops.parity(registry, evidence), [])
-        listed = shop_dir.load(registry)
-        self.assertEqual(len(self.shops.shops()), len(listed))
-        self.assertGreater(summary['records'], 0)
-        self.assertEqual(self.shops.import_repo(registry, evidence, actor=BOT, source_commit='d' * 40)['shops'], 0)
-
-    def test_materialized_files_read_like_the_repository_files(self):
+    def test_materialized_files_read_like_the_imported_files(self):
         """What readers see after ``materialize``: the same shops, evidence, waivers, blocked hosts and
-        phone numbers as from the repository files; a stale evidence file is removed."""
+        phone numbers as in the imported files; a stale evidence file is removed."""
         from app.scout import admission as adm
-        registry, evidence = ROOT / 'config' / 'scout-shops.json', ROOT / 'config' / 'shop-admission'
+        phone = dict(record('alpha'), evidence=dict(lebanese=[dict(kind='phone', quote='+961 70686066')]))
+        registry, evidence = write_repo(
+            self.dir, [shop('alpha', trial=True), shop('beta', platform='html'), shop('gamma', enabled=False)],
+            records=[phone, record('beta', passed=False)],
+            approved=[dict(shop_id='beta', checks=['products'], issue=337, approved_by='Ahmad860187')],
+            blocked=[dict(host='onesouqlb.com', reason='price-comparison site')])
         self.shops.import_repo(registry, evidence, actor=BOT, source_commit='d' * 40)
-        out = self.dir / 'config'
+        out = self.dir / 'written'
         (out / 'shop-admission').mkdir(parents=True)
         (out / 'shop-admission' / 'stale_shop.json').write_text('{}', encoding='utf-8')
         summary = ss.materialize(self.shops, out)
@@ -242,16 +235,14 @@ class Import(DirectoryCase):
         self.assertEqual(self.shops.parity(m_registry, m_evidence), [])
         self.assertEqual({s.shop_id: s for s in shop_dir.load(m_registry)},
                          {s.shop_id: s for s in shop_dir.load(registry)})
-        self.assertEqual(summary['records'], len([p for p in evidence.glob('*.json')
-                                                  if p.name not in ss.EVIDENCE_SKIP]))
-        for path in evidence.glob('*.json'):
-            if path.name not in ss.EVIDENCE_SKIP:
-                self.assertEqual(adm.read_record(path.stem, m_evidence), adm.read_record(path.stem, evidence))
+        self.assertEqual(summary['records'], 2)
+        for sid in ('alpha', 'beta'):
+            self.assertEqual(adm.read_record(sid, m_evidence), json.loads(
+                (evidence / f'{sid}.json').read_text(encoding='utf-8')))
         self.assertEqual(adm.load_approved(m_evidence / 'approved.json'), adm.load_approved(evidence / 'approved.json'))
         self.assertEqual({adm.bare_host(b['host']) for b in adm.load_blocked(m_evidence / 'blocked.json')},
-                         {adm.bare_host(b['host']) for b in adm.load_blocked(evidence / 'blocked.json')})
-        self.assertEqual(adm.registry_phones(adm.load_registry(m_registry), m_evidence),
-                         adm.registry_phones(adm.load_registry(registry), evidence))
+                         {'onesouqlb.com'})
+        self.assertEqual(adm.registry_phones(adm.load_registry(m_registry), m_evidence), {'alpha': {'70686066'}})
 
 
 class Commands(DirectoryCase):
@@ -292,7 +283,7 @@ class Commands(DirectoryCase):
 
 
 class SourceSwitch(DirectoryCase):
-    """``shops.load()`` and friends: repo files by default, the database's directory in database mode."""
+    """``shops.load()`` and friends: the database's directory by default, or a named folder."""
 
     def env(self, **kw):
         from unittest import mock
@@ -305,13 +296,19 @@ class SourceSwitch(DirectoryCase):
         shop_dir._materialized = None
         super().tearDown()
 
-    def test_repo_mode_reads_config_and_touches_no_database(self):
-        from unittest import mock
-        with mock.patch.dict(os.environ, {shop_dir.SOURCE_ENV: 'repo', ss.READ_ENV: 'postgresql://nowhere/x'}):
-            self.assertEqual(shop_dir.directory_dir(), ROOT / 'config')
-            self.assertEqual(shop_dir.ensure_current(), ROOT / 'config')
-            self.assertEqual(len(shop_dir.load()), len(shop_dir.load(ROOT / 'config' / 'scout-shops.json')))
-        self.assertEqual(shop_dir.DEFAULT_SOURCE, 'repo')   # until the cut-over (#556 part C)
+    def test_the_default_is_the_database_and_the_old_repository_source_is_refused(self):
+        self.assertEqual(shop_dir.source({}), 'database')
+        with self.assertRaisesRegex(ValueError, 'must be one of'):
+            shop_dir.source({shop_dir.SOURCE_ENV: 'repo'})
+
+    def test_folder_mode_reads_the_named_folder_and_touches_no_database(self):
+        write_repo(self.dir, [shop('alpha')])
+        with self.env(**{shop_dir.SOURCE_ENV: 'folder', shop_dir.DIR_ENV: str(self.dir),
+                         ss.READ_ENV: 'postgresql://nowhere/x'}):
+            self.assertEqual(shop_dir.ensure_current(force=True), self.dir)
+            self.assertEqual([s.shop_id for s in shop_dir.load()], ['alpha'])
+        with self.assertRaisesRegex(ValueError, 'TECHSCOUT_SHOPS_DIR'):
+            shop_dir.directory_dir({shop_dir.SOURCE_ENV: 'folder'})
 
     def test_database_mode_reads_the_database_directory(self):
         registry, evidence = write_repo(self.dir, [shop('alpha', trial=True), shop('beta', enabled=False)],

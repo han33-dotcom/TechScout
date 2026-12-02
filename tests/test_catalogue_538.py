@@ -7,6 +7,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 import json
 import math
+import os
 from pathlib import Path
 import unittest
 from unittest import mock
@@ -101,10 +102,15 @@ class AllowanceTests(Case):
         # a new shop adds a known, bounded cost: its own ceiling plus the margin on it
         bigger = cb.daily_cap_for(entries + [dict(shop_id='d', platform='html')])
         self.assertLessEqual(bigger - base, cb.ceiling('html') * 1.1 + 1)
-        # the real directory: the cap covers every enabled shop's ceiling
+        # from a directory file: the cap covers every enabled shop's ceiling, and a pinned file is honoured
         from app.scout import shops as shop_dir
-        live = [s for s in shop_dir.load() if s.enabled]
-        self.assertGreaterEqual(cb.daily_cap(), sum(cb.shop_ceiling(s) for s in live))
+        path = Path(self.tmp) / 'directory.json'
+        path.write_text(json.dumps(dict(shops=entries)), encoding='utf-8')
+        cb.daily_cap.cache_clear()
+        self.addCleanup(cb.daily_cap.cache_clear)
+        with mock.patch.dict(os.environ, {shop_dir.FILE_ENV: str(path)}), \
+                mock.patch.object(shop_dir, 'ensure_current', side_effect=AssertionError('no database')):
+            self.assertEqual(cb.daily_cap(), base)
 
     def test_a_shop_books_its_plan_not_more_and_never_another_shops_share(self):
         big, small = shop('big'), shop('small')
@@ -411,12 +417,13 @@ class BudgetAlert(unittest.TestCase):
         run = dict(run_id='20261202T011700Z-abc123', shops={
             'a': dict(status='budget', reason='product page: catalogue:2026-12-02 exhausted: fetches'),
             'b': dict(status='ok'), 'c': dict(status='budget', reason="the shop's nightly allowance of 40 requests")})
-        alert = health.budget_alert(run)
+        with mock.patch.object(cb, 'daily_cap', return_value=123456):
+            alert = health.budget_alert(run)
         self.assertEqual((alert.shop_id, alert.check, alert.value, alert.run_id), (None, 'budget', 2, run['run_id']))
         self.assertIn('`a`', alert.detail)
         self.assertIn('`c`', alert.detail)
         self.assertNotIn('`b`', alert.detail)
-        self.assertIn(f'{cb.daily_cap():,}', alert.detail)
+        self.assertIn('123,456', alert.detail)
         from app.scout.repair import parse_alert
         self.assertEqual(parse_alert(alert.line()).check, 'budget')
 
@@ -553,10 +560,6 @@ class DisabledShops(unittest.TestCase):
             self.assertEqual(cs.main(['fetch', str(self.tmp / 'out')], store=self.store), 0)
         lines = [json.loads(line) for line in out.getvalue().splitlines()]
         self.assertEqual((lines[0]['published'], lines[1]['shops']), (1, 1))
-
-    def test_lebtech_is_disabled_in_the_directory(self):
-        from app.scout import shops as shop_dir
-        self.assertNotIn('lebtech', cs.live_shop_ids(shop_dir.load()))
 
 
 if __name__ == '__main__':

@@ -591,14 +591,17 @@ def scope_profile(key: str) -> str | None:
 
 
 def scope_limits(key: str) -> dict | None:
-    """Today's limits of a scope, only the capped dimensions. None when the scope has no current profile (the
+    """Today's limits of a scope, only the capped dimensions. None when the shop directory can't be read or the scope has no current profile (the
     one-time ``catalogue:catch-up`` before #538)."""
     profile = scope_profile(key)
     if profile is None:
         return None
     cap = list(LIMITS[profile])
     if profile == 'catalogue':   # calculated from today's directory (#538); an earlier day may have had another
-        cap[0] = cap[4] = daily_cap()
+        try:
+            cap[0] = cap[4] = daily_cap()
+        except Exception:  # noqa: BLE001 - the directory can't be read: the limits are unknown, the spend is not
+            return None
     return {name: (str(v) if name == 'usd' else v) for name, v in zip(DIMENSIONS, cap) if v is not None}
 
 

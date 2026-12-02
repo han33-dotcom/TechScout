@@ -26,7 +26,6 @@ from app.scout import catalog_health as health
 from app.scout import catalog_store as cs
 from app.scout import overview as ov
 from app.scout import repair
-from app.scout.catalog_budget import daily_cap
 from app.scout.shops import Shop
 from app.storage import Storage
 from test_storage import migrate
@@ -552,7 +551,8 @@ class CommandTests(CatalogueCase):
         code, spend = self.run_main(['spend'], env)
         self.assertEqual(1, code)
         self.assertTrue(spend['errors'][0].startswith('ledger: OperationalError'), spend['errors'])
-        code, found = self.run_main(['products'], env)
+        with mock.patch.object(ov.shop_dir, 'load', lambda: DIRECTORY):
+            code, found = self.run_main(['products'], env)
         self.assert_unread(code, found)
         self.assertTrue(found['errors'][0].startswith('catalogue: OperationalError'), found['errors'])
         self.assertEqual((False, False), (ledger.exists(), catalogue.exists()))
@@ -740,8 +740,15 @@ class SpendViewTests(LedgerCase):
                          {k: v for k, v in a.items() if k != 'run_id'})
         self.assertEqual(('0.01', '0.01'), (runs['scout-b']['actual_usd'], runs['scout-b']['charged_usd']))
 
+    def test_an_unreadable_shop_directory_leaves_the_daily_limits_unknown(self):
+        with mock.patch.object(ov, 'daily_cap', side_effect=OSError('no directory')):
+            budgets = {b['scope']: b for b in self.spend()['budgets']}
+        self.assertIsNone(budgets['catalogue:2026-11-29']['limits'])
+        self.assertEqual(11, budgets['catalogue:2026-11-29']['used']['fetches'])
+
     def test_other_jobs_budgets_and_the_campaign(self):
-        view = self.spend()
+        with mock.patch.object(ov, 'daily_cap', return_value=4321):
+            view = self.spend()
         other = {o['kind']: o for o in view['other_jobs']}
         self.assertEqual((1, '0.02'), (other['maintenance']['jobs'], other['maintenance']['charged_usd']))
         self.assertEqual(2, other['discovery-reads']['fetches'])
@@ -754,7 +761,7 @@ class SpendViewTests(LedgerCase):
         budgets = {b['scope']: b for b in view['budgets']}
         self.assertEqual([], [s for s in budgets if s.startswith('buyer:')])   # those are the scout runs
         self.assertEqual(11, budgets['catalogue:2026-11-29']['used']['fetches'])
-        self.assertEqual(daily_cap(), budgets['catalogue:2026-11-29']['limits']['fetches'])
+        self.assertEqual(4321, budgets['catalogue:2026-11-29']['limits']['fetches'])
         self.assertEqual('3', budgets['maintenance:2026-11-29']['limits']['usd'])
         self.assertEqual(dict(usd='500'), budgets['project']['limits'])
         self.assertIn('openrouter.ai', view['dashboards']['model_credits']['url'])

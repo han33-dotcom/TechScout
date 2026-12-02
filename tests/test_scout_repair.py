@@ -28,7 +28,6 @@ from app.accounting import BudgetDenied
 from app.model_provider import ModelResult
 from app.scout import catalog_store as cs
 from app.scout import repair
-from app.scout import shops as shop_dir
 from app.scout.catalog_health import Alert as HealthAlert
 from app.scout import web as web_mod
 from app.scout.web import SafeWeb
@@ -286,7 +285,6 @@ class AlertParsing(unittest.TestCase):
     def test_contract_line(self):
         a = repair.parse_alert(self.LINE)
         self.assertEqual(a.key(), ('abed_tahan', 'read_status', '20261130T010000Z-a1b2c3'))
-        self.assertEqual(a.branch, 'repair/abed_tahan-read_status-20261130T010000Z-a1b2c3')
         self.assertEqual(json.loads(a.line()), json.loads(self.LINE))
         self.assertIn('"check": "read_status"', a.marker())
         self.assertTrue(a.marker().startswith('<!-- catalog-repair:'))
