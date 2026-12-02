@@ -491,7 +491,7 @@ class ShopDirectory:
         if blocked_doc.is_file():
             for b in json.loads(blocked_doc.read_text(encoding='utf-8')).get('blocked', []):
                 if self.block_host(b['host'], b.get('reason') or 'blocked', actor=actor, source_commit=source_commit,
-                                   evidence_ref=f'config/shop-admission/blocked.json@{at}', now=now):
+                                   evidence_ref=f'shop-admission/blocked.json@{at}', now=now):
                     summary['blocked'] += 1
         listed = set()
         for row in doc['shops']:
@@ -499,8 +499,8 @@ class ShopDirectory:
             listed.add(sid)
             fields = {k: row.get(k, DEFAULTS.get(k)) for k in FIELDS}
             if self.apply(sid, to_status=status_of(row), fields=fields, kind='import', actor=actor,
-                          reason=f'imported from config/scout-shops.json at {at}', source_commit=source_commit,
-                          evidence_ref=f'config/scout-shops.json@{at}', now=now):
+                          reason=f'imported from scout-shops.json at {at}', source_commit=source_commit,
+                          evidence_ref=f'scout-shops.json@{at}', now=now):
                 summary['shops'] += 1
             else:
                 summary['unchanged'] += 1
@@ -520,7 +520,7 @@ class ShopDirectory:
                                        provenance=record.get('provenance_key') or record.get('provenance') or ''),
                            reason=f'imported: evidence record without a directory entry at {at} '
                                   '(the shop left or never joined the directory; git history has why)',
-                           evidence_ref=f'config/shop-admission/{path.name}@{at}', now=now)
+                           evidence_ref=f'shop-admission/{path.name}@{at}', now=now)
                 summary['shops'] += 1
             if self.record_admission(sid, record, kind='import', actor=actor, source_commit=source_commit, now=now):
                 summary['records'] += 1

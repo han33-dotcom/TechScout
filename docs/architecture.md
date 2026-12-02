@@ -109,7 +109,6 @@ flowchart LR
 
 | File | What it holds | Who sets it | In git |
 | --- | --- | --- | --- |
-| `config/scout-shops.json`, `config/shop-admission/` | The repository copy of the shop directory and admission evidence, read only with `TECHSCOUT_SHOPS_SOURCE=repo` (tests, local runs) until it is deleted. The live directory is in the catalogue database ([shop directory](shop-directory.md)). | Nobody: the `shop-admission` check fails a pull request that edits them | Yes |
 | `var/shop-directory/` | The directory written from the database on the first read (database source) | `shops.load()`; the demo again when a new catalogue snapshot arrives | No |
 | `config/ucp-agent-profile.json` | The public agent profile named in every Shopify catalog call (catalog search and lookup only) | The team; served through the jsDelivr mirror of this repository | Yes |
 | `config/inference.example.json` | The shape of the inference settings | The team | Yes |
@@ -128,7 +127,7 @@ flowchart LR
 | `TECHSCOUT_INFERENCE_JSON` | `catalog-repair.yml` | Repository secret | The repair job stops before any call. |
 | `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` | `app/accounting.py` (`Ledger.configured`) | Each developer's own restricted login, loaded by `scripts/Use-LocalAccounting.ps1`; a repository secret and variable in the workflows | `BudgetDenied`: nothing is sent (fail-closed). The Catalogue workflow stops at "Are the ledger settings present?". |
 | `TECHSCOUT_CATALOG_URL` | `app/scout/catalog_store.py`, `ShopSearch.ensure_snapshot` | Read-only login for developers; writer login as a repository secret for the Catalogue workflow | Runs use the local `var/scout-catalog/` as it is, and shops without a fresh file are asked live. |
-| `TECHSCOUT_SHOPS_SOURCE`, `TECHSCOUT_SHOPS_FILE` | `shops.load()`, the admission helpers | `database` in the workflows and the Docker image; a lock's exported `shops.json` for evaluation runs | `repo`: the files under `config/`. With `database`, a missing database login is an error, never a fallback. |
+| `TECHSCOUT_SHOPS_SOURCE`, `TECHSCOUT_SHOPS_FILE` | `shops.load()`, the admission helpers | `database` (the default); `folder` with `TECHSCOUT_SHOPS_DIR` for local runs without a database; a lock's exported `shops.json` for evaluation runs | `database`: a missing database login is an error, never a fallback. |
 | `TECHSCOUT_CATALOG_MAX_AGE_HOURS` | `app/scout/catalog.py` | Optional, for an evaluation window | 36 hours. |
 | `TECHSCOUT_UCP_PROFILE_URL` | `app/scout/storefronts.py` | Optional | The jsDelivr address of `config/ucp-agent-profile.json`. |
 | `TECHSCOUT_DEMO_BIND`, `PORT`, `TECHSCOUT_DEMO_ORIGIN`, `TECHSCOUT_DEMO_PASSCODE` | `app/scout/server.py` (`settings`) | `ops/aws-demo/server-deploy.sh` and Parameter Store for the [hosted demo](hosted-demo.md) | `127.0.0.1:8010`, no passcode. Off loopback the server refuses to start without an origin and a passcode of 12+ characters. |
@@ -136,7 +135,6 @@ flowchart LR
 | `TECHSCOUT_ADMIN_LOGINS`, `TECHSCOUT_GITHUB_APP_CLIENT_ID`, `TECHSCOUT_GITHUB_APP_CLIENT_SECRET` | `app/scout/admin.py` (`admin_settings`) | Parameter Store secrets for the hosted demo; your environment locally | No `/admin` (404). Only some of them: the server refuses to start. |
 | `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `CATALOG_HEALTH_ISSUE` | `app/scout/catalog_health.py`, repair agent | GitHub Actions; `CATALOG_HEALTH_ISSUE` is a repository variable | Alerts are printed, not posted. |
 | `CATALOG_REPAIR_ENABLED` | `catalog-repair.yml` | Repository variable | The repair agent runs only when dispatched by hand. |
-| `CATALOG_REPAIR_TOKEN` | `catalog-repair.yml` | Repository secret (optional) | `github.token` is used. |
 | `GITHUB_TOKEN` (Worker secret) | `ops/catalog-timer` | Set with `ops/catalog-timer/set-token.ps1`: fine-grained, this repository, Actions read and write, expiring | The timer cannot dispatch; GitHub's own crons are the backup. |
 
 The ordinary test suite needs none of these. It uses synthetic shops on `httpx2.MockTransport`, scripted
