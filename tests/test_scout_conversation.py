@@ -158,8 +158,11 @@ class MaximumTests(unittest.TestCase):
         out = turn(Brief(), 1, 'phone under 50,000,000 LBP', C('max_usd', '560', 'under 50,000,000 LBP'),
                    C('max_usd', '50000000', 'under 50,000,000 LBP'))
         self.assertIsNone(out.brief.max_usd)
-        self.assertEqual({r for _, r in out.refused}, {'number_not_in_quote', 'lbp_not_converted'})
+        self.assertEqual({r for _, r in out.refused}, {'lbp_not_converted'})
         self.assertEqual((out.ask.kind, out.ask.change), ('budget_usd', None))
+        for message in ('my budget is 40 million lira', 'بدي تلفون تحت ٤٠ مليون ليرة'):
+            out = turn(Brief(), 1, message, C('max_usd', '40000000', message))
+            self.assertEqual((out.brief.max_usd, out.ask.kind), (None, 'budget_usd'), message)
 
     def test_only_an_explicit_removal_drops_the_maximum(self):
         for message in ('no budget', "price doesn't matter", 'ma fi budget', 'بدون ميزانية'):
@@ -176,9 +179,9 @@ class MaximumTests(unittest.TestCase):
         no = turn(out.brief, 3, 'no')
         self.assertEqual((no.answered, no.brief.max_usd), ('no', '1000'))
         self.assertEqual(no.brief.sources['max_usd']['quote'], 'under $1000')
-        # A raise the reader missed is asked about; the lower maximum holds meanwhile.
+        # Code never raises a maximum on its own reading: a raise the reader missed changes nothing.
         out = turn(laptop_under_1000(), 2, 'I can go up to $1200')
-        self.assertEqual((out.brief.max_usd, out.ask.kind, out.ask.change['value']), ('1000', 'check_max', '1200'))
+        self.assertEqual((out.brief.max_usd, out.ask), ('1000', None))
 
     def test_a_different_reading_keeps_the_stricter_maximum(self):
         out = turn(laptop_under_1000(), 2, 'under $600 please, make it 900', C('max_usd', '900', 'make it 900'))
@@ -204,8 +207,14 @@ class UsedTests(unittest.TestCase):
             self.assertEqual(turn(brief, 2, message).brief.condition, 'new_only', message)
             self.assertEqual(turn(brief, 2, message, C('condition', 'used_ok', message)).brief.condition, 'new_only')
 
-    def test_an_acceptance_the_reader_missed_is_asked_about_not_applied(self):
-        out = turn(Brief(), 1, 'second-hand is ok')
+    def test_code_never_opens_used_items_on_its_own_reading(self):
+        # Review round 3: code's own reading asked "is used OK?" right after refusals (6 visible items). A missed
+        # acceptance costs a question at most; a misread refusal would cost a promise.
+        for message in ('second-hand is ok', 'la la, l mosta3mal ma baddi yeh, rja3 3al jdid', 'I hate used phones'):
+            out = turn(Brief(), 1, message)
+            self.assertEqual((out.brief.condition, out.ask), ('new_only', None), message)
+        # When the reader proposes it from a question, Scout asks instead of opening.
+        out = turn(Brief(), 1, 'can you include used ones too?', C('condition', 'used_ok', 'include used ones too'))
         self.assertEqual((out.brief.condition, out.ask.kind), ('new_only', 'used'))
         self.assertEqual(turn(out.brief, 2, 'yes').brief.condition, 'used_ok')
 
@@ -216,8 +225,11 @@ class UsedTests(unittest.TestCase):
         self.assertEqual(turn(brief, 4, 'نعم').brief.condition, 'used_ok')
         self.assertEqual(turn(brief, 4, 'sure').brief.condition, 'used_ok')
         self.assertEqual(turn(brief, 5, 'yes').brief.condition, 'new_only')   # asked two turns ago
-        self.assertEqual(turn(brief, 4, 'ok').brief.condition, 'new_only')    # an acknowledgement is not a yes
-        self.assertEqual(turn(brief, 4, 'no').brief.condition, 'new_only')
+        # To the one question just asked, common short replies answer it (review round 3): ok, tayeb, ايوة, ماشي.
+        for reply in ('ok', 'tayeb', 'ايوة', 'ماشي', 'eh mashi'):
+            self.assertEqual(turn(brief, 4, reply).brief.condition, 'used_ok', reply)
+        for reply in ('no', 'لاء', 'la la', 'ok?'):
+            self.assertEqual(turn(brief, 4, reply).brief.condition, 'new_only', reply)
         self.assertIsNone(turn(brief, 4, 'whatever, show me').brief.pending)
 
     def test_a_yes_answers_only_the_pending_question(self):
@@ -583,6 +595,141 @@ class SecondReviewTests(unittest.TestCase):
         for text in ('Can you find me a used iPhone 13 under $400', 'Would love a refurbished ThinkPad, used is fine',
                      'will take a used one, under $300'):
             self.assertTrue(accepts_used(text), text)
+
+
+class RoundThreeTests(unittest.TestCase):
+    """The third adversarial review of #629 (realistic English, Arabic and Arabizi messages): amounts are read in every
+    script, stricter changes are never lost, looser ones never apply on doubt, and a refused loosening is asked."""
+    SHOWN = {'o1': {'title': 'Sony WH-CH720N'}, 'o2': {'title': 'JBL Tune 770NC'}, 'o3': {'title': 'Samsung Galaxy Buds3'}}
+
+    def first_max(self, message, amount, quote):
+        return turn(Brief(), 1, message, C('max_usd', amount, quote)).brief.max_usd
+
+    def test_amounts_in_every_script_set_a_first_maximum(self):
+        for message, amount, quote in (
+                ('laptop for work, budget is $1,500', '1500', 'budget is $1,500'),
+                ('gaming laptop 1,000$ max', '1000', '1,000$ max'), ('gaming laptop under 1.5k', '1500', 'under 1.5k'),
+                ('need a phone, budget 2k max', '2000', 'budget 2k max'), ('laptop under $1.5k', '1500', 'under $1.5k'),
+                ('baddi laptop ta7t el alf dollar', '1000', 'ta7t el alf dollar'),
+                ('ma baddi etla3 3an l alf w mitein', '1200', 'l alf w mitein'),
+                ('بدي لابتوب تحت الألف دولار', '1000', 'تحت الألف دولار'), ('ميزانيتي ألفين دولار', '2000', 'ألفين دولار'),
+                ('تحت الخمسمية دولار', '500', 'تحت الخمسمية دولار'), ('تحت ٢ الف دولار', '2000', 'تحت ٢ الف دولار'),
+                ('بدي لابتوب تحت ١،٢٠٠ دولار', '1200', 'تحت ١،٢٠٠ دولار'),
+                ('ميزانيتي ١٬٠٠٠ دولار كحد أقصى', '1000', '١٬٠٠٠ دولار كحد أقصى'),
+                ('بدي لابتوب تحت ٨٠٠ للجامعة', '800', 'تحت ٨٠٠'), ('baddi laptop ta7t 600 w khafif', '600', 'ta7t 600'),
+                ('I was thinking about $500 max for headphones', '500', 'about $500 max')):
+            self.assertEqual(self.first_max(message, amount, quote), amount, message)
+
+    def test_code_never_misreads_a_comma_amount_as_a_tiny_maximum(self):
+        for message in ('MacBook Air, max $1,300', 'laptop for work, budget is $1,500'):
+            out = turn(Brief(), 1, message)
+            self.assertIn(out.brief.max_usd, (None, '1300', '1500'), message)
+
+    def test_curly_apostrophes_negate_like_straight_ones(self):
+        out = turn(Brief(), 1, 'I don’t want used', C('condition', 'used_ok', 'I don’t want used'))
+        self.assertEqual(out.brief.condition, 'new_only')
+        b = Brief(subject='headphones', max_usd='800', rejected=[{'offer': 'o2', 'scope': 'listing'}])
+        self.assertEqual(turn(b, 2, 'Don’t bring the JBL back', C('rejected', {'offer': 'o2', 'scope': 'listing'},
+                                                                 'bring the JBL back', 'remove'), offers=self.SHOWN
+                              ).brief.rejected, [{'offer': 'o2', 'scope': 'listing'}])
+        self.assertEqual(turn(b, 2, 'I didn’t say no budget', C('max_usd', None, 'no budget')).brief.max_usd, '800')
+        used = Brief(subject='laptop', condition='used_ok')
+        self.assertEqual(turn(used, 2, 'Actually I don’t want refurbished anymore').brief.condition, 'new_only')
+
+    def test_doubt_other_people_and_questions_never_raise(self):
+        b = Brief(subject='laptop', max_usd='800')
+        for message, quote in (("I can't go up to $1000", "go up to $1000"), ('My friend says I should go up to $1000', 'go up to $1000'),
+                               ('What do you have under $1000', 'under $1000'), ('Should I go up to $1000', 'go up to $1000'),
+                               ('Got anything under $1000', 'under $1000'), ('should I go to $1,000?', 'go to $1,000'),
+                               ('I could go to $1,000 if I have to', 'go to $1,000'), ('I can go to $1000ish', 'go to $1000ish'),
+                               ('بقدر اطلع ل ١٠٠٠ اذا لزم الأمر', 'بقدر اطلع ل ١٠٠٠'), ('خيي قال خليها ١٠٠٠', 'خليها ١٠٠٠'),
+                               ('بمحل تاني لقيتو تحت ١٠٠٠ دولار', 'تحت ١٠٠٠ دولار'), ('في شي لحد ١٠٠٠ دولار', 'لحد ١٠٠٠ دولار'),
+                               ('fiyyi etla3 la 1000$ iza lezem', 'etla3 la 1000$'), ('shu fi ta7t 1000$', 'ta7t 1000$'),
+                               ('rfi2e la2a wa7ad ta7t 1000$ b mahal tene', 'ta7t 1000$'),
+                               ('fiyyi etla3 la 1000$ ta2riban', 'etla3 la 1000$ ta2riban')):
+            out = turn(b, 2, message, C('max_usd', '1000', quote))
+            self.assertEqual(out.brief.max_usd, '800', message)
+
+    def test_clear_raises_apply_in_three_languages(self):
+        b = Brief(subject='laptop', max_usd='800')
+        for message, quote in (('I can go to $1,000', 'go to $1,000'), ('بقدر أطلع ل ١٠٠٠ دولار', 'بقدر أطلع ل ١٠٠٠ دولار'),
+                               ('منقدر نطلع ل ١٠٠٠ دولار', 'منقدر نطلع ل ١٠٠٠ دولار'), ('خلي السقف ١٠٠٠', 'خلي السقف ١٠٠٠'),
+                               ('fini etla3 la 1000$', 'fini etla3 la 1000$'), ('5alliha 1000$', '5alliha 1000$'),
+                               ('aktar shi 1000$', 'aktar shi 1000$'), ('ok 3allile l 7ad la 1000$', '3allile l 7ad la 1000$')):
+            self.assertEqual(turn(b, 2, message, C('max_usd', '1000', quote)).brief.max_usd, '1000', message)
+
+    def test_a_removal_never_applies_on_no_big_budget(self):
+        b = Brief(subject='laptop', max_usd='800')
+        for message, quote in (('ما في ميزانية كبيرة، بدي شي منيح', 'ما في ميزانية'), ('بلا ميزانية عالية لو سمحت', 'بلا ميزانية'),
+                               ('no big budget here', 'no big budget')):
+            self.assertEqual(turn(b, 2, message, C('max_usd', None, quote)).brief.max_usd, '800', message)
+        for message in ('ما عندي سقف', 'الميزانية مفتوحة', 'السعر مش مهم'):
+            self.assertIsNone(turn(b, 2, message, C('max_usd', None, message)).brief.max_usd, message)
+
+    def test_used_wording_in_arabic_and_arabizi(self):
+        for message in ('ما عندي مانع بالمستعمل', 'ma fi moshkle bel mosta3mal', 'لا مانع من المستعمل'):
+            self.assertEqual(turn(Brief(), 1, message, C('condition', 'used_ok', message)).brief.condition, 'used_ok', message)
+        used = Brief(subject='laptop', condition='used_ok')
+        for message in ('شيل المستعمل وخلي بس الجديد', 'l mosta3mal ma baddi yeh', 'used ma bisir', 'I hate used phones'):
+            out = turn(used, 2, message)
+            self.assertEqual((out.brief.condition, out.ask), ('new_only', None), message)
+        self.assertEqual(turn(used, 2, 'ما عندي مانع بالمستعمل').brief.condition, 'used_ok')
+
+    def test_undo_in_arabic_names_the_right_offer_and_a_missed_one_is_asked(self):
+        b = Brief(subject='headphones', rejected=[{'offer': 'o1', 'scope': 'listing'}, {'offer': 'o3', 'scope': 'listing'}])
+        out = turn(b, 3, 'رجعلي السامسونج', C('rejected', {'offer': 'o1', 'scope': 'listing'}, 'رجعلي السامسونج', 'remove'),
+                   offers=self.SHOWN)
+        self.assertEqual(len(out.brief.rejected), 2)
+        for message, offer in (('رجعلي السوني', 'o1'), ('حطلي السوني مرة تانية', 'o1'), ('ما في مشكلة رجعلي ياه', 'o1'),
+                               ('rajje3o', 'o1'), ('badde shuf l sony kamen marra', 'o1'), ('ضيفو من جديد', 'o1')):
+            out = turn(b, 3, message, C('rejected', {'offer': offer, 'scope': 'listing'}, message, 'remove'), offers=self.SHOWN)
+            self.assertEqual(len(out.brief.rejected), 1, message)
+        out = turn(b, 3, 'Can you add the Sony back?', C('rejected', {'offer': 'o1', 'scope': 'listing'},
+                                                         'add the Sony back', 'remove'), offers=self.SHOWN)
+        self.assertEqual((len(out.brief.rejected), out.ask.kind), (2, 'undo'))
+        self.assertEqual(len(turn(out.brief, 4, 'yes').brief.rejected), 1)
+
+    def test_rejections_in_arabizi_and_with_the_arabic_article(self):
+        for message, words, quote in (('ma baddi hawawi', 'Huawei', 'ma baddi hawawi'), ('ma baddi samsong', 'Samsung', 'ma baddi samsong'),
+                                      ('بس ما بدي الMacBook Pro', 'MacBook Pro', 'ما بدي الMacBook Pro'),
+                                      ('any phone but not the S24 Ultra', 'Galaxy S24 Ultra', 'not the S24 Ultra')):
+            out = turn(Brief(), 1, message, C('rejected', {'words': words, 'scope': 'brand' if ' ' not in words else 'model'},
+                                              quote, 'add'))
+            self.assertEqual(len(out.brief.rejected), 1, message)
+
+    def test_hard_needs_survive_normal_wording_and_drop_only_on_clear_words(self):
+        for message, text in (('they need noise cancelling, that is a must', 'noise cancellation'),
+                              ('a laptop that must have 16GB RAM', '16 GB RAM'), ('lezem ykoun shasha 15 inch', '15 inch screen')):
+            out = turn(Brief(), 1, message, C('requirements', {'text': text, 'hard': True}, message, 'add'))
+            self.assertEqual(out.brief.requirements[0]['hard'], True, message)
+        b = Brief(subject='phone', requirements=[{'text': '5G', 'hard': True}])
+        for message in ("5G isn't important", '5G is no longer needed', '5G is optional now', 'mesh lezem 5G',
+                        'ma 3ad baddi 5G'):
+            self.assertEqual(turn(b, 2, message, C('requirements', {'text': '5G'}, message, 'remove')).brief.requirements,
+                             [], message)
+        for message in ('baddi ay phone fi 5G', 'bala 5G ma bimshi'):
+            out = turn(b, 2, message, C('requirements', {'text': '5G'}, message, 'remove'))
+            self.assertEqual(out.brief.requirements, [{'text': '5G', 'hard': True}], message)
+
+    def test_narrowing_a_model_with_not_the_pro(self):
+        b = Brief(subject='phone', exact_model='iPhone 16 Pro')
+        for message, quote in (('I want the iPhone 16, not the Pro', 'iPhone 16, not the Pro'),
+                               ('skip the Pro, plain iPhone 16', 'plain iPhone 16')):
+            self.assertEqual(turn(b, 2, message, C('exact_model', 'iPhone 16', quote)).brief.exact_model, 'iPhone 16', message)
+        out = turn(b, 2, 'iPhone 16', C('exact_model', 'iPhone 16', 'iPhone 16'))
+        self.assertEqual((out.brief.exact_model, out.ask.kind), ('iPhone 16 Pro', 'widen_model'))
+
+    def test_an_offer_description_is_not_the_buyers_maximum(self):
+        out = turn(Brief(subject='laptop', max_usd='800'), 2, 'The Dell shows under $700 with the discount')
+        self.assertEqual((out.brief.max_usd, out.ask), ('800', None))
+
+    def test_a_first_arabic_message_naming_a_latin_model_is_arabic(self):
+        for message in ('بدي iPhone 15 Pro Max 256GB', 'بدي Galaxy S24 Ultra'):
+            self.assertEqual(turn(Brief(), 1, message).brief.language, 'ar', message)
+
+    def test_a_model_budget_of_nan_never_crashes_the_first_search(self):
+        from app.scout.verify import dec
+        self.assertEqual((dec('NaN'), dec('sNaN'), dec('Infinity')), (None, None, None))
 
 
 class StorageTests(unittest.TestCase):
