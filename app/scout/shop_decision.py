@@ -10,13 +10,13 @@ Decisions:
 
 * ``approve --checks a,b``: waive these checks for the shop. The contract is re-run in code on the shop's
   newest evidence record; only the waivable checks (``admission.WAIVABLE``) may be waived, and every check
-  still failing or unclear must be named. A candidate or disabled shop goes on trial; a trial shop goes live.
+  still failing or unclear must be named. A candidate, rejected or disabled shop goes on trial; a trial shop goes live.
 * ``reject``: a candidate is rejected; a shop on trial or live is disabled.
 * ``block``: the shop's host goes on the blocked list (and the shop, if known, is marked blocked).
 * ``unblock``: the host comes off the blocked list; the shop, if known, becomes a candidate again.
 * ``set --fields JSON``: change directory fields (``nightly_refresh``, ``github_blocked``, ``platform``,
   ``search_url``, ``notes``, ...), for example what the catalogue repair agent proposed.
-* ``retry-trial``: clear a trial shop's trial record; the next Shop trial run reads it again once the issue
+* ``retry-trial``: clear a trial shop's trial record; the next reading queue run reads it again once the issue
   is closed.
 
     python -m app.scout.shop_decision DECISION SHOP_ID --issue N --login LOGIN --reason TEXT
@@ -82,13 +82,16 @@ def approve(directory: ss.ShopDirectory, sid: str, checks: list[str], *, issue: 
     missing = sorted(open_checks - set(checks))
     if missing:
         raise DecisionError(f'{sid}: {", ".join(missing)} still fail or are unclear and are not waived')
-    to_status = {'candidate': 'trial', 'disabled': 'trial', 'trial': 'live'}.get(shop['status'])
+    to_status = {'candidate': 'trial', 'rejected': 'trial', 'disabled': 'trial', 'trial': 'live'}.get(shop['status'])
     if to_status is None:
         raise DecisionError(f"{sid}: a {shop['status']} shop cannot be approved")
     actor = f'github:{login}'
     entry = dict(shop_id=sid, checks=checks, issue=issue, approved_by=login)
     waiver = directory.record_admission(sid, entry, kind='waiver', actor=actor, source_commit=source_commit,
                                         waived=checks, review_issue=issue)
+    if shop['status'] == 'rejected':   # discovery rejected it in code (#575): back to candidate, then on trial
+        directory.apply(sid, to_status='candidate', reason=reason, actor=actor, source_commit=source_commit,
+                        evidence_ref=f'{issue_ref(issue)} (waiver {waiver})')
     event = directory.apply(sid, to_status=to_status, reason=reason, actor=actor, source_commit=source_commit,
                             evidence_ref=f'{issue_ref(issue)} (waiver {waiver})')
     return dict(shop_id=sid, status=to_status, waived=checks, event=event and event['id'])
@@ -156,14 +159,15 @@ def set_fields(directory: ss.ShopDirectory, sid: str, fields: dict, *, issue: in
 
 def retry_trial(directory: ss.ShopDirectory, sid: str, *, issue: int, login: str, reason: str,
                 source_commit: str | None = None) -> dict:
-    """Clear a trial shop's trial record, so the next Shop trial run reads it again from the start."""
+    """Clear a trial shop's trial record, so the next reading queue run reads it again."""
     shop = directory.shop(sid)
     if shop is None or shop['status'] != 'trial':
         raise DecisionError(f'{sid}: only a shop on trial can retry its trial')
     record = dict(directory.latest_record(sid) or {})
     if not record:
         raise DecisionError(f'{sid}: no evidence record to retry from')
-    record['trial'] = dict(retried_by=login, retried_for=issue_ref(issue), reason=reason.strip())
+    record['trial'] = dict(retried_by=login, retried_for=issue_ref(issue), reason=reason.strip(),
+                           retried_at=adm.utc_now())   # only a later read counts (#575)
     directory.record_admission(sid, record, kind='trial', actor=f'github:{login}', source_commit=source_commit,
                                review_issue=issue)
     return dict(shop_id=sid, status='trial', trial='cleared')

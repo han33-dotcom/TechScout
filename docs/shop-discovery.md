@@ -27,7 +27,12 @@ Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries
    - **Passed:** the shop goes on trial in the directory at once (provenance `discovery-<day>`). The
      [same-day trial](shop-admission.md#adding-a-shop) (a first full read; a clean one takes the shop live)
      follows as for any addition.
-   - **Failed or unclear:** the shop is recorded with status `candidate` and gets one `shop-review` issue,
+   - **Clearly failed (#575):** the shop is recorded with status `rejected`, with its failed checks and their
+     reasons, and no issue is opened. A platform, robots or product-count failure is not clear when one of the
+     shop's pages could not be read (a 401, 403 or similar refusal, a bot challenge, a time-out, a server error, a rate
+     limit): that is unclear. A 404 or 410 is an answer. The record's `refused` lists those requests (path and status). The team can
+     still approve a rejected shop on a `shop-review` issue it opens itself.
+   - **Unclear:** the shop is recorded with status `candidate` and gets one `shop-review` issue,
      with the check table and the sources that found it. At most `--max-issues` (15) issues are opened per
      round; the report lists the rest. Any team member may approve (waivable checks only; the contract is
      re-run in code) or reject it with the Shop decision workflow and the issue number.
@@ -99,8 +104,9 @@ python -m app.scout.discovery --live [--max-searches 40] [--serp-max 12] [--max-
   `shop-review` and `shop-suggestion` issues and to open issues, and the shop directory writer login
   (`TECHSCOUT_SHOPS_WRITER_URL`, `demo` environment) to record the candidates. With `--no-publish` it only
   writes the report.
-- The **workflow** (`Shop discovery`) runs weekly on Mondays at 09:00 UTC as a live round with the default
-  limits. It was added after the supervised live round of 30 Nov 2026 (results on #434). It can also be
+- The **workflow** (`Shop discovery`) runs weekly as a live round with the default limits: the Cloudflare timer
+  (`ops/catalog-timer`) starts it on Mondays at 20:15 UTC (22:15 Beirut). GitHub's own schedule, at 21:45 UTC, is
+  the backup and skips when a live round succeeded in the last 20 hours. It was added after the supervised live round of 30 Nov 2026 (results on #434). It can also be
   dispatched by hand, as a dry run or a live round. It uses the repository's secrets and
   variables, uploads the report as an artifact and writes counts to the job summary.
 
@@ -109,4 +115,4 @@ python -m app.scout.discovery --live [--max-searches 40] [--serp-max 12] [--max-
 The JSON report gives the searches by engine and the SerpAPI searches left. It also gives the distinct
 candidates by source, the skipped and deferred candidates, the outcome of each candidate checked (passed,
 failed, review, retry, with the failed and unclear checks), the planned queries, errors by source, the
-shops put on trial or recorded as candidates, and the issues opened.
+shops put on trial, rejected or recorded as candidates, and the issues opened.

@@ -9,10 +9,10 @@ project depends on a laptop.
 
 | Runs on the demo server | Stays on GitHub |
 | --- | --- |
-| trial first reads | the schedules, logs and job summaries |
+| the reading queue by night (#575): first reads and unfinished passes of trial and live shops, one shop per job | the logs and job summaries; by day the queue itself, on a runner |
 | the nightly read of shops marked `"github_blocked": true` | the nightly read of every other shop, publishing, health checks |
 | discovery's admission reads of candidate shops | searches, directory pages, the contract's decision, the shop directory writes, `shop-review` issues |
-| the catalogue catch-up (#538): first reads and unfinished passes, one shop per job | planning the queue, publishing each shop read, the `catch_up_budget` alert |
+| | planning the queue, publishing each shop read, checking trial shops, the queue's alerts |
 | admission evidence of a GitHub-blocked shop | the contract's decision and the shop directory write |
 
 The code is `app/scout/server_reads.py` (planner, runner, jobs) and `ops/aws-demo/server-read.sh` (the server
@@ -39,7 +39,7 @@ GitHub job: checks the output, publishes, writes the shop directory or opens the
   `TECHSCOUT_ACCOUNTING_PROJECT`, never the model key or the passcode, and its env file is deleted as soon as
   the container starts. Nothing secret goes through GitHub or the job output.
 - **Same rules as on GitHub.** Every shop request goes through SafeWeb (robots.txt, pacing) and is booked in
-  the shared ledger with the standard per-shop limits: trial reads in `catalogue:catch-up`, nightly reads in
+  the shared ledger with the standard per-shop limits: queue reads in `catalogue:catch-up:<ISO week>`, nightly reads in
   the day's `catalogue` scope, discovery reads in `discovery-reads:<week>`. The job checks the evaluation lock
   first and the booking checks it again while reading.
 - **Fails visibly.** A stopped server, a refused start, a job that does not finish or output that arrives
@@ -57,41 +57,63 @@ GitHub job: checks the output, publishes, writes the shop directory or opens the
 | Not during an evaluation lock | GitHub, then the job, then every ledger booking |
 | One job at a time (container name `techscout-read`) | server |
 | At least 450 MB available before a job starts; the job is capped at 400 MB of RAM plus 400 MB of swap, 0.5 CPU, low CPU priority, 256 processes, and is the first process the kernel kills when memory runs out | server |
-| Trial reads keep clear of the nightly catalogue's window (00:45-03:00 UTC) | GitHub (planner) |
+| Queue reads keep clear of the nightly catalogue's window (00:45-03:00 UTC) | GitHub (planner) |
 
 **Memory, measured on the server (Mohammad, 1 Dec):** 2 GB of RAM and 2 GB of swap. The idle demo container
 uses about 740 MB, leaving about 690 MB available. A read job is one Python process reading one shop at a time
-(a trial step, one candidate, or the few GitHub-blocked shops), so it is capped at 400 MB of RAM plus 400 MB
+(a queued shop, one candidate, or the few GitHub-blocked shops), so it is capped at 400 MB of RAM plus 400 MB
 of swap, and it carries `--oom-score-adj 800` so the kernel kills it, not the demo, if memory runs out. It
 starts only with at least 450 MB available, which leaves the demo about 50 MB of RAM headroom plus the swap;
 a busy demo (a search running) makes the check refuse the read. Reads run at night, when nobody is presenting.
 
 ## What runs there
 
-### Shop trial (`.github/workflows/shop-trial.yml`)
+### The reading queue (#575)
 
-Hourly in the Beirut night (20:20-23:20 and 03:20 UTC). Each run takes **one step for one shop**, chosen
-from the shop's evidence record the way CI re-derives it, finishing shops before starting new ones:
+`.github/workflows/catalog-catchup.yml`, `python -m app.scout.catalog_catchup`. One job for every shop with
+unfinished reading, trial or live. It replaced the shop trial's own reading job.
 
-1. **Live** as soon as the first full read passes: the workflow moves the shop from `trial` to `live` in the
-   [shop directory](shop-directory.md), with the first read in its trial record. No pull request, no by-eye
-   product check and no spot-check (agreed 1 Dec 2026, #310): the scout never shows a buyer a catalogue
-   price, and every price, stock and condition claim is re-read from the live page during the buyer's search.
-2. **`shop-review` issue** when the trial genuinely failed (a finished first read below the product rule), or
-   after 3 tries that could not finish
-   (rate limits, time-outs). Reads stopped by the ledger budget or an evaluation lock are not counted as tries.
-3. **First full read** in the catch-up scope, published as its own catalogue run (a failed read is not
-   published), then recorded with `first-read`; retried an hour after a read that did not finish.
+| When (UTC) | Where | Started by |
+| --- | --- | --- |
+| 20:05-23:05, 00:05, 03:05 daily; 50 minutes, at most up to 00:45 and 04:00. Not Monday 20:05 and 21:05 (discovery) | the demo server | the Cloudflare timer (`ops/catalog-timer`) |
+| 05:30, 11:30, 17:30 daily; 110 minutes | a GitHub runner, without Shopify and `github_blocked` shops | the Cloudflare timer |
+| 20:35-23:35 and 06:30, 12:30, 18:30 | the same | GitHub's schedule, the backup; skips when the queue ran within 45 minutes |
 
-The state between runs is the shop's trial record in `catalog.shop_admissions` (`first_read`, `tries`,
-`review_issue`; a `spot_check` left in an older record is ignored). A shop is left alone while an open
-`shop-review` issue names it, or once the workflow has sent it to the team; the Shop decision workflow's
-`retry-trial` puts it back. Shops in the repository variable `SHOP_TRIAL_SKIP` (comma-separated ids)
-are left alone too, e.g. while someone trials them by hand.
+Each run:
 
-Manual run: Actions → Shop trial → Run workflow. `plan` prints every trial shop's state and the step a live
-run would take (no read, no write, any time of day); `live` takes that step (night hours only). `shop_id`
-limits it to one shop.
+1. **Decides trial shops that already have their read.** A trial shop's complete read published since its admission
+   evidence was collected (or since the team's `retry-trial`) is accepted as its first full read. Any other earlier
+   read is made again, and the trial record says why (`reread_reason`).
+2. **Plans the queue:** shops whose first read is unfinished (`catalog_refresh.first_read_left`) and trial shops
+   with no accepted first read. Shops that failed last time come last, the longest-ago failure first; backlogs
+   over 600 pages come after smaller shops; then open passes, then the fewest unread pages. Trial shops with an open
+   `shop-review` issue and shops in the variable `CATCH_UP_SKIP` are left alone.
+3. **Reads one shop at a time**, each in its own server job, at the standard per-shop limits, until the slot, its
+   page budget or the week's allowance runs out. A job gets the pages that fit in the time left and stops itself a
+   minute before its limit, so it always reports. While another job holds the server, the queue waits.
+4. **Publishes each shop** as its own catalogue run (mode and trigger `catch-up`): fresh when complete, partial and
+   not fresh otherwise.
+5. **Checks a trial shop's complete read straight away** with the product rule. It goes live through the shop
+   directory's transition function (a `catalog.shop_events` row, no pull request), or to a `shop-review` issue: below
+   the rule, or three failed reads on the server. The ledger's budget, an evaluation lock, the job's own time limit
+   and reads on GitHub are not failed tries. The trial state is in `catalog.shop_admissions`.
+
+**Failures.** A shop whose job fails is recorded in its abandoned run and skipped; the rest are still read. After
+three failures in a row with no progress, a `catch_up_stuck` alert on #318 names it. Two server failures in a row, or a
+refused start, stop the run with an error. When the week's allowance runs out, `catch_up_budget` names the shops
+still queued. After every nightly run, `not_fresh` names every live shop that is not fresh.
+
+**zaytoun's exit 137 (2 Dec).** It was the time limit, not memory. The job had 1,203 s but a page budget for the
+whole slot (600 pages, about 1,380 s). `timeout` sent the interrupt at 03:54:14 UTC; the reading thread went on, and
+the kill came 60 s later. The ledger shows 30 requests a minute from 03:34 to 03:55:12, 58 s after the interrupt.
+A local read of a synthetic catalogue of the same size (22,199 rows) peaked at 114 MB, against the 400 MB limit.
+
+**A shop with no sitemap (as_store, 2 Dec).** An unfinished first read goes on from the pages it already knows. It
+is never published fresh on them, leaves the queue when they are read, and is then named by `not_fresh` until its
+sitemap answers again.
+
+Manual run: Actions → Catalogue catch-up → Run workflow. **Actions → Shop trial**, mode `plan`, prints the queue and
+each trial shop's next step and reads nothing.
 
 ### Nightly catalogue (`.github/workflows/catalog.yml`)
 
@@ -125,8 +147,7 @@ job summary gives each page's outcome and the HTTP statuses with any `Retry-Afte
 
 ### Catalogue reads for other workflows (`catalogue-start` / `catalogue-collect`)
 
-A generic entry point for any workflow that needs registry shops read on the server, such as the automatic
-catch-up (#538). The calling job needs `environment: demo`, `id-token: write`, the `AWS_ROLE` and
+A generic entry point for any workflow that needs registry shops read on the server. The calling job needs `environment: demo`, `id-token: write`, the `AWS_ROLE` and
 `SERVER_READS` env like `catalog.yml`, and must run from main.
 
 ```text
@@ -151,7 +172,7 @@ A shop with `github_blocked` set refuses GitHub, so its admission evidence must 
 **Actions → Shop trial → Run workflow, mode `admit`, `shop_id`** (night only) collects the evidence on the
 server, decides the contract in code on GitHub, and, if it passes, puts the shop back on trial in the
 [shop directory](shop-directory.md) (platform and currency as detected), with the evidence record in
-`catalog.shop_admissions`. A shop that does not pass gets a `shop-review` issue instead. The trial then runs
+`catalog.shop_admissions`. A shop that does not pass gets a `shop-review` issue instead. The reading queue then reads it
 like any other, its nightly reads through the server step. First case: Expert-Zone (#350).
 
 No pull request is involved, so there is no PR-side re-read any more: `admission-server.yml`, the commit
@@ -162,41 +183,29 @@ Selected → `main`).
 
 ### Discovery (`.github/workflows/shop-discovery.yml`)
 
-The weekly round now starts on Mondays at 20:15 UTC (22:15 Beirut), so its candidate reads fall in the night.
+The Cloudflare timer starts the weekly round on Mondays at 20:15 UTC (22:15 Beirut), so its candidate reads fall in the night.
 Searches and directory pages are still read from GitHub. With `--shop-reads server`, each candidate's
 admission `collect` runs as its own server job; `decide`, the shop directory writes and the `shop-review`
 issues stay on GitHub. If the server is frozen, switched off or outside the night, the round still searches, but no candidate
-is read: all of them wait for the next round (the summary says why). If the server fails during a round, the
+is read: all of them wait for the next round (the summary says why). While the reading queue holds the server, a
+candidate waits for it. If the server fails during a round, the
 remaining candidates get an `incomplete` record and are collected again next round.
 
 ## Switching it off
 
 | To stop | Do |
 | --- | --- |
-| every server read, from GitHub (phone is fine) | Settings → Secrets and variables → Actions → Variables: `SERVER_READS` = `off`. Delete it or set `on` to resume. The nightly run then publishes as before; discovery searches but reads no candidate; the trial workflow skips. |
+| every server read, from GitHub (phone is fine) | Settings → Secrets and variables → Actions → Variables: `SERVER_READS` = `off`. Delete it or set `on` to resume. The nightly run then publishes as before; discovery searches but reads no candidate; the reading queue skips at night. |
 | everything on the demo server (also stops deploys) | add `ops/aws-demo/FROZEN` on main (see [hosted demo](hosted-demo.md#deploying-from-github)) |
 | on the server itself | `sudo touch /opt/techscout/reads-off` (through Systems Manager); delete it to resume |
 | a running job | `server-read.sh stop` through Systems Manager (stops and removes it), or cancel the GitHub run. A container left by a stopped, timed-out or cancelled job never blocks the next start: `start` removes it, keeping its result for `status` if the job's folder is still there |
-| only the trial workflow | Actions → Shop trial → ⋯ → Disable workflow |
-| one shop's trial | add its id to `SHOP_TRIAL_SKIP` |
+| only the reading queue | Actions → Catalogue catch-up → ⋯ → Disable workflow |
+| one shop in the queue | add its id to the repository variable `CATCH_UP_SKIP` |
 | one shop's nightly server read | Shop decision workflow, `set` with `github_blocked` false |
 
 ## Checking it
 
 - `python -m app.scout.server_reads guard` says whether server reads may run now and why not.
-- Actions → Shop trial → Run workflow with `plan` lists every trial shop's next step.
+- Actions → Shop trial → Run workflow with `plan` lists the queue and every trial shop's next step.
 - A job's last 40 log lines are printed in its GitHub step; `deploy.py status` shows the server's containers,
   memory and disk.
-
-### Catalogue catch-up (`.github/workflows/catalog-catchup.yml`, #538)
-
-Night slots at :45 (20:45-23:45 and 03:45 UTC), 25 minutes each, so the shop trial's :20 step finds the server
-free; the planner also keeps clear of the nightly catalogue's window (00:45-03:00 UTC). GitHub plans the queue
-from the latest published files (`python -m app.scout.catalog_catchup plan`): every enabled shop whose first
-read is unfinished, open passes first. Each shop is then read by its own `catalogue` job
-(`catalogue_spec(..., mode='catch-up', first_read=True)`): only pages never read, Shopify's `/products.json`
-listing when Shopify serves it, booked in the weekly `catalogue:catch-up:<ISO week>` allowance. GitHub publishes
-each shop read as its own catalogue run (mode and trigger `catch-up`): fresh when the pass is complete, partial
-and not fresh otherwise. A run whose server job fails is abandoned. When the week's allowance runs out with
-shops still queued, a `catch_up_budget` alert goes to the catalogue-health issue. A manual run with
-`where: github` reads on the runner instead (`catalog_catchup run`).
