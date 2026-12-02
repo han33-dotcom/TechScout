@@ -391,7 +391,7 @@ Hasan tests and Ahmad builds, so the tester did not write the prompts.
 | 6.3–6.5 | Load check (measured by Mohammad), switch on, remove the old answer flow | Ahmad | [#593](https://github.com/han33-dotcom/TechScout/issues/593) | 5.4, 6.2, [#575](https://github.com/han33-dotcom/TechScout/issues/575) |
 | 7.1 | Docs brought up to date | Ahmad | [#594](https://github.com/han33-dotcom/TechScout/issues/594) | 6.5, [#575](https://github.com/han33-dotcom/TechScout/issues/575), [#576](https://github.com/han33-dotcom/TechScout/issues/576) |
 
-Then [#396](https://github.com/han33-dotcom/TechScout/issues/396) (Mohammad), [#394](https://github.com/han33-dotcom/TechScout/issues/394) and [#395](https://github.com/han33-dotcom/TechScout/issues/395) (Mohammad), [#398](https://github.com/han33-dotcom/TechScout/issues/398) (Ahmad) and [#397](https://github.com/han33-dotcom/TechScout/issues/397) (all), in that order. The switch stays off until 6.4.
+Then [#396](https://github.com/han33-dotcom/TechScout/issues/396) (Mohammad), [#394](https://github.com/han33-dotcom/TechScout/issues/394) and [#395](https://github.com/han33-dotcom/TechScout/issues/395) (Mohammad), [#398](https://github.com/han33-dotcom/TechScout/issues/398) (Mohammad) and [#397](https://github.com/han33-dotcom/TechScout/issues/397) (all), in that order. The switch stays off until 6.4.
 `server.py` changes go through Ahmad, including any [#576](https://github.com/han33-dotcom/TechScout/issues/576) needs; [#576](https://github.com/han33-dotcom/TechScout/issues/576) and 2.3 don't run at the same time.
 
 ---
