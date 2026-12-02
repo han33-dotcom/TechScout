@@ -23,7 +23,7 @@ Both forbid getting around limits. The runner waits for a reset; it never switch
    more"). `line`: the control's fixed line; it replaces Claude Code's prompt and is added to Codex's. Recommended:
    `line`, because both built-in prompts are for coding and may make shopping answers shorter or linkless, which would
    flatter Scout. The protocol must say which.
-4. One message takes at most 10 minutes, as sealed; a timeout isn't resent. #612 accepts 15.
+4. One message takes at most 10 minutes, as sealed, in #611 and #612 too; a timeout isn't resent.
 5. ChatGPT's "Default (6.2 Sol High)" is run as `gpt-6.2-sol` at `high`.
 
 ## Models
