@@ -2,7 +2,8 @@
 
 Written on 2 Dec 2026, before any run. The 20 single requests and 15 buyer cards are sealed: only their SHA-256 and
 counts are here ([manifest](manifest.json)). The sealed file is added to this folder when the runs (#613) finish.
-Rules are never changed after the hash is posted on #610. A mistake found later is reported, and the result is shown
+Rules are never changed after the hash is posted on #610, except by a dated amendment made before any run:
+[Amendment 1](#amendment-1-before-any-run) replaces what it names in sections 1 and 2. A mistake found later is reported, and the result is shown
 both ways.
 
 | Item | Single requests | Cards (5 buyer turns) |
@@ -219,3 +220,30 @@ checked with two development requests in both places; they are not scored.
 
 The sealed file stays with Hasan, outside the repository, until the last run ends. Ahmad, who builds Scout, and whoever
 tunes it don't see it. Mohammad builds the graders from this document, not from the items. Nothing is tuned on them.
+
+## Amendment 1, before any run
+
+2 Dec 2026, 20:45 UTC, approved by Hasan in the #610 session, after the hash was posted and before any run. The sealed items and their
+SHA-256 are unchanged. Reason: the runs must need no manual work.
+
+- **Command-line apps, not websites.** The ChatGPT arms run in Codex and the Claude arms in Claude Code, on Hasan's
+  plans. Results name those apps and say they can differ from the chat apps; no claim is made about chatgpt.com or
+  claude.ai.
+- **Models.** GPT-6.2 Astra and Fable 5.2 at High stay the strongest, and Opus 5.5 at Medium the Claude default. If Codex
+  has no "Default" option, that arm is Sol 6.2 at High and is called that. #613 checks what is available. An exact name
+  or effort may change only before the first run of any arm, recorded with the date and the reason. Arm names in
+  code stay as they are.
+- **Clean start.** Every item starts a new session in an empty folder outside the repository, with no project or user
+  instructions, memory, plugins, connectors or skills. Web search is on; nothing else reads this computer. A card keeps
+  one session for its five turns. App versions and the exact command are recorded.
+- **Timing.** The Codex and Claude Code arms may run earlier on Thu 3 Dec than Scout and the control. "Within the same
+  60 minutes" no longer holds; the gap per item is reported, because prices and stock change. Links are still opened
+  within 60 minutes of each reply. A "good pick" shown by one arm can be out of date for another, and the report says so.
+- **Buyer replies by code**, with the same rules and the same code for every arm, Scout and the control included, fixed
+  and committed before the first run. Options are the distinct products the reply shows with a price or a product link,
+  in order. Questions are sentences ending in "?" or "؟"; fixed word lists match them to a card's facts, and one with no
+  match gets "No preference.". A single's reply with a question and no option gets its one fixed line. Every choice is
+  saved, and one later found wrong is recorded as a departure; the item stays.
+- **Nothing is planned to be dropped:** repeats and defaults are kept. The drop order in section 2 stays, for an
+  emergency only.
+- The 10-minute limit, resending, the $35 stop, grading and claims are unchanged. Mohammad's hand check stays.
