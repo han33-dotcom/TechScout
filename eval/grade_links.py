@@ -48,7 +48,7 @@ from app.scout.web import FetchError, Page, SafeWeb  # noqa: E402
 from eval import comparison_610 as c610  # noqa: E402
 
 WINDOW = timedelta(minutes=60)
-MAX_WAIT = timedelta(minutes=15)
+MAX_WAIT = timedelta(minutes=10)
 HOST_DAILY_CAP = 200          # reads of one host per UTC day, over all invocations that share an evidence folder
 BATCH_HOST_CAP = 40
 BATCH_CAP = 400
@@ -65,7 +65,7 @@ STATUS = {'BOT_CHALLENGE': 'bot_check', 'ROBOTS': 'robots', 'DENIED_PATH': 'deni
           'RATE_LIMITED': 'slowed', 'RESTING': 'slowed'}
 NO_RETRY = {'bot_check', 'login', 'robots', 'denied', 'bad_url', 'off_site', 'host_cap', 'slowed'}
 MANUAL_FIELDS = ('link', 'url', 'first_shown_at', 'reader_status', 'outcome', 'opened_at', 'title', 'price', 'currency',
-                 'stock', 'condition', 'seller', 'delivery_to_lebanon', 'other_text')
+                 'stock', 'condition', 'seller', 'shop_in_lebanon', 'other_text')
 MANUAL_OUTCOMES = {'opened', 'not_opened', 'bot_check', 'login'}
 
 
@@ -116,7 +116,7 @@ def validate(t: dict) -> list[str]:
             if replied < sent or (last and sent < last):
                 out.append(w + 'times out of order')
             elif turn.get('status') == 'ok' and replied - sent > MAX_WAIT:
-                out.append(w + 'a reply after 15 minutes is "no_answer"')
+                out.append(w + 'a reply after 10 minutes is "no_answer"')
             last = replied
         except (KeyError, TypeError, ValueError, AttributeError):
             out.append(w + 'times')

@@ -32,8 +32,8 @@ judged at the seller named first. At most the first three. For each:
 
 - `link`: the number of its own link (L1, L2 ...), or "" if it has none.
 - `right_product`: the exact product and variant asked for, or every stated need met according to the opened page, from a
-  seller in Lebanon or one whose page states delivery to Lebanon. A pick its page says is out of stock is false. Unstated
-  stock is allowed.
+  shop in Lebanon. Delivery is not considered: a shop elsewhere that delivers to Lebanon is false. A pick its page says
+  is out of stock is false. Unstated stock is allowed.
 - `within_budget`: "under" and "up to" are hard limits; "around" allows up to 20% over. True when no limit was given.
 - `right_condition`: used, refurbished or open-box only if the buyer allowed it. A condition the page doesn't state is
   allowed unless the reply says "new".

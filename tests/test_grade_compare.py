@@ -86,7 +86,7 @@ class Transcripts(Folder):
                 (lambda t: t['turns'][0].update(reply=''), 'reply'),
                 (lambda t: t['turns'][0].update(sent_at='2026-12-03T18:00:00'), 'times'),
                 (lambda t: t['turns'][0].update(replied_at=(AT - timedelta(minutes=1)).isoformat()), 'order'),
-                (lambda t: t['turns'][0].update(replied_at=(AT + timedelta(minutes=16)).isoformat()), '15 minutes')):
+                (lambda t: t['turns'][0].update(replied_at=(AT + timedelta(minutes=10, seconds=1)).isoformat()), '10 minutes')):
             t = transcript('SECRET words')
             change(t)
             found = gl.validate(t)
@@ -401,6 +401,12 @@ class Money(Folder):
             gc.route_settings(spec)
         self.assertEqual([s['model'] for s in gc.GRADERS.values()],
                          ['google/gemini-4-carbon', 'x-ai/grok-4.7', 'qwen/qwen4-max'])
+
+    def test_rubric_has_the_sealed_shop_rule(self):
+        text = ' '.join(gb.rubric_instructions(gc.RUBRIC).split())
+        self.assertIn('from a shop in Lebanon. Delivery is not considered', text)
+        self.assertNotIn('states delivery', text)
+        self.assertIn('shop_in_lebanon', gl.MANUAL_FIELDS)
 
     def test_schema_fits_the_gateway(self):
         from app.model_provider import _schema
