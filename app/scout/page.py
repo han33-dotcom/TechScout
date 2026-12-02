@@ -584,7 +584,7 @@ async function send(w){const at=opened,id=chat&&chat.id,first=!id;problem=null;w
  if(r.status===404){chat.can_write=false;problem={text:words().gone404,again:fresh,label:words().fresh}}
  drawChat();if(r.status===409||r.status===429)await refresh(id,at)}
 function start(body){$('state').textContent='';$('state2').textContent='';const text=(body.text||'').trim();if(!text||working()||!writable())return;
- if($('view-chat').hidden&&!$('view-home').hidden&&chat)wipe();
+ if(!chat||!$('view-home').hidden)wipe();
  $('text').value='';$('reply').value='';grow($('text'));grow($('reply'));
  if(!chat)openRun=null;send({text,client_id:clientId(),expects:chat?chat.version:undefined})}
 function act(action){if(!action||!chat||working()||!writable())return;send({action,client_id:clientId(),expects:chat.version})}
@@ -602,7 +602,7 @@ async function loadSaved(){let a=[],b=[];try{const r=await ask('/api/conversatio
  try{const r=await ask('/api/saved');if(r.ok&&Array.isArray(r.j))b=r.j}catch(e){}conversations=a;saved=b;renderRecent()}
 async function openTalk(id){const at=++opened;let r;try{r=await ask(path(id),id)}catch(e){return}if(!r.ok||at!==opened)return;
  wipe();$('reply').value='';grow($('reply'));openRun=id;show('chat');talkView();take(r.j,at)}
-function openRow(x){if(x.talk)return openTalk(x.talk);opened++;wipe();drawBottom();$('view-chat').classList.remove('talk');return replay(x.index)}
+function openRow(x){if(x.talk)return openTalk(x.talk);opened++;wipe();drawBottom();$('view-chat').classList.toggle('talk',false);return replay(x.index)}
 drawBottom();loadSaved();
 """
 
