@@ -35,7 +35,7 @@ The code checker enforces this, whatever the model says ([#438](https://github.c
 - is flagged `outside_directory` on its offer card and in the run record;
 - goes into its own tier, `buyer_listing`, or `rejected` when a check excludes it. It is never `best` or `alternative`, and never complete, even when it is the exact variant, new, in stock and the cheapest;
 - is ranked after every directory offer, whatever its price;
-- is shown in its own group, under a fixed label that code writes in the buyer's language (English, Arabic or Arabizi): the buyer's link, from a seller TechScout has not reviewed, not a recommendation. The demo page shows it under its own heading with an "Unreviewed seller" badge;
+- is shown in its own group, under a fixed label that code writes in the buyer's language (English, Arabic or Arabizi): the buyer's link, from a seller TechScout has not reviewed, not a recommendation. The demo page shows it under its own heading with the line "Seller not reviewed by TechScout";
 - cannot be called the best or cheapest price, recommended or called a good deal in a model's summary. Such a summary is replaced by the code-written answer. A plain price comparison with the directory offers is allowed.
 
 When only the buyer's link was read, nothing is recommended.
