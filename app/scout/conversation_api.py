@@ -18,6 +18,15 @@ What happens to one buyer input (a typed message or a click):
    section 7 wording and the list stays as the last completed turn left it. Spend the runner cannot state stays
    uncertain: it is never taken as zero.
 
+**Search while asking** (#625, revision row 11). When a quick turn asks the budget question and its runner offers a
+background search (``Prepared.background``), the turn's end reserves for it (never more than leaves room for the answer
+turn and its own search: ``QUICK_RESERVE_USD + MIN_SEARCH_RESERVE_USD``), counts it as one of the conversation's searches
+and queues it in the search lane. Its result stays in memory: the next turn that would search takes it
+(``Prepared.uses_background``; if it is still running, that turn waits behind it in the search lane), and its spend and
+shop requests are settled once, in the next turn's saved end (or at once when Stop ends it with no turn running). A new
+search, or Stop, cancels it: one not started gives its search back and is settled at zero; one running stops reserving
+model calls and what it spent still counts. After a restart its reservation stays uncertain (never zero).
+
 Progress lines and each verified offer card reach the page as events (``GET ...?after=n``) while the turn runs; they live
 in memory and the saved conversation holds the final turn. Nothing here calls a model, a shop or a database: the turn
 runner does (``app/scout/conversation_turn.py``, another task); tests pass fakes, and ``NullRunner`` answers with a plain
@@ -68,6 +77,7 @@ SEARCH_RESERVE_USD = Decimal('1.00')   # the turn cap: a search turn may spend u
 # allowance (``Prepared.search_allowance_usd``) and stays within it. Below this, a search is refused: too little is left
 # for a useful search. Reserving the whole cap would allow only two or three searches in a $1.50 conversation.
 MIN_SEARCH_RESERVE_USD = Decimal('0.25')
+BACKGROUND_WAIT_SECONDS = 150   # an answer turn waits at most this for the search while asking ahead of it (#625)
 QUICK_RESERVE_USD = Decimal('0.30')    # a quick turn (reader, re-read, short writing call): measured at most ~$0.04
 # Lanes (section 6, revision row 8).
 SEARCH_LANES = 1
@@ -328,6 +338,27 @@ class _Refused(Exception):
 
 
 @dataclass
+class _Background:
+    """A search running while the buyer answers a question (#625). One per conversation at most."""
+    cid: str
+    turn: int                          # the turn whose question started it
+    job: Any                           # the runner's BackgroundSearch: run(cancelled, allowance) -> dict
+    subject: str | None
+    day: str
+    reserved: Decimal
+    state: str = 'queued'              # queued | running | done | failed | cancelled
+    started: bool = False
+    result: dict | None = None         # the search's public result, when done
+    spend: Decimal | None = None       # None: unknown, stays uncertain
+    requests: int = 0
+    settled: bool = False              # its counters are saved
+    consumed: bool = False             # a turn took its offers
+    dropped: bool = False              # a new search replaced it after it ended
+    cancelled: threading.Event = field(default_factory=threading.Event)
+    finished: threading.Event = field(default_factory=threading.Event)
+
+
+@dataclass
 class _Turn:
     cid: str
     n: int
@@ -357,6 +388,7 @@ class ConversationService:
         self._quick: deque[_Turn] = deque()
         self._search: deque[_Turn] = deque()
         self._active: dict[str, _Turn] = {}
+        self._background: dict[str, _Background] = {}   # search while asking (#625)
         self._broken: dict[str, str] = {}             # conversations that cannot take more turns (disk failure)
         self._events: dict[str, list[dict]] = {}
         self._seq: dict[str, int] = {}
@@ -388,6 +420,8 @@ class ConversationService:
             self._closed = True
             for t in self._active.values():
                 t.cancelled.set()
+            for bg in self._background.values():
+                bg.cancelled.set()
             self._work.notify_all()
         for t in self._threads:
             t.join(timeout)
@@ -436,9 +470,13 @@ class ConversationService:
         daily = day_left < QUICK_RESERVE_USD
         limits = dict(allowance(conv.to_dict()), reached=reached or ('daily' if daily else None),
                       start_new=not daily)
+        with self._lock:
+            bg = self._background.get(conv.id)
+            background = None if bg is None or bg.consumed or bg.dropped else dict(turn=bg.turn, state=bg.state)
         return dict(id=conv.id, version=conv.version, status=status, can_write=conv.can_write(key), turn=conv.turn,
                     messages=conv.messages, chips=chips, offers=conv.offers,
-                    progress=dict(kind=kind, queue=queue, events=new, last=last), limits=limits, error=error)
+                    progress=dict(kind=kind, queue=queue, events=new, last=last), limits=limits, error=error,
+                    background=background)
 
     def _position(self, turn: _Turn) -> int:
         for q in (self._search, self._quick):
@@ -555,6 +593,12 @@ class ConversationService:
             raise _Refused(403, 'Only the browser that started this conversation can stop it.')
         with self._lock:
             turn = self._active.get(cid)
+            bg = self._background.get(cid)
+            if bg is not None and bg.state in ('queued', 'running') and (bg.turn == n or (turn is not None
+                                                                                          and turn.n == n)):
+                self._cancel_background(bg)   # Stop ends the search while asking too (#625)
+                if turn is None or turn.n != n:
+                    return dict(stopping=True, turn=n)
             if turn is None or turn.n != n:
                 raise _Refused(409, 'That turn is not running.', state=self.view(self._load(cid), key))
             turn.cancelled.set()
@@ -598,6 +642,9 @@ class ConversationService:
             turn = self._next(self._search)
             if turn is None:
                 return
+            if isinstance(turn, _Background):
+                self._run_background(turn)
+                continue
             try:
                 self._run(turn)
             except Exception:  # noqa: BLE001
@@ -631,8 +678,17 @@ class ConversationService:
         self.emit(turn, dict(type='progress', kind='reading'))
         conv = self.store.get(turn.cid)
         turn.paid = True
+        data = conv.to_dict()
+        with self._lock:
+            bg = self._background.get(turn.cid)
+            if bg is not None and not (bg.consumed or bg.dropped) and bg.state in ('queued', 'running', 'done'):
+                # What the turn runner may take (#625): a search still running, or the offers it found.
+                data['background'] = dict(turn=bg.turn, subject=bg.subject,
+                                          state='done' if bg.state == 'done' else 'running',
+                                          result=json.loads(json.dumps(bg.result, default=str))
+                                          if bg.state == 'done' else None)
         try:
-            prepared = self.runner.prepare(conv.to_dict(), dict(n=turn.n, text=turn.text, action=turn.action))
+            prepared = self.runner.prepare(data, dict(n=turn.n, text=turn.text, action=turn.action))
         except Exception as exc:  # noqa: BLE001 - the buyer sees section 7's wording
             log.warning('prepare failed: %s', type(exc).__name__)
             self._finish(turn, notice=READER_FAILED, spend=_dec(getattr(exc, 'spend_usd', None)))
@@ -645,6 +701,11 @@ class ConversationService:
         if turn.cancelled.is_set():
             self._finish(turn, notice=STOPPED, spend=_dec(getattr(prepared, 'spend_usd', None)))
             return
+        if lane == 'search' and not getattr(prepared, 'uses_background', False):
+            with self._lock:   # a new search replaces the search while asking (#625)
+                bg = self._background.get(turn.cid)
+                if bg is not None:
+                    self._cancel_background(bg)
         if lane == 'quick':
             self._run(turn)
             return
@@ -705,6 +766,19 @@ class ConversationService:
             self.emit(turn, dict(type='progress', kind='searching'))
         failed = SEARCH_FAILED if turn.lane == 'search' else QUICK_FAILED
         turn.search_started = turn.lane == 'search'   # counts toward the search limit however it ends
+        if turn.lane == 'search' and getattr(turn.prepared, 'uses_background', False):
+            # The buyer answered while the search ran: it is ahead in the one search lane, so it has ended or ends
+            # soon. Its offers (None when it failed or was stopped) go to the turn, which re-reads them (#625).
+            with self._lock:
+                bg = self._background.get(turn.cid)
+            if bg is not None:
+                bg.finished.wait(BACKGROUND_WAIT_SECONDS)
+                with self._lock:
+                    result = bg.result if bg.state == 'done' else None
+                try:
+                    turn.prepared.background_result = result
+                except AttributeError:   # pragma: no cover - a runner object that takes no attributes
+                    pass
         try:
             output = turn.prepared.run(lambda e: self.emit(turn, e), turn.cancelled.is_set)
         except Exception as exc:  # noqa: BLE001
@@ -755,11 +829,20 @@ class ConversationService:
     def _finish(self, turn: _Turn, *, output: dict | None = None, notice: str | None = None,
                 spend: Decimal | None) -> None:
         """Save the turn's end atomically with the version check and settle its reservation. With no output (a
-        failure, a refusal or Stop) the list stays as the last completed turn left it."""
+        failure, a refusal or Stop) the list stays as the last completed turn left it. A search while asking that has
+        ended is settled in the same write; one this turn's question asks for is reserved and queued (#625)."""
         with self._lock:
             if self._active.get(turn.cid) is not turn:
                 return   # already ended (Stop while waiting)
             now = _stamp(self.clock())
+            old = self._background.get(turn.cid)
+            if old is not None and output is not None and getattr(turn.prepared, 'uses_background', False):
+                old.consumed = True
+            if old is not None and turn.cancelled.is_set():
+                self._cancel_background(old)
+            settle_old = old is not None and not old.settled and old.finished.is_set()
+            job = getattr(turn.prepared, 'background', None) if output is not None and old is None else None
+            started: list[_Background] = []
 
             def change(c: Conversation):
                 if output is not None:
@@ -787,6 +870,12 @@ class ConversationService:
                 else:
                     c.counters['spend_settled_usd'] = _mtext(Decimal(c.counters['spend_settled_usd']) + spend)
                 c.counters['spend_uncertain_usd'] = _mtext(uncertain)
+                if settle_old:
+                    _settle_background(c, old)
+                if job is not None:
+                    bg = self._reserve_background(c, turn, job)
+                    if bg is not None:
+                        started.append(bg)
                 c.running = None
                 c.status = 'limit' if _limit_reached(c) else 'idle'
 
@@ -798,7 +887,97 @@ class ConversationService:
                           type(exc).__name__)
                 if turn.paid:
                     self._broken[turn.cid] = NOT_SAVED
+                for bg in started:   # not saved, so never queued: its day reservation is given back
+                    self.day.settle(bg.day, bg.reserved, Decimal('0'))
+                started.clear()
+            else:
+                if settle_old:
+                    old.settled = True
+                if old is not None and old.settled and (old.consumed or old.dropped or old.state != 'done') \
+                        and self._background.get(turn.cid) is old:
+                    del self._background[turn.cid]
+                for bg in started:
+                    self._background[turn.cid] = bg
+                    self._search.append(bg)
+                    self._work.notify_all()
             self._release(turn, spend)
+
+    # -- search while asking (#625) -------------------------------------------------------------------------------
+    def _reserve_background(self, c: Conversation, turn: _Turn, job) -> _Background | None:
+        """Reserve a search while asking inside the turn's saved end (under the lock), or None when the limits leave
+        no room for it and for the answer turn after it. Counts as one of the conversation's searches from now."""
+        counters = c.counters
+        if counters['searches'] >= MAX_SEARCHES or counters['shop_requests'] >= MAX_SHOP_REQUESTS:
+            return None
+        room = QUICK_RESERVE_USD + MIN_SEARCH_RESERVE_USD   # the answer turn and a search of its own still fit
+        by_money = CONVERSATION_USD - _spent(counters) - room
+        by_day = self.day.left() + turn.reserved - room     # this turn's reservation is settled right after
+        reserve = min(SEARCH_RESERVE_USD, by_money, by_day)
+        if reserve < MIN_SEARCH_RESERVE_USD:
+            return None
+        try:
+            day = self.day.reserve(reserve)
+        except StoreError:
+            return None
+        counters['searches'] += 1
+        counters['spend_uncertain_usd'] = _mtext(Decimal(counters['spend_uncertain_usd']) + reserve)
+        return _Background(cid=turn.cid, turn=turn.n, job=job, subject=getattr(job, 'subject', None), day=day,
+                           reserved=reserve)
+
+    def _run_background(self, bg: _Background) -> None:
+        with self._lock:
+            if bg.cancelled.is_set() or bg.state == 'cancelled':
+                return   # ended by _cancel_background while queued
+            bg.started = True
+        try:
+            result = bg.job.run(bg.cancelled.is_set, bg.reserved)
+        except Exception:  # noqa: BLE001 - a bug here must never stop the lane
+            log.exception('background search')
+            result = None
+        spend = _dec(result.get('spend_usd')) if isinstance(result, dict) else None
+        requests = result.get('shop_requests') if isinstance(result, dict) else 0
+        public = result.get('public') if isinstance(result, dict) else None
+        with self._lock:
+            bg.spend = spend
+            bg.requests = requests if type(requests) is int and 0 <= requests <= MAX_SHOP_REQUESTS else 0
+            if bg.cancelled.is_set():
+                bg.state = 'cancelled'
+            elif isinstance(public, dict):
+                bg.state, bg.result = 'done', public
+            else:
+                bg.state = 'failed'
+            self.day.settle(bg.day, bg.reserved, spend)
+            bg.finished.set()
+            if bg.state == 'cancelled' and bg.cid not in self._active:
+                self._save_background(bg)
+
+    def _cancel_background(self, bg: _Background) -> None:
+        """Stop or a new search. Not started: removed from the lane, its search given back, settled at zero. Running:
+        it reserves no more model calls and ends as cancelled. Ended: its offers are no longer offered. Under the lock."""
+        bg.cancelled.set()
+        if bg.state == 'queued':
+            try:
+                self._search.remove(bg)
+            except ValueError:
+                pass
+            bg.state, bg.spend = 'cancelled', Decimal('0')
+            self.day.settle(bg.day, bg.reserved, Decimal('0'))
+            bg.finished.set()
+            if bg.cid not in self._active:
+                self._save_background(bg)
+        elif bg.state in ('done', 'failed'):
+            bg.dropped = True
+
+    def _save_background(self, bg: _Background) -> None:
+        """Settle an ended search while asking when no turn of its conversation is running (Stop). Under the lock."""
+        try:
+            self.store.update(bg.cid, lambda c: _settle_background(c, bg))
+        except (StoreError, Conflict, ConversationCorrupt, KeyError) as exc:
+            log.error('conversation %s: background search not settled: %s', bg.cid, type(exc).__name__)
+            return   # stays uncertain on disk (never zero); the next turn's end tries again
+        bg.settled = True
+        if self._background.get(bg.cid) is bg:
+            del self._background[bg.cid]
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -858,6 +1037,21 @@ def _check_action(conv: Conversation, action: dict) -> dict:
         except Exception:  # noqa: BLE001 - a malformed click is the buyer's error, never a 500
             raise _Refused(422, 'invalid action') from None
     return json.loads(raw)
+
+
+def _settle_background(c: Conversation, bg: _Background) -> None:
+    """A search while asking's reservation replaced by what it spent (unknown stays uncertain, never zero), its shop
+    requests counted, and its search given back when it never started."""
+    counters = c.counters
+    uncertain = Decimal(counters['spend_uncertain_usd']) - bg.reserved
+    if bg.spend is None:
+        uncertain += bg.reserved
+    else:
+        counters['spend_settled_usd'] = _mtext(Decimal(counters['spend_settled_usd']) + bg.spend)
+    counters['spend_uncertain_usd'] = _mtext(uncertain)
+    counters['shop_requests'] += bg.requests
+    if not bg.started:
+        counters['searches'] = max(0, counters['searches'] - 1)
 
 
 def _prepared_requests(prepared) -> int:

@@ -331,6 +331,8 @@ class Plan:
     offers: dict | None = None    # the cards after this turn's re-check (None: unchanged)
     shop_requests: int = 0        # shop requests made while preparing (the re-check)
     card: dict | None = None      # the final card of a confirmed choice (#587 task 4.3a)
+    background: bool = False      # a question asked while one search runs in the background (#625)
+    uses_background: bool = False  # this turn takes the background search's offers (#625)
 
 
 class Prepared:
@@ -342,6 +344,21 @@ class Prepared:
         self._turns, self._conversation, self.plan = turns, conversation, plan
         self.lane = plan.lane
         self.search_allowance_usd: Decimal | None = None   # set by the API: what this search may spend
+        # Set by the API before ``run`` when ``uses_background``: the background search's result (``public``), or
+        # None when it failed or was stopped (#625).
+        self.background_result: dict | None = None
+
+    @property
+    def background(self) -> 'BackgroundSearch | None':
+        """The search to start in the background while the buyer answers this turn's question (#625), or None."""
+        if not self.plan.background:
+            return None
+        return BackgroundSearch(self._turns, self.plan.text or '', self.plan.turn, self.plan.brief.subject)
+
+    @property
+    def uses_background(self) -> bool:
+        """This turn takes the background search's offers (so the API neither cancels it nor merges them again)."""
+        return self.plan.uses_background
 
     @property
     def spend_usd(self) -> str:
@@ -354,7 +371,8 @@ class Prepared:
         return self.plan.shop_requests
 
     def run(self, emit: Callable[[dict], None], cancelled: Callable[[], bool]) -> dict:
-        out = self._turns._run(self._conversation, self.plan, emit, cancelled, self.search_allowance_usd)
+        out = self._turns._run(self._conversation, self.plan, emit, cancelled, self.search_allowance_usd,
+                               background=self.background_result)
         return with_changes(self._conversation, out, self.plan.turn)
 
 
@@ -369,7 +387,9 @@ class ScoutTurns:
     be re-checked (each says "couldn't re-check")."""
 
     def __init__(self, *, reader_provider, runner_factory: Callable[[], object], reader_budget=None, clock=utc_now,
-                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = 'table'):
+                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = 'table',
+                 search_while_asking: bool = True):
+        self.search_while_asking = search_while_asking   # #625: off keeps "ask, then search"
         if mode not in TURN_MODES:
             raise ValueError(f'unknown turn mode {mode!r}')
         self.mode = mode
@@ -418,7 +438,61 @@ class ScoutTurns:
             plan = self._click(conversation, brief, n, action)
         else:
             plan = self._typed(conversation, brief, n, (text or '').strip())
+        plan = self._with_background(conversation, plan)
         return Prepared(self, conversation, plan)
+
+    # -------------------------------------------------------------------------------------- search while asking
+    def _with_background(self, conversation: dict, plan: Plan) -> Plan:
+        """A turn that would search while a background search for the same product runs or has finished (#625) takes
+        that search's offers instead: the list (with the buyer's answer) is already applied; the offers are filtered by
+        it and re-read before they are shown. Still running: the turn waits for it in the search lane."""
+        bg = conversation.get('background')
+        if not isinstance(bg, dict) or plan.kind != 'search' or plan.lane != SEARCH:
+            return plan
+        b = plan.brief
+        if b.exact_model is not None or b.subject is None or b.subject != bg.get('subject'):
+            return plan   # the buyer now wants something else: a new search (the API stops the background one)
+        if bg.get('state') == 'running':
+            plan.kind, plan.uses_background = 'await_background', True
+            return plan
+        if bg.get('state') == 'done' and isinstance(bg.get('result'), dict):
+            base = dict(conversation, offers=plan.offers) if plan.offers is not None else conversation
+            new = self._from_background(base, plan, bg['result'])
+            new.uses_background = True
+            return new
+        return plan
+
+    def _from_background(self, conversation: dict, plan: Plan, public: dict) -> Plan:
+        """The background search's offers, given card ids, filtered by the list as it stands now and re-read in this
+        turn (``conversation_recheck``): the ones that pass are shown; if none does, a normal search with the list."""
+        b, n = plan.brief, plan.turn
+        offers, found = merge_offers(conversation.get('offers') or {}, public, b, self.clock())
+        for oid in found:   # checked by the background run, not yet against the answer nor read in this turn
+            offers[oid].update(state='unchecked', background=True)
+        base = dict(conversation, offers=offers)
+        candidates = [oid for oid in found if suitable(b, oid, dict(offers[oid], state='current'), base)]
+        search = Plan(SEARCH, 'search', b, n, text=plan.text, reading=plan.reading, spend=plan.spend, offers=offers,
+                      shop_requests=plan.shop_requests)
+        candidates = candidates[:rc.RECHECK_OFFERS]
+        if not candidates:
+            return search
+        results, rechecked, requests = self.recheck(base, b, candidates, n)
+        after = dict(base, offers=rechecked)
+        shown = []
+        for oid in candidates:
+            r = results[oid]
+            if r.current and suitable(b, oid, rechecked[oid], after):
+                shown.append(oid)
+            elif r.current:
+                r.outcome = rc.NOT_SUITABLE
+                rechecked[oid].update(state='unavailable',
+                                      recheck=dict(rechecked[oid]['recheck'], outcome=rc.NOT_SUITABLE))
+        search.offers, search.shop_requests = rechecked, plan.shop_requests + requests
+        if not shown:
+            return search
+        reply = self._shown_lines(b, rechecked, shown, [oid for oid in candidates if oid not in shown], results)
+        return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=plan.reading, spend=plan.spend,
+                    offers=rechecked, shop_requests=plan.shop_requests + requests)
 
     def _click(self, conversation: dict, brief: Brief, n: int, action: dict) -> Plan:
         offers = conversation.get('offers') or {}
@@ -507,7 +581,12 @@ class ScoutTurns:
                      and intent == 'need' and 'http' not in text.lower())
             if broad and b.questions_asked == 0:
                 ask(b, 'budget', n)
-                return self._question(b, n, conversation, reading)
+                plan = self._question(b, n, conversation, reading)
+                if self.search_while_asking and b.subject:
+                    # #625, revision row 11: the message names a category, so today's evaluated search on the
+                    # buyer's exact words starts in the background while the buyer answers.
+                    plan.background, plan.text = True, text
+                return plan
             return Plan(SEARCH, 'first_search', b, n, text=text, reading=reading)
         if intent == 'choose' and (b.chosen or references):
             oid = b.chosen or references[0]
@@ -668,6 +747,12 @@ class ScoutTurns:
                 offers[oid].update(state='unavailable', recheck=dict(offers[oid]['recheck'], outcome=rc.NOT_SUITABLE))
         if not shown:
             return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=offers, shop_requests=requests)
+        reply = self._shown_lines(b, offers, shown, [oid for oid in candidates if oid not in shown], results)
+        return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=reading, offers=offers,
+                    shop_requests=requests)
+
+    def _shown_lines(self, b: Brief, offers: dict, shown: list[str], gone: list[str], results: dict) -> str:
+        """A refine's reply: each card shown with the price read now, then the ones that are not current options."""
         lang = _lang(b)
         lines = [REPLIES['refine'][lang]]
         for oid in shown:
@@ -675,7 +760,6 @@ class ScoutTurns:
             o = e['offer']
             lines.append(REFINE_LINE[lang].format(number=e.get('number'), title=_offer_title(e), shop=o.get('shop', ''),
                                                   price=_price_text(o), read_at=e.get('read_at', '')))
-        gone = [oid for oid in candidates if oid not in shown]
         if gone:
             lines.append(REPLIES['not_current'][lang])
             for oid in gone:
@@ -683,13 +767,24 @@ class ScoutTurns:
                 lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
                                                     shop=(e.get('offer') or {}).get('shop', ''),
                                                     reason=RECHECK_REASON[results[oid].outcome][lang]))
-        return Plan(QUICK, 'refine', b, n, reply='\n'.join(lines), shown=shown, reading=reading, offers=offers,
-                    shop_requests=requests)
+        return '\n'.join(lines)
 
     # ---------------------------------------------------------------------------------------------------- run
-    def _run(self, conversation: dict, plan: Plan, emit, cancelled, allowance: Decimal | None = None) -> dict:
+    def _run(self, conversation: dict, plan: Plan, emit, cancelled, allowance: Decimal | None = None, *,
+             background: dict | None = None) -> dict:
         b = plan.brief
         lang = _lang(b)
+        if plan.kind == 'await_background':
+            # The buyer answered before the background search ended; it has ended now (the API waits for it). Its
+            # offers are filtered by the list and re-read; if none fits, or it failed, a normal search runs (#625).
+            if not cancelled() and isinstance(background, dict):
+                emit(dict(type='progress', kind='rechecking'))
+                taken = self._from_background(conversation, plan, background)
+                if taken.lane == QUICK:
+                    return self._run(dict(conversation, offers=taken.offers), taken, emit, cancelled, allowance)
+                conversation, plan = dict(conversation, offers=taken.offers), taken
+            else:
+                plan = Plan(**{**plan.__dict__, 'kind': 'search'})
         if plan.lane == QUICK:
             kind = 'question' if plan.kind == 'ask' else ('options' if plan.kind == 'refine' else 'answer')
             if plan.kind == 'failed':
@@ -712,17 +807,7 @@ class ScoutTurns:
         else:
             request = self.search_request(conversation, b, plan.text, run_id)
         emit(dict(type='progress', kind='searching'))   # the API's event shapes (#584)
-        runner = self.runner_factory()
-        cap = SEARCH_CAP_USD if allowance is None else min(SEARCH_CAP_USD, Decimal(str(allowance)))
-        inner_factory = getattr(runner, 'budget_factory', None)
-        if inner_factory is not None:
-            # Every model call reserves its worst case first; once the allowance is used up, further calls are refused
-            # and the run ends with its honest fallback answer (#584 limits).
-            runner.budget_factory = lambda run_id: _capped(inner_factory(run_id), cap)
-        try:
-            runner.on_event = lambda e: emit(dict(type='progress', kind='searching'))   # never the model's notes
-        except AttributeError:
-            pass
+        runner, cap = self._runner(allowance, emit)
         try:
             result = runner.run(request)
         except Exception:  # noqa: BLE001 - the buyer sees a fixed message; the list is kept
@@ -734,11 +819,7 @@ class ScoutTurns:
         offers, shown = merge_offers(conversation.get('offers') or {}, public, b, self.clock())
         for oid in shown:
             emit(dict(type='offer', id=oid, entry=offers[oid]))
-        spent = public.get('spend') if isinstance(public.get('spend'), dict) else None
-        if spent is None or spent.get('settled_usd') in (None, ''):
-            spend = plan.spend + cap   # no cost reported: counted at its whole allowance, never zero
-        else:
-            spend = plan.spend + Decimal(str(spent['settled_usd'])) + Decimal(str(spent.get('uncertain_usd') or '0'))
+        spend = plan.spend + search_spend(public, cap)
         status = public.get('status')
         kind = 'question' if status == 'clarify' else ('options' if shown else 'answer')
         if plan.kind == 'first_search' and b.language is None:
@@ -746,6 +827,21 @@ class ScoutTurns:
         message = self._message(plan, kind, public.get('message') or '', shown, b, run_id=public.get('run_id'))
         return self._output(b, [message], offers, spend, True,
                             plan.shop_requests + int(public.get('retailer_requests') or 0), plan.reading, run=public)
+
+    def _runner(self, allowance, emit, cancelled=None):
+        """A search runner kept within ``allowance`` (and the turn cap): every model call reserves its worst case
+        first; once the allowance is used up, or ``cancelled()`` turns true, further calls are refused and the run ends
+        with its honest fallback answer (#584 limits)."""
+        runner = self.runner_factory()
+        cap = SEARCH_CAP_USD if allowance is None else min(SEARCH_CAP_USD, Decimal(str(allowance)))
+        inner_factory = getattr(runner, 'budget_factory', None)
+        if inner_factory is not None:
+            runner.budget_factory = lambda run_id: _capped(inner_factory(run_id), cap, cancelled)
+        try:
+            runner.on_event = lambda e: emit(dict(type='progress', kind='searching'))   # never the model's notes
+        except AttributeError:
+            pass
+        return runner, cap
 
     def search_request(self, conversation: dict, b: Brief, latest: str | None, run_id: str) -> dict:
         """A later search: the list for the checker, the buyer's words still in force for the model, earlier offers
@@ -779,6 +875,46 @@ class ScoutTurns:
                    shop_requests=requests, notice=None, reading=reading)
         if run is not None:
             out['run'] = run
+        return out
+
+
+def search_spend(public: dict, cap: Decimal) -> Decimal:
+    """What a search spent (settled + uncertain); no cost reported counts at its whole allowance, never zero."""
+    spent = public.get('spend') if isinstance(public.get('spend'), dict) else None
+    if spent is None or spent.get('settled_usd') in (None, ''):
+        return cap
+    return Decimal(str(spent['settled_usd'])) + Decimal(str(spent.get('uncertain_usd') or '0'))
+
+
+class BackgroundSearch:
+    """The search that runs while the buyer answers the budget question (#625, revision row 11): today's evaluated
+    search on the buyer's exact first words (``first_search_request``), within the allowance the API reserved for it.
+    The API runs it in its search lane and counts it toward the conversation's searches and money; its offers are shown
+    only after a later turn filters them by the list and re-reads them. Stop refuses its further model calls (between
+    steps); a call already sent finishes and its cost is counted."""
+
+    def __init__(self, turns: 'ScoutTurns', text: str, turn: int, subject: str | None):
+        self.turns, self.text, self.turn, self.subject = turns, text, turn, subject
+
+    def run(self, cancelled: Callable[[], bool], allowance) -> dict:
+        """Returns ``{'public': the search's result or None, 'spend_usd': Decimal text, 'shop_requests': int,
+        'started': bool}``. A failed search counts at its whole allowance, never zero."""
+        if cancelled():
+            return dict(public=None, spend_usd='0', shop_requests=0, started=False)
+        t = self.turns
+        run_id = f'scout-conv-{t.clock().strftime("%Y%m%dT%H%M%S")}-{uuid.uuid4().hex[:6]}'
+        request = first_search_request(self.text, run_id, t.design)
+        runner, cap = t._runner(allowance, lambda e: None, cancelled)
+        try:
+            result = runner.run(request)
+        except Exception:  # noqa: BLE001 - a failed background search: the answer turn searches normally
+            return dict(public=None, spend_usd=format(cap, 'f'), shop_requests=0, started=True)
+        public = result.public() if hasattr(result, 'public') else dict(result)
+        requests = public.get('retailer_requests')
+        out = dict(public=public, spend_usd=format(search_spend(public, cap), 'f'),
+                   shop_requests=requests if type(requests) is int and requests >= 0 else 0, started=True)
+        if cancelled():
+            out['public'] = None   # stopped: what it found is not used; what it spent still counts
         return out
 
 
@@ -862,12 +998,15 @@ class CappedBudget:
     """A run's ledger budget that refuses a reservation once the reservations so far would pass ``cap``. Reservations
     are worst cases, so the run's real spend stays within the cap. Everything else is the ledger budget's."""
 
-    def __init__(self, inner, cap: Decimal):
+    def __init__(self, inner, cap: Decimal, cancelled=None):
         object.__setattr__(self, '_inner', inner)
         object.__setattr__(self, '_cap', cap)
         object.__setattr__(self, '_held', Decimal('0'))
+        object.__setattr__(self, '_cancelled', cancelled)   # Stop: no further call is reserved (#625)
 
     def reserve_spend(self, amount):
+        if self._cancelled is not None and self._cancelled():
+            return None
         if amount is None:   # an unknown cost: the ledger refuses and records it
             return self._inner.reserve_spend(None) if self._inner is not None else None
         want = Decimal(str(amount))
@@ -895,9 +1034,9 @@ class _Free:
         pass
 
 
-def _capped(made, cap: Decimal):
+def _capped(made, cap: Decimal, cancelled=None):
     budget, job = made
-    return CappedBudget(budget, cap), job
+    return CappedBudget(budget, cap, cancelled), job
 
 
 def _card_key(o: dict) -> tuple:
