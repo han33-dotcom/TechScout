@@ -398,6 +398,7 @@ class ScoutAgent:
             return None
 
         tools.deadline = None
+        slow: set[str] = set()   # shops that did not answer a search in time in this run (#608)
         for turn in range(self.config.max_turns):
             must_finish = turn == self.config.max_turns - 1 or elapsed() > self.config.research_until_s - 8
             if must_finish and job is not None:
@@ -419,10 +420,12 @@ class ScoutAgent:
                     dict(error='no tool calls and no final answer; call tools or finish')]))
                 continue
             tools.deadline = time.monotonic() + max(5.0, self.config.research_until_s - elapsed())
-            results = tools.run_many(calls)
+            results = run_searches(tools, calls, slow)
             self._emit(kind='results', turn=turn + 1, at_s=round(elapsed(), 1),
                        results=[_brief(r) for r in results])
-            turns.append(dict(entry, calls=[r['call'] for r in results]))
+            # Each call with its error code, if it failed (#608): the run record then says which page or shop a
+            # failed read was, which the tool-call timings alone do not.
+            turns.append(dict(entry, calls=[call_record(r) for r in results]))
             data['turns'].append(dict(turn=turn + 1, notes=step.notes, results=results))
             _shrink(data, self.data_bytes)
         if final is None and not recovery['used'] and elapsed() < self.config.final_by_s:
@@ -446,7 +449,7 @@ class ScoutAgent:
             warnings.append('Offers outside TechScout categories were excluded: ' + '; '.join(outside))
         message = final.message
         bad = unsupported_amounts(message, offers, request, evidence)
-        claims = unsupported_claims(message, offers, request, evidence, shops)
+        claims = unsupported_claims(message, offers, request, evidence, shops, status=final.status)
         if bad:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
         if claims:
@@ -489,6 +492,43 @@ class ScoutAgent:
                          observations=snapshot(evidence, final), searches=tools.searches,
                          catalog=catalog_record(self.search), scope=gate.public(), buyer_links=link_rows,
                          directory_candidates=directory_candidates(link_rows))
+
+
+SLOW_NOTE = ('Not asked again in this run: these shops did not answer an earlier search in time. Name one in '
+             'shop_ids to ask it anyway.')
+
+
+def call_record(r: dict) -> dict:
+    """A tool call as the run record keeps it: the model's call, plus the error code when the tool failed."""
+    res = r.get('result')
+    error = res.get('error') if isinstance(res, dict) else None
+    return dict(r['call'], error=error) if error else r['call']
+
+
+def run_searches(tools: Tools, calls: list[dict], slow: set[str]) -> list[dict]:
+    """Run one turn's tool calls. A shop that did not answer a search in time (SLOW) is not asked again by this run's
+    later searches (#608): in the #607 development runs one shop was SLOW in most runs and held every search to the
+    full live wait. A search that names its shops (shop_ids) is run as asked. Each result keeps the model's own call,
+    and a search that left shops out says which. ``slow`` gains this turn's slow shops."""
+    asked = []
+    for c in calls:
+        if c.get('tool') == 'search' and not c.get('shop_ids') and slow:
+            ids = [s.shop_id for s in tools.search_engine.shops if s.shop_id not in slow]
+            asked.append(dict(c, shop_ids=ids) if ids else c)
+        else:
+            asked.append(c)
+    before = len(tools.searches)
+    results = tools.run_many(asked)
+    for original, sent, r in zip(calls, asked, results):
+        if sent is not original:
+            r['call'] = {k: v for k, v in original.items() if v not in (None, [], '')}
+            res = r.get('result')
+            if isinstance(res, dict) and 'error' not in res:
+                res['not_asked_slow'] = sorted(slow)
+                res['not_asked_note'] = SLOW_NOTE
+    for s in tools.searches[before:]:
+        slow.update(shop for shop, code in (s.get('failed') or {}).items() if code == 'SLOW')
+    return results
 
 
 def excluded_offers(offers: list[CheckedOffer], request: dict, conversation: dict | None) -> list[CheckedOffer]:

@@ -152,7 +152,10 @@ def described_not_new(product) -> re.Match | None:
 # Wording that states the item's condition. A bare "new" is too often marketing ("the new MacBook Air").
 NEW_CONDITION = re.compile(r'(brand[- ]new|factory[- ]sealed|\bsealed\b|\bunopened\b|never (?:been )?used|'
                            r'new in (?:the )?box|\bb?nib\b|100\s?% new|condition\s*[:=-]?\s*(?:brand[- ])?new|'
-                           r'new condition|newcondition|جديد\s*(?:بالكرتونة|مختوم|بالعلبة)|حالة جديدة)', re.IGNORECASE)
+                           r'new condition|newcondition|جديد\s*(?:بالكرتونة|مختوم|بالعلبة)|حالة جديدة|'
+                           # A bracketed condition tag in a listing title, "... 15.6\" FHD (New)" (#608), the way
+                           # shops write "(Used)" or "(Open Box)"; a bare "New" stays marketing.
+                           r'[(\[]\s*(?:brand[- ])?new\s*[)\]])', re.IGNORECASE)
 # Phrases where "new" describes the model or the shop's range, not this item's condition.
 NEW_MARKETING = re.compile(r"(all[- ]new|\bthe new\b|\bnewest\b|what'?s new|\bnew\s+(?:arrivals?|collections?|designs?|"
                            r"models?|generations?|looks?|releases?|launch(?:es)?|features?|chips?|versions?|colou?rs?|"
