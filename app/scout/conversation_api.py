@@ -118,12 +118,15 @@ class Prepared(Protocol):
     # emit({'type': 'offer', 'id': 'o4', 'entry': {...section-8 offer entry...}}) for each verified card.
     # cancelled() turns true after Stop: return between steps with what is done.
     # Optional attribute spend_usd ('<Decimal text>'): spent by prepare, used when the turn ends before run.
+    # Optional attribute shop_requests (int): shop requests prepare made (a re-check of shown offers, #587 task 4.2);
+    # run's shop_requests include them, and they are counted on their own when the turn ends without an output.
 
 
 class TurnRunner(Protocol):
     def prepare(self, conversation: dict, turn: dict) -> 'Prepared': ...
     # conversation: the stored conversation as a dict (Conversation.to_dict()); turn: {'n': int, 'text': str|None,
-    # 'action': dict|None}. Runs in the quick lane. May call the reader (<= ~20 s). Must not search.
+    # 'action': dict|None}. Runs in the quick lane. May call the reader (<= ~20 s) and re-read up to 3 offer pages
+    # (10 s, revision row 8). Must not search.
     # The conversation's counters plus the limits above give what is left (see ``allowance``).
 
 
@@ -772,6 +775,9 @@ class ConversationService:
                 else:
                     c.brief = dict(c.brief_done)
                     c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=notice, at=now))
+                    # Shop pages read while preparing (a re-check, #587 task 4.2) count even when the turn ends here
+                    # (a refused search, Stop, a failure); with an output they are in its shop_requests.
+                    c.counters['shop_requests'] += _prepared_requests(turn.prepared)
                     if getattr(turn, 'search_started', False):   # a failed or refused search still counts
                         c.counters['searches'] += 1
                         c.counters['shop_requests'] += getattr(turn, 'failed_shop_requests', 0)
@@ -839,6 +845,12 @@ def _check_action(conv: Conversation, action: dict) -> dict:
         except Exception:  # noqa: BLE001 - a malformed click is the buyer's error, never a 500
             raise _Refused(422, 'invalid action') from None
     return json.loads(raw)
+
+
+def _prepared_requests(prepared) -> int:
+    """Shop requests a runner's ``prepare`` made (``Prepared.shop_requests``, optional): a whole number, else 0."""
+    n = getattr(prepared, 'shop_requests', 0)
+    return n if type(n) is int and 0 <= n <= MAX_SHOP_REQUESTS else 0
 
 
 def _check_output(output) -> tuple[dict | None, Decimal | None]:

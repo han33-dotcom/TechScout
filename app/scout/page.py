@@ -1,4 +1,11 @@
-"""The scout page served by app/scout/server.py: one HTML document with its styles and script."""
+"""The scout page served by app/scout/server.py: one HTML document with its styles and script.
+
+``TECHSCOUT_CONVERSATION=on`` adds the chat (#579, #590): ``PAGE`` then carries a second style and script that take over
+sending, the thread and Recent. With the switch off, the default, ``PAGE`` is exactly the single-search page.
+"""
+import os
+
+SWITCH = 'TECHSCOUT_CONVERSATION'
 # Colour tokens and brand mark from the retired React workspace (archive/react-ui: frontend/src/styles.css and App.tsx).
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
@@ -383,3 +390,246 @@ function render(r,ctx){const box=$('answer');const p=el('div');box.appendChild(p
   box.appendChild(cards)}}
 replyMode(null);show('home',false);loadSaved();
 </script></body></html>"""
+
+# ---------------------------------------------------------------- the chat, only when the switch is on (#590)
+TALK_STYLE = r"""#view-chat.talk>.answer{display:none}
+.turn{margin-bottom:26px}
+.turn .bubble{margin-block:0 6px;margin-inline:auto 0;border-radius:18px;border-end-end-radius:4px}
+.changes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 12px;font-size:12.5px;color:var(--muted)}
+.textbtn{min-height:28px;padding:2px 4px;border:0;border-radius:6px;background:transparent;color:var(--blue);font-size:inherit;font-weight:600}
+.reply{margin-top:16px;line-height:1.6}
+.reply .msg{margin:0 0 12px}
+.reply h2{font-size:16px;letter-spacing:-.3px;margin:16px 0 10px}
+.working{display:flex;align-items:center;color:var(--muted)}
+.working.running::before{margin-inline-end:10px;width:13px;height:13px;flex:none}
+.steps{margin:6px 0 14px;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.card .num{display:inline-block;margin-inline-end:8px;color:var(--muted);font-weight:600}
+.content{position:relative}
+.composer{padding:8px 9px;padding-inline-start:16px}
+.act{min-height:32px;padding:5px 12px;border:1px solid var(--border);border-radius:18px;background:transparent;font-size:12.5px;font-weight:500}
+.card.old{background:transparent}
+.card.slim{padding:9px 14px;gap:10px;background:transparent;color:var(--muted);font-size:13px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.quick .chip{min-height:38px;padding:7px 15px;font-size:13.5px;text-align:start}
+.line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;padding:12px 15px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.line.bad{background:var(--error-bg);color:var(--error-text);border-color:var(--error-border)}
+.line .act{background:var(--surface);color:var(--text)}
+#talk-note .line{margin:0}
+@media(hover:hover) and (pointer:fine){.act:hover{background:var(--active)}.textbtn:hover{text-decoration:underline}}
+@container techscout (max-width:640px){
+.act{min-height:40px;padding:7px 14px;font-size:13.5px}
+.textbtn{min-height:36px}
+.card.slim{flex-direction:row;align-items:center}
+.turn{margin-bottom:20px}
+}
+"""
+
+TALK_SCRIPT = r"""
+// The conversation (#579, #590). Runs after the page's own script and takes over sending, the thread and Recent.
+// Every string from the server is drawn with textContent; links go through link(), which only opens https.
+const WORDS={
+en:{you:'You: ',undo:'Undo',open:'Open at ',rejected:'Not this one',
+ best:'Best matches',alternative:'Close alternatives',buyer_listing:'Your link: a seller TechScout has not reviewed',rejected_link:'Your link: checked and excluded',chosen:'Your pick',
+ basis:'listed price, before VAT and delivery',noPrice:'No price',noPriceBasis:'the shop shows no price',inStock:'In stock',out:'Out of stock',noStock:'Stock not published',
+ cond:{new:'New',unknown:'Condition not stated',used:'Used',refurbished:'Refurbished',open_box:'Open box'},exact:'Exact match',near:'Similar model',different:'Different product',
+ unreviewed:'Seller not reviewed by TechScout',note:"Scout's note, not checked: ",
+ listing:'Not a recommendation. This seller is outside the shop directory: its merchant, location and stock have not been checked. Its price and stock are as read from the page in this search.',
+ asOf:'As read at ',unchecked:"Couldn't re-check this one just now",gone:'No longer available',
+ reading:'Reading your message...',rechecking:'Checking prices again...',searching:'Searching the shops...',writing:'Writing the answer...',
+ wait1:'Waiting for another search to finish...',waitA:'Waiting. You are number ',waitB:' in line...',
+ stop:'Stop',send:'Send',again:'Try again',fresh:'New search',cut:'Scout was interrupted before it finished.',stopped:'Stopped.',limit:'This conversation has reached its limit.',
+ daily:'Scout has reached its limit for today. Please come back tomorrow.',readonly:'This conversation was started in another browser.',
+ offline:'Could not reach TechScout.',failed:'Something went wrong.',changed:'This conversation changed in another tab.',message:'Message Scout',show:'Just show me options',replied:'Scout replied.',full:'Scout is busy. Try again in a moment.',gone404:'This conversation is no longer available.',unverified:"Scout's note, not checked:"},
+ar:{you:'أنت: ',undo:'تراجع',open:'افتح لدى ',rejected:'ليس هذا',
+ best:'أفضل النتائج',alternative:'بدائل قريبة',buyer_listing:'رابطك: بائع لم تراجعه TechScout',rejected_link:'رابطك: تم فحصه واستبعاده',chosen:'اختيارك',
+ basis:'السعر المعلن، قبل الضريبة والتوصيل',noPrice:'لا سعر',noPriceBasis:'المتجر لا يعرض السعر',inStock:'متوفر',out:'غير متوفر',noStock:'التوفر غير مذكور',
+ cond:{new:'جديد',unknown:'الحالة غير مذكورة',used:'مستعمل',refurbished:'مجدد',open_box:'علبة مفتوحة'},exact:'مطابق تماماً',near:'طراز مشابه',different:'منتج مختلف',
+ unreviewed:'بائع لم تراجعه TechScout',note:'ملاحظة من Scout، غير مؤكدة: ',
+ listing:'ليست توصية. هذا البائع خارج قائمة المتاجر: لم يتم التحقق من هويته أو موقعه أو مخزونه. السعر والتوفر كما وردا في الصفحة خلال هذا البحث.',
+ asOf:'كما قُرئ عند ',unchecked:'تعذر التحقق منه الآن',gone:'لم يعد متوفراً',
+ reading:'أقرأ رسالتك...',rechecking:'أتحقق من الأسعار مجدداً...',searching:'أبحث في المتاجر...',writing:'أكتب الجواب...',
+ wait1:'بانتظار انتهاء بحث آخر...',waitA:'بالانتظار. رقمك ',waitB:' في الدور...',
+ stop:'إيقاف',send:'إرسال',again:'حاول مجدداً',fresh:'بحث جديد',cut:'انقطع Scout قبل أن ينتهي.',stopped:'تم الإيقاف.',limit:'وصلت هذه المحادثة إلى حدها الأقصى.',
+ daily:'وصل Scout إلى حده اليومي. عد غداً من فضلك.',readonly:'بدأت هذه المحادثة في متصفح آخر.',
+ offline:'تعذر الوصول إلى TechScout.',failed:'حدث خطأ ما.',changed:'تغيرت هذه المحادثة في نافذة أخرى.',message:'اكتب إلى Scout',show:'أرني الخيارات',replied:'أجاب Scout.',full:'Scout مشغول. حاول بعد قليل.',gone404:'لم تعد هذه المحادثة متاحة.',unverified:'ملاحظة من Scout، غير مؤكدة:'}};
+// chat: the conversation on screen, as the server sent it. waiting: the message being sent. problem: what went wrong.
+let chat=null,waiting=null,problem=null,drawn=new Map(),scrolledTo=null,wasOn=false,stopped='';
+function working(){return !!waiting&&!waiting.failed||!!chat&&(chat.status==='queued'||chat.status==='running')}
+function writable(){return !chat||chat.can_write!==false&&chat.status!=='limit'}
+// Arabic letters select Arabic, clear Latin words switch back, a short reply keeps what was there (design section 5).
+function language(text,before){if(/[؀-ۿ]/.test(text))return 'ar';return (text.match(/[A-Za-z]{2,}/g)||[]).length>2?'en':before}
+function talkLanguage(){let l='en';for(const m of ((chat&&chat.messages)||[]).concat(waiting&&waiting.text?[{role:'buyer',text:waiting.text}]:[]))if(m.role==='buyer')l=language(m.text||'',l);return l}
+function clock(iso){const d=new Date(iso);if(!iso||isNaN(d))return '';const t=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ return d.toDateString()===new Date().toDateString()?t:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+t}
+function button(cls,text,run,key){const b=el('button',cls,text);b.type='button';if(key)b.dataset.k=key;b.addEventListener('click',run);return b}
+function stamp(m){return m.read_at||m.at}
+function older(rec,m){const a=Date.parse(rec.read_at),b=Date.parse(stamp(m));return !(b-a<120000)}
+function offerCard(id,rec,m,w,newest){const current=newest&&rec.state==='current',o=(m.cards||{})[id]||rec.offer||{},n=rec.number,name=(o.shop||'')+', '+(o.title||'');
+ const slim=text=>{const c=el('article','card slim'),i=el('div','info');if(n)i.appendChild(el('span','num',n));i.appendChild(el('bdi','',name));i.appendChild(document.createTextNode(' · '));i.appendChild(text);c.appendChild(i);return c};
+ if(rec.state==='rejected'){const c=slim(el('span','',w.rejected));if(newest&&writable()){const b=button('textbtn',w.undo,()=>act({type:'undo_reject',offer:id}),'back-'+id);b.setAttribute('aria-label',w.undo+': '+name);b.disabled=working();c.appendChild(b)}return c}
+ if(rec.state==='unchecked'||rec.state==='unavailable')return slim(el('span','caution',rec.state==='unchecked'?w.unchecked:w.gone));
+ const c=el('article',current?'card':'card old'),info=el('div','info'),buy=el('div','buy');c.setAttribute('aria-label',(n?n+', ':'')+name);c.appendChild(info);c.appendChild(buy);
+ const s=el('div','shop');if(n)s.appendChild(el('span','num',n));s.appendChild(el('bdi','',o.shop));info.appendChild(s);
+ const t=el('div','title');t.appendChild(el('bdi','',(o.title||'')+(showVariant(o)?' - '+o.variant:'')));info.appendChild(t);
+ const p=el('div','price');p.appendChild(el('bdi','',o.price?(o.currency||'')+' '+o.price:w.noPrice));buy.appendChild(p);buy.appendChild(el('div','basis',o.price?w.basis:w.noPriceBasis));
+ const f=el('div','facts');f.appendChild(o.in_stock===true?fact(w.inStock):o.in_stock===false?fact(w.out,'stop'):fact(w.noStock,'caution'));
+ f.appendChild(fact(w.cond[o.condition]||o.condition,o.condition==='new'?'':'caution'));
+ if(!(o.tier==='alternative'&&o.identity==='near'))f.appendChild(o.identity==='exact'?fact(w.exact):o.identity==='near'?fact(w.near):fact(w.different,'caution'));info.appendChild(f);
+ if(!current||older(rec,m))info.appendChild(el('div','meta',w.asOf+clock((m.cards||{})[id]?stamp(m):rec.read_at||stamp(m))));
+ if(o.outside_directory){const x=el('div','seller-note caution');x.appendChild($('warn-icon').content.cloneNode(true));x.appendChild(el('span','',w.unreviewed));info.appendChild(x)}
+ if(o.identity_reason&&o.identity!=='exact'){const r=el('div','title',w.note+o.identity_reason);r.dir='auto';info.appendChild(r)}
+ const gaps=(o.gaps||[]).filter(g=>!(o.condition==='unknown'&&g==='new condition is not stated by the shop'));
+ if(gaps.length){const ul=el('ul','gaps');for(const g of gaps)ul.appendChild(el('li','',g));info.appendChild(ul)}
+ if((o.downgrades||[]).length)info.appendChild(el('div','meta','Checks: '+o.downgrades.join('; ')));
+ const go=link(o.url,w.open+o.shop);go.classList.add('view');buy.appendChild(go);return c}
+function cardGroups(ids,m,w,current){const box=el('div'),rows=ids.map(id=>[id,((chat&&chat.offers)||{})[id]]).filter(x=>x[1]&&(x[1].offer||(m.cards||{})[x[0]]));
+ const tier=([id,r])=>m.kind==='answer'?'chosen':((m.cards||{})[id]||r.offer).tier;
+ for(const t of ['chosen','best','alternative','buyer_listing','rejected']){const list=rows.filter(r=>tier(r)===t);if(!list.length)continue;
+  box.appendChild(el('h2','',t==='rejected'?w.rejected_link:w[t]));if(t==='buyer_listing')box.appendChild(el('p','ev',w.listing));
+  const g=el('div','cards');for(const [id,rec] of list)g.appendChild(offerCard(id,rec,m,w,current));box.appendChild(g)}
+ return box}
+function head(){const h=el('div','answer-head'),l=el('span','logo');l.appendChild($('logo-icon').content.cloneNode(true));h.appendChild(l);h.appendChild(el('strong','','Scout'));return h}
+function lineBox(text,bad,action,key){const d=el('div',bad?'line bad':'line'),s=el('span','',text);s.dir='auto';d.appendChild(s);if(action)d.appendChild(button('act',action[0],action[1],key||'line'));return d}
+function progressText(w){const p=(chat&&chat.progress)||{};if(chat&&(p.queue>0||chat.status==='queued'))return p.queue>1?w.waitA+p.queue+w.waitB:w.wait1;return w[p.kind]||w.reading}
+// What the turn has done so far: plain lines, then the cards that code has already checked. A dropped card goes away.
+function progressBox(w){const box=el('div'),events=((chat&&chat.progress)||{}).events||[],found=new Map();
+ box.appendChild(el('div','working running',progressText(w)));
+ const ul=el('ul','steps');for(const e of events){if(e.kind==='offer'||e.kind==='card')found.set(e.offer,e);if(e.kind==='drop')found.delete(e.offer);if(e.text){const li=el('li','',e.text);li.dir='auto';ul.appendChild(li)}}
+ if(ul.childElementCount)box.appendChild(ul);
+ if(found.size){const g=el('div','cards');for(const e of found.values()){const r=((chat&&chat.offers)||{})[e.offer]||{},o=e.card||r.offer,at=e.read_at||r.read_at;if(o)g.appendChild(offerCard(e.offer,{number:e.number||r.number,state:'current',offer:o,read_at:at},{read_at:at},w,true))}if(g.childElementCount)box.appendChild(g)}
+ return box}
+function messageLines(m,w){if(Array.isArray(m.lines))return m.lines;const cards=(m.offers||[]).length;
+ let t=(m.text||'').split('\n');if(cards)t=t.filter(x=>!/^\d+\. /.test(x));t=t.join('\n').trim();
+ return !t?[]:m.run_id&&!cards&&m.kind==='answer'?[w.unverified,t]:[t]}
+// "Just show me options" is always there until the first options; a yes/no question needs its own two answers.
+function answers(m,w){const list=m.quick_replies||[];
+ return list.length||((chat&&chat.messages)||[]).some(x=>(x.offers||[]).length)?list:[{text:w.show,action:{type:'show_options'}}]}
+function turnBox(list,w,lang,last,latest){const t=el('section','turn');t.dir=lang==='ar'?'rtl':'ltr';t.lang=lang;
+ for(const m of list.filter(x=>x.role==='buyer'&&x.text)){const b=el('div','bubble');b.dir='auto';b.appendChild(el('span','sr-only',w.you));b.appendChild(document.createTextNode(m.text||''));t.appendChild(b);
+  if((m.changes||[]).length){const c=el('div','changes');for(const x of m.changes){const s=el('span');s.appendChild(el('bdi','',x.text));if(x.undone)s.style.textDecoration='line-through';
+   else if(writable()&&x.undo!==false){s.appendChild(document.createTextNode(' · '));const b=button('textbtn',w.undo,()=>act({type:'undo',change:x.id}),'undo-'+x.id);b.setAttribute('aria-label',w.undo+': '+x.text);b.disabled=working();s.appendChild(b)}
+   c.appendChild(s)}t.appendChild(c)}}
+ const said=list.filter(x=>x.role==='scout'),busyHere=last&&working(),cut=last&&chat&&chat.status==='interrupted';
+ if(!said.length&&!busyHere&&!cut&&!(last&&problem))return t;
+ const r=el('article','reply');r.setAttribute('aria-label','Scout');r.appendChild(head());t.appendChild(r);
+ for(const m of said){for(const x of messageLines(m,w)){const p=el('div','msg',x);p.dir='auto';r.appendChild(p)}
+  if((m.offers||[]).length)r.appendChild(cardGroups(m.offers,m,w,m===latest));
+  if(last&&!working()&&writable()&&m.kind==='question'&&answers(m,w).length){const q=el('div','quick');
+   answers(m,w).forEach((x,i)=>{const b=button('chip',x.text,()=>act(x.action,x.text),'quick-'+i);q.appendChild(b)});r.appendChild(q)}}
+ if(busyHere)r.appendChild(progressBox(w));
+ if(cut)r.appendChild(lineBox(stopped===chat.id+'/'+lastTurn()?w.stopped:w.cut,false,writable()&&lastText()?[w.again,tryAgain]:null));
+ if(last&&problem)r.appendChild(lineBox(problem.text,true,problem.again?[problem.label||w.again,problem.again]:null));
+ return t}
+function drawChat(){const box=$('conv'),turns=new Map(),langs=new Map();let lang='en';
+ const all=((chat&&chat.messages)||[]).concat(waiting&&waiting.text?[{turn:'new',role:'buyer',text:waiting.text}]:[]);
+ for(const m of all){if(!m||!['buyer','scout'].includes(m.role))continue;if(!turns.has(m.turn))turns.set(m.turn,[]);turns.get(m.turn).push(m);if(m.role==='buyer')lang=language(m.text||'',lang);langs.set(m.turn,lang)}
+ const ids=[...turns.keys()],shownOffers=all.filter(m=>m.role==='scout'&&(m.offers||[]).length),latest=shownOffers[shownOffers.length-1];
+ for(const k of [...drawn.keys()])if(!turns.has(k)){drawn.get(k).node.remove();drawn.delete(k)}
+ const c=$('content'),still=scrolledTo!==null&&Math.abs(c.scrollTop-scrolledTo)<4,f=document.activeElement,key=f&&f.dataset?f.dataset.k:null;let added=false;
+ ids.forEach((id,i)=>{const list=turns.get(id),last=i===ids.length-1;
+  const sig=JSON.stringify([list,last,working(),writable(),list.map(m=>(m.offers||[]).map(o=>((chat&&chat.offers)||{})[o])),list.includes(latest),last?[chat&&chat.status,chat&&chat.progress,problem&&problem.text]:0]);
+  const was=drawn.get(id);if(was&&was.sig===sig)return;
+  const node=turnBox(list,WORDS[langs.get(id)],langs.get(id),last,latest);if(was)was.node.replaceWith(node);else{box.appendChild(node);added=true}drawn.set(id,{node,sig})});
+ drawBottom();
+ if(key){const back=[...document.querySelectorAll('[data-k]')].find(x=>x.dataset.k===key);if(back)back.focus({preventScroll:true})}
+ // A new turn starts at the top of the view, so its first card is seen first; a buyer who scrolled away is left alone.
+ if(added||still){const n=ids.length?drawn.get(ids[ids.length-1]).node:null;if(n){c.scrollTop=Math.max(0,n.offsetTop-16);scrolledTo=c.scrollTop}}}
+function drawBottom(){const lang=talkLanguage(),w=WORDS[lang],on=working(),go=$('go2'),n=$('talk-note'),closed=!writable();
+ $('chat-bottom').dir=lang==='ar'?'rtl':'ltr';$('reply').placeholder=w.message;$('reply').dir=$('reply').value?'auto':lang==='ar'?'rtl':'ltr';$('reply-label').textContent=w.message;
+ go.type=on?'button':'submit';go.disabled=!!waiting&&!waiting.failed;go.setAttribute('aria-label',on?w.stop:w.send);go.title=on?w.stop:'';go.querySelector('use').setAttribute('href',on?'#i-stop':'#i-send');
+ n.textContent='';$('f2').hidden=closed;
+ if(closed)n.appendChild(chat.can_write===false?lineBox(w.readonly,false,[w.fresh,fresh]):(chat.limits||{}).reached==='daily'?lineBox(w.daily):lineBox(w.limit,false,[w.fresh,fresh]));
+ const say=on?progressText(w):wasOn?w.replied:$('talk-status').textContent;wasOn=on;if($('talk-status').textContent!==say)$('talk-status').textContent=say}
+// Talking to the server. A browser keeps the key of each conversation it started; the server decides who may write.
+let conversations=[],opened=0,ticking=false;
+function keys(){try{const k=JSON.parse(stored('techscout-keys')||'{}');return k&&typeof k==='object'?k:{}}catch(e){return {}}}
+function keep(id,key){const k=keys();delete k[id];k[id]=key;store('techscout-keys',JSON.stringify(Object.fromEntries(Object.entries(k).slice(-100))))}
+function headers(id){const h={'Content-Type':'application/json'},k=id&&keys()[id];if(k)h['X-Conversation-Key']=k;return h}
+async function ask(path,id,body){const o={headers:headers(id)};if(body){o.method='POST';o.body=JSON.stringify(body)}
+ const r=await fetch(path,o);let j={};try{j=await r.json()}catch(e){if(r.ok)throw e}return {ok:r.ok,status:r.status,j:j||{}}}
+function path(id){return '/api/conversations/'+encodeURIComponent(id)}
+function lastTurn(){return ((chat&&chat.messages)||[]).reduce((a,m)=>Math.max(a,m.turn||0),0)}
+function lastText(){const m=((chat&&chat.messages)||[]).filter(x=>x.role==='buyer').pop();return m&&m.text||''}
+function clientId(){const c=globalThis.crypto;return c&&c.randomUUID?c.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function talkView(){$('view-chat').classList.add('talk');$('which').hidden=true;$('progress-box').hidden=true;clearAnswer();if($('view-chat').hidden)show('chat',false)}
+function wipe(){chat=waiting=problem=null;drawn=new Map();scrolledTo=null;$('conv').textContent='';$('talk-note').textContent='';$('f2').hidden=false}
+// The newest state wins: an answer that was on its way while a newer one arrived is dropped.
+function take(j,at){if(at!==opened||!j||!j.id)return;if(chat&&chat.id===j.id&&(chat.version||0)>(j.version||0))return;
+ chat=j;openRun=j.id;mark(j);drawChat()}
+function mark(j){const on=j.status==='queued'||j.status==='running';
+ if(on)live={id:j.id,text:((j.messages||[]).find(m=>m.role==='buyer')||{}).text||'',status:j.status};
+ else if(live&&live.id===j.id){live=null;loadSaved();return}
+ renderRecent();if(on)tick()}
+async function refresh(id,at){try{const r=await ask(path(id),id);if(r.ok)take(r.j,at);else if(r.status===404&&at===opened){if(live&&live.id===id)live=null;chat.status='idle';chat.can_write=false;problem={text:words().gone404,again:fresh,label:words().fresh};drawChat();renderRecent()}return r.ok}catch(e){return false}}
+function words(){return WORDS[talkLanguage()]}
+function tick(){if(ticking)return;ticking=true;setTimeout(async()=>{ticking=false;const on=chat&&(chat.status==='queued'||chat.status==='running')?chat.id:null;
+ if(on)await refresh(on,opened);
+ if(live&&live.id!==on){const id=live.id;try{const r=await ask(path(id),id);if(r.ok)mark(r.j);else if(r.status===404){live=null;renderRecent()}}catch(e){}}
+ if(live||chat&&(chat.status==='queued'||chat.status==='running'))tick()},1000)}
+async function send(w){const at=opened,id=chat&&chat.id,first=!id;problem=null;w.failed=false;waiting=w;talkView();drawChat();
+ const body=first?{text:w.text,client_id:w.client_id}:{client_id:w.client_id,expects:w.expects,...(w.action?{action:w.action}:{text:w.text})};
+ let r=null;try{r=await ask(first?'/api/conversations':path(id)+'/messages',id,body)}catch(e){}
+ if(r&&r.ok&&first&&r.j.key)keep(r.j.conversation,r.j.key);
+ if(at!==opened){if(r&&r.ok){live={id:first?r.j.conversation:id,text:w.text||'',status:'queued'};renderRecent();tick()}return}
+ if(!r||r.status>=500){w.failed=true;problem={text:r?words().failed:words().offline,again:()=>send(w)};drawChat();return}
+ waiting=null;
+ if(r.ok){const turn=r.j.turn||lastTurn()+1;
+  if(first)chat={id:r.j.conversation,version:0,status:'queued',can_write:true,messages:[],offers:{}};
+  else chat={...chat,status:'queued',progress:null};
+  if(w.text)chat.messages=chat.messages.concat([{turn,role:'buyer',text:w.text}]);openRun=chat.id;mark(chat);drawChat();await refresh(chat.id,at);return}
+ const said=detail(r.j)||(r.status===429?words().full:words().failed);
+ if(first){const t=w.text;wipe();show('home',false);$('text').value=t;grow($('text'));$('state').textContent=said;$('text').focus();return}
+ if(w.text&&!$('reply').value){$('reply').value=w.text;grow($('reply'))}
+ if(r.status===403)chat.can_write=false;else problem={text:r.status===409?words().changed:said};
+ if(r.status===404){chat.can_write=false;problem={text:words().gone404,again:fresh,label:words().fresh}}
+ drawChat();if(r.status===409||r.status===429)await refresh(id,at)}
+function start(body){$('state').textContent='';$('state2').textContent='';const text=(body.text||'').trim();if(!text||working()||!writable())return;
+ if(!chat||!$('view-home').hidden)wipe();
+ $('text').value='';$('reply').value='';
+ if(!chat)openRun=null;send({text,client_id:clientId(),expects:chat?chat.version:undefined});
+ $('text').style.height='auto';grow($('reply'))}
+function act(action){if(!action||!chat||working()||!writable())return;send({action,client_id:clientId(),expects:chat.version})}
+function tryAgain(){const text=lastText();if(text&&!working())send({text,client_id:clientId(),expects:chat.version})}
+async function stop(){if(!chat||waiting)return;const id=chat.id,at=opened,turn=(chat.running||{}).turn||lastTurn();stopped=id+'/'+turn;
+ try{await ask(path(id)+'/stop',id,{turn})}catch(e){}await refresh(id,at)}
+function fresh(){$('top-new').click()}
+function replyMode(){follows=null}
+$('go2').addEventListener('click',ev=>{if(chat&&(chat.status==='queued'||chat.status==='running')){ev.preventDefault();stop()}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b&&b.hasAttribute('data-new')){opened++;wipe();$('reply').value='';drawBottom()}});
+// Recent: conversations first, then the searches saved before there were conversations.
+function rows(){const list=conversations.map(c=>({index:'talk-'+c.id,run_id:c.id,text:c.first||'',talk:c.id}));
+ return (live&&!list.some(x=>x.talk===live.id)?[{index:'talk-'+live.id,run_id:live.id,text:live.text,talk:live.id}]:[]).concat(list,saved)}
+async function loadSaved(){let a=[],b=[];try{const r=await ask('/api/conversations');if(r.ok)a=Array.isArray(r.j)?r.j:r.j.conversations||[]}catch(e){}
+ try{const r=await ask('/api/saved');if(r.ok&&Array.isArray(r.j))b=r.j}catch(e){}conversations=a;saved=b;renderRecent()}
+async function openTalk(id){const at=++opened;let r;try{r=await ask(path(id),id)}catch(e){return}if(!r.ok||at!==opened)return;
+ wipe();$('reply').value='';openRun=id;show('chat');talkView();grow($('reply'));take(r.j,at)}
+function openRow(x){if(x.talk)return openTalk(x.talk);opened++;wipe();drawBottom();$('view-chat').classList.toggle('talk',false);return replay(x.index)}
+drawBottom();loadSaved();
+"""
+
+STOP_ICON = ('<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" '
+             'stroke="none"/></symbol>')
+
+
+def conversation_on(value: str | None) -> bool:
+    return (value or '').strip().lower() in ('on', '1', 'true', 'yes')
+
+
+def conversation_page(page: str) -> str:
+    """The single-search page with the chat added. Every insertion point must be there exactly once."""
+    for mark, text in (('</style></head>', TALK_STYLE + '</style></head>'),
+                       ('<symbol id="i-sun"', STOP_ICON + '<symbol id="i-sun"'),
+                       ('<a class="skip-link"', '<template id="logo-icon"><svg aria-hidden="true"><use href="#compass"/></svg>'
+                                                '</template><a class="skip-link"'),
+                       ('<form id="f2"', '<div id="talk-note"></div><div class="sr-only" id="talk-status" role="status"></div>'
+                                         '<form id="f2"'),
+                       ('</script></body>', '</script><script>' + TALK_SCRIPT + '</script></body>')):
+        if page.count(mark) != 1:
+            raise ValueError(f'the page has {page.count(mark)} of {mark}')
+        page = page.replace(mark, text)
+    return page
+
+
+SEARCH_PAGE = PAGE
+if conversation_on(os.environ.get(SWITCH)):
+    PAGE = conversation_page(SEARCH_PAGE)
