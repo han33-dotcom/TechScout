@@ -44,19 +44,33 @@ _TOPIC = {
 _WANT_MAX = {'price': re.compile(r"(\bexpensive\b|\baghla\b|أغلى|اغلى)", re.IGNORECASE),
              'weight': re.compile(r"(\bheav(?:y|ier|iest)\b|\bt2[ei]+l\b|ثقيل|أثقل|اثقل)", re.IGNORECASE)}
 
-_NUM = r'(?<![\w.,])(\d{1,6}(?:[.,]\d{1,3})?)'
+# A number: "1,200" and "4,500" are thousands (a comma and exactly three digits); "0,25" and "1.6" are decimals.
+_NUM = r'(?<![\w.,])(\d{1,3}(?:,\d{3})+(?:\.\d{1,3})?(?![\d,])|\d{1,6}(?:[.,]\d{1,3})?(?![\d,]))'
 _FIGURE = {
     'weight': re.compile(_NUM + r'\s?(kg|kgs|kilograms?|g|grams?|gr|lbs?|pounds?)(?!\w)', re.IGNORECASE),
     'battery': re.compile(_NUM + r'\s?(mah|wh|hours?|hrs?|h)(?!\w)', re.IGNORECASE),
-    'screen': re.compile(r'(?<![\w.,])(\d{1,2}(?:\.\d)?)\s?-?\s?(inch(?:es)?(?!\w)|in(?=[\s.,;)]|$)|"|”|″)',
+    # A bare "in" counts only next to a screen word, and never in "2 in 1" (checked in ``_found``).
+    'screen': re.compile(r'(?<![\w.,])(\d{1,2}(?:\.\d)?)\s?-?\s?(inch(?:es)?(?!\w)|in(?![\w-])|"|”|″)',
                          re.IGNORECASE),
     'storage': re.compile(r'(?<![\w.,])(\d{2,4}|[1-8])\s?(gb|tb)(?!\w)', re.IGNORECASE),
     'ram': re.compile(r'(?<![\w.,])(\d{1,3})\s?(gb)(?!\w)', re.IGNORECASE),
 }
 _NAMED = {
     'weight': re.compile(r'(weigh|\bwt\b|وزن)', re.IGNORECASE),
-    'battery': re.compile(r'(batter|playtime|playback|بطارية)', re.IGNORECASE),
+    'battery': re.compile(r'(batter|بطارية)', re.IGNORECASE),
 }
+# Battery hours count only as battery or playback life, never a charging time ("charging time: 2 hours").
+_BATTERY_LIFE = re.compile(r'(battery life|batter\w* lasts?|lasts|playback|playtime|play time|listening|talk time|'
+                           r'music time|usage time|battery\s*[:\-]|بطارية)', re.IGNORECASE)
+_CHARGING = re.compile(r'(charg|recharg|شحن)', re.IGNORECASE)
+_SCREEN_WORD = re.compile(r'(screen|display|panel|شاشة)', re.IGNORECASE)
+_TWO_IN_ONE = re.compile(r'^\s*-?\s*1(?!\d)')
+# A figure said of something else: another model, an older version, a choice of configurations.
+_ELSEWHERE = re.compile(r'(\bthan\b|\bcompared\b|\bvs\.?\b|\bversus\b|\bunlike\b|\bprevious\b|\bpredecessor\b|'
+                        r'\bolder\b|\bother models?\b|\bcompetitor\w*|\bchoose\b|\boptions?\b|\bavailable in\b|'
+                        r'\bup to\s+\d+\s?(?:gb|tb)\b|\bor\s+\d|مقارنة|أخف من|اخف من)', re.IGNORECASE)
+_CLAUSE_END = re.compile(r'[,;|\n•]|\.\s')
+_SENTENCE_END = re.compile(r'[.;!?\n•|](?:\s|$)')
 _STORAGE_WORD = re.compile(r'(ssd|storage|hdd|emmc|nvme|\brom\b|flash|تخزين)', re.IGNORECASE)
 _RAM_WORD = re.compile(r'(\bram\b|memory|ddr|ذاكرة|رام)', re.IGNORECASE)
 
@@ -126,40 +140,105 @@ def wants_max(topic: str, message: str) -> bool:
     return topic in ('battery', 'screen', 'storage', 'ram')
 
 
-def _texts(page: dict) -> list[str]:
-    return [page.get('title') or '', page.get('variant') or '', *(page.get('options') or []),
-            page.get('description') or '']
-
-
 def figure(page: dict | None, topic: str) -> str | None:
-    """The first figure of ``topic`` on the page read now, as the number and unit only ("1.2 kg"); None when the page
-    states none that code can tie to that topic."""
+    """The figure of ``topic`` for this card on the page read now, as the number and unit only ("1.2 kg"); None
+    ("not stated") unless code can tie exactly one value to this card.
+
+    The bound variant's own title and options are read first, then the listing's title, then its description, which
+    is shared by every variant. A text that gives two different values (another variant's "8GB or 16GB", a rival's
+    weight) states none, unless exactly one of them is in the variant's own words; a figure said of something else
+    ("lighter than the MacBook Air, which weighs 1.24 kg") is not this card's. A wrong figure presented as the shop's
+    is worse than "not stated"."""
     if not page or topic not in _FIGURE:
         return None
-    for text in _texts(page):
-        for m in _FIGURE[topic].finditer(text):
-            unit = m.group(2).lower()
-            before, after = text[max(0, m.start() - 40):m.start()], text[m.end():m.end() + 14]
-            if topic == 'weight' and not _NAMED['weight'].search(before):
-                continue   # "5g", "128g": a weight needs its word next to it
-            if topic == 'battery' and unit not in ('mah', 'wh') and not _NAMED['battery'].search(before):
-                continue   # "20 hours" counts only as battery when the page says so
-            if topic in ('storage', 'ram'):
-                kind = _memory_kind(before[-24:], after)
-                if kind != topic:
-                    continue
-            return re.sub(r'\s+', ' ', m.group(0)).strip()[:20]
+    own = ' / '.join([page.get('variant') or '', *(page.get('options') or [])])
+    own_values = {v for _, v in _found(own, topic, any_kind=True)}
+    for text in (own, page.get('title') or '', page.get('description') or ''):
+        found = _found(text, topic)
+        values = {v for _, v in found}
+        if len(values) == 1:
+            return None if found[0][1][0] == 'elsewhere' else found[0][0]
+        if len(values) > 1:
+            mine = [(f, v) for f, v in found if v in own_values]
+            if len({v for _, v in mine}) == 1:
+                return mine[0][0]
+            return None
     return None
 
 
-def _memory_kind(before: str, after: str) -> str | None:
-    """Storage or RAM for a "512GB" figure: a word right after it wins ("16GB RAM 512GB SSD"), else the nearest
-    word before it."""
-    s, r = _STORAGE_WORD.search(after), _RAM_WORD.search(after)
-    if s or r:
-        return 'storage' if s and (not r or s.start() < r.start()) else 'ram'
-    last_storage = max((m.end() for m in _STORAGE_WORD.finditer(before)), default=-1)
-    last_ram = max((m.end() for m in _RAM_WORD.finditer(before)), default=-1)
+def _found(text: str, topic: str, *, any_kind: bool = False) -> list[tuple[str, tuple]]:
+    """Every figure of ``topic`` the text ties to it: (the number and unit, a comparable value). ``any_kind`` keeps
+    storage and RAM figures with no label (the variant's own "16GB / 512GB", used only to choose between values)."""
+    out = []
+    for m in _FIGURE[topic].finditer(text):
+        unit = m.group(2).lower()
+        start = max(0, m.start() - 40)
+        before, after = text[start:m.start()], text[m.end():m.end() + 14]
+        clause = _clause_before(text, m.start())
+        sentence = _sentence(text, m.start(), m.end())
+        head = text[:m.start()]
+        ends = [e.end() for e in _SENTENCE_END.finditer(head)]
+        said_before = head[ends[-1] if ends else 0:]
+        if topic == 'weight' and not _NAMED['weight'].search(said_before):
+            continue   # "5g", "128g": a weight needs its word in the same sentence, before it
+        if topic == 'battery':
+            if _CHARGING.search(clause):
+                continue   # a charging time or a charger, never the battery
+            if unit not in ('mah', 'wh') and not _BATTERY_LIFE.search(clause):
+                continue   # hours count only as battery or playback life
+        if topic == 'screen' and unit == 'in':
+            if _TWO_IN_ONE.match(text[m.end():]) or not _SCREEN_WORD.search(before):
+                continue   # "2 in 1" is a convertible, not a 2-inch screen
+        if topic == 'screen' and _TWO_IN_ONE.match(text[m.end():]):
+            continue
+        if topic in ('storage', 'ram') and not any_kind:
+            if _memory_kind(text, m) != topic:
+                continue
+        fig = re.sub(r'\s+', ' ', m.group(0)).strip()[:20]
+        value = _value(topic, fig)
+        if value is None:
+            continue
+        if _ELSEWHERE.search(sentence) and not any_kind:
+            # Said of another model, an older one or a choice of configurations: never this card's figure, and it
+            # makes the text ambiguous (two values) so no other figure of it is taken either.
+            value = ('elsewhere', fig)
+        out.append((fig, value))
+    return out
+
+
+def _clause_before(text: str, at: int) -> str:
+    """The text from the start of the figure's clause (after the last comma, semicolon or sentence end) to it."""
+    head = text[max(0, at - 60):at]
+    ends = [m.end() for m in _CLAUSE_END.finditer(head)]
+    return head[ends[-1]:] if ends else head
+
+
+def _sentence(text: str, start: int, end: int) -> str:
+    """The sentence holding text[start:end]."""
+    head = text[:start]
+    ends = [m.end() for m in _SENTENCE_END.finditer(head)]
+    s = ends[-1] if ends else 0
+    tail = _SENTENCE_END.search(text, end)
+    return text[s:tail.start() if tail else len(text)]
+
+
+def _memory_kind(text: str, m: re.Match) -> str | None:
+    """Storage or RAM for a "512GB" figure. A label written right after it ("512GB SSD", "16GB RAM") names it;
+    otherwise the label before it in the same clause and after any earlier figure ("RAM: 8GB, Storage: 256GB"). A
+    label further on, past a comma, belongs to the next figure. None when nothing names it."""
+    after = text[m.end():m.end() + 16]
+    attached = re.match(r'\s*(?:of\s+)?(\w+(?:\s+\w+)?)', after)
+    if attached and not re.match(r'\s*[,;|/]', after):
+        word = attached.group(1)
+        s, r = _STORAGE_WORD.match(word), _RAM_WORD.match(word)
+        if s or r:
+            return 'storage' if s else 'ram'
+    clause = _clause_before(text, m.start())
+    previous = list(re.finditer(r'\d\s?(?:gb|tb)\b', clause, re.IGNORECASE))
+    if previous:
+        clause = clause[previous[-1].end():]
+    last_storage = max((x.end() for x in _STORAGE_WORD.finditer(clause)), default=-1)
+    last_ram = max((x.end() for x in _RAM_WORD.finditer(clause)), default=-1)
     if last_storage < 0 and last_ram < 0:
         return None
     return 'storage' if last_storage > last_ram else 'ram'
@@ -170,8 +249,11 @@ def _value(topic: str, fig: str) -> tuple[str, Decimal] | None:
     m = _FIGURE[topic].search(fig)
     if m is None:
         return None
+    raw = m.group(1)
+    if re.fullmatch(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?', raw):
+        raw = raw.replace(',', '')        # thousands: "1,200 g", "5,000 mAh"
     try:
-        n = Decimal(m.group(1).replace(',', '.'))
+        n = Decimal(raw.replace(',', '.'))
     except InvalidOperation:
         return None
     unit = m.group(2).lower()
