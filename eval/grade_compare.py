@@ -2,7 +2,7 @@
 
 Each transcript becomes one dossier without the product's name, formatting or tracking words, under a random id and in
 a random order. Gemini 4 Carbon and Grok 4.7 mark every dossier; Qwen4 Max marks it when their verdicts or a pick's
-goodness differ. Each field is then decided by the majority; three different verdicts go to a person. Blinding is
+goodness differ. Each field is then decided by the majority; where there is none, Qwen4 Max's grade stands. Blinding is
 imperfect: style, links and an assistant's own notices can give a product away.
 
     python -m eval.grade_compare estimate TRANSCRIPTS --evidence DIR --items FILE
@@ -116,7 +116,7 @@ def grade_one(grader: gb.Grader, instructions: str, d: gm.Dossier, cache: Cache,
 
 
 def run(dossiers: dict[str, gm.Dossier], graders: dict[str, gb.Grader], *, instructions: str, cache: Cache, spend: Spend,
-        workers: int = 6, decisions: dict[str, dict] | None = None) -> list[dict]:
+        workers: int = 6) -> list[dict]:
     marks: dict[tuple[str, str], gm.Marks | None] = {}
 
     def task(job):
@@ -140,8 +140,6 @@ def run(dossiers: dict[str, gm.Dossier], graders: dict[str, gb.Grader], *, instr
     for i, d in dossiers.items():
         js = {g: judged(i, g) for g in ('g1', 'g2', 'tie')}
         final, how = (gm.no_answer(d.case['kind']), 'code') if d.no_answer else gm.combine(*js.values())
-        if how == 'person' and (decisions or {}).get(i):
-            final, how = gm.judge(gm.Marks.model_validate(decisions[i]), d), 'person_decided'
         rows.append(dict(id=i, **d.key, language=d.case['language'], expect=d.case['expect'], final=final, decided_by=how,
                          graders=js, marks={g: (marks[(i, g)].model_dump() if marks.get((i, g)) else None) for g in js},
                          cut=d.cut, model=d.model, effort=d.effort, started=d.turns[0]['sent_at'], links=dict(Counter(x['status'] for x in d.links.values())),
@@ -284,7 +282,6 @@ def main(argv=None) -> int:
         if name == 'grade':
             s.add_argument('--max-usd', type=Decimal, required=True)
             s.add_argument('--already-usd', type=Decimal, required=True)
-            s.add_argument('--decisions', type=Path, help='a person\'s marks, {dossier id: marks}')
             s.add_argument('--live', action='store_true', help='really pay the graders (needs a yes first)')
     args = ap.parse_args(argv)
     transcripts, items = gl.load(args.transcripts), gm.load_items(args.items)
@@ -317,9 +314,8 @@ def main(argv=None) -> int:
         print('Nothing was graded: --live was not given.')
         return 0
     spend = Spend(limit, out / 'spend.jsonl')
-    decisions = json.loads(args.decisions.read_text(encoding='utf-8')) if args.decisions else {}
     rows = run(dossiers, live_graders(secrets.token_hex(3)), instructions=instructions, cache=Cache(out / 'cache.jsonl'),
-               spend=spend, decisions=decisions)
+               spend=spend)
     save(out, rows, spend)
     print(dict(Counter(r['decided_by'] for r in rows)), f'known ${spend.known}, uncertain ${spend.uncertain}',
           spend.stopped or '')

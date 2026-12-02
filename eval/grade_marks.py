@@ -181,15 +181,17 @@ def majority(values: list):
 
 
 def combine(a: dict | None, b: dict | None, tie: dict | None) -> tuple[dict | None, str]:
-    """The final grade and how it was decided."""
+    """The final grade and how it was decided. Graders only, never a person (#610, Amendment 2): where no majority is
+    possible, the tie-break grader's grade stands. With fewer grades than that needs, the item stays ungraded and is
+    graded again on the next run."""
     if a and b and signature(a) == signature(b):
         return _merge([a, b], a['verdict']), 'agreement'
     three = [j for j in (a, b, tie) if j]
-    if len(three) < 2:
+    if not tie or len(three) < 2:
         return None, 'ungraded'
     verdict = majority([j['verdict'] for j in three])
     if verdict is None or (len(three) == 2 and signature(three[0]) != signature(three[1])):
-        return None, 'person'
+        return dict(_merge([tie], tie['verdict']), disputed_wrong=len({bool(j['wrong']) for j in three}) > 1), 'tie_break_alone'
     return _merge(three, verdict), 'tie_break'
 
 
