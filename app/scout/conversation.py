@@ -44,7 +44,7 @@ LANGUAGES = ('en', 'ar', 'arabizi')
 # change a "yes" applies; a soft question may be worded by the model but a "yes" to it can change only a preference
 # or a use. ``use``, ``budget``, ``budget_usd``, ``reference`` and ``clarify`` are open questions.
 QUESTION_KINDS = ('use', 'budget', 'budget_usd', 'used', 'raise_max', 'remove_max', 'check_max', 'soft', 'clarify',
-                  'reference', 'undo', 'drop_need', 'widen_model')
+                  'reference', 'undo', 'drop_need', 'widen_model', 'replace_need')
 # The pending question's name in the design's list shape (API section 8, the reader test) -> its kind here.
 LIST_QUESTIONS = {'condition': 'used', 'used': 'used', 'budget': 'budget', 'max_usd': 'check_max',
                   'raise_max': 'raise_max', 'check_max': 'check_max', 'remove_max': 'remove_max',
@@ -293,6 +293,11 @@ def _numbers(text: str) -> set[str]:
     return out
 
 
+def _said_numbers(text: str) -> set[str]:
+    """Numbers in the text, written in digits or in words ("sixteen", "khamsta3sh", "ستة عشر", "alf")."""
+    return _numbers(text) | W.word_numbers(text)
+
+
 def _tokens(text: str) -> set[str]:
     """Words of ``text``: casefolded, a number with its unit joined ("16 GB" -> 16gb), an Arabic article on a Latin
     word dropped ("الSamsung"), hyphenated words both joined and split ("wi-fi" -> wifi, wi, fi), plurals singular."""
@@ -315,7 +320,7 @@ def _said(value: str, quote: str, extra: str = '') -> bool:
     """True when every word of ``value`` is the buyer's: in the quote (or ``extra``), with stems, units and the
     quote's Arabic-script or Arabizi names read ("16GB" for "16 GB", "screen" for "shasha", "Xiaomi" for "شاومي")."""
     said = _tokens(quote) | _tokens(extra) | W.translate(quote)
-    numbers = _numbers(quote)
+    numbers = _said_numbers(quote)
     for t in _tokens(value) - GENERIC:
         if any(_same(t, s) for s in said):
             continue
@@ -384,6 +389,31 @@ def _bare(text: str) -> str:
 
 _YES = frozenset(_bare(y) for y in W.YES)
 _NO = frozenset(_bare(n) for n in W.NO)
+
+
+# Words that turn a reply into a refusal or a condition once it has opened with a yes. Not Arabizi "la": it is
+# also "to" ("etla3 la 690").
+_DISSENT = frozenset({'no', 'not', 'nope', 'nah', 'never', 't', 'dont', 'cant', 'wont', 'but', 'however', 'except',
+                      'instead', 'too', 'rather', 'keep', 'only', 'la2', 'mesh', 'msh', 'mish', 'ma', 'bas',
+                      'bala', 'without', 'لا', 'لأ', 'لاء', 'مش', 'ما', 'بس', 'بلا', 'بدون', 'لكن', 'إلا', 'الا'})
+
+
+def agrees(message: str) -> bool:
+    """The reply opens with a yes and nothing after it dissents. "No objection" phrases are not dissent."""
+    if not isinstance(message, str) or '?' in message or '؟' in message:
+        return False
+    words = _bare(message).split()
+    for n in range(len(words), 0, -1):
+        if ' '.join(words[:n]) in _YES:
+            rest = _bare(W.NO_OBJECTION.sub(' ', ' '.join(words[n:]))).split()
+            return not any(w in _DISSENT for w in rest)
+    return False
+
+
+def _negated(message: str) -> bool:
+    """The message holds a refusal word anywhere ("no, 1300 is too much"). "No objection" phrases do not count."""
+    words = _bare(W.NO_OBJECTION.sub(' ', W.fold(message or ''))).split()
+    return any(w in _DISSENT - {'only', 'bas', 'بس'} for w in words)
 
 
 def refuses_used(message: str) -> bool:
@@ -472,7 +502,12 @@ def _amount_said(amount: Decimal, quote: str) -> bool:
     if amount in W.money_in(quote):
         return True
     q = W.fold(quote)
-    return bool(re.search(r'\d', q) or W._WORDS.search(q) or W.SPOKEN_NUMBER.search(q))
+    return bool(re.search(r'\d', q) or W._WORDS.search(q) or W.SPOKEN_NUMBER.search(q) or W.SPOKEN_PART.search(q))
+
+
+def _amount_in(value, quote: str) -> bool:
+    amount = _money(value)
+    return amount is not None and _amount_said(amount, quote)
 
 
 def _only_lbp(text: str) -> bool:
@@ -594,6 +629,9 @@ def _validate_question(q: Question) -> None:
         and isinstance(value['text'], str) and 0 < len(value['text']) <= MAX_ITEM,
         'widen_model': fieldname == 'exact_model' and (value is None or (isinstance(value, str)
                                                                          and 0 < len(value) <= MAX_ITEM)),
+        'replace_need': fieldname == 'requirements' and c.get('op') == 'replace' and isinstance(value, dict)
+        and set(value) == {'from', 'to'} and all(isinstance(value[k], str) and 0 < len(value[k]) <= MAX_ITEM
+                                                 for k in ('from', 'to')),
     }
     if not rules.get(q.kind, False):
         raise BriefError(f'a {q.kind} question cannot carry that change')
@@ -638,6 +676,14 @@ def _apply_answer(brief: Brief, q: Question, turn: int, message: str, answer: st
         elif q.kind == 'drop_need':
             text = _norm(c['value']['text'])
             brief.requirements = [r for r in brief.requirements if _norm(r['text']) != text]
+        elif q.kind == 'replace_need':
+            old, new = _norm(c['value']['from']), c['value']['to']
+            for r in brief.requirements:
+                if _norm(r['text']) == old:
+                    brief.sources.pop(f'requirements/{r["text"]}', None)
+                    r['text'] = new
+                    brief.sources[f'requirements/{new}'] = dict(turn=turn, quote=quote)
+                    break
         elif q.kind == 'widen_model':
             brief.exact_model = c['value']
             if c['value'] is None:
@@ -686,16 +732,19 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
                     out.refused.append((c, 'answered_pending_question'))
             return out
 
-    # A looser change the buyer states right after Scout asked about exactly it ("eh, 1200$", "eh 3ade iza mosta3mal")
-    # answers that question: it applies like a "yes".
-    answering = pending.change if (pending is not None and pending.change is not None and asked_just_before) else None
+    # A looser change the buyer states right after Scout asked about exactly it answers that question, but only when
+    # the reply opens with a yes and says no "no", "not" or "but" after it ("eh, 1200$", "eh 3ade iza mosta3mal").
+    # "no, not 1200" or "1200 is too much" never applies it, whatever the reader proposes (review round 5).
+    answering = pending.change if (pending is not None and pending.change is not None and asked_just_before
+                                   and agrees(message)) else None
     max_changes = []
     for c in changes:
         if answering is not None and isinstance(c, Change) and _common_refusal(c, message) is None \
                 and dict(field=c.field, op=c.op, value=c.value) == dict(field=answering.get('field'),
                                                                        op=answering.get('op', 'set'),
                                                                        value=answering.get('value')) \
-                and not refuses_used(message):
+                and not refuses_used(message) \
+                and (c.field != 'max_usd' or c.value is None or _amount_in(c.value, c.quote)):
             _apply_answer(b, pending, turn, message, 'yes')
             out.answered = 'yes'
             out.applied.append(c)
@@ -752,7 +801,7 @@ def _common_refusal(c, message: str) -> str | None:
     text = _value_text(c.value)
     if len(text) > MAX_ITEM * 2:
         return 'bad_value'
-    if not _numbers(text) <= _numbers(c.quote):
+    if not _numbers(text) <= _said_numbers(c.quote):
         return 'number_not_in_quote'
     return None
 
@@ -778,7 +827,7 @@ def _apply_simple(out: Outcome, turn: int, c: Change, offers: Mapping, message: 
     elif f == 'target_usd':
         if v is not None:
             amount = _money(v)
-            if amount is None or amount > MAX_AMOUNT:
+            if amount is None or amount > MAX_AMOUNT or not _money_ok(_mtext(amount)):
                 return 'bad_value'
             if _only_lbp(c.quote) or _site_lbp(message, amount):
                 return 'lbp_not_converted'
@@ -856,20 +905,32 @@ def _model_change(out: Outcome, c: Change, message: str) -> str | None:
     old = b.exact_model
     if v is not None:
         # "iPhone 16 128GB" then "actually 256GB" gives "iPhone 16 256GB", never "Pro Max".
-        if not _numbers(v) <= _numbers(c.quote) | _numbers(old or ''):
+        if not _numbers(v) <= _said_numbers(c.quote) | _numbers(old or ''):
             return 'number_not_in_quote'
         if not (_said(v, c.quote, old or '') or (_translated(c.quote) and not _new_tier(v, c.quote, b))):
             return 'model_words_not_said'
     if old is None:
         return None
-    new_words = _tokens(v) if v else set()
-    if v is None or new_words < _tokens(old):
+    if v is None or _widens(old, v):
         out.want('widen_model', dict(field='exact_model', op='set', value=v))
         return 'loosening_asked'
     text, at, _ = _quote_at(message, c.quote)
     if at >= 0 and (W.is_question_at(text, at) or W.UNSURE.search(text[slice(*W.phrase_at(text, at))])):
         return 'question_not_a_change'
     return None
+
+
+def _widens(old: str, new: str) -> bool:
+    """The new exact model drops something the old one required. Only numbers may be swapped for other numbers
+    ("128GB" for "256GB", "15" for "16"): a different variant the buyer names. Dropping any word ("Pro"), or a number
+    with nothing in its place ("any storage"), widens what counts as the right product."""
+    a, b = _tokens(old), _tokens(new)
+    dropped, added = a - b, b - a
+    if not dropped:
+        return False
+    if any(not re.search(r'\d', t) for t in dropped):
+        return True
+    return len([t for t in added if re.search(r'\d', t)]) < len(dropped)
 
 
 def _apply_rejection(out: Outcome, c: Change, offers: Mapping, source: dict, message: str) -> str | None:
@@ -892,7 +953,7 @@ def _apply_rejection(out: Outcome, c: Change, offers: Mapping, source: dict, mes
         # Ultra" read as "Galaxy S24 Ultra" keeps "S24 Ultra"). An Arabic-script quote is checked by its numbers.
         words = v['words'].strip()
         titles = ' '.join(str(o.get('title', '')) for o in offers.values())
-        if not (_said(words, c.quote, titles) or (_translated(c.quote) and _numbers(words) <= _numbers(c.quote))):
+        if not (_said(words, c.quote, titles) or (_translated(c.quote) and _numbers(words) <= _said_numbers(c.quote))):
             said = [w for w in words.split() if _said(w, c.quote, titles) and (w.lower() not in GENERIC)]
             if not said or not any(re.search(r'\d', w) or len(w) >= 3 for w in said):
                 return 'rejection_words_not_said'
@@ -930,7 +991,7 @@ def _apply_requirement(out: Outcome, c: Change, source: dict, message: str) -> s
         hard = v['hard']   # stricter: a hard need applies as read; the buyer sees it and can remove it
         found = [r for r in items if _norm(r['text']) == _norm(text)]
         if found:
-            found[0]['hard'] = found[0]['hard'] or hard   # a hard need is dropped only by clear words, never softened
+            found[0]['hard'] = found[0]['hard'] or hard   # never softened: dropping a hard need is asked
         elif len(items) >= MAX_ITEMS:
             return 'list_full'
         else:
@@ -946,10 +1007,13 @@ def _apply_requirement(out: Outcome, c: Change, source: dict, message: str) -> s
         found = [r for r in items if _norm(r['text']) == _norm(old)]
         if not found:
             return 'not_in_list'
-        text_, at, _ = _quote_at(message, c.quote)
-        if found[0]['hard'] and at >= 0 and (W.is_question_at(text_, at)
-                                             or W.UNSURE.search(text_[slice(*W.phrase_at(text_, at))])):
-            return 'question_not_a_change'   # "maybe 8GB is enough?" never swaps a hard 16GB need
+        if found[0]['hard']:
+            # Replacing a hard need can loosen it ("16GB" -> "8GB", "RAM"): never from typed words; Scout asks.
+            if not (_said(new, c.quote) or _translated(c.quote)):
+                return 'requirement_words_not_said'
+            out.want('replace_need', dict(field='requirements', op='replace', value=dict(**{'from': found[0]['text'],
+                                                                                           'to': new})))
+            return 'loosening_asked'
         b.sources.pop(f'requirements/{found[0]["text"]}', None)
         found[0]['text'] = new
         b.sources[f'requirements/{new}'] = source
@@ -984,14 +1048,15 @@ def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change],
                 out.want('remove_max', dict(field='max_usd', op='set', value=None))
             continue
         amount = _money(c.value)
-        if amount is not None and (_only_lbp(c.quote) or _site_lbp(message, amount)):
+        usd_or_plain = {a.value for a in W.amounts(c.quote) if a.currency != 'LBP'}
+        if amount is not None and (_site_lbp(message, amount) or (_only_lbp(c.quote) and amount not in usd_or_plain)):
             out.refused.append((c, 'lbp_not_converted'))       # never converted: ask for USD
             out.want('budget_usd')
             continue
-        if amount is None or amount > MAX_AMOUNT:
+        if amount is None or amount > MAX_AMOUNT or not _money_ok(_mtext(amount)):
             if _only_lbp(c.quote) or _only_lbp(message):
                 out.want('budget_usd')
-            out.refused.append((c, 'bad_value'))
+            out.refused.append((c, 'bad_value'))   # also more than two decimals ("999.999")
             continue
         if not _amount_said(amount, c.quote):
             out.refused.append((c, 'amount_not_in_quote'))
@@ -999,7 +1064,7 @@ def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change],
         held = _money(b.max_usd) if b.max_usd is not None else None
         # The answer to Scout's own open budget question ("what is your new maximum?") is the buyer's choice of
         # maximum, so it applies even when it is higher.
-        if held is None or amount <= held or budget_asked:
+        if held is None or amount <= held or (budget_asked and not _negated(message)):
             b.max_usd = _mtext(amount)
             b.sources['max_usd'] = dict(turn=turn, quote=c.quote.strip())
             out.applied.append(c)
@@ -1018,16 +1083,14 @@ def _apply_maximum(out: Outcome, turn: int, message: str, changes: list[Change],
         proposed = low
         out.want('raise_max', dict(field='max_usd', op='set', value=_mtext(high)))
 
-    # Code reads a stricter maximum than the list holds, which the reader missed: it holds meanwhile and Scout asks
-    # ("yes" keeps it; "no" puts back the list as the reader left it). Code never raises or sets a looser maximum.
+    # Code reads a stricter maximum than the list holds, which the reader missed: Scout asks ("Set your maximum to
+    # $500?") and a "yes" applies it. Code never changes the list on its own reading: phrases about minimums, other
+    # shops, offers and installments are too many to list (review round 5), and a wrong lower limit hides offers.
     if code_max is not None and not (isinstance(proposed, Decimal) and proposed <= code_max):
         held = _money(b.max_usd) if b.max_usd is not None else None
         if held is None or code_max < held:
-            previous = dict(value=b.max_usd, source=b.sources.get('max_usd'))
-            b.max_usd = _mtext(code_max)
-            b.sources['max_usd'] = dict(turn=turn, quote=message.strip()[:MAX_QUOTE])
-            out._wanted = None   # this question comes first: it guards a hard limit
-            out.want('check_max', dict(field='max_usd', op='set', value=_mtext(code_max)), previous)
+            out._wanted = None   # this question comes first: it may guard a hard limit
+            out.want('check_max', dict(field='max_usd', op='set', value=_mtext(code_max)))
 
 
 # ---------------------------------------------------------------------------------------------------------

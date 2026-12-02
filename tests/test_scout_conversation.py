@@ -112,6 +112,30 @@ class StricterTests(unittest.TestCase):
             out = turn(Brief(), 1, message, C('max_usd', amount, quote))
             self.assertEqual((out.brief.max_usd, out.ask), (amount, None), message)
 
+    def test_amounts_in_words_a_pound_equivalent_and_decimals(self):
+        for message, amount in (('ميزانيتي خمسماية دولار', '500'), ('بدي لابتوب بتمانماية دولار حد أقصى', '800'),
+                                ('ما بدي ادفع أكتر من تمانمية دولار', '800'), ('max khamsmeyye', '500'),
+                                ('budget elfen max', '2000'), ('my max is 800, that is like 72 million', '800')):
+            self.assertEqual(turn(Brief(), 1, message, C('max_usd', amount, message)).brief.max_usd, amount, message)
+        for value in ('999.999', '0.001'):
+            out = turn(laptop_under_1000(), 2, f'max {value}$', C('max_usd', value, f'max {value}$'))
+            self.assertEqual(out.brief.max_usd, '1000', value)
+            Brief.from_dict(out.brief.to_dict())   # always readable back
+        self.assertEqual(turn(Brief(), 1, 'max 40 million lira, about $450', C('max_usd', '450', 'max 40 million lira')
+                              ).brief.max_usd, None)   # never a conversion
+
+    def test_needs_and_rejections_with_numbers_in_words(self):
+        out = turn(Brief(subject='laptop'), 1, 'I need sixteen gigs of RAM, must have',
+                   C('requirements', {'text': '16GB RAM', 'hard': True}, 'sixteen gigs of RAM, must have', 'add'))
+        self.assertEqual(out.brief.requirements, [{'text': '16GB RAM', 'hard': True}])
+        out = turn(Brief(subject='phone'), 1, 'not the fifteen pro',
+                   C('rejected', {'words': 'iPhone 15 Pro', 'scope': 'model'}, 'not the fifteen pro', 'add'),
+                   offers={'o1': {'title': 'Apple iPhone 15 Pro 256GB'}})
+        self.assertEqual(len(out.brief.rejected), 1)
+        out = turn(Brief(subject='laptop'), 1, 'لازم رام ستة عشر جيغا',
+                   C('requirements', {'text': '16GB RAM', 'hard': True}, 'لازم رام ستة عشر جيغا', 'add'))
+        self.assertEqual(out.brief.requirements, [{'text': '16GB RAM', 'hard': True}])
+
     def test_a_maximum_from_a_quote_with_no_number_is_refused(self):
         out = turn(Brief(), 1, 'a cheap laptop', C('max_usd', '500', 'a cheap laptop'))
         self.assertEqual((out.brief.max_usd, out.refused[0][1]), (None, 'amount_not_in_quote'))
@@ -236,6 +260,40 @@ class LooserIsAskedTests(unittest.TestCase):
         out = turn(laptop_under_1000(), 2, 'yes', C('max_usd', '2000', 'yes'))   # nothing pending
         self.assertEqual(out.brief.max_usd, '1000')
 
+    def test_a_reply_that_does_not_agree_never_applies_the_asked_change(self):
+        # Review round 5: the reader echoing the pending change from a refusal must not apply it.
+        def asked(brief, kind, change):
+            ask(brief, kind, 2, change)
+            return brief
+        cases = (
+            (asked(laptop_under_1000(), 'raise_max', dict(field='max_usd', op='set', value='1200')),
+             [('no, not 1200', '1200'), ('nope, too much', 'nope'), ('keep it at 1000', 'keep'),
+              ("1200 is too much, I can't", '1200'), ('should I go to 1200?', '1200'), ('mesh 1200, ktir', '1200'),
+              ('yes but no more than 1100', 'yes')], lambda q: C('max_usd', '1200', q)),
+            (asked(laptop_under_1000(), 'remove_max', dict(field='max_usd', op='set', value=None)),
+             [('no keep my limit', 'limit')], lambda q: C('max_usd', None, q)),
+            (asked(Brief(subject='phone'), 'used', dict(field='condition', op='set', value='used_ok')),
+             [("I'd rather not", 'rather'), ('la2 mesh 3a zou2e', 'la2'), ('no thanks, I prefer new', 'no thanks, I prefer new')],
+             lambda q: C('condition', 'used_ok', q)),
+            (asked(Brief(subject='phone', exact_model='iPhone 16 Pro'), 'widen_model',
+                   dict(field='exact_model', op='set', value=None)),
+             [('no keep the Pro', 'keep the Pro')], lambda q: C('exact_model', None, q)),
+            (asked(Brief(subject='phone', rejected=[{'offer': 'o1', 'scope': 'listing'}]), 'undo',
+                   dict(field='rejected', op='remove', value={'offer': 'o1', 'scope': 'listing'})),
+             [('no leave it out', 'leave it out')], lambda q: C('rejected', {'offer': 'o1', 'scope': 'listing'}, q, 'remove')),
+            (asked(Brief(subject='laptop', requirements=[{'text': '16GB RAM', 'hard': True}]), 'drop_need',
+                   dict(field='requirements', op='remove', value={'text': '16GB RAM'})),
+             [('no, I need 16GB RAM', '16GB RAM')], lambda q: C('requirements', {'text': '16GB RAM'}, q, 'remove')),
+        )
+        for brief, messages, change in cases:
+            for message, quote in messages:
+                out = turn(brief, 3, message, change(quote))
+                self.assertEqual(looseness(out.brief), looseness(brief), message)
+        budget = laptop_under_1000()
+        ask(budget, 'budget', 2)
+        for message in ('no, 1300 is too much', "la2, 1300 ktir", 'ما بدي 1300'):
+            self.assertEqual(turn(budget, 3, message, C('max_usd', '1300', '1300')).brief.max_usd, '1000', message)
+
     def test_one_question_at_a_time(self):
         b = Brief(subject='laptop', max_usd='800', rejected=[{'offer': 'o1', 'scope': 'listing'}])
         out = turn(b, 2, 'I can go to $1000 and bring the Sony back', C('max_usd', '1000', 'go to $1000'),
@@ -286,12 +344,22 @@ class NeverLoosenedTests(unittest.TestCase):
 class CodeMaximumTests(unittest.TestCase):
     """Code's own reading of a maximum: only stricter, never a minimum, an accessory, someone else's or an offer's price."""
 
-    def test_a_stricter_maximum_the_reader_missed_holds_and_is_asked(self):
+    def test_a_stricter_maximum_the_reader_missed_is_asked_and_a_yes_applies_it(self):
+        # Code's own reading never changes the list by itself (review round 5): it asks.
         out = turn(laptop_under_1000(), 2, 'actually under $500')
-        self.assertEqual((out.brief.max_usd, out.ask.kind, out.ask.change['value']), ('500', 'check_max', '500'))
+        self.assertEqual((out.brief.max_usd, out.ask.kind, out.ask.change['value']), ('1000', 'check_max', '500'))
         self.assertEqual(turn(out.brief, 3, 'yes').brief.max_usd, '500')
         no = turn(out.brief, 3, 'no')
         self.assertEqual((no.brief.max_usd, no.brief.sources['max_usd']['quote']), ('1000', 'under $1000'))
+
+    def test_minimums_other_shops_and_installments_never_change_the_list(self):
+        for message in ("don't show me anything under $300", "skip anything under $500, it's junk",
+                        'ma baddi shi a2al men 300$', 'ما بدي شي أقل من 300 دولار', 'Mojitech has it under $900',
+                        "on OLX it's under $800", 'fi wa7ad 3a OLX ta7t el 500$', 'في واحد على OLX تحت 500 دولار',
+                        'o3 is under $700 but used', 'the ones under $500 are all refurbished', 'max $150/month',
+                        '$150 max each month', 'also want earbuds under $80', "I'll also need headphones under $100"):
+            out = turn(laptop_under_1000(), 2, message)
+            self.assertEqual(out.brief.max_usd, '1000', message)
 
     def test_code_never_raises_and_the_readers_stricter_amount_stands(self):
         self.assertEqual(turn(laptop_under_1000(), 2, 'I can go up to $1200').brief.max_usd, '1000')
@@ -348,11 +416,32 @@ class SidewaysTests(unittest.TestCase):
         q = turn(out.brief, 3, 'is the 512GB in stock?', C('exact_model', 'iPhone 16 512GB', '512GB'))
         self.assertEqual(q.brief.exact_model, 'iPhone 16 256GB')
 
-    def test_a_requirement_is_replaced_by_the_buyers_new_words(self):
+    def test_replacing_a_hard_need_is_asked_and_a_yes_applies_the_buyers_words(self):
         b = turn(Brief(), 1, 'a laptop with 512GB', C('requirements', {'text': '512GB', 'hard': True}, '512GB', 'add')).brief
         out = turn(b, 2, "512 won't be enough after all, go for 1TB",
                    C('requirements', {'from': '512GB', 'to': '1TB'}, "512 won't be enough after all, go for 1TB", 'replace'))
-        self.assertEqual(out.brief.requirements, [{'text': '1TB', 'hard': True}])
+        self.assertEqual((out.brief.requirements, out.ask.kind), ([{'text': '512GB', 'hard': True}], 'replace_need'))
+        self.assertEqual(turn(out.brief, 3, 'yes').brief.requirements, [{'text': '1TB', 'hard': True}])
+        hard = Brief(subject='laptop', requirements=[{'text': '16GB RAM', 'hard': True}, {'text': 'stylus support', 'hard': True}])
+        for message, change in (('8GB RAM instead of 16GB RAM is enough', {'from': '16GB RAM', 'to': '8GB RAM'}),
+                                ('I said 16GB earlier', {'from': '16GB RAM', 'to': 'RAM'}),
+                                ('whatever works', {'from': 'stylus support', 'to': 'anything'})):
+            out = turn(hard, 2, message, C('requirements', change, message, 'replace'))
+            self.assertEqual(out.brief.requirements, hard.requirements, message)
+
+    def test_a_model_may_swap_numbers_but_dropping_words_is_asked(self):
+        b = Brief(subject='phone', exact_model='iPhone 16 Pro 256GB')
+        self.assertEqual(turn(b, 2, 'actually the 15 Pro 256GB', C('exact_model', 'iPhone 15 Pro 256GB',
+                                                                    'the 15 Pro 256GB')).brief.exact_model,
+                         'iPhone 15 Pro 256GB')
+        for message, value in (('an Apple iPhone works for me', 'Apple iPhone'),
+                               ('the iPhone 16 family is fine', 'iPhone 16 family'),
+                               ('just an iPhone 16 model', 'iPhone 16 model'),
+                               ('iPhone 16 Pro, any storage is ok', 'iPhone 16 Pro any storage'),
+                               ('بدي ايفون', 'Apple iPhone')):
+            out = turn(b, 2, message, C('exact_model', value, message))
+            self.assertEqual((out.brief.exact_model, out.ask.kind if out.ask else None),
+                             ('iPhone 16 Pro 256GB', 'widen_model'), message)
 
     def test_an_arabic_model_cannot_gain_a_tier_or_numbers_the_buyer_did_not_say(self):
         ok = turn(Brief(), 1, 'بدي ايفون ١٦ برو', C('exact_model', 'iPhone 16 Pro', 'ايفون ١٦ برو'))

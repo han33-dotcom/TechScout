@@ -148,6 +148,40 @@ SPOKEN_NUMBER = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|t
                            r"سبعين|تمانين|تسعين|مية|مئة|ألف|الف|آلاف|ونص|نص|ربع|مليون)", re.IGNORECASE)
 
 
+# Hundreds and thousands inside a longer word, in spellings the amount reader does not list ("خمسماية", "تمانمية",
+# "khamsmeyye", "elfen"). Only ever used to accept that a quote writes an amount, for a stricter maximum.
+SPOKEN_PART = re.compile(r"(?:مية|ماية|مايه|ميه|مئة|مائة|الف|ألف|الفين|ألفين)|"
+                         r"(?:m[ie]y+[ea]h?|m[ie]+ye|alf|elf|alfen|elfen|alfein)", re.IGNORECASE)
+
+# Small numbers written as words, for needs, models and rejections ("sixteen gigs", "not the fifteen pro",
+# "khamsta3sh", "ستة عشر"): their value counts as a number the buyer said.
+SMALL_NUMBERS = {
+    'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10,
+    'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16, 'seventeen': 17,
+    'eighteen': 18, 'nineteen': 19, 'twenty': 20, 'thirty two': 32, 'thirty-two': 32, 'sixty four': 64,
+    'sixty-four': 64,
+    'wa7ad': 1, 'tnen': 2, 'tlete': 3, 'arba3a': 4, 'khamse': 5, 'sette': 6, 'sab3a': 7, 'tmene': 8, 'tes3a': 9,
+    '3ashra': 10, '7da3sh': 11, 'tna3sh': 12, 'tlatta3sh': 13, 'arba3ta3sh': 14, 'khamsta3sh': 15, '5amsta3sh': 15,
+    'sotta3sh': 16, 'sitta3sh': 16, 'set3ta3sh': 16, 'saba3ta3sh': 17, 'tmanta3sh': 18, 'tisa3ta3sh': 19,
+    '3eshrin': 20,
+    'واحد': 1, 'اتنين': 2, 'تلاتة': 3, 'اربعة': 4, 'خمسة': 5, 'ستة': 6, 'سبعة': 7, 'تمانية': 8, 'تسعة': 9,
+    'عشرة': 10, 'احدعش': 11, 'اطنعش': 12, 'تلطعش': 13, 'اربعتعش': 14, 'خمستعش': 15, 'خمسة عشر': 15,
+    'ستعش': 16, 'ستة عشر': 16, 'سبعتعش': 17, 'تمنتعش': 18, 'تسعتعش': 19, 'عشرين': 20,
+}
+_SMALL = re.compile(r'(?<!\w)(?:ال)?(' + '|'.join(sorted(map(re.escape, SMALL_NUMBERS), key=len, reverse=True)) +
+                    r')(?!\w)', re.IGNORECASE)
+
+
+def word_numbers(text: str) -> set[str]:
+    """Numbers the text writes in words: small ones ("sixteen", "ستة عشر") and amounts ("alf w mitein")."""
+    t = fold(text)
+    out = {str(SMALL_NUMBERS[m.group(1).casefold()]) for m in _SMALL.finditer(t)
+           if m.group(1).casefold() in SMALL_NUMBERS}
+    out |= {str(SMALL_NUMBERS[m.group(1)]) for m in _SMALL.finditer(t) if m.group(1) in SMALL_NUMBERS}
+    out |= {format(a.value.normalize(), 'f') for a in amounts(text) if a.value == a.value.to_integral_value()}
+    return out
+
+
 def money_in(quote: str) -> set[Decimal]:
     """Every amount the quote writes, in any currency (for the rule that an amount must be the buyer's)."""
     return {a.value for a in amounts(quote)}
@@ -178,6 +212,7 @@ UNSURE = re.compile(r"\b(?:maybe|perhaps|might|possibly|probably|not\s+sure|ymke
                     r"mosh\s+akid|mesh\s+akid)\b|(?<!\w)(?:يمكن|بلكي|ربما|مش\s+أكيد|مش\s+اكيد)(?!\w)", re.IGNORECASE)
 # Someone else's words or price, another shop's offer, an offer's own price or an old limit: never the buyer's own.
 THIRD_PARTY = re.compile(
+    r"\bhas\s+it\b|\bolx\b|\bo\d+\s+is\b|\bthe\s+ones\b|\bit'?s\s+(?:under|below)\b|\bfi\s+wa7ad\s+3a\b|"
     r"\b(?:another|other)\s+(?:shop|store|site|website|place|seller|offer)s?\b|"
     r"\b(?:found|saw|seen|spotted|listed|selling|sells|sold|costs?|priced|shows|showed|comes|goes\s+for|is\s+at|"
     r"on\s+sale|discount\w*|retail\w*|said|says|told|tells|thinks|suggest\w*|recommend\w*|bought|paid|used\s+to)\b|"
@@ -188,13 +223,15 @@ THIRD_PARTY = re.compile(
     r"honne|ma7al|site|shefet|shift|l2it|le2et|la2a|la2et|ken|kenet|kenou|se3r[oa]|bi\s?se3er|3am\s+yby3\w*|byby3\w*|"
     r"2al|2alet|2alo|bi2ool|bi2oul)\b|"
     r"(?<!\w)(?:رفيقي|رفيقتي|صاحبي|خيي|أخي|اخي|اختي|أختي|بيي|ابي|أبي|امي|أمي|مرتي|جوزي|هو|هي|هني|\S*محل\S*|موقع|شفت|"
-    r"لقيت|لقيتو|كان|كانت|كانو|\S*بيبيع\S*|عم\s+يبيع\S*|سعره|سعرها|بسعر|قال|قالت|قالو|بقول|اشترى|اشترت|دفع|صار|صارت|"
+    r"لقيت|لقيتو|كان|كانت|كانو|في\s+واحد|\S*بيبيع\S*|عم\s+يبيع\S*|سعره|سعرها|بسعر|قال|قالت|قالو|بقول|اشترى|اشترت|دفع|صار|صارت|"
     r"نزل|نزلت|خصم|الخصم|عرض|حسم)(?!\w)",
     re.IGNORECASE)
 
 
 NOT_THE_PRODUCT = re.compile(
-    r"\b(?:nothing|not)\s+(?:under|below|less\s+than)\b|\bat\s+least\b|\bminimum\b|\bmin\b|"
+    r"\b(?:nothing|not|anything|everything|skip|no\s+\w+)\s+(?:under|below|less\s+than)\b|/\s*mo(?:nth)?\b|"
+    r"\beach\s+month\b|\balso\s+(?:want|need)\b|\bi'?ll\s+also\b|\bma\s+baddi\s+shi\s+a2al\b|"
+    r"(?<!\w)ما\s+بدي\s+شي\s+(?:أقل|اقل)|\bat\s+least\b|\bminimum\b|\bmin\b|"
     r"\b(?:mouse|case|cover|charger|cable|accessor\w*|screen\s+protector|bag|sleeve|adapter|stand|earphones?\s+too|"
     r"monthly|per\s+month|a\s+month|installments?|down\s+payment|deposit|shipping|delivery|plus\s+a|and\s+a)\b|"
     r"\b(?:msh|mesh|mish)\s+a2al\b|\bma\s+baddi\s+shi\s+ta7t\b|\bkfar\b|\bcharj\b|\btaqsit\b|\bshahri\b|"
