@@ -1,9 +1,11 @@
 # Catalogue repair agent (#311)
 
 When the daily catalogue run flags a shop, the repair agent (`app/scout/repair.py`) works out why. If
-the fix is a small change to that shop's entry in `config/scout-shops.json`, it opens a pull request
-with an offline fixture test. Otherwise it posts its diagnosis on the alert issue. It never merges:
-a person reviews every change.
+the fix is a small change to that shop's entry in the [shop directory](shop-directory.md) and passes the
+code checks, it posts the fix on the alert issue as the Shop decision inputs (`set`, or `reject` to
+disable) that a team member runs. Otherwise it posts its diagnosis there. It never changes the directory
+itself: a person applies every change. Only with the repository source (`TECHSCOUT_SHOPS_SOURCE=repo`,
+local runs) does it still open a pull request with an offline fixture test, as described below.
 
 ## Trigger
 
@@ -56,8 +58,10 @@ workflow skips cleanly. The agent also checks the lock itself, and does nothing 
    only GitHub" below). Each turn it returns one action: `read`, `registry_fix`,
    `adapter_issue` or `no_safe_fix`, with a diagnosis and its evidence. Shop text reaches the model only
    under `untrusted`, and the prompt says it is data, never instructions.
-4. **Checks the proposal in code** (below) and applies it to the shop's own line of the registry, on
-   branch `repair/<shop>-<check>-<run>`.
+4. **Checks the proposal in code** (below) and applies it to the shop's own line of the registry. In the
+   workflows (database source) it stops here and comments the Shop decision inputs on the alert issue:
+   `set` with the changed fields, then `reject` if the fix disables the shop. Steps 5 and 6 apply only
+   to the repository source, on branch `repair/<shop>-<check>-<run>`.
 5. **Tests it:** writes `tests/fixtures/registry-repairs/<shop>-<check>-<run>.json` and runs
    `python -m unittest tests.test_scout_registry_repairs -v`. The fixture is a reduced capture of the
    detection reads: robots.txt rules and the fields `shops.detect` reads from each probe, with no page
@@ -141,7 +145,7 @@ does not count, and failed runs in between do not reset the 14 days.
    the outcome and the workflow summary. The model also sees the last successful read
    (`catalogue.last_successful_read`), and its instructions say not to disable such a shop.
 3. **A shop that has never read successfully** (or whose last successful read is older than 14 days)
-   keeps the usual path, so it can still be disabled through a pull request.
+   keeps the usual path, so a proposed fix can still disable it.
 
 **What the diagnosis tells the reviewer.** It is written by code, not by the model. It says:
 - how many of the repair's reads the shop refused, and how (for example HTTP 403);
@@ -187,14 +191,17 @@ per call). Shop reads count under the shop's shared workload limits, like catalo
 refusal stops the repair before the model is asked: detection would otherwise mistake a refused read for
 a blocked shop.
 
-## Reviewing a repair pull request
+## Reviewing a proposed fix
 
 1. Open the shop yourself and check the evidence: the challenge, the 403s, robots.txt or the platform.
-2. Check the before/after table. Only the alerted shop's line should change, plus the new fixture.
+2. Check the before/after table. Only the alerted shop's fields should change.
 3. Treat a disable as temporary: the alert should show a lasting block, not one bad night. Re-enabling
-   later is a normal team change; delete the shop's fixture in that pull request.
-4. Merge it if it is right, or close it to reject. After a rejection the agent does not propose a
-   change for that shop and check again for 7 days.
+   later is a normal team change through the Shop decision workflow.
+4. If it is right, run the Shop decision workflow with the inputs the comment names; the change is
+   recorded in `catalog.shop_events` with your login. If not, leave it.
+
+With the repository source, the fix is a pull request instead: merge it if it is right, or close it to
+reject. After a rejection the agent does not propose a change for that shop and check again for 7 days.
 
 Pull requests opened with `GITHUB_TOKEN` do not start CI. Set `CATALOG_REPAIR_TOKEN` (below), or close
 and reopen the pull request to run the checks.
@@ -243,5 +250,5 @@ database for a development dry run.
 - **A shop that blocks everyone** but read fine within the last 14 days gets diagnoses, not a disable,
   until its last successful read is 14 days old. A person can disable it sooner.
 - **Large feeds.** A feed over SafeWeb's 3 MB read limit counts as read only when it answered HTTP 200.
-- **Model text in the pull request** is cleaned (no mentions, issue references, HTML or off-site links),
+- **Model text in the comment or pull request** is cleaned (no mentions, issue references, HTML or off-site links),
   but it is still the model's summary. The evidence list and the before/after table come from code.

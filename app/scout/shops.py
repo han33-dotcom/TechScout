@@ -12,7 +12,9 @@ the files under ``config/``, or ``database``, the catalogue database's ``catalog
 the first read in a process writes the database's directory, evidence and blocked list in the same layout
 under ``TECHSCOUT_SHOPS_DIR`` (default ``var/shop-directory``; ``app.scout.shop_store.materialize``), so
 every reader keeps reading files. A missing or unreachable database is an error, never a quiet fallback to
-the repository files. Tests pass synthetic files by path and need no database.
+the repository files. ``TECHSCOUT_SHOPS_FILE`` pins ``load()`` to one exact directory file: an evaluation
+run reads the directory exported with its lock (``eval/lock_289.py``), never the live database. Tests pass
+synthetic files by path and need no database.
 """
 from __future__ import annotations
 
@@ -27,8 +29,11 @@ from app.scout.web import FetchError, SafeWeb
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_ENV = 'TECHSCOUT_SHOPS_SOURCE'
 DIR_ENV = 'TECHSCOUT_SHOPS_DIR'
+FILE_ENV = 'TECHSCOUT_SHOPS_FILE'   # an exact directory file, e.g. the one exported with an evaluation lock
 SOURCES = ('repo', 'database')
-DEFAULT_SOURCE = 'repo'   # #556: the cut-over (part C) makes the database the default
+# #556: the workflows and the Docker image set TECHSCOUT_SHOPS_SOURCE=database; tests and local runs without
+# it read config/ until those files are deleted (stage E, #576).
+DEFAULT_SOURCE = 'repo'
 PLATFORMS = ('shopify', 'woocommerce', 'merchant_feed', 'html', 'blocked', 'unknown')
 
 
@@ -122,7 +127,8 @@ def check(shop: Shop) -> None:
 def load(path: Path | str | None = None) -> list[Shop]:
     """The directory: from ``path``, or this process's source (see the module docstring)."""
     if path is None:
-        path = ensure_current() / 'scout-shops.json'
+        pinned = os.environ.get(FILE_ENV)
+        path = Path(pinned) if pinned else ensure_current() / 'scout-shops.json'
     raw = json.loads(Path(path).read_text(encoding='utf-8'))
     shops = [from_row(row) for row in raw['shops']]
     seen = set()
