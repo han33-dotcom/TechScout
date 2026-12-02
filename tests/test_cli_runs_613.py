@@ -612,6 +612,11 @@ class CommandLine(Base):
         self.assertNotIn('SECRET', out)
         self.assertIn('turn 2: ok', out)
 
+    def test_the_control_gets_the_same_rules(self):
+        with mock.patch.object(c611, 'main', return_value=0) as main:
+            self.assertEqual(self.call('control', 'run', '--out', 'x')[0], 0)
+        main.assert_called_once_with(['run', '--out', 'x'], reader=runs.judge)
+
     def test_wrong_request_file(self):
         (self.dir / 'req.json').write_text('{}')
         code, _, err = self.call('run', '--requests', str(self.dir / 'req.json'), '--out', str(self.dir / 'o'),

@@ -5,7 +5,7 @@
     python -m eval.cli_runs_613 rules-check                               # the buyer rules on labelled made-up replies
     python -m eval.cli_runs_613 run   <setup> --requests <file> --out <dir> [--arms ..] [--ids ..] [--run-no 1]
                                       [--no-conversation] [--live]
-    python -m eval.cli_runs_613 read-control --requests <file> --control-out <dir>      # sends nothing
+    python -m eval.cli_runs_613 control run <control_611 options>         # the #611 arm (paid) with the same rules
     python -m eval.cli_runs_613 wrong --out <dir> --arm .. --id C01 --run-no 1 --turn 2 --text ".."   # a departure
     python -m eval.cli_runs_613 status --out <dir>
     python -m eval.cli_runs_613 export --out <dir> --to <folder>          # #612 transcripts (checked)
@@ -409,7 +409,7 @@ def dry_report(app, arm, folders: Folders, store: Store) -> int:
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    cmds = {c: sub.add_parser(c) for c in ('plan', 'dry', 'rules-check', 'run', 'read-control', 'status', 'export', 'blind', 'wrong')}
+    cmds = {c: sub.add_parser(c) for c in ('plan', 'dry', 'rules-check', 'run', 'status', 'export', 'blind', 'wrong')}
     for c in ('dry', 'run'):
         for f in ('work', 'codex-home', 'claude-home'):
             cmds[c].add_argument(f'--{f}', type=Path)
@@ -420,7 +420,7 @@ def parser() -> argparse.ArgumentParser:
     for c in ('dry', 'run', 'status', 'export', 'blind', 'wrong'):
         cmds[c].add_argument('--out', type=Path, required=c != 'dry',
                              default=ROOT / f'var/cli-613-{c}')
-    for c in ('run', 'read-control'):
+    for c in ('run',):
         cmds[c].add_argument('--requests', type=Path, required=True)
     cmds['dry'].add_argument('--arm', choices=sorted(apps.ARMS), required=True)
     for c in ('plan', 'run'):
@@ -433,7 +433,6 @@ def parser() -> argparse.ArgumentParser:
     for f in ('run-no', 'turn'):
         cmds['wrong'].add_argument(f'--{f}', type=int, required=True)
     cmds['run'].add_argument('--at-once', type=int, default=1, choices=(1, 2, 3), help='items at the same time')
-    cmds['read-control'].add_argument('--control-out', type=Path, required=True)
     for c in ('export', 'blind'):
         cmds[c].add_argument('--to', type=Path, required=True)
     cmds['blind'].add_argument('--key', type=Path, required=True)
@@ -457,6 +456,9 @@ def build(args, need, store):
 
 
 def main(argv=None, *, builder=build) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ['control']:          # the #611 harness with the buyer rules; its own --live and stop limit hold
+        return c611.main(argv[1:], reader=judge)
     args = parser().parse_args(argv)
     try:
         if args.cmd == 'plan':
@@ -470,8 +472,6 @@ def main(argv=None, *, builder=build) -> int:
         if args.cmd == 'rules-check':
             print(json.dumps(rule_errors(json.loads(CASES.read_text('utf-8'))), indent=1))
             return 0
-        if args.cmd == 'read-control':
-            return read_control(args)
         store = Store(args.out)
         if args.cmd == 'wrong':
             with c611.Lock(SimpleNamespace(out=store.out)):
@@ -497,20 +497,6 @@ def main(argv=None, *, builder=build) -> int:
     except (Stop, ValueError, OSError) as exc:
         print(f'STOPPED: {exc}', file=sys.stderr)
         return 1
-
-
-def read_control(args) -> int:
-    """The control's waiting replies, read by the same rules. Sends nothing."""
-    items = c611.load(args.requests, json.loads(MANIFEST.read_text('utf-8'))['sha256'])
-    control, n = c611.Store(args.control_out), 0
-    with c611.Lock(control):
-        for rec in control.all():
-            if c611.waiting(rec):
-                judge(items[rec['id']], rec)
-                control.put(rec)
-                n += 1
-    print(f'{n} replies read; run the control again')
-    return 0
 
 
 def live(args, store: Store, builder) -> int:

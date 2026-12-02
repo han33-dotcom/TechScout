@@ -57,7 +57,8 @@ shopping answers shorter or linkless, which could flatter Scout; the report must
 - **Questions:** sentences ending in "?" or "؟", so "Want me to check other shops?" gets "No preference." and "Tell me your
   budget." gets nothing. A fact matches by its name or, if the name says nothing, its words.
 - **Left out:** a fact the line already states (all its numbers and half its other words).
-- **Control:** `read-control`, then `control_611 run`, five times. Scout: the same `judge`.
+- **Control:** `cli_runs_613 control run ...` is the #611 harness with these rules, to the end of each item; it is paid and
+  keeps its own `--live` and stop limit. Scout: the same `judge`.
 
 **Error rate (made-up replies only).** Labelled by the author of the rules. 24 replies: 2 wrong at first. 18 more, written
 after the rules: 2 wrong at first (11%, Wilson 3% to 33%). All 42 are right after fixes, so they no longer measure
