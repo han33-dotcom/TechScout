@@ -535,16 +535,21 @@ def outcome_of(record: dict, decision: dict) -> str:
     return 'failed' if clear_failure(record, decision) else 'review'
 
 
-# Read failures that say nothing about the shop (a 404 or a robots rule is an answer).
+# Read failures that say nothing about the shop. A 404, a 410 or a robots rule is an answer; a 403 is in the
+# record's ``refused`` list, because ``errors`` has one code for every 4xx.
 UNREAD_CODES = ('TIMEOUT', 'DEADLINE', 'NETWORK', 'DNS', 'HTTP_5XX', 'RATE_LIMITED', 'RESTING', 'BOT_CHALLENGE', 'TOO_LARGE',
-                'server:')
+                'RUN_CAP', 'HOST_CAP', 'JSON', 'server:')
 
 
 def clear_failure(record: dict, decision: dict) -> bool:
     """A check failed on what the shop's pages say (#575). When the only failures are ones a page that could not
     be read would also cause, and a page could not be read, it is unclear and goes to the team."""
     failed = set(decision['failed'])
-    unread = any(code in str(e) for e in record.get('errors') or [] for code in UNREAD_CODES)
+    products = record.get('products') or {}
+    unread = (bool(record.get('refused')) or bool((record.get('robots') or {}).get('disallow_all'))   # unreadable
+              or (products.get('source') == 'sitemap' and not products.get('complete')   # a sitemap was not read
+                  and not any(str(e).endswith('.xml: HTTP_4XX') for e in record.get('errors') or []))   # (a 404 is an answer)
+              or any(code in str(e) for e in record.get('errors') or [] for code in UNREAD_CODES))
     return bool(failed - {'platform', 'robots', 'products'}) or bool(failed and not unread)
 
 

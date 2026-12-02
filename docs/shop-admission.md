@@ -105,7 +105,7 @@ status` exits 3); the database refuses directory changes itself during a lock.
    that passes goes on trial at once.
 2. **A clear failure** is recorded as `rejected` with its reason and evidence, with no issue (#575). It is not
    looked at again; a member who disagrees opens a `shop-review` issue and uses `approve`. A failure that an
-   unreadable page could also cause (a time-out, a server error) is unclear, not clear.
+   unreadable page could also cause (a 403, a bot challenge, a time-out, a server error) is unclear, not clear.
    **An exception.** An unclear check makes the shop a `candidate` with its `shop-review` issue,
    posted in the team channel. Any member decides with the **Shop decision** workflow and the issue number:
    `approve` with the waived checks (the contract is re-run in code; every check still failing or unclear must

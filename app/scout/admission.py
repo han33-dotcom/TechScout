@@ -554,6 +554,26 @@ def marketplace_match(text: str):
     return None
 
 
+# Answers that say the shop did not serve this reader, rather than what it serves. A 404 or 410 is an answer.
+REFUSAL_STATUSES = frozenset({401, 403, 407, 408, 425, 429, 451})
+
+
+def refused_reads(log: list[dict], origin: str) -> list[str]:
+    """``path: status`` of each of the shop's paths whose last request was refused, challenged or unanswered."""
+    last = {}
+    for entry in log:
+        if same_site(f"https://{entry.get('host')}/", origin):
+            last[str(entry.get('path') or '')] = entry
+    out = []
+    for path, entry in last.items():
+        status = entry.get('status')
+        if entry.get('challenge'):
+            out.append(f'{path}: challenge')
+        elif not isinstance(status, int) or status in REFUSAL_STATUSES or status >= 500:
+            out.append(f"{path}: {status or 'no answer'}")
+    return sorted(out)[:20]
+
+
 # ---- evidence collection (network) -------------------------------------------------------------------
 class Collector:
     """Reads a candidate's own public pages and records what the contract needs. Pages are only matched
@@ -564,6 +584,17 @@ class Collector:
 
     def collect(self, shop_id: str, origin: str, *, name: str, provenance: str,
                 provenance_url: str | None = None, provenance_key: str | None = None) -> dict:
+        """The evidence record. ``refused`` lists the shop's requests that were refused or not answered, probes
+        included (path and status only), so a 403 is told apart from a 404 (#575)."""
+        log = getattr(self.web, 'log', [])
+        before = len(log)
+        record = self._collect(shop_id, origin, name=name, provenance=provenance, provenance_url=provenance_url,
+                               provenance_key=provenance_key)
+        record['refused'] = refused_reads(log[before:], record['origin'])
+        return record
+
+    def _collect(self, shop_id: str, origin: str, *, name: str, provenance: str, provenance_url: str | None,
+                 provenance_key: str | None) -> dict:
         origin = self.canonical(origin.rstrip('/'))
         record = dict(contract=CONTRACT_VERSION, shop_id=shop_id, name=name, origin=origin, provenance=provenance,
                       provenance_key=provenance_key, provenance_url=provenance_url, checked_at=self.now(),

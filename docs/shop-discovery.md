@@ -29,7 +29,8 @@ Code: [`app/scout/discovery.py`](../app/scout/discovery.py). Sources and queries
      follows as for any addition.
    - **Clearly failed (#575):** the shop is recorded with status `rejected`, with its failed checks and their
      reasons, and no issue is opened. A platform, robots or product-count failure is not clear when one of the
-     shop's pages could not be read (a time-out, a server error, a rate limit): that is unclear. The team can
+     shop's pages could not be read (a 401, 403 or similar refusal, a bot challenge, a time-out, a server error, a rate
+     limit): that is unclear. A 404 or 410 is an answer. The record's `refused` lists those requests (path and status). The team can
      still approve a rejected shop on a `shop-review` issue it opens itself.
    - **Unclear:** the shop is recorded with status `candidate` and gets one `shop-review` issue,
      with the check table and the sources that found it. At most `--max-issues` (15) issues are opened per

@@ -579,6 +579,50 @@ class ProposalTests(RoundBase):
         self.assertEqual([sid], out['directory']['rejected'])
         self.assertEqual(([], []), (gh.issues, out['issues']))
 
+    def test_a_shop_that_refuses_our_reader_goes_to_the_team_and_a_404_does_not(self):
+        # Expert-Zone and Tech Zone answer 403 to our readers: "cannot be read" is not a verdict on the shop (#575).
+        def answering(status, paths=None, body=''):
+            def handle(request):
+                path = request.url.path
+                if path == '/robots.txt':
+                    return httpx2.Response(200, text='User-agent: *\nDisallow:\n')
+                if paths is not None and not any(path.startswith(x) for x in paths):
+                    return httpx2.Response(200, text='<html><body>Phones</body></html>', headers={'content-type': 'text/html'}) \
+                        if path == '/' else httpx2.Response(404)
+                return httpx2.Response(status, text=body, headers={'content-type': 'text/html'})
+            return handle
+        cases = [(403, None, '', 'review'), (401, None, '', 'review'), (451, None, '', 'review'),
+                 (404, None, '', 'failed'), (410, None, '', 'failed'),
+                 (403, ['/meta.json'], '', 'review'),              # a probe whose refusal detect() swallows
+                 (403, ['/sitemap'], '', 'review'), (404, ['/sitemap'], '', 'failed'),
+                 (200, ['/meta.json'], '<script>window.location.href="/x"</script>', 'review'),   # a challenge
+                 (403, ['/robots.txt'], '', 'failed')]             # nothing is refused: control
+        for n, (status, paths, body, outcome) in enumerate(cases):
+            with self.subTest(status=status, paths=paths):
+                host = f'case{n}.example'
+                rnd = self.run_round([disc.Found('brave', f'https://{host}', None, 'q')],
+                                     {host: answering(status, paths, body)})
+                [result] = rnd.results
+                self.assertEqual(outcome, result['outcome'], (result['record']['refused'], result['record']['errors']))
+                writer, gh = FakeWriter(), FakeGitHub()
+                disc.publish(rnd, gh, writer=writer)
+                self.assertEqual(('candidate', 1) if outcome == 'review' else ('rejected', 0),
+                                 (writer.moves[0][1], len(gh.issues)))
+                self.assertNotIn('window.location', json.dumps(result['record']))   # no page text
+        self.assertEqual(['/a: 403', '/c: timeout', '/d: no answer', '/e: challenge'], adm.refused_reads([
+            dict(host='x.example', path='/a', status=403), dict(host='x.example', path='/b', status=503),
+            dict(host='x.example', path='/b', status=200), dict(host='x.example', path='/c', status='timeout'),
+            dict(host='x.example', path='/d', status=None), dict(host='x.example', path='/e', status=200, challenge=True),
+            dict(host='x.example', path='/f', status=404), dict(host='other.example', path='/g', status=403)],
+            'https://x.example'))
+
+    def test_a_failure_the_shops_own_pages_show_stays_clear_when_a_read_was_refused(self):
+        decision = dict(passed=False, failed=['currency', 'products'], unclear=[])
+        self.assertEqual('failed', disc.outcome_of(dict(errors=[], refused=['/meta.json: 403']), decision))
+        decision['failed'] = ['products']
+        self.assertEqual('review', disc.outcome_of(dict(errors=[], refused=['/meta.json: 403']), decision))
+        self.assertEqual('review', disc.outcome_of(dict(errors=[], robots=dict(disallow_all=True)), decision))
+
     def test_a_failure_an_unread_page_could_cause_is_unclear(self):
         decision = dict(passed=False, failed=['products'], unclear=[])
         for errors, outcome in (([], 'failed'), (['products.json page 2: HTTP_4XX'], 'failed'),
