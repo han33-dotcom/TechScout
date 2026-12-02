@@ -41,8 +41,13 @@ from eval import grade_marks as gm  # noqa: E402
 
 RUBRIC = ROOT / 'acceptance' / 'scout' / 'rubric-comparison.md'
 PLAN_USD = Decimal(35)
-GRADERS = gb.GRADERS                   # Gemini 4 Carbon, Grok 4.7, Qwen4 Max: the routes of #309
-PRICING_MAX_AGE_DAYS = 7
+# The routes of #309. Rates are USD per million tokens at each pinned provider, read from OpenRouter's endpoint list on
+# 3 Dec 2026: Gemini costs twice what it did on 29 Nov.
+GRADERS = {**gb.GRADERS, 'g1': dict(gb.GRADERS['g1'], rates=dict(input='4.00', cached='0.20', cache_write='0.375',
+                                                               output='20.00'))}
+PRICING_CHECKED_ON = '2026-12-03'
+PRICING_MAX_AGE_DAYS = 2
+EXPECTED_OUTPUT_TOKENS = 1000          # the pilot's calls used 150 to 2,200
 MAX_INPUT_BYTES = 80_000
 MAX_OUTPUT_TOKENS = 6_000
 TIMEOUT_SECONDS = 50
@@ -219,16 +224,16 @@ def route_settings(spec: dict):
                  supported_parameters=['max_tokens', 'response_format', 'structured_outputs', 'reasoning'])
     return OpenRouterConfig(enabled=True, purpose='buyer', routes=(route,), data_collection='deny', effort=spec['effort'],
                             max_input_tokens=MAX_INPUT_BYTES, max_output_tokens=MAX_OUTPUT_TOKENS,
-                            prompt_version='rubric-comparison', pricing_checked_on=gb.PRICING_CHECKED_ON)
+                            prompt_version='rubric-comparison', pricing_checked_on=PRICING_CHECKED_ON)
 
 
 def estimate(dossiers: dict[str, gm.Dossier], instructions: str, tie_share: str = '0.35') -> dict:
-    """Expected USD: 3 bytes a token in, 1,500 tokens out, no caching, no retries."""
+    """Expected USD: 3 bytes a token in, EXPECTED_OUTPUT_TOKENS out, no caching, no retries."""
     live = [d for d in dossiers.values() if not d.no_answer]
     size = [len((instructions + d.text + json.dumps(d.case, ensure_ascii=False)).encode()) for d in live]
     tokens, out, total = Decimal(sum(size)) / 3, {}, Decimal(0)
     for name, spec in GRADERS.items():
-        usd = (tokens * Decimal(spec['rates']['input']) + 1500 * len(live) * Decimal(spec['rates']['output'])) / 1_000_000
+        usd = (tokens * Decimal(spec['rates']['input']) + EXPECTED_OUTPUT_TOKENS * len(live) * Decimal(spec['rates']['output'])) / 1_000_000
         usd *= Decimal(tie_share) if name == 'tie' else 1
         out[spec['model']] = str(usd.quantize(Decimal('0.01')))
         total += usd
@@ -307,7 +312,7 @@ def main(argv=None) -> int:
         return 0
     limit = ceiling(args.max_usd, args.already_usd)
     print(f'ceiling ${limit}; expected ${estimate(dossiers, instructions)["total_usd"]}')
-    age = (datetime.now(timezone.utc).date() - datetime.fromisoformat(gb.PRICING_CHECKED_ON).date()).days
+    age = (datetime.now(timezone.utc).date() - datetime.fromisoformat(PRICING_CHECKED_ON).date()).days
     if age > PRICING_MAX_AGE_DAYS:
         raise SystemExit('the graders\' prices are old: check them again first')
     if not args.live:

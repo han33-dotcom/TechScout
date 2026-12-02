@@ -425,6 +425,21 @@ class Money(Folder):
         self.assertNotIn('states delivery', text)
         self.assertIn('shop_in_lebanon', gl.MANUAL_FIELDS)
 
+    def test_rubric_wording_from_the_pilot(self):
+        text = ' '.join(gb.rubric_instructions(gc.RUBRIC).split())
+        self.assertIn('never `unusable`', text)
+        self.assertIn('one claim for each product and each subject', text)
+
+    def test_prices_bound_the_hold(self):
+        self.assertEqual(gc.GRADERS['g1']['rates']['input'], '4.00')
+        self.assertEqual(gb.GRADERS['g1']['rates']['input'], '2.00')     # the record of #309 is unchanged
+        from app.openrouter import _bound
+        for spec in gc.GRADERS.values():
+            s = gc.route_settings(spec)
+            most = (Decimal(gc.MAX_INPUT_BYTES) * Decimal(spec['rates']['input'])
+                    + gc.MAX_OUTPUT_TOKENS * Decimal(spec['rates']['output'])) / 1_000_000
+            self.assertGreaterEqual(_bound(s.routes[0].rates, s), most)
+
     def test_schema_fits_the_gateway(self):
         from app.model_provider import _schema
         self.assertNotIn('anyOf', json.dumps(_schema(gm.Marks)))
