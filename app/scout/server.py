@@ -41,6 +41,7 @@ from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provide
 from app.scout.agent import RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
 from app.scout.pipeline import ScoutPipeline
+from app.scout import shops as shop_dir
 from app.scout.verify import currency_amounts
 from app.scout.web import SafeWeb
 
@@ -192,6 +193,13 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         state['catalog'] = status
         if status.get('action') == 'fetched':
             state.pop('weights', None)
+            if shop_dir.source() == 'database':
+                # #556: a new catalogue run may come with shops that went live or were disabled since.
+                try:
+                    shop_dir.ensure_current(force=True)
+                except Exception as exc:  # noqa: BLE001 - the last directory stays; the error is reported
+                    status = dict(status, directory_error=type(exc).__name__)
+                    state['catalog'] = status
         return status
 
     def shop_access():

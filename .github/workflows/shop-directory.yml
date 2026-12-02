@@ -41,6 +41,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Shop directory ${{ inputs.action }}
         run: |
+          set -o pipefail   # a failed command must fail the step, not only tee
           if [ -z "$TECHSCOUT_CATALOG_URL" ]; then echo "::error::TECHSCOUT_CATALOG_URL is not set"; exit 1; fi
           python -m app.scout.shop_store "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"
 
@@ -61,6 +62,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Import the repository files, then check parity
         run: |
+          set -o pipefail
           if [ -z "$TECHSCOUT_SHOPS_WRITER_URL" ]; then
             echo "::error::TECHSCOUT_SHOPS_WRITER_URL (a secret of the demo environment) is not set"; exit 1
           fi

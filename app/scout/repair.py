@@ -862,6 +862,25 @@ def clean_text(text: object, limit: int, origin: str | None = None) -> str:
     return text[:limit]
 
 
+def shop_url_problem(name: str, url, origin: str) -> str | None:
+    """Why ``url`` may not be a shop's ``feed_url`` or ``search_url``, or None. It must be an https URL on the
+    shop's own site that the scout may read, and a ``search_url`` holds ``{q}`` exactly once. No request is
+    made. Shared by repair and by the Shop decision ``set`` (#556)."""
+    if not isinstance(url, str) or len(url) > 300 or not url.startswith('https://'):
+        return f'{name} must be an https URL'
+    try:
+        if not same_site(origin, url):
+            return f"{name} must be on the shop's own site"
+        SafeWeb()._check_url(url.replace('{q}', 'test'))
+    except FetchError as exc:
+        return f'{name} is not a URL the scout may read ({exc.code})'
+    except ValueError:   # a malformed host or port
+        return f'{name} is not a URL the scout may read (BAD_URL)'
+    if name == 'search_url' and url.count('{q}') != 1:
+        return 'search_url must contain {q} exactly once'
+    return None
+
+
 def validate_changes(entry: dict, changes: list[Change], evidence: Evidence, alert: Alert,
                      today: str) -> tuple[dict, list[str]]:
     """The code checks on a proposed registry fix. Returns the accepted changes and the problems; any
@@ -902,22 +921,12 @@ def validate_changes(entry: dict, changes: list[Change], evidence: Evidence, ale
         if name not in out or out[name] is None:
             continue
         url = out[name]
-        probe = url.replace('{q}', 'test') if isinstance(url, str) else ''
-        if not isinstance(url, str) or len(url) > 300 or not url.startswith('https://'):
-            problems.append(f'{name} must be an https URL')
+        problem = shop_url_problem(name, url, origin)
+        if problem:
+            problems.append(problem)
             continue
-        if not same_site(origin, url):
-            problems.append(f"{name} must be on the shop's own site")
-            continue
-        try:
-            SafeWeb()._check_url(probe)
-        except FetchError as exc:
-            problems.append(f'{name} is not a URL the scout may read ({exc.code})')
-            continue
-        if not evidence.robots_allow(probe):
+        if not evidence.robots_allow(url.replace('{q}', 'test')):
             problems.append(f'{name} is not allowed by the robots.txt read in this run')
-        if name == 'search_url' and url.count('{q}') != 1:
-            problems.append('search_url must contain {q} exactly once')
         if name == 'feed_url' and not evidence.read_ok(url):
             problems.append('feed_url was not read successfully in this run')
     for name in list(out):
@@ -969,6 +978,19 @@ def apply_changes(text: str, shop_id: str, changes: dict) -> str:
         except (ValueError, TypeError) as exc:
             raise RepairError(f'the patched registry does not load: {exc}') from None
     return new
+
+
+def database_fix_text(alert: Alert, changes: dict) -> str:
+    """With the shop directory in the catalogue database (#556) a registry fix is not a pull request: the
+    comment names the Shop decision workflow inputs a team member runs to apply it."""
+    fields = {k: v for k, v in changes.items() if k != 'enabled'}
+    steps = []
+    if fields:
+        steps.append(f"decision `set`, shop `{alert.shop_id}`, this issue, fields `{json.dumps(fields, ensure_ascii=False)}`")
+    if changes.get('enabled') is False:
+        steps.append(f"decision `reject` (disables it), shop `{alert.shop_id}`, this issue")
+    return ('registry fix proposed and checked by code; the shop directory is in the catalogue database (#556), '
+            'so a team member applies it with the Shop decision workflow: ' + '; then '.join(steps))
 
 
 # ---- the offline fixture -----------------------------------------------------------------------------
@@ -1227,7 +1249,10 @@ class Repairer:
         return Ledger.configured()
 
     def registry(self) -> tuple[str, list[dict]]:
-        text = (self.root / REGISTRY).read_bytes().decode('utf-8')
+        path = self.root / REGISTRY
+        if shop_dir.source() == 'database':   # #556: the directory written from the catalogue database
+            path = shop_dir.ensure_current() / 'scout-shops.json'
+        text = path.read_bytes().decode('utf-8')
         return text, json.loads(text)['shops']
 
     def _entry(self, alert: Alert) -> tuple[str, dict | None]:
@@ -1413,6 +1438,9 @@ class Repairer:
         return out
 
     def _pull_request(self, alert, entry, text, new_text, changes, step, evidence, base) -> Outcome:
+        if shop_dir.source() == 'database':
+            return replace(self._comment(alert, entry, step, evidence, database_fix_text(alert, changes), base),
+                           changes=changes)
         fixture_rel = FIXTURES / f'{alert.slug}.json'
         fixture = build_fixture(alert, entry, changes, evidence)
         out = Outcome(alert, 'pr_opened', 'registry fix proposed', action=step.action, diagnosis=step.diagnosis,

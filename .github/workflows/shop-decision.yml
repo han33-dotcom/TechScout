@@ -1,0 +1,77 @@
+name: Shop decision
+
+# A team member's decision on a shop-review issue, applied to the shop directory in the catalogue database
+# (#556, app/scout/shop_decision.py): approve (waive named checks; the contract is re-run in code), reject,
+# block, unblock, or set directory fields. The decider is the login that starts this run (github.actor),
+# which must be a team login; it is recorded in catalog.shop_events with the issue and the reason, and the
+# result is commented on the issue. Main only (the "demo" environment holds the shop_writer login).
+on:
+  workflow_dispatch:
+    inputs:
+      decision:
+        description: 'approve, reject, block, unblock, set or retry-trial'
+        type: choice
+        options: [approve, reject, block, unblock, set, retry-trial]
+      shop_id:
+        description: 'the shop id (for block/unblock, or give the host)'
+        required: false
+      issue:
+        description: 'the shop-review issue number'
+        required: true
+      reason:
+        description: 'why (recorded in the history)'
+        required: true
+      checks:
+        description: 'approve: the checks waived, comma separated (lebanese, currency, delivery, products, own_stock)'
+        required: false
+      fields:
+        description: 'set: a JSON object, for example {"nightly_refresh": false, "github_blocked": true}'
+        required: false
+      host:
+        description: 'block/unblock: the host, when there is no shop id'
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: shop-directory
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: demo
+    env:
+      TECHSCOUT_SHOPS_SOURCE: database
+      TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
+      TECHSCOUT_SHOPS_WRITER_URL: ${{ secrets.TECHSCOUT_SHOPS_WRITER_URL }}
+      GH_TOKEN: ${{ github.token }}
+      DECISION: ${{ inputs.decision }}
+      SHOP: ${{ inputs.shop_id }}
+      ISSUE: ${{ inputs.issue }}
+      REASON: ${{ inputs.reason }}
+      CHECKS: ${{ inputs.checks }}
+      FIELDS: ${{ inputs.fields }}
+      HOST: ${{ inputs.host }}
+      LOGIN: ${{ github.actor }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Apply the decision
+        run: |
+          set -o pipefail
+          args=("$DECISION")
+          if [ -n "$SHOP" ]; then args+=("$SHOP"); fi
+          args+=(--issue "$ISSUE" --login "$LOGIN" --reason "$REASON")
+          if [ -n "$CHECKS" ]; then args+=(--checks "$CHECKS"); fi
+          if [ -n "$FIELDS" ]; then args+=(--fields "$FIELDS"); fi
+          if [ -n "$HOST" ]; then args+=(--host "$HOST"); fi
+          python -m app.scout.shop_decision "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -102,22 +102,22 @@ class TrialPlannerTests(unittest.TestCase):
         small = first(NIGHT - timedelta(hours=1), counts=dict(GOOD_COUNTS, phones=6))
         self.assertEqual(self.step(dict(first_read=small)).kind, 'review_issue')
 
-    def test_a_passing_first_read_goes_straight_to_the_off_trial_pr(self):
+    def test_a_passing_first_read_goes_straight_to_live(self):
         # No spot-check and no waiting (#310, 1 Dec 2026): a clean first read just now is enough.
         for ago in (timedelta(minutes=1), timedelta(hours=2), timedelta(days=1)):
             step = self.step(dict(first_read=first(NIGHT - ago)))
-            self.assertEqual(step.kind, 'open_pr', ago)
+            self.assertEqual(step.kind, 'go_live', ago)
             self.assertIn('first full read passed', step.reason)
 
-    def test_the_off_trial_pr_needs_no_read_window(self):
+    def test_going_live_needs_no_read_window(self):
         late = at('2026-12-02T00:40:00')        # 5 min before the catalogue window: no read would start now
         self.assertEqual(self.step({}, late).kind, 'wait')
-        self.assertEqual(self.step(dict(first_read=first(late - timedelta(hours=1))), late).kind, 'open_pr')
+        self.assertEqual(self.step(dict(first_read=first(late - timedelta(hours=1))), late).kind, 'go_live')
 
     def test_a_spot_check_left_in_an_older_record_is_ignored(self):
         f = NIGHT - timedelta(hours=5)
         failing = old_spot(f + timedelta(hours=3), matched=2, compared=20)
-        self.assertEqual(self.step(dict(first_read=first(f), spot_check=failing)).kind, 'open_pr')
+        self.assertEqual(self.step(dict(first_read=first(f), spot_check=failing)).kind, 'go_live')
         small = first(f, counts=dict(GOOD_COUNTS, phones=6))
         self.assertEqual(self.step(dict(first_read=small, spot_check=old_spot(f))).kind, 'review_issue')
 
@@ -133,7 +133,7 @@ class TrialPlannerTests(unittest.TestCase):
         trials = {'a': {}, 'b': dict(first_read=first(f, counts=dict(GOOD_COUNTS, phones=6))),
                   'c': dict(first_read=first(f - timedelta(hours=1)))}
         step, steps = sr.plan_trial(entries, trials, now=NIGHT, busy={})
-        self.assertEqual((step.kind, step.shop_id), ('open_pr', 'c'))
+        self.assertEqual((step.kind, step.shop_id), ('go_live', 'c'))
         self.assertEqual({s.shop_id for s in steps}, {'a', 'b', 'c'})
         step, _ = sr.plan_trial(entries, trials, now=NIGHT, busy={'c': 'off-trial PR open'})
         self.assertEqual((step.kind, step.shop_id), ('review_issue', 'b'))
@@ -151,66 +151,54 @@ class TrialPlannerTests(unittest.TestCase):
                    dict(shop_id='mtech', name='Mtech', origin='https://mtechleb.com'),
                    dict(shop_id='gamma', name='Gamma', origin='https://gamma.com.lb')]
         issues = [dict(number=490, title='Shops: LordCell review', body='lordcell.com shares a catalogue')]
-        prs = [dict(headRefName='shop-trial/phonehub', state='OPEN', url='u1', headRefOid='1'),
-               dict(headRefName='shop-trial/spex', state='CLOSED', url='u2', headRefOid='abc'),
-               dict(headRefName='shop-trial/gamma', state='CLOSED', url='u3', headRefOid='old')]
-        busy = sr.busy_shops(entries, issues, prs, {'spex': 'abc', 'gamma': 'new'},
-                             {'mtech': {'review_issue': 'https://x/issues/9'}})
-        self.assertEqual(set(busy), {'lordcell', 'phonehub', 'spex', 'mtech'})
+        busy = sr.busy_shops(entries, issues, {'mtech': {'review_issue': 'https://x/issues/9'}})
+        self.assertEqual(set(busy), {'lordcell', 'mtech'})
         self.assertIn('#490', busy['lordcell'])
 
-    def test_flip_trial_changes_one_line_only(self):
-        text = ('{\n  "provenance_keys": {},\n  "shops": [\n'
-                '    {"shop_id": "a", "trial": true},\n    {"shop_id": "ab", "trial": true}\n  ]\n}\n')
-        out = sr.flip_trial(text, 'a')
-        self.assertIn('{"shop_id": "a", "trial": false}', out)
-        self.assertIn('{"shop_id": "ab", "trial": true}', out)
-        with self.assertRaises(ValueError):
-            sr.flip_trial(out, 'a')
+    def test_no_trial_step_writes_a_branch_or_a_pull_request(self):
+        # #556: the trial's state and the shop's status live in the shop directory database.
+        for name in ('flip_trial', 'pr_text', 'BRANCH_PREFIX', 'ADMIT_PREFIX', 'MainSideCheck', 'ci_reread'):
+            self.assertFalse(hasattr(sr, name), name)
+        for name in ('commit', 'commit_branch', 'open_pr', 'open_pr_from', 'branches', 'prs'):
+            self.assertFalse(hasattr(sr.TrialGitHub, name), name)
 
-    def test_pr_and_issue_texts_name_the_shop_and_the_evidence(self):
+    def test_the_issue_text_names_the_shop_the_evidence_and_the_decision_workflow(self):
         f = NIGHT - timedelta(hours=5)
         trial = dict(first_read=dict(first(f), read_from='aws-demo'))
         entry = dict(shop_id='spex', name='SPEX', origin='https://spexme.com')
-        title, body = sr.pr_text('spex', entry, trial, 'run')
-        self.assertIn('spex', title)
-        self.assertIn('`run-1`: 40 rows, 40 priced', body)
-        self.assertIn('on the AWS demo server', body)
-        self.assertIn('There is no spot-check', body)
-        self.assertIn('#310', body)
-        self.assertNotIn('on the AWS demo server', sr.pr_text('spex', entry, dict(first_read=first(f)), 'run')[1])
         title, body = sr.issue_text('spex', entry, trial, 'first full read is below the product rule', 'run')
         self.assertTrue(title.startswith('[shop-review] spexme.com'))
+        self.assertIn('run-1', body)
+        self.assertIn('Shop decision', body)
+        self.assertNotIn('branch', body)
         self.assertNotIn('spot', body.lower())
 
 
 class FakeGitHub:
-    def __init__(self, branches=None, branch_trials=None):
-        self._branches, self._trials = branches or {}, branch_trials or {}
-        self.commits, self.prs_opened, self.issues = [], [], []
-
-    def branches(self):
-        return dict(self._branches)
-
-    def branch_trial(self, sid):
-        return self._trials.get(sid, {})
+    def __init__(self):
+        self.issues = []
 
     def review_issues(self):
         return []
 
-    def prs(self):
-        return []
-
-    def commit(self, sid, files, message, *, from_main, exists):
-        self.commits.append(dict(sid=sid, files=files, message=message, from_main=from_main, exists=exists))
-
-    def open_pr(self, sid, title, body):
-        self.prs_opened.append((sid, title))
-        return 'https://github.com/x/pull/1'
-
     def open_issue(self, title, body):
         self.issues.append(title)
         return 'https://github.com/x/issues/2'
+
+
+class FakeWriter:
+    """The shop directory writer (#556): records and moves, kept for the assertions."""
+
+    def __init__(self):
+        self.records, self.moves = [], []
+
+    def record(self, sid, record, *, kind):
+        self.records.append((sid, kind, json.loads(json.dumps(record))))
+        return len(self.records)
+
+    def move(self, sid, to_status, reason, *, fields=None, evidence_ref=None):
+        self.moves.append((sid, to_status, reason, fields, evidence_ref))
+        return dict(id=len(self.moves))
 
 
 class FakeStore:
@@ -230,7 +218,7 @@ class FakeStore:
 
 
 class RunTrialTests(unittest.TestCase):
-    """The trial command end to end with a fake server, store and GitHub."""
+    """The trial command end to end with a fake server, store, GitHub and shop directory writer (#556)."""
 
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -239,9 +227,7 @@ class RunTrialTests(unittest.TestCase):
                               trial=True)]
         self.record = dict(shop_id='spex', origin='https://spexme.com', name='SPEX')
         patches = [mock.patch.object(adm, 'load_registry', return_value=self.registry),
-                   mock.patch.object(adm, 'read_record', side_effect=lambda sid: json.loads(json.dumps(self.record))),
-                   mock.patch.object(sr, '_registry_text', return_value=json.dumps(
-                       {'shops': self.registry}, indent=None).replace('}, {', '},\n{'))]
+                   mock.patch.object(adm, 'read_record', side_effect=lambda sid: json.loads(json.dumps(self.record)))]
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
@@ -259,60 +245,65 @@ class RunTrialTests(unittest.TestCase):
         runner.run_job.side_effect = run_job
         return runner
 
-    def test_first_read_is_published_recorded_and_saved_on_the_branch(self):
+    def test_first_read_is_published_and_recorded_in_the_directory(self):
         rows = [dict(url=f'https://spexme.com/products/p{i}', title=f'Samsung Galaxy S24 {i}GB', price='500',
                      available=True) for i in range(20)]
         runner = self.runner({'report.jsonl': json.dumps(dict(shop_id='spex', status='ok', rows=20)) + '\n',
                               'catalog/spex.json': json.dumps(dict(shop_id='spex', rows=rows))})
-        github, store = FakeGitHub(), FakeStore()
+        github, store, writer = FakeGitHub(), FakeStore(), FakeWriter()
         with mock.patch('sys.stdout', new=io.StringIO()):
             code = sr.run_trial(live=True, only=None, skip=set(), github=github, runner=runner, now=NIGHT,
-                                work=self.tmp, store_factory=lambda: store)
+                                work=self.tmp, store_factory=lambda: store, writer=writer)
         self.assertEqual(code, 0)
         self.assertEqual(self.spec['job'], 'first-read')
         self.assertEqual(self.spec['run_id'], 'run-9')
         self.assertEqual(store.calls[0], ('begin', dict(mode='catch-up', trigger='manual')))
         self.assertEqual(store.calls[1], ('publish', ['spex.json']))
-        saved = json.loads(github.commits[0]['files']['config/shop-admission/spex.json'])
+        [(sid, kind, saved)] = writer.records
+        self.assertEqual((sid, kind), ('spex', 'trial'))
         self.assertTrue(saved['trial']['first_read']['passed'], saved['trial']['first_read']['reason'])
         self.assertEqual(saved['trial']['first_read']['catalog_run'], 'run-9')
         self.assertEqual(saved['trial']['tries'], {'first_read': 1})
-        self.assertFalse(github.commits[0]['from_main'])
+        self.assertEqual(writer.moves, [])   # live only on the next run, which re-reads the record
 
     def test_a_server_job_without_output_abandons_the_run_and_fails(self):
         store = FakeStore()
         with mock.patch('sys.stdout', new=io.StringIO()), mock.patch('sys.stderr', new=io.StringIO()):
             code = sr.run_trial(live=True, only=None, skip=set(), github=FakeGitHub(), runner=self.runner({}, 1),
-                                now=NIGHT, work=self.tmp, store_factory=lambda: store)
+                                now=NIGHT, work=self.tmp, store_factory=lambda: store, writer=FakeWriter())
         self.assertEqual(code, 1)
         self.assertEqual(store.calls[-1], ('abandon', 'run-9'))
 
-    def test_a_passing_first_read_opens_the_off_trial_pr_from_fresh_main(self):
+    def test_a_passing_first_read_takes_the_shop_live_with_no_pull_request(self):
         f = NIGHT - timedelta(minutes=30)
-        github = FakeGitHub({'spex': 'abc'}, {'spex': dict(first_read=first(f))})
+        self.record['trial'] = dict(first_read=first(f))
+        writer = FakeWriter()
         with mock.patch('sys.stdout', new=io.StringIO()):
-            sr.run_trial(live=True, only=None, skip=set(), github=github, runner=None, now=NIGHT, work=self.tmp)
-        commit = github.commits[0]
-        self.assertTrue(commit['from_main'])
-        self.assertFalse(json.loads(commit['files']['config/scout-shops.json'])['shops'][0]['trial'])
-        self.assertEqual(github.prs_opened[0][0], 'spex')
+            sr.run_trial(live=True, only=None, skip=set(), github=FakeGitHub(), runner=None, now=NIGHT,
+                         work=self.tmp, writer=writer)
+        [(sid, to_status, reason, fields, ref)] = writer.moves
+        self.assertEqual((sid, to_status, fields), ('spex', 'live', None))
+        self.assertIn('clean first full read', reason)
+        self.assertIn('run-1', ref)
 
-    def test_a_failing_first_read_opens_a_shop_review_issue_and_marks_the_branch(self):
+    def test_a_failing_first_read_opens_a_shop_review_issue_and_records_it(self):
         f = NIGHT - timedelta(hours=1)
-        trial = dict(first_read=first(f, counts=dict(GOOD_COUNTS, phones=6), reason='below the product rule'))
-        github = FakeGitHub({'spex': 'abc'}, {'spex': trial})
+        self.record['trial'] = dict(first_read=first(f, counts=dict(GOOD_COUNTS, phones=6),
+                                                     reason='below the product rule'))
+        github, writer = FakeGitHub(), FakeWriter()
         with mock.patch('sys.stdout', new=io.StringIO()):
-            sr.run_trial(live=True, only=None, skip=set(), github=github, runner=None, now=NIGHT, work=self.tmp)
+            sr.run_trial(live=True, only=None, skip=set(), github=github, runner=None, now=NIGHT, work=self.tmp,
+                         writer=writer)
         self.assertTrue(github.issues[0].startswith('[shop-review] spexme.com'))
-        saved = json.loads(github.commits[0]['files']['config/shop-admission/spex.json'])
-        self.assertEqual(saved['trial']['review_issue'], 'https://github.com/x/issues/2')
+        self.assertEqual(writer.records[0][2]['trial']['review_issue'], 'https://github.com/x/issues/2')
+        self.assertEqual(writer.moves, [])
 
     def test_plan_mode_reads_nothing_and_writes_nothing(self):
-        github = FakeGitHub()
-        with mock.patch('sys.stdout', new=io.StringIO()) as out:
-            sr.run_trial(live=False, only=None, skip=set(), github=github, runner=None, now=NIGHT, work=self.tmp)
+        with mock.patch('sys.stdout', new=io.StringIO()) as out, \
+                mock.patch('app.scout.shop_store.Writer.from_env', side_effect=AssertionError('no writer')):
+            sr.run_trial(live=False, only=None, skip=set(), github=FakeGitHub(), runner=None, now=NIGHT,
+                         work=self.tmp)
         self.assertIn('step: first_read spex', out.getvalue())
-        self.assertEqual(github.commits, [])
 
 
 class NightlyMergeTests(unittest.TestCase):

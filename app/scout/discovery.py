@@ -8,16 +8,17 @@ A round has four steps:
    Google searches. Directory and log pages are read through ``SafeWeb`` (robots.txt obeyed, paced, bot
    challenges never bypassed). Pages and search results are data: only fixed patterns are matched against
    them and only hosts and names are kept; nothing in them is followed as an instruction.
-2. **Deduplicate.** Rows are merged by host. A host already in ``config/scout-shops.json``, on the blocked
-   list, with an evidence record in ``config/shop-admission/`` or named in a ``shop-review`` issue is
+2. **Deduplicate.** Rows are merged by host. A host already in the shop directory, on the blocked list, with
+   an evidence record (every candidate ever checked has one, #556) or named in a ``shop-review`` issue is
    skipped, and so are hosts that are not shops (social networks, marketplaces, search engines).
 3. **Admit by code.** Up to ``max_collect`` candidates (most sources first) go through the admission
    contract's own public functions: ``Collector.collect`` reads the evidence and ``decide`` re-derives every
    check. The agent never decides that a shop is admitted. Shop reads are booked in the shared ledger
    like catalogue reads, so the standard per-shop limits apply.
-4. **Propose.** Shops that pass are written as on-trial registry entries with their evidence records, for a
-   pull request that the ``shop-admission`` CI check re-runs. Failed and unclear candidates each get a
-   ``shop-review`` issue for the team. A candidate whose reads were rate-limited is retried next round.
+4. **Record.** Every checked candidate's evidence goes into the shop directory database (#556). A shop that
+   passes goes on trial there at once, with no pull request; failed and unclear candidates are recorded as
+   candidates and each gets a ``shop-review`` issue, decided by a team member with the Shop decision
+   workflow. A candidate whose reads were rate-limited is retried next round.
 
 Paid searches are reserved in the shared ledger before they are sent (``discovery:<ISO week>`` scope, at
 most ``DISCOVERY_WEEKLY_SEARCHES`` a week), and SerpAPI's remaining plan searches are read from its
@@ -44,6 +45,7 @@ from typing import Callable, Iterable
 from urllib.parse import quote, urlsplit
 
 from app.scout import admission as adm
+from app.scout import shops as shop_dir
 from app.scout.web import LEDGER_CODES, FetchError, SafeWeb
 
 ROOT = adm.ROOT
@@ -574,31 +576,19 @@ def admit(candidates: list[Candidate], collector, *, today: str, registry: list[
     return results
 
 
-def registry_line(record: dict, today: str) -> str:
+def directory_fields(record: dict, today: str, *, passed: bool) -> dict:
+    """The shop directory fields of a checked candidate (#556)."""
     detected = record.get('detected') or {}
-    entry = dict(shop_id=record['shop_id'], name=record['name'], origin=record['origin'],
-                 platform=detected.get('platform'))
+    platform = detected.get('platform')
+    fields = dict(name=record['name'], origin=record['origin'],
+                  platform=platform if platform in shop_dir.PLATFORMS else 'unknown',
+                  provenance=record.get('provenance_key') or '')
     if detected.get('currency') in ('USD', 'LBP'):
-        entry['currency'] = detected['currency']
-    entry.update(provenance=record['provenance_key'], trial=True,
-                 notes=(f"Found by the shop discovery agent and admitted by the contract on {today} (#434); "
-                        f"evidence in config/shop-admission/{record['shop_id']}.json. On trial until its first "
-                        "full read passes."))
-    return '    ' + json.dumps(entry, ensure_ascii=False)
-
-
-def add_to_registry(text: str, lines: list[str], key: str, key_text: str) -> str:
-    """Insert entries and the provenance key into the registry's text, keeping its one-line-per-shop layout."""
-    data = json.loads(text)
-    if key not in data['provenance_keys']:
-        anchor = '  "provenance_keys": {\n'
-        i = text.index(anchor) + len(anchor)
-        text = text[:i] + f'    {json.dumps(key)}: {json.dumps(key_text, ensure_ascii=False)},\n' + text[i:]
-    if lines:
-        end = text.rindex('\n  ]')
-        text = text[:end] + ',\n' + ',\n'.join(lines) + text[end:]
-    json.loads(text)
-    return text
+        fields['currency'] = detected['currency']
+    fields['notes'] = (f"Found by the shop discovery agent on {today} (#434) and "
+                       + ('admitted by the contract; on trial until its first full read passes.' if passed else
+                          'not admitted by the contract; waiting for the team on its shop-review issue.'))
+    return fields
 
 
 # ---- the round ---------------------------------------------------------------------------------------
@@ -699,23 +689,32 @@ def discover(config: dict, *, mode: str, today: str, sources: dict, engines: dic
     return rnd
 
 
-# ---- writing the proposals ---------------------------------------------------------------------------
-def write_proposals(rnd: Round, *, registry_path: Path = adm.REGISTRY_PATH,
-                    evidence_dir: Path = adm.EVIDENCE_DIR) -> list[str]:
-    """Evidence records and on-trial registry entries for the shops that passed. Returns their shop ids."""
-    passed = [r for r in rnd.results if r['outcome'] == 'passed']
-    if not passed:
-        return []
-    for r in passed:
-        adm.write_record(r['record'], evidence_dir)
-    key = f'discovery-{rnd.today}'
-    text = Path(registry_path).read_text(encoding='utf-8')
-    text = add_to_registry(text, [registry_line(r['record'], rnd.today) for r in passed], key,
-                           f'shop discovery agent round of {rnd.today} (#434): directories, team suggestions and '
-                           'searches; admitted by the contract in app/scout/admission.py, evidence in '
-                           'config/shop-admission/')
-    Path(registry_path).write_text(text, encoding='utf-8')
-    return [r['shop_id'] for r in passed]
+# ---- recording the round in the shop directory (#556) ------------------------------------------------
+def write_directory(rnd: Round, writer) -> dict:
+    """Record every checked candidate's evidence; a pass goes on trial, a failure or unclear result becomes a
+    candidate waiting for the team. A refusal (a duplicate origin, a blocked host) is reported, not raised."""
+    out = dict(trial=[], candidates=[], errors=[])
+    checked = [r for r in rnd.results if r['outcome'] in ('passed', 'failed', 'review')]
+    if not checked:
+        return out
+    writer.add_provenance(f'discovery-{rnd.today}',
+                          f'shop discovery agent round of {rnd.today} (#434): directories, team suggestions and '
+                          'searches; decided by the contract in app/scout/admission.py, evidence in '
+                          'catalog.shop_admissions')
+    for r in checked:
+        passed = r['outcome'] == 'passed'
+        try:
+            admission = writer.record(r['shop_id'], r['record'], kind='collect')
+            writer.move(r['shop_id'], 'trial' if passed else 'candidate',
+                        'passed the admission contract (discovery round)' if passed else
+                        f"did not pass the admission contract ({r['outcome']}); waiting for the team",
+                        fields=directory_fields(r['record'], rnd.today, passed=passed),
+                        evidence_ref=f'admission {admission}')
+        except Exception as exc:  # noqa: BLE001 - one shop's refusal never loses the rest of the round
+            out['errors'].append(f"{r['shop_id']}: {type(exc).__name__}: {str(exc)[:200]}")
+            continue
+        out['trial' if passed else 'candidates'].append(r['shop_id'])
+    return out
 
 
 def _safe(text, limit: int = 200) -> str:
@@ -737,12 +736,11 @@ def review_issue(result: dict, today: str) -> tuple[str, str]:
     for ref in cand.refs:
         if ref.get('ref'):
             lines.append(f"- {SOURCE_LABELS.get(ref['source'], ref['source'])}: {_safe(ref['ref'])}")
-    lines += ['', f"Pages read: {len(record.get('pages') or [])}. The evidence record was not committed; "
-              f"`python -m app.scout.admission collect {result['shop_id']} {record['origin']} --name ... "
-              "--provenance ...` rebuilds it.", '',
-              'Any team member may approve (an entry in `config/shop-admission/approved.json` for the waivable '
-              'checks, then the on-trial PR) or reject (close this issue). Robots, platform, duplicate, blocked '
-              'and evaluation checks cannot be waived.']
+    lines += ['', f"Pages read: {len(record.get('pages') or [])}. The evidence record is in the shop directory "
+              f"database (`catalog.shop_admissions`, shop `{result['shop_id']}`, #556).", '',
+              'Any team member decides with the **Shop decision** workflow and this issue number: `approve` with the '
+              'waivable checks it waives (the contract is re-run in code; the shop goes on trial), `reject`, or '
+              '`block`. Robots, platform, duplicate, blocked and evaluation checks cannot be waived.']
     return title, '\n'.join(lines)
 
 
@@ -775,36 +773,17 @@ class GitHub:
     def open_issue(self, title: str, body: str) -> str:
         return self._gh('issue', 'create', '--title', title, '--body', body, '--label', 'shop-review').strip()
 
-    def open_pr(self, branch: str, title: str, body: str, paths: list[str]) -> str:
-        def git(*args):
-            return self.run(['git', *args], check=True, capture_output=True, text=True).stdout
-        git('switch', '-c', branch)
-        git('add', '--', *paths)
-        git('commit', '-m', title)
-        git('push', '-u', 'origin', branch)
-        return self._gh('pr', 'create', '--base', 'main', '--head', branch, '--title', title, '--body', body).strip()
-
-
-def publish(rnd: Round, github: GitHub, *, max_issues: int = MAX_ISSUES) -> dict:
-    out = dict(pr=None, issues=[], not_opened=[])
-    passed = write_proposals(rnd)
-    if passed:
-        lines = [f"Shops found by the weekly discovery agent (#434) on {rnd.today} that passed the admission "
-                 "contract. Each is added with `\"trial\": true`; the `shop-admission` check re-runs the contract "
-                 "and re-reads the quoted pages.", '']
-        for r in rnd.results:
-            if r['outcome'] == 'passed':
-                lines.append(f"- `{r['shop_id']}` {r['record']['origin']} (found by "
-                             f"{', '.join(SOURCE_LABELS.get(s, s) for s in r['candidate'].sources)})")
-        lines += ['', 'Next, per shop: first full read and `first-read`; when it passes, '
-                  'a PR sets `"trial": false`. Refs #434.']
-        paths = ['config/scout-shops.json'] + [f'config/shop-admission/{sid}.json' for sid in passed]
+def publish(rnd: Round, github: GitHub, *, writer=None, max_issues: int = MAX_ISSUES) -> dict:
+    """Record the round in the shop directory database (#556), then open the shop-review issues."""
+    out = dict(directory=None, issues=[], not_opened=[])
+    if any(r['outcome'] in ('passed', 'failed', 'review') for r in rnd.results):
         try:
-            out['pr'] = github.open_pr(f'shops/434-discovery-{rnd.today}',
-                                       f'Add {len(passed)} discovered shop(s) on trial (#434)', '\n'.join(lines),
-                                       paths)
-        except Exception as exc:  # noqa: BLE001 - the files stay in the working tree for a manual PR
-            out['pr_error'] = type(exc).__name__
+            if writer is None:
+                from app.scout.shop_store import Writer
+                writer = Writer.from_env()
+            out['directory'] = write_directory(rnd, writer)
+        except Exception as exc:  # noqa: BLE001 - reported; the issues below still open
+            out['directory_error'] = f'{type(exc).__name__}: {str(exc)[:200]}'
     for r in [r for r in rnd.results if r['outcome'] in ('failed', 'review')]:
         if len(out['issues']) >= max_issues or out.get('issue_error'):
             out['not_opened'].append(r['candidate'].host)

@@ -21,6 +21,9 @@ RUN useradd --create-home techscout \
     && chmod 700 /var/lib/techscout/evidence
 USER techscout
 ENV EVIDENCE_DIR=/var/lib/techscout/evidence
+# The shop directory is the catalogue database (#556): the demo and the server read jobs write it to
+# var/shop-directory (the mounted, writable /srv/techscout/var) with their TECHSCOUT_CATALOG_URL login.
+ENV TECHSCOUT_SHOPS_SOURCE=database
 
 EXPOSE 8000
 CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]

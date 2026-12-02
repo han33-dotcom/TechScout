@@ -24,10 +24,10 @@ anything secret. ``decide`` re-derives every check from that record: a quote cou
 check's pattern, and the stored verdict is never trusted. Shop pages are data: they are matched against fixed
 patterns, so no text on a page can change the contract or the decision.
 
-``ci`` is the CI check: for every shop a pull request adds to the registry, or turns back on after it was
-disabled, it requires a passing evidence
-record, ``"trial": true``, and (with ``--live``) that every quote still occurs on the page it came from. A shop
-whose ``trial`` flag is turned off needs a passing first full read in its record.
+The directory and the evidence records live in the catalogue database (#556, ``app/scout/shop_store.py``);
+the workflows that decide (discovery, shop trial, shop decision) record every result there, so no pull request
+changes shop data. ``guard`` is the ``shop-admission`` CI check: it fails a pull request that adds or edits
+the old directory files. ``ci_check`` still re-derives the verdict of a registry change from its records.
 
 The same-day trial: ``first-read`` checks the shop's first full catalogue file; a clean first read takes the
 shop off trial. There is no separate live spot-check (decided 1 Dec 2026, #310): the scout never shows a buyer
@@ -39,7 +39,7 @@ trial shops past ``TRIAL_MAX_DAYS``.
 
     python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT
     python -m app.scout.admission decide <shop_id> [...]
-    python -m app.scout.admission ci --base <git-ref> [--live]
+    python -m app.scout.admission guard --base <git-ref>
     python -m app.scout.admission first-read <shop_id> --report <refresh-report.jsonl> [--catalog DIR]
     python -m app.scout.admission review-issue <shop_id> [...] [--open]
     python -m app.scout.admission recheck [<shop_id> ...] [--out DIR]
@@ -180,7 +180,7 @@ READABLE = ('shopify', 'woocommerce', 'html')
 # own_stock stays waivable for now: #402 part 7 (curated marketplaces) is deferred until after 5 December and
 # settles it together with the AGENTS.md wording.
 WAIVABLE = frozenset({'lebanese', 'currency', 'delivery', 'products', 'own_stock'})
-# Team logins that may approve a shop-review exception in approved.json.
+# Team logins that may decide on a shop-review issue (the Shop decision workflow, #556).
 TEAM_LOGINS = frozenset({'han33-dotcom', 'Ahmad860187', 'MohamadNasrallah'})
 REPO = 'han33-dotcom/TechScout'
 # A trial shop should finish its first read the same day; one still on trial this many days after its
@@ -1517,10 +1517,10 @@ def review_issue(record: dict, verdict: dict) -> tuple[str, str]:
     for name, check in verdict['checks'].items():
         lines.append(f"| `{name}` | {check['state']} | {_safe(check['reason'])} |")
     lines += ['', f"Provenance: {_safe(record.get('provenance', ''))}. Pages read: {len(record.get('pages') or [])}.",
-              f"Rebuild the record with `python -m app.scout.admission collect {record.get('shop_id')} "
-              f"{record.get('origin')} --name ... --provenance ...`.", '',
-              'Any team member may approve (an entry in `config/shop-admission/approved.json` naming this issue, '
-              'the approver and the waived checks, then the on-trial PR) or reject (close this issue). Waivable: '
+              f"The evidence record is in the shop directory database (`catalog.shop_admissions`, shop "
+              f"`{record.get('shop_id')}`, #556).", '',
+              'Any team member decides with the **Shop decision** workflow and this issue number: `approve` with '
+              'the checks it waives (the contract is re-run in code), `reject`, or `block`. Waivable: '
               + ', '.join(f'`{c}`' for c in sorted(WAIVABLE)) + '. Robots, platform, duplicate, blocked and '
               'evaluation checks cannot be waived.']
     return title, '\n'.join(lines)
@@ -1601,9 +1601,21 @@ def recheck_candidates(registry: list[dict], folder: Path = EVIDENCE_DIR) -> lis
 
 # ---- command line ------------------------------------------------------------------------------------
 USAGE = ('usage: python -m app.scout.admission collect <shop_id> <origin> --name NAME --provenance TEXT '
-    '[--provenance-url URL] | decide <shop_id> ... | ci --base REF [--live] | '
+    '[--provenance-url URL] | decide <shop_id> ... | guard --base REF | '
     'first-read <shop_id> --report FILE [--catalog DIR] | '
     'review-issue <shop_id> ... [--open] | recheck [<shop_id> ...] [--out DIR] | trials')
+
+
+def directory_changes(name_status: str) -> list[str]:
+    """The old directory files a PR adds, edits or renames to (``git diff --name-status`` lines); a deletion
+    is allowed (#556)."""
+    out = []
+    for line in name_status.splitlines():
+        parts = line.split('\t')
+        if len(parts) < 2 or parts[0].startswith('D'):
+            continue
+        out.append(parts[-1])
+    return out
 
 
 def _opt(args: list[str], flag: str, default=None):
@@ -1668,47 +1680,24 @@ def main(argv: list[str]) -> int:
                        known_phones={k: v for k, v in phones.items() if k != sid})
             print(json.dumps(dict(shop_id=sid, **d), ensure_ascii=False))
         return 0
-    if cmd == 'ci':
-        base, live = _opt(args, '--base'), '--live' in args
-        if not base:
-            print(USAGE, file=sys.stderr)
-            return 2
-        before, after = registry_at(base), load_registry()
-        shop_dir.load(REGISTRY_PATH)     # the registry itself must still load
-        web = SafeWeb(min_interval_s=2.0, per_host_cap=60, run_cap=1000, max_bytes=COLLECT_MAX_BYTES) if live else None
-        import os
-        github = GitHubIssues(os.environ.get('GITHUB_REPOSITORY') or REPO)
-        server_reverify = None
-        if live and blocked_additions(before, after):
-            # #532: re-read on the demo server by admission-server.yml, run from main; this job holds no token.
-            from app.scout import server_reads
-            import os as _os
-            head = _os.environ.get('ADMISSION_HEAD_SHA') or subprocess.run(
-                ['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-            base_sha = base if re.fullmatch(r'[0-9a-f]{40}', base or '') else ''
-
-            def gh(*a):
-                return subprocess.run(['gh', *a], cwd=ROOT, check=True, capture_output=True, text=True,
-                                      encoding='utf-8').stdout
-            server_reverify = server_reads.MainSideCheck(head, base_sha, gh=gh, repo=_os.environ.get(
-                'GITHUB_REPOSITORY') or REPO)
-        problems = ci_check(before, after, blocked=load_blocked(), eval_text=evaluation_text(), web=web,
-                            approved=load_approved(), github=github, server_reverify=server_reverify)
-        added = sorted({s['shop_id'] for s in after} - {s['shop_id'] for s in before})
-        print(f'admission check: {len(added)} shop(s) added ({", ".join(added) or "none"}); '
-              f'{len(problems)} problem(s)')
-        for p in expired_trials(after):
-            print(f'::warning::{p}')
-        for p in problems:
-            print(f'::error::{p}')
-        return 1 if problems else 0
-    if cmd == 'blocked-additions':
+    if cmd == 'guard':
+        # #556: the shop directory lives in the catalogue database. A PR may not add or change the old
+        # directory files; deleting them (the last step of #556) is allowed.
         base = _opt(args, '--base')
         if not base:
             print(USAGE, file=sys.stderr)
             return 2
-        print('true' if blocked_additions(registry_at(base), load_registry()) else 'false')
-        return 0
+        out = subprocess.run(['git', 'diff', '--name-status', f'{base}...HEAD', '--', 'config/scout-shops.json',
+                              'config/shop-admission'], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
+        if out.returncode != 0:
+            print(f'shop-admission guard: git diff failed: {out.stderr.strip()[:300]}', file=sys.stderr)
+            return 2
+        changed = directory_changes(out.stdout)
+        for path in changed:
+            print(f'::error file={path}::the shop directory lives in the catalogue database (#556): change shops '
+                  'with the Shop trial, Shop discovery or Shop decision workflows, not in a pull request')
+        print(f'shop-admission guard: {len(changed)} directory file(s) added or changed')
+        return 1 if changed else 0
     if cmd == 'trials':
         expired = expired_trials(load_registry())
         for p in expired:

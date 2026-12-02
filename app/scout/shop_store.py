@@ -576,6 +576,41 @@ class ShopDirectory:
         return problems
 
 
+class Writer:
+    """What a workflow writes: shop moves, field changes and admission records, as one actor at one commit.
+    Workflows build it with ``from_env`` (the shop_writer login, ``workflow:<name>#<run id>``, GITHUB_SHA)."""
+
+    def __init__(self, directory: ShopDirectory, *, actor: str, source_commit: str | None = None):
+        self.directory, self.actor, self.source_commit = directory, actor, source_commit
+
+    @classmethod
+    def from_env(cls, environ=os.environ) -> 'Writer':
+        actor = workflow_actor(environ)
+        if not actor:
+            raise DirectoryError('shop directory writes run in GitHub Actions (workflow:<name>#<run id>)')
+        return cls(ShopDirectory.from_env(write=True, environ=environ), actor=actor,
+                   source_commit=environ.get('GITHUB_SHA') or None)
+
+    def record(self, shop_id: str, record: dict, *, kind: str) -> int | None:
+        return self.directory.record_admission(shop_id, record, kind=kind, actor=self.actor,
+                                               source_commit=self.source_commit)
+
+    def move(self, shop_id: str, to_status: str | None, reason: str, *, fields: dict | None = None,
+             evidence_ref: str | None = None) -> dict | None:
+        return self.directory.apply(shop_id, to_status=to_status, fields=fields, reason=reason, actor=self.actor,
+                                    evidence_ref=evidence_ref, source_commit=self.source_commit)
+
+    def add_provenance(self, key: str, description: str) -> bool:
+        with self.directory.engine.begin() as db:
+            if db.execute(select(PROVENANCE.c.key).where(PROVENANCE.c.key == key)).first():
+                return False
+            db.execute(PROVENANCE.insert().values(key=key, description=description))
+        return True
+
+    def close(self) -> None:
+        self.directory.engine.dispose()
+
+
 def dumps_directory(doc: dict) -> str:
     """The directory as text in the file's layout: one shop per line."""
     head = {k: v for k, v in doc.items() if k != 'shops'}
