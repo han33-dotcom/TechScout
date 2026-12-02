@@ -158,10 +158,10 @@ below against real scout output built from synthetic shops.
 | The summary quotes no unverified amount | no `warnings` entry containing "not verified" | No "Note: The model summary mentioned amounts that were not verified" |
 | The first offer is a best match | `offers[0].tier == "best"` | First card under "Best matches" |
 | It passed every code check | `offers[0].complete == true` | "Fully checked" badge |
-| Exact variant | `offers[0].identity == "exact"` | "Exact match" badge |
-| In stock online, read this run | `offers[0].in_stock == true` | "In stock online" badge |
+| Exact variant | `offers[0].identity == "exact"` | "Exact match" on the card |
+| In stock online, read this run | `offers[0].in_stock == true` | "In stock" on the card |
 | Price read, in USD | `offers[0].price` not null, `offers[0].currency == "USD"` | Price on the card, "listed price, before VAT and delivery" |
-| New, stated by the shop | `offers[0].condition == "new"` | "New (stated by shop)" badge |
+| New, stated by the shop | `offers[0].condition == "new"` | "New" on the card, only when the shop states it |
 | Nothing left to confirm | `offers[0].gaps == []` | No "not confirmed" list on the card |
 | Reviewed Lebanese seller | `offers[0].seller_basis` contains "Lebanese shop in the reviewed directory" | Seller line under the card |
 | Corroborated by a second shop | at least two distinct `shop_id` among `best`-tier offers with a price | Two or more cards under "Best matches" |

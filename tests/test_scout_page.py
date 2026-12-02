@@ -24,6 +24,7 @@ class El{constructor(tag){this.tag=tag;this.kids=[];this.attrs={};this.dataset={
  setAttribute(k,v){this.attrs[k]=v} getAttribute(k){return this.attrs[k]} removeAttribute(k){delete this.attrs[k]}
  hasAttribute(k){return k in this.attrs} addEventListener(k,f){this.handlers[k]=f} focus(){} closest(){return this}
  click(){if(this.handlers.click)this.handlers.click({target:this})} querySelector(){return new El('use')}
+ get content(){return {cloneNode:()=>new El('svg')}}
  find(cls){return (this.className.split(' ').includes(cls)?[this]:[]).concat(...this.kids.map(k=>k.find?k.find(cls):[]))}}
 const ids={};for(const m of PAGE.matchAll(/<(\w+)([^>]*?) id="([\w-]+)"([^>]*)>/g)){const e=new El(m[1]);e.hidden=/ hidden\b/.test(m[2]+m[4]);ids[m[3]]=e}
 globalThis.document={getElementById:i=>{if(!ids[i])throw new Error('no element '+i);return ids[i]},createElement:t=>new El(t),
@@ -71,7 +72,7 @@ class AnswerTests(unittest.TestCase):
         got = self.text(result(offers=[offer()], warnings=['The model summary mentioned amounts that were not verified: $9']))
         self.assertEqual(got['cards'], 1)
         for shown in ('Best matches', 'Alpha Shop', 'USD 100.00', 'listed price, before VAT and delivery',
-                      'New (stated by shop)', 'Exact match', 'In stock online', 'Open at Alpha Shop'):
+                      'In stock|New|Exact match', 'Open at Alpha Shop'):
             self.assertIn(shown, got['text'])
         for gone in ('SUMMARY', 'model', '0.01', 'scout-1', 'Fully checked', 'reviewed', '2026-12-01', 'shopify_catalog'):
             self.assertNotIn(gone, got['text'])
@@ -80,16 +81,24 @@ class AnswerTests(unittest.TestCase):
         got = self.text(result(offers=[offer(condition='unknown', gaps=['new condition is not stated by the shop',
                                                                        'not confirmed: 5G'])]))['text']
         self.assertIn('Condition not stated', got)
-        self.assertNotIn('New (stated', got)
+        self.assertNotIn('|New', got)
         self.assertNotIn('new condition is not stated', got)
         self.assertIn('not confirmed: 5G', got)
+
+    def test_only_cautions_are_coloured_and_new_needs_the_shops_word(self):
+        self.assertIn('In stock|Used|Exact match', self.text(result(offers=[offer(condition='used')]))['text'])
+        self.assertIn('Open box', self.text(result(offers=[offer(condition='open_box')]))['text'])
+        kinds = node("const c=card(%s);console.log(JSON.stringify([c.find('caution').map(k=>k.textContent),"
+                     "c.find('stop').map(k=>k.textContent)]))" % json.dumps(offer(condition='unknown', in_stock=False)))
+        self.assertEqual(kinds, [['Condition not stated'], ['Out of stock']])
+        self.assertEqual(node("console.log(JSON.stringify(card(%s).find('caution').length))" % json.dumps(offer())), 0)
 
     def test_at_most_three_close_alternatives_in_the_servers_order(self):
         got = self.text(result(offers=[offer('alternative', shop=f'Shop{i}') for i in range(6)]))
         self.assertEqual(got['cards'], 3)
         self.assertEqual(re.findall(r'Open at (Shop\d)', got['text']), ['Shop0', 'Shop1', 'Shop2'])
         self.assertIn('Close alternatives', got['text'])
-        self.assertNotIn('Close alternative|', got['text'])   # no badge under that same heading
+        self.assertNotIn('Similar model', got['text'])   # not said again under that same heading
         self.assertIn("Scout's note, not checked: Looks right.", got['text'])
 
     def test_variant_shows_only_when_the_title_does_not_say_it(self):
@@ -139,14 +148,14 @@ class AnswerTests(unittest.TestCase):
         outside = offer('rejected', outside_directory=True, shop='seller.example', downgrades=['over the stated maximum'])
         got = self.text(result('checked_unavailable', [outside, offer('rejected', shop='Hidden Shop')]))
         self.assertEqual(got['cards'], 1)
-        for shown in ("couldn't find a matching offer", 'Your link: checked and excluded', 'Unreviewed seller',
+        for shown in ("couldn't find a matching offer", 'Your link: checked and excluded', 'Seller not reviewed by TechScout',
                       'over the stated maximum'):
             self.assertIn(shown, got['text'])
         self.assertNotIn('Hidden Shop', got['text'])
         got = self.text(result('checked_unavailable', [offer('rejected', downgrades=['used'])],
                                request=dict(text='Good deal? https://www.alpha.example/p/x/?ref=1')))
         self.assertEqual(got['cards'], 1)
-        self.assertNotIn('Unreviewed seller', got['text'])
+        self.assertNotIn('Seller not reviewed by TechScout', got['text'])
 
     def test_the_buyers_listing_stays_apart_from_the_best_matches(self):
         got = self.text(result(offers=[offer(), offer('buyer_listing', outside_directory=True)]))['text']

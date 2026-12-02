@@ -115,7 +115,7 @@ class FieldsExistTests(unittest.TestCase):
             self.assertIn(f'o.{name}', PAGE, name)
         for name in ('status', 'warnings', 'fallback'):
             self.assertIn(f'r.{name}', PAGE, name)
-        for label in ('Exact match', 'In stock online', 'New (stated by shop)',
+        for label in ('Exact match', "fact('In stock')", "new:['New']",
                       'Condition not stated', 'Best matches'):
             self.assertIn(label, PAGE, label)
 

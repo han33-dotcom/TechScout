@@ -101,11 +101,12 @@ details.progress summary{cursor:pointer;font-weight:600;font-size:13px}
 .card .title{color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
 .price{font-size:21px;letter-spacing:-1px;font-weight:700}
 .basis{font-size:11px;color:var(--muted)}
-.badges{margin:8px 0 0;display:flex;gap:6px;flex-wrap:wrap}
-.b{font-size:11px;border-radius:99px;padding:2px 9px;border:1px solid var(--border);background:var(--side)}
-.b.ok{background:var(--success-bg);color:var(--success-text);border-color:var(--success-border)}
-.b.warn{background:var(--warning-bg);color:var(--warning-text);border-color:var(--warning-bg)}
-.b.bad{background:var(--error-bg);color:var(--error-text);border-color:var(--error-border)}
+.facts{margin-top:8px;color:var(--muted);font-size:13px}
+.facts span+span::before{content:"·";margin:0 7px;color:var(--muted);font-weight:400}
+.caution{color:var(--warning-text);font-weight:600}
+.stop{color:var(--error-text);font-weight:600}
+.seller-note{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px}
+.seller-note svg{flex:none;width:15px;height:15px}
 ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 .meta{font-size:11px;color:var(--muted);margin-top:8px}
 .view{display:block;margin-top:8px;padding:9px;border-radius:8px;background:var(--side);color:var(--text);text-align:center;text-decoration:none;font-weight:600;font-size:13px}
@@ -146,6 +147,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></symbol>
 </defs></svg>
+<template id="warn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20Zm0 7v4m0 3v.01"/></svg></template>
 <a class="skip-link" href="#content">Skip to content</a>
 <div class="frame"><div class="app" id="app">
 <aside class="side" id="sidebar" aria-label="TechScout sidebar">
@@ -211,7 +213,8 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined&&text!==null)e.textContent=String(text);return e}
 function link(url,label){if(!/^https:\/\//.test(url||''))return el('span','',label);const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
-function badge(text,kind){return el('span','b '+kind,text)}
+function fact(text,kind){return el('span',kind||'',text)}
+const CONDITIONS={new:['New'],unknown:['Condition not stated','caution'],used:['Used','caution'],refurbished:['Refurbished','caution'],open_box:['Open box','caution']};
 const STAGES={plan:'Read the request',search:'Searched the shops',choose:'Chose listings to open',open:'Opened listings',verify:'Checked listings',review:'Reviewed the checked offers',second_round:'Searching again'};
 const NEW_PLACEHOLDER='Start a new search...';
 const MAX_ALTERNATIVES=3,MAX_RECENT=10;
@@ -338,11 +341,10 @@ function showVariant(o){const v=(o.variant||'').trim();return v&&v!=='Default Ti
 function card(o){const c=el('article','card'),info=el('div','info'),buy=el('div','buy');c.appendChild(info);c.appendChild(buy);
  info.appendChild(el('div','shop',o.shop));info.appendChild(el('div','title',o.title+(showVariant(o)?' - '+o.variant:'')));
  buy.appendChild(el('div','price',o.price?(o.currency||'')+' '+o.price:'No price'));buy.appendChild(el('div','basis',o.price?'listed price, before VAT and delivery':'the shop shows no price'));
- const bs=el('div','badges');
- if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'));
- bs.appendChild(badge(o.in_stock===true?'In stock online':o.in_stock===false?'Out of stock':'Stock not published',o.in_stock===true?'ok':o.in_stock===false?'bad':'warn'));
- bs.appendChild(badge(o.condition==='new'?'New (stated by shop)':o.condition==='unknown'?'Condition not stated':o.condition,o.condition==='new'?'ok':o.condition==='unknown'?'warn':'bad'));
- if(!(o.tier==='alternative'&&o.identity==='near'))bs.appendChild(badge(o.identity==='exact'?'Exact match':o.identity==='near'?'Close alternative':'Different product',o.identity==='exact'?'ok':'warn'));info.appendChild(bs);
+ const f=el('div','facts');f.appendChild(o.in_stock===true?fact('In stock'):o.in_stock===false?fact('Out of stock','stop'):fact('Stock not published','caution'));
+ f.appendChild(fact(...(CONDITIONS[o.condition]||[o.condition,'caution'])));
+ if(!(o.tier==='alternative'&&o.identity==='near'))f.appendChild(o.identity==='exact'?fact('Exact match'):o.identity==='near'?fact('Similar model'):fact('Different product','caution'));info.appendChild(f);
+ if(o.outside_directory){const w=el('div','seller-note caution');w.appendChild($('warn-icon').content.cloneNode(true));w.appendChild(el('span','','Seller not reviewed by TechScout'));info.appendChild(w)}
  if(o.identity_reason&&o.identity!=='exact')info.appendChild(el('div','title',"Scout's note, not checked: "+o.identity_reason));
  const gaps=(o.gaps||[]).filter(g=>!(o.condition==='unknown'&&g==='new condition is not stated by the shop'));
  if(gaps.length){const ul=el('ul','gaps');for(const g of gaps)ul.appendChild(el('li','',g));info.appendChild(ul)}

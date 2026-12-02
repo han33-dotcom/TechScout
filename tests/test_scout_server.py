@@ -255,7 +255,7 @@ class DemoPageTests(unittest.TestCase):
     def test_a_buyer_link_from_an_outside_seller_is_its_own_group_on_the_page(self):
         """#438: design C with the seller of the buyer's link admitted (as #368 will admit it). The run the page
         receives keeps the directory seller as the best match and the link as a flagged buyer_listing card, and
-        the page draws that tier under its own heading with an "Unreviewed seller" badge, never under "Best
+        the page draws that tier under its own heading with "Seller not reviewed by TechScout", never under "Best
         matches"."""
         from unittest import mock
         from tests.test_security_threats import ALPHA as SEC_ALPHA, BETA as SEC_BETA, SELLER_PAGE, Harness, team_provider
@@ -280,7 +280,7 @@ class DemoPageTests(unittest.TestCase):
         self.assertIn("['buyer_listing','Your link: a seller TechScout has not reviewed']", groups)
         self.assertLess(groups.index("'buyer_listing'"), groups.index("'rejected'"))
         self.assertGreater(groups.index("'buyer_listing'"), groups.index("'best'"))
-        self.assertIn("if(o.outside_directory)bs.appendChild(badge('Unreviewed seller','bad'))", page)
+        self.assertIn('Seller not reviewed by TechScout', page)
         self.assertIn('Not a recommendation. This seller is outside the shop directory', page)
 
     def test_offers_list_shows_past_readings_from_saved_runs_once_each(self):
