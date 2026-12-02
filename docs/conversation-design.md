@@ -1,0 +1,436 @@
+# Scout as a conversation: feasibility and design (#579)
+
+**Approved by Hasan on 2 Dec 2026, with all five recommendations.** Not built yet. Checked against main `adb58f8`. No product code was written and no paid model or
+shop was called. **Measured** means from recorded runs, or from running today's code offline. **Estimated** is calculated
+from measurements. **Unknown** has no data.
+
+## In plain words
+
+You can have the flow you described: say what you want, answer questions, see options, react, and carry on until you are
+happy. The shop reading, the fact checker and the model stay. What is missing is a memory around them.
+
+Scout would keep a short list of what you asked for ("laptop, max $1,000, new only, for video editing, not the ThinkPad").
+Code guards the list: a change counts only if you said it or clicked it. Every time Scout offers something, it reads that
+shop page again first.
+
+**Verdict: feasible with named changes.**
+
+1. Scout asks about broad requests first. Today "I want a laptop under $1000" goes **straight to a search**: the tested
+   version is told never to ask once it has a use or a budget.
+2. A new step reads each message and keeps the list.
+3. The checker takes the maximum price and the used-item permission from the list. Today it reads all messages joined
+   together, and gets it wrong: after "under $1000" then "actually under $500", it still enforces $1,000 (measured).
+4. Conversations are saved on the AWS server's disk, and quick replies don't wait behind someone else's search.
+
+**What will feel different from ChatGPT**
+
+- Questions and simple replies take about 6–12 s, comparisons 15–25 s, new searches 40–60 s because shops are being read
+  (estimated). A bad shop day can reach almost two minutes.
+- Replies appear whole, not word by word. Progress lines show what Scout is doing.
+- Prices can change, and offers can go, during the chat, because pages are re-read.
+- One question at a time, five product categories, no unrelated chat.
+- When the model says something the checker cannot support, a plainer code-written reply replaces it.
+- It remembers within a conversation, not between conversations (there are no accounts).
+
+### Decisions (all approved by Hasan, 2 Dec 2026)
+
+| # | Decision | Approved | Alternative rejected |
+|---|---|---|---|
+| 1 | Ask first on broad requests? | **Yes.** At most two questions before the first options, and "Just show me options" always works. Exact models and links are searched at once. | Always search first. It keeps the tested behavior but isn't what you described. |
+| 2 | Build all of it? | **Yes, behind a switch that stays off until the tests pass.** Estimated 7.5–9 working days for one writer; perhaps 5–6 calendar days with parallel work. **Unlikely to be finished and tested by Sat 5 Dec.** If that date is fixed, the honest choice is not to build it. | Switching on a half: options that ignore reactions. |
+| 3 | Paid tests? | **Yes in principle,** about $6–9, hard stop $12. Your yes is still needed in the session that runs them. | None. Then we can't say follow-ups work, above all in Arabic and Arabizi. |
+| 4 | Limits | **30 messages, 8 searches and $1.50 per conversation; $5 a day for the page.** | No limits: one open tab could use up the key. |
+| 5 | Who can continue a conversation? | **Only the browser that started it.** Everyone with the passcode can read it in the shared Recent list, as today. | Anyone: graders could change each other's requests. |
+
+Approval covers the technical choices below. Paid runs still need Hasan's yes in the session that runs them.
+
+---
+
+# Part 1: Feasibility
+
+## What exists and what changes
+
+| Need | Today | Verdict |
+|---|---|---|
+| Tool loop, shop reads, catalogue search | `ScoutAgent.run`: one run, with its own `Evidence` | **Reuse:** one buyer message that needs shops is one run |
+| Fact checks | `check_offers`, `unsupported_claims`, `unsupported_amounts` | **Reuse, new inputs:** they read the ceiling and used opt-in from `request['text']` |
+| Questions | `status: clarify`, free text; forbidden when a use *or* budget is stated | **Change** on the page |
+| Follow-ups | `follows` after clarify only; joins buyer messages; refuses short replies | **Replace** |
+| Reactions, "the second one" | none | **New** |
+| Persistence | `runs` dict in memory; finished run JSON on disk | **New** file per conversation, same disk |
+| Several users | one worker; a second search gets 429 | **Change** |
+
+### What a conversation would hit in today's code (all measured offline)
+
+| Buyer words | Today | Meaning for the design |
+|---|---|---|
+| "under $1000", then "actually under $500" | ceiling 1000 (first wins) | A later ceiling is ignored, also in today's clarify follow-up |
+| "make it $500 instead", "khalliha 600$", "can go to $1200" | no ceiling | Follow-ups need context |
+| "the price is under $500 for the second one?" | ceiling 500 | A question is taken as a constraint |
+| "used is fine", then "no only new" | used accepted | Opt-in cannot be withdrawn |
+| "ma baddi mosta3mal", "bala mosta3mal", "ما بدي مستعمل" ("I don't want used") | **used accepted** | Wrong even in one message: a live bug, worth fixing whatever is decided here |
+| "I have a used laptop, want a new one" | **used accepted** | Same bug |
+| "iPhone 16 128GB", then "actually 256GB" | the right 256 GB listing conflicts with 128 GB | Replaced specs must leave the text |
+| "eh", "el tene", "baddi arkhas", "tayeb" | detected as English | Language must carry over |
+| "will it run games on my tv?" | turn refused as a TV request | Scope of a follow-up needs its subject |
+
+## Time
+
+From the 40 recorded design A runs of #289 (Sol 6.2, medium effort; only timing, cost and size fields were used).
+
+| Measured | Median | p90 / max |
+|---|---|---|
+| Whole search | 41.7 s | 55.8 / 62.3 s |
+| First model call (reads the request and plans) | 6.1 s | 6.9 s |
+| Run that only asks (3 runs) | 6.8 s | – |
+| Call that writes the answer | 17.0 s | 20.5 s |
+| `search` tool / `open` one product | 2.7 s / 0.9 s | p90 5.8 / 3.0 s; max 12.5 / 10.3 s |
+
+With buyer links and more live shop reads (#368, 7 runs): median **86 s**, worst 107 s. One hosted run: 17 s.
+
+| Turn (estimated) | Steps | Time |
+|---|---|---|
+| Ask, acknowledge | reader | 5–8 s |
+| Refine shown options | reader, re-read up to 3 pages, code reply | 7–12 s |
+| Compare, explain, choose | reader, re-read, short writing call | 15–25 s |
+| New search | reader, then the tool loop | 47 s median, 60 s p90, up to about 110 s |
+
+Chat pace is realistic for perhaps half of turns (estimated mix) and **not** for searches. The catalogue can supply leads
+and shape a question, but cannot answer a price or stock question: its rows aren't evidence read in the current run.
+
+## Cost and context
+
+| Turn | Cost | Basis |
+|---|---|---|
+| Ask only | $0.0044 | measured, 3 runs |
+| Reader, or refine by code | $0.005–0.010 | estimated: 2–4k tokens in, about 200 out |
+| Compare / explain | $0.03–0.04 | estimated: 8–10k in, about 600 out |
+| Search | $0.083 median, $0.090 mean, $0.217 max | measured |
+
+A typical conversation of 8 messages (2 asks, 2 searches, 2 refines, 2 comparisons) costs about **$0.30**; 30 messages with
+8 searches, about $1.20. A timed-out call keeps its $0.29 reservation, which counts toward the limits.
+
+The ledger gives **each buyer job** $1, 40 paid calls and 120 s (research: first 90 s and $0.75), and the project $500.
+One job per message fits with no ledger change. One job per conversation does not. The project's remaining money and the
+key's real credit are **unknown** here; the docs suggest a $10 key limit, so $5 a day is a guard, not a promise.
+
+Context does not grow with the chat: the reader gets the list, the last 6 messages and at most 12 earlier offers (8 KB
+cap); a search gets at most 6 KB of it. A search's own pages are trimmed as today. Nothing else carries over.
+
+## Model ability
+
+- **Measured:** Arabic or Arabizi first messages, 7 of 8 passes (4 requests × designs A and C, #289). Vague requests that
+  must be asked about, 4 of 4 (2 requests × both designs).
+- **Unknown:** follow-ups, "the second one", likes and rejections, changes of mind, short Arabizi replies. No recorded run
+  covers them. Code resolves ordinals and clicks, so the model guesses less. Test A (about $1) must pass before switch-on.
+
+## Evidence, constraints and server
+
+- **Evidence rule: compatible if one buyer message = one current run.** The chat remembers what was *said*; it never
+  proves what is *true*. Re-reading up to 3 pages adds about 1–4 s (over 10 s at worst).
+- **Hard constraints can stay enforced in code.** Code can prove that the buyer said "$500" and filter every offer by it.
+  Whether "make it 500" is a maximum is still understanding, so unclear cases are asked, and the list is visible.
+- **Server:** 2 GB box, page container capped at 1.5 GB, idle 740 MB (measured 1 Dec). Two searches at once are
+  **unmeasured**, so searches stay one at a time. Quick turns should fit (estimated). A run record is 65 KB (median), so a
+  conversation stays under about 1 MB. Night reads (22:00–06:00 Beirut) start only with 450 MB free, so a busy page can
+  delay them, and a read in progress can slow a search. A deploy or restart ends the turn in progress.
+- **Abuse:** one shared passcode, no accounts. Limits, one turn at a time per conversation, the daily cap and the continue
+  key are needed. Shop titles in context remain data; the reader never sees page text.
+
+## Evaluation: what the existing results still mean
+
+`eval/run_scout.py` and the command line keep calling `ScoutAgent` as today; an offline test proves the first-search prompt
+and input are byte-identical. On the page, a first message that goes to search passes the buyer's exact words to that same
+path, so the results still describe that **search**. They don't describe the page's decision to ask first, or any later
+turn: those are new and untested. (Main already differs from the locked #289 version through later fixes.) No lock is active.
+
+| Test | Size | Cost (est.) | Pass rule, fixed before running |
+|---|---|---|---|
+| Offline | synthetic shops, scripted model | $0 | all pass |
+| A. Reader only, no shops | 120 new messages: 40 English, 40 Arabic, 40 Arabizi | $0.7–1.2 | **zero** wrongly loosened ceilings, used opt-ins or returned rejections; intent and references right at least 90% overall, 85% in each language |
+| B. Whole conversations, live | 12 new scripts × about 6 turns | $3–5 | zero unsupported price, stock or condition shown; zero lost hard constraints; 10 of 12 end with suitable options or a correct "nothing found" |
+| C. First search on the page | D01–D08, directly and through the page | about $1.5 | same request text and configuration; differences reported, no claim of equal results |
+| Failed cases re-run after a fix | allowance | up to $1.5 | first results stay reported |
+
+Scripts are new or built from development requests D01–D08, written before any tuning, and half are kept unseen until the
+end. Someone other than the prompt writer grades. The evaluation sets and expectations are not used. Without the live
+tests, the report must say "works in offline tests; live follow-up quality not measured".
+
+## Risks
+
+| Risk | Response |
+|---|---|
+| A follow-up is misread | visible removable chips; code checks; unclear changes are asked |
+| Feels slow | quick turns have their own lane; progress; Stop |
+| More shop requests | re-read only what is shown; 220 a turn as today, 600 a conversation |
+| Collides with the shop list (#556, #575) or the page redesign | separate files; no shop-list file is touched |
+| Breaks the demo | `TECHSCOUT_CONVERSATION=off` keeps today's page |
+| Too late for the report and demo (#394–#396) | decision 2 |
+
+---
+
+# Part 2: Design
+
+## 1. Turns
+
+**Chosen:** a separate **reader** (one small model call, strict output) before every typed message. Clicks skip it. It
+returns the intent, proposed list changes each with the buyer's exact quote, the offers referred to, and at most one
+question. It states no facts. **Rejected:** one ever-growing agent chat (mixes old facts with evidence and changes the
+tested prompt); keyword rules alone (they fail on the measured phrases).
+
+Code takes the first row that applies:
+
+| # | Situation | Action |
+|---|---|---|
+| 1 | Out of scope, or a delivery/order/payment request | today's code reply; any in-scope part continues below |
+| 2 | Unclear change or reference | **ask** |
+| 3 | First message names an exact model or has a link | **search** with the exact words |
+| 4 | Broad request, use or budget missing, fewer than 2 questions so far, buyer didn't say "just show me" | **ask**: use first, then budget |
+| 5 | No options yet, or "show me options" | **search** |
+| 6 | Rejection, sorting or a stricter limit, and a suitable shown option remains | **refine**: re-read the survivors, code-written reply |
+| 7 | Question about shown offers, comparison, choice | **answer**: re-read those offers, one writing call, same checker |
+| 8 | New need or link, "show others", looser limit, or nothing survives | **search** with the list and exclusions |
+| 9 | "Thanks", "ok" | fixed acknowledgement, no shop read |
+
+The buyer is never forced to state a budget. A later search adds the list and earlier offers to the prompt, as leads and
+labelled "not evidence"; the first-search prompt is unchanged. Products opened but not shown stay as leads too.
+
+## 2. Buyer constraints: the list ("brief")
+
+```json
+{"subject": "laptop", "exact_model": null, "use": ["video editing"],
+ "max_usd": "960", "target_usd": null, "condition": "new_only",
+ "requirements": [{"text": "16GB RAM", "hard": true}], "preferences": ["lighter"],
+ "order": null, "rejected": [{"offer": "o2", "scope": "listing"}], "liked": ["o1"],
+ "chosen": null, "language": "en", "pending": null,
+ "sources": {"max_usd": {"turn": 4, "quote": "Make it $960 instead"}}}
+```
+
+Every field keeps its source. Money is Decimal text; unknown is null, never zero. The text the checker reads is built only
+from **buyer quotes still in force**, so a replaced "128GB" or "$1000" and all of Scout's words stay out. On a direct first
+search it is the exact message, parsed as today.
+
+| Change | Code rule |
+|---|---|
+| Any typed change | the quote must be in **this** buyer message, and any number must be in the quote |
+| First ceiling | "under", "up to", "max" and their Arabic/Arabizi forms are hard; "around" is a preference |
+| New ceiling | a clear new one replaces the old. A bare amount ("make it $960") replaces a hard one and stays hard; with no earlier one it needs a ceiling word or a budget question just asked |
+| Raising or removing | must be explicit in this turn, otherwise ask. "Around 800" never removes a maximum |
+| Code sees a ceiling the reader missed (or the reverse) | ask; keep the stricter one meanwhile |
+| Ceiling in LBP | ask for USD; never converted |
+| Used | new only by default. Opens with explicit acceptance, or "yes" to a used question asked just before. Questions, refusals and "I own a used one" never open it |
+| "No, only new" | closes it at once; offers are filtered again |
+| "Yes" / "no" | matched by code against a fixed English/Arabic/Arabizi list, and only for the one pending question. That question stores the single change it proposes. Used and budget questions are code-written; others may be model-worded but can change only soft preferences |
+| Otherwise | the newest message wins for that field only |
+| Removing a chip | a buyer action; removing the maximum asks "sure?" |
+
+After the first search, a model-suggested `budget_max_usd` cannot set the ceiling. **Rejected:** a rolling summary written
+by the model, or joined message text: code cannot guard either.
+
+## 3. Feedback and references
+
+Shown offers get a stable id (`o1`, `o2`…) and a number on the card. Code resolves "first/second/last" against the latest
+option list, plus card numbers and clicks; the reader resolves descriptions ("the light Lenovo") but only to existing ids.
+Unknown or ambiguous: ask.
+
+- **"Not that one"** rejects that listing and variant. "No ThinkPad E14s" rejects by words that must be in that offer's
+  title; "no Lenovo" rejects the brand. Code filters every later result, whatever the model proposes. Rejected offers
+  return only if the buyer asks or removes the chip.
+- **"Like this but lighter"** keeps the hard needs, saves the offer as a comparison point and adds a preference. "Lighter"
+  is stated only when both weights are quoted from pages read in this turn.
+- **"I'll take it"** re-reads it, shows the final card and the shop link. Nothing is ordered.
+
+**Rejected:** rejecting by title alone. It would hide other variants the buyer may want.
+
+## 4. Evidence
+
+One typed message or card click that shows offers = one run: fresh evidence, one ledger job (reader included, same 120 s).
+Every offer card, price, stock, condition, identity and comparison in the reply cites a page read in that run, opened under
+today's robots and shop rules. A buyer's link may be read once in each turn that needs it. Catalogue rows and earlier pages
+are leads only.
+
+Earlier cards stay in the transcript as "as read at 14:32". If a re-read fails, the reply says so, repeats no price and
+doesn't recommend it. If a new price is over the maximum, code removes it. The claim check gains weight and battery wording;
+Arabic and Arabizi comparisons it cannot check become fact rows with a fixed sentence.
+
+**Rejected:** the whole chat as one run, or a "read within 10 minutes" window. Faster, but both weaken AGENTS.md.
+
+## 5. Language and scope
+
+Arabic letters select Arabic; clear Arabizi or English switches; a short unclear reply keeps the conversation's language.
+Fixed questions and notices exist in all three. Today's scope check applies to every search and to delivery, order and
+payment requests. A question about a shown device ("will it work with my TV?") isn't a TV request: it may read only known
+offers, and code still rejects any offer outside the five categories.
+
+## 6. Persistence, limits and users
+
+**Chosen:** one JSON file per conversation in `var/scout-conversations/` on the server disk, replaced atomically when a
+message is accepted and when a turn ends; random 128-bit id; a separate browser-held key to write (only its hash is stored);
+kept 30 days. **Rejected:** memory (lost) and the Neon databases (they hold the ledger and the catalogue; one server needs no shared store).
+
+A restart marks the turn `interrupted`, keeps the last completed list and offers "Try again". Nothing is rerun or charged
+by itself. A version number (`expects`) stops two tabs overwriting each other.
+
+| Limit | Value |
+|---|---|
+| Message | 1,500 characters |
+| Conversation | 30 buyer messages, 8 searches, 600 shop requests, $1.50 (settled + uncertain) |
+| Page, per UTC day | $5 (settled + uncertain); the ledger stays the final guard |
+| Turn | today's: $1, 40 calls, 120 s, 220 shop requests, 40 per host |
+| Reader / re-read | 12 s, 600 output tokens, one retry / 3 offers, 10 s |
+| At once | one search, two quick turns, five queued, one turn per conversation |
+
+At a limit the conversation stays readable and "Start new" is offered (unless the daily cap is the one reached).
+
+## 7. Failures
+
+| Failure | Buyer sees | List |
+|---|---|---|
+| Reader fails | "I couldn't read that just now. Try again." | unchanged; no guessed search |
+| Reader output fails a check | one question | only the valid changes |
+| Search times out | today's labelled fallback, or a plain failure and Try again | kept |
+| A shop fails or blocks | named; others continue; never bypassed | kept |
+| Re-read fails | "couldn't re-check", not a current option | kept |
+| Nothing matches | what was checked, and one question on what to change | never loosened by Scout |
+| Spending refused | plain limit message | kept, read-only |
+| Restart | interrupted, Try again | last completed |
+| Disk write fails | refused before any paid call; if after, an error and no more turns | no false "saved" |
+
+Stop takes effect between steps. A model call already sent finishes unseen and its cost is booked.
+
+## 8. API and data for the page
+
+| Call | Body | Answer |
+|---|---|---|
+| `POST /api/conversations` | `{text, client_id}` | 202 `{conversation, key, turn}` |
+| `POST /api/conversations/{id}/messages` | `{client_id, expects, text}` or `{client_id, expects, action}` | 202 `{turn}` |
+| `GET /api/conversations/{id}?after=n` | key header, optional | state and new events |
+| `POST /api/conversations/{id}/stop` | `{turn}` | 200 |
+| `GET /api/conversations` | – | Recent list (100) |
+
+Writes send the key in `X-Conversation-Key`. `client_id` makes a resend after a lost reply free. Errors: 403 wrong key,
+404 unknown, 409 another or newer turn (with the current state), 422 invalid, 429 limit or queue full.
+
+```json
+{"id": "…", "version": 4, "status": "idle|queued|running|interrupted|limit", "can_write": true,
+ "messages": [
+  {"turn": 1, "role": "buyer", "text": "…"},
+  {"turn": 1, "role": "scout", "kind": "question|options|answer|notice", "text": "…", "offers": ["o1"],
+   "quick_replies": [{"text": "Studying", "action": {"type": "answer", "question": "q1", "value": "studying"}}],
+   "run_id": "…", "read_at": "…Z"}],
+ "chips": [{"key": "max_usd", "text": "Max $1,000", "removable": true}],
+ "offers": {"o1": {"number": 1, "state": "current|earlier|unchecked|unavailable|rejected", "offer": {}, "read_at": "…Z"}},
+ "progress": {"kind": "reading|rechecking|searching|writing", "queue": 0, "events": []},
+ "limits": {"messages_left": 29, "searches_left": 7, "spend_left_usd": "1.41"}}
+```
+
+Actions: `like`, `reject`, `choose`, `undo_reject`, `remove_chip`, `show_options`, `answer`. Poll every 1 s. `/api/runs` and
+replays stay until the switch is on and stable. **Rejected:** word-by-word streaming. Words would appear before code has
+checked them, and the model adapter doesn't stream.
+
+## 9. Files and the page
+
+| Files | Owner |
+|---|---|
+| `app/scout/agent.py`, `verify.py`, `claims.py`, `conversation.py`, `conversation_reader.py` | Ahmad |
+| `app/scout/server.py`, `conversation_store.py`, deployment files | Mohammad |
+| `app/scout/page.py`, catalogue and shop files, test messages and results, report, `GRADING.md` | Hasan |
+
+Mohammad first moves `PAGE` unchanged from `server.py` into `page.py`; Hasan then redesigns it and builds the chat view on
+made-up data until the API is ready. The page audit's decisions so far fit: one "Recent searches" list, "New search" starts a
+new conversation, Offers and Settings removed.
+
+"Yours" needs no account: the browser keeps each conversation's key in local storage, and the server answers `can_write`
+from it. Another browser, or cleared storage, can read but not continue. The shared Recent list keeps its label.
+
+The mock-up needs: bubbles with cards inside the turn that showed them; stable card numbers; "I like this" / "Not this one";
+one question with quick answers and "Just show me options"; removable chips; an always-open reply box; quick, search and
+queue progress with Stop; earlier, re-check failed, gone and rejected cards; read-only, limit and interrupted states; phone
+and right-to-left.
+
+## 10. Tests (offline, synthetic shops)
+
+- First search byte-identical; the ask/search choice on first messages.
+- Both worked conversations below, list checked after every turn.
+- Ceilings: lower, raise, remove, bare amount, amount in a question, LBP, Arabic digits. Scout's words never enter the list.
+- Used: opt-in, yes, refusal, withdrawal, and every measured failure above.
+- References: ordinals, stale, gone, ambiguous. Rejections: listing, model, brand, undo, absent on every path.
+- Evidence: old observations refused; changed price, stock or variant; failed re-read; off-directory addresses.
+- Language carry-over; delivery and compatibility questions.
+- Restart in every status; corrupt file; resend; two tabs; wrong key; limits; quick turn during a search.
+- Hostile buyer text and shop titles; browser end-to-end at phone and desktop widths.
+
+## 11. Staged plan
+
+Progress, boxes and dependencies are on [#579](https://github.com/han33-dotcom/TechScout/issues/579) and its sub-issues.
+Tests fix who grades: Hasan grades and Ahmad fixes, so the tester did not write the prompts.
+
+| Task | What | Owner | Issue | Depends on |
+|---|---|---|---|---|
+| 0.1 | This design, the contract and decision rows | Hasan | [#579](https://github.com/han33-dotcom/TechScout/issues/579) | approval |
+| 0.2 | Used-refusal bug | Ahmad | [#581](https://github.com/han33-dotcom/TechScout/issues/581) | – |
+| 1.1 | First search stays identical (test) | Ahmad | [#582](https://github.com/han33-dotcom/TechScout/issues/582) | 0.2 |
+| 1.2 | The list and its rules | Ahmad | [#582](https://github.com/han33-dotcom/TechScout/issues/582) | 0.1 |
+| 1.3 | Checker uses the list; language and scope carry over | Ahmad | [#582](https://github.com/han33-dotcom/TechScout/issues/582) | 0.2, 1.1, 1.2 |
+| 1.4 | Test messages and pass rules | Hasan | [#583](https://github.com/han33-dotcom/TechScout/issues/583) | 0.1, Arabic and Arabizi checkers |
+| 2.1–2.3 | Saved conversations, limits, API (off) | Mohammad | [#584](https://github.com/han33-dotcom/TechScout/issues/584) | 1.2 |
+| 3.1 | Reader | Ahmad | [#585](https://github.com/han33-dotcom/TechScout/issues/585) | 1.2 |
+| 3.2 | Ask, search, refine or answer | Ahmad | [#585](https://github.com/han33-dotcom/TechScout/issues/585) | 1.3, 3.1 |
+| 3.3, 3.4a | Searches use the list; offline tests | Ahmad | [#585](https://github.com/han33-dotcom/TechScout/issues/585) | 3.2 |
+| 3.4b | Connect to the server | Ahmad | [#587](https://github.com/han33-dotcom/TechScout/issues/587) | 2.3, 3.3 |
+| 3.5 | Gate: paid test A | Hasan | [#586](https://github.com/han33-dotcom/TechScout/issues/586) | 1.4, 3.1, paid yes |
+| 4.1 | References, like, reject, undo | Ahmad | [#587](https://github.com/han33-dotcom/TechScout/issues/587) | 3.3, 3.5 |
+| 4.2 | Re-read offers | Ahmad | [#587](https://github.com/han33-dotcom/TechScout/issues/587) | 3.3 |
+| 4.3 | Refine, compare, choose | Ahmad | [#587](https://github.com/han33-dotcom/TechScout/issues/587) | 4.1, 4.2 |
+| 4.4 | End-to-end offline conversations | Ahmad | [#587](https://github.com/han33-dotcom/TechScout/issues/587) | 3.4b, 4.3 |
+| 5.1a | Move the page into its own file | Mohammad | [#588](https://github.com/han33-dotcom/TechScout/issues/588) | – |
+| 5.1b | Page redesign | Hasan | [#589](https://github.com/han33-dotcom/TechScout/issues/589) | 5.1a, page audit |
+| 5.2–5.4 | Chat screens, chat page, browser tests | Hasan | [#590](https://github.com/han33-dotcom/TechScout/issues/590) | 5.1b; connecting: 2.3, 4.3 |
+| 6.1 | Gate: paid tests B and C | Hasan | [#591](https://github.com/han33-dotcom/TechScout/issues/591) | 1.4, 4.4, [#575](https://github.com/han33-dotcom/TechScout/issues/575), [#576](https://github.com/han33-dotcom/TechScout/issues/576), paid yes |
+| 6.2 | Fixes; re-runs | Ahmad; Hasan | [#592](https://github.com/han33-dotcom/TechScout/issues/592); [#591](https://github.com/han33-dotcom/TechScout/issues/591) | 6.1 |
+| 6.3–6.5 | Load check, switch on, remove the old answer flow | Mohammad | [#593](https://github.com/han33-dotcom/TechScout/issues/593) | 5.4, 6.2, [#575](https://github.com/han33-dotcom/TechScout/issues/575) |
+| 7.1 | Docs brought up to date | Ahmad | [#594](https://github.com/han33-dotcom/TechScout/issues/594) | 6.5, [#575](https://github.com/han33-dotcom/TechScout/issues/575), [#576](https://github.com/han33-dotcom/TechScout/issues/576) |
+
+Then [#396](https://github.com/han33-dotcom/TechScout/issues/396) (Mohammad), [#394](https://github.com/han33-dotcom/TechScout/issues/394) and [#395](https://github.com/han33-dotcom/TechScout/issues/395) (Hasan), [#398](https://github.com/han33-dotcom/TechScout/issues/398) (Ahmad) and [#397](https://github.com/han33-dotcom/TechScout/issues/397) (all), in that order. The switch stays off until 6.4.
+`server.py` changes go through Mohammad, including any [#576](https://github.com/han33-dotcom/TechScout/issues/576) needs; [#576](https://github.com/han33-dotcom/TechScout/issues/576) and 2.3 don't run at the same time.
+
+---
+
+# Worked conversations
+
+Shops, products and prices are **synthetic**. Times are estimates.
+
+## English
+
+| # | Buyer | Scout | List after the turn |
+|---|---|---|---|
+| 1 | I want a laptop under $1000 | **Asks (6 s):** What will you use it for? | laptop; max 1000; new only; pending: use |
+| 2 | Mostly editing videos, some travel | **Searches (47 s):** o1 Creator 14 $990, o2 Studio 15 $970, o3 TravelBook 14 $940 | + video editing, travel; pending cleared |
+| 3 | I like the first. Not the second, too bulky | **Refines (10 s):** re-reads and shows o1, o3 | + liked o1; rejected o2; prefers less bulky |
+| 4 | Make it $960 instead | **Refines (10 s):** re-reads o1 and o3. o1 is over, removed; o3 stays | max **960** (replaces 1000); o1 still liked, not eligible |
+| 5 | Others like it but lighter? | **Searches (47 s):** o3 $940, o4 AirPro 14 $950; weights stated only if both pages give them | + compare with o3; prefers lighter; o2 still out |
+| 6 | What about the second one's battery? | Latest second is o4. **Answers (20 s):** "The shop doesn't state battery life." | unchanged |
+| 7 | I'll take it | Re-reads o4 (9 s): still $950, shop link; buying happens there | chosen o4 |
+
+In turn 5, "it" is o3, the only option still on screen; with two it would ask which.
+
+## Arabizi
+
+| # | Buyer | Scout | List after the turn |
+|---|---|---|---|
+| 1 | baddi laptop lal jem3a ta7t 700$ | Use and budget known. **Searches (47 s):** o1 UniBook 14 $680, o2 CampusPro 15 $650, o3 Slim 13 $690 | arabizi; laptop; use jem3a; max 700; new only |
+| 2 | la2 l tene t2il, baddi shi akhaf | o2 rejected. **Refines (10 s):** re-reads o1, o3; weights not stated. Asks: "Baddak shi 7awali 13 inch?" | + rejected o2; prefers lighter; pending: about 13 inch |
+| 3 | eh | Code reads "eh" as yes to that one question. **Searches (47 s):** o3 $690, o4 Mini 13 $680 | + prefers about 13 inch (yes to q1); max 700 |
+| 4 | khalliha 600$ | o3, o4 are over. **Searches (50 s):** no new match. Fixed question: "Bte2bal bi mosta3mal?" | max **600** (replaces 700); **still new only**; pending: used |
+| 5 | eh 3ade iza mosta3mal | **Searches (47 s):** o5 $580, marked used | used accepted (own words); max 600; o2 still out |
+| 6 | la2, bala mosta3mal | **Removes o5 (6 s).** Asks whether to raise the maximum | **new only again**; max 600; pending: new maximum |
+| 7 | fiyyi etla3 la 690$ | **Searches (47 s):** o4 $680, o3 $690; "the shop doesn't say it is new" where unstated | max **690** (explicit raise); new only; o2 still out |
+
+Today "khalliha 600$" sets no maximum, "eh" is refused and "bala mosta3mal" turns used items **on**.
+
+---
+
+Sources: [scout agent](scout-agent.md), [buyer contract](buyer-product-contract.md),
+[shared accounting](shared-accounting.md), [hosted demo](hosted-demo.md), [server reads](server-reads.md),
+[rules baseline](grading/rules-baseline-analysis.md), `app/scout/`, the recorded #289 design A runs (`var/scout-eval/289`)
+and #368 runs (`acceptance/scout/buyer-links-368`).
