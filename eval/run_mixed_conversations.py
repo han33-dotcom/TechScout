@@ -430,6 +430,12 @@ def main(argv=None) -> int:
     ap.add_argument('--modes', nargs='*', default=['table', 'hybrid', 'steps'])
     ap.add_argument('--six', help='also run the six #592 development conversations on this mode, money allowing')
     ap.add_argument('--only', nargs='*')
+    ap.add_argument('--spent', type=Decimal, default=Decimal('0'),
+                    help='USD already spent by earlier runs of this comparison: counted against --cap')
+    ap.add_argument('--base-from', type=Path, help='an earlier run folder whose first searches may be reused')
+    ap.add_argument('--reuse', nargs='*', default=[],
+                    help='conversations whose first search is reused from --base-from; only steps runs on them '
+                         '(table and hybrid already ran on that base)')
     args = ap.parse_args(argv)
     from eval.run_dev_conversations import CONVERSATIONS as SIX, Recorder, load_env_key, run_conversation
     os.environ['TECHSCOUT_INFERENCE_CONFIG'] = str(args.inference.resolve())
@@ -442,6 +448,15 @@ def main(argv=None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     store_dir = args.out / 'store'
     os.environ['TECHSCOUT_CONVERSATIONS_DIR'] = str(store_dir.resolve())
+    reused = {}
+    for cid in args.reuse:   # an earlier run's first search: its record, and its stored conversation copied here
+        base = json.loads((args.base_from / 'base' / f'{cid}.json').read_text(encoding='utf-8'))
+        if base['turns'][0].get('error'):
+            raise SystemExit(f'{cid}: the first search of {args.base_from} failed; it cannot be reused')
+        store_dir.mkdir(parents=True, exist_ok=True)
+        (store_dir / f'{base["conversation"]}.json').write_bytes(
+            (args.base_from / 'store' / f'{base["conversation"]}.json').read_bytes())
+        reused[cid] = base
     from fastapi.testclient import TestClient
     from app.inference import load_inference_config
     from app.scout import conversation_api as api
@@ -455,7 +470,7 @@ def main(argv=None) -> int:
                      runs_dir=store_dir / 'runs')
     service = app.state.conversations
     turns = service.runner
-    spend = Spend(args.cap)
+    spend = Spend(args.cap, args.spent)
     install_cap(turns, spend)
     recorder = Recorder(turns)
     service.runner = recorder
@@ -504,24 +519,34 @@ def main(argv=None) -> int:
                                               encoding='utf-8')
 
     first = [m for m in args.modes if m != 'steps']
-    bases = {}
+    bases = dict(reused)
     for spec in specs:
+        if spec['id'] in reused:
+            continue
         if not fits('base', f'{spec["id"]} first search'):
             break
         turns.mode = first[0] if first else 'hybrid'
         base = run_turns(client, service, recorder, dict(spec, turns=spec['turns'][:1]), 'base', start=1)
         results['base'].append(base)
         save('base', base)
+        if not base['turns'] or base['turns'][0].get('error'):
+            # The environment failed (a network outage at run 1): nothing is forked from a failed first search.
+            stopped.append(f'{spec["id"]}: first search failed ({base["turns"][0].get("error") if base["turns"] else "-"})'
+                           '; the run stops')
+            print(stopped[-1])
+            write_summary()
+            break
         bases[spec['id']] = base
         for mode in first:
             if not fits(mode, f'{spec["id"]} {mode}'):
                 break
             run_mode(spec, base, mode)
-    if 'steps' in args.modes:
+    down = any('first search failed' in x for x in stopped)
+    if 'steps' in args.modes and not down:
         for spec in specs:
             if spec['id'] in bases and fits('steps', f'{spec["id"]} steps'):
                 run_mode(spec, bases[spec['id']], 'steps')
-    if args.six:
+    if args.six and not down:
         six = json.loads(SIX.read_text(encoding='utf-8'))['conversations']
         for spec in six:
             if not fits('six', f'{spec["id"]} on {args.six}'):
