@@ -4,6 +4,12 @@
 (`app/scout/server.py`). The page in the browser is the only intended client. This is the interface the
 demo uses; the scout is not yet wired into the buyer API in [buyer-api.md](buyer-api.md) (#315).
 
+Two APIs live on this server. The **single-search API** (`/api/runs`, below) is the page as it runs today. The
+**conversation API** (`/api/conversations`, [its own section](#conversation-api-behind-techscout_conversation)) is
+built and merged but switched off: `TECHSCOUT_CONVERSATION=on` mounts it and turns the page into the chat. It stays
+off on the hosted demo until the switch-on ([#593](https://github.com/han33-dotcom/TechScout/issues/593), draft PR
+[#648](https://github.com/han33-dotcom/TechScout/pull/648)).
+
 The examples below come from one offline run of the real server against the synthetic shops of
 `tests/test_scout.py` and a scripted model, on 30 November 2026 ([reproduce](#reproducing-these-examples)).
 No shop, paid model or ledger was contacted. The `model_calls[].usage.actual_usd` and `spend` figures are
@@ -18,7 +24,7 @@ The same run is shown as screenshots in [architecture.md](architecture.md#the-bu
 | Host check | `Host` must be `127.0.0.1:8010` or `localhost:8010`, which stops DNS rebinding. A hosted server also accepts the host of `TECHSCOUT_DEMO_ORIGIN`. | `403 {"detail": "unknown host"}` |
 | Passcode (hosted only) | With `TECHSCOUT_DEMO_PASSCODE` set, every request needs it as the HTTP Basic password; the browser asks once. Off loopback the server refuses to start without it. | `401 {"detail": "passcode required"}` |
 | Same origin for POST | `Origin` must be `http://127.0.0.1:8010` or `http://localhost:8010` (or the hosted `TECHSCOUT_DEMO_ORIGIN`), or absent with `Sec-Fetch-Site: same-origin`. | `403 {"detail": "cross-origin request refused"}` |
-| One search at a time | A new run is refused while one is queued or running. | `429 {"detail": "A search is already running; wait for it to finish."}` |
+| One search at a time | A new run is refused while one is queued or running. The conversation API has its own search lane (one search, [lanes](#lanes-and-limits)); the two do not wait for each other. | `429 {"detail": "A search is already running; wait for it to finish."}` |
 | Strict bodies | Unknown fields are refused (`extra='forbid'`). The page sends no delivery city or pickup mode: prices are listed prices, before VAT and delivery. | `422` with the validation detail |
 | Response headers | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, a `Content-Security-Policy` that allows only this origin. | |
 
@@ -551,6 +557,157 @@ The search after the buyer's answer (trimmed where marked with "..."):
 `GET /api/saved/0` returns the saved run record, the same object as `result` above. An index outside the
 list answers `404 {"detail": "unknown saved run"}`; an unknown run id on `/api/runs/` answers
 `404 {"detail": "unknown run"}`.
+
+## Conversation API (behind `TECHSCOUT_CONVERSATION`)
+
+The API of a Scout conversation, as built in `app/scout/conversation_api.py`
+([#584](https://github.com/han33-dotcom/TechScout/issues/584), [#587](https://github.com/han33-dotcom/TechScout/issues/587),
+[#624](https://github.com/han33-dotcom/TechScout/issues/624), [#625](https://github.com/han33-dotcom/TechScout/issues/625)).
+It follows section 8 of the [conversation design](conversation-design.md#8-api-and-data-for-the-page); this section
+says where the built API differs or adds to it. What a turn does with a message is in
+[scout-agent.md](scout-agent.md#what-code-still-enforces) (the conversation paragraphs).
+
+### Switches
+
+| Variable | Values | Effect |
+| --- | --- | --- |
+| `TECHSCOUT_CONVERSATION` | `on`, anything else (default) | `on` mounts the routes below and makes `GET /` the chat page (`app/scout/page.py`, [#590](https://github.com/han33-dotcom/TechScout/issues/590)). Otherwise the routes are not there (`404 {"detail": "Not Found"}`) and the page is the single search. `/api/runs` and `/api/saved` stay in both cases. |
+| `TECHSCOUT_CONVERSATION_TURNS` | `table` (default), `run`, `steps` | How a later typed message is handled: the one-step table; the table plus re-checking spare offers before a search; or the multi-step run (`app/scout/conversation_steps.py`). Any other value is `table`. |
+| `TECHSCOUT_CONVERSATIONS_DIR` | a folder | Where conversations are saved. Default `var/scout-conversations/` (on the hosted demo, the server disk). |
+
+The rules for every request above (Host list, passcode, same-origin POST, response headers) apply to these routes
+too. Bodies are strict (`extra='forbid'`). A body that fails validation answers `422 {"detail": [{"loc", "msg"}]}`,
+without echoing the input.
+
+### Endpoints
+
+| Call | Body and headers | Answer |
+| --- | --- | --- |
+| `POST /api/conversations` | `{text, client_id}` | `202 {conversation, key, turn: 1}`. `key` is the write key, sent once. |
+| `POST /api/conversations/{id}/messages` | `{client_id, expects, text}` or `{client_id, expects, action}`; `X-Conversation-Key` | `202 {turn}` |
+| `GET /api/conversations/{id}?after=n` | `X-Conversation-Key` optional (it sets `can_write`) | `200` the state (below), with the events after `n` |
+| `POST /api/conversations/{id}/stop` | `{turn}`; `X-Conversation-Key` | `200 {stopping: true, turn}` |
+| `GET /api/conversations` | none | `200` the Recent list: up to 100, newest first, each `{id, updated_at, status, first, turn}` (`first` is the first 200 characters of the buyer's first message) |
+
+| Field | Rule |
+| --- | --- |
+| `text` | 1 to 1,500 characters, not blank after trimming, encodable as UTF-8 (a lone surrogate is refused). |
+| `client_id` | `[A-Za-z0-9_-]`, 1 to 128 characters; the page makes a random one per send. A create sent again with the same `client_id` and the same text within 10 minutes returns the same conversation and key, with no new turn. A message whose `client_id` the conversation has seen (the last 20 are kept) returns that turn's number: nothing is run or charged again. |
+| `expects` | The `version` the browser last read. Any other version is refused (409), so two tabs never overwrite each other. |
+| `action` | A click. Keys from `type`, `offer`, `scope`, `key`, `confirmed`, `question`, `value`, `change`; at most 1,000 bytes as JSON; no `NaN` or infinity. `type` is one of `like`, `reject`, `choose`, `undo_reject`, `remove_chip`, `show_options`, `answer`, `undo`. Each is checked against the saved list before anything is queued: a known card or chip, the question still open (`answer`), a change the list still holds (`undo`). The chat page sends only `answer` (Yes/No), `show_options` ("Just show me options"), `undo_reject` and `undo` (decision of 2 Dec in the [decision log](decisions.md)). |
+| `X-Conversation-Key` | Up to 200 characters. Only its SHA-256 is stored, compared in constant time. Reading needs no key: everyone with the passcode can read every conversation, as the design decided (decision 5). |
+
+### Errors
+
+| Status | `detail` | When |
+| --- | --- | --- |
+| 403 | "Only the browser that started this conversation can continue it." ("... can stop it." on stop) | Wrong or missing write key. Nothing changes. |
+| 404 | "unknown conversation"; "This conversation couldn't be read." | No such conversation (or a malformed id); a saved file that fails validation, never half-read. |
+| 409 | "Another turn of this conversation is still running."; "This conversation changed since you read it."; "That turn is not running." (stop) | One turn at a time per conversation; an old `expects`. The answer carries `state`, the current state, so the page can show the newest. |
+| 422 | "Send either text or an action."; "Type a message."; "The message has characters that cannot be read."; "invalid action"; "That question is no longer open."; "That change can't be undone any more."; or the list's own reason for a refused click (an unknown card) | A body or click that fails a check. Nothing is queued. |
+| 429 | "This conversation has reached its 30 messages. Start a new one."; "This conversation has read as many shop pages as it may. Start a new conversation to keep looking."; "This conversation has reached its spending limit. Start a new conversation to keep looking."; "The page has reached today's spending limit. Please come back tomorrow (UTC)."; "Scout is busy with other buyers. Try again in a minute." | A limit before the turn is accepted. The answer adds `limit` (`messages`, `shop_requests`, `spend`, `daily` or `queue`) and `start_new` (false for `daily` and `queue`). |
+| 503 | "Your message couldn't be saved on the server, so nothing was run or charged. Try again shortly." | The disk refused the buyer's message, before any paid call. |
+| 503 | "This conversation couldn't be saved on the server, so nothing more can be added to it. Start a new conversation." | A save failed after a paid call. The conversation takes no more turns; nothing is shown as saved that was not. |
+
+Limits reached **inside** a turn (the 8 searches, the shop requests, too little money left for a search) do not fail
+the request: the turn ends with a Scout notice in those words, for example "This conversation has used its 8
+searches. You can still ask about the offers shown, or start a new conversation to search again."
+
+### The state
+
+`GET /api/conversations/{id}` answers the design's section 8 shape, with these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `version`, `turn` | The conversation, its saved version (send it as `expects`) and the number of the newest turn. |
+| `status` | `idle`, `queued`, `running`, `interrupted` (a restart, or a turn whose own save failed) or `limit`. |
+| `can_write` | Whether the key sent is this conversation's write key. |
+| `messages` | Buyer messages `{turn, role: "buyer", text, at, action?}` and Scout messages `{turn, role: "scout", kind, text, offers, quick_replies, at, run_id?, card?, changes?, got_it?}`. `kind` is `question`, `options`, `answer` or `notice`. `quick_replies` are Yes/No taps for a question that proposes one change. `card` is the final card of a confirmed choice (shop, price read now, stock, condition, link, "Buying happens on the shop's site; Scout orders nothing."). `changes` lists each change the turn made to the list, `{id, field, op, text, undo: {type: "undo", change: id}, ...}`. `got_it` is the "Got it" line; the chat page does not show it. |
+| `chips` | The list as removable chips (`{key, text, removable}`). The API keeps them; the chat page does not show them. |
+| `offers` | Cards by id (`o1`, `o2`, ...): `{number, state, offer, read_at, need, ...}`. `state` is `current`, `earlier`, `unchecked`, `unavailable` or `rejected`; `offer` is the checked offer card as in a run record, money as Decimal text or `null`. |
+| `progress` | `{kind, queue, events, last}`: the running turn's latest progress kind (`reading`, `rechecking`, `searching`, `writing`), its place in the queue, the events after `after`, and the number of the last event. |
+| `limits` | `{messages_left, searches_left, shop_requests_left, spend_left_usd, reached, start_new}`. Money is Decimal text. `reached` names the limit that stops every turn, or `daily`. |
+| `error` | Set when the conversation can take no more turns (a failed save after a paid call). |
+| `background` | `{turn, state}` while a search started with the budget question is queued, running or waiting to be used (`null` otherwise). |
+
+### Events
+
+While a turn runs, the page polls the state about once a second and reads its events. They live in the server's
+memory; the saved conversation holds the finished turn. Each event has `seq` (rising per conversation) and `turn`.
+
+| Event | Meaning |
+| --- | --- |
+| `{type: "progress", kind, text?}` | What the turn is doing: `reading` (the reader), `rechecking` (shown cards being re-read), `searching`, `writing`. `text` is at most 300 characters; the model's notes are never sent. |
+| `{type: "offer", id, entry}` | A card the checker has passed, sent at once (design revision row 10). `entry` has the shape of `offers[id]`. A card the buyer rejected is never sent. A card whose entry changed later in the same run is sent again. |
+| `{type: "drop", id, reason}` | A card sent earlier in this run that the run no longer shows: the page removes it. `reason` is `rejected_by_buyer`, `outside_scope`, `over_max`, `out_of_stock`, `failed_check`, `asking` (the run asks a question instead) or `not_in_answer`. Any other reason or id is refused. |
+
+Events are checked before they are kept: at most 200 per turn and 20,000 bytes each, valid JSON with no `NaN` or
+infinity, of the three types above; anything else is dropped, never shown. An event sent after its turn ended (Stop)
+is dropped. If `after` is larger than the last event number (the server restarted), the events start again from the
+first.
+
+### Lanes and limits
+
+| Limit | Value | At the limit |
+| --- | --- | --- |
+| Message | 1,500 characters | 422 |
+| Typed messages per conversation | 30 (clicks don't count, but are refused at a limit) | 429 `messages` |
+| Searches per conversation | 8; a search that started counts however it ends, and a search started with the budget question counts too | notice in the turn; questions about shown offers still work |
+| Shop requests per conversation | 600, re-checks included | 429 `shop_requests` |
+| Money per conversation | USD 1.50, settled plus uncertain | 429 `spend` |
+| Money for the page per UTC day | USD 5, settled plus uncertain, kept in `day-spend.json` next to the conversations, so a restart keeps it | 429 `daily`, no "Start new" |
+| Search lane | 1 search at a time | waits in the queue |
+| Quick lane | 2 quick turns at once (reader, re-check, code answers), never behind a search | waits in the queue |
+| Queue | 5 turns waiting in all | 429 `queue` |
+
+**Money.** Each accepted input reserves USD 0.30 for the conversation and for the day before anything runs. A turn
+that goes to search reserves what the conversation and the day have left, up to the USD 1.00 turn cap, and is refused
+when the search itself could spend less than USD 0.25; the search runner is told that allowance and stays within it (a model call holds its worst case while it runs and
+what it really cost once it has finished, so cheap calls don't use up the allowance early).
+When the turn ends, the reservation is replaced by what it spent. Spend that is unknown (an interrupted, failed or
+stopped turn that states no cost) stays uncertain for good and counts as spent, never as zero. A turn that reports
+more than USD 100 is not believed: its output is refused and its reservation stays uncertain. The shared ledger stays the final guard
+([shared accounting](shared-accounting.md)).
+
+**Stop** ends a turn between steps. A turn still waiting in a queue ends at once and costs nothing. A model call already
+sent finishes unseen and its cost is booked. Stop also cancels a search started with the budget question: one not
+started gives its search back; one running stops reserving model calls, and what it spent still counts.
+
+**Restart.** At start-up every turn that was queued or running is marked `interrupted` and the list is put back as the
+last completed turn left it; nothing is rerun or charged by itself, and the page offers "Try again". Conversations
+untouched for 30 days are deleted.
+
+### Example
+
+A first message, then a follow-up (the shapes `tests/test_scout_conversation_api.py` checks; values shortened):
+
+```http
+POST /api/conversations
+Origin: http://127.0.0.1:8010
+Content-Type: application/json
+
+{"text": "I want a laptop under $1000", "client_id": "c1"}
+```
+
+```json
+{"conversation": "<32 hex characters>", "key": "<write key>", "turn": 1}
+```
+
+```http
+POST /api/conversations/<id>/messages
+Origin: http://127.0.0.1:8010
+Content-Type: application/json
+X-Conversation-Key: <write key>
+
+{"client_id": "c2", "expects": <version from the last state>, "text": "not the second one"}
+```
+
+```json
+{"turn": 2}
+```
+
+The same message with the wrong key answers `403`; with an older `expects` it answers `409` with the current `state`;
+sent again with `"client_id": "c2"` it answers `{"turn": 2}` again and runs nothing.
 
 ## Reproducing these examples
 
