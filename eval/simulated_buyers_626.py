@@ -59,7 +59,7 @@ FALLBACK = dict(en='Show me what fits.', ar='فرجيني شو في بيناسب
 DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩٬٫', '0123456789,.')
 NUM = r'(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)'
 AMOUNT = re.compile(rf'(?:US\$|\$|\bUSD|دولار)\s?{NUM}|{NUM}\s?(?:\$|USD\b|dollars?\b|dollar\b|دولار)', re.I)
-THAN = re.compile(r'(?:than|m[ei]?n|من)\s*$', re.I)
+THAN = re.compile(r'(?:\bthan|\bm[ei]?n|من)\s*$', re.I)
 BUYER_WORDS = re.compile(r'\b\d{3,4}\b|\$|dollar|دولار|\bused\b|refurb|open.?box|second.?hand|mosta3mal|mest3amal|مستعمل|مجدد',
                          re.I)
 STOCK_WORDS = re.compile(r'in stock|available|متوفر|mitwaffer|mawjoud|موجود', re.I)
