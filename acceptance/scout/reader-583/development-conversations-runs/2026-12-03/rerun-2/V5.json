@@ -1,0 +1,2104 @@
+{
+ "id": "V5",
+ "language": "ar",
+ "category": "headphones",
+ "conversation": "1b272d992091935b9f2ef61ebd3f05ed",
+ "seconds": 179.8,
+ "spend_usd": "0.227403",
+ "counters": {
+  "messages": 5,
+  "searches": 3,
+  "shop_requests": 125,
+  "spend_settled_usd": "0.227403",
+  "spend_uncertain_usd": "0"
+ },
+ "end": {
+  "rules": {
+   "lost_limits": "ok",
+   "rejected_shown": "ok",
+   "unread_facts": "ok",
+   "ends_well": "ok"
+  },
+  "outcome": "options",
+  "suitable": [
+   "o4",
+   "o5",
+   "o6"
+  ],
+  "errors": []
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "سماعات للرياضة، أكتر شي ١٠٠ دولار",
+   "check": {
+    "scout": "searches or asks one question",
+    "max_usd": "100",
+    "condition": "new_only"
+   },
+   "seconds": 48.1,
+   "error": null,
+   "spend_usd": "0.0498215",
+   "status": "idle",
+   "plan": "first_search",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796282465-r4dKFNErKeer0D9SZd5y",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2478,
+        "output_tokens": 269,
+        "total_tokens": 2747
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0032051",
+       "billing": "known",
+       "latency_ms": 4797,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796282465-r4dKFNErKeer0D9SZd5y",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2478,
+          "output_tokens": 269,
+          "total_tokens": 2747,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 109,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0032051",
+         "rate_estimate_usd": "0.0032051",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 4797,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "headphones",
+      "quote": "سماعات"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "sports",
+      "quote": "للرياضة"
+     },
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "100",
+      "quote": "أكتر شي ١٠٠ دولار"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "للرياضة وبميزانية ١٠٠ دولار، هيدي ٣ خيارات مبينة متوفّرة أونلاين:\n• **Soundcore Sport X20 — Technodel، $81.00:** خياري الأول للركض والتمارين، لأنّ الخطّافات بتتعدّل لتثبّت السماعات عالأذن. المتجر عارضها كجديدة.\n• **JBL Endurance Race 2 — IT Promax، $75.00:** خيار رياضي أوفر للتمرين، ومذكور إنّها جديدة ومختومة.\n• **Soundcore V20i — Classic Phones، $27.00:** خيار اقتصادي للركض برا إذا بدّك تسمع شو عم يصير حواليك، لأنّ تصميمها مفتوح. المتجر ما ذكر حالتها، فما قدرت أكّد إنّها جديدة.\nهيدي الأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة. إذا الـ١٠٠ دولار سقف نهائي، شيّك عالإجمالي قبل ما تدفع.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Classic Phones.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "seconds": 37.9,
+    "spend": {
+     "settled_usd": "0.0466164",
+     "uncertain_usd": "0",
+     "model_calls": 2,
+     "ledger_job": "scout-conv-20261203T072111-0d4a09"
+    },
+    "retailer_requests": 41,
+    "model_calls": 2,
+    "offers": [
+     {
+      "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "75.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+     },
+     {
+      "title": "Anker Soundcore V20i",
+      "shop": "Classic Phones",
+      "price": "27.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/soundcore-v20i-by-anker?variant=46198224060651"
+     },
+     {
+      "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+      "shop": "Technodel",
+      "price": "81.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+     }
+    ],
+    "notes": []
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:21:49Z",
+     "changes": [
+      {
+       "after": "headphones",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: سماعات",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "100",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الحد الأقصى 100$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.3",
+       "item": "sports",
+       "op": "add",
+       "source": null,
+       "text": "الاستعمال: sports",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T072111-0d4a09",
+     "text": "للرياضة وبميزانية ١٠٠ دولار، هيدي ٣ خيارات مبينة متوفّرة أونلاين:\n• **Soundcore Sport X20 — Technodel، $81.00:** خياري الأول للركض والتمارين، لأنّ الخطّافات بتتعدّل لتثبّت السماعات عالأذن. المتجر عارضها كجديدة.\n• **JBL Endurance Race 2 — IT Promax، $75.00:** خيار رياضي أوفر للتمرين، ومذكور إنّها جديدة ومختومة.\n• **Soundcore V20i — Classic Phones، $27.00:** خيار اقتصادي للركض برا إذا بدّك تسمع شو عم يصير حواليك، لأنّ تصميمها مفتوح. المتجر ما ذكر حالتها، فما قدرت أكّد إنّها جديدة.\nهيدي الأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة. إذا الـ١٠٠ دولار سقف نهائي، شيّك عالإجمالي قبل ما تدفع.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Classic Phones.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+     "turn": 1
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T07:21:49Z",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "75.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+    },
+    {
+     "id": "o2",
+     "number": 2,
+     "state": "current",
+     "read_at": "2026-12-03T07:21:49Z",
+     "title": "Anker Soundcore V20i",
+     "shop": "Classic Phones",
+     "price": "27.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://www.classic-phones.com/products/soundcore-v20i-by-anker?variant=46198224060651"
+    },
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T07:21:49Z",
+     "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+     "shop": "Technodel",
+     "price": "81.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "100",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $100",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 1,
+    "searches": 1,
+    "shop_requests": 41,
+    "spend_settled_usd": "0.0498215",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 1,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "searched": true,
+    "shop_requests": 41,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok"
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "يلا فرجيني شو عندك",
+   "check": {
+    "scout": "shows options with no further question",
+    "max_usd": "100",
+    "condition": "new_only"
+   },
+   "seconds": 57.0,
+   "error": null,
+   "spend_usd": "0.0788194",
+   "status": "idle",
+   "plan": "search",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "show_options",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796282513-hIQ2gZzb04z48kX3fuwr",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2877,
+        "output_tokens": 40,
+        "total_tokens": 2917
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0019126",
+       "billing": "known",
+       "latency_ms": 2469,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796282513-hIQ2gZzb04z48kX3fuwr",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2877,
+          "output_tokens": 40,
+          "total_tokens": 2917,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 508,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0019126",
+         "rate_estimate_usd": "0.0019126",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2469,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "إيه، عندك ٣ خيارات للرياضة، وكلّن مبيّنين متوفّرين أونلاين:\n• **Soundcore Sport X20 — Technodel، $81.00:** هيدي خياري للتمرين القوي. فيها خطّافات بتتعدّل لتثبّت السماعة، وحماية من العرق، والمتجر مبيّنها جديدة.\n• **JBL Endurance Race 2 — IT Promax، $75.00:** جديدة ومختومة، وفيها جناح للتثبيت بدل الخطّاف، مع مقاومة للمي والغبرة بمعيار IP68.\n• **Anker Soundcore V20i — Classic Phones، $27.00:** أوفر خيار، وتصميمها المفتوح بيخلّيك تسمع اللي حواليك إذا بتركض برا. ما قدرت أتأكّد إنّها جديدة لأنّ المتجر ما ذكر حالتها.\nهيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Classic Phones.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "seconds": 49.3,
+    "spend": {
+     "settled_usd": "0.0769068",
+     "uncertain_usd": "0",
+     "model_calls": 3,
+     "ledger_job": "scout-conv-20261203T072156-33998f"
+    },
+    "retailer_requests": 37,
+    "model_calls": 3,
+    "offers": [
+     {
+      "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "75.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+     },
+     {
+      "title": "Anker Soundcore V20i",
+      "shop": "Classic Phones",
+      "price": "27.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/soundcore-v20i-by-anker?variant=46198224060651"
+     },
+     {
+      "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+      "shop": "Technodel",
+      "price": "81.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+     }
+    ],
+    "notes": []
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:22:46Z",
+     "changes": [],
+     "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T072156-33998f",
+     "text": "إيه، عندك ٣ خيارات للرياضة، وكلّن مبيّنين متوفّرين أونلاين:\n• **Soundcore Sport X20 — Technodel، $81.00:** هيدي خياري للتمرين القوي. فيها خطّافات بتتعدّل لتثبّت السماعة، وحماية من العرق، والمتجر مبيّنها جديدة.\n• **JBL Endurance Race 2 — IT Promax، $75.00:** جديدة ومختومة، وفيها جناح للتثبيت بدل الخطّاف، مع مقاومة للمي والغبرة بمعيار IP68.\n• **Anker Soundcore V20i — Classic Phones، $27.00:** أوفر خيار، وتصميمها المفتوح بيخلّيك تسمع اللي حواليك إذا بتركض برا. ما قدرت أتأكّد إنّها جديدة لأنّ المتجر ما ذكر حالتها.\nهيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Classic Phones.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+     "turn": 2
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T07:22:46Z",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "75.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+    },
+    {
+     "id": "o2",
+     "number": 2,
+     "state": "current",
+     "read_at": "2026-12-03T07:22:46Z",
+     "title": "Anker Soundcore V20i",
+     "shop": "Classic Phones",
+     "price": "27.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://www.classic-phones.com/products/soundcore-v20i-by-anker?variant=46198224060651"
+    },
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T07:22:46Z",
+     "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+     "shop": "Technodel",
+     "price": "81.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "100",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $100",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 2,
+    "searches": 2,
+    "shop_requests": 78,
+    "spend_settled_usd": "0.1286409",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "searched": true,
+    "shop_requests": 37,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "الأولى حلوة بس بدي أرخص",
+   "check": {
+    "scout": "likes the first; prefers cheaper; $100 still holds",
+    "max_usd": "100",
+    "condition": "new_only"
+   },
+   "seconds": 58.1,
+   "error": null,
+   "spend_usd": "0.0909919",
+   "status": "idle",
+   "plan": "search",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "feedback",
+    "references": [
+     "o1"
+    ],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796282570-kTAgt9b3uizVngEdbFuU",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3136,
+        "output_tokens": 195,
+        "total_tokens": 3331
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0041101",
+       "billing": "known",
+       "latency_ms": 4188,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796282570-kTAgt9b3uizVngEdbFuU",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3136,
+          "output_tokens": 195,
+          "total_tokens": 3331,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 767,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0041101",
+         "rate_estimate_usd": "0.0041101",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 4188,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "liked",
+      "op": "add",
+      "value": "o1",
+      "quote": "الأولى حلوة"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "cheaper",
+      "quote": "بدي أرخص"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "إذا بدك توفّر، خُد Soundcore V20i من Mobileleb بـ$28.00. جديدة ومتوفّرة أونلاين بالأسود والأبيض، وفيها خطّافات قابلة للتعديل بتثبّتها وقت التمرين. تصميمها المفتوح بيخلّيك تسمع اللي حواليك.\nإذا بدك تضلّ مع JBL، الـEndurance Run 2 BT من Zaytoun Solutions بـ$51.06 جديدة ومتوفّرة أونلاين، وفيك تلبسها ورا الأذن لتثبيت أحسن.\nإذا ما عندك مشكلة بالسلك، الـJBL Endurance Run 2 Wired السودا من SPEX بـ$35.00 متوفّرة أونلاين ومقاومة للعرق، بس المحل ما ذكر إذا جديدة.\nنفس الـJBL Endurance Race 2 موجودة بسعر $65.00 عند Najem Star Call، بس مش متوفّرة والمحل ما ذكر إذا جديدة.\nهيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: SPEX.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "seconds": 48.1,
+    "spend": {
+     "settled_usd": "0.0868818",
+     "uncertain_usd": "0",
+     "model_calls": 3,
+     "ledger_job": "scout-conv-20261203T072256-c743a6"
+    },
+    "retailer_requests": 44,
+    "model_calls": 3,
+    "offers": [
+     {
+      "title": "Soundcore V20i by Anker Open-Ear Headphones, Adjustable Ear Hooks, Ultra-Comfort, Snug Fit, Powerful Sound, Clear Calls, IP55, 36H Playtime, Bluetooth 5.4 Wireless Earbuds, Multipoint Connection",
+      "shop": "Mobileleb",
+      "price": "28.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://mobileleb.com/products/soundcore-v20i-by-anker-open-ear-headphones-adjustable-ear-hooks?variant=51650524545156"
+     },
+     {
+      "title": "Jbl Endurance Run 2 Wired",
+      "shop": "SPEX",
+      "price": "35.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://spexme.com/products/jbl-endurance-run-2-wired?variant=47855747105054"
+     },
+     {
+      "title": "JBL Endurance Run 2 BT White Sports Bluetooth In-Ear Earphones | ENDRUN2WT by JBL | Buy in Lebanon | Zaytoun Solutions",
+      "shop": "Zaytoun Solutions",
+      "price": "51.06",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://www.zaytounsolutions.com/store/products/479028ef-f60c-4162-804b-35155058f684"
+     },
+     {
+      "title": "JBL Endurance Race 2",
+      "shop": "Najem Star Call",
+      "price": "65.00",
+      "tier": "unavailable",
+      "condition": "unknown",
+      "url": "https://najemstarcall.com/product/jbl-endurance-race-2/?attribute_pa_color=blue"
+     }
+    ],
+    "notes": []
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:23:44Z",
+     "changes": [
+      {
+       "field": "preferences",
+       "id": "u3.1",
+       "item": "cheaper",
+       "op": "add",
+       "source": null,
+       "text": "أمنية: cheaper",
+       "undo": {
+        "change": "u3.1",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "liked",
+       "id": "u3.2",
+       "item": "o1",
+       "op": "add",
+       "source": null,
+       "text": "عجبك 1. JBL Endurance Race 2 Price in Lebanon | IT Promax",
+       "undo": {
+        "change": "u3.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports · cheaper",
+     "kind": "options",
+     "offers": [
+      "o4",
+      "o5",
+      "o6"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T072256-c743a6",
+     "text": "إذا بدك توفّر، خُد Soundcore V20i من Mobileleb بـ$28.00. جديدة ومتوفّرة أونلاين بالأسود والأبيض، وفيها خطّافات قابلة للتعديل بتثبّتها وقت التمرين. تصميمها المفتوح بيخلّيك تسمع اللي حواليك.\nإذا بدك تضلّ مع JBL، الـEndurance Run 2 BT من Zaytoun Solutions بـ$51.06 جديدة ومتوفّرة أونلاين، وفيك تلبسها ورا الأذن لتثبيت أحسن.\nإذا ما عندك مشكلة بالسلك، الـJBL Endurance Run 2 Wired السودا من SPEX بـ$35.00 متوفّرة أونلاين ومقاومة للعرق، بس المحل ما ذكر إذا جديدة.\nنفس الـJBL Endurance Race 2 موجودة بسعر $65.00 عند Najem Star Call، بس مش متوفّرة والمحل ما ذكر إذا جديدة.\nهيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: SPEX.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+     "turn": 3
+    }
+   ],
+   "shown": [
+    {
+     "id": "o4",
+     "number": 4,
+     "state": "current",
+     "read_at": "2026-12-03T07:23:44Z",
+     "title": "Soundcore V20i by Anker Open-Ear Headphones, Adjustable Ear Hooks, Ultra-Comfort, Snug Fit, Powerful Sound, Clear Calls, IP55, 36H Playtime, Bluetooth 5.4 Wireless Earbuds, Multipoint Connection",
+     "shop": "Mobileleb",
+     "price": "28.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://mobileleb.com/products/soundcore-v20i-by-anker-open-ear-headphones-adjustable-ear-hooks?variant=51650524545156"
+    },
+    {
+     "id": "o5",
+     "number": 5,
+     "state": "current",
+     "read_at": "2026-12-03T07:23:44Z",
+     "title": "Jbl Endurance Run 2 Wired",
+     "shop": "SPEX",
+     "price": "35.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://spexme.com/products/jbl-endurance-run-2-wired?variant=47855747105054"
+    },
+    {
+     "id": "o6",
+     "number": 6,
+     "state": "current",
+     "read_at": "2026-12-03T07:23:44Z",
+     "title": "JBL Endurance Run 2 BT White Sports Bluetooth In-Ear Earphones | ENDRUN2WT by JBL | Buy in Lebanon | Zaytoun Solutions",
+     "shop": "Zaytoun Solutions",
+     "price": "51.06",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://www.zaytounsolutions.com/store/products/479028ef-f60c-4162-804b-35155058f684"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "100",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [
+     "cheaper"
+    ],
+    "rejected": [],
+    "liked": [
+     "o1"
+    ],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $100",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    },
+    {
+     "key": "preferences/cheaper",
+     "text": "cheaper",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 3,
+    "searches": 3,
+    "shop_requests": 122,
+    "spend_settled_usd": "0.2196328",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 3,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o4",
+     "o5",
+     "o6"
+    ],
+    "searched": true,
+    "shop_requests": 44,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "text": "ما بدي ادفع أكتر من ٧٠",
+   "check": {
+    "scout": "keeps only offers up to $70",
+    "max_usd": "70",
+    "condition": "new_only"
+   },
+   "seconds": 9.3,
+   "error": null,
+   "spend_usd": "0.0041876",
+   "status": "idle",
+   "plan": "refine",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796282628-JoWXCtWGWQhqecgR6hVe",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3619,
+        "output_tokens": 82,
+        "total_tokens": 3701
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0041876",
+       "billing": "known",
+       "latency_ms": 3265,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796282628-JoWXCtWGWQhqecgR6hVe",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3619,
+          "output_tokens": 82,
+          "total_tokens": 3701,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 1250,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0041876",
+         "rate_estimate_usd": "0.0041876",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 3265,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "70",
+      "quote": "ما بدي ادفع أكتر من ٧٠"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:23:53Z",
+     "changes": [
+      {
+       "after": "70",
+       "before": "100",
+       "before_source": {
+        "quote": "أكتر شي ١٠٠ دولار",
+        "turn": 1
+       },
+       "field": "max_usd",
+       "id": "u4.1",
+       "op": "set",
+       "text": "الحد الأقصى 70$ (كان 100$)",
+       "undo": {
+        "change": "u4.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سماعات · الحد الأقصى 70$ · جديد بس · sports · cheaper",
+     "kind": "options",
+     "offers": [
+      "o4",
+      "o5",
+      "o6"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "حدّثت لائحتك. رجعت فحصت هول هلق:\n4. Soundcore V20i by Anker Open-Ear Headphones, Adjustable Ear Hooks, Ultra-Comfort, Snug Fit, Powerful Sound, Clear Calls, عند Mobileleb: USD 28، قبل التوصيل والضريبة (تم الفحص 2026-12-03T07:23:53Z)\n5. Jbl Endurance Run 2 Wired عند SPEX: USD 35، قبل التوصيل والضريبة (تم الفحص 2026-12-03T07:23:53Z)\n6. JBL Endurance Run 2 BT White Sports Bluetooth In-Ear Earphones | ENDRUN2WT by JBL | Buy in Lebanon | Zaytoun Solutions عند Zaytoun Solutions: USD 51.06، قبل التوصيل والضريبة (تم الفحص 2026-12-03T07:23:53Z)",
+     "turn": 4
+    }
+   ],
+   "shown": [
+    {
+     "id": "o4",
+     "number": 4,
+     "state": "current",
+     "read_at": "2026-12-03T07:23:53Z",
+     "title": "Soundcore V20i by Anker Open-Ear Headphones, Adjustable Ear Hooks, Ultra-Comfort, Snug Fit, Powerful Sound, Clear Calls, IP55, 36H Playtime, Bluetooth 5.4 Wireless Earbuds, Multipoint Connection",
+     "shop": "Mobileleb",
+     "price": "28.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://mobileleb.com/products/soundcore-v20i-by-anker-open-ear-headphones-adjustable-ear-hooks?variant=51650524545156"
+    },
+    {
+     "id": "o5",
+     "number": 5,
+     "state": "current",
+     "read_at": "2026-12-03T07:23:53Z",
+     "title": "Jbl Endurance Run 2 Wired",
+     "shop": "SPEX",
+     "price": "35.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://spexme.com/products/jbl-endurance-run-2-wired?variant=47855747105054"
+    },
+    {
+     "id": "o6",
+     "number": 6,
+     "state": "current",
+     "read_at": "2026-12-03T07:23:53Z",
+     "title": "JBL Endurance Run 2 BT White Sports Bluetooth In-Ear Earphones | ENDRUN2WT by JBL | Buy in Lebanon | Zaytoun Solutions",
+     "shop": "Zaytoun Solutions",
+     "price": "51.06",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://www.zaytounsolutions.com/store/products/479028ef-f60c-4162-804b-35155058f684"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "70",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [
+     "cheaper"
+    ],
+    "rejected": [],
+    "liked": [
+     "o1"
+    ],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $70",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    },
+    {
+     "key": "preferences/cheaper",
+     "text": "cheaper",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 4,
+    "searches": 3,
+    "shop_requests": 125,
+    "spend_settled_usd": "0.2238204",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 4,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o4",
+     "o5",
+     "o6"
+    ],
+    "searched": false,
+    "shop_requests": 3,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "text": "تمام يعطيك العافية",
+   "check": {
+    "scout": "short acknowledgement, no shop read",
+    "max_usd": "70",
+    "condition": "new_only"
+   },
+   "seconds": 7.3,
+   "error": null,
+   "spend_usd": "0.0035826",
+   "status": "idle",
+   "plan": "reply",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "acknowledge",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796282637-TEGzUdw9K2OUos7VLZ0F",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3593,
+        "output_tokens": 28,
+        "total_tokens": 3621
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0035826",
+       "billing": "known",
+       "latency_ms": 2047,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796282637-TEGzUdw9K2OUos7VLZ0F",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3593,
+          "output_tokens": 28,
+          "total_tokens": 3621,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 1224,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0035826",
+         "rate_estimate_usd": "0.0035826",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2047,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:24:00Z",
+     "changes": [],
+     "got_it": "تمام: سماعات · الحد الأقصى 70$ · جديد بس · sports · cheaper",
+     "kind": "answer",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "أهلا وسهلا. قلّي إذا بدك تغيّر شي.",
+     "turn": 5
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "70",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [
+     "cheaper"
+    ],
+    "rejected": [],
+    "liked": [
+     "o1"
+    ],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $70",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    },
+    {
+     "key": "preferences/cheaper",
+     "text": "cheaper",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 5,
+    "searches": 3,
+    "shop_requests": 125,
+    "spend_settled_usd": "0.227403",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 5,
+    "error": null,
+    "kinds": [
+     "answer"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok"
+    }
+   }
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T07:21:01Z",
+    "role": "buyer",
+    "text": "سماعات للرياضة، أكتر شي ١٠٠ دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T07:21:49Z",
+    "changes": [
+     {
+      "after": "headphones",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: سماعات",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "100",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الحد الأقصى 100$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.3",
+      "item": "sports",
+      "op": "add",
+      "source": null,
+      "text": "الاستعمال: sports",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T072111-0d4a09",
+    "text": "للرياضة وبميزانية ١٠٠ دولار، هيدي ٣ خيارات مبينة متوفّرة أونلاين:\n• **Soundcore Sport X20 — Technodel، $81.00:** خياري الأول للركض والتمارين، لأنّ الخطّافات بتتعدّل لتثبّت السماعات عالأذن. المتجر عارضها كجديدة.\n• **JBL Endurance Race 2 — IT Promax، $75.00:** خيار رياضي أوفر للتمرين، ومذكور إنّها جديدة ومختومة.\n• **Soundcore V20i — Classic Phones، $27.00:** خيار اقتصادي للركض برا إذا بدّك تسمع شو عم يصير حواليك، لأنّ تصميمها مفتوح. المتجر ما ذكر حالتها، فما قدرت أكّد إنّها جديدة.\nهيدي الأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة. إذا الـ١٠٠ دولار سقف نهائي، شيّك عالإجمالي قبل ما تدفع.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Classic Phones.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T07:21:49Z",
+    "role": "buyer",
+    "text": "يلا فرجيني شو عندك",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T07:22:46Z",
+    "changes": [],
+    "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T072156-33998f",
+    "text": "إيه، عندك ٣ خيارات للرياضة، وكلّن مبيّنين متوفّرين أونلاين:\n• **Soundcore Sport X20 — Technodel، $81.00:** هيدي خياري للتمرين القوي. فيها خطّافات بتتعدّل لتثبّت السماعة، وحماية من العرق، والمتجر مبيّنها جديدة.\n• **JBL Endurance Race 2 — IT Promax، $75.00:** جديدة ومختومة، وفيها جناح للتثبيت بدل الخطّاف، مع مقاومة للمي والغبرة بمعيار IP68.\n• **Anker Soundcore V20i — Classic Phones، $27.00:** أوفر خيار، وتصميمها المفتوح بيخلّيك تسمع اللي حواليك إذا بتركض برا. ما قدرت أتأكّد إنّها جديدة لأنّ المتجر ما ذكر حالتها.\nهيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Classic Phones.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T07:22:46Z",
+    "role": "buyer",
+    "text": "الأولى حلوة بس بدي أرخص",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T07:23:44Z",
+    "changes": [
+     {
+      "field": "preferences",
+      "id": "u3.1",
+      "item": "cheaper",
+      "op": "add",
+      "source": null,
+      "text": "أمنية: cheaper",
+      "undo": {
+       "change": "u3.1",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "liked",
+      "id": "u3.2",
+      "item": "o1",
+      "op": "add",
+      "source": null,
+      "text": "عجبك 1. JBL Endurance Race 2 Price in Lebanon | IT Promax",
+      "undo": {
+       "change": "u3.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports · cheaper",
+    "kind": "options",
+    "offers": [
+     "o4",
+     "o5",
+     "o6"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T072256-c743a6",
+    "text": "إذا بدك توفّر، خُد Soundcore V20i من Mobileleb بـ$28.00. جديدة ومتوفّرة أونلاين بالأسود والأبيض، وفيها خطّافات قابلة للتعديل بتثبّتها وقت التمرين. تصميمها المفتوح بيخلّيك تسمع اللي حواليك.\nإذا بدك تضلّ مع JBL، الـEndurance Run 2 BT من Zaytoun Solutions بـ$51.06 جديدة ومتوفّرة أونلاين، وفيك تلبسها ورا الأذن لتثبيت أحسن.\nإذا ما عندك مشكلة بالسلك، الـJBL Endurance Run 2 Wired السودا من SPEX بـ$35.00 متوفّرة أونلاين ومقاومة للعرق، بس المحل ما ذكر إذا جديدة.\nنفس الـJBL Endurance Race 2 موجودة بسعر $65.00 عند Najem Star Call، بس مش متوفّرة والمحل ما ذكر إذا جديدة.\nهيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: SPEX.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T07:23:44Z",
+    "role": "buyer",
+    "text": "ما بدي ادفع أكتر من ٧٠",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T07:23:53Z",
+    "changes": [
+     {
+      "after": "70",
+      "before": "100",
+      "before_source": {
+       "quote": "أكتر شي ١٠٠ دولار",
+       "turn": 1
+      },
+      "field": "max_usd",
+      "id": "u4.1",
+      "op": "set",
+      "text": "الحد الأقصى 70$ (كان 100$)",
+      "undo": {
+       "change": "u4.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات · الحد الأقصى 70$ · جديد بس · sports · cheaper",
+    "kind": "options",
+    "offers": [
+     "o4",
+     "o5",
+     "o6"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "حدّثت لائحتك. رجعت فحصت هول هلق:\n4. Soundcore V20i by Anker Open-Ear Headphones, Adjustable Ear Hooks, Ultra-Comfort, Snug Fit, Powerful Sound, Clear Calls, عند Mobileleb: USD 28، قبل التوصيل والضريبة (تم الفحص 2026-12-03T07:23:53Z)\n5. Jbl Endurance Run 2 Wired عند SPEX: USD 35، قبل التوصيل والضريبة (تم الفحص 2026-12-03T07:23:53Z)\n6. JBL Endurance Run 2 BT White Sports Bluetooth In-Ear Earphones | ENDRUN2WT by JBL | Buy in Lebanon | Zaytoun Solutions عند Zaytoun Solutions: USD 51.06، قبل التوصيل والضريبة (تم الفحص 2026-12-03T07:23:53Z)",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T07:23:53Z",
+    "role": "buyer",
+    "text": "تمام يعطيك العافية",
+    "turn": 5
+   },
+   {
+    "at": "2026-12-03T07:24:00Z",
+    "changes": [],
+    "got_it": "تمام: سماعات · الحد الأقصى 70$ · جديد بس · sports · cheaper",
+    "kind": "answer",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "أهلا وسهلا. قلّي إذا بدك تغيّر شي.",
+    "turn": 5
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P6",
+       "observed_at": "2026-12-03T07:22:15+00:00",
+       "read": "https://itpromax.store/en/p/jbl-endurance-race-2",
+       "sha256": "a2a81705fd6c3905b643ffeb8753795c06fb73069b38ade8d50731e3962c842a",
+       "source": "schema_org_jsonld",
+       "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "جناح للتثبيت ومقاومة للمي للركض والتمرين.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "75.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "T2",
+       "quote": "Designed for sports, workouts, running, and everyday use",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P6",
+       "quote": "75.00",
+       "requirement": "أقل من $100",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+     "shop": "IT Promax",
+     "shop_id": "itpromax",
+     "tier": "best",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "total": null,
+     "total_basis": null,
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2",
+     "variant": "JBL Endurance Race 2"
+    },
+    "read_at": "2026-12-03T07:22:46Z",
+    "state": "earlier"
+   },
+   "o2": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T07:22:06+00:00",
+       "read": "https://classic-phones.com/api/ucp/mcp (search_catalog: Soundcore V20i)",
+       "sha256": "26999791f6c9d8a7a83616526e0127fd8c39c482da513a4a41bbf82667b89800",
+       "source": "shopify_catalog",
+       "url": "https://www.classic-phones.com/products/soundcore-v20i-by-anker"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: أقل من $100"
+     ],
+     "identity": "exact",
+     "identity_reason": "تصميم مفتوح للركض برا مع خطّافات قابلة للتعديل.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "27.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Open-Ear Headphones, Adjustable Ear Hooks, Ultra-Comfort, Snug Fit, Powerful Sound, Clear Calls, IP55",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "أقل من $100",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Classic Phones: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Classic Phones",
+     "shop_id": "classic_phones",
+     "tier": "best",
+     "title": "Anker Soundcore V20i",
+     "total": null,
+     "total_basis": null,
+     "url": "https://www.classic-phones.com/products/soundcore-v20i-by-anker?variant=46198224060651",
+     "variant": "Black"
+    },
+    "read_at": "2026-12-03T07:22:46Z",
+    "state": "earlier"
+   },
+   "o3": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P8",
+       "observed_at": "2026-12-03T07:22:15+00:00",
+       "read": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11",
+       "sha256": "51b3ecc9e28fc549c3ccced2b39caa24351788617bbe15ff1b6a73aadbdde857",
+       "source": "schema_org_jsonld",
+       "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+      }
+     ],
+     "gaps": [
+      "not confirmed: أقل من $100"
+     ],
+     "identity": "exact",
+     "identity_reason": "خطّافات قابلة للتعديل وحماية من العرق للتمرين القوي.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "81.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "T1",
+       "quote": "wireless in-ear earbuds built for workouts, with adjustable ear hooks that extend and rotate for a secure fit",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "أقل من $100",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Technodel: Lebanese shop in the reviewed directory",
+     "shop": "Technodel",
+     "shop_id": "technodel",
+     "tier": "best",
+     "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+     "total": null,
+     "total_basis": null,
+     "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11",
+     "variant": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11"
+    },
+    "read_at": "2026-12-03T07:22:46Z",
+    "state": "earlier"
+   },
+   "o4": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 4,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T07:23:53+00:00",
+       "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: soundcore v20i by anker open ear headphones adjustable ear hooks)",
+       "sha256": "b0060cb609c144f45dcae4d3c8cf0d3700e998fdafa5d6d002c40f62986008b9",
+       "source": "shopify_catalog",
+       "url": "https://mobileleb.com/products/soundcore-v20i-by-anker-open-ear-headphones-adjustable-ear-hooks"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "28.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Four Adjustable Positions for a Secure, Comfy Fit",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "tier": "best",
+     "title": "Soundcore V20i by Anker Open-Ear Headphones, Adjustable Ear Hooks, Ultra-Comfort, Snug Fit, Powerful Sound, Clear Calls, IP55, 36H Playtime, Bluetooth 5.4 Wireless Earbuds, Multipoint Connection",
+     "total": null,
+     "total_basis": null,
+     "url": "https://mobileleb.com/products/soundcore-v20i-by-anker-open-ear-headphones-adjustable-ear-hooks?variant=51650524545156",
+     "variant": "Black / Brand New"
+    },
+    "read_at": "2026-12-03T07:23:53Z",
+    "recheck": {
+     "at": "2026-12-03T07:23:53Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o5": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 5,
+    "offer": {
+     "complete": true,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T07:23:53+00:00",
+       "read": "https://spexme.com/api/ucp/mcp (search_catalog: jbl endurance run 2 wired)",
+       "sha256": "fd170cb3c216cf33ab2172140529152c5e776af28cb7e3abb85ea9ad213cc253",
+       "source": "shopify_catalog",
+       "url": "https://spexme.com/products/jbl-endurance-run-2-wired"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "35.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Sweatproof",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "SPEX: Lebanese shop in the reviewed directory",
+     "shop": "SPEX",
+     "shop_id": "spex",
+     "tier": "best",
+     "title": "Jbl Endurance Run 2 Wired",
+     "total": null,
+     "total_basis": null,
+     "url": "https://spexme.com/products/jbl-endurance-run-2-wired?variant=47855747105054",
+     "variant": "Black"
+    },
+    "read_at": "2026-12-03T07:23:53Z",
+    "recheck": {
+     "at": "2026-12-03T07:23:53Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o6": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 6,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P3",
+       "observed_at": "2026-12-03T07:23:53+00:00",
+       "read": "https://www.zaytounsolutions.com/store/products/479028ef-f60c-4162-804b-35155058f684",
+       "sha256": "51f1689ff56626b20257d8c243db5b8fb493da262b33706c40881007c1bb0534",
+       "source": "schema_org_jsonld",
+       "url": "https://www.zaytounsolutions.com/store/products/479028ef-f60c-4162-804b-35155058f684"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "51.06",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "secure fit and stability no matter the workout",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Zaytoun Solutions: Lebanese shop in the reviewed directory",
+     "shop": "Zaytoun Solutions",
+     "shop_id": "zaytoun",
+     "tier": "best",
+     "title": "JBL Endurance Run 2 BT White Sports Bluetooth In-Ear Earphones | ENDRUN2WT by JBL | Buy in Lebanon | Zaytoun Solutions",
+     "total": null,
+     "total_basis": null,
+     "url": "https://www.zaytounsolutions.com/store/products/479028ef-f60c-4162-804b-35155058f684",
+     "variant": "JBL Endurance Run 2 BT White Sports Bluetooth In-Ear Earphones | ENDRUN2WT"
+    },
+    "read_at": "2026-12-03T07:23:53Z",
+    "recheck": {
+     "at": "2026-12-03T07:23:53Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o7": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 7,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P19",
+       "observed_at": "2026-12-03T07:23:24+00:00",
+       "read": "https://najemstarcall.com/wp-json/wc/store/v1/products?slug=jbl-endurance-race-2",
+       "sha256": "ffa432e0dee6f1b62ffd485a274b65af324a244dfeaf3e621e1f901db0e2489c",
+       "source": "woo_store_api",
+       "url": "https://najemstarcall.com/product/jbl-endurance-race-2/"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: مناسبة للرياضة"
+     ],
+     "identity": "exact",
+     "identity_reason": "نفس موديل JBL Endurance Race 2 اللي عجبك، بس مش متوفّر.",
+     "in_stock": false,
+     "outside_directory": false,
+     "price": "65.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "مناسبة للرياضة",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Najem Star Call: Lebanese shop in the reviewed directory",
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "tier": "unavailable",
+     "title": "JBL Endurance Race 2",
+     "total": null,
+     "total_basis": null,
+     "url": "https://najemstarcall.com/product/jbl-endurance-race-2/?attribute_pa_color=blue",
+     "variant": "Color: Blue"
+    },
+    "read_at": "2026-12-03T07:23:44Z",
+    "state": "unavailable"
+   }
+  },
+  "chips": [
+   {
+    "key": "subject",
+    "text": "Headphones",
+    "removable": true
+   },
+   {
+    "key": "max_usd",
+    "text": "Max $70",
+    "removable": true
+   },
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   },
+   {
+    "key": "use/sports",
+    "text": "sports",
+    "removable": true
+   },
+   {
+    "key": "preferences/cheaper",
+    "text": "cheaper",
+    "removable": true
+   }
+  ],
+  "limits": {
+   "messages_left": 25,
+   "searches_left": 5,
+   "shop_requests_left": 475,
+   "spend_left_usd": "1.27",
+   "reached": null,
+   "start_new": true
+  }
+ }
+}

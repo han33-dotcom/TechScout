@@ -236,7 +236,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     def conversation_turns():
         """The turn runner of the conversation API: the reader for each typed message, and the same search runner,
         catalogue refresh and shared ledger as a search from today's page."""
-        from app.scout.conversation_turn import ScoutTurns
+        from app.scout.conversation_turn import ScoutTurns, turn_mode
 
         def search_runner():
             if refresh_catalog:
@@ -246,8 +246,9 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         def reader_budget(run_id: str):
             return budget_factory(run_id)[0] if budget_factory is not None else None
         # A re-check of shown offers (#587 task 4.2) reads shop pages with the same access and shop rules as a search.
+        # TECHSCOUT_CONVERSATION_TURNS picks the path for typed messages: the one-step table (default) or 'run' (#585).
         return ScoutTurns(reader_provider=conversation_reader or LazyReader(), runner_factory=search_runner,
-                          reader_budget=reader_budget, shop_access=shop_access)
+                          reader_budget=reader_budget, shop_access=shop_access, mode=turn_mode(os.environ))
 
     def work(run_id: str, request: dict):
         record = runs[run_id]
@@ -255,7 +256,8 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
             if refresh_catalog:
                 refresh()   # kept when fresh; a failed fetch is reported and the search asks shops live
             runner = make_runner(record['design'])
-            runner.on_event = lambda e: record['events'].append(e)
+            # The checked offers' event (#624) is for the conversation; this page shows them with the result.
+            runner.on_event = lambda e: None if e.get('kind') == 'checked' else record['events'].append(e)
             record['status'] = 'running'
             result = runner.run(request)
             record['result'] = dict(result.public(), conversation=record['turns'])

@@ -261,3 +261,11 @@ SHA-256 are unchanged. Reason: the runs must need no manual work.
 - **Three points the rules left open:** an honest "not found" for an item another product answered with a good pick is
   PARTIAL. A card with any unanswered turn is a FAIL with no picks. A page first read more than 60 minutes after the
   reply is kept and marked late; a price or stock difference seen only there is unsupported, not wrong.
+
+## Amendment 3, before any run
+
+2 Dec 2026, 22:53 UTC, approved by Hasan in the orchestrator session, before any scored run. Items and SHA-256 are unchanged.
+
+- **The metered stop rises from $35 to $50** (Scout, the control and the graders). The graders' corrected prices and the
+  control put the likely total at about $47 (low $37, high $72; estimates only). The drop order in section 2 is unchanged.
+  This approves no paid run.

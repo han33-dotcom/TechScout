@@ -253,8 +253,9 @@ class CreateAndReadTests(ApiCase):
         cid, key = self.start()
         s = self.wait(cid, key)
         self.assertEqual(set(s), {'id', 'version', 'status', 'can_write', 'turn', 'messages', 'chips', 'offers',
-                                  'progress', 'limits', 'error'})
-        self.assertEqual((s['id'], s['status'], s['can_write'], s['turn'], s['error']), (cid, 'idle', True, 1, None))
+                                  'progress', 'limits', 'error', 'background'})
+        self.assertEqual((s['id'], s['status'], s['can_write'], s['turn'], s['error'], s['background']),
+                         (cid, 'idle', True, 1, None, None))
         self.assertEqual(set(s['progress']), {'kind', 'queue', 'events', 'last'})
         self.assertEqual(s['limits'], dict(messages_left=29, searches_left=8, shop_requests_left=600,
                                            spend_left_usd='1.49', reached=None, start_new=True))

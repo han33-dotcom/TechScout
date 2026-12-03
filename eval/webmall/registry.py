@@ -1,6 +1,6 @@
 """A temporary shop registry for WebMall's four offline shops.
 
-The scout normally reads the reviewed Lebanese directory (``config/scout-shops.json``). For the WebMall
+The scout normally reads the reviewed Lebanese directory (``shops.load()``). For the WebMall
 run it is handed this list instead, through ``ShopSearch(web, shops=...)``, so the team directory, the
 catalogue and the checker are never edited. The shops are WooCommerce shops, read through the Store API
 like any WooCommerce shop in the directory.

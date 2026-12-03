@@ -494,7 +494,7 @@ function progressText(w){const p=(chat&&chat.progress)||{};if(chat&&(p.queue>0||
 // What the turn has done so far: plain lines, then the cards that code has already checked. A dropped card goes away.
 function progressBox(w){const box=el('div'),events=((chat&&chat.progress)||{}).events||[],found=new Map();
  box.appendChild(el('div','working running',progressText(w)));
- const ul=el('ul','steps');for(const e of events){if(e.kind==='offer'||e.kind==='card')found.set(e.offer,e);if(e.kind==='drop')found.delete(e.offer);if(e.text){const li=el('li','',e.text);li.dir='auto';ul.appendChild(li)}}
+ const ul=el('ul','steps');for(const x of events){const n=x.entry||{},e={kind:x.type||x.kind,offer:x.id||x.offer,card:x.card||n.offer,read_at:x.read_at||n.read_at,number:x.number||n.number,text:x.text};if(e.kind==='offer'||e.kind==='card')found.set(e.offer,e);if(e.kind==='drop')found.delete(e.offer);if(e.text){const li=el('li','',e.text);li.dir='auto';ul.appendChild(li)}}
  if(ul.childElementCount)box.appendChild(ul);
  if(found.size){const g=el('div','cards');for(const e of found.values()){const r=((chat&&chat.offers)||{})[e.offer]||{},o=e.card||r.offer,at=e.read_at||r.read_at;if(o)g.appendChild(offerCard(e.offer,{number:e.number||r.number,state:'current',offer:o,read_at:at},{read_at:at},w,true))}if(g.childElementCount)box.appendChild(g)}
  return box}

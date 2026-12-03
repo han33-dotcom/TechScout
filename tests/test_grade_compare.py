@@ -360,8 +360,8 @@ class Money(Folder):
 
     def test_plan_ceiling(self):
         self.assertEqual(gc.ceiling(Decimal(12), Decimal('14.2')), 12)
-        self.assertEqual(gc.ceiling(Decimal(12), Decimal('30.5')), Decimal('4.5'))
-        for bad in ((Decimal(5), Decimal(35)), (Decimal(0), Decimal(1)), (Decimal(5), Decimal('NaN')), (Decimal(5), Decimal(-1))):
+        self.assertEqual(gc.ceiling(Decimal(12), Decimal('45.5')), Decimal('4.5'))
+        for bad in ((Decimal(5), Decimal(50)), (Decimal(0), Decimal(1)), (Decimal(5), Decimal('NaN')), (Decimal(5), Decimal(-1))):
             with self.assertRaises(ValueError):
                 gc.ceiling(*bad)
 

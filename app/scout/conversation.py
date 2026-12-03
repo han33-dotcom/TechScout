@@ -44,12 +44,14 @@ LANGUAGES = ('en', 'ar', 'arabizi')
 # change a "yes" applies; a soft question may be worded by the model but a "yes" to it can change only a preference
 # or a use. ``use``, ``budget``, ``budget_usd``, ``reference`` and ``clarify`` are open questions.
 QUESTION_KINDS = ('use', 'budget', 'budget_usd', 'used', 'raise_max', 'remove_max', 'check_max', 'soft', 'clarify',
-                  'reference', 'undo', 'drop_need', 'widen_model', 'replace_need')
+                  'reference', 'undo', 'drop_need', 'widen_model', 'replace_need', 'undo_change',
+                  'swap_model')
 # The pending question's name in the design's list shape (API section 8, the reader test) -> its kind here.
 LIST_QUESTIONS = {'condition': 'used', 'used': 'used', 'budget': 'budget', 'max_usd': 'check_max',
                   'raise_max': 'raise_max', 'check_max': 'check_max', 'remove_max': 'remove_max',
                   'currency': 'budget_usd', 'use': 'use', 'reference': 'reference', 'soft': 'soft',
-                  'clarify': 'clarify', 'undo': 'undo', 'drop_need': 'drop_need', 'widen_model': 'widen_model'}
+                  'clarify': 'clarify', 'undo': 'undo', 'drop_need': 'drop_need', 'widen_model': 'widen_model',
+                  'swap_model': 'swap_model'}
 # The reader's fields and operations: the format of the reader test (#583), plus ``order`` and removals.
 OPS = {'subject': {'set'}, 'exact_model': {'set'}, 'use': {'add', 'remove'}, 'max_usd': {'set'},
        'target_usd': {'set'}, 'condition': {'set'}, 'requirements': {'add', 'replace', 'remove'},
@@ -62,6 +64,9 @@ MAX_AMOUNT = W.MAX_AMOUNT        # no buyer means a maximum above this; larger n
 MIN_CODE_MAX = Decimal('10')     # code's own reading of a maximum below this is a misreading ("$1" from "$1,500")
 OFFER_ID = re.compile(r'o[1-9]\d{0,3}')
 QUESTION_ID = re.compile(r'q[1-9]\d{0,3}')
+# A change the list took in a turn (#587 task 4.1b, `conversation_undo`): turn and number, "u4.1". An ``undo_change``
+# question carries one; the turn runner applies it on a yes (the record lives in Scout's message).
+CHANGE_ID = re.compile(r'u[1-9]\d{0,3}\.[1-9]\d{0,2}')
 MONEY_TEXT = re.compile(r'[1-9]\d{0,6}(?:\.\d{1,2})?|0\.(?:[1-9]\d?|0[1-9])')
 # Words that make a short Latin-letter message clearly English (a short unclear reply keeps the language).
 ENGLISH_CLEAR = ENGLISH_HINTS | {'i', 'you', 'it', 'this', 'that', 'one', 'not', 'please', 'show', 'like', 'take', 'first',
@@ -655,6 +660,8 @@ def _validate_question(q: Question) -> None:
         and isinstance(value['text'], str) and 0 < len(value['text']) <= MAX_ITEM,
         'widen_model': fieldname == 'exact_model' and (value is None or (isinstance(value, str)
                                                                          and 0 < len(value) <= MAX_ITEM)),
+        'swap_model': fieldname == 'exact_model' and isinstance(value, str) and 0 < len(value.strip()) <= MAX_ITEM,
+        'undo_change': fieldname == 'undo' and isinstance(value, str) and bool(CHANGE_ID.fullmatch(value)),
         'replace_need': fieldname == 'requirements' and c.get('op') == 'replace' and isinstance(value, dict)
         and set(value) == {'from', 'to'} and all(isinstance(value[k], str) and 0 < len(value[k]) <= MAX_ITEM
                                                  for k in ('from', 'to')),
@@ -710,6 +717,9 @@ def _apply_answer(brief: Brief, q: Question, turn: int, message: str, answer: st
                     r['text'] = new
                     brief.sources[f'requirements/{new}'] = dict(turn=turn, quote=quote)
                     break
+        elif q.kind == 'swap_model':
+            brief.exact_model = c['value']
+            brief.sources['exact_model'] = dict(turn=turn, quote=quote)
         elif q.kind == 'widen_model':
             brief.exact_model = c['value']
             if c['value'] is None:
@@ -765,6 +775,12 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
                                    and agrees(message)) else None
     max_changes = []
     for c in changes:
+        swapped = _storage_swap(b, c, message)
+        if swapped is not None:
+            # Another storage size for the exact model: asked with one tap, never applied by itself.
+            out.want('swap_model', dict(field='exact_model', op='set', value=swapped))
+            out.refused.append((c, 'swap_asked'))
+            continue
         if answering is not None and isinstance(c, Change) and _common_refusal(c, message) is None \
                 and dict(field=c.field, op=c.op, value=c.value) == dict(field=answering.get('field'),
                                                                        op=answering.get('op', 'set'),
@@ -807,6 +823,56 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
         except BriefError:
             out.ask = None   # a question code cannot ask is dropped; the list already holds the stricter state
     return out
+
+
+_STORAGE = re.compile(r'(\d{2,4})\s*(gb|tb)\b', re.I)
+_MEMORY = re.compile(r'\b(ram|memory|ddr\d?|lpddr\d*x?|unified)\b', re.I)
+# A size said about something other than the device's own storage: another or earlier device, a memory card or other
+# storage, or a comparison ("more than 64GB"). Such a size never becomes a question to switch the model.
+_OTHER_STORAGE = re.compile(r'micro\s*-?\s*sd|\bsd\b|\bcard\b|\bkart\b|كرت|كارت|ميموري|\bexternal\b|\busb\b|\bflash\b|'
+                            r'\bcloud\b|icloud|\bdrive\b|\bold\b|\bprevious\b|\bcurrent\b|\bhad\b|\bused\s+to\b|'
+                            r'\bmy\s+(?:phone|laptop|tablet|ipad|iphone)\b|2adim|\b2deme\b|\badim\b|قديم|(?<!\w)(?:كان|كانت)(?!\w)|'
+                            r'\bthan\b|\bat\s+least\b|\bat\s+most\b|aktar\s+men|a2al\s+men|أكتر\s+من|أكثر\s+من|أقل\s+من|'
+                            r'\bupgrade\s+from\b|\binstead\s+of\b', re.I)
+_NOT_WORD = re.compile(r'\b(?:not|no|non|without|never|except|avoid)\b|\bmsh\b|\bmesh\b|\bbala\b|مش|بلا|بدون|ما\s+بد', re.I)
+
+
+def _storage_size(number: str, unit: str, subject: str | None) -> bool:
+    """A size that can only be a device's storage, never its RAM: terabytes, 128GB or more, or 32GB or more on a phone
+    or tablet (whose RAM stays far below)."""
+    n = int(number)
+    if unit.lower() == 'tb':
+        return True
+    return n >= 128 or (n >= 32 and subject in ('phone', 'tablet'))
+
+
+def _storage_swap(b: Brief, c, message: str = '') -> str | None:
+    """The exact model with another storage size, when the reader proposed that size as a wish or a need ("iPhone 16
+    128GB", then "ba3d ma fakkaret, 256 a7san" read as the wish "256GB storage", #592 V2 turn 2). Never applied by
+    itself: Scout asks "Switch to iPhone 16 256GB?" and a yes applies it (``swap_model``; review of #592, findings 5
+    and 6). Only when the model names exactly one size and it is a storage size (not RAM), the new size is a storage
+    size the buyer said, and the quote neither refuses it, asks about it, compares it nor puts it on another device or
+    a memory card. Returns the switched model, or None."""
+    if (b.exact_model is None or not isinstance(c, Change) or c.field not in ('preferences', 'requirements')
+            or c.op != 'add' or not isinstance(c.quote, str)):
+        return None
+    text = c.value.get('text') if isinstance(c.value, Mapping) else c.value
+    if not isinstance(text, str) or any(_MEMORY.search(t) for t in (text, c.quote, b.exact_model)):
+        return None
+    if any(r.search(t) for r in (_OTHER_STORAGE, _NOT_WORD) for t in (text, c.quote)) or _negated(c.quote):
+        return None
+    old, new = _STORAGE.findall(b.exact_model), _STORAGE.findall(text)
+    if len(old) != 1 or len(new) != 1 or new[0][1].lower() != old[0][1].lower() or new[0][0] == old[0][0]:
+        return None
+    if not (_storage_size(*old[0], b.subject) and _storage_size(*new[0], b.subject)):
+        return None
+    if new[0][0] not in _said_numbers(c.quote):
+        return None
+    msg, at, _ = _quote_at(message, c.quote)
+    if at >= 0 and (W.is_question_at(msg, at) or W.UNSURE.search(msg[slice(*W.phrase_at(msg, at))])):
+        return None
+    model = _STORAGE.sub(lambda m: f'{new[0][0]}{m.group(2)}', b.exact_model, count=1)
+    return model if len(model) <= MAX_ITEM else None
 
 
 def _common_refusal(c, message: str) -> str | None:
