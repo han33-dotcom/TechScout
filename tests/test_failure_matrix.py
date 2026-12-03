@@ -341,7 +341,8 @@ class ShopFailureRows(unittest.TestCase):
                   if 'busy.example' in json.dumps(r['call'])]
         self.assertEqual(errors, ['RATE_LIMITED', 'RATE_LIMITED', 'RESTING'])
         self.assertEqual(self.wire.count('busy.example/p/'), 4)   # two reads, each with its one retry
-        self.assertIn(1.0, clock.slept)                           # the shop's Retry-After was waited out
+        # the shop's Retry-After was waited out (the fake clock starts at the real uptime: compare with a tolerance)
+        self.assertTrue(any(abs(s - 1.0) < 1e-6 for s in clock.slept), clock.slept)
         self.assertEqual(tiers(result), [('alpha', 'best', D('42.00'), True)])
 
     def test_robots_disallow_is_obeyed(self):
