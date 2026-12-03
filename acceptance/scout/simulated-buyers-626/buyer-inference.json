@@ -1,0 +1,17 @@
+{
+  "inference": {
+    "provider": "openrouter",
+    "route": {
+      "model": "openai/gpt-6-luna",
+      "provider": "openai",
+      "supported_parameters": ["max_tokens", "response_format", "structured_outputs", "reasoning"],
+      "rates": {"input": "0.10", "cached": "0.01", "cache_write": "0.125", "output": "0.50", "request": "0"}
+    },
+    "pricing_checked_on": "2026-12-03",
+    "data_collection": "deny",
+    "zdr": false,
+    "effort": "low",
+    "roles": {"max_input_tokens": 32768, "max_output_tokens": 2048, "timeout_seconds": 20},
+    "writer": {"max_input_tokens": 32768, "max_output_tokens": 4096, "timeout_seconds": 30}
+  }
+}
