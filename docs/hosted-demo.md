@@ -250,6 +250,33 @@ for memory, into `var/load-check/`. It starts no search; searches made on the pa
 paid and need Hasan's yes. Right after switch-on, `deploy.py status` reads the same figures on the server.
 Record both on #609 and #593.
 
+**Memory without AWS access.** `GET /api/health` on the page (signed in with the passcode) and the team
+console's Health data (`/admin/api/health`, `server.memory`) give the page container's memory as the
+container itself counts it: `now_mb`, `peak_mb` (the highest since the container started, so it covers every
+search made since) and `limit_mb` (the 1.5 GB cap). Read it after a conversation on the page to get the
+search-time figure of task 6.3. On a laptop it is `null`.
+
+**The shared ledger while the page is live** ([#665](https://github.com/han33-dotcom/TechScout/issues/665)). Every model call of the page is booked in
+the shared ledger, and every ledger write first locks one row. Three rules follow from what happened on
+3 Dec 2026:
+
+- **Never read the whole ledger while the page is in use.** `Ledger.snapshot()` holds that row's lock while
+  it downloads every entry (175,000 rows, about 150 MB on 3 Dec). From a laptop that took over five minutes,
+  and a buyer's search on the page waited that long, then ended with "could not finish its review in time".
+  Read single jobs instead (`Ledger.job_attempts(job_id)`, as `eval/cache_share_412.py` does), or query the
+  `accounting_entries` table with a plain `SELECT`, which takes no lock.
+- **The page holds one pool of ledger connections.** Its ledger login allows 10 connections. Until 3 Dec the
+  page opened a new pool for every search and every buyer message and left the old ones to Python's cycle
+  collector, so after a burst of searches the next turns failed at once, before any model call ("The search
+  could not finish", "I couldn't read that just now"). `app/scout/__main__.py` (`shared_ledger`) now keeps
+  one pool for the process and tries a refused connection once more.
+- **A ledger wait ends after 30 seconds.** Each ledger connection of the page sets `lock_timeout` to 30 s, so
+  a lock held elsewhere ends the buyer's turn with a failure notice and a Try again button instead of a
+  silent wait. A lock timeout is not tried a second time.
+
+A failed turn is in the page's log with its cause: `docker logs demo` shows `prepare failed: <type>:
+<message>` or `run failed: ...` with the traceback, and the conversation's id and turn.
+
 **Offline fallback.** If the hosted page is down or the network fails, run the page locally
 (`python -m app.scout.server`) and open a saved run from the Saved list. The page shows it under the
 "Replay" heading with "Replay of saved run …, shop prices and stock may have changed since it ran", so a

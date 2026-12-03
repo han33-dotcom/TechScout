@@ -32,7 +32,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.scout.catalog import ShopSearch, score
-from app.scout.claims import unsupported_claims
+from app.scout.claims import shop_namer, unsupported_claims
+from app.scout.tools import catalogue_lines
 from app.scout.language import detect, has_scope_note, t
 from app.scout.links import LINK_READ_S, directory_candidates, link_notes, read_buyer_links
 from app.scout.order import order_note, ordered, requested_order
@@ -41,7 +42,7 @@ from app.scout import scope as scope_gate
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
-                              buyer_terms, currency_amounts, hard_budget)
+                              buyer_terms, currency_amounts, hard_budget, stated_new_first)
 from app.scout.web import FetchError, SafeWeb
 
 PROMPT_VERSION = 'scout-6'   # scout-5 (#368): buyer links; scout-6 (#412): user-message keys reordered, fixed first
@@ -188,6 +189,14 @@ Steps: answer the buyer's latest message in whatever order of steps it needs, wi
   exactly one word: "budget" or "use" (or "clarify" for anything else). Code writes the question to the buyer.
 - final.message answers the latest message. Every price, stock, condition or comparison in it must come from offers
   you read in this run and propose in final.offers.
+- final.message is a chat reply shown above the offer cards. Its first sentence answers what the buyer asked: asked
+  which one to take, name one and give the reason in a sentence; asked why, or what a word on a card means, explain
+  it; when the pages you read do not say, write that the listing does not say. Do not list the offers again: each
+  card already shows its shop, price, stock and condition.
+- A card says "Condition not stated" when the shop's page does not say whether the item is new. Explain it that way
+  when asked, and do not call such an offer new.
+- The only amounts in final.message are an offer's price, the buyer's own figures, or the difference between two of
+  those. No other number with a currency.
 """
 
 
@@ -283,6 +292,10 @@ class RunResult:
     buyer_links: list[dict] = field(default_factory=list)            # links to sellers outside the directory (#368)
     directory_candidates: list[str] = field(default_factory=list)    # their hosts, for the admission check (#368)
     messages: str | None = None   # 'append' when the run state went as appended messages (#412); None: one message
+    # How ``message`` was put together, for the chat page (#665): 'summary' (the model's text, or code's when it was
+    # replaced), 'replaced', 'shortened' (sentences removed, see ``salvaged``), 'brief' (code's replacement without
+    # the offer lines the cards already show) and 'catalogue' (the coverage lines, apart).
+    parts: dict | None = None
 
     def public(self) -> dict:
         return dict(run_id=self.run_id, request=self.request, status=self.status, message=self.message,
@@ -293,6 +306,7 @@ class RunResult:
                     observations=self.observations, searches=self.searches, catalog=self.catalog,
                     scope=self.scope, buyer_links=self.buyer_links,
                     directory_candidates=self.directory_candidates,
+                    **({'parts': self.parts} if self.parts else {}),
                     # Named only when on, so a record made with one message is unchanged. The prompt version is
                     # the same for both: the words do not differ, only how they are split into messages.
                     **({'messages': self.messages} if self.messages else {}))
@@ -316,6 +330,10 @@ class ScoutAgent:
         # Optional callback(evidence, shops) after each research turn: a conversation's multi-step run checks the cards
         # it re-opened as soon as they are read (#624). It only reads; nothing it does reaches the model.
         self.on_reads = None
+        # The chat sets this (``conversation_turn``): a summary with a sentence code cannot confirm keeps its other
+        # sentences when they pass the same checks, instead of being replaced whole (``salvaged``, #665). Off for a
+        # search from the single-search page, the command line and the evaluation runner.
+        self.keep_confirmed_sentences = False
 
     def _emit(self, **event):
         if self.on_event is not None:
@@ -507,6 +525,7 @@ class ScoutAgent:
         self._emit(kind='checked', offers=[o.public() for o in offers if o.tier in ('best', 'alternative')])
         # Needs requests: at most three picks, each with a reason; the rest stay as other options (#477).
         offers = limit_picks(offers, final.request_kind)
+        offers = stated_new_first(offers, request)
         # Listings outside the five categories are never shown as picks, whatever the model proposed (#515).
         outside = scope_gate.reject_outside(offers, gate)
         if outside:
@@ -515,8 +534,11 @@ class ScoutAgent:
         # The fallback's message is code's own text (fallback_text): it names unchecked leads as unchecked and states
         # no amount, so it is not checked as a model summary. Checking it read the lead titles' figures ("128GB") as
         # spec claims and replaced it with a line that drops the leads (#608, D08 after-608 r1).
-        bad = [] if fallback else unsupported_amounts(message, offers, request, evidence)
-        claims = [] if fallback else unsupported_claims(message, offers, request, evidence, shops, status=final.status)
+        def problems(text: str) -> tuple[list[str], list[str]]:
+            return (unsupported_amounts(text, offers, request, evidence),
+                    unsupported_claims(text, offers, request, evidence, shops, status=final.status))
+
+        bad, claims = ([], []) if fallback else problems(message)
         if bad:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
         if claims:
@@ -526,11 +548,25 @@ class ScoutAgent:
             offers = [o for o in offers if o not in dropped]
             warnings.append('Offers the buyer rejected earlier in the conversation were left out: '
                             + '; '.join(o.title for o in dropped))
+        replaced, shortened = False, 0
+        if (bad or claims) and not (outside or dropped) and self.keep_confirmed_sentences:
+            kept, shortened = salvaged(message, lambda text: any(problems(text))
+                                       or too_many_picks(text, offers, final.request_kind),
+                                       shop_namer(offers, shops), lambda text: bool(currency_amounts(text)))
+            if kept is not None:
+                message = kept.rstrip() + '\n' + t('shortened', lang)
+                warnings.append(f'The model summary was shortened: {shortened} sentence(s) that could not be '
+                                'confirmed were left out.')
+                bad, claims = [], []
         if bad or claims or outside or dropped:
-            message = deterministic_message(final, offers, lang, terms.text)
-        elif too_many_picks(message, offers, final.request_kind):
+            message, replaced = deterministic_message(final, offers, lang, terms.text), True
+        elif not shortened and too_many_picks(message, offers, final.request_kind):
             warnings.append(TOO_MANY_PICKS_WARNING)
-            message = deterministic_message(final, offers, lang, terms.text)
+            message, replaced = deterministic_message(final, offers, lang, terms.text), True
+        parts = dict(summary=message, replaced=replaced, shortened=shortened,
+                     catalogue=catalogue_lines(tools.searches, shops, lang))
+        if replaced:
+            parts['brief'] = deterministic_message(final, offers, lang, terms.text, brief=True)
         overshoot = budget_overshoot_note(offers, terms.text, lang)
         if overshoot:
             message = message.rstrip() + '\n' + overshoot
@@ -560,7 +596,7 @@ class ScoutAgent:
                          observations=snapshot(evidence, final), searches=list(tools.searches),
                          catalog=catalog_record(self.search), scope=gate.public(), buyer_links=link_rows,
                          directory_candidates=directory_candidates(link_rows),
-                         messages='append' if appended else None)
+                         messages='append' if appended else None, parts=parts)
 
 
 SLOW_NOTE = ('Not asked again in this run: these shops did not answer an earlier search in time. Name one in '
@@ -839,6 +875,13 @@ def _spend(model_calls: list[dict]) -> dict:
 
 COMPARISON = re.compile(r'(cheaper|more|less|difference|differ|sav(?:e|es|ing)|extra|higher|lower|over|under|'
                         r'additional|plus)', re.IGNORECASE)
+# How far a card's price lies from one of the buyer's own figures (#665), with the way it lies: whole words only, in
+# English, Arabizi and Arabic. "Wireless" is not "less", and "USD 50 under your budget" does not hold for a card that
+# is USD 50 over it.
+OVER_WORDS = re.compile(r'(?<!\w)(?:over|more|extra|higher|dearer|aktar|aghla|z[ei]?y[ae]?de|fo2|fou2|'
+                        r'أكثر|اكثر|أكتر|اكتر|أغلى|اغلى|زيادة|فوق)(?!\w)', re.IGNORECASE)
+UNDER_WORDS = re.compile(r'(?<!\w)(?:under|less|cheaper|lower|sav(?:e|es|ing|ings)|a2all?|ar5as|arkha[s9]|ta7t|'
+                         r'أقل|اقل|أرخص|ارخص|تحت)(?!\w)', re.IGNORECASE)
 FREE_WORDING = re.compile(r"(free (?:delivery|shipping)|delivery is free|no delivery (?:fee|charge)|"
                           r"\$\s?0(?:\.00)? delivery|deliver\w* for free|toward free)", re.IGNORECASE)
 
@@ -850,8 +893,10 @@ def unsupported_amounts(message: str, offers: list[CheckedOffer], request: dict,
     Allowed amounts are those of a checked card the buyer sees (its price, delivery fee, total, or
     price + fee), the amounts inside the delivery quote a total was built from, and the buyer's own
     figures. A difference between two card amounts is allowed only in comparison wording ("USD 12
-    cheaper"). Free-delivery wording needs a card with an evidenced zero fee. USD and LBP amounts are
-    both checked. ``evidence`` is accepted for compatibility and not used."""
+    cheaper"). How far a card's amount lies from one of the buyer's own USD figures is allowed too (#665), with a
+    whole word that says which way, in English, Arabizi or Arabic: "USD 5.82 over your budget" for a card that is
+    over it, "USD 10 under" for one that is under. Free-delivery wording needs a card with an evidenced zero fee.
+    USD and LBP amounts are both checked. ``evidence`` is accepted for compatibility and not used."""
     allowed: set[tuple[Decimal, str]] = set()
     card_amounts: list[Decimal] = []
     for o in offers:
@@ -865,9 +910,14 @@ def unsupported_amounts(message: str, offers: list[CheckedOffer], request: dict,
         if o.total_basis:
             for amount, c, _, _ in currency_amounts(o.total_basis):
                 allowed.add((amount.normalize(), c))
+    buyer_amounts: list[Decimal] = []
     for amount, c, _, _ in currency_amounts(buyer_terms(request).text):
         allowed.add((amount.normalize(), c))
+        if c == 'USD':
+            buyer_amounts.append(amount)
     differences = {abs(a - b).normalize() for a in card_amounts for b in card_amounts if a != b}
+    over = {(a - b).normalize() for a in card_amounts for b in buyer_amounts if a > b}
+    under = {(b - a).normalize() for a in card_amounts for b in buyer_amounts if a < b}
     bad = []
     text = message or ''
     for amount, cur, start, end in currency_amounts(text):
@@ -876,6 +926,9 @@ def unsupported_amounts(message: str, offers: list[CheckedOffer], request: dict,
             continue
         window = text[max(0, start - 30):end + 30]
         if cur == 'USD' and amount.normalize() in differences and COMPARISON.search(window):
+            continue
+        if cur == 'USD' and (amount.normalize() in over and OVER_WORDS.search(window)
+                             or amount.normalize() in under and UNDER_WORDS.search(window)):
             continue
         bad.append(text[start:end].strip())
     for m in FREE_WORDING.finditer(text):
@@ -921,9 +974,59 @@ TOO_MANY_PICKS_WARNING = ('The model summary presented more than three picks for
                           'the answer was written by code from the checked picks.')
 
 
+SUMMARY_SENTENCE = re.compile(r'(?<=[.!?؟…])\s+')
+
+
+KEPT_CHARS, KEPT_SHARE = 60, 3   # a shortened summary keeps at least 60 characters and a third of its length
+
+
+def salvaged(message: str, has_problem, names_shop, has_amount=lambda text: False) -> tuple[str | None, int]:
+    """The model's summary without the sentences code could not confirm (#665). On 3 Dec 2026 a buyer who asked "which
+    one won't fall out when I run?" got a list of offers instead of an answer: one phrase in the reply could not be
+    confirmed, so all of it was replaced.
+
+    Each sentence is checked alone with ``has_problem`` (the amount, claim and pick-count checks of the whole summary)
+    and the ones that fail are left out. Two rules keep what is left from saying something the model did not say of
+    that shop (both found by review, with "Beta Store's pair is brand new. It costs USD 39." and "Beta Store's pair is
+    brand new. Alpha Shop's costs more. It costs USD 30."):
+
+    - a sentence can lean on the one before it, so after a sentence is left out the following ones are left out too,
+      until one names a shop itself (``names_shop``);
+    - the amount check does not tie an amount to a shop, so once any sentence has been left out, a later sentence
+      with an amount (``has_amount``) is kept only when it names its own shop.
+
+    What is left must be at least ``KEPT_CHARS`` characters and a third of the summary, and must pass the same checks
+    as a whole. Returns (the shortened text, how many sentences were left out), or (None, 0) when the summary is to be
+    replaced instead: nothing fails alone, too little is left, or the rest still fails."""
+    whole = (message or '').strip()
+    lines, left_out = [], 0
+    leaning = False   # a sentence was left out, and no sentence since has named a shop of its own
+    for line in whole.split('\n'):
+        kept = []
+        for sentence in SUMMARY_SENTENCE.split(line):
+            if not sentence.strip():
+                continue
+            if has_problem(sentence):
+                left_out, leaning = left_out + 1, True
+            elif (leaning or left_out and has_amount(sentence)) and not names_shop(sentence):
+                left_out += 1
+            else:
+                leaning = False
+                kept.append(sentence)
+        if kept:
+            lines.append(' '.join(kept))
+    text = '\n'.join(lines).strip()
+    if not left_out or len(text) < KEPT_CHARS or len(text) * KEPT_SHARE < len(whole) or has_problem(text):
+        return None, 0
+    return text, left_out
+
+
 def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 'en',
-                          request_text: str | None = None) -> str:
+                          request_text: str | None = None, *, brief: bool = False) -> str:
     """The answer code writes from the checked offers when the model's summary is replaced.
+
+    ``brief`` (the chat, #665): the offers the cards already show are not listed again as text; one line says what
+    happened, and the lines about what is not on a card (out of stock, near substitutes) stay.
 
     It keeps what such a summary answers (#512): every recommendable offer, up to ``MAX_SHOWN`` (a request for two
     products keeps both), the order the buyer asked for (by a value read from each offer's own page), the
@@ -935,6 +1038,8 @@ def deterministic_message(final: Final, offers: list[CheckedOffer], lang: str = 
     lines: list[str] = []
     if not best:
         lines.append((t('none_confirmed', lang) + ' ' + (final.question or '')).rstrip())
+    elif brief:
+        lines.append(t('replaced_brief', lang))
     elif getattr(final, 'request_kind', None) == 'needs' and any(o.tier == 'best' for o in best):
         # Up to three picks with their reasons, then the other options by name and price (#477).
         chosen = picks(offers)
