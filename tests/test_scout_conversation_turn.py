@@ -288,6 +288,52 @@ class LaterMessageTests(unittest.TestCase):
         self.assertNotIn('110', out['messages'][0]['text'])    # an earlier price is never restated as current
         self.assertEqual(runner.requests, [])
 
+    def test_the_first_means_the_first_card_of_the_newest_list_whatever_the_reader_picked(self):
+        """#592, V1 turn 5 of the live development run: on a list numbered 10, 11, 12, "The first one it is" was read
+        as card 11, the one the model's summary named first. Code takes the newest list's order."""
+        offers = dict(THREE)
+        for oid in offers:
+            offers[oid] = dict(offers[oid], state='earlier')
+        newest = shown(offer(1, 'x', '1'), offer(2, 'x', '1'), offer(3, 'x', '1'), offer(4, 'x', '1'),
+                       offer(5, 'x', '1'), offer(6, 'x', '1'), offer(7, 'x', '1'), offer(8, 'x', '1'),
+                       offer(9, 'x', '1'), offer(10, 'HP Victus 15', '100.00'), offer(11, 'HP OmniBook 7', '105.00'))
+        offers.update(o10=newest['o10'], o11=newest['o11'])
+        messages = EARLIER + [dict(turn=2, role='buyer', text='skip Lenovo'),
+                              dict(turn=2, role='scout', kind='options', text='HP OmniBook first, then Victus.',
+                                   offers=['o10', 'o11'])]
+        shelf = default_shelf().put(10, 'HP Victus 15', '100.00').put(11, 'HP OmniBook 7', '105.00')
+        t, runner = turns(answer('choose', [ch('chosen', 'set', 'The first one it is', offer='o11')], references=['o11']),
+                          shelf=shelf)
+        conv = dict(self.conv(), offers=offers, messages=messages)
+        out = t.prepare(conv, dict(n=3, text='The first one it is', action=None)).run(lambda e: None, lambda: False)
+        self.assertEqual(out['brief']['chosen'], 'o10')
+        self.assertIn('HP Victus 15', out['messages'][0]['text'])
+        # "Second" also resolves on that list, in Arabic and Arabizi; a rejection names that card.
+        t, _ = turns(answer('feedback', [ch('rejected', 'add', 'وشيل التاني', offer='o10', scope='listing')],
+                            references=['o10']), shelf=shelf)
+        p = t.prepare(conv, dict(n=3, text='لا خلص، جديد وبس. وشيل التاني', action=None))
+        self.assertEqual(p.plan.brief.rejected, [dict(offer='o11', scope='listing')])
+
+    def test_ordinals_are_left_to_the_reader_when_they_name_no_card_on_the_list(self):
+        from app.scout.conversation_reader import Reading
+        from app.scout.conversation_turn import ordinal_positions, resolve_ordinals
+        self.assertEqual(ordinal_positions('On second thought $800 is the ceiling'), [])
+        self.assertEqual(ordinal_positions('بدي واحد تاني'), [])     # "another one", not "the second"
+        self.assertEqual(ordinal_positions('eza fi shi tani'), [])
+        self.assertEqual(ordinal_positions('Compare the first two'), [1, 2])
+        self.assertEqual(ordinal_positions('l awwal ma badde yeh'), [1])
+        self.assertEqual(ordinal_positions('الأولى حلوة بس بدي أرخص'), [1])
+        self.assertEqual(ordinal_positions('ma 3ajabne l tene'), [2])
+        self.assertEqual(ordinal_positions('the last one'), [-1])
+        r = Reading('choose', ['o3'], None, 'en', [], False, 'completed')
+        self.assertIs(resolve_ordinals(r, 'the third one', ['o1', 'o2']), r)      # no third card: kept
+        self.assertIs(resolve_ordinals(r, 'the Samsung', ['o1', 'o2']), r)        # no ordinal: kept
+        self.assertEqual(resolve_ordinals(r, 'the last one', ['o1', 'o2']).references, ['o2'])
+        both = Reading('ask_offers', [], None, 'en', [], False, 'completed')
+        self.assertEqual(resolve_ordinals(both, 'Compare the first two', ['o4', 'o5', 'o6']).references, ['o4', 'o5'])
+        need = Reading('need', [], None, 'en', [], False, 'completed')
+        self.assertIs(resolve_ordinals(need, 'first, a bigger screen', ['o4']), need)   # names no card: kept
+
     def test_thanks_gets_a_fixed_reply(self):
         t, runner = turns(answer('acknowledge'))
         out = t.prepare(self.conv(), dict(n=2, text='thanks!', action=None)).run(lambda e: None, lambda: False)
@@ -485,6 +531,47 @@ class AllowanceTests(unittest.TestCase):
         capped.seconds = 12                                          # the agent sets the hold time on the ledger budget
         self.assertEqual((inner.seconds, inner.held), (12, [Decimal('0.30'), Decimal('0.20')]))
         self.assertIsNone(CappedBudget(None, Decimal('1')).reserve_spend(None))
+
+    def test_a_settled_call_holds_its_real_cost_not_its_worst_case(self):
+        """#592, V1 turn 3 of the live development run: a later search with about $0.95 left was cut after a few calls
+        whose worst cases (about $0.24 each) filled the allowance, while they had really cost about $0.03 each."""
+        from app.scout.conversation_turn import CappedBudget
+
+        class Hold:
+            def __init__(self, log):
+                self.log = log
+
+            def commit(self, actual):
+                self.log.append(('commit', actual))
+
+            def release(self):
+                self.log.append(('release',))
+
+        class Ledger:
+            def __init__(self):
+                self.log = []
+
+            def reserve_spend(self, amount):
+                return Hold(self.log)
+        inner = Ledger()
+        capped = CappedBudget(inner, Decimal('0.95'))
+        for _ in range(10):   # ten calls, each reserving $0.24 and costing $0.03: all fit, $0.30 really spent
+            hold = capped.reserve_spend(Decimal('0.24'))
+            self.assertIsNotNone(hold)
+            hold.commit(Decimal('0.03'))
+        self.assertEqual(capped._held, Decimal('0.30'))
+        self.assertEqual(inner.log[0], ('commit', Decimal('0.03')))   # the ledger still settles every call itself
+        # An unknown cost keeps the whole worst case; an unsent call holds nothing; the cap still refuses.
+        capped.reserve_spend(Decimal('0.24')).commit(None)
+        capped.reserve_spend(Decimal('0.24')).release()
+        self.assertEqual(capped._held, Decimal('0.54'))
+        three = [capped.reserve_spend(Decimal('0.24')) for _ in range(2)]
+        self.assertIsNotNone(three[0])
+        self.assertIsNone(three[1])                                     # 0.54 + 0.24 + 0.24 would pass 0.95
+        # A cost above the worst case (a provider fault) is not believed: the worst case stays held.
+        held = capped._held
+        three[0].commit(Decimal('5'))
+        self.assertEqual(capped._held, held)
 
     def test_the_runner_gets_a_capped_budget_and_the_reader_cost_is_reported(self):
         made = []

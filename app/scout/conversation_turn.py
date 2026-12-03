@@ -26,9 +26,10 @@ model-written, and it passes the same claim checks as today. Nothing here buys, 
 from __future__ import annotations
 
 import copy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from decimal import Decimal
+import re
 import uuid
 from typing import Callable
 
@@ -36,7 +37,7 @@ from app.scout import scope as scope_gate
 from app.scout.agent import listing_page
 from app.scout.conversation import (Brief, BriefError, Change, Outcome, apply_action, apply_turn, ask, carry_language,
                                     checker_request, first_search_request, turn_scope)
-from app.scout.conversation_reader import read_turn
+from app.scout.conversation_reader import interpret, read_message
 from app.scout import conversation_answer as ca
 from app.scout import conversation_recheck as rc
 from app.scout import conversation_undo as cu
@@ -129,6 +130,14 @@ REPLIES = {
     'not_current': {'en': 'Not current options now:', 'ar': 'ما عادوا خيارات حالية:',
                     'arabizi': 'Ma 3ad options 7aliye:'},
     'noted': {'en': 'Noted.', 'ar': 'تمام.', 'arabizi': 'Tamem.'},
+    # A question about used offers while the list is new only (#592, V3 turn 3): only new offers were read, so Scout
+    # says it cannot tell, and states no used price.
+    'used_unknown': {'en': "These are new offers only. I didn't read any used offers, so I can't tell whether a used one "
+                           "would be cheaper. Say so if you want me to include used or refurbished offers.",
+                     'ar': 'هول عروض جديدة بس. ما قريت ولا عرض مستعمل، فما فيني قول إذا المستعمل بيطلع أرخص. قلّي إذا بدك '
+                           'ضيف عروض مستعملة أو مجددة.',
+                     'arabizi': 'Hawde 3orod jdide bas. Ma 2reet wala 3ard mosta3mal, fa ma fiye 2ol iza el mosta3mal '
+                                'byetla3 arkhas. 2elle iza baddak zid 3orod mosta3mal aw refurbished.'},
     'rejected_choice': {'en': 'That one is on your "not this" list. Undo it first if you want it.',
                         'ar': 'هيدا من اللي رفضتهن. رجّعه أول إذا بدك ياه.',
                         'arabizi': 'Hayda men li rafadton. Rajj3o awwal iza baddak yeh.'},
@@ -310,6 +319,94 @@ def reader_offers(conversation: dict) -> list[dict]:
                          condition=o.get('condition'), _current=entry.get('state') == 'current'))
     rows.sort(key=lambda r: (not r['_current'], r['number'] or 0))
     return [{k: v for k, v in r.items() if k != '_current'} for r in rows]
+
+
+_USED_WORDS = re.compile(r'\bused\b|pre-?owned|refurb|second[- ]?hand|open[- ]?box|\brenewed\b|mosta3mal|msta3mal|'
+                         r'musta3mal|mista3mal|مستعمل|مجدد', re.I)
+
+
+def asks_about_used(text: str | None) -> bool:
+    """The message mentions used, refurbished or open-box items (in English, Arabic or Arabizi)."""
+    return bool(_USED_WORDS.search(text or ''))
+
+
+def newest_list(conversation: dict, n: int) -> list[str]:
+    """The cards of the newest Scout message that listed offers before turn ``n``, in the order shown: what "the first"
+    and "the second" mean (design section 3)."""
+    for m in reversed(conversation.get('messages') or []):
+        if m.get('role') == 'scout' and m.get('turn', 0) < n and m.get('offers'):
+            return [oid for oid in m['offers'] if isinstance(oid, str)]
+    return []
+
+
+# Ordinal words of the three languages: 1, 2, 3, or -1 for "last". Phrases that only look like one are removed first.
+_NOT_ORDINAL = re.compile(r"\b(?:on\s+)?second\s+thoughts?\b|\bat\s+first\b|\bfirst\s+time\b|\bfirst\s+of\s+all\b"
+                          r"|\bawwal\s+shi\b|\bبالأول\b|\bبالاول\b|\bأول\s+شي\b|\bاول\s+شي\b", re.I)
+_ORDINALS = [
+    (re.compile(r'\b(?:first|1st|awwal|awal|2awwal|2awal)\b|(?<!\w)(?:ال)?(?:أول|اول|أولى|اولى)(?!\w)', re.I), 1),
+    # "Second" in Arabic and "tani" in Arabizi count only with the article: alone they also mean "another" ("بدي واحد
+    # تاني", "shi tani").
+    (re.compile(r'\b(?:second|2nd|tene|tenye|tenyi|(?:el|l)\s+(?:tani|2ani|tanye))\b'
+                r'|(?<!\w)ال(?:تاني|ثاني|تانية|ثانية|تانيه|ثانيه)(?!\w)', re.I), 2),
+    (re.compile(r'\b(?:third|3rd|talet|tellet|telet|3alet)\b|(?<!\w)(?:ال)?(?:تالت|ثالث|تالتة|ثالثة|تالته|ثالثه)(?!\w)', re.I), 3),
+    (re.compile(r'\b(?:last|akher|akhir|a5er|a5ir)\b|(?<!\w)(?:ال)?(?:أخير|اخير|أخيرة|اخيرة)(?!\w)', re.I), -1),
+]
+_FIRST_SEVERAL = re.compile(r'\b(?:first|awwal|awal)\s+(two|2|three|3|tnen|tleteh)\b|(?<!\w)(?:أول|اول)\s+(تنين|اتنين|ثلاثة|تلاتة)(?!\w)',
+                            re.I)
+
+
+def ordinal_positions(text: str) -> list[int]:
+    """Card positions an ordinal in the message names ("the first one" -> [1], "compare the first two" -> [1, 2],
+    "l awwal" -> [1], "التاني" -> [2], "the last" -> [-1]), in order; [] when there is none."""
+    t = _NOT_ORDINAL.sub(' ', text or '')
+    several = _FIRST_SEVERAL.search(t)
+    if several:
+        word = (several.group(1) or several.group(2) or '').lower()
+        return [1, 2] if word in ('two', '2', 'tnen', 'تنين', 'اتنين') else [1, 2, 3]
+    found = []
+    for pattern, position in _ORDINALS:
+        m = pattern.search(t)
+        if m:
+            found.append((m.start(), position))
+    return [p for _, p in sorted(found)]
+
+
+def _with_offer(c: Change, mapping: dict) -> Change:
+    v = c.value
+    if isinstance(v, str) and v in mapping:
+        return replace(c, value=mapping[v])
+    if isinstance(v, dict) and v.get('offer') in mapping:
+        return replace(c, value=dict(v, offer=mapping[v['offer']]))
+    return c
+
+
+def resolve_ordinals(reading, text: str, newest: list[str]):
+    """Code resolves "first", "second", "third" and "last" against the newest list of cards, in the order shown (design
+    section 3), whatever card the reader picked. Card numbers keep counting across searches, so on a list numbered
+    10, 11, 12 the reader can take "the first one" for another card (#592, V1 turn 5 of the live development run: it
+    chose card 11, the one the model's summary named first). Applied only when the reader refers to a card, or the
+    message chooses, reacts to or asks about cards, and every position named is on the list; otherwise the reading is
+    kept as it is."""
+    if reading is None or reading.failed or not newest:
+        return reading
+    positions = ordinal_positions(text)
+    if not positions or any(p > len(newest) for p in positions):
+        return reading
+    targets = list(dict.fromkeys(newest[p - 1] if p > 0 else newest[-1] for p in positions))
+    named = list(reading.references)
+    for c in reading.changes:
+        if c.field in ('liked', 'chosen') and isinstance(c.value, str) and c.value not in named:
+            named.append(c.value)
+        if c.field == 'rejected' and isinstance(c.value, dict) and c.value.get('offer') and c.value['offer'] not in named:
+            named.append(c.value['offer'])
+    if not named and reading.intent not in ('choose', 'feedback', 'ask_offers'):
+        return reading
+    if set(named) == set(targets):
+        return reading
+    if named and len(named) != len(targets):
+        return reading   # the reader read something else into the message ("the first and the Sony"): kept
+    mapping = dict(zip(named, targets))
+    return replace(reading, references=targets, changes=[_with_offer(c, mapping) for c in reading.changes])
 
 
 def is_first(conversation: dict, n: int) -> bool:
@@ -530,7 +627,8 @@ class ScoutTurns:
         offers = reader_offers(conversation)
         recent = [m for m in conversation.get('messages') or [] if m.get('turn', 0) < n]
         budget = self.reader_budget(f'reader-{conversation.get("id", "x")}-{n}') if self.reader_budget else None
-        tr = read_turn(self.reader_provider, brief, n, text, offers, recent, budget=budget)
+        raw = read_message(self.reader_provider, brief, offers, recent, text, budget=budget)
+        tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n)))
         reading = dict(status=tr.reading.status, intent=tr.intent, references=tr.references,
                        calls=tr.reading.calls, applied=[_change_view(c) for c in tr.outcome.applied],
                        refused=[[_change_view(c), r] for c, r in tr.outcome.refused],
@@ -722,6 +820,8 @@ class ScoutTurns:
                 lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
                                                     shop=(e.get('offer') or {}).get('shop', ''),
                                                     reason=RECHECK_REASON[results[oid].outcome][lang]))
+        if b.condition == 'new_only' and asks_about_used(text):
+            lines.append(REPLIES['used_unknown'][lang])
         return Plan(QUICK, 'answer', b, n, reply='\n'.join(lines), shown=current, reading=reading, offers=new,
                     shop_requests=requests)
 
@@ -1009,8 +1109,11 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime) -> tuple
 
 
 class CappedBudget:
-    """A run's ledger budget that refuses a reservation once the reservations so far would pass ``cap``. Reservations
-    are worst cases, so the run's real spend stays within the cap. Everything else is the ledger budget's."""
+    """A run's ledger budget that refuses a reservation once what it holds would pass ``cap``. A call holds its worst
+    case while it runs; once it settles, it holds what it really cost (the whole worst case when the cost is unknown),
+    and an unsent call holds nothing. So the run's real spend stays within the cap, and settled calls no longer count
+    at their worst case (#592: a later search was cut after three or four calls while it had spent a tenth of its
+    allowance). Everything else is the ledger budget's."""
 
     def __init__(self, inner, cap: Decimal, cancelled=None):
         object.__setattr__(self, '_inner', inner)
@@ -1027,15 +1130,46 @@ class CappedBudget:
         if self._held + want > self._cap:
             return None
         reservation = self._inner.reserve_spend(amount) if self._inner is not None else _Free()
-        if reservation is not None:
-            object.__setattr__(self, '_held', self._held + want)
-        return reservation
+        if reservation is None:
+            return None
+        object.__setattr__(self, '_held', self._held + want)
+        return _Held(self, reservation, want)
+
+    def _settled(self, want: Decimal, now: Decimal) -> None:
+        object.__setattr__(self, '_held', self._held - want + now)
 
     def __getattr__(self, name):
         return getattr(self._inner, name)
 
     def __setattr__(self, name, value):
         setattr(self._inner, name, value)
+
+
+class _Held:
+    """One reservation of a ``CappedBudget``: settling it tells the cap what the call really cost."""
+
+    def __init__(self, budget: CappedBudget, inner, want: Decimal):
+        self._budget, self._inner, self._want, self._open = budget, inner, want, True
+
+    def commit(self, actual):
+        self._inner.commit(actual)   # a refusal keeps the whole worst case held
+        cost = None
+        try:
+            cost = Decimal(str(actual)) if actual is not None else None
+        except ArithmeticError:
+            pass
+        if self._open and cost is not None and cost.is_finite() and Decimal('0') <= cost <= self._want:
+            self._open = False
+            self._budget._settled(self._want, cost)   # unknown or odd costs stay at the worst case
+
+    def release(self):
+        self._inner.release()
+        if self._open:
+            self._open = False
+            self._budget._settled(self._want, Decimal('0'))   # never sent: nothing spent
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
 
 
 class _Free:
@@ -1045,6 +1179,12 @@ class _Free:
         pass
 
     def dispatch(self):
+        pass
+
+    def commit(self, actual):
+        pass
+
+    def release(self):
         pass
 
 

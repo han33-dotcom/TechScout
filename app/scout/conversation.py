@@ -769,6 +769,7 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
                                    and agrees(message)) else None
     max_changes = []
     for c in changes:
+        c = _storage_swap(b, c) or c
         if answering is not None and isinstance(c, Change) and _common_refusal(c, message) is None \
                 and dict(field=c.field, op=c.op, value=c.value) == dict(field=answering.get('field'),
                                                                        op=answering.get('op', 'set'),
@@ -811,6 +812,31 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
         except BriefError:
             out.ask = None   # a question code cannot ask is dropped; the list already holds the stricter state
     return out
+
+
+_STORAGE = re.compile(r'(\d{2,4})\s*(gb|tb)\b', re.I)
+_MEMORY = re.compile(r'\b(ram|memory|ddr\d?|lpddr\d*x?|unified)\b', re.I)
+
+
+def _storage_swap(b: Brief, c) -> 'Change | None':
+    """A storage size stated for the exact model the buyer named, which the reader proposed as a wish or a need
+    ("iPhone 16 128GB", then "ba3d ma fakkaret, 256 a7san" read as the wish "256GB storage"): the exact model with that
+    size swapped in, quoted the same, so it replaces the old size instead of leaving it required (#592, V2 turn 2 of
+    the live development run). Only a different size of a model that names exactly one, never a memory (RAM) size;
+    the swapped model goes through the exact-model rules (numbers in the quote, not a question)."""
+    if (b.exact_model is None or not isinstance(c, Change) or c.field not in ('preferences', 'requirements')
+            or c.op != 'add'):
+        return None
+    text = c.value.get('text') if isinstance(c.value, Mapping) else c.value
+    if not isinstance(text, str) or _MEMORY.search(text) or _MEMORY.search(c.quote or ''):
+        return None
+    old, new = _STORAGE.findall(b.exact_model), _STORAGE.findall(text)
+    if len(old) != 1 or len(new) != 1 or new[0][1].lower() != old[0][1].lower() or new[0][0] == old[0][0]:
+        return None
+    if new[0][0] not in _said_numbers(c.quote or ''):
+        return None
+    model = _STORAGE.sub(lambda m: f'{new[0][0]}{m.group(2)}', b.exact_model, count=1)
+    return Change('exact_model', 'set', model, c.quote)
 
 
 def _common_refusal(c, message: str) -> str | None:

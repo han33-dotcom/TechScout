@@ -460,7 +460,7 @@ def main(argv=None) -> int:
     data = json.loads(CONVERSATIONS.read_text(encoding='utf-8'))
     specs = [c for c in data['conversations'] if not args.only or c['id'] in args.only]
     app = create_app(allowed_hosts=('testserver',), refresh_catalog=True, conversations=True,
-                     runs_dir=args.out / 'store' / 'runs')
+                     runs_dir=store_dir / 'runs')
     service = app.state.conversations
     recorder = Recorder(service.runner)
     service.runner = recorder

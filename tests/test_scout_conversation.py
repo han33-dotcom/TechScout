@@ -416,6 +416,28 @@ class SidewaysTests(unittest.TestCase):
         q = turn(out.brief, 3, 'is the 512GB in stock?', C('exact_model', 'iPhone 16 512GB', '512GB'))
         self.assertEqual(q.brief.exact_model, 'iPhone 16 256GB')
 
+    def test_a_new_storage_size_read_as_a_wish_swaps_the_models_size(self):
+        """#592, V2 turn 2 of the live development run: the reader read "256 a7san" as the wish "256GB storage", so
+        "iPhone 16 128GB" stayed the exact model and later turns showed 128GB phones again."""
+        first = turn(Brief(), 1, 'badde iPhone 16 128GB, bas msh mosta3mal',
+                     C('exact_model', 'iPhone 16 128GB', 'iPhone 16 128GB')).brief
+        out = turn(first, 2, 'ba3d ma fakkaret, 256 a7san', C('preferences', '256GB storage', '256 a7san', 'add'))
+        self.assertEqual((out.brief.exact_model, out.brief.preferences), ('iPhone 16 256GB', []))
+        self.assertNotIn('128', out.brief.checker_text())
+        need = turn(first, 2, 'it has to be 256GB',
+                    C('requirements', {'text': '256GB storage', 'hard': True}, '256GB', 'add'))
+        self.assertEqual((need.brief.exact_model, need.brief.requirements), ('iPhone 16 256GB', []))
+        # Not a swap: a question, a memory size, a size the buyer did not say, or a model with no size.
+        q = turn(first, 2, 'is the 256 one in stock?', C('preferences', '256GB storage', '256 one', 'add'))
+        self.assertEqual(q.brief.exact_model, 'iPhone 16 128GB')
+        ram = turn(first, 2, 'with 8GB RAM', C('requirements', {'text': '8GB RAM', 'hard': True}, '8GB RAM', 'add'))
+        self.assertEqual((ram.brief.exact_model, ram.brief.requirements[0]['text']), ('iPhone 16 128GB', '8GB RAM'))
+        unsaid = turn(first, 2, 'more storage please', C('preferences', '256GB storage', 'more storage', 'add'))
+        self.assertEqual(unsaid.brief.exact_model, 'iPhone 16 128GB')
+        plain = turn(Brief(), 1, 'Galaxy S24', C('exact_model', 'Galaxy S24', 'Galaxy S24')).brief
+        wish = turn(plain, 2, '256GB please', C('preferences', '256GB storage', '256GB', 'add'))
+        self.assertEqual((wish.brief.exact_model, wish.brief.preferences), ('Galaxy S24', ['256GB storage']))
+
     def test_replacing_a_hard_need_is_asked_and_a_yes_applies_the_buyers_words(self):
         b = turn(Brief(), 1, 'a laptop with 512GB', C('requirements', {'text': '512GB', 'hard': True}, '512GB', 'add')).brief
         out = turn(b, 2, "512 won't be enough after all, go for 1TB",
