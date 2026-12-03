@@ -47,6 +47,49 @@ from development requests) are **not done**: C has before figures from the #289 
   - Separately, stop writing what is never read. That would save the write premium: USD 0.59 for A and USD 0.20 for
     C over the 40 #289 runs each.
 
+## Follow-up, 3 Dec: appended messages are built, off by default, not measured
+
+The first item of "What would cut cost" is now in the code behind a switch: `TECHSCOUT_SCOUT_MESSAGES=append`
+(`RunConfig.append_messages`, `eval/run_scout.py --messages`). Unset, the scout sends the one message measured above.
+
+- **What it sends.** The first call is the same request as before, to the byte. Each later call sends every earlier
+  user message unchanged and adds one with the new turn and its own `now`. The earlier `now` blocks stay in place:
+  the route matches a cached prompt only up to the end of a whole earlier message, so a `now` that was replaced would
+  break the match again. The words are the same as in the single message.
+- **What is shown offline** (`tests/test_scout_append_messages.py`, synthetic shops, scripted model, the real adapter
+  over a fake wire): each call's request starts with the previous call's whole request; a retry, a shortened turn and
+  the short answer call after a timeout keep to the rules in [the design note](../../../docs/scout-agent.md); with the
+  switch off, the request and the run record are unchanged.
+- **What is not shown.** No live run has been made with it. The cache counts, the cost and whether a real model
+  answers as well with several messages as with one are all unmeasured. The 42% above stays an upper-bound estimate.
+- **Why the real saving will be lower in long runs.** `_shrink` is unchanged. When a run reaches its size allowance
+  (66,895 bytes at the loop's 96,000-byte limit) it shortens old turns, oldest first, in up to three steps each. A
+  shortened turn's message changes, so the call that follows reuses the cache only up to the message before it, and
+  several calls in a row can each find an earlier message changed. The estimate ignores this (section 5). The prompt
+  also never explains `now`, so nothing but its position tells the model that the last of several `now` blocks is
+  the current one; watch `must_finish_now` turns in the comparison.
+- **How to measure it** (paid, development requests only; each request runs both ways back to back, the first one
+  alternating, as in section 4):
+
+  ```text
+  python eval/run_scout.py acceptance/scout/requests/development.json --out var/scout-eval/append-412 --messages single append --gap 10
+  python eval/cache_share_412.py fetch --records var/scout-eval/append-412/single var/scout-eval/append-412/append --out var/scout-eval/append-412/ledger.json.gz
+  python eval/cache_share_412.py report --calls --records single=var/scout-eval/append-412/single append=var/scout-eval/append-412/append --ledger var/scout-eval/append-412/ledger.json.gz
+  ```
+
+  What to look for: in the `append` runs, a call after the first should read about the previous call's whole input
+  from the cache (today it reads 2,670 tokens). The report's `prefix_lost` counts the later calls that did not: every
+  one today. With `append` it should count only calls that follow a shortening, and the short answer call after a
+  timeout. Compare status, offers, turns and time as well as cost.
+- **Conversations** (the six development conversations of 3 Dec,
+  [`run-1`](../reader-583/development-conversations-runs/2026-12-03/run-1/)): the 12 searches with a recorded spend
+  settled USD 1.152 and the 30 reader calls USD 0.096, so searches are 92% of that settled spend. Every search and multi-step run
+  of a conversation is a run of the same loop, so the switch covers them with no other change. The reader already
+  reads 74.8% of its input from the cache (its 2,366-token prompt and schema, in 29 of 30 calls; the first found the
+  cache cold). The rest of its input is the list, the cards and the last messages, which change with every message,
+  so there is nothing more to reuse there. (Sums of `reader.calls[].usage.attempts[].tokens` and
+  `search.spend.settled_usd` over the six files.)
+
 ## Acceptance criteria of #412
 
 - **Before and after figures per role, from development requests:** met for design A's loop (section 4). Not met

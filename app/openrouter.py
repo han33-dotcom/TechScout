@@ -337,15 +337,20 @@ class OpenRouterProvider:
                     routing=dict(allow_fallbacks=False, require_parameters=True,
                                  data_collection=s.data_collection, zdr=s.zdr))
 
-    def _payload(self, route, instructions, data, output, effort=None):
+    def _payload(self, route, instructions, data, output, effort=None, parts=None):
         s = self.settings
         provider = dict(order=[route.provider], only=[route.provider], allow_fallbacks=False,
                         require_parameters=True, data_collection=s.data_collection)
         if s.zdr:
             provider['zdr'] = True
+        # One user message holding the whole data (the default), or one user message per part, in order (#412).
+        # The route reuses a cached prompt only up to the end of a whole message, so a caller that keeps its
+        # earlier parts exactly as sent and adds one at the end lets a call read the previous call's prompt.
+        users = [data] if parts is None else parts
         payload = dict(model=route.model,
-                       messages=[dict(role='system', content=instructions),
-                                 dict(role='user', content=json.dumps(data, ensure_ascii=False, allow_nan=False))],
+                       messages=[dict(role='system', content=instructions)]
+                       + [dict(role='user', content=json.dumps(part, ensure_ascii=False, allow_nan=False))
+                          for part in users],
                        response_format=dict(type='json_schema', json_schema=dict(
                            name='result', strict=True, schema=_schema(output))),
                        max_tokens=s.max_output_tokens, stream=False, provider=provider)
@@ -354,16 +359,21 @@ class OpenRouterProvider:
             payload['reasoning'] = dict(effort=effort)
         return payload
 
-    def generate(self, instructions, data, output, *, budget, cancelled=None, timeout_seconds=None, effort=None):
+    def generate(self, instructions, data, output, *, budget, cancelled=None, timeout_seconds=None, effort=None,
+                 parts=None):
         """One model call. ``timeout_seconds`` overrides the configured limit for this call only (up to
         CALL_SECONDS_CAP) and ``effort`` replaces the configured reasoning effort for it (ignored when the
-        route is configured without one); both default to the configuration."""
+        route is configured without one); both default to the configuration. ``parts``, when given, is the
+        same content as ``data`` split into a list of JSON objects: each is sent as its own user message, in
+        order, instead of ``data`` as one message (#412). Without it the request is unchanged."""
         s = self.settings
         seconds = s.timeout_seconds if timeout_seconds is None else float(timeout_seconds)
         if not 0 < seconds <= CALL_SECONDS_CAP:
             raise ValueError(f'A call limit must be positive and at most {CALL_SECONDS_CAP} s')
         if effort is not None and effort not in EFFORTS:
             raise ValueError('Unknown reasoning effort')
+        if parts is not None and (type(parts) is not list or not parts or any(type(p) is not dict for p in parts)):
+            raise ValueError('parts must be a non-empty list of JSON objects')
         effort = effort if s.effort else None   # only a route configured with an effort sends one
         deadline = time.monotonic() + seconds  # one deadline for every attempt
 
@@ -372,7 +382,7 @@ class OpenRouterProvider:
         attempts, status, value = [], None, None
         for route in s.routes:
             status, value, record = self._attempt(route, len(attempts), instructions, data, output,
-                                                  budget, stopped, deadline, effort)
+                                                  budget, stopped, deadline, effort, parts)
             attempts.append(record)
             if status == 'completed' or not s.allow_fallback or status not in s.fallback_on:
                 break
@@ -383,7 +393,7 @@ class OpenRouterProvider:
             status, value = final['status'], None
         return ModelResult(status, value, self._summary(attempts, final))
 
-    def _attempt(self, route, index, instructions, data, output, budget, stopped, deadline, effort=None):
+    def _attempt(self, route, index, instructions, data, output, budget, stopped, deadline, effort=None, parts=None):
         s = self.settings
         rec = dict(index=index, requested_model=route.model, requested_provider=route.provider,
                    actual_model=None, serving_provider=None, provider_verified=None, response_id=None,
@@ -402,7 +412,7 @@ class OpenRouterProvider:
         needed = set(REQUIRED_PARAMETERS) | ({'reasoning'} if s.effort else set())
         if not needed <= set(route.supported_parameters):
             return done('unsupported_parameters')
-        payload = self._payload(route, instructions, data, output, effort)
+        payload = self._payload(route, instructions, data, output, effort, parts)
         if len(json.dumps(payload, ensure_ascii=False).encode('utf-8')) + FRAMING_BYTES > s.max_input_tokens:
             return done('input_too_large')
         reserved = _bound(route.rates, s)
