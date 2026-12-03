@@ -156,7 +156,8 @@ as catalogue entries grow.
 
   The daily cap is a ceiling, not a forecast. Each shop books at most its own **nightly allowance**: the
   requests its plan needs (new and changed pages plus about a seventh of the rest, and the robots.txt,
-  sitemap and `meta.json` reads to find them, plus 20 for retries), never more than its fixed per-shop
+  sitemap and `meta.json` reads to find them, plus 20 for retries; two requests a planned page when the shop
+  redirects between its bare and www hosts, because each redirect is booked), never more than its fixed per-shop
   **ceiling**: 3,310 for a sitemap shop (3,000 page reads and 310 for sitemaps and the rest), 210 for a
   WooCommerce listing and 10 for a feed. Past it the shop stops with status `budget`. The allowance is
   checked by the refresh before it books, and blocks are never booked past it. So shops no longer share a

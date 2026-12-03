@@ -881,6 +881,8 @@ class _ShopBooking:
         self.ms = 0.0
         self.ceiling: int | None = None     # nightly: the shop's fixed per-run ceiling (catalog_budget)
         self.allowance: int | None = None   # nightly: its planned reads plus slack, up to the ceiling
+        self.plan: tuple[int, int] | None = None   # (requests made before the plan, planned pages)
+        self.hosts: set[str] = set()        # bare and www: a shop that redirects uses both for every page
 
 
 class LedgerBooking:
@@ -926,7 +928,16 @@ class LedgerBooking:
         if entry is None or entry.ceiling is None:
             return
         with entry.lock:
-            entry.allowance = min(entry.ceiling, entry.used + max(0, int(pages)) + ALLOWANCE_SLACK)
+            entry.plan = (entry.used, max(0, int(pages)))
+            self._size(entry)
+
+    @staticmethod
+    def _size(entry: _ShopBooking) -> None:
+        """Two requests a planned page once the shop was seen on both its hosts: each redirect between its bare
+        and www address is a booked request of its own (#538: karizma and classic_phones were cut off half way)."""
+        before, pages = entry.plan
+        per_page = 2 if len(entry.hosts) > 1 else 1
+        entry.allowance = min(entry.ceiling, before + pages * per_page + ALLOWANCE_SLACK)
 
     def limit(self, shop_id: str) -> int | None:
         """The most requests this shop may still book in this run: its allowance, or else its ceiling."""
@@ -940,6 +951,11 @@ class LedgerBooking:
         if entry is None:
             raise FetchError('LEDGER', 'this host is not a shop of this catalogue run; nothing was booked')
         with entry.lock:
+            host = (urlsplit(url).hostname or '').lower()
+            if host not in entry.hosts:
+                entry.hosts.add(host)
+                if entry.plan is not None:   # the first redirect came after the plan
+                    self._size(entry)
             cap = entry.allowance if entry.allowance is not None else entry.ceiling
             if cap is not None and entry.used >= cap:
                 what = 'nightly allowance' if entry.allowance is not None else 'nightly ceiling'

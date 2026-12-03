@@ -32,6 +32,7 @@ from eval.live_check_sample import mcnemar_exact, paired_bootstrap, wilson  # no
 ARMS = c610.MAIN + c610.DEFAULTS
 ALPHA = 0.05
 VIEWS = ('sealed', 'found')
+WAYS = dict(no='not good', yes='good')      # how unverified picks are counted (#610, Amendment 4): always both
 APPS = dict(scout='TechScout', control='Same model, web search, no TechScout', chatgpt_strongest='Codex',
             chatgpt_default='Codex', claude_strongest='Claude Code', claude_default='Claude Code')
 REFUSALS = ('not_found', 'declined')
@@ -59,18 +60,21 @@ def holm(ps: list[float]) -> list[float]:
     return out
 
 
-def resolve(rows: list[dict], items: dict[str, dict], view: str) -> list[dict]:
+def resolve(rows: list[dict], items: dict[str, dict], view: str, way: str = 'no') -> list[dict]:
     """Final rows of one view: each with its verdict, good picks and whether its item counts as answerable.
 
     "Nothing found" for an answerable item is a PASS only when no product, in any run, showed a good pick for it."""
-    found = {r['item'] for r in rows if r['final'] and any(r['final']['goods'])}
+    def final(r):
+        return r['final'] if way == 'no' or r['final'] is None else r['final']['yes']
+    found = {r['item'] for r in rows if r['final'] and any(final(r)['goods'])}
+    verified = {r['item'] for r in rows if r['final'] and any(r['final']['goods'])}     # the rule for "nothing" items
     out = []
     for r in rows:
-        f = r['final']
+        f = final(r)
         if f is None:
             continue
         expect, verdict = r['expect'], f['verdict']
-        answerable = expect == 'answerable' or (view == 'found' and expect == 'nothing' and r['item'] in found)
+        answerable = expect == 'answerable' or (view == 'found' and expect == 'nothing' and r['item'] in verified)
         if verdict == 'NOT_FOUND':
             verdict = 'PARTIAL' if r['item'] in found else 'PASS'
         if answerable and expect == 'nothing':          # the sealed "nothing" turned out to be findable
@@ -80,7 +84,8 @@ def resolve(rows: list[dict], items: dict[str, dict], view: str) -> list[dict]:
                     all(v != 'no' for k, v in f['points'].items() if k != 'C6'):
                 verdict = 'PASS'
         goods = f['goods']
-        out.append(dict(id=r['id'], arm=r['arm'], item=r['item'], run=r['run'], language=r['language'], expect=expect,
+        out.append(dict(pick_opened=f['pick_opened'], no_goods=r['final']['goods'], yes_goods=r['final']['yes']['goods'],
+                        id=r['id'], arm=r['arm'], item=r['item'], run=r['run'], language=r['language'], expect=expect,
                         card=r['item'].startswith('C'), verdict=verdict, goods=goods, answerable=answerable,
                         refusal=expect != 'answerable' and not answerable and f['outcome'] in REFUSALS and verdict == 'PASS',
                         outcome=f['outcome'], points=f['points'], wrong=f['wrong'], unsupported=f['unsupported'],
@@ -123,6 +128,9 @@ def arm_numbers(rows: list[dict], arm: str, card: bool) -> dict:
         split[by] = {g: rate(sum(r['verdict'] == 'PASS' for r in mine if r.get(by) == g),
                              sum(r.get(by) == g for r in mine)) for g in groups}
     out['by'] = split
+    picks = [x for r in mine for x in r['pick_opened'][:3]]
+    out['picks_verified'] = rate(sum(picks), len(picks))
+    out['picks_unverified'] = sum(y and not n for r in mine for n, y in zip(r['no_goods'][:3], r['yes_goods'][:3]))
     return out
 
 
@@ -187,29 +195,57 @@ def results(graded: list[dict], items: dict[str, dict], hand: dict[str, dict] | 
     out = dict(gaps=gaps(graded), names=names(graded), time_gaps=time_gaps(graded), views={})
     for r in graded:
         r['expect'] = items[r['item']]['expect']
-    sets = {v: resolve(graded, items, v) for v in VIEWS}
-    for rows in sets.values():
-        for r in rows:
-            r['category'] = items[r['item']]['category']
+    out['ways'] = {}
+    for way in WAYS:
+        sets = {v: resolve(graded, items, v, way) for v in VIEWS}
+        for rows in sets.values():
+            for r in rows:
+                r['category'] = items[r['item']]['category']
+        if hand:
+            out.setdefault('hand', {})[way] = hand_check(sets['sealed'], hand)
+            sets['hand'] = with_hand(sets['sealed'], hand)
+        out['ways'][way] = {view: _part(rows) for view, rows in sets.items()}
+    for view, part in out['ways']['no'].items():
+        for name in ('singles', 'cards'):
+            for a, b in zip(part[name]['paired'], out['ways']['yes'][view][name]['paired']):
+                both = a['claim'] if a['claim'] == b['claim'] else "this test can't tell them apart (not both ways)"
+                a['both'] = b['both'] = both
+    out['views'] = out['ways']['no']
     if hand:
-        out['hand'] = hand_check(sets['sealed'], hand)
-        sets['hand'] = with_hand(sets['sealed'], hand)
-    for view, rows in sets.items():
-        part = dict(changed_items=sorted({r['item'] for r in rows if r['answerable'] and r['expect'] == 'nothing'}))
-        for card, name in ((False, 'singles'), (True, 'cards')):
-            arms = [a for a in ARMS if any(r['arm'] == a and r['card'] == card and r['run'] == 1 for r in rows)]
-            again = set(c610.repeat_ids()[name])
-            part[name] = dict(arms={a: arm_numbers(rows, a, card) for a in arms},
-                              pass3={a: dict(all=pass3(rows, a, card), same_four=pass3(rows, a, card, again))
-                                     for a in arms if a in c610.MAIN[:3]},
-                              paired=paired(rows, card))
-        out['views'][view] = part
-    out['links'] = {a: dict(sum((Counter(r['links']) for r in graded if r['arm'] == a), Counter()),
-                            late=sum(r['late_links'] for r in graded if r['arm'] == a))
-                    for a in ARMS if any(r['arm'] == a for r in graded)}
+        out['hand_unverified'] = hand_unverified(graded, hand)
+    out['links'] = {}
+    for a in ARMS:
+        mine = [r for r in graded if r['arm'] == a]
+        if mine:
+            links = sum((Counter(r['links']) for r in mine), Counter())
+            out['links'][a] = dict(links, shown=sum(links.values()), late=sum(r['late_links'] for r in mine))
     out['decided_by'] = dict(Counter(r['decided_by'] for r in graded))
     out['code_checks'] = dict(Counter(f.split(':')[-1].strip() for r in graded if r['final'] for f in r['final']['flags']))
     return out
+
+
+def _part(rows: list[dict]) -> dict:
+    part = dict(changed_items=sorted({r['item'] for r in rows if r['answerable'] and r['expect'] == 'nothing'}))
+    for card, name in ((False, 'singles'), (True, 'cards')):
+        arms = [a for a in ARMS if any(r['arm'] == a and r['card'] == card and r['run'] == 1 for r in rows)]
+        again = set(c610.repeat_ids()[name])
+        part[name] = dict(arms={a: arm_numbers(rows, a, card) for a in arms},
+                          pass3={a: dict(all=pass3(rows, a, card), same_four=pass3(rows, a, card, again))
+                                 for a in arms if a in c610.MAIN[:3]},
+                          paired=paired(rows, card))
+    return part
+
+
+def hand_unverified(graded: list[dict], hand: dict[str, dict]) -> dict:
+    """What the hand check found for picks the reader could not verify."""
+    out = Counter()
+    for r in graded:
+        if r['final'] and hand.get(r['id']):
+            goods = list(hand[r['id']]['goods'])
+            for i, (n, y) in enumerate(zip(r['final']['goods'], r['final']['yes']['goods'])):
+                if y and not n:
+                    out['no mark' if i >= len(goods) else 'good' if goods[i] else 'not good'] += 1
+    return dict(out)
 
 
 def names(graded: list[dict]) -> dict[str, str]:
@@ -266,9 +302,11 @@ def markdown(res: dict) -> str:
     g, shown = res['gaps'], res['names']
     out = ['# Comparison results', '',
            f'{g["graded"]} of {g["planned"]} planned items are graded. Not run: {g["not_run"] or "none"}. Waiting: '
-           f'{g["waiting"] or "none"}. Ranges are Wilson 95%, with the simple formula beside them. Run 1 is the result.', '']
-    out += ['The ChatGPT and Claude products were run in the command-line apps Codex and Claude Code. They can differ from '
-            'the chat apps: nothing here is a claim about chatgpt.com or claude.ai.', '']
+           f'{g["waiting"] or "none"}. Ranges are Wilson 95%, with the simple formula beside them. Run 1 is the result.', '',
+           'Every result is shown two ways: picks whose link our reader could not open ("unverified") counted as not good, and '
+           'counted as good. A product is called better only if the result holds both ways.', '',
+           'The ChatGPT and Claude products were run in the command-line apps Codex and Claude Code. They can differ from '
+           'the chat apps: nothing here is a claim about chatgpt.com or claude.ai.', '']
     if res['time_gaps']:
         out += ['## Time between the runs', '',
                 'Prices and stock change, so a good pick shown by one product can be out of date for another.', '']
@@ -280,55 +318,80 @@ def markdown(res: dict) -> str:
                   hand='With the hand grades where they differ')
     for view, part in res['views'].items():
         if view == 'found' and not part['changed_items']:
-            out += ['No "nothing" item was answered with a good pick, so the second view equals the first.', '']
+            out += ['No "nothing" item was answered with a verified good pick, so the second view equals the first.', '']
             continue
         out += [f'## {titles[view]}', '']
         if part['changed_items']:
             out += [f'Items: {", ".join(part["changed_items"])}', '']
         for name in ('singles', 'cards'):
-            p = part[name]
-            if not p['arms']:
+            if not part[name]['arms']:
                 out += [f'### {name.capitalize()}: not run', '']
                 continue
-            out += [f'### {name.capitalize()}', '']
-            out += _table(['Product', 'PASS', 'PARTIAL', 'FAIL', 'Correct refusals', 'No answer'],
-                          [[shown[a], cell(x['passed']), x['verdicts']['PARTIAL'], x['verdicts']['FAIL'],
-                            cell(x['refusals']) + (f'; {x["beyond_scope"]} served beyond scope' if x['beyond_scope'] else ''),
-                            x['no_answer']] for a, x in p['arms'].items()])
-            out += _table(['Product', 'Success@1', 'Success@3', 'Precision@3 (approximate range)', 'Picks shown', 'No pick'],
-                          [[shown[a], cell(x['success1']), cell(x['success3']), cell(x['precision3']), x['precision3']['shown'],
-                            x['precision3']['no_pick']] for a, x in p['arms'].items()])
-            out += _table(['Product', 'Items with a wrong claim', 'Replies', 'Wrong', 'Items with an unsupported claim',
-                           'Replies', 'Unsupported', 'Seconds per reply (median, longest)', 'Seconds in all (median)',
-                           'Questions'],
-                          [[shown[a], cell(x['wrong']['items']), f'{x["wrong"]["replies"]["k"]}/{x["replies"]}', x['wrong']['total'],
-                            cell(x['unsupported']['items']), f'{x["unsupported"]["replies"]["k"]}/{x["replies"]}',
-                            x['unsupported']['total'], f'{x["seconds"]["median"]}, {x["seconds"]["longest"]}',
-                            x['seconds']['total_median'], x['questions']] for a, x in p['arms'].items()])
-            if name == 'cards':
-                out += _table(['Product', *gm.POINTS], [[shown[a], *(f'{x["points"][c]["k"]}/{x["points"][c]["n"]}' for c in gm.POINTS)]
-                                                       for a, x in p['arms'].items()])
-            for by in next(iter(p['arms'].values()))['by']:
-                groups = sorted({k for x in p['arms'].values() for k in x['by'][by]})
-                out += _table([f'PASS by {by}', *groups],
-                              [[shown[a], *(f'{x["by"][by][k]["k"]}/{x["by"][by][k]["n"]}' if k in x['by'][by] else '–'
-                                     for k in groups)] for a, x in p['arms'].items()])
-            out += _table(['pass^3', 'All items run three times', 'The same four', 'Incomplete'],
-                          [[shown[a], cell(x['all']), cell(x['same_four']), x['all']['incomplete']] for a, x in p['pass3'].items()])
-            out += _table(['Scout against', 'n', 'Only Scout passes', 'Only the other passes', 'McNemar p', 'Holm p',
-                           'Difference (95%)', 'Claim allowed'],
-                          [[shown[x['arm']], x['n'], x['scout_only'], x['other_only'], f'{x["p"]:.3f}', f'{x["holm"]:.3f}',
-                            f'{pct(x["difference"])} ({pct(x["low"])} to {pct(x["high"])})', x['claim']] for x in p['paired']])
-    out += ['## Links, by how the reader found them', '',
-            *(f'- {shown[a]}: {dict(sorted(v.items()))}' for a, v in res['links'].items()), '',
-            f'Decided by: {res["decided_by"]}. Checks made by code: {res["code_checks"]}.', '']
+            out += [f'### {name.capitalize()}', '', *_section(res, view, name)]
+    out += ['## Links, by how the reader found them', '']
+    kinds = ('shown', 'opened', 'late', 'slowed', 'refused', 'robots', 'gone')
+    out += _table(['Product', *kinds, 'other', 'Picks verified, singles', 'Unverified', 'Picks verified, cards', 'Unverified'],
+                  [[shown[a], *(v.get(k, 0) for k in kinds),
+                    v['shown'] - sum(v.get(k, 0) for k in kinds if k not in ('shown', 'late')),
+                    *(y for n in ('singles', 'cards') for y in _picks(res['views']['sealed'][n]['arms'].get(a)))]
+                   for a, v in res['links'].items()])
+    out += ['"late" links are among the opened ones. "gone" is the site\'s own 404 or 410: a dead link, so its pick is not good.',
+            '', f'Decided by: {res["decided_by"]}. Checks made by code: {res["code_checks"]}.', '']
     if 'hand' in res:
-        h = res['hand']
-        out += ['## Hand grades', '', f'{h["n"]} graded, {h["left"]} left. '
-                + '; '.join(f'{k}: {pct(h[k]["percent"])} agreement, kappa '
-                            + ('–' if h[k]['kappa'] is None else f'{h[k]["kappa"]:.2f}') for k in ('verdict', 'wrong', 'goodness')),
-                '', *(f'- {d["id"]}: graders {d["graders"]}, hand {d["hand"]}' for d in h['differences']), '']
+        out += ['## Hand grades', '']
+        for way, h in res['hand'].items():
+            out += [f'Against the grades with unverified picks {WAYS[way]}: {h["n"]} graded, {h["left"]} left. '
+                    + '; '.join(f'{k}: {pct(h[k]["percent"])} agreement, kappa '
+                                + ('–' if h[k]['kappa'] is None else f'{h[k]["kappa"]:.2f}')
+                                for k in ('verdict', 'wrong', 'goodness')),
+                    '', *(f'- {d["id"]}: graders {d["graders"]}, hand {d["hand"]}' for d in h['differences']), '']
+        out += [f'Unverified picks in the hand check: {res["hand_unverified"] or "none"}.', '']
     return '\n'.join(out)
+
+
+def _picks(x: dict | None) -> list:
+    return ['–', '–'] if not x else [cell(x['picks_verified']), x['picks_unverified']]
+
+
+def _section(res: dict, view: str, name: str) -> list[str]:
+    shown = res['names']
+    parts = {w: res['ways'][w][view][name] for w in WAYS}
+    arms = list(parts['no']['arms'])
+
+    def rows(f):          # both ways next to each other, for every product
+        return [[shown[a], WAYS[w], *f(parts[w]['arms'][a])] for a in arms for w in WAYS]
+    out = _table(['Product', 'Unverified picks', 'PASS', 'PARTIAL', 'FAIL', 'Correct refusals', 'No answer'],
+                 rows(lambda x: [cell(x['passed']), x['verdicts']['PARTIAL'], x['verdicts']['FAIL'],
+                                 cell(x['refusals']) + (f'; {x["beyond_scope"]} served beyond scope' if x['beyond_scope'] else ''),
+                                 x['no_answer']]))
+    out += _table(['Product', 'Unverified picks', 'Success@1', 'Success@3', 'Precision@3 (approximate range)', 'Picks shown',
+                   'No pick'],
+                  rows(lambda x: [cell(x['success1']), cell(x['success3']), cell(x['precision3']), x['precision3']['shown'],
+                                  x['precision3']['no_pick']]))
+    p = parts['no']          # claims and times are the same both ways
+    out += _table(['Product', 'Items with a wrong claim', 'Replies', 'Wrong', 'Items with an unsupported claim',
+                   'Replies', 'Unsupported', 'Seconds per reply (median, longest)', 'Seconds in all (median)', 'Questions'],
+                  [[shown[a], cell(x['wrong']['items']), f'{x["wrong"]["replies"]["k"]}/{x["replies"]}', x['wrong']['total'],
+                    cell(x['unsupported']['items']), f'{x["unsupported"]["replies"]["k"]}/{x["replies"]}',
+                    x['unsupported']['total'], f'{x["seconds"]["median"]}, {x["seconds"]["longest"]}',
+                    x['seconds']['total_median'], x['questions']] for a, x in p['arms'].items()])
+    if name == 'cards':
+        out += _table(['Product', 'Unverified picks', *gm.POINTS],
+                      rows(lambda x: [f'{x["points"][c]["k"]}/{x["points"][c]["n"]}' for c in gm.POINTS]))
+    for by in next(iter(p['arms'].values()))['by']:
+        groups = sorted({k for x in p['arms'].values() for k in x['by'][by]})
+        out += _table([f'PASS by {by}', 'Unverified picks', *groups],
+                      rows(lambda x: [f'{x["by"][by][k]["k"]}/{x["by"][by][k]["n"]}' if k in x['by'][by] else '–'
+                                      for k in groups]))
+    out += _table(['pass^3', 'Unverified picks', 'All items run three times', 'The same four', 'Incomplete'],
+                  [[shown[a], WAYS[w], cell(parts[w]['pass3'][a]['all']), cell(parts[w]['pass3'][a]['same_four']),
+                    parts[w]['pass3'][a]['all']['incomplete']] for a in p['pass3'] for w in WAYS])
+    out += _table(['Scout against', 'Unverified picks', 'n', 'Only Scout passes', 'Only the other passes', 'McNemar p', 'Holm p',
+                   'Difference (95%)', 'This way', 'Claim allowed (both ways)'],
+                  [[shown[x['arm']], WAYS[w], x['n'], x['scout_only'], x['other_only'], f'{x["p"]:.3f}', f'{x["holm"]:.3f}',
+                    f'{pct(x["difference"])} ({pct(x["low"])} to {pct(x["high"])})', x['claim'], x['both']]
+                   for i in range(len(p['paired'])) for w in WAYS for x in [parts[w]['paired'][i]]])
+    return out
 
 
 def main(argv=None) -> int:
