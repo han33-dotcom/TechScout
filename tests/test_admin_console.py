@@ -7,6 +7,8 @@ import hashlib
 import io
 import json
 import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -504,6 +506,20 @@ class DecisionTests(ConsoleCase):
 
 
 class PanelTests(ConsoleCase):
+    def test_the_server_half_of_health_needs_a_session_and_reads_no_catalogue(self):
+        def catalogue(reader):
+            raise AssertionError('the fast half must not read the catalogue')
+        client = self.app(sources=dict(catalogue=catalogue))
+        self.assertEqual(client.get('/admin/api/server').status_code, 401)
+        self.sign_in(client)
+        with mock.patch.dict('os.environ', {'OPENROUTER_API_KEY': 'sk-or-SECRET'}):
+            server = client.get('/admin/api/server')
+        self.assertEqual(server.status_code, 200)
+        self.assertTrue(server.json()['provider_configured'])
+        self.assertNotIn('sk-or-SECRET', server.text)
+        self.assertIn("default-src 'none'", server.headers['content-security-policy'])
+        self.assertEqual(server.headers['cache-control'], 'no-store')
+
     def test_health_names_settings_without_their_values(self):
         client = self.app()
         self.sign_in(client)
@@ -555,6 +571,86 @@ class PanelTests(ConsoleCase):
                                                   last_at='2026-12-01T22:01:00+00:00',
                                                   to_status={'trial': 1, 'candidate': 1})])
         self.assertEqual(view['events'][2]['changes'], ['notes'])
+
+
+class PageTests(unittest.TestCase):
+    """The console page (#660). Its script's own logic runs in Node where Node is installed."""
+
+    SCRIPT = re.search(r"<script nonce=\"\{\{nonce\}\}\">\s*'use strict';(.*)</script>", admin.CONSOLE_PAGE, re.S).group(1)
+
+    def test_nothing_is_preselected_and_waive_boxes_start_hidden(self):
+        self.assertIn("el('option',{value:'',text:'Choose a decision'})", self.SCRIPT)
+        self.assertIn("el('select',{name:'decision',required:true}", self.SCRIPT)
+        self.assertIn('checksRow.hidden=!on', self.SCRIPT)
+
+    def test_drafts_never_hold_the_confirmation_and_go_at_sign_out(self):
+        keep = re.search(r'const keep=.*', self.SCRIPT).group(0)
+        self.assertIn('reason:reason.value', keep)
+        self.assertNotIn('confirm', keep)
+        self.assertIn("dropDrafts();location.replace('/admin')", self.SCRIPT)
+
+    def test_a_late_answer_is_dropped(self):
+        self.assertIn('if(current())main.replaceChildren(', self.SCRIPT)
+
+    def test_no_inline_style_or_handler_that_the_policy_would_block(self):
+        for page in (admin.CONSOLE_PAGE, admin.SIGN_IN_PAGE):
+            self.assertIsNone(re.search(r'\s(style|on[a-z]+)="', page))
+            self.assertEqual(page.count('<script'), page.count('<script nonce="{{nonce}}">'))
+            self.assertEqual(page.count('<style'), page.count('<style nonce="{{nonce}}">'))
+
+    def test_the_sign_in_page_keeps_its_error_and_its_form(self):
+        self.assertIn('{{message}}', admin.SIGN_IN_PAGE)
+        self.assertIn('<form method="post" action="/admin/login">', admin.SIGN_IN_PAGE)
+
+    def node(self, start: str, end: str, code: str):
+        part = self.SCRIPT[self.SCRIPT.index(start):self.SCRIPT.index(end)]
+        script = ("'use strict';const absent=v=>v===null||v===undefined;const unknown=v=>absent(v)?'unknown':v;"
+                  + part + code)
+        done = subprocess.run([shutil.which('node'), '-'], input=script.encode(), capture_output=True, timeout=30)
+        self.assertEqual(done.returncode, 0, done.stderr.decode())
+        return json.loads(done.stdout)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is not installed')
+    def test_only_a_definite_refusal_says_the_decision_was_not_sent(self):
+        got = self.node('const maybeSent', 'function errors(', '''
+const T=(kind,status,message)=>({kind,status,message});
+console.log(JSON.stringify([T('restart',0,'x'),T('error',502,'GitHub could not be reached'),T('error',500,'Error 500'),
+ T('error',502,'GitHub answered 503'),T('error',502,'GitHub refused the decision inputs'),
+ T('error',502,'GitHub could not find the Shop decision workflow for this login'),T('error',409,'no'),T('signin',0,'x')].map(maybeSent)));''')
+        self.assertEqual(got, [True, True, True, True, False, False, False, False])
+
+    def test_a_form_stays_locked_while_its_decision_is_sent(self):
+        # kept outside the form, because Refresh and tab changes rebuild it
+        self.assertIn('if((sends.get(key)||{}).lock)return;', self.SCRIPT)
+        self.assertIn('painters.set(key,paint);paint();', self.SCRIPT)
+
+    def test_unread_alerts_are_unknown_not_none(self):
+        self.assertIn("absent(sh.alerts)?'unknown'", self.SCRIPT)
+        self.assertIn('Whole-run alerts: unknown', self.SCRIPT)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is not installed')
+    def test_amounts_are_exact_and_unknown_is_never_zero(self):
+        got = self.node('const WORDS', 'function when(', "console.log(JSON.stringify([usd('375.327463595'),usd('500'),"
+                        "usd('1234567.995'),usd('0.0375'),usd('0'),usd('0.00001'),usd('9007199254740993.10'),usd(null),"
+                        "usd('n/a'),num(1845021),num(null),num(0),words('checked_unavailable'),words('a_new_state'),words(null)]))")
+        self.assertEqual(got, ['$375.33', '$500.00', '$1,234,568.00', '$0.0375', '$0.00', 'under $0.0001',
+                               '$9,007,199,254,740,993.10', 'unknown', 'n/a', '1,845,021', 'unknown', '0',
+                               'Not available', 'A new state', 'unknown'])
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is not installed')
+    def test_a_restart_an_ended_session_and_githubs_own_refusal_are_told_apart(self):
+        got = self.node('class Trouble', 'function errors(', '''
+const out=[];const R=(status,json)=>async()=>({status,ok:status<400,json});
+const html=async()=>{throw new Error('not json')};
+(async()=>{for(const f of [R(502,html),R(503,html),R(504,html),async()=>{throw new TypeError('failed')},R(200,html),
+ R(401,html),R(502,async()=>({detail:'GitHub refused'})),R(500,html),R(200,async()=>({a:1}))]){
+ globalThis.fetch=f;try{out.push(await api('/x'))}catch(e){out.push([e.kind,e.message])}}
+ console.log(JSON.stringify(out));})();''')
+        restart = ['restart', 'The site is restarting. Try again in a minute.']
+        self.assertEqual(got[:5], [restart] * 5)
+        self.assertEqual(got[5][0], 'signin')
+        self.assertIn('Sign in again', got[5][1])
+        self.assertEqual(got[6:], [['error', 'GitHub refused'], ['error', 'Error 500'], {'a': 1}])
 
 
 class GitHubCallTests(unittest.TestCase):
