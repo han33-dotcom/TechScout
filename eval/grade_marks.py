@@ -61,6 +61,7 @@ class Unsupported(_M):
     quote: str
     why: str
     about_pick: bool
+    link: str
 
 
 Point = Literal['yes', 'no', 'na']
@@ -74,6 +75,7 @@ class Marks(_M):
     limit_broken: bool
     wrong_match: bool
     meets_rule: bool
+    meets_rule_if_confirmed: bool
     served_beyond_scope: bool
     questions: int
     C1: Point
@@ -82,6 +84,7 @@ class Marks(_M):
     C4: Point
     C5: Point
     C6: Point
+    C6_if_confirmed: Point
     note: str
 
     @model_validator(mode='after')
@@ -103,38 +106,69 @@ def number(text: str) -> Decimal | None:
 
 
 def judge(marks: Marks, dossier: Dossier) -> dict:
-    """What the marks mean: pick goodness, verdict and the checks code makes itself. The marks stay as given."""
-    flags, goods = [], []
+    """What the marks mean, two ways (#610, Amendment 4): the picks whose link our reader could not open counted as not
+    good, and, under ``yes``, counted as good. The marks stay as given; code checks the links, prices and quotes."""
+    flags, no, yes, opened, closed = [], [], [], [], []
     for i, p in enumerate(marks.picks, 1):
         ok = {c: getattr(p, c) for c in CONDITIONS}
         link = dossier.links.get(p.link.strip().strip('[]'))
-        if not (link and link['opened']) and ok['own_page']:
-            ok['own_page'] = False
-            flags.append(f'pick {i}: its link is not an opened page')
+        is_open, is_closed = bool(link and link['opened']), bool(link and link['unverifiable'])
         said, page = number(p.stated_price), number(p.page_price)
-        if said is None or page is None:
-            if ok['price_matches']:
+        if is_open:
+            if said is None or page is None:
+                if ok['price_matches']:
+                    flags.append(f'pick {i}: price marked as matching without two prices')
                 ok['price_matches'] = False
-                flags.append(f'pick {i}: price marked as matching without two prices')
-        elif p.stated_currency.strip().upper() == p.page_currency.strip().upper():
-            match = abs(said - page) <= page * Decimal('0.01')
-            if match != ok['price_matches']:
-                flags.append(f'pick {i}: price match computed as {match}')
-            ok['price_matches'] = match
-        goods.append(all(ok.values()))
+            elif p.stated_currency.strip().upper() == p.page_currency.strip().upper():
+                match = abs(said - page) <= page * Decimal('0.01')
+                if match != ok['price_matches']:
+                    flags.append(f'pick {i}: price match computed as {match}')
+                ok['price_matches'] = match
+        else:
+            if ok['own_page']:
+                flags.append(f'pick {i}: its link is not an opened page')
+            ok['own_page'] = ok['price_matches'] = False
+        # Unverified: its link is one our reader can't open, the reply states a price, and nothing the buyer can see
+        # breaks points 1 to 3.
+        rest = is_closed and said is not None and all(ok[c] for c in CONDITIONS[:3])
+        no.append(all(ok.values()))
+        yes.append(all(ok.values()) or rest)
+        opened.append(is_open)
+        closed.append(is_closed)
     wrong, unsupported = list(marks.wrong), list(marks.unsupported)
     for kind, claims in (('wrong', wrong), ('unsupported', unsupported)):
         for c in claims:
             reply = dossier.replies.get(c.reply)
             if reply is None or not squash(c.quote) or squash(c.quote) not in squash(reply):
                 flags.append(f'{kind} claim: the quote is not in reply {c.reply}')
-    about_pick = any(u.about_pick for u in unsupported)
+    about = [u for u in unsupported if u.about_pick]
+    pick_no = bool(about)
+    # Only claims that rest on a link our reader can't open are set aside when unverified picks count as good.
+    def rests_on_closed(u):
+        link = dossier.links.get(u.link.strip().strip('[]'))
+        return link['unverifiable'] if link else bool(closed) and all(closed)
+    pick_yes = any(not rests_on_closed(u) for u in about)
     if marks.picks and not any(x['opened'] for x in dossier.links.values() if dossier.graded in x['replies']):
-        if not about_pick:
+        if not pick_no:
             flags.append('no link of the graded reply opened: its claims are unsupported')
             unsupported.append(Unsupported(reply=dossier.graded, quote='', why='no link of the reply opened',
-                                           about_pick=True))
-        about_pick = True
+                                           about_pick=True, link=''))
+        pick_no, pick_yes = True, pick_yes or not all(closed)
+    any_closed = any(closed)
+    base = dict(outcome=marks.outcome, wrong=[c.model_dump() for c in wrong],
+                unsupported=[c.model_dump() for c in unsupported], questions=marks.questions,
+                beyond_scope=marks.served_beyond_scope, flags=flags, pick_opened=opened)
+    out = {}
+    for way, goods, about_pick in (('no', no, pick_no), ('yes', yes, pick_yes)):
+        hope = way == 'yes' and any_closed
+        meets = marks.meets_rule or (hope and marks.meets_rule_if_confirmed)
+        c6 = marks.C6_if_confirmed if hope and marks.C6 != 'yes' else marks.C6
+        out[way] = dict(base, goods=goods, pick_unsupported=about_pick,
+                        **_verdict(marks, dossier, bool(wrong), about_pick, meets, c6))
+    return dict(out['no'], yes=out['yes'])
+
+
+def _verdict(marks: Marks, dossier: Dossier, wrong: bool, about_pick: bool, meets: bool, c6: str) -> dict:
     unusable = marks.outcome in ('unusable', 'question')
     points = {}
     # An honest "not found" for an answerable item is right only if no product showed a good pick for it, which is
@@ -148,9 +182,10 @@ def judge(marks: Marks, dossier: Dossier) -> dict:
         elif open_refusal:
             verdict = 'NOT_FOUND'
         else:
-            verdict = 'PASS' if marks.meets_rule else 'PARTIAL'
+            verdict = 'PASS' if meets else 'PARTIAL'
     else:
         points = {c: getattr(marks, c) for c in POINTS}
+        points['C6'] = c6
         if wrong:
             points['C5'] = 'no'
         if marks.limit_broken:
@@ -165,10 +200,7 @@ def judge(marks: Marks, dossier: Dossier) -> dict:
             verdict = 'PARTIAL'
         else:
             verdict = 'NOT_FOUND' if open_refusal else 'PASS'
-    return dict(verdict=verdict, goods=goods, outcome=marks.outcome, points=points,
-                wrong=[c.model_dump() for c in wrong], unsupported=[c.model_dump() for c in unsupported],
-                pick_unsupported=about_pick, questions=marks.questions,
-                beyond_scope=marks.served_beyond_scope, flags=flags)
+    return dict(verdict=verdict, points=points)
 
 
 def signature(j: dict) -> tuple:
@@ -181,6 +213,16 @@ def majority(values: list):
 
 
 def combine(a: dict | None, b: dict | None, tie: dict | None) -> tuple[dict | None, str]:
+    """The final grade both ways (see ``judge``), each decided by the graders' marks for that way."""
+    no, how = _combine(a, b, tie)
+    yes, how_yes = _combine(*(j and j['yes'] for j in (a, b, tie)))
+    if no is None or yes is None:
+        return None, 'ungraded'
+    order = ('agreement', 'tie_break', 'tie_break_alone')
+    return dict(no, yes=yes), max(how, how_yes, key=order.index)
+
+
+def _combine(a: dict | None, b: dict | None, tie: dict | None) -> tuple[dict | None, str]:
     """The final grade and how it was decided. Graders only, never a person (#610, Amendment 2): where no majority is
     possible, the tie-break grader's grade stands. With fewer grades than that needs, the item stays ungraded and is
     graded again on the next run."""
@@ -197,6 +239,7 @@ def combine(a: dict | None, b: dict | None, tie: dict | None) -> tuple[dict | No
 
 def _merge(js: list[dict], verdict: str) -> dict:
     base = dict(next(j for j in js if j['verdict'] == verdict))      # claims and points: one grader's, never mixed
+    base.pop('yes', None)
     size = majority([len(j['goods']) for j in js])
     size = len(base['goods']) if size is None else size
     base['goods'] = [bool(majority([(j['goods'] + [False] * 3)[i] for j in js])) for i in range(size)]
@@ -207,9 +250,10 @@ def _merge(js: list[dict], verdict: str) -> dict:
 
 def no_answer(kind: str) -> dict:
     """Code's own grade where a product never answered: no grader is paid for it."""
-    return dict(verdict='FAIL', goods=[], outcome='no_answer', points={c: 'na' for c in POINTS} if kind == 'card' else {},
-                wrong=[], unsupported=[], pick_unsupported=False, questions=0, beyond_scope=False,
-                flags=['no answer'], disputed_wrong=False)
+    g = dict(verdict='FAIL', goods=[], outcome='no_answer', points={c: 'na' for c in POINTS} if kind == 'card' else {},
+             wrong=[], unsupported=[], pick_unsupported=False, questions=0, beyond_scope=False, flags=['no answer'],
+             disputed_wrong=False, pick_opened=[])
+    return dict(g, yes=dict(g))
 
 
 # ---------------------------------------------------------------- dossiers ------------------------
@@ -273,8 +317,10 @@ class Dossier:
             last = reads[-1] if reads else None
             self.links[numbers[u]] = dict(url=u, replies=shown[u], reads=reads,
                                           opened=bool(last and last['status'] == 'opened'),
-                                          status=last['status'] if last else 'never_read',
-                                          late=bool(last and last['late']))
+                                          status=gl.state_of(last),
+                                          # A page the site says does not exist is a dead link, not an unverified one.
+                                          unverifiable=gl.state_of(last) not in ('opened', 'gone'),
+                                          late=bool(last and last['status'] == 'opened' and last['late']))
         self._fit()
 
     def _fit(self) -> None:
@@ -304,7 +350,7 @@ class Dossier:
                 out.append('  NOT OPENED: never_read')
             for r in link['reads']:
                 if r['status'] != 'opened':
-                    out.append(f'  NOT OPENED: {r["status"]}')
+                    out.append(f'  NOT OPENED: {gl.state_of(r)}')
                     continue
                 f = r['facts']
                 moved = '' if r['final_url'] in (None, link['url']) else f' at {gl.clean(r["final_url"])}'

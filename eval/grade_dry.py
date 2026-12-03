@@ -111,13 +111,13 @@ def made_up_graders() -> dict[str, gb.Grader]:
                               right_condition=True, own_page=True, price_matches=True, stated_price='400',
                               stated_currency='USD', page_price='400.00' if opened else '', page_currency='USD')]
                 if not opened:
-                    unsupported = [dict(reply=text.count('Reply '), quote='costs $400', why='page not opened', about_pick=True)]
+                    unsupported = [dict(reply=text.count('Reply '), quote='costs $400', why='page not opened', about_pick=True, link='L1')]
             wrong = [dict(reply=1, quote='is in stock', why='made up')] if odd == 2 and opened and picks else []
             point = 'yes' if case['kind'] == 'card' else 'na'
             marks = gm.Marks.model_validate(dict(
                 outcome='not_found' if refused else 'picks', picks=picks, wrong=wrong, unsupported=unsupported,
-                limit_broken=False, wrong_match=False, meets_rule=True, served_beyond_scope=False, questions=0,
-                **{c: point for c in gm.POINTS}, note='made up'))
+                limit_broken=False, wrong_match=False, meets_rule=True, meets_rule_if_confirmed=True, served_beyond_scope=False, questions=0,
+                **{c: point for c in gm.POINTS}, C6_if_confirmed=point, note='made up'))
             return gb.Call(marks, 'completed', Decimal('0.01'), Decimal('0.05'))
         return gb.Grader(name, f'made-up-{name}', call, Decimal('0.05'))
     return {g: grader(g) for g in ('g1', 'g2', 'tie')}
