@@ -256,22 +256,28 @@ def _usd(o: CheckedOffer) -> Decimal | None:
     return o.price if o.price is not None and (o.currency or '').upper() == 'USD' else None
 
 
-# Words that say a sentence describes which configurations a product line has, not one offer (#608).
-LINEUP = re.compile(r"(\bconfigurations?\b|\bversions?\b|\bvariants?\b|\boptions?\b|\bmodels?\b|\bline-?up\b|"
-                    r"\bonly (?:comes?|made|sold|offered|available|with|in)\b|\bcomes? (?:with|in)\b|"
-                    r"\b(?:made|sold|offered|available|ships?) (?:only )?(?:with|in)\b|\bnever (?:made|came|shipped|sold)\b|"
-                    r"\bdo(?:es)?(?:n't| not) (?:exist|come)\b|\bno such\b|\btops? out\b|\bmax(?:es)? out\b|"
-                    r"\bpaired with\b|\bgoes up to\b|\bup to\b)", re.IGNORECASE)
+# Wording that says a sentence describes which configurations a product line has, not one offer (#608).
+LINEUP = re.compile(r"(\bconfigurations?\b|\bnever (?:made|came|shipped|sold)\b|\bdo(?:es)?(?:n't| not) exist\b|"
+                    r"\bno such\b|\bis (?:only )?(?:made|sold|offered) (?:only )?(?:with|in)\b)", re.IGNORECASE)
+# Words that point at the offers shown, or (after a shop sentence) at one of them: such a sentence is about an offer.
+OFFER_REF = re.compile(r"(\bboth\b|\beach\b|\ball (?:three|two|four|of them)\b|\bthese\b|\bthose\b|\beither\b|"
+                       r"\bneither\b|\balternatives?\b|\boffers?\b|\blistings?\b|\bpicks?\b|\bthis one\b|"
+                       r"\bthe one\b|\bshown\b|\babove\b|\bbelow\b)", re.IGNORECASE)
+PRONOUN = re.compile(r"\b(?:it|its|it's|they|their|them|this|that)\b", re.IGNORECASE)
 
 
 def lineup_sentence(sentence: str, named: bool, carried) -> bool:
-    """In an "impossible" answer (#608): a sentence that names no shop and no amount and either follows no shop
-    sentence or uses line-up wording ("the 11-inch model comes with 8 GB with 256 or 512 GB, 16 GB with 1 or 2 TB")
-    explains which configurations exist. Its figures describe the product line, not an offer, so they are not spec
-    claims. Stock, condition, identity and price-rank wording in it is still checked, and amounts always are."""
-    if named or currency_amounts(sentence):
+    """In an "impossible" answer (#608): a sentence that explains which configurations the product line has ("The
+    512 GB version has 8 GB of RAM; the 1 TB and 2 TB versions have 16 GB"). Its storage, size, unit and tier figures
+    describe the product line, not an offer, so they are not spec claims. It must name no shop and no amount and point
+    at no offer shown ("both alternatives", "the listing"). Before any shop sentence that is enough; after one it also
+    needs line-up wording ("configurations", "never made") and no pronoun, which would point back at that shop's offer.
+    Feature, connectivity, stock, condition, identity and price-rank wording in it is always checked."""
+    if named or currency_amounts(sentence) or OFFER_REF.search(sentence):
         return False
-    return carried is None or bool(LINEUP.search(sentence))
+    if carried is None:
+        return True
+    return bool(LINEUP.search(sentence)) and not PRONOUN.search(sentence)
 
 
 def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
@@ -335,10 +341,11 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
                 if before and after and not all(_usd(a) is not None and _usd(b) is not None and _usd(a) < _usd(b)
                                                 and not a.outside_directory for a in before for b in after):
                     bad.append(f'price rank: "{m.group(0).strip()}"')
-            if ADVICE.search(clause) or lineup:
-                continue   # a figure in advice, about the request or about the product line is not said of an offer
+            if ADVICE.search(clause):
+                continue   # a figure in advice or about the request is not said of an offer
+            # A line-up sentence's figures are about the product line; its features are still checked (#608).
             bad += _spec_problems(_without_shop_names(clause, names), groups, shown, offers, everyone, facts,
-                                  asked)
+                                  asked, figures=not lineup)
         carried = _group(sentence_named, offers) if sentence_named else carried
     return list(dict.fromkeys(bad))
 
@@ -352,12 +359,13 @@ def _without_shop_names(text: str, names: dict[str, list[str]]) -> str:
 
 
 def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[CheckedOffer], everyone: bool,
-                   facts: dict, asked: _Asked | None = None) -> list[str]:
+                   facts: dict, asked: _Asked | None = None, figures: bool = True) -> list[str]:
     """Storage, RAM, screen size, unit figures and tier words said of an offer must be in that offer's own
     title, variant or met requirement quotes (other unit figures may also come from its description).
 
     A term the buyer's request states (``asked``) is the buyer's words: it is flagged only when an offer it is
-    said of conflicts with it (#512)."""
+    said of conflicts with it (#512). ``figures`` False (a line-up sentence of an impossible answer, #608) skips
+    the storage, size, unit and tier figures; connectivity and features are still checked."""
     problems = []
     asked = asked or _Asked('')
     f = lambda o: facts[id(o)]   # noqa: E731
@@ -380,7 +388,7 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
         same_kind = lambda o: {x for x in f(o).gb if (x >= 64) == (g >= 64)}   # noqa: E731
         return lambda o: bool(same_kind(o)) and g not in same_kind(o) and not (minimum and max(same_kind(o)) > g)
 
-    for g in sorted(storage_values(clause)):
+    for g in sorted(storage_values(clause)) if figures else []:
         hit = next((m for m in GB.finditer(clause) if int(m.group(1)) in (g, g // 1024)), None)
         text = hit.group(0) if hit else f'{g} GB'
         pos = hit.start() if hit else clause.find(str(g))
@@ -390,7 +398,7 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
                   g in asked.gb, storage_conflict(g, minimum), pos):
             problems.append(f'spec: "{text}"')
     sizes: dict[float, int] = {}
-    for m in INCH.finditer(clause):
+    for m in INCH.finditer(clause) if figures else []:
         sizes.setdefault(float(m.group(1)), m.start())
     for size, pos in sizes.items():
         # Nominal sizes: a "13-inch" MacBook Air is listed as 13.6", a "24-inch" monitor as 23.8"; phone and
@@ -399,13 +407,13 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
         match = lambda o: any(abs(size - s) < tolerance for s in f(o).inch)   # noqa: E731
         if not ok(match, asked.has_inch(size), lambda o: bool(f(o).inch) and not match(o), pos):
             problems.append(f'spec: "{size:g} inch"')
-    for u in UNIT.finditer(clause):
+    for u in UNIT.finditer(clause) if figures else []:
         n, unit = u.group(1), u.group(2)
         key = (Decimal(n).normalize(), unit.lower())
         conflict = lambda o: key not in f(o).units and any(u == key[1] for _, u in f(o).units)   # noqa: E731
         if not ok(lambda o: key in f(o).units, key in asked.units, conflict, u.start()):
             problems.append(f'spec: "{n} {unit}"')
-    for m in TIER.finditer(clause):
+    for m in TIER.finditer(clause) if figures else []:
         word = 'plus' if m.group(0) == '+' else m.group(0).lower()
         if not clause[:m.start()].strip():
             continue   # a capital at the start of a clause is ordinary English ("Plus, ...")

@@ -68,6 +68,45 @@ class ImpossibleExplanationTests(unittest.TestCase):
             with self.subTest(message):
                 self.assertTrue(unsupported_claims(message, offers, IPAD_REQ, ev, SHOPS, status='impossible'))
 
+    def test_sentences_about_the_shown_offers_are_still_checked(self):
+        """Review of #608, finding 0: the exemption covered any first sentence and any 'comes with' or 'up to'
+        sentence after a shop sentence, so figures said of the shown offers went unchecked."""
+        offers, ev = impossible_offers()
+        for message in ('Both alternatives have 16 GB of RAM and a 1 TB drive.',
+                        'The alternatives come with 16 GB of RAM.',
+                        'North Mobile has the 512 GB model. It comes with 16 GB of RAM and a 1 TB drive.',
+                        'North Mobile has the 512 GB model. It has up to 2 TB.',
+                        'North Mobile has the 512 GB model. The 16 GB configuration is this one.'):
+            with self.subTest(message):
+                self.assertTrue(unsupported_claims(message, offers, IPAD_REQ, ev, SHOPS, status='impossible'))
+        # Line-up wording after a shop sentence, with no pronoun and no pointer at an offer, is still a line-up.
+        message = ('North Mobile has the 512 GB model at USD 1075.00. The 11-inch M4 was never made with 32 GB: '
+                   'the 1 TB and 2 TB configurations have 16 GB.')
+        self.assertEqual(unsupported_claims(message, offers, IPAD_REQ, ev, SHOPS, status='impossible'), [])
+
+    def test_features_in_a_lineup_sentence_are_still_checked(self):
+        offers, ev = impossible_offers()
+        bad = unsupported_claims('The 11-inch iPad Pro M4 comes with 8 GB of RAM and a 5G modem in every '
+                                 'configuration.', offers, IPAD_REQ, ev, SHOPS, status='impossible')
+        self.assertIn('connectivity: "5G"', bad)
+        self.assertFalse([b for b in bad if b.startswith('spec:')], bad)
+
+    def test_the_agent_checks_features_said_of_an_offer_in_an_impossible_answer(self):
+        """Review of #608, finding 0 (b): 'It comes with active noise cancelling ...' after a shop sentence."""
+        message = ('Alpha Shop has the black pair at USD 42.00. It comes with active noise cancelling and up to '
+                   '80 hours of battery.')
+        fin = dict(status='impossible', request_kind='exact', message=message, offers=[claim('P1', identity='near')],
+                   question=None, budget_max_usd=None)
+        w = web()
+        agent = ScoutAgent(ScriptedProvider([step('open', [dict(tool='open',
+                                                                 url='https://alpha.example/products/sony-ch520')]),
+                                             step('done', final_=fin)]),
+                           web=w, search=ShopSearch(w, [ALPHA, BETA, GAMMA]), config=RunConfig(max_turns=5))
+        result = agent.run(dict(text='New Sony WH-CH520 Pro Max headphones', mode='delivery', destination='Batroun'))
+        self.assertNotIn(message, result.message)
+        self.assertTrue(any(w.startswith(CLAIMS_WARNING) and 'noise cancelling' in w for w in result.warnings),
+                        result.warnings)
+
     def test_stock_wording_in_a_lineup_sentence_is_still_checked(self):
         ev = Evidence()
         sold_out = product_obs(ev, ipad('north', '1075.00', available=False))
