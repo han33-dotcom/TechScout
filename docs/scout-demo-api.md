@@ -40,6 +40,7 @@ There are no buyer accounts: locally the server is a single-user demo, and the [
 | `GET /api/runs/{run_id}` | Poll a run: its status, the last 60 live events, and the result when done. The page polls every 1.5 s. |
 | `GET /api/saved` | List saved runs (newest first, at most 200) from `var/scout-runs/` and `var/scout-eval/`, for the "Replay a saved run" menu that works without internet. |
 | `GET /api/saved/{index}` | One saved run record, by its position in that list. No file path ever comes from the browser. |
+| `GET /api/health` | `{"memory": {"now_mb", "peak_mb", "limit_mb"}}`: the page container's memory as the container counts it, the peak being the highest since it started. `{"memory": null}` where there are no such counters (a laptop). |
 
 ### `POST /api/runs`
 
@@ -622,12 +623,13 @@ searches. You can still ask about the offers shown, or start a new conversation 
 | `id`, `version`, `turn` | The conversation, its saved version (send it as `expects`) and the number of the newest turn. |
 | `status` | `idle`, `queued`, `running`, `interrupted` (a restart, or a turn whose own save failed) or `limit`. |
 | `can_write` | Whether the key sent is this conversation's write key. |
-| `messages` | Buyer messages `{turn, role: "buyer", text, at, action?}` and Scout messages `{turn, role: "scout", kind, text, offers, quick_replies, at, run_id?, card?, changes?, got_it?}`. `kind` is `question`, `options`, `answer` or `notice`. `quick_replies` are Yes/No taps for a question that proposes one change. `card` is the final card of a confirmed choice (shop, price read now, stock, condition, link, "Buying happens on the shop's site; Scout orders nothing."). `changes` lists each change the turn made to the list, `{id, field, op, text, undo: {type: "undo", change: id}, ...}`. `got_it` is the "Got it" line; the chat page does not show it. |
+| `messages` | Buyer messages `{turn, role: "buyer", text, at, action?}` and Scout messages `{turn, role: "scout", kind, text, offers, quick_replies, at, run_id?, card?, changes?, got_it?}`. `kind` is `question`, `options`, `answer` or `notice`. A Scout message may also carry `lang` (the language it was written in), `retry` (`true`: the turn failed and changed nothing; `"list"`: the list was saved before the search failed or ran out of time; the page offers Try again) and `excluded` (`[{offer, why}]`: offers the search read and excluded, on an answer with no option). `quick_replies` are Yes/No taps for a question that proposes one change. `card` is the final card of a confirmed choice (shop, price read now, stock, condition, link, "Buying happens on the shop's site; Scout orders nothing."). `changes` lists each change the turn made to the list, `{id, field, op, text, undo: {type: "undo", change: id}, ...}`. `got_it` is the "Got it" line; the chat page does not show it. |
 | `chips` | The list as removable chips (`{key, text, removable}`). The API keeps them; the chat page does not show them. |
 | `offers` | Cards by id (`o1`, `o2`, ...): `{number, state, offer, read_at, need, ...}`. `state` is `current`, `earlier`, `unchecked`, `unavailable` or `rejected`; `offer` is the checked offer card as in a run record, money as Decimal text or `null`. |
 | `progress` | `{kind, queue, events, last}`: the running turn's latest progress kind (`reading`, `rechecking`, `searching`, `writing`), its place in the queue, the events after `after`, and the number of the last event. |
 | `limits` | `{messages_left, searches_left, shop_requests_left, spend_left_usd, reached, start_new}`. Money is Decimal text. `reached` names the limit that stops every turn, or `daily`. |
 | `error` | Set when the conversation can take no more turns (a failed save after a paid call). |
+| `language`, `named_model` | For the page's own labels ([#665](https://github.com/han33-dotcom/TechScout/issues/665)): the language Scout answers in (`en`, `ar`, `arabizi`), and whether the buyer named an exact model ("Exact match" is shown only then). |
 | `background` | `{turn, state}` while a search started with the budget question is queued, running or waiting to be used (`null` otherwise). |
 
 ### Events
@@ -664,7 +666,9 @@ first.
 that goes to search reserves what the conversation and the day have left, up to the USD 1.00 turn cap, and is refused
 when the search itself could spend less than USD 0.25; the search runner is told that allowance and stays within it (a model call holds its worst case while it runs and
 what it really cost once it has finished, so cheap calls don't use up the allowance early).
-When the turn ends, the reservation is replaced by what it spent. Spend that is unknown (an interrupted, failed or
+When the turn ends, the reservation is replaced by what it spent. A turn that failed counts what it can have spent
+when that is known ([#665](https://github.com/han33-dotcom/TechScout/issues/665)): nothing when it failed before its first model call (the ledger could not be reached), its settled
+calls at their cost and a call still open at its worst case. Spend that is unknown (an interrupted, failed or
 stopped turn that states no cost) stays uncertain for good and counts as spent, never as zero. A turn that reports
 more than USD 100 is not believed: its output is refused and its reservation stays uncertain. The shared ledger stays the final guard
 ([shared accounting](shared-accounting.md)).

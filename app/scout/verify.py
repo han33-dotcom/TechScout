@@ -128,6 +128,26 @@ CONDITION_DENIAL = re.compile(r"(\bnot\b|\bno\b|\bnever\b|\bnon\b|\bwithout\b|n'
                               re.IGNORECASE)
 
 
+ASKS_NEW = re.compile(NEW.pattern + r'|\bjdide?\b', re.IGNORECASE)
+
+
+def stated_new_first(offers: list, request: dict) -> list:
+    """The same offers, with the picks whose page says "new" ahead of the picks whose page does not say, for a buyer
+    whose own words ask for new (#665: "new laptop ..." showed a cheaper laptop of unstated condition as card 1, above
+    the one marked new that the reply recommended). Only the order among the directory shops' "best" offers changes,
+    and only by that one fact: which offers are picks, and every other offer's place, stay as the checker and
+    ``picks.limit_picks`` left them, and within each group the price order stays. Nothing changes when the buyer
+    accepts used items, or did not say "new" (the list of a later conversation turn holds no such word)."""
+    terms = buyer_terms(request)
+    if terms.used_ok or not ASKS_NEW.search(terms.text or ''):
+        return offers
+
+    def pick(o) -> bool:
+        return o.tier == 'best' and not o.outside_directory
+    ordered = iter(sorted((o for o in offers if pick(o)), key=lambda o: o.condition != 'new'))   # stable
+    return [next(ordered) if pick(o) else o for o in offers]
+
+
 def condition_word(marker: str) -> str:
     """The card condition a not-new marker states: open box, refurbished (also "renewed"), else used."""
     m = marker.lower()

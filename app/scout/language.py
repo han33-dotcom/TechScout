@@ -380,6 +380,21 @@ TEXT = {
         'ar': 'غير متوفر حسب صفحته',
         'arabizi': 'mesh mawjoud 7asab el page',
     },
+    # The chat (#665). 'shortened': after a summary that lost the sentences code could not confirm
+    # (``agent.salvaged``). 'replaced_brief': instead of a replaced summary, above the cards (the cards show each
+    # offer, so it is not listed again as text).
+    'shortened': {
+        'en': "I left out a part I couldn't confirm on the shop pages.",
+        'ar': 'حذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.',
+        'arabizi': 'Shelt jez2 ma 2deret akkdo men safa7at el mahallet.',
+    },
+    'replaced_brief': {
+        'en': "I couldn't confirm my written answer on the shop pages, so I left it out. The cards show what I "
+              'checked.',
+        'ar': 'لم أستطع تأكيد جوابي المكتوب من صفحات المتاجر فحذفته. البطاقات تعرض ما تحققت منه.',
+        'arabizi': 'Ma 2deret akked jawebe el maktoub men safa7at el mahallet, fa shelto. El cards bi warjo shu '
+                   't2akkadet menno.',
+    },
     'searched_live': {
         'en': 'Searched live: no fresh catalogue for {shops}.',
         'ar': 'تم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: {shops}.',

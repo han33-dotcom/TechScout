@@ -75,6 +75,30 @@ Unchanged: one buyer message is one run for evidence; code guards the list; the 
 prompt and input byte-identical (task 1.1), with the conversation part added from the second message on; the limits; the
 switch stays off until [#591](https://github.com/han33-dotcom/TechScout/issues/591)'s go.
 
+### Revision, 3 Dec 2026: after the review of the hosted chat
+
+Five simulated buyers used the hosted chat on 3 Dec (Hasan's review, [#665](https://github.com/han33-dotcom/TechScout/issues/665)). The rows below are Ahmad's, as the
+owner of Scout. Row 5 changes the order of the picks in a first search whose buyer asked for new. **Where this section differs from the sections above
+or from Part 2, this section wins.** What was measured is in `acceptance/scout/chat-review-665/README.md`.
+
+| # | Change | Replaces |
+|---|---|---|
+| 1 | **A failed turn counts what it can have spent.** Nothing before its first model call; settled calls at their cost; a call still open at its worst case. Only a cost that cannot be known counts as the whole allowance. | "a failed search counts at its whole allowance" (a turn that failed before any paid call counted USD 0.30 or USD 1.00) |
+| 2 | **A failed turn can be sent again with one tap.** Its message carries `retry`, and the page shows Try again under it. The same for a search that ran out of time. The cause goes to the server log with its traceback. | a notice with no button; a log line with only the error's type |
+| 3 | **The chat keeps the sentences of a reply that code can confirm.** A sentence with an amount or claim code cannot confirm is left out. So are the sentences after it until one names a shop itself (a sentence can lean on the one before it: "It costs USD 39"), and any later sentence with an amount that does not name its own shop. At least a third of the reply must be left, it must pass the same checks as a whole, and a line says a part was left out. Otherwise the reply is replaced, as before. | replacing the whole reply with a list of the offers, which lost the answer to the buyer's question |
+| 4 | **The chat's text is not the single search's text.** The lines about which shops were searched live or in an older catalogue are left out (they stay in the run record and on the single-search page). When code does replace a reply and cards are shown, one line says so and the offers are not listed again as text. | the search's whole message |
+| 5 | **Picks marked new first, for a buyer who asked for new.** When the buyer's own words ask for new, the picks whose page says "new" come before the picks whose page does not say; within each group the price order stays. Which offers are picks does not change, and without the word, or with used accepted, the order is by price as before. | price alone among the picks |
+| 6 | **Offers the search read and excluded are listed under an answer that shows no option:** what it is, its price, why it is not an option, and its page. At most three; never one the buyer rejected. | a reply that named an offer and its price with no card and no link |
+| 7 | **A link in the first message is searched at once,** whatever the reader made of the words around it. With no card on screen, Scout never asks "Which option do you mean?". | the reader's "unclear" leading to that question |
+| 8 | **The page's own labels follow the conversation.** The state names the conversation's language and whether the buyer named a model; each Scout message names its language. Labels have an Arabizi set, and "Exact match" is shown only when a model was named. | English labels in an Arabizi conversation; "Exact match" on a request that named no model |
+| 9 | **The first options are introduced as found,** not as "these still fit your list". | the refine's line on the first results |
+| 10 | **Waiting is visible.** The page shows how long the turn has waited and, after 75 s, says it is taking longer than usual. A reload returns to the open conversation, and Recent marks a conversation that is running. | an unchanging "Searching the shops..." |
+| 11 | **One pool of ledger connections for the page, and a ledger wait ends after 30 s** (`docs/hosted-demo.md`). | a new pool per search and per message; an unbounded wait |
+
+Not changed: card numbers keep counting across searches and "the first" means the newest list's first card, so a later
+list can still show its cards as 3, 1, 2 when the cards or their order really change. A question about the cards on
+screen that brings the same cards back now keeps their order. The ask-once rule before loosening stays (Hasan, 3 Dec).
+
 ---
 
 # Part 1: Feasibility
@@ -320,9 +344,10 @@ At a limit the conversation stays readable and "Start new" is offered (unless th
 
 | Failure | Buyer sees | List |
 |---|---|---|
-| Reader fails | "I couldn't read that just now. Try again." | unchanged; no guessed search |
+| Reader fails | "I couldn't read that just now. Try again." with a Try again button | unchanged; no guessed search |
 | Reader output fails a check | one question | only the valid changes |
-| Search times out | today's labelled fallback, or a plain failure and Try again | kept |
+| Search times out | today's labelled fallback, or a plain failure; a Try again button under either | kept |
+| The ledger cannot be reached or is locked | the failure notice within 30 s, and Try again; nothing is counted when no call was made | kept |
 | A shop fails or blocks | named; others continue; never bypassed | kept |
 | Re-read fails | "couldn't re-check", not a current option | kept |
 | Nothing matches | what was checked, and one question on what to change | never loosened by Scout |
@@ -351,12 +376,21 @@ Writes send the key in `X-Conversation-Key`. `client_id` makes a resend after a 
   {"turn": 1, "role": "buyer", "text": "…"},
   {"turn": 1, "role": "scout", "kind": "question|options|answer|notice", "text": "…", "offers": ["o1"],
    "quick_replies": [{"text": "Studying", "action": {"type": "answer", "question": "q1", "value": "studying"}}],
-   "run_id": "…", "read_at": "…Z"}],
+   "run_id": "…", "read_at": "…Z", "lang": "en|ar|arabizi", "retry": "true|list",
+   "excluded": [{"offer": "o4", "why": "over_max|different|not_new|unmet|out_of_stock|other"}]}],
+ "language": "en|ar|arabizi", "named_model": false,
  "chips": [{"key": "max_usd", "text": "Max $1,000", "removable": true}],
  "offers": {"o1": {"number": 1, "state": "current|earlier|unchecked|unavailable|rejected", "offer": {}, "read_at": "…Z"}},
  "progress": {"kind": "reading|rechecking|searching|writing", "queue": 0, "events": []},
  "limits": {"messages_left": 29, "searches_left": 7, "spend_left_usd": "1.41"}}
 ```
+
+`retry` (the turn failed or ran out of time: the page offers Try again) and `excluded` (offers the search read and
+excluded, on an answer with no option) are present only when they apply. `retry` is `true` when the turn changed
+nothing (Try again sends the same words or the same click) and `"list"` when the list was saved before the search failed
+(Try again sends the same words only when they changed nothing in the list, a question; otherwise it searches with the
+list as it stands, so no change is applied twice). `language` and `named_model` are for the page's
+own labels.
 
 Actions: `like`, `reject`, `choose`, `undo_reject`, `remove_chip`, `show_options`, `answer`. Poll every 1 s. `/api/runs` and
 replays stay until the switch is on and stable. **Rejected:** word-by-word streaming. Words would appear before code has

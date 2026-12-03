@@ -230,6 +230,13 @@ def _named(text: str, names: dict[str, list[str]]) -> list[tuple[int, str]]:
     return out
 
 
+def shop_namer(offers: list[CheckedOffer], shops: dict | None):
+    """A test for "this text names a shop" (one with a checked offer, or any directory shop), by the same names the
+    claim check uses. For ``agent.salvaged``: a sentence that names its own shop does not lean on the one before it."""
+    names = _shop_names(offers, shops)
+    return lambda text: bool(_named(text or '', names))
+
+
 def _group(found: list[tuple[int, str]], offers: list[CheckedOffer]) -> list[list[CheckedOffer]]:
     """The checked offers of each named shop: a claim about a shop holds when one of that shop's offers
     supports it. A shop named without any checked offer gets an empty group, so no claim about it holds."""

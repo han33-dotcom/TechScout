@@ -254,7 +254,8 @@ class CreateAndReadTests(ApiCase):
         cid, key = self.start()
         s = self.wait(cid, key)
         self.assertEqual(set(s), {'id', 'version', 'status', 'can_write', 'turn', 'messages', 'chips', 'offers',
-                                  'progress', 'limits', 'error', 'background'})
+                                  'progress', 'limits', 'error', 'background', 'language', 'named_model'})
+        self.assertEqual((s['language'], s['named_model']), ('en', False))   # for the page's own labels (#665)
         self.assertEqual((s['id'], s['status'], s['can_write'], s['turn'], s['error'], s['background']),
                          (cid, 'idle', True, 1, None, None))
         self.assertEqual(set(s['progress']), {'kind', 'queue', 'events', 'last'})
@@ -786,8 +787,9 @@ class FailureTests(ApiCase):
         self.runner.add(Step(prepare_error=RuntimeError('reader down')))
         self.send(cid, key, 'make it $500')
         s = self.wait(cid, key)
+        # The failure notice can be answered by sending the same message again: the page offers "Try again" (#665).
         self.assertEqual(s['messages'][-1], dict(turn=2, role='scout', kind='notice', text=api.READER_FAILED,
-                                                 at='2026-12-03T09:00:00Z'))
+                                                 at='2026-12-03T09:00:00Z', lang='en', retry=True))
         stored = self.stored(cid)
         self.assertEqual((stored.brief, stored.brief_done), (brief, brief))
         self.assertEqual(s['status'], 'idle')
