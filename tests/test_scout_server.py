@@ -10,6 +10,7 @@ import tempfile
 import time
 from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 from fastapi.testclient import TestClient
 
@@ -76,6 +77,7 @@ class DemoPageTests(unittest.TestCase):
                                    for n in (96_000, 20_000, 28_000))
         providers = dict(loop=loop, planner=planner, verifier=verifier)
         a_budget, c_budget = object(), object()
+        self.enterContext(mock.patch('app.scout.catalog.shop_dir.load', return_value=[]))
         team = build_runner('C', providers, budget_factory=a_budget, team_budget_factory=c_budget)
         self.assertIsInstance(team, ScoutPipeline)
         self.assertEqual(team.orchestrator, 'llm')

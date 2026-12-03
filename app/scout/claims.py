@@ -43,8 +43,8 @@ from decimal import Decimal
 import re
 
 from app.scout.evidence import Evidence
-from app.scout.verify import (FIVE_G_ONLY, GB, NEW_MARKETING, CheckedOffer, max_is_tier, storage_values,
-                              tier_words)
+from app.scout.verify import (FIVE_G_ONLY, buyer_terms, GB, NEW_MARKETING, CheckedOffer, currency_amounts, max_is_tier,
+                              storage_values, tier_words)
 
 SHOWN = ('best', 'alternative')
 
@@ -117,6 +117,12 @@ FEATURES = {
 OS_EDITION = re.compile(r"\bwindows\s*(?:\d{1,2}\s*)?$", re.IGNORECASE)
 
 
+# A storage figure that is a limit or an upgrade path, not the item's own capacity (#608 review).
+EXPANSION = re.compile(r"(?:\bexpandable|\bextendable|\bupgrad(?:e)?able|\bexpand(?:s|ing)?|\bmicro\s?-?sd(?:xc|hc)?\b|"
+                       r"\bsd\s?card|\bmemory card|\bcard slot|\bsupports?|\bmax(?:imum)?\.?|\bup to)"
+                       r"[^|,;()\d]{0,25}\d{1,4}\s?(?:gb|tb)\b", re.IGNORECASE)
+
+
 # ---- what each offer is known to be ----------------------------------------------------------
 class _Facts:
     def __init__(self, offer: CheckedOffer, evidence: Evidence | None, request_text: str):
@@ -134,6 +140,9 @@ class _Facts:
         in_description = storage_values(described)
         if in_description and in_description <= (self.gb | storage_values(request_text)):
             self.gb |= in_description
+        # The capacities the item itself has, for a minimum ("at least 512 GB", #608 review): a card-slot limit or an
+        # upgrade ceiling ("microSD up to 1TB", "expandable to 2TB") is not the item's storage.
+        self.fixed_gb = storage_values(EXPANSION.sub(' ', own))
         # Sealed wording, connectivity and named features (#476): the listing's own text and description;
         # features also from the same capture's page text (a single-variant page's spec table).
         page = ''
@@ -160,6 +169,14 @@ class _Facts:
 # Words just before a term that make it an exclusion, not a claim: "not the 165Hz version", "mesh el 4G".
 EXCLUDED = re.compile(r"(\bnot\b|n't\b|\bno\b|\bnever\b|\bwithout\b|\binstead of\b|\brather than\b|\bexcept\b|"
                       r"\bmish\b|\bmesh\b|\bmsh\b|(?<!\w)(?:مش|غير|ليس|بدون)(?!\w))[^.;,!?]{0,30}$", re.IGNORECASE)
+
+
+# A storage or memory figure stated as a minimum: "at least 512 GB", "16 GB or more", "512GB+" (#608).
+MIN_BEFORE = re.compile(r"(\bat least|\bminimum(?: of)?|\bmin\.?|\bno less than|\bstarting (?:at|from)|"
+                        r"(?:≥|>=))\s*(?:\d{1,4}\s?(?:gb|tb)\s*(?:of\s+)?(?:ram|memory)?\s*(?:and|&|,|/)\s*)?$",
+                        re.IGNORECASE)
+MIN_AFTER = re.compile(r"^(?:\s?(?:ram|ssd|storage|memory))?\s*(?:or (?:more|higher|above|bigger|larger)\b|\+(?!\d))",
+                       re.IGNORECASE)
 
 
 # ---- what the buyer's own request states (#512) ----------------------------------------------
@@ -248,14 +265,41 @@ def _usd(o: CheckedOffer) -> Decimal | None:
     return o.price if o.price is not None and (o.currency or '').upper() == 'USD' else None
 
 
+# Wording that says a sentence describes which configurations a product line has, not one offer (#608).
+LINEUP = re.compile(r"(\bconfigurations?\b|\bnever (?:made|came|shipped|sold)\b|\bdo(?:es)?(?:n't| not) exist\b|"
+                    r"\bno such\b|\bis (?:only )?(?:made|sold|offered) (?:only )?(?:with|in)\b)", re.IGNORECASE)
+# Words that point at the offers shown, or (after a shop sentence) at one of them: such a sentence is about an offer.
+OFFER_REF = re.compile(r"(\bboth\b|\beach\b|\ball (?:three|two|four|of them)\b|\bthese\b|\bthose\b|\beither\b|"
+                       r"\bneither\b|\balternatives?\b|\boffers?\b|\blistings?\b|\bpicks?\b|\bthis one\b|"
+                       r"\bthe one\b|\bshown\b|\babove\b|\bbelow\b)", re.IGNORECASE)
+PRONOUN = re.compile(r"\b(?:it|its|it's|they|their|them|this|that)\b", re.IGNORECASE)
+
+
+def lineup_sentence(sentence: str, named: bool, carried) -> bool:
+    """In an "impossible" answer (#608): a sentence that explains which configurations the product line has ("The
+    512 GB version has 8 GB of RAM; the 1 TB and 2 TB versions have 16 GB"). Its storage, size, unit and tier figures
+    describe the product line, not an offer, so they are not spec claims. It must name no shop and no amount and point
+    at no offer shown ("both alternatives", "the listing"). Before any shop sentence that is enough; after one it also
+    needs line-up wording ("configurations", "never made") and no pronoun, which would point back at that shop's offer.
+    Feature, connectivity, stock, condition, identity and price-rank wording in it is always checked."""
+    if named or currency_amounts(sentence) or OFFER_REF.search(sentence):
+        return False
+    if carried is None:
+        return True
+    return bool(LINEUP.search(sentence)) and not PRONOUN.search(sentence)
+
+
 def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
-                       evidence: Evidence | None = None, shops: dict | None = None) -> list[str]:
+                       evidence: Evidence | None = None, shops: dict | None = None,
+                       status: str | None = None) -> list[str]:
     """Stock, condition, identity, price-rank and spec statements in the summary that the checked offers of
     this run do not support. Returns the offending phrases (empty when every claim is supported).
 
-    ``shops`` is the shop directory: a claim about a directory shop with no checked offer is unsupported."""
+    ``shops`` is the shop directory: a claim about a directory shop with no checked offer is unsupported.
+    ``status`` is the answer's status: an "impossible" answer may explain the configurations a product line has
+    (``lineup_sentence``) without those figures being read as claims about an offer (#608)."""
     names = _shop_names(offers, shops)
-    request_text = request.get('text', '') or ''
+    request_text = buyer_terms(request).text   # in a conversation: the brief's words, never Scout's (#582)
     facts = {id(o): _Facts(o, evidence, request_text) for o in offers}
     asked = _Asked(request_text)
     shown = [o for o in offers if o.tier in SHOWN]
@@ -266,6 +310,7 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
             continue
         sentence_named = _named(sentence, names)
         sentence_groups = _group(sentence_named, offers) if sentence_named else carried
+        lineup = status == 'impossible' and lineup_sentence(sentence, bool(sentence_named), carried)
         for clause in CLAUSE_SPLIT.split(sentence):
             if not clause.strip():
                 continue
@@ -307,8 +352,9 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
                     bad.append(f'price rank: "{m.group(0).strip()}"')
             if ADVICE.search(clause):
                 continue   # a figure in advice or about the request is not said of an offer
+            # A line-up sentence's figures are about the product line; its features are still checked (#608).
             bad += _spec_problems(_without_shop_names(clause, names), groups, shown, offers, everyone, facts,
-                                  asked)
+                                  asked, figures=not lineup)
         carried = _group(sentence_named, offers) if sentence_named else carried
     return list(dict.fromkeys(bad))
 
@@ -322,12 +368,13 @@ def _without_shop_names(text: str, names: dict[str, list[str]]) -> str:
 
 
 def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[CheckedOffer], everyone: bool,
-                   facts: dict, asked: _Asked | None = None) -> list[str]:
+                   facts: dict, asked: _Asked | None = None, figures: bool = True) -> list[str]:
     """Storage, RAM, screen size, unit figures and tier words said of an offer must be in that offer's own
     title, variant or met requirement quotes (other unit figures may also come from its description).
 
     A term the buyer's request states (``asked``) is the buyer's words: it is flagged only when an offer it is
-    said of conflicts with it (#512)."""
+    said of conflicts with it (#512). ``figures`` False (a line-up sentence of an impossible answer, #608) skips
+    the storage, size, unit and tier figures; connectivity and features are still checked."""
     problems = []
     asked = asked or _Asked('')
     f = lambda o: facts[id(o)]   # noqa: E731
@@ -344,19 +391,27 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
         # checked offer and no shop named, it is said of nothing ("no Tab S9 Wi-Fi 128GB was found").
         return holds(lambda o: not conflict(o)) or (not groups and not offers)
 
-    def storage_conflict(g):
-        # Storage (64 GB and up) against the offer's storage figures, RAM against its RAM figures.
+    def storage_conflict(g, minimum=False):
+        # Storage (64 GB and up) against the offer's storage figures, RAM against its RAM figures. A minimum ("at
+        # least 512 GB") is met by more: a 1 TB laptop does not conflict with it (#608).
+        # The larger figure must be the item's own capacity of the same kind, never a card or upgrade limit.
         same_kind = lambda o: {x for x in f(o).gb if (x >= 64) == (g >= 64)}   # noqa: E731
-        return lambda o: bool(same_kind(o)) and g not in same_kind(o)
+        return lambda o: bool(same_kind(o)) and g not in same_kind(o) and not (minimum and bigger(o, g))
 
-    for g in sorted(storage_values(clause)):
+    def bigger(o, g):
+        return any(x > g for x in f(o).fixed_gb if (x >= 64) == (g >= 64))
+
+    for g in sorted(storage_values(clause)) if figures else []:
         hit = next((m for m in GB.finditer(clause) if int(m.group(1)) in (g, g // 1024)), None)
         text = hit.group(0) if hit else f'{g} GB'
         pos = hit.start() if hit else clause.find(str(g))
-        if not ok(lambda o: g in f(o).gb, g in asked.gb, storage_conflict(g), pos):
+        minimum = hit is not None and bool(MIN_BEFORE.search(clause[max(0, hit.start() - 25):hit.start()])
+                                           or MIN_AFTER.search(clause[hit.end():hit.end() + 25]))
+        if not ok(lambda o: g in f(o).gb or (minimum and bigger(o, g)),
+                  g in asked.gb, storage_conflict(g, minimum), pos):
             problems.append(f'spec: "{text}"')
     sizes: dict[float, int] = {}
-    for m in INCH.finditer(clause):
+    for m in INCH.finditer(clause) if figures else []:
         sizes.setdefault(float(m.group(1)), m.start())
     for size, pos in sizes.items():
         # Nominal sizes: a "13-inch" MacBook Air is listed as 13.6", a "24-inch" monitor as 23.8"; phone and
@@ -365,13 +420,13 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
         match = lambda o: any(abs(size - s) < tolerance for s in f(o).inch)   # noqa: E731
         if not ok(match, asked.has_inch(size), lambda o: bool(f(o).inch) and not match(o), pos):
             problems.append(f'spec: "{size:g} inch"')
-    for u in UNIT.finditer(clause):
+    for u in UNIT.finditer(clause) if figures else []:
         n, unit = u.group(1), u.group(2)
         key = (Decimal(n).normalize(), unit.lower())
         conflict = lambda o: key not in f(o).units and any(u == key[1] for _, u in f(o).units)   # noqa: E731
         if not ok(lambda o: key in f(o).units, key in asked.units, conflict, u.start()):
             problems.append(f'spec: "{n} {unit}"')
-    for m in TIER.finditer(clause):
+    for m in TIER.finditer(clause) if figures else []:
         word = 'plus' if m.group(0) == '+' else m.group(0).lower()
         if not clause[:m.start()].strip():
             continue   # a capital at the start of a clause is ordinary English ("Plus, ...")

@@ -14,7 +14,7 @@ sitemap + pages        ``PAGE_CEILING`` page reads plus ``SITEMAP_OVERHEAD`` (ro
 (HTML and Shopify)     files, ``meta.json``)
 =====================  =========================================================================
 
-The **daily cap** of the ledger's ``catalogue:<UTC day>`` scope is calculated from ``config/scout-shops.json``:
+The **daily cap** of the ledger's ``catalogue:<UTC day>`` scope is calculated from the shop directory:
 the sum of the ceilings of every enabled shop, plus ``DAILY_MARGIN`` for manual runs and the end-of-run
 retry. So one shop can never starve another, a new shop adds a known, bounded cost, and reaching the cap
 means something is wrong: the health check posts a ``budget`` alert naming the shops it cut off.
@@ -35,7 +35,6 @@ from pathlib import Path
 from app.scout import shops as shop_dir
 
 ROOT = Path(__file__).resolve().parents[2]
-REGISTRY = shop_dir.directory_dir() / 'scout-shops.json'   # config/ in repo mode (#556)
 
 PAGE_CEILING = 3000        # product page reads a night for one sitemap shop (about 100 min at 2 s)
 SITEMAP_MAX_FILES = 300    # sitemap files read in one walk (961souq alone lists 82 product sitemaps)
@@ -81,8 +80,6 @@ def daily_cap_for(entries) -> int:
 
 @lru_cache(maxsize=1)
 def daily_cap(path: str | None = None) -> int:
-    """The daily cap worked out from ``config/scout-shops.json`` (read once per process)."""
-    if path is None:
-        shop_dir.ensure_current()
-    raw = json.loads(Path(path or REGISTRY).read_text(encoding='utf-8'))
+    """The daily cap worked out from the shop directory (read once per process)."""
+    raw = json.loads(Path(path or shop_dir.directory_file()).read_text(encoding='utf-8'))
     return daily_cap_for(raw['shops'])

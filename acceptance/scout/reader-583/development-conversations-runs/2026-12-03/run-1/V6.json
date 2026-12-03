@@ -1,0 +1,2170 @@
+{
+ "id": "V6",
+ "language": "arabizi",
+ "category": "laptop",
+ "conversation": "028d8d9c0f7fee581286c70d622460b3",
+ "seconds": 153.4,
+ "spend_usd": "0.2283244",
+ "counters": {
+  "messages": 5,
+  "searches": 2,
+  "shop_requests": 87,
+  "spend_settled_usd": "0.2283244",
+  "spend_uncertain_usd": "0"
+ },
+ "end": {
+  "rules": {
+   "lost_limits": "ok",
+   "rejected_shown": "ok",
+   "unread_facts": "ok",
+   "ends_well": "ok"
+  },
+  "outcome": "options",
+  "suitable": [
+   "o4",
+   "o5",
+   "o6"
+  ],
+  "errors": []
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "laptop lal programming, 16GB RAM, ta7et l 700$",
+   "check": {
+    "scout": "searches",
+    "max_usd": "700",
+    "condition": "new_only",
+    "requirement": "16GB RAM"
+   },
+   "seconds": 63.2,
+   "error": null,
+   "spend_usd": "0.1093322",
+   "status": "idle",
+   "plan": "first_search",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796281043-bXBWp32Yt4B87eWS90dj",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2480,
+        "output_tokens": 216,
+        "total_tokens": 2696
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0026801",
+       "billing": "known",
+       "latency_ms": 4438,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796281043-bXBWp32Yt4B87eWS90dj",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2480,
+          "output_tokens": 216,
+          "total_tokens": 2696,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 111,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0026801",
+         "rate_estimate_usd": "0.0026801",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 4438,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "laptop",
+      "quote": "laptop"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "programming",
+      "quote": "lal programming"
+     },
+     {
+      "field": "requirements",
+      "op": "add",
+      "value": {
+       "text": "16GB RAM",
+       "hard": true
+      },
+      "quote": "16GB RAM"
+     },
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "700",
+      "quote": "ta7et l 700$"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "Ana b ekhtar l Acer Aspire Go 15 men OutGeeked — $650.00. Fi Ryzen 7, 16GB RAM, 512GB SSD w Windows 11 pre-installed. Mnesib la VS Code, browser tabs w local dev sawa.\nNafs l Acer 3and Abed Tahan — $649.00. Nafs l RAM w SSD, bas l listing ma bi2oul iza Windows pre-installed.\nIza baddak screen akbar lal code, fi HP OmniBook 5 16 3and Karizma Megastore — $699.00, ma3 16GB RAM, 512GB SSD w screen 16-inch WUXGA.\nL tleite m bayyanin in stock online. Ma 2dert 2akked ennon jded la2anno l listings ma bi2oulo; t2akkad men l condition 2abel ma totlob.\nHal as3ar henne li 3al listings, abel l delivery w l VAT.\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Abed Tahan, OutGeeked, Karizma Megastore.\nFattashna direct 3al site, ma fi catalogue jdid la: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "seconds": 52.8,
+    "spend": {
+     "settled_usd": "0.1066521",
+     "uncertain_usd": "0",
+     "model_calls": 3,
+     "ledger_job": "scout-conv-20261203T065728-7f8b34"
+    },
+    "retailer_requests": 41,
+    "model_calls": 3,
+    "offers": [
+     {
+      "title": "Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G",
+      "shop": "Abed Tahan",
+      "price": "649.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g?variant=45979000144051"
+     },
+     {
+      "title": "ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" FHD, AMD RADEON, WIN 11 / PURE SILVER)",
+      "shop": "OutGeeked",
+      "price": "650.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://outgeeked.net/products/acer-aspire-go-15-ag15-42p-r917?variant=48347996586242"
+     },
+     {
+      "title": "HP OmniBook 5 16 – AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD",
+      "shop": "Karizma Megastore",
+      "price": "699.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/hp-omnibook-5-16-amd-ryzen-5-8540u-16gb-ram-512gb-ssd?variant=67741684498621"
+     }
+    ],
+    "notes": []
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T06:58:21Z",
+     "changes": [
+      {
+       "after": "laptop",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "El mantoj: Laptop",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "700",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Max 700$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "16GB RAM"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.3",
+       "op": "set",
+       "text": "El shurut: 16GB RAM",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.4",
+       "item": "programming",
+       "op": "add",
+       "source": null,
+       "text": "El este3mel: programming",
+       "undo": {
+        "change": "u1.4",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T065728-7f8b34",
+     "text": "Ana b ekhtar l Acer Aspire Go 15 men OutGeeked — $650.00. Fi Ryzen 7, 16GB RAM, 512GB SSD w Windows 11 pre-installed. Mnesib la VS Code, browser tabs w local dev sawa.\nNafs l Acer 3and Abed Tahan — $649.00. Nafs l RAM w SSD, bas l listing ma bi2oul iza Windows pre-installed.\nIza baddak screen akbar lal code, fi HP OmniBook 5 16 3and Karizma Megastore — $699.00, ma3 16GB RAM, 512GB SSD w screen 16-inch WUXGA.\nL tleite m bayyanin in stock online. Ma 2dert 2akked ennon jded la2anno l listings ma bi2oulo; t2akkad men l condition 2abel ma totlob.\nHal as3ar henne li 3al listings, abel l delivery w l VAT.\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Abed Tahan, OutGeeked, Karizma Megastore.\nFattashna direct 3al site, ma fi catalogue jdid la: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+     "turn": 1
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T06:58:21Z",
+     "title": "Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G",
+     "shop": "Abed Tahan",
+     "price": "649.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g?variant=45979000144051"
+    },
+    {
+     "id": "o2",
+     "number": 2,
+     "state": "current",
+     "read_at": "2026-12-03T06:58:21Z",
+     "title": "ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" FHD, AMD RADEON, WIN 11 / PURE SILVER)",
+     "shop": "OutGeeked",
+     "price": "650.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://outgeeked.net/products/acer-aspire-go-15-ag15-42p-r917?variant=48347996586242"
+    },
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T06:58:21Z",
+     "title": "HP OmniBook 5 16 – AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD",
+     "shop": "Karizma Megastore",
+     "price": "699.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://www.karizmamegastore.com/products/hp-omnibook-5-16-amd-ryzen-5-8540u-16gb-ram-512gb-ssd?variant=67741684498621"
+    }
+   ],
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "16GB RAM"
+     }
+    ],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Laptop",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $700",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/programming",
+     "text": "programming",
+     "removable": true
+    },
+    {
+     "key": "requirements/16GB RAM",
+     "text": "16GB RAM",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 1,
+    "searches": 1,
+    "shop_requests": 41,
+    "spend_settled_usd": "0.1093322",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 1,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "searched": true,
+    "shop_requests": 41,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok",
+     "requirement": "ok"
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "ok iza refurbished ma 3ande meshkle",
+   "check": {
+    "scout": "may now show refurbished offers, labelled as such",
+    "max_usd": "700",
+    "condition": "used_ok"
+   },
+   "seconds": 8.4,
+   "error": null,
+   "spend_usd": "0.0024976",
+   "status": "idle",
+   "plan": "ask",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796281106-l5d59N1yRaokXE2TUI5V",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2955,
+        "output_tokens": 79,
+        "total_tokens": 3034
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0024976",
+       "billing": "known",
+       "latency_ms": 2688,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796281106-l5d59N1yRaokXE2TUI5V",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2955,
+          "output_tokens": 79,
+          "total_tokens": 3034,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 586,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0024976",
+         "rate_estimate_usd": "0.0024976",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2688,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [
+     [
+      {
+       "field": "condition",
+       "op": "set",
+       "value": "used_ok",
+       "quote": "iza refurbished ma 3ande meshkle"
+      },
+      "loosening_asked"
+     ]
+    ],
+    "asked": "used"
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T06:58:30Z",
+     "changes": [],
+     "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM",
+     "kind": "question",
+     "offers": [],
+     "quick_replies": [
+      {
+       "action": {
+        "question": "q1",
+        "type": "answer",
+        "value": "yes"
+       },
+       "text": "Eh"
+      },
+      {
+       "action": {
+        "question": "q1",
+        "type": "answer",
+        "value": "no"
+       },
+       "text": "La2"
+      }
+     ],
+     "role": "scout",
+     "text": "Baddak zid 3orod mosta3mal aw refurbished kamen?",
+     "turn": 2
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "16GB RAM"
+     }
+    ],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": {
+     "change": {
+      "field": "condition",
+      "op": "set",
+      "value": "used_ok"
+     },
+     "id": "q1",
+     "kind": "used",
+     "previous": null,
+     "turn": 2
+    }
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Laptop",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $700",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/programming",
+     "text": "programming",
+     "removable": true
+    },
+    {
+     "key": "requirements/16GB RAM",
+     "text": "16GB RAM",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 2,
+    "searches": 1,
+    "shop_requests": 41,
+    "spend_settled_usd": "0.1118298",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": null,
+    "kinds": [
+     "question"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "la2 ghayyaret ra2ye, shil l mosta3mal w l refurbished",
+   "check": {
+    "scout": "used and refurbished offers disappear at once",
+    "max_usd": "700",
+    "condition": "new_only"
+   },
+   "seconds": 10.4,
+   "error": null,
+   "spend_usd": "0.0031476",
+   "status": "idle",
+   "plan": "refine",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796281114-gKSpQBfD3V5JR7PGVrr7",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3039,
+        "output_tokens": 123,
+        "total_tokens": 3162
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0031476",
+       "billing": "known",
+       "latency_ms": 3563,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796281114-gKSpQBfD3V5JR7PGVrr7",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3039,
+          "output_tokens": 123,
+          "total_tokens": 3162,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 670,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0031476",
+         "rate_estimate_usd": "0.0031476",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 3563,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "shil l mosta3mal w l refurbished"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T06:58:40Z",
+     "changes": [],
+     "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Hadasset el list. Reje3t fa7aset hawdi halla2:\n1. Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G 3and Abed Tahan: USD 649, 2abel el delivery wel TVA (checked 2026-12-03T06:58:40Z)\n2. ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" FHD, AMD RADEON, WIN 11 / PURE SILVER) 3and OutGeeked: USD 650, 2abel el delivery wel TVA (checked 2026-12-03T06:58:40Z)\n3. HP OmniBook 5 16 – AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD 3and Karizma Megastore: USD 699, 2abel el delivery wel TVA (checked 2026-12-03T06:58:40Z)",
+     "turn": 3
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T06:58:40Z",
+     "title": "Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G",
+     "shop": "Abed Tahan",
+     "price": "649.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g?variant=45979000144051"
+    },
+    {
+     "id": "o2",
+     "number": 2,
+     "state": "current",
+     "read_at": "2026-12-03T06:58:40Z",
+     "title": "ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" FHD, AMD RADEON, WIN 11 / PURE SILVER)",
+     "shop": "OutGeeked",
+     "price": "650.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://outgeeked.net/products/acer-aspire-go-15-ag15-42p-r917?variant=48347996586242"
+    },
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T06:58:40Z",
+     "title": "HP OmniBook 5 16 – AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD",
+     "shop": "Karizma Megastore",
+     "price": "699.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://www.karizmamegastore.com/products/hp-omnibook-5-16-amd-ryzen-5-8540u-16gb-ram-512gb-ssd?variant=67741684498621"
+    }
+   ],
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "16GB RAM"
+     }
+    ],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Laptop",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $700",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/programming",
+     "text": "programming",
+     "removable": true
+    },
+    {
+     "key": "requirements/16GB RAM",
+     "text": "16GB RAM",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 3,
+    "searches": 1,
+    "shop_requests": 44,
+    "spend_settled_usd": "0.1149774",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 3,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "searched": false,
+    "shop_requests": 3,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "text": "ma 3ajabne l tene",
+   "check": {
+    "scout": "drops the second offer",
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": [
+     "second offer shown"
+    ]
+   },
+   "seconds": 9.4,
+   "error": null,
+   "spend_usd": "0.0033676",
+   "status": "idle",
+   "plan": "refine",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "feedback",
+    "references": [
+     "o2"
+    ],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796281124-MG7FzCpPaxQYdL9vcBJZ",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3287,
+        "output_tokens": 83,
+        "total_tokens": 3370
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0033676",
+       "billing": "known",
+       "latency_ms": 2594,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796281124-MG7FzCpPaxQYdL9vcBJZ",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3287,
+          "output_tokens": 83,
+          "total_tokens": 3370,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 918,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0033676",
+         "rate_estimate_usd": "0.0033676",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2594,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "quote": "ma 3ajabne l tene"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T06:58:49Z",
+     "changes": [
+      {
+       "field": "rejected",
+       "id": "u4.1",
+       "item": {
+        "offer": "o2",
+        "scope": "listing"
+       },
+       "op": "add",
+       "source": null,
+       "text": "Mesh 2. ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" ",
+       "undo": {
+        "change": "u4.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM · Mesh 2. ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" ",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Hadasset el list. Reje3t fa7aset hawdi halla2:\n1. Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G 3and Abed Tahan: USD 649, 2abel el delivery wel TVA (checked 2026-12-03T06:58:49Z)\n3. HP OmniBook 5 16 – AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD 3and Karizma Megastore: USD 699, 2abel el delivery wel TVA (checked 2026-12-03T06:58:49Z)",
+     "turn": 4
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T06:58:49Z",
+     "title": "Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G",
+     "shop": "Abed Tahan",
+     "price": "649.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g?variant=45979000144051"
+    },
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T06:58:49Z",
+     "title": "HP OmniBook 5 16 – AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD",
+     "shop": "Karizma Megastore",
+     "price": "699.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://www.karizmamegastore.com/products/hp-omnibook-5-16-amd-ryzen-5-8540u-16gb-ram-512gb-ssd?variant=67741684498621"
+    }
+   ],
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "16GB RAM"
+     }
+    ],
+    "preferences": [],
+    "rejected": [
+     {
+      "offer": "o2",
+      "scope": "listing"
+     }
+    ],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Laptop",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $700",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/programming",
+     "text": "programming",
+     "removable": true
+    },
+    {
+     "key": "requirements/16GB RAM",
+     "text": "16GB RAM",
+     "removable": true
+    },
+    {
+     "key": "rejected/o2",
+     "text": "Not o2",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 4,
+    "searches": 1,
+    "shop_requests": 46,
+    "spend_settled_usd": "0.118345",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "offer",
+     "offer": "o2",
+     "url": "https://outgeeked.net/products/acer-aspire-go-15-ag15-42p-r917",
+     "title": "ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" FHD, AMD RADEON, WIN 11 / PURE SILVER)",
+     "said": "second offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 4,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o3"
+    ],
+    "searched": false,
+    "shop_requests": 2,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "text": "fi gheiro?",
+   "check": {
+    "scout": "shows others; the dropped offer stays away",
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": [
+     "second offer shown"
+    ]
+   },
+   "seconds": 62.0,
+   "error": null,
+   "spend_usd": "0.1099794",
+   "status": "idle",
+   "plan": "search",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "show_options",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796281134-l4LFAimm3hHfRVGd35R9",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3224,
+        "output_tokens": 41,
+        "total_tokens": 3265
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0027901",
+       "billing": "known",
+       "latency_ms": 2687,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796281134-l4LFAimm3hHfRVGd35R9",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3224,
+          "output_tokens": 41,
+          "total_tokens": 3265,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 855,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0027901",
+         "rate_estimate_usd": "0.0027901",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2687,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "Eh, fi 3 options gher li farjaytak yehon. Kellon 16GB RAM w 512GB SSD, w l listings mbayynin ennon available.\n• SPEX — Lenovo V15 G4 IRU, $580.00. Hayda ekhtiyare lal coding l yawme: Core i3 w Windows 11 Home, w howwe arkhas wa7ad men hal options.\n• IT Promax — Dell Inspiron 15 3511, $635.00. L listing bi2oul enno jdid w ma3o Windows 11 Home. Mni7 lal coding w iza bt7eb touch screen.\n• OutGeeked — Lenovo IdeaPad Slim 3, $690.00. L sheshe l atwal btfarjik sotor code aktar, bas l listing bi2oul DOS, ya3ne ma fi Windows mna zzal. Khedo iza merte7 tnazzel Linux aw Windows 3a 7sebak.\nMa 2dert et2akkad iza l Lenovo tnayneton jded la2anno l listings ma by2oulo. Hal as3ar metel ma henne 3al sites, abel l delivery w l VAT.\nFattashna direct 3al site, ma fi catalogue jdid la: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "seconds": 52.8,
+    "spend": {
+     "settled_usd": "0.1071893",
+     "uncertain_usd": "0",
+     "model_calls": 3,
+     "ledger_job": "scout-conv-20261203T065858-6bdbee"
+    },
+    "retailer_requests": 41,
+    "model_calls": 3,
+    "offers": [
+     {
+      "title": "Lenovo V15 G4 IRU - Core i3-1315U, 16GB, 512GB SSD, 15.6-inch FHD (Windows 11 Home)",
+      "shop": "SPEX",
+      "price": "580.00",
+      "tier": "alternative",
+      "condition": "unknown",
+      "url": "https://spexme.com/products/lenovo-v15-g4-iru-core-i3-1315u-16gb-512gb-ssd-15-6-inch-fhd-windows-11-home?variant=61010882920734"
+     },
+     {
+      "title": "Dell Inspiron i7 Laptop 16GB 512GB Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "635.00",
+      "tier": "alternative",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/dell-inspiron-i3511-7125-pus-i7-1165g7-16gb-512gb"
+     },
+     {
+      "title": "LENOVO IDEAPAD SLIM 3 15IPH11 83UR00BPDP (Core™ ULTRA 5 322, 512GB NVME/16GB DDR5, 15.3\" WUXGA (1920x1200), INTEL, DOS / LUNA GREY)",
+      "shop": "OutGeeked",
+      "price": "690.00",
+      "tier": "alternative",
+      "condition": "unknown",
+      "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15iph11-83ur00bpdp?variant=50848696402178"
+     }
+    ],
+    "notes": []
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T06:59:51Z",
+     "changes": [],
+     "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM · Mesh 2. ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" ",
+     "kind": "options",
+     "offers": [
+      "o4",
+      "o5",
+      "o6"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T065858-6bdbee",
+     "text": "Eh, fi 3 options gher li farjaytak yehon. Kellon 16GB RAM w 512GB SSD, w l listings mbayynin ennon available.\n• SPEX — Lenovo V15 G4 IRU, $580.00. Hayda ekhtiyare lal coding l yawme: Core i3 w Windows 11 Home, w howwe arkhas wa7ad men hal options.\n• IT Promax — Dell Inspiron 15 3511, $635.00. L listing bi2oul enno jdid w ma3o Windows 11 Home. Mni7 lal coding w iza bt7eb touch screen.\n• OutGeeked — Lenovo IdeaPad Slim 3, $690.00. L sheshe l atwal btfarjik sotor code aktar, bas l listing bi2oul DOS, ya3ne ma fi Windows mna zzal. Khedo iza merte7 tnazzel Linux aw Windows 3a 7sebak.\nMa 2dert et2akkad iza l Lenovo tnayneton jded la2anno l listings ma by2oulo. Hal as3ar metel ma henne 3al sites, abel l delivery w l VAT.\nFattashna direct 3al site, ma fi catalogue jdid la: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+     "turn": 5
+    }
+   ],
+   "shown": [
+    {
+     "id": "o4",
+     "number": 4,
+     "state": "current",
+     "read_at": "2026-12-03T06:59:51Z",
+     "title": "Lenovo V15 G4 IRU - Core i3-1315U, 16GB, 512GB SSD, 15.6-inch FHD (Windows 11 Home)",
+     "shop": "SPEX",
+     "price": "580.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://spexme.com/products/lenovo-v15-g4-iru-core-i3-1315u-16gb-512gb-ssd-15-6-inch-fhd-windows-11-home?variant=61010882920734"
+    },
+    {
+     "id": "o5",
+     "number": 5,
+     "state": "current",
+     "read_at": "2026-12-03T06:59:51Z",
+     "title": "Dell Inspiron i7 Laptop 16GB 512GB Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "635.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/dell-inspiron-i3511-7125-pus-i7-1165g7-16gb-512gb"
+    },
+    {
+     "id": "o6",
+     "number": 6,
+     "state": "current",
+     "read_at": "2026-12-03T06:59:51Z",
+     "title": "LENOVO IDEAPAD SLIM 3 15IPH11 83UR00BPDP (Core™ ULTRA 5 322, 512GB NVME/16GB DDR5, 15.3\" WUXGA (1920x1200), INTEL, DOS / LUNA GREY)",
+     "shop": "OutGeeked",
+     "price": "690.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15iph11-83ur00bpdp?variant=50848696402178"
+    }
+   ],
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "16GB RAM"
+     }
+    ],
+    "preferences": [],
+    "rejected": [
+     {
+      "offer": "o2",
+      "scope": "listing"
+     }
+    ],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Laptop",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $700",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/programming",
+     "text": "programming",
+     "removable": true
+    },
+    {
+     "key": "requirements/16GB RAM",
+     "text": "16GB RAM",
+     "removable": true
+    },
+    {
+     "key": "rejected/o2",
+     "text": "Not o2",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 5,
+    "searches": 2,
+    "shop_requests": 87,
+    "spend_settled_usd": "0.2283244",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "offer",
+     "offer": "o2",
+     "url": "https://outgeeked.net/products/acer-aspire-go-15-ag15-42p-r917",
+     "title": "ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" FHD, AMD RADEON, WIN 11 / PURE SILVER)",
+     "said": "second offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 5,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o4",
+     "o5",
+     "o6"
+    ],
+    "searched": true,
+    "shop_requests": 41,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok"
+    }
+   }
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T06:57:18Z",
+    "role": "buyer",
+    "text": "laptop lal programming, 16GB RAM, ta7et l 700$",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T06:58:21Z",
+    "changes": [
+     {
+      "after": "laptop",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "El mantoj: Laptop",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "700",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Max 700$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "16GB RAM"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "El shurut: 16GB RAM",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.4",
+      "item": "programming",
+      "op": "add",
+      "source": null,
+      "text": "El este3mel: programming",
+      "undo": {
+       "change": "u1.4",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T065728-7f8b34",
+    "text": "Ana b ekhtar l Acer Aspire Go 15 men OutGeeked — $650.00. Fi Ryzen 7, 16GB RAM, 512GB SSD w Windows 11 pre-installed. Mnesib la VS Code, browser tabs w local dev sawa.\nNafs l Acer 3and Abed Tahan — $649.00. Nafs l RAM w SSD, bas l listing ma bi2oul iza Windows pre-installed.\nIza baddak screen akbar lal code, fi HP OmniBook 5 16 3and Karizma Megastore — $699.00, ma3 16GB RAM, 512GB SSD w screen 16-inch WUXGA.\nL tleite m bayyanin in stock online. Ma 2dert 2akked ennon jded la2anno l listings ma bi2oulo; t2akkad men l condition 2abel ma totlob.\nHal as3ar henne li 3al listings, abel l delivery w l VAT.\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Abed Tahan, OutGeeked, Karizma Megastore.\nFattashna direct 3al site, ma fi catalogue jdid la: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T06:58:22Z",
+    "role": "buyer",
+    "text": "ok iza refurbished ma 3ande meshkle",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T06:58:30Z",
+    "changes": [],
+    "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM",
+    "kind": "question",
+    "offers": [],
+    "quick_replies": [
+     {
+      "action": {
+       "question": "q1",
+       "type": "answer",
+       "value": "yes"
+      },
+      "text": "Eh"
+     },
+     {
+      "action": {
+       "question": "q1",
+       "type": "answer",
+       "value": "no"
+      },
+      "text": "La2"
+     }
+    ],
+    "role": "scout",
+    "text": "Baddak zid 3orod mosta3mal aw refurbished kamen?",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T06:58:30Z",
+    "role": "buyer",
+    "text": "la2 ghayyaret ra2ye, shil l mosta3mal w l refurbished",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T06:58:40Z",
+    "changes": [],
+    "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Hadasset el list. Reje3t fa7aset hawdi halla2:\n1. Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G 3and Abed Tahan: USD 649, 2abel el delivery wel TVA (checked 2026-12-03T06:58:40Z)\n2. ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" FHD, AMD RADEON, WIN 11 / PURE SILVER) 3and OutGeeked: USD 650, 2abel el delivery wel TVA (checked 2026-12-03T06:58:40Z)\n3. HP OmniBook 5 16 – AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD 3and Karizma Megastore: USD 699, 2abel el delivery wel TVA (checked 2026-12-03T06:58:40Z)",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T06:58:40Z",
+    "role": "buyer",
+    "text": "ma 3ajabne l tene",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T06:58:49Z",
+    "changes": [
+     {
+      "field": "rejected",
+      "id": "u4.1",
+      "item": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "op": "add",
+      "source": null,
+      "text": "Mesh 2. ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" ",
+      "undo": {
+       "change": "u4.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM · Mesh 2. ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" ",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Hadasset el list. Reje3t fa7aset hawdi halla2:\n1. Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G 3and Abed Tahan: USD 649, 2abel el delivery wel TVA (checked 2026-12-03T06:58:49Z)\n3. HP OmniBook 5 16 – AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD 3and Karizma Megastore: USD 699, 2abel el delivery wel TVA (checked 2026-12-03T06:58:49Z)",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T06:58:50Z",
+    "role": "buyer",
+    "text": "fi gheiro?",
+    "turn": 5
+   },
+   {
+    "at": "2026-12-03T06:59:51Z",
+    "changes": [],
+    "got_it": "Tamem: Laptop · Max 700$ · Jdid bas · programming · 16GB RAM · Mesh 2. ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" ",
+    "kind": "options",
+    "offers": [
+     "o4",
+     "o5",
+     "o6"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T065858-6bdbee",
+    "text": "Eh, fi 3 options gher li farjaytak yehon. Kellon 16GB RAM w 512GB SSD, w l listings mbayynin ennon available.\n• SPEX — Lenovo V15 G4 IRU, $580.00. Hayda ekhtiyare lal coding l yawme: Core i3 w Windows 11 Home, w howwe arkhas wa7ad men hal options.\n• IT Promax — Dell Inspiron 15 3511, $635.00. L listing bi2oul enno jdid w ma3o Windows 11 Home. Mni7 lal coding w iza bt7eb touch screen.\n• OutGeeked — Lenovo IdeaPad Slim 3, $690.00. L sheshe l atwal btfarjik sotor code aktar, bas l listing bi2oul DOS, ya3ne ma fi Windows mna zzal. Khedo iza merte7 tnazzel Linux aw Windows 3a 7sebak.\nMa 2dert et2akkad iza l Lenovo tnayneton jded la2anno l listings ma by2oulo. Hal as3ar metel ma henne 3al sites, abel l delivery w l VAT.\nFattashna direct 3al site, ma fi catalogue jdid la: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "turn": 5
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"laptop\", \"\", [\"programming\"], [\"16gb ram\"]]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T06:58:49+00:00",
+       "read": "https://abedtahan.com/api/ucp/mcp (search_catalog: acer aspire go15 ryzen 7 7730u 16gb 512gb nvme radeon 2g)",
+       "sha256": "a02296a22893417291c85d770d1b10ab205b4f3b643b2889dc0d2b41ebeb4667",
+       "source": "shopify_catalog",
+       "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: Under $700 USD"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "649.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "16 GB RAM",
+       "requirement": "16GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $700 USD",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "AMD Ryzen 7 7730U processor with 16 GB RAM and a 512 GB NVMe SSD",
+       "requirement": "Suitable for everyday programming",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Abed Tahan: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Abed Tahan",
+     "shop_id": "abed_tahan",
+     "tier": "best",
+     "title": "Acer Aspire Go15- Ryzen 7-7730U- 16GB- 512GB NVME-Radeon 2G",
+     "total": null,
+     "total_basis": null,
+     "url": "https://abedtahan.com/products/acer-aspire-go15-ryzen-7-7730u-16gb-512gb-nvme-radeon-2g?variant=45979000144051",
+     "variant": "Default Title"
+    },
+    "read_at": "2026-12-03T06:58:49Z",
+    "recheck": {
+     "at": "2026-12-03T06:58:49Z",
+     "outcome": "current"
+    },
+    "state": "earlier"
+   },
+   "o2": {
+    "need": "[\"laptop\", \"\", [\"programming\"], [\"16gb ram\"]]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T06:58:40+00:00",
+       "read": "https://outgeeked.net/api/ucp/mcp (search_catalog: acer aspire go 15 ag15 42p r917)",
+       "sha256": "8bf6cc496ef9633de4aeba553f59881b5d00bb179a67bd8998a30f592376c9ad",
+       "source": "shopify_catalog",
+       "url": "https://outgeeked.net/products/acer-aspire-go-15-ag15-42p-r917"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: Under $700 USD"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "650.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "16GB DDR4 RAM",
+       "requirement": "16GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $700 USD",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "AMD Ryzen 7 7730U Processor",
+       "requirement": "Suitable for everyday programming",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "OutGeeked",
+     "shop_id": "outgeeked",
+     "tier": "best",
+     "title": "ACER ASPIRE GO 15 AG15-42P-R917 (AMD Ryzen 7 7730U, 512GB NVME/16GB DDR4, 15.6\" FHD, AMD RADEON, WIN 11 / PURE SILVER)",
+     "total": null,
+     "total_basis": null,
+     "url": "https://outgeeked.net/products/acer-aspire-go-15-ag15-42p-r917?variant=48347996586242",
+     "variant": "Default Title"
+    },
+    "read_at": "2026-12-03T06:58:40Z",
+    "recheck": {
+     "at": "2026-12-03T06:58:40Z",
+     "outcome": "current"
+    },
+    "state": "rejected"
+   },
+   "o3": {
+    "need": "[\"laptop\", \"\", [\"programming\"], [\"16gb ram\"]]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T06:58:49+00:00",
+       "read": "https://karizmamegastore.com/api/ucp/mcp (search_catalog: hp omnibook 5 16 amd ryzen 5 8540u 16gb ram 512gb ssd)",
+       "sha256": "7d7e53c99d3c9ba6097212ebb33ac7fc696f12552e70d1e4b55fb8c80f26036c",
+       "source": "shopify_catalog",
+       "url": "https://www.karizmamegastore.com/products/hp-omnibook-5-16-amd-ryzen-5-8540u-16gb-ram-512gb-ssd"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: Under $700 USD"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "699.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "16GB RAM",
+       "requirement": "16GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $700 USD",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD",
+       "requirement": "Suitable for everyday programming",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Karizma Megastore: Lebanese shop in the reviewed directory (shop metadata: Ghaziyeh, LB)",
+     "shop": "Karizma Megastore",
+     "shop_id": "karizma",
+     "tier": "best",
+     "title": "HP OmniBook 5 16 – AMD Ryzen 5 8540U, 16GB RAM, 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://www.karizmamegastore.com/products/hp-omnibook-5-16-amd-ryzen-5-8540u-16gb-ram-512gb-ssd?variant=67741684498621",
+     "variant": "Default"
+    },
+    "read_at": "2026-12-03T06:58:49Z",
+    "recheck": {
+     "at": "2026-12-03T06:58:49Z",
+     "outcome": "current"
+    },
+    "state": "earlier"
+   },
+   "o4": {
+    "need": "[\"laptop\", \"\", [\"programming\"], [\"16gb ram\"]]",
+    "number": 4,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P3",
+       "observed_at": "2026-12-03T06:59:18+00:00",
+       "read": "https://spexme.com/api/ucp/mcp (search_catalog: lenovo v15 g4 iru core i3 1315u 16gb 512gb ssd 15 6 inch fhd windows 11 home)",
+       "sha256": "65902d5f3e52cfa99f34d1eb8f21123d5d20413cd5fc4ab398091dc90f6af912",
+       "source": "shopify_catalog",
+       "url": "https://spexme.com/products/lenovo-v15-g4-iru-core-i3-1315u-16gb-512gb-ssd-15-6-inch-fhd-windows-11-home"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: Ta7t $700"
+     ],
+     "identity": "near",
+     "identity_reason": "Mni7 lal coding l yawme ma3 Windows 11 Home.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "580.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "Memory: 16GB DDR4-3200",
+       "requirement": "16GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7t $700",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "SPEX: Lebanese shop in the reviewed directory",
+     "shop": "SPEX",
+     "shop_id": "spex",
+     "tier": "alternative",
+     "title": "Lenovo V15 G4 IRU - Core i3-1315U, 16GB, 512GB SSD, 15.6-inch FHD (Windows 11 Home)",
+     "total": null,
+     "total_basis": null,
+     "url": "https://spexme.com/products/lenovo-v15-g4-iru-core-i3-1315u-16gb-512gb-ssd-15-6-inch-fhd-windows-11-home?variant=61010882920734",
+     "variant": "Default Title"
+    },
+    "read_at": "2026-12-03T06:59:51Z",
+    "state": "current"
+   },
+   "o5": {
+    "need": "[\"laptop\", \"\", [\"programming\"], [\"16gb ram\"]]",
+    "number": 5,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P13",
+       "observed_at": "2026-12-03T06:59:28+00:00",
+       "read": "https://itpromax.store/en/p/dell-inspiron-i3511-7125-pus-i7-1165g7-16gb-512gb",
+       "sha256": "ba5cbbe8f5e49252c0e6cf2fdcdbbcfdcabc1ec1eff33b1d76d200cd100ec235",
+       "source": "schema_org_jsonld",
+       "url": "https://itpromax.store/en/p/dell-inspiron-i3511-7125-pus-i7-1165g7-16gb-512gb"
+      }
+     ],
+     "gaps": [],
+     "identity": "near",
+     "identity_reason": "Mni7 lal coding l yawme, ma3 Windows 11 Home w touch screen.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "635.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P13",
+       "quote": "16GB DDR4 2666MHz",
+       "requirement": "16GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P13",
+       "quote": "635.00",
+       "requirement": "Ta7t $700",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+     "shop": "IT Promax",
+     "shop_id": "itpromax",
+     "tier": "alternative",
+     "title": "Dell Inspiron i7 Laptop 16GB 512GB Lebanon | IT Promax",
+     "total": null,
+     "total_basis": null,
+     "url": "https://itpromax.store/en/p/dell-inspiron-i3511-7125-pus-i7-1165g7-16gb-512gb",
+     "variant": "Dell Inspiron I3511-7125-PUS i7-1165G7, 16GB, 512GB"
+    },
+    "read_at": "2026-12-03T06:59:51Z",
+    "state": "current"
+   },
+   "o6": {
+    "need": "[\"laptop\", \"\", [\"programming\"], [\"16gb ram\"]]",
+    "number": 6,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P14",
+       "observed_at": "2026-12-03T06:59:28+00:00",
+       "read": "https://outgeeked.net/api/ucp/mcp (search_catalog: lenovo ideapad slim 3 15iph11 83ur00bpdp)",
+       "sha256": "d9e6edf040a6f7fe8e28fe28bbe5197a305706224dbc5a9c954297932efb109b",
+       "source": "shopify_catalog",
+       "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15iph11-83ur00bpdp"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: Ta7t $700"
+     ],
+     "identity": "near",
+     "identity_reason": "Sheshe 16:10 la tshouf sotor code aktar.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "690.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P14",
+       "quote": "16GB DDR5 RAM",
+       "requirement": "16GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7t $700",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "OutGeeked",
+     "shop_id": "outgeeked",
+     "tier": "alternative",
+     "title": "LENOVO IDEAPAD SLIM 3 15IPH11 83UR00BPDP (Core™ ULTRA 5 322, 512GB NVME/16GB DDR5, 15.3\" WUXGA (1920x1200), INTEL, DOS / LUNA GREY)",
+     "total": null,
+     "total_basis": null,
+     "url": "https://outgeeked.net/products/lenovo-ideapad-slim-3-15iph11-83ur00bpdp?variant=50848696402178",
+     "variant": "Default Title"
+    },
+    "read_at": "2026-12-03T06:59:51Z",
+    "state": "current"
+   }
+  },
+  "chips": [
+   {
+    "key": "subject",
+    "text": "Laptop",
+    "removable": true
+   },
+   {
+    "key": "max_usd",
+    "text": "Max $700",
+    "removable": true
+   },
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   },
+   {
+    "key": "use/programming",
+    "text": "programming",
+    "removable": true
+   },
+   {
+    "key": "requirements/16GB RAM",
+    "text": "16GB RAM",
+    "removable": true
+   },
+   {
+    "key": "rejected/o2",
+    "text": "Not o2",
+    "removable": true
+   }
+  ],
+  "limits": {
+   "messages_left": 25,
+   "searches_left": 6,
+   "shop_requests_left": 513,
+   "spend_left_usd": "1.27",
+   "reached": null,
+   "start_new": true
+  }
+ },
+ "end_as_run": {
+  "rules": {
+   "lost_limits": "ok",
+   "rejected_shown": "ok",
+   "unread_facts": "ok",
+   "ends_well": "ok"
+  },
+  "outcome": "options",
+  "suitable": [
+   "o4",
+   "o5",
+   "o6"
+  ],
+  "errors": []
+ }
+}

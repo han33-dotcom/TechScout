@@ -1,0 +1,993 @@
+{
+ "run_id": "d608-d08-r1-20261202T232356",
+ "request": {
+  "id": "D08",
+  "text": "Cheapest new iPhone 16 128GB black delivered to Saida",
+  "mode": "delivery",
+  "destination": "Saida",
+  "category": "phone",
+  "run_id": "d608-d08-r1-20261202T232356"
+ },
+ "status": "no_match",
+ "message": "No suitable offer could be confirmed at the shops checked.\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Mtech, Najem Star Call, Phonefinity (+1).\nSearched in an older catalogue (no fresh one, and the shop has no live search): AS Store, Zaytoun Solutions.\nTechScout doesn't quote delivery fees: it compares the shops' listed prices, and you buy on the shop's own site.",
+ "question": null,
+ "offers": [],
+ "proposed": [],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Search for the exact black 128GB iPhone 16 and compare listed prices and condition across shops.",
+   "at_s": 10.4,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "iPhone 16 128GB Black"
+    },
+    {
+     "tool": "search",
+     "query": "iPhone 16 128GB"
+    },
+    {
+     "tool": "search",
+     "query": "iPhone 16 Black"
+    },
+    {
+     "tool": "search",
+     "query": "MYE73"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check the lowest-priced leads for the exact black 128GB variant and stated condition, plus the out-of-stock iSTYLE listing for comparison.",
+   "at_s": 95.2,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 31234,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 71438,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 72094,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 72156,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 7500,
+   "usage": {
+    "actual_usd": "0.0064532",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 4771,
+     "output_tokens": 142,
+     "total_tokens": 4913
+    },
+    "latency_ms": 3687,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 11610,
+   "usage": {
+    "actual_usd": "0.0180057",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 8368,
+     "output_tokens": 398,
+     "total_tokens": 8766
+    },
+    "latency_ms": 7906,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": true,
+   "limit_s": 33.4
+  }
+ ],
+ "retailer_requests": 28,
+ "seconds": 95.3,
+ "spend": {
+  "settled_usd": "0.0244589",
+  "uncertain_usd": "0",
+  "model_calls": 2,
+  "ledger_job": "d608-d08-r1-20261202T232356"
+ },
+ "fallback": true,
+ "warnings": [
+  "The model did not finish in time; the answer lists search leads that were not checked.",
+  "The model summary made claims the checked offers do not support: spec: \"128GB\"; spec: \"128 GB\""
+ ],
+ "prompt_version": "scout-6",
+ "observations": [],
+ "searches": [
+  {
+   "query": "MYE73",
+   "seconds": 31.08,
+   "local_s": 27.36,
+   "slowest_live": [
+    [
+     "classic_phones",
+     12.53
+    ],
+    [
+     "gamma",
+     11.64
+    ],
+    [
+     "karizma",
+     10.84
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 16 128GB Black",
+     "price": "1168.83",
+     "url": "https://istyle.com.lb/products/iphone-16-mye73zd-a"
+    }
+   ]
+  },
+  {
+   "query": "iPhone 16 128GB",
+   "seconds": 70.64,
+   "local_s": 64.72,
+   "slowest_live": [
+    [
+     "classic_phones",
+     16.45
+    ],
+    [
+     "najem_star",
+     9.91
+    ],
+    [
+     "karizma",
+     9.62
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "technodel",
+     "title": "Apple iPhone 16 128GB (Physical SIM + eSIM, Activated)",
+     "price": "781.00",
+     "url": "https://technodel.net/product/apple-iphone-16-128gb-physical-sim-plus-esim-activated"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+     "price": "840.00",
+     "url": "https://mobileleb.com/products/apple-iphone-16-128gb"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq",
+     "price": "850.00",
+     "url": "https://961souq.com/products/apple-iphone-16"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPhone 16 – 128 GB",
+     "price": "920.00",
+     "url": "https://beirutic.com/product/apple-iphone-16-128-gb/"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Apple iPhone 16 128GB Active",
+     "price": "720.00",
+     "url": "https://najemstarcall.com/product/apple-iphone-16-128gb-active/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "iPhone 16 128GB Price Lebanon | Apple iPhone 16 | IT Promax",
+     "price": "820.00",
+     "url": "https://itpromax.store/en/p/apple-iphone-16-128gb"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 16 128GB White",
+     "price": "1168.83",
+     "url": "https://istyle.com.lb/products/iphone-16-mye93zd-a"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPhone 16",
+     "price": "840.00",
+     "url": "https://gadgetlb.com/products/apple-iphone-16"
+    },
+    {
+     "shop": "adkom",
+     "title": "iPhone 16",
+     "price": "1044.00",
+     "url": "https://adkomsal.com/product/iphone-16/"
+    },
+    {
+     "shop": "m2",
+     "title": "Apple iPhone 16 Pro – Apple Intelligence",
+     "price": "1090.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/iphone/apple-iphone-16-pro-apple-intelligence/"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple |  iPhone 16 Pro",
+     "price": "1199.00",
+     "url": "https://beytech.com.lb/product/apple-iphone-16-pro/"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple iPhone 16 Pro White Titanium",
+     "price": "1160.00",
+     "url": "https://istoreplus.me/products/apple-iphone-16-pro-white-titanium"
+    },
+    {
+     "shop": "game_bros_lb",
+     "title": "IDRAGON UNIVERSAL OTG IPHONE, Android, LIGHTNING & TYPEC USB - 64GB | 128GB | 25",
+     "price": "25.00",
+     "url": "https://gamebroslb.com/products/idragon-universal-otg-iphone-samsung-lightning-typec-usb-128gb"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Iphone 13 / 128GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "350.00",
+     "url": "https://mtstorelb.com/product/iphone-13-128gb"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPhone 16 | ITWorks Lebanon",
+     "price": "799.00",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16"
+    }
+   ]
+  },
+  {
+   "query": "iPhone 16 Black",
+   "seconds": 72.0,
+   "local_s": 69.5,
+   "slowest_live": [
+    [
+     "classic_phones",
+     16.98
+    ],
+    [
+     "gamma",
+     15.3
+    ],
+    [
+     "karizma",
+     12.64
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 62,
+   "failed": {
+    "classic_phones": "DEADLINE"
+   },
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "istore_plus",
+     "title": "Apple iPhone 16 Pro Max Black Titanium",
+     "price": "1375.00",
+     "url": "https://istoreplus.me/products/apple-iphone-16-pro-max-black-titanium"
+    },
+    {
+     "shop": "itpromax",
+     "title": "iPhone 16 price Lebanon, black Friday | IT Promax",
+     "price": "850.00",
+     "url": "https://itpromax.store/en/p/apple-iphone-16-black-friday"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 16 128GB Black",
+     "price": "1168.83",
+     "url": "https://istyle.com.lb/products/iphone-16-mye73zd-a"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPhone 16",
+     "price": "840.00",
+     "url": "https://gadgetlb.com/products/apple-iphone-16"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+     "price": "840.00",
+     "url": "https://mobileleb.com/products/apple-iphone-16-128gb"
+    },
+    {
+     "shop": "adkom",
+     "title": "iPhone 16",
+     "price": "1044.00",
+     "url": "https://adkomsal.com/product/iphone-16/"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple |  iPhone 16 Pro",
+     "price": "1199.00",
+     "url": "https://beytech.com.lb/product/apple-iphone-16-pro/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple iPhone 16 128GB (Physical SIM + eSIM, Activated)",
+     "price": "781.00",
+     "url": "https://technodel.net/product/apple-iphone-16-128gb-physical-sim-plus-esim-activated"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPhone 16 | ITWorks Lebanon",
+     "price": "799.00",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq",
+     "price": "850.00",
+     "url": "https://961souq.com/products/apple-iphone-16"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPhone 16 – 128 GB",
+     "price": "920.00",
+     "url": "https://beirutic.com/product/apple-iphone-16-128-gb/"
+    },
+    {
+     "shop": "as_store",
+     "title": "Apple iPhone 16 | AS Store",
+     "price": "943.50",
+     "url": "https://store.as.com.lb/product/apple-iphone-16"
+    },
+    {
+     "shop": "m2",
+     "title": "Apple iPhone 16 Pro – Apple Intelligence",
+     "price": "1090.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/iphone/apple-iphone-16-pro-apple-intelligence/"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Iphone 16 Pro Max e-sim 256GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "990.00",
+     "url": "https://mtstorelb.com/product/iphone-16-pro-max-e-sim-256gb"
+    },
+    {
+     "shop": "karizma",
+     "title": "iPhone 16 Pro Max 1Tb",
+     "price": "1770.00",
+     "url": "https://www.karizmamegastore.com/products/iphone-16-pro-max"
+    }
+   ]
+  },
+  {
+   "query": "iPhone 16 128GB Black",
+   "seconds": 72.11,
+   "local_s": 70.02,
+   "slowest_live": [
+    [
+     "classic_phones",
+     17.2
+    ],
+    [
+     "gamma",
+     16.36
+    ],
+    [
+     "karizma",
+     14.02
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "istyle_lebanon",
+     "title": "iPhone 16 128GB Black",
+     "price": "1168.83",
+     "url": "https://istyle.com.lb/products/iphone-16-mye73zd-a"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+     "price": "840.00",
+     "url": "https://mobileleb.com/products/apple-iphone-16-128gb"
+    },
+    {
+     "shop": "technodel",
+     "title": "Apple iPhone 16 128GB (Physical SIM + eSIM, Activated)",
+     "price": "781.00",
+     "url": "https://technodel.net/product/apple-iphone-16-128gb-physical-sim-plus-esim-activated"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Apple iPhone 16 - Storage: 128GB | Lebanon | 961Souq",
+     "price": "850.00",
+     "url": "https://961souq.com/products/apple-iphone-16"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Apple iPhone 16 – 128 GB",
+     "price": "920.00",
+     "url": "https://beirutic.com/product/apple-iphone-16-128-gb/"
+    },
+    {
+     "shop": "itpromax",
+     "title": "iPhone 16 128GB Price Lebanon | Apple iPhone 16 | IT Promax",
+     "price": "820.00",
+     "url": "https://itpromax.store/en/p/apple-iphone-16-128gb"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Apple iPhone 16 Pro Black Titanium",
+     "price": "1160.00",
+     "url": "https://istoreplus.me/products/apple-iphone-16-pro-black-titanium"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Apple iPhone 16",
+     "price": "840.00",
+     "url": "https://gadgetlb.com/products/apple-iphone-16"
+    },
+    {
+     "shop": "adkom",
+     "title": "iPhone 16",
+     "price": "1044.00",
+     "url": "https://adkomsal.com/product/iphone-16/"
+    },
+    {
+     "shop": "beytech",
+     "title": "Apple |  iPhone 16 Pro",
+     "price": "1199.00",
+     "url": "https://beytech.com.lb/product/apple-iphone-16-pro/"
+    },
+    {
+     "shop": "m2",
+     "title": "Apple iPhone 16 Pro – Apple Intelligence",
+     "price": "1090.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/iphone/apple-iphone-16-pro-apple-intelligence/"
+    },
+    {
+     "shop": "game_bros_lb",
+     "title": "IDRAGON UNIVERSAL OTG IPHONE, Android, LIGHTNING & TYPEC USB - 64GB | 128GB | 25",
+     "price": "25.00",
+     "url": "https://gamebroslb.com/products/idragon-universal-otg-iphone-samsung-lightning-typec-usb-128gb"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Iphone 13 / 128GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "350.00",
+     "url": "https://mtstorelb.com/product/iphone-13-128gb"
+    },
+    {
+     "shop": "itworks",
+     "title": "Apple iPhone 16 | ITWorks Lebanon",
+     "price": "799.00",
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16"
+    },
+    {
+     "shop": "as_store",
+     "title": "Apple iPhone 16 | AS Store",
+     "price": "943.50",
+     "url": "https://store.as.com.lb/product/apple-iphone-16"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261202T011807Z-428b59",
+  "pinned_run": "20261202T011807Z-428b59",
+  "runs": [
+   "20261202T011807Z-428b59"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-02T23:25:32+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.4,
+    "sha256": "33715d96c6ae87691edeb7926d788fc2877b8f7cf6b6dfc9d3c21a41d1ac7037",
+    "search": "catalog"
+   },
+   "adkom": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "1cac53b39497c355f04bb46851b5fd93b4d0182b8f04b6e9991e41b73c4f0ea4",
+    "search": "catalog"
+   },
+   "afif_itani": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "76407e5dae5a15fd65098e5a4210e7734b1c52c253753e3b3e67c8f446986452",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.0,
+    "sha256": "5b02eba01aeb84cb005bb75eb66a374bba408e653142e9113d57265fe5bc13c2",
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "0627d6358af59cf8b8ed8e00cba2cf81c462ce6458cfa7a5b478aee6a7ca6106",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "c15a8f0f13b4ab446c544f2e2b83c29cb21e7058144c20b5664478bf5749084d",
+    "search": "catalog"
+   },
+   "bms_samsung_lebanon": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 33.5,
+    "sha256": "fe8cce1fa2eef372159e1c137c44e64d881397b4d5d1fec77f7ac5d6905d1f99",
+    "search": "catalog"
+   },
+   "buyrouth": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "5989322c83b1de66a13078e760f70789dc2f40eb7b3213363705360f0da7df9d",
+    "search": "catalog"
+   },
+   "cinegear": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "b5ddfe52897502abbf7382f578944b5a141c68843c0e278fa349c5313bd39a0d",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.3,
+    "sha256": "f9ec9743aa004bc78f10a11892a21ffbfcf992038967574f5daa9280024c1591",
+    "search": "live"
+   },
+   "compuline": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "fc9f902e45dbebc63a8f844fc7e82c3a54c32a18459fb62a9d09546e123e6194",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "da62676075c708ebdef76bca56f858c77ab0e25f7559819cc6a7833aa4329509",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "c82ef851ecaf5301870aab7dc21f2f0411accd3cd2f7d6c23273a4bf92af87d1",
+    "search": "catalog"
+   },
+   "dr_pc": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "a55550392ab1c51023815f31933b87ddcdbfd9739aab40f06510cb3081e54851",
+    "search": "catalog"
+   },
+   "drs_vision": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "04f62fe333a9613a3c237f152a2e608ce9a307e4ff879f43c92b1335a5914ca1",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.9,
+    "sha256": "92f90979158b09aea22553cd1bda6c73e86b79edfb47fe464c558ca910273c55",
+    "search": "catalog"
+   },
+   "expert_mobile": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "f2ba7e24ed5413128946a772d56e914f50260a52cde6c0218ed9dda32117697c",
+    "search": "catalog"
+   },
+   "fawtech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "88354befab7e9c70bf12a3c70bfc9dcc202140043bde02a59755dccaa8266d1a",
+    "search": "catalog"
+   },
+   "gadget_lb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "406265a0b4d918e928cd09e4a2e6a1f523b67986d482a3a6a461771a7f7ea544",
+    "search": "catalog"
+   },
+   "game_bros_lb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "2b776e658c94a2a06c5fd4dcef018aac205dba19c52760d084e0270c07573095",
+    "search": "catalog"
+   },
+   "gamers_stop_lb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.9,
+    "sha256": "81f8212d17391f18a2c48b061f25241a81c9c7b2bbdd408caf07111d0d4f9ff9",
+    "search": "catalog"
+   },
+   "gametricks": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.9,
+    "sha256": "451d6ca6b08a1e0e0ba212412da85c57fc85554da59331816833f99a03ab1029",
+    "search": "catalog"
+   },
+   "gamma": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 46.1,
+    "sha256": "da2dd58665fba69d6ebb6036b28bd1db21a97094aea8d9df1e6896af707af714",
+    "search": "live"
+   },
+   "global_tech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.8,
+    "sha256": "82a7f0f8e368f226947b08e7b8770bdf84513663e488e6f31da5ce7cb392d99a",
+    "search": "catalog"
+   },
+   "hamdan_electronics": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.9,
+    "sha256": "be4ac313f517ea5b685feeebb21b2e03acb4859d9818920f346c55b5eb208a50",
+    "search": "catalog"
+   },
+   "house_of_excellence": {
+    "run_id": null,
+    "age_hours": 20.4,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "e02070f149a2704994e17deb85b7fe56b723cbcf8af206f386249d83cf0ffac5",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.8,
+    "sha256": "21bfb302275817ce5f9c3684004db152324c5f3eaf7488b98b949c6f692c67d4",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.8,
+    "sha256": "593a946eaf4e8f75684c727e532a4f450b83277dcf83d6f10c9fe3c0166a4516",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.9,
+    "sha256": "98f599d27783aa5bc6d4883cd6449872526422d3372743697c5ffc070269dd54",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "4e9dd6a0ee657b58185da1229b45e4ac78051a9663bb8a13f20fd1f0fedc4f1a",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.8,
+    "sha256": "3e532082095f2da84c3116cf2b610d57be12dbb82a0faeb1dafff6d3accfa240",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "8a8ee845e75eaded34df31e46254c8dab01e423ccf646fdf0eea96248ddd7a6f",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.8,
+    "sha256": "5d0dcfa5549595355619770c210f752cb76abc957988bd471346294a79d3a530",
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "a0ad3d5e57a1d37fab3981a34e701f7b456e4d00929f3325248050b9e825901e",
+    "search": "catalog"
+   },
+   "laptops_king": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "7a6fc6532a06f90773e85d508cc0cc9ca6fc131c1ec5530b3cae5628dc861ecd",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "0da7b6df8034c6bd283b82b747c82a1d142641210ee3f00d618c873426910168",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "52c403ae6170019a62e92b34f220a8beb973bc6dcf670d2d3c6f68f9256771c6",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "c74c80ea909f7f5fb864dd59a2f8e56404b8682a93fabee7547269e06a4fe28c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.7,
+    "sha256": "6c613a2ffedfd27ace816770508ed41045ead0441c0978f84f22909708efbc7e",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "929b136e33087852d0904c419823ecec0ffa5f1adcb7b9f8e75d1e293b1c62f6",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "f38f1d1cd13023df656ab8a6690f73ce23790fc72000f6257016cacd392df6cb",
+    "search": "catalog"
+   },
+   "mobile_x": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "d10fe02baff7ea2572f914b3ff84b8b5e581dbf735f5677b1f6ea4c6863b20a2",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 20.8,
+    "sha256": "68336a948efa92e25e96f931ea5704d9e0931896143272706314dfdc4f4b2d17",
+    "search": "catalog"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "20148e73d5a8db3148df3ef305471798e5e6aebdd9bdac66dc8a5c50427c1235",
+    "search": "catalog"
+   },
+   "mtech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 37.6,
+    "sha256": "ce2ec57b2a1550480caf1b6f05b965007105b9b8574cb9d0b8b9c0d80cce3cb7",
+    "search": "live"
+   },
+   "najem_star": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 46.0,
+    "sha256": "d63b0084ada75eafa18aa9b4c2015267ca990b3329d770c87ca5ef449ae25972",
+    "search": "live"
+   },
+   "outgeeked": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "46d15755ccf2eeb021826b6bbcb29d6247df1259ab368bb5aeb52428700391c0",
+    "search": "catalog"
+   },
+   "payless_photo": {
+    "run_id": null,
+    "age_hours": 2.3,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "pc_station_lb": {
+    "run_id": null,
+    "age_hours": 2.3,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonehub": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "3d116e5b55d5e1cf078164a01a3109fa0dac78426b01ac7e72e558b598d7e7bd",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "152a872bf2771d839d1b10e5ceb14d238ab0d1d75b985cbab7867ba2fa9e479a",
+    "search": "catalog"
+   },
+   "sabbagh_tech_shop": {
+    "run_id": null,
+    "age_hours": 2.2,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "a0ea54d5671edb4388006124e8f87ffb4f58dad20d90bfb36721d9c9992fa668",
+    "search": "catalog"
+   },
+   "sbeity": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "b22e87052c9cdce122868d1a6c38063f7adaa4eb2ced8d3460062822c7c6a1ec",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 20.5,
+    "sha256": "c4d46b044dafb7623c41653af8cf04859eb096e93aa363044b56070df51e75ad",
+    "search": "catalog"
+   },
+   "spex": {
+    "run_id": null,
+    "age_hours": 2.2,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 76.4,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "61c9c93e2305f5f4777f91116ce16950b4169760c19826fe33a02363162d0c6c",
+    "search": "catalog"
+   },
+   "top_accessories": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.1,
+    "sha256": "64a3eacba9b9b381c17602ebd9039055a1b0cb97960d6d12a6c760916785a90b",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 22.0,
+    "sha256": "65850303d977139f043c530d995a90863195857e8050ab2daf963ce24806b1b8",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.0,
+    "sha256": "67569892dfa7a8e9dbe7e5eb796dd2684b265fdc6752fa15b4b72e1022dd410c",
+    "search": "index"
+   }
+  },
+  "no_fresh": [
+   "as_store",
+   "classic_phones",
+   "gamma",
+   "karizma",
+   "mtech",
+   "najem_star",
+   "phonefinity",
+   "tech_zone",
+   "zaytoun"
+  ],
+  "trial_skipped": [],
+  "snapshot": {
+   "action": "kept",
+   "run_id": "20261202T011807Z-428b59",
+   "pinned": true
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [
+   "delivery"
+  ],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [],
+ "directory_candidates": [],
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue",
+ "run": 1,
+ "route": {
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "effort": "medium",
+  "data_collection": "deny",
+  "pricing_checked_on": "2026-12-02"
+ }
+}

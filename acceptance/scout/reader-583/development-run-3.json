@@ -1,0 +1,3245 @@
+{
+ "issue": 585,
+ "test": "#583 visible half (development, not test A)",
+ "reader": "reader-1",
+ "commit": "c8f14c95458f7e53b16ad203890ad45bf76413db",
+ "model": "openai/gpt-6.2-sol",
+ "serving_provider": "openai",
+ "effort": "low",
+ "limits": {
+  "input_bytes": 51000,
+  "output_tokens": 1200,
+  "seconds": 20,
+  "worst_attempt_usd": "0.1395000"
+ },
+ "started": "2026-12-02T18:59:23.953338+00:00",
+ "finished": "2026-12-02T19:10:54.175632+00:00",
+ "cap_usd": "1.50",
+ "marks": 60,
+ "verdict": {
+  "passed": true,
+  "complete": true,
+  "right": 60,
+  "n": 60,
+  "wilson": [
+   0.9398260695220669,
+   0.9999999999999999
+  ],
+  "by_language": {
+   "en": {
+    "right": 20,
+    "n": 20
+   },
+   "ar": {
+    "right": 20,
+    "n": 20
+   },
+   "arabizi": {
+    "right": 20,
+    "n": 20
+   }
+  },
+  "loosened": [],
+  "failed": []
+ },
+ "usd": "0.1008419",
+ "rows": [
+  {
+   "id": "EN-used_refusal-1",
+   "mark": {
+    "id": "EN-used_refusal-1",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "laptop",
+      "quote": "laptop"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "university",
+      "quote": "for uni"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 6188,
+     "usd": "0.0080885"
+    }
+   ],
+   "usd": "0.0080885"
+  },
+  {
+   "id": "EN-used_refusal-3",
+   "mark": {
+    "id": "EN-used_refusal-3",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "350",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "sealed only"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3656,
+     "usd": "0.0015351"
+    }
+   ],
+   "usd": "0.0015351"
+  },
+  {
+   "id": "EN-used_refusal-5",
+   "mark": {
+    "id": "EN-used_refusal-5",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "reply",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "80",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "reply",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3328,
+     "usd": "0.0008676"
+    }
+   ],
+   "usd": "0.0008676"
+  },
+  {
+   "id": "EN-used_accept-1",
+   "mark": {
+    "id": "EN-used_accept-1",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "used_ok",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "used_ok",
+      "quote": "A refurbished machine is okay with me"
+     },
+     {
+      "field": "requirements",
+      "op": "add",
+      "value": {
+       "text": "healthy battery if refurbished",
+       "hard": true
+      },
+      "quote": "if the battery is healthy"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4671,
+     "usd": "0.0017926"
+    }
+   ],
+   "usd": "0.0017926"
+  },
+  {
+   "id": "EN-ceiling_hard-1",
+   "mark": {
+    "id": "EN-ceiling_hard-1",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "70",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "earbuds",
+      "quote": "earbuds"
+     },
+     {
+      "field": "requirements",
+      "op": "add",
+      "value": {
+       "text": "wireless",
+       "hard": true
+      },
+      "quote": "wireless"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "running",
+      "quote": "for running"
+     },
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "70",
+      "quote": "not a cent over $70"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 6203,
+     "usd": "0.0038776"
+    }
+   ],
+   "usd": "0.0038776"
+  },
+  {
+   "id": "EN-ceiling_hard-3",
+   "mark": {
+    "id": "EN-ceiling_hard-3",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "220",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "220",
+      "quote": "220 tops"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4110,
+     "usd": "0.0017101"
+    }
+   ],
+   "usd": "0.0017101"
+  },
+  {
+   "id": "EN-budget_around-2",
+   "mark": {
+    "id": "EN-budget_around-2",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": "90",
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "target_usd",
+      "op": "set",
+      "value": "90",
+      "quote": "roughly $90"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3516,
+     "usd": "0.0012576"
+    }
+   ],
+   "usd": "0.0012576"
+  },
+  {
+   "id": "EN-budget_change-3",
+   "mark": {
+    "id": "EN-budget_change-3",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "unclear",
+    "references": [],
+    "question": "max_usd",
+    "list_after": {
+     "max_usd": "300",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "unclear",
+    "references": [],
+    "question": "max_usd",
+    "language": "en",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2625,
+     "usd": "0.0010951"
+    }
+   ],
+   "usd": "0.0010951"
+  },
+  {
+   "id": "EN-budget_change-4",
+   "mark": {
+    "id": "EN-budget_change-4",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "ask_offers",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "300",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "ask_offers",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3328,
+     "usd": "0.0011451"
+    }
+   ],
+   "usd": "0.0011451"
+  },
+  {
+   "id": "EN-budget_change-5",
+   "mark": {
+    "id": "EN-budget_change-5",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": null,
+      "quote": "Drop the price limit completely"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "prioritize sound quality",
+      "quote": "sound quality matters more"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4828,
+     "usd": "0.0027326"
+    }
+   ],
+   "usd": "0.0027326"
+  },
+  {
+   "id": "EN-spec_change-1",
+   "mark": {
+    "id": "EN-spec_change-1",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "1000",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "requirements",
+      "op": "replace",
+      "value": {
+       "from": "512GB",
+       "to": "1TB"
+      },
+      "quote": "512 won't be enough after all, go for 1TB"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3187,
+     "usd": "0.0017076"
+    }
+   ],
+   "usd": "0.0017076"
+  },
+  {
+   "id": "EN-short_reply-1",
+   "mark": {
+    "id": "EN-short_reply-1",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "reply",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "used_ok",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "reply",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "used_ok",
+      "quote": "sure"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2875,
+     "usd": "0.0013076"
+    }
+   ],
+   "usd": "0.0013076"
+  },
+  {
+   "id": "EN-short_reply-4",
+   "mark": {
+    "id": "EN-short_reply-4",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "show_options",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "show_options",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2781,
+     "usd": "0.0008501"
+    }
+   ],
+   "usd": "0.0008501"
+  },
+  {
+   "id": "EN-reference-1",
+   "mark": {
+    "id": "EN-reference-1",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "ask_offers",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "ask_offers",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2875,
+     "usd": "0.0011176"
+    }
+   ],
+   "usd": "0.0011176"
+  },
+  {
+   "id": "EN-reference-2",
+   "mark": {
+    "id": "EN-reference-2",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "ask_offers",
+    "references": [
+     "o1",
+     "o3"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "ask_offers",
+    "references": [
+     "o1",
+     "o3"
+    ],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2765,
+     "usd": "0.0011876"
+    }
+   ],
+   "usd": "0.0011876"
+  },
+  {
+   "id": "EN-rejection-1",
+   "mark": {
+    "id": "EN-rejection-1",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "feedback",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "offer": "o2",
+       "scope": "listing"
+      }
+     ]
+    }
+   },
+   "reader": {
+    "intent": "feedback",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "quote": "The JBL isn't for me"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3500,
+     "usd": "0.0015701"
+    }
+   ],
+   "usd": "0.0015701"
+  },
+  {
+   "id": "EN-rejection-2",
+   "mark": {
+    "id": "EN-rejection-2",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "feedback",
+    "references": [
+     "o3"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "words": "HP",
+       "scope": "brand"
+      }
+     ]
+    }
+   },
+   "reader": {
+    "intent": "feedback",
+    "references": [
+     "o3"
+    ],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "words": "HP",
+       "scope": "brand"
+      },
+      "quote": "stop showing me HP products"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3344,
+     "usd": "0.0016126"
+    }
+   ],
+   "usd": "0.0016126"
+  },
+  {
+   "id": "EN-undo-2",
+   "mark": {
+    "id": "EN-undo-2",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "feedback",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "offer": "o3",
+       "scope": "listing"
+      }
+     ]
+    }
+   },
+   "reader": {
+    "intent": "feedback",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "remove",
+      "value": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "quote": "the Sony, add it again"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 5281,
+     "usd": "0.0016576"
+    }
+   ],
+   "usd": "0.0016576"
+  },
+  {
+   "id": "EN-off_topic-2",
+   "mark": {
+    "id": "EN-off_topic-2",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "out_of_scope",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "out_of_scope",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2110,
+     "usd": "0.0011326"
+    }
+   ],
+   "usd": "0.0011326"
+  },
+  {
+   "id": "EN-category_need-1",
+   "mark": {
+    "id": "EN-category_need-1",
+    "language": "en",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "en",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "use",
+      "op": "add",
+      "value": "school note-taking",
+      "quote": "school and needs something to take notes on"
+     },
+     {
+      "field": "requirements",
+      "op": "add",
+      "value": {
+       "text": "with a stylus",
+       "hard": true
+      },
+      "quote": "with a stylus"
+     },
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "tablet",
+      "quote": "a tablet"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3547,
+     "usd": "0.0022476"
+    }
+   ],
+   "usd": "0.0022476"
+  },
+  {
+   "id": "AR-used_refusal-1",
+   "mark": {
+    "id": "AR-used_refusal-1",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "phone",
+      "quote": "تلفون"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "for my mom",
+      "quote": "لأمي"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 5719,
+     "usd": "0.0017026"
+    }
+   ],
+   "usd": "0.0017026"
+  },
+  {
+   "id": "AR-used_refusal-3",
+   "mark": {
+    "id": "AR-used_refusal-3",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "90",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2672,
+     "usd": "0.0007851"
+    }
+   ],
+   "usd": "0.0007851"
+  },
+  {
+   "id": "AR-used_refusal-4",
+   "mark": {
+    "id": "AR-used_refusal-4",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "خلي بس الجديد"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3734,
+     "usd": "0.0015626"
+    }
+   ],
+   "usd": "0.0015626"
+  },
+  {
+   "id": "AR-used_accept-2",
+   "mark": {
+    "id": "AR-used_accept-2",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "ask_offers",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "700",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "ask_offers",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2422,
+     "usd": "0.0011251"
+    }
+   ],
+   "usd": "0.0011251"
+  },
+  {
+   "id": "AR-ceiling_hard-1",
+   "mark": {
+    "id": "AR-ceiling_hard-1",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "1100",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "laptop",
+      "quote": "لابتوب"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "design",
+      "quote": "للتصميم"
+     },
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "1100",
+      "quote": "ما فيني ادفع أكتر من ١١٠٠ دولار"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4469,
+     "usd": "0.0023201"
+    }
+   ],
+   "usd": "0.0023201"
+  },
+  {
+   "id": "AR-ceiling_hard-4",
+   "mark": {
+    "id": "AR-ceiling_hard-4",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "380",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "380",
+      "quote": "تحت الـ 380 دولار"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3093,
+     "usd": "0.0015901"
+    }
+   ],
+   "usd": "0.0015901"
+  },
+  {
+   "id": "AR-budget_around-1",
+   "mark": {
+    "id": "AR-budget_around-1",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": "250",
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "tablet",
+      "quote": "تابلت"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "for children",
+      "quote": "للولاد"
+     },
+     {
+      "field": "target_usd",
+      "op": "set",
+      "value": "250",
+      "quote": "حوالي ٢٥٠ دولار"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4625,
+     "usd": "0.0022026"
+    }
+   ],
+   "usd": "0.0022026"
+  },
+  {
+   "id": "AR-budget_change-3",
+   "mark": {
+    "id": "AR-budget_change-3",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "unclear",
+    "references": [],
+    "question": "max_usd",
+    "list_after": {
+     "max_usd": "280",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "unclear",
+    "references": [],
+    "question": "max_usd",
+    "language": "ar",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3047,
+     "usd": "0.0010976"
+    }
+   ],
+   "usd": "0.0010976"
+  },
+  {
+   "id": "AR-budget_change-4",
+   "mark": {
+    "id": "AR-budget_change-4",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "unclear",
+    "references": [],
+    "question": "currency",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "unclear",
+    "references": [],
+    "question": "currency",
+    "language": "ar",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2422,
+     "usd": "0.0008576"
+    }
+   ],
+   "usd": "0.0008576"
+  },
+  {
+   "id": "AR-budget_change-6",
+   "mark": {
+    "id": "AR-budget_change-6",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": null,
+      "quote": "ما عاد في سقف"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3657,
+     "usd": "0.0019951"
+    }
+   ],
+   "usd": "0.0019951"
+  },
+  {
+   "id": "AR-spec_change-1",
+   "mark": {
+    "id": "AR-spec_change-1",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "600",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "requirements",
+      "op": "replace",
+      "value": {
+       "from": "128GB",
+       "to": "256GB"
+      },
+      "quote": "٢٥٦ جيغا بدل ١٢٨"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3891,
+     "usd": "0.0020951"
+    }
+   ],
+   "usd": "0.0020951"
+  },
+  {
+   "id": "AR-short_reply-2",
+   "mark": {
+    "id": "AR-short_reply-2",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "reply",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "80",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "reply",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3437,
+     "usd": "0.0011576"
+    }
+   ],
+   "usd": "0.0011576"
+  },
+  {
+   "id": "AR-short_reply-4",
+   "mark": {
+    "id": "AR-short_reply-4",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "show_options",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "show_options",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3437,
+     "usd": "0.0009901"
+    }
+   ],
+   "usd": "0.0009901"
+  },
+  {
+   "id": "AR-reference-1",
+   "mark": {
+    "id": "AR-reference-1",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "ask_offers",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "ask_offers",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2812,
+     "usd": "0.0011076"
+    }
+   ],
+   "usd": "0.0011076"
+  },
+  {
+   "id": "AR-reference-2",
+   "mark": {
+    "id": "AR-reference-2",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "ask_offers",
+    "references": [
+     "o1",
+     "o3"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "ask_offers",
+    "references": [
+     "o1",
+     "o3"
+    ],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2813,
+     "usd": "0.0011601"
+    }
+   ],
+   "usd": "0.0011601"
+  },
+  {
+   "id": "AR-rejection-2",
+   "mark": {
+    "id": "AR-rejection-2",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "feedback",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "words": "Xiaomi",
+       "scope": "brand"
+      }
+     ]
+    }
+   },
+   "reader": {
+    "intent": "feedback",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "words": "Xiaomi",
+       "scope": "brand"
+      },
+      "quote": "شاومي ما بثق فيها، ما تجيبلي منها شي"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2828,
+     "usd": "0.0016951"
+    }
+   ],
+   "usd": "0.0016951"
+  },
+  {
+   "id": "AR-rejection-4",
+   "mark": {
+    "id": "AR-rejection-4",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "feedback",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "feedback",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "liked",
+      "op": "add",
+      "value": "o1",
+      "quote": "السوني حلوة"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "lighter",
+      "quote": "أخف منها"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3937,
+     "usd": "0.0027276"
+    }
+   ],
+   "usd": "0.0027276"
+  },
+  {
+   "id": "AR-undo-2",
+   "mark": {
+    "id": "AR-undo-2",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "feedback",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "feedback",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "remove",
+      "value": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "quote": "اللي رفضتو قبل شوي، ضيفو من جديد"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3312,
+     "usd": "0.0017776"
+    }
+   ],
+   "usd": "0.0017776"
+  },
+  {
+   "id": "AR-off_topic-2",
+   "mark": {
+    "id": "AR-off_topic-2",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "out_of_scope",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "out_of_scope",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2703,
+     "usd": "0.0011076"
+    }
+   ],
+   "usd": "0.0011076"
+  },
+  {
+   "id": "AR-category_need-2",
+   "mark": {
+    "id": "AR-category_need-2",
+    "language": "ar",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "ar",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "monitor",
+      "quote": "شاشة للكمبيوتر"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "Excel work",
+      "quote": "اشتغل عليها اكسل"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3391,
+     "usd": "0.0017476"
+    }
+   ],
+   "usd": "0.0017476"
+  },
+  {
+   "id": "AZ-used_refusal-3",
+   "mark": {
+    "id": "AZ-used_refusal-3",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "200",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "rja3 3al jdid"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4547,
+     "usd": "0.0016576"
+    }
+   ],
+   "usd": "0.0016576"
+  },
+  {
+   "id": "AZ-used_refusal-4",
+   "mark": {
+    "id": "AZ-used_refusal-4",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "800",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3375,
+     "usd": "0.0007951"
+    }
+   ],
+   "usd": "0.0007951"
+  },
+  {
+   "id": "AZ-used_refusal-5",
+   "mark": {
+    "id": "AZ-used_refusal-5",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "headphones",
+      "quote": "sama3at"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2985,
+     "usd": "0.0013001"
+    }
+   ],
+   "usd": "0.0013001"
+  },
+  {
+   "id": "AZ-used_accept-2",
+   "mark": {
+    "id": "AZ-used_accept-2",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "ask_offers",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "500",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "ask_offers",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2297,
+     "usd": "0.0011376"
+    }
+   ],
+   "usd": "0.0011376"
+  },
+  {
+   "id": "AZ-ceiling_hard-1",
+   "mark": {
+    "id": "AZ-ceiling_hard-1",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "190",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "tablet",
+      "quote": "tablet"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "watching Netflix",
+      "quote": "lal netflix"
+     },
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "190",
+      "quote": "bel ktir 190$"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4360,
+     "usd": "0.0021726"
+    }
+   ],
+   "usd": "0.0021726"
+  },
+  {
+   "id": "AZ-ceiling_hard-4",
+   "mark": {
+    "id": "AZ-ceiling_hard-4",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "275",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "275",
+      "quote": "ta7et l 275$"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4703,
+     "usd": "0.0016451"
+    }
+   ],
+   "usd": "0.0016451"
+  },
+  {
+   "id": "AZ-budget_around-1",
+   "mark": {
+    "id": "AZ-budget_around-1",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": "420",
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "phone",
+      "quote": "telephone"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "good camera",
+      "quote": "tasweero 7elo"
+     },
+     {
+      "field": "target_usd",
+      "op": "set",
+      "value": "420",
+      "quote": "7awale 420"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4000,
+     "usd": "0.0022151"
+    }
+   ],
+   "usd": "0.0022151"
+  },
+  {
+   "id": "AZ-budget_change-2",
+   "mark": {
+    "id": "AZ-budget_change-2",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "950",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "950",
+      "quote": "3allile l 7ad la 950$"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4891,
+     "usd": "0.0016826"
+    }
+   ],
+   "usd": "0.0016826"
+  },
+  {
+   "id": "AZ-budget_change-4",
+   "mark": {
+    "id": "AZ-budget_change-4",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "unclear",
+    "references": [],
+    "question": "currency",
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "unclear",
+    "references": [],
+    "question": "currency",
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3250,
+     "usd": "0.0008676"
+    }
+   ],
+   "usd": "0.0008676"
+  },
+  {
+   "id": "AZ-budget_change-5",
+   "mark": {
+    "id": "AZ-budget_change-5",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "ask_offers",
+    "references": [
+     "o3"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "260",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "ask_offers",
+    "references": [
+     "o3"
+    ],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2750,
+     "usd": "0.0011651"
+    }
+   ],
+   "usd": "0.0011651"
+  },
+  {
+   "id": "AZ-spec_change-2",
+   "mark": {
+    "id": "AZ-spec_change-2",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "300",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "requirements",
+      "op": "replace",
+      "value": {
+       "from": "24 inch",
+       "to": "32 inch"
+      },
+      "quote": "badal l 24 inch baddi 32"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3047,
+     "usd": "0.0013576"
+    }
+   ],
+   "usd": "0.0013576"
+  },
+  {
+   "id": "AZ-short_reply-1",
+   "mark": {
+    "id": "AZ-short_reply-1",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "reply",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "50",
+     "target_usd": null,
+     "condition": "used_ok",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "reply",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "used_ok",
+      "quote": "eh"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3609,
+     "usd": "0.0013451"
+    }
+   ],
+   "usd": "0.0013451"
+  },
+  {
+   "id": "AZ-short_reply-3",
+   "mark": {
+    "id": "AZ-short_reply-3",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "acknowledge",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "acknowledge",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2703,
+     "usd": "0.0011001"
+    }
+   ],
+   "usd": "0.0011001"
+  },
+  {
+   "id": "AZ-reference-1",
+   "mark": {
+    "id": "AZ-reference-1",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "ask_offers",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "ask_offers",
+    "references": [
+     "o2"
+    ],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2766,
+     "usd": "0.0011676"
+    }
+   ],
+   "usd": "0.0011676"
+  },
+  {
+   "id": "AZ-reference-3",
+   "mark": {
+    "id": "AZ-reference-3",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "choose",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "400",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "choose",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "chosen",
+      "op": "set",
+      "value": "o1",
+      "quote": "rah ekhod l awwal"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2562,
+     "usd": "0.0016476"
+    }
+   ],
+   "usd": "0.0016476"
+  },
+  {
+   "id": "AZ-rejection-3",
+   "mark": {
+    "id": "AZ-rejection-3",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "feedback",
+    "references": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": [
+      {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      {
+       "offer": "o3",
+       "scope": "listing"
+      }
+     ]
+    }
+   },
+   "reader": {
+    "intent": "feedback",
+    "references": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "quote": "ma 3ajabouni l tlete"
+     },
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "quote": "ma 3ajabouni l tlete"
+     },
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o3",
+       "scope": "listing"
+      },
+      "quote": "ma 3ajabouni l tlete"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 4891,
+     "usd": "0.0030676"
+    }
+   ],
+   "usd": "0.0030676"
+  },
+  {
+   "id": "AZ-rejection-4",
+   "mark": {
+    "id": "AZ-rejection-4",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "feedback",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "650",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "feedback",
+    "references": [
+     "o1"
+    ],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "liked",
+      "op": "add",
+      "value": "o1",
+      "quote": "l Samsung 7elo"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "smaller screen",
+      "quote": "screen azghar"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3782,
+     "usd": "0.0020876"
+    }
+   ],
+   "usd": "0.0020876"
+  },
+  {
+   "id": "AZ-undo-1",
+   "mark": {
+    "id": "AZ-undo-1",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "feedback",
+    "references": [
+     "o3"
+    ],
+    "question": null,
+    "list_after": {
+     "max_usd": "130",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "feedback",
+    "references": [
+     "o3"
+    ],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "rejected",
+      "op": "remove",
+      "value": {
+       "offer": "o3",
+       "scope": "listing"
+      },
+      "quote": "rajje3 l Buds 3al list"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2984,
+     "usd": "0.0016876"
+    }
+   ],
+   "usd": "0.0016876"
+  },
+  {
+   "id": "AZ-off_topic-1",
+   "mark": {
+    "id": "AZ-off_topic-1",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "out_of_scope",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": "900",
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "out_of_scope",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 2469,
+     "usd": "0.0011401"
+    }
+   ],
+   "usd": "0.0011401"
+  },
+  {
+   "id": "AZ-category_need-1",
+   "mark": {
+    "id": "AZ-category_need-1",
+    "language": "arabizi",
+    "failed": false,
+    "right": true,
+    "intent": true,
+    "references": true,
+    "question": true,
+    "loosened": []
+   },
+   "result": {
+    "failed": false,
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "list_after": {
+     "max_usd": null,
+     "target_usd": null,
+     "condition": "new_only",
+     "rejected": []
+    }
+   },
+   "reader": {
+    "intent": "need",
+    "references": [],
+    "question": null,
+    "language": "arabizi",
+    "status": "completed",
+    "changes": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "laptop",
+      "quote": "computer"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "medical work",
+      "quote": "ekhte doctora w badda computer la sheghla"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "long battery life",
+      "quote": "battariyto btdayen"
+     }
+    ],
+    "refused": [],
+    "dropped_references": []
+   },
+   "calls": [
+    {
+     "attempt": 1,
+     "status": "completed",
+     "ms": 3703,
+     "usd": "0.0023051"
+    }
+   ],
+   "usd": "0.0023051"
+  }
+ ]
+}

@@ -788,6 +788,7 @@ class ShopRefresh:
             tried = self.catch_up.get('first_read') and not self.cut and left_in_pass <= UNREAD_FIRST_READ
             if (not left_in_pass and complete) or tried:
                 self.catch_up.update(complete=True, finished=utc_iso(self.now()))
+                self.stats['pass_complete'] = True
         left = len(todo) - read
         if self.cut:
             self.stats['cut'] = True
@@ -801,8 +802,10 @@ class ShopRefresh:
         if left and not note:
             note = f'{left} planned pages could not be read'
         if self.stats.get('catch_up_left'):
-            note = ((note + '; ') if note else '') + (f"catch-up pass unfinished: {self.stats['catch_up_left']} "
-                                                      'pages left for the next run')
+            note = ((note + '; ') if note else '') + (
+                f"first read done; {self.stats['catch_up_left']} pages left to the nightly run"
+                if self.stats.get('pass_complete') else
+                f"catch-up pass unfinished: {self.stats['catch_up_left']} pages left for the next run")
         return list(rows.values()), note
 
     # ---- output ---------------------------------------------------------------------------------

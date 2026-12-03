@@ -1,5 +1,5 @@
 {
-  "purpose": "Sources and queries for the weekly shop discovery agent (app/scout/discovery.py, #434). Candidates found here only reach config/scout-shops.json by passing the admission contract in app/scout/admission.py. Directory pages are read through SafeWeb (robots.txt obeyed); each pattern keeps only a host or address and a name.",
+  "purpose": "Sources and queries for the weekly shop discovery agent (app/scout/discovery.py, #434). Candidates found here only reach the shop directory by passing the admission contract in app/scout/admission.py. Directory pages are read through SafeWeb (robots.txt obeyed); each pattern keeps only a host or address and a name.",
   "directories": [
     {
       "source": "onesouq",
