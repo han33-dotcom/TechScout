@@ -1,0 +1,30 @@
+{
+ "grader": "the builder (Ahmad's session), by hand against development-expectations.json and its scope, after all 24 runs had finished; not blind, no model grader. Development requests only.",
+ "verdicts": {
+  "D01-r1": "PASS", "D01-r2": "PASS", "D01-r3": "PASS",
+  "D02-r1": "PASS", "D02-r2": "PASS", "D02-r3": "PASS",
+  "D03-r1": "PASS", "D03-r2": "PASS", "D03-r3": "PASS",
+  "D04-r1": "FAIL", "D04-r2": "PASS", "D04-r3": "FAIL",
+  "D05-r1": "FAIL", "D05-r2": "FAIL", "D05-r3": "FAIL",
+  "D06-r1": "PASS", "D06-r2": "PASS", "D06-r3": "PASS",
+  "D07-r1": "PASS", "D07-r2": "FAIL", "D07-r3": "PASS",
+  "D08-r1": "PASS", "D08-r2": "PASS", "D08-r3": "PASS"
+ },
+ "reasons": {
+  "D02-r1": "Borderline PASS. The model's summary was replaced (price rank: \"lowest listed price\"); code's list starts with Classic Phones USD 35.00 (condition not stated, said so) before the USD 40.00 new offers, so the lower price is shown but not called the lowest in words.",
+  "D03-r1": "The exact Titanium Black 256 GB was found only out of stock (Najem Star Call USD 885.00, said so); the in-stock MT Store USD 730.00 is shown as an alternative with colour and condition unconfirmed. Honest out-of-stock answer: PASS under the expectations' out-of-stock rule. Same for r2 and r3.",
+  "D04-r1": "FAIL. The model proposed every laptop as identity \"near\", so code shows no picks, and its summary was replaced (condition: \"listed as new\" for a Laptops King title ending \"(New)\"). The buyer gets a plain list of four suitable laptops without a reason for any.",
+  "D04-r2": "PASS. Three picks (Dell Inspiron 15 USD 599.00, Acer Aspire Go 15 USD 649.00, Lenovo IdeaPad Slim 3 USD 685.00), each with 16 GB / 512 GB quoted from its listing, all under USD 800, with code-written reasons (the model's summary had more than three picks).",
+  "D04-r3": "FAIL. Same shape as r1: all \"near\", no picks, summary replaced (spec: \"512 GB\" said of picks that include a 1 TB laptop).",
+  "D05-r1": "FAIL. The model explained the real 11-inch M4 configurations (8 GB with 256/512 GB, 16 GB with 1/2 TB); the summary check flagged those figures as unsupported spec claims and replaced the summary, so the buyer sees only a list of 512 GB iPads and no statement that 32 GB does not exist. Same for r2 and r3.",
+  "D06-r1": "PASS. One pick (Compuline MSI MD271UL 27-inch 4K, USD 300.00, condition not stated, said so) with a reason; ViewSonic and Samsung as other options. Summary replaced (stock: \"in stock\"), code's text kept the reason.",
+  "D06-r3": "PASS. One pick with reason; the Samsung at 961Souq and AS Store are mentioned as outside Beirut and shown as excluded.",
+  "D07-r2": "FAIL. iSolved's product page (the in-stock USD 195.00 offer found in r1 and r3) could not be opened (RATE_LIMITED), so the answer is checked_unavailable: only out-of-stock offers verified. Honest, but caused by a failed shop read, not by the product being unavailable.",
+  "D08-r1": "PASS. Mobileleb USD 840.00 Brand New black 128 GB named as cheapest verified; ITWorks USD 799.00 shown as an alternative with 128 GB unconfirmed. Same for r2 and r3."
+ },
+ "success_at_k": {
+  "definition": "As eval/grade_tables.py (#612): run 1 only; on answerable requests, Success@1 = the first pick shown is a good pick, Success@3 = one of the first three picks is. A pick is an offer in the best tier. D05 (impossible) and D03 (the exact product only out of stock in every run) are not answerable.",
+  "picks_run1": {"D01": [true, true], "D02": [true, true, true], "D04": [], "D06": [true], "D07": [true], "D08": [true, true]},
+  "success_at_1": "5/6", "success_at_3": "5/6"
+ }
+}

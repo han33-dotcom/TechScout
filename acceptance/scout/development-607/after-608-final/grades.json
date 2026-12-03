@@ -1,0 +1,15 @@
+{
+ "grader": "the builder, by hand against development-expectations.json, after the runs; not blind. Development requests only. Code 966507c (all #608 fixes).",
+ "verdicts": {
+  "D04-r1": "PASS",
+  "D06-r1": "PASS",
+  "D07-r1": "FAIL",
+  "D08-r1": "PASS"
+ },
+ "reasons": {
+  "D04-r1": "PASS. Three picks (best tier, identity exact this time) with reasons: Technodel USD 685.00, Martix Stores USD 699.00, Laptops King USD 770.00, the last now evidenced new from its \"(New)\" title tag.",
+  "D06-r1": "PASS. One pick (Technodel ViewSonic VA2730-4K-HD, USD 231.00, new) with a reason; pickup stock unconfirmed, said so.",
+  "D07-r1": "FAIL. Three of the four turn-1 searches were still running at the research deadline (local lookups of 41-49 s) and were reported as DEADLINE; no product was opened, the answer call's summary claimed an \"exact match\" with no offer behind it and was replaced by \"No suitable offer could be confirmed\". The run ended at 76.9 s, inside the limit.",
+  "D08-r1": "PASS. Mobileleb USD 840.00 Brand New, black, 128 GB; no fallback although the turn-1 searches took 39-44 s."
+ }
+}
