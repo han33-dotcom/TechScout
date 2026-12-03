@@ -8,6 +8,7 @@ gets the login page and everything else gets ``401`` JSON.
   so the cookie holds no passcode and a new passcode ends every sign-in. HttpOnly, SameSite=Strict, and Secure with the
   ``__Host-`` prefix whenever the page has a public origin.
 - **No browser box:** ``WWW-Authenticate`` is sent only to callers that are not browsers (no ``Sec-Fetch-*`` headers).
+- **Log out:** ``POST /logout`` from the page itself removes the cookie from that browser.
 - **Attempts:** wrong passcodes are counted per address, for the login form and Basic together. Past the limit that
   address waits; other addresses, and anyone already signed in, are not affected.
 - **Links from other sites:** the browser holds a Strict cookie back on a navigation that another site started (GitHub's
@@ -35,7 +36,7 @@ from urllib.parse import parse_qs
 from fastapi import Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
-PATH = '/login'
+PATH, OUT = '/login', '/logout'
 DAYS = 7
 MAX_BODY = 4096
 MAX_FAILED, FAILED_SECONDS = 10, 600     # wrong passcodes per address, and how long each one counts
@@ -175,7 +176,9 @@ class Gate:
         """None lets the request through; otherwise the answer to send."""
         if request.url.path == PATH and request.method == 'POST':
             return await self._login(request)
-        signed_in = self.valid(request.cookies.get(self.cookie))
+        if request.url.path == OUT and request.method == 'POST':
+            return self._logout(request)
+        signed_in = by_cookie = self.valid(request.cookies.get(self.cookie))
         if not signed_in:
             given = self._basic(request)
             if given:
@@ -189,7 +192,8 @@ class Gate:
         if not signed_in:
             return self._refuse(request)
         if request.url.path == PATH and request.method in ('GET', 'HEAD'):
-            return _harden(RedirectResponse('/', 303))
+            # The page shows Log out where this sends it home: only a cookie can be given up here.
+            return _harden(RedirectResponse('/', 303) if by_cookie else Response(status_code=204))
         return None
 
     def _refuse(self, request: Request, error: str = '', status: int = 401) -> Response:
@@ -216,9 +220,20 @@ class Gate:
                                     f'<meta http-equiv="refresh" content="0;url={html.escape(target, quote=True)}">'
                                     '</head><body></body></html>', status_code=401))
 
-    async def _login(self, request: Request) -> Response:
+    def _same_origin(self, request: Request) -> bool:
         origin = request.headers.get('origin')
-        if not (origin in self.origins or (origin is None and request.headers.get('sec-fetch-site') == 'same-origin')):
+        return origin in self.origins or (origin is None and request.headers.get('sec-fetch-site') == 'same-origin')
+
+    def _logout(self, request: Request) -> Response:
+        """This browser gives up its cookie and is sent home, which is now the login page."""
+        if not self._same_origin(request):
+            return _harden(JSONResponse({'detail': 'cross-origin request refused'}, status_code=403))
+        response = _harden(RedirectResponse('/', 303))
+        response.set_cookie(self.cookie, '', max_age=0, path='/', secure=self.hosted, httponly=True, samesite='strict')
+        return response
+
+    async def _login(self, request: Request) -> Response:
+        if not self._same_origin(request):
             return _harden(JSONResponse({'detail': 'cross-origin request refused'}, status_code=403))
         address = self._address(request)
         if self.attempts.blocked(address):
