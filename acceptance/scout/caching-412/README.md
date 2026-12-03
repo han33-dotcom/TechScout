@@ -43,52 +43,163 @@ from development requests) are **not done**: C has before figures from the #289 
 - **What would cut cost** (not done here; it changes how the run state is sent, so it needs a team decision):
   - Send the run state as appended messages, or mark explicit cache breakpoints, so that each call reads the
     previous call's prompt from the cache. Estimated from the #289 records, that would have saved up to USD 1.51 of
-    A's USD 3.59 (42%). This is an upper bound, not a measurement.
+    A's USD 3.59 (42%). This is an upper bound, not a measurement. Appended messages were built and measured on
+    3 Dec: 44.3% less on development requests (the follow-up section below).
   - Separately, stop writing what is never read. That would save the write premium: USD 0.59 for A and USD 0.20 for
     C over the 40 #289 runs each.
 
-## Follow-up, 3 Dec: appended messages are built, off by default, not measured
+## Follow-up, 3 Dec: appended messages, measured on development requests
 
-The first item of "What would cut cost" is now in the code behind a switch: `TECHSCOUT_SCOUT_MESSAGES=append`
+The first item of "What would cut cost" is in the code behind a switch: `TECHSCOUT_SCOUT_MESSAGES=append`
 (`RunConfig.append_messages`, `eval/run_scout.py --messages`). Unset, the scout sends the one message measured above.
 
-- **What it sends.** The first call is the same request as before, to the byte. Each later call sends every earlier
-  user message unchanged and adds one with the new turn and its own `now`. The earlier `now` blocks stay in place:
-  the route matches a cached prompt only up to the end of a whole earlier message, so a `now` that was replaced would
-  break the match again. The words are the same as in the single message.
-- **What is shown offline** (`tests/test_scout_append_messages.py`, synthetic shops, scripted model, the real adapter
-  over a fake wire): each call's request starts with the previous call's whole request; a retry, a shortened turn and
-  the short answer call after a timeout keep to the rules in [the design note](../../../docs/scout-agent.md); with the
-  switch off, the request and the run record are unchanged.
-- **What is not shown.** No live run has been made with it. The cache counts, the cost and whether a real model
-  answers as well with several messages as with one are all unmeasured. The 42% above stays an upper-bound estimate.
-- **Why the real saving will be lower in long runs.** `_shrink` is unchanged. When a run reaches its size allowance
-  (66,895 bytes at the loop's 96,000-byte limit) it shortens old turns, oldest first, in up to three steps each. A
-  shortened turn's message changes, so the call that follows reuses the cache only up to the message before it, and
-  several calls in a row can each find an earlier message changed. The estimate ignores this (section 5). The prompt
-  also never explains `now`, so nothing but its position tells the model that the last of several `now` blocks is
-  the current one; watch `must_finish_now` turns in the comparison.
-- **How to measure it** (paid, development requests only; each request runs both ways back to back, the first one
-  alternating, as in section 4):
+**Result.** On the eight development requests, run both ways twice (32 runs), appended messages settled USD 0.920
+against USD 1.651 for one message: 44.3% less, with the same number of model calls (59 each). Statuses matched in
+15 of 16 pairs and no run fell back, timed out or had a failed call. These are development requests with one or
+two runs each: they show the cache counts exactly and the cost closely, and they cannot show small differences in
+answer quality.
 
-  ```text
-  python eval/run_scout.py acceptance/scout/requests/development.json --out var/scout-eval/append-412 --messages single append --gap 10
-  python eval/cache_share_412.py fetch --records var/scout-eval/append-412/single var/scout-eval/append-412/append --out var/scout-eval/append-412/ledger.json.gz
-  python eval/cache_share_412.py report --calls --records single=var/scout-eval/append-412/single append=var/scout-eval/append-412/append --ledger var/scout-eval/append-412/ledger.json.gz
-  ```
+### What it sends
 
-  What to look for: in the `append` runs, a call after the first should read about the previous call's whole input
-  from the cache (today it reads 2,670 tokens). The report's `prefix_lost` counts the later calls that did not: every
-  one today. With `append` it should count only calls that follow a shortening, and the short answer call after a
-  timeout. Compare status, offers, turns and time as well as cost.
-- **Conversations** (the six development conversations of 3 Dec,
-  [`run-1`](../reader-583/development-conversations-runs/2026-12-03/run-1/)): the 12 searches with a recorded spend
-  settled USD 1.152 and the 30 reader calls USD 0.096, so searches are 92% of that settled spend. Every search and multi-step run
-  of a conversation is a run of the same loop, so the switch covers them with no other change. The reader already
-  reads 74.8% of its input from the cache (its 2,366-token prompt and schema, in 29 of 30 calls; the first found the
-  cache cold). The rest of its input is the list, the cards and the last messages, which change with every message,
-  so there is nothing more to reuse there. (Sums of `reader.calls[].usage.attempts[].tokens` and
-  `search.spend.settled_usd` over the six files.)
+The first call is the same request as before, to the byte. Each later call sends every earlier user message
+unchanged and adds one with the new turn and its own `now`. The earlier `now` blocks stay in place: the route
+matches a cached prompt only up to the end of a whole earlier message, so a `now` that was replaced would break the
+match again. The words are the same as in the single message. Offline tests:
+`tests/test_scout_append_messages.py`.
+
+### Method
+
+- **Requests:** D01-D08 in `acceptance/scout/requests/development.json`. No evaluation, holdout or sealed request
+  was run, and no expectations file was read.
+- **Code:** branch `ahmad/412-append-messages` at `5bc3cb1` (main `17a34d2` merged in), both ways from the same
+  checkout: `eval/run_scout.py --messages single append` builds arm A as the scout page does (default `RunConfig`,
+  listed-price scope) and differs only in `append_messages`.
+- **Route:** the hosted page's: `openai/gpt-6.2-sol` at OpenAI through OpenRouter, effort `medium`, the #289
+  lock's rates, data collection `deny`, no fallback. Given through `TECHSCOUT_INFERENCE_CONFIG`; this laptop's
+  `var/inference.json` was neither used nor changed.
+- **Order:** each request ran both ways back to back, 10 s apart, and which went first alternated per request.
+  Pass 1 started with one message on D01; pass 2 started with appended messages on D01, so every request had each
+  order once. 3 Dec, 12:31-13:02 UTC (pass 1) and 13:03-13:25 UTC (pass 2).
+- **Search:** catalogue-first, on catalogue run `20261202T232517Z-b399ed` (62 shops), fetched at the start of
+  pass 1 and kept; the shop directory from the catalogue database. Shop reads were live.
+- **One interruption.** The laptop lost its connection at about 12:35 UTC. D03 and D04 of pass 1 stopped both ways
+  at the ledger connection, before any model call: the ledger holds exactly 32 jobs from these runs, each with a
+  saved report. They were run again at 12:44 with D05-D08, in the same order.
+- **Rule fixed before the first run.** Switch it on only if: later calls read well beyond the system block from the
+  cache; the appended runs settle less in total; no request ends clearly worse with appended messages (a fallback,
+  a timeout, or nothing found where the other run found offers) more often than the reverse; and the mean time is
+  not more than 10% longer. Pass 2 was added after pass 1, within the USD 3 stop, because pass 1 had two
+  summaries replaced by code in the appended runs and none in the others (below).
+
+### Figures
+
+| | One message | Appended messages |
+|---|---:|---:|
+| Runs | 16 | 16 |
+| Model calls | 59 | 59 |
+| Settled USD, all runs | 1.6512 | 0.9200 (**-44.3%**) |
+| Settled USD per run, mean | 0.1032 | 0.0575 |
+| Uncertain USD | 0 | 0 |
+| Later calls that lost the cached prefix | 43 of 43 | 2 of 43 |
+| Input read from the cache, later calls | 18.8% (123,496 of 657,044 tokens) | 65.0% (417,975 of 642,630) |
+| Seconds per run, mean | 67.8 | 63.6 |
+| Fallbacks, timeouts, failed calls | 0 | 0 |
+| Summaries replaced by code | 1 | 2 |
+| Calls told `must_finish_now` that finished on that call | 9 of 9 | 6 of 6 |
+
+| Pass | Calls (one / appended) | Settled USD (one / appended) | Change | Input read from cache | Net saving from caching, USD | Seconds per run |
+|---|---|---|---:|---|---|---|
+| 1 | 30 / 29 | 0.8256 / 0.4428 | -46.4% | 24.5% / 65.3% | 0.0322 / 0.3737 | 65.9 / 61.7 |
+| 2 | 29 / 30 | 0.8255 / 0.4772 | -42.2% | 23.3% / 64.8% | 0.0215 / 0.3894 | 69.7 / 65.4 |
+
+- **The cache counts are exact.** In the appended runs, 41 of 43 later calls read the previous call's whole input
+  less 3 tokens (for example D02, pass 1: inputs 4,784, 10,890 and 11,100; read 2,872, 4,781 and 10,887). With one
+  message every later call read 2,872 tokens, the system prompt and schema on this commit.
+- **The same runs, priced both ways.** The run-to-run comparison above includes different paths (a request does not
+  take the same turns twice). Within the 16 appended runs alone, the tokens their later calls read beyond the
+  2,872-token system block would have been written at USD 2.50 per million instead of read at USD 0.10: USD 0.707,
+  or 43.4% of what those runs would otherwise have cost. That figure does not depend on the path.
+- **Shortening cost the match twice,** both times on D06's fifth call (24,320 and 23,566 input tokens): `_shrink`
+  had shortened the first turn, so that call read only the first message (4,757 tokens). No other call reached the
+  size allowance. Runs that long keep most of the saving on their earlier calls.
+- **First calls** are identical both ways (38,218 input tokens over 8 requests in every column). A run that started
+  just after its twin sometimes read the whole first message from the cache, when both `now` blocks happened to
+  be equal: 5 of 16 pairs, three times the one-message run and twice the appended one.
+
+### Answers
+
+| Request | Pass 1 (one / appended) | Pass 2 (one / appended) |
+|---|---|---|
+| D01 | offers, 2 picks / offers, 2 picks | offers, 2 / offers, 2 |
+| D02 | offers, 4 / offers, 4 | offers, 3 / offers, 3 |
+| D03 | offers, 1 / offers, 1 (summary replaced: "in stock") | offers, 1 / offers, 1 |
+| D04 | offers, 3 / offers, 3 (summary replaced: "512 GB") | offers, 4 (summary replaced: more than three picks) / offers, 3 |
+| D05 | impossible / impossible | impossible / impossible |
+| D06 | offers, 2 / offers, 3 | offers, 2 / offers, 2 |
+| D07 | offers, 1 / offers, 1 | offers, 1 / offers, 1 |
+| D08 | offers, 4 / offers, 3 | **no_match** / offers, 3 |
+
+"Picks" are the offers shown (best or alternative tier).
+
+- **The one status difference** is D08 in pass 2 with one message: all four shop searches hit their deadline
+  (56.8 s each), so the scout said it could not verify an offer. That is the shops' timing, not the message
+  layout; the appended run 10 s later found the same offers as pass 1.
+- **Replaced summaries:** 2 of 16 with appended messages, 1 of 16 with one message. The offers under them were
+  the same as in the twin run. In #607's 24 runs with one message, 8 summaries were replaced, for the same kinds of
+  claim. Sixteen pairs cannot separate 2 from 1.
+- **The first pick** was the same shop and price in 13 of the 15 pairs where both runs had picks. One difference
+  each way: in D06 pass 1 the appended run led with Technodel's monitors, listed as new, and the other run with
+  Compuline's, whose condition is not stated; in D04 pass 2 the one-message run found a USD 508 laptop at Martix
+  Stores that meets the request, which the appended run, finishing one call earlier, did not show (its first pick
+  was Technodel's at USD 685, as in pass 1).
+- No pass rule was applied and nothing was graded blind. This is a builder's comparison of two layouts on
+  development requests.
+
+### What is not shown
+
+- Evaluation or holdout requests, and conversations: none was run with appended messages. Conversation searches
+  and multi-step runs are runs of the same loop, so the switch covers them, but their prompts carry the
+  conversation notes and were not measured.
+- Small quality differences. One or two runs per request cannot show them.
+- Long runs under `_shrink`. Only two calls reached the size allowance (66,895 bytes at the loop's 96,000-byte
+  limit). `_shrink` is unchanged: it shortens old turns, oldest first, in up to three steps each, and each step
+  changes that turn's message, so a request that stays at the allowance for several calls would save less.
+- The prompt still never explains `now`. Position alone told the model which block was current, and it finished
+  on every `must_finish_now` call here (6 of 6).
+
+### Conversations
+
+From the six development conversations of 3 Dec
+([`run-1`](../reader-583/development-conversations-runs/2026-12-03/run-1/), one message): the 12 searches with a
+recorded spend settled USD 1.152 and the 30 reader calls USD 0.096, so searches are 92% of that settled spend. The
+reader already reads 74.8% of its input from the cache (its 2,366-token prompt and schema, in 29 of 30 calls; the
+first found the cache cold). The rest of its input is the list, the cards and the last messages, which change with
+every message, so there is nothing more to reuse there. (Sums of `reader.calls[].usage.attempts[].tokens` and
+`search.spend.settled_usd` over the six files.)
+
+### Spend, files and how to reproduce
+
+The 32 runs settled USD 2.5712 (pass 1: 1.2684; pass 2: 1.3027) with nothing uncertain, under the USD 3.00 stop
+set before the first run. Reading the ledger cost nothing.
+
+- [`runs/messages-pass1-single.jsonl.gz`](runs/messages-pass1-single.jsonl.gz),
+  [`runs/messages-pass1-append.jsonl.gz`](runs/messages-pass1-append.jsonl.gz) and the two `pass2` files: the 32
+  run records, scanned for secret values and patterns before writing (`eval/run_289.py`: `secret_values`, `scan`).
+- [`ledger-messages-pass1.json.gz`](ledger-messages-pass1.json.gz) and
+  [`ledger-messages-pass2.json.gz`](ledger-messages-pass2.json.gz): each run's model attempts from the ledger, with
+  token counts, cost, status and rates only.
+- [`summary-messages-pass1.json`](summary-messages-pass1.json) and
+  [`summary-messages-pass2.json`](summary-messages-pass2.json): the report's groups, runs and pairs.
+
+```text
+python eval/run_scout.py acceptance/scout/requests/development.json --out <dir> --messages single append --gap 10
+python eval/cache_share_412.py fetch --records <dir>/single <dir>/append --out <dir>/ledger.json.gz
+python eval/cache_share_412.py report --records single=acceptance/scout/caching-412/runs/messages-pass1-single.jsonl.gz append=acceptance/scout/caching-412/runs/messages-pass1-append.jsonl.gz --ledger acceptance/scout/caching-412/ledger-messages-pass1.json.gz
+```
+
+The same-path figure, the status table and the `must_finish_now` count are sums over the records and the ledger
+files above (each later call's `cached_tokens` less 2,872, at USD 2.40 per million; each record's `status`,
+`offers`, `warnings` and `model_calls`).
 
 ## Acceptance criteria of #412
 
