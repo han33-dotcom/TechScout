@@ -90,6 +90,8 @@ QUESTIONS = {
                      'arabizi': 'Baddel "{need}" b "{new}"?'},
     'widen_model': {'en': 'Look for {model} instead of only the exact model?', 'ar': 'دوّر على {model} بدل الموديل بالضبط؟',
                     'arabizi': 'Dawwer 3a {model} badal el model bel zabet?'},
+    # Another storage size of the exact model, read as a wish or a need: switched only on a yes (review of #592).
+    'swap_model': {'en': 'Switch to {model}?', 'ar': 'بدّل لـ {model}؟', 'arabizi': 'Baddel la {model}?'},
     'any_model': {'en': 'Look beyond the exact model you named?', 'ar': 'دوّر أبعد من الموديل اللي سمّيته؟',
                   'arabizi': 'Dawwer ab3ad men el model li sammeyto?'},
     'soft': {'en': 'Add "{need}" as a wish?', 'ar': 'ضيف "{need}" كأمنية؟', 'arabizi': 'Zid "{need}" ka amniye?'},
@@ -224,6 +226,8 @@ def question_text(brief: Brief, conversation: dict) -> str:
         if value is None:
             kind = 'any_model'
         fill['model'] = value or ''
+    elif kind == 'swap_model':
+        fill['model'] = value or ''
     elif kind == 'soft':
         fill['need'] = value or ''
     elif kind == 'undo_change':
@@ -343,17 +347,26 @@ def newest_list(conversation: dict, n: int) -> list[str]:
     return []
 
 
-# Ordinal words of the three languages: 1, 2, 3, or -1 for "last". Phrases that only look like one are removed first.
-_NOT_ORDINAL = re.compile(r"\b(?:on\s+)?second\s+thoughts?\b|\bat\s+first\b|\bfirst\s+time\b|\bfirst\s+of\s+all\b"
-                          r"|\bawwal\s+shi\b|\bبالأول\b|\bبالاول\b|\bأول\s+شي\b|\bاول\s+شي\b", re.I)
+# Ordinal words of the three languages: 1, 2, 3, or -1 for "last". Phrases that only look like one are removed first:
+# "second-hand", "first time", "at last", "last year", "أول مرة", "marra tene". Arabizi and Arabic ordinals other than
+# "first" count only with the article ("l tene", "التاني", "el akher"): alone they also mean "another" or "again"
+# ("wa7ad tene", "بدي واحد تاني"). "Last" counts only as "the last (one)". These words only ever confirm or fill the
+# reader's reference; when they disagree with it, Scout asks (``resolve_ordinals``).
+_NOT_ORDINAL = re.compile(
+    r"\b(?:first|second|1st|2nd)[\s-]*hand(?:ed)?\b|\bhand\b"
+    r"|\b(?:first|second|third|last|1st|2nd|3rd)\s+(?:time|times|year|week|month|night|season|generation|gen)\b"
+    r"|\b(?:on\s+)?second\s+thoughts?\b|\bat\s+(?:first|last)\b|\bfirst\s+of\s+all\b|\bfirst\s+thing\b"
+    r"|\b(?:awwal|awal|2awwal|2awal)\s+(?:shi|marra|mara)\b|\bmarra\b|\bmara\b"
+    r"|(?<!\w)(?:بالأول|بالاول)(?!\w)|(?<!\w)(?:ال)?(?:أول|اول)\s+(?:شي|مرة|مره)(?!\w)|(?<!\w)(?:مرة|مره)(?!\w)", re.I)
 _ORDINALS = [
     (re.compile(r'\b(?:first|1st|awwal|awal|2awwal|2awal)\b|(?<!\w)(?:ال)?(?:أول|اول|أولى|اولى)(?!\w)', re.I), 1),
-    # "Second" in Arabic and "tani" in Arabizi count only with the article: alone they also mean "another" ("بدي واحد
-    # تاني", "shi tani").
-    (re.compile(r'\b(?:second|2nd|tene|tenye|tenyi|(?:el|l)\s+(?:tani|2ani|tanye))\b'
+    (re.compile(r'\b(?:second|2nd)\b|\b(?:el|l)\s+(?:tene|tenye|tenyi|tani|2ani|tanye)\b'
                 r'|(?<!\w)ال(?:تاني|ثاني|تانية|ثانية|تانيه|ثانيه)(?!\w)', re.I), 2),
-    (re.compile(r'\b(?:third|3rd|talet|tellet|telet|3alet)\b|(?<!\w)(?:ال)?(?:تالت|ثالث|تالتة|ثالثة|تالته|ثالثه)(?!\w)', re.I), 3),
-    (re.compile(r'\b(?:last|akher|akhir|a5er|a5ir)\b|(?<!\w)(?:ال)?(?:أخير|اخير|أخيرة|اخيرة)(?!\w)', re.I), -1),
+    (re.compile(r'\b(?:third|3rd)\b|\b(?:el|l)\s+(?:talet|tellet|telet|3alet|talte)\b'
+                r'|(?<!\w)ال(?:تالت|ثالث|تالتة|ثالثة|تالته|ثالثه)(?!\w)', re.I), 3),
+    (re.compile(r'\bthe\s+(?:very\s+)?last(?:\s+one)?\b(?!\s+(?:time|year|week|month|night))'
+                r'|\b(?:el|l)\s+(?:akher|akhir|a5er|a5ir)\b(?!\s+shi)'
+                r'|(?<!\w)ال(?:أخير|اخير|أخيرة|اخيرة|أخيره|اخيره)(?!\w)', re.I), -1),
 ]
 _FIRST_SEVERAL = re.compile(r'\b(?:first|awwal|awal)\s+(two|2|three|3|tnen|tleteh)\b|(?<!\w)(?:أول|اول)\s+(تنين|اتنين|ثلاثة|تلاتة)(?!\w)',
                             re.I)
@@ -361,7 +374,7 @@ _FIRST_SEVERAL = re.compile(r'\b(?:first|awwal|awal)\s+(two|2|three|3|tnen|tlete
 
 def ordinal_positions(text: str) -> list[int]:
     """Card positions an ordinal in the message names ("the first one" -> [1], "compare the first two" -> [1, 2],
-    "l awwal" -> [1], "التاني" -> [2], "the last" -> [-1]), in order; [] when there is none."""
+    "l awwal" -> [1], "التاني" -> [2], "the last one" -> [-1]), in order; [] when there is none."""
     t = _NOT_ORDINAL.sub(' ', text or '')
     several = _FIRST_SEVERAL.search(t)
     if several:
@@ -375,42 +388,38 @@ def ordinal_positions(text: str) -> list[int]:
     return [p for _, p in sorted(found)]
 
 
-def _with_offer(c: Change, mapping: dict) -> Change:
-    v = c.value
-    if isinstance(v, str) and v in mapping:
-        return replace(c, value=mapping[v])
-    if isinstance(v, dict) and v.get('offer') in mapping:
-        return replace(c, value=dict(v, offer=mapping[v['offer']]))
-    return c
+def _names_offer(c: Change) -> str | None:
+    """The card a change names (a like, a choice or a listing rejection), if any."""
+    if c.field in ('liked', 'chosen') and isinstance(c.value, str):
+        return c.value
+    if c.field == 'rejected' and isinstance(c.value, dict) and isinstance(c.value.get('offer'), str):
+        return c.value['offer']
+    return None
 
 
 def resolve_ordinals(reading, text: str, newest: list[str]):
-    """Code resolves "first", "second", "third" and "last" against the newest list of cards, in the order shown (design
-    section 3), whatever card the reader picked. Card numbers keep counting across searches, so on a list numbered
-    10, 11, 12 the reader can take "the first one" for another card (#592, V1 turn 5 of the live development run: it
-    chose card 11, the one the model's summary named first). Applied only when the reader refers to a card, or the
-    message chooses, reacts to or asks about cards, and every position named is on the list; otherwise the reading is
-    kept as it is."""
+    """"First", "second", "third" and "the last" mean cards of the newest list, in the order shown (design section 3).
+    Card numbers keep counting across searches (10, 11, 12), so the reader can take "the first one" for another card
+    (#592, V1 turn 5 of the live development run). The rule (review of #592, findings 1-4): code never overrides the
+    reader. When the reader named no card and the message chooses, reacts to or asks about cards, code's ordinal fills
+    the reference. When the reader's cards and code's agree, the reading stands. When they disagree, Scout asks which
+    option the buyer means: the changes that name a card wait for the answer; the rest of the message still applies.
+    Positions not on the list leave the reading as it is."""
     if reading is None or reading.failed or not newest:
         return reading
     positions = ordinal_positions(text)
     if not positions or any(p > len(newest) for p in positions):
         return reading
     targets = list(dict.fromkeys(newest[p - 1] if p > 0 else newest[-1] for p in positions))
-    named = list(reading.references)
-    for c in reading.changes:
-        if c.field in ('liked', 'chosen') and isinstance(c.value, str) and c.value not in named:
-            named.append(c.value)
-        if c.field == 'rejected' and isinstance(c.value, dict) and c.value.get('offer') and c.value['offer'] not in named:
-            named.append(c.value['offer'])
-    if not named and reading.intent not in ('choose', 'feedback', 'ask_offers'):
+    named = list(dict.fromkeys(list(reading.references) + [o for o in map(_names_offer, reading.changes) if o]))
+    if not named:
+        if reading.intent in ('choose', 'feedback', 'ask_offers'):
+            return replace(reading, references=targets)
         return reading
-    if set(named) == set(targets):
+    if set(named) <= set(targets):
         return reading
-    if named and len(named) != len(targets):
-        return reading   # the reader read something else into the message ("the first and the Sony"): kept
-    mapping = dict(zip(named, targets))
-    return replace(reading, references=targets, changes=[_with_offer(c, mapping) for c in reading.changes])
+    return replace(reading, intent='unclear', question='reference', references=[],
+                   changes=[c for c in reading.changes if _names_offer(c) is None])
 
 
 def is_first(conversation: dict, n: int) -> bool:

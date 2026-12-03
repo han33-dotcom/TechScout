@@ -82,6 +82,14 @@ Rules 1-3 held in all 30 turns; rule 4 met in 5 of 6 (the go line is 5 of 6). Te
   can't tell, and how to include used ones. No used price is stated; used stays closed. Test:
   `test_would_used_be_cheaper_is_answered_with_cant_tell_and_used_stays_closed`.
 
+**Changed after review (findings 1-6 of the #592 review, after the re-runs below):** F2 and F3 now work by rule, not
+by word lists. F2 never switches the model by itself: Scout asks "Switch to iPhone 16 256GB?" (question kind
+`swap_model`) and a yes applies it, only when the model's size is a storage size (never RAM) and the quote neither
+refuses, compares, asks nor names another device or a memory card. F3 never overrides the reader: code's ordinal fills
+the card only when the reader named none, and when the two disagree Scout asks "Which option do you mean?". "tene",
+"tani" and "the last" count only with the article; "-hand", "time" and "مرة" never count. The re-runs below ran the
+earlier F2 and F3 (V1 turn 5 and V2 turn 2 would now ask first).
+
 ### Re-runs on the fixed code (beside the first result, never instead of it)
 
 | | Turns | 1 | 2 | 3 | 4 | Outcome |

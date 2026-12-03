@@ -288,47 +288,100 @@ class LaterMessageTests(unittest.TestCase):
         self.assertNotIn('110', out['messages'][0]['text'])    # an earlier price is never restated as current
         self.assertEqual(runner.requests, [])
 
-    def test_the_first_means_the_first_card_of_the_newest_list_whatever_the_reader_picked(self):
-        """#592, V1 turn 5 of the live development run: on a list numbered 10, 11, 12, "The first one it is" was read
-        as card 11, the one the model's summary named first. Code takes the newest list's order."""
+    def newest_ten_eleven(self):
         offers = dict(THREE)
         for oid in offers:
             offers[oid] = dict(offers[oid], state='earlier')
-        newest = shown(offer(1, 'x', '1'), offer(2, 'x', '1'), offer(3, 'x', '1'), offer(4, 'x', '1'),
-                       offer(5, 'x', '1'), offer(6, 'x', '1'), offer(7, 'x', '1'), offer(8, 'x', '1'),
-                       offer(9, 'x', '1'), offer(10, 'HP Victus 15', '100.00'), offer(11, 'HP OmniBook 7', '105.00'))
+        newest = shown(*[offer(i, 'x', '1') for i in range(1, 10)], offer(10, 'HP Victus 15', '100.00'),
+                       offer(11, 'HP OmniBook 7', '105.00'))
         offers.update(o10=newest['o10'], o11=newest['o11'])
         messages = EARLIER + [dict(turn=2, role='buyer', text='skip Lenovo'),
                               dict(turn=2, role='scout', kind='options', text='HP OmniBook first, then Victus.',
                                    offers=['o10', 'o11'])]
         shelf = default_shelf().put(10, 'HP Victus 15', '100.00').put(11, 'HP OmniBook 7', '105.00')
+        return dict(self.conv(), offers=offers, messages=messages), shelf
+
+    def test_an_ordinal_that_disagrees_with_the_readers_card_is_asked_never_overridden(self):
+        """#592, V1 turn 5 of the live development run: on a list numbered 10, 11, 12, "The first one it is" was read
+        as card 11, the one the model's summary named first. Review of #592 (findings 1-4): code never rewrites the
+        reader's card; when code's ordinal disagrees, Scout asks which option the buyer means."""
+        conv, shelf = self.newest_ten_eleven()
         t, runner = turns(answer('choose', [ch('chosen', 'set', 'The first one it is', offer='o11')], references=['o11']),
                           shelf=shelf)
-        conv = dict(self.conv(), offers=offers, messages=messages)
+        p = t.prepare(conv, dict(n=3, text='The first one it is', action=None))
+        out = p.run(lambda e: None, lambda: False)
+        self.assertEqual((p.plan.kind, out['brief']['chosen']), ('ask', None))
+        self.assertEqual(out['messages'][0]['text'], QUESTIONS['reference']['en'])
+        self.assertEqual(shelf.reads(), [])   # nothing chosen, nothing re-read
+        # The reader named no card: code's ordinal fills it (the newest list's first card).
+        t, _ = turns(answer('choose', [], references=[]), shelf=shelf)
         out = t.prepare(conv, dict(n=3, text='The first one it is', action=None)).run(lambda e: None, lambda: False)
         self.assertEqual(out['brief']['chosen'], 'o10')
-        self.assertIn('HP Victus 15', out['messages'][0]['text'])
-        # "Second" also resolves on that list, in Arabic and Arabizi; a rejection names that card.
-        t, _ = turns(answer('feedback', [ch('rejected', 'add', 'وشيل التاني', offer='o10', scope='listing')],
-                            references=['o10']), shelf=shelf)
+        # The reader and code agree: the reading stands.
+        t, _ = turns(answer('feedback', [ch('rejected', 'add', 'وشيل التاني', offer='o11', scope='listing')],
+                            references=['o11']), shelf=shelf)
         p = t.prepare(conv, dict(n=3, text='لا خلص، جديد وبس. وشيل التاني', action=None))
         self.assertEqual(p.plan.brief.rejected, [dict(offer='o11', scope='listing')])
+        # They disagree on a rejection: nothing is rejected yet, and a stricter limit in the same message still applies.
+        t, _ = turns(answer('feedback', [ch('rejected', 'add', 'وشيل التاني', offer='o10', scope='listing'),
+                                         ch('max_usd', 'set', 'تحت ١٠٣', value_text='103')], references=['o10']),
+                     shelf=shelf)
+        p = t.prepare(conv, dict(n=3, text='وشيل التاني، تحت ١٠٣', action=None))
+        self.assertEqual((p.plan.kind, p.plan.brief.rejected, p.plan.brief.max_usd), ('ask', [], '103'))
 
-    def test_ordinals_are_left_to_the_reader_when_they_name_no_card_on_the_list(self):
+    def test_words_that_only_look_like_ordinals_never_move_the_readers_card(self):
+        """Review of #592, findings 1-4: "wa7ad tene" (another one), "marra tene" (again), the verb "last", "last
+        time", "at last", "second-hand", "first-hand" and "أول مرة" (the first time) were read as positions and moved
+        a choice, a like or a rejection to another card."""
+        from app.scout.conversation_reader import Reading, interpret
+        from app.scout.conversation import Change
+        from app.scout.conversation_turn import resolve_ordinals
+        newest = ['o10', 'o11', 'o12']
+        offers = [dict(id=o, number=int(o[1:]), title=t, price_usd='100', condition='new')
+                  for o, t in zip(newest, ('Lenovo IdeaPad 5', 'HP Victus 15', 'Asus Vivobook 16'))]
+        cases = [
+            ('ma 7abbet l Lenovo, farjine wa7ad tene', 'feedback', ['o10'],
+             [Change('rejected', 'add', {'offer': 'o10', 'scope': 'listing'}, 'ma 7abbet l Lenovo')]),
+            ('l Asus 7elo, bas farjine yeh tene marra', 'feedback', ['o12'], [Change('liked', 'add', 'o12', 'l Asus 7elo')]),
+            ('How long does the battery last on the Lenovo?', 'ask_offers', ['o10'], []),
+            ("I don't want the Lenovo, last time I bought from that shop it was fake", 'feedback', ['o10'],
+             [Change('rejected', 'add', {'offer': 'o10', 'scope': 'listing'}, "I don't want the Lenovo")]),
+            ('I will take the Lenovo, at last a good price', 'choose', ['o10'],
+             [Change('chosen', 'set', 'o10', 'I will take the Lenovo')]),
+            ('Is a second-hand Lenovo cheaper?', 'ask_offers', ['o10'], []),
+            ('I will take the Asus, I want it first-hand', 'choose', ['o12'],
+             [Change('chosen', 'set', 'o12', 'I will take the Asus')]),
+            ('أول مرة بشتري لابتوب، اللينوفو منيح؟', 'ask_offers', ['o10'], []),
+        ]
+        for text, intent, refs, changes in cases:
+            with self.subTest(text=text):
+                r = Reading(intent, refs, None, 'en', changes, False, 'completed')
+                self.assertIs(resolve_ordinals(r, text, newest), r)
+                tr = interpret(headphones_under_130(), 3, text, offers, resolve_ordinals(r, text, newest))
+                self.assertEqual(tr.references, refs)
+        # A real ordinal that names another card than the reader's ("the first one I saw" with the Sony liked) is
+        # asked, never applied to either card.
+        r = Reading('feedback', ['o12'], None, 'en', [Change('liked', 'add', 'o12', 'I like the Asus')], False,
+                    'completed')
+        asked = resolve_ordinals(r, 'I like the Asus more than the first one I saw', newest)
+        self.assertEqual((asked.intent, asked.question, asked.references, asked.changes), ('unclear', 'reference', [], []))
+
+    def test_ordinal_words_in_three_languages(self):
         from app.scout.conversation_reader import Reading
         from app.scout.conversation_turn import ordinal_positions, resolve_ordinals
-        self.assertEqual(ordinal_positions('On second thought $800 is the ceiling'), [])
-        self.assertEqual(ordinal_positions('بدي واحد تاني'), [])     # "another one", not "the second"
-        self.assertEqual(ordinal_positions('eza fi shi tani'), [])
-        self.assertEqual(ordinal_positions('Compare the first two'), [1, 2])
-        self.assertEqual(ordinal_positions('l awwal ma badde yeh'), [1])
-        self.assertEqual(ordinal_positions('الأولى حلوة بس بدي أرخص'), [1])
-        self.assertEqual(ordinal_positions('ma 3ajabne l tene'), [2])
-        self.assertEqual(ordinal_positions('the last one'), [-1])
+        for text, want in (('On second thought $800 is the ceiling', []), ('بدي واحد تاني', []), ('eza fi shi tani', []),
+                           ('farjine wa7ad tene', []), ('tene marra', []), ('battery last', []), ('last year model', []),
+                           ('second hand ok?', []), ('أول مرة', []), ('akher shi', []),
+                           ('Compare the first two', [1, 2]), ('l awwal ma badde yeh', [1]), ('الأولى حلوة بس بدي أرخص', [1]),
+                           ('ma 3ajabne l tene', [2]), ('shil el tani', [2]), ('وشيل التاني', [2]), ('the last one', [-1]),
+                           ('el akher', [-1]), ('الأخير', [-1]), ('the third', [3])):
+            with self.subTest(text=text):
+                self.assertEqual(ordinal_positions(text), want)
         r = Reading('choose', ['o3'], None, 'en', [], False, 'completed')
         self.assertIs(resolve_ordinals(r, 'the third one', ['o1', 'o2']), r)      # no third card: kept
         self.assertIs(resolve_ordinals(r, 'the Samsung', ['o1', 'o2']), r)        # no ordinal: kept
-        self.assertEqual(resolve_ordinals(r, 'the last one', ['o1', 'o2']).references, ['o2'])
+        self.assertEqual(resolve_ordinals(r, 'the last one', ['o1', 'o3']).references, ['o3'])   # agree: kept
+        self.assertEqual(resolve_ordinals(r, 'the last one', ['o1', 'o2']).intent, 'unclear')     # disagree: asked
         both = Reading('ask_offers', [], None, 'en', [], False, 'completed')
         self.assertEqual(resolve_ordinals(both, 'Compare the first two', ['o4', 'o5', 'o6']).references, ['o4', 'o5'])
         need = Reading('need', [], None, 'en', [], False, 'completed')
