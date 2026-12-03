@@ -54,6 +54,22 @@ MAX_EARLIER_LEADS = 12
 QUICK, SEARCH = 'quick', 'search'
 # A refine that leaves fewer suitable cards than this searches for more (#658, Hasan's V1.4 and V5.4).
 MIN_OPTIONS = 2
+# The state of a card from a link the buyer sent (#658, buyer contract): shown apart, never an option or a pick.
+BUYER_LINK = 'buyer_link'
+LINK_EXCLUDED = {'en': 'I read your link ({shop}), but it is not one of the options: {reason}.',
+                 'ar': 'قريت الرابط اللي بعتّه ({shop})، بس مش من الخيارات: {reason}.',
+                 'arabizi': '2reet el link li ba3atto ({shop}), bas mesh men el options: {reason}.'}
+LINK_REASON = {
+    'over_max': {'en': 'its price is over your maximum', 'ar': 'سعره فوق الحد الأقصى تبعك',
+                 'arabizi': 'se3ro fo2 el max taba3ak'},
+    'different': {'en': 'it is a different product from the one you asked for', 'ar': 'هيدا منتج غير اللي طلبته',
+                  'arabizi': 'hayda product ghayr li talabto'},
+    'not_new': {'en': 'it is not new, and your list is new only', 'ar': 'مش جديد، ولائحتك جديد بس',
+                'arabizi': 'mesh jdid, w el list taba3ak jdid bas'},
+    'unmet': {'en': "it doesn't meet what you need", 'ar': 'ما بيلبّي اللي بدك ياه', 'arabizi': 'ma byilabbi li baddak yeh'},
+    'other': {'en': "it did not pass TechScout's checks", 'ar': 'ما مرق بفحوصات TechScout',
+              'arabizi': 'ma mere2 b fu7usat TechScout'},
+}
 # Which path a typed message takes (#585, design revision row 1). 'hybrid' (``conversation_hybrid``, the default since
 # 3 Dec 2026, after the pre-registered mixed development conversations:
 # acceptance/scout/reader-583/development-mixed) answers a question about shown cards that code's answer fully covers in
@@ -162,6 +178,13 @@ REPLIES = {
                            'ضيف عروض مستعملة أو مجددة.',
                      'arabizi': 'Hawde 3orod jdide bas. Ma 2reet wala 3ard mosta3mal, fa ma fiye 2ol iza el mosta3mal '
                                 'byetla3 arkhas. 2elle iza baddak zid 3orod mosta3mal aw refurbished.'},
+    # Choosing the buyer's own link (#658): never confirmed as a pick, nothing re-read from an unreviewed seller.
+    'choose_link': {'en': "That's your link, from a seller TechScout has not reviewed, so I can't confirm it as a pick. "
+                          'If you trust the seller, buy it on its own page.',
+                    'ar': 'هيدا الرابط اللي بعتّه، من بائع ما راجعه TechScout، فما فيني أكّده كاختيار. إذا بتوثق بالبائع، '
+                          'اشتريه من صفحته.',
+                    'arabizi': 'Hayda el link li ba3atto, men bayya3 TechScout ma raja3o, fa ma fiye akkdo ka ikhtiyar. '
+                               'Iza btew2ad bel bayya3, eshtri men el page taba3o.'},
     'rejected_choice': {'en': 'That one is on your "not this" list. Undo it first if you want it.',
                         'ar': 'هيدا من اللي رفضتهن. رجّعه أول إذا بدك ياه.',
                         'arabizi': 'Hayda men li rafadton. Rajj3o awwal iza baddak yeh.'},
@@ -367,9 +390,12 @@ def asks_about_used(text: str | None) -> bool:
 def newest_list(conversation: dict, n: int) -> list[str]:
     """The cards of the newest Scout message that listed offers before turn ``n``, in the order shown: what "the first"
     and "the second" mean (design section 3)."""
+    offers = conversation.get('offers') or {}
     for m in reversed(conversation.get('messages') or []):
         if m.get('role') == 'scout' and m.get('turn', 0) < n and m.get('offers'):
-            return [oid for oid in m['offers'] if isinstance(oid, str)]
+            # The buyer's own link is shown apart, never one of "the first" or "the second" (#658).
+            return [oid for oid in m['offers'] if isinstance(oid, str)
+                    and (offers.get(oid) or {}).get('state') != BUYER_LINK]
     return []
 
 
@@ -833,6 +859,10 @@ class ScoutTurns:
             if b.chosen == oid:
                 b.chosen = None
             return Plan(QUICK, 'reply', b, n, reply=REPLIES['rejected_choice'][_lang(b)], reading=reading)
+        if entry.get('state') == BUYER_LINK:
+            if b.chosen == oid:
+                b.chosen = None
+            return Plan(QUICK, 'reply', b, n, reply=REPLIES['choose_link'][_lang(b)], reading=reading)
         if b.chosen != oid:
             try:
                 b = apply_action(b, n, dict(type='choose', offer=oid), set(conversation.get('offers') or {})).brief
@@ -1055,7 +1085,10 @@ class ScoutTurns:
             text = f'{text}\n\n{wish}' if text else wish
         if plan.lead and status != 'clarify':
             text = f'{plan.lead}\n{text}' if text else plan.lead
-        message = self._message(plan, kind, text, shown, b, run_id=public.get('run_id'))
+        # The buyer's own link: its card apart (never an option or a pick) and why it was left out or not read (#658).
+        links = buyer_link_cards(offers, public, plan.text) if status != 'clarify' else []
+        text = with_link_lines(text, offers, links, public, _lang(b), unreadable_only=status == 'clarify')
+        message = self._message(plan, kind, text, shown + links, b, run_id=public.get('run_id'))
         return self._output(b, [message], offers, spend, True,
                             plan.shop_requests + int(public.get('retailer_requests') or 0), plan.reading, run=public)
 
@@ -1091,10 +1124,18 @@ class ScoutTurns:
             row = dict(title=_offer_title(e), shop=o.get('shop'), url=o.get('url'))
             if card_rejected(b, oid, e, conversation):
                 excluded.append(row)
+            elif e.get('state') == BUYER_LINK:
+                continue   # the buyer's own link is never a lead (#658); a link in this message is read below
             elif len(earlier) < MAX_EARLIER_LEADS:
                 earlier.append(dict(row, price_usd=o.get('price'), read_at=e.get('read_at'),
                                     note='lead, not evidence: open it again before proposing it'))
         text = model_text(b) or (latest or '')
+        from app.scout.links import links_in
+        links = [u for u in links_in(latest) if u not in text]
+        if links:
+            # A link in this message is read in this search, as in a first message (#658; buyer contract): the
+            # search reads the links in its request text.
+            text = '\n'.join([text] + links)
         request = checker_request(b, text, run_id, self.design)
         request['conversation'] = dict(latest_message=(latest or '')[:1500], earlier_offers=earlier, excluded=excluded,
                                        rejected_words=[r['words'] for r in b.rejected if 'words' in r])
@@ -1264,11 +1305,81 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime,
             shown.append(oid)
         elif rejected:
             state = 'rejected'
+        elif o.get('outside_directory') or o.get('tier') == 'buyer_listing':
+            # The buyer's own link to a seller TechScout has not reviewed (#658, buyer contract): shown apart, never an
+            # option or a pick; checked and excluded keeps its tier 'rejected' (``buyer_link_cards``).
+            state = BUYER_LINK
         else:
             state = 'unavailable' if o.get('tier') == 'unavailable' else 'unchecked'
         offers[oid].update(state=state, offer=o, read_at=read_at, need=rc.need_key(b))
         offers[oid].pop('recheck', None)
     return offers, shown
+
+
+def buyer_link_cards(offers: dict, public: dict, text: str | None) -> list[str]:
+    """The cards of this search that come from a link the buyer sent (#658, buyer contract "A link to a seller outside
+    the directory"): a listing from a seller TechScout has not reviewed (tier ``buyer_listing``, or ``rejected`` when it
+    was checked and excluded), or a directory shop's page the buyer linked that the checker excluded. They get the state
+    ``BUYER_LINK``: the page shows them in their own group, labelled as the buyer's link; they are never an option, never
+    a pick and never a lead. A card the buyer rejected stays rejected."""
+    from app.scout.links import links_in
+    pages = {listing_page(u) for u in links_in(text or '')} - {None}
+    ids = {}
+    for oid, e in offers.items():
+        ids.setdefault(_card_key(e.get('offer') or {}), oid)
+    out = []
+    for o in public.get('offers') or []:
+        if not isinstance(o, dict):
+            continue
+        oid = ids.get(_card_key(o))
+        if oid is None or oid in out:
+            continue
+        e = offers[oid]
+        linked = o.get('tier') == 'rejected' and listing_page(o.get('url')) in pages and e.get('state') == 'unchecked'
+        if e.get('state') == BUYER_LINK or linked:
+            e['state'] = BUYER_LINK
+            out.append(oid)
+    return out
+
+
+def link_lines(offers: dict, ids: list[str], public: dict, lang: str, said: str, *, unreadable_only: bool = False
+               ) -> list[str]:
+    """Code's lines about the buyer's links, in the buyer's language, that ``said`` does not hold yet: why a link could
+    not be read (the search's own wording, ``links.link_notes``), and why a link that was read is not one of the options
+    (#658). A buyer's listing that is shown has its fixed label in the search's message already."""
+    from types import SimpleNamespace
+    from app.scout.links import link_notes
+    rows = [r for r in public.get('buyer_links') or [] if isinstance(r, dict) and r.get('status')]
+    checked = [SimpleNamespace(evidence=o.get('evidence') or []) for o in public.get('offers') or [] if isinstance(o, dict)]
+    lines = []
+    try:
+        lines = [x for x in link_notes(rows, checked, lang, unreadable_only=unreadable_only).split('\n') if x.strip()]
+    except (KeyError, TypeError, ValueError):
+        lines = []
+    if not unreadable_only:
+        for oid in ids:
+            o = (offers.get(oid) or {}).get('offer') or {}
+            if o.get('tier') != 'rejected':
+                continue
+            downgrades = ' '.join(str(d) for d in o.get('downgrades') or [])
+            if 'over the stated maximum' in downgrades:
+                why = 'over_max'
+            elif o.get('identity') == 'different':
+                why = 'different'
+            elif o.get('condition') in ('used', 'refurbished', 'open_box'):
+                why = 'not_new'
+            elif 'does not meet' in downgrades:
+                why = 'unmet'
+            else:
+                why = 'other'
+            lines.append(LINK_EXCLUDED[lang].format(shop=o.get('shop') or '', reason=LINK_REASON[why][lang]))
+    return [x for x in dict.fromkeys(lines) if x not in (said or '')]
+
+
+def with_link_lines(text: str, offers: dict, ids: list[str], public: dict, lang: str, *,
+                    unreadable_only: bool = False) -> str:
+    extra = link_lines(offers, ids, public, lang, text, unreadable_only=unreadable_only)
+    return '\n'.join([text] + extra) if text and extra else (text or '\n'.join(extra))
 
 
 class CappedBudget:

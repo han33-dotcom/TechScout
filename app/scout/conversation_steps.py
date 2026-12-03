@@ -54,7 +54,8 @@ def steps_request(turns, conversation: dict, b, latest: str | None, run_id: str,
     from app.scout.conversation_turn import _offer_title, card_rejected
     request = turns.search_request(conversation, b, latest, run_id)
     offers = conversation.get('offers') or {}
-    keep = [oid for oid, e in offers.items() if not card_rejected(b, oid, e, conversation)]
+    keep = [oid for oid, e in offers.items() if not card_rejected(b, oid, e, conversation)
+            and e.get('state') != 'buyer_link']   # the buyer's own link is never a lead (#658)
     keep.sort(key=lambda k: (offers[k].get('state') != 'current', offers[k].get('number', 0)))
     leads = []
     for oid in keep[:MAX_LEADS]:
@@ -153,6 +154,9 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
                                      run_id=public.get('run_id'))
         else:
             message = turns._message(plan, 'answer', NO_MORE_QUESTIONS[_lang(b)], [], b, run_id=public.get('run_id'))
+        # Code writes the question, so why a link the buyer sent could not be read is added here (#658).
+        from app.scout.conversation_turn import with_link_lines
+        message['text'] = with_link_lines(message['text'], {}, [], public, _lang(b), unreadable_only=True)
         return turns._output(b, [message], copy.deepcopy(conversation.get('offers') or {}), spend, True, requests,
                              plan.reading, run=public)
     offers, shown = merge_offers(conversation.get('offers') or {}, public, b, stream.stamp(), stream.reserved)
@@ -180,5 +184,10 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
         # and how to include used ones, as the table's answer does (#592 F4); used stays closed.
         used = REPLIES['used_unknown'][_lang(b)]
         text = f'{text}\n\n{used}' if text else used
-    message = turns._message(plan, 'options' if shown else 'answer', text, shown, b, run_id=public.get('run_id'))
+    # The buyer's own link: its card apart (never an option or a pick) and why it was left out or not read (#658).
+    from app.scout.conversation_turn import buyer_link_cards, with_link_lines
+    links = buyer_link_cards(offers, public, plan.text)
+    text = with_link_lines(text, offers, links, public, _lang(b))
+    message = turns._message(plan, 'options' if shown else 'answer', text, shown + links, b,
+                             run_id=public.get('run_id'))
     return turns._output(b, [message], offers, spend, True, requests, plan.reading, run=public)
