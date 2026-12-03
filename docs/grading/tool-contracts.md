@@ -340,6 +340,33 @@ If the runner raises, the run ends with `status: "error"` and a fixed message: "
 (<ExceptionType>). Check the worker setup." The buyer never sees the exception's text. A model failure is not an
 exception: it ends in the honest fallback answer described above, with `status: "done"`.
 
+## Conversation search: the reader and the conversation API
+
+Built and merged behind `TECHSCOUT_CONVERSATION` (off on the hosted demo until
+[#593](https://github.com/han33-dotcom/TechScout/issues/593)). The full API contract (endpoints, errors, state, events,
+limits) is in [scout-demo-api.md](../scout-demo-api.md#conversation-api-behind-techscout_conversation); this section
+gives the two contracts the agent side depends on. The table checks above do not cover them; their own tests do.
+
+**The reader** (`app/scout/conversation_reader.py`) is a model call with a strict, flat JSON schema, made once per
+typed buyer message (clicks skip it).
+
+| | Contract |
+| --- | --- |
+| Input | The list without its quotes (with only the newest 12 rejections), the one pending question and the change it proposes, at most 12 cards on screen (id, number, title cut to 120 characters, price and condition as last shown), the last 6 messages (600 characters each) and the new message (1,500 characters). Never page text. At most 51,000 bytes. |
+| Output | `intent` (one of `need`, `reply`, `show_options`, `feedback`, `ask_offers`, `choose`, `acknowledge`, `out_of_scope`, `unclear`), `references` (ids of cards on screen), at most 12 proposed `changes` (field, operation `set`, `add`, `remove` or `replace`, value, the buyer's quote of at most 300 characters, and for a rejection the card or the words with scope `listing`, `model` or `brand`), `question` (`max_usd`, `currency`, `reference` or none; code writes the words) and `language` (`en`, `ar`, `arabizi`). |
+| Limits | Low reasoning effort, 1,200 output tokens, 20 s, reserved in the shared ledger. One retry on a transient status (timeout, rate limit, provider down, a reply cut short or off the schema); never after `budget_denied`, `insufficient_credits` or another permanent status. |
+| What code does with it | Each change counts only with a quote from this message whose numbers are all in the quote; references must be cards on screen; a looser change is only asked; a yes counts only for the pending question. A failed or invalid read changes nothing. |
+| Tests | `tests/test_scout_conversation_reader.py` (schema, limits, retries, code checks), `tests/test_scout_conversation.py` (the rules on the list) |
+
+**Turns** (`ScoutTurns` in `app/scout/conversation_turn.py`) are the API's turn runner. `prepare(conversation, turn)`
+runs in the quick lane: it reads a typed message or applies a click, may re-read up to 3 shown cards, never searches,
+and returns a plan with its lane (`quick` or `search`). `run(emit, cancelled)` returns the turn's output: the new list,
+Scout's messages, the cards by id, the spend as Decimal text, whether it searched and its shop requests. The API checks
+that output before anything is saved (a list that fails validation, an unknown message kind, a card id not of the form
+`o<n>`, money that is not plain Decimal text, `NaN`: the whole output is refused). `emit` sends the events
+`progress`, `offer` and `drop`; `cancelled()` turns true after Stop. Tests: `tests/test_scout_conversation_api.py`,
+`tests/test_scout_conversation_turn.py`, `tests/test_scout_conversation_cards.py`.
+
 ## State and memory scope
 
 | Scope | What | Where | Ends |
@@ -351,10 +378,13 @@ exception: it ends in the honest fallback answer described above, with `status: 
 | | Model spend: each call reserved, dispatched and settled as a `buyer` job | Shared ledger (durable), summed in `RunResult.spend` (`settled_usd`, `uncertain_usd`) | The ledger keeps it. The agent never reads it back. |
 | **Per conversation** | The clarify turn: the buyer's turns, the scout's question and the run each answer follows | `runs` dict in the demo server | When the server process stops. A new search starts a new conversation. |
 | | What the scout reads from a conversation: only the buyer's own turns, joined (`buyer_text`). The question stays out, so its words ("used", "Pro Max") are never taken as the buyer's. | The request of the follow-up run | That run. The follow-up is a new run with new evidence. Nothing observed in the first run is reused. |
+| **Per conversation** (conversation search, when switched on) | The buyer's list with the turn and quote behind each field; the messages; the cards shown with the time each was read; counters (messages, searches, shop requests, settled and uncertain spend); the write key's SHA-256; the last 20 client ids | One JSON file in `var/scout-conversations/`, replaced atomically with a version check | 30 days after its last change. Cards and prices in it are leads: a later turn reads a card's page again before showing it. |
+| | The running turn's events (progress, cards, drops), the lanes and the search started with the budget question | The API's memory | The end of the turn, or a restart (the turn is then marked interrupted) |
+| **Per day** (conversation search) | The page's spend for the UTC day, settled plus uncertain | `var/scout-conversations/day-spend.json` | The next UTC day |
 | **Per process** | A shop's 10-minute rest after two refused "slow down" episodes | `web._SLOWED` | 10 minutes, or the end of the process |
 | | Prepared catalogue indexes and word weights | `catalog._INDEXES`, the demo server's `state['weights']` | When a file changes (reloaded on a new mtime), or the end of the process |
 | **Per day** | The catalogue snapshot: one file per shop, fresh for 36 h and fetched again after 20 h | `var/scout-catalog/` and the catalogue database (runs kept 7 days, pinned runs and each shop's newest snapshot kept longer) | Replaced by the next daily run. A pinned run stays in place for an evaluation lock. |
-| **Never remembered** | Prices, stock or page text from an earlier run, the model's memory of products, earlier conversations, anything about the buyer beyond the request text. No accounts, cookies, addresses or contact details. | | Saved run records (`var/scout-runs/`) are for audit and the page's "saved runs" list only. No run reads them as evidence. |
+| **Never remembered** | Prices, stock or page text from an earlier run as evidence, the model's memory of products, one conversation in another, anything about the buyer beyond what they typed. No accounts, cookies, addresses or contact details. | | Saved run records (`var/scout-runs/`) are for audit and the page's "saved runs" list only. No run reads them as evidence. |
 
 ## The interface the user sees
 
