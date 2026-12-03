@@ -10,7 +10,7 @@ from app.scout.agent import CONVERSATION_NOTE, STEPS_NOTE, RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
 from app.scout.conversation import Brief
 from app.scout.conversation_steps import NO_MORE_QUESTIONS, question_kind
-from app.scout.conversation_turn import QUESTIONS, TURNS_ENV, ScoutTurns, turn_mode
+from app.scout.conversation_turn import QUESTIONS, REPLIES, TURNS_ENV, ScoutTurns, turn_mode
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real catalogue cache (#326)
 from tests.test_scout import ALPHA, BETA, GAMMA, ScriptedProvider, claim, step, web
 from tests.test_scout_conversation_cards import OPEN, SEARCH, SONY, final, first_turn, scout
@@ -110,6 +110,28 @@ class CompareWithoutSearchTests(unittest.TestCase):
         self.assertEqual(sent['buyer_refers_to'], [1])
         self.assertEqual((sent['earlier_offers'][0]['number'], sent['earlier_offers'][0]['on_screen']), (1, True))
         self.assertTrue(all(pr.endswith(CONVERSATION_NOTE + STEPS_NOTE) for pr in provider.prompts))
+
+
+class UsedQuestionTests(unittest.TestCase):
+    def test_would_used_be_cheaper_says_it_cant_tell_in_the_run_too_and_used_stays_closed(self):
+        """Live development run of steps (V3 turn 3, 3 Dec): the run answered with new options and said nothing about
+        used. With the list new only, code adds the table's "can't tell" line (#592 F4) in the buyer's language."""
+        conv = after_first_turn()
+        self.assertEqual(Brief.from_dict(conv['brief']).condition, 'new_only')
+        used = answer('ask_offers', [])
+        p, run, *_ = steps_turn(conv, used, [step('re-open card 1', [dict(tool='open', url=URL)]),
+                                             step('done', final_=final(message='Card 1 is USD 42 at Alpha Shop.'))],
+                                'would a used one be cheaper?')
+        self.assertEqual(p.plan.kind, 'run')
+        out = run()
+        text = out['messages'][0]['text']
+        self.assertIn('USD 42', text)
+        self.assertIn(REPLIES['used_unknown']['en'], text)
+        self.assertEqual(out['brief']['condition'], 'new_only')
+        p, run, *_ = steps_turn(conv, STOCK, [step('re-open card 1', [dict(tool='open', url=URL)]),
+                                              step('done', final_=final(message='Card 1 is in stock.'))],
+                                'is the first one still in stock?')
+        self.assertNotIn(REPLIES['used_unknown']['en'], run()['messages'][0]['text'])
 
 
 class SearchWhenNeededTests(unittest.TestCase):
