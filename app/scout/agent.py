@@ -42,7 +42,7 @@ from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
                               buyer_terms, currency_amounts, hard_budget)
-from app.scout.web import SafeWeb
+from app.scout.web import FetchError, SafeWeb
 
 PROMPT_VERSION = 'scout-6'   # scout-5 (#368): buyer links; scout-6 (#412): user-message keys reordered, fixed first
 CLAIMS_WARNING = 'The model summary made claims the checked offers do not support: '
@@ -302,7 +302,7 @@ class ScoutAgent:
         gate = scope_gate.classify(request.get('text'), listed=self.scope == 'listed')
         if gate.answer_now:
             return out_of_scope_result(run_id, request, gate, lang, self.web.requests)
-        evidence = Evidence()
+        evidence = RunEvidence()
         tools = Tools(self.web, self.search, evidence, extra_hosts=self.extra_hosts)
         tools.attach_terms = self.scope != 'listed'
         shops = tools.shops
@@ -428,6 +428,9 @@ class ScoutAgent:
             turns.append(dict(entry, calls=[call_record(r) for r in results]))
             data['turns'].append(dict(turn=turn + 1, notes=step.notes, results=results))
             _shrink(data, self.data_bytes)
+        # No tool runs after the research turns. A call abandoned at a deadline (run_until) may still be running in its
+        # thread: from here it can add nothing to this run's evidence (#608 review).
+        evidence.closed = True
         if final is None and not recovery['used'] and elapsed() < self.config.final_by_s:
             if job is not None:
                 _final_phase(job)
@@ -489,10 +492,11 @@ class ScoutAgent:
         spend = _spend(model_calls)
         if job is not None:
             spend['ledger_job'] = run_id
+        # Copies, not the tools' own lists: an abandoned call still running cannot change the returned record (#608).
         return RunResult(run_id, request, status, message, final.question, offers,
-                         [c.model_dump() for c in final.offers], turns, tools.calls, model_calls,
+                         [c.model_dump() for c in final.offers], turns, list(tools.calls), model_calls,
                          self.web.requests, round(elapsed(), 1), spend, fallback, warnings,
-                         observations=snapshot(evidence, final), searches=tools.searches,
+                         observations=snapshot(evidence, final), searches=list(tools.searches),
                          catalog=catalog_record(self.search), scope=gate.public(), buyer_links=link_rows,
                          directory_candidates=directory_candidates(link_rows))
 
@@ -506,6 +510,20 @@ def call_record(r: dict) -> dict:
     res = r.get('result')
     error = res.get('error') if isinstance(res, dict) else None
     return dict(r['call'], error=error) if error else r['call']
+
+
+class RunEvidence(Evidence):
+    """A run's evidence, closed once its research turns are over (#608 review): a tool call abandoned at a deadline
+    that finishes later gets a DEADLINE error instead of adding an observation the run never showed or returns."""
+
+    def __init__(self):
+        super().__init__()
+        self.closed = False
+
+    def add(self, prefix: str, **kwargs):
+        if self.closed:
+            raise FetchError('DEADLINE', 'the run had stopped reading when this read finished')
+        return super().add(prefix, **kwargs)
 
 
 TOOL_GRACE_S = 2.0   # how long past the research deadline a turn's tools may still finish

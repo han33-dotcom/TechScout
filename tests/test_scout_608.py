@@ -382,6 +382,57 @@ class ToolDeadlineTests(unittest.TestCase):
         self.assertFalse(any(w.startswith(CLAIMS_WARNING) for w in result.warnings), result.warnings)
 
 
+class AbandonedCallTests(unittest.TestCase):
+    """Review of #608, finding 5: a search abandoned at the research deadline kept running after run() returned and
+    appended to the returned record's tool_calls and searches, and to the run's evidence."""
+
+    def test_a_late_search_changes_neither_the_returned_record_nor_the_evidence(self):
+        import json
+        import threading
+        import time
+        from app.scout import agent as agent_module
+        w = web()
+        search = ShopSearch(w, [ALPHA, BETA])
+        real, finished = search.search, threading.Event()
+
+        def slow_search(query, **kw):
+            if 'stuck' in query:
+                time.sleep(11.0)   # a slow local catalogue lookup that no deadline stops
+                try:
+                    return real('sony wh-ch520', **kw)   # its hits would be pre-opened: evidence adds
+                finally:
+                    finished.set()
+            return real(query, **kw)
+        search.search = slow_search
+        old = agent_module.TOOL_GRACE_S
+        agent_module.TOOL_GRACE_S = 0.2
+        self.addCleanup(setattr, agent_module, 'TOOL_GRACE_S', old)
+        seen = []
+        real_closed = agent_module.RunEvidence.add
+
+        def spy(ev, prefix, **kwargs):
+            seen.append(ev)
+            return real_closed(ev, prefix, **kwargs)
+        agent_module.RunEvidence.add = spy
+        self.addCleanup(setattr, agent_module.RunEvidence, 'add', real_closed)
+        fin = dict(status='no_match', request_kind='exact', message='Nothing confirmed.', offers=[], question=None,
+                   budget_max_usd=None)
+        agent = ScoutAgent(ScriptedProvider([
+            step('search', [dict(tool='search', query='stuck sony'), dict(tool='search', query='nothing here at all')]),
+            step('done', final_=fin)]), web=w, search=search, config=RunConfig(max_turns=4, research_until_s=9.0))
+        result = agent.run(dict(text='New black Sony WH-CH520', mode='delivery', destination='Batroun'))
+        self.assertEqual(result.turns[0]['calls'][0]['error'], 'DEADLINE')
+        before = json.dumps(result.public(), default=str)
+        evidence = seen[0] if seen else None
+        count = len(evidence.all()) if evidence is not None else 0
+        self.assertTrue(finished.wait(15))
+        time.sleep(0.5)   # the late search's pre-opens run and fail
+        self.assertEqual(json.dumps(result.public(), default=str), before)
+        if evidence is not None:
+            self.assertEqual(len(evidence.all()), count)
+            self.assertTrue(evidence.closed)
+
+
 class FailedReadRecordTests(unittest.TestCase):
     """#607 runs had 1 to 8 failed shop reads a run (RATE_LIMITED, ROBOTS, HTTP_4XX, RESTING), but the record's
     tool-call list holds only timings and codes in completion order, so which page failed could not be told. The
