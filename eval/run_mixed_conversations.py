@@ -318,7 +318,8 @@ def run_turns(client, service, recorder, spec: dict, label: str, *, start: int, 
         spent_before = spent_of(conv) if conv else Decimal(0)
         requests_before = conv.counters['shop_requests'] if conv else 0
         searches_before = conv.counters['searches'] if conv else 0
-        started = datetime.now(timezone.utc)
+        # Read times are stamped to the second: a read in the same second as the message counts as in the turn.
+        started = datetime.now(timezone.utc).replace(microsecond=0)
         t = time.time()
         error = None
         client_id = f'{spec["id"]}-{label}-c{n}'
