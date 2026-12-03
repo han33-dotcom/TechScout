@@ -62,8 +62,13 @@ shortens would change what the model is shown.
 The words sent are the same either way, and the first call of a run is identical to the byte. A run sent this way
 says so in its record (`messages: "append"`, and `model_calls[].messages` with each call's number of user messages);
 a run with one message has neither key. It covers every run of the loop, including the searches and multi-step runs
-of a conversation. Unset the variable to go back: nothing else changes. The saving is estimated, not measured; see
-the same write-up.
+of a conversation. Unset the variable to go back: nothing else changes.
+
+Measured on the development requests on 3 Dec (each request both ways, twice, 32 runs): 44.3% less settled spend
+with the same number of model calls, 65.0% of later calls' input read from the cache against 18.8%, the same status in
+15 of 16 pairs and no fallback or timeout either way. It is switched on for the hosted page
+([hosted demo](hosted-demo.md#appended-messages-switch-and-roll-back)) and off everywhere else. Figures, method and
+what was not measured: the follow-up section of the same write-up.
 
 **The tools** (`app/scout/tools.py`) are free direct reads:
 
