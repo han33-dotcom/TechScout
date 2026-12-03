@@ -328,9 +328,10 @@ Conversation search (checked on `main` at `35e63c5`, 3 Dec 2026):
     uncertain, never zero, which can end a conversation's money early. The OpenRouter key's real credit is not known
     here: USD 5 a day is a guard, and the ledger is the final one.
 20. **R20. With the switch on, `/api/runs` stays mounted.** The chat page doesn't call it, but a direct call (with the
-    passcode, from the page's origin) can run a search beside the conversation's search lane, outside the
-    conversation limits. It is still one search at a time on its own and booked in the ledger. Two searches at once on
-    the 2 GB server have not been measured ([#609](https://github.com/han33-dotcom/TechScout/issues/609)).
+    passcode, from the page's origin) can still run a search outside the conversation limits; it is booked in the
+    ledger. It no longer runs beside a conversation search: the two share one search slot, so each waits for the other
+    (`ConversationService.search_slot`; `OneSearchSlotTests`). The load on the 2 GB server is still for
+    [#609](https://github.com/han33-dotcom/TechScout/issues/609) to measure.
 21. **R21. A resent create returns the key.** A create with the same client id and the same words within 10 minutes
     returns that conversation and its key, so a lost reply costs nothing. The page makes a random client id per send and
     it is never shown, so whoever has it already has the browser.
