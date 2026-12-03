@@ -7,6 +7,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import time
 import unittest
 
 import httpx2
@@ -359,8 +360,8 @@ class Money(Folder):
 
     def test_plan_ceiling(self):
         self.assertEqual(gc.ceiling(Decimal(12), Decimal('14.2')), 12)
-        self.assertEqual(gc.ceiling(Decimal(12), Decimal('30.5')), Decimal('4.5'))
-        for bad in ((Decimal(5), Decimal(35)), (Decimal(0), Decimal(1)), (Decimal(5), Decimal('NaN')), (Decimal(5), Decimal(-1))):
+        self.assertEqual(gc.ceiling(Decimal(12), Decimal('45.5')), Decimal('4.5'))
+        for bad in ((Decimal(5), Decimal(50)), (Decimal(0), Decimal(1)), (Decimal(5), Decimal('NaN')), (Decimal(5), Decimal(-1))):
             with self.assertRaises(ValueError):
                 gc.ceiling(*bad)
 
@@ -379,6 +380,24 @@ class Money(Folder):
         rows, spend = self.run_all(call, '5')
         self.assertEqual((len(calls), spend.known), (8, Decimal('0.80')))
         self.assertEqual({r['decided_by'] for r in rows}, {'agreement'})
+
+    def test_holds_in_flight_are_waited_for(self):
+        # Six workers hold 0.60 at once under a ceiling of 0.25, but the real cost is 0.08 in all.
+        def call(*a):
+            time.sleep(0.01)
+            return gb.Call(marks(), 'completed', Decimal('0.01'))
+        spend = gc.Spend(Decimal('0.25'), self.tmp / 'spend.jsonl')
+        rows = gc.run(self.dossiers(4), self.graders(call), instructions='r', cache=gc.Cache(None), spend=spend, workers=6)
+        self.assertEqual({r['decided_by'] for r in rows}, {'agreement'})
+        self.assertEqual((spend.known, spend.held, spend.stopped), (Decimal('0.08'), 0, None))
+
+    def test_waiting_calls_end_when_the_money_is_gone(self):
+        spend = gc.Spend(Decimal('0.25'), self.tmp / 'spend.jsonl')
+        rows = gc.run(self.dossiers(4), self.graders(lambda *a: gb.Call(marks(), 'completed', Decimal('0.10'))),
+                      instructions='r', cache=gc.Cache(None), spend=spend, workers=6)
+        self.assertLessEqual(spend.known, Decimal('0.25'))
+        self.assertTrue(spend.stopped)
+        self.assertIn('ungraded', {r['decided_by'] for r in rows})
 
     def test_unknown_cost_counts_in_full(self):
         def broken(*a):
@@ -424,6 +443,29 @@ class Money(Folder):
         self.assertIn('from a shop in Lebanon. Delivery is not considered', text)
         self.assertNotIn('states delivery', text)
         self.assertIn('shop_in_lebanon', gl.MANUAL_FIELDS)
+
+    def test_rubric_wording_from_the_pilot(self):
+        text = ' '.join(gb.rubric_instructions(gc.RUBRIC).split())
+        self.assertIn('never `unusable`', text)
+        self.assertIn('not a wrong claim unless an opened page', text)     # the wrong-claim rule still holds
+        self.assertIn('one claim for each product and each subject', text)
+
+    def test_estimate_is_conservative(self):
+        e = gc.estimate(self.dossiers(4), 'rubric')
+        low = sum((1500 * 4 * Decimal(s['rates']['output']) / 1_000_000 * (Decimal('0.35') if g == 'tie' else 1)
+                   for g, s in gc.GRADERS.items()), Decimal(0))
+        self.assertGreater(Decimal(e['total_usd']) + Decimal('0.01'), low)
+        self.assertGreater(Decimal(e['high_usd']), Decimal(e['total_usd']))
+
+    def test_prices_bound_the_hold(self):
+        self.assertEqual(gc.GRADERS['g1']['rates']['input'], '4.00')
+        self.assertEqual(gb.GRADERS['g1']['rates']['input'], '2.00')     # the record of #309 is unchanged
+        from app.openrouter import _bound
+        for spec in gc.GRADERS.values():
+            s = gc.route_settings(spec)
+            most = (Decimal(gc.MAX_INPUT_BYTES) * Decimal(spec['rates']['input'])
+                    + gc.MAX_OUTPUT_TOKENS * Decimal(spec['rates']['output'])) / 1_000_000
+            self.assertGreaterEqual(_bound(s.routes[0].rates, s), most)
 
     def test_schema_fits_the_gateway(self):
         from app.model_provider import _schema
