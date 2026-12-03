@@ -11,7 +11,7 @@ imperfect: style, links and an assistant's own notices can give a product away.
     python -m eval.grade_compare sample   TRANSCRIPTS --evidence DIR --items FILE --out DIR
 
 ``--items`` is the #610 file, given at run time and never read before the runs end. Every paid call is reserved and
-settled in the shared ledger. ``--already-usd`` is what the runs have booked: grading stops where the plan's $50 would
+settled in the shared ledger. ``--already-usd`` is what the runs have booked: grading stops where the plan's $80 would
 be passed, or at ``--max-usd`` if lower. A restart continues from the saved grades and spending.
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ from eval import grade_links as gl  # noqa: E402
 from eval import grade_marks as gm  # noqa: E402
 
 RUBRIC = ROOT / 'acceptance' / 'scout' / 'rubric-comparison.md'
-PLAN_USD = Decimal(50)
+PLAN_USD = Decimal(80)
 # The routes of #309. Rates are USD per million tokens at each pinned provider, read from OpenRouter's endpoint list on
 # 3 Dec 2026: Gemini costs twice what it did on 29 Nov.
 GRADERS = {**gb.GRADERS, 'g1': dict(gb.GRADERS['g1'], rates=dict(input='4.00', cached='0.20', cache_write='0.375',
