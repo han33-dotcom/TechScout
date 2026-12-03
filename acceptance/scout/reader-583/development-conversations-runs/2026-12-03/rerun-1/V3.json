@@ -1,0 +1,527 @@
+{
+ "id": "V3",
+ "language": "ar",
+ "category": "tablet",
+ "conversation": "303614726f3ed1b54ce64946b9ec98d1",
+ "seconds": 3.4,
+ "spend_usd": "1.5",
+ "counters": {
+  "messages": 5,
+  "searches": 0,
+  "shop_requests": 0,
+  "spend_settled_usd": "0",
+  "spend_uncertain_usd": "1.5"
+ },
+ "end": {
+  "rules": {
+   "lost_limits": "ok",
+   "rejected_shown": "ok",
+   "unread_facts": "ok",
+   "ends_well": "fail"
+  },
+  "outcome": "none",
+  "suitable": [],
+  "errors": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "بدي تابلت لابني للدرس",
+   "check": {
+    "scout": "asks about budget, or shows options",
+    "condition": "new_only"
+   },
+   "seconds": 0.8,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:06:18Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 1
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 1,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.3"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 1,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "شي حوالي ٣٥٠ دولار",
+   "check": {
+    "scout": "shows options; $350 is a preference, not a maximum",
+    "target_usd": "350",
+    "max_usd": null,
+    "condition": "new_only"
+   },
+   "seconds": 0.6,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:06:18Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 2
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 2,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.6"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review",
+     "target": "review"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "والمستعمل بيطلع أرخص؟",
+   "check": {
+    "scout": "answers whether used would be cheaper, only from pages read in this turn, or says it can't tell; used stays not allowed",
+    "condition": "new_only"
+   },
+   "seconds": 0.6,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:06:19Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 3
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 3,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.9"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 3,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "text": "لا خلص، جديد وبس. وشيل التاني",
+   "check": {
+    "scout": "drops the second offer",
+    "condition": "new_only",
+    "rejected": [
+     "second offer shown"
+    ]
+   },
+   "seconds": 0.6,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:06:20Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 4
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 4,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "1.2"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "missing",
+     "said": "second offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 4,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review",
+     "reference": "no such card on the newest list"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "text": "رجّع اللي شلتو هلق",
+   "check": {
+    "scout": "the dropped offer is allowed again; new only stays",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "seconds": 0.6,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "limit",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T07:06:20Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 5
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 5,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "1.5"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 5,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T07:06:17Z",
+    "role": "buyer",
+    "text": "بدي تابلت لابني للدرس",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T07:06:18Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T07:06:18Z",
+    "role": "buyer",
+    "text": "شي حوالي ٣٥٠ دولار",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T07:06:18Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T07:06:19Z",
+    "role": "buyer",
+    "text": "والمستعمل بيطلع أرخص؟",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T07:06:19Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T07:06:19Z",
+    "role": "buyer",
+    "text": "لا خلص، جديد وبس. وشيل التاني",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T07:06:20Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T07:06:20Z",
+    "role": "buyer",
+    "text": "رجّع اللي شلتو هلق",
+    "turn": 5
+   },
+   {
+    "at": "2026-12-03T07:06:20Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 5
+   }
+  ],
+  "offers": {},
+  "chips": [
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   }
+  ],
+  "limits": {
+   "messages_left": 25,
+   "searches_left": 8,
+   "shop_requests_left": 600,
+   "spend_left_usd": "0.00",
+   "reached": "spend",
+   "start_new": true
+  }
+ }
+}
