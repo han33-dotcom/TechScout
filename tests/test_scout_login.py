@@ -83,7 +83,7 @@ class PageTests(LoginCase):
         self.assertEqual(r.status_code, 401)
         self.assertIn('role="alert">That passcode isn&#x27;t right. Try again.', r.text)
         self.assertIn('aria-invalid="true"', r.text)
-        self.assertIn('<label class="sr" for="p">Passcode</label>', r.text)
+        self.assertIn('<label for="p">Passcode</label>', r.text)
         self.assertNotIn('value=', r.text)   # what was typed never comes back
         self.assertIn('Enter the passcode.', self.sign_in(self.client(), '').text)
 

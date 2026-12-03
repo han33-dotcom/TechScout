@@ -14,7 +14,7 @@ gets the login page and everything else gets ``401`` JSON.
   return to the console, a link in a message). The first answer is then a page that opens the same address again from
   this site, with the cookie. The second request is same-origin, so this cannot repeat.
 
-The look of the page is Hasan's to decide; it is all in ``PAGE``.
+The look is all in ``PAGE``; Hasan chose it on 3 Dec 2026.
 """
 from __future__ import annotations
 
@@ -59,25 +59,25 @@ PAGE = """<!doctype html>
 *,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;min-height:100%}body{display:flex;min-height:100vh;min-height:100dvh;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text)}
 button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-main{width:min(100%,560px);margin:auto;padding:26px;text-align:center}
-.logo{display:block;width:54px;height:54px;margin:0 auto 16px;border-radius:16px;background:#315ef5;box-shadow:0 8px 24px #315ef52b}
-h1{margin:0;font-size:clamp(28px,5vw,36px);font-weight:680;letter-spacing:-1.2px;line-height:1.16}
-.sub{margin:8px 0 26px;color:var(--muted);font-size:15px}
-.row{display:flex;align-items:center;gap:6px;padding:8px 9px 8px 4px;border:1px solid var(--border);border-radius:17px;background:var(--surface);box-shadow:0 4px 16px #00000006}
-.row:focus-within{border-color:var(--blue)}.row.bad{border-color:var(--error-border)}
-input{flex:1;min-width:0;height:44px;padding:0 13px;border:0;background:transparent;font-size:16px;outline:none}
-#eye{height:40px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:13px;font-weight:600}
-.send{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#315ef5;color:#fff}.send:hover{background:#254bd1}.send svg{width:20px;height:20px}
-.err{min-height:22px;margin:7px 0 0;padding-inline-start:17px;text-align:start;color:var(--error);font-size:13.5px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-</style><script>""" + SCRIPT + """</script></head><body><main>
+main{width:min(100%,400px);margin:auto;padding:16px 0}
+.card{margin:0 16px;padding:34px 32px 28px;border:1px solid var(--border);border-radius:22px;background:var(--surface);box-shadow:0 14px 44px #1619230f}
+.logo{display:block;width:54px;height:54px;margin:0 auto 12px;border-radius:16px;background:#315ef5;box-shadow:0 8px 24px #315ef52b}
+h1{margin:0 0 26px;text-align:center;font-size:24px;font-weight:750;letter-spacing:-1px;line-height:1.5}h1 span{color:var(--blue)}
+label{display:block;margin-bottom:7px;font-weight:600}
+.field{position:relative}
+input{width:100%;height:48px;padding:0 70px 0 15px;border:1px solid var(--border);border-radius:13px;background:var(--bg);font-size:16px;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315ef526}input[aria-invalid=true]{border-color:var(--error-border)}
+#eye{position:absolute;right:4px;top:4px;height:40px;padding:0 11px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:13px;font-weight:600}
+.err{min-height:22px;margin:7px 0 0;color:var(--error);font-size:13.5px}
+.go{width:100%;height:48px;margin-top:8px;border:0;border-radius:13px;background:#315ef5;color:#fff;font-weight:650;font-size:15px}.go:hover{background:#254bd1}
+@media(max-width:480px){.card{padding:30px 22px 24px}}
+</style><script>""" + SCRIPT + """</script></head><body><main><div class="card">
 <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="white" stroke-width="2" opacity=".5"/><path d="M32 8V16 M32 48V56 M8 32H16 M48 32H56" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="M20 34L44 19L35 43L29 35Z" fill="white"/></svg>
-<h1>Find better tech.</h1><p class="sub">Enter the passcode to start.</p>
-<form method="post" action="/login"><div class="row{{bad}}"><label class="sr" for="p">Passcode</label>
-<input id="p" name="passcode" type="password" autocomplete="current-password" maxlength="500" placeholder="Passcode" required autofocus aria-describedby="e"{{invalid}}>
-<button id="eye" type="button" aria-label="Show passcode" hidden>Show</button>
-<button class="send" aria-label="Continue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-<p class="err" id="e" role="alert">{{error}}</p></form></main></body></html>"""
+<h1>techscout<span>.</span></h1>
+<form method="post" action="/login"><label for="p">Passcode</label><div class="field">
+<input id="p" name="passcode" type="password" autocomplete="current-password" maxlength="500" required autofocus aria-describedby="e"{{invalid}}>
+<button id="eye" type="button" aria-label="Show passcode" hidden>Show</button></div>
+<p class="err" id="e" role="alert">{{error}}</p><button class="go">Continue</button></form></div></main></body></html>"""
 
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; "
        "script-src 'sha256-" + base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode() + "'")
@@ -91,8 +91,7 @@ def _harden(response: Response) -> Response:
 
 
 def login_page(error: str = '', status: int = 401) -> HTMLResponse:
-    text = PAGE.replace('{{bad}}', ' bad' if error else '').replace(
-        '{{invalid}}', ' aria-invalid="true"' if error else '').replace('{{error}}', html.escape(error))
+    text = PAGE.replace('{{invalid}}', ' aria-invalid="true"' if error else '').replace('{{error}}', html.escape(error))
     return _harden(HTMLResponse(text, status_code=status))
 
 
