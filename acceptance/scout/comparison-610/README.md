@@ -284,3 +284,12 @@ SHA-256 are unchanged. Reason: the runs must need no manual work.
 7. The same reader, timing and steps apply to Scout and the control.
 
 This favours no arm by design: Scout only offers shops our reader can read, and the old wording would have counted unreadable shops against the others.
+
+## Amendment 5, before any Scout or control run
+
+3 Dec 2026, approved by Hasan in the orchestrator session and posted on #610, before any Scout or control run and before any
+grading. Items and SHA-256 are unchanged.
+
+- **The metered stop rises from $50 to $80** (Scout, the control and the graders). The control's one paid check cost $0.18 a
+  message, about double the earlier guess; the likely total is about $51 (high $80; estimates only). Nothing is cut and the
+  drop order is unchanged. This approves no paid run.
