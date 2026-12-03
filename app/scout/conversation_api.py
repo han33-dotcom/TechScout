@@ -112,6 +112,93 @@ SHOPS_USED = 'This conversation has read as many shop pages as it may. Start a n
 MONEY_USED = 'This conversation has reached its spending limit. Start a new conversation to keep looking.'
 DAY_USED = "The page has reached today's spending limit. Please come back tomorrow (UTC)."
 NOT_AVAILABLE = 'Conversations are not available yet. Use the search box on the page for now.'
+MESSAGES_USED = f'This conversation has reached its {MAX_MESSAGES} messages. Start a new one.'
+BUSY = 'Scout is busy with other buyers. Try again in a minute.'
+OTHER_TURN = 'Another turn of this conversation is still running.'
+CHANGED = 'This conversation changed since you read it.'
+ONLY_STARTER = 'Only the browser that started this conversation can continue it.'
+ONLY_STARTER_STOP = 'Only the browser that started this conversation can stop it.'
+NOT_RUNNING = 'That turn is not running.'
+UNREADABLE = "This conversation couldn't be read."
+UNKNOWN = 'unknown conversation'
+TYPE_MESSAGE = 'Type a message.'
+BAD_CHARACTERS = 'The message has characters that cannot be read.'
+TEXT_OR_ACTION = 'Send either text or an action.'
+QUESTION_CLOSED = 'That question is no longer open.'
+NOT_UNDOABLE = "That change can't be undone any more."
+INVALID_ACTION = 'invalid action'
+
+# The same notices in the conversation's language (#658, Hasan's go/no-go: they were English only in Arabic
+# conversations), keyed by the English text. Each keeps the English meaning exactly; Arabizi is Lebanese Arabic in Latin
+# letters, as the rest of the conversation writes it. A text not listed here (an internal error) stays as it is.
+NOTICES = {
+    READER_FAILED: ('ما قدرت إقرا رسالتك هلق. جرّب مرة تانية.', 'Ma 2deret e2ra risaltak halla2. Jarreb kamen marra.'),
+    QUICK_FAILED: ('ما قدرت كمّل هيدا هلق. جرّب مرة تانية.', 'Ma 2deret kammel hayda halla2. Jarreb kamen marra.'),
+    SEARCH_FAILED: ('ما قدر البحث يخلص هلق. جرّب مرة تانية.', 'El ba7es ma 2eder yekhlas halla2. Jarreb kamen marra.'),
+    STOPPED: ('وقّفت. ما رح إقرا شي تاني لهالرسالة.', 'Wa22aft. Ma ra7 e2ra shi tene la hal risale.'),
+    NOT_SAVED: ('ما قدرت إحفظ هالمحادثة عالسيرفر، فما فيك تزيد عليها شي. ابدأ محادثة جديدة.',
+                "Ma 2deret e7faz hal mo7adase 3al server, fa ma fik tzid 3layha shi. Ballesh mo7adase jdide."),
+    DISK_REFUSED: ('ما قدرت إحفظ رسالتك عالسيرفر، فما اشتغل شي وما انحسب عليك شي. جرّب بعد شوي.',
+                   "Ma 2deret e7faz risaltak 3al server, fa ma eshtaghal shi w ma n7asab 3leik shi. Jarreb ba3d shway."),
+    SEARCHES_USED: (f'هالمحادثة استعملت عمليات البحث الـ{MAX_SEARCHES} تبعها. بعدك فيك تسأل عن العروض اللي قدامك، أو ابدأ '
+                    'محادثة جديدة لتدوّر من جديد.',
+                    f'Hal mo7adase esta3malet el {MAX_SEARCHES} ba7sat taba3a. Ba3dak fik tes2al 3an el 3orod li 2eddemak, '
+                    'aw ballesh mo7adase jdide la tdawwer men jdid.'),
+    SHOPS_USED: ('هالمحادثة قرأت أكتر عدد مسموح من صفحات المحلات. ابدأ محادثة جديدة لتكمّل تدوير.',
+                 'Hal mo7adase 2aret aktar 3adad masmou7 men safahat el ma7alet. Ballesh mo7adase jdide la tkammel '
+                 'tdawwer.'),
+    MONEY_USED: ('هالمحادثة وصلت لحدّ المصروف تبعها. ابدأ محادثة جديدة لتكمّل تدوير.',
+                 'Hal mo7adase wesslet la 7add el masrouf taba3a. Ballesh mo7adase jdide la tkammel tdawwer.'),
+    DAY_USED: ('الصفحة وصلت لحدّ مصروف اليوم. ارجع بكرا من فضلك (بتوقيت UTC).',
+               'El page wesslet la 7add masrouf el yom. Rja3 bokra please (bi tawi2it UTC).'),
+    NOT_AVAILABLE: ('المحادثات مش متوفرة بعد. استعمل خانة البحث عالصفحة هلق.',
+                    'El mo7adasat mesh mitwaffra ba3d. Esta3mel khanet el ba7es 3al page halla2.'),
+    MESSAGES_USED: (f'هالمحادثة وصلت لـ{MAX_MESSAGES} رسالة، الحد تبعها. ابدأ وحدة جديدة.',
+                    f'Hal mo7adase wesslet la {MAX_MESSAGES} risale, el 7add taba3a. Ballesh wa7de jdide.'),
+    BUSY: ('Scout مشغول مع زباين تانيين. جرّب بعد دقيقة.', 'Scout machghoul ma3 zabeyen tenyin. Jarreb ba3d d2i2a.'),
+    OTHER_TURN: ('في دور تاني من هالمحادثة بعدو شغّال.', 'Fi dor tene men hal mo7adase ba3do chaghghal.'),
+    CHANGED: ('هالمحادثة تغيّرت من وقت ما قريتها.', 'Hal mo7adase tghayyaret men wa2t ma 2reta.'),
+    ONLY_STARTER: ('بس المتصفح اللي بلّش هالمحادثة فيه يكمّلها.', 'Bas el browser li ballash hal mo7adase fi ykammela.'),
+    ONLY_STARTER_STOP: ('بس المتصفح اللي بلّش هالمحادثة فيه يوقّفها.',
+                        'Bas el browser li ballash hal mo7adase fi ywa22ifa.'),
+    NOT_RUNNING: ('هيدا الدور مش شغّال.', 'Hayda el dor mesh chaghghal.'),
+    UNREADABLE: ('ما قدرت إقرا هالمحادثة.', 'Ma 2deret e2ra hal mo7adase.'),
+    UNKNOWN: ('محادثة مش معروفة.', 'Mo7adase mesh ma3roufe.'),
+    TYPE_MESSAGE: ('اكتب رسالة.', 'Ktob risale.'),
+    BAD_CHARACTERS: ('بالرسالة أحرف ما بتنقرا.', 'Fi bel risale a7ruf ma btin2ara.'),
+    TEXT_OR_ACTION: ('ابعت يا نص يا كبسة، وحدة منهن بس.', 'Ba3at ya nass ya kabse, wa7de menon bas.'),
+    QUESTION_CLOSED: ('هالسؤال ما عاد مفتوح.', 'Hal so2al ma 3ad maftou7.'),
+    NOT_UNDOABLE: ('ما عاد فيني رجّع هالتغيير.', "Ma 3ad fiye rajje3 hal taghyir."),
+    INVALID_ACTION: ('كبسة مش صالحة.', 'Kabse mesh sal7a.'),
+}
+
+
+def say(text: str | None, lang: str | None) -> str | None:
+    """A notice or refusal of this module in the conversation's language ('en', 'ar' or 'arabizi')."""
+    words = NOTICES.get(text) if isinstance(text, str) else None
+    if words is None or lang not in ('ar', 'arabizi'):
+        return text
+    return words[0] if lang == 'ar' else words[1]
+
+
+def conversation_language(conv: 'Conversation | dict | None', text: str | None = None) -> str:
+    """The language of a conversation's notices: its list's language, carried through the buyer's new message when there
+    is one (a buyer who switches to Arabic gets the refusal in Arabic)."""
+    brief = (conv.get('brief_done') or conv.get('brief') if isinstance(conv, dict)
+             else (getattr(conv, 'brief_done', None) or getattr(conv, 'brief', None))) or {}
+    lang = brief.get('language') if isinstance(brief, dict) else None
+    if (text is None or not str(text).strip()) and lang in (None, 'en') and conv is not None:
+        # No new words (a click, Stop): the buyer's last typed message, for a list no turn has finished yet.
+        messages = conv.get('messages') if isinstance(conv, dict) else getattr(conv, 'messages', None)
+        text = next((m.get('text') for m in reversed(messages or []) if isinstance(m, dict)
+                     and m.get('role') == 'buyer' and m.get('text')), None)
+    if isinstance(text, str) and text.strip():
+        from app.scout.conversation import carry_language
+        try:
+            lang = carry_language(lang if conv is not None else None, text)
+        except Exception:  # noqa: BLE001 - a language guess must never fail a turn
+            pass
+    return lang if lang in ('en', 'ar', 'arabizi') else 'en'
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -161,15 +248,15 @@ class NullRunner:
         lane = 'quick'
         spend_usd = '0'
 
-        def __init__(self, brief: dict):
-            self.brief = brief
+        def __init__(self, brief: dict, lang: str = 'en'):
+            self.brief, self.lang = brief, lang
 
         def run(self, emit, cancelled):
-            return dict(brief=self.brief, messages=[dict(role='scout', kind='notice', text=NOT_AVAILABLE)],
+            return dict(brief=self.brief, messages=[dict(role='scout', kind='notice', text=say(NOT_AVAILABLE, self.lang))],
                         offers={}, spend_usd='0', searched=False, shop_requests=0, notice=None)
 
     def prepare(self, conversation: dict, turn: dict):
-        return self._Prepared(conversation['brief'])
+        return self._Prepared(conversation['brief'], conversation_language(conversation, turn.get('text')))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -336,6 +423,11 @@ class _Refused(Exception):
         super().__init__(detail)
         self.status, self.detail, self.extra = status, detail, extra
 
+    def said(self, lang: str) -> '_Refused':
+        """The refusal in the conversation's language (#658)."""
+        self.detail = say(self.detail, lang)
+        return self
+
 
 # --------------------------------------------------------------------------------------------------------------------
 # The service
@@ -483,8 +575,8 @@ class ConversationService:
             background = None if bg is None or bg.consumed or bg.dropped else dict(turn=bg.turn, state=bg.state)
         return dict(id=conv.id, version=conv.version, status=status, can_write=conv.can_write(key), turn=conv.turn,
                     messages=conv.messages, chips=chips, offers=conv.offers,
-                    progress=dict(kind=kind, queue=queue, events=new, last=last), limits=limits, error=error,
-                    background=background)
+                    progress=dict(kind=kind, queue=queue, events=new, last=last), limits=limits,
+                    error=say(error, conversation_language(conv)), background=background)
 
     def _position(self, turn: _Turn) -> int:
         for q in (self._search, self._quick):
@@ -498,6 +590,12 @@ class ConversationService:
 
     # -- accepting a turn -------------------------------------------------------------------------------------------
     def create(self, text: str, client_id: str) -> dict:
+        try:
+            return self._create(text, client_id)
+        except _Refused as r:
+            raise r.said(conversation_language(None, text)) from None
+
+    def _create(self, text: str, client_id: str) -> dict:
         text = _clean_text(text)
         with self._lock:
             seen = self._created.get(client_id)
@@ -519,6 +617,17 @@ class ConversationService:
             return dict(conversation=conv.id, key=key, turn=1)
 
     def message(self, cid: str, key: str | None, body: MessageBody) -> dict:
+        lang = 'en'
+        try:
+            try:
+                lang = conversation_language(self.store.get(cid), body.text)
+            except Exception:  # noqa: BLE001 - _message refuses an unreadable conversation itself
+                pass
+            return self._message(cid, key, body)
+        except _Refused as r:
+            raise r.said(lang) from None
+
+    def _message(self, cid: str, key: str | None, body: MessageBody) -> dict:
         if (body.text is None) == (body.action is None):
             raise _Refused(422, 'Send either text or an action.')
         conv = self._load(cid)
@@ -596,6 +705,16 @@ class ConversationService:
 
     # -- stop ---------------------------------------------------------------------------------------------------------
     def stop(self, cid: str, key: str | None, n: int) -> dict:
+        try:
+            return self._stop(cid, key, n)
+        except _Refused as r:
+            try:
+                lang = conversation_language(self.store.get(cid))
+            except Exception:  # noqa: BLE001
+                lang = 'en'
+            raise r.said(lang) from None
+
+    def _stop(self, cid: str, key: str | None, n: int) -> dict:
         conv = self._load(cid)
         if not conv.can_write(key):
             raise _Refused(403, 'Only the browser that started this conversation can stop it.')
@@ -855,19 +974,21 @@ class ConversationService:
             started: list[_Background] = []
 
             def change(c: Conversation):
+                lang = conversation_language(c, turn.text)   # the API's own notices in the buyer's language (#658)
                 if output is not None:
                     c.brief = output['brief']
                     c.brief_done = output['brief']
                     for m in output['messages']:
                         c.messages.append(dict(m, turn=turn.n, role='scout', at=now))
                     if output['notice']:
-                        c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=output['notice'], at=now))
+                        c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=say(output['notice'], lang),
+                                           at=now))
                     c.offers.update(output['offers'])
                     c.counters['searches'] += 1 if output['searched'] else 0
                     c.counters['shop_requests'] += output['shop_requests']
                 else:
                     c.brief = dict(c.brief_done)
-                    c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=notice, at=now))
+                    c.messages.append(dict(turn=turn.n, role='scout', kind='notice', text=say(notice, lang), at=now))
                     # Shop pages read while preparing (a re-check, #587 task 4.2) count even when the turn ends here
                     # (a refused search, Stop, a failure); with an output they are in its shop_requests.
                     c.counters['shop_requests'] += _prepared_requests(turn.prepared)
