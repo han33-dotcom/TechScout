@@ -196,3 +196,13 @@ What the re-runs found that the first runs did not:
 | **Total** | **1.019** | **0** |
 
 The cap was USD 2.00; the final runs counted the first re-run's 0.78 plus 0.29 for the stopped runner against it.
+
+## After the review of the #608 fixes
+
+An adversarial review of the #608 fixes confirmed four findings, fixed in 7e0685c, 37d9e74, 5d3198c and be92770 (each
+with a test in `tests/test_scout_608.py`): an impossible answer exempts only product-line figures, never sentences about
+the shown offers; a "(New)" tag counts only at the end of the listing title or as the variant's own option, never from
+the description, denied or after a part name; "at least N GB" is met only by the item's own capacity of the same kind;
+a call abandoned at the deadline cannot change the returned record. The re-run results above were measured before
+these fixes and no paid run was made after them; fix 2 narrows the "(New)" rule those runs used.
+
