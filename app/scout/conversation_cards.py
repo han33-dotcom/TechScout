@@ -63,11 +63,18 @@ class CardStream:
             self.kept[oid] = copy.deepcopy(entry)
             self._send(oid, entry)
 
-    def finish(self, offers: dict, shown: list[str], public: dict | None, *, asking: bool = False) -> None:
+    def finish(self, offers: dict, shown: list[str], public: dict | None, *, asking: bool = False,
+               kept: dict | None = None) -> None:
         """The turn's final cards: first a drop for each card sent that is not shown now, then each shown card that is
-        new or changed."""
+        new or changed. ``kept``: the saved cards when the turn keeps the list as it was (a question, a failure). A card
+        sent during the run that the saved list still holds as current is sent again as saved, never dropped, so the
+        page and the saved turn agree (review of #624)."""
         with self._lock:
             for oid in list(self.sent):
+                saved = (kept or {}).get(oid)
+                if oid not in shown and isinstance(saved, dict) and saved.get('state') == 'current':
+                    self._send(oid, saved)
+                    continue
                 if oid not in shown:
                     reason = 'asking' if asking else self._reason(oid, offers, public or {})
                     del self.sent[oid]

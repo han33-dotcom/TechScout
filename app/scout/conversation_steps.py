@@ -142,7 +142,7 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
     spend = plan.spend + search_spend(public, cap)
     requests = plan.shop_requests + int(public.get('retailer_requests') or 0)
     if public.get('status') == 'clarify':
-        stream.finish({}, [], public, asking=True)
+        stream.finish({}, [], public, asking=True, kept=conversation.get('offers') or {})
         if b.questions_asked < MAX_QUESTIONS and b.pending is None:
             ask(b, question_kind(public.get('question'), b), plan.turn)
             message = turns._message(plan, 'question', question_text(b, conversation), [], b,

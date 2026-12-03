@@ -245,5 +245,25 @@ class RejectedAndHostileTests(unittest.TestCase):
         self.assertEqual(provider.seen[0]['request']['conversation']['latest_message'], text)   # data only
 
 
+class EventsAgreeWithSavedTests(unittest.TestCase):
+    """Review of #624: when a run re-checks a shown card and then asks, the page's events and the saved turn agree."""
+
+    def test_a_card_rechecked_then_asked_about_is_never_dropped_while_saved_as_current(self):
+        from tests.test_scout_conversation_cards import final
+        conv = after_first_turn()
+        before = conv['offers']['o1']
+        _, run, events, _, _ = steps_turn(conv, STOCK, [
+            step('re-open', [dict(tool='open', url=URL)]),
+            step('ask', final_=final(status='clarify', kind='exact', question='budget'))],
+            'is the first one still in stock?')
+        out = run()
+        self.assertEqual((out['offers']['o1']['state'], out['offers']['o1']), ('current', before))
+        dropped = {e['id'] for e in events if e['type'] == 'drop'}
+        current = {k for k, v in out['offers'].items() if v.get('state') == 'current'}
+        self.assertEqual(dropped & current, set())
+        offers = [e for e in events if e['type'] == 'offer']
+        self.assertEqual(offers[-1]['entry'], out['offers']['o1'])   # the page ends on the saved card
+
+
 if __name__ == '__main__':
     unittest.main()

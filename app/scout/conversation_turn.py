@@ -831,7 +831,7 @@ class ScoutTurns:
         try:
             result = runner.run(request)
         except Exception:  # noqa: BLE001 - the buyer sees a fixed message; the list is kept
-            stream.finish({}, [], None)
+            stream.finish({}, [], None, kept=conversation.get('offers') or {})
             # What the failed search spent is unknown: it counts at its whole allowance, never as zero.
             return self._output(b, [self._message(plan, 'notice', REPLIES['search_failed'][lang], [], b)],
                                 copy.deepcopy(conversation.get('offers') or {}), plan.spend + cap, True,
