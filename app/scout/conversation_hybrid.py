@@ -1,5 +1,6 @@
-"""Hybrid routing of a later typed message (#585, design revision row 1: "AI for judgment, code for simple reactions"),
-selected by ``TECHSCOUT_CONVERSATION_TURNS=hybrid``.
+"""Hybrid routing of a later typed message (#585, design revision row 1: "AI for judgment, code for simple reactions"):
+the default since 3 Dec 2026 (``TECHSCOUT_CONVERSATION_TURNS`` unset or ``hybrid``), chosen by the pre-registered mixed
+development conversations (`acceptance/scout/reader-583/development-mixed`).
 
 ``steps`` sends every question about shown cards to the multi-step run (``conversation_steps``), which makes a simple
 question ("which is cheaper?") take 35-83 s where code answers it in about 10 s from a re-read with no model call

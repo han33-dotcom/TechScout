@@ -51,19 +51,19 @@ TIERS_SHOWN = ('best', 'alternative')
 SEARCH_CAP_USD = Decimal('1.00')
 MAX_EARLIER_LEADS = 12
 QUICK, SEARCH = 'quick', 'search'
-# Which path a typed message takes (#585, design revision row 1). 'steps' (the default since 3 Dec 2026, after the six
-# live development conversations: acceptance/scout/reader-583/development-conversations-runs/2026-12-03-steps) adds the
-# multi-step run (``conversation_steps``): a typed message the table would answer with a search, or a question about
-# shown offers, gets one tool-loop run that may re-check, compare, search or ask. 'table' is the one-step decision table
-# of design section 1, the fallback; 'run' is the table plus the spare-first re-check (revision row 7): a reaction the
-# table would answer with a new search first re-checks the spare offers the searches already opened. 'hybrid'
-# (``conversation_hybrid``) is 'steps' except that a question about shown cards that code's answer fully covers is
-# answered by code (about 10 s, no model call), and a reaction with a new request goes to the run, not the spare-first
-# refine. Set by TECHSCOUT_CONVERSATION_TURNS; unset or any other value is the default.
+# Which path a typed message takes (#585, design revision row 1). 'hybrid' (``conversation_hybrid``, the default since
+# 3 Dec 2026, after the pre-registered mixed development conversations:
+# acceptance/scout/reader-583/development-mixed) answers a question about shown cards that code's answer fully covers in
+# code (about 10 s, no model call) and gives every other message that needs judgment to the multi-step run, including a
+# reaction with a new request (no spare-first refine). 'steps' adds the multi-step run (``conversation_steps``) for every
+# typed message the table would answer with a search and every question about shown offers. 'table' is the one-step
+# decision table of design section 1, the fallback; 'run' is the table plus the spare-first re-check (revision row 7): a
+# reaction the table would answer with a new search first re-checks the spare offers the searches already opened. Set
+# by TECHSCOUT_CONVERSATION_TURNS; unset or any other value is the default.
 TURNS_ENV = 'TECHSCOUT_CONVERSATION_TURNS'
 TURN_MODES = ('table', 'run', 'steps', ch.HYBRID)
 RUN_MODES = (cs.STEPS, ch.HYBRID)   # the modes whose later searches are the multi-step run
-DEFAULT_TURN_MODE = 'steps'
+DEFAULT_TURN_MODE = ch.HYBRID
 
 
 def turn_mode(environ) -> str:
