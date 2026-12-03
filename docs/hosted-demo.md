@@ -42,8 +42,9 @@ browser --HTTPS--> Caddy (ports 80, 443) --> demo container (python -m app.scout
   `techscout-demo` image and accept Systems Manager commands. There is no SSH key and port 22 is closed.
   Deploys run through Systems Manager.
 - The security group `techscout-demo-web` opens 443 (HTTPS) and 80 (certificate and redirect only).
-- The page needs a passcode of at least 12 characters (HTTP Basic, any user name). Off loopback the
-  server refuses to start without it and without its public origin.
+- The page needs a passcode of at least 12 characters. A browser gets a login page and keeps a signed
+  cookie for 7 days (`app/scout/login.py`); scripts send it as the HTTP Basic password. A new passcode
+  signs everyone out. Off loopback the server refuses to start without it and without its public origin.
 - With `TECHSCOUT_CATALOG_URL` set, the latest catalogue snapshot is fetched at start-up and checked
   before each search. It is cached on the disk, so a restart doesn't fetch it again.
 - Run records stay on the disk (`/srv/techscout-data/scout-runs/`), so "Replay a saved run" works and the

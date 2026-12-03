@@ -17,14 +17,11 @@ file and used as the inference configuration.
 """
 from __future__ import annotations
 
-import base64
-import binascii
 from concurrent.futures import ThreadPoolExecutor
 import ipaddress
 import json
 import os
 from pathlib import Path
-import secrets
 import re
 import threading
 import time
@@ -41,6 +38,7 @@ from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provide
 from app.scout.agent import RunConfig, ScoutAgent, append_messages
 from app.scout.catalog import ShopSearch
 from app.scout.conversation_api import switched_on
+from app.scout.login import Gate
 from app.scout.page import PAGE
 from app.scout.pipeline import ScoutPipeline
 from app.scout import shops as shop_dir
@@ -181,7 +179,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     runner for every design) or web_factory (a (web, search) pair for each run).
 
     public_origin: the https origin a hosted page is served from; its host joins allowed_hosts.
-    passcode: when set, every request needs it as the HTTP Basic password (any user name).
+    passcode: when set, every request needs the sign-in cookie or the passcode (app/scout/login.py).
     refresh_catalog: fetch the latest catalogue snapshot at start-up and check it before each search
     (catalog_factory makes the ShopSearch that fetches; tests pass a fake).
     admin: an admin.AdminConfig adds the team console at /admin (app/scout/admin.py); None leaves it out.
@@ -287,29 +285,16 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         hosted = public_origin_parts(public_origin)
         allowed_hosts = (*allowed_hosts, urlsplit(hosted).netloc)
         origins.add(hosted)
-    expected = passcode.encode('utf-8') if passcode else None
-
-    def authorized(header: str | None) -> bool:
-        if expected is None:
-            return True
-        scheme, _, value = (header or '').partition(' ')
-        if scheme.lower() != 'basic':
-            return False
-        try:
-            _, _, given = base64.b64decode(value.strip(), validate=True).decode('utf-8').partition(':')
-        except (binascii.Error, UnicodeDecodeError):
-            return False
-        return secrets.compare_digest(given.encode('utf-8'), expected)
+    gate = Gate(passcode, origins=origins, hosted=public_origin is not None) if passcode else None   # the sign-in (#628)
 
     @app.middleware('http')
     async def same_origin(request: Request, call_next):
         # A fixed Host list stops DNS rebinding; POSTs must come from this page itself.
         if request.headers.get('host') not in allowed_hosts:
             return JSONResponse({'detail': 'unknown host'}, status_code=403)
-        if not authorized(request.headers.get('authorization')):
-            return JSONResponse({'detail': 'passcode required'}, status_code=401,
-                                headers={'WWW-Authenticate': 'Basic realm="TechScout demo", charset="UTF-8"',
-                                         'Cache-Control': 'no-store'})
+        refusal = await gate.check(request) if gate is not None else None
+        if refusal is not None:
+            return refusal
         if request.method == 'POST':
             origin = request.headers.get('origin')
             fetch_site = request.headers.get('sec-fetch-site')
