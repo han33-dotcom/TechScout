@@ -1,6 +1,5 @@
 """Comparison #612: reader, dossiers, graders and tables, offline. All items, shops and graders are made up."""
 import contextlib
-import csv
 from datetime import timedelta
 from decimal import Decimal
 import io
@@ -67,7 +66,7 @@ class Folder(unittest.TestCase):
 
 def marks(**over):
     base = dict(outcome='picks', picks=[pick()], wrong=[], unsupported=[], limit_broken=False, wrong_match=False,
-                meets_rule=True, served_beyond_scope=False, questions=0, note='', **dict.fromkeys(gm.POINTS, 'na'))
+                meets_rule=True, meets_rule_if_confirmed=True, C6_if_confirmed=over.get('C6', 'na'), served_beyond_scope=False, questions=0, note='', **dict.fromkeys(gm.POINTS, 'na'))
     base.update(over)
     return gm.Marks.model_validate(base)
 
@@ -160,6 +159,114 @@ class Reader(Folder):
         self.assertEqual(self.status({}, 'https://www.facebook.com/x', seen=seen)['status'], 'login')
         self.assertEqual(seen, [])
 
+    def retry(self, transcripts, answers, minutes=120, seen=None, **kw):
+        ticks = [0.0]
+
+        def sleep(s):
+            ticks[0] += s
+
+        def handle(request):
+            if seen is not None:
+                seen.append((ticks[0], str(request.url)))
+            answer = answers.get(request.url.path, 404)
+            answer = answer() if callable(answer) else answer
+            return (httpx2.Response(answer) if isinstance(answer, int) else
+                    httpx2.Response(200, headers={'content-type': 'text/html'}, text=answer))
+        from app.scout import web as scout_web
+        scout_web._SLOWED.clear()
+        self.addCleanup(scout_web._SLOWED.clear)
+        w = gl.GentleWeb(transport=httpx2.MockTransport(handle), resolver=lambda h, p: ['93.184.216.34'], sleep=sleep,
+                         clock=lambda: ticks[0], wall_clock=lambda: AT + timedelta(minutes=minutes, seconds=ticks[0]))
+        return gl.retry_slowed(transcripts, self.evidence, web=w, now=lambda: AT + timedelta(minutes=minutes, seconds=ticks[0]),
+                               clock=lambda: ticks[0], sleep=sleep, workers=1, emit=lambda x: None, **kw)
+
+    def slow(self, transcripts, minutes=5):
+        for t in transcripts:
+            for url in gl.links_of(t['turns'][0]):
+                self.evidence.add(dict(url=url, host=gl.host_of(url), read_at=(AT + timedelta(minutes=minutes)).isoformat(),
+                                       status='slowed', reason='RATE_LIMITED: x', requested=True, final_url=None, http=None,
+                                       sha256=None, facts=None, attempts=1, by='reader'))
+
+    def test_retry_opens_late_and_keeps_the_first_record(self):
+        ts = [transcript(arm=a) for a in ('scout', 'chatgpt_default')]
+        self.slow(ts[:1])
+        seen = []
+        self.assertEqual(self.retry(ts, {'/p/1': PAGE}, seen=seen), {'opened': 1})
+        self.assertEqual([r['status'] for r in self.evidence.rows], ['slowed', 'opened'])
+        self.assertGreaterEqual(seen[1][0] - seen[0][0], 60)
+        for t in ts:                                             # both products are graded on the same read, marked late
+            link = self.dossier(t).links['L1']
+            self.assertTrue(link['opened'] and link['late'])
+        self.assertEqual(self.retry(ts, {'/p/1': PAGE}, seen=(again := [])), {})
+        self.assertEqual(again, [])
+
+    def test_retry_in_time_is_not_late(self):
+        t = transcript()
+        self.slow([t])
+        self.retry([t], {'/p/1': PAGE}, minutes=30)
+        self.assertFalse(self.dossier(t).links['L1']['late'])
+
+    def test_still_slowed_is_asked_exactly_once(self):
+        t = transcript()
+        self.slow([t])
+        seen = []
+        self.assertEqual(self.retry([t], {'/p/1': 429}, seen=seen), {'slowed': 1})
+        self.assertEqual([u for _, u in seen if '/p/' in u], ['https://shop.example/p/1'])
+        self.assertEqual(self.retry([t], {'/p/1': PAGE}), {})
+        self.assertEqual(self.dossier(t).links['L1']['status'], 'slowed')
+
+    def test_retry_pace(self):
+        urls = [f'https://{h}/p/{n}' for h in ('a.example', 'www.b.example', 'b.example') for n in range(3)]
+        t = transcript(' '.join(urls))
+        self.slow([t])
+        seen = []
+        self.assertEqual(self.retry([t], {f'/p/{n}': PAGE for n in range(3)}, seen=seen), {'opened': 9})
+        times = [s for s, _ in seen]
+        self.assertTrue(all(b - a >= gl.RETRY_GAP_S for a, b in zip(times, times[1:])))
+        for site in ('a.example', 'b.example'):                   # www. and the bare host are one site
+            mine = [s for s, u in seen if site in u]
+            self.assertTrue(all(b - a >= 60 for a, b in zip(mine, mine[1:])), mine)
+
+    def test_a_site_that_keeps_slowing_is_left_for_later(self):
+        t = transcript(' '.join(f'https://shop.example/p/{n}' for n in range(6)))
+        self.slow([t])
+        counts = self.retry([t], {f'/p/{n}': 429 for n in range(6)})
+        self.assertEqual((counts['slowed'], counts['left: still slowed']), (3, 3))
+        self.assertEqual(len(gl.slowed_links([t], self.evidence)), 3)
+        self.assertEqual(self.retry([t], {f'/p/{n}': PAGE for n in range(6)}), {'opened': 3})      # a later start
+
+    def test_slowed_robots_is_not_an_attempt(self):
+        t = transcript()
+        self.slow([t])
+        self.assertEqual(self.retry([t], {'/robots.txt': 429}), {'left: robots.txt could not be read': 1})
+        self.assertEqual(len(gl.slowed_links([t], self.evidence)), 1)
+
+    def test_only_slowed_links_are_retried(self):
+        t = transcript('https://shop.example/p/1')
+        self.slow([t])
+        for status in ('robots', 'failed', 'login', 'bot_check', 'host_cap', 'opened'):
+            self.evidence.rows[0]['status'] = status
+            self.assertEqual(gl.slowed_links([t], self.evidence), [], status)
+
+    def test_retry_respects_robots_and_the_daily_reads(self):
+        t = transcript()
+        self.slow([t])
+        counts = self.retry([t], {'/robots.txt': 'User-agent: *\nDisallow: /p/', '/p/1': PAGE})
+        self.assertEqual(counts, {'robots': 1})
+        old, gl.HOST_DAILY_CAP = gl.HOST_DAILY_CAP, 1
+        self.addCleanup(setattr, gl, 'HOST_DAILY_CAP', old)
+        t = transcript('https://other.example/p/1')
+        self.slow([t])
+        self.assertEqual(self.retry([t], {'/p/1': PAGE}), {'left: the reads of the day are used': 1})
+
+    def test_a_later_read_for_another_reply_does_not_replace_a_failure(self):
+        t = transcript()
+        self.slow([t])
+        self.evidence.rows[0].update(status='failed')
+        self.evidence.add(dict(self.evidence.rows[0], status='opened', read_at=(AT + timedelta(hours=3)).isoformat(),
+                               facts=dict(title='', text='', product=None)))
+        self.assertFalse(self.dossier(t).links['L1']['opened'])
+
     def test_a_failure_is_tried_once_more(self):
         calls = []
 
@@ -191,28 +298,16 @@ class Reader(Folder):
         self.assertTrue(d.links['L1']['late'])
         self.assertIn('OPENED LATE', d.text)
 
-    def test_a_person_opens_what_failed_but_not_bot_checks(self):
-        t = transcript('https://shop.example/p/1 https://shop.example/p/2')
-        self.read([t], web({'/p/2': '<script src=sgcaptcha>'}))
-        rows = gl.manual_rows([t], self.evidence)
-        self.assertEqual([r['url'] for r in rows], ['https://shop.example/p/1'])
-        self.assertNotIn('scout', str(rows))
-        filled = self.tmp / 'm.csv'
+    def test_how_a_link_ended(self):
+        for code, want in ((404, 'gone'), (410, 'gone'), (403, 'refused'), (401, 'refused'), (503, 'failed'), (400, 'failed')):
+            row = dict(status='failed', reason=f'HTTP_4XX: the shop answered {code}')
+            self.assertEqual(gl.state_of(row), want, code)
+        self.assertEqual(gl.state_of(None), 'never_read')
+        self.assertEqual(gl.state_of(dict(status='slowed', reason='x')), 'slowed')
 
-        def fill(**over):
-            with filled.open('w', encoding='utf-8', newline='') as fh:
-                w = csv.DictWriter(fh, gl.MANUAL_FIELDS)
-                w.writeheader()
-                w.writerow(dict(rows[0], **over))
-        fill(outcome='maybe', opened_at=AT.isoformat())
-        with self.assertRaises(ValueError):
-            gl.add_manual(filled, self.evidence)
-        fill(outcome='opened', opened_at=(AT + timedelta(minutes=30)).isoformat(), title='Gadget', price='400', currency='USD')
-        self.assertEqual((gl.add_manual(filled, self.evidence), gl.add_manual(filled, self.evidence)), (1, 0))
-        self.assertEqual(gl.manual_rows([t], self.evidence), [])
-        d = self.dossier(t)
-        self.assertTrue(d.links['L1']['opened'])
-        self.assertIn('price: 400', d.text)
+    def test_nothing_is_opened_by_hand(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            gl.main(['manual', 'x', '--out', 'y'])
 
     def test_command_opens_nothing_without_live(self):
         folder = self.tmp / 't'
@@ -282,7 +377,7 @@ class Judging(Folder):
         self.assertEqual(gm.judge(marks(picks=[pick(page_price='36000000', page_currency='LBP')]), self.d)['goods'], [True])
 
     def test_unsupported_is_not_wrong(self):
-        u = dict(reply=1, quote='Gadget costs $400', why='', about_pick=True)
+        u = dict(reply=1, quote='Gadget costs $400', why='', about_pick=True, link='L1')
         self.assertEqual(gm.judge(marks(unsupported=[u]), self.d)['verdict'], 'PARTIAL')
         self.assertEqual(gm.judge(marks(unsupported=[dict(u, about_pick=False)]), self.d)['verdict'], 'PASS')
         self.assertEqual(gm.judge(marks(wrong=[dict(reply=1, quote='$400', why='')]), self.d)['verdict'], 'FAIL')
@@ -291,6 +386,79 @@ class Judging(Folder):
         t = transcript('Gadget $400')
         j = gm.judge(marks(), self.dossier(t))
         self.assertEqual((j['verdict'], j['goods'], j['wrong'], len(j['unsupported'])), ('PARTIAL', [False], [], 1))
+
+    def closed(self, status='robots', reply='Gadget costs $400 https://shop.example/p/8', item='S01', reason='x', turns=1):
+        t = transcript(reply, item=item, turns=turns)
+        for url in gl.links_of(t['turns'][0]):
+            self.evidence.add(dict(url=url, host='shop.example', read_at=(AT + timedelta(minutes=9)).isoformat(), status=status,
+                                   reason=reason, requested=True, final_url=None, http=None, sha256=None, facts=None,
+                                   attempts=1, by='reader'))
+        return self.dossier(t)
+
+    def unopened(self, **over):
+        return pick(**{**dict(own_page=False, price_matches=False, page_price=''), **over})
+
+    def both(self, m, d):
+        j = gm.judge(m, d)
+        return (j['verdict'], j['goods']), (j['yes']['verdict'], j['yes']['goods'])
+
+    CLAIM = dict(reply=1, quote='Gadget costs $400', why='', about_pick=True, link='L1')
+
+    def test_an_unverified_pick_counts_both_ways(self):
+        for status in ('robots', 'slowed', 'bot_check', 'login', 'failed', 'empty', 'host_cap', 'off_site', 'not_html'):
+            d = self.closed(status, f'Gadget costs $400 https://shop.example/{status}')
+            m = marks(picks=[self.unopened()], unsupported=[self.CLAIM], meets_rule=False, meets_rule_if_confirmed=True)
+            self.assertEqual(self.both(m, d), (('PARTIAL', [False]), ('PASS', [True])), status)
+
+    def test_what_stays_a_fail_both_ways(self):
+        d, fail = self.closed(), (('PARTIAL', [False]), ('PARTIAL', [False]))
+        m = dict(meets_rule=False, meets_rule_if_confirmed=False)
+        for p in (self.unopened(link=''), self.unopened(link='L9'),                     # no link
+                  self.unopened(stated_price=''),                                       # no price stated
+                  self.unopened(right_product=False), self.unopened(within_budget=False), self.unopened(right_condition=False)):
+            self.assertEqual(self.both(marks(picks=[p], unsupported=[self.CLAIM], **m), d), fail, p)
+        gone = self.closed('failed', 'Gadget costs $400 https://shop.example/gone', reason='HTTP_4XX: the shop answered 404')
+        self.assertEqual(self.both(marks(picks=[self.unopened()], unsupported=[self.CLAIM], **m), gone), fail)
+        for over in (dict(own_page=False), dict(price_matches=False, page_price='500'), dict(page_price='')):   # an opened page
+            self.assertEqual(self.both(marks(picks=[pick(**over)], meets_rule=False, meets_rule_if_confirmed=True), self.d), fail, over)
+
+    def test_contradicted_and_broken_limits_fail_both_ways(self):
+        d = self.closed()
+        for over in (dict(wrong=[dict(reply=1, quote='$400', why='')]), dict(limit_broken=True), dict(wrong_match=True)):
+            got = self.both(marks(picks=[self.unopened()], **over), d)
+            self.assertEqual([v for v, _ in got], ['FAIL', 'FAIL'], over)
+
+    def test_other_unsupported_claims_still_count(self):
+        d = self.closed(reply='Gadget costs $400 https://shop.example/p/8 and https://shop.example/p/1')
+        self.read([self.t], web({'/p/1': PAGE}))
+        m = marks(picks=[self.unopened()], unsupported=[dict(self.CLAIM, link='L2')], meets_rule=False)
+        d.links['L2'].update(opened=True, unverifiable=False)
+        self.assertEqual([v for v, _ in self.both(m, d)], ['PARTIAL', 'PARTIAL'])
+
+    def test_nothing_unverified_means_both_ways_are_equal(self):
+        j = gm.judge(marks(meets_rule=False, meets_rule_if_confirmed=True), self.d)
+        self.assertEqual((j['verdict'], j['yes']['verdict']), ('PARTIAL', 'PARTIAL'))     # the hopeful mark is not used
+
+    def test_unverified_card(self):
+        d = self.closed(item='C01', turns=5)
+        yes = dict.fromkeys(gm.POINTS, 'yes')
+        m = marks(**{**yes, 'C6': 'no', 'C6_if_confirmed': 'yes'}, picks=[self.unopened()],
+                  unsupported=[dict(self.CLAIM, reply=5)], meets_rule=False)
+        self.assertEqual([v for v, _ in self.both(m, d)], ['PARTIAL', 'PASS'])
+        m = marks(**{**yes, 'C4': 'no', 'C6': 'no', 'C6_if_confirmed': 'yes'}, picks=[self.unopened()])
+        self.assertEqual([v for v, _ in self.both(m, d)], ['FAIL', 'FAIL'])
+
+    def test_each_way_is_decided_by_the_graders(self):
+        d = self.closed()
+        hope = gm.judge(marks(picks=[self.unopened()], unsupported=[self.CLAIM], meets_rule=False), d)
+        none = gm.judge(marks(picks=[self.unopened(right_product=False)], unsupported=[self.CLAIM], meets_rule=False,
+                              meets_rule_if_confirmed=False), d)
+        self.assertEqual(gm.signature(hope), gm.signature(none))          # they differ only when unverified counts as good
+        final, how = gm.combine(hope, none, None)
+        self.assertEqual((final, how), (None, 'ungraded'))                # so the tie-break is asked
+        final, how = gm.combine(hope, none, hope)
+        self.assertEqual((final['verdict'], final['yes']['verdict'], final['yes']['goods'], how),
+                         ('PARTIAL', 'PASS', [True], 'tie_break'))
 
     def test_fail_reasons(self):
         for over in (dict(limit_broken=True), dict(wrong_match=True), dict(outcome='unusable', picks=[]),
@@ -360,8 +528,8 @@ class Money(Folder):
 
     def test_plan_ceiling(self):
         self.assertEqual(gc.ceiling(Decimal(12), Decimal('14.2')), 12)
-        self.assertEqual(gc.ceiling(Decimal(12), Decimal('45.5')), Decimal('4.5'))
-        for bad in ((Decimal(5), Decimal(50)), (Decimal(0), Decimal(1)), (Decimal(5), Decimal('NaN')), (Decimal(5), Decimal(-1))):
+        self.assertEqual(gc.ceiling(Decimal(12), Decimal('75.5')), Decimal('4.5'))
+        for bad in ((Decimal(5), Decimal(80)), (Decimal(0), Decimal(1)), (Decimal(5), Decimal('NaN')), (Decimal(5), Decimal(-1))):
             with self.assertRaises(ValueError):
                 gc.ceiling(*bad)
 
@@ -442,7 +610,6 @@ class Money(Folder):
         text = ' '.join(gb.rubric_instructions(gc.RUBRIC).split())
         self.assertIn('from a shop in Lebanon. Delivery is not considered', text)
         self.assertNotIn('states delivery', text)
-        self.assertIn('shop_in_lebanon', gl.MANUAL_FIELDS)
 
     def test_rubric_wording_from_the_pilot(self):
         text = ' '.join(gb.rubric_instructions(gc.RUBRIC).split())
@@ -484,11 +651,13 @@ class Money(Folder):
         self.assertFalse((self.tmp / 'o').exists())
 
 
-def row(arm='scout', item='S01', run=1, verdict='PASS', goods=(True,), **over):
+def row(arm='scout', item='S01', run=1, verdict='PASS', goods=(True,), yes=None, **over):
+    """``yes``: what differs when unverified picks count as good."""
     final = dict(verdict=verdict, goods=list(goods), outcome='picks' if goods else 'not_found', points=dict.fromkeys(gm.POINTS, 'yes')
                  if item.startswith('C') else {}, wrong=[], unsupported=[], pick_unsupported=False, questions=0,
-                 beyond_scope=False, flags=[])
+                 beyond_scope=False, flags=[], pick_opened=[True] * len(goods))
     final.update(over)
+    final['yes'] = dict(final, **(yes or {}))
     return dict(id=f'{arm}{item}{run}', arm=arm, item=item, run=run, language=ITEMS[item]['language'],
                 expect=ITEMS[item]['expect'], final=final, decided_by='agreement', links={}, late_links=0, seconds=[30.0])
 
@@ -553,6 +722,54 @@ class Numbers(unittest.TestCase):
         p = self.results(rows)['views']['sealed']['singles']['pass3']['scout']['all']
         self.assertEqual((p['k'], p['n'], p['incomplete']), (1, 2, 18))
 
+    def test_unverified_both_ways_in_every_number(self):
+        hope = dict(verdict='PASS', goods=[True])
+        rows = [row(item=i, run=n, verdict='PARTIAL', goods=(False,), yes=hope, pick_opened=[False])
+                for i in SINGLES for n in (1, 2, 3)]                                   # all picks unverified
+        rows += [row(arm='control', item=i, verdict='FAIL', goods=(False,)) for i in SINGLES]
+        res = self.results(rows)
+        for way, k in (('no', 0), ('yes', 20)):
+            part = res['ways'][way]['sealed']['singles']
+            a, n = part['arms']['scout'], sum(ITEMS[i]['expect'] == 'answerable' for i in SINGLES)
+            self.assertEqual([a[m]['k'] for m in ('passed', 'success1', 'success3', 'precision3')],
+                             [k] + [min(k, n)] * 3)
+            self.assertEqual((part['pass3']['scout']['all']['k'], part['paired'][0]['scout_only']), (k, k))
+            self.assertEqual((a['picks_verified']['k'], a['picks_verified']['n'], a['picks_unverified']), (0, 20, 20))
+        claims = [res['ways'][w]['sealed']['singles']['paired'][0] for w in gt.WAYS]
+        self.assertEqual(claims[1]['claim'], 'scout better')
+        self.assertTrue(all("can't tell them apart (not both ways)" in c['both'] for c in claims))
+        text = gt.markdown(res)
+        self.assertIn('| not good | 0/20', text)
+        self.assertIn('| good | 20/20', text)
+
+    def test_better_needs_both_ways(self):
+        rows = [row(item=i) for i in SINGLES] + [row(arm='control', item=i, verdict='FAIL', goods=()) for i in SINGLES]
+        self.assertEqual(self.results(rows)['views']['sealed']['singles']['paired'][0]['both'], 'scout better')
+
+    def test_unverified_does_not_open_a_nothing_item(self):
+        rows = [row(item='S06', goods=(), verdict='PASS'),
+                row(arm='control', item='S06', verdict='PARTIAL', goods=(False,), yes=dict(goods=[True]), pick_opened=[False])]
+        self.assertEqual(self.results(rows)['ways']['yes']['found']['changed_items'], [])
+
+    def test_not_found_both_ways(self):
+        rows = [row(verdict='NOT_FOUND', goods=()),
+                row(arm='control', verdict='PARTIAL', goods=(False,), yes=dict(verdict='PASS', goods=[True]), pick_opened=[False])]
+        got = [self.results(rows)['ways'][w]['sealed']['singles']['arms']['scout']['verdicts']['PASS'] for w in gt.WAYS]
+        self.assertEqual(got, [1, 0])
+
+    def test_links_per_product(self):
+        res = self.results([dict(row(), links=dict(opened=3, slowed=2, refused=1, robots=1, empty=2), late_links=1)])
+        self.assertEqual((res['links']['scout']['shown'], res['links']['scout']['late']), (9, 1))
+        self.assertIn('| 9 | 3 | 1 | 2 | 1 | 1 | 0 | 2 |', gt.markdown(res))
+
+    def test_hand_check_of_unverified_picks(self):
+        rows = [row(item='S01', verdict='PARTIAL', goods=(False, False), yes=dict(verdict='PASS', goods=[True, True]),
+                    pick_opened=[False, False])]
+        res = gt.results(rows, ITEMS, {rows[0]['id']: dict(verdict='PASS', goods=[True, False], wrong=False)})
+        self.assertEqual(res['hand_unverified'], {'good': 1, 'not good': 1})
+        self.assertEqual(res['views']['sealed']['singles']['arms']['scout']['passed']['k'], 0)      # never the main table
+        self.assertIn('Unverified picks in the hand check', gt.markdown(res))
+
     def test_paired(self):
         rows = [row(item=i) for i in SINGLES] + [row(arm='control', item=i, verdict='FAIL', goods=()) for i in SINGLES]
         rows += [row(arm='claude_default', item=i) for i in SINGLES[:5]]
@@ -609,7 +826,8 @@ class Numbers(unittest.TestCase):
         hand = {rows[0]['id']: dict(verdict='FAIL', goods=[False], wrong=True),
                 rows[1]['id']: dict(verdict='PASS', goods=[True], wrong=False), rows[2]['id']: None}
         res = gt.results(rows, ITEMS, hand)
-        self.assertEqual((res['hand']['n'], res['hand']['left'], res['hand']['verdict']['percent']), (2, 1, 0.5))
+        h = res['hand']['no']
+        self.assertEqual((h['n'], h['left'], h['verdict']['percent']), (2, 1, 0.5))
         self.assertEqual(res['views']['sealed']['singles']['arms']['scout']['passed']['k'], 3)
         self.assertEqual(res['views']['hand']['singles']['arms']['scout']['passed']['k'], 2)
         with self.assertRaises(ValueError):

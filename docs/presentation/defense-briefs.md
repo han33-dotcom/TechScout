@@ -58,8 +58,20 @@ Keep each brief short enough to say in two minutes. Every claim links to a file,
 
 ## Ahmad (`Ahmad860187`)
 
-### Contribution (from GitHub, to confirm and complete)
+### Contribution (from GitHub; hours `TODO(Ahmad)`)
 
+- **Conversation search (#579), as Scout's owner:** the buyer's list guarded by code and the checker reading it
+  ([#629](https://github.com/han33-dotcom/TechScout/pull/629)); the reader, one strict model call per message, 60/60 on the visible reader-test half with nothing
+  loosened ([#634](https://github.com/han33-dotcom/TechScout/pull/634)); saved conversations ([#635](https://github.com/han33-dotcom/TechScout/pull/635)) and their API with limits and a quick lane
+  ([#639](https://github.com/han33-dotcom/TechScout/pull/639), [#641](https://github.com/han33-dotcom/TechScout/pull/641)); the turns: ask or search with the list, rejected offers never come back
+  ([#636](https://github.com/han33-dotcom/TechScout/pull/636)); re-reading cards before they are shown again ([#642](https://github.com/han33-dotcom/TechScout/pull/642)); answers about shown offers without a
+  search, Undo on every change, search while asking, both worked conversations end to end ([#645](https://github.com/han33-dotcom/TechScout/pull/645)); cards sent as
+  they are checked and the multi-step run ([#647](https://github.com/han33-dotcom/TechScout/pull/647)); the live development conversations and their fixes (#592).
+- **Today's scout measured and fixed:** D01-D08 three times (#607) and six fixes for what that found (#608), in
+  [#646](https://github.com/han33-dotcom/TechScout/pull/646) ([records](../../acceptance/scout/development-607/README.md)).
+- **Engineering practice:** every part above got an adversarial review before merging: probe scripts written to break
+  each rule, and an independent re-run of each finding to rule out false alarms; every confirmed finding was fixed with a
+  regression test.
 - First scout agent: fast shop reads, agent loop and checked offers (PR [#269]); the pipeline buyer flow
   and the four-design comparison (PR [#278],
   [results](../../acceptance/scout/flow-comparison/results.md)).
@@ -72,9 +84,33 @@ Keep each brief short enough to say in two minutes. Every claim links to a file,
 - Earlier pipeline: safe source gate, OpenRouter adapter, held-out protocol, accounts, delivery quotes
   ([report: team effort](../report.md#ahmad-ahmad860187)). Hours `TODO(Ahmad)`.
 
-### The decision I defend `TODO(Ahmad)`: pick one
+### The decision I defend: code guards the buyer's list, and every loosening is confirmed with one tap
 
-Suggested options, each with evidence already in the repository:
+- **Decision.** In a conversation, a model (the reader) only proposes changes to the buyer's list, each with the buyer's
+  exact words; code applies them ([`app/scout/conversation.py`](../../app/scout/conversation.py)). A stricter change
+  (a lower maximum, new only, a rejection, a hard need) applies at once. A looser one (raising or removing the maximum,
+  used items, bringing back a rejected offer, dropping or replacing a need, widening the model) is never applied from
+  typed words: Scout shows the exact change and a "yes" applies it ([decision log](../decisions.md), design revision
+  row 13). The first search stays byte-identical to the evaluated one (pinned prompt hash).
+- **Why.** The first plan applied "clear" loosening at once, judged by word lists in English, Arabic and Arabizi. Five
+  adversarial review rounds of [#629](https://github.com/han33-dotcom/TechScout/pull/629) kept finding typed messages misread as clear loosening ("I can't go up to
+  $1000", "my friend says used is fine", "Don't bring the Sony back", "no, not 1200" right after the question); each
+  fix exposed new ones. A confirmation cannot loosen by mistake and costs one tap. A lost limit is the danger, so a
+  stricter change never waits.
+- **Evidence.** The reader's paid development run on the visible half: 60/60, nothing loosened, USD 0.10
+  ([development runs](../../acceptance/scout/reader-583/development-runs.md)). The six live development conversations:
+  zero lost limits, zero rejected offers shown again and zero unread facts in every turn; 5 of 6 ended well on the
+  first run, 6 of 6 after fixes (#592,
+  [records](../../acceptance/scout/reader-583/development-conversations-runs/2026-12-03/README.md)). These are
+  development results, not the sealed test.
+
+### What would change my conclusion
+
+Buyers in the gate's conversations (#591) or the simulated-buyer chats (#626) giving up or repeating themselves after
+confirmation taps, so that the tap costs more conversations than misread loosening would. The measure: conversations
+with two or more confirmations that end without a choice, against those that a misread loosening would have spoiled.
+
+### Other decisions I can also defend
 
 1. **The repair agent proposes, a person merges.** It opens a pull request with an offline fixture test
    for a small change to one shop entry, or posts a diagnosis, and never merges
@@ -91,12 +127,6 @@ Suggested options, each with evidence already in the repository:
    requests map onto their categories ([mapping](../benchmarks.md#how-our-40-requests-map-onto-these-benchmarks)).
 4. **Tool loop against pipeline and team** (PRs [#269], [#278]): the four-design comparison on 16
    requests and what #272 confirmed.
-
-### What would change my conclusion `TODO(Ahmad)`
-
-Suggestions: for option 2, graders that agree with each other but not with a person on a spot-check
-`TODO(#308)`; for option 1, a repair PR that would have broken a working shop had it been merged
-without review.
 
 ---
 
