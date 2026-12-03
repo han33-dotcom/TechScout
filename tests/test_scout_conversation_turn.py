@@ -331,6 +331,20 @@ class LaterMessageTests(unittest.TestCase):
         p = t.prepare(conv, dict(n=3, text='وشيل التاني، تحت ١٠٣', action=None))
         self.assertEqual((p.plan.kind, p.plan.brief.rejected, p.plan.brief.max_usd), ('ask', [], '103'))
 
+    def test_the_readers_card_number_rule_is_not_a_doubt(self):
+        """Development conversations on the multi-step run (3 Dec): the reader's prompt reads "the second one" as card
+        number 2. On a newest list of 10 and 11, its pick (card 2, not on the list) is that rule, not the buyer's
+        meaning: the second card of the newest list is chosen, with no question. A pick on the newest list that
+        disagrees is still asked."""
+        conv, shelf = self.newest_ten_eleven()
+        t, _ = turns(answer('choose', [ch('chosen', 'set', 'the second one', offer='o2')], references=['o2']), shelf=shelf)
+        p = t.prepare(conv, dict(n=3, text="I'll take the second one", action=None))
+        out = p.run(lambda e: None, lambda: False)
+        self.assertNotEqual(p.plan.kind, 'ask')
+        self.assertEqual(out['brief']['chosen'], 'o11')
+        t, _ = turns(answer('choose', [ch('chosen', 'set', 'the second one', offer='o10')], references=['o10']), shelf=shelf)
+        self.assertEqual(t.prepare(conv, dict(n=3, text="I'll take the second one", action=None)).plan.kind, 'ask')
+
     def test_words_that_only_look_like_ordinals_never_move_the_readers_card(self):
         """Review of #592, findings 1-4: "wa7ad tene" (another one), "marra tene" (again), the verb "last", "last
         time", "at last", "second-hand", "first-hand" and "أول مرة" (the first time) were read as positions and moved

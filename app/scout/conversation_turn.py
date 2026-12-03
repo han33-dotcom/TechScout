@@ -411,14 +411,26 @@ def _names_offer(c: Change) -> str | None:
     return None
 
 
-def resolve_ordinals(reading, text: str, newest: list[str]):
+def _with_offer(c: Change, oid: str) -> Change:
+    """The same change naming another card."""
+    if c.field in ('liked', 'chosen'):
+        return replace(c, value=oid)
+    return replace(c, value=dict(c.value, offer=oid))
+
+
+def resolve_ordinals(reading, text: str, newest: list[str], numbers: dict | None = None):
     """"First", "second", "third" and "the last" mean cards of the newest list, in the order shown (design section 3).
     Card numbers keep counting across searches (10, 11, 12), so the reader can take "the first one" for another card
     (#592, V1 turn 5 of the live development run). The rule (review of #592, findings 1-4): code never overrides the
     reader. When the reader named no card and the message chooses, reacts to or asks about cards, code's ordinal fills
     the reference. When the reader's cards and code's agree, the reading stands. When they disagree, Scout asks which
     option the buyer means: the changes that name a card wait for the answer; the rest of the message still applies.
-    Positions not on the list leave the reading as it is."""
+    Positions not on the list leave the reading as it is.
+
+    One disagreement is not a doubt: the reader's own rule reads "the second one" as card number 2 (its prompt), while
+    the newest list shows other cards (4, 5, 6). When every card the reader named has the number of the ordinal and none
+    of them is on the newest list, the reader followed that rule, not the buyer's meaning: code's position stands, with
+    no question (development conversations on the multi-step run, 3 Dec). ``numbers``: card id -> its number."""
     if reading is None or reading.failed or not newest:
         return reading
     positions = ordinal_positions(text)
@@ -432,6 +444,13 @@ def resolve_ordinals(reading, text: str, newest: list[str]):
         return reading
     if set(named) <= set(targets):
         return reading
+    numbers = numbers or {}
+    ordinal_numbers = {p for p in positions if p > 0}
+    if (len(named) == 1 and len(targets) == 1 and named[0] not in newest
+            and numbers.get(named[0]) in ordinal_numbers):
+        old, new = named[0], targets[0]
+        return replace(reading, references=[new if r == old else r for r in reading.references],
+                       changes=[_with_offer(c, new) if _names_offer(c) == old else c for c in reading.changes])
     return replace(reading, intent='unclear', question='reference', references=[],
                    changes=[c for c in reading.changes if _names_offer(c) is None])
 
@@ -658,7 +677,8 @@ class ScoutTurns:
         recent = [m for m in conversation.get('messages') or [] if m.get('turn', 0) < n]
         budget = self.reader_budget(f'reader-{conversation.get("id", "x")}-{n}') if self.reader_budget else None
         raw = read_message(self.reader_provider, brief, offers, recent, text, budget=budget)
-        tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n)))
+        numbers = {oid: e.get('number') for oid, e in (conversation.get('offers') or {}).items() if isinstance(e, dict)}
+        tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n), numbers))
         reading = dict(status=tr.reading.status, intent=tr.intent, references=tr.references,
                        calls=tr.reading.calls, applied=[_change_view(c) for c in tr.outcome.applied],
                        refused=[[_change_view(c), r] for c, r in tr.outcome.refused],
