@@ -138,7 +138,7 @@ keeps today's single-search page.
 | --- | --- |
 | Saved conversations | `/srv/techscout-data/scout-conversations/` on the server disk: one file per conversation, deleted after 30 untouched days, and `day-spend.json` with the page's spend for the UTC day. They survive restarts and deploys. |
 | Who can continue | Only the browser that started a conversation (it keeps the write key). Everyone with the passcode can read every conversation in Recent (design decision 5). |
-| Money | Per conversation 30 messages, 8 searches, 600 shop requests and USD 1.50; USD 5 a day for the page. Every reader and search call is still reserved in the shared ledger, which stays the final guard, and the OpenRouter key's own limit is behind it. |
+| Money | Per conversation 30 messages, 8 searches, 600 shop requests and USD 1.50. The page cap is normally USD 5 per UTC day. For the 5 December 2026 grading session it is USD 10 from 02:00 Saturday to 02:00 Sunday Beirut time, then returns to USD 5. The shared ledger and the OpenRouter key enforce their own limits. |
 | Work at once | One conversation search and two quick turns, five waiting. `/api/runs` stays mounted; the chat page doesn't call it, and a direct call waits for the same search slot as the conversation, so searches never run side by side. |
 | A deploy or restart | Ends the turns in progress. They are marked `interrupted` with the list as the last completed turn left it; the page offers "Try again". Nothing is rerun or charged by itself; what the turn had reserved counts as uncertain spend. |
 

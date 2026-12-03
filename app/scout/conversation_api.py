@@ -71,6 +71,7 @@ MAX_SEARCHES = 8
 MAX_SHOP_REQUESTS = 600
 CONVERSATION_USD = Decimal('1.50')
 DAY_USD = Decimal('5')         # the whole page, per UTC day; the ledger stays the final guard
+DEMO_DAY_LIMITS = {'2026-12-05': Decimal('10')}  # Saturday grading (#609), in the same UTC accounting window
 CREATE_RESEND_SECONDS = 600   # a create resent after a lost reply is answered with the same conversation this long
 SEARCH_RESERVE_USD = Decimal('1.00')   # the turn cap: a search turn may spend up to this (ledger buyer job)
 # A search reserves what the conversation and the day have left, up to the turn cap, and the runner is told that
@@ -312,8 +313,9 @@ class DaySpend:
     """The page's spending for the current UTC day (settled + uncertain), kept in one small file next to the
     conversations so a restart keeps it. A reservation from an interrupted turn stays uncertain for its day."""
 
-    def __init__(self, path: Path, clock: Callable[[], datetime]):
+    def __init__(self, path: Path, clock: Callable[[], datetime], *, hosted: bool = False):
         self.path, self.clock = path, clock
+        self.hosted = hosted
         self.day, self.settled, self.uncertain = self._today(), Decimal('0'), Decimal('0')
         self.inflight = Decimal('0')   # reservations of turns still running, whatever day they were made on
         try:
@@ -326,10 +328,13 @@ class DaySpend:
         except (OSError, ValueError, AttributeError) as exc:
             # An unreadable file must not reopen the day's money: count the whole day as spent until it is fixed.
             log.error('day spend file unreadable (%s); the page is closed for today', type(exc).__name__)
-            self.uncertain = DAY_USD
+            self.uncertain = self._limit()
 
     def _today(self) -> str:
         return self.clock().date().isoformat()
+
+    def _limit(self) -> Decimal:
+        return DEMO_DAY_LIMITS.get(self.day, DAY_USD) if self.hosted else DAY_USD
 
     def _roll(self) -> None:
         """A new UTC day starts with the reservations still in flight: their spend is booked when they end, which is
@@ -340,7 +345,7 @@ class DaySpend:
 
     def left(self) -> Decimal:
         self._roll()
-        return DAY_USD - self.settled - self.uncertain
+        return self._limit() - self.settled - self.uncertain
 
     def _write(self) -> None:
         data = json.dumps(dict(day=self.day, settled_usd=_mtext(self.settled), uncertain_usd=_mtext(self.uncertain)))
@@ -475,14 +480,14 @@ class ConversationService:
 
     def __init__(self, store: ConversationStore | None = None, runner: TurnRunner | None = None, *,
                  clock: Callable[[], datetime] | None = None, day_file: Path | None = None,
-                 search_slot: threading.Semaphore | None = None):
+                 search_slot: threading.Semaphore | None = None, hosted: bool = False):
         self.store = store or ConversationStore()
         # One search at a time on the server: the page's older search worker (/api/runs) takes the same slot, so the two
         # never run a search side by side (threat model R20; the demo server has 2 GB).
         self.search_slot = search_slot or threading.Semaphore(1)
         self.clock = clock or self.store.clock or utc_now
         self.runner = runner or NullRunner()
-        self.day = DaySpend(day_file or self.store.root / 'day-spend.json', self.clock)
+        self.day = DaySpend(day_file or self.store.root / 'day-spend.json', self.clock, hosted=hosted)
         self._lock = threading.RLock()
         self._work = threading.Condition(self._lock)
         self._quick: deque[_Turn] = deque()

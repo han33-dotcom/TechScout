@@ -948,6 +948,29 @@ class ReviewFindingsTests(ApiCase):
         day.settle(old, Decimal('1.00'), Decimal('1.00'))
         self.assertLessEqual(day.settled + day.uncertain, api.DAY_USD)
 
+    def test_hosted_day_limit_increases_only_for_the_saturday_utc_day(self):
+        clock = Clock(datetime(2026, 12, 4, 23, 59, tzinfo=timezone.utc))
+        path = self.root / 'hosted-day.json'
+        day = api.DaySpend(path, clock, hosted=True)
+        self.assertEqual(day.left(), Decimal('5'))
+
+        clock.t = datetime(2026, 12, 5, tzinfo=timezone.utc)
+        self.assertEqual(day.left(), Decimal('10'))
+        self.assertEqual(api.DaySpend(self.root / 'local-day.json', clock).left(), Decimal('5'))
+        day.reserve(Decimal('1.00'))
+        self.assertEqual(api.DaySpend(path, clock, hosted=True).left(), Decimal('9'))
+
+        clock.t = datetime(2026, 12, 6, tzinfo=timezone.utc)
+        self.assertEqual(day.left(), Decimal('4'))  # the reservation is still in flight
+
+    def test_unreadable_day_file_still_blocks_the_full_saturday_cap(self):
+        clock = Clock(datetime(2026, 12, 5, tzinfo=timezone.utc))
+        path = self.root / 'broken-day.json'
+        path.write_text('{', encoding='utf-8')
+        with self.assertLogs(api.log, level='ERROR'):
+            day = api.DaySpend(path, clock, hosted=True)
+        self.assertEqual(day.left(), Decimal('0'))
+
     def test_stop_just_after_a_worker_took_the_turn_ends_it(self):
         with TemporaryDirectory() as d:
             svc = api.ConversationService(ConversationStore(Path(d) / 'c', clock=Clock()), FakeRunner())

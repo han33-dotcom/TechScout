@@ -493,7 +493,9 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     if conversations:
         from app.scout import conversation_api
         if conversations is True:
-            conversations = conversation_api.ConversationService(runner=conversation_turns(), search_slot=search_slot)
+            conversations = conversation_api.ConversationService(
+                runner=conversation_turns(), search_slot=search_slot, hosted=public_origin is not None,
+            )
         conversation_api.mount(app, conversations)
     app.state.warmed = state['warmed']   # set once the start-up catalogue check and index warm-up have ended
     app.state.server_state = state
