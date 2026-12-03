@@ -47,7 +47,7 @@ CONDITION_GAP = 'new condition is not stated by the shop'
 def report_record(result, arm: str, price_scope: str, search: str) -> dict:
     """The saved report: the full result, with the run's arm, price scope and search mode. ``scope`` stays the
     scope gate's decision on the request (#515); the price scope has its own key, so it never overwrites it
-    (#522)."""
+    (#522). A run with appended messages names them itself (``messages``, #412)."""
     return dict(result.public(), arm=arm, price_scope=price_scope, search=search)
 
 
@@ -65,19 +65,30 @@ def load_requests(path: Path) -> list[dict]:
     raise ValueError('unknown request file format')
 
 
-def build(arm: str, providers: dict, scope: str, weights=None, *, catalog_first: bool = True, snapshot=None):
+def build(arm: str, providers: dict, scope: str, weights=None, *, catalog_first: bool = True, snapshot=None,
+          messages: str = 'single'):
     web = SafeWeb()
     search = ShopSearch(web, local_dir=LOCAL_CATALOG if arm == 'D' else None, weights=weights,
                         catalog_first=catalog_first)
     search.snapshot_status = snapshot
     if arm == 'A':
         agent = ScoutAgent(providers['loop'], web=web, search=search, budget_factory=ledger_budget,
-                           config=RunConfig(), scope=scope)
+                           config=RunConfig(append_messages=messages == 'append'), scope=scope)
         agent.data_bytes = data_allowance(providers['loop'])
         return agent
     return ScoutPipeline(providers['planner'], providers['verifier'], orchestrator='llm' if arm == 'C' else 'code',
                          web=web, search=search, budget_factory=pipeline_budget,
                          picker='agent' if arm == 'E' else 'code')
+
+
+def run_order(arms: list[str], messages: list[str], n: int) -> list[tuple[str, str]]:
+    """The runs of the n-th request, in order, as (arm, messages). The arms rotate per request, as before. With
+    both --messages values, arm A runs the request both ways and which goes first alternates per request, so both
+    meet the same cache warmth and shop conditions (the method of #412's before and after runs). The other arms
+    always send one message."""
+    order = arms[n % len(arms):] + arms[:n % len(arms)]
+    both = messages[n % len(messages):] + messages[:n % len(messages)]
+    return [(arm, mode) for arm in order for mode in (both if arm == 'A' else ['single'])]
 
 
 def pipeline_budget(run_id: str):
@@ -120,7 +131,15 @@ def main(argv=None) -> int:
                         'live = the earlier live-first search, for the comparison on #305')
     p.add_argument('--catalog-run', default=None,
                    help='put this catalogue run in var/scout-catalog before the first run (an evaluation lock)')
+    p.add_argument('--messages', nargs='+', default=['single'], choices=['single', 'append'],
+                   help='arm A only, how the run state is sent (#412): single = one user message rewritten on every '
+                        'call (the default); append = one more message per call. Give both to run every request both '
+                        'ways, back to back in a rotating order, into <out>/single and <out>/append')
     args = p.parse_args(argv)
+    if len(set(args.messages)) != len(args.messages):
+        p.error('--messages takes each value once')
+    if args.messages != ['single'] and 'A' not in args.arm:
+        p.error('--messages applies to arm A only')
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     providers = dict(loop=make_provider())
@@ -135,28 +154,33 @@ def main(argv=None) -> int:
         print(json.dumps(dict(stopped=str(exc))), flush=True)
         return 1
     print(json.dumps(dict(arms=args.arm, scope=args.scope, search=args.search, catalogue=snapshot,
-                          indexes_loaded=warm.warm())), flush=True)
+                          indexes_loaded=warm.warm(), messages=args.messages)), flush=True)
     rows = []
     wanted = [r for r in load_requests(Path(args.requests)) if not args.ids or r['id'] in args.ids]
     for n, req in enumerate(wanted):
-        order = args.arm[n % len(args.arm):] + args.arm[:n % len(args.arm)]
-        for arm in order:
+        for arm, mode in run_order(args.arm, args.messages, n):
             folder = out / arm if len(args.arm) > 1 else out
+            if len(args.messages) > 1 and arm == 'A':
+                folder = folder / mode
             folder.mkdir(parents=True, exist_ok=True)
             stamp = time.strftime('%Y%m%dT%H%M%S', time.gmtime())
-            runner = build(arm, providers, args.scope, warm.weights, catalog_first=catalog_first, snapshot=snapshot)
-            request = dict(req, run_id=f"scout-{req['id'].lower()}-{arm.lower()}-{stamp}")
+            runner = build(arm, providers, args.scope, warm.weights, catalog_first=catalog_first, snapshot=snapshot,
+                           messages=mode)
+            # The run id is also the ledger job: an appended run gets its own, so a request's two runs never share one.
+            tag = arm.lower() + ('-append' if mode == 'append' else '')
+            request = dict(req, run_id=f"scout-{req['id'].lower()}-{tag}-{stamp}")
+            labels = dict(arm=arm, id=req['id'], **({'messages': mode} if mode != 'single' else {}))
             try:
                 result = runner.run(request)
             except Exception as exc:  # noqa: BLE001 - one crashed run is recorded, the rest still run
-                row = dict(arm=arm, id=req['id'], status='crashed', error=f'{type(exc).__name__}: {exc}'[:300])
+                row = dict(labels, status='crashed', error=f'{type(exc).__name__}: {exc}'[:300])
                 rows.append(row)
                 print(json.dumps(row, ensure_ascii=False), flush=True)
                 continue
             report = report_record(result, arm, 'listed' if arm != 'A' else args.scope, args.search)
             (folder / f"{req['id']}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str),
                                                       encoding='utf-8')
-            row = summary_row(arm, req, result)
+            row = dict(summary_row(arm, req, result), **({'messages': mode} if mode != 'single' else {}))
             rows.append(row)
             print(json.dumps(row, ensure_ascii=False), flush=True)
             if any(c['status'] == 'insufficient_credits' for c in result.model_calls):

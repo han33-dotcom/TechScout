@@ -1,5 +1,8 @@
-"""The multi-step run of a later turn (#585, design revision row 1). Selected by ``TECHSCOUT_CONVERSATION_TURNS=steps``;
-the default stays the one-step table (``table``), and ``run`` keeps the table plus spare-offer re-checks (row 7).
+"""The multi-step run of a later turn (#585, design revision row 1), on ``TECHSCOUT_CONVERSATION_TURNS=steps`` for every
+turn that needs judgment, and on the ``hybrid`` default (``conversation_hybrid``, since 3 Dec 2026, after the mixed
+development conversations: `acceptance/scout/reader-583/development-mixed`) for every such turn except a question about
+shown cards that code's answer fully covers. ``table`` keeps the one-step table, the fallback, and ``run`` the table plus
+spare-offer re-checks (row 7).
 
 A typed message that needs judgment (a question about shown offers, a reaction no code row settles, a new need, or any
 turn the table would answer with a search) gets one run of the existing tool loop (``ScoutAgent``) instead of a plain
@@ -51,7 +54,8 @@ def steps_request(turns, conversation: dict, b, latest: str | None, run_id: str,
     from app.scout.conversation_turn import _offer_title, card_rejected
     request = turns.search_request(conversation, b, latest, run_id)
     offers = conversation.get('offers') or {}
-    keep = [oid for oid, e in offers.items() if not card_rejected(b, oid, e, conversation)]
+    keep = [oid for oid, e in offers.items() if not card_rejected(b, oid, e, conversation)
+            and e.get('state') != 'buyer_link']   # the buyer's own link is never a lead (#658)
     keep.sort(key=lambda k: (offers[k].get('state') != 'current', offers[k].get('number', 0)))
     leads = []
     for oid in keep[:MAX_LEADS]:
@@ -137,7 +141,8 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
     """The turn's output after the run: code's question when it asks; otherwise its checked cards and checked message.
     When the run ended without an answer (its fallback), the cards it re-checked during the run stay shown."""
     from app.scout.conversation import ask
-    from app.scout.conversation_turn import (_lang, card_rejected, merge_offers, question_text, search_spend)
+    from app.scout.conversation_turn import (REPLIES, _lang, asks_about_used, card_rejected, merge_offers,
+                                             question_text, search_spend)
     b = plan.brief
     spend = plan.spend + search_spend(public, cap)
     requests = plan.shop_requests + int(public.get('retailer_requests') or 0)
@@ -149,6 +154,9 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
                                      run_id=public.get('run_id'))
         else:
             message = turns._message(plan, 'answer', NO_MORE_QUESTIONS[_lang(b)], [], b, run_id=public.get('run_id'))
+        # Code writes the question, so why a link the buyer sent could not be read is added here (#658).
+        from app.scout.conversation_turn import with_link_lines
+        message['text'] = with_link_lines(message['text'], {}, [], public, _lang(b), unreadable_only=True)
         return turns._output(b, [message], copy.deepcopy(conversation.get('offers') or {}), spend, True, requests,
                              plan.reading, run=public)
     offers, shown = merge_offers(conversation.get('offers') or {}, public, b, stream.stamp(), stream.reserved)
@@ -160,7 +168,26 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
                 offers[oid] = copy.deepcopy(entry)
                 if oid not in shown:
                     shown.append(oid)
+    # The options ordered by the wishes, from the product data this run read (#587 task 4.3c).
+    from app.scout.conversation_turn import kept_after_search, wish_order
+    from app.scout.conversation_wishes import search_pages
+    shown = kept_after_search(plan, conversation, offers, shown, public)   # a refine's card re-read this turn (#658)
+    shown, wish = wish_order(b, offers, shown, search_pages(public, offers, shown))
     stream.finish(offers, shown, public)
-    message = turns._message(plan, 'options' if shown else 'answer', public.get('message') or '', shown, b,
+    text = public.get('message') or ''
+    if wish:
+        text = f'{text}\n\n{wish}' if text else wish
+    if getattr(plan, 'lead', None):
+        text = f'{plan.lead}\n{text}' if text else plan.lead
+    if b.condition == 'new_only' and asks_about_used(plan.text):
+        # "Would used be cheaper?" with the list new only: the run read new offers only, so code says it can't tell
+        # and how to include used ones, as the table's answer does (#592 F4); used stays closed.
+        used = REPLIES['used_unknown'][_lang(b)]
+        text = f'{text}\n\n{used}' if text else used
+    # The buyer's own link: its card apart (never an option or a pick) and why it was left out or not read (#658).
+    from app.scout.conversation_turn import buyer_link_cards, with_link_lines
+    links = buyer_link_cards(offers, public, plan.text)
+    text = with_link_lines(text, offers, links, public, _lang(b))
+    message = turns._message(plan, 'options' if shown else 'answer', text, shown + links, b,
                              run_id=public.get('run_id'))
     return turns._output(b, [message], offers, spend, True, requests, plan.reading, run=public)

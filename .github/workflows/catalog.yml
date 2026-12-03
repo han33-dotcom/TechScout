@@ -6,13 +6,13 @@ name: Catalogue
 # with trigger 'schedule'); an automatic run skips cleanly when today's automatic run already succeeded. A run
 # that started and failed does not count, so the backup goes ahead (#538).
 # The nightly run only refreshes (#538): each shop books at most its own allowance (its plan, up to its fixed
-# ceiling), the daily cap is calculated from config/scout-shops.json, and a shop whose first read is
+# ceiling), the daily cap is calculated from the shop directory, and a shop whose first read is
 # unfinished is skipped here and read by the Catalogue catch-up workflow. Disabled shops are not published.
 # 04:15 UTC runs the watchdog that alerts when the scheduled run had not finished by 06:00 Beirut.
 # Logs and the job summary show counts only: never catalogue rows or connection strings.
 # Every shop request is booked in the shared ledger (#324). While an evaluation lock is active
 # (`catalog_store eval-lock`), both jobs skip cleanly: no run, no failure, no health alert.
-# Shops marked "github_blocked" in config/scout-shops.json refuse GitHub's runners: the AWS demo server reads
+# Shops marked "github_blocked" in the shop directory refuse GitHub's runners: the AWS demo server reads
 # them while GitHub reads the rest, and their rows join this run (#532, docs/server-reads.md). Those two steps
 # are optional: if either fails, the run publishes exactly as it did before them.
 on:

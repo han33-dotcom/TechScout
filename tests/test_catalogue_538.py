@@ -7,6 +7,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 import json
 import math
+import os
 from pathlib import Path
 import unittest
 from unittest import mock
@@ -101,10 +102,15 @@ class AllowanceTests(Case):
         # a new shop adds a known, bounded cost: its own ceiling plus the margin on it
         bigger = cb.daily_cap_for(entries + [dict(shop_id='d', platform='html')])
         self.assertLessEqual(bigger - base, cb.ceiling('html') * 1.1 + 1)
-        # the real directory: the cap covers every enabled shop's ceiling
+        # from a directory file: the cap covers every enabled shop's ceiling, and a pinned file is honoured
         from app.scout import shops as shop_dir
-        live = [s for s in shop_dir.load() if s.enabled]
-        self.assertGreaterEqual(cb.daily_cap(), sum(cb.shop_ceiling(s) for s in live))
+        path = Path(self.tmp) / 'directory.json'
+        path.write_text(json.dumps(dict(shops=entries)), encoding='utf-8')
+        cb.daily_cap.cache_clear()
+        self.addCleanup(cb.daily_cap.cache_clear)
+        with mock.patch.dict(os.environ, {shop_dir.FILE_ENV: str(path)}), \
+                mock.patch.object(shop_dir, 'ensure_current', side_effect=AssertionError('no database')):
+            self.assertEqual(cb.daily_cap(), base)
 
     def test_a_shop_books_its_plan_not_more_and_never_another_shops_share(self):
         big, small = shop('big'), shop('small')
@@ -126,6 +132,47 @@ class AllowanceTests(Case):
             self.assertEqual(r['allowance'], 2 + r['planned_reads'] + cr.ALLOWANCE_SLACK)   # robots + sitemap
             self.assertEqual(r['ceiling'], cb.ceiling('html'))
             self.assertLessEqual(r['ledger_booked'], r['allowance'])   # unused bookings were returned
+
+    def redirecting(self, site, *, pages_only=False):
+        """The shop answers on www: its bare host redirects every page (and, unless pages_only, its sitemap)."""
+        def handle(request):
+            path = request.url.path
+            if request.url.host.startswith('www.'):
+                inner = httpx2.Request('GET', f"https://{request.url.host[4:]}{path}")
+                return site(inner)
+            if path.startswith('/product/') or (path != '/robots.txt' and not pages_only):
+                return httpx2.Response(301, headers={'location': f'https://www.{request.url.host}{path}'})
+            return site(request)
+        return handle
+
+    def test_a_shop_that_redirects_to_its_www_host_gets_two_requests_a_planned_page(self):
+        # karizma and classic_phones, 2-3 Dec: cut off half way every night, 351 bookings for 175 pages.
+        for pages_only in (False, True):
+            with self.subTest(pages_only=pages_only):
+                s = shop('karizma' if not pages_only else 'classic')
+                site = Site({s.shop_id: 70})
+                web = self.web(self.redirecting(site, pages_only=pages_only))
+                self.assertEqual(self.refresh(web, s, mode='catch-up')['status'], 'ok')
+                site.products[s.shop_id].update({f'/product/pixel-{i}-pro': jsonld_page(f'Pixel {i}', '500.00')
+                                                 for i in range(60)})
+                booking = self.booking([s], block=1)
+                report = self.refresh(self.web(self.redirecting(site, pages_only=pages_only), booking), s,
+                                      allow=booking.allow)
+                report.update(booking.finish(s.shop_id))
+                self.assertEqual((report['status'], report['planned_reads']), ('ok', 70))   # 60 new, 10 revisits
+                self.assertTrue(cs.is_fresh(report))
+                self.assertGreater(report['ledger_booked'], 2 * 70)          # every hop is booked
+                self.assertLessEqual(report['ledger_booked'], report['allowance'])
+
+    def test_two_hosts_never_lift_a_shop_over_its_ceiling_and_one_host_is_sized_as_before(self):
+        s, one = shop('two'), shop('one')
+        booking = self.booking([s, one], block=1)
+        booking.shops['two.example'].ceiling = 50
+        for url in ('https://two.example/', 'https://www.two.example/', 'https://one.example/', 'https://one.example/'):
+            booking(url)
+        for x in (s, one):
+            booking.allow(x.shop_id, 100)
+        self.assertEqual((booking.limit('two'), booking.limit('one')), (50, 2 + 100 + cr.ALLOWANCE_SLACK))
 
     def test_a_shop_past_its_allowance_stops_with_budget_and_others_finish(self):
         hungry, other = shop('hungry'), shop('other')
@@ -415,12 +462,13 @@ class BudgetAlert(unittest.TestCase):
         run = dict(run_id='20261202T011700Z-abc123', shops={
             'a': dict(status='budget', reason='product page: catalogue:2026-12-02 exhausted: fetches'),
             'b': dict(status='ok'), 'c': dict(status='budget', reason="the shop's nightly allowance of 40 requests")})
-        alert = health.budget_alert(run)
+        with mock.patch.object(cb, 'daily_cap', return_value=123456):
+            alert = health.budget_alert(run)
         self.assertEqual((alert.shop_id, alert.check, alert.value, alert.run_id), (None, 'budget', 2, run['run_id']))
         self.assertIn('`a`', alert.detail)
         self.assertIn('`c`', alert.detail)
         self.assertNotIn('`b`', alert.detail)
-        self.assertIn(f'{cb.daily_cap():,}', alert.detail)
+        self.assertIn('123,456', alert.detail)
         from app.scout.repair import parse_alert
         self.assertEqual(parse_alert(alert.line()).check, 'budget')
 
@@ -557,10 +605,6 @@ class DisabledShops(unittest.TestCase):
             self.assertEqual(cs.main(['fetch', str(self.tmp / 'out')], store=self.store), 0)
         lines = [json.loads(line) for line in out.getvalue().splitlines()]
         self.assertEqual((lines[0]['published'], lines[1]['shops']), (1, 1))
-
-    def test_lebtech_is_disabled_in_the_directory(self):
-        from app.scout import shops as shop_dir
-        self.assertNotIn('lebtech', cs.live_shop_ids(shop_dir.load()))
 
 
 if __name__ == '__main__':

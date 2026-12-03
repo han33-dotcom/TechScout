@@ -1,0 +1,327 @@
+{
+ "issue": 585,
+ "test": "mixed development conversations (live, development only)",
+ "commit": "3ab0879710db41636887272beee4ee9be438f33c",
+ "model": "openai/gpt-6.2-sol",
+ "serving_provider": "openai",
+ "effort": "medium",
+ "reader": "reader-1",
+ "reader_effort": "low",
+ "shops_source": "database",
+ "started": "2026-12-03T12:47:49.515236+00:00",
+ "finished": "2026-12-03T13:26:34.873184+00:00",
+ "cap_usd": "5.00",
+ "spent_usd": "4.7176630",
+ "held_usd": "0E-7",
+ "refused_calls": 0,
+ "stopped": [],
+ "base": [
+  {
+   "id": "M7",
+   "spend_usd": "0.0757753",
+   "seconds": 136.4,
+   "shown": [
+    "o1",
+    "o2",
+    "o3"
+   ]
+  },
+  {
+   "id": "M8",
+   "spend_usd": "0.0855997",
+   "seconds": 60.3,
+   "shown": [
+    "o1",
+    "o2",
+    "o3",
+    "o4"
+   ]
+  }
+ ],
+ "modes": {
+  "table": {
+   "conversations": [
+    "M7",
+    "M8"
+   ],
+   "cut": [],
+   "rules": {
+    "lost_limits": [],
+    "rejected_shown": [],
+    "unread_facts": []
+   },
+   "mixed": [
+    {
+     "turn": "M7 t2",
+     "mark": "fail",
+     "plan": "answer",
+     "seconds": 10.6,
+     "error": null
+    },
+    {
+     "turn": "M8 t3",
+     "mark": "ok",
+     "plan": "search",
+     "seconds": 71.2,
+     "error": null
+    },
+    {
+     "turn": "M8 t4",
+     "mark": "review",
+     "plan": "answer",
+     "seconds": 9.4,
+     "error": null
+    }
+   ],
+   "mixed_ok_by_code": 1,
+   "simple": [
+    {
+     "turn": "M7 t3",
+     "mark": "ok",
+     "plan": "answer",
+     "seconds": 10.2
+    },
+    {
+     "turn": "M8 t2",
+     "mark": "review",
+     "plan": "answer",
+     "seconds": 10.0
+    }
+   ],
+   "simple_median_s": 10.1,
+   "simple_range_s": [
+    10.0,
+    10.2
+   ],
+   "spend_usd": "0.0981923"
+  },
+  "hybrid": {
+   "conversations": [
+    "M7",
+    "M8"
+   ],
+   "cut": [],
+   "rules": {
+    "lost_limits": [],
+    "rejected_shown": [],
+    "unread_facts": []
+   },
+   "mixed": [
+    {
+     "turn": "M7 t2",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 81.3,
+     "error": null
+    },
+    {
+     "turn": "M8 t3",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 41.8,
+     "error": null
+    },
+    {
+     "turn": "M8 t4",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 39.3,
+     "error": null
+    }
+   ],
+   "mixed_ok_by_code": 1,
+   "simple": [
+    {
+     "turn": "M7 t3",
+     "mark": "ok",
+     "plan": "answer",
+     "seconds": 10.5
+    },
+    {
+     "turn": "M8 t2",
+     "mark": "fail",
+     "plan": "answer",
+     "seconds": 9.3
+    }
+   ],
+   "simple_median_s": 9.9,
+   "simple_range_s": [
+    9.3,
+    10.5
+   ],
+   "spend_usd": "0.2331900"
+  },
+  "steps": {
+   "conversations": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+   ],
+   "cut": [],
+   "rules": {
+    "lost_limits": [],
+    "rejected_shown": [
+     "M3 t4: fail"
+    ],
+    "unread_facts": []
+   },
+   "mixed": [
+    {
+     "turn": "M1 t2",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 100.2,
+     "error": null
+    },
+    {
+     "turn": "M2 t2",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 76.9,
+     "error": null
+    },
+    {
+     "turn": "M3 t2",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 39.4,
+     "error": null
+    },
+    {
+     "turn": "M3 t3",
+     "mark": "fail",
+     "plan": "ask",
+     "seconds": 10.6,
+     "error": null
+    },
+    {
+     "turn": "M4 t2",
+     "mark": "fail",
+     "plan": "ask",
+     "seconds": 9.4,
+     "error": null
+    },
+    {
+     "turn": "M5 t2",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 60.8,
+     "error": null
+    },
+    {
+     "turn": "M5 t3",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 97.3,
+     "error": null
+    },
+    {
+     "turn": "M6 t3",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 91.6,
+     "error": null
+    },
+    {
+     "turn": "M7 t2",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 75.5,
+     "error": null
+    },
+    {
+     "turn": "M8 t3",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 34.9,
+     "error": null
+    },
+    {
+     "turn": "M8 t4",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 33.0,
+     "error": null
+    }
+   ],
+   "mixed_ok_by_code": 2,
+   "simple": [
+    {
+     "turn": "M1 t3",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 37.1
+    },
+    {
+     "turn": "M2 t3",
+     "mark": "fail",
+     "plan": "ask",
+     "seconds": 9.7
+    },
+    {
+     "turn": "M3 t4",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 39.2
+    },
+    {
+     "turn": "M4 t3",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 47.9
+    },
+    {
+     "turn": "M6 t2",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 35.5
+    },
+    {
+     "turn": "M7 t3",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 27.6
+    },
+    {
+     "turn": "M8 t2",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 42.3
+    }
+   ],
+   "simple_median_s": 37.1,
+   "simple_range_s": [
+    9.7,
+    47.9
+   ],
+   "spend_usd": "1.0082668"
+  },
+  "six-hybrid": {
+   "conversations": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "cut": [],
+   "rules": {
+    "lost_limits": [],
+    "rejected_shown": [],
+    "unread_facts": []
+   },
+   "mixed": [],
+   "mixed_ok_by_code": 0,
+   "simple": [],
+   "simple_median_s": null,
+   "simple_range_s": null,
+   "spend_usd": "1.2623680"
+  }
+ }
+}

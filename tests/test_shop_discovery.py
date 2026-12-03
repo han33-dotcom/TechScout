@@ -164,12 +164,6 @@ class DedupeTests(Base):
         self.assertIn('not a shop', known.reason(cand('m.facebook.com')))
         self.assertIsNone(known.reason(cand('newshop.com.lb', 'New Shop')))
 
-    def test_the_real_registry_blocked_list_and_records_build_a_known_set(self):
-        known = disc.Known.from_repo(registry=adm.load_registry(), blocked=adm.load_blocked(),
-                                     evidence_dir=adm.EVIDENCE_DIR, not_shops=CONFIG['not_shops'])
-        for shop in adm.load_registry():
-            self.assertIsNotNone(known.reason(disc.Candidate(host=adm.bare_host(shop['origin']), origin=shop['origin'])))
-
 
 class PlanTests(unittest.TestCase):
     def test_queries_mix_english_arabic_and_arabizi_and_rotate_weekly(self):
@@ -374,13 +368,13 @@ class RoundBase(Base):
         return lambda chosen: adm.Collector(make_web(router(sites)), now=lambda: '2026-11-30T12:00:00Z')
 
     def run_round(self, rows, sites, *, engines=None, registry=(), max_collect=40, serp_left=200):
-        known = disc.Known.from_repo(registry=list(registry), blocked=adm.load_blocked(),
+        known = disc.Known.from_repo(registry=list(registry), blocked=[],
                                      evidence_dir=Path(self.enterContext(TemporaryDirectory())),
                                      not_shops=CONFIG['not_shops'])
         engines = engines if engines is not None else {}
         return disc.discover(CONFIG, mode='live', today='2026-11-30', sources=self.sources(rows), engines=engines,
                              book=FakeBook(), known=known, make_collector=self.collector_for(sites),
-                             registry=list(registry), blocked=adm.load_blocked(), eval_text='', max_collect=max_collect)
+                             registry=list(registry), blocked=[], eval_text='', max_collect=max_collect)
 
 
 class RoundTests(RoundBase):
@@ -558,7 +552,7 @@ class ProposalTests(RoundBase):
         entry = shop_dir.from_row(dict(fields, shop_id=sid, trial=True))
         shop_dir.check(entry)                          # the directory's own rules accept it
         # The contract re-derives the verdict from the record alone.
-        verdict = adm.decide(record, registry=adm.load_registry(), blocked=adm.load_blocked(), eval_text='')
+        verdict = adm.decide(record, registry=[], blocked=[], eval_text='')
         self.assertTrue(verdict['passed'], verdict)
 
     def unclear(self, n=1):

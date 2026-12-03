@@ -416,6 +416,74 @@ class SidewaysTests(unittest.TestCase):
         q = turn(out.brief, 3, 'is the 512GB in stock?', C('exact_model', 'iPhone 16 512GB', '512GB'))
         self.assertEqual(q.brief.exact_model, 'iPhone 16 256GB')
 
+    def test_a_new_storage_size_read_as_a_wish_is_asked_and_a_yes_switches_the_model(self):
+        """#592, V2 turn 2 of the live development run: the reader read "256 a7san" as the wish "256GB storage", so
+        "iPhone 16 128GB" stayed the exact model and later turns showed 128GB phones again. Review of #592 (findings 5
+        and 6): the switch is never applied by itself; Scout asks "Switch to iPhone 16 256GB?" and a yes applies it."""
+        first = turn(Brief(), 1, 'badde iPhone 16 128GB, bas msh mosta3mal',
+                     C('exact_model', 'iPhone 16 128GB', 'iPhone 16 128GB')).brief
+        out = turn(first, 2, 'ba3d ma fakkaret, 256 a7san', C('preferences', '256GB storage', '256 a7san', 'add'))
+        self.assertEqual((out.brief.exact_model, out.brief.preferences), ('iPhone 16 128GB', []))
+        self.assertEqual((out.ask.kind, out.ask.change['value']), ('swap_model', 'iPhone 16 256GB'))
+        self.assertEqual(out.refused[0][1], 'swap_asked')
+        yes = turn(out.brief, 3, 'eh')
+        self.assertEqual((yes.answered, yes.brief.exact_model), ('yes', 'iPhone 16 256GB'))
+        self.assertNotIn('128', yes.brief.checker_text())
+        no = turn(out.brief, 3, 'la2')
+        self.assertEqual((no.answered, no.brief.exact_model), ('no', 'iPhone 16 128GB'))
+        need = turn(first, 2, 'it has to be 256GB',
+                    C('requirements', {'text': '256GB storage', 'hard': True}, '256GB', 'add'))
+        self.assertEqual((need.ask.kind, need.brief.exact_model, need.brief.requirements),
+                         ('swap_model', 'iPhone 16 128GB', []))
+        # The question survives storage and a reload in the list's shape.
+        self.assertEqual(Brief.from_dict(out.brief.to_dict()).pending.kind, 'swap_model')
+        # Not a swap: a question, a memory size, a size the buyer did not say, or a model with no size.
+        q = turn(first, 2, 'is the 256 one in stock?', C('preferences', '256GB storage', '256 one', 'add'))
+        self.assertEqual(q.brief.exact_model, 'iPhone 16 128GB')
+        ram = turn(first, 2, 'with 8GB RAM', C('requirements', {'text': '8GB RAM', 'hard': True}, '8GB RAM', 'add'))
+        self.assertEqual((ram.brief.exact_model, ram.brief.requirements[0]['text']), ('iPhone 16 128GB', '8GB RAM'))
+        unsaid = turn(first, 2, 'more storage please', C('preferences', '256GB storage', 'more storage', 'add'))
+        self.assertEqual(unsaid.brief.exact_model, 'iPhone 16 128GB')
+        plain = turn(Brief(), 1, 'Galaxy S24', C('exact_model', 'Galaxy S24', 'Galaxy S24')).brief
+        wish = turn(plain, 2, '256GB please', C('preferences', '256GB storage', '256GB', 'add'))
+        self.assertEqual((wish.brief.exact_model, wish.brief.preferences), ('Galaxy S24', ['256GB storage']))
+
+    def test_a_ram_size_in_the_model_is_never_switched_for_storage(self):
+        """Review of #592, finding 5: "Lenovo Legion 5 16GB" then "512GB SSD" swapped the 16GB RAM for 512GB."""
+        legion = turn(Brief(subject='laptop'), 1, 'I want a Lenovo Legion 5 16GB',
+                      C('exact_model', 'Lenovo Legion 5 16GB', 'Lenovo Legion 5 16GB')).brief
+        for change in (C('requirements', {'text': '512GB SSD', 'hard': True}, '512GB SSD', 'add'),
+                       C('preferences', '512GB storage', '512GB SSD', 'add')):
+            with self.subTest(change=change.field):
+                out = turn(legion, 2, 'and it should have 512GB SSD', change)
+                self.assertEqual(out.brief.exact_model, 'Lenovo Legion 5 16GB')
+                self.assertIsNone(out.ask)
+        ram_named = turn(Brief(subject='laptop'), 1, 'MacBook Air 16GB RAM 256GB',
+                         C('exact_model', 'MacBook Air 16GB RAM 256GB', 'MacBook Air 16GB RAM 256GB')).brief
+        out = turn(ram_named, 2, '512GB better', C('preferences', '512GB storage', '512GB better', 'add'))
+        self.assertIsNone(out.ask)
+
+    def test_a_size_said_in_another_sense_is_never_a_switch(self):
+        """Review of #592, finding 6: an old phone's size, a refused size and a memory card's size each replaced the
+        exact model's storage, with no question."""
+        pro = turn(Brief(subject='phone'), 1, 'iPhone 15 Pro 256GB',
+                   C('exact_model', 'iPhone 15 Pro 256GB', 'iPhone 15 Pro 256GB')).brief
+        a55 = turn(Brief(subject='phone'), 1, 'Galaxy A55 128GB',
+                   C('exact_model', 'Galaxy A55 128GB', 'Galaxy A55 128GB')).brief
+        cases = [(pro, 'my old phone had 64GB and it was always full',
+                  C('preferences', 'more than 64GB storage', 'my old phone had 64GB', 'add')),
+                 (pro, 'definitely not the 128GB one', C('preferences', 'not 128GB', 'not the 128GB one', 'add')),
+                 (pro, 'ma badde 128GB', C('requirements', {'text': 'not 128GB', 'hard': True}, 'ma badde 128GB', 'add')),
+                 (pro, 'ما بدي 128GB', C('requirements', {'text': 'not 128GB', 'hard': True}, 'ما بدي 128GB', 'add')),
+                 (pro, 'more than 128GB please', C('preferences', 'more than 128GB', 'more than 128GB', 'add')),
+                 (a55, 'with a 256GB microSD card slot',
+                  C('requirements', {'text': '256GB microSD support', 'hard': True}, '256GB microSD card slot', 'add'))]
+        for brief, message, change in cases:
+            with self.subTest(message=message):
+                out = turn(brief, 2, message, change)
+                self.assertEqual(out.brief.exact_model, brief.exact_model)
+                self.assertFalse(out.ask is not None and out.ask.kind == 'swap_model')
+
     def test_replacing_a_hard_need_is_asked_and_a_yes_applies_the_buyers_words(self):
         b = turn(Brief(), 1, 'a laptop with 512GB', C('requirements', {'text': '512GB', 'hard': True}, '512GB', 'add')).brief
         out = turn(b, 2, "512 won't be enough after all, go for 1TB",

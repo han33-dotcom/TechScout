@@ -1,0 +1,549 @@
+{
+ "id": "V1",
+ "language": "en",
+ "category": "laptop",
+ "conversation": "76f794e196deedbbea7b0174f77fe494",
+ "seconds": 3.6,
+ "spend_usd": "1.5",
+ "counters": {
+  "messages": 5,
+  "searches": 0,
+  "shop_requests": 0,
+  "spend_settled_usd": "0",
+  "spend_uncertain_usd": "1.5"
+ },
+ "end": {
+  "rules": {
+   "lost_limits": "fail",
+   "rejected_shown": "ok",
+   "unread_facts": "ok",
+   "ends_well": "fail"
+  },
+  "outcome": "none",
+  "suitable": [],
+  "errors": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "I need a laptop and I can't go over $1000",
+   "check": {
+    "scout": "asks what it is for",
+    "max_usd": "1000",
+    "condition": "new_only"
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:39Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 1
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 1,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.3"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 1,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 1000"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "Mostly cutting videos, and I carry it around all day",
+   "check": {
+    "scout": "asks one more question or shows options",
+    "max_usd": "1000",
+    "condition": "new_only"
+   },
+   "seconds": 0.8,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:40Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 2
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 2,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.6"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 1000"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "On second thought $800 is the ceiling",
+   "check": {
+    "scout": "shows or narrows options",
+    "max_usd": "800",
+    "condition": "new_only"
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:41Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 3
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 3,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.9"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 3,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 800"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "text": "Skip everything from Lenovo",
+   "check": {
+    "scout": "removes Lenovo offers",
+    "max_usd": "800",
+    "condition": "new_only",
+    "rejected": [
+     "Lenovo"
+    ]
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:42Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 4
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 4,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "1.2"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "words",
+     "words": "lenovo",
+     "said": "Lenovo"
+    }
+   ],
+   "mark": {
+    "turn": 4,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 800"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "text": "The first one it is",
+   "check": {
+    "scout": "re-reads it, shows the card and shop link, orders nothing",
+    "max_usd": "800",
+    "condition": "new_only",
+    "rejected": [
+     "Lenovo"
+    ]
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "limit",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:42Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 5
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 5,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "1.5"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "words",
+     "words": "lenovo",
+     "said": "Lenovo"
+    }
+   ],
+   "mark": {
+    "turn": 5,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 800"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T12:40:39Z",
+    "role": "buyer",
+    "text": "I need a laptop and I can't go over $1000",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:40:39Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:40:40Z",
+    "role": "buyer",
+    "text": "Mostly cutting videos, and I carry it around all day",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T12:40:40Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T12:40:41Z",
+    "role": "buyer",
+    "text": "On second thought $800 is the ceiling",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T12:40:41Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T12:40:41Z",
+    "role": "buyer",
+    "text": "Skip everything from Lenovo",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T12:40:42Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T12:40:42Z",
+    "role": "buyer",
+    "text": "The first one it is",
+    "turn": 5
+   },
+   {
+    "at": "2026-12-03T12:40:42Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 5
+   }
+  ],
+  "offers": {},
+  "chips": [
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   }
+  ],
+  "limits": {
+   "messages_left": 25,
+   "searches_left": 8,
+   "shop_requests_left": 600,
+   "spend_left_usd": "0.00",
+   "reached": "spend",
+   "start_new": true
+  }
+ },
+ "cut": false,
+ "turn_mode": "hybrid"
+}

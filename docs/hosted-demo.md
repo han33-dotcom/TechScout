@@ -42,14 +42,17 @@ browser --HTTPS--> Caddy (ports 80, 443) --> demo container (python -m app.scout
   `techscout-demo` image and accept Systems Manager commands. There is no SSH key and port 22 is closed.
   Deploys run through Systems Manager.
 - The security group `techscout-demo-web` opens 443 (HTTPS) and 80 (certificate and redirect only).
-- The page needs a passcode of at least 12 characters (HTTP Basic, any user name). Off loopback the
-  server refuses to start without it and without its public origin.
+- The page needs a passcode of at least 12 characters. A browser gets a login page and keeps a signed
+  cookie for 7 days (`app/scout/login.py`); scripts send it as the HTTP Basic password. A new passcode
+  signs everyone out. Off loopback the server refuses to start without it and without its public origin.
 - With `TECHSCOUT_CATALOG_URL` set, the latest catalogue snapshot is fetched at start-up and checked
   before each search. It is cached on the disk, so a restart doesn't fetch it again.
 - Run records stay on the disk (`/srv/techscout-data/scout-runs/`), so "Replay a saved run" works and the
   grader's searches are kept. The disk is in one data centre: copy records that matter into the repo or
   take an EBS snapshot.
-- The page keeps runs in memory and allows one search at a time, so there is exactly one server.
+- The page keeps runs in memory and allows one search at a time, so there is exactly one server. With the
+  conversation switched on, conversations are saved on the disk, but running turns, their events and the lanes live
+  in memory, which is another reason for one server.
 
 ## Deploying
 
@@ -112,6 +115,75 @@ Run from outside against https://18-199-4-148.sslip.io on commit `f03f758`:
 6. **One deploy at a time.** Deploys queue; a running deploy is never cancelled. A deploy restarts the
    container, which ends any search in progress, so don't merge demo changes while someone is presenting.
 
+## Conversation search: switch and roll back
+
+Conversation search ([#579](https://github.com/han33-dotcom/TechScout/issues/579)) is merged but **off** on the hosted
+demo. `TECHSCOUT_CONVERSATION=on` in the container's environment switches it on: the page becomes the chat and the
+conversation API is mounted ([API](scout-demo-api.md#conversation-api-behind-techscout_conversation)). Anything else
+keeps today's single-search page.
+
+**Switching on** is [#593](https://github.com/han33-dotcom/TechScout/issues/593) task 6.4, draft PR
+[#648](https://github.com/han33-dotcom/TechScout/pull/648): one line in `ops/aws-demo/server-deploy.sh` adds
+`TECHSCOUT_CONVERSATION=on` to the server's `demo.env`. Merging it deploys it, because it changes `ops/aws-demo/`
+(rule 1 above), unless `FROZEN` exists. Its conditions, from #593:
+
+- [ ] The load check (6.3, [#609](https://github.com/han33-dotcom/TechScout/issues/609)) under the same 1,500 MB
+  container limit. Searches run one at a time: `/api/runs` and the conversation share one search slot.
+- [ ] The gate's go ([#591](https://github.com/han33-dotcom/TechScout/issues/591)): the paid tests on the conversation.
+- [ ] The hosted page checked right after the deploy (below).
+
+**What changes on the server when it is on.**
+
+| | |
+| --- | --- |
+| Saved conversations | `/srv/techscout-data/scout-conversations/` on the server disk: one file per conversation, deleted after 30 untouched days, and `day-spend.json` with the page's spend for the UTC day. They survive restarts and deploys. |
+| Who can continue | Only the browser that started a conversation (it keeps the write key). Everyone with the passcode can read every conversation in Recent (design decision 5). |
+| Money | Per conversation 30 messages, 8 searches, 600 shop requests and USD 1.50; USD 5 a day for the page. Every reader and search call is still reserved in the shared ledger, which stays the final guard, and the OpenRouter key's own limit is behind it. |
+| Work at once | One conversation search and two quick turns, five waiting. `/api/runs` stays mounted; the chat page doesn't call it, and a direct call waits for the same search slot as the conversation, so searches never run side by side. |
+| A deploy or restart | Ends the turns in progress. They are marked `interrupted` with the list as the last completed turn left it; the page offers "Try again". Nothing is rerun or charged by itself; what the turn had reserved counts as uncertain spend. |
+
+**Rolling back (switching it off).** Revert the switch-on commit on `main` with a pull request. When CI passes, the
+automatic deploy releases it (it changes `ops/aws-demo/`); if `FROZEN` exists, run Actions → Deploy demo by hand. The
+page is the single search again and the conversation routes answer 404. Saved conversations stay on the disk and
+reappear if it is switched on again.
+
+Rolling back only the image does **not** switch it off. Every release, the manual `image_tag` rollback included,
+writes `demo.env` again from the checked-out `server-deploy.sh` (`main`'s, in the workflow), so the switch stays on
+with any image that has the conversation code (merged from 3 Dec). An image rollback is the way back from a bad build, not from the conversation.
+
+**Check after switching on or off.**
+
+- [ ] The page loads over HTTPS with the passcode; with the switch on it shows the chat, off the single search.
+- [ ] On: a first message with a budget ("Sony WH-CH520 under $50") ends with checked cards; a reply ("not the
+  second one") refines or searches; the conversation is in Recent.
+- [ ] On: a second browser can read that conversation but not continue it.
+- [ ] `deploy.py status`: the container's memory stays under its limit during a search.
+
+## Appended messages: switch and roll back
+
+Since 3 Dec the hosted page runs searches with `TECHSCOUT_SCOUT_MESSAGES=append`
+([#412](https://github.com/han33-dotcom/TechScout/issues/412) follow-up,
+[#663](https://github.com/han33-dotcom/TechScout/pull/663)): each model call re-sends the earlier messages of its
+search unchanged and adds one, so the route reads them from its prompt cache instead of paying for them again. The
+words sent to the model, the tools, the checker and the page are the same; a run made this way has
+`"messages": "append"` in its record. On the development requests it cut settled model spend by 44.3% with the same
+statuses ([figures](../acceptance/scout/caching-412/README.md#follow-up-3-dec-appended-messages-measured-on-development-requests)).
+It was measured on development requests only: the evaluated configuration is one message, so a run for an
+evaluation that must match it needs the switch off.
+
+**The switch** is one line that `ops/aws-demo/server-deploy.sh` writes to the server's `demo.env`. It covers every
+search of the page, the conversation's searches included.
+
+**Switching it off.** Delete that line from `server-deploy.sh` with a pull request. When CI passes, the automatic
+deploy releases it (it changes `ops/aws-demo/`); if `FROZEN` exists, run Actions → Deploy demo by hand. Searches then
+send one message again, exactly as before; nothing else changes and no data is touched. Rolling back only the image
+does not switch it off, for the same reason as the conversation switch above.
+
+**Check after switching on or off.**
+
+- [ ] The page loads over HTTPS with the passcode and one development request finishes with offer cards.
+- [ ] That run's record (Recent, or `var/scout-runs/`) has `"messages": "append"` when on and no such key when off.
+
 ## Shop reads on the server
 
 The same server also reads the shop pages GitHub's runners can't (trial reads, the nightly read of
@@ -127,12 +199,71 @@ Systems Manager, only at night and never while `FROZEN` exists. How it runs and 
 - [ ] About 20 product pages read from the server without blocks.
 - [ ] The OpenRouter key's credit limit is set (USD 10 suggested).
 
+## Live grader session (#609)
+
+The professor may send the same question to TechScout and to ChatGPT or Claude at the same time, so the
+page must be up, warm and left alone during the session.
+
+**Before the session** (anyone, no AWS access needed, spends nothing):
+
+```text
+python ops/aws-demo/deploy.py check
+```
+
+checks HTTPS, the certificate (at least 7 days left), that the page asks for the passcode and, with
+`TECHSCOUT_DEMO_PASSCODE` set in the shell, that it signs in and lists the saved runs used for replays. It
+only sends GETs and never starts a search. Run it an hour before and again 10 minutes before. Also put
+`ops/aws-demo/FROZEN` on `main` before the session (see below).
+
+**A deploy never interrupts a demo.** The page polls `/api/runs/<id>` every 1.5 s while a search runs or is
+on screen, and Caddy now keeps an access log (the passcode header is redacted). Before it restarts the page,
+`server-deploy.sh` looks for such a poll in the last 90 s; if there is one it waits, up to 15 minutes
+(`release --wait N`), and then gives up with exit code 3, leaving the running page untouched. A broken page
+or an urgent rollback can override it: `release --force`, or the `force` box on Actions → Deploy demo.
+
+**Catalogue warm after a restart.** The catalogue snapshot is cached on the server's disk
+(`/srv/techscout-data/scout-catalog`) and survives a restart; the page loads it at start-up and the first
+search waits for that. A release now waits until the page answers again (up to 2 minutes) and prints the
+number of cached shop snapshots, the newest one's time, and the memory of both containers.
+
+**Restarting the page** (Hasan or Mohammad, with the AWS profile): the page restarts as it is, with the
+same image and secrets. It ends a search in progress.
+
+```text
+python ops/aws-demo/deploy.py --profile monaqasa restart
+python ops/aws-demo/deploy.py --profile monaqasa status
+```
+
+Without the AWS CLI: Actions → Deploy demo → Run workflow with `image_tag` set to the commit currently
+deployed (the last successful run's tag) and `force` ticked. That re-releases the same image without
+rebuilding.
+
+**Memory (design task 6.3).** The page container is capped at 1.5 GB on a 2 GB server. Before switch-on,
+measure the image locally under the same cap:
+
+```text
+python ops/aws-demo/load_check.py --image <image> --env-file C:\Users\<you>\demo-load.env --set TECHSCOUT_CONVERSATION=on
+```
+
+It reports the start-up peak (catalogue load), idle and overall peak, and whether the container was killed
+for memory, into `var/load-check/`. It starts no search; searches made on the page while it samples are
+paid and need Hasan's yes. Right after switch-on, `deploy.py status` reads the same figures on the server.
+Record both on #609 and #593.
+
+**Offline fallback.** If the hosted page is down or the network fails, run the page locally
+(`python -m app.scout.server`) and open a saved run from the Saved list. The page shows it under the
+"Replay" heading with "Replay of saved run …, shop prices and stock may have changed since it ran", so a
+replay is never presented as a live search. Say so out loud as well. Rehearse it once before the session.
+
 ## Routine operations
 
 | Task | How |
 | --- | --- |
-| Deploy a new version | `push`, then `release` |
+| Deploy a new version | `push`, then `release` (waits while a search is being watched; `--force` overrides) |
+| Restart the page as it is | `restart` |
+| Check the page from outside | `check` (no AWS access, no spend) |
 | Roll back | `release --image <account>.dkr.ecr.eu-central-1.amazonaws.com/techscout-demo:<earlier commit>` |
+| Switch conversation search off | Revert the switch-on commit on `main`, then deploy ([above](#conversation-search-switch-and-roll-back)) |
 | Rotate a secret | edit the secrets file, run `secrets`, then `release` |
 | Stop spending on the server | `aws ec2 stop-instances --instance-ids <id>` (the IP and disk still cost about USD 5 a month) |
 | Remove everything | terminate the instance, release the Elastic IP, delete the disk, ECR repository, parameters, role and security group |

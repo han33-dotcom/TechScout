@@ -22,11 +22,6 @@ class GithubBlockedTests(unittest.TestCase):
         path.write_text(json.dumps(dict(shops=[dict(row, nightly_refresh=False)])))
         self.assertTrue(shop_dir.load(path)[0].github_blocked)
 
-    def test_the_directory_marks_tech_zone(self):
-        shop = next(s for s in shop_dir.load() if s.shop_id == 'tech_zone')
-        self.assertTrue(shop.github_blocked)
-        self.assertFalse(shop.nightly_refresh)
-
 
 if __name__ == '__main__':
     unittest.main()

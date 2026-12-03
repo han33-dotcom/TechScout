@@ -37,7 +37,8 @@ class FigureTests(unittest.TestCase):
 
     def test_figures_need_their_word_on_the_page(self):
         cases = [('weight', 'Weight: 1.2 kg. Ships in a box.', '1.2 kg'),
-                 ('weight', 'It weighs only 980 g.', '980 g'),
+                 ('weight', 'It weighs only 980 g.', None),   # a marketing sentence, not a spec line (#587 4.3c)
+                 ('weight', 'Weight: 980 g', '980 g'),
                  ('weight', '5G modem, 128g of fun', None),
                  ('battery', 'Battery: 5000mAh', '5000mAh'),
                  ('battery', 'Up to 30 hours of battery life', None),     # the word comes after: not tied
@@ -120,7 +121,8 @@ class AnswerTests(unittest.TestCase):
         self.assertIn('Weight: 192 g, as the shop page states', msg['text'])
         self.assertIn('Weight: 0.23 kg', msg['text'])
         self.assertIn('Lighter: 1. Sony WH-CH720N (192 g).', msg['text'])
-        self.assertIn(READ_AT, msg['text'])
+        self.assertNotIn(READ_AT, msg['text'])   # #658: Beirut time, never raw UTC
+        self.assertIn('at 20:00', msg['text'])
         self.assertEqual((out['searched'], runner.requests), (False, []))
         self.assertEqual([e['id'] for e in events if e['type'] == 'offer'], ['o1', 'o2'])
         self.assertGreater(out['shop_requests'], 0)
@@ -154,9 +156,28 @@ class AnswerTests(unittest.TestCase):
         shelf.products['p1']['variants'][0]['title'] = 'Black'   # bound by its variant name, condition in the option
         _, out, _, _ = ask(shelf, 'compare the first two', references=['o1', 'o2'])
         text = out['messages'][0]['text']
-        self.assertIn('USD 110, listed before delivery and VAT', text)
-        self.assertIn('the shop shows it in stock', text)
-        self.assertIn("the shop doesn't state its condition", text)   # the JBL page has no condition wording
+        # #658: the cards below show price, stock and condition as read now; the text says which is cheaper only.
+        self.assertIn('the cards show the price, stock and condition read now', text)
+        self.assertIn('Cheaper: 2.', text)
+        self.assertNotIn('USD 110', text)
+        self.assertNotRegex(text, r'\d{4}-\d\d-\d\dT')   # never raw UTC
+        self.assertEqual(out['offers']['o1']['offer']['price'], '110.00')
+
+    def test_would_used_be_cheaper_is_answered_with_cant_tell_and_used_stays_closed(self):
+        """#592, V3 turn 3 of the live development run: "والمستعمل بيطلع أرخص؟" got the new offers' prices and no word
+        about used. Only new offers were read in this turn, so Scout says it can't tell, and the list stays new only."""
+        for language, text, want in (('ar', 'والمستعمل بيطلع أرخص؟', REPLIES['used_unknown']['ar']),
+                                     ('en', 'would a used one be cheaper?', REPLIES['used_unknown']['en']),
+                                     ('arabizi', 'w l mosta3mal arkhas?', REPLIES['used_unknown']['arabizi'])):
+            with self.subTest(language=language):
+                b = headphones_under_130()
+                b.language = language
+                _, out, _, runner = ask(default_shelf(), text, brief=b)
+                self.assertIn(want, out['messages'][0]['text'])
+                self.assertEqual(out['brief']['condition'], 'new_only')
+                self.assertEqual(runner.requests, [])   # no search, no used price
+        _, out, _, _ = ask(default_shelf(), 'which one is cheaper?')
+        self.assertNotIn(REPLIES['used_unknown']['en'], out['messages'][0]['text'])
 
     def test_no_references_means_the_current_options(self):
         _, out, _, _ = ask(default_shelf(), 'which is lighter?')
@@ -202,7 +223,7 @@ class AnswerTests(unittest.TestCase):
         b.language = 'arabizi'
         shelf = default_shelf().put(1, 'Sony WH-CH720N', '110.00', description='Weight: 192 g')
         _, out, _, _ = ask(shelf, 'ayya wa7de akhaf?', references=['o1'], brief=b)
-        self.assertIn('Reje3t fa7aset hayda halla2', out['messages'][0]['text'])
+        self.assertIn('Reje3t fa7aset hayda 3al ', out['messages'][0]['text'])
         self.assertIn('wazn: 192 g', out['messages'][0]['text'])
 
     def test_a_stricter_limit_in_the_question_applies_first(self):
@@ -229,7 +250,12 @@ class FinalCardTests(unittest.TestCase):
         self.assertTrue(card['url'].startswith('https://shop.example/products/p1'))
         self.assertIn("shop's site", card['buy_note'])
         self.assertEqual(card['read_at'], READ_AT)
-        self.assertIn('Stock: the shop shows it in stock. Condition: the shop doesn\'t state its condition.', msg['text'])
+        self.assertEqual(card['facts'], dict(stock='the shop shows it in stock',
+                                             condition="the shop doesn't state its condition"))
+        # #658: one short line above the card, with the price read now and a Beirut time, never raw UTC.
+        self.assertIn('USD 105', msg['text'])
+        self.assertNotIn('https://', msg['text'])
+        self.assertNotRegex(msg['text'], r'\d{4}-\d\d-\d\dT')
         self.assertEqual(runner.requests, [])
 
     def test_new_on_the_final_card_needs_the_shops_wording_now(self):
@@ -240,7 +266,7 @@ class FinalCardTests(unittest.TestCase):
                                                                                                     lambda: False)
         card = out['messages'][0]['card']
         self.assertEqual((card['condition'], card['condition_quote']), ('new', 'Brand New'))
-        self.assertIn('the shop states it is new ("Brand New")', out['messages'][0]['text'])
+        self.assertIn('the shop states it is new ("Brand New")', card['facts']['condition'])
 
 
 if __name__ == '__main__':

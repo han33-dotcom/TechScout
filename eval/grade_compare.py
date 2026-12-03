@@ -11,7 +11,7 @@ imperfect: style, links and an assistant's own notices can give a product away.
     python -m eval.grade_compare sample   TRANSCRIPTS --evidence DIR --items FILE --out DIR
 
 ``--items`` is the #610 file, given at run time and never read before the runs end. Every paid call is reserved and
-settled in the shared ledger. ``--already-usd`` is what the runs have booked: grading stops where the plan's $50 would
+settled in the shared ledger. ``--already-usd`` is what the runs have booked: grading stops where the plan's $80 would
 be passed, or at ``--max-usd`` if lower. A restart continues from the saved grades and spending.
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ from eval import grade_links as gl  # noqa: E402
 from eval import grade_marks as gm  # noqa: E402
 
 RUBRIC = ROOT / 'acceptance' / 'scout' / 'rubric-comparison.md'
-PLAN_USD = Decimal(50)
+PLAN_USD = Decimal(80)
 # The routes of #309. Rates are USD per million tokens at each pinned provider, read from OpenRouter's endpoint list on
 # 3 Dec 2026: Gemini costs twice what it did on 29 Nov.
 GRADERS = {**gb.GRADERS, 'g1': dict(gb.GRADERS['g1'], rates=dict(input='4.00', cached='0.20', cache_write='0.375',
@@ -171,6 +171,7 @@ def agreement(rows: list[dict]) -> dict:
     pairs = [(r['graders']['g1'], r['graders']['g2']) for r in rows if r['graders']['g1'] and r['graders']['g2']]
     out = dict(n=len(pairs))
     for name, f in (('verdict', lambda j: j['verdict']), ('goodness', lambda j: str(j['goods'])),
+                    ('verdict_yes', lambda j: j['yes']['verdict']), ('goodness_yes', lambda j: str(j['yes']['goods'])),
                     ('wrong', lambda j: bool(j['wrong'])), ('unsupported', lambda j: bool(j['unsupported']))):
         a, b = [f(x) for x, _ in pairs], [f(y) for _, y in pairs]
         out[name] = dict(percent=gb.percent_agreement(a, b), kappa=gb.cohen_kappa(a, b))
@@ -288,7 +289,8 @@ def write_sample(out: Path, rows: list[dict], dossiers: dict[str, gm.Dossier], i
         d = dossiers[i]
         (folder / f'{i}.md').write_text(f'# {i}\n\n## Case\n{json.dumps(d.case, ensure_ascii=False, indent=1)}\n\n{d.text}\n',
                                         encoding='utf-8')
-    # For each: {"verdict": "PASS|PARTIAL|FAIL", "goods": [true, ...], "wrong": true|false}
+    # For each: {"verdict": "PASS|PARTIAL|FAIL", "goods": [true, ...], "wrong": true|false}. The hand check may open a link
+    # the reader could not; "goods" then says what it found for that pick.
     (folder / 'hand.json').write_text(json.dumps(dict.fromkeys(ids), indent=1), encoding='utf-8')
     return len(ids)
 

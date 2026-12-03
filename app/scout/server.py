@@ -17,14 +17,11 @@ file and used as the inference configuration.
 """
 from __future__ import annotations
 
-import base64
-import binascii
 from concurrent.futures import ThreadPoolExecutor
 import ipaddress
 import json
 import os
 from pathlib import Path
-import secrets
 import re
 import threading
 import time
@@ -38,9 +35,10 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provider
-from app.scout.agent import RunConfig, ScoutAgent
+from app.scout.agent import RunConfig, ScoutAgent, append_messages
 from app.scout.catalog import ShopSearch
 from app.scout.conversation_api import switched_on
+from app.scout.login import Gate
 from app.scout.page import PAGE
 from app.scout.pipeline import ScoutPipeline
 from app.scout import shops as shop_dir
@@ -163,7 +161,9 @@ def build_runner(design: str, providers: dict, *, budget_factory=ledger_budget, 
     if design == 'C':
         return ScoutPipeline(providers['planner'], providers['verifier'], orchestrator='llm',
                              budget_factory=team_budget_factory, **shared)
-    agent = ScoutAgent(providers['loop'], budget_factory=budget_factory, config=RunConfig(), **shared)
+    # TECHSCOUT_SCOUT_MESSAGES=append sends the run state as appended messages (#412); otherwise one message.
+    agent = ScoutAgent(providers['loop'], budget_factory=budget_factory,
+                       config=RunConfig(append_messages=append_messages(os.environ)), **shared)
     agent.data_bytes = data_allowance(providers['loop'])
     return agent
 
@@ -179,7 +179,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     runner for every design) or web_factory (a (web, search) pair for each run).
 
     public_origin: the https origin a hosted page is served from; its host joins allowed_hosts.
-    passcode: when set, every request needs it as the HTTP Basic password (any user name).
+    passcode: when set, every request needs the sign-in cookie or the passcode (app/scout/login.py).
     refresh_catalog: fetch the latest catalogue snapshot at start-up and check it before each search
     (catalog_factory makes the ShopSearch that fetches; tests pass a fake).
     admin: an admin.AdminConfig adds the team console at /admin (app/scout/admin.py); None leaves it out.
@@ -195,33 +195,48 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     state = {'providers': dict(providers or {})}
     if provider is not None:
         state['providers'].setdefault('loop', provider)
+    # The catalogue check and the index warm-up happen once at a time (#658, Hasan's go/no-go: the first conversation
+    # message after a restart took 142 s, its search 51 s). Without this lock, the conversation's search lane, which
+    # does not queue behind the start-up job like the page's own search worker, fetched the catalogue and loaded every
+    # shop index a second time, side by side with the start-up warm-up. Now a search that arrives during the warm-up
+    # waits for it and uses its result. ``state['warm_inline']`` counts warm-ups made for a search (tests).
+    warming = threading.RLock()
+    state['warm_inline'] = 0
 
     def refresh():
         """Bring the local catalogue up to date; reload the shop indexes when a new snapshot arrived."""
-        search = catalog_factory() if catalog_factory is not None else ShopSearch(SafeWeb())
-        status = search.ensure_snapshot()
-        state['catalog'] = status
-        if status.get('action') == 'fetched':
-            state.pop('weights', None)
-            if shop_dir.source() == 'database':
-                # #556: a new catalogue run may come with shops that went live or were disabled since.
-                try:
-                    shop_dir.ensure_current(force=True)
-                except Exception as exc:  # noqa: BLE001 - the last directory stays; the error is reported
-                    status = dict(status, directory_error=type(exc).__name__)
-                    state['catalog'] = status
-        return status
+        with warming:
+            search = catalog_factory() if catalog_factory is not None else ShopSearch(SafeWeb())
+            status = search.ensure_snapshot()
+            state['catalog'] = status
+            if status.get('action') == 'fetched':
+                state.pop('weights', None)
+                if shop_dir.source() == 'database':
+                    # #556: a new catalogue run may come with shops that went live or were disabled since.
+                    try:
+                        shop_dir.ensure_current(force=True)
+                    except Exception as exc:  # noqa: BLE001 - the last directory stays; the error is reported
+                        status = dict(status, directory_error=type(exc).__name__)
+                        state['catalog'] = status
+            return status
+
+    def load_weights(*, inline: bool = True):
+        """Load the local shop indexes once, as the evaluation does, so no search pays for it."""
+        with warming:
+            if 'weights' not in state:
+                warm = ShopSearch(SafeWeb())
+                warm.warm()
+                state['weights'] = warm.weights
+                if inline:
+                    state['warm_inline'] += 1
+            return state['weights']
 
     def shop_access():
         if web_factory is not None:
             return web_factory()
-        if 'weights' not in state:
-            # Load the local shop indexes once, as the evaluation does, so no search pays for it.
-            warm = ShopSearch(SafeWeb())
-            warm.warm()
-            state['weights'] = warm.weights
+        weights = load_weights()
         web = SafeWeb()
-        return web, ShopSearch(web, weights=state['weights'])
+        return web, ShopSearch(web, weights=weights)
 
     def make_runner(design: str):
         if agent_factory is not None:
@@ -246,11 +261,23 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         def reader_budget(run_id: str):
             return budget_factory(run_id)[0] if budget_factory is not None else None
         # A re-check of shown offers (#587 task 4.2) reads shop pages with the same access and shop rules as a search.
-        # TECHSCOUT_CONVERSATION_TURNS picks the path for typed messages: the one-step table (default) or 'run' (#585).
+        # TECHSCOUT_CONVERSATION_TURNS picks the path for typed messages (#585): the multi-step run ('steps'), code's
+        # answer for covered questions and the run for the rest ('hybrid'), the one-step table ('table', the fallback)
+        # or the table with spare-first re-checks ('run'). DEFAULT_TURN_MODE in conversation_turn.py is the default.
         return ScoutTurns(reader_provider=conversation_reader or LazyReader(), runner_factory=search_runner,
                           reader_budget=reader_budget, shop_access=shop_access, mode=turn_mode(os.environ))
 
+    # One search at a time on the server, shared with the conversation's search lane when it is on (threat model R20).
+    if conversations is not None and not isinstance(conversations, bool) and hasattr(conversations, 'search_slot'):
+        search_slot = conversations.search_slot
+    else:
+        search_slot = threading.Semaphore(1)
+
     def work(run_id: str, request: dict):
+        with search_slot:
+            _work(run_id, request)
+
+    def _work(run_id: str, request: dict):
         record = runs[run_id]
         try:
             if refresh_catalog:
@@ -274,29 +301,16 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         hosted = public_origin_parts(public_origin)
         allowed_hosts = (*allowed_hosts, urlsplit(hosted).netloc)
         origins.add(hosted)
-    expected = passcode.encode('utf-8') if passcode else None
-
-    def authorized(header: str | None) -> bool:
-        if expected is None:
-            return True
-        scheme, _, value = (header or '').partition(' ')
-        if scheme.lower() != 'basic':
-            return False
-        try:
-            _, _, given = base64.b64decode(value.strip(), validate=True).decode('utf-8').partition(':')
-        except (binascii.Error, UnicodeDecodeError):
-            return False
-        return secrets.compare_digest(given.encode('utf-8'), expected)
+    gate = Gate(passcode, origins=origins, hosted=public_origin is not None) if passcode else None   # the sign-in (#628)
 
     @app.middleware('http')
     async def same_origin(request: Request, call_next):
         # A fixed Host list stops DNS rebinding; POSTs must come from this page itself.
         if request.headers.get('host') not in allowed_hosts:
             return JSONResponse({'detail': 'unknown host'}, status_code=403)
-        if not authorized(request.headers.get('authorization')):
-            return JSONResponse({'detail': 'passcode required'}, status_code=401,
-                                headers={'WWW-Authenticate': 'Basic realm="TechScout demo", charset="UTF-8"',
-                                         'Cache-Control': 'no-store'})
+        refusal = await gate.check(request) if gate is not None else None
+        if refusal is not None:
+            return refusal
         if request.method == 'POST':
             origin = request.headers.get('origin')
             fetch_site = request.headers.get('sec-fetch-site')
@@ -311,13 +325,29 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         return response
 
     def start_up():
-        refresh()
-        if web_factory is None and agent_factory is None:
-            shop_access()
+        """The catalogue check and the index warm-up, in one hold of the lock: a conversation search that arrives
+        meanwhile waits for both instead of doing either again (#658)."""
+        try:
+            with warming:
+                if refresh_catalog:
+                    refresh()
+                if web_factory is None and agent_factory is None:
+                    load_weights(inline=False)
+        except Exception as exc:  # noqa: BLE001 - a failed warm-up leaves it to the first search; never stops the page
+            state['warm_error'] = type(exc).__name__
+        finally:
+            state['warmed'].set()
 
+    state['warmed'] = threading.Event()
     if refresh_catalog:
         # The first search queues behind this, so it neither fetches the catalogue nor loads the indexes.
         pool.submit(start_up)
+    elif conversations is True:
+        # The conversation's search lane does not use this page's worker: warm up in the background for it too, so its
+        # first search does not load the indexes inline. The server starts at once either way.
+        threading.Thread(target=start_up, name='scout-warm-up', daemon=True).start()
+    else:
+        state['warmed'].set()
 
     @app.get('/', response_class=HTMLResponse)
     def page():
@@ -463,8 +493,10 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     if conversations:
         from app.scout import conversation_api
         if conversations is True:
-            conversations = conversation_api.ConversationService(runner=conversation_turns())
+            conversations = conversation_api.ConversationService(runner=conversation_turns(), search_slot=search_slot)
         conversation_api.mount(app, conversations)
+    app.state.warmed = state['warmed']   # set once the start-up catalogue check and index warm-up have ended
+    app.state.server_state = state
 
     return app
 

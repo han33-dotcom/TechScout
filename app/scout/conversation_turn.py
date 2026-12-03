@@ -26,9 +26,10 @@ model-written, and it passes the same claim checks as today. Nothing here buys, 
 from __future__ import annotations
 
 import copy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from decimal import Decimal
+import re
 import uuid
 from typing import Callable
 
@@ -37,31 +38,57 @@ from app.scout.agent import listing_page
 from app.scout.conversation import (Brief, BriefError, Change, Outcome, apply_action, apply_turn, ask, carry_language,
                                     checker_request, first_search_request, turn_scope)
 from app.scout.conversation_cards import CardStream
-from app.scout.conversation_reader import read_turn
+from app.scout.conversation_reader import interpret, read_message
 from app.scout import conversation_answer as ca
+from app.scout import conversation_hybrid as ch
 from app.scout import conversation_recheck as rc
 from app.scout import conversation_steps as cs
 from app.scout import conversation_undo as cu
+from app.scout import conversation_wishes as cw
+from app.scout import conversation_words as W
 
 TIERS_SHOWN = ('best', 'alternative')
 # A search that fails, or reports no cost, may still have spent up to the turn's cap: counted, never zero.
 SEARCH_CAP_USD = Decimal('1.00')
 MAX_EARLIER_LEADS = 12
 QUICK, SEARCH = 'quick', 'search'
-# Which path a typed message takes (#585, design revision row 1). 'table' (the default) is the one-step decision table of
-# design section 1, the fallback; 'run' adds the run's steps that are built so far: a reaction the table would answer
-# with a new search first re-checks the spare offers the searches already opened (revision row 7) and searches only if
-# none fits. 'steps' adds the multi-step run (revision row 1, ``conversation_steps``): a typed message the table would
-# answer with a search, or a question about shown offers, gets one tool-loop run that may re-check, compare, search or
-# ask. Set by TECHSCOUT_CONVERSATION_TURNS; anything else keeps the table.
+# A refine that leaves fewer suitable cards than this searches for more (#658, Hasan's V1.4 and V5.4).
+MIN_OPTIONS = 2
+# The state of a card from a link the buyer sent (#658, buyer contract): shown apart, never an option or a pick.
+BUYER_LINK = 'buyer_link'
+LINK_EXCLUDED = {'en': 'I read your link ({shop}), but it is not one of the options: {reason}.',
+                 'ar': 'قريت الرابط اللي بعتّه ({shop})، بس مش من الخيارات: {reason}.',
+                 'arabizi': '2reet el link li ba3atto ({shop}), bas mesh men el options: {reason}.'}
+LINK_REASON = {
+    'over_max': {'en': 'its price is over your maximum', 'ar': 'سعره فوق الحد الأقصى تبعك',
+                 'arabizi': 'se3ro fo2 el max taba3ak'},
+    'different': {'en': 'it is a different product from the one you asked for', 'ar': 'هيدا منتج غير اللي طلبته',
+                  'arabizi': 'hayda product ghayr li talabto'},
+    'not_new': {'en': 'it is not new, and your list is new only', 'ar': 'مش جديد، ولائحتك جديد بس',
+                'arabizi': 'mesh jdid, w el list taba3ak jdid bas'},
+    'unmet': {'en': "it doesn't meet what you need", 'ar': 'ما بيلبّي اللي بدك ياه', 'arabizi': 'ma byilabbi li baddak yeh'},
+    'other': {'en': "it did not pass TechScout's checks", 'ar': 'ما مرق بفحوصات TechScout',
+              'arabizi': 'ma mere2 b fu7usat TechScout'},
+}
+# Which path a typed message takes (#585, design revision row 1). 'hybrid' (``conversation_hybrid``, the default since
+# 3 Dec 2026, after the pre-registered mixed development conversations:
+# acceptance/scout/reader-583/development-mixed) answers a question about shown cards that code's answer fully covers in
+# code (about 10 s, no model call) and gives every other message that needs judgment to the multi-step run, including a
+# reaction with a new request (no spare-first refine). 'steps' adds the multi-step run (``conversation_steps``) for every
+# typed message the table would answer with a search and every question about shown offers. 'table' is the one-step
+# decision table of design section 1, the fallback; 'run' is the table plus the spare-first re-check (revision row 7): a
+# reaction the table would answer with a new search first re-checks the spare offers the searches already opened. Set
+# by TECHSCOUT_CONVERSATION_TURNS; unset or any other value is the default.
 TURNS_ENV = 'TECHSCOUT_CONVERSATION_TURNS'
-TURN_MODES = ('table', 'run', 'steps')
+TURN_MODES = ('table', 'run', 'steps', ch.HYBRID)
+RUN_MODES = (cs.STEPS, ch.HYBRID)   # the modes whose later searches are the multi-step run
+DEFAULT_TURN_MODE = ch.HYBRID
 
 
 def turn_mode(environ) -> str:
-    """The configured path for typed messages: 'run' or 'steps' only when asked for exactly; otherwise the table."""
+    """The configured path for typed messages: one of ``TURN_MODES`` when asked for exactly; otherwise the default."""
     value = str(environ.get(TURNS_ENV, '') or '').strip().lower()
-    return value if value in TURN_MODES else 'table'
+    return value if value in TURN_MODES else DEFAULT_TURN_MODE
 
 # Fixed questions in the buyer's language. {amount}, {model}, {need}, {new}, {offer} come from the change asked.
 QUESTIONS = {
@@ -89,6 +116,8 @@ QUESTIONS = {
                      'arabizi': 'Baddel "{need}" b "{new}"?'},
     'widen_model': {'en': 'Look for {model} instead of only the exact model?', 'ar': 'دوّر على {model} بدل الموديل بالضبط؟',
                     'arabizi': 'Dawwer 3a {model} badal el model bel zabet?'},
+    # Another storage size of the exact model, read as a wish or a need: switched only on a yes (review of #592).
+    'swap_model': {'en': 'Switch to {model}?', 'ar': 'بدّل لـ {model}؟', 'arabizi': 'Baddel la {model}?'},
     'any_model': {'en': 'Look beyond the exact model you named?', 'ar': 'دوّر أبعد من الموديل اللي سمّيته؟',
                   'arabizi': 'Dawwer ab3ad men el model li sammeyto?'},
     'soft': {'en': 'Add "{need}" as a wish?', 'ar': 'ضيف "{need}" كأمنية؟', 'arabizi': 'Zid "{need}" ka amniye?'},
@@ -108,17 +137,14 @@ REPLIES = {
                'arabizi': "Ma 2deret e2ra risaltak halla2. Jarreb kamen marra."},
     'thanks': {'en': "You're welcome. Tell me if you want to change anything.",
                'ar': 'أهلا وسهلا. قلّي إذا بدك تغيّر شي.', 'arabizi': 'Ahla w sahla. 2elle iza baddak tghayyer shi.'},
-    # Said only of a card that passed a re-check in this turn: the price is the one read now (#587 task 4.2).
-    'choose': {'en': "Good choice: {title} at {shop}. I re-checked it just now ({read_at}): {price}, the listed price "
-                     "before delivery and VAT. Buy it on the shop's site: {url}",
-               'ar': 'اختيار منيح: {title} عند {shop}. رجعت فحصته هلق ({read_at}): {price}، السعر المعروض قبل التوصيل '
-                     'والضريبة. اشتريه من موقع المحل: {url}',
-               'arabizi': 'Ikhtiyar mni7: {title} 3and {shop}. Reje3t fa7asto halla2 ({read_at}): {price}, el se3er '
-                          'el ma3rud 2abel el delivery wel TVA. Eshtri men site el ma7al: {url}'},
-    # The final card's facts as read in this turn: stock only when the shop says so now, "new" only with its wording.
-    'choose_facts': {'en': 'Stock: {stock}. Condition: {condition}. Nothing is ordered here.',
-                     'ar': 'التوفر: {stock}. الحالة: {condition}. ما في شي انطلب من هون.',
-                     'arabizi': 'El tawaffor: {stock}. El 7ale: {condition}. Ma fi shi ntalab men hon.'},
+    # Said only of a card that passed a re-check in this turn: the price is the one read now (#587 task 4.2). The final
+    # card below it shows the shop, title, stock, condition and link, so the reply does not repeat them (#658).
+    'choose': {'en': "Good choice. I re-checked it at {time}: {price}, before delivery and VAT. Buy it on the shop's "
+                     'site with the link on the card; nothing is ordered here.',
+               'ar': 'اختيار منيح. رجعت فحصته الساعة {time}: {price}، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط '
+                     'عالبطاقة؛ ما في شي انطلب من هون.',
+               'arabizi': 'Ikhtiyar mni7. Reje3t fa7asto 3al {time}: {price}, 2abel el delivery wel TVA. Eshtri men site '
+                          'el ma7al bel link 3al card; ma fi shi ntalab men hon.'},
     'choose_failed': {'en': "I couldn't re-check {title} at {shop} just now, so it is not a current option. Try again "
                             'or pick another.',
                       'ar': 'ما قدرت إرجع إفحص {title} عند {shop} هلق، فما بعتبره خيار حالي. جرّب كمان مرة أو نقّي غيره.',
@@ -127,12 +153,38 @@ REPLIES = {
     'choose_gone': {'en': '{title} at {shop} is no longer a current option: {reason}. Pick another or ask me to search.',
                     'ar': '{title} عند {shop} ما عاد خيار حالي: {reason}. نقّي غيره أو قلّي دوّر.',
                     'arabizi': '{title} 3and {shop} ma 3ad option 7ali: {reason}. Na22i ghayro aw 2elle dawwer.'},
-    'refine': {'en': 'Updated your list. I re-checked these just now:',
-               'ar': 'حدّثت لائحتك. رجعت فحصت هول هلق:',
-               'arabizi': 'Hadasset el list. Reje3t fa7aset hawdi halla2:'},
+    # A refine's one line above its cards (#658): the cards show each title, shop, price, stock and condition.
+    'refine': {'en': 'These still fit your list. I re-checked them at {time}.',
+               'ar': 'هول بعدهن بيناسبوا لائحتك. رجعت فحصتهن الساعة {time}.',
+               'arabizi': 'Hawdi ba3don byenesbo el list taba3ak. Reje3t fa7asthon 3al {time}.'},
+    'refine_one': {'en': 'This one still fits your list. I re-checked it at {time}.',
+                   'ar': 'هيدا بعده بيناسب لائحتك. رجعت فحصته الساعة {time}.',
+                   'arabizi': 'Hayda ba3do byenseb el list taba3ak. Reje3t fa7asto 3al {time}.'},
+    # Before the message of a search that a rejection or a stricter limit started (#658).
+    'few_left': {'en': 'Only one option still fits your list, so I looked for more.',
+                 'ar': 'بس خيار واحد بعده بيناسب لائحتك، فدوّرت على غيره.',
+                 'arabizi': 'Bas option wa7ad ba3do byenseb el list taba3ak, fa dawwart 3a ghayro.'},
+    'none_left': {'en': 'None of the options shown fits your list any more, so I searched again.',
+                  'ar': 'ولا خيار من اللي عرضتهن بعده بيناسب لائحتك، فدوّرت من جديد.',
+                  'arabizi': 'Wala option men li 3radton ba3do byenseb el list taba3ak, fa dawwart men jdid.'},
     'not_current': {'en': 'Not current options now:', 'ar': 'ما عادوا خيارات حالية:',
                     'arabizi': 'Ma 3ad options 7aliye:'},
     'noted': {'en': 'Noted.', 'ar': 'تمام.', 'arabizi': 'Tamem.'},
+    # A question about used offers while the list is new only (#592, V3 turn 3): only new offers were read, so Scout
+    # says it cannot tell, and states no used price.
+    'used_unknown': {'en': "These are new offers only. I didn't read any used offers, so I can't tell whether a used one "
+                           "would be cheaper. Say so if you want me to include used or refurbished offers.",
+                     'ar': 'هول عروض جديدة بس. ما قريت ولا عرض مستعمل، فما فيني قول إذا المستعمل بيطلع أرخص. قلّي إذا بدك '
+                           'ضيف عروض مستعملة أو مجددة.',
+                     'arabizi': 'Hawde 3orod jdide bas. Ma 2reet wala 3ard mosta3mal, fa ma fiye 2ol iza el mosta3mal '
+                                'byetla3 arkhas. 2elle iza baddak zid 3orod mosta3mal aw refurbished.'},
+    # Choosing the buyer's own link (#658): never confirmed as a pick, nothing re-read from an unreviewed seller.
+    'choose_link': {'en': "That's your link, from a seller TechScout has not reviewed, so I can't confirm it as a pick. "
+                          'If you trust the seller, buy it on its own page.',
+                    'ar': 'هيدا الرابط اللي بعتّه، من بائع ما راجعه TechScout، فما فيني أكّده كاختيار. إذا بتوثق بالبائع، '
+                          'اشتريه من صفحته.',
+                    'arabizi': 'Hayda el link li ba3atto, men bayya3 TechScout ma raja3o, fa ma fiye akkdo ka ikhtiyar. '
+                               'Iza btew2ad bel bayya3, eshtri men el page taba3o.'},
     'rejected_choice': {'en': 'That one is on your "not this" list. Undo it first if you want it.',
                         'ar': 'هيدا من اللي رفضتهن. رجّعه أول إذا بدك ياه.',
                         'arabizi': 'Hayda men li rafadton. Rajj3o awwal iza baddak yeh.'},
@@ -147,11 +199,8 @@ REPLIES = {
                       'ar': 'ما قدر البحث يخلص. لائحتك محفوظة، جرّب مرة تانية.',
                       'arabizi': 'El ba7es ma 2eder yekhlas. El list mahfouza, jarreb kamen marra.'},
 }
-# A code reply states only a price read in this turn: a card's line is written after its re-check passed (AGENTS.md
-# evidence rule, #587 task 4.2). An earlier price is never restated as current.
-REFINE_LINE = {'en': '{number}. {title} at {shop}: {price}, listed before delivery and VAT (checked {read_at})',
-               'ar': '{number}. {title} عند {shop}: {price}، قبل التوصيل والضريبة (تم الفحص {read_at})',
-               'arabizi': '{number}. {title} 3and {shop}: {price}, 2abel el delivery wel TVA (checked {read_at})'}
+# A code reply states only a price read in this turn (AGENTS.md evidence rule, #587 task 4.2); since #658 a refine
+# states none: its cards carry the prices read now. An earlier price is never restated as current.
 GONE_LINE = {'en': '{number}. {title} at {shop}: {reason}', 'ar': '{number}. {title} عند {shop}: {reason}',
              'arabizi': '{number}. {title} 3and {shop}: {reason}'}
 # Why a card is not a current option after its re-check, in code's words (no price is repeated).
@@ -214,6 +263,8 @@ def question_text(brief: Brief, conversation: dict) -> str:
     elif kind == 'widen_model':
         if value is None:
             kind = 'any_model'
+        fill['model'] = value or ''
+    elif kind == 'swap_model':
         fill['model'] = value or ''
     elif kind == 'soft':
         fill['need'] = value or ''
@@ -300,6 +351,17 @@ def refine_candidates(brief: Brief, conversation: dict) -> list[str]:
     return current + spare
 
 
+def wish_order(b: Brief, offers: dict, shown: list[str], pages: dict) -> tuple[list[str], str | None]:
+    """The suitable cards ``shown`` in this turn, ordered by the list's wishes (#587 task 4.3c,
+    ``conversation_wishes``), and the code-written lines that explain the order (None when nothing was ordered).
+    ``pages`` maps each card to its page as read in this turn; only these pages are evidence."""
+    rows = [dict(oid=oid, number=offers[oid].get('number'), title=_offer_title(offers[oid]),
+                 shop=(offers[oid].get('offer') or {}).get('shop', ''), offer=offers[oid].get('offer') or {},
+                 page=pages.get(oid)) for oid in shown]
+    ranked, block = cw.order(b, rows, _lang(b))
+    return [r['oid'] for r in ranked], block
+
+
 def _price_text(o: dict) -> str:
     """A price read in this turn, as the shop lists it (currency code and amount)."""
     return f'{o.get("currency") or ""} {_money_text(o["price"])}'.strip()
@@ -314,6 +376,121 @@ def reader_offers(conversation: dict) -> list[dict]:
                          condition=o.get('condition'), _current=entry.get('state') == 'current'))
     rows.sort(key=lambda r: (not r['_current'], r['number'] or 0))
     return [{k: v for k, v in r.items() if k != '_current'} for r in rows]
+
+
+_USED_WORDS = re.compile(r'\bused\b|pre-?owned|refurb|second[- ]?hand|open[- ]?box|\brenewed\b|mosta3mal|msta3mal|'
+                         r'musta3mal|mista3mal|مستعمل|مجدد', re.I)
+
+
+def asks_about_used(text: str | None) -> bool:
+    """The message mentions used, refurbished or open-box items (in English, Arabic or Arabizi)."""
+    return bool(_USED_WORDS.search(text or ''))
+
+
+def newest_list(conversation: dict, n: int) -> list[str]:
+    """The cards of the newest Scout message that listed offers before turn ``n``, in the order shown: what "the first"
+    and "the second" mean (design section 3)."""
+    offers = conversation.get('offers') or {}
+    for m in reversed(conversation.get('messages') or []):
+        if m.get('role') == 'scout' and m.get('turn', 0) < n and m.get('offers'):
+            # The buyer's own link is shown apart, never one of "the first" or "the second" (#658).
+            return [oid for oid in m['offers'] if isinstance(oid, str)
+                    and (offers.get(oid) or {}).get('state') != BUYER_LINK]
+    return []
+
+
+# Ordinal words of the three languages: 1, 2, 3, or -1 for "last". Phrases that only look like one are removed first:
+# "second-hand", "first time", "at last", "last year", "أول مرة", "marra tene". Arabizi and Arabic ordinals other than
+# "first" count only with the article ("l tene", "التاني", "el akher"): alone they also mean "another" or "again"
+# ("wa7ad tene", "بدي واحد تاني"). "Last" counts only as "the last (one)". These words only ever confirm or fill the
+# reader's reference; when they disagree with it, Scout asks (``resolve_ordinals``).
+_NOT_ORDINAL = re.compile(
+    r"\b(?:first|second|1st|2nd)[\s-]*hand(?:ed)?\b|\bhand\b"
+    r"|\b(?:first|second|third|last|1st|2nd|3rd)\s+(?:time|times|year|week|month|night|season|generation|gen)\b"
+    r"|\b(?:on\s+)?second\s+thoughts?\b|\bat\s+(?:first|last)\b|\bfirst\s+of\s+all\b|\bfirst\s+thing\b"
+    r"|\b(?:awwal|awal|2awwal|2awal)\s+(?:shi|marra|mara)\b|\bmarra\b|\bmara\b"
+    r"|(?<!\w)(?:بالأول|بالاول)(?!\w)|(?<!\w)(?:ال)?(?:أول|اول)\s+(?:شي|مرة|مره)(?!\w)|(?<!\w)(?:مرة|مره)(?!\w)", re.I)
+_ORDINALS = [
+    (re.compile(r'\b(?:first|1st|awwal|awal|2awwal|2awal)\b|(?<!\w)(?:ال)?(?:أول|اول|أولى|اولى)(?!\w)', re.I), 1),
+    (re.compile(r'\b(?:second|2nd)\b|\b(?:el|l)\s+(?:tene|tenye|tenyi|tani|2ani|tanye)\b'
+                r'|(?<!\w)ال(?:تاني|ثاني|تانية|ثانية|تانيه|ثانيه)(?!\w)', re.I), 2),
+    (re.compile(r'\b(?:third|3rd)\b|\b(?:el|l)\s+(?:talet|tellet|telet|3alet|talte)\b'
+                r'|(?<!\w)ال(?:تالت|ثالث|تالتة|ثالثة|تالته|ثالثه)(?!\w)', re.I), 3),
+    (re.compile(r'\bthe\s+(?:very\s+)?last(?:\s+one)?\b(?!\s+(?:time|year|week|month|night))'
+                r'|\b(?:el|l)\s+(?:akher|akhir|a5er|a5ir)\b(?!\s+shi)'
+                r'|(?<!\w)ال(?:أخير|اخير|أخيرة|اخيرة|أخيره|اخيره)(?!\w)', re.I), -1),
+]
+_FIRST_SEVERAL = re.compile(r'\b(?:first|awwal|awal)\s+(two|2|three|3|tnen|tleteh)\b|(?<!\w)(?:أول|اول)\s+(تنين|اتنين|ثلاثة|تلاتة)(?!\w)',
+                            re.I)
+
+
+def ordinal_positions(text: str) -> list[int]:
+    """Card positions an ordinal in the message names ("the first one" -> [1], "compare the first two" -> [1, 2],
+    "l awwal" -> [1], "التاني" -> [2], "the last one" -> [-1]), in order; [] when there is none."""
+    t = _NOT_ORDINAL.sub(' ', text or '')
+    several = _FIRST_SEVERAL.search(t)
+    if several:
+        word = (several.group(1) or several.group(2) or '').lower()
+        return [1, 2] if word in ('two', '2', 'tnen', 'تنين', 'اتنين') else [1, 2, 3]
+    found = []
+    for pattern, position in _ORDINALS:
+        m = pattern.search(t)
+        if m:
+            found.append((m.start(), position))
+    return [p for _, p in sorted(found)]
+
+
+def _names_offer(c: Change) -> str | None:
+    """The card a change names (a like, a choice or a listing rejection), if any."""
+    if c.field in ('liked', 'chosen') and isinstance(c.value, str):
+        return c.value
+    if c.field == 'rejected' and isinstance(c.value, dict) and isinstance(c.value.get('offer'), str):
+        return c.value['offer']
+    return None
+
+
+def _with_offer(c: Change, oid: str) -> Change:
+    """The same change naming another card."""
+    if c.field in ('liked', 'chosen'):
+        return replace(c, value=oid)
+    return replace(c, value=dict(c.value, offer=oid))
+
+
+def resolve_ordinals(reading, text: str, newest: list[str], numbers: dict | None = None):
+    """"First", "second", "third" and "the last" mean cards of the newest list, in the order shown (design section 3).
+    Card numbers keep counting across searches (10, 11, 12), so the reader can take "the first one" for another card
+    (#592, V1 turn 5 of the live development run). The rule (review of #592, findings 1-4): code never overrides the
+    reader. When the reader named no card and the message chooses, reacts to or asks about cards, code's ordinal fills
+    the reference. When the reader's cards and code's agree, the reading stands. When they disagree, Scout asks which
+    option the buyer means: the changes that name a card wait for the answer; the rest of the message still applies.
+    Positions not on the list leave the reading as it is.
+
+    One disagreement is not a doubt: the reader's own rule reads "the second one" as card number 2 (its prompt), while
+    the newest list shows other cards (4, 5, 6). When every card the reader named has the number of the ordinal and none
+    of them is on the newest list, the reader followed that rule, not the buyer's meaning: code's position stands, with
+    no question (development conversations on the multi-step run, 3 Dec). ``numbers``: card id -> its number."""
+    if reading is None or reading.failed or not newest:
+        return reading
+    positions = ordinal_positions(text)
+    if not positions or any(p > len(newest) for p in positions):
+        return reading
+    targets = list(dict.fromkeys(newest[p - 1] if p > 0 else newest[-1] for p in positions))
+    named = list(dict.fromkeys(list(reading.references) + [o for o in map(_names_offer, reading.changes) if o]))
+    if not named:
+        if reading.intent in ('choose', 'feedback', 'ask_offers'):
+            return replace(reading, references=targets)
+        return reading
+    if set(named) <= set(targets):
+        return reading
+    numbers = numbers or {}
+    ordinal_numbers = {p for p in positions if p > 0}
+    if (len(named) == 1 and len(targets) == 1 and named[0] not in newest
+            and numbers.get(named[0]) in ordinal_numbers):
+        old, new = named[0], targets[0]
+        return replace(reading, references=[new if r == old else r for r in reading.references],
+                       changes=[_with_offer(c, new) if _names_offer(c) == old else c for c in reading.changes])
+    return replace(reading, intent='unclear', question='reference', references=[],
+                   changes=[c for c in reading.changes if _names_offer(c) is None])
 
 
 def is_first(conversation: dict, n: int) -> bool:
@@ -338,6 +515,9 @@ class Plan:
     background: bool = False      # a question asked while one search runs in the background (#625)
     uses_background: bool = False  # this turn takes the background search's offers (#625)
     references: list = field(default_factory=list)   # cards the buyer referred to, for the multi-step run (#585)
+    lead: str | None = None       # code's line before a search's message: why it searched (#658)
+    keep: list = field(default_factory=list)   # cards re-read in this turn that stay shown after the search (#658)
+    fallback: 'Plan | None' = None   # the quick plan to run when the conversation's limits refuse this search (#658)
 
 
 class Prepared:
@@ -359,6 +539,14 @@ class Prepared:
         if not self.plan.background:
             return None
         return BackgroundSearch(self._turns, self.plan.text or '', self.plan.turn, self.plan.brief.subject)
+
+    @property
+    def if_refused(self) -> 'Prepared | None':
+        """What to run instead when the API refuses this search for a limit (#658): the refine of the cards that still
+        fit, re-read in this turn. None: the API's refusal notice."""
+        if self.plan.fallback is None or self.lane != SEARCH:
+            return None
+        return Prepared(self._turns, self._conversation, self.plan.fallback)
 
     @property
     def uses_background(self) -> bool:
@@ -392,7 +580,7 @@ class ScoutTurns:
     be re-checked (each says "couldn't re-check")."""
 
     def __init__(self, *, reader_provider, runner_factory: Callable[[], object], reader_budget=None, clock=utc_now,
-                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = 'table',
+                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = DEFAULT_TURN_MODE,
                  search_while_asking: bool = True):
         self.search_while_asking = search_while_asking   # #625: off keeps "ask, then search"
         if mode not in TURN_MODES:
@@ -404,6 +592,10 @@ class ScoutTurns:
         self.clock = clock
         self.design = design
         self.shop_access = shop_access
+
+    def _time(self, read_at, lang: str) -> str:
+        """A read time for the buyer: Beirut time, the day only when not today (#658); UTC stays in the data."""
+        return W.clock_text(read_at, lang, self.clock()) or {'en': 'just now', 'ar': 'هلق', 'arabizi': 'halla2'}[lang]
 
     def _access(self) -> tuple:
         if self.shop_access is not None:
@@ -495,7 +687,9 @@ class ScoutTurns:
         search.offers, search.shop_requests = rechecked, plan.shop_requests + requests
         if not shown:
             return search
-        reply = self._shown_lines(b, rechecked, shown, [oid for oid in candidates if oid not in shown], results)
+        gone = [oid for oid in candidates if oid not in shown]
+        shown, wish = wish_order(b, rechecked, shown, {oid: results[oid].page for oid in shown})
+        reply = self._shown_lines(b, rechecked, shown, gone, results, wish)
         return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=plan.reading, spend=plan.spend,
                     offers=rechecked, shop_requests=plan.shop_requests + requests)
 
@@ -535,7 +729,9 @@ class ScoutTurns:
         offers = reader_offers(conversation)
         recent = [m for m in conversation.get('messages') or [] if m.get('turn', 0) < n]
         budget = self.reader_budget(f'reader-{conversation.get("id", "x")}-{n}') if self.reader_budget else None
-        tr = read_turn(self.reader_provider, brief, n, text, offers, recent, budget=budget)
+        raw = read_message(self.reader_provider, brief, offers, recent, text, budget=budget)
+        numbers = {oid: e.get('number') for oid, e in (conversation.get('offers') or {}).items() if isinstance(e, dict)}
+        tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n), numbers))
         reading = dict(status=tr.reading.status, intent=tr.intent, references=tr.references,
                        calls=tr.reading.calls, applied=[_change_view(c) for c in tr.outcome.applied],
                        refused=[[_change_view(c), r] for c, r in tr.outcome.refused],
@@ -553,14 +749,16 @@ class ScoutTurns:
                 return Plan(SEARCH, 'first_search', b, n, text=text, reading=reading, spend=spend)
             return Plan(QUICK, 'failed', b, n, reply=REPLIES['failed'][_lang(b)], reading=reading, spend=spend)
         plan = self._after(conversation, brief, tr.outcome, n, text, reading=reading, intent=tr.intent,
-                           references=tr.references, question=tr.question, first=first)
-        if self.mode == cs.STEPS and plan.kind == 'search' and not first:
+                           references=tr.references, question=tr.question, first=first, read=tr.reading)
+        if self.mode in RUN_MODES and plan.kind == 'search' and not first:
             plan.kind, plan.references = 'run', list(tr.references or ())   # the multi-step run (#585)
         plan.spend += spend
         return plan
 
     def _after(self, conversation: dict, before: Brief, out: Outcome, n: int, text: str, *, reading, intent=None,
-               references=(), question=None, first=False) -> Plan:
+               references=(), question=None, first=False, read=None) -> Plan:
+        """The first row that applies to a message or a one-tap answer. ``read``: the reader's ``Reading`` (None for a
+        click), which the hybrid mode uses to tell a question code fully answers from one the run should take."""
         b = out.brief
         lang = _lang(b)
         about_shown = bool(conversation.get('offers'))
@@ -602,7 +800,10 @@ class ScoutTurns:
         if intent == 'acknowledge' and not out.applied:
             return Plan(QUICK, 'reply', b, n, reply=REPLIES['thanks'][lang], reading=reading)
         if intent == 'ask_offers' and conversation.get('offers'):
-            if self.mode == cs.STEPS:   # the run re-opens the cards and compares them (#585)
+            # steps: the run re-opens the cards and compares them (#585). hybrid: code answers when its answer covers
+            # the whole message, else the run (``conversation_hybrid``).
+            if self.mode == cs.STEPS or (self.mode == ch.HYBRID and not ch.code_answers(
+                    read, intent, references, text, conversation)):
                 return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
             return self._answer(conversation, b, n, text, references, reading)
         # Section 1 row 6: a rejection, a sort or a stricter limit ("make it $960 instead", read as a need) refines
@@ -658,6 +859,10 @@ class ScoutTurns:
             if b.chosen == oid:
                 b.chosen = None
             return Plan(QUICK, 'reply', b, n, reply=REPLIES['rejected_choice'][_lang(b)], reading=reading)
+        if entry.get('state') == BUYER_LINK:
+            if b.chosen == oid:
+                b.chosen = None
+            return Plan(QUICK, 'reply', b, n, reply=REPLIES['choose_link'][_lang(b)], reading=reading)
         if b.chosen != oid:
             try:
                 b = apply_action(b, n, dict(type='choose', offer=oid), set(conversation.get('offers') or {})).brief
@@ -670,10 +875,8 @@ class ScoutTurns:
         title, shop = _offer_title(entry), o.get('shop', '')
         if r.current and suitable(b, oid, offers[oid], dict(conversation, offers=offers)):
             now = offers[oid]['offer']
-            reply = REPLIES['choose'][lang].format(title=title, shop=shop, read_at=offers[oid]['read_at'],
-                                                   price=_price_text(now), url=now.get('url', ''))
-            stock, condition = ca.facts(now, r.page, 'stock', lang), ca.facts(now, r.page, 'condition', lang)
-            reply += '\n' + REPLIES['choose_facts'][lang].format(stock=stock, condition=condition)
+            reply = REPLIES['choose'][lang].format(time=self._time(offers[oid]['read_at'], lang),
+                                                   price=_price_text(now))
             card = final_card(oid, offers[oid], r.page, lang)
             return Plan(QUICK, 'reply', b, n, reply=reply, shown=[oid], reading=reading, offers=offers,
                         shop_requests=requests, card=card)
@@ -720,9 +923,13 @@ class ScoutTurns:
         lang = _lang(b)
         lines = []
         if current:
+            current, wish = wish_order(b, new, current, {oid: results[oid].page for oid in current})
             rows = [dict(number=new[oid].get('number'), title=_offer_title(new[oid]), shop=new[oid]['offer'].get('shop', ''),
                          offer=new[oid]['offer'], page=results[oid].page) for oid in current]
-            lines.append(ca.compose(lang, text, rows, max(new[oid].get('read_at') or '' for oid in current)))
+            read = max(new[oid].get('read_at') or '' for oid in current)
+            lines.append(ca.compose(lang, text, rows, self._time(read, lang)))
+            if wish:
+                lines.append(wish)
         gone = [oid for oid in wanted if oid not in current]
         if gone:
             lines.append(REPLIES['not_current'][lang])
@@ -731,6 +938,8 @@ class ScoutTurns:
                 lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
                                                     shop=(e.get('offer') or {}).get('shop', ''),
                                                     reason=RECHECK_REASON[results[oid].outcome][lang]))
+        if b.condition == 'new_only' and asks_about_used(text):
+            lines.append(REPLIES['used_unknown'][lang])
         return Plan(QUICK, 'answer', b, n, reply='\n'.join(lines), shown=current, reading=reading, offers=new,
                     shop_requests=requests)
 
@@ -756,29 +965,49 @@ class ScoutTurns:
             elif r.current:   # read and checked, but the list no longer allows it
                 r.outcome = rc.NOT_SUITABLE
                 offers[oid].update(state='unavailable', recheck=dict(offers[oid]['recheck'], outcome=rc.NOT_SUITABLE))
-        if not shown:
-            return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=offers, shop_requests=requests)
-        reply = self._shown_lines(b, offers, shown, [oid for oid in candidates if oid not in shown], results)
-        return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=reading, offers=offers,
-                    shop_requests=requests)
-
-    def _shown_lines(self, b: Brief, offers: dict, shown: list[str], gone: list[str], results: dict) -> str:
-        """A refine's reply: each card shown with the price read now, then the ones that are not current options."""
         lang = _lang(b)
-        lines = [REPLIES['refine'][lang]]
-        for oid in shown:
+        gone = [oid for oid in candidates if oid not in shown]
+        if not shown:
+            # Why the cards on screen went, before the new search's own message (#658).
+            lead = [] if spare_only else [REPLIES['none_left'][lang]] + self._gone_lines(b, offers, gone, results)
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=offers, shop_requests=requests,
+                        lead='\n'.join(lead) or None)
+        shown, wish = wish_order(b, offers, shown, {oid: results[oid].page for oid in shown})
+        reply = self._shown_lines(b, offers, shown, gone, results, wish)
+        refine = Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=reading, offers=offers,
+                      shop_requests=requests)
+        if len(shown) < MIN_OPTIONS:
+            # #658 (Hasan's V1.4, V5.4): one card left is not a choice. Search with the list, as a later search does;
+            # the card that still fits was re-read in this turn and stays on the list (``keep``) unless the search reads
+            # it again. When the conversation's limits refuse the search, the refine is shown instead (``fallback``).
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=offers, shop_requests=requests,
+                        lead='\n'.join([REPLIES['few_left'][lang]] + self._gone_lines(b, offers, gone, results)),
+                        keep=list(shown), fallback=refine)
+        return refine
+
+    def _shown_lines(self, b: Brief, offers: dict, shown: list[str], gone: list[str], results: dict,
+                     wish: str | None = None) -> str:
+        """A refine's reply: one line above the cards (#658: the cards show each card's facts), the lines that explain
+        the wishes' order, then the ones that are not current options."""
+        lang = _lang(b)
+        read = max((offers[oid].get('read_at') or '' for oid in shown), default='')
+        lines = [REPLIES['refine' if len(shown) != 1 else 'refine_one'][lang].format(time=self._time(read, lang))]
+        if wish:
+            lines.append(wish)
+        return '\n'.join(lines + self._gone_lines(b, offers, gone, results))
+
+    def _gone_lines(self, b: Brief, offers: dict, gone: list[str], results: dict) -> list[str]:
+        """The cards re-read in this turn that are not current options now, each with why (no price repeated)."""
+        lang = _lang(b)
+        if not gone:
+            return []
+        lines = [REPLIES['not_current'][lang]]
+        for oid in gone:
             e = offers[oid]
-            o = e['offer']
-            lines.append(REFINE_LINE[lang].format(number=e.get('number'), title=_offer_title(e), shop=o.get('shop', ''),
-                                                  price=_price_text(o), read_at=e.get('read_at', '')))
-        if gone:
-            lines.append(REPLIES['not_current'][lang])
-            for oid in gone:
-                e = offers[oid]
-                lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
-                                                    shop=(e.get('offer') or {}).get('shop', ''),
-                                                    reason=RECHECK_REASON[results[oid].outcome][lang]))
-        return '\n'.join(lines)
+            lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
+                                                shop=(e.get('offer') or {}).get('shop', ''),
+                                                reason=RECHECK_REASON[results[oid].outcome][lang]))
+        return lines
 
     # ---------------------------------------------------------------------------------------------------- run
     def _run(self, conversation: dict, plan: Plan, emit, cancelled, allowance: Decimal | None = None, *,
@@ -840,13 +1069,26 @@ class ScoutTurns:
         if plan.kind == 'run':
             return cs.run_output(self, conversation, plan, public, stream, cap)
         offers, shown = merge_offers(conversation.get('offers') or {}, public, b, stream.stamp(), stream.reserved)
+        status = public.get('status')
+        wish = None
+        if status != 'clarify':
+            shown = kept_after_search(plan, conversation, offers, shown, public)
+            # The options ordered by the wishes, from the product data this run read (#587 4.3c).
+            shown, wish = wish_order(b, offers, shown, cw.search_pages(public, offers, shown))
         stream.finish(offers, shown, public)
         spend = plan.spend + search_spend(public, cap)
-        status = public.get('status')
         kind = 'question' if status == 'clarify' else ('options' if shown else 'answer')
         if plan.kind == 'first_search' and b.language is None:
             b.language = carry_language(None, plan.text or '')
-        message = self._message(plan, kind, public.get('message') or '', shown, b, run_id=public.get('run_id'))
+        text = public.get('message') or ''
+        if wish:
+            text = f'{text}\n\n{wish}' if text else wish
+        if plan.lead and status != 'clarify':
+            text = f'{plan.lead}\n{text}' if text else plan.lead
+        # The buyer's own link: its card apart (never an option or a pick) and why it was left out or not read (#658).
+        links = buyer_link_cards(offers, public, plan.text) if status != 'clarify' else []
+        text = with_link_lines(text, offers, links, public, _lang(b), unreadable_only=status == 'clarify')
+        message = self._message(plan, kind, text, shown + links, b, run_id=public.get('run_id'))
         return self._output(b, [message], offers, spend, True,
                             plan.shop_requests + int(public.get('retailer_requests') or 0), plan.reading, run=public)
 
@@ -882,10 +1124,18 @@ class ScoutTurns:
             row = dict(title=_offer_title(e), shop=o.get('shop'), url=o.get('url'))
             if card_rejected(b, oid, e, conversation):
                 excluded.append(row)
+            elif e.get('state') == BUYER_LINK:
+                continue   # the buyer's own link is never a lead (#658); a link in this message is read below
             elif len(earlier) < MAX_EARLIER_LEADS:
                 earlier.append(dict(row, price_usd=o.get('price'), read_at=e.get('read_at'),
                                     note='lead, not evidence: open it again before proposing it'))
         text = model_text(b) or (latest or '')
+        from app.scout.links import links_in
+        links = [u for u in links_in(latest) if u not in text]
+        if links:
+            # A link in this message is read in this search, as in a first message (#658; buyer contract): the
+            # search reads the links in its request text.
+            text = '\n'.join([text] + links)
         request = checker_request(b, text, run_id, self.design)
         request['conversation'] = dict(latest_message=(latest or '')[:1500], earlier_offers=earlier, excluded=excluded,
                                        rejected_words=[r['words'] for r in b.rejected if 'words' in r])
@@ -905,6 +1155,27 @@ class ScoutTurns:
         if run is not None:
             out['run'] = run
         return out
+
+
+def kept_after_search(plan: Plan, conversation: dict, offers: dict, shown: list[str], public: dict | None = None
+                      ) -> list[str]:
+    """The cards a refine re-read in this turn before it searched for more (#658, ``Plan.keep``), added after the
+    search's own options when the search did not read them again (``merge_offers`` just made them 'earlier'). A card
+    whose listing page the search read again keeps the search's verdict. Each one passed its re-check in this turn, so
+    its price is current."""
+    before = conversation.get('offers') or {}
+    read_again = {listing_page(o.get('url')) for o in (public or {}).get('offers') or [] if isinstance(o, dict)}
+    out = list(shown)
+    for oid in plan.keep:
+        entry = before.get(oid)
+        if oid in out or entry is None or entry.get('state') != 'current' or (offers.get(oid) or {}).get('state') != \
+                'earlier' or card_rejected(plan.brief, oid, entry, dict(conversation, offers=offers)):
+            continue
+        if listing_page((entry.get('offer') or {}).get('url')) in read_again - {None}:
+            continue
+        offers[oid] = copy.deepcopy(entry)
+        out.append(oid)
+    return out
 
 
 def search_spend(public: dict, cap: Decimal) -> Decimal:
@@ -1034,6 +1305,10 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime,
             shown.append(oid)
         elif rejected:
             state = 'rejected'
+        elif o.get('outside_directory') or o.get('tier') == 'buyer_listing':
+            # The buyer's own link to a seller TechScout has not reviewed (#658, buyer contract): shown apart, never an
+            # option or a pick; checked and excluded keeps its tier 'rejected' (``buyer_link_cards``).
+            state = BUYER_LINK
         else:
             state = 'unavailable' if o.get('tier') == 'unavailable' else 'unchecked'
         offers[oid].update(state=state, offer=o, read_at=read_at, need=rc.need_key(b))
@@ -1041,9 +1316,78 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime,
     return offers, shown
 
 
+def buyer_link_cards(offers: dict, public: dict, text: str | None) -> list[str]:
+    """The cards of this search that come from a link the buyer sent (#658, buyer contract "A link to a seller outside
+    the directory"): a listing from a seller TechScout has not reviewed (tier ``buyer_listing``, or ``rejected`` when it
+    was checked and excluded), or a directory shop's page the buyer linked that the checker excluded. They get the state
+    ``BUYER_LINK``: the page shows them in their own group, labelled as the buyer's link; they are never an option, never
+    a pick and never a lead. A card the buyer rejected stays rejected."""
+    from app.scout.links import links_in
+    pages = {listing_page(u) for u in links_in(text or '')} - {None}
+    ids = {}
+    for oid, e in offers.items():
+        ids.setdefault(_card_key(e.get('offer') or {}), oid)
+    out = []
+    for o in public.get('offers') or []:
+        if not isinstance(o, dict):
+            continue
+        oid = ids.get(_card_key(o))
+        if oid is None or oid in out:
+            continue
+        e = offers[oid]
+        linked = o.get('tier') == 'rejected' and listing_page(o.get('url')) in pages and e.get('state') == 'unchecked'
+        if e.get('state') == BUYER_LINK or linked:
+            e['state'] = BUYER_LINK
+            out.append(oid)
+    return out
+
+
+def link_lines(offers: dict, ids: list[str], public: dict, lang: str, said: str, *, unreadable_only: bool = False
+               ) -> list[str]:
+    """Code's lines about the buyer's links, in the buyer's language, that ``said`` does not hold yet: why a link could
+    not be read (the search's own wording, ``links.link_notes``), and why a link that was read is not one of the options
+    (#658). A buyer's listing that is shown has its fixed label in the search's message already."""
+    from types import SimpleNamespace
+    from app.scout.links import link_notes
+    rows = [r for r in public.get('buyer_links') or [] if isinstance(r, dict) and r.get('status')]
+    checked = [SimpleNamespace(evidence=o.get('evidence') or []) for o in public.get('offers') or [] if isinstance(o, dict)]
+    lines = []
+    try:
+        lines = [x for x in link_notes(rows, checked, lang, unreadable_only=unreadable_only).split('\n') if x.strip()]
+    except (KeyError, TypeError, ValueError):
+        lines = []
+    if not unreadable_only:
+        for oid in ids:
+            o = (offers.get(oid) or {}).get('offer') or {}
+            if o.get('tier') != 'rejected':
+                continue
+            downgrades = ' '.join(str(d) for d in o.get('downgrades') or [])
+            if 'over the stated maximum' in downgrades:
+                why = 'over_max'
+            elif o.get('identity') == 'different':
+                why = 'different'
+            elif o.get('condition') in ('used', 'refurbished', 'open_box'):
+                why = 'not_new'
+            elif 'does not meet' in downgrades:
+                why = 'unmet'
+            else:
+                why = 'other'
+            lines.append(LINK_EXCLUDED[lang].format(shop=o.get('shop') or '', reason=LINK_REASON[why][lang]))
+    return [x for x in dict.fromkeys(lines) if x not in (said or '')]
+
+
+def with_link_lines(text: str, offers: dict, ids: list[str], public: dict, lang: str, *,
+                    unreadable_only: bool = False) -> str:
+    extra = link_lines(offers, ids, public, lang, text, unreadable_only=unreadable_only)
+    return '\n'.join([text] + extra) if text and extra else (text or '\n'.join(extra))
+
+
 class CappedBudget:
-    """A run's ledger budget that refuses a reservation once the reservations so far would pass ``cap``. Reservations
-    are worst cases, so the run's real spend stays within the cap. Everything else is the ledger budget's."""
+    """A run's ledger budget that refuses a reservation once what it holds would pass ``cap``. A call holds its worst
+    case while it runs; once it settles, it holds what it really cost (the whole worst case when the cost is unknown),
+    and an unsent call holds nothing. So the run's real spend stays within the cap, and settled calls no longer count
+    at their worst case (#592: a later search was cut after three or four calls while it had spent a tenth of its
+    allowance). Everything else is the ledger budget's."""
 
     def __init__(self, inner, cap: Decimal, cancelled=None):
         object.__setattr__(self, '_inner', inner)
@@ -1060,15 +1404,46 @@ class CappedBudget:
         if self._held + want > self._cap:
             return None
         reservation = self._inner.reserve_spend(amount) if self._inner is not None else _Free()
-        if reservation is not None:
-            object.__setattr__(self, '_held', self._held + want)
-        return reservation
+        if reservation is None:
+            return None
+        object.__setattr__(self, '_held', self._held + want)
+        return _Held(self, reservation, want)
+
+    def _settled(self, want: Decimal, now: Decimal) -> None:
+        object.__setattr__(self, '_held', self._held - want + now)
 
     def __getattr__(self, name):
         return getattr(self._inner, name)
 
     def __setattr__(self, name, value):
         setattr(self._inner, name, value)
+
+
+class _Held:
+    """One reservation of a ``CappedBudget``: settling it tells the cap what the call really cost."""
+
+    def __init__(self, budget: CappedBudget, inner, want: Decimal):
+        self._budget, self._inner, self._want, self._open = budget, inner, want, True
+
+    def commit(self, actual):
+        self._inner.commit(actual)   # a refusal keeps the whole worst case held
+        cost = None
+        try:
+            cost = Decimal(str(actual)) if actual is not None else None
+        except ArithmeticError:
+            pass
+        if self._open and cost is not None and cost.is_finite() and Decimal('0') <= cost <= self._want:
+            self._open = False
+            self._budget._settled(self._want, cost)   # unknown or odd costs stay at the worst case
+
+    def release(self):
+        self._inner.release()
+        if self._open:
+            self._open = False
+            self._budget._settled(self._want, Decimal('0'))   # never sent: nothing spent
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
 
 
 class _Free:
@@ -1078,6 +1453,12 @@ class _Free:
         pass
 
     def dispatch(self):
+        pass
+
+    def commit(self, actual):
+        pass
+
+    def release(self):
         pass
 
 

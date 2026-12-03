@@ -10,6 +10,7 @@ import tempfile
 import time
 from types import SimpleNamespace
 import unittest
+from unittest import mock
 
 from fastapi.testclient import TestClient
 
@@ -76,6 +77,7 @@ class DemoPageTests(unittest.TestCase):
                                    for n in (96_000, 20_000, 28_000))
         providers = dict(loop=loop, planner=planner, verifier=verifier)
         a_budget, c_budget = object(), object()
+        self.enterContext(mock.patch('app.scout.catalog.shop_dir.load', return_value=[]))
         team = build_runner('C', providers, budget_factory=a_budget, team_budget_factory=c_budget)
         self.assertIsInstance(team, ScoutPipeline)
         self.assertEqual(team.orchestrator, 'llm')
@@ -441,6 +443,96 @@ class HostedDemoTests(unittest.TestCase):
         self.assertEqual(environ['TECHSCOUT_INFERENCE_CONFIG'], str(path))
         with self.assertRaises(ValueError):
             server.write_inference({'TECHSCOUT_INFERENCE_JSON': 'not json'}, self.tmp)
+
+
+class WarmShops:
+    """Stands in for ShopSearch at start-up: counts warm-ups and catalogue checks; a warm-up can be held open."""
+    warms, checks, hold = 0, 0, None
+
+    def __init__(self, web, shops=None, *, weights=None, **kwargs):
+        self.web, self.weights = web, weights
+
+    def warm(self):
+        type(self).warms += 1
+        if type(self).hold is not None:
+            type(self).hold.wait(5)
+        self.weights = 'weights'
+        return 1
+
+    def ensure_snapshot(self):
+        type(self).checks += 1
+        return dict(action='kept')
+
+
+class FirstMessageWarmUpTests(unittest.TestCase):
+    """#658 (Hasan's go/no-go): the first conversation message after a restart took 142 s while its search took 51 s.
+    The conversation's search lane does not queue behind the start-up job, so it fetched the catalogue and loaded every
+    shop index again, inline and side by side with the start-up warm-up. Now the start-up warms for it too, in the
+    background, and a search that arrives meanwhile waits for that one warm-up."""
+
+    def setUp(self):
+        import os
+        import threading
+        from app.scout.conversation_store import DIR_ENV
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        WarmShops.warms, WarmShops.checks, WarmShops.hold = 0, 0, threading.Event()
+        self.built = []
+        for target, value in (('app.scout.server.ShopSearch', WarmShops), ('app.scout.server.SafeWeb', object),
+                              ('app.scout.server.build_runner',
+                               lambda design, providers, **kw: self.built.append(kw) or SimpleNamespace(**kw))):
+            p = mock.patch(target, value)
+            p.start()
+            self.addCleanup(p.stop)
+        p = mock.patch.dict(os.environ, {DIR_ENV: str(self.root / 'conversations')})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def app(self, **kwargs):
+        from tests.test_scout_conversation_reader import Scripted as Reader
+        app = create_app(budget_factory=None, team_budget_factory=None, runs_dir=self.root / 'runs',
+                         allowed_hosts=('testserver',), conversations=True, conversation_reader=Reader(),
+                         provider=SimpleNamespace(settings=SimpleNamespace(max_input_tokens=96_000)), **kwargs)
+        self.addCleanup(app.state.conversations.close, 2)
+        return app
+
+    def first_search(self, app):
+        return app.state.conversations.runner.runner_factory()   # what the search lane calls for the first search
+
+    def test_the_start_up_warms_up_for_the_conversation_and_its_first_search_does_not_load_indexes(self):
+        for kwargs in (dict(), dict(refresh_catalog=True, catalog_factory=lambda: WarmShops(None))):
+            with self.subTest(kwargs=sorted(kwargs)):
+                WarmShops.warms = 0
+                WarmShops.hold.set()
+                app = self.app(**kwargs)
+                self.assertTrue(app.state.warmed.wait(5))
+                self.assertEqual(WarmShops.warms, 1)   # at start-up, in the background
+                runner = self.first_search(app)
+                self.assertEqual(runner.search.weights, 'weights')
+                self.assertEqual(WarmShops.warms, 1)
+                self.assertEqual(app.state.server_state['warm_inline'], 0)
+
+    def test_a_first_search_during_the_warm_up_waits_for_it_instead_of_loading_the_indexes_again(self):
+        import threading
+        app = self.app(refresh_catalog=True, catalog_factory=lambda: WarmShops(None))
+        for _ in range(200):   # the start-up job is inside its warm-up, which is held open
+            if WarmShops.warms:
+                break
+            time.sleep(0.01)
+        self.assertEqual(WarmShops.warms, 1)
+        done = []
+        t = threading.Thread(target=lambda: done.append(self.first_search(app)))
+        t.start()
+        time.sleep(0.2)
+        self.assertEqual(done, [])   # waiting for the start-up warm-up, not loading its own
+        WarmShops.hold.set()
+        t.join(5)
+        self.assertEqual(len(done), 1)
+        self.assertEqual(done[0].search.weights, 'weights')
+        self.assertEqual(WarmShops.warms, 1)
+        self.assertEqual(app.state.server_state['warm_inline'], 0)
+        self.assertEqual(WarmShops.checks, 2)   # the start-up check, then the one before the search: kept, no fetch
 
 
 if __name__ == '__main__':
