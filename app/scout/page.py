@@ -178,6 +178,7 @@ ul.gaps{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--warning-text)}
 <div class="top-right">
 <button class="icon-btn" id="phone-new" type="button" data-new aria-label="New search" hidden><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><use href="#i-plus"/></svg></button>
 <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><use href="#i-moon"/></svg></button>
+<form method="post" action="/logout" id="log-out" hidden><button class="icon-btn" aria-label="Log out" title="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8M10 12h10M16.5 8.5 20 12l-3.5 3.5"/></svg></button></form>
 </div>
 </header>
 <div class="content" id="content" tabindex="-1">
@@ -241,6 +242,9 @@ if(theme!=='light'&&theme!=='dark')theme='system';applyTheme(theme);
 // show its link; the sign-in, not this marker, decides who gets in.
 let team=false;try{team=localStorage.getItem('techscout-team')==='1'}catch(e){}
 if(team){$('team-nav').hidden=false;$('team-link').hidden=false}
+// Log out shows only in a browser signed in with the login page's cookie, which scripts cannot read: the server says so
+// by sending such a browser home from /login (app/scout/login.py).
+fetch('/login',{redirect:'manual'}).then(r=>{if(r.type==='opaqueredirect')$('log-out').hidden=false}).catch(()=>{});
 $('theme-toggle').addEventListener('click',()=>setTheme(isDark(theme)?'light':'dark'));
 dark.addEventListener('change',()=>applyTheme(theme));
 function show(view,focus){for(const v of ['home','chat','recent'])$('view-'+v).hidden=v!==view;
