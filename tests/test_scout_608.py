@@ -235,6 +235,32 @@ class LaptopSummaryTests(unittest.TestCase):
         self.assertTrue(unsupported_claims('Both have at least 2 TB of storage.', offers, LAPTOP_REQ, ev, SHOPS))
 
 
+class MinimumLimitTests(unittest.TestCase):
+    """Review of #608, finding 3: 'at least 512 GB' was met by a card-slot limit or an upgrade ceiling."""
+
+    def one(self, title, request):
+        ev = Evidence()
+        obs = product_obs(ev, laptop('north', title, '450.00'))
+        fin = Final.model_validate(dict(status='offers', request_kind='exact', message='x', question=None,
+                                        budget_max_usd=None, offers=[claim(obs.obs_id, variant_id='1')]))
+        return check_offers(fin, ev, SHOPS, request), ev
+
+    def test_a_card_limit_or_upgrade_ceiling_does_not_meet_a_minimum(self):
+        phone_req = dict(text='I need a new phone with at least 8 GB RAM under $500', mode='delivery',
+                         destination='Beirut')
+        offers, ev = self.one('Samsung Galaxy A55 8GB 256GB, microSD up to 1TB', phone_req)
+        for message in ('It has at least 512 GB of storage.', 'It has 512 GB or more storage.'):
+            with self.subTest(message):
+                self.assertIn('spec: "512 GB"', unsupported_claims(message, offers, phone_req, ev, SHOPS))
+        offers, ev = self.one('Dell Inspiron 15 16GB RAM 512GB SSD (expandable to 2TB)', LAPTOP_REQ)
+        self.assertIn('spec: "1 TB"', unsupported_claims('It has at least 1 TB of SSD storage.', offers, LAPTOP_REQ,
+                                                         ev, SHOPS))
+
+    def test_the_items_own_larger_capacity_still_meets_a_minimum(self):
+        offers, ev = self.one('Dell Inspiron 15 16GB RAM 1TB SSD (expandable to 2TB)', LAPTOP_REQ)
+        self.assertEqual(unsupported_claims('It has at least 512 GB of storage.', offers, LAPTOP_REQ, ev, SHOPS), [])
+
+
 class SlowShopTests(unittest.TestCase):
     """#607 runs: one live shop ('gamma') was SLOW in most runs (for example D02-r1, D04-r2, D06-r2, D07-r2,
     D08-r2) and every later search of the run waited for it again, up to the full live wait (9 s), only to drop it.

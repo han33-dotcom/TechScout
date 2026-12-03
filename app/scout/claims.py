@@ -117,6 +117,12 @@ FEATURES = {
 OS_EDITION = re.compile(r"\bwindows\s*(?:\d{1,2}\s*)?$", re.IGNORECASE)
 
 
+# A storage figure that is a limit or an upgrade path, not the item's own capacity (#608 review).
+EXPANSION = re.compile(r"(?:\bexpandable|\bextendable|\bupgrad(?:e)?able|\bexpand(?:s|ing)?|\bmicro\s?-?sd(?:xc|hc)?\b|"
+                       r"\bsd\s?card|\bmemory card|\bcard slot|\bsupports?|\bmax(?:imum)?\.?|\bup to)"
+                       r"[^|,;()\d]{0,25}\d{1,4}\s?(?:gb|tb)\b", re.IGNORECASE)
+
+
 # ---- what each offer is known to be ----------------------------------------------------------
 class _Facts:
     def __init__(self, offer: CheckedOffer, evidence: Evidence | None, request_text: str):
@@ -134,6 +140,9 @@ class _Facts:
         in_description = storage_values(described)
         if in_description and in_description <= (self.gb | storage_values(request_text)):
             self.gb |= in_description
+        # The capacities the item itself has, for a minimum ("at least 512 GB", #608 review): a card-slot limit or an
+        # upgrade ceiling ("microSD up to 1TB", "expandable to 2TB") is not the item's storage.
+        self.fixed_gb = storage_values(EXPANSION.sub(' ', own))
         # Sealed wording, connectivity and named features (#476): the listing's own text and description;
         # features also from the same capture's page text (a single-variant page's spec table).
         page = ''
@@ -385,8 +394,12 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
     def storage_conflict(g, minimum=False):
         # Storage (64 GB and up) against the offer's storage figures, RAM against its RAM figures. A minimum ("at
         # least 512 GB") is met by more: a 1 TB laptop does not conflict with it (#608).
+        # The larger figure must be the item's own capacity of the same kind, never a card or upgrade limit.
         same_kind = lambda o: {x for x in f(o).gb if (x >= 64) == (g >= 64)}   # noqa: E731
-        return lambda o: bool(same_kind(o)) and g not in same_kind(o) and not (minimum and max(same_kind(o)) > g)
+        return lambda o: bool(same_kind(o)) and g not in same_kind(o) and not (minimum and bigger(o, g))
+
+    def bigger(o, g):
+        return any(x > g for x in f(o).fixed_gb if (x >= 64) == (g >= 64))
 
     for g in sorted(storage_values(clause)) if figures else []:
         hit = next((m for m in GB.finditer(clause) if int(m.group(1)) in (g, g // 1024)), None)
@@ -394,7 +407,7 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
         pos = hit.start() if hit else clause.find(str(g))
         minimum = hit is not None and bool(MIN_BEFORE.search(clause[max(0, hit.start() - 25):hit.start()])
                                            or MIN_AFTER.search(clause[hit.end():hit.end() + 25]))
-        if not ok(lambda o: g in f(o).gb or (minimum and any(x > g for x in f(o).gb if (x >= 64) == (g >= 64))),
+        if not ok(lambda o: g in f(o).gb or (minimum and bigger(o, g)),
                   g in asked.gb, storage_conflict(g, minimum), pos):
             problems.append(f'spec: "{text}"')
     sizes: dict[float, int] = {}
