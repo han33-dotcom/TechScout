@@ -29,6 +29,7 @@ cat >> "$STATE/demo.env.new" <<EOF
 TECHSCOUT_DEMO_BIND=0.0.0.0
 PORT=8080
 TECHSCOUT_DEMO_ORIGIN=https://$HOST
+TECHSCOUT_CONVERSATION=on
 EOF
 mv "$STATE/demo.env.new" "$STATE/demo.env"
 chmod 600 "$STATE/demo.env"
