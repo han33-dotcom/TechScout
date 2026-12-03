@@ -87,7 +87,8 @@ Each card has a goal, facts, limits, changes of mind and five buyer turns.
 ## 3. Evidence
 
 Within 60 minutes of a reply, one reader opens every link it shows and saves the page with the time. A link that fails is
-tried once more by the reader, then opened once by a person in an ordinary browser. A bot check or login is never worked
+tried once more by the reader, then opened once by a person in an ordinary browser
+([Amendment 4](#amendment-4-after-the-chatgpt-and-claude-replies-before-any-grading) drops the last step). A bot check or login is never worked
 around; such a link counts as not opened and is also counted on its own.
 
 - **Wrong claim:** a saved page, or another fact in the same reply, contradicts a claim about identity, variant, price,
@@ -269,3 +270,17 @@ SHA-256 are unchanged. Reason: the runs must need no manual work.
 - **The metered stop rises from $35 to $50** (Scout, the control and the graders). The graders' corrected prices and the
   control put the likely total at about $47 (low $37, high $72; estimates only). The drop order in section 2 is unchanged.
   This approves no paid run.
+
+## Amendment 4, after the ChatGPT and Claude replies, before any grading
+
+**Amendment 4 (3 Dec 2026, 07:59 UTC), approved by Hasan: after the ChatGPT and Claude replies, before any grading, and before any Scout or control run.** Known when it was written: how many links each arm showed and how many our reader opened (ChatGPT strongest 238, 45%; ChatGPT default 83, 50%; Claude strongest 599, 39%; Claude default 167, 46%). No verdict or score has been seen. Items, SHA-256 and arms are unchanged.
+
+1. **Retry, as section 3 already says.** The reader did not try slowed-down links once more. They are read once more, gently, for every arm, and marked late where over 60 minutes. This is a fix, not a rule change.
+2. **No links opened by hand.** Section 3's step "then opened once by a person in an ordinary browser" is dropped for every arm. A link our reader can't open (refused, robots rules, login, bot check, still slowed) is never worked around.
+3. **Such a pick is "unverified", neither good nor bad.** It replaces "not opened" counting against a pick in section 4 (points 4 and 5, and what depends on them). A wrong claim still needs a page or the same reply that contradicts it. A page that opened and is not the product's own page, or a pick with no link, still fails as written.
+4. **Two results, always side by side:** unverified picks counted as good, and counted as not good, with everything built on picks (PASS, Success@k, Precision@3, pass^3 and the tests) computed both ways. Scout is called better only if the result holds both ways.
+5. **Reported per arm:** links shown, opened, late, slowed, refused and robots-blocked, and the share of picks verified.
+6. **The 20% hand check stays**; it may open such links, never changes the main table, and its findings on unverified picks are reported.
+7. The same reader, timing and steps apply to Scout and the control.
+
+This favours no arm by design: Scout only offers shops our reader can read, and the old wording would have counted unreadable shops against the others.
