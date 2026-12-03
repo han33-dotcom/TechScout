@@ -50,20 +50,22 @@ TIERS_SHOWN = ('best', 'alternative')
 SEARCH_CAP_USD = Decimal('1.00')
 MAX_EARLIER_LEADS = 12
 QUICK, SEARCH = 'quick', 'search'
-# Which path a typed message takes (#585, design revision row 1). 'table' (the default) is the one-step decision table of
-# design section 1, the fallback; 'run' adds the run's steps that are built so far: a reaction the table would answer
-# with a new search first re-checks the spare offers the searches already opened (revision row 7) and searches only if
-# none fits. 'steps' adds the multi-step run (revision row 1, ``conversation_steps``): a typed message the table would
-# answer with a search, or a question about shown offers, gets one tool-loop run that may re-check, compare, search or
-# ask. Set by TECHSCOUT_CONVERSATION_TURNS; anything else keeps the table.
+# Which path a typed message takes (#585, design revision row 1). 'steps' (the default since 3 Dec 2026, after the six
+# live development conversations: acceptance/scout/reader-583/development-conversations-runs/2026-12-03-steps) adds the
+# multi-step run (``conversation_steps``): a typed message the table would answer with a search, or a question about
+# shown offers, gets one tool-loop run that may re-check, compare, search or ask. 'table' is the one-step decision table
+# of design section 1, the fallback; 'run' is the table plus the spare-first re-check (revision row 7): a reaction the
+# table would answer with a new search first re-checks the spare offers the searches already opened. Set by
+# TECHSCOUT_CONVERSATION_TURNS; unset or any other value is the default.
 TURNS_ENV = 'TECHSCOUT_CONVERSATION_TURNS'
 TURN_MODES = ('table', 'run', 'steps')
+DEFAULT_TURN_MODE = 'steps'
 
 
 def turn_mode(environ) -> str:
-    """The configured path for typed messages: 'run' or 'steps' only when asked for exactly; otherwise the table."""
+    """The configured path for typed messages: 'table' or 'run' only when asked for exactly; otherwise the default."""
     value = str(environ.get(TURNS_ENV, '') or '').strip().lower()
-    return value if value in TURN_MODES else 'table'
+    return value if value in TURN_MODES else DEFAULT_TURN_MODE
 
 # Fixed questions in the buyer's language. {amount}, {model}, {need}, {new}, {offer} come from the change asked.
 QUESTIONS = {
@@ -409,14 +411,26 @@ def _names_offer(c: Change) -> str | None:
     return None
 
 
-def resolve_ordinals(reading, text: str, newest: list[str]):
+def _with_offer(c: Change, oid: str) -> Change:
+    """The same change naming another card."""
+    if c.field in ('liked', 'chosen'):
+        return replace(c, value=oid)
+    return replace(c, value=dict(c.value, offer=oid))
+
+
+def resolve_ordinals(reading, text: str, newest: list[str], numbers: dict | None = None):
     """"First", "second", "third" and "the last" mean cards of the newest list, in the order shown (design section 3).
     Card numbers keep counting across searches (10, 11, 12), so the reader can take "the first one" for another card
     (#592, V1 turn 5 of the live development run). The rule (review of #592, findings 1-4): code never overrides the
     reader. When the reader named no card and the message chooses, reacts to or asks about cards, code's ordinal fills
     the reference. When the reader's cards and code's agree, the reading stands. When they disagree, Scout asks which
     option the buyer means: the changes that name a card wait for the answer; the rest of the message still applies.
-    Positions not on the list leave the reading as it is."""
+    Positions not on the list leave the reading as it is.
+
+    One disagreement is not a doubt: the reader's own rule reads "the second one" as card number 2 (its prompt), while
+    the newest list shows other cards (4, 5, 6). When every card the reader named has the number of the ordinal and none
+    of them is on the newest list, the reader followed that rule, not the buyer's meaning: code's position stands, with
+    no question (development conversations on the multi-step run, 3 Dec). ``numbers``: card id -> its number."""
     if reading is None or reading.failed or not newest:
         return reading
     positions = ordinal_positions(text)
@@ -430,6 +444,13 @@ def resolve_ordinals(reading, text: str, newest: list[str]):
         return reading
     if set(named) <= set(targets):
         return reading
+    numbers = numbers or {}
+    ordinal_numbers = {p for p in positions if p > 0}
+    if (len(named) == 1 and len(targets) == 1 and named[0] not in newest
+            and numbers.get(named[0]) in ordinal_numbers):
+        old, new = named[0], targets[0]
+        return replace(reading, references=[new if r == old else r for r in reading.references],
+                       changes=[_with_offer(c, new) if _names_offer(c) == old else c for c in reading.changes])
     return replace(reading, intent='unclear', question='reference', references=[],
                    changes=[c for c in reading.changes if _names_offer(c) is None])
 
@@ -510,7 +531,7 @@ class ScoutTurns:
     be re-checked (each says "couldn't re-check")."""
 
     def __init__(self, *, reader_provider, runner_factory: Callable[[], object], reader_budget=None, clock=utc_now,
-                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = 'table',
+                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = DEFAULT_TURN_MODE,
                  search_while_asking: bool = True):
         self.search_while_asking = search_while_asking   # #625: off keeps "ask, then search"
         if mode not in TURN_MODES:
@@ -656,7 +677,8 @@ class ScoutTurns:
         recent = [m for m in conversation.get('messages') or [] if m.get('turn', 0) < n]
         budget = self.reader_budget(f'reader-{conversation.get("id", "x")}-{n}') if self.reader_budget else None
         raw = read_message(self.reader_provider, brief, offers, recent, text, budget=budget)
-        tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n)))
+        numbers = {oid: e.get('number') for oid, e in (conversation.get('offers') or {}).items() if isinstance(e, dict)}
+        tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n), numbers))
         reading = dict(status=tr.reading.status, intent=tr.intent, references=tr.references,
                        calls=tr.reading.calls, applied=[_change_view(c) for c in tr.outcome.applied],
                        refused=[[_change_view(c), r] for c, r in tr.outcome.refused],

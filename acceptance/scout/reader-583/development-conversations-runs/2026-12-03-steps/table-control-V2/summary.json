@@ -1,0 +1,150 @@
+{
+ "issue": 592,
+ "test": "#583 development conversations (live, development only)",
+ "commit": "e037c1d9fac7b7f755d2886d3e3f6e6959b7bb3f",
+ "model": "openai/gpt-6.2-sol",
+ "serving_provider": "openai",
+ "effort": "medium",
+ "reader": "reader-1",
+ "reader_effort": "low",
+ "turn_mode": "table",
+ "shops_source": "database",
+ "started": "2026-12-03T10:47:02.433153+00:00",
+ "finished": "2026-12-03T10:50:12.482665+00:00",
+ "cap_usd": "2.83",
+ "spend_usd": "0.1589268",
+ "conversations": [
+  {
+   "id": "V2",
+   "turns": 5,
+   "seconds": 190.0,
+   "spend_usd": "0.1589268",
+   "outcome": "none",
+   "rules": {
+    "lost_limits": "ok",
+    "rejected_shown": "ok",
+    "unread_facts": "ok",
+    "ends_well": "fail"
+   },
+   "turn_rules": [
+    {
+     "turn": 1,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 97.8,
+     "spend_usd": "0.0743917"
+    },
+    {
+     "turn": 2,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review",
+      "requirement": "ok"
+     },
+     "kinds": [
+      "question"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 8.3,
+     "spend_usd": "0.0023676"
+    },
+    {
+     "turn": 3,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review",
+      "requirement": "review",
+      "requirement_missing_in_title": [
+       "o1",
+       "o2",
+       "o3"
+      ]
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 9.8,
+     "spend_usd": "0.0030276"
+    },
+    {
+     "turn": 4,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 9.8,
+     "spend_usd": "0.0030901"
+    },
+    {
+     "turn": 5,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 64.2,
+     "spend_usd": "0.0760498"
+    }
+   ]
+  }
+ ]
+}
