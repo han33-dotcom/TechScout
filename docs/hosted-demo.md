@@ -49,7 +49,9 @@ browser --HTTPS--> Caddy (ports 80, 443) --> demo container (python -m app.scout
 - Run records stay on the disk (`/srv/techscout-data/scout-runs/`), so "Replay a saved run" works and the
   grader's searches are kept. The disk is in one data centre: copy records that matter into the repo or
   take an EBS snapshot.
-- The page keeps runs in memory and allows one search at a time, so there is exactly one server.
+- The page keeps runs in memory and allows one search at a time, so there is exactly one server. With the
+  conversation switched on, conversations are saved on the disk, but running turns, their events and the lanes live
+  in memory, which is another reason for one server.
 
 ## Deploying
 
@@ -112,6 +114,50 @@ Run from outside against https://18-199-4-148.sslip.io on commit `f03f758`:
 6. **One deploy at a time.** Deploys queue; a running deploy is never cancelled. A deploy restarts the
    container, which ends any search in progress, so don't merge demo changes while someone is presenting.
 
+## Conversation search: switch and roll back
+
+Conversation search ([#579](https://github.com/han33-dotcom/TechScout/issues/579)) is merged but **off** on the hosted
+demo. `TECHSCOUT_CONVERSATION=on` in the container's environment switches it on: the page becomes the chat and the
+conversation API is mounted ([API](scout-demo-api.md#conversation-api-behind-techscout_conversation)). Anything else
+keeps today's single-search page.
+
+**Switching on** is [#593](https://github.com/han33-dotcom/TechScout/issues/593) task 6.4, draft PR
+[#648](https://github.com/han33-dotcom/TechScout/pull/648): one line in `ops/aws-demo/server-deploy.sh` adds
+`TECHSCOUT_CONVERSATION=on` to the server's `demo.env`. Merging it deploys it, because it changes `ops/aws-demo/`
+(rule 1 above), unless `FROZEN` exists. Its conditions, from #593:
+
+- [ ] The load check (6.3, [#609](https://github.com/han33-dotcom/TechScout/issues/609)) under the same 1,500 MB
+  container limit. Two searches at once on this 2 GB server have not been measured.
+- [ ] The gate's go ([#591](https://github.com/han33-dotcom/TechScout/issues/591)): the paid tests on the conversation.
+- [ ] The hosted page checked right after the deploy (below).
+
+**What changes on the server when it is on.**
+
+| | |
+| --- | --- |
+| Saved conversations | `/srv/techscout-data/scout-conversations/` on the server disk: one file per conversation, deleted after 30 untouched days, and `day-spend.json` with the page's spend for the UTC day. They survive restarts and deploys. |
+| Who can continue | Only the browser that started a conversation (it keeps the write key). Everyone with the passcode can read every conversation in Recent (design decision 5). |
+| Money | Per conversation 30 messages, 8 searches, 600 shop requests and USD 1.50; USD 5 a day for the page. Every reader and search call is still reserved in the shared ledger, which stays the final guard, and the OpenRouter key's own limit is behind it. |
+| Work at once | One conversation search and two quick turns, five waiting. `/api/runs` stays mounted with its own worker; the chat page doesn't call it, but a direct call could run a second search beside a conversation search. |
+| A deploy or restart | Ends the turns in progress. They are marked `interrupted` with the list as the last completed turn left it; the page offers "Try again". Nothing is rerun or charged by itself; what the turn had reserved counts as uncertain spend. |
+
+**Rolling back (switching it off).** Revert the switch-on commit on `main` with a pull request. When CI passes, the
+automatic deploy releases it (it changes `ops/aws-demo/`); if `FROZEN` exists, run Actions → Deploy demo by hand. The
+page is the single search again and the conversation routes answer 404. Saved conversations stay on the disk and
+reappear if it is switched on again.
+
+Rolling back only the image does **not** switch it off. Every release, the manual `image_tag` rollback included,
+writes `demo.env` again from the checked-out `server-deploy.sh` (`main`'s, in the workflow), so the switch stays on
+with any image that has the conversation code (merged from 3 Dec). An image rollback is the way back from a bad build, not from the conversation.
+
+**Check after switching on or off.**
+
+- [ ] The page loads over HTTPS with the passcode; with the switch on it shows the chat, off the single search.
+- [ ] On: a first message with a budget ("Sony WH-CH520 under $50") ends with checked cards; a reply ("not the
+  second one") refines or searches; the conversation is in Recent.
+- [ ] On: a second browser can read that conversation but not continue it.
+- [ ] `deploy.py status`: the container's memory stays under its limit during a search.
+
 ## Shop reads on the server
 
 The same server also reads the shop pages GitHub's runners can't (trial reads, the nightly read of
@@ -133,6 +179,7 @@ Systems Manager, only at night and never while `FROZEN` exists. How it runs and 
 | --- | --- |
 | Deploy a new version | `push`, then `release` |
 | Roll back | `release --image <account>.dkr.ecr.eu-central-1.amazonaws.com/techscout-demo:<earlier commit>` |
+| Switch conversation search off | Revert the switch-on commit on `main`, then deploy ([above](#conversation-search-switch-and-roll-back)) |
 | Rotate a secret | edit the secrets file, run `secrets`, then `release` |
 | Stop spending on the server | `aws ec2 stop-instances --instance-ids <id>` (the IP and disk still cost about USD 5 a month) |
 | Remove everything | terminate the instance, release the Elastic IP, delete the disk, ECR repository, parameters, role and security group |
