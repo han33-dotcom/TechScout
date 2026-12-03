@@ -35,8 +35,8 @@ environment, which only `main` may use; it may insert history but never change o
 | Approve (waive checks; the contract is re-run in code), reject, block, unblock, set fields, retry a trial | Shop decision (`shop-decision.yml`), run by a team member with the issue number |
 | A field fix the catalogue repair agent proposes | the agent comments the Shop decision inputs; a team member runs them |
 
-The required CI check `shop-admission` fails any pull request that adds or edits `config/scout-shops.json` or
-`config/shop-admission/`.
+The repository files this replaced (`config/scout-shops.json`, `config/shop-admission/`) were deleted in #576. The
+required CI check `shop-admission` fails any pull request that brings them back or edits them.
 
 ## Readers
 
@@ -44,34 +44,38 @@ The required CI check `shop-admission` fails any pull request that adds or edits
 
 | `TECHSCOUT_SHOPS_SOURCE` | Directory |
 | --- | --- |
-| `database` (workflows, the Docker image: demo and server read jobs) | Written from the database to `var/shop-directory/` (`TECHSCOUT_SHOPS_DIR`) on the first read, in the old file layout; the demo writes it again when a new catalogue snapshot arrives. A missing database login is an error, never a fallback. |
-| `repo` (default: tests, local runs) | `config/` until those files are deleted |
+| `database` (the default) | Written from the database to `var/shop-directory/` (`TECHSCOUT_SHOPS_DIR`) on the first read, in the old file layout; the demo writes it again when a new catalogue snapshot arrives. A missing database login is an error, never a fallback. |
+| `folder` with `TECHSCOUT_SHOPS_DIR=<folder>` (local runs without a database) | `scout-shops.json` and `shop-admission/` in that folder, as they are; `materialize` writes one, or make a synthetic one |
 | `TECHSCOUT_SHOPS_FILE=<file>` | That exact file, whatever the source: an evaluation run reads the directory exported with its lock |
 
-Offline tests pass synthetic directory files by path and never need the database.
+Offline tests use synthetic directories and never read the database: the suite clears the catalogue login
+(`tests/test_offline_guard.py`). Opening the shared ledger reads no directory; the daily catalogue cap is worked out
+when catalogue reads are first booked.
 
 ## Commands
 
 ```text
 python -m app.scout.shop_store setup                      # the migration (catalogue writer login)
-python -m app.scout.shop_store import --actor github:LOGIN # one-time import of the repository files, then parity
-python -m app.scout.shop_store parity                     # exit 1 if the database and the files differ
+python -m app.scout.shop_store import --registry FILE --evidence DIR --actor github:LOGIN   # a restore, then parity
+python -m app.scout.shop_store parity --registry FILE --evidence DIR   # exit 1 if the database and the files differ
 python -m app.scout.shop_store export [--out FILE]        # the directory in the old file's format
 python -m app.scout.shop_store materialize --to DIR       # DIR/scout-shops.json and DIR/shop-admission/
 python -m app.scout.shop_store status                     # shops per status
 python -m app.scout.shop_store history [SHOP_ID] [--limit N]
 ```
 
-The Shop directory workflow (`shop-directory.yml`, manual, main only) runs `setup`, `import`, `parity` and
-`status`.
+The Shop directory workflow (`shop-directory.yml`, manual, main only) runs `setup` and
+`status`. `import` makes the database follow the
+files: never run it on the old files in git history, which are out of date.
 
 ## Evaluation locks and reproducibility
 
-- **New locks.** `eval/lock_289.py` (and `eval/scout_lock.py`) taken with the database source export the exact
+- **New locks.** `eval/lock_289.py` (and `eval/scout_lock.py`) export the exact
   directory next to the lock (`acceptance/scout/eval-289/shops.json`) and record its SHA-256; `eval/run_289.py`
-  makes the runs read it (`TECHSCOUT_SHOPS_FILE`) and checks its hash before the first run.
-- **The #289 locks of November 2026** name `config/scout-shops.json` at their `candidate_commit`. Once the file
-  is gone from the checkout, the hash is re-read from that commit in git history, so the locks still verify.
+  makes the runs read it (`TECHSCOUT_SHOPS_FILE`) and checks its hash before the first run. A lock can't be taken from a `folder` source.
+- **The #289 locks of November 2026** name `config/scout-shops.json` at their `candidate_commit`. The file
+  is gone from the checkout, so its hash is re-read from that commit in git history (a full clone, not a shallow one).
+  `tests/test_shop_directory_eval.py` checks all three committed locks this way.
 - **Submission tag (#394).** Before the tag, export the directory and its history into the repository so a
   grader can rerun offline without database access:
 
@@ -92,7 +96,7 @@ The Shop directory workflow (`shop-directory.yml`, manual, main only) runs `setu
 2. `import` copies `config/scout-shops.json`, every evidence record, `approved.json` (as waivers) and
    `blocked.json`, then checks parity. It is idempotent.
 3. The cut-over (#561) points the workflows and the Docker image at the database and moves the writers.
-4. After one clean nightly run on the database, the repository files are deleted (stage E, its own issue #576).
+4. After one clean nightly run on the database, the repository files are deleted (stage E, #576).
 
-Rollback before step 4: revert the cut-over; the files are still identical. After step 4: `export` writes the
-file back, and a pull request restores it with the cut-over reverted.
+Rollback: revert #576. Nothing in the database changes. The old files only served local runs that set the
+`repo` source; the workflows and the Docker image read the database before and after.

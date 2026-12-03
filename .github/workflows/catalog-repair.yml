@@ -1,8 +1,8 @@
 name: Catalogue repair
 
 # The repair agent for catalogue health alerts (#311, docs/catalog-repair.md). For each new alert on the
-# catalogue-health issue it diagnoses the shop and opens a pull request for a registry fix that passes the
-# code checks, or comments its diagnosis on the issue. It never merges.
+# catalogue-health issue it diagnoses the shop and comments on the issue: a directory fix that passes the
+# code checks, as the Shop decision inputs a team member runs, or its diagnosis. It changes nothing itself.
 #
 # Comments the Catalogue workflow posts with GITHUB_TOKEN do not start other workflows, so alerts are read
 # from the issue when that workflow finishes (workflow_run). issue_comment covers alerts posted with another
@@ -23,13 +23,12 @@ on:
         required: true
         type: string
       dry_run:
-        description: 'Diagnose only: no branch, pull request or comment'
+        description: 'Diagnose only: no comment'
         type: boolean
         default: true
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
   issues: write
 
 concurrency:
@@ -56,14 +55,12 @@ jobs:
       TECHSCOUT_ACCOUNTING_PROJECT: ${{ vars.TECHSCOUT_ACCOUNTING_PROJECT || secrets.TECHSCOUT_ACCOUNTING_PROJECT }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       TECHSCOUT_INFERENCE_JSON: ${{ secrets.TECHSCOUT_INFERENCE_JSON }}
-      # A token other than GITHUB_TOKEN lets CI run on the pull requests this job opens.
-      GITHUB_TOKEN: ${{ secrets.CATALOG_REPAIR_TOKEN || github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
       CATALOG_HEALTH_ISSUE: ${{ vars.CATALOG_HEALTH_ISSUE }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || github.event.repository.default_branch }}
-          token: ${{ secrets.CATALOG_REPAIR_TOKEN || github.token }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -103,13 +100,11 @@ jobs:
             echo "::error::Ledger or model settings missing:$missing"
             exit 1
           fi
-      - name: Prepare the model route and git identity
+      - name: Prepare the model route
         if: steps.lock.outputs.locked == 'false'
         run: |
           umask 077
           printf '%s' "$TECHSCOUT_INFERENCE_JSON" > "$RUNNER_TEMP/inference.json"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Repair
         if: steps.lock.outputs.locked == 'false'
         env:

@@ -236,7 +236,7 @@ def is_fresh(entry: dict | None) -> bool:
 
 
 def live_shop_ids(directory=None) -> set[str]:
-    """The enabled shops of the directory (``config/scout-shops.json``): only these are published and fetched as
+    """The enabled shops of the directory (``shops.load()``): only these are published and fetched as
     the latest catalogue. A disabled or removed shop's leftover snapshots drop out (#538)."""
     if directory is None:
         from app.scout import shops as shop_dir

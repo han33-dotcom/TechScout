@@ -19,7 +19,7 @@ from eval import lock_289 as lk
 from eval import run_289 as rn
 from eval import second_pass_308 as sp
 from eval import second_pass_tables_308 as tb
-from tests.test_eval_289 import FakeGit, FakeStore, fake_spawn, make_root, shop_body
+from tests.test_eval_289 import FakeGit, FakeStore, fake_spawn, make_root, shop_body, use_directory
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -33,9 +33,12 @@ class SecondPassTests(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         tmp = Path(self._tmp.name)
         self.code = make_root(tmp / 'code')
+        use_directory(self, self.code)
         self.out = tmp / 'out'
         self.lock = lk.build_lock('run-1', FakeStore(), root=self.code, git=FakeGit(),
                                   now=datetime(2026, 11, 30, 6, tzinfo=timezone.utc))
+        # as in the #289 lock: the repository file of the locked commit, still present in that checkout
+        self.lock['shop_directory'] = dict(path=lk.REGISTRY, sha256=self.lock['shop_directory']['sha256'])
         folder = self.code / lk.CATALOG_DIR
         folder.mkdir(parents=True)
         for shop in ('abed_tahan', 'technodel'):

@@ -29,11 +29,11 @@ def sha(path: Path) -> str:
 
 
 def directory() -> dict:
-    """The shop directory this lock pins: the repository file, or (#556) the catalogue database's directory,
-    exported next to the lock as ``acceptance/scout/shops.json`` (runs read it with TECHSCOUT_SHOPS_FILE)."""
+    """The shop directory this lock pins: the catalogue database's directory (#556), exported
+    next to the lock as ``acceptance/scout/shops.json`` (runs read it with TECHSCOUT_SHOPS_FILE)."""
     from app.scout import shops
     if shops.source() != 'database':
-        return dict(path='config/scout-shops.json', sha256=sha(ROOT / 'config' / 'scout-shops.json'))
+        raise SystemExit('scout_lock: a lock pins the catalogue database directory (TECHSCOUT_SHOPS_SOURCE=database)')
     current = shops.ensure_current() / 'scout-shops.json'
     out = ROOT / 'acceptance' / 'scout' / 'shops.json'
     out.write_bytes(current.read_bytes())

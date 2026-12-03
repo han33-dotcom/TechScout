@@ -74,7 +74,9 @@ class VisibleHalfTests(unittest.TestCase):
         self.assertEqual(set(MANIFEST), {'issue', 'seed', 'sha256', 'items', 'by_language', 'by_type', 'by_category'})
         self.assertRegex(MANIFEST['sha256'], r'^[0-9a-f]{64}$')
         sealed = set(r.all_ids()) - r.public_ids()
-        for path in FOLDER.iterdir():
+        for path in FOLDER.rglob('*'):   # the run records of the development conversations (#592) too
+            if not path.is_file():
+                continue
             text = path.read_text(encoding='utf-8')
             self.assertFalse([i for i in sealed if f'"{i}"' in text], path.name)
 
