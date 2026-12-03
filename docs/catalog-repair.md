@@ -4,8 +4,7 @@ When the daily catalogue run flags a shop, the repair agent (`app/scout/repair.p
 the fix is a small change to that shop's entry in the [shop directory](shop-directory.md) and passes the
 code checks, it posts the fix on the alert issue as the Shop decision inputs (`set`, or `reject` to
 disable) that a team member runs. Otherwise it posts its diagnosis there. It never changes the directory
-itself: a person applies every change. Only with the repository source (`TECHSCOUT_SHOPS_SOURCE=repo`,
-local runs) does it still open a pull request with an offline fixture test, as described below.
+itself: a person applies every change.
 
 ## Trigger
 
@@ -37,10 +36,7 @@ The agent skips:
 - a `read_status` of `not in report` (#408): the refresh was killed or cut short before the shop wrote
   its report line. That is a run problem (step timeout, cancelled job), not a registry problem, and the
   next run resumes the shop. It is skipped the same way, before any call, with a note saying so;
-- an alert that already has a repair pull request (open or closed) or a repair comment on the issue. A
-  pushed repair branch with no pull request does not count: see "Pushed but no pull request" below;
-- a shop and check that already have an open repair pull request from an earlier run, or one a person
-  closed unmerged in the last 7 days.
+- an alert that already has a repair comment on the issue.
 
 While an evaluation lock is active (`python -m app.scout.catalog_store eval-lock status` exits 3), the
 workflow skips cleanly. The agent also checks the lock itself, and does nothing when it cannot check it.
@@ -58,36 +54,9 @@ workflow skips cleanly. The agent also checks the lock itself, and does nothing 
    only GitHub" below). Each turn it returns one action: `read`, `registry_fix`,
    `adapter_issue` or `no_safe_fix`, with a diagnosis and its evidence. Shop text reaches the model only
    under `untrusted`, and the prompt says it is data, never instructions.
-4. **Checks the proposal in code** (below) and applies it to the shop's own line of the registry. In the
-   workflows (database source) it stops here and comments the Shop decision inputs on the alert issue:
-   `set` with the changed fields, then `reject` if the fix disables the shop. Steps 5 and 6 apply only
-   to the repository source, on branch `repair/<shop>-<check>-<run>`.
-5. **Tests it:** writes `tests/fixtures/registry-repairs/<shop>-<check>-<run>.json` and runs
-   `python -m unittest tests.test_scout_registry_repairs -v`. The fixture is a reduced capture of the
-   detection reads: robots.txt rules and the fields `shops.detect` reads from each probe, with no page
-   text. The test replays it offline and checks that the registry still agrees with it. A newer repair
-   of the same shop replaces its older fixture.
-6. **Opens a pull request** with the alert, diagnosis, before/after table, evidence, test result and
-   spend. It ends with a hidden marker used to skip duplicates. If the test fails, nothing is pushed and
-   the diagnosis is posted instead.
-
-**Cleanup.** A repair only starts from a clean working tree (no changes, no untracked files), and it
-records the commit it started from. Unless its pull request opened, it then discards everything it
-wrote: `git checkout --force <base branch>`, `git reset --hard <base commit>`, and the local repair
-branch is deleted. This matters when the commit succeeded but the push failed: the index is left at the
-repair commit, and a plain checkout would refuse, leaving a dirty tree that blocks the later alerts of
-the scan. If the cleanup itself fails, the outcome says so.
-
-**Pushed but no pull request.** If the push works but GitHub does not open the pull request (it refuses,
-or Actions may not create pull requests), the agent first asks GitHub for a pull request from the branch:
-- one exists after all (the answer was lost): it is kept and reported as opened;
-- GitHub answered with an error and there is none: the failure is confirmed, so the pushed branch is
-  deleted (`git push origin --delete`) and the workflow summary says so. The alert can be retried;
-- the outcome is unknown (no answer, or the lookup failed): the branch is kept.
-
-A later attempt that finds the alert's repair branch on the remote looks up pull requests from it. If
-there is one, the alert is handled. If there is none, the branch is the repair's own leftover: it is
-deleted, the repair runs again, and the summary notes the deletion.
+4. **Checks the proposal in code** (below) and comments on the alert issue: the diagnosis, the before/after
+   table, the Shop decision inputs (`set` with the changed fields, then `reject` if the fix disables the shop),
+   the evidence and the spend. It ends with a hidden marker used to skip duplicates.
 
 ## What it can and cannot change
 
@@ -103,12 +72,12 @@ Everything else is refused, and the whole proposal fails if any part does. That 
 - the origin (a moved domain), name, provenance and location;
 - adding a shop, or enabling a disabled one.
 
-Those are admission decisions for the team (AGENTS.md, shop directory). The patched file must load with
-`shops.load()`, and the header and every other entry must stay byte-identical.
+Those are admission decisions for the team (AGENTS.md, shop directory). The changed entry must meet the
+directory's own rules (`shops.check`).
 
 **When there is no safe registry fix**, the agent comments on the alert issue instead, with the
 diagnosis, the reason and the evidence read. That happens for a `no_safe_fix` answer, a proposal that
-failed the checks, a failed fixture test, running out of turns, or a shop that refuses only GitHub
+failed the checks, running out of turns, or a shop that refuses only GitHub
 (below).
 
 ## Shops that refuse only GitHub
@@ -200,12 +169,6 @@ a blocked shop.
 4. If it is right, run the Shop decision workflow with the inputs the comment names; the change is
    recorded in `catalog.shop_events` with your login. If not, leave it.
 
-With the repository source, the fix is a pull request instead: merge it if it is right, or close it to
-reject. After a rejection the agent does not propose a change for that shop and check again for 7 days.
-
-Pull requests opened with `GITHUB_TOKEN` do not start CI. Set `CATALOG_REPAIR_TOKEN` (below), or close
-and reopen the pull request to run the checks.
-
 ## Settings (repository admin)
 
 | Setting | Kind | Purpose |
@@ -215,29 +178,25 @@ and reopen the pull request to run the checks.
 | `OPENROUTER_API_KEY` | secret (new) | Model calls |
 | `TECHSCOUT_INFERENCE_JSON` | secret (new) | The contents of `var/inference.json` (the pinned route and rates) |
 | `CATALOG_REPAIR_ENABLED` | variable (new) | `true` turns on the automatic triggers |
-| `CATALOG_REPAIR_TOKEN` | secret (optional) | A fine-grained token (contents and pull requests: write, issues: write), so CI runs on repair pull requests |
 | `CATALOG_HEALTH_ISSUE` | variable (optional) | The alert issue number; otherwise the open issue labelled `catalogue-health` |
-
-Also tick **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**,
-or `GITHUB_TOKEN` cannot open pull requests.
 
 ## Run it
 
 ```text
-python -m unittest tests.test_scout_repair tests.test_scout_registry_repairs -v     # offline
+python -m unittest tests.test_scout_repair -v     # offline
 python -m app.scout.repair alert --line '{"shop_id": "mojitech", "check": "read_status", "value": "blocked", "run_id": null}' --dry-run
 gh workflow run catalog-repair.yml -f alert='{"shop_id": ...}' -f dry_run=true
 ```
 
 A dry run still reads the shop and calls the model, both booked in the ledger. It needs the same
 settings as a live run (ledger, `OPENROUTER_API_KEY`, `var/inference.json`, `TECHSCOUT_CATALOG_URL`). It
-prints the pull request or comment it would write and changes nothing. `--no-catalogue` skips the
+prints the comment it would write and changes nothing. `--no-catalogue` skips the
 database for a development dry run.
 
 ## Limitations
 
 - **Not yet run live.** It is tested only offline, on synthetic alerts, shops and a scripted model.
-  GitHub, git, the model and (in most tests) the ledger are fakes; one test class uses a fixture ledger.
+  GitHub, the model and (in most tests) the ledger are fakes; one test class uses a fixture ledger.
   It goes live when the proving runs (#325) post real alerts and the settings above exist.
 - **Registry fixes only.** Code fixes are suggestions in a comment, for the catalogue track.
 - **Detection decides the platform.** A shop that challenges product pages but not its home page still
@@ -250,5 +209,5 @@ database for a development dry run.
 - **A shop that blocks everyone** but read fine within the last 14 days gets diagnoses, not a disable,
   until its last successful read is 14 days old. A person can disable it sooner.
 - **Large feeds.** A feed over SafeWeb's 3 MB read limit counts as read only when it answered HTTP 200.
-- **Model text in the comment or pull request** is cleaned (no mentions, issue references, HTML or off-site links),
+- **Model text in the comment** is cleaned (no mentions, issue references, HTML or off-site links),
   but it is still the model's summary. The evidence list and the before/after table come from code.

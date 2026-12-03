@@ -1,7 +1,10 @@
 # Scout as a conversation: feasibility and design (#579)
 
-**Approved by Hasan on 2 Dec 2026, with all five recommendations.** Not built yet. Checked against main `adb58f8`. No product code was written and no paid model or
-shop was called. **Measured** means from recorded runs, or from running today's code offline. **Estimated** is calculated
+**Approved by Hasan on 2 Dec 2026, with all five recommendations.** **Built and merged by 3 Dec 2026**, behind
+`TECHSCOUT_CONVERSATION`, which stays off on the hosted demo until [#593](https://github.com/han33-dotcom/TechScout/issues/593).
+How it was built, and where the code differs from this design, is in [scout-agent.md](scout-agent.md#what-code-still-enforces)
+and [scout-demo-api.md](scout-demo-api.md#conversation-api-behind-techscout_conversation). The study below was written
+against main `adb58f8`, before any product code, with no paid model or shop called. **Measured** means from recorded runs, or from running today's code offline. **Estimated** is calculated
 from measurements. **Unknown** has no data.
 
 ## In plain words
@@ -43,6 +46,34 @@ shop page again first.
 | 5 | Who can continue a conversation? | **Only the browser that started it.** Everyone with the passcode can read it in the shared Recent list, as today. | Anyone: graders could change each other's requests. |
 
 Approval covers the technical choices below. Paid runs still need Hasan's yes in the session that runs them.
+
+### Revision, 2 Dec 2026 evening
+
+Agreed after the first build steps ([#581](https://github.com/han33-dotcom/TechScout/issues/581), [#582](https://github.com/han33-dotcom/TechScout/issues/582)). Rows 1-5 and 15 are Hasan's decisions; rows 6-14 are Ahmad's, as the owner
+of Scout ([#579](https://github.com/han33-dotcom/TechScout/issues/579)). **Where this section differs from Part 2, this section wins.** The aim: the original design's speed and
+certainty on simple replies, with a model run that can handle any mix of requests in the turns that need judgment.
+
+| # | Change | Who | Replaces | Issue |
+|---|---|---|---|---|
+| 1 | **One multi-step run per buyer message** for turns that need judgment. It reuses the existing tool loop and may re-check shown offers, search, compare or ask, in any order, within today's turn limits (120 s, $1, 40 calls, 220 shop requests). The reader updates the list first and code guards it; every claim is checked on pages read in that run; earlier offers are leads, not evidence. **Status: the default since 3 Dec 2026**. It was switched on after the six development conversations ran on it live: rules 1-3 held in every turn, rule 4 in 5 of 6, the same as the table at the same code ([runs](../acceptance/scout/reader-583/development-conversations-runs/2026-12-03-steps/README.md)). `TECHSCOUT_CONVERSATION_TURNS=table` selects the fallback. | Hasan | Section 1's table as the main path. The table stays as the fallback, behind a switch. | [#585](https://github.com/han33-dotcom/TechScout/issues/585) |
+| 2 | **Budget first.** A broad request with no budget gets the budget question, written by code. At most two questions; "Just show me options" always works; exact models and links are searched at once. | Hasan | "use first, then budget" (section 1, row 4) | [#585](https://github.com/han33-dotcom/TechScout/issues/585) |
+| 3 | ~~**Clear loosening applies at once** ("I can go to $1200", "used is fine"); an unclear change is asked, with a tap or a typed yes; a stricter change applies at once.~~ **Replaced by row 13.** | Hasan | none: matches section 2, built in [#621](https://github.com/han33-dotcom/TechScout/pull/621) | [#582](https://github.com/han33-dotcom/TechScout/issues/582) |
+| 4 | **Spare offers.** Later turns may show any offer the search already opened, not only the three shown, each re-read before it is shown. The first search makes no extra reads. | Hasan | re-reading only the shown survivors (section 1, row 6) | [#587](https://github.com/han33-dotcom/TechScout/issues/587) |
+| 5 | **Simulated buyers:** 25-30 conversations on synthetic shops, up to USD 5. The USD 12 stop for the conversation tests ([#591](https://github.com/han33-dotcom/TechScout/issues/591)) stays separate. | Hasan | none | [#626](https://github.com/han33-dotcom/TechScout/issues/626) |
+| 6 | **Two paths.** Thanks, yes/no and clicks skip the run (Hasan). Simple typed reactions take the code path too: "not that one", "I like the first", "the second one", "I'll take it". The reader resolves the offer; code re-checks the remaining offers and replies in fixed words, so no model-written claim is made. Only when the action is on that fixed list, every reference resolves to a card and the reader finds nothing else in the message; otherwise the run handles it. | Ahmad | the run for every typed message | [#585](https://github.com/han33-dotcom/TechScout/issues/585), [#587](https://github.com/han33-dotcom/TechScout/issues/587) |
+| 7 | **Re-check before searching.** When the run handles a reaction, it tries the spare offers first and searches only if none fits. | Ahmad | none | [#585](https://github.com/han33-dotcom/TechScout/issues/585) |
+| 8 | **Quick lane in the core.** Code turns and turns that only re-check offers don't wait behind another buyer's search: two quick turns beside one search, as section 6 planned. | Ahmad | 2.2b "first to be cut" | [#584](https://github.com/han33-dotcom/TechScout/issues/584) |
+| 9 | **Undo on every applied change, and a "Got it" line.** Each change the list takes shows with an Undo ("Max raised to $1,200 · Undo"), so any applied change is one click from reversed. After each buyer message the page shows what was understood, from the chips ("Got it: max $600 · not 2 · new only"). | Ahmad | Undo for rejections only | [#587](https://github.com/han33-dotcom/TechScout/issues/587), [#590](https://github.com/han33-dotcom/TechScout/issues/590) |
+| 10 | **Verified cards as they are checked.** Each offer that passes the checker is sent to the page as an event, after progress lines. Model-written words still appear only after the checker has passed them; there is no word-by-word streaming. | Ahmad | "Replies appear whole" | [#624](https://github.com/han33-dotcom/TechScout/issues/624), [#584](https://github.com/han33-dotcom/TechScout/issues/584), [#590](https://github.com/han33-dotcom/TechScout/issues/590) |
+| 11 | **Search while asking.** When code asks the budget question and the message names a category, a search starts at once; the answer then filters its offers. On a first message that search is today's evaluated run on the buyer's exact words. Offers are re-read before they are shown, and the search counts toward the limits. | Ahmad | wait for the answer, then search | [#625](https://github.com/han33-dotcom/TechScout/issues/625) |
+| 12 | **Wishes rank the offers.** Preferences ("lighter", "good battery") decide the order among suitable offers. Each such claim cites a page read in that run; otherwise Scout says "not stated". | Ahmad | preferences kept but unused | [#587](https://github.com/han33-dotcom/TechScout/issues/587) |
+| 13 | **Every loosening is confirmed with one tap.** A raise or removal of the maximum, used items, bringing back a rejected offer, dropping a hard need, or widening or dropping the exact model is never applied from typed words. Scout shows the exact change ("Raise your maximum to $1,200?") and a "yes" applies it. A typed reply counts only when it opens with a yes and nothing after it dissents ("eh, 1200$"; never "no, not 1200"). The answer to an open budget question may set a higher maximum unless the message refuses. Replacing a hard need is asked too; an exact model may swap numbers (128GB to 256GB) but dropping any word is asked. Stricter changes still apply at once. Evidence: four adversarial review rounds of [#629](https://github.com/han33-dotcom/TechScout/pull/629) kept finding typed messages that word lists in three languages misread as clear loosening ("I can't go up to $1000", "my friend says used is fine", "Don't bring the Sony back", Arabizi spellings); each fix exposed new ones. Round 5 found the reply path and widened model names; both are closed by rule, not by more words. A confirmation cannot loosen by mistake and costs one tap. With the reader's answers on the 60 visible reader-test messages, nothing is loosened, and the 7 looser expected lists are reached by asking and a "yes". | Ahmad | row 3 | [#582](https://github.com/han33-dotcom/TechScout/issues/582), [#585](https://github.com/han33-dotcom/TechScout/issues/585), [#587](https://github.com/han33-dotcom/TechScout/issues/587), [#590](https://github.com/han33-dotcom/TechScout/issues/590) |
+| 14 | **Wider testing.** Beyond the 25-30 simulated chats: 100 or more if the money allows, and walkthroughs by Arabic and Arabizi speakers. The main measure is whether the buyer reaches a suitable choice, and in how many turns. Each paid run, and any money beyond USD 5, still needs Hasan's yes in the session that runs it. | Ahmad | none | [#626](https://github.com/han33-dotcom/TechScout/issues/626), [#591](https://github.com/han33-dotcom/TechScout/issues/591) |
+| 15 | **The chat page has no chips, no "Got it" line, no suggested budget amounts and no Like, Not this one or Choose buttons on cards.** Buyers type these. "Just show me options", Yes/No answers and Undo stay. The `chips` field and the click actions can stay in the API; the page doesn't use them, except `undo_reject`, `answer` and `show_options`. | Hasan | row 9's "Got it" line; chips and card buttons in sections 8 and 9 | [#590](https://github.com/han33-dotcom/TechScout/issues/590) |
+
+Unchanged: one buyer message is one run for evidence; code guards the list; the first message keeps today's evaluated
+prompt and input byte-identical (task 1.1), with the conversation part added from the second message on; the limits; the
+switch stays off until [#591](https://github.com/han33-dotcom/TechScout/issues/591)'s go.
 
 ---
 
@@ -173,6 +204,8 @@ tests, the report must say "works in offline tests; live follow-up quality not m
 
 ## 1. Turns
 
+*Revised on 2 Dec 2026 evening (see the revision table at the top): a multi-step run handles turns that need judgment, and code handles simple reactions. The table below is the fallback.*
+
 **Chosen:** a separate **reader** (one small model call, strict output) before every typed message. Clicks skip it. It
 returns the intent, proposed list changes each with the buyer's exact quote, the offers referred to, and at most one
 question. It states no facts. **Rejected:** one ever-growing agent chat (mixes old facts with evidence and changes the
@@ -215,10 +248,11 @@ search it is the exact message, parsed as today.
 | Any typed change | the quote must be in **this** buyer message, and any number must be in the quote |
 | First ceiling | "under", "up to", "max" and their Arabic/Arabizi forms are hard; "around" is a preference |
 | New ceiling | a clear new one replaces the old. A bare amount ("make it $960") replaces a hard one and stays hard; with no earlier one it needs a ceiling word or a budget question just asked |
-| Raising or removing | must be explicit in this turn, otherwise ask. "Around 800" never removes a maximum |
-| Code sees a ceiling the reader missed (or the reverse) | ask; keep the stricter one meanwhile |
+| Raising or removing | never applied from typed words: Scout asks with one tap, showing the change; "yes" (or the same change typed right after that question, or the answer to an open budget question) applies it (revision row 13). "Around 800" is a target and never removes a maximum |
+| Code sees a ceiling the reader missed (or the reverse) | ask ("Set your maximum to $500?"); a "yes" applies it. Code's own reading never changes the list by itself, only ever proposes a lower one, and skips questions, other people's or shops' prices, minimums, accessories and installments |
 | Ceiling in LBP | ask for USD; never converted |
-| Used | new only by default. Opens with explicit acceptance, or "yes" to a used question asked just before. Questions, refusals and "I own a used one" never open it |
+| Used | new only by default. Opens only by "yes" to the used question, which Scout asks whenever the buyer mentions accepting used items (revision row 13); never from a refusal |
+| Undo a rejection, drop or replace a hard need, widen or drop the exact model | asked with one tap, naming the offer, need or model; "yes" applies it. A new exact model may only swap numbers ("128GB" to "256GB"); dropping a word is widening |
 | "No, only new" | closes it at once; offers are filtered again |
 | "Yes" / "no" | matched by code against a fixed English/Arabic/Arabizi list, and only for the one pending question. That question stores the single change it proposes. Used and budget questions are code-written; others may be model-worded but can change only soft preferences |
 | Otherwise | the newest message wins for that field only |
@@ -424,7 +458,7 @@ In turn 5, "it" is o3, the only option still on screen; with two it would ask wh
 | 4 | khalliha 600$ | o3, o4 are over. **Searches (50 s):** no new match. Fixed question: "Bte2bal bi mosta3mal?" | max **600** (replaces 700); **still new only**; pending: used |
 | 5 | eh 3ade iza mosta3mal | **Searches (47 s):** o5 $580, marked used | used accepted (own words); max 600; o2 still out |
 | 6 | la2, bala mosta3mal | **Removes o5 (6 s).** Asks whether to raise the maximum | **new only again**; max 600; pending: new maximum |
-| 7 | fiyyi etla3 la 690$ | **Searches (47 s):** o4 $680, o3 $690; "the shop doesn't say it is new" where unstated | max **690** (explicit raise); new only; o2 still out |
+| 7 | fiyyi etla3 la 690$ | **Searches (47 s):** o4 $680, o3 $690; "the shop doesn't say it is new" where unstated | max **690** (the answer to the budget question just asked); new only; o2 still out |
 
 Today "khalliha 600$" sets no maximum, "eh" is refused and "bala mosta3mal" turns used items **on**.
 

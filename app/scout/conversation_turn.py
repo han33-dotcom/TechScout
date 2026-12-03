@@ -1,0 +1,1335 @@
+"""What Scout does with one buyer message or click (#585, tasks 3.2 and 3.3). Design: `docs/conversation-design.md`,
+section 1 and the 2 Dec revision.
+
+The API (#584) calls ``ScoutTurns.prepare`` in its quick lane, then runs the returned plan in the lane it names:
+
+- ``prepare`` reads a typed message with the reader (one small model call, #585 task 3.1) and applies it to the list
+  with code's rules (``conversation.apply_turn``), or applies a click (``apply_action``). It never searches.
+- It then picks the first row that applies: a scope reply; a question (code's, or the reader's when the message is
+  unclear); a fixed reply to a click, a choice or a thanks; a refine of the cards already checked (a rejection or a
+  stricter limit with a suitable card left); otherwise a **search** with the list.
+- A refine or a choice **re-reads** its cards first, in this turn (#587 tasks 4.2 and 4.2b,
+  ``conversation_recheck.recheck``): up to three pages within 10 s, the same shop rules and the same checker as a search,
+  and no model call. Only a card that passes is shown or confirmed, with the price read now; one that cannot be re-read
+  or no longer fits is not a current option, and the reply says so. A refine may fill its three places with spare cards
+  the searches already checked but did not show, each re-read the same way. If no card passes, the turn searches. The
+  re-check runs in ``prepare`` (the quick lane), so the lane is known before ``run``, and its shop requests are reported
+  in the turn's output (and on ``Prepared.shop_requests``) so the conversation's limit counts them.
+- The first message's search is today's evaluated search on the buyer's exact words (``first_search_request``), unless
+  the request is broad with no budget: then code asks the budget first (revision row 2). Every later search sends the
+  list (``checker_request``): the checker reads the maximum, used opt-in and identity words from it, the model sees
+  earlier offers only as leads, and code leaves out every offer the buyer rejected (``agent.excluded_offers``).
+
+Every reply here is written by code in the buyer's language (English, Arabic, Arabizi); only a search's summary is
+model-written, and it passes the same claim checks as today. Nothing here buys, reserves or messages a shop.
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field, replace
+from datetime import datetime, timezone
+from decimal import Decimal
+import re
+import uuid
+from typing import Callable
+
+from app.scout import scope as scope_gate
+from app.scout.agent import listing_page
+from app.scout.conversation import (Brief, BriefError, Change, Outcome, apply_action, apply_turn, ask, carry_language,
+                                    checker_request, first_search_request, turn_scope)
+from app.scout.conversation_cards import CardStream
+from app.scout.conversation_reader import interpret, read_message
+from app.scout import conversation_answer as ca
+from app.scout import conversation_recheck as rc
+from app.scout import conversation_steps as cs
+from app.scout import conversation_undo as cu
+from app.scout import conversation_wishes as cw
+
+TIERS_SHOWN = ('best', 'alternative')
+# A search that fails, or reports no cost, may still have spent up to the turn's cap: counted, never zero.
+SEARCH_CAP_USD = Decimal('1.00')
+MAX_EARLIER_LEADS = 12
+QUICK, SEARCH = 'quick', 'search'
+# Which path a typed message takes (#585, design revision row 1). 'steps' (the default since 3 Dec 2026, after the six
+# live development conversations: acceptance/scout/reader-583/development-conversations-runs/2026-12-03-steps) adds the
+# multi-step run (``conversation_steps``): a typed message the table would answer with a search, or a question about
+# shown offers, gets one tool-loop run that may re-check, compare, search or ask. 'table' is the one-step decision table
+# of design section 1, the fallback; 'run' is the table plus the spare-first re-check (revision row 7): a reaction the
+# table would answer with a new search first re-checks the spare offers the searches already opened. Set by
+# TECHSCOUT_CONVERSATION_TURNS; unset or any other value is the default.
+TURNS_ENV = 'TECHSCOUT_CONVERSATION_TURNS'
+TURN_MODES = ('table', 'run', 'steps')
+DEFAULT_TURN_MODE = 'steps'
+
+
+def turn_mode(environ) -> str:
+    """The configured path for typed messages: 'table' or 'run' only when asked for exactly; otherwise the default."""
+    value = str(environ.get(TURNS_ENV, '') or '').strip().lower()
+    return value if value in TURN_MODES else DEFAULT_TURN_MODE
+
+# Fixed questions in the buyer's language. {amount}, {model}, {need}, {new}, {offer} come from the change asked.
+QUESTIONS = {
+    'budget': {'en': "What's the most you want to spend, in dollars?",
+               'ar': 'شو أقصى مبلغ بدك تدفعه، بالدولار؟',
+               'arabizi': 'Ade aktar shi baddak tedfa3, bel dollar?'},
+    'budget_usd': {'en': 'I compare prices in US dollars. What is your maximum in dollars?',
+                   'ar': 'بقارن الأسعار بالدولار. قديش أقصى مبلغ بالدولار؟',
+                   'arabizi': 'Bqaren el as3ar bel dollar. Ade el max taba3ak bel dollar?'},
+    'use': {'en': 'What will you mostly use it for?', 'ar': 'لشو رح تستعمله بالأكثر؟',
+            'arabizi': 'La shu bado yeste3mlo aktar shi?'},
+    'used': {'en': 'Should I include used or refurbished offers too?',
+             'ar': 'بتحب ضيف عروض مستعملة أو مجددة كمان؟',
+             'arabizi': 'Baddak zid 3orod mosta3mal aw refurbished kamen?'},
+    'raise_max': {'en': 'Raise your maximum to ${amount}?', 'ar': 'رفّع الحد الأقصى لـ {amount}$؟',
+                  'arabizi': 'Ballesh el max la {amount}$?'},
+    'check_max': {'en': 'Set your maximum to ${amount}?', 'ar': 'خلّي الحد الأقصى {amount}$؟',
+                  'arabizi': 'Khalli el max {amount}$?'},
+    'remove_max': {'en': 'Remove your maximum price?', 'ar': 'شيل الحد الأقصى للسعر؟',
+                   'arabizi': 'Shil el max lal se3er?'},
+    'undo': {'en': 'Bring back {offer}?', 'ar': 'رجّع {offer}؟', 'arabizi': 'Rajje3 {offer}?'},
+    'drop_need': {'en': 'Drop "{need}" from what you need?', 'ar': 'شيل "{need}" من الشروط؟',
+                  'arabizi': 'Shil "{need}" men el shurut?'},
+    'replace_need': {'en': 'Replace "{need}" with "{new}"?', 'ar': 'بدّل "{need}" بـ "{new}"؟',
+                     'arabizi': 'Baddel "{need}" b "{new}"?'},
+    'widen_model': {'en': 'Look for {model} instead of only the exact model?', 'ar': 'دوّر على {model} بدل الموديل بالضبط؟',
+                    'arabizi': 'Dawwer 3a {model} badal el model bel zabet?'},
+    # Another storage size of the exact model, read as a wish or a need: switched only on a yes (review of #592).
+    'swap_model': {'en': 'Switch to {model}?', 'ar': 'بدّل لـ {model}؟', 'arabizi': 'Baddel la {model}?'},
+    'any_model': {'en': 'Look beyond the exact model you named?', 'ar': 'دوّر أبعد من الموديل اللي سمّيته؟',
+                  'arabizi': 'Dawwer ab3ad men el model li sammeyto?'},
+    'soft': {'en': 'Add "{need}" as a wish?', 'ar': 'ضيف "{need}" كأمنية؟', 'arabizi': 'Zid "{need}" ka amniye?'},
+    'reference': {'en': 'Which option do you mean? Tap it or tell me its number.',
+                  'ar': 'أي خيار بتقصد؟ كبسة عليه أو قلّي رقمه.',
+                  'arabizi': 'Aya option ba2sod? Dos 3leh aw 2elle ra2mo.'},
+    # Undoing a change that would loosen the list is confirmed with one tap, like any loosening (#587 task 4.1b).
+    'undo_change': {'en': 'Undo "{change}"? That lets more offers through.',
+                    'ar': 'رجّع "{change}"؟ هيك بيمرق عروض أكتر.',
+                    'arabizi': 'Rajje3 "{change}"? Hek bimre2 3orod aktar.'},
+    'clarify': {'en': 'Sorry, I did not get that. What would you like to change?',
+                'ar': 'عذراً، ما فهمت. شو بدك تغيّر؟', 'arabizi': 'Sorry, ma fhemt. Shu baddak tghayyer?'},
+}
+YES_NO = {'en': ('Yes', 'No'), 'ar': ('نعم', 'لا'), 'arabizi': ('Eh', 'La2')}
+REPLIES = {
+    'failed': {'en': "I couldn't read that just now. Try again.", 'ar': 'ما قدرت إقرا رسالتك هلق. جرّب مرة تانية.',
+               'arabizi': "Ma 2deret e2ra risaltak halla2. Jarreb kamen marra."},
+    'thanks': {'en': "You're welcome. Tell me if you want to change anything.",
+               'ar': 'أهلا وسهلا. قلّي إذا بدك تغيّر شي.', 'arabizi': 'Ahla w sahla. 2elle iza baddak tghayyer shi.'},
+    # Said only of a card that passed a re-check in this turn: the price is the one read now (#587 task 4.2).
+    'choose': {'en': "Good choice: {title} at {shop}. I re-checked it just now ({read_at}): {price}, the listed price "
+                     "before delivery and VAT. Buy it on the shop's site: {url}",
+               'ar': 'اختيار منيح: {title} عند {shop}. رجعت فحصته هلق ({read_at}): {price}، السعر المعروض قبل التوصيل '
+                     'والضريبة. اشتريه من موقع المحل: {url}',
+               'arabizi': 'Ikhtiyar mni7: {title} 3and {shop}. Reje3t fa7asto halla2 ({read_at}): {price}, el se3er '
+                          'el ma3rud 2abel el delivery wel TVA. Eshtri men site el ma7al: {url}'},
+    # The final card's facts as read in this turn: stock only when the shop says so now, "new" only with its wording.
+    'choose_facts': {'en': 'Stock: {stock}. Condition: {condition}. Nothing is ordered here.',
+                     'ar': 'التوفر: {stock}. الحالة: {condition}. ما في شي انطلب من هون.',
+                     'arabizi': 'El tawaffor: {stock}. El 7ale: {condition}. Ma fi shi ntalab men hon.'},
+    'choose_failed': {'en': "I couldn't re-check {title} at {shop} just now, so it is not a current option. Try again "
+                            'or pick another.',
+                      'ar': 'ما قدرت إرجع إفحص {title} عند {shop} هلق، فما بعتبره خيار حالي. جرّب كمان مرة أو نقّي غيره.',
+                      'arabizi': "Ma 2deret erja3 efa7es {title} 3and {shop} halla2, fa mesh option 7ali. Jarreb kamen "
+                                 'marra aw na22i ghayro.'},
+    'choose_gone': {'en': '{title} at {shop} is no longer a current option: {reason}. Pick another or ask me to search.',
+                    'ar': '{title} عند {shop} ما عاد خيار حالي: {reason}. نقّي غيره أو قلّي دوّر.',
+                    'arabizi': '{title} 3and {shop} ma 3ad option 7ali: {reason}. Na22i ghayro aw 2elle dawwer.'},
+    'refine': {'en': 'Updated your list. I re-checked these just now:',
+               'ar': 'حدّثت لائحتك. رجعت فحصت هول هلق:',
+               'arabizi': 'Hadasset el list. Reje3t fa7aset hawdi halla2:'},
+    'not_current': {'en': 'Not current options now:', 'ar': 'ما عادوا خيارات حالية:',
+                    'arabizi': 'Ma 3ad options 7aliye:'},
+    'noted': {'en': 'Noted.', 'ar': 'تمام.', 'arabizi': 'Tamem.'},
+    # A question about used offers while the list is new only (#592, V3 turn 3): only new offers were read, so Scout
+    # says it cannot tell, and states no used price.
+    'used_unknown': {'en': "These are new offers only. I didn't read any used offers, so I can't tell whether a used one "
+                           "would be cheaper. Say so if you want me to include used or refurbished offers.",
+                     'ar': 'هول عروض جديدة بس. ما قريت ولا عرض مستعمل، فما فيني قول إذا المستعمل بيطلع أرخص. قلّي إذا بدك '
+                           'ضيف عروض مستعملة أو مجددة.',
+                     'arabizi': 'Hawde 3orod jdide bas. Ma 2reet wala 3ard mosta3mal, fa ma fiye 2ol iza el mosta3mal '
+                                'byetla3 arkhas. 2elle iza baddak zid 3orod mosta3mal aw refurbished.'},
+    'rejected_choice': {'en': 'That one is on your "not this" list. Undo it first if you want it.',
+                        'ar': 'هيدا من اللي رفضتهن. رجّعه أول إذا بدك ياه.',
+                        'arabizi': 'Hayda men li rafadton. Rajj3o awwal iza baddak yeh.'},
+    'out_of_scope': {'en': "I compare phones, laptops, tablets, monitors and headphones from shops in Lebanon. I can't "
+                           "deliver, take orders or payment: buying happens on the shop's site.",
+                     'ar': 'بقارن تلفونات ولابتوبات وتابلتات وشاشات وسماعات من محلات بلبنان. ما فيني وصّل أو آخد طلبات أو '
+                           'دفع: الشرا بيصير على موقع المحل.',
+                     'arabizi': "Bqaren telefonet, laptops, tablets, screens w headphones men ma7alet b Lebnen. Ma fiye "
+                                "wassel aw e5od orders aw daf3: el shira bisir 3a site el ma7al."},
+    'stopped': {'en': 'Stopped. Your list is kept.', 'ar': 'وقّفت. لائحتك محفوظة.', 'arabizi': 'Wa22aft. El list mahfouza.'},
+    'search_failed': {'en': 'The search could not finish. Your list is kept; try again.',
+                      'ar': 'ما قدر البحث يخلص. لائحتك محفوظة، جرّب مرة تانية.',
+                      'arabizi': 'El ba7es ma 2eder yekhlas. El list mahfouza, jarreb kamen marra.'},
+}
+# A code reply states only a price read in this turn: a card's line is written after its re-check passed (AGENTS.md
+# evidence rule, #587 task 4.2). An earlier price is never restated as current.
+REFINE_LINE = {'en': '{number}. {title} at {shop}: {price}, listed before delivery and VAT (checked {read_at})',
+               'ar': '{number}. {title} عند {shop}: {price}، قبل التوصيل والضريبة (تم الفحص {read_at})',
+               'arabizi': '{number}. {title} 3and {shop}: {price}, 2abel el delivery wel TVA (checked {read_at})'}
+GONE_LINE = {'en': '{number}. {title} at {shop}: {reason}', 'ar': '{number}. {title} عند {shop}: {reason}',
+             'arabizi': '{number}. {title} 3and {shop}: {reason}'}
+# Why a card is not a current option after its re-check, in code's words (no price is repeated).
+RECHECK_REASON = {
+    rc.FAILED: {'en': "couldn't re-check it just now", 'ar': 'ما قدرت إرجع إفحصه هلق',
+                'arabizi': "ma 2deret erja3 efa7so halla2"},
+    rc.UNMATCHED: {'en': "couldn't re-check it: the listing changed", 'ar': 'ما قدرت إرجع إفحصه: الصفحة تغيّرت',
+                   'arabizi': "ma 2deret erja3 efa7so: el listing tghayyar"},
+    rc.OUT_OF_STOCK: {'en': 'the shop shows it out of stock now', 'ar': 'المحل عم يعرضه مش متوفر هلق',
+                      'arabizi': 'el ma7al 3am ywarji mesh mitwaffer halla2'},
+    rc.OVER_MAX: {'en': 'its price now is over your maximum', 'ar': 'سعره هلق فوق الحد الأقصى تبعك',
+                  'arabizi': 'se3ro halla2 fo2 el max taba3ak'},
+    rc.NOT_SUITABLE: {'en': 'it no longer fits your list', 'ar': 'ما عاد يناسب لائحتك',
+                      'arabizi': 'ma 3ad ynesib el list taba3ak'},
+}
+
+
+def _lang(brief: Brief) -> str:
+    return brief.language if brief.language in ('en', 'ar', 'arabizi') else 'en'
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _stamp(t: datetime) -> str:
+    return t.astimezone(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
+
+
+def _money_text(value) -> str:
+    d = Decimal(str(value))
+    return f'{d:,.0f}' if d == d.to_integral_value() else f'{d:,.2f}'
+
+
+def _offer_title(entry: dict) -> str:
+    o = entry.get('offer') or {}
+    return str(o.get('title') or '').strip()[:120]
+
+
+def question_text(brief: Brief, conversation: dict) -> str:
+    """The pending question in the buyer's language, filled from the change it proposes."""
+    q = brief.pending
+    lang = _lang(brief)
+    kind = q.kind
+    c = q.change or {}
+    value = c.get('value')
+    fill = {}
+    if kind in ('raise_max', 'check_max'):
+        fill['amount'] = _money_text(value)
+    elif kind == 'undo':
+        if isinstance(value, dict) and 'offer' in value:
+            entry = (conversation.get('offers') or {}).get(value['offer'], {})
+            fill['offer'] = f'{entry.get("number", "")}. {_offer_title(entry)}'.strip('. ') or value['offer']
+        else:
+            fill['offer'] = (value or {}).get('words', '')
+    elif kind == 'drop_need':
+        fill['need'] = (value or {}).get('text', '')
+    elif kind == 'replace_need':
+        fill['need'], fill['new'] = (value or {}).get('from', ''), (value or {}).get('to', '')
+    elif kind == 'widen_model':
+        if value is None:
+            kind = 'any_model'
+        fill['model'] = value or ''
+    elif kind == 'swap_model':
+        fill['model'] = value or ''
+    elif kind == 'soft':
+        fill['need'] = value or ''
+    elif kind == 'undo_change':
+        rec = cu.find(conversation, value)
+        fill['change'] = cu.label(rec, conversation.get('offers'), lang) if rec else ''
+    return QUESTIONS.get(kind, QUESTIONS['clarify'])[lang].format(**fill)
+
+
+def quick_replies(brief: Brief) -> list[dict]:
+    """One-tap answers: Yes and No for a question that proposes one change."""
+    q = brief.pending
+    if q is None or q.change is None:
+        return []
+    yes, no = YES_NO[_lang(brief)]
+    return [dict(text=yes, action=dict(type='answer', question=q.id, value='yes')),
+            dict(text=no, action=dict(type='answer', question=q.id, value='no'))]
+
+
+def card_rejected(brief: Brief, oid: str, entry: dict, conversation: dict | None = None) -> bool:
+    """A card the buyer rejected: by its id, by brand or model words, by its stored state, or because it is the page of
+    a rejected listing found again under another variant or query."""
+    o = entry.get('offer') or {}
+    if entry.get('state') == 'rejected' or brief.is_rejected(oid, str(o.get('title') or '')):
+        return True
+    page = listing_page(o.get('url'))
+    if page is None or conversation is None:
+        return False
+    return any(listing_page((e.get('offer') or {}).get('url')) == page and brief.is_rejected(k, '')
+               for k, e in (conversation.get('offers') or {}).items() if k != oid)
+
+
+def suitable(brief: Brief, oid: str, entry: dict, conversation: dict | None = None) -> bool:
+    """A card already checked that still fits the list: shown as a current option, not rejected, within the maximum,
+    and new unless the buyer opted into used items. Its price and condition are those read when it was checked."""
+    o = entry.get('offer') or {}
+    if entry.get('state') != 'current' or o.get('tier') not in TIERS_SHOWN:
+        return False
+    if card_rejected(brief, oid, entry, conversation):
+        return False
+    if brief.max_usd is not None:
+        price = o.get('price')
+        if price is None or o.get('currency') not in (None, 'USD') or Decimal(str(price)) > Decimal(brief.max_usd):
+            return False
+    if brief.condition == 'new_only' and o.get('condition') in ('used', 'refurbished', 'open_box'):
+        return False
+    return True
+
+
+def _same_need(brief: Brief, entry: dict, *, missing_ok: bool) -> bool:
+    need = entry.get('need')
+    return missing_ok if need is None else need == rc.need_key(brief)
+
+
+def refine_candidates(brief: Brief, conversation: dict) -> list[str]:
+    """The cards a refine may show, in order, before their re-check: first the current options that still fit the
+    list (by number), then spare cards the searches already checked but did not show (revision row 4): earlier,
+    unchecked or unavailable cards checked for the same need (``need_key``), not rejected, from a directory shop, of
+    an identity and condition the list accepts and last read within the maximum. The re-check decides; this only
+    chooses which pages are worth reading."""
+    offers = conversation.get('offers') or {}
+    current = sorted((oid for oid, e in offers.items()
+                      if suitable(brief, oid, e, conversation) and _same_need(brief, e, missing_ok=True)),
+                     key=lambda k: offers[k].get('number', 0))
+    spare = []
+    for oid, e in offers.items():
+        o = e.get('offer') or {}
+        if e.get('state') not in ('earlier', 'unchecked', 'unavailable') or oid in current:
+            continue
+        if not _same_need(brief, e, missing_ok=False) or card_rejected(brief, oid, e, conversation):
+            continue
+        if o.get('outside_directory') or o.get('identity') not in ('exact', 'near') or not o.get('url'):
+            continue
+        if brief.condition == 'new_only' and o.get('condition') in ('used', 'refurbished', 'open_box'):
+            continue
+        if brief.max_usd is not None:
+            price = o.get('price')
+            if price is None or o.get('currency') not in (None, 'USD') or Decimal(str(price)) > Decimal(brief.max_usd):
+                continue
+        spare.append(oid)
+    order = {'best': 0, 'alternative': 1}
+    spare.sort(key=lambda k: (offers[k].get('state') == 'unavailable', order.get(offers[k]['offer'].get('tier'), 2),
+                              offers[k].get('number', 0)))
+    return current + spare
+
+
+def wish_order(b: Brief, offers: dict, shown: list[str], pages: dict) -> tuple[list[str], str | None]:
+    """The suitable cards ``shown`` in this turn, ordered by the list's wishes (#587 task 4.3c,
+    ``conversation_wishes``), and the code-written lines that explain the order (None when nothing was ordered).
+    ``pages`` maps each card to its page as read in this turn; only these pages are evidence."""
+    rows = [dict(oid=oid, number=offers[oid].get('number'), title=_offer_title(offers[oid]),
+                 shop=(offers[oid].get('offer') or {}).get('shop', ''), offer=offers[oid].get('offer') or {},
+                 page=pages.get(oid)) for oid in shown]
+    ranked, block = cw.order(b, rows, _lang(b))
+    return [r['oid'] for r in ranked], block
+
+
+def _price_text(o: dict) -> str:
+    """A price read in this turn, as the shop lists it (currency code and amount)."""
+    return f'{o.get("currency") or ""} {_money_text(o["price"])}'.strip()
+
+
+def reader_offers(conversation: dict) -> list[dict]:
+    """The cards the reader may refer to: current ones first, then earlier ones, by number."""
+    rows = []
+    for oid, entry in (conversation.get('offers') or {}).items():
+        o = entry.get('offer') or {}
+        rows.append(dict(id=oid, number=entry.get('number'), title=_offer_title(entry), price_usd=o.get('price'),
+                         condition=o.get('condition'), _current=entry.get('state') == 'current'))
+    rows.sort(key=lambda r: (not r['_current'], r['number'] or 0))
+    return [{k: v for k, v in r.items() if k != '_current'} for r in rows]
+
+
+_USED_WORDS = re.compile(r'\bused\b|pre-?owned|refurb|second[- ]?hand|open[- ]?box|\brenewed\b|mosta3mal|msta3mal|'
+                         r'musta3mal|mista3mal|مستعمل|مجدد', re.I)
+
+
+def asks_about_used(text: str | None) -> bool:
+    """The message mentions used, refurbished or open-box items (in English, Arabic or Arabizi)."""
+    return bool(_USED_WORDS.search(text or ''))
+
+
+def newest_list(conversation: dict, n: int) -> list[str]:
+    """The cards of the newest Scout message that listed offers before turn ``n``, in the order shown: what "the first"
+    and "the second" mean (design section 3)."""
+    for m in reversed(conversation.get('messages') or []):
+        if m.get('role') == 'scout' and m.get('turn', 0) < n and m.get('offers'):
+            return [oid for oid in m['offers'] if isinstance(oid, str)]
+    return []
+
+
+# Ordinal words of the three languages: 1, 2, 3, or -1 for "last". Phrases that only look like one are removed first:
+# "second-hand", "first time", "at last", "last year", "أول مرة", "marra tene". Arabizi and Arabic ordinals other than
+# "first" count only with the article ("l tene", "التاني", "el akher"): alone they also mean "another" or "again"
+# ("wa7ad tene", "بدي واحد تاني"). "Last" counts only as "the last (one)". These words only ever confirm or fill the
+# reader's reference; when they disagree with it, Scout asks (``resolve_ordinals``).
+_NOT_ORDINAL = re.compile(
+    r"\b(?:first|second|1st|2nd)[\s-]*hand(?:ed)?\b|\bhand\b"
+    r"|\b(?:first|second|third|last|1st|2nd|3rd)\s+(?:time|times|year|week|month|night|season|generation|gen)\b"
+    r"|\b(?:on\s+)?second\s+thoughts?\b|\bat\s+(?:first|last)\b|\bfirst\s+of\s+all\b|\bfirst\s+thing\b"
+    r"|\b(?:awwal|awal|2awwal|2awal)\s+(?:shi|marra|mara)\b|\bmarra\b|\bmara\b"
+    r"|(?<!\w)(?:بالأول|بالاول)(?!\w)|(?<!\w)(?:ال)?(?:أول|اول)\s+(?:شي|مرة|مره)(?!\w)|(?<!\w)(?:مرة|مره)(?!\w)", re.I)
+_ORDINALS = [
+    (re.compile(r'\b(?:first|1st|awwal|awal|2awwal|2awal)\b|(?<!\w)(?:ال)?(?:أول|اول|أولى|اولى)(?!\w)', re.I), 1),
+    (re.compile(r'\b(?:second|2nd)\b|\b(?:el|l)\s+(?:tene|tenye|tenyi|tani|2ani|tanye)\b'
+                r'|(?<!\w)ال(?:تاني|ثاني|تانية|ثانية|تانيه|ثانيه)(?!\w)', re.I), 2),
+    (re.compile(r'\b(?:third|3rd)\b|\b(?:el|l)\s+(?:talet|tellet|telet|3alet|talte)\b'
+                r'|(?<!\w)ال(?:تالت|ثالث|تالتة|ثالثة|تالته|ثالثه)(?!\w)', re.I), 3),
+    (re.compile(r'\bthe\s+(?:very\s+)?last(?:\s+one)?\b(?!\s+(?:time|year|week|month|night))'
+                r'|\b(?:el|l)\s+(?:akher|akhir|a5er|a5ir)\b(?!\s+shi)'
+                r'|(?<!\w)ال(?:أخير|اخير|أخيرة|اخيرة|أخيره|اخيره)(?!\w)', re.I), -1),
+]
+_FIRST_SEVERAL = re.compile(r'\b(?:first|awwal|awal)\s+(two|2|three|3|tnen|tleteh)\b|(?<!\w)(?:أول|اول)\s+(تنين|اتنين|ثلاثة|تلاتة)(?!\w)',
+                            re.I)
+
+
+def ordinal_positions(text: str) -> list[int]:
+    """Card positions an ordinal in the message names ("the first one" -> [1], "compare the first two" -> [1, 2],
+    "l awwal" -> [1], "التاني" -> [2], "the last one" -> [-1]), in order; [] when there is none."""
+    t = _NOT_ORDINAL.sub(' ', text or '')
+    several = _FIRST_SEVERAL.search(t)
+    if several:
+        word = (several.group(1) or several.group(2) or '').lower()
+        return [1, 2] if word in ('two', '2', 'tnen', 'تنين', 'اتنين') else [1, 2, 3]
+    found = []
+    for pattern, position in _ORDINALS:
+        m = pattern.search(t)
+        if m:
+            found.append((m.start(), position))
+    return [p for _, p in sorted(found)]
+
+
+def _names_offer(c: Change) -> str | None:
+    """The card a change names (a like, a choice or a listing rejection), if any."""
+    if c.field in ('liked', 'chosen') and isinstance(c.value, str):
+        return c.value
+    if c.field == 'rejected' and isinstance(c.value, dict) and isinstance(c.value.get('offer'), str):
+        return c.value['offer']
+    return None
+
+
+def _with_offer(c: Change, oid: str) -> Change:
+    """The same change naming another card."""
+    if c.field in ('liked', 'chosen'):
+        return replace(c, value=oid)
+    return replace(c, value=dict(c.value, offer=oid))
+
+
+def resolve_ordinals(reading, text: str, newest: list[str], numbers: dict | None = None):
+    """"First", "second", "third" and "the last" mean cards of the newest list, in the order shown (design section 3).
+    Card numbers keep counting across searches (10, 11, 12), so the reader can take "the first one" for another card
+    (#592, V1 turn 5 of the live development run). The rule (review of #592, findings 1-4): code never overrides the
+    reader. When the reader named no card and the message chooses, reacts to or asks about cards, code's ordinal fills
+    the reference. When the reader's cards and code's agree, the reading stands. When they disagree, Scout asks which
+    option the buyer means: the changes that name a card wait for the answer; the rest of the message still applies.
+    Positions not on the list leave the reading as it is.
+
+    One disagreement is not a doubt: the reader's own rule reads "the second one" as card number 2 (its prompt), while
+    the newest list shows other cards (4, 5, 6). When every card the reader named has the number of the ordinal and none
+    of them is on the newest list, the reader followed that rule, not the buyer's meaning: code's position stands, with
+    no question (development conversations on the multi-step run, 3 Dec). ``numbers``: card id -> its number."""
+    if reading is None or reading.failed or not newest:
+        return reading
+    positions = ordinal_positions(text)
+    if not positions or any(p > len(newest) for p in positions):
+        return reading
+    targets = list(dict.fromkeys(newest[p - 1] if p > 0 else newest[-1] for p in positions))
+    named = list(dict.fromkeys(list(reading.references) + [o for o in map(_names_offer, reading.changes) if o]))
+    if not named:
+        if reading.intent in ('choose', 'feedback', 'ask_offers'):
+            return replace(reading, references=targets)
+        return reading
+    if set(named) <= set(targets):
+        return reading
+    numbers = numbers or {}
+    ordinal_numbers = {p for p in positions if p > 0}
+    if (len(named) == 1 and len(targets) == 1 and named[0] not in newest
+            and numbers.get(named[0]) in ordinal_numbers):
+        old, new = named[0], targets[0]
+        return replace(reading, references=[new if r == old else r for r in reading.references],
+                       changes=[_with_offer(c, new) if _names_offer(c) == old else c for c in reading.changes])
+    return replace(reading, intent='unclear', question='reference', references=[],
+                   changes=[c for c in reading.changes if _names_offer(c) is None])
+
+
+def is_first(conversation: dict, n: int) -> bool:
+    return not any(m.get('role') == 'scout' for m in conversation.get('messages') or [] if m.get('turn', 0) < n)
+
+
+@dataclass
+class Plan:
+    """What ``prepare`` decided. ``run`` carries it out in its lane."""
+    lane: str
+    kind: str                     # ask | reply | refine | search | first_search | failed
+    brief: Brief
+    turn: int
+    text: str | None = None
+    reply: str | None = None
+    shown: list[str] = field(default_factory=list)
+    reading: dict | None = None
+    spend: Decimal = Decimal('0')
+    offers: dict | None = None    # the cards after this turn's re-check (None: unchanged)
+    shop_requests: int = 0        # shop requests made while preparing (the re-check)
+    card: dict | None = None      # the final card of a confirmed choice (#587 task 4.3a)
+    background: bool = False      # a question asked while one search runs in the background (#625)
+    uses_background: bool = False  # this turn takes the background search's offers (#625)
+    references: list = field(default_factory=list)   # cards the buyer referred to, for the multi-step run (#585)
+
+
+class Prepared:
+    """A prepared turn: ``lane`` is 'quick' or 'search'; ``run`` returns the turn's output for the API (#584)."""
+
+    def __init__(self, turns: 'ScoutTurns', conversation: dict, plan: Plan):
+        if plan.offers is not None:
+            conversation = dict(conversation, offers=plan.offers)   # the re-checked cards: a search starts from them
+        self._turns, self._conversation, self.plan = turns, conversation, plan
+        self.lane = plan.lane
+        self.search_allowance_usd: Decimal | None = None   # set by the API: what this search may spend
+        # Set by the API before ``run`` when ``uses_background``: the background search's result (``public``), or
+        # None when it failed or was stopped (#625).
+        self.background_result: dict | None = None
+
+    @property
+    def background(self) -> 'BackgroundSearch | None':
+        """The search to start in the background while the buyer answers this turn's question (#625), or None."""
+        if not self.plan.background:
+            return None
+        return BackgroundSearch(self._turns, self.plan.text or '', self.plan.turn, self.plan.brief.subject)
+
+    @property
+    def uses_background(self) -> bool:
+        """This turn takes the background search's offers (so the API neither cancels it nor merges them again)."""
+        return self.plan.uses_background
+
+    @property
+    def spend_usd(self) -> str:
+        """What preparing cost (the reader's call), for the API's limits."""
+        return format(self.plan.spend, 'f')
+
+    @property
+    def shop_requests(self) -> int:
+        """Shop requests made by preparing (a re-check), for the API's limit when the turn ends without output."""
+        return self.plan.shop_requests
+
+    def run(self, emit: Callable[[dict], None], cancelled: Callable[[], bool]) -> dict:
+        out = self._turns._run(self._conversation, self.plan, emit, cancelled, self.search_allowance_usd,
+                               background=self.background_result)
+        return with_changes(self._conversation, out, self.plan.turn)
+
+
+class ScoutTurns:
+    """The turn runner the conversation API calls (``TurnRunner`` in `app/scout/conversation_api.py`).
+
+    reader_provider: the model provider for the reader (one strict call per typed message).
+    runner_factory: makes a search runner (a ``ScoutAgent``) for one search.
+    reader_budget: optional callable(run_id) -> budget for the reader's ledger reservation.
+    shop_access: makes a ``(SafeWeb, ShopSearch)`` pair for a re-check, with the search's shop rules. When it is not
+    given, the web and search of a runner made by ``runner_factory`` are used; a runner without them means no card can
+    be re-checked (each says "couldn't re-check")."""
+
+    def __init__(self, *, reader_provider, runner_factory: Callable[[], object], reader_budget=None, clock=utc_now,
+                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = DEFAULT_TURN_MODE,
+                 search_while_asking: bool = True):
+        self.search_while_asking = search_while_asking   # #625: off keeps "ask, then search"
+        if mode not in TURN_MODES:
+            raise ValueError(f'unknown turn mode {mode!r}')
+        self.mode = mode
+        self.reader_provider = reader_provider
+        self.runner_factory = runner_factory
+        self.reader_budget = reader_budget
+        self.clock = clock
+        self.design = design
+        self.shop_access = shop_access
+
+    def _access(self) -> tuple:
+        if self.shop_access is not None:
+            return self.shop_access()
+        runner = self.runner_factory()
+        web, search = getattr(runner, 'web', None), getattr(runner, 'search', None)
+        if web is None or search is None or not hasattr(web, 'requests'):
+            raise LookupError('no shop access for a re-check')
+        return web, search
+
+    def recheck(self, conversation: dict, b: Brief, oids: list[str], n: int) -> tuple[dict, dict, int]:
+        """Re-read the cards ``oids`` in this turn (#587 task 4.2). Returns (each card's result, the cards with the
+        results applied, shop requests made). A card that passed is 'current' with the offer and time read now; any
+        other becomes 'unavailable' (not a current option; a buyer's rejection keeps its own state), with the outcome
+        in ``recheck``."""
+        run_id = f'recheck-{conversation.get("id", "x")}-{n}'
+        results, requests = rc.recheck(self._access, conversation, b, oids, run_id=run_id)
+        offers = copy.deepcopy(conversation.get('offers') or {})
+        at = _stamp(self.clock())
+        for oid, r in results.items():
+            e = offers.get(oid)
+            if e is None:
+                continue
+            if r.offer is not None:
+                e['offer'], e['read_at'] = r.offer, r.read_at
+            if e.get('state') != 'rejected':
+                e['state'] = 'current' if r.current else 'unavailable'
+            e['recheck'] = dict(outcome=r.outcome, at=at)
+        return results, offers, requests
+
+    # ------------------------------------------------------------------------------------------------ prepare
+    def prepare(self, conversation: dict, turn: dict) -> Prepared:
+        n = turn.get('n')
+        brief = Brief.from_dict(conversation.get('brief') or Brief().to_dict())
+        action, text = turn.get('action'), turn.get('text')
+        if action is not None:
+            plan = self._click(conversation, brief, n, action)
+        else:
+            plan = self._typed(conversation, brief, n, (text or '').strip())
+        plan = self._with_background(conversation, plan)
+        return Prepared(self, conversation, plan)
+
+    # -------------------------------------------------------------------------------------- search while asking
+    def _with_background(self, conversation: dict, plan: Plan) -> Plan:
+        """A turn that would search while a background search for the same product runs or has finished (#625) takes
+        that search's offers instead: the list (with the buyer's answer) is already applied; the offers are filtered by
+        it and re-read before they are shown. Still running: the turn waits for it in the search lane."""
+        bg = conversation.get('background')
+        if not isinstance(bg, dict) or plan.kind not in ('search', 'run') or plan.lane != SEARCH:
+            return plan
+        b = plan.brief
+        if b.exact_model is not None or b.subject is None or b.subject != bg.get('subject'):
+            return plan   # the buyer now wants something else: a new search (the API stops the background one)
+        if bg.get('state') == 'running':
+            plan.kind, plan.uses_background = 'await_background', True
+            return plan
+        if bg.get('state') == 'done' and isinstance(bg.get('result'), dict):
+            base = dict(conversation, offers=plan.offers) if plan.offers is not None else conversation
+            new = self._from_background(base, plan, bg['result'])
+            new.uses_background = True
+            return new
+        return plan
+
+    def _from_background(self, conversation: dict, plan: Plan, public: dict) -> Plan:
+        """The background search's offers, given card ids, filtered by the list as it stands now and re-read in this
+        turn (``conversation_recheck``): the ones that pass are shown; if none does, a normal search with the list."""
+        b, n = plan.brief, plan.turn
+        offers, found = merge_offers(conversation.get('offers') or {}, public, b, self.clock())
+        for oid in found:   # checked by the background run, not yet against the answer nor read in this turn
+            offers[oid].update(state='unchecked', background=True)
+        base = dict(conversation, offers=offers)
+        candidates = [oid for oid in found if suitable(b, oid, dict(offers[oid], state='current'), base)]
+        search = Plan(SEARCH, 'search', b, n, text=plan.text, reading=plan.reading, spend=plan.spend, offers=offers,
+                      shop_requests=plan.shop_requests)
+        candidates = candidates[:rc.RECHECK_OFFERS]
+        if not candidates:
+            return search
+        results, rechecked, requests = self.recheck(base, b, candidates, n)
+        after = dict(base, offers=rechecked)
+        shown = []
+        for oid in candidates:
+            r = results[oid]
+            if r.current and suitable(b, oid, rechecked[oid], after):
+                shown.append(oid)
+            elif r.current:
+                r.outcome = rc.NOT_SUITABLE
+                rechecked[oid].update(state='unavailable',
+                                      recheck=dict(rechecked[oid]['recheck'], outcome=rc.NOT_SUITABLE))
+        search.offers, search.shop_requests = rechecked, plan.shop_requests + requests
+        if not shown:
+            return search
+        gone = [oid for oid in candidates if oid not in shown]
+        shown, wish = wish_order(b, rechecked, shown, {oid: results[oid].page for oid in shown})
+        reply = self._shown_lines(b, rechecked, shown, gone, results, wish)
+        return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=plan.reading, spend=plan.spend,
+                    offers=rechecked, shop_requests=plan.shop_requests + requests)
+
+    def _click(self, conversation: dict, brief: Brief, n: int, action: dict) -> Plan:
+        offers = conversation.get('offers') or {}
+        kind = action.get('type') if isinstance(action, dict) else None
+        if kind == 'show_options':
+            return Plan(SEARCH, 'search', brief, n, text=None)
+        if kind == 'undo':
+            return self._undo(conversation, brief, n, action.get('change'), None, confirmed=False)
+        if kind == 'answer':
+            # A one-tap answer to the pending question: "yes"/"no", or an open question's value ("Studying").
+            q = brief.pending
+            if q is None or action.get('question') != q.id:
+                raise BriefError('that question is no longer open')
+            value = action.get('value')
+            if not isinstance(value, str) or not value.strip():
+                raise BriefError('an answer needs a value')
+            changes = []
+            if q.kind == 'use':
+                changes = [Change('use', 'add', value.strip(), value.strip())]
+            out = apply_turn(brief, n, value.strip(), changes, offers)
+            return self._after(conversation, brief, out, n, value.strip(), reading=None, intent='reply')
+        if kind == 'choose' and isinstance(action.get('offer'), str) and action['offer'] in offers:
+            return self._choose(conversation, copy.deepcopy(brief), n, action['offer'])
+        out = apply_action(brief, n, action, {k: dict(title=_offer_title(e)) for k, e in offers.items()})
+        b = out.brief
+        if out.ask is not None:
+            return self._question(b, n, conversation)
+        if kind == 'choose':
+            return self._choose(conversation, b, n, action['offer'])
+        if kind == 'reject' or kind == 'remove_chip':
+            return self._refine_or_search(conversation, b, n, None)
+        return Plan(QUICK, 'reply', b, n, reply=REPLIES['noted'][_lang(b)])
+
+    def _typed(self, conversation: dict, brief: Brief, n: int, text: str) -> Plan:
+        offers = reader_offers(conversation)
+        recent = [m for m in conversation.get('messages') or [] if m.get('turn', 0) < n]
+        budget = self.reader_budget(f'reader-{conversation.get("id", "x")}-{n}') if self.reader_budget else None
+        raw = read_message(self.reader_provider, brief, offers, recent, text, budget=budget)
+        numbers = {oid: e.get('number') for oid, e in (conversation.get('offers') or {}).items() if isinstance(e, dict)}
+        tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n), numbers))
+        reading = dict(status=tr.reading.status, intent=tr.intent, references=tr.references,
+                       calls=tr.reading.calls, applied=[_change_view(c) for c in tr.outcome.applied],
+                       refused=[[_change_view(c), r] for c, r in tr.outcome.refused],
+                       asked=tr.outcome.ask.kind if tr.outcome.ask else None)
+        spend = _reader_spend(tr.reading.calls)
+        first = is_first(conversation, n)
+        if tr.reading.language in ('en', 'ar', 'arabizi') and tr.outcome.brief.language != tr.reading.language \
+                and not first:
+            tr.outcome.brief.language = tr.reading.language   # replies only: the reader sees Arabizi code may miss
+        if tr.reading.failed:
+            b = copy.deepcopy(brief)
+            b.language = carry_language(brief.language if not first else None, text)
+            if first:
+                # The first search never needs the list: it is today's evaluated search on the buyer's words.
+                return Plan(SEARCH, 'first_search', b, n, text=text, reading=reading, spend=spend)
+            return Plan(QUICK, 'failed', b, n, reply=REPLIES['failed'][_lang(b)], reading=reading, spend=spend)
+        plan = self._after(conversation, brief, tr.outcome, n, text, reading=reading, intent=tr.intent,
+                           references=tr.references, question=tr.question, first=first)
+        if self.mode == cs.STEPS and plan.kind == 'search' and not first:
+            plan.kind, plan.references = 'run', list(tr.references or ())   # the multi-step run (#585)
+        plan.spend += spend
+        return plan
+
+    def _after(self, conversation: dict, before: Brief, out: Outcome, n: int, text: str, *, reading, intent=None,
+               references=(), question=None, first=False) -> Plan:
+        b = out.brief
+        lang = _lang(b)
+        about_shown = bool(conversation.get('offers'))
+        if first:
+            gate = scope_gate.classify(text)
+            if gate.answer_now:
+                return Plan(SEARCH, 'first_search', b, n, text=text, reading=reading)   # today's code reply, no model
+        else:
+            gate = turn_scope(text, about_shown_offers=about_shown)
+            if gate.answer_now:
+                return Plan(QUICK, 'reply', b, n, reply=scope_gate.reply(gate, lang), reading=reading)
+            if intent == 'out_of_scope' and not out.applied and out.ask is None:
+                # Delivery, payment, chit-chat or another product kind the regex gate misses: code's reply, no search.
+                return Plan(QUICK, 'reply', b, n, reply=REPLIES['out_of_scope'][lang], reading=reading)
+        if out.ask is not None:
+            return self._question(b, n, conversation, reading)
+        if intent == 'unclear':
+            kind = {'max_usd': 'budget', 'currency': 'budget_usd', 'reference': 'reference'}.get(question, 'clarify')
+            ask(b, kind, n)
+            return self._question(b, n, conversation, reading)
+        if first:
+            # Budget first (revision row 2): a broad request with no budget gets code's budget question, once. An
+            # exact model, a link, "just show me" or a stated budget goes straight to today's search.
+            broad = (b.exact_model is None and b.max_usd is None and b.target_usd is None
+                     and intent == 'need' and 'http' not in text.lower())
+            if broad and b.questions_asked == 0:
+                ask(b, 'budget', n)
+                plan = self._question(b, n, conversation, reading)
+                if self.search_while_asking and b.subject:
+                    # #625, revision row 11: the message names a category, so today's evaluated search on the
+                    # buyer's exact words starts in the background while the buyer answers.
+                    plan.background, plan.text = True, text
+                return plan
+            return Plan(SEARCH, 'first_search', b, n, text=text, reading=reading)
+        if intent == 'choose' and (b.chosen or references):
+            oid = b.chosen or references[0]
+            if oid in (conversation.get('offers') or {}):
+                return self._choose(conversation, b, n, oid, reading)
+        if intent == 'acknowledge' and not out.applied:
+            return Plan(QUICK, 'reply', b, n, reply=REPLIES['thanks'][lang], reading=reading)
+        if intent == 'ask_offers' and conversation.get('offers'):
+            if self.mode == cs.STEPS:   # the run re-opens the cards and compares them (#585)
+                return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
+            return self._answer(conversation, b, n, text, references, reading)
+        # Section 1 row 6: a rejection, a sort or a stricter limit ("make it $960 instead", read as a need) refines
+        # the cards already checked; a new product, model, use, need or wish searches.
+        if intent in ('feedback', 'reply', 'need') and out.applied and not any(
+                c.field in ('subject', 'exact_model', 'use', 'requirements', 'preferences') for c in out.applied):
+            return self._refine_or_search(conversation, b, n, text, reading)
+        if out.answered == 'no':
+            return Plan(QUICK, 'reply', b, n, reply=REPLIES['noted'][lang], reading=reading)
+        if out.answered == 'yes':
+            asked = before.pending.kind if before.pending is not None else None
+            if asked == 'undo_change':   # the one tap that confirms a looser undo
+                return self._undo(conversation, b, n, (before.pending.change or {}).get('value'), reading,
+                                  confirmed=True)
+            if asked in ('check_max', 'soft'):
+                return self._refine_or_search(conversation, b, n, text, reading)   # stricter, or a wish
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading)          # a looser list: search again
+        if self.mode in ('run', cs.STEPS) and intent == 'feedback' and b.subject == before.subject \
+                and b.exact_model == before.exact_model:
+            # Revision row 7: a reaction ("like the first, but lighter") tries the spare offers first.
+            return self._refine_or_search(conversation, b, n, text, reading, spare_only=True)
+        return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
+
+    def _undo(self, conversation: dict, b: Brief, n: int, change_id, reading, *, confirmed: bool) -> Plan:
+        """Undo one change the list took (#587 task 4.1b). A stricter or neutral undo applies at once; one that would
+        loosen the list (a higher or no maximum, used items, an offer back, a hard need or the model dropped) is asked
+        with one tap first, and a yes applies it, as every loosening is (revision row 13)."""
+        lang = _lang(b)
+        rec = cu.find(conversation, change_id)
+        try:
+            if rec is None:
+                raise BriefError('unknown change')
+            restored = cu.undo(b, rec, n)
+        except BriefError:
+            return Plan(QUICK, 'reply', b, n, reply=cu.NOT_UNDOABLE[lang], reading=reading)
+        if cu.loosens(b, restored):
+            if not confirmed:
+                ask(b, 'undo_change', n, dict(field='undo', op='set', value=rec['id']))
+                return self._question(b, n, conversation, reading)
+            return Plan(SEARCH, 'search', restored, n, text=None, reading=reading)   # a looser list: search again
+        if rec['field'] in ('use', 'preferences', 'liked', 'order', 'target_usd'):
+            return Plan(QUICK, 'reply', restored, n, reply=cu.UNDONE[lang].format(got_it=cu.got_it(restored, conversation.get('offers'))),
+                        reading=reading)
+        return self._refine_or_search(conversation, restored, n, None, reading)   # stricter: re-check the cards
+
+    def _question(self, b: Brief, n: int, conversation: dict, reading=None) -> Plan:
+        return Plan(QUICK, 'ask', b, n, reply=question_text(b, conversation), reading=reading)
+
+    def _choose(self, conversation: dict, b: Brief, n: int, oid: str, reading=None) -> Plan:
+        entry = (conversation.get('offers') or {}).get(oid) or {}
+        o = entry.get('offer') or {}
+        if card_rejected(b, oid, entry, conversation):
+            if b.chosen == oid:
+                b.chosen = None
+            return Plan(QUICK, 'reply', b, n, reply=REPLIES['rejected_choice'][_lang(b)], reading=reading)
+        if b.chosen != oid:
+            try:
+                b = apply_action(b, n, dict(type='choose', offer=oid), set(conversation.get('offers') or {})).brief
+            except BriefError:
+                return Plan(QUICK, 'reply', b, n, reply=QUESTIONS['reference'][_lang(b)], reading=reading)
+        # Only a card that passes a re-check in this turn is confirmed, with the price read now (#587 task 4.2).
+        results, offers, requests = self.recheck(conversation, b, [oid], n)
+        r = results[oid]
+        lang = _lang(b)
+        title, shop = _offer_title(entry), o.get('shop', '')
+        if r.current and suitable(b, oid, offers[oid], dict(conversation, offers=offers)):
+            now = offers[oid]['offer']
+            reply = REPLIES['choose'][lang].format(title=title, shop=shop, read_at=offers[oid]['read_at'],
+                                                   price=_price_text(now), url=now.get('url', ''))
+            stock, condition = ca.facts(now, r.page, 'stock', lang), ca.facts(now, r.page, 'condition', lang)
+            reply += '\n' + REPLIES['choose_facts'][lang].format(stock=stock, condition=condition)
+            card = final_card(oid, offers[oid], r.page, lang)
+            return Plan(QUICK, 'reply', b, n, reply=reply, shown=[oid], reading=reading, offers=offers,
+                        shop_requests=requests, card=card)
+        if r.current:   # read and checked, but the list no longer allows it
+            r.outcome = rc.NOT_SUITABLE
+            offers[oid].update(state='unavailable', recheck=dict(offers[oid]['recheck'], outcome=rc.NOT_SUITABLE))
+        b.chosen = None
+        if r.outcome in (rc.FAILED, rc.UNMATCHED):
+            reply = REPLIES['choose_failed'][lang].format(title=title, shop=shop)
+        else:
+            reply = REPLIES['choose_gone'][lang].format(title=title, shop=shop, reason=RECHECK_REASON[r.outcome][lang])
+        return Plan(QUICK, 'reply', b, n, reply=reply, reading=reading, offers=offers, shop_requests=requests)
+
+    def _answer(self, conversation: dict, b: Brief, n: int, text: str, references, reading=None) -> Plan:
+        """A question about cards on screen ("which is lighter?", "the second one's battery?", "compare the first two"),
+        answered without a search (#585 3.2, #587 4.3b): the cards named (else the current options, at most three) are
+        re-read in this turn and the answer is written by code from that read only (``conversation_answer``). A card
+        that cannot be re-checked or no longer fits is named as not current, with no price. Only when nothing could be
+        read at all does the turn search."""
+        offers = conversation.get('offers') or {}
+        refs = [r for r in dict.fromkeys(references or ()) if r in offers]
+        if not refs:
+            refs = sorted((oid for oid, e in offers.items() if e.get('state') == 'current'),
+                          key=lambda k: offers[k].get('number', 0))
+        wanted = [oid for oid in refs if not card_rejected(b, oid, offers[oid], conversation)]
+        if refs and not wanted:
+            return Plan(QUICK, 'reply', b, n, reply=REPLIES['rejected_choice'][_lang(b)], reading=reading)
+        wanted = wanted[:rc.RECHECK_OFFERS]
+        if not wanted:
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
+        results, new, requests = self.recheck(conversation, b, wanted, n)
+        after = dict(conversation, offers=new)
+        current = []
+        for oid in wanted:
+            r = results[oid]
+            if r.current and suitable(b, oid, new[oid], after):
+                current.append(oid)
+            elif r.current:
+                r.outcome = rc.NOT_SUITABLE
+                new[oid].update(state='unavailable', recheck=dict(new[oid]['recheck'], outcome=rc.NOT_SUITABLE))
+        if all(results[oid].outcome == rc.FAILED for oid in wanted):
+            # Nothing could be read in this turn: no answer can cite a page, so the list searches again.
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=new, shop_requests=requests)
+        lang = _lang(b)
+        lines = []
+        if current:
+            current, wish = wish_order(b, new, current, {oid: results[oid].page for oid in current})
+            rows = [dict(number=new[oid].get('number'), title=_offer_title(new[oid]), shop=new[oid]['offer'].get('shop', ''),
+                         offer=new[oid]['offer'], page=results[oid].page) for oid in current]
+            lines.append(ca.compose(lang, text, rows, max(new[oid].get('read_at') or '' for oid in current)))
+            if wish:
+                lines.append(wish)
+        gone = [oid for oid in wanted if oid not in current]
+        if gone:
+            lines.append(REPLIES['not_current'][lang])
+            for oid in gone:
+                e = new[oid]
+                lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
+                                                    shop=(e.get('offer') or {}).get('shop', ''),
+                                                    reason=RECHECK_REASON[results[oid].outcome][lang]))
+        if b.condition == 'new_only' and asks_about_used(text):
+            lines.append(REPLIES['used_unknown'][lang])
+        return Plan(QUICK, 'answer', b, n, reply='\n'.join(lines), shown=current, reading=reading, offers=new,
+                    shop_requests=requests)
+
+    def _refine_or_search(self, conversation: dict, b: Brief, n: int, text: str | None, reading=None, *,
+                          spare_only: bool = False) -> Plan:
+        """A rejection or a stricter limit: the checked cards that still fit, then spare ones (revision row 4), up to
+        three, each re-read in this turn (#587 tasks 4.2 and 4.2b). The ones that pass are shown with the price read
+        now; if none passes, or none is left to try, a new search."""
+        candidates = refine_candidates(b, conversation)
+        if spare_only:   # only offers not on screen: the buyer asked for something other than what is shown
+            offers = conversation.get('offers') or {}
+            candidates = [oid for oid in candidates if offers[oid].get('state') != 'current']
+        candidates = candidates[:rc.RECHECK_OFFERS]
+        if not candidates:
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
+        results, offers, requests = self.recheck(conversation, b, candidates, n)
+        after = dict(conversation, offers=offers)
+        shown = []
+        for oid in candidates:
+            r = results[oid]
+            if r.current and suitable(b, oid, offers[oid], after):
+                shown.append(oid)
+            elif r.current:   # read and checked, but the list no longer allows it
+                r.outcome = rc.NOT_SUITABLE
+                offers[oid].update(state='unavailable', recheck=dict(offers[oid]['recheck'], outcome=rc.NOT_SUITABLE))
+        if not shown:
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=offers, shop_requests=requests)
+        gone = [oid for oid in candidates if oid not in shown]
+        shown, wish = wish_order(b, offers, shown, {oid: results[oid].page for oid in shown})
+        reply = self._shown_lines(b, offers, shown, gone, results, wish)
+        return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=reading, offers=offers,
+                    shop_requests=requests)
+
+    def _shown_lines(self, b: Brief, offers: dict, shown: list[str], gone: list[str], results: dict,
+                     wish: str | None = None) -> str:
+        """A refine's reply: each card shown with the price read now (in the wishes' order, then the lines that explain
+        it), then the ones that are not current options."""
+        lang = _lang(b)
+        lines = [REPLIES['refine'][lang]]
+        for oid in shown:
+            e = offers[oid]
+            o = e['offer']
+            lines.append(REFINE_LINE[lang].format(number=e.get('number'), title=_offer_title(e), shop=o.get('shop', ''),
+                                                  price=_price_text(o), read_at=e.get('read_at', '')))
+        if wish:
+            lines.append(wish)
+        if gone:
+            lines.append(REPLIES['not_current'][lang])
+            for oid in gone:
+                e = offers[oid]
+                lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
+                                                    shop=(e.get('offer') or {}).get('shop', ''),
+                                                    reason=RECHECK_REASON[results[oid].outcome][lang]))
+        return '\n'.join(lines)
+
+    # ---------------------------------------------------------------------------------------------------- run
+    def _run(self, conversation: dict, plan: Plan, emit, cancelled, allowance: Decimal | None = None, *,
+             background: dict | None = None) -> dict:
+        b = plan.brief
+        lang = _lang(b)
+        if plan.kind == 'await_background':
+            # The buyer answered before the background search ended; it has ended now (the API waits for it). Its
+            # offers are filtered by the list and re-read; if none fits, or it failed, a normal search runs (#625).
+            if not cancelled() and isinstance(background, dict):
+                emit(dict(type='progress', kind='rechecking'))
+                taken = self._from_background(conversation, plan, background)
+                if taken.lane == QUICK:
+                    return self._run(dict(conversation, offers=taken.offers), taken, emit, cancelled, allowance)
+                conversation, plan = dict(conversation, offers=taken.offers), taken
+            else:
+                plan = Plan(**{**plan.__dict__, 'kind': 'search'})
+        if plan.lane == QUICK:
+            kind = 'question' if plan.kind == 'ask' else ('options' if plan.kind == 'refine' else 'answer')
+            if plan.kind == 'failed':
+                kind = 'notice'
+            message = self._message(plan, kind, plan.reply, plan.shown, b)
+            if plan.card is not None:
+                message['card'] = plan.card
+            offers = copy.deepcopy(conversation.get('offers') or {})
+            if plan.offers is not None:
+                for oid in plan.shown:   # each card re-checked in this turn, as an event (revision row 10)
+                    emit(dict(type='offer', id=oid, entry=copy.deepcopy(offers[oid])))
+            return self._output(b, [message], offers, plan.spend, False, plan.shop_requests, plan.reading)
+        if cancelled():
+            return self._output(b, [self._message(plan, 'notice', REPLIES['stopped'][lang], [], b)],
+                                copy.deepcopy(conversation.get('offers') or {}), plan.spend, False, plan.shop_requests,
+                                plan.reading)
+        run_id = f'scout-conv-{self.clock().strftime("%Y%m%dT%H%M%S")}-{uuid.uuid4().hex[:6]}'
+        if plan.kind == 'first_search':
+            request = first_search_request(plan.text or '', run_id, self.design)
+        elif plan.kind == 'run':
+            request = cs.steps_request(self, conversation, b, plan.text, run_id, plan.references)
+        else:
+            request = self.search_request(conversation, b, plan.text, run_id)
+        emit(dict(type='progress', kind='searching'))   # the API's event shapes (#584)
+        # Each card is sent as soon as the checker passes it, and dropped if a later step drops it (#624).
+        stream = CardStream(conversation.get('offers') or {}, b, emit, self.clock)
+        runner, cap = self._runner(allowance, emit, stream=stream)
+        if plan.kind == 'run':
+            try:   # the cards the run re-opens are checked as soon as they are read (#624)
+                runner.on_reads = cs.LeadChecks(conversation, b, stream, run_id)
+            except AttributeError:
+                pass
+        try:
+            result = runner.run(request)
+        except Exception:  # noqa: BLE001 - the buyer sees a fixed message; the list is kept
+            stream.finish({}, [], None, kept=conversation.get('offers') or {})
+            # What the failed search spent is unknown: it counts at its whole allowance, never as zero.
+            return self._output(b, [self._message(plan, 'notice', REPLIES['search_failed'][lang], [], b)],
+                                copy.deepcopy(conversation.get('offers') or {}), plan.spend + cap, True,
+                                plan.shop_requests, plan.reading)
+        public = result.public() if hasattr(result, 'public') else dict(result)
+        if plan.kind == 'run':
+            return cs.run_output(self, conversation, plan, public, stream, cap)
+        offers, shown = merge_offers(conversation.get('offers') or {}, public, b, stream.stamp(), stream.reserved)
+        status = public.get('status')
+        wish = None
+        if status != 'clarify':   # the options ordered by the wishes, from the product data this run read (#587 4.3c)
+            shown, wish = wish_order(b, offers, shown, cw.search_pages(public, offers, shown))
+        stream.finish(offers, shown, public)
+        spend = plan.spend + search_spend(public, cap)
+        kind = 'question' if status == 'clarify' else ('options' if shown else 'answer')
+        if plan.kind == 'first_search' and b.language is None:
+            b.language = carry_language(None, plan.text or '')
+        text = public.get('message') or ''
+        if wish:
+            text = f'{text}\n\n{wish}' if text else wish
+        message = self._message(plan, kind, text, shown, b, run_id=public.get('run_id'))
+        return self._output(b, [message], offers, spend, True,
+                            plan.shop_requests + int(public.get('retailer_requests') or 0), plan.reading, run=public)
+
+    def _runner(self, allowance, emit, cancelled=None, stream: 'CardStream | None' = None):
+        """A search runner kept within ``allowance`` (and the turn cap): every model call reserves its worst case
+        first; once the allowance is used up, or ``cancelled()`` turns true, further calls are refused and the run ends
+        with its honest fallback answer (#584 limits). With ``stream``, the offers the checker passes are sent as cards
+        at once (#624)."""
+        runner = self.runner_factory()
+        cap = SEARCH_CAP_USD if allowance is None else min(SEARCH_CAP_USD, Decimal(str(allowance)))
+        inner_factory = getattr(runner, 'budget_factory', None)
+        if inner_factory is not None:
+            runner.budget_factory = lambda run_id: _capped(inner_factory(run_id), cap, cancelled)
+
+        def on_event(e):
+            if stream is not None and isinstance(e, dict) and e.get('kind') == 'checked':
+                stream.checked(e.get('offers'))
+            else:
+                emit(dict(type='progress', kind='searching'))   # never the model's notes
+        try:
+            runner.on_event = on_event
+        except AttributeError:
+            pass
+        return runner, cap
+
+    def search_request(self, conversation: dict, b: Brief, latest: str | None, run_id: str) -> dict:
+        """A later search: the list for the checker, the buyer's words still in force for the model, earlier offers
+        as leads (never evidence) and what the buyer rejected (task 3.3)."""
+        offers = conversation.get('offers') or {}
+        earlier, excluded = [], []
+        for oid, e in sorted(offers.items(), key=lambda kv: kv[1].get('number', 0)):
+            o = e.get('offer') or {}
+            row = dict(title=_offer_title(e), shop=o.get('shop'), url=o.get('url'))
+            if card_rejected(b, oid, e, conversation):
+                excluded.append(row)
+            elif len(earlier) < MAX_EARLIER_LEADS:
+                earlier.append(dict(row, price_usd=o.get('price'), read_at=e.get('read_at'),
+                                    note='lead, not evidence: open it again before proposing it'))
+        text = model_text(b) or (latest or '')
+        request = checker_request(b, text, run_id, self.design)
+        request['conversation'] = dict(latest_message=(latest or '')[:1500], earlier_offers=earlier, excluded=excluded,
+                                       rejected_words=[r['words'] for r in b.rejected if 'words' in r])
+        return request
+
+    def _message(self, plan: Plan, kind: str, text: str, shown: list[str], b: Brief, run_id: str | None = None) -> dict:
+        m = dict(turn=plan.turn, role='scout', kind=kind, text=text, offers=list(shown),
+                 quick_replies=quick_replies(b) if kind == 'question' else [], at=_stamp(self.clock()))
+        if run_id:
+            m['run_id'] = run_id
+        return m
+
+    def _output(self, b: Brief, messages: list[dict], offers: dict, spend: Decimal, searched: bool, requests: int,
+                reading, run: dict | None = None) -> dict:
+        out = dict(brief=b.to_dict(), messages=messages, offers=offers, spend_usd=format(spend, 'f'), searched=searched,
+                   shop_requests=requests, notice=None, reading=reading)
+        if run is not None:
+            out['run'] = run
+        return out
+
+
+def search_spend(public: dict, cap: Decimal) -> Decimal:
+    """What a search spent (settled + uncertain); no cost reported counts at its whole allowance, never zero."""
+    spent = public.get('spend') if isinstance(public.get('spend'), dict) else None
+    if spent is None or spent.get('settled_usd') in (None, ''):
+        return cap
+    return Decimal(str(spent['settled_usd'])) + Decimal(str(spent.get('uncertain_usd') or '0'))
+
+
+class BackgroundSearch:
+    """The search that runs while the buyer answers the budget question (#625, revision row 11): today's evaluated
+    search on the buyer's exact first words (``first_search_request``), within the allowance the API reserved for it.
+    The API runs it in its search lane and counts it toward the conversation's searches and money; its offers are shown
+    only after a later turn filters them by the list and re-reads them. Stop refuses its further model calls (between
+    steps); a call already sent finishes and its cost is counted."""
+
+    def __init__(self, turns: 'ScoutTurns', text: str, turn: int, subject: str | None):
+        self.turns, self.text, self.turn, self.subject = turns, text, turn, subject
+
+    def run(self, cancelled: Callable[[], bool], allowance) -> dict:
+        """Returns ``{'public': the search's result or None, 'spend_usd': Decimal text, 'shop_requests': int,
+        'started': bool}``. A failed search counts at its whole allowance, never zero."""
+        if cancelled():
+            return dict(public=None, spend_usd='0', shop_requests=0, started=False)
+        t = self.turns
+        run_id = f'scout-conv-{t.clock().strftime("%Y%m%dT%H%M%S")}-{uuid.uuid4().hex[:6]}'
+        request = first_search_request(self.text, run_id, t.design)
+        runner, cap = t._runner(allowance, lambda e: None, cancelled)
+        try:
+            result = runner.run(request)
+        except Exception:  # noqa: BLE001 - a failed background search: the answer turn searches normally
+            return dict(public=None, spend_usd=format(cap, 'f'), shop_requests=0, started=True)
+        public = result.public() if hasattr(result, 'public') else dict(result)
+        requests = public.get('retailer_requests')
+        out = dict(public=public, spend_usd=format(search_spend(public, cap), 'f'),
+                   shop_requests=requests if type(requests) is int and requests >= 0 else 0, started=True)
+        if cancelled():
+            out['public'] = None   # stopped: what it found is not used; what it spent still counts
+        return out
+
+
+def with_changes(conversation: dict, out: dict, turn: int) -> dict:
+    """Add to the turn's first Scout message each change the list took in this turn, with its undo action, and the
+    "Got it" line: what the list now holds, from its chips (#587 task 4.1b, revision row 9)."""
+    messages = out.get('messages') or []
+    if not messages:
+        return out
+    try:
+        before = Brief.from_dict(conversation.get('brief') or Brief().to_dict())
+        after = Brief.from_dict(out['brief'])
+    except (BriefError, KeyError, TypeError):
+        return out
+    offers = dict(conversation.get('offers') or {}, **(out.get('offers') or {}))
+    # A card the list rejects is shown as rejected, whatever state it had (a rejection applied without a search left
+    # it 'current'); a card whose rejection was undone is 'earlier': it is shown again only after a re-check.
+    marked = {}
+    for oid, e in offers.items():
+        rejected = card_rejected(after, oid, dict(e, state=None), dict(conversation, offers=offers))
+        if rejected and e.get('state') != 'rejected':
+            marked[oid] = dict(e, state='rejected')
+        elif not rejected and e.get('state') == 'rejected':
+            marked[oid] = dict(e, state='earlier')
+    if marked:
+        out['offers'] = dict(out.get('offers') or {}, **marked)
+        offers.update(marked)
+    messages[0]['changes'] = cu.changes(before, after, turn, offers)
+    messages[0]['got_it'] = cu.got_it(after, offers)
+    return out
+
+
+def final_card(oid: str, entry: dict, page: dict | None, lang: str) -> dict:
+    """The final card of a confirmed choice (#587 task 4.3a), from the read in this turn only: the shop, the price read
+    now (listed before delivery and VAT), stock as the shop states it now, condition as evidenced, the link, and that
+    buying happens on the shop's site. Nothing is ordered or reserved."""
+    o = entry['offer']
+    quote = (page or {}).get('condition_quote')
+    condition = o.get('condition') if o.get('condition') in ('new', 'used', 'refurbished', 'open_box') else 'unknown'
+    if condition == 'new' and not quote:
+        condition = 'unknown'   # "new" only with the shop's own wording read now
+    return dict(offer=oid, number=entry.get('number'), title=_offer_title(entry), shop=o.get('shop', ''),
+                price=o.get('price'), currency=o.get('currency'), price_note='listed price before delivery and VAT',
+                in_stock=True if o.get('in_stock') is True else None, condition=condition,
+                condition_quote=quote[:60] if condition == 'new' else None, url=o.get('url'),
+                read_at=entry.get('read_at'), buy_note="Buying happens on the shop's site; Scout orders nothing.",
+                facts=dict(stock=ca.facts(o, page, 'stock', lang), condition=ca.facts(o, page, 'condition', lang)))
+
+
+def merge_offers(existing: dict, public: dict, b: Brief, now: datetime,
+                 reserved: dict | None = None) -> tuple[dict, list[str]]:
+    """Give each checked offer of a search its card id: the same listing keeps its id across turns; new ones get the
+    next number. Offers of this search that fit become 'current'; earlier current ones become 'earlier'; ones the
+    buyer rejected never come back as current. ``reserved`` maps card keys to the ids already sent to the page in this
+    run (#624), so a card keeps its id from its first event to the saved turn."""
+    offers = copy.deepcopy(existing)
+    for e in offers.values():
+        if e.get('state') == 'current':
+            e['state'] = 'earlier'
+    by_url = {_card_key(e.get('offer') or {}): oid for oid, e in offers.items()}
+    for key, oid in (reserved or {}).items():
+        by_url.setdefault(key, oid)
+    # A rejected listing stays rejected when a search finds its page again with another variant or query.
+    rejected_pages = {listing_page((e.get('offer') or {}).get('url')) for oid, e in offers.items()
+                      if b.is_rejected(oid, '')} - {None}
+    numbers = [e.get('number', 0) for e in offers.values()] + [int(oid[1:]) for oid in (reserved or {}).values()]
+    shown = []
+    read_at = _stamp(now)
+    for o in public.get('offers') or []:
+        if not isinstance(o, dict):
+            continue
+        url = o.get('url')
+        key = _card_key(o)
+        oid = by_url.get(key)
+        if oid in shown:
+            continue   # the same card twice in one search: the first (better tier) stays
+        if oid is None:
+            nxt = max(numbers, default=0) + 1
+            numbers.append(nxt)
+            oid = f'o{nxt}'
+            offers[oid] = dict(number=nxt)
+            by_url[key] = oid
+        elif oid not in offers:   # an id reserved by this run's earlier event
+            offers[oid] = dict(number=int(oid[1:]))
+        rejected = b.is_rejected(oid, str(o.get('title') or '')) or listing_page(url) in rejected_pages
+        if o.get('tier') in TIERS_SHOWN and not rejected:
+            state = 'current'
+            shown.append(oid)
+        elif rejected:
+            state = 'rejected'
+        else:
+            state = 'unavailable' if o.get('tier') == 'unavailable' else 'unchecked'
+        offers[oid].update(state=state, offer=o, read_at=read_at, need=rc.need_key(b))
+        offers[oid].pop('recheck', None)
+    return offers, shown
+
+
+class CappedBudget:
+    """A run's ledger budget that refuses a reservation once what it holds would pass ``cap``. A call holds its worst
+    case while it runs; once it settles, it holds what it really cost (the whole worst case when the cost is unknown),
+    and an unsent call holds nothing. So the run's real spend stays within the cap, and settled calls no longer count
+    at their worst case (#592: a later search was cut after three or four calls while it had spent a tenth of its
+    allowance). Everything else is the ledger budget's."""
+
+    def __init__(self, inner, cap: Decimal, cancelled=None):
+        object.__setattr__(self, '_inner', inner)
+        object.__setattr__(self, '_cap', cap)
+        object.__setattr__(self, '_held', Decimal('0'))
+        object.__setattr__(self, '_cancelled', cancelled)   # Stop: no further call is reserved (#625)
+
+    def reserve_spend(self, amount):
+        if self._cancelled is not None and self._cancelled():
+            return None
+        if amount is None:   # an unknown cost: the ledger refuses and records it
+            return self._inner.reserve_spend(None) if self._inner is not None else None
+        want = Decimal(str(amount))
+        if self._held + want > self._cap:
+            return None
+        reservation = self._inner.reserve_spend(amount) if self._inner is not None else _Free()
+        if reservation is None:
+            return None
+        object.__setattr__(self, '_held', self._held + want)
+        return _Held(self, reservation, want)
+
+    def _settled(self, want: Decimal, now: Decimal) -> None:
+        object.__setattr__(self, '_held', self._held - want + now)
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+    def __setattr__(self, name, value):
+        setattr(self._inner, name, value)
+
+
+class _Held:
+    """One reservation of a ``CappedBudget``: settling it tells the cap what the call really cost."""
+
+    def __init__(self, budget: CappedBudget, inner, want: Decimal):
+        self._budget, self._inner, self._want, self._open = budget, inner, want, True
+
+    def commit(self, actual):
+        self._inner.commit(actual)   # a refusal keeps the whole worst case held
+        cost = None
+        try:
+            cost = Decimal(str(actual)) if actual is not None else None
+        except ArithmeticError:
+            pass
+        if self._open and cost is not None and cost.is_finite() and Decimal('0') <= cost <= self._want:
+            self._open = False
+            self._budget._settled(self._want, cost)   # unknown or odd costs stay at the worst case
+
+    def release(self):
+        self._inner.release()
+        if self._open:
+            self._open = False
+            self._budget._settled(self._want, Decimal('0'))   # never sent: nothing spent
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
+class _Free:
+    """A reservation when the run has no ledger budget (tests): records nothing."""
+
+    def record(self, usage):
+        pass
+
+    def dispatch(self):
+        pass
+
+    def commit(self, actual):
+        pass
+
+    def release(self):
+        pass
+
+
+def _capped(made, cap: Decimal, cancelled=None):
+    budget, job = made
+    return CappedBudget(budget, cap, cancelled), job
+
+
+def _card_key(o: dict) -> tuple:
+    """One card per listing variant: a product page sells several variants (colours, storage)."""
+    return (o.get('url'), o.get('variant'), None if o.get('url') else o.get('title'))
+
+
+def model_text(b: Brief) -> str:
+    """What a later search asks the model for, from the list only (buyer words and fixed code wording): the product,
+    its use, hard needs, wishes and limits. The checker still reads its own terms from the brief."""
+    lines = []
+    if b.exact_model:
+        lines.append(b.exact_model)
+    elif b.subject:
+        lines.append(b.subject)
+    if b.use:
+        lines.append('for ' + ', '.join(b.use))
+    lines += [r['text'] for r in b.requirements if r['hard']]
+    soft = [r['text'] for r in b.requirements if not r['hard']] + list(b.preferences)
+    if soft:
+        lines.append('preferably ' + ', '.join(soft))
+    rest = b.checker_text().split('\n')
+    lines += [x for x in rest if x and x not in lines]
+    return '\n'.join(lines)
+
+
+def _change_view(c) -> dict | None:
+    if not isinstance(c, Change):
+        return None
+    return dict(field=c.field, op=c.op, value=c.value, quote=c.quote)
+
+
+def _reader_spend(calls: list[dict]) -> Decimal:
+    total = Decimal('0')
+    for c in calls or []:
+        u = c.get('usage') or {}
+        if u.get('actual_usd') not in (None, ''):
+            total += Decimal(str(u['actual_usd']))
+        elif u.get('reserved_usd') not in (None, ''):
+            total += Decimal(str(u['reserved_usd']))   # unknown cost counts as its whole reservation, never zero
+    return total
+
+
+def _progress(event: dict) -> dict:
+    """A small view of the search runner's progress event for the page."""
+    if not isinstance(event, dict):
+        return {}
+    keep = ('kind', 'turn', 'at_s', 'finishing')
+    return {k: event[k] for k in keep if k in event}

@@ -19,8 +19,8 @@ from unittest import mock
 
 import httpx2
 
-from app.accounting import LIMITS, SHOP_LIMITS, BudgetDenied, Charge, Ledger, ShopLimits
-from app.scout.catalog_budget import CATCH_UP_WEEKLY, daily_cap
+from app.accounting import FIXTURE_CATALOGUE_CAP, LIMITS, SHOP_LIMITS, BudgetDenied, Charge, Ledger, ShopLimits
+from app.scout.catalog_budget import CATCH_UP_WEEKLY
 from app.contracts import SourceLimits
 from app.scout import catalog_refresh as cr
 from app.scout import web as web_mod
@@ -75,7 +75,13 @@ class CatalogueLedgerTests(LedgerCase):
         self.assertEqual(LIMITS['catalogue:catch-up'][0], CATCH_UP_WEEKLY)
         self.assertGreaterEqual(CATCH_UP_WEEKLY, 20_000)
         self.assertIsNone(LIMITS['catalogue'][0])          # replaced by the calculated cap when booking
-        self.assertEqual(self.ledger.catalogue_cap, daily_cap())
+        with mock.patch('app.accounting.catalogue_daily_cap', return_value=1234) as cap:
+            ledger = Ledger(self.ledger.storage, 'cap-check', fixture=True, clock=self.ledger.clock)
+            self.assertEqual(ledger.catalogue_cap, FIXTURE_CATALOGUE_CAP)   # no directory read
+            ledger._catalogue_cap = None                                     # as a configured ledger opens
+            cap.assert_not_called()
+            self.assertEqual((ledger.catalogue_cap, ledger.catalogue_cap), (1234, 1234))
+            cap.assert_called_once()                                         # read at the first booking, once
         self.assertEqual(LIMITS['maintenance'][:3], (300, 30, 1_800_000))   # unchanged
         self.assertEqual(LIMITS['catalogue'][1], 0)   # never paid
 

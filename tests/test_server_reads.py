@@ -60,11 +60,11 @@ class NightHoursTests(unittest.TestCase):
         self.assertEqual(sr.night_left(at('2026-12-02T04:00:00')), timedelta(0))        # 06:00
         self.assertEqual(sr.night_left(at('2026-07-01T19:30:00')), timedelta(hours=7, minutes=30))  # 22:30 summer
 
-    def test_trial_reads_keep_clear_of_the_catalogue_window(self):
+    def test_queue_reads_keep_clear_of_the_catalogue_window(self):
         self.assertEqual(sr.until_catalogue(at('2026-12-01T23:45:00')), timedelta(hours=1))
         self.assertEqual(sr.until_catalogue(at('2026-12-02T01:30:00')), timedelta(0))
-        self.assertEqual(sr.trial_window(at('2026-12-02T03:00:00')), timedelta(hours=1))   # night ends 04:00 UTC
-        self.assertEqual(sr.trial_window(at('2026-12-02T02:00:00')), timedelta(0))
+        self.assertEqual(sr.read_window(at('2026-12-02T03:00:00')), timedelta(hours=1))   # night ends 04:00 UTC
+        self.assertEqual(sr.read_window(at('2026-12-02T02:00:00')), timedelta(0))
 
     def test_guard_reasons(self):
         self.assertIn('switched off', sr.guard(NIGHT, frozen=False, switch='OFF', locked=False))
@@ -81,68 +81,38 @@ class NightHoursTests(unittest.TestCase):
 
 
 class TrialPlannerTests(unittest.TestCase):
-    def step(self, trial, now=NIGHT):
-        return sr.shop_step('s', trial, now=now, window=sr.trial_window(now))
-
-    def test_a_new_trial_shop_gets_a_first_read_only_with_enough_window(self):
-        self.assertEqual(self.step({}).kind, 'first_read')
-        late = at('2026-12-02T00:15:00')        # 30 min before the catalogue window
-        self.assertEqual(self.step({}, late).kind, 'wait')
+    def step(self, trial):
+        return sr.shop_step('s', trial)
 
     def test_a_first_read_that_did_not_finish_is_retried_then_sent_to_the_team(self):
-        failed = first(NIGHT - timedelta(minutes=20), status='rate_limited', reason='rate limited')
-        self.assertEqual(self.step(dict(first_read=failed, tries={'first_read': 1})).kind, 'wait')
-        older = dict(failed, checked_at=iso(NIGHT - timedelta(hours=2)))
-        self.assertEqual(self.step(dict(first_read=older, tries={'first_read': 2})).kind, 'first_read')
-        step = self.step(dict(first_read=older, tries={'first_read': 3}))
+        self.assertEqual(self.step({}).kind, 'first_read')
+        failed = first(NIGHT, status='rate_limited', reason='rate limited')
+        self.assertEqual(self.step(dict(first_read=failed, tries={'first_read': 2})).kind, 'first_read')
+        step = self.step(dict(first_read=failed, tries={'first_read': 3}))
         self.assertEqual(step.kind, 'review_issue')
         self.assertIn('3 tries', step.reason)
 
     def test_a_finished_first_read_below_the_product_rule_goes_to_the_team(self):
-        small = first(NIGHT - timedelta(hours=1), counts=dict(GOOD_COUNTS, phones=6))
+        small = first(NIGHT, counts=dict(GOOD_COUNTS, phones=6))
         self.assertEqual(self.step(dict(first_read=small)).kind, 'review_issue')
 
     def test_a_passing_first_read_goes_straight_to_live(self):
-        # No spot-check and no waiting (#310, 1 Dec 2026): a clean first read just now is enough.
-        for ago in (timedelta(minutes=1), timedelta(hours=2), timedelta(days=1)):
-            step = self.step(dict(first_read=first(NIGHT - ago)))
-            self.assertEqual(step.kind, 'go_live', ago)
-            self.assertIn('first full read passed', step.reason)
-
-    def test_going_live_needs_no_read_window(self):
-        late = at('2026-12-02T00:40:00')        # 5 min before the catalogue window: no read would start now
-        self.assertEqual(self.step({}, late).kind, 'wait')
-        self.assertEqual(self.step(dict(first_read=first(late - timedelta(hours=1))), late).kind, 'go_live')
+        step = self.step(dict(first_read=first(NIGHT)))   # no spot-check and no waiting (#310, 1 Dec 2026)
+        self.assertEqual(step.kind, 'go_live')
+        self.assertIn('first full read passed', step.reason)
 
     def test_a_spot_check_left_in_an_older_record_is_ignored(self):
-        f = NIGHT - timedelta(hours=5)
-        failing = old_spot(f + timedelta(hours=3), matched=2, compared=20)
-        self.assertEqual(self.step(dict(first_read=first(f), spot_check=failing)).kind, 'go_live')
-        small = first(f, counts=dict(GOOD_COUNTS, phones=6))
-        self.assertEqual(self.step(dict(first_read=small, spot_check=old_spot(f))).kind, 'review_issue')
+        failing = old_spot(NIGHT, matched=2, compared=20)
+        self.assertEqual(self.step(dict(first_read=first(NIGHT), spot_check=failing)).kind, 'go_live')
+        small = first(NIGHT, counts=dict(GOOD_COUNTS, phones=6))
+        self.assertEqual(self.step(dict(first_read=small, spot_check=old_spot(NIGHT))).kind, 'review_issue')
 
-    def test_no_step_is_a_spot_check(self):
-        self.assertNotIn('spot_check', sr.ORDER)
-        self.assertFalse(hasattr(sr, 'SPOT_DELAY'))
+    def test_the_trial_has_no_reading_job_or_spot_check_of_its_own(self):
+        for name in ('run_trial', 'plan_trial', 'SPOT_DELAY'):
+            self.assertFalse(hasattr(sr, name), name)
         self.assertFalse(hasattr(sr.adm, 'spot_check'))
-
-    def test_one_step_per_run_finishing_shops_first(self):
-        entries = [dict(shop_id='a', trial=True), dict(shop_id='b', trial=True), dict(shop_id='c', trial=True),
-                   dict(shop_id='d', trial=False), dict(shop_id='e', trial=True, enabled=False)]
-        f = NIGHT - timedelta(hours=4)
-        trials = {'a': {}, 'b': dict(first_read=first(f, counts=dict(GOOD_COUNTS, phones=6))),
-                  'c': dict(first_read=first(f - timedelta(hours=1)))}
-        step, steps = sr.plan_trial(entries, trials, now=NIGHT, busy={})
-        self.assertEqual((step.kind, step.shop_id), ('go_live', 'c'))
-        self.assertEqual({s.shop_id for s in steps}, {'a', 'b', 'c'})
-        step, _ = sr.plan_trial(entries, trials, now=NIGHT, busy={'c': 'off-trial PR open'})
-        self.assertEqual((step.kind, step.shop_id), ('review_issue', 'b'))
-        step, _ = sr.plan_trial(entries, trials, now=NIGHT, busy={}, skip={'c', 'b'})
-        self.assertEqual((step.kind, step.shop_id), ('first_read', 'a'))
-        step, _ = sr.plan_trial(entries, trials, now=NIGHT, busy={}, only='a')
-        self.assertEqual(step.shop_id, 'a')
-        step, _ = sr.plan_trial(entries, {}, now=NIGHT, busy={'a': 'x', 'b': 'x', 'c': 'x'})
-        self.assertEqual(step.kind, 'wait')
+        with mock.patch('sys.stderr', new=io.StringIO()):
+            self.assertEqual(sr.main(['trial', '--live']), 2)
 
     def test_busy_shops(self):
         entries = [dict(shop_id='lordcell', name='LordCell', origin='https://lordcell.com'),
@@ -172,138 +142,6 @@ class TrialPlannerTests(unittest.TestCase):
         self.assertIn('Shop decision', body)
         self.assertNotIn('branch', body)
         self.assertNotIn('spot', body.lower())
-
-
-class FakeGitHub:
-    def __init__(self):
-        self.issues = []
-
-    def review_issues(self):
-        return []
-
-    def open_issue(self, title, body):
-        self.issues.append(title)
-        return 'https://github.com/x/issues/2'
-
-
-class FakeWriter:
-    """The shop directory writer (#556): records and moves, kept for the assertions."""
-
-    def __init__(self):
-        self.records, self.moves = [], []
-
-    def record(self, sid, record, *, kind):
-        self.records.append((sid, kind, json.loads(json.dumps(record))))
-        return len(self.records)
-
-    def move(self, sid, to_status, reason, *, fields=None, evidence_ref=None):
-        self.moves.append((sid, to_status, reason, fields, evidence_ref))
-        return dict(id=len(self.moves))
-
-
-class FakeStore:
-    def __init__(self):
-        self.calls = []
-
-    def begin(self, **kw):
-        self.calls.append(('begin', kw))
-        return 'run-9'
-
-    def publish(self, folder, **kw):
-        self.calls.append(('publish', sorted(p.name for p in Path(folder).glob('*.json'))))
-        return dict(published=1)
-
-    def abandon(self, run_id, reason):
-        self.calls.append(('abandon', run_id))
-
-
-class RunTrialTests(unittest.TestCase):
-    """The trial command end to end with a fake server, store, GitHub and shop directory writer (#556)."""
-
-    def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
-        self.registry = [dict(shop_id='spex', name='SPEX', origin='https://spexme.com', platform='shopify',
-                              trial=True)]
-        self.record = dict(shop_id='spex', origin='https://spexme.com', name='SPEX')
-        patches = [mock.patch.object(adm, 'load_registry', return_value=self.registry),
-                   mock.patch.object(adm, 'read_record', side_effect=lambda sid: json.loads(json.dumps(self.record)))]
-        for p in patches:
-            p.start()
-            self.addCleanup(p.stop)
-
-    def runner(self, files: dict, code=0):
-        runner = mock.Mock()
-
-        def run_job(spec, *, seconds, out_dir):
-            self.spec, self.seconds = spec, seconds
-            for rel, text in files.items():
-                path = out_dir / 'out' / rel
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(text, encoding='utf-8')
-            return code
-        runner.run_job.side_effect = run_job
-        return runner
-
-    def test_first_read_is_published_and_recorded_in_the_directory(self):
-        rows = [dict(url=f'https://spexme.com/products/p{i}', title=f'Samsung Galaxy S24 {i}GB', price='500',
-                     available=True) for i in range(20)]
-        runner = self.runner({'report.jsonl': json.dumps(dict(shop_id='spex', status='ok', rows=20)) + '\n',
-                              'catalog/spex.json': json.dumps(dict(shop_id='spex', rows=rows))})
-        github, store, writer = FakeGitHub(), FakeStore(), FakeWriter()
-        with mock.patch('sys.stdout', new=io.StringIO()):
-            code = sr.run_trial(live=True, only=None, skip=set(), github=github, runner=runner, now=NIGHT,
-                                work=self.tmp, store_factory=lambda: store, writer=writer)
-        self.assertEqual(code, 0)
-        self.assertEqual(self.spec['job'], 'first-read')
-        self.assertEqual(self.spec['run_id'], 'run-9')
-        self.assertEqual(store.calls[0], ('begin', dict(mode='catch-up', trigger='manual')))
-        self.assertEqual(store.calls[1], ('publish', ['spex.json']))
-        [(sid, kind, saved)] = writer.records
-        self.assertEqual((sid, kind), ('spex', 'trial'))
-        self.assertTrue(saved['trial']['first_read']['passed'], saved['trial']['first_read']['reason'])
-        self.assertEqual(saved['trial']['first_read']['catalog_run'], 'run-9')
-        self.assertEqual(saved['trial']['tries'], {'first_read': 1})
-        self.assertEqual(writer.moves, [])   # live only on the next run, which re-reads the record
-
-    def test_a_server_job_without_output_abandons_the_run_and_fails(self):
-        store = FakeStore()
-        with mock.patch('sys.stdout', new=io.StringIO()), mock.patch('sys.stderr', new=io.StringIO()):
-            code = sr.run_trial(live=True, only=None, skip=set(), github=FakeGitHub(), runner=self.runner({}, 1),
-                                now=NIGHT, work=self.tmp, store_factory=lambda: store, writer=FakeWriter())
-        self.assertEqual(code, 1)
-        self.assertEqual(store.calls[-1], ('abandon', 'run-9'))
-
-    def test_a_passing_first_read_takes_the_shop_live_with_no_pull_request(self):
-        f = NIGHT - timedelta(minutes=30)
-        self.record['trial'] = dict(first_read=first(f))
-        writer = FakeWriter()
-        with mock.patch('sys.stdout', new=io.StringIO()):
-            sr.run_trial(live=True, only=None, skip=set(), github=FakeGitHub(), runner=None, now=NIGHT,
-                         work=self.tmp, writer=writer)
-        [(sid, to_status, reason, fields, ref)] = writer.moves
-        self.assertEqual((sid, to_status, fields), ('spex', 'live', None))
-        self.assertIn('clean first full read', reason)
-        self.assertIn('run-1', ref)
-
-    def test_a_failing_first_read_opens_a_shop_review_issue_and_records_it(self):
-        f = NIGHT - timedelta(hours=1)
-        self.record['trial'] = dict(first_read=first(f, counts=dict(GOOD_COUNTS, phones=6),
-                                                     reason='below the product rule'))
-        github, writer = FakeGitHub(), FakeWriter()
-        with mock.patch('sys.stdout', new=io.StringIO()):
-            sr.run_trial(live=True, only=None, skip=set(), github=github, runner=None, now=NIGHT, work=self.tmp,
-                         writer=writer)
-        self.assertTrue(github.issues[0].startswith('[shop-review] spexme.com'))
-        self.assertEqual(writer.records[0][2]['trial']['review_issue'], 'https://github.com/x/issues/2')
-        self.assertEqual(writer.moves, [])
-
-    def test_plan_mode_reads_nothing_and_writes_nothing(self):
-        with mock.patch('sys.stdout', new=io.StringIO()) as out, \
-                mock.patch('app.scout.shop_store.Writer.from_env', side_effect=AssertionError('no writer')):
-            sr.run_trial(live=False, only=None, skip=set(), github=FakeGitHub(), runner=None, now=NIGHT,
-                         work=self.tmp)
-        self.assertIn('step: first_read spex', out.getvalue())
 
 
 class NightlyMergeTests(unittest.TestCase):
@@ -687,6 +525,33 @@ SHOPS = [dict(shop_id='shopy', name='Shopy', origin='https://shopy.example', pla
          dict(shop_id='gone', name='Gone', origin='https://gone.example', platform='blocked')]
 
 
+class JobLimits(unittest.TestCase):
+    def test_a_catalogue_job_is_told_its_time_limit_and_a_busy_server_is_told_apart(self):
+        runner, sent = sr.ServerRunner(environ={}), []
+        with mock.patch.object(runner, 'remote', side_effect=lambda *a: sent.append(a) or 'started'), \
+                mock.patch('sys.stderr', new=io.StringIO()):
+            runner.start(dict(job='catalogue', run_id='r'), seconds=1203)
+            runner.start(dict(job='collect'), seconds=60)
+        specs = [json.loads(base64.b64decode(a[3])) for a in sent]
+        self.assertEqual((specs[0]['seconds'], 'seconds' in specs[1]), (1203, False))
+        for text, kind in (('refused: another read job is running', sr.ServerBusy),
+                           ('exit 5: refused: only 300 MB free; the demo keeps 450 MB', sr.ServerLowMemory),
+                           ('refused: server reads are switched off', sr.ServerRefused)):
+            with mock.patch.object(runner, 'remote', side_effect=sr.ServerError(text)), \
+                    self.assertRaises(sr.ServerError) as caught:
+                runner.start(dict(job='catalogue'), seconds=60)
+            self.assertIs(type(caught.exception), kind)
+
+    def test_discovery_waits_while_the_reading_queue_holds_the_server(self):
+        runner, waits = mock.Mock(), []
+        runner.run_job.side_effect = [sr.ServerBusy('busy'), sr.ServerBusy('busy'), 0]
+        collector = sr.ServerCollector(runner, 'r', work=Path('unused'), sleep=waits.append)
+        self.assertEqual((collector._run({}, Path('unused')), len(waits)), (0, 2))
+        runner.run_job.side_effect = sr.ServerBusy('busy')
+        with self.assertRaisesRegex(sr.ServerError, 'kept the demo server busy'):
+            collector._run({}, Path('unused'))
+
+
 class CatalogueJobTests(unittest.TestCase):
     """The generic catalogue job other workflows use (the #538 catch-up): registry shops only."""
 
@@ -733,12 +598,10 @@ class CatalogueJobTests(unittest.TestCase):
                          ('catch-up', 50, True, ['shopy']))
         self.assertTrue(booked['catch_up'])            # booked in catalogue:catch-up
 
-    def test_nightly_and_first_read_jobs_keep_their_modes(self):
+    def test_nightly_jobs_keep_their_mode(self):
         calls, booked = self.run_job(dict(job='nightly', shops=SHOPS[:2], run_id='n1'))
         self.assertEqual((calls['mode'], calls['max_pages'], calls['shopify_listing']), ('daily', None, True))
         self.assertFalse(booked['catch_up'])
-        calls, booked = self.run_job(dict(job='first-read', shop=SHOPS[0], run_id='f1'))
-        self.assertEqual(calls['mode'], 'catch-up')
         calls, _ = self.run_job(sr.catalogue_spec(SHOPS, ['shopy'], run_id='c2', shopify_listing=False))
         self.assertFalse(calls['shopify_listing'])
 

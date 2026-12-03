@@ -5,12 +5,11 @@ The demo server (#331: EC2 in Frankfurt, one fixed address) reads them without b
 there, and everything else stays on GitHub: schedules, logs, publishing, PRs, ``shop-review`` issues, CI and
 the admission check. What runs on the server:
 
-1. trial first reads (``shop-trial.yml``, one shop per workflow run); a clean first read takes the shop off
-   trial, with no spot-check (#310, 1 Dec 2026);
+1. the reading queue (``catalog_catchup``, #575): first reads and unfinished passes of trial and live shops;
 2. the nightly read of the shops marked ``"github_blocked": true`` (one step of ``catalog.yml``);
 3. discovery's admission reads of candidate shops (``shop-discovery.yml``);
 4. any catalogue read of named registry shops (``catalogue-start`` / ``catalogue-collect``), for other
-   workflows such as the automatic catch-up (#538);
+   workflows;
 5. the Shopify ``/products.json`` probe (``shopify-probe.yml`` with ``where: server``).
 
 Shopify shops read on the server use the cheap ``/products.json`` listing (250 products a request) and fall
@@ -29,7 +28,6 @@ evaluation lock is active.
 
 GitHub side:
     python -m app.scout.server_reads guard                     exit 0: server reads may run now; 10: not now
-    python -m app.scout.server_reads trial [--live] [--shop ID] [--skip ID,ID]
     python -m app.scout.server_reads admit SHOP_ID [--live]     collect a GitHub-blocked shop, put it on trial
     python -m app.scout.server_reads nightly-start --run RUN
     python -m app.scout.server_reads nightly-collect JOB --catalog DIR --report FILE [--wait-minutes N]
@@ -75,19 +73,17 @@ SWITCH_ENV = 'SERVER_READS'               # repository variable: "off" stops eve
 NOT_NOW = 10                              # exit code of `guard` and of skipped steps: not an error
 
 NIGHT_START, NIGHT_END = 22, 6            # Beirut local hours
-# The nightly catalogue reads every shop between about 00:50 and 02:45 UTC; trial reads keep clear of it.
+# The nightly catalogue reads every shop between about 00:50 and 02:45 UTC; queue reads keep clear of it.
 CATALOGUE_QUIET_UTC = (dtime(0, 45), dtime(3, 0))
-RETRY_AFTER = timedelta(hours=1)          # a failed read is tried again after an hour
-MAX_TRIES = 3                             # then the shop goes to the team (shop-review issue)
-FIRST_READ_NEEDS = timedelta(minutes=45)  # a first read starts only with this much window left
-FIRST_READ_MAX = timedelta(hours=2)
+MAX_TRIES = 3                             # failed first reads, then the shop goes to the team (shop-review issue)
+JOB_GRACE_S = 60                          # a catalogue job stops reading this long before its time limit (#575)
 NIGHTLY_MAX = timedelta(hours=2, minutes=30)
 COLLECT_MAX = timedelta(minutes=20)
 CATALOGUE_MAX = timedelta(hours=4)        # a generic catalogue job; always cut at 06:00 Beirut as well
 PROBE_MAX = timedelta(minutes=20)
 PROBE_SHOPS = 4
 
-NOT_A_TRY = {'budget', 'stopped'}         # the ledger or an evaluation lock stopped it, not the shop
+NOT_A_TRY = {'budget', 'stopped', 'out_of_time'}   # the ledger, a lock or our own time limit, not the shop
 SPEC_MAX = 16_000                         # characters of base64 in one SSM command
 _ID = re.compile(r'[a-z0-9_]{1,60}')
 _RUN = re.compile(r'[A-Za-z0-9_.-]{1,80}')
@@ -138,7 +134,7 @@ def until_catalogue(now: datetime) -> timedelta:
     return nxt - utc
 
 
-def trial_window(now: datetime) -> timedelta:
+def read_window(now: datetime) -> timedelta:
     return min(night_left(now), until_catalogue(now))
 
 
@@ -174,7 +170,7 @@ def current_guard(now: datetime | None = None) -> str | None:
 # ---- the trial: what to do next ----------------------------------------------------------------------
 @dataclass
 class Step:
-    kind: str                     # first_read | go_live | review_issue | wait
+    kind: str                     # first_read | go_live | review_issue
     shop_id: str | None = None
     reason: str = ''
 
@@ -192,57 +188,23 @@ def first_read_passes(first: dict) -> bool:
     return first.get('status') == 'ok' and isinstance(counts, dict) and adm.product_rule(counts)['passed']
 
 
-def shop_step(sid: str, trial: dict, *, now: datetime, window: timedelta) -> Step:
-    """The next trial step of one shop, re-derived from its evidence record like CI does. A clean first full
-    read takes the shop live (no PR since #556): there is no spot-check (#310, 1 Dec 2026), because every price,
-    stock and condition claim is re-read from the live page during the buyer's search. A ``spot_check``
-    left in an older record is ignored."""
+def shop_step(sid: str, trial: dict) -> Step:
+    """The next trial step of one shop, re-derived from its evidence record. A clean first full read takes the
+    shop live (no PR since #556): there is no spot-check (#310, 1 Dec 2026), because every price, stock and
+    condition claim is re-read from the live page during the buyer's search. A ``spot_check`` left in an older
+    record is ignored. ``first_read`` means the reading queue reads it (``catalog_catchup``, #575)."""
     first = trial.get('first_read') or {}
     tries = trial.get('tries') or {}
-    first_at = _when(first.get('checked_at'))
-
-    def read(kind: str, reason: str, needs: timedelta) -> Step:
-        if window < needs:
-            return Step('wait', sid, f'{reason}; waits for a read window of {int(needs.total_seconds() // 60)} min')
-        return Step(kind, sid, reason)
-
     if not first:
-        return read('first_read', 'no first full read yet', FIRST_READ_NEEDS)
-    if not first_read_passes(first):
-        if first.get('status') == 'ok':
-            return Step('review_issue', sid, f"first full read is below the product rule ({first.get('reason')})")
-        if int(tries.get('first_read') or 0) >= MAX_TRIES:
-            return Step('review_issue', sid, f"first full read did not finish in {tries.get('first_read')} tries "
-                                             f"(last: {first.get('reason')})")
-        if first_at and now - first_at < RETRY_AFTER:
-            return Step('wait', sid, f"first read retry after {first_at + RETRY_AFTER:%H:%M} UTC")
-        return read('first_read', f"retry the first read ({first.get('reason')})", FIRST_READ_NEEDS)
-    return Step('go_live', sid, f"first full read passed ({first.get('reason')})")
-
-
-ORDER = ('go_live', 'review_issue', 'first_read')   # finish shops before starting new ones
-
-
-def plan_trial(entries: list[dict], trials: dict[str, dict], *, now: datetime, busy: dict[str, str],
-               only: str | None = None, skip=()) -> tuple[Step, list[Step]]:
-    """One step for this workflow run (one shop at a time), and every trial shop's state for the log."""
-    window = trial_window(now)
-    steps = []
-    for e in entries:
-        sid = e.get('shop_id')
-        if e.get('trial') is not True or e.get('enabled', True) is False or (only and sid != only):
-            continue
-        if sid in skip:
-            steps.append(Step('wait', sid, 'skipped (SHOP_TRIAL_SKIP or --skip)'))
-        elif sid in busy:
-            steps.append(Step('wait', sid, busy[sid]))
-        else:
-            steps.append(shop_step(sid, trials.get(sid) or {}, now=now, window=window))
-    for kind in ORDER:
-        for s in steps:
-            if s.kind == kind:
-                return s, steps
-    return Step('wait', None, 'no trial shop needs a step now'), steps
+        return Step('first_read', sid, 'on trial, no first full read yet')
+    if first_read_passes(first):
+        return Step('go_live', sid, f"first full read passed ({first.get('reason')})")
+    if first.get('status') == 'ok':
+        return Step('review_issue', sid, f"first full read is below the product rule ({first.get('reason')})")
+    if int(tries.get('first_read') or 0) >= MAX_TRIES:
+        return Step('review_issue', sid, f"first full read did not finish in {tries.get('first_read')} tries "
+                                         f"(last: {first.get('reason')})")
+    return Step('first_read', sid, f"on trial, retry the first full read ({first.get('reason')})")
 
 
 def busy_shops(entries: list[dict], issues: list[dict], trials: dict[str, dict]) -> dict[str, str]:
@@ -267,15 +229,15 @@ def issue_text(sid: str, entry: dict, trial: dict, reason: str, run_url: str) ->
     first = trial.get('first_read') or {}
     title = f'[shop-review] {host}: trial did not pass ({adm._safe(reason, 90)})'
     lines = [f"{adm._safe(entry.get('name', ''), 80)} ({entry.get('origin')}, `{sid}`) passed the admission "
-             'contract but not its same-day trial, run on the AWS demo server by the Shop trial workflow (#532).', '',
+             "contract but not its same-day trial (the reading queue's first full read, #575).", '',
              f'**What failed:** {adm._safe(reason, 400)}', '',
              '| step | result |', '| --- | --- |',
              f"| first full read | {adm._safe(first.get('reason') or 'not run', 300)} "
              f"(run `{first.get('catalog_run')}`) |" if first else '| first full read | not run |',
              '', f'Workflow run: {run_url}. The trial record is in `catalog.shop_admissions` (#556).', '',
              'Any team member decides with the **Shop decision** workflow and this issue number: `approve` '
-             '(waiving `products` takes it live), `reject` (disables it), or `retry-trial` (the next Shop trial '
-             'run reads it again).']
+             '(waiving `products` takes it live), `reject` (disables it), or `retry-trial` (the next reading '
+             'queue run reads it again).']
     return title, '\n'.join(lines)
 
 
@@ -302,6 +264,18 @@ class TrialGitHub:
 # ---- the server, through Systems Manager -------------------------------------------------------------
 class ServerError(RuntimeError):
     """The server could not be reached or the job failed to run: always reported, never silent."""
+
+
+class ServerRefused(ServerError):
+    """The server did not start the job; nothing was read."""
+
+
+class ServerBusy(ServerRefused):
+    """Another read job is running: the server runs one at a time."""
+
+
+class ServerLowMemory(ServerBusy):
+    """Too little memory is free for a read now; the demo comes first (#575). It may be free in a minute."""
 
 
 class ServerRunner:
@@ -400,11 +374,18 @@ class ServerRunner:
                 raise ServerError(f'server-read.sh {args[0]} did not finish in {int(wait_s)} s')
 
     def start(self, spec: dict, *, seconds: int) -> str:
+        if spec.get('job') in ('catalogue', 'nightly'):   # the job stops itself before it is killed (#575)
+            spec = dict(spec, seconds=int(seconds))
         encoded = base64.b64encode(json.dumps(spec, separators=(',', ':')).encode('utf-8')).decode('ascii')
         if len(encoded) > SPEC_MAX:
             raise ServerError('the job spec is too large for one SSM command')
         job_id = f"{spec['job']}-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:6]}"
-        out = self.remote('start', job_id, str(int(seconds)), encoded)
+        try:
+            out = self.remote('start', job_id, str(int(seconds)), encoded)
+        except ServerError as exc:
+            kind = (ServerBusy if 'another read job is running' in str(exc) else
+                    ServerLowMemory if re.search(r'refused: only \d+ MB free', str(exc)) else ServerRefused)
+            raise kind(str(exc)) from None
         print(f'server: {out.strip()}', file=sys.stderr)
         return job_id
 
@@ -481,87 +462,6 @@ def _writer(writer):
     return Writer.from_env()
 
 
-def run_trial(*, live: bool, only: str | None, skip: set[str], github: TrialGitHub, runner: ServerRunner | None,
-              now: datetime, work: Path, store_factory: Callable | None = None, writer=None) -> int:
-    """One trial step. The trial's state is the ``trial`` section of the shop's newest admission record; each
-    step adds a record, and a clean first full read moves the shop from trial to live (#556), with no PR."""
-    entries = adm.load_registry()
-    trials = {e['shop_id']: (adm.read_record(e['shop_id']) or {}).get('trial') or {}
-              for e in entries if e.get('trial') is True}
-    busy = busy_shops(entries, github.review_issues(), trials)
-    step, steps = plan_trial(entries, trials, now=now, busy=busy, only=only, skip=skip)
-    for s in steps:
-        print(f'  {s.shop_id}: {s.kind} - {s.reason}')
-    print(f'step: {step.kind} {step.shop_id or ""} - {step.reason}')
-    if not live or step.kind == 'wait':
-        return 0
-    sid = step.shop_id
-    entry = next(e for e in entries if e['shop_id'] == sid)
-    record = adm.read_record(sid)
-    if record is None:
-        print(f'{sid}: no evidence record in the shop directory', file=sys.stderr)
-        return 1
-    trial = dict(trials.get(sid) or {})
-    writer = _writer(writer)
-
-    def save(message: str) -> None:
-        record['trial'] = trial
-        writer.record(sid, record, kind='trial')
-        print(f'{sid}: {message}')
-
-    if step.kind == 'go_live':
-        first = trial['first_read']
-        save('trial record saved')
-        writer.move(sid, 'live', f"clean first full read on trial: {first.get('reason')} (#310, no spot-check)",
-                    evidence_ref=f"catalogue run {first.get('catalog_run')}; workflow run {_run_url()}")
-        print(f'{sid}: live')
-        return 0
-    if step.kind == 'review_issue':
-        title, body = issue_text(sid, entry, trial, step.reason, _run_url())
-        trial['review_issue'] = github.open_issue(title, body)
-        save(f'trial sent to the team ({trial["review_issue"]})')
-        print(f"opened {trial['review_issue']}")
-        return 0
-
-    window = trial_window(now)
-    tries = dict(trial.get('tries') or {})
-    if step.kind == 'first_read':
-        from app.scout.catalog_store import CatalogStore, read_report
-        store = (store_factory or CatalogStore.from_env)()
-        run_id = store.begin(mode='catch-up', trigger='manual')
-        out = work / 'first-read'
-        seconds = int(min(window, FIRST_READ_MAX).total_seconds())
-        try:
-            code = runner.run_job(dict(job='first-read', shop=entry, run_id=run_id), seconds=seconds, out_dir=out)
-        except ServerError:
-            store.abandon(run_id, 'the server read did not finish (#532)')
-            raise
-        report_file, shop_file = out / 'out' / 'report.jsonl', out / 'out' / 'catalog' / f'{sid}.json'
-        reports = [json.loads(line) for line in report_file.read_text(encoding='utf-8').splitlines()
-                   if line.strip()] if report_file.is_file() else []
-        report = next((r for r in reports if r.get('shop_id') == sid), None)
-        if code != 0 or report is None or not shop_file.is_file():
-            store.abandon(run_id, f'server job exit {code}, no report or catalogue file (#532)')
-            print(f'{sid}: the server job ended with exit {code} and no catalogue file', file=sys.stderr)
-            return 1
-        rows = json.loads(shop_file.read_text(encoding='utf-8')).get('rows') or []
-        if report.get('status') == 'ok':
-            parsed, errors = read_report(report_file)
-            print(json.dumps(store.publish(shop_file.parent, report=parsed, report_errors=errors, run_id=run_id)))
-        else:
-            store.abandon(run_id, f"first read ended {report.get('status')} (#532)")
-        result = adm.first_read_check(report, rows)
-        result.update(catalog_run=run_id, read_from='aws-demo')
-        trial['first_read'] = result
-        if report.get('status') not in NOT_A_TRY:
-            tries['first_read'] = int(tries.get('first_read') or 0) + 1
-        trial['tries'] = tries
-        save(f"{sid}: first full read on the demo server: {result['reason']}")
-        print(json.dumps(dict(shop_id=sid, **result)))
-        return 0
-    return 0
-
-
 # ---- catalogue jobs: the nightly step and any named shops ---------------------------------------------
 def catalogue_spec(entries: list[dict], ids: list[str], *, run_id: str, mode: str = 'daily',
                    max_pages: int | None = None, shopify_listing: bool = True, first_read: bool = False) -> dict:
@@ -635,8 +535,18 @@ class ServerCollector:
     """Discovery's admission ``collect`` for one candidate at a time, run on the demo server. If the server
     cannot be used, the remaining candidates get an ``incomplete`` record (collected again next round)."""
 
-    def __init__(self, runner: ServerRunner, round_id: str, *, work: Path):
-        self.runner, self.round_id, self.work, self.down = runner, round_id, work, None
+    BUSY_WAIT_S, BUSY_TRIES = 60, 60   # the reading queue may hold the server for up to one slot (#575)
+
+    def __init__(self, runner: ServerRunner, round_id: str, *, work: Path, sleep: Callable[[float], None] = time.sleep):
+        self.runner, self.round_id, self.work, self.down, self.sleep = runner, round_id, work, None, sleep
+
+    def _run(self, spec: dict, out: Path) -> int:
+        for _ in range(self.BUSY_TRIES):
+            try:
+                return self.runner.run_job(spec, seconds=int(COLLECT_MAX.total_seconds()), out_dir=out)
+            except ServerBusy:
+                self.sleep(self.BUSY_WAIT_S)
+        raise ServerError('another read job kept the demo server busy')
 
     def _nothing_read(self, shop_id, origin, name, provenance, provenance_url, provenance_key) -> dict:
         record = dict(contract=adm.CONTRACT_VERSION, shop_id=shop_id, name=name, origin=origin.rstrip('/'),
@@ -662,7 +572,7 @@ class ServerCollector:
                                    provenance=provenance[:400], provenance_url=(provenance_url or '')[:400] or None,
                                    provenance_key=provenance_key))
         try:
-            code = self.runner.run_job(spec, seconds=int(COLLECT_MAX.total_seconds()), out_dir=out)
+            code = self._run(spec, out)
             path = out / 'out' / 'record.json'
             if code != 0 or not path.is_file():
                 raise ServerError(f'the collect job ended with exit {code}')
@@ -837,6 +747,7 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
     from app.scout.catalog_refresh import LedgerBooking, catalogue_web, refresh_all
     from app.scout.catalog_store import CatalogStore
     from app.scout.web import SafeWeb
+    started = time.monotonic()
     spec = json.loads(base64.b64decode(encoded, validate=True))
     out = out or ROOT / 'var' / 'out'
     out.mkdir(parents=True, exist_ok=True)
@@ -851,15 +762,21 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
     kind = spec.get('job')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 
-    if kind in ('first-read', 'nightly', 'catalogue'):
-        shops = [shop_from_entry(e) for e in (spec['shops'] if kind != 'first-read' else [spec['shop']])]
+    if kind in ('nightly', 'catalogue'):
+        shops = [shop_from_entry(e) for e in spec['shops']]
         run_id = str(spec.get('run_id') or '')
         if not _RUN.fullmatch(run_id):
             raise ValueError('bad run id')
-        mode = {'first-read': 'catch-up', 'nightly': 'daily'}.get(kind) or spec.get('mode')
+        mode = 'daily' if kind == 'nightly' else spec.get('mode')
         max_pages = spec.get('max_pages') if kind == 'catalogue' else None
         if mode not in ('daily', 'catch-up') or (max_pages is not None and not isinstance(max_pages, int)):
             raise ValueError('bad catalogue job')
+        # The server cuts every job at its limit and at 06:00 Beirut. A job killed there has no report (zaytoun
+        # on 2 Dec, exit 137, #575), so it stops reading a little earlier and reports.
+        seconds, deadline = spec.get('seconds'), None
+        if isinstance(seconds, int):
+            left = min(seconds, night_left(datetime.now(timezone.utc)).total_seconds() or seconds)
+            deadline = started + left - JOB_GRACE_S
         catalog = out / 'catalog'
         catalog.mkdir(exist_ok=True)
         if kind == 'nightly' or (kind == 'catalogue' and spec.get('start_from_published', True)):
@@ -882,7 +799,7 @@ def job_main(encoded: str, *, out: Path | None = None) -> int:
         try:
             refresh_all(catalogue_web(booker=booking), shops, cache_dir=catalog, mode=mode, emit=emit,
                         max_pages=max_pages, shopify_listing=spec.get('shopify_listing', True) is not False,
-                        first_read=mode == 'catch-up' and spec.get('first_read') is True)
+                        first_read=mode == 'catch-up' and spec.get('first_read') is True, deadline=deadline)
         finally:
             booking.close()
             (out / 'report.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in lines),
@@ -950,22 +867,6 @@ def main(argv: list[str]) -> int:
         reason = current_guard(now)
         print(reason or f'server reads may run now ({beirut(now):%H:%M} Beirut, {night_left(now)} of night left)')
         return NOT_NOW if reason else 0
-    if cmd == 'trial':
-        live = '--live' in args
-        args = [a for a in args if a != '--live']
-        only = adm._opt(args, '--shop') or None
-        skip = {s.strip() for s in (adm._opt(args, '--skip') or '').split(',') if s.strip()}
-        if args:
-            print(USAGE, file=sys.stderr)
-            return 2
-        if live:
-            reason = current_guard(now)
-            if reason:
-                print(f'not now: {reason}')
-                return NOT_NOW
-        work = ROOT / 'var' / 'server-reads'
-        return run_trial(live=live, only=only, skip=skip, github=TrialGitHub(os.environ.get('GITHUB_REPOSITORY')),
-                         runner=ServerRunner() if live else None, now=now, work=work)
     if cmd == 'admit' and args:
         sid = args.pop(0)
         live = '--live' in args

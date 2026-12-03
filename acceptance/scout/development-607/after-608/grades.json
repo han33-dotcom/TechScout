@@ -1,0 +1,28 @@
+{
+ "grader": "the builder, by hand against development-expectations.json, after the runs; not blind. Development requests only. Code edea258 (the first four #608 fixes).",
+ "verdicts": {
+  "D01-r1": "PASS",
+  "D01-r2": "PASS",
+  "D02-r1": "PASS",
+  "D02-r2": "PASS",
+  "D03-r1": "PASS",
+  "D03-r2": "FAIL",
+  "D04-r1": "PASS",
+  "D04-r2": "FAIL",
+  "D05-r1": "PASS",
+  "D05-r2": "FAIL",
+  "D06-r1": "FAIL",
+  "D07-r1": "PASS",
+  "D08-r1": "FAIL"
+ },
+ "reasons": {
+  "D02-r1": "Borderline PASS, as in #607 D02-r1: summary replaced (price rank: \"lowest listed price\"); code's list starts with the USD 35.00 offer.",
+  "D03-r2": "FAIL. The ledger refused the answer call (budget_denied, not sent) about 16 s after the call was set up: its hold no longer fitted the run's window. The run fell back to one related listing without a price. The laptop was running scout test modules at the same time.",
+  "D04-r1": "PASS. The model's summary is kept: three laptops with reasons (HP 255R USD 508.00, ASUS Vivobook 16 USD 700.00, Lenovo IdeaPad Slim 3 USD 685.00), all 16 GB / 512 GB, under USD 800. The cards are still alternatives (identity \"near\").",
+  "D04-r2": "FAIL. Fallback: the first model call took 48 s and the turn's five searches 33 s, so turn 2 could not start before the cut-off; the fallback's lead list was then replaced by the summary check (fixed in 966507c).",
+  "D05-r1": "PASS. The explanation is kept: no 32 GB configuration exists (8 GB with 512 GB, 16 GB with 1 or 2 TB), with the 512 GB models as the closest.",
+  "D05-r2": "FAIL. The summary was replaced again, this time for spec: \"1 TB\" (a third offer was Abed Tahan's iPad Pro M5 whose title says \"1Terra\"). The model's text is not kept in the record, so the sentence could not be checked.",
+  "D06-r1": "FAIL. Compuline's monitor was not found this time; two Samsung listings shown as alternatives (961Souq with stock unconfirmed, AS Store), summary replaced (stock: \"in stock\"), no reasons.",
+  "D08-r1": "FAIL. Fallback: the four turn-1 searches took 31-72 s (local catalogue lookup), the answer call came at 95 s and the model asked for more tools instead of answering. The fallback's lead list was replaced by the summary check (fixed in 966507c)."
+ }
+}

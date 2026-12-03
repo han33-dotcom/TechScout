@@ -68,7 +68,8 @@ mattered).
 | **Buying** | the buyer, on the retailer's own site | the scout has no checkout, cart, payment, reservation or account tool; the prompt says so ([`agent.py:62`](../../app/scout/agent.py)); scope gate declines order and payment asks |
 | **Admitting a shop** to the [shop directory](../shop-directory.md) (`catalog.shops`) | the contract in code, through the Shop discovery and Shop trial workflows; the team, through the Shop decision workflow | the [admission contract](../shop-admission.md#the-contract-version-2-402) is checked by code (`app/scout/admission.py`): a pass goes on trial and a clean first full read takes it live; a failed or unclear check goes to a `shop-review` issue that any team member may approve (waivable checks only; the contract is re-run in code) or reject with the Shop decision workflow, which records their login in the append-only history. No pull request changes the directory. The agent never adds a shop. |
 | **The evaluation lock** | the team | while a lock is active no catalogue refresh or publish runs and the snapshot stays pinned ([evaluation lock](../shared-accounting.md#evaluation-lock-324)); no scout, prompt or directory change and no tuning on eval-20 or holdout-20 during it (#289) |
-| **Design and integration decisions** | the team | A over C was Hasan's decision on 1 Dec ([report](../../acceptance/scout/eval-289/report.md#4-design-choice-a)); the scout is not wired into the app until the team decides ([`AGENTS.md`](../../AGENTS.md#project-and-architecture)) |
+| **Loosening the buyer's list in a conversation** | the buyer | a one-tap yes to Scout's question; code never loosens from typed words (section 6) |
+| **Design and integration decisions** | the team | A over C was Hasan's decision on 1 Dec ([report](../../acceptance/scout/eval-289/report.md#4-design-choice-a)); on 1 Dec the team also decided to integrate: the hosted scout page is the product buyers and graders use, and the retired flow's buyer API is not extended ([`AGENTS.md`](../../AGENTS.md#project-and-architecture), [decision log](../decisions.md)); switching conversation search on for buyers is the team's decision too ([#593](https://github.com/han33-dotcom/TechScout/issues/593)) |
 
 ## 2. Why rules alone struggle
 
@@ -341,8 +342,51 @@ free text (a theme's labels, the model's prose), it needs the same context a per
 what the buyer said) or it over-blocks. The over-blocking was found by an evaluation on unseen requests and fixed in
 code, with tests. It was not hidden by loosening the rule that the model proposes and code decides.
 
+## 6. The boundary in a conversation (added 3 Dec 2026)
+
+Conversation search ([#579](https://github.com/han33-dotcom/TechScout/issues/579),
+[design](../conversation-design.md)) keeps the boundary of section 1 and adds a list of what the buyer asked for across
+turns. It is built and merged on main (checked at `35e63c5`) behind `TECHSCOUT_CONVERSATION`, off on the hosted demo
+until [#593](https://github.com/han33-dotcom/TechScout/issues/593). The principle is the one this page argues for:
+the model reads language, code holds the facts and the buyer's limits, and only the buyer loosens them.
+
+| Who | Decides | Code |
+|---|---|---|
+| **Agent: the reader** | What a typed message means: its intent, the cards it refers to, the changes it proposes to the list (each with the buyer's quote) and, when unclear, the one thing to ask. One strict model call; it never sees page text and states no facts. | [`conversation_reader.py`](../../app/scout/conversation_reader.py) |
+| **Agent: the search** | As in section 1, for a search a later turn needs. It gets the list's product, use, needs and wishes, and earlier offers only as leads, "not evidence". | [`agent.py`](../../app/scout/agent.py) `CONVERSATION_NOTE` |
+| **Agent: the multi-step run** (`TECHSCOUT_CONVERSATION_TURNS=steps`, the default since 3 Dec 2026; `table` is the fallback) | In which order to re-check shown cards, compare them, search or ask. When it asks, it names only the kind of question; code writes it. | [`conversation_steps.py`](../../app/scout/conversation_steps.py) |
+| **Code: the list** | Whether a proposed change counts: its quote must be in this message and its numbers in the quote. Stricter changes apply at once; every loosening (a higher or no maximum, used items, a rejected offer back, a hard need dropped, the exact model widened, an undo that would loosen) is only asked, with one tap. A yes counts only for the one pending question. | [`conversation.py`](../../app/scout/conversation.py), [`conversation_words.py`](../../app/scout/conversation_words.py) |
+| **Code: the turn** | Which row of the decision table applies: a scope reply, a question, a fixed reply to a click or thanks, a refine, a code-written answer, a choice, or a search. Rejected offers are left out by id, by brand or model words and by listing page, whatever the model proposes. | [`conversation_turn.py`](../../app/scout/conversation_turn.py) |
+| **Code: the facts** | A card shown again, compared or confirmed is read again in that turn and checked by `check_offers` with the list; answers about shown cards are fixed sentences filled with figures from that read, with no model call. A card reaches the page only after the checker passes it. | [`conversation_recheck.py`](../../app/scout/conversation_recheck.py), [`conversation_answer.py`](../../app/scout/conversation_answer.py), [`conversation_cards.py`](../../app/scout/conversation_cards.py) |
+| **Code: the limits** | 30 messages, 8 searches, 600 shop requests and USD 1.50 a conversation; USD 5 a day for the page; one search and two quick turns at once; every model call still in the shared ledger. | [`conversation_api.py`](../../app/scout/conversation_api.py) |
+| **Human: the buyer** | Every loosening of their own list (a one-tap yes), the final choice, and buying on the shop's site. | |
+| **Human: the team** | Switching conversation search on for buyers (#593, after the load check and the gate's go), and every paid test run (Hasan's yes in the session that runs it). | |
+
+**Why the loosening sits with the buyer.** The first design let clear loosening ("I can go to $1200") apply at once.
+Four adversarial review rounds of [#629](https://github.com/han33-dotcom/TechScout/pull/629) kept finding typed
+messages that word lists in English, Arabic and Arabizi misread as loosening ("I can't go up to $1000", "my friend says
+used is fine", "Don't bring the Sony back"); each fix exposed new ones. That is section 2's lesson again: free text is
+open-ended, and more rules chase cases. So code stopped judging loosening at all: it asks, and the buyer's tap decides
+(decision of 2 Dec in the [decision log](../decisions.md); design revision row 13). A stricter misreading costs the
+buyer one Undo; a looser one can no longer happen.
+
+**What is evaluated.** The first search of a conversation is today's search, byte for byte (its prompt is pinned by
+SHA-256 in `tests/test_scout_conversation.py`): the conversation changes nothing in it, so sections 3 and 4 still
+describe that search, at the versions they name, and nothing after it. The conversation itself is
+measured only on development material: the reader on the 60 visible messages of its test, 60 / 60 with nothing
+loosened ([development runs](../../acceptance/scout/reader-583/development-runs.md)), and six live development
+conversations (#592), where no ceiling was lost, no rejected offer came back and no fact was shown without a page read
+in that turn, and all six ended well after four fixes made on them
+([development conversations](../../acceptance/scout/reader-583/development-conversations-runs/2026-12-03/README.md)).
+After the review of #592, two of those fixes moved further toward this page's boundary: a new storage size for the
+exact model is now asked with one tap ("Switch to iPhone 16 256GB?") instead of applied, and code's reading of "the
+first one" fills a reference only when the reader named none, asking when the two disagree. The sealed reader half and the paid
+gate ([#591](https://github.com/han33-dotcom/TechScout/issues/591)) have not run, and `steps` mode has no development
+conversation yet.
+
 ## Limits
 
+- **Conversation search is measured on development material only** (section 6).
 - **Small samples.** 20 requests a set. A's lead over C is not significant (p = 0.45). B ran only on eval-20, which
   later became contaminated by development use, and never on holdout-20.
 - **Graders are noisy.** Blind grades agree with each other on 84-86 % of verdicts (κ about 0.70), and with the

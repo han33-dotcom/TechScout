@@ -41,8 +41,8 @@ from app.scout import scope as scope_gate
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
-                              currency_amounts, hard_budget)
-from app.scout.web import SafeWeb
+                              buyer_terms, currency_amounts, hard_budget)
+from app.scout.web import FetchError, SafeWeb
 
 PROMPT_VERSION = 'scout-6'   # scout-5 (#368): buyer links; scout-6 (#412): user-message keys reordered, fixed first
 CLAIMS_WARNING = 'The model summary made claims the checked offers do not support: '
@@ -150,6 +150,32 @@ is for nor a budget ("a nice phone", "a good monitor") gets status "clarify" at 
 the budget, with no searches and no offers. A request that states a use or a budget ("for photo editing,
 around $1,000", "for my commute, under $80") is never clarified: search with sensible defaults.
 request_kind: "exact", "needs" or "link". budget_max_usd: the buyer's hard maximum if stated, else null.
+"""
+
+
+# Added to the prompt only for a later search in a conversation (#585 task 3.3). The first search never carries a
+# brief, so its prompt and input stay exactly the evaluated ones (#582 task 1.1).
+CONVERSATION_NOTE = """
+Conversation: request.conversation is present, so this is a later search in a conversation with the buyer.
+- request.text holds only what the buyer still asks for; request.conversation.latest_message is their newest message.
+- request.conversation.earlier_offers were found in earlier turns. They are leads, not evidence: open a product again
+  before you propose it, and never quote an earlier price, stock or condition.
+- Never propose a product listed in request.conversation.excluded (the buyer rejected it), and never a product of a
+  brand or model in request.conversation.rejected_words.
+"""
+
+# Added after CONVERSATION_NOTE only when request.conversation.steps is true: the multi-step run of a later turn (#585,
+# design revision row 1). The first search never carries a conversation, so its prompt is unchanged.
+STEPS_NOTE = """
+Steps: answer the buyer's latest message in whatever order of steps it needs, within your turns.
+- Re-check: request.conversation.earlier_offers with on_screen true are the cards the buyer sees, by number. To compare
+  them, answer a question about them or confirm one still fits, open their url again in this run and finish from that
+  read, without a search. buyer_refers_to lists the card numbers the buyer's message refers to.
+- Search only when the earlier offers cannot answer the message (the buyer wants something else, or none still fits).
+- Ask only when a missing detail would change the answer: finish with status "clarify", no offers, and question set to
+  exactly one word: "budget" or "use" (or "clarify" for anything else). Code writes the question to the buyer.
+- final.message answers the latest message. Every price, stock, condition or comparison in it must come from offers
+  you read in this run and propose in final.offers.
 """
 
 
@@ -270,6 +296,9 @@ class ScoutAgent:
         self.extra_hosts = extra_hosts or set()
         self.data_bytes = MAX_DATA_BYTES
         self.on_event = None   # optional callback(dict) for live progress (the local demo page)
+        # Optional callback(evidence, shops) after each research turn: a conversation's multi-step run checks the cards
+        # it re-opened as soon as they are read (#624). It only reads; nothing it does reaches the model.
+        self.on_reads = None
 
     def _emit(self, **event):
         if self.on_event is not None:
@@ -281,13 +310,16 @@ class ScoutAgent:
     def run(self, request: dict) -> RunResult:
         run_id = request.get('run_id') or f'scout-{uuid.uuid4().hex[:12]}'
         start = self.clock()
-        lang = detect(request.get('text'))
+        terms = buyer_terms(request)   # in a conversation: the brief's terms and language (#582)
+        conversation = request.get('conversation') if terms.from_brief and isinstance(request.get('conversation'),
+                                                                                         dict) else None
+        lang = terms.language if terms.from_brief else detect(request.get('text'))
         # The scope gate (#515): code decides, before any search, whether the request is about our five
         # categories and which asks are declined. Out-of-scope requests are answered here, with no model call.
         gate = scope_gate.classify(request.get('text'), listed=self.scope == 'listed')
         if gate.answer_now:
             return out_of_scope_result(run_id, request, gate, lang, self.web.requests)
-        evidence = Evidence()
+        evidence = RunEvidence()
         tools = Tools(self.web, self.search, evidence, extra_hosts=self.extra_hosts)
         tools.attach_terms = self.scope != 'listed'
         shops = tools.shops
@@ -307,6 +339,8 @@ class ScoutAgent:
             request={k: request.get(k) for k in ('text', 'mode', 'destination', 'category') if request.get(k)},
             **({'buyer_links': link_views} if link_views else {}),   # per run, like the request (#368)
             turns=[])
+        if conversation is not None:
+            data['request']['conversation'] = conversation
         if not gate.in_scope:
             data['request']['scope'] = scope_gate.model_note(gate)
         model_calls: list[dict] = []
@@ -326,7 +360,10 @@ class ScoutAgent:
             extra = dict(timeout_seconds=limit) if timed else {}
             if effort and timed:
                 extra['effort'] = effort
-            return self.provider.generate(self.prompt, body, Step, budget=budget, **extra)
+            prompt = self.prompt + CONVERSATION_NOTE if conversation is not None else self.prompt
+            if conversation is not None and conversation.get('steps') is True:
+                prompt += STEPS_NOTE
+            return self.provider.generate(prompt, body, Step, budget=budget, **extra)
 
         def opened_products():
             return any(o.product is not None for o in evidence.all())
@@ -380,6 +417,7 @@ class ScoutAgent:
             return None
 
         tools.deadline = None
+        slow: set[str] = set()   # shops that did not answer a search in time in this run (#608)
         for turn in range(self.config.max_turns):
             must_finish = turn == self.config.max_turns - 1 or elapsed() > self.config.research_until_s - 8
             if must_finish and job is not None:
@@ -401,12 +439,22 @@ class ScoutAgent:
                     dict(error='no tool calls and no final answer; call tools or finish')]))
                 continue
             tools.deadline = time.monotonic() + max(5.0, self.config.research_until_s - elapsed())
-            results = tools.run_many(calls)
+            results = run_searches(tools, calls, slow)
             self._emit(kind='results', turn=turn + 1, at_s=round(elapsed(), 1),
                        results=[_brief(r) for r in results])
-            turns.append(dict(entry, calls=[r['call'] for r in results]))
+            # Each call with its error code, if it failed (#608): the run record then says which page or shop a
+            # failed read was, which the tool-call timings alone do not.
+            turns.append(dict(entry, calls=[call_record(r) for r in results]))
             data['turns'].append(dict(turn=turn + 1, notes=step.notes, results=results))
             _shrink(data, self.data_bytes)
+            if self.on_reads is not None:
+                try:
+                    self.on_reads(evidence, shops)
+                except Exception:  # noqa: BLE001 - a display problem never stops a search
+                    pass
+        # No tool runs after the research turns. A call abandoned at a deadline (run_until) may still be running in its
+        # thread: from here it can add nothing to this run's evidence (#608 review).
+        evidence.closed = True
         if final is None and not recovery['used'] and elapsed() < self.config.final_by_s:
             if job is not None:
                 _final_phase(job)
@@ -420,6 +468,9 @@ class ScoutAgent:
             final = fallback_final(request, evidence, tools.leads, cause=cause)
             warnings.append(fallback_warning(cause, fallback_shape(final.offers, tools.leads), model_calls))
         offers = check_offers(final, evidence, shops, request, scope=self.scope)
+        # The offers the checker passed, at once, before the message is assembled and checked (#624): the page shows
+        # their cards while the run finishes. A later step below may still drop one; the conversation then says so.
+        self._emit(kind='checked', offers=[o.public() for o in offers if o.tier in ('best', 'alternative')])
         # Needs requests: at most three picks, each with a reason; the rest stay as other options (#477).
         offers = limit_picks(offers, final.request_kind)
         # Listings outside the five categories are never shown as picks, whatever the model proposed (#515).
@@ -427,26 +478,34 @@ class ScoutAgent:
         if outside:
             warnings.append('Offers outside TechScout categories were excluded: ' + '; '.join(outside))
         message = final.message
-        bad = unsupported_amounts(message, offers, request, evidence)
-        claims = unsupported_claims(message, offers, request, evidence, shops)
+        # The fallback's message is code's own text (fallback_text): it names unchecked leads as unchecked and states
+        # no amount, so it is not checked as a model summary. Checking it read the lead titles' figures ("128GB") as
+        # spec claims and replaced it with a line that drops the leads (#608, D08 after-608 r1).
+        bad = [] if fallback else unsupported_amounts(message, offers, request, evidence)
+        claims = [] if fallback else unsupported_claims(message, offers, request, evidence, shops, status=final.status)
         if bad:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
         if claims:
             warnings.append(CLAIMS_WARNING + '; '.join(claims))
-        if bad or claims or outside:
-            message = deterministic_message(final, offers, lang, request.get('text'))
+        dropped = excluded_offers(offers, request, conversation)
+        if dropped:
+            offers = [o for o in offers if o not in dropped]
+            warnings.append('Offers the buyer rejected earlier in the conversation were left out: '
+                            + '; '.join(o.title for o in dropped))
+        if bad or claims or outside or dropped:
+            message = deterministic_message(final, offers, lang, terms.text)
         elif too_many_picks(message, offers, final.request_kind):
             warnings.append(TOO_MANY_PICKS_WARNING)
-            message = deterministic_message(final, offers, lang, request.get('text'))
-        overshoot = budget_overshoot_note(offers, request.get('text'), lang)
+            message = deterministic_message(final, offers, lang, terms.text)
+        overshoot = budget_overshoot_note(offers, terms.text, lang)
         if overshoot:
             message = message.rstrip() + '\n' + overshoot
         if self.scope == 'listed':
-            message = with_contract_notes(message, offers, detect(request.get('text')))
-        message += buyer_listing_note(offers, detect(request.get('text')))
-        message += link_notes(link_rows, offers, detect(request.get('text')))
-        unread_links = link_notes(link_rows, offers, detect(request.get('text')), unreadable_only=True)
-        message = with_catalogue_note(message, tools.searches, shops, detect(request.get('text')))
+            message = with_contract_notes(message, offers, lang)
+        message += buyer_listing_note(offers, lang)
+        message += link_notes(link_rows, offers, lang)
+        unread_links = link_notes(link_rows, offers, lang, unreadable_only=True)
+        message = with_catalogue_note(message, tools.searches, shops, lang)
         status = final.status
         if status == 'clarify' and final.request_kind == 'needs' and final.question:
             # Asking comes first: picks made before the buyer answers are not shown alongside the question. Why a
@@ -460,12 +519,116 @@ class ScoutAgent:
         spend = _spend(model_calls)
         if job is not None:
             spend['ledger_job'] = run_id
+        # Copies, not the tools' own lists: an abandoned call still running cannot change the returned record (#608).
         return RunResult(run_id, request, status, message, final.question, offers,
-                         [c.model_dump() for c in final.offers], turns, tools.calls, model_calls,
+                         [c.model_dump() for c in final.offers], turns, list(tools.calls), model_calls,
                          self.web.requests, round(elapsed(), 1), spend, fallback, warnings,
-                         observations=snapshot(evidence, final), searches=tools.searches,
+                         observations=snapshot(evidence, final), searches=list(tools.searches),
                          catalog=catalog_record(self.search), scope=gate.public(), buyer_links=link_rows,
                          directory_candidates=directory_candidates(link_rows))
+
+
+SLOW_NOTE = ('Not asked again in this run: these shops did not answer an earlier search in time. Name one in '
+             'shop_ids to ask it anyway.')
+
+
+def call_record(r: dict) -> dict:
+    """A tool call as the run record keeps it: the model's call, plus the error code when the tool failed."""
+    res = r.get('result')
+    error = res.get('error') if isinstance(res, dict) else None
+    return dict(r['call'], error=error) if error else r['call']
+
+
+class RunEvidence(Evidence):
+    """A run's evidence, closed once its research turns are over (#608 review): a tool call abandoned at a deadline
+    that finishes later gets a DEADLINE error instead of adding an observation the run never showed or returns."""
+
+    def __init__(self):
+        super().__init__()
+        self.closed = False
+
+    def add(self, prefix: str, **kwargs):
+        if self.closed:
+            raise FetchError('DEADLINE', 'the run had stopped reading when this read finished')
+        return super().add(prefix, **kwargs)
+
+
+TOOL_GRACE_S = 2.0   # how long past the research deadline a turn's tools may still finish
+
+
+def run_until(tools: Tools, calls: list[dict], deadline: float | None) -> list[dict]:
+    """Run one turn's tool calls in parallel and stop waiting at the run's research deadline (#608).
+
+    Shop reads already stop at the deadline, but a search's local catalogue lookup does not: in the after-608
+    re-run of D08 four parallel searches took 31-72 s, the answer call could only start at 95 s, and the run fell
+    back. A call not finished by the deadline (plus ``TOOL_GRACE_S``) is reported to the model as DEADLINE and the run
+    goes on; its thread is not waited for. Whatever it reads later is never shown to the model, so it cannot be cited.
+    Calls not started yet are cancelled."""
+    if deadline is None:
+        return tools.run_many(calls)
+    from concurrent.futures import ThreadPoolExecutor, wait
+    pool = ThreadPoolExecutor(max_workers=max(1, min(6, len(calls))))
+    futures = [pool.submit(tools.run_one, c) for c in calls]
+    wait(futures, timeout=max(0.0, deadline + TOOL_GRACE_S - time.monotonic()))
+    pool.shutdown(wait=False, cancel_futures=True)
+    out = []
+    for c, f in zip(calls, futures):
+        if f.done() and not f.cancelled() and f.exception() is None:
+            out.append(f.result())
+        else:
+            out.append(dict(call={k: v for k, v in c.items() if v not in (None, [], '')},
+                            result=dict(error='DEADLINE', reason='this call did not finish before the time for '
+                                                                 'research ran out; it was not waited for')))
+    return out
+
+
+def run_searches(tools: Tools, calls: list[dict], slow: set[str]) -> list[dict]:
+    """Run one turn's tool calls. A shop that did not answer a search in time (SLOW) is not asked again by this run's
+    later searches (#608): in the #607 development runs one shop was SLOW in most runs and held every search to the
+    full live wait. A search that names its shops (shop_ids) is run as asked. Each result keeps the model's own call,
+    and a search that left shops out says which. ``slow`` gains this turn's slow shops."""
+    asked = []
+    for c in calls:
+        if c.get('tool') == 'search' and not c.get('shop_ids') and slow:
+            ids = [s.shop_id for s in tools.search_engine.shops if s.shop_id not in slow]
+            asked.append(dict(c, shop_ids=ids) if ids else c)
+        else:
+            asked.append(c)
+    before = len(tools.searches)
+    results = run_until(tools, asked, tools.deadline)
+    for original, sent, r in zip(calls, asked, results):
+        if sent is not original:
+            r['call'] = {k: v for k, v in original.items() if v not in (None, [], '')}
+            res = r.get('result')
+            if isinstance(res, dict) and 'error' not in res:
+                res['not_asked_slow'] = sorted(slow)
+                res['not_asked_note'] = SLOW_NOTE
+    for s in tools.searches[before:]:
+        slow.update(shop for shop, code in (s.get('failed') or {}).items() if code == 'SLOW')
+    return results
+
+
+def excluded_offers(offers: list[CheckedOffer], request: dict, conversation: dict | None) -> list[CheckedOffer]:
+    """Offers a conversation's buyer rejected: the listing (by its URL) or its brand or model (by the brief's words).
+    Code decides, whatever the model proposed (#585 task 3.3)."""
+    if conversation is None:
+        return []
+    from app.scout.conversation import Brief
+    brief = Brief.from_dict(request['brief'])   # already validated by buyer_terms
+    pages = {listing_page(x.get('url')) for x in conversation.get('excluded') or [] if isinstance(x, dict)}
+    pages.discard(None)
+    return [o for o in offers if listing_page(o.url) in pages or brief.is_rejected(None, o.title)]
+
+
+def listing_page(url) -> str | None:
+    """A listing's page, ignoring its query and fragment: "?variant=11" is the same product page, so a rejected listing
+    stays rejected when a search finds it with another variant or tracking query."""
+    from urllib.parse import urlsplit
+    if not isinstance(url, str) or not url:
+        return None
+    parts = urlsplit(url.strip())
+    host = (parts.hostname or '').lower().removeprefix('www.')
+    return f'{host}{parts.path.rstrip("/").lower()}' if host else None
 
 
 def out_of_scope_result(run_id: str, request: dict, gate, lang: str, requests: int = 0) -> RunResult:
@@ -643,7 +806,7 @@ def unsupported_amounts(message: str, offers: list[CheckedOffer], request: dict,
         if o.total_basis:
             for amount, c, _, _ in currency_amounts(o.total_basis):
                 allowed.add((amount.normalize(), c))
-    for amount, c, _, _ in currency_amounts(request.get('text', '')):
+    for amount, c, _, _ in currency_amounts(buyer_terms(request).text):
         allowed.add((amount.normalize(), c))
     differences = {abs(a - b).normalize() for a in card_amounts for b in card_amounts if a != b}
     bad = []

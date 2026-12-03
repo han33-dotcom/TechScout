@@ -7,6 +7,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 import json
 import math
+import os
 from pathlib import Path
 import unittest
 from unittest import mock
@@ -101,10 +102,15 @@ class AllowanceTests(Case):
         # a new shop adds a known, bounded cost: its own ceiling plus the margin on it
         bigger = cb.daily_cap_for(entries + [dict(shop_id='d', platform='html')])
         self.assertLessEqual(bigger - base, cb.ceiling('html') * 1.1 + 1)
-        # the real directory: the cap covers every enabled shop's ceiling
+        # from a directory file: the cap covers every enabled shop's ceiling, and a pinned file is honoured
         from app.scout import shops as shop_dir
-        live = [s for s in shop_dir.load() if s.enabled]
-        self.assertGreaterEqual(cb.daily_cap(), sum(cb.shop_ceiling(s) for s in live))
+        path = Path(self.tmp) / 'directory.json'
+        path.write_text(json.dumps(dict(shops=entries)), encoding='utf-8')
+        cb.daily_cap.cache_clear()
+        self.addCleanup(cb.daily_cap.cache_clear)
+        with mock.patch.dict(os.environ, {shop_dir.FILE_ENV: str(path)}), \
+                mock.patch.object(shop_dir, 'ensure_current', side_effect=AssertionError('no database')):
+            self.assertEqual(cb.daily_cap(), base)
 
     def test_a_shop_books_its_plan_not_more_and_never_another_shops_share(self):
         big, small = shop('big'), shop('small')
@@ -126,6 +132,47 @@ class AllowanceTests(Case):
             self.assertEqual(r['allowance'], 2 + r['planned_reads'] + cr.ALLOWANCE_SLACK)   # robots + sitemap
             self.assertEqual(r['ceiling'], cb.ceiling('html'))
             self.assertLessEqual(r['ledger_booked'], r['allowance'])   # unused bookings were returned
+
+    def redirecting(self, site, *, pages_only=False):
+        """The shop answers on www: its bare host redirects every page (and, unless pages_only, its sitemap)."""
+        def handle(request):
+            path = request.url.path
+            if request.url.host.startswith('www.'):
+                inner = httpx2.Request('GET', f"https://{request.url.host[4:]}{path}")
+                return site(inner)
+            if path.startswith('/product/') or (path != '/robots.txt' and not pages_only):
+                return httpx2.Response(301, headers={'location': f'https://www.{request.url.host}{path}'})
+            return site(request)
+        return handle
+
+    def test_a_shop_that_redirects_to_its_www_host_gets_two_requests_a_planned_page(self):
+        # karizma and classic_phones, 2-3 Dec: cut off half way every night, 351 bookings for 175 pages.
+        for pages_only in (False, True):
+            with self.subTest(pages_only=pages_only):
+                s = shop('karizma' if not pages_only else 'classic')
+                site = Site({s.shop_id: 70})
+                web = self.web(self.redirecting(site, pages_only=pages_only))
+                self.assertEqual(self.refresh(web, s, mode='catch-up')['status'], 'ok')
+                site.products[s.shop_id].update({f'/product/pixel-{i}-pro': jsonld_page(f'Pixel {i}', '500.00')
+                                                 for i in range(60)})
+                booking = self.booking([s], block=1)
+                report = self.refresh(self.web(self.redirecting(site, pages_only=pages_only), booking), s,
+                                      allow=booking.allow)
+                report.update(booking.finish(s.shop_id))
+                self.assertEqual((report['status'], report['planned_reads']), ('ok', 70))   # 60 new, 10 revisits
+                self.assertTrue(cs.is_fresh(report))
+                self.assertGreater(report['ledger_booked'], 2 * 70)          # every hop is booked
+                self.assertLessEqual(report['ledger_booked'], report['allowance'])
+
+    def test_two_hosts_never_lift_a_shop_over_its_ceiling_and_one_host_is_sized_as_before(self):
+        s, one = shop('two'), shop('one')
+        booking = self.booking([s, one], block=1)
+        booking.shops['two.example'].ceiling = 50
+        for url in ('https://two.example/', 'https://www.two.example/', 'https://one.example/', 'https://one.example/'):
+            booking(url)
+        for x in (s, one):
+            booking.allow(x.shop_id, 100)
+        self.assertEqual((booking.limit('two'), booking.limit('one')), (50, 2 + 100 + cr.ALLOWANCE_SLACK))
 
     def test_a_shop_past_its_allowance_stops_with_budget_and_others_finish(self):
         hungry, other = shop('hungry'), shop('other')
@@ -189,8 +236,8 @@ class CatchUpJob(Case):
         (self.dir / 'c.json').write_text(json.dumps(dict(rows=rows(c, 10), catch_up=dict(
             started='2026-11-30T00:00:00+00:00', complete=False))), encoding='utf-8')
         queue = cu.plan_queue([a, b, c, d, w, shop('off', enabled=False)], self.dir)
-        self.assertEqual([q.shop_id for q in queue], ['c', 'b', 'a', 'd'])
-        self.assertEqual([q.shop_id for q in cu.plan_queue([a, b, c, d], self.dir, skip={'b', 'c'})], ['a', 'd'])
+        self.assertEqual([q.shop_id for q in queue], ['c', 'b', 'd', 'a'])   # a's backlog is larger than a slot
+        self.assertEqual([q.shop_id for q in cu.plan_queue([a, b, c, d], self.dir, skip={'b', 'c'})], ['d', 'a'])
         self.assertEqual(cu.skipped_ids({'CATCH_UP_SKIP': ' x, y ,'}), {'x', 'y'})
 
     def test_one_shop_at_a_time_each_stopped_when_complete_within_the_job_budget(self):
@@ -273,6 +320,85 @@ class CatchUpJob(Case):
         self.assertIsNone(health.automatic_run_today(store))   # a catch-up run is not the nightly run
 
 
+# ---- a job's own time limit, and shops whose sitemap is gone (#575) -----------------------------------------
+class TimeLimit(Case):
+    def test_a_job_stops_before_its_time_limit_and_reports_what_it_read(self):
+        # zaytoun, 2 Dec: 600 pages in a 20-minute job. It was killed at the limit, with no report (exit 137).
+        s = shop('zay')
+        site = Site({'zay': 40})
+
+        def slow(request):
+            if request.url.path.startswith('/product/'):
+                self.clock.t += 2
+            return site(request)
+        report = self.refresh(self.web(slow), s, mode='catch-up', first_read=True, deadline=self.clock() + 21,
+                              clock=self.clock)
+        self.assertEqual((report['status'], report['partial'], report['cut']), ('ok', True, True))
+        self.assertEqual(report['read'], 11)
+        self.assertEqual(report['catch_up_left'], 29)
+        self.assertFalse(self.file('zay')['catch_up']['complete'])
+        self.assertIsNone(self.file('zay')['fetched_at'])
+        again = self.refresh(self.web(site), s, mode='catch-up', first_read=True)   # the next job reads the rest
+        self.assertEqual((again['read'], again.get('partial'), site.reads('zay')), (29, None, 40))
+
+    def test_a_listing_out_of_time_is_not_the_shops_failure(self):
+        report = self.refresh(self.web(lambda r: httpx2.Response(200, text='[]')), shop('w', 'woocommerce'),
+                              mode='catch-up', deadline=self.clock() - 1, clock=self.clock)
+        self.assertEqual(report['status'], cr.OUT_OF_TIME)
+        self.assertIsNone(cu.made_progress(report))
+
+    def test_a_shop_that_keeps_asking_to_slow_down_does_not_outlast_the_job(self):
+        report = self.refresh(self.web(lambda r: httpx2.Response(429, headers={'retry-after': '300'})), shop('p'),
+                              mode='catch-up', first_read=True, deadline=self.clock() + 120, clock=self.clock)
+        self.assertEqual(report['status'], cr.OUT_OF_TIME)
+
+
+class KnownPages(Case):
+    def test_a_first_read_resumes_from_its_known_pages_when_the_sitemap_is_gone_and_is_never_fresh(self):
+        # as_store, 2 Dec: "no readable feed or product sitemap" with 433 pages known and never read.
+        s = shop('as')
+        site = Site({'as': 340})
+        paths = list(site.products['as'])
+        url = lambda q: f'https://as.example{q}'   # noqa: E731
+        rows = [dict(cr.sitemap_row(s, url(q), None), read_at='2026-11-28T01:00:00+00:00', source='page', price='1.00')
+                for q in paths[:10]] + [cr.sitemap_row(s, url(q), None) for q in paths[10:]]
+        self.dir.mkdir(parents=True)
+        (self.dir / 'as.json').write_text(json.dumps(dict(shop_id='as', rows=rows, fetched_at='2026-11-28T01:00:00+00:00')),
+                                          encoding='utf-8')
+        gone = lambda r: httpx2.Response(404) if r.url.path.endswith('.xml') else site(r)   # noqa: E731
+        report = self.refresh(self.web(gone), s, mode='catch-up', first_read=True, max_pages=200)
+        self.assertEqual((report['read'], report['catch_up_left'], report['partial']), (200, 130, True))
+        self.assertFalse(self.file('as')['catch_up']['complete'])
+        report = self.refresh(self.web(gone), s, mode='catch-up', first_read=True)
+        self.assertEqual((report['status'], report['read'], report['partial']), ('ok', 130, True))
+        self.assertIn('no readable sitemap', report['reason'])
+        self.assertIsNone(cr.first_read_left(s, self.file('as')))          # it leaves the queue ...
+        self.assertFalse(cs.is_fresh(report))                              # ... and is not called fresh
+        self.assertEqual(self.file('as')['fetched_at'], '2026-11-28T01:00:00+00:00')
+        self.assertEqual(len(self.file('as')['rows']), 340)
+        # the nightly run reads nothing for it and says so
+        self.assertEqual(self.refresh(self.web(gone), s)['status'], 'skipped')
+
+    def test_with_no_known_page_it_is_reported_as_before(self):
+        report = self.refresh(self.web(lambda r: httpx2.Response(404)), shop('p'), mode='catch-up', first_read=True)
+        self.assertEqual((report['status'], report['reason']), ('skipped', 'no readable feed or product sitemap'))
+        self.assertIs(cu.made_progress(report), False)
+
+    def test_a_few_pages_that_always_fail_do_not_keep_a_first_read_open_for_ever(self):
+        s = shop('p')
+        site = Site({'p': 12})
+        bad = list(site.products['p'])[0]
+        flaky = lambda r: httpx2.Response(500) if r.url.path == bad else site(r)   # noqa: E731
+        report = self.refresh(self.web(flaky), s, mode='catch-up', first_read=True)
+        self.assertEqual((report['read'], report['catch_up_left'], report['partial']), (11, 1, True))
+        self.assertIsNone(cr.first_read_left(s, self.file('p')))   # the nightly run takes the last page
+        self.assertIn('first read done; 1 pages left to the nightly run', report['reason'])
+        self.assertEqual(cu.queue_left([cu.Queued('p', 'x', 0, True)], [report]), [])   # not "still queued"
+        nightly = self.refresh(self.web(flaky), s)
+        self.assertEqual((nightly['status'], cs.is_fresh(nightly)), ('ok', True))   # as_store, 2 Dec
+        self.assertFalse(cs.is_fresh(report))
+
+
 # ---- 6. honest status ------------------------------------------------------------------------------------
 class HonestStatus(Case):
     def test_a_budget_cut_keeps_the_last_complete_read_time_and_is_not_fresh(self):
@@ -336,12 +462,13 @@ class BudgetAlert(unittest.TestCase):
         run = dict(run_id='20261202T011700Z-abc123', shops={
             'a': dict(status='budget', reason='product page: catalogue:2026-12-02 exhausted: fetches'),
             'b': dict(status='ok'), 'c': dict(status='budget', reason="the shop's nightly allowance of 40 requests")})
-        alert = health.budget_alert(run)
+        with mock.patch.object(cb, 'daily_cap', return_value=123456):
+            alert = health.budget_alert(run)
         self.assertEqual((alert.shop_id, alert.check, alert.value, alert.run_id), (None, 'budget', 2, run['run_id']))
         self.assertIn('`a`', alert.detail)
         self.assertIn('`c`', alert.detail)
         self.assertNotIn('`b`', alert.detail)
-        self.assertIn(f'{cb.daily_cap():,}', alert.detail)
+        self.assertIn('123,456', alert.detail)
         from app.scout.repair import parse_alert
         self.assertEqual(parse_alert(alert.line()).check, 'budget')
 
@@ -478,10 +605,6 @@ class DisabledShops(unittest.TestCase):
             self.assertEqual(cs.main(['fetch', str(self.tmp / 'out')], store=self.store), 0)
         lines = [json.loads(line) for line in out.getvalue().splitlines()]
         self.assertEqual((lines[0]['published'], lines[1]['shops']), (1, 1))
-
-    def test_lebtech_is_disabled_in_the_directory(self):
-        from app.scout import shops as shop_dir
-        self.assertNotIn('lebtech', cs.live_shop_ids(shop_dir.load()))
 
 
 if __name__ == '__main__':

@@ -164,12 +164,6 @@ class DedupeTests(Base):
         self.assertIn('not a shop', known.reason(cand('m.facebook.com')))
         self.assertIsNone(known.reason(cand('newshop.com.lb', 'New Shop')))
 
-    def test_the_real_registry_blocked_list_and_records_build_a_known_set(self):
-        known = disc.Known.from_repo(registry=adm.load_registry(), blocked=adm.load_blocked(),
-                                     evidence_dir=adm.EVIDENCE_DIR, not_shops=CONFIG['not_shops'])
-        for shop in adm.load_registry():
-            self.assertIsNotNone(known.reason(disc.Candidate(host=adm.bare_host(shop['origin']), origin=shop['origin'])))
-
 
 class PlanTests(unittest.TestCase):
     def test_queries_mix_english_arabic_and_arabizi_and_rotate_weekly(self):
@@ -374,13 +368,13 @@ class RoundBase(Base):
         return lambda chosen: adm.Collector(make_web(router(sites)), now=lambda: '2026-11-30T12:00:00Z')
 
     def run_round(self, rows, sites, *, engines=None, registry=(), max_collect=40, serp_left=200):
-        known = disc.Known.from_repo(registry=list(registry), blocked=adm.load_blocked(),
+        known = disc.Known.from_repo(registry=list(registry), blocked=[],
                                      evidence_dir=Path(self.enterContext(TemporaryDirectory())),
                                      not_shops=CONFIG['not_shops'])
         engines = engines if engines is not None else {}
         return disc.discover(CONFIG, mode='live', today='2026-11-30', sources=self.sources(rows), engines=engines,
                              book=FakeBook(), known=known, make_collector=self.collector_for(sites),
-                             registry=list(registry), blocked=adm.load_blocked(), eval_text='', max_collect=max_collect)
+                             registry=list(registry), blocked=[], eval_text='', max_collect=max_collect)
 
 
 class RoundTests(RoundBase):
@@ -547,7 +541,7 @@ class ProposalTests(RoundBase):
                              {'goodshop.example': Site()})
         writer = FakeWriter()
         out = disc.write_directory(rnd, writer)
-        self.assertEqual(dict(trial=['good_shop'], candidates=[], errors=[]), out)
+        self.assertEqual(dict(trial=['good_shop'], candidates=[], rejected=[], errors=[]), out)
         self.assertIn('discovery-2026-11-30', writer.provenance)
         [(sid, kind, record)] = writer.records
         self.assertEqual(('good_shop', 'collect'), (sid, kind))
@@ -558,12 +552,82 @@ class ProposalTests(RoundBase):
         entry = shop_dir.from_row(dict(fields, shop_id=sid, trial=True))
         shop_dir.check(entry)                          # the directory's own rules accept it
         # The contract re-derives the verdict from the record alone.
-        verdict = adm.decide(record, registry=adm.load_registry(), blocked=adm.load_blocked(), eval_text='')
+        verdict = adm.decide(record, registry=[], blocked=[], eval_text='')
         self.assertTrue(verdict['passed'], verdict)
 
-    def test_failed_candidates_are_recorded_for_the_team(self):
-        sites = {'abroad.example': Site(currency='AED')}
-        rnd = self.run_round([disc.Found('brave', 'https://abroad.example', None, 'q')], sites)
+    def unclear(self, n=1):
+        home = '<html><body><a href="/pages/delivery">Delivery</a>Phones and laptops</body></html>'
+        site = lambda: Site(home=home, pages={'/pages/delivery': '<html><body>Fast shipping.</body></html>'})   # noqa: E731
+        return ({f'unclear{i}.example': site() for i in range(n)},
+                [disc.Found('brave', f'https://unclear{i}.example', None, 'q') for i in range(n)])
+
+    def test_a_clear_failure_is_recorded_as_rejected_with_its_reason_and_no_issue(self):
+        rnd = self.run_round([disc.Found('brave', 'https://abroad.example', None, 'q')],
+                             {'abroad.example': Site(currency='AED')})
+        writer, gh = FakeWriter(), FakeGitHub()
+        out = disc.publish(rnd, gh, writer=writer)
+        [(sid, status, fields, ref)] = writer.moves
+        self.assertEqual(('rejected', 'admission 1'), (status, ref))
+        self.assertIn('currency', fields['notes'])
+        self.assertIn('not USD or LBP', disc.failure_reasons(rnd.results[0]))
+        self.assertEqual([sid], out['directory']['rejected'])
+        self.assertEqual(([], []), (gh.issues, out['issues']))
+
+    def test_a_shop_that_refuses_our_reader_goes_to_the_team_and_a_404_does_not(self):
+        # Expert-Zone and Tech Zone answer 403 to our readers: "cannot be read" is not a verdict on the shop (#575).
+        def answering(status, paths=None, body=''):
+            def handle(request):
+                path = request.url.path
+                if path == '/robots.txt':
+                    return httpx2.Response(200, text='User-agent: *\nDisallow:\n')
+                if paths is not None and not any(path.startswith(x) for x in paths):
+                    return httpx2.Response(200, text='<html><body>Phones</body></html>', headers={'content-type': 'text/html'}) \
+                        if path == '/' else httpx2.Response(404)
+                return httpx2.Response(status, text=body, headers={'content-type': 'text/html'})
+            return handle
+        cases = [(403, None, '', 'review'), (401, None, '', 'review'), (451, None, '', 'review'),
+                 (404, None, '', 'failed'), (410, None, '', 'failed'),
+                 (403, ['/meta.json'], '', 'review'),              # a probe whose refusal detect() swallows
+                 (403, ['/sitemap'], '', 'review'), (404, ['/sitemap'], '', 'failed'),
+                 (200, ['/meta.json'], '<script>window.location.href="/x"</script>', 'review'),   # a challenge
+                 (403, ['/robots.txt'], '', 'failed')]             # nothing is refused: control
+        for n, (status, paths, body, outcome) in enumerate(cases):
+            with self.subTest(status=status, paths=paths):
+                host = f'case{n}.example'
+                rnd = self.run_round([disc.Found('brave', f'https://{host}', None, 'q')],
+                                     {host: answering(status, paths, body)})
+                [result] = rnd.results
+                self.assertEqual(outcome, result['outcome'], (result['record']['refused'], result['record']['errors']))
+                writer, gh = FakeWriter(), FakeGitHub()
+                disc.publish(rnd, gh, writer=writer)
+                self.assertEqual(('candidate', 1) if outcome == 'review' else ('rejected', 0),
+                                 (writer.moves[0][1], len(gh.issues)))
+                self.assertNotIn('window.location', json.dumps(result['record']))   # no page text
+        self.assertEqual(['/a: 403', '/c: timeout', '/d: no answer', '/e: challenge'], adm.refused_reads([
+            dict(host='x.example', path='/a', status=403), dict(host='x.example', path='/b', status=503),
+            dict(host='x.example', path='/b', status=200), dict(host='x.example', path='/c', status='timeout'),
+            dict(host='x.example', path='/d', status=None), dict(host='x.example', path='/e', status=200, challenge=True),
+            dict(host='x.example', path='/f', status=404), dict(host='other.example', path='/g', status=403)],
+            'https://x.example'))
+
+    def test_a_failure_the_shops_own_pages_show_stays_clear_when_a_read_was_refused(self):
+        decision = dict(passed=False, failed=['currency', 'products'], unclear=[])
+        self.assertEqual('failed', disc.outcome_of(dict(errors=[], refused=['/meta.json: 403']), decision))
+        decision['failed'] = ['products']
+        self.assertEqual('review', disc.outcome_of(dict(errors=[], refused=['/meta.json: 403']), decision))
+        self.assertEqual('review', disc.outcome_of(dict(errors=[], robots=dict(disallow_all=True)), decision))
+
+    def test_a_failure_an_unread_page_could_cause_is_unclear(self):
+        decision = dict(passed=False, failed=['products'], unclear=[])
+        for errors, outcome in (([], 'failed'), (['products.json page 2: HTTP_4XX'], 'failed'),
+                                (['home: TIMEOUT'], 'review'), (['sitemap: HTTP_5XX'], 'review')):
+            self.assertEqual(outcome, disc.outcome_of(dict(errors=errors), decision), errors)
+        mixed = dict(passed=False, failed=['products', 'currency'], unclear=[])
+        self.assertEqual('failed', disc.outcome_of(dict(errors=['home: TIMEOUT']), mixed))
+
+    def test_unclear_candidates_are_recorded_for_the_team(self):
+        sites, rows = self.unclear()
+        rnd = self.run_round(rows, sites)
         writer = FakeWriter()
         out = disc.write_directory(rnd, writer)
         self.assertEqual(1, len(out['candidates']))
@@ -582,19 +646,17 @@ class ProposalTests(RoundBase):
         self.assertEqual([], out['trial'])
         self.assertIn('already in the directory', out['errors'][0])
 
-    def test_failures_open_review_issues_up_to_the_cap(self):
-        aed = dict(currency='AED')
-        sites = {f'abroad{i}.example': Site(**aed) for i in range(3)}
-        rows = [disc.Found('brave', f'https://abroad{i}.example', None, 'q') for i in range(3)]
+    def test_unclear_candidates_open_review_issues_up_to_the_cap(self):
+        sites, rows = self.unclear(3)
         rnd = self.run_round(rows, sites)
         gh = FakeGitHub()
         out = disc.publish(rnd, gh, writer=FakeWriter(), max_issues=2)
         self.assertEqual(3, len(out['directory']['candidates']))
         self.assertEqual(2, len(gh.issues))
-        self.assertEqual(['abroad2.example'], out['not_opened'])
+        self.assertEqual(['unclear2.example'], out['not_opened'])
         title, body = gh.issues[0]
-        self.assertIn('[shop-review] abroad0.example: failed the admission contract (currency)', title)
-        self.assertIn('| `currency` | fail |', body)
+        self.assertIn('[shop-review] unclear0.example: unclear on the admission contract (', title)
+        self.assertIn('| `lebanese` | unclear |', body)
         self.assertIn('Brave web search', body)
 
     def test_review_issues_render_page_text_inertly(self):
@@ -610,11 +672,11 @@ class ProposalTests(RoundBase):
         class Broken(FakeGitHub):
             def open_issue(self, title, body):
                 raise RuntimeError('gh failed')
-        sites = {f'abroad{i}.example': Site(currency='AED') for i in range(2)}
-        rnd = self.run_round([disc.Found('brave', f'https://abroad{i}.example', None, 'q') for i in range(2)], sites)
+        sites, rows = self.unclear(2)
+        rnd = self.run_round(rows, sites)
         out = disc.publish(rnd, Broken(), writer=FakeWriter())
         self.assertEqual('RuntimeError', out['issue_error'])
-        self.assertEqual(['abroad0.example', 'abroad1.example'], out['not_opened'])
+        self.assertEqual(['unclear0.example', 'unclear1.example'], out['not_opened'])
 
     def test_a_pass_opens_no_pull_request_and_no_issue(self):
         rnd = self.run_round([disc.Found('onesouq', 'https://goodshop.example', 'Good Shop', 'r')], {'goodshop.example': Site()})
@@ -630,8 +692,8 @@ class ProposalTests(RoundBase):
         class Down(FakeWriter):
             def add_provenance(self, key, description):
                 raise RuntimeError('database down')
-        rnd = self.run_round([disc.Found('brave', 'https://abroad.example', None, 'q')],
-                             {'abroad.example': Site(currency='AED')})
+        sites, rows = self.unclear()
+        rnd = self.run_round(rows, sites)
         gh = FakeGitHub()
         out = disc.publish(rnd, gh, writer=Down())
         self.assertIn('database down', out['directory_error'])
@@ -662,7 +724,9 @@ class CommandTests(unittest.TestCase):
         text = (ROOT / '.github' / 'workflows' / 'shop-discovery.yml').read_text(encoding='utf-8')
         self.assertIn('workflow_dispatch', text)
         # #532: Monday night, so the candidate reads on the demo server fall in Beirut night hours.
-        self.assertIn("cron: '15 20 * * 1'", text)
+        self.assertIn("cron: '45 21 * * 1'", text)   # the backup; the timer starts it at 20:15 (#575)
+        self.assertIn('--status success', text)
+        self.assertIn('actions: read', text)
         self.assertIn('--shop-reads server', text)
         monday = datetime(2026, 12, 7, 20, 15, tzinfo=timezone.utc)
         self.assertFalse(disc.in_catalogue_hours(monday))

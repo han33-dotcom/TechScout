@@ -221,7 +221,7 @@ def read_report(path: Path | None) -> tuple[dict[str, dict], list[str]]:
             continue
         keep = {k: entry[k] for k in ('status', 'rows', 'priced', 'seconds', 'reason', 'error', 'partial',
                                       'catch_up_pending', 'retried', 'first_try', 'requests', 'allowance',
-                                      'ceiling', 'catch_up_left') if k in entry}
+                                      'ceiling', 'catch_up_left', 'read', 'cut') if k in entry}
         for k in ('reason', 'error', 'first_try'):
             if k in keep:
                 keep[k] = str(keep[k])[:300]
@@ -236,7 +236,7 @@ def is_fresh(entry: dict | None) -> bool:
 
 
 def live_shop_ids(directory=None) -> set[str]:
-    """The enabled shops of the directory (``config/scout-shops.json``): only these are published and fetched as
+    """The enabled shops of the directory (``shops.load()``): only these are published and fetched as
     the latest catalogue. A disabled or removed shop's leftover snapshots drop out (#538)."""
     if directory is None:
         from app.scout import shops as shop_dir
@@ -552,11 +552,13 @@ class CatalogStore:
             db.execute(delete(SNAPS).where(SNAPS.c.run_id == run_id))
             db.execute(delete(RUNS).where(RUNS.c.run_id == run_id))
 
-    def abandon(self, run_id: str, reason: str, *, now: datetime | None = None) -> dict:
+    def abandon(self, run_id: str, reason: str, *, now: datetime | None = None,
+                shops: dict[str, dict] | None = None) -> dict:
         """Close a real run whose process died before publishing (#310): it gets a finish time and the
         reason in its errors, and nothing is published. Only an unfinished, unpinned, non-test run with no
         snapshots qualifies, so a run that published anything keeps its record untouched. The row stays
-        for the audit; an abandoned run is never the latest catalogue (it has no snapshots) nor locked."""
+        for the audit; an abandoned run is never the latest catalogue (it has no snapshots) nor locked.
+        ``shops`` records how each shop ended, when known (#575)."""
         reason = ' '.join((reason or '').split())
         if reason.lower().startswith(ABANDONED):
             reason = reason[len(ABANDONED):].strip()
@@ -578,7 +580,9 @@ class CatalogStore:
             finished = as_utc(now) or utcnow()
             errors = list(current['errors']) + [f'{ABANDONED}{reason}'[:500]]
             db.execute(update(RUNS).where(RUNS.c.run_id == run_id, RUNS.c.finished_at.is_(None))
-                       .values(finished_at=finished, errors=errors))
+                       .values(finished_at=finished, errors=errors,
+                               **({'shops': {k: dict(v, published=False) for k, v in shops.items()}}
+                                  if shops else {})))
         return dict(abandoned=run_id, finished_at=finished.isoformat(), reason=reason)
 
 

@@ -120,6 +120,50 @@ class ConditionTests(unittest.TestCase):
         for text in ('a used one is fine', 'second-hand is ok', 'refurbished works for me', 'mosta3mal mesh mechkle'):
             self.assertTrue(accepts_used(text), text)
 
+    def test_arabic_and_arabizi_refusals_are_not_an_opt_in(self):
+        # #581: these were all read as accepting used items.
+        for text in ('ma baddi mosta3mal', 'bala mosta3mal', 'la2, bala mosta3mal', 'mesh mosta3mal',
+                     'bidoun refurbished', 'ما بدي مستعمل', 'بلا مستعمل', 'لا مستعمل', 'mosta3mal la2'):
+            self.assertFalse(accepts_used(text), text)
+        # A word that only contains a refusal is not one: "صغير" (small) holds "غير".
+        self.assertTrue(accepts_used('بدي لابتوب صغير مستعمل'))
+
+    def test_questions_ownership_and_the_verb_are_not_an_opt_in(self):
+        for text in ('is the second one used?', 'fi mosta3mal?', 'هل هو مستعمل؟', 'Is it refurbished',
+                     'I have a used laptop, want a new one', 'my used phone broke, need a new one',
+                     '3ande laptop mosta3mal w baddi jdid', 'عندي لابتوب مستعمل بدي جديد',
+                     'laptop to be used for university', 'iPhone 15 used for work, under $800',
+                     'I used to have an iPhone, want a new one', "I've always used Macs"):
+            self.assertFalse(accepts_used(text), text)
+        self.assertTrue(accepts_used('is the second one used?\nused is fine'))
+
+    def test_negative_words_that_accept_are_an_opt_in(self):
+        # #581: "no problem with used" was read as a refusal.
+        for text in ('no problem with used', "I don't mind used", "I don't mind a refurbished one",
+                     'ma fi mechkle bel mosta3mal', 'ما في مشكلة بالمستعمل', 'not new, no problem with used',
+                     "I don't want used, refurbished is fine", 'no, used is fine', 'only new or refurbished',
+                     'eh 3ade iza mosta3mal', 'used with warranty is fine'):
+            self.assertTrue(accepts_used(text), text)
+        self.assertFalse(accepts_used('no problem with new but not used'))
+
+    def test_the_latest_word_on_condition_wins(self):
+        # The request is the buyer's turns, one per line (server.buyer_text).
+        for text in ('used is fine\nno only new', 'used is fine\nla2, bala mosta3mal', 'mosta3mal ok\nbas jdid',
+                     'used ok\nجديد فقط', 'used is fine. Actually, it must be new'):
+            self.assertFalse(accepts_used(text), text)
+        for text in ('new only\nactually used is ok', 'not only new, used is fine too',
+                     'Laptop under $999.99. Used is fine'):
+            self.assertTrue(accepts_used(text), text)
+        self.assertFalse(accepts_used('Laptop under $999.99. Not used'))
+
+    def test_a_withdrawn_opt_in_rejects_used_offers_again(self):
+        ev = Evidence()
+        p = product_obs(ev, listing(title='Sony WH-CH520 Wireless Headphones (Used)'))
+        for text, tier in (('Sony WH-CH520, used is fine', 'best'), ('Sony WH-CH520, used is fine\nno, only new', 'rejected'),
+                           ('Sony WH-CH520, ma baddi mosta3mal', 'rejected')):
+            offer = check_offers(final([unstated_claim(p.obs_id)]), ev, SHOPS, dict(text=text))[0]
+            self.assertEqual((offer.tier, offer.condition), (tier, 'used'), text)
+
 
 class PriceOutlierTests(unittest.TestCase):
     def offers(self, prices):

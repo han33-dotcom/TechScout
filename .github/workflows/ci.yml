@@ -73,8 +73,8 @@ jobs:
 
   # The shop directory lives in the catalogue database (#556): shops are added, taken live, disabled and
   # decided by the Shop discovery, Shop trial and Shop decision workflows, never by a pull request. This
-  # required check (its name is kept for branch protection) fails a PR that adds or edits
-  # config/scout-shops.json or config/shop-admission/; deleting them is allowed.
+  # required check (its name is kept for branch protection) fails a PR that brings back or edits the old
+  # directory files (config/scout-shops.json, config/shop-admission/), deleted in #576.
   shop-admission:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

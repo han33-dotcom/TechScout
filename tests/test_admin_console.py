@@ -347,7 +347,8 @@ class HeaderTests(ConsoleCase):
         buyer = client.get('/').text
         # hidden by default: every buyer and grader sees the page without it
         self.assertIn('<a class="nav" id="team-link" href="/admin" hidden>', buyer)
-        self.assertIn('<div class="settings-row" id="team-row" hidden>', buyer)
+        self.assertIn('<nav class="side-nav" id="team-nav" aria-label="Team" hidden>', buyer)
+        self.assertNotIn('team-row', buyer)   # the Settings page went with #589
         self.assertIn("localStorage.getItem('techscout-team')==='1'", buyer)
         # the console marks the browser only once a team member is signed in
         self.assertNotIn("setItem('techscout-team'", client.get('/admin').text)

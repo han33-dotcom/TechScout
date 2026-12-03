@@ -1,0 +1,52 @@
+{
+ "issue": 610,
+ "sha256": "bbec3d8b7a99ffa936c133400072f152ca8f7d250015b1ad82112e4348ee2642",
+ "bytes": 32213,
+ "singles": {
+  "total": 20,
+  "language": {
+   "ar": 4,
+   "arabizi": 4,
+   "en": 12
+  },
+  "expect": {
+   "answerable": 16,
+   "impossible": 1,
+   "nothing": 2,
+   "out_of_scope": 1
+  }
+ },
+ "cards": {
+  "total": 15,
+  "language": {
+   "ar": 3,
+   "arabizi": 3,
+   "en": 9
+  },
+  "expect": {
+   "answerable": 13,
+   "nothing": 1,
+   "out_of_scope": 1
+  }
+ },
+ "turns_per_card": 5,
+ "seed": 610,
+ "repeats": {
+  "singles": [
+   "S07",
+   "S08",
+   "S15",
+   "S19"
+  ],
+  "cards": [
+   "C06",
+   "C09",
+   "C10",
+   "C14"
+  ]
+ },
+ "graded_items": {
+  "go": 260,
+  "no_go": 176
+ }
+}
