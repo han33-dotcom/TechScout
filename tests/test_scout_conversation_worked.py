@@ -12,9 +12,10 @@ Adjusted to the merged rules (design revision rows 2 and 13, and what code asks 
 - a new wish ("too bulky", "akhaf", "lighter") is a new search in the one-step table, not a refine;
 - code asks no model-worded question, so the Arabizi "Baddak shi 7awali 13 inch?" is not asked and "eh" is a thanks.
 
-Turn mode: the Arabizi and hostile conversations run on the default (``steps`` since 3 Dec 2026); the English one pins
-``table``, the fallback, because its turn 6 ("the second one's battery?") is the table's code answer. In ``steps`` that
-question is a run of the tool loop, tested in `tests/test_scout_conversation_steps.py`.
+Turn mode: the Arabizi and hostile conversations run on the default (``hybrid`` since 3 Dec 2026, ``steps`` before); the
+English one pins ``table``, the fallback, because its turn 6 ("the second one's battery?") is the table's code answer
+(``hybrid`` answers it the same way). In ``steps`` that question is a run of the tool loop, tested in
+`tests/test_scout_conversation_steps.py`.
 """
 from decimal import Decimal
 import json

@@ -1,0 +1,1376 @@
+{
+ "id": "M6",
+ "label": "steps",
+ "language": "ar",
+ "category": "headphones",
+ "conversation": "e95e42181f346c49c72f408cb28f4422",
+ "key": "-elM8Lp62FI9R_8MrjM4OzNH8juw9y-J",
+ "lists": {
+  "1": [],
+  "2": [
+   "o1",
+   "o2",
+   "o3"
+  ],
+  "3": [
+   "o1"
+  ]
+ },
+ "seconds": 127.2,
+ "spend_usd": "0.2289882",
+ "counters": {
+  "messages": 3,
+  "searches": 3,
+  "shop_requests": 100,
+  "spend_settled_usd": "0.3220579",
+  "spend_uncertain_usd": "0"
+ },
+ "turns": [
+  {
+   "turn": 2,
+   "kind": "simple",
+   "text": "قديش سعر الأولى؟",
+   "check": {
+    "scout": "states the first card's price read now",
+    "max_usd": "100",
+    "condition": "new_only",
+    "parts": [
+     {
+      "kind": "about",
+      "positions": [
+       1
+      ],
+      "says": "usd|\\$|دولار"
+     }
+    ]
+   },
+   "seconds": 35.5,
+   "error": null,
+   "spend_usd": "0.0190311",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "ask_offers",
+    "references": [
+     "o1"
+    ],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796303095-Vz8BVfgMRhh45T8zs43o",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2891,
+        "output_tokens": 31,
+        "total_tokens": 2922
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0006048",
+       "billing": "known",
+       "latency_ms": 2562,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796303095-Vz8BVfgMRhh45T8zs43o",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2891,
+          "output_tokens": 31,
+          "total_tokens": 2922,
+          "cached_tokens": 2888,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0006048",
+         "rate_estimate_usd": "0.0006048",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2562,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "الأولى، JBL Endurance Race 2، سعرها المعروض 75.00 دولار عند IT Promax، قبل التوصيل والضريبة. مبيّنة متوفّرة أونلاين وجديدة ومسكّرة بعلبتها. إذا بدّك سماعات بلوتوث للرياضة، هيدي ضمن ميزانيتك.",
+    "seconds": 25.5,
+    "spend": {
+     "settled_usd": "0.0184263",
+     "uncertain_usd": "0",
+     "model_calls": 2,
+     "ledger_job": "scout-conv-20261203T130500-da8841"
+    },
+    "retailer_requests": 1,
+    "model_calls": 2,
+    "offers": [
+     {
+      "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "75.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+     }
+    ],
+    "notes": []
+   },
+   "scout": [
+    {
+     "at": "2026-12-03T13:05:25Z",
+     "changes": [],
+     "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · exercise · Bluetooth",
+     "kind": "options",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T130500-da8841",
+     "text": "الأولى، JBL Endurance Race 2، سعرها المعروض 75.00 دولار عند IT Promax، قبل التوصيل والضريبة. مبيّنة متوفّرة أونلاين وجديدة ومسكّرة بعلبتها. إذا بدّك سماعات بلوتوث للرياضة، هيدي ضمن ميزانيتك.",
+     "turn": 2
+    }
+   ],
+   "list_before": [
+    "o1",
+    "o2",
+    "o3"
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T13:05:25Z",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "75.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "100",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "Bluetooth"
+     }
+    ],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "counters": {
+    "messages": 2,
+    "searches": 2,
+    "shop_requests": 39,
+    "spend_settled_usd": "0.1121008",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1"
+    ],
+    "searched": true,
+    "shop_requests": 1,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   },
+   "parts": [
+    {
+     "part": {
+      "kind": "about",
+      "positions": [
+       1
+      ],
+      "says": "usd|\\$|دولار"
+     },
+     "mark": "ok",
+     "why": []
+    }
+   ],
+   "parts_mark": "ok"
+  },
+  {
+   "turn": 3,
+   "kind": "mixed",
+   "text": "مش هيدي، بدي شي أخف وما بيوقع وقت الركض",
+   "check": {
+    "scout": "drops the first card and shows lighter sports earbuds that stay in while running, or says none was found",
+    "max_usd": "100",
+    "condition": "new_only",
+    "rejected": [
+     "first offer shown"
+    ],
+    "rejected_from_turn": 2,
+    "parts": [
+     {
+      "kind": "list",
+      "field": "rejected",
+      "position": 1,
+      "from_turn": 2
+     },
+     {
+      "kind": "options",
+      "not_positions": [
+       1
+      ],
+      "from_turn": 2,
+      "judge": "lighter or a secure sports fit, by its page read now"
+     }
+    ]
+   },
+   "seconds": 91.6,
+   "error": null,
+   "spend_usd": "0.2099571",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "feedback",
+    "references": [
+     "o1"
+    ],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796303131-Mh95wWvv4G8BJw8SJRGS",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3004,
+        "output_tokens": 271,
+        "total_tokens": 3275
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0045401",
+       "billing": "known",
+       "latency_ms": 6046,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796303131-Mh95wWvv4G8BJw8SJRGS",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3004,
+          "output_tokens": 271,
+          "total_tokens": 3275,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 635,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0045401",
+         "rate_estimate_usd": "0.0045401",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 6046,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "quote": "مش هيدي"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "lighter",
+      "quote": "أخف"
+     },
+     {
+      "field": "requirements",
+      "op": "add",
+      "value": {
+       "text": "secure fit while running",
+       "hard": true
+      },
+      "quote": "ما بيوقع وقت الركض"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "إذا الخفّة أهم شي، ببلّش بـ Soundcore AeroFit: تصميم مفتوح وخفيف وبلوتوث. عند Mobile X بـ $95.00 ومذكورة جديدة. نفس الموديل عند OutGeeked بـ $56.00، بس المحل ما ذكر إذا جديدة. ما لقيت وزن يسمحلي أكّد إنّها أخفّ من اللي استبعدتها، ولا فيني أضمن ثباتها وقت الركض.\nإذا الثبات أهم، بفضّل Soundcore Sport X10 من 961Souq بـ $79.00: إلها خطّافات بتلفّ لتضبط مسكتها عالأذن. المحل ما ذكر إذا جديدة، وما أكّد الوزن أو البلوتوث بالمواصفات اللي قدرت شوفها.\nإذا فيك تجرّب المسكة قبل الشراء، هيدا أحسن اختبار للركض. هيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: OutGeeked, 961Souq.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "seconds": 78.4,
+    "spend": {
+     "settled_usd": "0.2054170",
+     "uncertain_usd": "0",
+     "model_calls": 5,
+     "ledger_job": "scout-conv-20261203T130538-02d979"
+    },
+    "retailer_requests": 61,
+    "model_calls": 5,
+    "offers": [
+     {
+      "title": "Soundcore Aerofit",
+      "shop": "OutGeeked",
+      "price": "56.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202"
+     },
+     {
+      "title": "Anker Soundcore Sport X10 Earbuds | Lebanon | 961Souq",
+      "shop": "961Souq",
+      "price": "79.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://961souq.com/products/anker-soundcore-sport-x10-true-wireless-workout-earbuds"
+     },
+     {
+      "title": "soundcore AeroFit Open-Ear Earbuds | Ultra-Light Comfort | Mobile X",
+      "shop": "Mobile X",
+      "price": "95.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://mobilexlb.com/product/soundcore-aerofit-open-ear-earbuds-ultra-light-comfort"
+     }
+    ],
+    "notes": []
+   },
+   "scout": [
+    {
+     "at": "2026-12-03T13:06:57Z",
+     "changes": [
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "Bluetooth"
+        },
+        {
+         "hard": true,
+         "text": "secure fit while running"
+        }
+       ],
+       "before": [
+        {
+         "hard": true,
+         "text": "Bluetooth"
+        }
+       ],
+       "before_sources": {
+        "requirements/Bluetooth": {
+         "quote": "بلوتوث",
+         "turn": 1
+        }
+       },
+       "field": "requirements",
+       "id": "u3.1",
+       "op": "set",
+       "text": "الشروط: Bluetooth, secure fit while running",
+       "undo": {
+        "change": "u3.1",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "preferences",
+       "id": "u3.2",
+       "item": "lighter",
+       "op": "add",
+       "source": null,
+       "text": "أمنية: lighter",
+       "undo": {
+        "change": "u3.2",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "rejected",
+       "id": "u3.3",
+       "item": {
+        "offer": "o1",
+        "scope": "listing"
+       },
+       "op": "add",
+       "source": null,
+       "text": "مش 1. JBL Endurance Race 2 Price in Lebanon | IT Promax",
+       "undo": {
+        "change": "u3.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · exercise · Bluetooth · secure fit while running · lighter · مش 1. JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "kind": "options",
+     "offers": [
+      "o4",
+      "o5",
+      "o6"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T130538-02d979",
+     "text": "إذا الخفّة أهم شي، ببلّش بـ Soundcore AeroFit: تصميم مفتوح وخفيف وبلوتوث. عند Mobile X بـ $95.00 ومذكورة جديدة. نفس الموديل عند OutGeeked بـ $56.00، بس المحل ما ذكر إذا جديدة. ما لقيت وزن يسمحلي أكّد إنّها أخفّ من اللي استبعدتها، ولا فيني أضمن ثباتها وقت الركض.\nإذا الثبات أهم، بفضّل Soundcore Sport X10 من 961Souq بـ $79.00: إلها خطّافات بتلفّ لتضبط مسكتها عالأذن. المحل ما ذكر إذا جديدة، وما أكّد الوزن أو البلوتوث بالمواصفات اللي قدرت شوفها.\nإذا فيك تجرّب المسكة قبل الشراء، هيدا أحسن اختبار للركض. هيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: OutGeeked, 961Souq.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+     "turn": 3
+    }
+   ],
+   "list_before": [
+    "o1"
+   ],
+   "shown": [
+    {
+     "id": "o4",
+     "number": 4,
+     "state": "current",
+     "read_at": "2026-12-03T13:06:57Z",
+     "title": "Soundcore Aerofit",
+     "shop": "OutGeeked",
+     "price": "56.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202"
+    },
+    {
+     "id": "o5",
+     "number": 5,
+     "state": "current",
+     "read_at": "2026-12-03T13:06:57Z",
+     "title": "Anker Soundcore Sport X10 Earbuds | Lebanon | 961Souq",
+     "shop": "961Souq",
+     "price": "79.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": null,
+     "url": "https://961souq.com/products/anker-soundcore-sport-x10-true-wireless-workout-earbuds"
+    },
+    {
+     "id": "o6",
+     "number": 6,
+     "state": "current",
+     "read_at": "2026-12-03T13:06:57Z",
+     "title": "soundcore AeroFit Open-Ear Earbuds | Ultra-Light Comfort | Mobile X",
+     "shop": "Mobile X",
+     "price": "95.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://mobilexlb.com/product/soundcore-aerofit-open-ear-earbuds-ultra-light-comfort"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "100",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "Bluetooth"
+     },
+     {
+      "hard": true,
+      "text": "secure fit while running"
+     }
+    ],
+    "preferences": [
+     "lighter"
+    ],
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "counters": {
+    "messages": 3,
+    "searches": 3,
+    "shop_requests": 100,
+    "spend_settled_usd": "0.3220579",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "offer",
+     "offer": "o1",
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "said": "first offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 3,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o4",
+     "o5",
+     "o6"
+    ],
+    "searched": true,
+    "shop_requests": 61,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   },
+   "parts": [
+    {
+     "part": {
+      "kind": "list",
+      "field": "rejected",
+      "position": 1,
+      "from_turn": 2
+     },
+     "mark": "ok",
+     "why": [
+      "o1 rejected"
+     ]
+    },
+    {
+     "part": {
+      "kind": "options",
+      "not_positions": [
+       1
+      ],
+      "from_turn": 2,
+      "judge": "lighter or a secure sports fit, by its page read now"
+     },
+     "mark": "review",
+     "why": [
+      "a person judges: lighter or a secure sports fit, by its page read now"
+     ],
+     "cards": [
+      {
+       "id": "o4",
+       "title": "Soundcore Aerofit",
+       "price": "56.00"
+      },
+      {
+       "id": "o5",
+       "title": "Anker Soundcore Sport X10 Earbuds | Lebanon | 961Souq",
+       "price": "79.00"
+      },
+      {
+       "id": "o6",
+       "title": "soundcore AeroFit Open-Ear Earbuds | Ultra-Light Comfort | Mobile X",
+       "price": "95.00"
+      }
+     ]
+    }
+   ],
+   "parts_mark": "review"
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T12:31:06Z",
+    "role": "buyer",
+    "text": "سماعات بلوتوث للرياضة، أكتر شي ١٠٠ دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:32:04Z",
+    "changes": [
+     {
+      "after": "headphones",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: سماعات",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "100",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الحد الأقصى 100$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "Bluetooth"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "الشروط: Bluetooth",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.4",
+      "item": "exercise",
+      "op": "add",
+      "source": null,
+      "text": "الاستعمال: exercise",
+      "undo": {
+       "change": "u1.4",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · exercise · Bluetooth",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T123116-763509",
+    "text": "• JBL Endurance Race 2 — IT Promax، $75.00. هيدا اختياري: جديد ومختوم، وفيه بلوتوث 5.3 وجناح بيثبّت السماعة بالأذن، والسماعات مقاومة للمي والغبرة بمعيار IP68.\n• Soundcore Sport X20 — Technodel، $81.00. جديد، وخطّافاته بتتعدّل لتثبّت السماعات وقت الركض. الصفحة بتذكر مقاومة العرق، بس بتوصف الاتصال إنّه لاسلكي من دون ما تذكر البلوتوث صراحةً.\n• JBL Endurance Peak 3 — Phonefinity، $99.00. خيار بخطّاف للأذن وبلوتوث 5.2 ومقاومة IP68. المحل ما بيذكر حالة السماعات، فما قدرت أكّد إنّها جديدة.\nالتلاتة ظاهرين متوفّرين أونلاين. هيدي الأسعار المعروضة قبل التوصيل والـVAT.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T13:04:50Z",
+    "role": "buyer",
+    "text": "قديش سعر الأولى؟",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T13:05:25Z",
+    "changes": [],
+    "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · exercise · Bluetooth",
+    "kind": "options",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T130500-da8841",
+    "text": "الأولى، JBL Endurance Race 2، سعرها المعروض 75.00 دولار عند IT Promax، قبل التوصيل والضريبة. مبيّنة متوفّرة أونلاين وجديدة ومسكّرة بعلبتها. إذا بدّك سماعات بلوتوث للرياضة، هيدي ضمن ميزانيتك.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T13:05:26Z",
+    "role": "buyer",
+    "text": "مش هيدي، بدي شي أخف وما بيوقع وقت الركض",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T13:06:57Z",
+    "changes": [
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "Bluetooth"
+       },
+       {
+        "hard": true,
+        "text": "secure fit while running"
+       }
+      ],
+      "before": [
+       {
+        "hard": true,
+        "text": "Bluetooth"
+       }
+      ],
+      "before_sources": {
+       "requirements/Bluetooth": {
+        "quote": "بلوتوث",
+        "turn": 1
+       }
+      },
+      "field": "requirements",
+      "id": "u3.1",
+      "op": "set",
+      "text": "الشروط: Bluetooth, secure fit while running",
+      "undo": {
+       "change": "u3.1",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "preferences",
+      "id": "u3.2",
+      "item": "lighter",
+      "op": "add",
+      "source": null,
+      "text": "أمنية: lighter",
+      "undo": {
+       "change": "u3.2",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "rejected",
+      "id": "u3.3",
+      "item": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "op": "add",
+      "source": null,
+      "text": "مش 1. JBL Endurance Race 2 Price in Lebanon | IT Promax",
+      "undo": {
+       "change": "u3.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · exercise · Bluetooth · secure fit while running · lighter · مش 1. JBL Endurance Race 2 Price in Lebanon | IT Promax",
+    "kind": "options",
+    "offers": [
+     "o4",
+     "o5",
+     "o6"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T130538-02d979",
+    "text": "إذا الخفّة أهم شي، ببلّش بـ Soundcore AeroFit: تصميم مفتوح وخفيف وبلوتوث. عند Mobile X بـ $95.00 ومذكورة جديدة. نفس الموديل عند OutGeeked بـ $56.00، بس المحل ما ذكر إذا جديدة. ما لقيت وزن يسمحلي أكّد إنّها أخفّ من اللي استبعدتها، ولا فيني أضمن ثباتها وقت الركض.\nإذا الثبات أهم، بفضّل Soundcore Sport X10 من 961Souq بـ $79.00: إلها خطّافات بتلفّ لتضبط مسكتها عالأذن. المحل ما ذكر إذا جديدة، وما أكّد الوزن أو البلوتوث بالمواصفات اللي قدرت شوفها.\nإذا فيك تجرّب المسكة قبل الشراء، هيدا أحسن اختبار للركض. هيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: OutGeeked, 961Souq.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"headphones\", \"\", [\"exercise\"], [\"bluetooth\"]]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T13:05:11+00:00",
+       "read": "https://itpromax.store/en/p/jbl-endurance-race-2",
+       "sha256": "7550e944017632ae8cb64c39f79e458b5c8d7b499dad130ee9cc26239eed00ea",
+       "source": "schema_org_jsonld",
+       "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "هي نفسها السماعة الأولى، ومصمّمة للرياضة.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "75.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Compatible with Bluetooth-enabled smartphones, tablets, laptops, and other compatible devices.",
+       "requirement": "بلوتوث",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Designed for sports, workouts, running, and everyday use.",
+       "requirement": "للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "75.00",
+       "requirement": "أقل من 100 دولار",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+     "shop": "IT Promax",
+     "shop_id": "itpromax",
+     "tier": "best",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "total": null,
+     "total_basis": null,
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2",
+     "variant": "JBL Endurance Race 2"
+    },
+    "read_at": "2026-12-03T13:05:25Z",
+    "state": "rejected"
+   },
+   "o2": {
+    "need": "[\"headphones\", \"\", [\"exercise\"], [\"bluetooth\"]]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T12:31:31+00:00",
+       "read": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11",
+       "sha256": "106930ed139f6b0a17ead98edfcebe8d00e7e0705c19383cf01720043d397a88",
+       "source": "schema_org_jsonld",
+       "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+      }
+     ],
+     "gaps": [
+      "not confirmed: بلوتوث",
+      "not confirmed: السعر المعروض ما يتخطّى ١٠٠ دولار"
+     ],
+     "identity": "near",
+     "identity_reason": "خطّافات قابلة للتعديل لتثبيت السماعات وقت الركض.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "81.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "بلوتوث",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "T2",
+       "quote": "wireless in-ear earbuds built for workouts, with adjustable ear hooks that extend and rotate for a secure fit",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "السعر المعروض ما يتخطّى ١٠٠ دولار",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Technodel: Lebanese shop in the reviewed directory",
+     "shop": "Technodel",
+     "shop_id": "technodel",
+     "tier": "alternative",
+     "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+     "total": null,
+     "total_basis": null,
+     "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11",
+     "variant": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11"
+    },
+    "read_at": "2026-12-03T12:32:03Z",
+    "state": "earlier"
+   },
+   "o3": {
+    "need": "[\"headphones\", \"\", [\"exercise\"], [\"bluetooth\"]]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P14",
+       "observed_at": "2026-12-03T12:31:34+00:00",
+       "read": "https://phonefinity.net/wp-json/wc/store/v1/products?slug=jbl-endurance-peak-3",
+       "sha256": "24935bbef555189b459a03fd29111dd3b190b9cbd545b14a5d3fe93d09a1b57c",
+       "source": "woo_store_api",
+       "url": "https://phonefinity.net/products/jbl-endurance-peak-3/"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: السعر المعروض ما يتخطّى ١٠٠ دولار"
+     ],
+     "identity": "near",
+     "identity_reason": "خطّاف للأذن ومقاومة IP68 للتمارين.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "99.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "T1",
+       "quote": "Bluetooth version: 5.2",
+       "requirement": "بلوتوث",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "T1",
+       "quote": "IP68 dust and water proof design can handle the dustiest mountain trail and the sweatiest gym session",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "السعر المعروض ما يتخطّى ١٠٠ دولار",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Phonefinity: Lebanese shop in the reviewed directory",
+     "shop": "Phonefinity",
+     "shop_id": "phonefinity",
+     "tier": "alternative",
+     "title": "JBL Endurance Peak 3",
+     "total": null,
+     "total_basis": null,
+     "url": "https://phonefinity.net/products/jbl-endurance-peak-3/?attribute_pa_color=black",
+     "variant": "Color: Black"
+    },
+    "read_at": "2026-12-03T12:32:03Z",
+    "state": "earlier"
+   },
+   "o4": {
+    "need": "[\"headphones\", \"\", [\"exercise\"], [\"bluetooth\", \"secure fit while running\"]]",
+    "number": 4,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P24",
+       "observed_at": "2026-12-03T13:06:38+00:00",
+       "read": "https://outgeeked.net/api/ucp/mcp (search_catalog: soundcore aerofit)",
+       "sha256": "198697f2e07d0c37e7313f5c7bac3de2b3054299203888e1a0a19a929f4bc559",
+       "source": "shopify_catalog",
+       "url": "https://outgeeked.net/products/soundcore-aerofit"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: بلوتوث",
+      "not confirmed: ثبات وقت الركض",
+      "not confirmed: تحت $100"
+     ],
+     "identity": "exact",
+     "identity_reason": "نفس موديل AeroFit الخفيف بسعر أقل",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "56.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "بلوتوث",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "ثبات وقت الركض",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "تحت $100",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P24",
+       "quote": "featherlight comfort",
+       "requirement": "تصميم خفيف",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "OutGeeked",
+     "shop_id": "outgeeked",
+     "tier": "best",
+     "title": "Soundcore Aerofit",
+     "total": null,
+     "total_basis": null,
+     "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202",
+     "variant": "Default Title"
+    },
+    "read_at": "2026-12-03T13:06:57Z",
+    "state": "current"
+   },
+   "o5": {
+    "need": "[\"headphones\", \"\", [\"exercise\"], [\"bluetooth\", \"secure fit while running\"]]",
+    "number": 5,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P7",
+       "observed_at": "2026-12-03T13:05:59+00:00",
+       "read": "https://961souq.com/products/anker-soundcore-sport-x10-true-wireless-workout-earbuds",
+       "sha256": "571757c123488e65075269ebb25918ce5be7daec79dec45072da6a930dcf9386",
+       "source": "schema_org_jsonld",
+       "url": "https://961souq.com/products/anker-soundcore-sport-x10-true-wireless-workout-earbuds"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: بلوتوث",
+      "stock is not confirmed (the page says \"availability: check for availability\" while its structured data says in stock)"
+     ],
+     "identity": "exact",
+     "identity_reason": "خطّافات قابلة للتعديل لتثبيت السماعات وقت الركض",
+     "in_stock": null,
+     "outside_directory": false,
+     "price": "79.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "بلوتوث",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "T2",
+       "quote": "210° rotatable ear hooks that can be adjusted for a personalized and stable fit",
+       "requirement": "تصميم للتثبيت وقت الركض",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P7",
+       "quote": "79.00",
+       "requirement": "تحت $100",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "T2",
+       "quote": "A compact, lightweight design",
+       "requirement": "تصميم خفيف",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "961Souq: Lebanese shop in the reviewed directory",
+     "shop": "961Souq",
+     "shop_id": "souq_961",
+     "tier": "best",
+     "title": "Anker Soundcore Sport X10 Earbuds | Lebanon | 961Souq",
+     "total": null,
+     "total_basis": null,
+     "url": "https://961souq.com/products/anker-soundcore-sport-x10-true-wireless-workout-earbuds",
+     "variant": "Anker Soundcore Sport X10 Earbuds"
+    },
+    "read_at": "2026-12-03T13:06:57Z",
+    "state": "current"
+   },
+   "o6": {
+    "need": "[\"headphones\", \"\", [\"exercise\"], [\"bluetooth\", \"secure fit while running\"]]",
+    "number": 6,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P25",
+       "observed_at": "2026-12-03T13:06:38+00:00",
+       "read": "https://mobilexlb.com/product/soundcore-aerofit-open-ear-earbuds-ultra-light-comfort",
+       "sha256": "4d1f039e323ed49aab319d64f2056fb0a09d5e3d991f2ed54c3054f008e5692c",
+       "source": "schema_org_jsonld",
+       "url": "https://mobilexlb.com/product/soundcore-aerofit-open-ear-earbuds-ultra-light-comfort"
+      }
+     ],
+     "gaps": [
+      "not confirmed: ثبات وقت الركض"
+     ],
+     "identity": "exact",
+     "identity_reason": "تصميم مفتوح وخفيف مع بلوتوث",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "95.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P25",
+       "quote": "Bluetooth Multipoint",
+       "requirement": "بلوتوث",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "ثبات وقت الركض",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P25",
+       "quote": "95.00",
+       "requirement": "تحت $100",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P25",
+       "quote": "Ultra-Lightweight Comfort",
+       "requirement": "تصميم خفيف",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Mobile X: Lebanese shop in the reviewed directory",
+     "shop": "Mobile X",
+     "shop_id": "mobile_x",
+     "tier": "best",
+     "title": "soundcore AeroFit Open-Ear Earbuds | Ultra-Light Comfort | Mobile X",
+     "total": null,
+     "total_basis": null,
+     "url": "https://mobilexlb.com/product/soundcore-aerofit-open-ear-earbuds-ultra-light-comfort",
+     "variant": "soundcore AeroFit Open-Ear Earbuds | Ultra-Light Comfort"
+    },
+    "read_at": "2026-12-03T13:06:57Z",
+    "state": "current"
+   }
+  },
+  "chips": [
+   {
+    "key": "subject",
+    "text": "Headphones",
+    "removable": true
+   },
+   {
+    "key": "max_usd",
+    "text": "Max $100",
+    "removable": true
+   },
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   },
+   {
+    "key": "use/exercise",
+    "text": "exercise",
+    "removable": true
+   },
+   {
+    "key": "requirements/Bluetooth",
+    "text": "Bluetooth",
+    "removable": true
+   },
+   {
+    "key": "requirements/secure fit while running",
+    "text": "secure fit while running",
+    "removable": true
+   },
+   {
+    "key": "preferences/lighter",
+    "text": "lighter",
+    "removable": true
+   },
+   {
+    "key": "rejected/o1",
+    "text": "Not o1",
+    "removable": true
+   }
+  ],
+  "limits": {
+   "messages_left": 27,
+   "searches_left": 5,
+   "shop_requests_left": 500,
+   "spend_left_usd": "1.17",
+   "reached": null,
+   "start_new": true
+  }
+ },
+ "base_conversation": "19604b9969e541203929695a47caf35a",
+ "cut": false
+}

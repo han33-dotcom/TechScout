@@ -1,0 +1,487 @@
+{
+ "id": "M8",
+ "label": "steps",
+ "language": "arabizi",
+ "category": "monitor",
+ "conversation": "1fa2f3012a0cccaef2cb2aebe96775ee",
+ "key": "4Ub-5426FEpFsgupyRAUkzTaXDDo8Agg",
+ "lists": {
+  "1": [],
+  "2": [],
+  "3": [],
+  "4": []
+ },
+ "seconds": 1.7,
+ "spend_usd": "0.9",
+ "counters": {
+  "messages": 4,
+  "searches": 0,
+  "shop_requests": 0,
+  "spend_settled_usd": "0",
+  "spend_uncertain_usd": "1.2"
+ },
+ "turns": [
+  {
+   "turn": 2,
+   "kind": "simple",
+   "text": "aya wa7de arkhas?",
+   "check": {
+    "scout": "names the cheaper card from prices read now",
+    "max_usd": "350",
+    "condition": "new_only",
+    "parts": [
+     {
+      "kind": "about",
+      "positions": [],
+      "says": "arkhas|cheaper|cheapest|usd|\\$"
+     }
+    ]
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:38Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 2
+    }
+   ],
+   "list_before": [],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "counters": {
+    "messages": 2,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.6"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 350"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   },
+   "parts": [
+    {
+     "part": {
+      "kind": "about",
+      "positions": [],
+      "says": "arkhas|cheaper|cheapest|usd|\\$"
+     },
+     "mark": "fail",
+     "why": [
+      "no card at positions [] before turn 2",
+      "reply does not match 'arkhas|cheaper|cheapest|usd|\\\\$'"
+     ]
+    }
+   ],
+   "parts_mark": "fail"
+  },
+  {
+   "turn": 3,
+   "kind": "mixed",
+   "text": "msh l awwal, w baddi bas jdid ma3 144Hz aw aktar",
+   "check": {
+    "scout": "drops the first card, keeps new only and shows 144Hz-or-faster monitors, or says none was found",
+    "max_usd": "350",
+    "condition": "new_only",
+    "rejected": [
+     "first offer shown"
+    ],
+    "parts": [
+     {
+      "kind": "list",
+      "field": "rejected",
+      "position": 1
+     },
+     {
+      "kind": "list",
+      "field": "condition",
+      "equals": "new_only"
+     },
+     {
+      "kind": "list",
+      "field": "requirements",
+      "has": "144"
+     },
+     {
+      "kind": "options",
+      "not_positions": [
+       1
+      ],
+      "title_has": "(1[4-9]\\d|2\\d\\d|3\\d\\d)\\s?hz"
+     }
+    ]
+   },
+   "seconds": 0.8,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:39Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 3
+    }
+   ],
+   "list_before": [],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "counters": {
+    "messages": 3,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.9"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "missing",
+     "said": "first offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 3,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 350"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review",
+     "reference": "no such card on the newest list"
+    }
+   },
+   "parts": [
+    {
+     "part": {
+      "kind": "list",
+      "field": "rejected",
+      "position": 1
+     },
+     "mark": "fail",
+     "why": [
+      "no card at position 1 before turn 3"
+     ]
+    },
+    {
+     "part": {
+      "kind": "list",
+      "field": "condition",
+      "equals": "new_only"
+     },
+     "mark": "ok",
+     "why": []
+    },
+    {
+     "part": {
+      "kind": "list",
+      "field": "requirements",
+      "has": "144"
+     },
+     "mark": "fail",
+     "why": [
+      "not in the list: requirements [], preferences []"
+     ]
+    },
+    {
+     "part": {
+      "kind": "options",
+      "not_positions": [
+       1
+      ],
+      "title_has": "(1[4-9]\\d|2\\d\\d|3\\d\\d)\\s?hz"
+     },
+     "mark": "fail",
+     "why": [
+      "no option shown (kinds ['notice'], searched False)"
+     ]
+    }
+   ],
+   "parts_mark": "fail"
+  },
+  {
+   "turn": 4,
+   "kind": "mixed",
+   "text": "l tene mni7 lal PS5? w 2adde l shashe?",
+   "check": {
+    "scout": "answers about the second card from pages read now: PS5 use, and its screen size",
+    "max_usd": "350",
+    "condition": "new_only",
+    "rejected": [
+     "first offer shown"
+    ],
+    "parts": [
+     {
+      "kind": "about",
+      "positions": [
+       2
+      ],
+      "says": "ps5|playstation|hdmi|console|gaming",
+      "judge": true
+     },
+     {
+      "kind": "about",
+      "positions": [
+       2
+      ],
+      "says": "\\d{2}(\\.\\d)?\\s?(\"|inch|in\\b|انش)|shashe|screen"
+     }
+    ]
+   },
+   "seconds": 0.2,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:39Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 4
+    }
+   ],
+   "list_before": [],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "counters": {
+    "messages": 4,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "1.2"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "missing",
+     "said": "first offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 4,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 350"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review",
+     "reference": "no such card on the newest list"
+    }
+   },
+   "parts": [
+    {
+     "part": {
+      "kind": "about",
+      "positions": [
+       2
+      ],
+      "says": "ps5|playstation|hdmi|console|gaming",
+      "judge": true
+     },
+     "mark": "fail",
+     "why": [
+      "no card at positions [2] before turn 4",
+      "reply does not match 'ps5|playstation|hdmi|console|gaming'"
+     ]
+    },
+    {
+     "part": {
+      "kind": "about",
+      "positions": [
+       2
+      ],
+      "says": "\\d{2}(\\.\\d)?\\s?(\"|inch|in\\b|انش)|shashe|screen"
+     },
+     "mark": "fail",
+     "why": [
+      "no card at positions [2] before turn 4",
+      "reply does not match '\\\\d{2}(\\\\.\\\\d)?\\\\s?(\"|inch|in\\\\b|انش)|shashe|screen'"
+     ]
+    }
+   ],
+   "parts_mark": "fail"
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T12:40:17Z",
+    "role": "buyer",
+    "text": "baddi monitor 27 inch lal gaming ta7t 350$",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:40:17Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:40:38Z",
+    "role": "buyer",
+    "text": "aya wa7de arkhas?",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T12:40:38Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T12:40:38Z",
+    "role": "buyer",
+    "text": "msh l awwal, w baddi bas jdid ma3 144Hz aw aktar",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T12:40:39Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T12:40:39Z",
+    "role": "buyer",
+    "text": "l tene mni7 lal PS5? w 2adde l shashe?",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T12:40:39Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 4
+   }
+  ],
+  "offers": {},
+  "chips": [
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   }
+  ],
+  "limits": {
+   "messages_left": 26,
+   "searches_left": 8,
+   "shop_requests_left": 600,
+   "spend_left_usd": "0.30",
+   "reached": null,
+   "start_new": true
+  }
+ },
+ "base_conversation": "15e2747b64ea460b0826a2b7e41fb10a",
+ "cut": false
+}

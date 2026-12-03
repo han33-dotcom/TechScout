@@ -57,9 +57,9 @@ def tools_used(out):
 
 
 class RoutingTests(unittest.TestCase):
-    def test_steps_is_the_default_and_the_table_stays_selectable(self):
+    def test_steps_stays_selectable_beside_the_hybrid_default_and_the_table(self):
         self.assertEqual(turn_mode({TURNS_ENV: 'steps'}), 'steps')
-        self.assertEqual(turn_mode({}), 'steps')
+        self.assertEqual(turn_mode({}), 'hybrid')   # the default since 3 Dec 2026 (mixed development conversations)
         self.assertEqual(turn_mode({TURNS_ENV: 'table'}), 'table')
         self.assertEqual(ScoutTurns(reader_provider=None, runner_factory=lambda: None, mode='steps').mode, 'steps')
 

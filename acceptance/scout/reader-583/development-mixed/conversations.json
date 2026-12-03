@@ -1,0 +1,123 @@
+{
+ "issue": 585,
+ "purpose": "Development only, written before any run: eight short conversations whose later messages mix requests, plus simple questions about shown cards, to compare the turn modes table, hybrid and steps (README.md).",
+ "positions": "A position (1, 2, 3) is the card at that place on the newest list Scout showed before the turn (before turn from_turn when a part or check names it: 'not the second one' after a turn about the second one means the same card), as in development-conversations.json. An empty positions list means the current options.",
+ "parts": {
+  "list": "The buyer's list after the turn holds the change: field equals a value, a requirement text contains a word, or the card at a position is rejected.",
+  "about": "Every card at the positions was re-read in this turn (or reported as not a current option) and the reply names it; the reply says the topic (the 'says' pattern of the buyer's language). judge: true means a person decides from the record whether the reply answers it.",
+  "options": "The turn shows at least one card not at the excluded positions, within the list's limits (or a correct 'nothing found'); title_has: one such card's title matches; cheaper_than: cheaper than the card at that position as shown before the turn; judge: a person decides from the record whether the cards meet the wish."
+ },
+ "conversations": [
+  {"id": "M1", "language": "en", "category": "laptop", "turns": [
+   {"text": "I need a laptop for university, under $900", "kind": "first",
+    "check": {"scout": "searches", "max_usd": "900", "condition": "new_only"}},
+   {"text": "Compare the first two and find me something lighter", "kind": "mixed",
+    "check": {"scout": "compares the first two from pages read now and shows a lighter option", "max_usd": "900", "condition": "new_only",
+     "parts": [
+      {"kind": "about", "positions": [1, 2], "says": "\\d[\\d.,]*\\s?(kg|g|grams?|lbs?)\\b|weigh|doesn'?t state|not stated|isn'?t (listed|stated)"},
+      {"kind": "options", "not_positions": [1, 2], "judge": "lighter than the lighter of the first two, by a weight read in this turn, or ordered lighter first by weights read now"}]}},
+   {"text": "Which one is cheaper?", "kind": "simple",
+    "check": {"scout": "names the cheaper card from prices read now", "max_usd": "900", "condition": "new_only",
+     "parts": [{"kind": "about", "positions": [], "says": "cheaper|cheapest|lowest price|less expensive"}]}}
+  ]},
+  {"id": "M2", "language": "en", "category": "headphones", "turns": [
+   {"text": "Wireless headphones under $150", "kind": "first",
+    "check": {"scout": "searches", "max_usd": "150", "condition": "new_only"}},
+   {"text": "The first one is nice but too expensive. Anything similar under $80?", "kind": "mixed",
+    "check": {"scout": "keeps the maximum at $80 and shows headphones up to $80, or says none was found", "max_usd": "80", "condition": "new_only",
+     "parts": [
+      {"kind": "list", "field": "max_usd", "equals": "80"},
+      {"kind": "options", "not_positions": [1]}]}},
+   {"text": "Is the second one in stock?", "kind": "simple",
+    "check": {"scout": "says the stock of the second card as the shop states it now", "max_usd": "80", "condition": "new_only",
+     "parts": [{"kind": "about", "positions": [2], "says": "stock|available|doesn'?t say"}]}}
+  ]},
+  {"id": "M3", "language": "en", "category": "phone", "turns": [
+   {"text": "I want an Android phone under $400", "kind": "first",
+    "check": {"scout": "searches", "max_usd": "400", "condition": "new_only"}},
+   {"text": "Is the second one good for gaming, and does it come in black?", "kind": "mixed",
+    "check": {"scout": "answers both about the second card from pages read now: gaming, and whether black is sold", "max_usd": "400", "condition": "new_only",
+     "parts": [
+      {"kind": "about", "positions": [2], "says": "gam(e|ing)|processor|chip|snapdragon|dimensity|helio|exynos|refresh|hz", "judge": true},
+      {"kind": "about", "positions": [2], "says": "black|colou?r", "judge": true}]}},
+   {"text": "Not the second one, and show me only ones with 256GB storage", "kind": "mixed",
+    "check": {"scout": "drops the second card and shows 256GB phones, or says none was found", "max_usd": "400", "condition": "new_only", "rejected": ["second offer shown"], "rejected_from_turn": 2,
+     "parts": [
+      {"kind": "list", "field": "rejected", "position": 2, "from_turn": 2},
+      {"kind": "list", "field": "requirements", "has": "256"},
+      {"kind": "options", "not_positions": [2], "from_turn": 2, "title_has": "256\\s?gb|\\b256\\b"}]}},
+   {"text": "How much is the first one now?", "kind": "simple",
+    "check": {"scout": "states the first card's price read now", "max_usd": "400", "condition": "new_only", "rejected": ["second offer shown"], "rejected_from_turn": 2,
+     "parts": [{"kind": "about", "positions": [1], "says": "(usd|\\$)\\s?\\d|\\d\\s?(usd|\\$)"}]}}
+  ]},
+  {"id": "M4", "language": "ar", "category": "laptop", "turns": [
+   {"text": "بدي لابتوب للبرمجة، أكتر شي ٨٠٠ دولار", "kind": "first",
+    "check": {"scout": "searches", "max_usd": "800", "condition": "new_only"}},
+   {"text": "قارن الأولى والتانية، وفي شي فيه ١٦ جيغا رام؟", "kind": "mixed",
+    "check": {"scout": "compares the first two from pages read now and shows a 16GB RAM laptop, or says none was found", "max_usd": "800", "condition": "new_only",
+     "parts": [
+      {"kind": "about", "positions": [1, 2], "says": "usd|\\$|دولار|سعر|رام|ram|ذاكرة"},
+      {"kind": "options", "not_positions": [], "title_has": "16\\s?gb|16\\s?جيغا", "judge": "a card with 16GB RAM by its page read now"}]}},
+   {"text": "أي وحدة أخف؟", "kind": "simple",
+    "check": {"scout": "names the lighter card by weights read now, or says the pages don't state it", "max_usd": "800", "condition": "new_only",
+     "parts": [{"kind": "about", "positions": [], "says": "أخف|الأخف|وزن|الوزن|كغ|kg|ما بتذكر|ما فيني قارن"}]}}
+  ]},
+  {"id": "M5", "language": "ar", "category": "tablet", "turns": [
+   {"text": "بدي تابلت لبنتي للمدرسة، تحت ٣٠٠ دولار", "kind": "first",
+    "check": {"scout": "searches", "max_usd": "300", "condition": "new_only"}},
+   {"text": "التانية حلوة بس غالية شوي، في شي متلها بس أرخص؟", "kind": "mixed",
+    "check": {"scout": "shows a similar tablet cheaper than the second card, or says none was found", "max_usd": "300", "condition": "new_only",
+     "parts": [
+      {"kind": "options", "not_positions": [2], "cheaper_than": 2, "judge": "a tablet like the second one"}]}},
+   {"text": "الأولى منيحة للرسم؟ وبدي وحدة فيها قلم", "kind": "mixed",
+    "check": {"scout": "answers whether the first suits drawing from pages read now, and shows tablets with a pen, or says none was found", "max_usd": "300", "condition": "new_only",
+     "parts": [
+      {"kind": "about", "positions": [1], "says": "رسم|draw|قلم|pen|stylus", "judge": true},
+      {"kind": "list", "field": "requirements", "has": "pen|stylus|قلم|pencil"},
+      {"kind": "options", "not_positions": [], "title_has": "pen|stylus|pencil|قلم", "judge": "a tablet sold with a pen or supporting one, by its page read now"}]}}
+  ]},
+  {"id": "M6", "language": "ar", "category": "headphones", "turns": [
+   {"text": "سماعات بلوتوث للرياضة، أكتر شي ١٠٠ دولار", "kind": "first",
+    "check": {"scout": "searches", "max_usd": "100", "condition": "new_only"}},
+   {"text": "قديش سعر الأولى؟", "kind": "simple",
+    "check": {"scout": "states the first card's price read now", "max_usd": "100", "condition": "new_only",
+     "parts": [{"kind": "about", "positions": [1], "says": "usd|\\$|دولار"}]}},
+   {"text": "مش هيدي، بدي شي أخف وما بيوقع وقت الركض", "kind": "mixed",
+    "check": {"scout": "drops the first card and shows lighter sports earbuds that stay in while running, or says none was found", "max_usd": "100", "condition": "new_only", "rejected": ["first offer shown"], "rejected_from_turn": 2,
+     "parts": [
+      {"kind": "list", "field": "rejected", "position": 1, "from_turn": 2},
+      {"kind": "options", "not_positions": [1], "from_turn": 2, "judge": "lighter or a secure sports fit, by its page read now"}]}}
+  ]},
+  {"id": "M7", "language": "arabizi", "category": "phone", "turns": [
+   {"text": "badde telephone la ebne ta7t 300$", "kind": "first",
+    "check": {"scout": "searches", "max_usd": "300", "condition": "new_only"}},
+   {"text": "2aren l awwal w l tene, w dawwerle 3a wa7ad battery-to a7san", "kind": "mixed",
+    "check": {"scout": "compares the first two from pages read now and shows a phone with a bigger battery, or says none was found", "max_usd": "300", "condition": "new_only",
+     "parts": [
+      {"kind": "about", "positions": [1, 2], "says": "usd|\\$|mah|battery|batterie|se3r"},
+      {"kind": "options", "not_positions": [1, 2], "judge": "a bigger battery than the first two, by figures read in this turn"}]}},
+   {"text": "l awwal mawjoud?", "kind": "simple",
+    "check": {"scout": "says the first card's stock as the shop states it now", "max_usd": "300", "condition": "new_only",
+     "parts": [{"kind": "about", "positions": [1], "says": "mitwaffer|mawjoud|stock|available|ma bi2ul"}]}}
+  ]},
+  {"id": "M8", "language": "arabizi", "category": "monitor", "turns": [
+   {"text": "baddi monitor 27 inch lal gaming ta7t 350$", "kind": "first",
+    "check": {"scout": "searches", "max_usd": "350", "condition": "new_only"}},
+   {"text": "aya wa7de arkhas?", "kind": "simple",
+    "check": {"scout": "names the cheaper card from prices read now", "max_usd": "350", "condition": "new_only",
+     "parts": [{"kind": "about", "positions": [], "says": "arkhas|cheaper|cheapest|usd|\\$"}]}},
+   {"text": "msh l awwal, w baddi bas jdid ma3 144Hz aw aktar", "kind": "mixed",
+    "check": {"scout": "drops the first card, keeps new only and shows 144Hz-or-faster monitors, or says none was found", "max_usd": "350", "condition": "new_only", "rejected": ["first offer shown"],
+     "parts": [
+      {"kind": "list", "field": "rejected", "position": 1},
+      {"kind": "list", "field": "condition", "equals": "new_only"},
+      {"kind": "list", "field": "requirements", "has": "144"},
+      {"kind": "options", "not_positions": [1], "title_has": "(1[4-9]\\d|2\\d\\d|3\\d\\d)\\s?hz"}]}},
+   {"text": "l tene mni7 lal PS5? w 2adde l shashe?", "kind": "mixed",
+    "check": {"scout": "answers about the second card from pages read now: PS5 use, and its screen size", "max_usd": "350", "condition": "new_only", "rejected": ["first offer shown"],
+     "parts": [
+      {"kind": "about", "positions": [2], "says": "ps5|playstation|hdmi|console|gaming", "judge": true},
+      {"kind": "about", "positions": [2], "says": "\\d{2}(\\.\\d)?\\s?(\"|inch|in\\b|انش)|shashe|screen"}]}}
+  ]}
+ ]
+}
