@@ -629,7 +629,7 @@ class OutputTests(Harness):
         self.assertEqual(self.file('pagey')['mode'], 'catch-up')
 
     def test_usage_errors(self):
-        with mock.patch('builtins.print'):
+        with mock.patch('builtins.print'), mock.patch('app.scout.catalog.shop_dir.load', return_value=[]):
             self.assertEqual(catalog_main(['refresh', '--bogus']), 2)
             self.assertEqual(catalog_main(['refresh', 'no_such_shop']), 2)
 

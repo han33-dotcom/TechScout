@@ -26,7 +26,7 @@ The data sources are passed in, so the screens and the tests choose them:
 
 | Source | Real one (what the commands use) | Setting |
 | --- | --- | --- |
-| Shop directory | `shops.load()`: the catalogue database, written to `var/shop-directory/` on the first read, or `config/` with the repository source | `TECHSCOUT_SHOPS_SOURCE` (`database` or `repo`), `TECHSCOUT_SHOPS_FILE` |
+| Shop directory | `shops.load()`: the catalogue database, written to `var/shop-directory/` on the first read, or a named folder | `TECHSCOUT_SHOPS_SOURCE` (`database` or `folder`), `TECHSCOUT_SHOPS_FILE` |
 | Catalogue store | `CatalogStore` (runs, snapshots, evaluation lock) | `TECHSCOUT_CATALOG_URL` (the read-only developer login is enough) |
 | Ledger | `LedgerReader.from_url(url, project)` | `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` |
 | GitHub | `GitHubReader()`: `gh api --method GET` with your own `gh` login | `GITHUB_REPOSITORY` (default `han33-dotcom/TechScout`); `CATALOG_HEALTH_ISSUE` or `--issue` for the alert issue (default: the open issue labelled `catalogue-health`, #318) |
@@ -172,8 +172,7 @@ purpose, so a reviewer reads the evidence before anyone's recommendation:
 
 1. `number`, `kind` (`issue` or `pull_request`), `title`, `url` (where the team decides), `opened_at`, `updated_at`.
 2. `shops[]`: every shop with an evidence record that the issue names, by host, by shop id in backticks or by
-   record path. `record` is the path in the directory's file layout (`config/shop-admission/<shop_id>.json`);
-   with the database source the record comes from `catalog.shop_admissions`. For each:
+   record path. `record` names its place in the database (`catalog.shop_admissions: <shop_id>`). For each:
    - `checks[]`: the failed checks, then the unclear ones, each with `state`, `reason` and `evidence`. The
      checks are re-derived offline with `admission.decide`; the verdict stored in the record is not trusted.
      Evidence is the quoted text and its URL (`lebanese`, `currency`, `delivery`, `own_stock`), what was
@@ -198,7 +197,7 @@ purpose, so a reviewer reads the evidence before anyone's recommendation:
    "shops": [
     {
      "shop_id": "cedar_phones", "name": "Cedar Phones", "origin": "https://cedarphones.example",
-     "record": "config/shop-admission/cedar_phones.json", "contract": 2,
+     "record": "catalog.shop_admissions: cedar_phones", "contract": 2,
      "checked_at": "2026-11-29T12:00:00+00:00",
      "checks": [
       {"check": "delivery", "state": "unclear",

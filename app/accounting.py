@@ -57,7 +57,7 @@ LIMITS = {
     'maintenance:international': (100, 10, 900_000, '1', None),
     'buyer': (40, 40, None, '1', 40),
     # Seller catalogue page reads (#324): retrieval only, never paid, no time cap.
-    # The daily cap is calculated from config/scout-shops.json (#538, ``catalogue_daily_cap``): the
+    # The daily cap is calculated from the shop directory (#538, ``catalogue_daily_cap``): the
     # fetch and call bounds here are replaced by it when a read is booked.
     'catalogue': (None, 0, None, '0', None),                  # per UTC day, nightly refreshes
     # Catch-up passes and first reads, per ISO week (#538; until then a one-time 100,000).
@@ -68,6 +68,7 @@ LIMITS = {
     # ``discovery-reads:<ISO week>``, so a nightly catalogue run that fills its day cannot starve them.
     'discovery:reads': (DISCOVERY_WEEKLY_READS, 0, None, '0', DISCOVERY_WEEKLY_READS),
 }
+FIXTURE_CATALOGUE_CAP = 100_000   # daily catalogue cap of a fixture ledger, which reads no shop directory
 KINDS = {'model', 'search', 'retrieval', 'embedding', 'work', 'worker'}
 
 # Accounting policy versions (the storage format stays version 2, see ledger_storage):
@@ -165,9 +166,21 @@ class Ledger:
         if not fixture and (storage.engine.dialect.name != 'postgresql' or clock is not None):
             raise ValueError('Operational accounting requires the central PostgreSQL database clock')
         self.storage, self.project, self.clock = storage, project, clock
-        # The daily catalogue cap (#538): calculated from config/scout-shops.json; tests may set it.
-        self.catalogue_cap = catalogue_daily_cap()
+        # Read from the directory when catalogue reads are first booked, so a buyer's search, a repair or an
+        # offline tool opens its ledger without the shop directory (#576).
+        self._catalogue_cap = FIXTURE_CATALOGUE_CAP if fixture else None
         ping_after_idle(storage.engine)
+
+    @property
+    def catalogue_cap(self) -> int:
+        """The daily catalogue cap (#538), calculated from the shop directory; tests may set it."""
+        if self._catalogue_cap is None:
+            self._catalogue_cap = catalogue_daily_cap()
+        return self._catalogue_cap
+
+    @catalogue_cap.setter
+    def catalogue_cap(self, value: int) -> None:
+        self._catalogue_cap = value
 
     @classmethod
     def configured(cls):
@@ -293,6 +306,7 @@ class Ledger:
             raise ValueError('Attempts require a positive timeout of at most 120 seconds')
         one = [1, 0, math.ceil(seconds * 1000), '0', 1]
         values = [count, 0, one[2] * count, '0', count]
+        daily_cap = self.catalogue_cap   # before the transaction: the first use may read the catalogue database
         with self._transaction(job_id=job_id, scopes=scopes) as (state, now):
             job = state['jobs'][job_id]
             if job['kind'] != 'catalogue':
@@ -311,7 +325,7 @@ class Ledger:
                 if profile == 'project':
                     cap[3] = '499'
                 if profile == 'catalogue' and cap[0] is None:
-                    cap[0] = cap[4] = self.catalogue_cap
+                    cap[0] = cap[4] = daily_cap
                 for i, bound in enumerate(cap):
                     if bound is not None and Decimal(str(used[i])) + Decimal(str(values[i])) > Decimal(str(bound)):
                         raise BudgetDenied(f'{key} exhausted: {("fetches", "paid calls", "active time", "spend", "calls")[i]}')

@@ -3,18 +3,16 @@ name: Shop directory
 # The shop directory in the catalogue database (#556, app/scout/shop_store.py). Manual and main only:
 #   setup   the migration: creates the tables, the append-only triggers on the history and, once the
 #           shop_writer login exists, its grants. Idempotent; runs with the catalogue writer login.
-#   import  copies config/scout-shops.json and config/shop-admission/ into the database (idempotent), then
-#           checks parity. Runs with the shop_writer login, a secret of the main-only "demo" environment.
-#   parity  exit 1 if the database and the repository files differ (any login that can read).
 #   status  shops per status.
-# Nothing here changes a shop while an evaluation lock is active (exit 3). Connection strings are never printed.
+# The one-time import ran on 2 Dec 2026 and the repository files are gone (#576). Nothing here changes a shop.
+# Connection strings are never printed.
 on:
   workflow_dispatch:
     inputs:
       action:
-        description: 'setup, import, parity or status'
+        description: 'setup or status'
         type: choice
-        options: [status, parity, setup, import]
+        options: [status, setup]
         default: status
 
 permissions:
@@ -26,7 +24,7 @@ concurrency:
 
 jobs:
   read:
-    if: github.ref == 'refs/heads/main' && inputs.action != 'import'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -44,26 +42,3 @@ jobs:
           set -o pipefail   # a failed command must fail the step, not only tee
           if [ -z "$TECHSCOUT_CATALOG_URL" ]; then echo "::error::TECHSCOUT_CATALOG_URL is not set"; exit 1; fi
           python -m app.scout.shop_store "$ACTION" | tee -a "$GITHUB_STEP_SUMMARY"
-
-  import:
-    if: github.ref == 'refs/heads/main' && inputs.action == 'import'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment: demo   # main only; holds TECHSCOUT_SHOPS_WRITER_URL
-    env:
-      TECHSCOUT_CATALOG_URL: ${{ secrets.TECHSCOUT_CATALOG_URL }}
-      TECHSCOUT_SHOPS_WRITER_URL: ${{ secrets.TECHSCOUT_SHOPS_WRITER_URL }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - run: python -m pip install -r requirements.txt
-      - name: Import the repository files, then check parity
-        run: |
-          set -o pipefail
-          if [ -z "$TECHSCOUT_SHOPS_WRITER_URL" ]; then
-            echo "::error::TECHSCOUT_SHOPS_WRITER_URL (a secret of the demo environment) is not set"; exit 1
-          fi
-          python -m app.scout.shop_store import --commit "$GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"

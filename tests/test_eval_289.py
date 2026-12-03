@@ -20,6 +20,7 @@ import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from unittest import mock
 
 from eval import lock_289 as lk
 from eval import run_289 as rn
@@ -154,10 +155,17 @@ def make_root(tmp: Path) -> Path:
     return tmp
 
 
+def use_directory(case, root: Path) -> None:
+    """The database directory as written for this process: the synthetic one under ``root`` (no database)."""
+    from app.scout import shops
+    case.enterContext(mock.patch.object(shops, 'ensure_current', return_value=root / 'config'))
+
+
 class TempRoot(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = make_root(Path(self._tmp.name))
+        use_directory(self, self.root)
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -369,6 +377,7 @@ class RunnerTests(TempRoot):
         path = self.root / lk.LOCK_PATH
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(lock), encoding='utf-8')
+        shutil.copyfile(self.root / lk.REGISTRY, self.root / lk.SHOPS_SNAPSHOT)   # exported with the lock
 
     def args(self, **kw):
         base = dict(models=['sol62'], designs=['A', 'C'], smoke=False, requests=None, ids=None, out=None, gap=0)
@@ -397,7 +406,7 @@ class RunnerTests(TempRoot):
         self.commit(self.lock())
         with self.assertRaises(rn.RunError):
             self.run_cmd(FakeCli(status=3), git=FakeGit('b' * 40, changed=['app/scout/agent.py']))
-        (self.root / lk.REGISTRY).write_text('{"shops": []}', encoding='utf-8')
+        (self.root / lk.SHOPS_SNAPSHOT).write_text('{"shops": []}', encoding='utf-8')
         with self.assertRaises(rn.RunError):
             self.run_cmd(FakeCli(status=3))
 

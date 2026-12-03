@@ -1,20 +1,20 @@
 """The scout's directory of Lebanese shops and how to read each one.
 
-``config/scout-shops.json`` lists shops with their origin, platform and provenance (where
+The directory lists shops with their origin, platform and provenance (where
 we first learned of the shop). Provenance matters for honest evaluation: a shop that is
 known only from the frozen evaluation references must not be added, or the held-out
 score would be contaminated. ``detect`` fills in the platform from public endpoints.
 
 Run ``python -m app.scout.shops detect https://shop.example ...`` to check new shops.
 
-Where the directory comes from (#556): ``TECHSCOUT_SHOPS_SOURCE`` (default ``DEFAULT_SOURCE``) is ``repo``,
-the files under ``config/``, or ``database``, the catalogue database's ``catalog.shops``. In database mode
-the first read in a process writes the database's directory, evidence and blocked list in the same layout
-under ``TECHSCOUT_SHOPS_DIR`` (default ``var/shop-directory``; ``app.scout.shop_store.materialize``), so
-every reader keeps reading files. A missing or unreachable database is an error, never a quiet fallback to
-the repository files. ``TECHSCOUT_SHOPS_FILE`` pins ``load()`` to one exact directory file: an evaluation
-run reads the directory exported with its lock (``eval/lock_289.py``), never the live database. Tests pass
-synthetic files by path and need no database.
+Where the directory comes from (#556, #576; the repository holds no shop list): ``TECHSCOUT_SHOPS_SOURCE``
+is ``database`` (the default), the catalogue database's ``catalog.shops``. The first read in a process writes
+the database's directory, evidence and blocked list as files under ``TECHSCOUT_SHOPS_DIR`` (default
+``var/shop-directory``; ``app.scout.shop_store.materialize``), and every reader reads those files. A missing
+or unreachable database is an error, never a quiet fallback. ``folder`` reads ``TECHSCOUT_SHOPS_DIR`` as it
+is, without a database: a synthetic directory for tests and local runs; the folder must be named.
+``TECHSCOUT_SHOPS_FILE`` pins ``load()`` (and the daily catalogue cap) to one exact directory file: an
+evaluation run reads the directory exported with its lock (``eval/lock_289.py``), never the live database.
 """
 from __future__ import annotations
 
@@ -30,10 +30,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE_ENV = 'TECHSCOUT_SHOPS_SOURCE'
 DIR_ENV = 'TECHSCOUT_SHOPS_DIR'
 FILE_ENV = 'TECHSCOUT_SHOPS_FILE'   # an exact directory file, e.g. the one exported with an evaluation lock
-SOURCES = ('repo', 'database')
-# #556: the workflows and the Docker image set TECHSCOUT_SHOPS_SOURCE=database; tests and local runs without
-# it read config/ until those files are deleted (stage E, #576).
-DEFAULT_SOURCE = 'repo'
+SOURCES = ('database', 'folder')
+DEFAULT_SOURCE = 'database'
 PLATFORMS = ('shopify', 'woocommerce', 'merchant_feed', 'html', 'blocked', 'unknown')
 
 
@@ -46,18 +44,18 @@ def source(environ=os.environ) -> str:
 
 def directory_dir(environ=os.environ) -> Path:
     """The folder that holds ``scout-shops.json`` and ``shop-admission/`` for this process."""
-    if source(environ) == 'repo':
-        return ROOT / 'config'
-    return Path(environ.get(DIR_ENV) or ROOT / 'var' / 'shop-directory')
+    named = environ.get(DIR_ENV)
+    if source(environ) == 'folder' and not named:
+        raise ValueError(f'{SOURCE_ENV}=folder needs {DIR_ENV}')
+    return Path(named or ROOT / 'var' / 'shop-directory')
 
 
-DEFAULT_PATH = directory_dir() / 'scout-shops.json'
 _materialized: Path | None = None
 
 
 def ensure_current(*, force: bool = False, environ=os.environ) -> Path:
     """The directory folder, written from the database first in database mode (once per process, or again
-    with ``force``). In repo mode nothing is read or written."""
+    with ``force``). A ``folder`` source is read as it is."""
     global _materialized
     folder = directory_dir(environ)
     if source(environ) == 'database' and (force or _materialized != folder):
@@ -69,6 +67,12 @@ def ensure_current(*, force: bool = False, environ=os.environ) -> Path:
             store.engine.dispose()
         _materialized = folder
     return folder
+
+
+def directory_file(environ=os.environ) -> Path:
+    """The directory file this process reads: the pinned one, or this source's current one."""
+    pinned = environ.get(FILE_ENV)
+    return Path(pinned) if pinned else ensure_current(environ=environ) / 'scout-shops.json'
 
 
 @dataclass
@@ -87,8 +91,8 @@ class Shop:
     notes: str = ''
     enabled: bool = True
     # A shop admitted by the contract (#310) starts on trial: its catalogue is read, but buyers' searches
-    # skip it and the evaluation lock does not count it as live, until its first full read passes and a PR
-    # sets this to false (no spot-check: buyer-facing claims are re-read live at search time).
+    # skip it and the evaluation lock does not count it as live, until its first full read passes and the
+    # reading queue takes it live (no spot-check: buyer-facing claims are re-read live at search time).
     trial: bool = False
     # False: the nightly catalogue refresh skips the shop entirely (no request, no ledger booking, no health
     # alert); its last published rows carry over with their own read time, and buyer search still asks it live
@@ -127,8 +131,7 @@ def check(shop: Shop) -> None:
 def load(path: Path | str | None = None) -> list[Shop]:
     """The directory: from ``path``, or this process's source (see the module docstring)."""
     if path is None:
-        pinned = os.environ.get(FILE_ENV)
-        path = Path(pinned) if pinned else ensure_current() / 'scout-shops.json'
+        path = directory_file()
     raw = json.loads(Path(path).read_text(encoding='utf-8'))
     shops = [from_row(row) for row in raw['shops']]
     seen = set()
