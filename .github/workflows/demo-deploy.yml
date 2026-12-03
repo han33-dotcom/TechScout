@@ -5,6 +5,8 @@ name: Deploy demo
 # - Automatic only after CI passes on a push to main that changes what the demo runs.
 # - A file ops/aws-demo/FROZEN on main stops automatic deploys (presentation, grading, evaluation lock);
 #   manual runs still go, so a fix or rollback is always possible.
+# - A release waits (up to 15 minutes) while someone is watching a search on the page, then fails rather
+#   than interrupt it (#609); the manual run's `force` box restarts anyway.
 # - Manual run ("Run workflow"): deploys main, or rolls back to an earlier image with image_tag.
 # - AWS access is a short-lived OIDC token for the role below, trusted only for this repository's
 #   `demo` environment. No AWS keys are stored in GitHub. The role can push the demo image and run the
@@ -21,6 +23,11 @@ on:
         description: 'Roll back to this earlier image tag (a short commit id); leave empty to deploy main'
         required: false
         default: ''
+      force:
+        description: 'Restart even while someone is watching a search on the page (a broken page, a rollback)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -82,13 +89,14 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         env:
           IMAGE_TAG: ${{ inputs.image_tag }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
         run: |
           if [ -n "$IMAGE_TAG" ]; then
             case "$IMAGE_TAG" in *[!a-zA-Z0-9._-]*) echo "bad image_tag" >&2; exit 1;; esac
             account=$(aws sts get-caller-identity --query Account --output text)
-            python3 ops/aws-demo/deploy.py release --image "$account.dkr.ecr.$AWS_REGION.amazonaws.com/techscout-demo:$IMAGE_TAG"
+            python3 ops/aws-demo/deploy.py release $FORCE --image "$account.dkr.ecr.$AWS_REGION.amazonaws.com/techscout-demo:$IMAGE_TAG"
           else
-            python3 ops/aws-demo/deploy.py release --image "$(cat var/.last-image)"
+            python3 ops/aws-demo/deploy.py release $FORCE --image "$(cat var/.last-image)"
           fi
 
       - name: Check the live page
