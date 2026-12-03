@@ -558,7 +558,7 @@ function progressBox(w){const box=el('div'),events=(((chat&&chat.progress)||{}).
  if(found.size){const g=el('div','cards');for(const e of found.values()){const r=((chat&&chat.offers)||{})[e.offer]||{},o=e.card||r.offer,at=e.read_at||r.read_at;if(o)g.appendChild(offerCard(e.offer,{number:e.number||r.number,state:'current',offer:o,read_at:at},{read_at:at},w,true))}if(g.childElementCount)box.appendChild(g)}
  return box}
 // Scout's reply is plain text: the marks of a bold phrase (**like this**) are not drawn, the words stay (#665).
-function plainText(t){return typeof t==='string'?t.replace(/\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*/g,'$1'):t}
+function plainText(t){return typeof t==='string'?t.replace(/\*\*([^\s*](?:[^*\n]*[^\s*])?)\*\*/g,'$1'):t}
 function messageLines(m,w){if(Array.isArray(m.lines))return m.lines;const cards=(m.offers||[]).length;
  let t=(m.text||'').split('\n');
  // A refine lists the cards again as numbered lines: the ones with a card below go; answers and gone offers stay.
