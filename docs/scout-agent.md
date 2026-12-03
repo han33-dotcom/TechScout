@@ -46,6 +46,30 @@ Keep that order when adding content. The route caches prompt prefixes only at me
 message nothing past the system prompt is reused between calls today; see
 [acceptance/scout/caching-412](../acceptance/scout/caching-412/README.md).
 
+**Appended messages** (#412, off by default): with `TECHSCOUT_SCOUT_MESSAGES=append` (`RunConfig.append_messages`) the
+first call's user message stays exactly as it was sent and each later call adds one user message holding the new turn
+and that call's `now`, so a call's whole request is the start of the next one and the route can read it from its
+cache. Rules that keep it so:
+- Earlier messages are never edited. Each keeps the `now` block it was sent with; the newest `now` is the last one.
+- Only a completed call's message is kept. A retry rebuilds the last message.
+- The short answer call after a timeout is always one message.
+
+One thing still edits earlier messages: `_shrink`. When a run reaches its size allowance it shortens old turns, oldest
+first, in up to three steps each. A shortened turn's message changes, so the calls after it reuse the cache only up to
+the message before it. Long runs therefore save less than short ones. `_shrink` was left as it is: changing what it
+shortens would change what the model is shown.
+
+The words sent are the same either way, and the first call of a run is identical to the byte. A run sent this way
+says so in its record (`messages: "append"`, and `model_calls[].messages` with each call's number of user messages);
+a run with one message has neither key. It covers every run of the loop, including the searches and multi-step runs
+of a conversation. Unset the variable to go back: nothing else changes.
+
+Measured on the development requests on 3 Dec (each request both ways, twice, 32 runs): 44.3% less settled spend
+with the same number of model calls, 65.0% of later calls' input read from the cache against 18.8%, the same status in
+15 of 16 pairs and no fallback or timeout either way. It is switched on for the hosted page
+([hosted demo](hosted-demo.md#appended-messages-switch-and-roll-back)) and off everywhere else. Figures, method and
+what was not measured: the follow-up section of the same write-up.
+
 **The tools** (`app/scout/tools.py`) are free direct reads:
 
 | Tool | What it does |

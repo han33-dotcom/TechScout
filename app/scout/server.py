@@ -35,7 +35,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provider
-from app.scout.agent import RunConfig, ScoutAgent
+from app.scout.agent import RunConfig, ScoutAgent, append_messages
 from app.scout.catalog import ShopSearch
 from app.scout.conversation_api import switched_on
 from app.scout.login import Gate
@@ -161,7 +161,9 @@ def build_runner(design: str, providers: dict, *, budget_factory=ledger_budget, 
     if design == 'C':
         return ScoutPipeline(providers['planner'], providers['verifier'], orchestrator='llm',
                              budget_factory=team_budget_factory, **shared)
-    agent = ScoutAgent(providers['loop'], budget_factory=budget_factory, config=RunConfig(), **shared)
+    # TECHSCOUT_SCOUT_MESSAGES=append sends the run state as appended messages (#412); otherwise one message.
+    agent = ScoutAgent(providers['loop'], budget_factory=budget_factory,
+                       config=RunConfig(append_messages=append_messages(os.environ)), **shared)
     agent.data_bytes = data_allowance(providers['loop'])
     return agent
 

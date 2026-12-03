@@ -48,6 +48,18 @@ PROMPT_VERSION = 'scout-6'   # scout-5 (#368): buyer links; scout-6 (#412): user
 CLAIMS_WARNING = 'The model summary made claims the checked offers do not support: '
 MAX_DATA_BYTES = 88_000
 
+# How the run state reaches the model (#412). The default is one user message, rewritten on every call. 'append'
+# keeps each message exactly as it was sent and adds one per call with the new turn, so the provider can read the
+# earlier ones from its prompt cache (it matches a cached prompt only up to the end of a whole message). The words
+# sent are the same either way. Set by TECHSCOUT_SCOUT_MESSAGES; any other value keeps the one message.
+MESSAGES_ENV = 'TECHSCOUT_SCOUT_MESSAGES'
+PART_BYTES = 200   # what one more user message adds to a request: its "turns" and "now" keys and its own framing
+
+
+def append_messages(environ) -> bool:
+    """Whether the environment asks for appended messages: only the exact value 'append' does."""
+    return str(environ.get(MESSAGES_ENV, '') or '').strip().lower() == 'append'
+
 
 class ToolCall(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -222,6 +234,7 @@ class RunConfig:
     max_call_seconds: float = 45         # the longest limit one call may have
     margin_s: float = 3.0                # kept free before a window closes (ledger writes, clock skew)
     recovery_effort: str = 'low'         # reasoning effort of the short answer call after a timeout
+    append_messages: bool = False        # add a user message per call instead of rewriting one (#412)
 
     @property
     def research_window_s(self) -> float:
@@ -269,6 +282,7 @@ class RunResult:
     scope: dict | None = None     # the scope gate's decision on the request (#515)
     buyer_links: list[dict] = field(default_factory=list)            # links to sellers outside the directory (#368)
     directory_candidates: list[str] = field(default_factory=list)    # their hosts, for the admission check (#368)
+    messages: str | None = None   # 'append' when the run state went as appended messages (#412); None: one message
 
     def public(self) -> dict:
         return dict(run_id=self.run_id, request=self.request, status=self.status, message=self.message,
@@ -278,7 +292,10 @@ class RunResult:
                     fallback=self.fallback, warnings=self.warnings, prompt_version=PROMPT_VERSION,
                     observations=self.observations, searches=self.searches, catalog=self.catalog,
                     scope=self.scope, buyer_links=self.buyer_links,
-                    directory_candidates=self.directory_candidates)
+                    directory_candidates=self.directory_candidates,
+                    # Named only when on, so a record made with one message is unchanged. The prompt version is
+                    # the same for both: the words do not differ, only how they are split into messages.
+                    **({'messages': self.messages} if self.messages else {}))
 
 
 class ScoutAgent:
@@ -353,13 +370,20 @@ class ScoutAgent:
 
         timed = _accepts(self.provider.generate, 'timeout_seconds')
         recovery = dict(used=False)
+        # Appended messages (#412), only when the configuration asks and the provider can send them. sent_now holds
+        # the "now" block of every completed call, exactly as sent: with it, message_parts rebuilds the earlier
+        # messages unchanged on each call.
+        appended = self.config.append_messages and _accepts(self.provider.generate, 'parts')
+        sent_now: list[dict] = []
 
-        def generate(body, limit, effort=None):
+        def generate(body, limit, effort=None, parts=None):
             if budget is not None and hasattr(budget, 'seconds'):
                 budget.seconds = limit   # the ledger hold lasts exactly as long as the call may
             extra = dict(timeout_seconds=limit) if timed else {}
             if effort and timed:
                 extra['effort'] = effort
+            if parts is not None:
+                extra['parts'] = parts
             prompt = self.prompt + CONVERSATION_NOTE if conversation is not None else self.prompt
             if conversation is not None and conversation.get('steps') is True:
                 prompt += STEPS_NOTE
@@ -373,18 +397,23 @@ class ScoutAgent:
                 limit = self.config.call_limit(elapsed(), must_finish)
                 if limit is None:
                     return None
-                body = dict(step_data, now=dict(turn=len(turns) + 1, elapsed_s=round(elapsed(), 1),
-                                                turns_left=self.config.max_turns - len(turns) - 1,
-                                                must_finish_now=must_finish))
+                now = dict(turn=len(turns) + 1, elapsed_s=round(elapsed(), 1),
+                           turns_left=self.config.max_turns - len(turns) - 1, must_finish_now=must_finish)
+                body = dict(step_data, now=now)
+                parts = message_parts(step_data, sent_now, now) if appended else None
                 t0 = self.clock()
-                result = generate(body, limit)
+                result = generate(body, limit, parts=parts)
                 model_calls.append(dict(turn=len(turns) + 1, attempt=attempt, status=result.status,
                                         ms=round((self.clock() - t0) * 1000), usage=_usage(result.usage),
-                                        must_finish=must_finish, limit_s=limit))
+                                        must_finish=must_finish, limit_s=limit,
+                                        **({'messages': len(parts)} if parts is not None else {})))
                 if result.status == 'completed' and result.value is not None:
+                    # Only a completed call's message stays in the history. A failed call's message is rebuilt
+                    # with a fresh "now" on the retry, so the messages before it still match the cache.
+                    sent_now.append(now)
                     return result.value
                 if result.status == 'input_too_large':
-                    _shrink(step_data, int(self.data_bytes * 0.7))  # trim harder, then retry once
+                    _shrink(step_data, int(self.data_bytes * 0.7) - part_bytes())  # trim harder, then retry once
                     continue
                 if result.status in ('budget_denied', 'cancelled'):
                     return None
@@ -392,10 +421,15 @@ class ScoutAgent:
                     return recover(step_data)   # an identical retry would need the same time again (#519)
             return None
 
+        def part_bytes():
+            """Bytes to keep free for the extra user messages of the next call (none with one message)."""
+            return PART_BYTES * len(sent_now) if appended else 0
+
         def recover(step_data):
             """After a timed-out call with products already opened: one call that must write the answer, from a
             trimmed copy of the observations, at lower effort and with a shorter answer. It takes the place of
-            the identical retry, so the number of attempts and the spend bound are unchanged."""
+            the identical retry, so the number of attempts and the spend bound are unchanged. It is always one
+            user message: its trimmed copy and lower effort match nothing in the cache, and no call follows it."""
             recovery['used'] = True
             limit = self.config.call_limit(elapsed(), True)
             if limit is None:
@@ -446,7 +480,7 @@ class ScoutAgent:
             # failed read was, which the tool-call timings alone do not.
             turns.append(dict(entry, calls=[call_record(r) for r in results]))
             data['turns'].append(dict(turn=turn + 1, notes=step.notes, results=results))
-            _shrink(data, self.data_bytes)
+            _shrink(data, self.data_bytes - part_bytes())
             if self.on_reads is not None:
                 try:
                     self.on_reads(evidence, shops)
@@ -525,7 +559,8 @@ class ScoutAgent:
                          self.web.requests, round(elapsed(), 1), spend, fallback, warnings,
                          observations=snapshot(evidence, final), searches=list(tools.searches),
                          catalog=catalog_record(self.search), scope=gate.public(), buyer_links=link_rows,
-                         directory_candidates=directory_candidates(link_rows))
+                         directory_candidates=directory_candidates(link_rows),
+                         messages='append' if appended else None)
 
 
 SLOW_NOTE = ('Not asked again in this run: these shops did not answer an earlier search in time. Name one in '
@@ -698,6 +733,30 @@ def _final_phase(job):
 def payload_size(data: dict) -> int:
     """Bytes of the user message exactly as the OpenRouter adapter serializes it."""
     return len(json.dumps(data, ensure_ascii=False, allow_nan=False).encode('utf-8'))
+
+
+def message_parts(data: dict, sent_now: list[dict], now: dict) -> list[dict]:
+    """The run state as a list of user messages that only grows (#412, RunConfig.append_messages).
+
+    The first message is the whole first call's message: the fixed keys, the request, no turns yet and that call's
+    "now". Each later message carries one turn's results and the "now" of the call it was first sent with.
+    ``sent_now`` is the "now" of each completed call, as sent, and ``now`` is this call's. Read in order, the
+    messages hold exactly what the single message holds, plus the earlier "now" blocks; the newest "now" is the
+    last one.
+
+    The messages are rebuilt from ``data`` on every call, so a turn that ``_shrink`` shortened is sent shortened.
+    That changes its message, and the calls after it can reuse the cache only up to the message before it.
+    ``_shrink`` shortens a turn in up to three steps, oldest turns first, so in a run that reaches the size
+    allowance several calls can each find an earlier message changed. A turn that is not shortened again stays
+    the same. A completed call that added no turn (it had to finish and did not) is followed by a message with
+    no turn and a new "now"."""
+    turns = data['turns']
+    blocks = sent_now + [now]
+    parts = [dict(data, turns=[], now=blocks[0])]
+    for i, block in enumerate(blocks[1:]):
+        last = i == len(blocks) - 2
+        parts.append(dict(turns=turns[i:] if last else turns[i:i + 1], now=block))
+    return parts
 
 
 def _trim(value, *, text: int, items: int):
