@@ -81,7 +81,7 @@ flowchart LR
 
 | Component | Code | Owns | Does not own |
 | --- | --- | --- | --- |
-| Demo server | `app/scout/server.py` | The local page and its JSON API: one search at a time, the conversation turns, the clarifying-question round trip, refusing answers that need the question to make sense, same-origin and Host checks, saving each finished run to `var/scout-runs/` | Any judgement about offers. It shows what the runner returns. |
+| Demo server | `app/scout/server.py` | The local page and its JSON API: one search at a time on `/api/runs`, the clarifying-question round trip, refusing answers that need the question to make sense, same-origin and Host checks, saving each finished run to `var/scout-runs/`. With `TECHSCOUT_CONVERSATION=on` it also mounts the conversation API with the real turns, the same search runner, catalogue and ledger, and serves the chat page ([below](#conversation-search)). | Any judgement about offers. It shows what the runner returns. |
 | Design A, tool loop | `app/scout/agent.py` (`ScoutAgent`) | One model that reads the buyer's words and, each turn, calls up to six tools in parallel or finishes with proposed offers. Turn and time limits (research by 62 s, final call by 92 s). One retry per failed call, then a deterministic fallback answer. | Prices, stock, condition or any fact shown as checked. |
 | Design C, team | `app/scout/pipeline.py` (`ScoutPipeline`, `orchestrator='llm'`) | An orchestrator agent that plans, delegates to a search agent (queries, then which leads to verify) and to verifier agents (each judges a few listings in parallel), reviews their result and writes the answer. | The same as A: it shares the tools, the evidence store and the checker. |
 | Tools | `app/scout/tools.py` | `search`, `open`, `read`, `shop_info`. Each read becomes an observation. A host outside the directory is refused (`OUT_OF_DIRECTORY`), except the one page of a buyer's own link. | Ranking decisions about which offer is best. |
@@ -116,6 +116,7 @@ flowchart LR
 | `.env` | `OPENROUTER_API_KEY` | Each developer | No |
 | `var/scout-catalog/` | Shop snapshots and `_snapshot.json` (which run each came from) | `catalog refresh` or `catalog_store fetch` | No |
 | `var/scout-runs/` | One JSON record per demo or CLI run | The demo server and `python -m app.scout` | No |
+| `var/scout-conversations/` | One JSON file per conversation (deleted after 30 untouched days) and `day-spend.json`, the page's spend for the UTC day | The conversation API, when it is switched on | No |
 | `ops/catalog-timer/wrangler.toml` | The timer's name, crons and repository | The team; deployed with `wrangler deploy` | Yes |
 
 ### Environment variables
@@ -132,6 +133,9 @@ flowchart LR
 | `TECHSCOUT_UCP_PROFILE_URL` | `app/scout/storefronts.py` | Optional | The jsDelivr address of `config/ucp-agent-profile.json`. |
 | `TECHSCOUT_DEMO_BIND`, `PORT`, `TECHSCOUT_DEMO_ORIGIN`, `TECHSCOUT_DEMO_PASSCODE` | `app/scout/server.py` (`settings`) | `ops/aws-demo/server-deploy.sh` and Parameter Store for the [hosted demo](hosted-demo.md) | `127.0.0.1:8010`, no passcode. Off loopback the server refuses to start without an origin and a passcode of 12+ characters. |
 | `TECHSCOUT_INFERENCE_JSON` (demo) | `app/scout/server.py` (`write_inference`) | Parameter Store secret for the hosted demo | `var/inference.json` or `TECHSCOUT_INFERENCE_CONFIG` is used. |
+| `TECHSCOUT_CONVERSATION` | `app/scout/conversation_api.py` (`switched_on`), `app/scout/page.py` | `on` to switch conversation search on; for the hosted demo, `ops/aws-demo/server-deploy.sh` once [#593](https://github.com/han33-dotcom/TechScout/issues/593) merges ([hosted demo](hosted-demo.md#conversation-search-switch-and-roll-back)) | Off: no conversation routes (404) and the single-search page. Only the exact value `on` switches it on. |
+| `TECHSCOUT_CONVERSATION_TURNS` | `app/scout/conversation_turn.py` (`turn_mode`) | Optional | `table`, the one-step table. `run` adds re-checking spare offers before a search; `steps` is the multi-step run. Any other value is `table`. |
+| `TECHSCOUT_CONVERSATIONS_DIR` | `app/scout/conversation_store.py` | Optional | `var/scout-conversations/`. |
 | `TECHSCOUT_ADMIN_LOGINS`, `TECHSCOUT_GITHUB_APP_CLIENT_ID`, `TECHSCOUT_GITHUB_APP_CLIENT_SECRET` | `app/scout/admin.py` (`admin_settings`) | Parameter Store secrets for the hosted demo; your environment locally | No `/admin` (404). Only some of them: the server refuses to start. |
 | `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `CATALOG_HEALTH_ISSUE` | `app/scout/catalog_health.py`, repair agent | GitHub Actions; `CATALOG_HEALTH_ISSUE` is a repository variable | Alerts are printed, not posted. |
 | `CATALOG_REPAIR_ENABLED` | `catalog-repair.yml` | Repository variable | The repair agent runs only when dispatched by hand. |
@@ -144,16 +148,84 @@ models and SQLite fixtures; CI adds a disposable Postgres (`TEST_DATABASE_URL`).
 
 | Dependency | Used for | When it is down or refuses |
 | --- | --- | --- |
-| **OpenRouter** | Every model call: the loop (A), the team's roles (C), the repair agent | A failed call is retried once. In A, a call that times out after products were opened is instead followed by one short recovery call that must write the answer (#519). If the model still cannot finish, `fallback_final` lists the products read in this run as unreviewed alternatives, never as exact or best, with the warning "The model did not finish". A call that would start after 62 s (research) or 92 s (final) is not sent. In A, each call may take the time left in its ledger window (90 s research, 120 s final, less 3 s), between 25 and 45 s. |
-| **Neon: shared ledger** | Reserving and settling model calls and catalogue page reads | Fail-closed. A buyer search cannot open its job and the demo page shows "The search could not run (BudgetDenied). Check the worker setup." (or the database error's type name) The Catalogue workflow stops before reading any shop. Outstanding reservations are kept and settled after recovery. |
+| **OpenRouter** | Every model call: the loop (A), the team's roles (C), the repair agent | A failed call is retried once. In A, a call that times out after products were opened is instead followed by one short recovery call that must write the answer (#519). If the model still cannot finish, `fallback_final` lists the products read in this run as unreviewed alternatives, never as exact or best, with the warning "The model did not finish". A call that would start after 62 s (research) or 92 s (final) is not sent. In A, each call may take the time left in its ledger window (90 s research, 120 s final, less 3 s), between 25 and 45 s. In a conversation, a reader call that fails twice leaves the list unchanged and the buyer reads "I couldn't read that just now. Try again." (on a first message the search still runs on the exact words, as today). |
+| **Neon: shared ledger** | Reserving and settling model calls and catalogue page reads | Fail-closed. A buyer search cannot open its job and the demo page shows "The search could not run (BudgetDenied). Check the worker setup." (or the database error's type name) The Catalogue workflow stops before reading any shop. Outstanding reservations are kept and settled after recovery. A conversation turn that cannot reach the ledger fails with a plain notice; its reservation counts against the conversation's money as uncertain, never as zero. |
 | **Neon: catalogue store** | Fetching the latest snapshots at run start; publishing the nightly run | A buyer run goes on with the local `var/scout-catalog/` files. A shop whose file is over 36 h old, or missing, is asked live, and the answer says so ("Searched live: no fresh catalogue for X"). A pinned evaluation run (`--catalog-run`) stops instead, so an evaluation never runs on another catalogue. A failed publish leaves the previous snapshots in place. |
 | **Lebanese shops** | Search, product reads, policy pages, the nightly catalogue | A shop that times out or answers 5xx is reported in that search's `failed_shops`; the others still answer. A 429 is retried once after the shop's `Retry-After` (at most 8 s), then the shop is slowed for the run. A robots.txt answered with 429 or 5xx blocks the host as `RATE_LIMITED`, not as a refusal. A bot challenge or three 403s stop the shop as `blocked`; challenges are never bypassed. In the nightly run a failed shop keeps its last snapshot, marked not fresh, and raises a `read_status` alert. |
 | **Cloudflare (timer)** | Starting the nightly run, the reading queue and weekly discovery on time | GitHub's own crons are the backup; each skips when the timer's run did the work. The nightly backup is at 01:47 UTC. The 04:15 UTC watchdog raises `run_deadline` if no automatic run finished by 06:00 Beirut. |
 | **GitHub** | Actions for the nightly run, health alerts and the repair agent; the jsDelivr mirror of the UCP profile | No refresh runs, so snapshots age. After 36 h buyer searches ask shops live, which is slower and more often rate-limited, but still answers. No alerts or repair PRs are posted. The UCP agent profile is served from jsDelivr's mirror of this repository, not from GitHub directly. Buyer searches on a laptop do not need GitHub. |
 
+## Conversation search
+
+Built and merged, behind `TECHSCOUT_CONVERSATION` (off on the hosted demo until
+[#593](https://github.com/han33-dotcom/TechScout/issues/593)). The buyer talks to Scout: it asks, shows options and
+refines them from the buyer's reactions. Design: [conversation design](conversation-design.md) (approved 2 Dec, with
+its revision table). What it does per turn is in [scout-agent.md](scout-agent.md#what-code-still-enforces); the API in
+[scout-demo-api.md](scout-demo-api.md#conversation-api-behind-techscout_conversation).
+
+One buyer message (or click) is one turn. Code guards the buyer's list; the model only proposes. A turn that shows
+offers reads their pages again in that turn, so a conversation remembers what the buyer said, never what was true.
+
+```mermaid
+flowchart LR
+    page([Chat page<br/>app/scout/page.py])
+    subgraph api["Conversation API (app/scout/conversation_api.py)"]
+        accept["Accept a turn<br/>key, version, limits, queue,<br/>USD 0.30 reserved"]
+        quick["Quick lane (2)<br/>prepare"]
+        searchlane["Search lane (1)<br/>run"]
+        events["Events in memory<br/>progress, offer, drop"]
+    end
+    store[("var/scout-conversations/<br/>one file per conversation,<br/>day-spend.json")]
+    subgraph turns["Turns (app/scout/conversation_turn.py, ScoutTurns)"]
+        reader["Reader<br/>conversation_reader.py<br/>one model call"]
+        brief["The list, guarded by code<br/>conversation.py, conversation_words.py"]
+        rows["Decision table<br/>scope, question, click, refine,<br/>answer, choose, search"]
+        recheck["Re-check shown cards<br/>conversation_recheck.py"]
+        answer["Code-written answers<br/>conversation_answer.py"]
+        undo["Undo records<br/>conversation_undo.py"]
+        steps["Multi-step run (steps mode)<br/>conversation_steps.py"]
+        cards["Cards as checked<br/>conversation_cards.py"]
+    end
+    agent["Scout search<br/>ScoutAgent, check_offers"]
+    tools["Tools.open, SafeWeb<br/>directory, robots, caps"]
+    ledger[("Shared ledger")]
+
+    page -- "POST, GET ?after=n<br/>X-Conversation-Key" --> accept
+    accept --> store
+    accept --> quick --> reader --> brief --> rows
+    rows --> recheck --> tools
+    rows --> answer
+    rows --> undo
+    rows -- "search" --> searchlane --> agent --> tools
+    searchlane -. "steps mode" .-> steps --> agent
+    agent -- "checked offers" --> cards --> events
+    recheck --> events
+    events --> page
+    reader & agent -- "reserve, settle" --> ledger
+    quick & searchlane -- "turn end, version check" --> store
+```
+
+| Component | Code | Owns | Does not own |
+| --- | --- | --- | --- |
+| The list ("brief") | `app/scout/conversation.py`, `conversation_words.py` | What the buyer asked for across turns, each field with the turn and the buyer's quote that set it. A change counts only with a quote from this message. Stricter changes apply at once; every loosening (a higher or no maximum, used items, an offer back, a dropped need, a wider model) is asked with one tap and applied only by a yes. | Deciding what a message means: that is the reader's proposal. |
+| Reader | `app/scout/conversation_reader.py` | One strict model call per typed message (low effort, 20 s, one retry on a transient fault): intent, cards referred to, proposed changes with quotes, at most one question. It sees the list without quotes, at most 12 cards and the last 6 messages, never page text. | Any fact about a product, and any change by itself. |
+| Turns | `app/scout/conversation_turn.py` (`ScoutTurns`) | The decision table: a scope reply, code's question, a fixed reply to a click, a choice or thanks, a refine of checked cards, an answer about shown cards, otherwise a search with the list. Every reply is code-written except a search's summary, which passes the same claim checks as a single search. Rejected offers are left out by id, by brand or model words and by listing page. | The first search: it is today's evaluated search on the exact words. |
+| Re-check | `app/scout/conversation_recheck.py` | Reading a shown card again before it is shown, compared or confirmed: up to 3 pages, 10 s, 12 shop requests, through `Tools.open`; bound to the same listing and variant; `check_offers` with the list. No model call. | Showing an earlier reading as current. |
+| Answers and undo | `app/scout/conversation_answer.py`, `conversation_undo.py` | Answers about shown cards from pages read in that turn, as fixed sentences filled with figures from the page; an undo for every change the list took, itself confirmed when it would loosen. | Free-text claims: no model writes these answers. |
+| Cards and the multi-step run | `app/scout/conversation_cards.py`, `conversation_steps.py` | Sending each card as soon as the checker passes it, and a `drop` event when a later step of the same run drops it. With `TECHSCOUT_CONVERSATION_TURNS=steps`, one tool-loop run per message that may re-check, compare, search or ask (code writes the question). | Changing the first search: cards come after its final check. |
+| Store and API | `app/scout/conversation_store.py`, `conversation_api.py` | Saving conversations atomically with a version check and a hashed write key; restart recovery; 30-day purge; the limits, the money reservations, the two lanes, Stop and the events. | Calling a model or a shop: the turn runner does. |
+| Chat page | `app/scout/page.py` ([#590](https://github.com/han33-dotcom/TechScout/issues/590)) | The chat when the switch is on: numbered cards inside the turn that showed them, Yes/No and "Just show me options", Undo, progress with Stop. The browser keeps each conversation's write key; all text is drawn as text. | Chips, a "Got it" line and Like, Not this one or Choose buttons (removed, decision of 2 Dec). |
+
+**What is evaluated.** The first search is unchanged, so its evaluated results still hold for that search. The
+conversation itself is measured only on development material: the reader on the 60 visible test messages, and six live
+development conversations. The sealed reader half and the paid gate ([#591](https://github.com/han33-dotcom/TechScout/issues/591))
+have not run, and `steps` mode has no development conversation. Details:
+[scout-agent.md](scout-agent.md#conversation-search-what-was-and-was-not-evaluated).
+
 ## The buyer's route
 
-The screenshots below are the real demo page (`app/scout/server.py`) served on 127.0.0.1, against the
+With the conversation switched on, the route is the chat above. The screenshots below are the real demo page with
+the switch off (`app/scout/server.py`) served on 127.0.0.1, against the
 synthetic shops of `tests/test_scout.py` (Alpha Shop on Shopify, Beta Store on WooCommerce, Gamma as a
 plain HTML shop) and a scripted model. No shop, model or ledger was contacted. The model's turns are
 fixed by the script; the search, the product reads, the checker and the page are the real code. The
