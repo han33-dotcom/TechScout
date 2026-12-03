@@ -52,9 +52,9 @@ class RecheckKeepsTests(unittest.TestCase):
         self.assertEqual((o1['state'], o1['offer']['price'], o1['read_at']), ('current', '100.00', READ_AT))
         self.assertEqual(o1['recheck']['outcome'], rc.CURRENT)
         self.assertTrue(o1['offer']['evidence'][0]['observed_at'].startswith('2026-12-02T18:00:05'))
-        self.assertIn('USD 100', msg['text'])
-        self.assertIn('USD 120', msg['text'])
-        self.assertIn('before delivery and VAT', msg['text'])
+        self.assertEqual(out['offers']['o3']['offer']['price'][:3], '120')
+        self.assertNotIn('USD', msg['text'])   # #658: the cards carry the prices read now; one line above them
+        self.assertNotRegex(msg['text'], r'\d{4}-\d\d-\d\dT')
         self.assertNotIn('110', msg['text'])   # the earlier price is never restated
         self.assertNotIn('not re-checked', msg['text'])
         self.assertEqual([(e['type'], e['id']) for e in events], [('offer', 'o1'), ('offer', 'o3')])
@@ -67,7 +67,7 @@ class RecheckKeepsTests(unittest.TestCase):
         b.language = 'ar'
         t, _ = turns()
         _, out, _ = run(t, conv(brief=b))
-        self.assertTrue(out['messages'][0]['text'].startswith(REPLIES['refine']['ar']))
+        self.assertTrue(out['messages'][0]['text'].startswith(REPLIES['refine']['ar'].split('{time}')[0]))
 
 
 class RecheckDropsTests(unittest.TestCase):
@@ -188,7 +188,7 @@ class SpareOfferTests(unittest.TestCase):
         _, out, _ = run(t, conv(offers, b), dict(n=2, text=None, action=dict(type='reject', offer='o1')))
         self.assertEqual(out['messages'][0]['offers'], ['o2', 'o3', 'o4'])
         self.assertEqual((out['offers']['o4']['state'], out['offers']['o4']['read_at']), ('current', READ_AT))
-        self.assertIn('USD 99', out['messages'][0]['text'])
+        self.assertEqual(out['offers']['o4']['offer']['price'][:2], '99')
         self.assertEqual(sorted(u.rsplit('/', 1)[1] for u in shelf.reads()), ['p2.js', 'p3.js', 'p4.js'])
         self.assertEqual(runner.requests, [])
         # A spare from a search for another need, or of another identity, is never a candidate.
@@ -263,9 +263,10 @@ class ChooseTests(unittest.TestCase):
         text = out['messages'][0]['text']
         self.assertEqual(out['brief']['chosen'], 'o2')
         self.assertIn('USD 89', text)
-        self.assertIn('listed price before delivery and VAT', text)
-        self.assertIn('https://shop.example/products/p2', text)
-        self.assertIn(READ_AT, text)
+        self.assertIn('before delivery and VAT', text)
+        self.assertTrue(out['messages'][0]['card']['url'].startswith('https://shop.example/products/p2'))
+        self.assertNotIn(READ_AT, text)   # #658: Beirut time for the buyer, UTC in the data
+        self.assertEqual(out['messages'][0]['card']['read_at'], READ_AT)
         self.assertNotIn('95', text)
         self.assertEqual(out['offers']['o2']['state'], 'current')
         self.assertGreater(out['shop_requests'], 0)

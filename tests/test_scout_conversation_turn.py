@@ -284,7 +284,7 @@ class LaterMessageTests(unittest.TestCase):
                           shelf=shelf)
         out = t.prepare(self.conv(), dict(n=2, text="I'll take the first", action=None)).run(lambda e: None, lambda: False)
         self.assertEqual(out['brief']['chosen'], 'o1')
-        self.assertIn('https://shop.example/products/p1', out['messages'][0]['text'])
+        self.assertIn('https://shop.example/products/p1', out['messages'][0]['card']['url'])
         self.assertIn('before delivery and VAT', out['messages'][0]['text'])
         self.assertIn('USD 105', out['messages'][0]['text'])   # the price re-read in this turn
         self.assertNotIn('110', out['messages'][0]['text'])    # an earlier price is never restated as current
@@ -701,6 +701,42 @@ class AgentConversationTests(unittest.TestCase):
                          'https://alpha.example/products/sony-ch520')
         self.assertEqual([o.url for o in result.offers], [])
         self.assertTrue(any('rejected earlier' in w for w in result.warnings))
+
+
+class HumanTimeTests(unittest.TestCase):
+    """#658 (Hasan's go/no-go): replies showed "checked 2026-12-03T11:50:40Z". The buyer reads Beirut time, with the
+    day only when it is not today; the data keeps UTC."""
+
+    def test_beirut_time_today_and_another_day(self):
+        from app.scout.conversation_words import beirut, clock_text
+        now = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+        self.assertEqual(clock_text('2026-12-03T11:50:40Z', 'en', now), '13:50')        # winter: UTC+2
+        self.assertEqual(clock_text('2026-12-02T21:30:00Z', 'en', now), '2 Dec, 23:30')
+        self.assertEqual(clock_text('2026-12-02T21:30:00Z', 'ar', now), '2 كانون الأول، 23:30')
+        self.assertEqual(clock_text('2026-12-02T21:30:00Z', 'arabizi', now), '2 Dec, 23:30')
+        self.assertEqual(clock_text('2026-12-03T22:10:00Z', 'en', now), '4 Dec, 00:10')  # tomorrow in Beirut
+        self.assertEqual(clock_text('not a time', 'en', now), '')
+        summer = datetime(2026, 7, 1, 9, 0, tzinfo=timezone.utc)
+        self.assertEqual(clock_text(summer, 'en', summer), '12:00')                       # summer: UTC+3
+        self.assertEqual(beirut(summer).utcoffset().total_seconds(), 3 * 3600)
+
+    def test_the_rule_without_a_tz_database_matches_lebanons_clock_changes(self):
+        from unittest import mock
+        from app.scout import conversation_words as W
+        with mock.patch.dict('sys.modules', {'zoneinfo': None}):
+            for when, hours in ((datetime(2026, 3, 28, 21, 59, tzinfo=timezone.utc), 2),   # Sun 29 Mar 2026, 00:00
+                                (datetime(2026, 3, 28, 22, 0, tzinfo=timezone.utc), 3),
+                                (datetime(2026, 10, 24, 20, 59, tzinfo=timezone.utc), 3),  # Sun 25 Oct 2026, 00:00
+                                (datetime(2026, 10, 24, 21, 0, tzinfo=timezone.utc), 2)):
+                self.assertEqual(W.beirut(when).utcoffset().total_seconds(), hours * 3600, when)
+
+    def test_no_code_reply_template_carries_a_raw_time(self):
+        from app.scout import conversation_answer as ca
+        from app.scout.conversation_turn import REPLIES
+        for table in (REPLIES, dict(head=ca.HEAD, cards=ca.HEAD_CARDS)):
+            for key, words in table.items():
+                for lang, text in words.items():
+                    self.assertNotIn('{read_at}' if table is REPLIES else '({read_at})', text, (key, lang))
 
 
 if __name__ == '__main__':

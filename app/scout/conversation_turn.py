@@ -45,6 +45,7 @@ from app.scout import conversation_recheck as rc
 from app.scout import conversation_steps as cs
 from app.scout import conversation_undo as cu
 from app.scout import conversation_wishes as cw
+from app.scout import conversation_words as W
 
 TIERS_SHOWN = ('best', 'alternative')
 # A search that fails, or reports no cost, may still have spent up to the turn's cap: counted, never zero.
@@ -118,17 +119,14 @@ REPLIES = {
                'arabizi': "Ma 2deret e2ra risaltak halla2. Jarreb kamen marra."},
     'thanks': {'en': "You're welcome. Tell me if you want to change anything.",
                'ar': 'أهلا وسهلا. قلّي إذا بدك تغيّر شي.', 'arabizi': 'Ahla w sahla. 2elle iza baddak tghayyer shi.'},
-    # Said only of a card that passed a re-check in this turn: the price is the one read now (#587 task 4.2).
-    'choose': {'en': "Good choice: {title} at {shop}. I re-checked it just now ({read_at}): {price}, the listed price "
-                     "before delivery and VAT. Buy it on the shop's site: {url}",
-               'ar': 'اختيار منيح: {title} عند {shop}. رجعت فحصته هلق ({read_at}): {price}، السعر المعروض قبل التوصيل '
-                     'والضريبة. اشتريه من موقع المحل: {url}',
-               'arabizi': 'Ikhtiyar mni7: {title} 3and {shop}. Reje3t fa7asto halla2 ({read_at}): {price}, el se3er '
-                          'el ma3rud 2abel el delivery wel TVA. Eshtri men site el ma7al: {url}'},
-    # The final card's facts as read in this turn: stock only when the shop says so now, "new" only with its wording.
-    'choose_facts': {'en': 'Stock: {stock}. Condition: {condition}. Nothing is ordered here.',
-                     'ar': 'التوفر: {stock}. الحالة: {condition}. ما في شي انطلب من هون.',
-                     'arabizi': 'El tawaffor: {stock}. El 7ale: {condition}. Ma fi shi ntalab men hon.'},
+    # Said only of a card that passed a re-check in this turn: the price is the one read now (#587 task 4.2). The final
+    # card below it shows the shop, title, stock, condition and link, so the reply does not repeat them (#658).
+    'choose': {'en': "Good choice. I re-checked it at {time}: {price}, before delivery and VAT. Buy it on the shop's "
+                     'site with the link on the card; nothing is ordered here.',
+               'ar': 'اختيار منيح. رجعت فحصته الساعة {time}: {price}، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط '
+                     'عالبطاقة؛ ما في شي انطلب من هون.',
+               'arabizi': 'Ikhtiyar mni7. Reje3t fa7asto 3al {time}: {price}, 2abel el delivery wel TVA. Eshtri men site '
+                          'el ma7al bel link 3al card; ma fi shi ntalab men hon.'},
     'choose_failed': {'en': "I couldn't re-check {title} at {shop} just now, so it is not a current option. Try again "
                             'or pick another.',
                       'ar': 'ما قدرت إرجع إفحص {title} عند {shop} هلق، فما بعتبره خيار حالي. جرّب كمان مرة أو نقّي غيره.',
@@ -137,9 +135,13 @@ REPLIES = {
     'choose_gone': {'en': '{title} at {shop} is no longer a current option: {reason}. Pick another or ask me to search.',
                     'ar': '{title} عند {shop} ما عاد خيار حالي: {reason}. نقّي غيره أو قلّي دوّر.',
                     'arabizi': '{title} 3and {shop} ma 3ad option 7ali: {reason}. Na22i ghayro aw 2elle dawwer.'},
-    'refine': {'en': 'Updated your list. I re-checked these just now:',
-               'ar': 'حدّثت لائحتك. رجعت فحصت هول هلق:',
-               'arabizi': 'Hadasset el list. Reje3t fa7aset hawdi halla2:'},
+    # A refine's one line above its cards (#658): the cards show each title, shop, price, stock and condition.
+    'refine': {'en': 'These still fit your list. I re-checked them at {time}.',
+               'ar': 'هول بعدهن بيناسبوا لائحتك. رجعت فحصتهن الساعة {time}.',
+               'arabizi': 'Hawdi ba3don byenesbo el list taba3ak. Reje3t fa7asthon 3al {time}.'},
+    'refine_one': {'en': 'This one still fits your list. I re-checked it at {time}.',
+                   'ar': 'هيدا بعده بيناسب لائحتك. رجعت فحصته الساعة {time}.',
+                   'arabizi': 'Hayda ba3do byenseb el list taba3ak. Reje3t fa7asto 3al {time}.'},
     'not_current': {'en': 'Not current options now:', 'ar': 'ما عادوا خيارات حالية:',
                     'arabizi': 'Ma 3ad options 7aliye:'},
     'noted': {'en': 'Noted.', 'ar': 'تمام.', 'arabizi': 'Tamem.'},
@@ -165,11 +167,8 @@ REPLIES = {
                       'ar': 'ما قدر البحث يخلص. لائحتك محفوظة، جرّب مرة تانية.',
                       'arabizi': 'El ba7es ma 2eder yekhlas. El list mahfouza, jarreb kamen marra.'},
 }
-# A code reply states only a price read in this turn: a card's line is written after its re-check passed (AGENTS.md
-# evidence rule, #587 task 4.2). An earlier price is never restated as current.
-REFINE_LINE = {'en': '{number}. {title} at {shop}: {price}, listed before delivery and VAT (checked {read_at})',
-               'ar': '{number}. {title} عند {shop}: {price}، قبل التوصيل والضريبة (تم الفحص {read_at})',
-               'arabizi': '{number}. {title} 3and {shop}: {price}, 2abel el delivery wel TVA (checked {read_at})'}
+# A code reply states only a price read in this turn (AGENTS.md evidence rule, #587 task 4.2); since #658 a refine
+# states none: its cards carry the prices read now. An earlier price is never restated as current.
 GONE_LINE = {'en': '{number}. {title} at {shop}: {reason}', 'ar': '{number}. {title} عند {shop}: {reason}',
              'arabizi': '{number}. {title} 3and {shop}: {reason}'}
 # Why a card is not a current option after its re-check, in code's words (no price is repeated).
@@ -548,6 +547,10 @@ class ScoutTurns:
         self.design = design
         self.shop_access = shop_access
 
+    def _time(self, read_at, lang: str) -> str:
+        """A read time for the buyer: Beirut time, the day only when not today (#658); UTC stays in the data."""
+        return W.clock_text(read_at, lang, self.clock()) or {'en': 'just now', 'ar': 'هلق', 'arabizi': 'halla2'}[lang]
+
     def _access(self) -> tuple:
         if self.shop_access is not None:
             return self.shop_access()
@@ -822,10 +825,8 @@ class ScoutTurns:
         title, shop = _offer_title(entry), o.get('shop', '')
         if r.current and suitable(b, oid, offers[oid], dict(conversation, offers=offers)):
             now = offers[oid]['offer']
-            reply = REPLIES['choose'][lang].format(title=title, shop=shop, read_at=offers[oid]['read_at'],
-                                                   price=_price_text(now), url=now.get('url', ''))
-            stock, condition = ca.facts(now, r.page, 'stock', lang), ca.facts(now, r.page, 'condition', lang)
-            reply += '\n' + REPLIES['choose_facts'][lang].format(stock=stock, condition=condition)
+            reply = REPLIES['choose'][lang].format(time=self._time(offers[oid]['read_at'], lang),
+                                                   price=_price_text(now))
             card = final_card(oid, offers[oid], r.page, lang)
             return Plan(QUICK, 'reply', b, n, reply=reply, shown=[oid], reading=reading, offers=offers,
                         shop_requests=requests, card=card)
@@ -875,7 +876,8 @@ class ScoutTurns:
             current, wish = wish_order(b, new, current, {oid: results[oid].page for oid in current})
             rows = [dict(number=new[oid].get('number'), title=_offer_title(new[oid]), shop=new[oid]['offer'].get('shop', ''),
                          offer=new[oid]['offer'], page=results[oid].page) for oid in current]
-            lines.append(ca.compose(lang, text, rows, max(new[oid].get('read_at') or '' for oid in current)))
+            read = max(new[oid].get('read_at') or '' for oid in current)
+            lines.append(ca.compose(lang, text, rows, self._time(read, lang)))
             if wish:
                 lines.append(wish)
         gone = [oid for oid in wanted if oid not in current]
@@ -923,15 +925,11 @@ class ScoutTurns:
 
     def _shown_lines(self, b: Brief, offers: dict, shown: list[str], gone: list[str], results: dict,
                      wish: str | None = None) -> str:
-        """A refine's reply: each card shown with the price read now (in the wishes' order, then the lines that explain
-        it), then the ones that are not current options."""
+        """A refine's reply: one line above the cards (#658: the cards show each card's facts), the lines that explain
+        the wishes' order, then the ones that are not current options."""
         lang = _lang(b)
-        lines = [REPLIES['refine'][lang]]
-        for oid in shown:
-            e = offers[oid]
-            o = e['offer']
-            lines.append(REFINE_LINE[lang].format(number=e.get('number'), title=_offer_title(e), shop=o.get('shop', ''),
-                                                  price=_price_text(o), read_at=e.get('read_at', '')))
+        read = max((offers[oid].get('read_at') or '' for oid in shown), default='')
+        lines = [REPLIES['refine' if len(shown) != 1 else 'refine_one'][lang].format(time=self._time(read, lang))]
         if wish:
             lines.append(wish)
         if gone:

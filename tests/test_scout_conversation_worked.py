@@ -248,7 +248,7 @@ class EnglishTests(WorkedCase):
         self.assertEqual(chat.counters()['searches'], searches)   # no search
         msg = last(s)
         self.assertEqual((msg['kind'], msg['offers']), ('options', ['o3']))
-        self.assertIn('USD 940', msg['text'])
+        self.assertTrue(s['offers']['o3']['offer']['price'].startswith('940'))   # read now, shown on its card
         self.assertIn('1. Creator 14 at Lap Store: its price now is over your maximum', msg['text'])
         self.assertNotIn('990', msg['text'])
         self.assertEqual(s['offers']['o1']['state'], 'unavailable')
@@ -290,7 +290,7 @@ class EnglishTests(WorkedCase):
         self.assertEqual((msg['card']['price'], msg['card']['shop']), ('950.00', 'Lap Store'))
         self.assertTrue(msg['card']['url'].startswith(url(4)))
         self.assertIn("Buy it on the shop's site", msg['text'])
-        self.assertIn('listed price before delivery and VAT', msg['text'])
+        self.assertIn('USD 950, before delivery and VAT', msg['text'])
         self.assertEqual(self.searches, [])   # every scripted search ran
         self.assertEqual(chat.counters()['searches'], 4)
 
@@ -334,7 +334,7 @@ class EnglishTests(WorkedCase):
         travel = next(k for k, e in s['offers'].items() if e['offer']['title'] == 'TravelBook 14')
         creator = next(k for k, e in s['offers'].items() if e['offer']['title'] == 'Creator 14')
         self.assertEqual((msg['kind'], msg['offers']), ('options', [travel]))   # re-read in this turn
-        self.assertIn('USD 640', msg['text'])
+        self.assertTrue(s['offers'][travel]['offer']['price'].startswith('640'))   # read now, on its card
         self.assertEqual(s['offers'][creator]['state'], 'unchecked')            # over $700: not shown, not read
         c = self.chat.counters()
         self.assertEqual((c['searches'], Decimal(c['spend_uncertain_usd'])), (1, Decimal('0')))
