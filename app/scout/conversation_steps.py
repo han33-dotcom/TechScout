@@ -63,7 +63,8 @@ def steps_request(turns, conversation: dict, b, latest: str | None, run_id: str,
         o = e.get('offer') or {}
         leads.append(dict(number=e.get('number'), on_screen=e.get('state') == 'current', title=_offer_title(e),
                           shop=o.get('shop'), url=o.get('url'), variant=o.get('variant'), price_usd=o.get('price'),
-                          read_at=e.get('read_at'), note='lead, not evidence: open it again before proposing it'))
+                          read_at=e.get('read_at'), condition_then=o.get('condition'),
+                          note='lead, not evidence: open it again before proposing it'))
     conv = request['conversation']
     conv['earlier_offers'] = leads
     conv['buyer_refers_to'] = [offers[r].get('number') for r in dict.fromkeys(references or ()) if r in keep]

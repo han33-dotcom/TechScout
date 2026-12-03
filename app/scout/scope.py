@@ -79,6 +79,13 @@ OUT_OF_CATEGORY = (
 # Weak: they also describe a covered device ("a phone with a good camera", "laptop speakers"), so they count only
 # when the request names no covered device.
 WEAK_OUT_OF_CATEGORY = (
+    # Home appliances (#665). Not when the request is about their noise ("block the washing machine noise").
+    ('appliances', re.compile(
+        r'^(?!.*\b(?:noise|noisy|sound|hum|cancel\w*|block|sawt|sot)\b).*?\b(?:washing\s?machines?|washer[- ]dryers?|clothes\s?dryers?|'
+        r'dish\s?washers?|refrigerators?|fridges?|microwave\s?ovens?|microwaves|air[- ]?conditioners?|'
+        r'vacuum\s?cleaners?|ghess[ae]l[ei])\b', re.IGNORECASE | re.DOTALL),
+     re.compile(r'^(?!.*(?:صوت|ضجيج|ضوضاء)).*?(?<!\w)(?:ال)?(?:غسالة|غسالات|براد|برادات|ثلاجة|ثلاجات|مكيف هواء|ميكروويف|جلاية)(?!\w)',
+                re.DOTALL)),
     ('cameras', re.compile(r'\b(?:cameras?|kamera|camera)\b', re.IGNORECASE), re.compile(r'كاميرا|كاميرات')),
     ('watches', re.compile(r'\b(?:(?:a|an|the|new|smart)\s+watch|watches)\b', re.IGNORECASE), None),
     ('speakers', re.compile(r'\b(?:speakers?|soundbars?|sound\s?bars?)\b', re.IGNORECASE), re.compile(r'سبيكر|مكبر صوت')),
@@ -349,6 +356,7 @@ LABELS = {
     'routers': {'en': 'routers and modems', 'ar': 'الراوترات', 'arabizi': 'el routers'},
     'desktops': {'en': 'desktop computers and PC parts', 'ar': 'أجهزة الكمبيوتر المكتبية وقطعها',
                  'arabizi': 'el desktop PCs w 2ita3on'},
+    'appliances': {'en': 'home appliances', 'ar': 'الأجهزة المنزلية', 'arabizi': 'el appliances taba3 el bet'},
     'ereaders': {'en': 'e-readers', 'ar': 'أجهزة القراءة الإلكترونية', 'arabizi': 'el e-readers'},
     'speakers': {'en': 'speakers', 'ar': 'مكبرات الصوت', 'arabizi': 'el speakers'},
     'accessories': {'en': 'accessories (cases, chargers, cables and the like)',

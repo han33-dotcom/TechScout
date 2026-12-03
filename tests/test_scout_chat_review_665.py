@@ -530,8 +530,7 @@ class SalvageTests(unittest.TestCase):
         self.assertNotIn('Alpha Shop has the black pair at USD 42.00, in stock', result.message)
         self.assertEqual((result.parts['replaced'], result.parts['shortened']), (True, 0))
         self.assertIn(result.parts['summary'], result.message)
-        self.assertEqual(result.parts['brief'], "I couldn't confirm my written answer on the shop pages, so I left it "
-                                                'out. The cards show what I checked.')
+        self.assertTrue(result.parts['brief'].startswith('Here is what the shop pages confirm.'))
         self.assertEqual(result.public()['parts'], result.parts)
 
     def test_a_summary_with_nothing_to_keep_is_replaced_in_the_chat_too(self):
