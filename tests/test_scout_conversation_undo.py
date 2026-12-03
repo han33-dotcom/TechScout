@@ -70,12 +70,30 @@ class RecordTests(unittest.TestCase):
                 restored = Brief.from_dict(dict(base.to_dict(), **change))
                 self.assertEqual(cu.loosens(base, restored), want)
 
-    def test_got_it_reads_the_chips(self):
+    def test_got_it_names_cards_by_number_and_title_in_the_buyers_language(self):
+        # Review of #587, finding 6: never the internal id ("Not o2"), and the fixed words in all three languages.
         b = headphones_under_130()
         b.rejected.append(dict(offer='o2', scope='listing'))
-        self.assertEqual(cu.got_it(b), 'Got it: Headphones · Max $130 · New only · Not o2')
+        self.assertEqual(cu.got_it(b, THREE), 'Got it: Headphones · Max $130 · New only · Not 2. JBL Tune 770NC')
+        self.assertEqual(cu.got_it(b), 'Got it: Headphones · Max $130 · New only · Not option 2')
+        b.language = 'ar'
+        self.assertEqual(cu.got_it(b, THREE), 'تمام: سماعات · الحد الأقصى 130$ · جديد بس · مش 2. JBL Tune 770NC')
         b.language = 'arabizi'
-        self.assertTrue(cu.got_it(b).startswith('Tamem: '))
+        self.assertEqual(cu.got_it(b, THREE), 'Tamem: Headphones · Max 130$ · Jdid bas · Mesh 2. JBL Tune 770NC')
+        for got in (cu.got_it(b, THREE), cu.got_it(b)):
+            self.assertNotIn('o2', got)
+
+    def test_labels_and_the_undo_question_are_in_the_buyers_language(self):
+        b = headphones_under_130()
+        b.language = 'ar'
+        t, _ = turns()
+        conv = conversation(b, THREE, EARLIER)
+        out, conv = step(t, conv, 2, action=dict(type='reject', offer='o2'))
+        rec = out['messages'][0]['changes'][0]
+        self.assertEqual(rec['text'], 'مش 2. JBL Tune 770NC')
+        self.assertNotIn('Not ', out['messages'][0]['got_it'])
+        out, conv = step(t, conv, 3, action=rec['undo'])
+        self.assertEqual(out['messages'][0]['text'], QUESTIONS['undo_change']['ar'].format(change='مش 2. JBL Tune 770NC'))
 
 
 class TurnTests(unittest.TestCase):

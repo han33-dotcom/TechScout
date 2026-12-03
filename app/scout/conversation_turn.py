@@ -215,7 +215,7 @@ def question_text(brief: Brief, conversation: dict) -> str:
         fill['need'] = value or ''
     elif kind == 'undo_change':
         rec = cu.find(conversation, value)
-        fill['change'] = rec.get('text', '') if rec else ''
+        fill['change'] = cu.label(rec, conversation.get('offers'), lang) if rec else ''
     return QUESTIONS.get(kind, QUESTIONS['clarify'])[lang].format(**fill)
 
 
@@ -635,7 +635,7 @@ class ScoutTurns:
                 return self._question(b, n, conversation, reading)
             return Plan(SEARCH, 'search', restored, n, text=None, reading=reading)   # a looser list: search again
         if rec['field'] in ('use', 'preferences', 'liked', 'order', 'target_usd'):
-            return Plan(QUICK, 'reply', restored, n, reply=cu.UNDONE[lang].format(got_it=cu.got_it(restored)),
+            return Plan(QUICK, 'reply', restored, n, reply=cu.UNDONE[lang].format(got_it=cu.got_it(restored, conversation.get('offers'))),
                         reading=reading)
         return self._refine_or_search(conversation, restored, n, None, reading)   # stricter: re-check the cards
 
@@ -945,7 +945,7 @@ def with_changes(conversation: dict, out: dict, turn: int) -> dict:
         out['offers'] = dict(out.get('offers') or {}, **marked)
         offers.update(marked)
     messages[0]['changes'] = cu.changes(before, after, turn, offers)
-    messages[0]['got_it'] = cu.got_it(after)
+    messages[0]['got_it'] = cu.got_it(after, offers)
     return out
 
 

@@ -33,50 +33,108 @@ NOT_UNDOABLE = {'en': "That change can't be undone any more: your list has chang
                 'arabizi': "Ma fiye rajje3 hal taghyir: el list tghayyaret men ba3do."}
 
 
-def _money(v: str) -> str:
+# The fixed words of change labels and the "Got it" line, in the buyer's language (review of #587, finding 6). Values the
+# buyer gave (a use, a wish, a model, rejected words) stay as written.
+WORDS = {
+    'en': dict(max='Max {amount}', was=' (was {amount})', max_removed='Max removed (was {amount})',
+               around='Around {amount}', around_removed='Around removed', new_only='New only', used_ok='Used OK',
+               product='Product: {x}', product_removed='Product removed', model='Model: {x}',
+               model_removed='Exact model removed', order='Sorted by {x}', order_removed='Order removed',
+               needs='Needs: {x}', needs_cleared='Needs cleared', not_='Not {x}', back='Brought back {x}',
+               liked='Liked {x}', unliked='No longer liked {x}', use='Use: {x}', use_removed='Use removed: {x}',
+               wish='Wish: {x}', wish_removed='Wish removed: {x}', option='option {n}'),
+    'ar': dict(max='الحد الأقصى {amount}', was=' (كان {amount})', max_removed='شلنا الحد الأقصى (كان {amount})',
+               around='حوالي {amount}', around_removed='شلنا "حوالي"', new_only='جديد بس', used_ok='المستعمل مقبول',
+               product='المنتج: {x}', product_removed='شلنا المنتج', model='الموديل: {x}',
+               model_removed='شلنا الموديل بالضبط', order='الترتيب حسب {x}', order_removed='شلنا الترتيب',
+               needs='الشروط: {x}', needs_cleared='شلنا الشروط', not_='مش {x}', back='رجّعنا {x}',
+               liked='عجبك {x}', unliked='ما عاد عاجبك {x}', use='الاستعمال: {x}', use_removed='شلنا الاستعمال: {x}',
+               wish='أمنية: {x}', wish_removed='شلنا الأمنية: {x}', option='الخيار {n}'),
+    'arabizi': dict(max='Max {amount}', was=' (ken {amount})', max_removed='Shilna el max (ken {amount})',
+                    around='7awale {amount}', around_removed='Shilna "7awale"', new_only='Jdid bas',
+                    used_ok='El mosta3mal ma2boul', product='El mantoj: {x}', product_removed='Shilna el mantoj',
+                    model='El model: {x}', model_removed='Shilna el model bel zabet', order='Mratab 7asab {x}',
+                    order_removed='Shilna el tartib', needs='El shurut: {x}', needs_cleared='Shilna el shurut',
+                    not_='Mesh {x}', back='Rajja3na {x}', liked='3ajabak {x}', unliked='Ma 3ad 3ajbak {x}',
+                    use='El este3mel: {x}', use_removed='Shilna el este3mel: {x}', wish='Amniye: {x}',
+                    wish_removed='Shilna el amniye: {x}', option='option {n}'),
+}
+SUBJECTS = {'en': {'phone': 'Phone', 'laptop': 'Laptop', 'tablet': 'Tablet', 'monitor': 'Monitor',
+                   'headphones': 'Headphones', 'earbuds': 'Earbuds'},
+            'ar': {'phone': 'تلفون', 'laptop': 'لابتوب', 'tablet': 'تابلت', 'monitor': 'شاشة', 'headphones': 'سماعات',
+                   'earbuds': 'سماعات أذن'},
+            'arabizi': {'phone': 'Telefon', 'laptop': 'Laptop', 'tablet': 'Tablet', 'monitor': 'Shashe',
+                        'headphones': 'Headphones', 'earbuds': 'Earbuds'}}
+ORDERS = {'en': {'price': 'price', 'warranty': 'warranty', 'storage': 'storage', 'screen': 'screen',
+                 'battery': 'battery'},
+          'ar': {'price': 'السعر', 'warranty': 'الكفالة', 'storage': 'التخزين', 'screen': 'الشاشة',
+                 'battery': 'البطارية'},
+          'arabizi': {'price': 'el se3er', 'warranty': 'el kafele', 'storage': 'el storage', 'screen': 'el shashe',
+                      'battery': 'el battery'}}
+
+
+def _lang(lang) -> str:
+    return lang if lang in WORDS else 'en'
+
+
+def _money(v: str, lang: str = 'en') -> str:
     d = Decimal(v)
-    return f'${d:,.0f}' if d == d.to_integral_value() else f'${d:,.2f}'
+    n = f'{d:,.0f}' if d == d.to_integral_value() else f'{d:,.2f}'
+    return f'${n}' if lang == 'en' else f'{n}$'
 
 
 def _item_key(field: str, item) -> str:
     return _reject_key(item) if field == 'rejected' else str(item)
 
 
-def _offer_name(offers: dict, oid: str) -> str:
+def _offer_name(offers: dict, oid: str, lang: str = 'en') -> str:
+    """A card as the buyer sees it: its number and title ("2. JBL Tune 770NC"), never the internal id."""
     e = (offers or {}).get(oid) or {}
     title = str((e.get('offer') or {}).get('title') or '').strip()[:80]
-    return f'{e.get("number")}. {title}' if title and e.get('number') else oid
+    number = e.get('number') or (oid[1:] if isinstance(oid, str) and oid[1:].isdigit() else None)
+    if title and number:
+        return f'{number}. {title}'
+    return WORDS[_lang(lang)]['option'].format(n=number) if number else ''
 
 
-def label(rec: dict, offers: dict | None = None) -> str:
-    """The change in a few words, as the page shows it next to its Undo ("Max $960 (was $1,000)")."""
+def _subject(value: str, lang: str) -> str:
+    return SUBJECTS[lang].get(value, value)
+
+
+def label(rec: dict, offers: dict | None = None, lang: str = 'en') -> str:
+    """The change in a few words in the buyer's language, as the page shows it next to its Undo ("Max $960 (was
+    $1,000)", "Not 2. JBL Tune 770NC")."""
+    w = WORDS[_lang(lang)]
+    lang = _lang(lang)
     f, op = rec['field'], rec['op']
     if f == 'max_usd':
         b, a = rec['before'], rec['after']
         if a is None:
-            return f'Max removed (was {_money(b)})'
-        return f'Max {_money(a)}' + (f' (was {_money(b)})' if b is not None else '')
+            return w['max_removed'].format(amount=_money(b, lang))
+        return w['max'].format(amount=_money(a, lang)) + (w['was'].format(amount=_money(b, lang)) if b is not None
+                                                          else '')
     if f == 'target_usd':
-        return 'Around removed' if rec['after'] is None else f'Around {_money(rec["after"])}'
+        return w['around_removed'] if rec['after'] is None else w['around'].format(amount=_money(rec['after'], lang))
     if f == 'condition':
-        return 'Used OK' if rec['after'] == 'used_ok' else 'New only'
+        return w['used_ok'] if rec['after'] == 'used_ok' else w['new_only']
     if f == 'subject':
-        return 'Product removed' if rec['after'] is None else f'Product: {rec["after"]}'
+        return w['product_removed'] if rec['after'] is None else w['product'].format(x=_subject(rec['after'], lang))
     if f == 'exact_model':
-        return 'Exact model removed' if rec['after'] is None else f'Model: {rec["after"]}'
+        return w['model_removed'] if rec['after'] is None else w['model'].format(x=rec['after'])
     if f == 'order':
-        return 'Order removed' if rec['after'] is None else f'Sorted by {rec["after"]}'
+        return w['order_removed'] if rec['after'] is None else w['order'].format(
+            x=ORDERS[lang].get(rec['after'], rec['after']))
     if f == 'requirements':
-        hard = [r['text'] for r in rec['after']]
-        return 'Needs: ' + ', '.join(hard) if hard else 'Needs cleared'
+        texts = [r['text'] for r in rec['after']]
+        return w['needs'].format(x=', '.join(texts)) if texts else w['needs_cleared']
     item = rec['item']
     if f == 'rejected':
-        name = _offer_name(offers, item['offer']) if 'offer' in item else item['words']
-        return f'Not {name}' if op == 'add' else f'Brought back {name}'
+        name = _offer_name(offers, item['offer'], lang) if 'offer' in item else item['words']
+        return (w['not_'] if op == 'add' else w['back']).format(x=name)
     if f == 'liked':
-        return f'Liked {_offer_name(offers, item)}' if op == 'add' else f'No longer liked {_offer_name(offers, item)}'
-    word = {'use': 'Use', 'preferences': 'Wish'}[f]
-    return f'{word}: {item}' if op == 'add' else f'{word} removed: {item}'
+        return (w['liked'] if op == 'add' else w['unliked']).format(x=_offer_name(offers, item, lang))
+    key = {'use': 'use', 'preferences': 'wish'}[f]
+    return w[key if op == 'add' else f'{key}_removed'].format(x=item)
 
 
 def changes(before: Brief, after: Brief, turn: int, offers: dict | None = None) -> list[dict]:
@@ -103,7 +161,7 @@ def changes(before: Brief, after: Brief, turn: int, offers: dict | None = None) 
     out = []
     for i, rec in enumerate(recs, start=1):
         rec['id'] = f'u{turn}.{i}'
-        rec['text'] = label(rec, offers)
+        rec['text'] = label(rec, offers, after.language)
         rec['undo'] = dict(type='undo', change=rec['id'])
         out.append(rec)
     return out
@@ -201,7 +259,24 @@ def loosens(current: Brief, restored: Brief) -> bool:
     return False
 
 
-def got_it(brief: Brief) -> str:
-    """What the list now holds, in code's words from its chips ("Got it: Laptop · Max $600 · New only · Not o2")."""
-    lang = brief.language if brief.language in GOT_IT else 'en'
-    return GOT_IT[lang].format(items=' · '.join(c['text'] for c in brief.chips()))
+def got_it(brief: Brief, offers: dict | None = None) -> str:
+    """What the list now holds, in the buyer's language, with cards named by their number and title ("Got it:
+    Laptop · Max $600 · New only · Not 2. JBL Tune 770NC")."""
+    lang = _lang(brief.language)
+    w = WORDS[lang]
+    items = []
+    if brief.exact_model:
+        items.append(brief.exact_model)
+    elif brief.subject:
+        items.append(_subject(brief.subject, lang))
+    if brief.max_usd is not None:
+        items.append(w['max'].format(amount=_money(brief.max_usd, lang)))
+    if brief.target_usd is not None:
+        items.append(w['around'].format(amount=_money(brief.target_usd, lang)))
+    items.append(w['used_ok'] if brief.condition == 'used_ok' else w['new_only'])
+    items += list(brief.use)
+    items += [r['text'] for r in brief.requirements]
+    items += list(brief.preferences)
+    items += [w['not_'].format(x=_offer_name(offers, r['offer'], lang) if 'offer' in r else r['words'])
+              for r in brief.rejected]
+    return GOT_IT[lang].format(items=' · '.join(i for i in items if i))
