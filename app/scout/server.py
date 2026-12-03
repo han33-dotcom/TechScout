@@ -256,7 +256,8 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
             if refresh_catalog:
                 refresh()   # kept when fresh; a failed fetch is reported and the search asks shops live
             runner = make_runner(record['design'])
-            runner.on_event = lambda e: record['events'].append(e)
+            # The checked offers' event (#624) is for the conversation; this page shows them with the result.
+            runner.on_event = lambda e: None if e.get('kind') == 'checked' else record['events'].append(e)
             record['status'] = 'running'
             result = runner.run(request)
             record['result'] = dict(result.public(), conversation=record['turns'])

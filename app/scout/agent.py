@@ -164,6 +164,20 @@ Conversation: request.conversation is present, so this is a later search in a co
   brand or model in request.conversation.rejected_words.
 """
 
+# Added after CONVERSATION_NOTE only when request.conversation.steps is true: the multi-step run of a later turn (#585,
+# design revision row 1). The first search never carries a conversation, so its prompt is unchanged.
+STEPS_NOTE = """
+Steps: answer the buyer's latest message in whatever order of steps it needs, within your turns.
+- Re-check: request.conversation.earlier_offers with on_screen true are the cards the buyer sees, by number. To compare
+  them, answer a question about them or confirm one still fits, open their url again in this run and finish from that
+  read, without a search. buyer_refers_to lists the card numbers the buyer's message refers to.
+- Search only when the earlier offers cannot answer the message (the buyer wants something else, or none still fits).
+- Ask only when a missing detail would change the answer: finish with status "clarify", no offers, and question set to
+  exactly one word: "budget" or "use" (or "clarify" for anything else). Code writes the question to the buyer.
+- final.message answers the latest message. Every price, stock, condition or comparison in it must come from offers
+  you read in this run and propose in final.offers.
+"""
+
 
 def listed_prompt() -> str:
     """The loop's prompt for the listed-price scope: no delivery or VAT research, and proof for a
@@ -282,6 +296,9 @@ class ScoutAgent:
         self.extra_hosts = extra_hosts or set()
         self.data_bytes = MAX_DATA_BYTES
         self.on_event = None   # optional callback(dict) for live progress (the local demo page)
+        # Optional callback(evidence, shops) after each research turn: a conversation's multi-step run checks the cards
+        # it re-opened as soon as they are read (#624). It only reads; nothing it does reaches the model.
+        self.on_reads = None
 
     def _emit(self, **event):
         if self.on_event is not None:
@@ -344,6 +361,8 @@ class ScoutAgent:
             if effort and timed:
                 extra['effort'] = effort
             prompt = self.prompt + CONVERSATION_NOTE if conversation is not None else self.prompt
+            if conversation is not None and conversation.get('steps') is True:
+                prompt += STEPS_NOTE
             return self.provider.generate(prompt, body, Step, budget=budget, **extra)
 
         def opened_products():
@@ -428,6 +447,11 @@ class ScoutAgent:
             turns.append(dict(entry, calls=[call_record(r) for r in results]))
             data['turns'].append(dict(turn=turn + 1, notes=step.notes, results=results))
             _shrink(data, self.data_bytes)
+            if self.on_reads is not None:
+                try:
+                    self.on_reads(evidence, shops)
+                except Exception:  # noqa: BLE001 - a display problem never stops a search
+                    pass
         # No tool runs after the research turns. A call abandoned at a deadline (run_until) may still be running in its
         # thread: from here it can add nothing to this run's evidence (#608 review).
         evidence.closed = True
@@ -444,6 +468,9 @@ class ScoutAgent:
             final = fallback_final(request, evidence, tools.leads, cause=cause)
             warnings.append(fallback_warning(cause, fallback_shape(final.offers, tools.leads), model_calls))
         offers = check_offers(final, evidence, shops, request, scope=self.scope)
+        # The offers the checker passed, at once, before the message is assembled and checked (#624): the page shows
+        # their cards while the run finishes. A later step below may still drop one; the conversation then says so.
+        self._emit(kind='checked', offers=[o.public() for o in offers if o.tier in ('best', 'alternative')])
         # Needs requests: at most three picks, each with a reason; the rest stay as other options (#477).
         offers = limit_picks(offers, final.request_kind)
         # Listings outside the five categories are never shown as picks, whatever the model proposed (#515).
