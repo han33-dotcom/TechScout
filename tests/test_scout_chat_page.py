@@ -12,6 +12,7 @@ import sys
 import unittest
 
 from app.scout import page as page_module
+from app.scout.conversation_api import switched_on
 from app.scout.page import SEARCH_PAGE, TALK_SCRIPT, TALK_STYLE, conversation_on, conversation_page
 from tests.test_scout_page import DOM, offer
 
@@ -53,10 +54,15 @@ def run(body, mem=None):
 
 
 NOW = '2026-12-02T18:00:00Z'
+NEW_ONLY = dict(key='condition', text='New only', removable=False)
 
 
 def buyer(turn, text, **extra):
     return dict(turn=turn, role='buyer', text=text, **extra)
+
+
+def change(id_, field, text, **extra):
+    return dict(id=id_, field=field, op='set', text=text, undo=dict(type='undo', change=id_), **extra)
 
 
 def scout(turn, kind='answer', text='', **extra):
@@ -68,8 +74,11 @@ def record(number, state='current', read_at=NOW, **extra):
 
 
 def state(*messages, **extra):
-    return dict(dict(id='c1', version=3, status='idle', can_write=True, messages=list(messages), chips=[], offers={},
-                     progress=None, limits={}), **extra)
+    turn = max((m['turn'] for m in messages), default=0)
+    return dict(dict(id='c1', version=3, status='idle', can_write=True, turn=turn, messages=list(messages),
+                     chips=[dict(key='subject', text='Phone', removable=True), NEW_ONLY], offers={},
+                     progress=dict(kind=None, queue=0, events=[], last=0), limits=dict(reached=None, start_new=True),
+                     error=None, background=None), **extra)
 
 
 def draw(talk, then="print({conv:$('conv').textContent,note:$('talk-note').textContent})", mem=None):
@@ -79,10 +88,11 @@ def draw(talk, then="print({conv:$('conv').textContent,note:$('talk-note').textC
 
 class SwitchTests(unittest.TestCase):
     def test_off_by_default_and_the_page_is_then_exactly_the_single_search(self):
-        for value in (None, '', 'off', '0', 'no', 'false', 'anything'):
+        for value in (None, '', 'off', '0', 'no', 'false', '1', 'true', 'yes', 'anything'):
             self.assertFalse(conversation_on(value), value)
-        for value in ('on', ' ON ', '1', 'true', 'yes'):
+        for value in ('on', ' ON '):
             self.assertTrue(conversation_on(value), value)
+            self.assertTrue(switched_on({'TECHSCOUT_CONVERSATION': value}))   # page and routes agree
         for value, talk in ((None, False), ('off', False), ('on', True)):
             env = {k: v for k, v in os.environ.items() if k != 'TECHSCOUT_CONVERSATION'}
             if value:
@@ -194,16 +204,77 @@ class ThreadTests(unittest.TestCase):
         self.assertIn("Scout's note, not checked:", draw(state(buyer(1, 'x'), scout(1, 'answer', 'No such phone.', run_id='r')))['conv'])
         self.assertNotIn('not checked', draw(state(buyer(1, 'x'), scout(1, 'answer', "You're welcome.")))['conv'])
 
-    def test_an_applied_change_with_undo_shows_only_when_the_server_sends_it(self):
-        talk = state(buyer(1, 'max 200', changes=[dict(id='c9', text='Max lowered to $200')]), scout(1, 'answer', 'Noted.'))
-        got = draw(talk, "srv['POST /api/conversations/c1/messages']=[202,{turn:2}];const t=$('conv').textContent;await press('Undo');"
-                         "print([t,calls.filter(c=>c.method==='POST')[0].body.action])")
-        self.assertIn('Max lowered to $200', got[0])
-        self.assertEqual(got[1], dict(type='undo', change='c9'))
+    def test_each_applied_change_has_the_servers_undo(self):
+        talk = state(buyer(1, 'phone max 300'), scout(1, changes=[change('u1.1', 'max_usd', 'Max $300')]),
+                     buyer(2, 'max 200'), scout(2, changes=[change('u2.1', 'max_usd', 'Max $200 (was $300)')]),
+                     buyer(3, 'not the second'), scout(3, changes=[change('u3.1', 'rejected', 'Not Beta', item=dict(offer='o2'))]))
+        got = draw(talk, "srv['POST /api/conversations/c1/messages']=[202,{turn:4}];const t=$('conv').kids.map(x=>x.find('changes').map(c=>c.textContent).join());"
+                         "const n=$('conv').all(x=>x.tag==='button').length;await press('Undo');print([t,n,calls.filter(c=>c.method==='POST')[0].body.action])")
+        self.assertEqual(got[0][0], '')   # the first message's understanding is not listed ("Got it" was removed)
+        self.assertIn('Max $200 (was $300)', got[0][1])
+        self.assertIn('Not Beta', got[0][2])
+        self.assertEqual(got[1], 2)
+        self.assertEqual(got[2], dict(type='undo', change='u3.1'))
 
-    def test_the_chosen_offer_is_your_pick(self):
-        self.assertIn('Your pick', draw(state(buyer(1, 'x'), scout(1, 'answer', 'Good choice', offers=['o1']),
-                                              offers=dict(o1=record(1))))['conv'])
+    def test_only_the_newest_change_of_a_thing_can_be_undone(self):
+        talk = state(buyer(1, 'phone'), scout(1), buyer(2, 'max 300'), scout(2, changes=[change('u2.1', 'max_usd', 'Max $300')]),
+                     buyer(3, 'max 200'), scout(3, changes=[change('u3.1', 'max_usd', 'Max $200 (was $300)')]))
+        self.assertEqual(draw(talk, "print($('conv').kids.map(x=>x.all(y=>y.tag==='button').length))"), [0, 0, 1])
+
+    def test_the_chosen_offer_shows_the_final_card_as_read_then(self):
+        card = dict(offer='o1', number=1, title='Phone X 128GB', shop='Alpha Shop', price='95.00', currency='USD',
+                    in_stock=None, condition='unknown', url='https://alpha.example/p/x', read_at=NOW)
+        got = draw(state(buyer(1, 'x'), scout(1, text='Good choice', offers=['o1'], card=card), offers=dict(o1=record(1))))['conv']
+        for part in ('Your pick', 'USD 95.00', 'Stock not published', 'Condition not stated', 'As read at'):
+            self.assertIn(part, got)
+
+    def test_an_answer_about_cards_keeps_its_lines_and_is_not_a_pick(self):
+        got = draw(state(buyer(1, 'x'), scout(1, text='I re-checked it:\n1. Phone X at Alpha: 20 h battery', offers=['o1']),
+                         offers=dict(o1=record(1))))['conv']
+        self.assertIn('1. Phone X at Alpha: 20 h battery', got)
+        self.assertNotIn('Your pick', got)
+
+    def test_offers_that_are_gone_stay_in_a_refines_text(self):
+        got = draw(state(buyer(1, 'x'), scout(1, 'options', 'Updated:\n1. A (checked)\nNot current:\n2. B: sold out', offers=['o1']),
+                         offers=dict(o1=record(1), o2=record(2, 'unavailable'))))['conv']
+        self.assertIn('2. B: sold out', got)
+        self.assertNotIn('1. A (checked)', got)
+
+    def test_why_a_recheck_failed_is_said_as_the_server_found_it(self):
+        for outcome, said in (('failed', "Couldn't re-check"), ('unmatched', 'The listing changed'), ('out_of_stock', 'Out of stock now'),
+                              ('over_max', 'Over your maximum now'), ('not_suitable', 'No longer fits your list')):
+            got = draw(state(buyer(1, 'x'), scout(1, 'options', offers=['o1']),
+                             offers=dict(o1=dict(record(1, 'unavailable'), recheck=dict(outcome=outcome)))))['conv']
+            self.assertIn(said, got)
+            self.assertNotIn('USD', got)
+
+    def test_every_recheck_outcome_has_its_words(self):
+        from app.scout import conversation_recheck as rc
+        for outcome in (rc.FAILED, rc.UNMATCHED, rc.OUT_OF_STOCK, rc.OVER_MAX, rc.NOT_SUITABLE):
+            self.assertEqual(len(re.findall(r"[{,]" + outcome + r":", "".join(re.findall(r"recheck:{[^}]*}", TALK_SCRIPT)))), 2, outcome)
+
+    def test_a_tapped_answer_reads_as_the_buyers_reply(self):
+        talk = state(buyer(1, 'x'), scout(1, 'question', 'Raise it?', quick_replies=[
+            dict(text='Eh', action=dict(type='answer', question='q1', value='yes'))]),
+            buyer(2, '', action=dict(type='answer', question='q1', value='yes')), scout(2, text='Done'),
+            buyer(3, '', action=dict(type='show_options')), scout(3, text='Ok'),
+            buyer(4, '', action=dict(type='undo', change='u1.1')), scout(4, text='Ok'))
+        self.assertEqual(draw(talk, "print($('conv').find('bubble').map(b=>b.textContent))"),
+                         ['You: |x', 'You: |Eh', 'You: |Just show me options'])
+
+    def test_show_options_is_not_offered_before_a_product_is_known(self):
+        got = draw(state(buyer(1, 'hello'), scout(1, 'question', 'What would you like?'), chips=[NEW_ONLY]),
+                   "print($('conv').find('chip').length)")
+        self.assertEqual(got, 0)
+
+    def test_events_of_this_turn_only_with_drops(self):
+        e = dict(type='offer', id='o1', entry=record(1))
+        talk = state(buyer(1, 'x'), scout(1), buyer(2, 'y'), status='running', progress=dict(kind='searching', queue=0, last=4, events=[
+            dict(e, id='o9', seq=1, turn=1), dict(e, seq=2, turn=2), dict(e, id='o2', entry=record(2, shop='Beta'), seq=3, turn=2),
+            dict(type='drop', id='o1', reason='over_max', seq=4, turn=2)]))
+        got = draw(talk, "print([$('conv').find('card').length,$('conv').textContent])")
+        self.assertEqual(got[0], 1)
+        self.assertIn('Beta', got[1])
 
     def test_hostile_text_and_addresses_stay_text(self):
         bad = '<img src=x onerror=alert(1)>'
@@ -309,11 +380,23 @@ class SendingTests(unittest.TestCase):
         self.assertIn('You are number 2', draw(state(buyer(1, 'x'), status='queued', progress=dict(kind='searching', queue=2, events=[])))['conv'])
         for extra, want, again in ((dict(can_write=False), 'started in another browser', True),
                                    (dict(status='limit'), 'reached its limit', True),
-                                   (dict(status='limit', limits=dict(reached='daily')), 'limit for today', False)):
+                                   (dict(limits=dict(reached='daily', start_new=False)), 'limit for today', False),
+                                   (dict(limits=dict(reached='spend')), 'reached its limit', True),
+                                   (dict(error='Nothing more can be added to it.'), 'Nothing more can be added', True)):
             got = draw(state(buyer(1, 'x'), scout(1), **extra), "print([$('talk-note').textContent,$('f2').hidden])")
             self.assertIn(want, got[0])
             self.assertEqual('New search' in got[0], again)
             self.assertTrue(got[1])
+
+    def test_the_last_turn_before_a_limit_can_still_be_stopped(self):
+        got = draw(state(buyer(1, 'x'), status='running', limits=dict(reached='messages')), "print([$('f2').hidden,$('go2').type])")
+        self.assertEqual(got, [False, 'button'])
+
+    def test_a_server_that_could_not_save_says_so_and_can_be_retried(self):
+        got = draw(state(buyer(1, 'x'), scout(1)), "srv['POST /api/conversations/c1/messages']=[503,{detail:'Not saved. Try again shortly.'}];"
+                   "await say('mine','f2');print($('conv').textContent)")
+        self.assertIn('Not saved. Try again shortly.', got)
+        self.assertIn('Try again', got)
 
     def test_an_older_state_never_replaces_a_newer_one(self):
         got = draw(state(buyer(1, 'x'), scout(1, text='Newest'), version=9),
