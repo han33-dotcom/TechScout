@@ -246,7 +246,8 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         def reader_budget(run_id: str):
             return budget_factory(run_id)[0] if budget_factory is not None else None
         # A re-check of shown offers (#587 task 4.2) reads shop pages with the same access and shop rules as a search.
-        # TECHSCOUT_CONVERSATION_TURNS picks the path for typed messages: the one-step table (default) or 'run' (#585).
+        # TECHSCOUT_CONVERSATION_TURNS picks the path for typed messages (#585): the multi-step run ('steps', the
+        # default), the one-step table ('table', the fallback) or the table with spare-first re-checks ('run').
         return ScoutTurns(reader_provider=conversation_reader or LazyReader(), runner_factory=search_runner,
                           reader_budget=reader_budget, shop_access=shop_access, mode=turn_mode(os.environ))
 
