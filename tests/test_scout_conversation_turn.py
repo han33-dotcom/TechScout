@@ -129,11 +129,13 @@ def default_shelf():
     return Shelf().stocking(*(e['offer'] for e in THREE.values()), offer(4, 'JBL Live 670NC', '99.00'))
 
 
-def turns(*reader_steps, runner=None, shelf=None):
+def turns(*reader_steps, runner=None, shelf=None, mode='table'):
+    """Turns on the one-step table by default: these tests are the table's rows (the fallback). The default mode,
+    'steps' since 3 Dec 2026, is tested in tests/test_scout_conversation_steps.py."""
     runner = runner or FakeRunner()
     shelf = shelf or default_shelf()
     t = ScoutTurns(reader_provider=Scripted(*reader_steps), runner_factory=lambda: runner, clock=lambda: NOW,
-                   shop_access=shelf.access)
+                   shop_access=shelf.access, mode=mode)
     t.shelf = shelf
     return t, runner
 

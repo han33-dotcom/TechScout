@@ -50,20 +50,22 @@ TIERS_SHOWN = ('best', 'alternative')
 SEARCH_CAP_USD = Decimal('1.00')
 MAX_EARLIER_LEADS = 12
 QUICK, SEARCH = 'quick', 'search'
-# Which path a typed message takes (#585, design revision row 1). 'table' (the default) is the one-step decision table of
-# design section 1, the fallback; 'run' adds the run's steps that are built so far: a reaction the table would answer
-# with a new search first re-checks the spare offers the searches already opened (revision row 7) and searches only if
-# none fits. 'steps' adds the multi-step run (revision row 1, ``conversation_steps``): a typed message the table would
-# answer with a search, or a question about shown offers, gets one tool-loop run that may re-check, compare, search or
-# ask. Set by TECHSCOUT_CONVERSATION_TURNS; anything else keeps the table.
+# Which path a typed message takes (#585, design revision row 1). 'steps' (the default since 3 Dec 2026, after the six
+# live development conversations: acceptance/scout/reader-583/development-conversations-runs/2026-12-03-steps) adds the
+# multi-step run (``conversation_steps``): a typed message the table would answer with a search, or a question about
+# shown offers, gets one tool-loop run that may re-check, compare, search or ask. 'table' is the one-step decision table
+# of design section 1, the fallback; 'run' is the table plus the spare-first re-check (revision row 7): a reaction the
+# table would answer with a new search first re-checks the spare offers the searches already opened. Set by
+# TECHSCOUT_CONVERSATION_TURNS; unset or any other value is the default.
 TURNS_ENV = 'TECHSCOUT_CONVERSATION_TURNS'
 TURN_MODES = ('table', 'run', 'steps')
+DEFAULT_TURN_MODE = 'steps'
 
 
 def turn_mode(environ) -> str:
-    """The configured path for typed messages: 'run' or 'steps' only when asked for exactly; otherwise the table."""
+    """The configured path for typed messages: 'table' or 'run' only when asked for exactly; otherwise the default."""
     value = str(environ.get(TURNS_ENV, '') or '').strip().lower()
-    return value if value in TURN_MODES else 'table'
+    return value if value in TURN_MODES else DEFAULT_TURN_MODE
 
 # Fixed questions in the buyer's language. {amount}, {model}, {need}, {new}, {offer} come from the change asked.
 QUESTIONS = {
@@ -510,7 +512,7 @@ class ScoutTurns:
     be re-checked (each says "couldn't re-check")."""
 
     def __init__(self, *, reader_provider, runner_factory: Callable[[], object], reader_budget=None, clock=utc_now,
-                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = 'table',
+                 design: str = 'A', shop_access: Callable[[], tuple] | None = None, mode: str = DEFAULT_TURN_MODE,
                  search_while_asking: bool = True):
         self.search_while_asking = search_while_asking   # #625: off keeps "ask, then search"
         if mode not in TURN_MODES:

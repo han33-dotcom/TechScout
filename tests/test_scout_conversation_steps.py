@@ -57,9 +57,10 @@ def tools_used(out):
 
 
 class RoutingTests(unittest.TestCase):
-    def test_the_switch_accepts_steps_and_the_table_stays_the_default(self):
+    def test_steps_is_the_default_and_the_table_stays_selectable(self):
         self.assertEqual(turn_mode({TURNS_ENV: 'steps'}), 'steps')
-        self.assertEqual(turn_mode({}), 'table')
+        self.assertEqual(turn_mode({}), 'steps')
+        self.assertEqual(turn_mode({TURNS_ENV: 'table'}), 'table')
         self.assertEqual(ScoutTurns(reader_provider=None, runner_factory=lambda: None, mode='steps').mode, 'steps')
 
     def test_a_question_about_shown_offers_is_a_run_in_steps_and_a_code_answer_in_the_table(self):
