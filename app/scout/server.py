@@ -40,6 +40,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provider
 from app.scout.agent import RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
+from app.scout.conversation_api import switched_on
 from app.scout.page import PAGE
 from app.scout.pipeline import ScoutPipeline
 from app.scout import shops as shop_dir
@@ -171,7 +172,8 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                agent_factory=None, web_factory=None, runs_dir=RUNS,
                allowed_hosts=(f'{HOST}:{PORT}', f'localhost:{PORT}'), public_origin: str | None = None,
                passcode: str | None = None, refresh_catalog: bool = False, catalog_factory=None,
-               admin=None, admin_github=None, admin_sessions=None, admin_sources: dict | None = None) -> FastAPI:
+               admin=None, admin_github=None, admin_sessions=None, admin_sources: dict | None = None,
+               conversations=None, conversation_reader=None) -> FastAPI:
     """provider: the design A model provider; providers: providers by role ('loop' for design A, 'planner'
     and 'verifier' for design C). Missing ones are made on first use. Tests may pass agent_factory (a
     runner for every design) or web_factory (a (web, search) pair for each run).
@@ -181,7 +183,11 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     refresh_catalog: fetch the latest catalogue snapshot at start-up and check it before each search
     (catalog_factory makes the ShopSearch that fetches; tests pass a fake).
     admin: an admin.AdminConfig adds the team console at /admin (app/scout/admin.py); None leaves it out.
-    Tests pass admin_github (the GitHub calls), admin_sessions and admin_sources (the console's data)."""
+    Tests pass admin_github (the GitHub calls), admin_sessions and admin_sources (the console's data).
+    conversations: None (the default, TECHSCOUT_CONVERSATION off) leaves the conversation API out; True mounts it
+    with the real turns (conversation_turn.ScoutTurns: the reader, then a search with this app's runner, catalogue
+    and ledger); a conversation_api.ConversationService mounts that one (tests). conversation_reader: the reader's
+    model provider (tests); by default one is made on first use at the reader's limits (#587 task 3.4b)."""
     app = FastAPI(title='TechScout scout', docs_url=None, redoc_url=None, openapi_url=None)
     runs: dict[str, dict] = {}
     lock = threading.Lock()
@@ -227,13 +233,31 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         return build_runner(design, state['providers'], budget_factory=budget_factory,
                             team_budget_factory=team_budget_factory, web=web, search=search)
 
+    def conversation_turns():
+        """The turn runner of the conversation API: the reader for each typed message, and the same search runner,
+        catalogue refresh and shared ledger as a search from today's page."""
+        from app.scout.conversation_turn import ScoutTurns, turn_mode
+
+        def search_runner():
+            if refresh_catalog:
+                refresh()   # kept when fresh; a failed fetch is reported and the search asks shops live
+            return make_runner('A')
+
+        def reader_budget(run_id: str):
+            return budget_factory(run_id)[0] if budget_factory is not None else None
+        # A re-check of shown offers (#587 task 4.2) reads shop pages with the same access and shop rules as a search.
+        # TECHSCOUT_CONVERSATION_TURNS picks the path for typed messages: the one-step table (default) or 'run' (#585).
+        return ScoutTurns(reader_provider=conversation_reader or LazyReader(), runner_factory=search_runner,
+                          reader_budget=reader_budget, shop_access=shop_access, mode=turn_mode(os.environ))
+
     def work(run_id: str, request: dict):
         record = runs[run_id]
         try:
             if refresh_catalog:
                 refresh()   # kept when fresh; a failed fetch is reported and the search asks shops live
             runner = make_runner(record['design'])
-            runner.on_event = lambda e: record['events'].append(e)
+            # The checked offers' event (#624) is for the conversation; this page shows them with the result.
+            runner.on_event = lambda e: None if e.get('kind') == 'checked' else record['events'].append(e)
             record['status'] = 'running'
             result = runner.run(request)
             record['result'] = dict(result.public(), conversation=record['turns'])
@@ -436,6 +460,12 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                                                        **(admin_sources or {})),
                         github=admin_github, sessions=admin_sessions)
 
+    if conversations:
+        from app.scout import conversation_api
+        if conversations is True:
+            conversations = conversation_api.ConversationService(runner=conversation_turns())
+        conversation_api.mount(app, conversations)
+
     return app
 
 
@@ -444,6 +474,26 @@ OFFER_TIERS = ('best', 'alternative')
 OFFER_FIELDS = ('tier', 'shop', 'shop_id', 'title', 'variant', 'url', 'price', 'currency', 'in_stock', 'condition',
                 'identity', 'complete', 'gaps', 'seller_basis')
 MAX_OFFERS = 300
+
+
+class LazyReader:
+    """The reader's model provider, made on the first typed message (at the reader's limits), so a server whose
+    conversation switch is off, or that only takes clicks, never loads the model key for it."""
+
+    def __init__(self):
+        self._provider = None
+        self._lock = threading.Lock()
+
+    def _get(self):
+        with self._lock:
+            if self._provider is None:
+                from app.scout.conversation_reader import READER_INPUT_BYTES, READER_OUTPUT_TOKENS, READER_SECONDS
+                self._provider = make_provider(READER_INPUT_BYTES, READER_OUTPUT_TOKENS, READER_SECONDS)
+            return self._provider
+
+    def generate(self, instructions, data, output, *, budget, cancelled=None, timeout_seconds=None, effort=None):
+        return self._get().generate(instructions, data, output, budget=budget, cancelled=cancelled,
+                                    timeout_seconds=timeout_seconds, effort=effort)
 
 
 def public_origin_parts(origin: str) -> str:
@@ -495,6 +545,7 @@ def settings(environ=os.environ) -> dict:
     return dict(host=host, port=port, passcode=passcode, public_origin=public_origin,
                 allowed_hosts=(f'{HOST}:{port}', f'localhost:{port}'),
                 refresh_catalog=bool(environ.get(CATALOG_URL_ENV, '').strip()),
+                conversations=True if switched_on(environ) else None,
                 admin=admin_settings(environ, origin=public_origin or f'http://{HOST}:{port}',
                                      loopback=is_loopback(host)))
 

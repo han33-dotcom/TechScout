@@ -269,6 +269,29 @@ class FailuresDoNotBlock(QueueCase):
         self.assertEqual((code, self.slept, [r['shop_id'] for r in reports]), (1, [cu.BUSY_WAIT_S], ['big']))
         self.assertEqual(cu.failing_shops(self.store, NIGHT + timedelta(days=1)), {})
 
+    def test_low_memory_is_waited_out_within_the_slot(self):
+        # 2 Dec, run 46959442498: 409 MB free after the first job; the queue stopped with five shops waiting.
+        low = sr.ServerLowMemory('refused: only 409 MB free; the demo keeps 450 MB')
+        runner = FakeRunner({'big': ('ok', False, 0), 'newbie': [low, low, ('ok', False, 0)]})
+        code, _, reports, _ = self.serve(runner)
+        self.assertEqual((code, [r['shop_id'] for r in reports]), (0, ['big', 'newbie']))
+        self.assertEqual(self.slept, [cu.BUSY_WAIT_S] * 2)
+        self.assertEqual(sum('409 MB free' in line for line in self.said), 1)   # said once, not every minute
+
+    def test_low_memory_to_the_end_of_the_slot_is_an_error_and_no_shops_fault(self):
+        now = [0.0]
+        low = sr.ServerLowMemory('refused: only 409 MB free; the demo keeps 450 MB')
+        runner = FakeRunner({'big': [low] * 100})
+        self.slept = mock.Mock()
+        self.slept.append.side_effect = lambda s: now.__setitem__(0, now[0] + s)
+        code, _, reports, alerts = self.serve(runner, clock=lambda: now[0])
+        self.assertEqual((code, reports, alerts), (1, [], []))
+        self.assertTrue(any('::error::' in line and '409 MB free' in line for line in self.said))
+        self.assertEqual(cu.failing_shops(self.store, NIGHT + timedelta(days=1)), {})
+        [run] = [r for r in self.store.runs() if r['mode'] == 'catch-up']
+        self.assertTrue(cs.is_abandoned(run))
+        self.assertTrue(40 < len(runner.specs) <= 50, len(runner.specs))
+
     def test_two_server_failures_in_a_row_stop_the_queue(self):
         self.directory.append(shop('third'))
         self.entries.append(entry('third'))

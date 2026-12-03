@@ -28,6 +28,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.scout.evidence import Evidence, Observation, contains_quote, normalize
+from app.scout.language import detect
 
 
 # ---- what the agent submits -----------------------------------------------------------------
@@ -158,12 +159,35 @@ NEW_MARKETING = re.compile(r"(all[- ]new|\bthe new\b|\bnewest\b|what'?s new|\bne
                            r"era|standards?|products?|items?|stock)\b)", re.IGNORECASE)
 
 
-def says_new(quote: str | None, own_values=()) -> bool:
+# A bracketed condition tag, "(New)" or "[Brand New]", the way shops write "(Used)" or "(Open Box)" (#608).
+NEW_TAG = re.compile(r'^\s*[(\[]\s*(?:brand[- ])?new\s*[)\]]\s*$', re.IGNORECASE)
+TITLE_NEW_TAG = re.compile(r'[(\[]\s*(?:brand[- ])?new\s*[)\]]\s*$', re.IGNORECASE)
+# A part named just before the tag: "Battery (New)" says the battery is new, not the item.
+PART_BEFORE = re.compile(r'\b(?:battery|batteries|charger|cable|adapter|screen|display|case|cover|housing|keyboard|'
+                         r'ssd|hdd|ram|memory|parts?|strap|band|tips?)\s*$', re.IGNORECASE)
+
+
+def title_new_tag(title: str | None) -> bool:
+    """The listing title ends with a "(New)" tag that is neither denied ("not (New)") nor said of a part
+    ("Battery (New)"). Only the title's end counts: never a tag inside a description (#608 review)."""
+    m = TITLE_NEW_TAG.search(title or '')
+    if not m:
+        return False
+    before = (title or '')[:m.start()]
+    return not CONDITION_DENIAL.search(before) and not PART_BEFORE.search(before)
+
+
+def says_new(quote: str | None, own_values=(), title: str | None = None) -> bool:
     """True when a quote states that the item is new: condition wording such as "Brand New", "sealed" or
     "Condition: New", never marketing ("all-new", "the new MacBook Air", "new arrivals"). A bare "New"
-    counts only as one of the listing's own option or condition values."""
+    counts only as one of the listing's own option or condition values. A bracketed "(New)" tag counts only as
+    such a value or at the end of the listing's own ``title`` (``title_new_tag``), never from a description."""
     if not quote or USED.search(quote) or NEW_MARKETING.search(quote):
         return False
+    if NEW_TAG.match(quote):
+        inner = normalize(re.sub(r'[()\[\]]', ' ', quote))
+        values = {normalize(re.sub(r'[()\[\]]', ' ', v)) for v in own_values if v}
+        return inner in values or title_new_tag(title)
     if NEW_CONDITION.search(quote):
         return True
     q = normalize(quote)
@@ -324,7 +348,9 @@ def dec(value) -> Decimal | None:
         d = Decimal(str(value).replace(',', '').replace('$', '').strip())
     except (InvalidOperation, ValueError):
         return None
-    return d.quantize(Decimal('0.01')) if d >= 0 else None
+    if not d.is_finite() or d < 0 or d >= Decimal('1e15'):
+        return None   # NaN, infinity or not a believable price (NaN is checked first: comparing it raises)
+    return d.quantize(Decimal('0.01'))
 
 
 # The left number must not end a model name: "S24+ 256GB" is a Galaxy S24+, not 24 GB of RAM.
@@ -515,6 +541,34 @@ def _variant(obs: Observation, variant_id: str):
     return product.variants[0] if len(product.variants) == 1 else None
 
 
+@dataclass(frozen=True)
+class BuyerTerms:
+    """What the checker holds the offers to: the text it reads identity words from, the hard maximum, the used
+    opt-in and the buyer's language."""
+    text: str
+    max_usd: Decimal | None
+    used_ok: bool
+    language: str
+    from_brief: bool
+
+
+def buyer_terms(request: dict) -> BuyerTerms:
+    """The buyer's terms for one run (#582, task 1.3).
+
+    With a conversation ``brief`` in the request, they come from the brief that code guards: its maximum, its used
+    opt-in and its language, and identity words from ``Brief.checker_text`` (buyer words only). The request text is
+    then only what the model reads. Without a brief (a first search, the command line, the evaluation runs) they are
+    read from the request text exactly as before."""
+    brief = request.get('brief')
+    if brief is not None:
+        from app.scout.conversation import Brief   # conversation imports this module
+        b = Brief.from_dict(brief)
+        return BuyerTerms(b.checker_text(), dec(b.max_usd) if b.max_usd else None, b.condition == 'used_ok',
+                          b.language, True)
+    text = request.get('text', '') or ''
+    return BuyerTerms(text, hard_budget(text), accepts_used(text), detect(text), False)
+
+
 def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
                  scope: str = 'listed') -> list[CheckedOffer]:
     """Check proposed offers against what was read in this run.
@@ -528,10 +582,12 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
     ``scope='total'`` is the contract v1 rule (delivered total with evidenced fee and VAT). No entry
     point uses it any more; it is kept so the recorded v1 results can be reproduced."""
     listed = scope == 'listed'
-    request_text = request.get('text', '')
-    used_ok = listed and accepts_used(request_text)
+    terms = buyer_terms(request)
+    request_text = terms.text
+    used_ok = listed and terms.used_ok
     mode = request.get('mode') or 'delivery'
-    budget = hard_budget(request_text) or dec(final.budget_max_usd)
+    # In a conversation the brief's maximum is the only one: a model-suggested budget never sets it (#582).
+    budget = terms.max_usd if terms.from_brief else (terms.max_usd or dec(final.budget_max_usd))
     out: list[CheckedOffer] = []
     seen = set()
     for claim in final.offers:
@@ -614,7 +670,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
         elif listed and published:
             condition, condition_conflict = 'unknown', True
             gaps.append(f'the shop lists the condition as "{published_condition.strip()}", not as new')
-        elif claim.condition == 'new' and says_new(claim.condition_quote, own_values) \
+        elif claim.condition == 'new' and says_new(claim.condition_quote, own_values, title) \
                 and any(contains_quote(own_text if (listed and o.obs_id == obs.obs_id) else o.text,
                                        claim.condition_quote)
                         for o in condition_sources(evidence, obs, claim.condition_obs, url)) \
