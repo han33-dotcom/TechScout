@@ -25,6 +25,8 @@ aws ssm get-parameters-by-path --region "$REGION" --path /techscout-demo/ --with
 for name in TECHSCOUT_DEMO_PASSCODE OPENROUTER_API_KEY; do
   grep -q "^$name=" "$STATE/demo.env.new" || { echo "missing secret: $name" >&2; rm -f "$STATE/demo.env.new"; exit 1; }
 done
+# TECHSCOUT_DAY_USD=10: the page's spending cap per UTC day, raised from USD 5 for the 5 Dec grading session
+# (#609, Hasan's request). Delete the line after the session to go back to USD 5; the key's own limit still applies.
 # TECHSCOUT_SCOUT_MESSAGES=append: a search sends its run state as messages that only grow, so the model route
 # reuses the earlier ones from its prompt cache (#412, docs/hosted-demo.md). Delete the line to switch it off.
 cat >> "$STATE/demo.env.new" <<EOF
@@ -33,6 +35,7 @@ PORT=8080
 TECHSCOUT_DEMO_ORIGIN=https://$HOST
 TECHSCOUT_SCOUT_MESSAGES=append
 TECHSCOUT_CONVERSATION=on
+TECHSCOUT_DAY_USD=10
 EOF
 mv "$STATE/demo.env.new" "$STATE/demo.env"
 chmod 600 "$STATE/demo.env"
@@ -55,13 +58,14 @@ docker pull -q "$IMAGE"
 docker pull -q "$CADDY_IMAGE"
 docker network inspect techscout >/dev/null 2>&1 || docker network create techscout >/dev/null
 
-# A deploy never interrupts a demo (#609). The page polls /api/runs/<id> every 1.5 s while a search runs or
-# is on screen, so a poll in the last 90 s means someone is watching one. Wait up to DEMO_WAIT_MINUTES
+# A deploy never interrupts a demo (#609). The page polls /api/runs/<id> every 1.5 s while a search runs or is on
+# screen, and the chat calls /api/conversations/<id> while a turn runs, so either in the last 90 s means someone is
+# using it. Wait up to DEMO_WAIT_MINUTES
 # (default 15) for a quiet minute and a half, then give up without touching the running page.
 # DEMO_FORCE=1 restarts anyway (a broken page, or a rollback during the session).
 watched() {
   docker inspect caddy >/dev/null 2>&1 || return 1
-  docker logs --since 90s caddy 2>&1 | grep -q '"uri":"/api/runs'
+  docker logs --since 90s caddy 2>&1 | grep -q -E '"uri":"/api/(runs|conversations)/'
 }
 if [ "${DEMO_FORCE:-0}" != 1 ] && docker inspect demo >/dev/null 2>&1; then
   deadline=$(( $(date +%s) + ${DEMO_WAIT_MINUTES:-15} * 60 ))
@@ -75,10 +79,17 @@ if [ "${DEMO_FORCE:-0}" != 1 ] && docker inspect demo >/dev/null 2>&1; then
   done
 fi
 
+# Memory (#609): the page gets the server's memory less 1 GB for the system, Caddy and the night reads, and never
+# less than the 1500 MB it had on the 2 GB server. On a 4 GB server (t3.medium) that is about 2.8 GB.
+total_mb=$(awk '/MemTotal/ {print int($2 / 1024)}' /proc/meminfo)
+demo_mb=$(( total_mb - 1024 ))
+[ "$demo_mb" -lt 1500 ] && demo_mb=1500
+echo "server memory ${total_mb} MB; page limit ${demo_mb} MB"
+
 docker rm -f demo >/dev/null 2>&1 || true
 docker run -d --name demo --network techscout --restart unless-stopped \
   --env-file "$STATE/demo.env" -v "$DATA:/srv/techscout/var" \
-  --memory 1500m --log-opt max-size=20m --log-opt max-file=3 \
+  --memory "${demo_mb}m" --log-opt max-size=20m --log-opt max-file=3 \
   "$IMAGE" python -m app.scout.server >/dev/null
 
 docker rm -f caddy >/dev/null 2>&1 || true

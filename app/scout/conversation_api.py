@@ -70,7 +70,9 @@ MAX_MESSAGES = 30              # typed buyer messages per conversation; clicks a
 MAX_SEARCHES = 8
 MAX_SHOP_REQUESTS = 600
 CONVERSATION_USD = Decimal('1.50')
-DAY_USD = Decimal('5')         # the whole page, per UTC day; the ledger stays the final guard
+DAY_USD = Decimal('5')         # the whole page, per UTC day (DAY_USD_ENV can change it); the ledger stays the final guard
+DAY_USD_ENV = 'TECHSCOUT_DAY_USD'   # #609: the hosted page's day cap for a grading session (for example 10)
+DAY_USD_MAX = Decimal('50')         # a typo must not open the key: anything above this, or unreadable, keeps DAY_USD
 CREATE_RESEND_SECONDS = 600   # a create resent after a lost reply is answered with the same conversation this long
 SEARCH_RESERVE_USD = Decimal('1.00')   # the turn cap: a search turn may spend up to this (ledger buyer job)
 # A search reserves what the conversation and the day have left, up to the turn cap, and the runner is told that
@@ -308,12 +310,29 @@ def _limit_reached(conv: Conversation) -> str | None:
     return None
 
 
+def day_limit(environ=os.environ) -> Decimal:
+    """The page's spending cap per UTC day: TECHSCOUT_DAY_USD when it is a positive amount up to DAY_USD_MAX, else
+    DAY_USD. A bad value is logged and falls back to the lower default, never to a higher or unlimited cap."""
+    raw = (environ.get(DAY_USD_ENV) or '').strip()
+    if not raw:
+        return DAY_USD
+    try:
+        value = Decimal(raw)
+    except InvalidOperation:
+        value = None
+    if value is None or not value.is_finite() or value <= 0 or value > DAY_USD_MAX:
+        log.error('%s=%r is not an amount between 0 and %s; using %s', DAY_USD_ENV, raw, DAY_USD_MAX, DAY_USD)
+        return DAY_USD
+    return value
+
+
 class DaySpend:
     """The page's spending for the current UTC day (settled + uncertain), kept in one small file next to the
     conversations so a restart keeps it. A reservation from an interrupted turn stays uncertain for its day."""
 
-    def __init__(self, path: Path, clock: Callable[[], datetime]):
+    def __init__(self, path: Path, clock: Callable[[], datetime], limit: Decimal | None = None):
         self.path, self.clock = path, clock
+        self.limit = day_limit() if limit is None else limit
         self.day, self.settled, self.uncertain = self._today(), Decimal('0'), Decimal('0')
         self.inflight = Decimal('0')   # reservations of turns still running, whatever day they were made on
         try:
@@ -326,7 +345,7 @@ class DaySpend:
         except (OSError, ValueError, AttributeError) as exc:
             # An unreadable file must not reopen the day's money: count the whole day as spent until it is fixed.
             log.error('day spend file unreadable (%s); the page is closed for today', type(exc).__name__)
-            self.uncertain = DAY_USD
+            self.uncertain = self.limit
 
     def _today(self) -> str:
         return self.clock().date().isoformat()
@@ -340,7 +359,7 @@ class DaySpend:
 
     def left(self) -> Decimal:
         self._roll()
-        return DAY_USD - self.settled - self.uncertain
+        return self.limit - self.settled - self.uncertain
 
     def _write(self) -> None:
         data = json.dumps(dict(day=self.day, settled_usd=_mtext(self.settled), uncertain_usd=_mtext(self.uncertain)))
