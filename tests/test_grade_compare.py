@@ -160,6 +160,114 @@ class Reader(Folder):
         self.assertEqual(self.status({}, 'https://www.facebook.com/x', seen=seen)['status'], 'login')
         self.assertEqual(seen, [])
 
+    def retry(self, transcripts, answers, minutes=120, seen=None, **kw):
+        ticks = [0.0]
+
+        def sleep(s):
+            ticks[0] += s
+
+        def handle(request):
+            if seen is not None:
+                seen.append((ticks[0], str(request.url)))
+            answer = answers.get(request.url.path, 404)
+            answer = answer() if callable(answer) else answer
+            return (httpx2.Response(answer) if isinstance(answer, int) else
+                    httpx2.Response(200, headers={'content-type': 'text/html'}, text=answer))
+        from app.scout import web as scout_web
+        scout_web._SLOWED.clear()
+        self.addCleanup(scout_web._SLOWED.clear)
+        w = gl.GentleWeb(transport=httpx2.MockTransport(handle), resolver=lambda h, p: ['93.184.216.34'], sleep=sleep,
+                         clock=lambda: ticks[0], wall_clock=lambda: AT + timedelta(minutes=minutes, seconds=ticks[0]))
+        return gl.retry_slowed(transcripts, self.evidence, web=w, now=lambda: AT + timedelta(minutes=minutes, seconds=ticks[0]),
+                               clock=lambda: ticks[0], sleep=sleep, workers=1, emit=lambda x: None, **kw)
+
+    def slow(self, transcripts, minutes=5):
+        for t in transcripts:
+            for url in gl.links_of(t['turns'][0]):
+                self.evidence.add(dict(url=url, host=gl.host_of(url), read_at=(AT + timedelta(minutes=minutes)).isoformat(),
+                                       status='slowed', reason='RATE_LIMITED: x', requested=True, final_url=None, http=None,
+                                       sha256=None, facts=None, attempts=1, by='reader'))
+
+    def test_retry_opens_late_and_keeps_the_first_record(self):
+        ts = [transcript(arm=a) for a in ('scout', 'chatgpt_default')]
+        self.slow(ts[:1])
+        seen = []
+        self.assertEqual(self.retry(ts, {'/p/1': PAGE}, seen=seen), {'opened': 1})
+        self.assertEqual([r['status'] for r in self.evidence.rows], ['slowed', 'opened'])
+        self.assertGreaterEqual(seen[1][0] - seen[0][0], 60)
+        for t in ts:                                             # both products are graded on the same read, marked late
+            link = self.dossier(t).links['L1']
+            self.assertTrue(link['opened'] and link['late'])
+        self.assertEqual(self.retry(ts, {'/p/1': PAGE}, seen=(again := [])), {})
+        self.assertEqual(again, [])
+
+    def test_retry_in_time_is_not_late(self):
+        t = transcript()
+        self.slow([t])
+        self.retry([t], {'/p/1': PAGE}, minutes=30)
+        self.assertFalse(self.dossier(t).links['L1']['late'])
+
+    def test_still_slowed_is_asked_exactly_once(self):
+        t = transcript()
+        self.slow([t])
+        seen = []
+        self.assertEqual(self.retry([t], {'/p/1': 429}, seen=seen), {'slowed': 1})
+        self.assertEqual([u for _, u in seen if '/p/' in u], ['https://shop.example/p/1'])
+        self.assertEqual(self.retry([t], {'/p/1': PAGE}), {})
+        self.assertEqual(self.dossier(t).links['L1']['status'], 'slowed')
+
+    def test_retry_pace(self):
+        urls = [f'https://{h}/p/{n}' for h in ('a.example', 'www.b.example', 'b.example') for n in range(3)]
+        t = transcript(' '.join(urls))
+        self.slow([t])
+        seen = []
+        self.assertEqual(self.retry([t], {f'/p/{n}': PAGE for n in range(3)}, seen=seen), {'opened': 9})
+        times = [s for s, _ in seen]
+        self.assertTrue(all(b - a >= gl.RETRY_GAP_S for a, b in zip(times, times[1:])))
+        for site in ('a.example', 'b.example'):                   # www. and the bare host are one site
+            mine = [s for s, u in seen if site in u]
+            self.assertTrue(all(b - a >= 60 for a, b in zip(mine, mine[1:])), mine)
+
+    def test_a_site_that_keeps_slowing_is_left_for_later(self):
+        t = transcript(' '.join(f'https://shop.example/p/{n}' for n in range(6)))
+        self.slow([t])
+        counts = self.retry([t], {f'/p/{n}': 429 for n in range(6)})
+        self.assertEqual((counts['slowed'], counts['left: still slowed']), (3, 3))
+        self.assertEqual(len(gl.slowed_links([t], self.evidence)), 3)
+        self.assertEqual(self.retry([t], {f'/p/{n}': PAGE for n in range(6)}), {'opened': 3})      # a later start
+
+    def test_slowed_robots_is_not_an_attempt(self):
+        t = transcript()
+        self.slow([t])
+        self.assertEqual(self.retry([t], {'/robots.txt': 429}), {'left: robots.txt could not be read': 1})
+        self.assertEqual(len(gl.slowed_links([t], self.evidence)), 1)
+
+    def test_only_slowed_links_are_retried(self):
+        t = transcript('https://shop.example/p/1')
+        self.slow([t])
+        for status in ('robots', 'failed', 'login', 'bot_check', 'host_cap', 'opened'):
+            self.evidence.rows[0]['status'] = status
+            self.assertEqual(gl.slowed_links([t], self.evidence), [], status)
+
+    def test_retry_respects_robots_and_the_daily_reads(self):
+        t = transcript()
+        self.slow([t])
+        counts = self.retry([t], {'/robots.txt': 'User-agent: *\nDisallow: /p/', '/p/1': PAGE})
+        self.assertEqual(counts, {'robots': 1})
+        old, gl.HOST_DAILY_CAP = gl.HOST_DAILY_CAP, 1
+        self.addCleanup(setattr, gl, 'HOST_DAILY_CAP', old)
+        t = transcript('https://other.example/p/1')
+        self.slow([t])
+        self.assertEqual(self.retry([t], {'/p/1': PAGE}), {'left: the reads of the day are used': 1})
+
+    def test_a_later_read_for_another_reply_does_not_replace_a_failure(self):
+        t = transcript()
+        self.slow([t])
+        self.evidence.rows[0].update(status='failed')
+        self.evidence.add(dict(self.evidence.rows[0], status='opened', read_at=(AT + timedelta(hours=3)).isoformat(),
+                               facts=dict(title='', text='', product=None)))
+        self.assertFalse(self.dossier(t).links['L1']['opened'])
+
     def test_a_failure_is_tried_once_more(self):
         calls = []
 

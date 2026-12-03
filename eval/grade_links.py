@@ -7,6 +7,7 @@ or a login, and saves each page with its time. A link it can't open goes to a li
 
     python -m eval.grade_links check TRANSCRIPTS
     python -m eval.grade_links read  TRANSCRIPTS --out EVIDENCE [--live]
+    python -m eval.grade_links read  TRANSCRIPTS --out EVIDENCE --retry-slowed [--live]   # slowed links, once more
     python -m eval.grade_links manual TRANSCRIPTS --out EVIDENCE        # the list for a person
 
 ``read`` without ``--live`` only says what it would open. TRANSCRIPTS is a folder of JSON files, one per
@@ -35,6 +36,7 @@ from pathlib import Path
 import re
 import sys
 import threading
+import time
 from types import SimpleNamespace
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -44,7 +46,7 @@ if str(ROOT) not in sys.path:
 
 from app.scout import pages, storefronts  # noqa: E402
 from app.scout.links import host_of, link_key, login_wall  # noqa: E402
-from app.scout.web import FetchError, Page, SafeWeb  # noqa: E402
+from app.scout.web import FetchError, Page, SafeWeb, rest_left  # noqa: E402
 from eval import comparison_610 as c610  # noqa: E402
 
 WINDOW = timedelta(minutes=60)
@@ -53,6 +55,11 @@ HOST_DAILY_CAP = 200          # reads of one host per UTC day, over all invocati
 BATCH_HOST_CAP = 40
 BATCH_CAP = 400
 MIN_INTERVAL_S = 1.0
+# The retry of slowed links (#610, Amendment 4): the shops' limits are shared by all requests from one address.
+RETRY_SITE_GAP_S = 60.0       # between two requests to one site, robots.txt and redirects included
+RETRY_GAP_S = 4.0             # between any two requests
+RETRY_WORKERS = 3             # sites at once
+RETRY_STRIKES = 3             # "slow down" answers in a row after which a site is left for a later start
 MIN_TEXT = 200                # a page with less text and no product data did not say anything: a person opens it
 MAX_TEXT = 60_000
 TRACKING = re.compile(r'^(utm_\w+|gclid|fbclid|srsltid|msclkid|mc_[ce]id|ref_src)$', re.I)
@@ -264,10 +271,23 @@ class Evidence:
         """The attempt a reply is graded on. A later read stands in, marked late, when none was in time. A read made
         before the reply (for another product, hours earlier) never counts: prices and stock change."""
         rows = self.near(url, at)
+        if rows and rows[0]['status'] == 'slowed':
+            again = self.retry_of(rows[0])
+            if again:                        # the same link, read once more (#610, Amendment 4)
+                return dict(again, late=utc(again['read_at']) - at > WINDOW)
         if rows:
             return dict(rows[0], late=False)
         rows = sorted((r for r in self.rows if r['url'] == url and utc(r['read_at']) >= at), key=lambda r: abs(utc(r['read_at']) - at))
-        return dict(rows[0], late=True) if rows else None
+        if not rows:
+            return None
+        return dict(rows[0]['status'] == 'slowed' and self.retry_of(rows[0]) or rows[0], late=True)
+
+    def retry_of(self, slowed: dict) -> dict | None:
+        """The one retry of a slowed attempt, if it was made: the first one after it. Itself, when it is the retry."""
+        if slowed.get('retry'):
+            return slowed
+        rows = [r for r in self.rows if r['url'] == slowed['url'] and r.get('retry') and r['read_at'] >= slowed['read_at']]
+        return min(rows, key=lambda r: r['read_at']) if rows else None
 
     def host_reads(self, host: str, day: str) -> int:
         return sum(r['attempts'] for r in self.rows if r['requested'] and r['host'] == host and r['read_at'][:10] == day)
@@ -358,6 +378,133 @@ def read_links(transcripts: list[dict], evidence: Evidence, *, web: SafeWeb | No
     return Counter(statuses)
 
 
+# ---------------------------------------------------------------- slowed links, once more ---------
+
+class GentleWeb(SafeWeb):
+    """The same reader at a gentler pace: one request a minute to a site, and a floor between any two requests. A
+    "slow down" is not asked again at once: the retry is the asking again."""
+
+    def __init__(self, *, site_gap_s: float = RETRY_SITE_GAP_S, gap_s: float = RETRY_GAP_S, **kw):
+        super().__init__(min_interval_s=0, per_host_cap=HOST_DAILY_CAP, run_cap=100_000, **kw)
+        self.site_gap_s, self.gap_s = site_gap_s, gap_s
+        self._next, self._site_next, self._gap_lock = float('-inf'), {}, threading.Lock()
+
+    def _once(self, url, *args, **kw):
+        site = site_of(host_of(url))
+        while True:
+            with self._gap_lock:
+                now = self._clock()
+                wait = max(self._next, self._site_next.get(site, float('-inf'))) - now
+                if wait <= 0:
+                    self._next, self._site_next[site] = now + self.gap_s, now + self.site_gap_s
+                    break
+            self._sleep(min(wait, 1.0))
+        return super()._once(url, *args, **kw)
+
+    def _slowed(self, *args):
+        slow = super()._slowed(*args)
+        slow.retry_in = None
+        return slow
+
+
+def site_of(host: str) -> str:
+    return host.removeprefix('www.')
+
+
+def slowed_links(transcripts: list[dict], evidence: Evidence) -> list[dict]:
+    """Links some reply is still graded on as "slowed" with no retry yet, for every product alike."""
+    out: dict[str, dict] = {}
+    for t in transcripts:
+        for turn in t['turns']:
+            if turn['status'] != 'ok':
+                continue
+            at = utc(turn['replied_at'])
+            for url in links_of(turn):
+                row = evidence.best(url, at)
+                if row and row['status'] == 'slowed' and not row.get('retry'):
+                    old = out.setdefault(url, dict(url=url, host=host_of(url), shown_at=at))
+                    old['shown_at'] = min(old['shown_at'], at)
+    return sorted(out.values(), key=lambda r: r['shown_at'])
+
+
+def retry_slowed(transcripts: list[dict], evidence: Evidence, *, web: GentleWeb | None = None, now=None,
+                 clock=time.monotonic, sleep=time.sleep, workers: int = RETRY_WORKERS, emit=print) -> Counter:
+    """Read every slowed link once more. The first attempt's record stays; the new one carries ``retry``. A link the
+    site would not let us ask for (robots.txt slowed, the site resting, its reads of the day used) gets no record, so a
+    later start asks for it; a link asked for is never asked again."""
+    now = now or (lambda: datetime.now(timezone.utc))
+    web = web or GentleWeb()
+    queues: dict[str, list[str]] = {}
+    for link in slowed_links(transcripts, evidence):
+        queues.setdefault(site_of(link['host']), []).append(link['url'])
+    ready, strikes, busy, checked = dict.fromkeys(queues, float('-inf')), Counter(), set(), set()
+    counts: Counter = Counter()
+    lock = threading.Lock()
+
+    def leave(site, why):
+        with lock:
+            counts[why] += len(queues.pop(site))
+        emit(f'{why}: {site}')
+
+    def step(site, url):
+        """One visit to a site; returns the seconds before the next one."""
+        host = host_of(url)
+        if evidence.host_reads(host, now().date().isoformat()) >= HOST_DAILY_CAP:
+            return leave(site, 'left: the reads of the day are used')
+        rest = rest_left(url, clock())
+        if rest:
+            return rest
+        if host not in checked:              # robots.txt alone first: the page is asked a minute later
+            try:
+                web.robots_for(url)
+            except FetchError as exc:
+                strikes[site] += 1
+                if strikes[site] >= RETRY_STRIKES:
+                    return leave(site, 'left: robots.txt could not be read')
+                return max(web.site_gap_s, rest_left(url, clock()))
+            checked.add(host)
+            return web.site_gap_s
+        row, body = open_link(web, url, now)
+        if row['status'] == 'slowed' and (row['reason'] or '').startswith('RESTING'):
+            return max(web.site_gap_s, rest_left(url, clock()))      # nothing was sent: not an attempt
+        evidence.add(dict(row, retry=True), body)
+        with lock:
+            queues[site].remove(url)
+            counts[row['status']] += 1
+        emit(f'{row["status"]}: {host} ({len(queues[site])} left)')
+        strikes[site] = strikes[site] + 1 if row['status'] == 'slowed' else 0
+        if strikes[site] >= RETRY_STRIKES and queues[site]:
+            return leave(site, 'left: still slowed')
+        return web.site_gap_s
+
+    def worker():
+        while True:
+            with lock:
+                for site in [s for s, q in queues.items() if not q]:
+                    queues.pop(site)
+                if not queues:
+                    return
+                free = [s for s in queues if s not in busy and ready[s] <= clock()]
+                site = max(free, key=lambda s: len(queues[s]), default=None)   # the longest queue decides how long it takes
+                if site:
+                    busy.add(site)
+                    url = queues[site][0]
+            if not site:
+                sleep(1.0)
+                continue
+            try:
+                wait = step(site, url)
+            finally:
+                with lock:
+                    busy.discard(site)
+            ready[site] = clock() + (wait or 0)
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for done in [ex.submit(worker) for _ in range(workers)]:
+            done.result()
+    return counts
+
+
 # ---------------------------------------------------------------- links a person opens ------------
 
 def manual_rows(transcripts: list[dict], evidence: Evidence) -> list[dict]:
@@ -414,6 +561,7 @@ def main(argv=None) -> int:
             s.add_argument('--out', type=Path, required=True, help='the evidence folder')
         if name == 'read':
             s.add_argument('--live', action='store_true', help='really open the links (needs a yes first)')
+            s.add_argument('--retry-slowed', action='store_true', help='read slowed links once more, gently')
         if name == 'add-manual':
             s.add_argument('--list', type=Path, required=True, help='the filled manual.csv')
     args = ap.parse_args(argv)
@@ -439,6 +587,20 @@ def main(argv=None) -> int:
         return 0
     if args.command == 'add-manual':
         print(f'{add_manual(args.list, evidence)} rows added')
+        return 0
+    if args.retry_slowed:
+        links = slowed_links(transcripts, evidence)
+        sites = Counter(site_of(x['host']) for x in links)
+        day = datetime.now(timezone.utc).date().isoformat()
+        full = {h for h in {x['host'] for x in links} if evidence.host_reads(h, day) >= HOST_DAILY_CAP}
+        longest = max(sites.values(), default=0)
+        print(f'{len(links)} slowed links on {len(sites)} sites, at most {longest} on one; at least '
+              f'{max(longest + 1, (len(links) + len(sites)) * RETRY_GAP_S / 60):.0f} minutes; {len(full)} hosts used '
+              'their reads of the day')
+        if args.live:
+            print(dict(retry_slowed(transcripts, evidence)), f'{len(slowed_links(transcripts, evidence))} still to retry')
+        else:
+            print('Nothing was opened: --live was not given.')
         return 0
     links = wanted(transcripts, evidence, datetime.now(timezone.utc))
     print(f'{len(links)} links on {len({x["host"] for x in links})} hosts to open, {sum(x["late"] for x in links)} late')
