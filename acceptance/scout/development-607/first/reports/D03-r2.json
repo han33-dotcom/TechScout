@@ -1,0 +1,2020 @@
+{
+ "run_id": "d607-d03-r2-20261202T225214",
+ "request": {
+  "id": "D03",
+  "text": "New Samsung Galaxy S24 Ultra 256GB in Titanium Black, delivered to Jounieh. Cheapest shop?",
+  "mode": "delivery",
+  "destination": "Jounieh",
+  "category": "phone",
+  "run_id": "d607-d03-r2-20261202T225214"
+ },
+ "status": "offers",
+ "message": "I couldn’t verify an in-stock, brand-new Galaxy S24 Ultra 256GB in Titanium Black.\n• MT Store (Xiaomi) — $730.00, the lowest in-stock listing I found for the S24 Ultra 256GB. The shop doesn’t state the color or condition, so I couldn’t verify that it’s Titanium Black or new.\n• Najem Star Call — $885.00 for Titanium Black 256GB, but it’s out of stock and the listing doesn’t state the condition.\nI’d confirm the color and that it’s brand-new and sealed with MT Store before ordering. Prices are listed prices before delivery and VAT.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Mtech, Najem Star Call, Phonefinity (+1).\nSearched in an older catalogue (no fresh one, and the shop has no live search): AS Store, Zaytoun Solutions.\nTechScout doesn't quote delivery fees: it compares the shops' listed prices, and you buy on the shop's own site.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "alternative",
+   "shop": "MT Store (Xiaomi)",
+   "shop_id": "mt_store_xiaomi",
+   "title": "Samsung S24 Ultra / 256GB | Buy in Lebanon | MT Store Lebanon",
+   "variant": "Samsung S24 Ultra / 256GB",
+   "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb",
+   "price": "730.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "near",
+   "identity_reason": "Matches the model and storage, but the color is not stated.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [
+    "new condition is not stated by the shop",
+    "not confirmed: Titanium Black"
+   ],
+   "requirements": [
+    {
+     "requirement": "Samsung Galaxy S24 Ultra, 256GB",
+     "status": "met",
+     "quote": "Samsung S24 Ultra / 256GB",
+     "obs": "P4",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Titanium Black",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P4",
+     "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb",
+     "read": "https://mtstorelb.com/product/samsung-s24-ultra-256gb",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-02T22:53:18+00:00",
+     "sha256": "0e5527a51aa308bd71dfdbcc7ee9cb6872825b235af844e1bf697a413c48b76a"
+    }
+   ],
+   "seller_basis": "MT Store (Xiaomi): Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "Najem Star Call",
+   "shop_id": "najem_star",
+   "title": "Samsung Galaxy S24 Ultra 256GB",
+   "variant": "Color: Titanium Black",
+   "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/?attribute_pa_color=titanium-black-2",
+   "price": "885.00",
+   "currency": "USD",
+   "in_stock": false,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Matches the model, storage and Titanium Black color.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Samsung Galaxy S24 Ultra, 256GB",
+     "status": "met",
+     "quote": "Samsung Galaxy S24 Ultra 256GB",
+     "obs": "P3",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "Titanium Black",
+     "status": "met",
+     "quote": "Color: Titanium Black",
+     "obs": "P3",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P3",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/",
+     "read": "https://najemstarcall.com/wp-json/wc/store/v1/products?slug=samsung-galaxy-s24-ultra-256gb",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-02T22:53:05+00:00",
+     "sha256": "59ad35c1c850f6cc336a09d337be3b098ab5e2aa1f8baf199bb8291e300ab7ab"
+    }
+   ],
+   "seller_basis": "Najem Star Call: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P4",
+   "variant_id": "offer-0",
+   "identity": "near",
+   "identity_reason": "Matches the model and storage, but the color is not stated.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Samsung Galaxy S24 Ultra, 256GB",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "Samsung S24 Ultra / 256GB"
+    },
+    {
+     "requirement": "Titanium Black",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    },
+    {
+     "requirement": "New",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P3",
+   "variant_id": "62342",
+   "identity": "exact",
+   "identity_reason": "Matches the model, storage and Titanium Black color.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Samsung Galaxy S24 Ultra, 256GB",
+     "status": "met",
+     "evidence_obs": "P3",
+     "quote": "Samsung Galaxy S24 Ultra 256GB"
+    },
+    {
+     "requirement": "Titanium Black",
+     "status": "met",
+     "evidence_obs": "P3",
+     "quote": "Color: Titanium Black"
+    },
+    {
+     "requirement": "New",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Search directory listings for the exact model, storage and color.",
+   "at_s": 13.2,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "Samsung Galaxy S24 Ultra 256GB Titanium Black"
+    },
+    {
+     "tool": "search",
+     "query": "Galaxy S24 Ultra 256GB"
+    },
+    {
+     "tool": "search",
+     "query": "S24 Ultra Titanium Black"
+    },
+    {
+     "tool": "search",
+     "query": "SM-S928B 256GB Black"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Open the remaining S24 Ultra 256GB leads and search by shorter model names and the Titanium Black part number.",
+   "at_s": 62.6,
+   "calls": [
+    {
+     "tool": "open",
+     "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb"
+    },
+    {
+     "tool": "open",
+     "url": "https://beirutic.com/product/s24-ultra-yellow-12-256-gb/"
+    },
+    {
+     "tool": "read",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/",
+     "terms": [
+      "brand new",
+      "sealed",
+      "condition"
+     ]
+    },
+    {
+     "tool": "search",
+     "query": "S24 Ultra"
+    },
+    {
+     "tool": "search",
+     "query": "SM-S928BZKAMEA"
+    },
+    {
+     "tool": "search",
+     "query": "S24 Ultra 12/256"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "",
+   "at_s": 84.5,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 37500,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 37750,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 37782,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 40015,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "open",
+   "ms": 0,
+   "ok": false,
+   "error": "ROBOTS"
+  },
+  {
+   "tool": "read",
+   "ms": 250,
+   "ok": false,
+   "error": "HTTP_4XX"
+  },
+  {
+   "tool": "open",
+   "ms": 1485,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 4985,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 5032,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 5250,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 9328,
+   "usage": {
+    "actual_usd": "0.0064507",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 4778,
+     "output_tokens": 140,
+     "total_tokens": 4918
+    },
+    "latency_ms": 3703,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 9250,
+   "usage": {
+    "actual_usd": "0.0247857",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 11712,
+     "output_tokens": 240,
+     "total_tokens": 11952
+    },
+    "latency_ms": 4812,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 33.6
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 15312,
+   "usage": {
+    "actual_usd": "0.0416432",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 16699,
+     "output_tokens": 679,
+     "total_tokens": 17378
+    },
+    "latency_ms": 10687,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": true,
+   "limit_s": 45
+  }
+ ],
+ "retailer_requests": 65,
+ "seconds": 84.5,
+ "spend": {
+  "settled_usd": "0.0728796",
+  "uncertain_usd": "0",
+  "model_calls": 3,
+  "ledger_job": "d607-d03-r2-20261202T225214"
+ },
+ "fallback": false,
+ "warnings": [],
+ "prompt_version": "scout-6",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://abedtahan.com/products/samsung-galaxy-s25-ultra-12gb-256gb-titanium-black",
+   "shop_id": "abed_tahan",
+   "observed_at": "2026-12-02T22:53:05+00:00",
+   "sha256": "dd9c12fa1d7d67aac4b47b6ad28b15784fad7bd5b387d790249469e5a04959e1",
+   "product": {
+    "shop": "Abed Tahan",
+    "shop_id": "abed_tahan",
+    "title": "Samsung Galaxy S25 Ultra 12GB - 256GB Titanium Black",
+    "url": "https://abedtahan.com/products/samsung-galaxy-s25-ultra-12gb-256gb-titanium-black",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-02T22:53:05+00:00",
+    "variants": [
+     {
+      "variant_id": "44574567497907",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "1099.00",
+      "compare_at": "1020.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SAMS-S25U 12/256-BLK-OE",
+      "url": "https://abedtahan.com/products/samsung-galaxy-s25-ultra-12gb-256gb-titanium-black?variant=44574567497907"
+     }
+    ],
+    "description": "Samsung Galaxy S25 Ultra 12Gb - 256Gb Titanium Black",
+    "extra": {
+     "tags": [
+      "Android",
+      "Clearance",
+      "For Her",
+      "For Him",
+      "For Significant Others",
+      "For Tech",
+      "For Teens",
+      "Giftable",
+      "mday250",
+      "Mobile & Telecommunications",
+      "new-322060",
+      "Not Defined",
+      "OE",
+      "smalldelivery",
+      "SmartDevices&Audioabove250",
+      "Smartphones",
+      "Y"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-02T22:53:05+00:00",
+   "sha256": "6bfc06901405aa42302af6bc0ebaadfceba08e0f128d57fde59d184f6deadf15",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Samsung Galaxy S24 Ultra 12GB/256GB - Open Box",
+    "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-02T22:53:05+00:00",
+    "variants": [
+     {
+      "variant_id": "68145282941060",
+      "title": "Titanium Black / Open Box - Like New",
+      "options": {
+       "Color": "Titanium Black",
+       "Product Condition": "Open Box - Like New"
+      },
+      "price": "740.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SamCTFimQ",
+      "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb?variant=68145282941060",
+      "condition": "Open Box - Like New"
+     },
+     {
+      "variant_id": "68145282973828",
+      "title": "Titanium Gray / Open Box - Like New",
+      "options": {
+       "Color": "Titanium Gray",
+       "Product Condition": "Open Box - Like New"
+      },
+      "price": "740.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "Sam9H5bub",
+      "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb?variant=68145282973828",
+      "condition": "Open Box - Like New"
+     },
+     {
+      "variant_id": "68145283006596",
+      "title": "Titanium Violet / Open Box - Like New",
+      "options": {
+       "Color": "Titanium Violet",
+       "Product Condition": "Open Box - Like New"
+      },
+      "price": "740.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "Samfbx0td",
+      "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb?variant=68145283006596",
+      "condition": "Open Box - Like New"
+     },
+     {
+      "variant_id": "68145283039364",
+      "title": "Titanium Yellow / Open Box - Like New",
+      "options": {
+       "Color": "Titanium Yellow",
+       "Product Condition": "Open Box - Like New"
+      },
+      "price": "740.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "SamoC5yQO",
+      "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb?variant=68145283039364",
+      "condition": "Open Box - Like New"
+     }
+    ],
+    "description": "Dimensions: 162.3 x 79 x 8.6 mm (6.39 x 3.11 x 0.34 in) Weight: 232 g or 233 g (8.18 oz) Build: Glass front (Gorilla Glass Armor), glass back (Gorilla Glass), titanium frame SIM: Nano-SIM and eSIM/ Dual eSIM or Dual SIM (2 Nano-SIMs and eSIM, dual stand-by) IP68 dust/water resistant (up to 1.5m for 30 min) Stylus (Bluetooth integration, accelerometer, gyro) DISPLAY Type: Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 2600 nits (peak) Size: 6.8 inches, 113.5 cm2 (~88.5% screen-to-body ratio) Resolution: 1440 x 3120 pixels, 19.5:9 ratio (~505 ppi density) Protection: Corning Gorilla Glass Armor Always-on display OS: Android 14, One UI 6.1 Chipset: Qualcomm SM8650-AC Snapdragon 8 Gen 3 (4 nm) CPU: 8-core (1x3.39GHz Cortex-X4 & 3x3.1GHz Cortex-A720 & 2x2.9GHz Cortex-A720 & 2x2.2GHz Cortex-A520) GPU: Adreno 750 (1 GHz) MEMORY Card slot: No Internal: 256GB 12GB RAM, UFS 4.0 MAIN CAMERA: Quad 200 MP, f/1.7, 24mm (wide), 1/1.3\", 0.6µm, multi-directional PDAF, Laser AF, OIS, 50 MP, f/3.4, 111mm (periscope telephoto), PDAF, OIS, 5x optical zoom, 10 MP, f/2.4, 67mm (telephoto), 1/3.52\", 1.12µm, Dual Pixel PDAF, OIS, 3x optical zoom, 12 MP, f/2.2, 13mm, 120˚ (ultrawide), 1/2.55\", 1.4µm, Dual Pixel PDAF, Super Steady video Features: LED flash, auto-HDR, panorama Video: 8K@24/30fps, 4K@30/60/120fps, 1080p@30/60/240fps, 1080p@960fps, HDR10+, stereo sound rec., gyro-EIS SELFIE CAMERA: Single 12 MP, f/2.2, 26mm (wide), Dual Pixel PDAF Features: Dual video call, Auto-HDR, HDR10+ Video: 4K@30/60fps, 10",
+    "extra": {
+     "tags": [
+      "all mobile phones collection",
+      "Mobile Phones",
+      "samsung open box"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/",
+   "shop_id": "najem_star",
+   "observed_at": "2026-12-02T22:53:05+00:00",
+   "sha256": "59ad35c1c850f6cc336a09d337be3b098ab5e2aa1f8baf199bb8291e300ab7ab",
+   "product": {
+    "shop": "Najem Star Call",
+    "shop_id": "najem_star",
+    "title": "Samsung Galaxy S24 Ultra 256GB",
+    "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-02T22:53:05+00:00",
+    "variants": [
+     {
+      "variant_id": "62342",
+      "title": "Color: Titanium Black",
+      "options": {
+       "Color": "titanium-black-2"
+      },
+      "price": "885.00",
+      "compare_at": "965.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Galaxy-S24-Ultra-12-256-blk&#8211;1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/?attribute_pa_color=titanium-black-2"
+     },
+     {
+      "variant_id": "62343",
+      "title": "Color: Titanium Violet",
+      "options": {
+       "Color": "titanium-violet"
+      },
+      "price": "885.00",
+      "compare_at": "965.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Galaxy-S24-Ultra-12-256-violet&#8211;1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/?attribute_pa_color=titanium-violet"
+     },
+     {
+      "variant_id": "62344",
+      "title": "Color: Titanium Yellow",
+      "options": {
+       "Color": "titanium-yellow"
+      },
+      "price": "885.00",
+      "compare_at": "965.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Galaxy-S24-Ultra-12-256-yellow&#8211;1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/?attribute_pa_color=titanium-yellow"
+     },
+     {
+      "variant_id": "62345",
+      "title": "Color: Titanium Gray",
+      "options": {
+       "Color": "titanium-gray"
+      },
+      "price": "885.00",
+      "compare_at": "965.00",
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Galaxy-S24-Ultra-12-256-gray&#8211;1",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/?attribute_pa_color=titanium-gray"
+     }
+    ],
+    "description": "6.8″ Dynamic LTPO AMOLED 2X, 120Hz, HDR10+\nCorning Gorilla Armor\nAndroid 14, One UI 6.1\nQualcomm Snapdragon 8 Gen 3 (4 nm)\n12GB + 256GB\nQuad Camera 200MP + 50MP + 10MP + 12MP\nSelfie Camera 12MP\nFingerprint (under display, ultrasonic)\n5000mAh Battery\n45W wired, PD3.0 Charging\n15W wireless (Qi/PMA)\n2 Years Warranty BMS\nSamsung Galaxy S24 Ultra\nSpecifications\nBODY\nDimensions\n162.3 x 79 x 8.6 mm (6.39 x 3.11 x 0.34 in)\nWeight\n232 g or 233 g (8.18 oz)\nBuild\nGlass front (Gorilla Glass Armor), glass back (Gorilla Glass), titanium frame\nSIM\nNano-SIM and eSIM or Dual SIM (2 Nano-SIMs and eSIM, dual stand-by)\nIP68 dust/water resistant (up to 1.5m for 30 min)\nStylus (Bluetooth integration, accelerometer, gyro)\nDISPLAY\nType\nDynamic LTPO AMOLED 2X, 120Hz, HDR10+, 2600 nits (peak)\nSize\n6.8 inches, 114.3 cm2 (~89.1% screen-to-body ratio)\nResolution\n1440 x 3088 pixels, 19.3:9 ratio (~501 ppi density)\nProtection\nCorning Gorilla Glass Armor\nAlways-on display\nPLATFORM\nOS\nAndroid 14, One UI 6.1\nChipset\nQualcomm SM8650-AC Snapdragon 8 Gen 3 (4 nm)\nCPU\nOcta-core (1×3.3 GHz Cortex-X4 & 5×3.2 GHz Cortex-A720 & 2×2.3 GHz Cortex-A520)\nGPU\nAdreno 750 (1 GHz)\nMEMORY\nCard slot\nNo\nInternal\n256GB 12GB RAM\nUFS 4.0\nMAIN CAMERA\nQuad\n200 MP, f/1.7, 24mm (wide), 1/1.3″, 0.6µm, multi-directional PDAF, Laser AF, OIS\n50 MP, f/3.4, 111mm (periscope telephoto), PDAF, OIS, 5x optical zoom\n10 MP, f/2.4, 67mm (telephoto), 1/3.52″, 1.12µm, Dual Pixel PDAF, OIS, 3x optical zoom\n12 MP, f/2.2, 13mm, 120˚ (ultrawide), 1/2.5",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Samsung"
+      ],
+      "Color": [
+       "Titanium Black",
+       "Titanium Blue",
+       "Titanium Gray",
+       "Titanium Green",
+       "Titanium Orange",
+       "Titanium Violet",
+       "Titanium Yellow"
+      ],
+      "Condition": [
+       "Brand New"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb",
+   "shop_id": "mt_store_xiaomi",
+   "observed_at": "2026-12-02T22:53:18+00:00",
+   "sha256": "0e5527a51aa308bd71dfdbcc7ee9cb6872825b235af844e1bf697a413c48b76a",
+   "product": {
+    "shop": "MT Store (Xiaomi)",
+    "shop_id": "mt_store_xiaomi",
+    "title": "Samsung S24 Ultra / 256GB | Buy in Lebanon | MT Store Lebanon",
+    "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb",
+    "vendor": "Samsung",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-02T22:53:18+00:00",
+    "variants": [
+     {
+      "variant_id": "offer-0",
+      "title": "Samsung S24 Ultra / 256GB",
+      "options": {},
+      "price": "730.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": null,
+      "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb"
+     }
+    ],
+    "description": "Anti-Reflective Screen: The new Gorilla Armor glass significantly cuts down on glare and reflections compared to previous generations. Upgraded Telephoto: Swapped the previous 10x optical zoom for a higher-resolution 50MP 5x optical zoom sensor, offering better crop quality at common zoom ranges. Flat Design: Moves completely away from curved display edges, making it much easier to use the S Pen right up to the border of the screen."
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "Samsung Galaxy S24 Ultra 256GB Titanium Black",
+   "seconds": 36.53,
+   "local_s": 33.08,
+   "slowest_live": [
+    [
+     "classic_phones",
+     8.28
+    ],
+    [
+     "gamma",
+     7.5
+    ],
+    [
+     "karizma",
+     7.14
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy S24 Ultra 12GB/256GB - Open Box",
+     "price": "740.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Samsung Galaxy S25 Ultra 12GB - 256GB Titanium Black",
+     "price": "1099.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-s25-ultra-12gb-256gb-titanium-black"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Samsung Galaxy S24 Ultra Yellow 12/256 GB",
+     "price": "1090.00",
+     "url": "https://beirutic.com/product/s24-ultra-yellow-12-256-gb/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy S25 Ultra",
+     "price": "1000.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy S25 Ultra",
+     "price": "1080.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-s25-ultra"
+    },
+    {
+     "shop": "m2",
+     "title": "Samsung Galaxy S25 Ultra 12GB RAM",
+     "price": "1090.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-s25-ultra-12gb-ram/"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung S24 Ultra / 256GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "730.00",
+     "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "Samsung Galaxy Watch Ultra (2025) 47mm LTE Smartwatch - Titanium White by Samsun",
+     "price": "395.72",
+     "url": "https://www.zaytounsolutions.com/store/products/22a24d10-f188-4be1-9995-4ba13aa4b4a3"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Samsung Galaxy S25 Edge - 512GB Storage - Titanium Jetblack | Lebanon | 961Souq",
+     "price": "970.00",
+     "url": "https://961souq.com/products/samsung-galaxy-s25-edge-512gb-storage"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy S25 Ultra 256GB 12GB RAM",
+     "price": "929.00",
+     "url": "https://technodel.net/product/samsung-galaxy-s25-ultra-256gb-12gb-ram"
+    },
+    {
+     "shop": "as_store",
+     "title": "samsung galaxy z fold 8 ultra 12gb ram 256gb 512gb 1tb storage",
+     "price": null,
+     "url": "https://store.as.com.lb/product/samsung-galaxy-z-fold-8-ultra-12gb-ram-256gb-512gb-1tb-storage"
+    },
+    {
+     "shop": "bms_samsung_lebanon",
+     "title": "samsung galaxy s26 ultra 5g 12gb 256gb free galaxy tab a11 wifi 6gb 128gb",
+     "price": null,
+     "url": "https://lb.bmsmena.com/products/samsung-galaxy-s26-ultra-5g-12gb-256gb-free-galaxy-tab-a11-wifi-6gb-128gb"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Samsung Galaxy Tab S11 Ultra – X930 256GB",
+     "price": "990.00",
+     "url": "https://www.macrotronics.net/products/samsung-galaxy-tab-s11-ultra-x930-256gb"
+    },
+    {
+     "shop": "beytech",
+     "title": "Samsung Galaxy S25 Ultra",
+     "price": "1029.00",
+     "url": "https://beytech.com.lb/product/samsung-galaxy-s25-ultra-lebanon/"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Samsung Galaxy S25 Ultra",
+     "price": "1330.00",
+     "url": "https://kaystore.com/product/samsung-galaxy-s25-ultra/"
+    }
+   ]
+  },
+  {
+   "query": "Galaxy S24 Ultra 256GB",
+   "seconds": 36.48,
+   "local_s": 34.83,
+   "slowest_live": [
+    [
+     "classic_phones",
+     10.08
+    ],
+    [
+     "gamma",
+     8.08
+    ],
+    [
+     "karizma",
+     7.06
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "beirutic",
+     "title": "Samsung Galaxy S24 Ultra Yellow 12/256 GB",
+     "price": "1090.00",
+     "url": "https://beirutic.com/product/s24-ultra-yellow-12-256-gb/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy S24 Ultra 12GB/256GB - Open Box",
+     "price": "740.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Samsung Galaxy S24 Ultra 256GB",
+     "price": "885.00",
+     "url": "https://najemstarcall.com/product/samsung-galaxy-s24-ultra-256gb/"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung S24 Ultra / 256GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "730.00",
+     "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy S25 Ultra 256GB 12GB RAM",
+     "price": "929.00",
+     "url": "https://technodel.net/product/samsung-galaxy-s25-ultra-256gb-12gb-ram"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Samsung Galaxy Tab S11 Ultra Wifi - Storage: 12GB|256GB | Lebanon | 961Souq",
+     "price": "999.00",
+     "url": "https://961souq.com/products/samsung-galaxy-tab-s11-ultra"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Samsung Galaxy S25 Ultra 12GB - 256GB Titanium Black",
+     "price": "1099.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-s25-ultra-12gb-256gb-titanium-black"
+    },
+    {
+     "shop": "as_store",
+     "title": "samsung galaxy z fold 8 ultra 12gb ram 256gb 512gb 1tb storage",
+     "price": null,
+     "url": "https://store.as.com.lb/product/samsung-galaxy-z-fold-8-ultra-12gb-ram-256gb-512gb-1tb-storage"
+    },
+    {
+     "shop": "bms_samsung_lebanon",
+     "title": "samsung galaxy s26 ultra 5g 12gb 256gb free galaxy tab a11 wifi 6gb 128gb",
+     "price": null,
+     "url": "https://lb.bmsmena.com/products/samsung-galaxy-s26-ultra-5g-12gb-256gb-free-galaxy-tab-a11-wifi-6gb-128gb"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Samsung Galaxy Tab S11 Ultra – X930 256GB",
+     "price": "990.00",
+     "url": "https://www.macrotronics.net/products/samsung-galaxy-tab-s11-ultra-x930-256gb"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy S25 Ultra",
+     "price": "1000.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-s25-ultra"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy S25 Ultra",
+     "price": "1080.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-s25-ultra"
+    },
+    {
+     "shop": "m2",
+     "title": "Samsung Galaxy S25 Ultra 12GB RAM",
+     "price": "1090.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/samsung/samsung-galaxy-s25-ultra-12gb-ram/"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Samsung Galaxy S25 Ultra",
+     "price": "1330.00",
+     "url": "https://kaystore.com/product/samsung-galaxy-s25-ultra/"
+    },
+    {
+     "shop": "beytech",
+     "title": "ZAGG Invisible Shield Flex Privacy Matte B Samsung S24 Ultra 6  8 Ultra Screen i",
+     "price": "16.00",
+     "url": "https://beytech.com.lb/product/invisible-shield-flex-privacy-matte-b-samsung-s24-ultra-6-8-ultra-screen-intl/"
+    }
+   ]
+  },
+  {
+   "query": "S24 Ultra Titanium Black",
+   "seconds": 36.53,
+   "local_s": 33.28,
+   "slowest_live": [
+    [
+     "classic_phones",
+     7.31
+    ],
+    [
+     "gamma",
+     6.88
+    ],
+    [
+     "karizma",
+     6.42
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy S24 Ultra 12GB/256GB - Open Box",
+     "price": "740.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Samsung Galaxy S25 Ultra 12GB - 256GB Titanium Black",
+     "price": "1099.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-s25-ultra-12gb-256gb-titanium-black"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung S24 Ultra / 256GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "730.00",
+     "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Samsung Galaxy S24 Ultra Yellow 12/256 GB",
+     "price": "1090.00",
+     "url": "https://beirutic.com/product/s24-ultra-yellow-12-256-gb/"
+    },
+    {
+     "shop": "beytech",
+     "title": "ZAGG Invisible Shield Flex Privacy Matte B Samsung S24 Ultra 6  8 Ultra Screen i",
+     "price": "16.00",
+     "url": "https://beytech.com.lb/product/invisible-shield-flex-privacy-matte-b-samsung-s24-ultra-6-8-ultra-screen-intl/"
+    },
+    {
+     "shop": "istore_plus",
+     "title": "Porodo Ultra Titanium Smart Watch",
+     "price": "45.00",
+     "url": "https://istoreplus.me/products/porodo-ultra-titanium-smart-watch"
+    },
+    {
+     "shop": "technodel",
+     "title": "Porodo Smart Watch Ultra Titanium 1.86 Inches Wide Screen, Green|PD-SWULTI-GN",
+     "price": "46.20",
+     "url": "https://technodel.net/product/porodo-smart-watch-ultra-titanium-186-inches-wide-screen-greenpd-swulti-gn"
+    },
+    {
+     "shop": "m2",
+     "title": "Samsung Galaxy Watch8 Ultra Titanium Smartwatch 47mm",
+     "price": "335.00",
+     "url": "https://www.m2.com.lb/shop/phones-wearables/watches-trackers/smart-watches/samsung-galaxy-watch8-ultra-titanium-smartwatch-47mm/"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "Samsung Galaxy Watch Ultra (2025) 47mm LTE Smartwatch - Titanium White by Samsun",
+     "price": "395.72",
+     "url": "https://www.zaytounsolutions.com/store/products/22a24d10-f188-4be1-9995-4ba13aa4b4a3"
+    },
+    {
+     "shop": "as_store",
+     "title": "Apple 49mm Black Titanium Milanese Loop | AS Store",
+     "price": "200.91",
+     "url": "https://store.as.com.lb/product/apple-49mm-black-titanium-milanese-loop"
+    },
+    {
+     "shop": "primeleb",
+     "title": "Jabra Elite 85h Wireless Noise-Canceling Headphones, Titanium Black | PrimeLeb",
+     "price": "220.00",
+     "url": "https://primeleb.com/product/jabra-elite-85h-wireless-noise-canceling-headphones-titanium-black"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Samsung Galaxy S25 Edge - 512GB Storage - Titanium Jetblack | Lebanon | 961Souq",
+     "price": "970.00",
+     "url": "https://961souq.com/products/samsung-galaxy-s25-edge-512gb-storage"
+    },
+    {
+     "shop": "istyle_lebanon",
+     "title": "49mm Black Titanium Milanese Loop - Medium",
+     "price": "265.29",
+     "url": "https://istyle.com.lb/products/2026-apple-watch-milanese-loop-mk0g4zm-a"
+    },
+    {
+     "shop": "martix",
+     "title": "Razer Kraken V3 Pro Wireless Gaming Headset, HyperSense Haptics, THX 7.1 Spatial",
+     "price": "140.00",
+     "url": "https://martixstores.com/products/razer-kraken-v3-pro-wireless-gaming-headset-hypersense-haptics-thx-7-1-spatial-audio-triforce-titanium-50mm-drivers-hyperspeed-wireless-chroma-rgb-black-used"
+    },
+    {
+     "shop": "corex",
+     "title": "Green Lion Communicate 49 Ultra Smart Watch – WhatsApp | Amoled screen",
+     "price": "49.00",
+     "url": "https://corexlb.net/products/green-lion-communicate-49-ultra-smart-watch-49mm"
+    }
+   ]
+  },
+  {
+   "query": "SM-S928B 256GB Black",
+   "seconds": 36.55,
+   "local_s": 35.8,
+   "slowest_live": [
+    [
+     "gamma",
+     8.34
+    ],
+    [
+     "classic_phones",
+     7.89
+    ],
+    [
+     "karizma",
+     7.02
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "macrotronics",
+     "title": "Samsung Galaxy S26 256GB Black SM-S942B/DS",
+     "price": "860.00",
+     "url": "https://www.macrotronics.net/products/samsung-galaxy-s26-256gb-black-sm-s942b-ds"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Tab A11+ (SM-X230) 11\" Wi-Fi 256GB 8GB RAM",
+     "price": "282.00",
+     "url": "https://technodel.net/product/samsung-galaxy-tab-a11-plus-sm-x230-11-inch-wi-fi-256gb-8gb-ram"
+    },
+    {
+     "shop": "beytech",
+     "title": "Samsung SM-X820 Tab S10+ 12  4” (12/256GB)",
+     "price": "829.00",
+     "url": "https://beytech.com.lb/product/samsung-sm-x820-tab-s10-12-4-12-256gb/"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Samsung Galaxy S26 - 12GB RAM - 256GB Storage - Black | Lebanon | 961Souq",
+     "price": "950.00",
+     "url": "https://961souq.com/products/samsung-galaxy-s26-1"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "Samsung Galaxy Buds4 Bluetooth Earbuds - Black | SM-R540NZKAMEA by Samsung | Buy",
+     "price": "160.84",
+     "url": "https://www.zaytounsolutions.com/store/products/37384841-c64c-40d8-b272-5676a6732f03"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Samsung Galaxy Tab A9+ 11″ 4/64GB Black | SM-X210 WIFI",
+     "price": "155.00",
+     "url": "https://isolvedit.me/products/samsung-galaxy-tab-a9-11-4-64gb-black-sm-x210-wifi"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Samsung Galaxy S25 FE 8GB/256GB",
+     "price": "675.00",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-s25-fe-8gb-256gb"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy Tab A11 8.7-inch (SM-X133/135)",
+     "price": "147.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-tab-a11-8-7-inch-sm-x133-135"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "SAMSUNG Galaxy Tab A11+ - 11\"- 8GB- 256GB Storage - Grey",
+     "price": "295.00",
+     "url": "https://abedtahan.com/products/samsung-galaxy-tab-a11-11-8gb-256gb-storage-grey"
+    },
+    {
+     "shop": "kaystore",
+     "title": "8″ Micro Led Xmas Sm Kissing Bal Ul Outdr 800L",
+     "price": "287.73",
+     "url": "https://kaystore.com/product/8micro-led-xmas-sm-kissing-bal-ul-outdr-800l/"
+    },
+    {
+     "shop": "bms_samsung_lebanon",
+     "title": "sm s938b",
+     "price": null,
+     "url": "https://lb.bmsmena.com/products/sm-s938b"
+    },
+    {
+     "shop": "itworks",
+     "title": "Samsung Galaxy S25 FE 5G (SM-S731B) | ITWorks Lebanon",
+     "price": "665.42",
+     "url": "https://shop.itworkslb.net/products/samsung-galaxy-s25-fe-5g-sm-s731b-782060"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "Samsung Galaxy Tablet S9 FE+ SM-X610NZAETPAGR",
+     "price": "499.00",
+     "url": "https://jakcomputer.com/products/samsung-galaxy-tablet-s9-fe-sm-x610nzaetpagr"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Blackview Tab 9 11\" 24/256GB (16GB Extended RAM) Wi-Fi",
+     "price": "183.00",
+     "url": "https://mobileleb.com/products/blackview-tab-9-11-24-256gb"
+    },
+    {
+     "shop": "m2",
+     "title": "Blackview BV7300 18GBRam 256GB",
+     "price": "245.00",
+     "url": "https://www.m2.com.lb/shop/smartphones/blackview/blackview-bv7300-18gbram-256gb-m2/"
+    }
+   ]
+  },
+  {
+   "query": "S24 Ultra",
+   "seconds": 4.38,
+   "local_s": 0.72,
+   "slowest_live": [
+    [
+     "gamma",
+     4.34
+    ],
+    [
+     "tech_zone",
+     2.33
+    ],
+    [
+     "najem_star",
+     2.05
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung S24 Ultra / 256GB | Buy in Lebanon | MT Store Lebanon",
+     "price": "730.00",
+     "url": "https://mtstorelb.com/product/samsung-s24-ultra-256gb"
+    },
+    {
+     "shop": "beirutic",
+     "title": "Samsung Galaxy S24 Ultra Yellow 12/256 GB",
+     "price": "1090.00",
+     "url": "https://beirutic.com/product/s24-ultra-yellow-12-256-gb/"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Used Samsung Galaxy S24 Ultra",
+     "price": "700.00",
+     "url": "https://najemstarcall.com/product/used-samsung-galaxy-s24-ultra-3/"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy S24 Ultra 12GB/256GB - Open Box",
+     "price": "740.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb"
+    },
+    {
+     "shop": "beytech",
+     "title": "ZAGG Invisible Shield Flex Privacy Matte B Samsung S24 Ultra 6  8 Ultra Screen i",
+     "price": "16.00",
+     "url": "https://beytech.com.lb/product/invisible-shield-flex-privacy-matte-b-samsung-s24-ultra-6-8-ultra-screen-intl/"
+    },
+    {
+     "shop": "tech_zone",
+     "title": "Used Samsung S24 Ultra – 1 TB -Titanium Gray",
+     "price": "1100.00",
+     "url": "https://techzone.com.lb/product/used-samsung-s24-ultra-1-tb-titanium-gray/"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Tefal IMGENIO EASY COOK&CLEAN SET 3pcs(S24/W26)",
+     "price": "49.00",
+     "url": "https://abedtahan.com/products/tefal-imgenio-easy-cook-clean-set-3pcss24-w26"
+    },
+    {
+     "shop": "global_tech",
+     "title": "LENOVO THINKVISION S24-4E 64B5KAT1EU",
+     "price": "110.25",
+     "url": "https://globaltechtc.com/products/lenovo-thinkvision-s24-4e-64b5kat1eu"
+    },
+    {
+     "shop": "martix",
+     "title": "Lenovo ThinkVision S24-4e 23.8-inch FHD IPS Monitor – 100Hz, 4ms, 99% sRGB, 1300",
+     "price": "112.00",
+     "url": "https://martixstores.com/products/lenovo-thinkvision-s24-4e-23-8-inch-fhd-ips-monitor-100hz-4ms-99-srgb-13001-natural-low-blue-light-hdmi-1-4-vga-vesa-64b5kat1eu"
+    },
+    {
+     "shop": "technodel",
+     "title": "Lenovo ThinkVision S24-4e 23.8-inch FHD IPS Monitor",
+     "price": "112.00",
+     "url": "https://technodel.net/product/lenovo-thinkvision-s24-4e-238-inch-fhd-ips-monitor-100hz-4ms-99-srgb-13001-natur"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Lenovo ThinkVision S24-4e 23.8″ FHD IPS Monitor – 100Hz",
+     "price": "115.00",
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-thinkvision-s24-4e-238-inch-fhd-ips-monitor-100hz-4ms-99-srgb-hdmi-vga"
+    },
+    {
+     "shop": "itworks",
+     "title": "Lenovo THINKVISION S24-4E | ITWorks",
+     "price": "125.00",
+     "url": "https://shop.itworkslb.net/products/lenovo-thinkvision-s24-4e-791622"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Lenovo ThinkVision S24-4e (24-inch FullHD Monitor, 100Hz, IPS, HDMI/VGA) 64B5KAT",
+     "price": "125.00",
+     "url": "https://outgeeked.net/products/lenovo-thinkvision-s24-4e-64b5kat1eu"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Lenovo ThinkVision S24-4e 24\" Full HD 100Hz IPS Monitor | 64B5KAT1EU",
+     "price": "126.00",
+     "url": "https://isolvedit.me/products/lenovo-thinkvision-s24-4e-24-100hz-monitor-64b5kat1eu"
+    },
+    {
+     "shop": "laptops_king",
+     "title": "Lenovo ThinkVision S24-4E 64B5KAT1EU 24-inch FHD IPS 100Hz 4ms Business Monitor ",
+     "price": "145.00",
+     "url": "https://laptopsking.com/products/lenovo-thinkvision-s24-4e-64b5kat1eu-24-inch-fhd-ips-100hz-4ms-business-monitor"
+    }
+   ]
+  },
+  {
+   "query": "SM-S928BZKAMEA",
+   "seconds": 4.99,
+   "local_s": 0.67,
+   "slowest_live": [
+    [
+     "gamma",
+     4.95
+    ],
+    [
+     "najem_star",
+     2.56
+    ],
+    [
+     "tech_zone",
+     1.56
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "beytech",
+     "title": "S-MARK SM-2LHS 2 Liter Pressure Sprayer",
+     "price": "4.00",
+     "url": "https://beytech.com.lb/product/s-mark-sm-2lhs-2-liter-pressure-sprayer/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Fit3 – Silver | SM-R390NZSAXAA",
+     "price": "44.00",
+     "url": "https://technodel.net/product/samsung-galaxy-fit3-silver-sm-r390nzsaxaa"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Samsung Galaxy Tab A11 8.7-inch (SM-X133/135)",
+     "price": "147.00",
+     "url": "https://outgeeked.net/products/samsung-galaxy-tab-a11-8-7-inch-sm-x133-135"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "Samsung Galaxy Buds4 Bluetooth Earbuds - Black | SM-R540NZKAMEA by Samsung | Buy",
+     "price": "160.84",
+     "url": "https://www.zaytounsolutions.com/store/products/37384841-c64c-40d8-b272-5676a6732f03"
+    },
+    {
+     "shop": "macrotronics",
+     "title": "Samsung Galaxy Tab A11 SM-X133 8-inch Android Tablet 128GB Gray",
+     "price": "219.99",
+     "url": "https://www.macrotronics.net/products/samsung-galaxy-tab-a11-sm-x133-8-inch-android-tablet-128gb-gray"
+    },
+    {
+     "shop": "kaystore",
+     "title": "8″ Micro Led Xmas Sm Kissing Bal Ul Outdr 800L",
+     "price": "287.73",
+     "url": "https://kaystore.com/product/8micro-led-xmas-sm-kissing-bal-ul-outdr-800l/"
+    },
+    {
+     "shop": "bms_samsung_lebanon",
+     "title": "sm s938b",
+     "price": null,
+     "url": "https://lb.bmsmena.com/products/sm-s938b"
+    },
+    {
+     "shop": "itworks",
+     "title": "Samsung Galaxy S25 FE 5G (SM-S731B) | ITWorks Lebanon",
+     "price": "665.42",
+     "url": "https://shop.itworkslb.net/products/samsung-galaxy-s25-fe-5g-sm-s731b-782060"
+    },
+    {
+     "shop": "isolvedit",
+     "title": "Samsung Galaxy Tab A9+ 11″ 4/64GB Black | SM-X210 WIFI",
+     "price": "155.00",
+     "url": "https://isolvedit.me/products/samsung-galaxy-tab-a9-11-4-64gb-black-sm-x210-wifi"
+    },
+    {
+     "shop": "jak_computer",
+     "title": "Samsung Galaxy Tablet S9 FE+ SM-X610NZAETPAGR",
+     "price": "499.00",
+     "url": "https://jakcomputer.com/products/samsung-galaxy-tablet-s9-fe-sm-x610nzaetpagr"
+    },
+    {
+     "shop": "beytech",
+     "title": "S-MARK SM-350WAISTSAW 350mm Waist Saw",
+     "price": "5.00",
+     "url": "https://beytech.com.lb/product/s-mark-sm-350waistsaw-350mm-waist-saw/"
+    },
+    {
+     "shop": "beytech",
+     "title": "S-MARK SM-PROMACHETE Professional Machete",
+     "price": "6.00",
+     "url": "https://beytech.com.lb/product/s-mark-sm-promachete-professional-machete/"
+    },
+    {
+     "shop": "beytech",
+     "title": "S-MARK SM-5LHS 5 Liter Pressure Sprayer",
+     "price": "12.00",
+     "url": "https://beytech.com.lb/product/s-mark-sm-5lhs-5-liter-pressure-sprayer/"
+    },
+    {
+     "shop": "technodel",
+     "title": "Samsung Galaxy Tab A11 (SM-X135) 8.7\" 5G 64GB 4GB RAM",
+     "price": "146.00",
+     "url": "https://technodel.net/product/samsung-galaxy-tab-a11-sm-x135-8-7-inch-5g-64gb-4gb-ram"
+    },
+    {
+     "shop": "beytech",
+     "title": "S-MARK SM-ES1500 1500W Electric Shredder",
+     "price": "153.00",
+     "url": "https://beytech.com.lb/product/s-mark-sm-es1500-1500w-electric-shredder/"
+    }
+   ]
+  },
+  {
+   "query": "S24 Ultra 12/256",
+   "seconds": 5.02,
+   "local_s": 0.77,
+   "slowest_live": [
+    [
+     "gamma",
+     4.97
+    ],
+    [
+     "najem_star",
+     2.55
+    ],
+    [
+     "tech_zone",
+     1.73
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "classic_phones": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mtech": "stale",
+    "najem_star": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale"
+   },
+   "older_catalogue": {
+    "as_store": "stale",
+    "zaytoun": "stale"
+   },
+   "top": [
+    {
+     "shop": "beirutic",
+     "title": "Samsung Galaxy S24 Ultra Yellow 12/256 GB",
+     "price": "1090.00",
+     "url": "https://beirutic.com/product/s24-ultra-yellow-12-256-gb/"
+    },
+    {
+     "shop": "mt_store_xiaomi",
+     "title": "Samsung Galaxy S26 ULTRA 12/256 | Buy in Lebanon | MT Store Lebanon",
+     "price": "1470.00",
+     "url": "https://mtstorelb.com/product/samsung-galaxy-s26-ultra-12256"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Samsung Galaxy S24 Ultra 12GB/256GB - Open Box",
+     "price": "740.00",
+     "url": "https://mobileleb.com/products/samsung-galaxy-s24-ultra-12gb-256gb"
+    },
+    {
+     "shop": "beytech",
+     "title": "ZAGG Invisible Shield Flex Privacy Matte B Samsung S24 Ultra 6  8 Ultra Screen i",
+     "price": "16.00",
+     "url": "https://beytech.com.lb/product/invisible-shield-flex-privacy-matte-b-samsung-s24-ultra-6-8-ultra-screen-intl/"
+    },
+    {
+     "shop": "technodel",
+     "title": "SanDisk Ultra micro SD 256GB 100MB/s Class 10 | SDSQUNR-256-GN3MN",
+     "price": "38.50",
+     "url": "https://technodel.net/product/sandisk-ultra-micro-sd-256gb-100mb-s-class-10-sdsqunr-256-gn3mn"
+    },
+    {
+     "shop": "m2",
+     "title": "SANDISK ULTRA SDHC 256 / SDSQUNR-256G-GN3MN",
+     "price": "40.00",
+     "url": "https://www.m2.com.lb/shop/storage-cables/storage/memory-card/sandisk-ultra-sdhc-256-sdsqunr-256g-gn3mn/"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "Ultra Shift USB 256 - Flash Drive",
+     "price": "65.00",
+     "url": "https://abedtahan.com/products/ultra-shift-usb-256-flash-drive"
+    },
+    {
+     "shop": "zaytoun",
+     "title": "Gateway I5-1035G1/16/256 SSD Win10 15.6\" Ultra Slim Laptop | GWTN156-1GR by Gate",
+     "price": "670.16",
+     "url": "https://www.zaytounsolutions.com/store/products/1b5bc410-5cc0-4c9d-95fe-45c508c615b5"
+    },
+    {
+     "shop": "kaystore",
+     "title": "Samsung Galaxy Tab S11 Ultra",
+     "price": "1284.00",
+     "url": "https://kaystore.com/product/samsung-galaxy-tab-s11-ultra/"
+    },
+    {
+     "shop": "game_bros_lb",
+     "title": "JBL Clip 5 - Ultra-Portable, Waterproof & Dustproof Bluetooth Speaker, Big Pro S",
+     "price": "47.00",
+     "url": "https://gamebroslb.com/products/jbl-clip-5-ultra-portable-waterproof-dustproof-bluetooth-speaker-big-pro-sound-with-punchy-bass-integrated-carabiner-up-to-12-hours-of-play"
+    },
+    {
+     "shop": "itworks",
+     "title": "Lenovo Thinkpad X1 Carbon Gen 12 - Core Ultra 7 165U Vpro - 32GB RAM - 512GB SSD",
+     "price": "1888.11",
+     "url": "https://shop.itworkslb.net/products/lenovo-thinkpad-x1-carbon-gen-12-core-ultra-7-165u-vpro-32gb-ram-512gb-ssd-14-wuxga-touch-screen-win11-pro-777868"
+    },
+    {
+     "shop": "as_store",
+     "title": "HP, Omen Max 16T-AH000, Intel Core Ultra 9 275HX, 1TB SSD, 32GB DDR5, 16.0\", 256",
+     "price": "2930.40",
+     "url": "https://store.as.com.lb/product/hp-omen-max-16t-ah000-intel-core-ultra-9-275hx-1tb-ssd-32gb-ddr5-16-0-2560x1600-nvidia-geforce-rtx-5090-24gb-w11h-white-1-year-warranty"
+    },
+    {
+     "shop": "global_tech",
+     "title": "LENOVO THINKVISION S24-4E 64B5KAT1EU",
+     "price": "110.25",
+     "url": "https://globaltechtc.com/products/lenovo-thinkvision-s24-4e-64b5kat1eu"
+    },
+    {
+     "shop": "martix",
+     "title": "Lenovo ThinkVision S24-4e 23.8-inch FHD IPS Monitor – 100Hz, 4ms, 99% sRGB, 1300",
+     "price": "112.00",
+     "url": "https://martixstores.com/products/lenovo-thinkvision-s24-4e-23-8-inch-fhd-ips-monitor-100hz-4ms-99-srgb-13001-natural-low-blue-light-hdmi-1-4-vga-vesa-64b5kat1eu"
+    },
+    {
+     "shop": "lebanon_stores",
+     "title": "Lenovo ThinkVision S24-4e 23.8″ FHD IPS Monitor – 100Hz",
+     "price": "115.00",
+     "url": "https://www.lebanonstores.com/shop-1/lenovo-thinkvision-s24-4e-238-inch-fhd-ips-monitor-100hz-4ms-99-srgb-hdmi-vga"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261202T011807Z-428b59",
+  "pinned_run": "20261202T011807Z-428b59",
+  "runs": [
+   "20261202T011807Z-428b59"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-02T22:53:39+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 20.8,
+    "sha256": "33715d96c6ae87691edeb7926d788fc2877b8f7cf6b6dfc9d3c21a41d1ac7037",
+    "search": "catalog"
+   },
+   "adkom": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "1cac53b39497c355f04bb46851b5fd93b4d0182b8f04b6e9991e41b73c4f0ea4",
+    "search": "catalog"
+   },
+   "afif_itani": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "76407e5dae5a15fd65098e5a4210e7734b1c52c253753e3b3e67c8f446986452",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 44.4,
+    "sha256": "5b02eba01aeb84cb005bb75eb66a374bba408e653142e9113d57265fe5bc13c2",
+    "search": "index"
+   },
+   "beirutic": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "0627d6358af59cf8b8ed8e00cba2cf81c462ce6458cfa7a5b478aee6a7ca6106",
+    "search": "catalog"
+   },
+   "beytech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "c15a8f0f13b4ab446c544f2e2b83c29cb21e7058144c20b5664478bf5749084d",
+    "search": "catalog"
+   },
+   "bms_samsung_lebanon": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 33.0,
+    "sha256": "fe8cce1fa2eef372159e1c137c44e64d881397b4d5d1fec77f7ac5d6905d1f99",
+    "search": "catalog"
+   },
+   "buyrouth": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "5989322c83b1de66a13078e760f70789dc2f40eb7b3213363705360f0da7df9d",
+    "search": "catalog"
+   },
+   "cinegear": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "b5ddfe52897502abbf7382f578944b5a141c68843c0e278fa349c5313bd39a0d",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 44.7,
+    "sha256": "f9ec9743aa004bc78f10a11892a21ffbfcf992038967574f5daa9280024c1591",
+    "search": "live"
+   },
+   "compuline": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "fc9f902e45dbebc63a8f844fc7e82c3a54c32a18459fb62a9d09546e123e6194",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "da62676075c708ebdef76bca56f858c77ab0e25f7559819cc6a7833aa4329509",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "c82ef851ecaf5301870aab7dc21f2f0411accd3cd2f7d6c23273a4bf92af87d1",
+    "search": "catalog"
+   },
+   "dr_pc": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "a55550392ab1c51023815f31933b87ddcdbfd9739aab40f06510cb3081e54851",
+    "search": "catalog"
+   },
+   "drs_vision": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "04f62fe333a9613a3c237f152a2e608ce9a307e4ff879f43c92b1335a5914ca1",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "92f90979158b09aea22553cd1bda6c73e86b79edfb47fe464c558ca910273c55",
+    "search": "catalog"
+   },
+   "expert_mobile": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "f2ba7e24ed5413128946a772d56e914f50260a52cde6c0218ed9dda32117697c",
+    "search": "catalog"
+   },
+   "fawtech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "88354befab7e9c70bf12a3c70bfc9dcc202140043bde02a59755dccaa8266d1a",
+    "search": "catalog"
+   },
+   "gadget_lb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.0,
+    "sha256": "406265a0b4d918e928cd09e4a2e6a1f523b67986d482a3a6a461771a7f7ea544",
+    "search": "catalog"
+   },
+   "game_bros_lb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.4,
+    "sha256": "2b776e658c94a2a06c5fd4dcef018aac205dba19c52760d084e0270c07573095",
+    "search": "catalog"
+   },
+   "gamers_stop_lb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.4,
+    "sha256": "81f8212d17391f18a2c48b061f25241a81c9c7b2bbdd408caf07111d0d4f9ff9",
+    "search": "catalog"
+   },
+   "gametricks": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "451d6ca6b08a1e0e0ba212412da85c57fc85554da59331816833f99a03ab1029",
+    "search": "catalog"
+   },
+   "gamma": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.6,
+    "sha256": "da2dd58665fba69d6ebb6036b28bd1db21a97094aea8d9df1e6896af707af714",
+    "search": "live"
+   },
+   "global_tech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "82a7f0f8e368f226947b08e7b8770bdf84513663e488e6f31da5ce7cb392d99a",
+    "search": "catalog"
+   },
+   "hamdan_electronics": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.4,
+    "sha256": "be4ac313f517ea5b685feeebb21b2e03acb4859d9818920f346c55b5eb208a50",
+    "search": "catalog"
+   },
+   "house_of_excellence": {
+    "run_id": null,
+    "age_hours": 19.9,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "e02070f149a2704994e17deb85b7fe56b723cbcf8af206f386249d83cf0ffac5",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "21bfb302275817ce5f9c3684004db152324c5f3eaf7488b98b949c6f692c67d4",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "593a946eaf4e8f75684c727e532a4f450b83277dcf83d6f10c9fe3c0166a4516",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "98f599d27783aa5bc6d4883cd6449872526422d3372743697c5ffc070269dd54",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.1,
+    "sha256": "4e9dd6a0ee657b58185da1229b45e4ac78051a9663bb8a13f20fd1f0fedc4f1a",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.3,
+    "sha256": "3e532082095f2da84c3116cf2b610d57be12dbb82a0faeb1dafff6d3accfa240",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 20.8,
+    "sha256": "8a8ee845e75eaded34df31e46254c8dab01e423ccf646fdf0eea96248ddd7a6f",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.3,
+    "sha256": "5d0dcfa5549595355619770c210f752cb76abc957988bd471346294a79d3a530",
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "a0ad3d5e57a1d37fab3981a34e701f7b456e4d00929f3325248050b9e825901e",
+    "search": "catalog"
+   },
+   "laptops_king": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.2,
+    "sha256": "7a6fc6532a06f90773e85d508cc0cc9ca6fc131c1ec5530b3cae5628dc861ecd",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.2,
+    "sha256": "0da7b6df8034c6bd283b82b747c82a1d142641210ee3f00d618c873426910168",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "52c403ae6170019a62e92b34f220a8beb973bc6dcf670d2d3c6f68f9256771c6",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.1,
+    "sha256": "c74c80ea909f7f5fb864dd59a2f8e56404b8682a93fabee7547269e06a4fe28c",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.2,
+    "sha256": "6c613a2ffedfd27ace816770508ed41045ead0441c0978f84f22909708efbc7e",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "929b136e33087852d0904c419823ecec0ffa5f1adcb7b9f8e75d1e293b1c62f6",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "f38f1d1cd13023df656ab8a6690f73ce23790fc72000f6257016cacd392df6cb",
+    "search": "catalog"
+   },
+   "mobile_x": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "d10fe02baff7ea2572f914b3ff84b8b5e581dbf735f5677b1f6ea4c6863b20a2",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 20.3,
+    "sha256": "68336a948efa92e25e96f931ea5704d9e0931896143272706314dfdc4f4b2d17",
+    "search": "catalog"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "20148e73d5a8db3148df3ef305471798e5e6aebdd9bdac66dc8a5c50427c1235",
+    "search": "catalog"
+   },
+   "mtech": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 37.0,
+    "sha256": "ce2ec57b2a1550480caf1b6f05b965007105b9b8574cb9d0b8b9c0d80cce3cb7",
+    "search": "live"
+   },
+   "najem_star": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 45.5,
+    "sha256": "d63b0084ada75eafa18aa9b4c2015267ca990b3329d770c87ca5ef449ae25972",
+    "search": "live"
+   },
+   "outgeeked": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 20.8,
+    "sha256": "46d15755ccf2eeb021826b6bbcb29d6247df1259ab368bb5aeb52428700391c0",
+    "search": "catalog"
+   },
+   "payless_photo": {
+    "run_id": null,
+    "age_hours": 1.8,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "pc_station_lb": {
+    "run_id": null,
+    "age_hours": 1.7,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonehub": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "3d116e5b55d5e1cf078164a01a3109fa0dac78426b01ac7e72e558b598d7e7bd",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "152a872bf2771d839d1b10e5ceb14d238ab0d1d75b985cbab7867ba2fa9e479a",
+    "search": "catalog"
+   },
+   "sabbagh_tech_shop": {
+    "run_id": null,
+    "age_hours": 1.7,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "a0ea54d5671edb4388006124e8f87ffb4f58dad20d90bfb36721d9c9992fa668",
+    "search": "catalog"
+   },
+   "sbeity": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "b22e87052c9cdce122868d1a6c38063f7adaa4eb2ced8d3460062822c7c6a1ec",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 20.0,
+    "sha256": "c4d46b044dafb7623c41653af8cf04859eb096e93aa363044b56070df51e75ad",
+    "search": "catalog"
+   },
+   "spex": {
+    "run_id": null,
+    "age_hours": 1.7,
+    "sha256": null,
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 75.8,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "61c9c93e2305f5f4777f91116ce16950b4169760c19826fe33a02363162d0c6c",
+    "search": "catalog"
+   },
+   "top_accessories": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.6,
+    "sha256": "64a3eacba9b9b381c17602ebd9039055a1b0cb97960d6d12a6c760916785a90b",
+    "search": "catalog"
+   },
+   "wincell": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 21.5,
+    "sha256": "65850303d977139f043c530d995a90863195857e8050ab2daf963ce24806b1b8",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261202T011807Z-428b59",
+    "age_hours": 44.4,
+    "sha256": "67569892dfa7a8e9dbe7e5eb796dd2684b265fdc6752fa15b4b72e1022dd410c",
+    "search": "index"
+   }
+  },
+  "no_fresh": [
+   "as_store",
+   "classic_phones",
+   "gamma",
+   "karizma",
+   "mtech",
+   "najem_star",
+   "phonefinity",
+   "tech_zone",
+   "zaytoun"
+  ],
+  "trial_skipped": [],
+  "snapshot": {
+   "action": "fetched",
+   "reason": "catalogue run 20261202T011807Z-428b59 requested",
+   "run_id": "20261202T011807Z-428b59",
+   "shops": 57,
+   "rows": 156678,
+   "priced": 137757,
+   "runs": 1
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [
+   "delivery"
+  ],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [],
+ "directory_candidates": [],
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue",
+ "run": 2,
+ "route": {
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "effort": "medium",
+  "data_collection": "deny",
+  "pricing_checked_on": "2026-12-02"
+ }
+}

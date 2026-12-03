@@ -42,7 +42,7 @@ from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
 from app.scout.verify import (BUYER_LISTING, CONDITIONAL_FREE, CheckedOffer, Final, OfferClaim, check_offers,
                               buyer_terms, currency_amounts, hard_budget)
-from app.scout.web import SafeWeb
+from app.scout.web import FetchError, SafeWeb
 
 PROMPT_VERSION = 'scout-6'   # scout-5 (#368): buyer links; scout-6 (#412): user-message keys reordered, fixed first
 CLAIMS_WARNING = 'The model summary made claims the checked offers do not support: '
@@ -302,7 +302,7 @@ class ScoutAgent:
         gate = scope_gate.classify(request.get('text'), listed=self.scope == 'listed')
         if gate.answer_now:
             return out_of_scope_result(run_id, request, gate, lang, self.web.requests)
-        evidence = Evidence()
+        evidence = RunEvidence()
         tools = Tools(self.web, self.search, evidence, extra_hosts=self.extra_hosts)
         tools.attach_terms = self.scope != 'listed'
         shops = tools.shops
@@ -398,6 +398,7 @@ class ScoutAgent:
             return None
 
         tools.deadline = None
+        slow: set[str] = set()   # shops that did not answer a search in time in this run (#608)
         for turn in range(self.config.max_turns):
             must_finish = turn == self.config.max_turns - 1 or elapsed() > self.config.research_until_s - 8
             if must_finish and job is not None:
@@ -419,12 +420,17 @@ class ScoutAgent:
                     dict(error='no tool calls and no final answer; call tools or finish')]))
                 continue
             tools.deadline = time.monotonic() + max(5.0, self.config.research_until_s - elapsed())
-            results = tools.run_many(calls)
+            results = run_searches(tools, calls, slow)
             self._emit(kind='results', turn=turn + 1, at_s=round(elapsed(), 1),
                        results=[_brief(r) for r in results])
-            turns.append(dict(entry, calls=[r['call'] for r in results]))
+            # Each call with its error code, if it failed (#608): the run record then says which page or shop a
+            # failed read was, which the tool-call timings alone do not.
+            turns.append(dict(entry, calls=[call_record(r) for r in results]))
             data['turns'].append(dict(turn=turn + 1, notes=step.notes, results=results))
             _shrink(data, self.data_bytes)
+        # No tool runs after the research turns. A call abandoned at a deadline (run_until) may still be running in its
+        # thread: from here it can add nothing to this run's evidence (#608 review).
+        evidence.closed = True
         if final is None and not recovery['used'] and elapsed() < self.config.final_by_s:
             if job is not None:
                 _final_phase(job)
@@ -445,8 +451,11 @@ class ScoutAgent:
         if outside:
             warnings.append('Offers outside TechScout categories were excluded: ' + '; '.join(outside))
         message = final.message
-        bad = unsupported_amounts(message, offers, request, evidence)
-        claims = unsupported_claims(message, offers, request, evidence, shops)
+        # The fallback's message is code's own text (fallback_text): it names unchecked leads as unchecked and states
+        # no amount, so it is not checked as a model summary. Checking it read the lead titles' figures ("128GB") as
+        # spec claims and replaced it with a line that drops the leads (#608, D08 after-608 r1).
+        bad = [] if fallback else unsupported_amounts(message, offers, request, evidence)
+        claims = [] if fallback else unsupported_claims(message, offers, request, evidence, shops, status=final.status)
         if bad:
             warnings.append('The model summary mentioned amounts that were not verified: ' + ', '.join(bad))
         if claims:
@@ -483,12 +492,93 @@ class ScoutAgent:
         spend = _spend(model_calls)
         if job is not None:
             spend['ledger_job'] = run_id
+        # Copies, not the tools' own lists: an abandoned call still running cannot change the returned record (#608).
         return RunResult(run_id, request, status, message, final.question, offers,
-                         [c.model_dump() for c in final.offers], turns, tools.calls, model_calls,
+                         [c.model_dump() for c in final.offers], turns, list(tools.calls), model_calls,
                          self.web.requests, round(elapsed(), 1), spend, fallback, warnings,
-                         observations=snapshot(evidence, final), searches=tools.searches,
+                         observations=snapshot(evidence, final), searches=list(tools.searches),
                          catalog=catalog_record(self.search), scope=gate.public(), buyer_links=link_rows,
                          directory_candidates=directory_candidates(link_rows))
+
+
+SLOW_NOTE = ('Not asked again in this run: these shops did not answer an earlier search in time. Name one in '
+             'shop_ids to ask it anyway.')
+
+
+def call_record(r: dict) -> dict:
+    """A tool call as the run record keeps it: the model's call, plus the error code when the tool failed."""
+    res = r.get('result')
+    error = res.get('error') if isinstance(res, dict) else None
+    return dict(r['call'], error=error) if error else r['call']
+
+
+class RunEvidence(Evidence):
+    """A run's evidence, closed once its research turns are over (#608 review): a tool call abandoned at a deadline
+    that finishes later gets a DEADLINE error instead of adding an observation the run never showed or returns."""
+
+    def __init__(self):
+        super().__init__()
+        self.closed = False
+
+    def add(self, prefix: str, **kwargs):
+        if self.closed:
+            raise FetchError('DEADLINE', 'the run had stopped reading when this read finished')
+        return super().add(prefix, **kwargs)
+
+
+TOOL_GRACE_S = 2.0   # how long past the research deadline a turn's tools may still finish
+
+
+def run_until(tools: Tools, calls: list[dict], deadline: float | None) -> list[dict]:
+    """Run one turn's tool calls in parallel and stop waiting at the run's research deadline (#608).
+
+    Shop reads already stop at the deadline, but a search's local catalogue lookup does not: in the after-608
+    re-run of D08 four parallel searches took 31-72 s, the answer call could only start at 95 s, and the run fell
+    back. A call not finished by the deadline (plus ``TOOL_GRACE_S``) is reported to the model as DEADLINE and the run
+    goes on; its thread is not waited for. Whatever it reads later is never shown to the model, so it cannot be cited.
+    Calls not started yet are cancelled."""
+    if deadline is None:
+        return tools.run_many(calls)
+    from concurrent.futures import ThreadPoolExecutor, wait
+    pool = ThreadPoolExecutor(max_workers=max(1, min(6, len(calls))))
+    futures = [pool.submit(tools.run_one, c) for c in calls]
+    wait(futures, timeout=max(0.0, deadline + TOOL_GRACE_S - time.monotonic()))
+    pool.shutdown(wait=False, cancel_futures=True)
+    out = []
+    for c, f in zip(calls, futures):
+        if f.done() and not f.cancelled() and f.exception() is None:
+            out.append(f.result())
+        else:
+            out.append(dict(call={k: v for k, v in c.items() if v not in (None, [], '')},
+                            result=dict(error='DEADLINE', reason='this call did not finish before the time for '
+                                                                 'research ran out; it was not waited for')))
+    return out
+
+
+def run_searches(tools: Tools, calls: list[dict], slow: set[str]) -> list[dict]:
+    """Run one turn's tool calls. A shop that did not answer a search in time (SLOW) is not asked again by this run's
+    later searches (#608): in the #607 development runs one shop was SLOW in most runs and held every search to the
+    full live wait. A search that names its shops (shop_ids) is run as asked. Each result keeps the model's own call,
+    and a search that left shops out says which. ``slow`` gains this turn's slow shops."""
+    asked = []
+    for c in calls:
+        if c.get('tool') == 'search' and not c.get('shop_ids') and slow:
+            ids = [s.shop_id for s in tools.search_engine.shops if s.shop_id not in slow]
+            asked.append(dict(c, shop_ids=ids) if ids else c)
+        else:
+            asked.append(c)
+    before = len(tools.searches)
+    results = run_until(tools, asked, tools.deadline)
+    for original, sent, r in zip(calls, asked, results):
+        if sent is not original:
+            r['call'] = {k: v for k, v in original.items() if v not in (None, [], '')}
+            res = r.get('result')
+            if isinstance(res, dict) and 'error' not in res:
+                res['not_asked_slow'] = sorted(slow)
+                res['not_asked_note'] = SLOW_NOTE
+    for s in tools.searches[before:]:
+        slow.update(shop for shop, code in (s.get('failed') or {}).items() if code == 'SLOW')
+    return results
 
 
 def excluded_offers(offers: list[CheckedOffer], request: dict, conversation: dict | None) -> list[CheckedOffer]:
