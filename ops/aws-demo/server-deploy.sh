@@ -25,10 +25,13 @@ aws ssm get-parameters-by-path --region "$REGION" --path /techscout-demo/ --with
 for name in TECHSCOUT_DEMO_PASSCODE OPENROUTER_API_KEY; do
   grep -q "^$name=" "$STATE/demo.env.new" || { echo "missing secret: $name" >&2; rm -f "$STATE/demo.env.new"; exit 1; }
 done
+# TECHSCOUT_SCOUT_MESSAGES=append: a search sends its run state as messages that only grow, so the model route
+# reuses the earlier ones from its prompt cache (#412, docs/hosted-demo.md). Delete the line to switch it off.
 cat >> "$STATE/demo.env.new" <<EOF
 TECHSCOUT_DEMO_BIND=0.0.0.0
 PORT=8080
 TECHSCOUT_DEMO_ORIGIN=https://$HOST
+TECHSCOUT_SCOUT_MESSAGES=append
 EOF
 mv "$STATE/demo.env.new" "$STATE/demo.env"
 chmod 600 "$STATE/demo.env"
