@@ -160,7 +160,13 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
                 offers[oid] = copy.deepcopy(entry)
                 if oid not in shown:
                     shown.append(oid)
+    # The options ordered by the wishes, from the product data this run read (#587 task 4.3c).
+    from app.scout.conversation_turn import wish_order
+    from app.scout.conversation_wishes import search_pages
+    shown, wish = wish_order(b, offers, shown, search_pages(public, offers, shown))
     stream.finish(offers, shown, public)
-    message = turns._message(plan, 'options' if shown else 'answer', public.get('message') or '', shown, b,
-                             run_id=public.get('run_id'))
+    text = public.get('message') or ''
+    if wish:
+        text = f'{text}\n\n{wish}' if text else wish
+    message = turns._message(plan, 'options' if shown else 'answer', text, shown, b, run_id=public.get('run_id'))
     return turns._output(b, [message], offers, spend, True, requests, plan.reading, run=public)

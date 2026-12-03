@@ -43,6 +43,7 @@ from app.scout import conversation_answer as ca
 from app.scout import conversation_recheck as rc
 from app.scout import conversation_steps as cs
 from app.scout import conversation_undo as cu
+from app.scout import conversation_wishes as cw
 
 TIERS_SHOWN = ('best', 'alternative')
 # A search that fails, or reports no cost, may still have spent up to the turn's cap: counted, never zero.
@@ -311,6 +312,17 @@ def refine_candidates(brief: Brief, conversation: dict) -> list[str]:
     spare.sort(key=lambda k: (offers[k].get('state') == 'unavailable', order.get(offers[k]['offer'].get('tier'), 2),
                               offers[k].get('number', 0)))
     return current + spare
+
+
+def wish_order(b: Brief, offers: dict, shown: list[str], pages: dict) -> tuple[list[str], str | None]:
+    """The suitable cards ``shown`` in this turn, ordered by the list's wishes (#587 task 4.3c,
+    ``conversation_wishes``), and the code-written lines that explain the order (None when nothing was ordered).
+    ``pages`` maps each card to its page as read in this turn; only these pages are evidence."""
+    rows = [dict(oid=oid, number=offers[oid].get('number'), title=_offer_title(offers[oid]),
+                 shop=(offers[oid].get('offer') or {}).get('shop', ''), offer=offers[oid].get('offer') or {},
+                 page=pages.get(oid)) for oid in shown]
+    ranked, block = cw.order(b, rows, _lang(b))
+    return [r['oid'] for r in ranked], block
 
 
 def _price_text(o: dict) -> str:
@@ -601,7 +613,9 @@ class ScoutTurns:
         search.offers, search.shop_requests = rechecked, plan.shop_requests + requests
         if not shown:
             return search
-        reply = self._shown_lines(b, rechecked, shown, [oid for oid in candidates if oid not in shown], results)
+        gone = [oid for oid in candidates if oid not in shown]
+        shown, wish = wish_order(b, rechecked, shown, {oid: results[oid].page for oid in shown})
+        reply = self._shown_lines(b, rechecked, shown, gone, results, wish)
         return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=plan.reading, spend=plan.spend,
                     offers=rechecked, shop_requests=plan.shop_requests + requests)
 
@@ -827,9 +841,12 @@ class ScoutTurns:
         lang = _lang(b)
         lines = []
         if current:
+            current, wish = wish_order(b, new, current, {oid: results[oid].page for oid in current})
             rows = [dict(number=new[oid].get('number'), title=_offer_title(new[oid]), shop=new[oid]['offer'].get('shop', ''),
                          offer=new[oid]['offer'], page=results[oid].page) for oid in current]
             lines.append(ca.compose(lang, text, rows, max(new[oid].get('read_at') or '' for oid in current)))
+            if wish:
+                lines.append(wish)
         gone = [oid for oid in wanted if oid not in current]
         if gone:
             lines.append(REPLIES['not_current'][lang])
@@ -867,12 +884,16 @@ class ScoutTurns:
                 offers[oid].update(state='unavailable', recheck=dict(offers[oid]['recheck'], outcome=rc.NOT_SUITABLE))
         if not shown:
             return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=offers, shop_requests=requests)
-        reply = self._shown_lines(b, offers, shown, [oid for oid in candidates if oid not in shown], results)
+        gone = [oid for oid in candidates if oid not in shown]
+        shown, wish = wish_order(b, offers, shown, {oid: results[oid].page for oid in shown})
+        reply = self._shown_lines(b, offers, shown, gone, results, wish)
         return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=reading, offers=offers,
                     shop_requests=requests)
 
-    def _shown_lines(self, b: Brief, offers: dict, shown: list[str], gone: list[str], results: dict) -> str:
-        """A refine's reply: each card shown with the price read now, then the ones that are not current options."""
+    def _shown_lines(self, b: Brief, offers: dict, shown: list[str], gone: list[str], results: dict,
+                     wish: str | None = None) -> str:
+        """A refine's reply: each card shown with the price read now (in the wishes' order, then the lines that explain
+        it), then the ones that are not current options."""
         lang = _lang(b)
         lines = [REPLIES['refine'][lang]]
         for oid in shown:
@@ -880,6 +901,8 @@ class ScoutTurns:
             o = e['offer']
             lines.append(REFINE_LINE[lang].format(number=e.get('number'), title=_offer_title(e), shop=o.get('shop', ''),
                                                   price=_price_text(o), read_at=e.get('read_at', '')))
+        if wish:
+            lines.append(wish)
         if gone:
             lines.append(REPLIES['not_current'][lang])
             for oid in gone:
@@ -949,13 +972,19 @@ class ScoutTurns:
         if plan.kind == 'run':
             return cs.run_output(self, conversation, plan, public, stream, cap)
         offers, shown = merge_offers(conversation.get('offers') or {}, public, b, stream.stamp(), stream.reserved)
+        status = public.get('status')
+        wish = None
+        if status != 'clarify':   # the options ordered by the wishes, from the product data this run read (#587 4.3c)
+            shown, wish = wish_order(b, offers, shown, cw.search_pages(public, offers, shown))
         stream.finish(offers, shown, public)
         spend = plan.spend + search_spend(public, cap)
-        status = public.get('status')
         kind = 'question' if status == 'clarify' else ('options' if shown else 'answer')
         if plan.kind == 'first_search' and b.language is None:
             b.language = carry_language(None, plan.text or '')
-        message = self._message(plan, kind, public.get('message') or '', shown, b, run_id=public.get('run_id'))
+        text = public.get('message') or ''
+        if wish:
+            text = f'{text}\n\n{wish}' if text else wish
+        message = self._message(plan, kind, text, shown, b, run_id=public.get('run_id'))
         return self._output(b, [message], offers, spend, True,
                             plan.shop_requests + int(public.get('retailer_requests') or 0), plan.reading, run=public)
 

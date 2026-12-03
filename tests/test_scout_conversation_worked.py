@@ -249,14 +249,22 @@ class EnglishTests(WorkedCase):
         self.assertEqual(current(s), ['o3', 'o4'])
         b = chat.brief()
         self.assertEqual((b['preferences'], b['rejected']), (['less bulky', 'lighter'], [dict(offer='o2', scope='listing')]))
+        # The wish orders them (#587 task 4.3c): both pages read in this search state a weight, so the lighter comes
+        # first; "less bulky" names no figure code can check, so it is not claimed.
+        msg = last(s)
+        self.assertEqual(msg['offers'], ['o4', 'o3'])
+        self.assertIn('Ordered by your wishes (lighter), from the shop pages read just now:\n'
+                      '4. AirPro 14 at Lap Store: weight 1.1 kg, as the shop page states\n'
+                      '3. TravelBook 14 at Lap Store: weight 1.4 kg, as the shop page states', msg['text'])
+        self.assertIn('I can\'t rank by "less bulky"', msg['text'])
 
-        # 6. "What about the second one's battery?": the latest second is o4; re-read and answered, no search.
+        # 6. "What about the second one's battery?": the latest second is o3 now; re-read and answered, no search.
         searches = chat.counters()['searches']
-        self.read(answer('ask_offers', [], references=['o4']))
+        self.read(answer('ask_offers', [], references=['o3']))
         s = chat.say("What about the second one's battery?")
         msg = last(s)
-        self.assertEqual((msg['kind'], msg['offers']), ('answer', ['o4']))
-        self.assertIn("4. AirPro 14 at Lap Store: the shop page doesn't state its battery", msg['text'])
+        self.assertEqual((msg['kind'], msg['offers']), ('answer', ['o3']))
+        self.assertIn('3. TravelBook 14 at Lap Store: Battery: 60Wh, as the shop page states', msg['text'])
         self.assertEqual(chat.counters()['searches'], searches)
         self.assertEqual(chat.brief(), b | dict(language='en'))
 
