@@ -143,6 +143,39 @@ class CookieTests(LoginCase):
         self.assertEqual(client.get('/', headers=BROWSER).status_code, 200)
 
 
+class LogOutTests(LoginCase):
+    def test_logging_out_removes_the_cookie_and_the_login_page_is_back(self):
+        client = self.client()
+        self.sign_in(client)
+        r = client.post('/logout', headers={**BROWSER, 'origin': ORIGIN})
+        self.assertEqual((r.status_code, r.headers['location']), (303, '/'))
+        for part in ('__Host-ts_login=', 'Max-Age=0', 'HttpOnly', 'Secure', 'SameSite=strict', 'Path=/'):
+            self.assertIn(part, r.headers['set-cookie'])
+        self.assertIn('name="passcode"', client.get('/', headers=BROWSER).text)
+        self.assertEqual(client.get('/api/saved', headers=FETCH).status_code, 401)
+        self.assertEqual(self.sign_in(client).status_code, 303)   # and in again
+
+    def test_another_site_cannot_log_a_visitor_out(self):
+        client = self.client()
+        self.sign_in(client)
+        for headers in ({'origin': 'https://evil.example'}, {'origin': 'null'}, {}):
+            self.assertEqual(client.post('/logout', headers=headers).status_code, 403)
+        self.assertNotEqual(client.get('/logout', headers=BROWSER).status_code, 303)   # a link or an image does nothing
+        self.assertEqual(client.get('/', headers=BROWSER).status_code, 200)
+
+    def test_the_page_learns_whether_there_is_something_to_log_out_of(self):
+        client = self.client()
+        self.assertEqual(client.get('/login', headers=FETCH).status_code, 401)
+        self.assertEqual(client.get('/login', headers=basic(PASSCODE)).status_code, 204)   # Basic cannot be given up here
+        self.sign_in(client)
+        self.assertEqual(client.get('/login', headers=FETCH).status_code, 303)
+        self.assertEqual(self.client(passcode=None).get('/login', headers=FETCH).status_code, 404)
+
+    def test_the_button_is_hidden_until_then_and_has_a_name(self):
+        from app.scout.page import PAGE
+        self.assertIn('<form method="post" action="/logout" id="log-out" hidden><button class="icon-btn" aria-label="Log out"', PAGE)
+
+
 class RefusalTests(LoginCase):
     def test_the_login_takes_only_this_sites_own_form(self):
         client = self.client()
