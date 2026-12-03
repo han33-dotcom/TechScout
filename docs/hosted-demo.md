@@ -199,11 +199,69 @@ Systems Manager, only at night and never while `FROZEN` exists. How it runs and 
 - [ ] About 20 product pages read from the server without blocks.
 - [ ] The OpenRouter key's credit limit is set (USD 10 suggested).
 
+## Live grader session (#609)
+
+The professor may send the same question to TechScout and to ChatGPT or Claude at the same time, so the
+page must be up, warm and left alone during the session.
+
+**Before the session** (anyone, no AWS access needed, spends nothing):
+
+```text
+python ops/aws-demo/deploy.py check
+```
+
+checks HTTPS, the certificate (at least 7 days left), that the page asks for the passcode and, with
+`TECHSCOUT_DEMO_PASSCODE` set in the shell, that it signs in and lists the saved runs used for replays. It
+only sends GETs and never starts a search. Run it an hour before and again 10 minutes before. Also put
+`ops/aws-demo/FROZEN` on `main` before the session (see below).
+
+**A deploy never interrupts a demo.** The page polls `/api/runs/<id>` every 1.5 s while a search runs or is
+on screen, and Caddy now keeps an access log (the passcode header is redacted). Before it restarts the page,
+`server-deploy.sh` looks for such a poll in the last 90 s; if there is one it waits, up to 15 minutes
+(`release --wait N`), and then gives up with exit code 3, leaving the running page untouched. A broken page
+or an urgent rollback can override it: `release --force`, or the `force` box on Actions → Deploy demo.
+
+**Catalogue warm after a restart.** The catalogue snapshot is cached on the server's disk
+(`/srv/techscout-data/scout-catalog`) and survives a restart; the page loads it at start-up and the first
+search waits for that. A release now waits until the page answers again (up to 2 minutes) and prints the
+number of cached shop snapshots, the newest one's time, and the memory of both containers.
+
+**Restarting the page** (Hasan or Mohammad, with the AWS profile): the page restarts as it is, with the
+same image and secrets. It ends a search in progress.
+
+```text
+python ops/aws-demo/deploy.py --profile monaqasa restart
+python ops/aws-demo/deploy.py --profile monaqasa status
+```
+
+Without the AWS CLI: Actions → Deploy demo → Run workflow with `image_tag` set to the commit currently
+deployed (the last successful run's tag) and `force` ticked. That re-releases the same image without
+rebuilding.
+
+**Memory (design task 6.3).** The page container is capped at 1.5 GB on a 2 GB server. Before switch-on,
+measure the image locally under the same cap:
+
+```text
+python ops/aws-demo/load_check.py --image <image> --env-file C:\Users\<you>\demo-load.env --set TECHSCOUT_CONVERSATION=on
+```
+
+It reports the start-up peak (catalogue load), idle and overall peak, and whether the container was killed
+for memory, into `var/load-check/`. It starts no search; searches made on the page while it samples are
+paid and need Hasan's yes. Right after switch-on, `deploy.py status` reads the same figures on the server.
+Record both on #609 and #593.
+
+**Offline fallback.** If the hosted page is down or the network fails, run the page locally
+(`python -m app.scout.server`) and open a saved run from the Saved list. The page shows it under the
+"Replay" heading with "Replay of saved run …, shop prices and stock may have changed since it ran", so a
+replay is never presented as a live search. Say so out loud as well. Rehearse it once before the session.
+
 ## Routine operations
 
 | Task | How |
 | --- | --- |
-| Deploy a new version | `push`, then `release` |
+| Deploy a new version | `push`, then `release` (waits while a search is being watched; `--force` overrides) |
+| Restart the page as it is | `restart` |
+| Check the page from outside | `check` (no AWS access, no spend) |
 | Roll back | `release --image <account>.dkr.ecr.eu-central-1.amazonaws.com/techscout-demo:<earlier commit>` |
 | Switch conversation search off | Revert the switch-on commit on `main`, then deploy ([above](#conversation-search-switch-and-roll-back)) |
 | Rotate a secret | edit the secrets file, run `secrets`, then `release` |
