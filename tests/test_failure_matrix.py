@@ -49,7 +49,7 @@ from tests.test_scout import ALPHA, NOW, PUBLIC, handler as alpha_handler
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # no real var/scout-catalog (#326)
 from tests.test_scout_catalog_refresh import ALLOW, Clock, jsonld_page
 from tests.test_scout_catalogue_first import Folder
-from test_storage import migrate
+from tests.test_storage import migrate
 
 D = Decimal
 REQ = dict(text='New black Sony WH-CH520 headphones', mode='delivery', destination='Batroun')
@@ -387,8 +387,14 @@ class ShopFailureRows(unittest.TestCase):
         self.assertEqual(res['result']['kind'], 'page')   # no structured product data on the page
         self.assertEqual(result.offers, [])
         self.assertEqual(result.status, 'no_match')
-        self.assertNotIn('45', result.message)
+        self.assertEqual(
+            result.message,
+            'No suitable offer could be confirmed at the shops checked.\n'
+            'Prices are the listed prices, before VAT and delivery.',
+        )
         self.assertTrue(any('not verified' in w for w in result.warnings))
+        if __name__ == '__main__':
+            print(result.message, flush=True)
 
     def test_placeholder_price_is_shown_with_the_doubt_and_never_confirmed(self):
         """F9. A shop lists the product at USD 0.10. It stays visible with the doubt named but is never
