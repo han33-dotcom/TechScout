@@ -9,9 +9,9 @@
  "reader_effort": "low",
  "shops_source": "database",
  "started": "2026-12-03T12:47:49.515236+00:00",
- "finished": "2026-12-03T12:56:00.770919+00:00",
+ "finished": "2026-12-03T13:10:31.752981+00:00",
  "cap_usd": "5.00",
- "spent_usd": "2.4470282",
+ "spent_usd": "3.4552950",
  "held_usd": "0E-7",
  "refused_calls": 0,
  "stopped": [],
@@ -150,6 +150,156 @@
     10.5
    ],
    "spend_usd": "0.2331900"
+  },
+  "steps": {
+   "conversations": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+   ],
+   "cut": [],
+   "rules": {
+    "lost_limits": [],
+    "rejected_shown": [
+     "M3 t4: fail"
+    ],
+    "unread_facts": []
+   },
+   "mixed": [
+    {
+     "turn": "M1 t2",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 100.2,
+     "error": null
+    },
+    {
+     "turn": "M2 t2",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 76.9,
+     "error": null
+    },
+    {
+     "turn": "M3 t2",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 39.4,
+     "error": null
+    },
+    {
+     "turn": "M3 t3",
+     "mark": "fail",
+     "plan": "ask",
+     "seconds": 10.6,
+     "error": null
+    },
+    {
+     "turn": "M4 t2",
+     "mark": "fail",
+     "plan": "ask",
+     "seconds": 9.4,
+     "error": null
+    },
+    {
+     "turn": "M5 t2",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 60.8,
+     "error": null
+    },
+    {
+     "turn": "M5 t3",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 97.3,
+     "error": null
+    },
+    {
+     "turn": "M6 t3",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 91.6,
+     "error": null
+    },
+    {
+     "turn": "M7 t2",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 75.5,
+     "error": null
+    },
+    {
+     "turn": "M8 t3",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 34.9,
+     "error": null
+    },
+    {
+     "turn": "M8 t4",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 33.0,
+     "error": null
+    }
+   ],
+   "mixed_ok_by_code": 2,
+   "simple": [
+    {
+     "turn": "M1 t3",
+     "mark": "review",
+     "plan": "run",
+     "seconds": 37.1
+    },
+    {
+     "turn": "M2 t3",
+     "mark": "fail",
+     "plan": "ask",
+     "seconds": 9.7
+    },
+    {
+     "turn": "M3 t4",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 39.2
+    },
+    {
+     "turn": "M4 t3",
+     "mark": "fail",
+     "plan": "run",
+     "seconds": 47.9
+    },
+    {
+     "turn": "M6 t2",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 35.5
+    },
+    {
+     "turn": "M7 t3",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 27.6
+    },
+    {
+     "turn": "M8 t2",
+     "mark": "ok",
+     "plan": "run",
+     "seconds": 42.3
+    }
+   ],
+   "simple_median_s": 37.1,
+   "simple_range_s": [
+    9.7,
+    47.9
+   ],
+   "spend_usd": "1.0082668"
   }
  }
 }
