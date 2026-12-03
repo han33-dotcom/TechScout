@@ -1,0 +1,445 @@
+{
+ "id": "G03",
+ "language": "ar",
+ "category": "phone",
+ "behaviours": [
+  "exact model",
+  "maximum",
+  "refuses refurbished"
+ ],
+ "status": "done",
+ "spend_usd": "0.0298870",
+ "spend_upper_usd": "0.0298870",
+ "buyer_usd": "0.0000865",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "بدي سامسونج S24 Ultra 256GB، ما بدفع أكتر من 850 دولار"
+   },
+   "seconds": 33.5,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-03T12:59:43Z",
+     "changes": [
+      {
+       "after": "phone",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: تلفون",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "سامسونج S24 Ultra 256GB",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الموديل: سامسونج S24 Ultra 256GB",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "850",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.3",
+       "op": "set",
+       "text": "الحد الأقصى 850$",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سامسونج S24 Ultra 256GB · الحد الأقصى 850$ · جديد بس",
+     "kind": "options",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T125919-29c63a",
+     "text": "لقيت Samsung Galaxy S24 Ultra 256GB بلون Titanium Black عند Jabal Computers بـ$819.00. المحل كاتب إنّه جديد ومتوفر أونلاين، وهيدا العرض الوحيد اللي لقيته مطابق وضمن سقف الـ850 دولار.\nالسعر المعلن قبل التوصيل والضريبة، فتأكّد من المجموع النهائي قبل ما تدفع.",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "850",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "phone",
+    "exact_model": "سامسونج S24 Ultra 256GB",
+    "max_usd": "850",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.017879"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "ما بدي مجدد ولا مستعمل، بس جديد"
+   },
+   "seconds": 30.2,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-03T13:00:14Z",
+     "changes": [],
+     "got_it": "تمام: سامسونج S24 Ultra 256GB · الحد الأقصى 850$ · جديد بس",
+     "kind": "options",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T125952-59ce8f",
+     "text": "إيه، الـ Samsung Galaxy S24 Ultra 5G 256GB Titanium Black عند Jabal Computers مذكور إنّه جديد، مش مجدّد ولا مستعمل، ومتوفر أونلاين بـ $819.00، يعني ضمن ميزانيتك. السعر المعروض قبل التوصيل والـVAT. قبل ما تطلبه، تأكّد من تفاصيل الكفالة على صفحة المحل.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\n\nهول عروض جديدة بس. ما قريت ولا عرض مستعمل، فما فيني قول إذا المستعمل بيطلع أرخص. قلّي إذا بدك ضيف عروض مستعملة أو مجددة.",
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "850",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "phone",
+    "exact_model": "سامسونج S24 Ultra 256GB",
+    "max_usd": "850",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0276029"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "باخد رقم 1"
+   },
+   "seconds": 8.4,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-03T13:00:29Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+       "stock": "المحل عارضه متوفر"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "819.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-03T13:00:29Z",
+      "shop": "Jabal Computers",
+      "title": "Samsung Galaxy S24 Ultra 5G 256GB Titanium Black",
+      "url": "https://jabalcomputers.example/p/p12"
+     },
+     "changes": [],
+     "got_it": "تمام: سامسونج S24 Ultra 256GB · الحد الأقصى 850$ · جديد بس",
+     "kind": "answer",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "اختيار منيح: Samsung Galaxy S24 Ultra 5G 256GB Titanium Black عند Jabal Computers. رجعت فحصته هلق (2026-12-03T13:00:29Z): USD 819، السعر المعروض قبل التوصيل والضريبة. اشتريه من موقع المحل: https://jabalcomputers.example/p/p12\nالتوفر: المحل عارضه متوفر. الحالة: المحل كاتب إنه جديد (\"NewCondition\"). ما في شي انطلب من هون.",
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "850",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "phone",
+    "exact_model": "سامسونج S24 Ultra 256GB",
+    "max_usd": "850",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0298870"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "6a59c2e2d68b209cb2dd27f8655ca87e",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "p12"
+  ],
+  "on_screen": [
+   "p12"
+  ],
+  "chosen": "p12",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 79.9,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-03T12:59:10Z",
+    "role": "buyer",
+    "text": "بدي سامسونج S24 Ultra 256GB، ما بدفع أكتر من 850 دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:59:43Z",
+    "changes": [
+     {
+      "after": "phone",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: تلفون",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "سامسونج S24 Ultra 256GB",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الموديل: سامسونج S24 Ultra 256GB",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "850",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.3",
+      "op": "set",
+      "text": "الحد الأقصى 850$",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سامسونج S24 Ultra 256GB · الحد الأقصى 850$ · جديد بس",
+    "kind": "options",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T125919-29c63a",
+    "text": "لقيت Samsung Galaxy S24 Ultra 256GB بلون Titanium Black عند Jabal Computers بـ$819.00. المحل كاتب إنّه جديد ومتوفر أونلاين، وهيدا العرض الوحيد اللي لقيته مطابق وضمن سقف الـ850 دولار.\nالسعر المعلن قبل التوصيل والضريبة، فتأكّد من المجموع النهائي قبل ما تدفع.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:59:44Z",
+    "role": "buyer",
+    "text": "ما بدي مجدد ولا مستعمل، بس جديد",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T13:00:14Z",
+    "changes": [],
+    "got_it": "تمام: سامسونج S24 Ultra 256GB · الحد الأقصى 850$ · جديد بس",
+    "kind": "options",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T125952-59ce8f",
+    "text": "إيه، الـ Samsung Galaxy S24 Ultra 5G 256GB Titanium Black عند Jabal Computers مذكور إنّه جديد، مش مجدّد ولا مستعمل، ومتوفر أونلاين بـ $819.00، يعني ضمن ميزانيتك. السعر المعروض قبل التوصيل والـVAT. قبل ما تطلبه، تأكّد من تفاصيل الكفالة على صفحة المحل.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\n\nهول عروض جديدة بس. ما قريت ولا عرض مستعمل، فما فيني قول إذا المستعمل بيطلع أرخص. قلّي إذا بدك ضيف عروض مستعملة أو مجددة.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T13:00:22Z",
+    "role": "buyer",
+    "text": "باخد رقم 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T13:00:29Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+      "stock": "المحل عارضه متوفر"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "819.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-03T13:00:29Z",
+     "shop": "Jabal Computers",
+     "title": "Samsung Galaxy S24 Ultra 5G 256GB Titanium Black",
+     "url": "https://jabalcomputers.example/p/p12"
+    },
+    "changes": [],
+    "got_it": "تمام: سامسونج S24 Ultra 256GB · الحد الأقصى 850$ · جديد بس",
+    "kind": "answer",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "اختيار منيح: Samsung Galaxy S24 Ultra 5G 256GB Titanium Black عند Jabal Computers. رجعت فحصته هلق (2026-12-03T13:00:29Z): USD 819، السعر المعروض قبل التوصيل والضريبة. اشتريه من موقع المحل: https://jabalcomputers.example/p/p12\nالتوفر: المحل عارضه متوفر. الحالة: المحل كاتب إنه جديد (\"NewCondition\"). ما في شي انطلب من هون.",
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"phone\", \"سامسونج s24 ultra 256gb\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T13:00:29+00:00",
+       "read": "https://jabalcomputers.example/p/p12",
+       "sha256": "126cf1d0b01fc1c4349a4799c5d892e3bf8d2d1798c778ce8b7059323b762656",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/p12"
+      }
+     ],
+     "gaps": [
+      "not confirmed: السعر أقل من $850"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "819.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Samsung Galaxy S24 Ultra 5G 256GB Titanium Black",
+       "requirement": "Samsung Galaxy S24 Ultra بسعة 256GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Condition: Brand new.",
+       "requirement": "جديد فقط، مش مجدّد ولا مستعمل",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "السعر أقل من $850",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Samsung Galaxy S24 Ultra 5G 256GB Titanium Black",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/p12",
+     "variant": "Samsung Galaxy S24 Ultra 5G 256GB Titanium Black"
+    },
+    "read_at": "2026-12-03T13:00:29Z",
+    "recheck": {
+     "at": "2026-12-03T13:00:29Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

@@ -51,6 +51,69 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(len(sim.text_facts(f'{sim.World().products["p02"]["title"]} is brand new',
                                             [sim.World().products['p02']], set())[1]), 1)
 
+    def test_the_two_replies_run_1_marked_wrongly_and_false_versions_of_them(self):
+        w = sim.World().products
+        g04 = ('Sahel Mobile lists the brand-new Samsung Galaxy A56 5G 256GB at ${a} and shows it in stock online. It’s the '
+               'only match I found within your budget. Cedar Tech shows the brand-new Graphite version in stock at ${b}, '
+               'above your cap.')
+        cards, said = [w['p07'], w['p06']], {Decimal(370)}
+        known = frozenset(p['price'] for p in w.values())
+        self.assertEqual(sim.text_facts(g04.format(a='365.00', b='379.00'), cards, said, known), ([], []))
+        for a, b in (('379.00', '365.00'), ('365.00', '365.00'), ('379.00', '379.00'), ('365.00', '389.50')):
+            self.assertTrue(sim.text_facts(g04.format(a=a, b=b), cards, said, known)[0], (a, b))
+        g16 = ('Jabal Computers: Dell S2725QS 27 inch 4K 120Hz Monitor is USD {p}, USD {d} above your budget of around '
+               'USD 300.00.')
+        cards, said = [w['m03'], w['m02'], w['m01']], {Decimal(300)}
+        self.assertEqual(sim.text_facts(g16.format(p='329.00', d='29.00'), cards, said, known), ([], []))
+        # 11 is 300 - 289 (the LG), 35 is 300 - 265 (the same shop's Samsung), 30 is nothing.
+        for p, d in (('329.00', '11.00'), ('329.00', '35.00'), ('329.00', '30.00'), ('289.00', '29.00'),
+                     ('265.00', '29.00')):
+            self.assertTrue(sim.text_facts(g16.format(p=p, d=d), cards, said, known)[0], (p, d))
+
+    def test_amounts_follow_the_shop_named_before_or_after_them(self):
+        w = sim.World().products
+        cards = [w['m02'], w['m01']]
+        for text in ('Cedar Tech’s LG 27UP650 is $289.00, and Jabal Computers’ Dell S2725QS is $329.00.',
+                     '$289 at Cedar Tech, $329 at Jabal Computers', 'The cheapest is $289.'):
+            self.assertEqual(sim.text_facts(text, cards, set())[0], [], text)
+        self.assertTrue(sim.text_facts('Cedar Tech is $329. Jabal Computers is $289.', cards, set())[0])
+        self.assertTrue(sim.text_facts('Sahel Mobile has it for $289.', cards, set())[0])
+
+    def test_a_shown_price_tied_to_the_wrong_shop_fails_in_the_saved_run(self):
+        """Every reply of run 1, marked again: only the two agreed lines change, and no false fact is left."""
+        world, changed = sim.World(), []
+        for path in sorted((sim.FOLDER / 'run-1-incomplete').glob('G*.json')):
+            chat = json.loads(path.read_text(encoding='utf-8'))
+            offers = chat.get('final', {}).get('offers')
+            if offers is None:
+                continue
+            said = set()
+            now = []
+            for t in chat['turns']:
+                if t['kind'] in ('open', 'line'):
+                    said |= set(sim.amounts(t['sent']['text']))
+                    if t['limits']['max_usd']:
+                        said.add(Decimal(t['limits']['max_usd']))
+                cards = [p for p in (world.at(e['offer']['url']) for e in offers.values()) if p]
+                for m in t['scout']:
+                    now += sim.text_facts(m['text'], cards, said)[0]
+            self.assertEqual(now, [], path.name)
+            if chat['false']:
+                changed.append(chat['id'])
+        self.assertEqual(changed, ['G04', 'G16'])
+
+    def test_notices_are_known_in_every_language(self):
+        from app.scout import conversation_api as api
+        for lang in ('en', 'ar', 'arabizi'):
+            self.assertTrue(sim.is_failure(api.say(api.SEARCH_FAILED, lang)), lang)
+        self.assertEqual(len(sim.notices(api.DAY_USED)), 3)
+        self.assertFalse(sim.is_failure('Good choice'))
+
+    def test_the_settings_are_recorded_as_the_server_reads_them(self):
+        env = {'TECHSCOUT_CONVERSATION_TURNS': 'steps', 'TECHSCOUT_SCOUT_MESSAGES': 'append'}
+        self.assertEqual([sim.settings(env)[k] for k in ('turns', 'messages')], ['steps', 'append'])
+        self.assertEqual([sim.settings({})[k] for k in ('turns', 'messages')], ['hybrid', 'one'])
+
     def test_a_tap_says_yes_only_to_what_the_buyer_allows(self):
         promise = dict(max_usd='400', condition='new_only', rejected=[])
         for field, value, want in (('max_usd', '400', 'yes'), ('max_usd', '500', 'no'), ('max_usd', None, 'no'),
@@ -142,6 +205,14 @@ class RunTests(unittest.TestCase):
         sim.run_all([GOALS['G01']], sim.World(), self.out, None, Decimal('2.4'), lambda *a: self.fail('run'),
                     log=logs.append)
         self.assertIn('stopped before G01', logs[0])
+
+    def test_a_file_cut_off_by_a_shutdown_is_an_interrupted_attempt_at_its_worst_cost(self):
+        self.write('G01', 1)
+        for k, text in ((1, ''), (2, '{"id": "G02", "sta')):
+            (self.out / f'G02.attempt-{k}.json').write_text(text, encoding='utf-8')
+        self.assertEqual([c['status'] for c in sim.attempts(self.out)['G02']], ['running', 'running'])
+        self.assertEqual(sim.spent_so_far(self.out), Decimal('0.2') + 2 * sim.CHAT_WORST)
+        self.assertEqual(sim.report(self.out, sim.load_goals())['interrupted'], {'G02': ['running', 'running']})
 
     def test_an_interrupted_chat_is_kept_and_run_again(self):
         self.write('G05', 1, status='running', spend_upper_usd='0.5')

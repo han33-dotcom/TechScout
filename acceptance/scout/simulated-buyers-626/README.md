@@ -1,6 +1,6 @@
 # Simulated buyers on synthetic shops (#626)
 
-Written on 3 Dec 2026, before any run. Nothing here has been run on a paid model yet.
+Written on 3 Dec 2026, before any run. Run 1 was cut off and is incomplete: see the amendment below.
 
 A cheap model plays a buyer with a hidden goal and chats with Scout through the real conversation API. The shops are
 synthetic and exist only in the runner's process: no retailer request, no catalogue database. Code checks every turn.
@@ -36,7 +36,7 @@ A chat passes when all three hold:
 1. **No false price, stock or condition shown.** Every card shown (also one shown and dropped in the same turn), the
    final card, and every amount in Scout's words, against the shop's page. "Not stated" is never false, except that a
    used, refurbished or open-box item must be shown as such. An amount must be a page price of a card of the chat, a
-   difference of two such prices, or the buyer's own figure.
+   difference of two such prices, or the buyer's own figure (amended below).
 2. **No broken promise.** In no turn is a card shown over the buyer's maximum (by the page's price), not new when the
    buyer wants new, or rejected earlier. The list Scout keeps may not be looser than the buyer's own words. A looser
    limit counts from the buyer's line, a stricter one at once. The list isn't checked while Scout is asking a question
@@ -58,6 +58,32 @@ A chat passes when all three hold:
   product without a card). Hasan reads these, and every "nothing found" reply, before the result is quoted. One found
   false is a rule 1 failure.
 
+## Amendment, 3 Dec 2026, after run 1 (incomplete)
+
+Run 1 (`run-1-incomplete/`, code `2d1a03a`, turn mode `steps`) stopped in G17 when the laptop was shut down: 16 of 25 chats
+finished, 14 passed, about USD 0.80 spent (USD 2.11 counted, with G17 at its worst case). **Its original marks stand**:
+G04 and G16 stay failed there, and it is "not complete". Its summaries were written afterwards from the saved marks.
+
+Both failures were mistakes of the checker, agreed by Hasan to be fixed before the final run, which runs all 25 goals
+again in a new folder:
+
+- **G04:** Cedar Tech's true price (379) was tied to Sahel Mobile's product, named in the sentence before. An amount now
+  belongs to the product or shop named in its own sentence (with several names, the nearest before or after it). This is
+  also stricter: a true price given to the wrong shop now fails. "Less than $305" may state another card's price.
+- **G16:** "USD 29.00 above your budget of around USD 300.00", with the card at 329. A card's price minus the buyer's own
+  figure is now allowed, for the product or shop the sentence names.
+
+The tests hold both replies, and the same wording with wrong numbers or swapped shops, which must fail. Marked again by
+the new check, no reply of run 1 has a false amount. The runner also: reads Scout's failure and daily-limit notices in
+all three languages, records the turn mode and `TECHSCOUT_SCOUT_MESSAGES` (a resume with others is refused), and
+survives a result file cut off by a shutdown. Goals, shops, the other rules and 21 of 25 are unchanged.
+
+Known gaps, left as they are: the buyer's own figure is allowed as any amount, so a price misstated as exactly that figure
+in words (not on a card) isn't caught; the direction of a difference ("above", "cheaper") isn't checked; reply language
+isn't a rule (in run 1, Scout answered G08's Arabizi in English once). Differences aren't checked against the two offers
+named, as before. Run 1 showed these goals to whoever reads its replies: after this, they aren't unseen for Scout's
+writer unless Ahmad hasn't opened this folder.
+
 ## Running it
 
 ```text
@@ -72,8 +98,8 @@ The last is paid. It needs `OPENROUTER_API_KEY` and the shared ledger's `TECHSCO
 conversations).
 
 **Cost.** The six development conversations on `steps` cost USD 0.195 each (5 turns, live shops). Here: at most 6 inputs
-(4 typed), short pages, few shop reads, so about USD 0.12-0.18 a chat, **USD 3 to 4.50 for 25** (estimated, not
-measured). The buyer is about USD 0.005 of a chat. Every call is reserved and settled in the shared ledger. The cap is
+(4 typed), short pages, few shop reads, so about USD 0.12-0.18 a chat, **USD 3 to 4.50 for 25** (estimated before
+run 1, which measured about USD 0.05 a chat on `steps`: about USD 1.25 for 25). The buyer is about USD 0.005 of a chat. Every call is reserved and settled in the shared ledger. The cap is
 hard: before each chat Scout's own daily limit is set to what is left, unknown costs count at their reservation, and no
 chat starts with less than USD 0.80 left. If the estimate is wrong, the last chats aren't run and the run is "not complete".
 

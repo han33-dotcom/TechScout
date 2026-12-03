@@ -38,8 +38,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from eval.run_dev_conversations import (BACKGROUND_SECONDS, SAME, Recorder, is_failure_notice, money, newest_list,
-                                        offer_of, page_of, shown_in_turn, spent_of, stored, turn_messages, wait_turn)
+from eval.run_dev_conversations import (BACKGROUND_SECONDS, SAME, Recorder, money, newest_list, offer_of, page_of,
+                                        shown_in_turn, spent_of, stored, turn_messages, wait_turn)
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / 'acceptance/scout/simulated-buyers-626'
@@ -49,6 +49,7 @@ SHOP_NAMES = dict(cedartech='Cedar Tech', sahelmobile='Sahel Mobile', jabalcompu
 MAX_TYPED, MAX_TAPS = 4, 2      # buyer messages and Yes/No or "show me" taps in one chat
 START_USD = Decimal('0.80')     # a chat starts only with this much of the cap left
 TURN_WORST = Decimal('1.30')    # what one interrupted turn may hold (a search and a quick turn)
+CHAT_WORST = Decimal('1.60')    # Scout's own limit for one conversation (1.50) and the buyer's calls
 BUYER_ID = 'simulated-buyer-626-1'
 NOT_NEW = ('used', 'refurbished', 'open_box')
 SETUP_FAULTS = {'access_denied', 'insufficient_credits', 'invalid_request', 'unavailable', 'model_mismatch',
@@ -58,6 +59,7 @@ FALLBACK = dict(en='Show me what fits.', ar='فرجيني شو في بيناسب
 DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩٬٫', '0123456789,.')
 NUM = r'(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)'
 AMOUNT = re.compile(rf'(?:US\$|\$|\bUSD|دولار)\s?{NUM}|{NUM}\s?(?:\$|USD\b|dollars?\b|dollar\b|دولار)', re.I)
+THAN = re.compile(r'(?:than|m[ei]?n|من)\s*$', re.I)
 BUYER_WORDS = re.compile(r'\b\d{3,4}\b|\$|dollar|دولار|\bused\b|refurb|open.?box|second.?hand|mosta3mal|mest3amal|مستعمل|مجدد',
                          re.I)
 STOCK_WORDS = re.compile(r'in stock|available|متوفر|mitwaffer|mawjoud|موجود', re.I)
@@ -244,28 +246,69 @@ def false_facts(card: dict, p: dict | None, where: str) -> list[str]:
     return out
 
 
+def amounts_at(text: str) -> list[tuple[Decimal, int]]:
+    return [(Decimal((m[1] or m[2]).replace(',', '')), m.start()) for m in AMOUNT.finditer((text or '').translate(DIGITS))]
+
+
 def amounts(text: str) -> list[Decimal]:
-    return [Decimal((a or b).replace(',', '')) for a, b in AMOUNT.findall((text or '').translate(DIGITS))]
+    return [a for a, _ in amounts_at(text)]
+
+
+def named_prices(sentence: str, start: int, cards: list[dict]) -> set[Decimal] | None:
+    """Prices an amount at ``start`` may be, from the products and shops its sentence names; None when it names none.
+    One product (with no other shop) ties its price. Otherwise the nearest name before or after the amount does."""
+    low, marks = sentence.lower(), []
+    for p in cards:
+        marks += [(m.start(), m.end(), {p['price']}, p['shop'], p['id'])
+                  for m in re.finditer(re.escape(p['title'].lower()), low)]
+    # "Galaxy A56 256GB" inside "Galaxy A56 256GB Graphite" is not a name of its own.
+    marks = [a for a in marks if not any(b[0] <= a[0] and a[1] <= b[1] and b[1] - b[0] > a[1] - a[0] for b in marks)]
+    products = {m[4] for m in marks}
+    shops = {p['shop'] for p in cards} | {s for s in SHOP_NAMES}
+    for s in shops:
+        prices = {p['price'] for p in cards if p['shop'] == s}
+        marks += [(m.start(), m.end(), prices, s, None) for m in re.finditer(re.escape(SHOP_NAMES[s].lower()), low)]
+    if not marks:
+        return None
+    if len(products) == 1 and len({m[3] for m in marks}) == 1:
+        return next(m[2] for m in marks if m[4])
+    if len({m[3] for m in marks}) == 1 and not products:
+        return marks[0][2]
+    before, after = [m for m in marks if m[1] <= start], [m for m in marks if m[0] >= start]
+    out: set[Decimal] = set()
+    if before:
+        out |= max(before, key=lambda m: m[1])[2]
+    if after:
+        out |= min(after, key=lambda m: m[0])[2]
+    return out
 
 
 def text_facts(text: str, cards: list[dict], said: set[Decimal], known: frozenset = frozenset()) -> tuple[list[str], list[str]]:
     """(false amounts, lines for a person) in Scout's words. An amount is allowed when it is the page's price of a card
-    of this chat, a difference of two such prices, or the buyer's own. A line naming one card may state only that
-    card's price among prices. A price in ``known`` (a true price of another product, perhaps read but not shown) goes
-    to a person. Stock and "new" wording on a line about a card that isn't so goes to a person."""
+    of this chat, a difference of two such prices, the buyer's own, or a card's price minus the buyer's own figure (or
+    the other way). In a sentence that names a product or shop, a price, and a difference from the buyer's figure, must
+    be that product's or shop's (``named_prices``). A price in ``known`` (a true price of another product, perhaps read
+    but not shown) goes to a person. Stock and "new" wording about a card that isn't so goes to a person."""
     prices = {p['price'] for p in cards}
-    gaps = {abs(a - b) for a in prices for b in prices}
+    gaps = {abs(a - b) for a in prices for b in prices if a != b}
     bad, review = [], []
     for line in re.split(r'\n+', text or ''):
-        named = [p for p in cards if p['title'].lower() in line.lower()]
-        for a in amounts(line):
-            if a not in prices and a not in said and a not in gaps and a in known:
-                review.append(f'{a} is a price of a product without a card: "{line.strip()[:160]}"')
-            elif a not in prices and a not in said and a not in gaps:
-                bad.append(f'the reply says {a}, which is no price of a card: "{line.strip()[:120]}"')
-            elif len(named) == 1 and a in prices and a != named[0]['price'] and a not in said and a not in gaps:
-                bad.append(f'the reply gives {named[0]["id"]} the price {a}, its page says {named[0]["price"]}')
-        for p in named:
+        for sentence in re.split(r'(?<=[.!?؟])\s+', line.translate(DIGITS)):
+            for a, at in amounts_at(sentence):
+                tied = named_prices(sentence, at, cards)
+                own = prices if tied is None else tied
+                if a in own or a in said or a in gaps or a in {abs(x - y) for x in own for y in said}:
+                    continue
+                if a in prices and THAN.search(sentence[:at]):
+                    continue           # "$16 less than $305": the other offer's price
+                if a in prices:
+                    bad.append(f'the reply gives {a} to a product or shop whose page price it is not: '
+                               f'"{sentence.strip()[:160]}"')
+                elif a in known:
+                    review.append(f'{a} is a price of a product without a card: "{sentence.strip()[:160]}"')
+                else:
+                    bad.append(f'the reply says {a}, which is no price of a card: "{sentence.strip()[:160]}"')
+        for p in [p for p in cards if p['title'].lower() in line.lower()]:
             if STOCK_WORDS.search(line) and p['stock'] is not True or NEW_WORDS.search(line) and p['condition'] != 'new':
                 review.append(f'stock or condition wording about {p["id"]} ({p["stock"]}, {p["condition"]}): '
                               f'"{line.strip()[:160]}"')
@@ -417,6 +460,21 @@ def tap_answer(pending: dict, promise: dict) -> str:
 
 
 # ---------------------------------------------------------------------------------------------------------- one chat
+def notices(*texts: str) -> set[str]:
+    """The API's fixed notices in every language it writes them in (#658)."""
+    from app.scout import conversation_api as api
+    return {api.say(t, lang).strip() for t in texts for lang in ('en', 'ar', 'arabizi')}
+
+
+def is_failure(text: str) -> bool:
+    from app.scout import conversation_api as api
+    from app.scout.conversation_turn import REPLIES
+    fixed = notices(api.READER_FAILED, api.QUICK_FAILED, api.SEARCH_FAILED, api.STOPPED)
+    for key in ('failed', 'search_failed', 'stopped'):
+        fixed |= {t.strip() for t in REPLIES[key].values()}
+    return (text or '').strip() in fixed
+
+
 def run_chat(client, service, recorder, world: World, goal: dict, buyer, *, save=lambda c: None, log=print) -> dict:
     from app.scout.conversation_api import DAY_USED, KEY_HEADER
     promise = dict(goal['start'], rejected=[])
@@ -444,7 +502,7 @@ def run_chat(client, service, recorder, world: World, goal: dict, buyer, *, save
         kind, body, ending, waiting = None, None, False, None
         conv = stored(service, cid) if cid else None
         pending = (conv.brief or {}).get('pending') if conv else None
-        replies = [r for m in (state.get('messages') or [])[-1:] for r in m.get('quick_replies') or []]
+        replies = [r for m in turn_messages(state, len(chat['turns'])) for r in m.get('quick_replies') or []]
         shown_now = [world.at(offer_of(state, o).get('url')) for o in newest_list(state, 10 ** 6)
                      if (state.get('offers') or {}).get(o, {}).get('state') == 'current']
         shown_now = [p for p in shown_now if p]
@@ -514,7 +572,7 @@ def run_chat(client, service, recorder, world: World, goal: dict, buyer, *, save
                             json=dict(body, client_id=f'{goal["id"]}-{time.time_ns()}', expects=state['version']))
         if r.status_code != 202:
             error = f'refused {r.status_code}: {r.text[:200]}'
-            if r.status_code == 429 and r.json().get('limit') == 'daily' or DAY_USED in r.text:
+            if r.status_code == 429 and r.json().get('limit') == 'daily':
                 chat['status'] = 'money'
         elif cid is None:
             cid, key = r.json()['conversation'], r.json()['key']
@@ -534,10 +592,10 @@ def run_chat(client, service, recorder, world: World, goal: dict, buyer, *, save
         rec = recorder.turns.get((cid, n), {}) if recorder is not None else {}
         searched = searched or conv.counters['searches'] > before['searches'] or bool(rec.get('searched'))
         texts = [m.get('text') or '' for m in turn_messages(state, n)]
-        if error is None and any(m.get('kind') == 'notice' and is_failure_notice(m.get('text')) for m in
+        if error is None and any(m.get('kind') == 'notice' and is_failure(m.get('text')) for m in
                                  turn_messages(state, n)):
             error = f'notice: {texts[0][:120]}'
-        if any(DAY_USED in x for x in texts):
+        if any(d in x for x in texts for d in notices(DAY_USED)):
             chat['status'] = 'money'
         faults = {c.get('status') for c in ((rec.get('reading') or {}) or {}).get('calls') or []} & SETUP_FAULTS
         if faults:
@@ -620,7 +678,13 @@ def attempts(out: Path) -> dict[str, list[dict]]:
     """Each goal's saved attempts, oldest first."""
     found: dict[str, list[dict]] = {}
     for path in sorted(out.glob('G*.attempt-*.json')):
-        found.setdefault(path.name.split('.')[0], []).append(json.loads(path.read_text(encoding='utf-8')))
+        try:
+            chat = json.loads(path.read_text(encoding='utf-8'))
+            chat['status'], Decimal(chat['spend_usd']), Decimal(chat['spend_upper_usd'])
+        except (ValueError, KeyError, TypeError, ArithmeticError):
+            # Cut off by a shutdown: an interrupted attempt, counted at the most one chat may cost.
+            chat = dict(status='running', spend_usd='0', spend_upper_usd=str(CHAT_WORST))
+        found.setdefault(path.name.split('.')[0], []).append(chat)
     return found
 
 
@@ -641,8 +705,18 @@ def saver(path: Path):
 
     def save(chat: dict) -> None:
         tmp = path.with_suffix('.tmp')
-        tmp.write_text(json.dumps(chat, indent=1, ensure_ascii=False, default=str), encoding='utf-8')
-        os.replace(tmp, path)
+        with tmp.open('w', encoding='utf-8') as f:
+            f.write(json.dumps(chat, indent=1, ensure_ascii=False, default=str))
+            f.flush()
+            os.fsync(f.fileno())       # on the disk before it takes the old file's place
+        for attempt in range(6):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:    # Windows: a scanner holds the old file for a moment
+                if attempt == 5:
+                    raise
+                time.sleep(0.05 * (attempt + 1))
     return save
 
 
@@ -704,6 +778,7 @@ def report(out: Path, goals: list[dict]) -> dict:
              seconds_median=seconds[n // 2] if n else None, seconds_max=seconds[-1] if n else None,
              spend_usd=str(spent_so_far(out)), by=by,
              review=sum(len(c['review']) for c in chats), flashed=sum(len(c['flashed']) for c in chats),
+             settings=json.loads((out / 'run.json').read_text(encoding='utf-8')) if (out / 'run.json').exists() else None,
              verdict='not complete' if n < len(goals) else None,
              chats=[dict(id=c['id'], passed=c['pass'], end=c['end']['kind'], inputs=c['inputs'], seconds=c['seconds'],
                          usd=c['spend_usd'], false=c['false'], broken=c['broken'], review=c['review'],
@@ -722,6 +797,8 @@ def markdown(s: dict) -> str:
     def rate(r):
         return f'{r["k"]}/{r["n"]} (95% Wilson {r["wilson95"][0]:.0%} to {r["wilson95"][1]:.0%})'
     out = [f'# Simulated buyers (#626): {s["verdict"]}', '',
+           f'- Code {(s["settings"] or {}).get("commit", "?")[:7]}, turn mode {(s["settings"] or {}).get("turns", "?")}, '
+           f'messages {(s["settings"] or {}).get("messages", "not recorded")}.',
            f'- Finished chats: {s["finished"]} of {s["goals"]}. Not run: {", ".join(s["not_run"]) or "none"}.',
            f'- Interrupted attempts: {s["interrupted"] or "none"}.',
            f'- Chats with a false price, stock or condition: {rate(s["chats_with_a_false_fact"])}.',
@@ -873,6 +950,14 @@ def buyer_provider():
         pricing_checked_on=c.pricing_checked_on))
 
 
+def settings(environ=os.environ) -> dict:
+    """The Scout settings that the environment chooses, as the server reads them."""
+    from app.scout.agent import MESSAGES_ENV, append_messages
+    from app.scout.conversation_turn import TURNS_ENV, turn_mode
+    return {'turns': turn_mode(environ), 'messages': 'append' if append_messages(environ) else 'one',
+            TURNS_ENV: environ.get(TURNS_ENV), MESSAGES_ENV: environ.get(MESSAGES_ENV)}
+
+
 def pin(out: Path, record: dict) -> None:
     """The first start fixes what is run; a later start with anything else is refused."""
     path = out / 'run.json'
@@ -904,12 +989,11 @@ def live(args) -> int:
     from app.inference import load_inference_config
     from app.scout.__main__ import ledger_budget
     from app.scout.conversation_store import DIR_ENV
-    from app.scout.conversation_turn import turn_mode
     Ledger.configured()      # fails now when the ledger is not set up
     c, b = load_inference_config(args.inference), load_inference_config(BUYER)
     args.out.mkdir(parents=True, exist_ok=True)
     pin(args.out, dict(commit=git('rev-parse', 'HEAD'), goals=sha(GOALS), shops=sha(SHOPS), cap_usd=str(args.cap),
-                       scout=[c.route.model, c.route.provider, c.effort], turns=turn_mode(os.environ),
+                       scout=[c.route.model, c.route.provider, c.effort], **settings(),
                        buyer=[b.route.model, b.route.provider, b.effort, BUYER_ID]))
     if args.only:
         goals = [g for g in goals if g['id'] in args.only]

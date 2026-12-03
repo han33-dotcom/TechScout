@@ -1,0 +1,18 @@
+{
+ "commit": "2d1a03a8f8f443719b4fe705e55a285ec78c1dd0",
+ "goals": "1ded6ae93769fca0aa7184e16bf699b0f32b032a3874a8643cfcc9005828517f",
+ "shops": "5948241cbb13d66218d9bfb01169d8b8cf674bb629283895b5a5ce5084c4a01b",
+ "cap_usd": "5.00",
+ "scout": [
+  "openai/gpt-6.2-sol",
+  "openai",
+  "medium"
+ ],
+ "turns": "steps",
+ "buyer": [
+  "openai/gpt-6-luna",
+  "openai",
+  "low",
+  "simulated-buyer-626-1"
+ ]
+}
