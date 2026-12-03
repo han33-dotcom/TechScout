@@ -37,7 +37,8 @@ class FigureTests(unittest.TestCase):
 
     def test_figures_need_their_word_on_the_page(self):
         cases = [('weight', 'Weight: 1.2 kg. Ships in a box.', '1.2 kg'),
-                 ('weight', 'It weighs only 980 g.', '980 g'),
+                 ('weight', 'It weighs only 980 g.', None),   # a marketing sentence, not a spec line (#587 4.3c)
+                 ('weight', 'Weight: 980 g', '980 g'),
                  ('weight', '5G modem, 128g of fun', None),
                  ('battery', 'Battery: 5000mAh', '5000mAh'),
                  ('battery', 'Up to 30 hours of battery life', None),     # the word comes after: not tied

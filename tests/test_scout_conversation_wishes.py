@@ -5,8 +5,10 @@ The rules each test pins: a wish ranks only when code maps it to a spec (English
 says so too; a card meets it only with a figure on its own page read in this turn; a card with no figure ranks after
 those with one and says "not stated"; ties go to the lower price read now; wishes only reorder suitable cards, so the
 maximum, new-only and rejections are never changed; page text never reaches the reply except as a number and unit."""
+from decimal import Decimal
 import unittest
 
+from app.scout import conversation_answer as ca
 from app.scout import conversation_wishes as cw
 from app.scout.conversation import Brief
 from tests.test_scout import isolate_catalogue_cache as setUpModule  # noqa: F401 - no real catalogue cache (#326)
@@ -48,7 +50,7 @@ class MappingTests(unittest.TestCase):
 
     def test_wishes_map_in_three_languages(self):
         cases = {
-            ('weight', False): ['lighter', 'something light', 'lightweight', 'not too heavy', 'akhaf', 'shi khafif',
+            ('weight', False): ['lighter', 'something light', 'lightweight', 'lighter laptop', 'akhaf', 'shi khafif',
                                 'أخف', 'بدي شي خفيف'],
             ('battery', True): ['good battery', 'long battery life', 'battery tawile', 'betterie mni7a',
                                 'بطارية قوية', 'بطاريته طويلة'],
@@ -88,7 +90,7 @@ class MappingTests(unittest.TestCase):
 
 class OrderTests(unittest.TestCase):
     def test_lighter_first_missing_figures_last_and_not_stated(self):
-        rows = [row(1, 'Weight: 1.6 kg'), row(2, 'No figures here.'), row(3, 'It weighs 1,200 g.')]
+        rows = [row(1, 'Weight: 1.6 kg'), row(2, 'No figures here.'), row(3, 'Weight: 1,200 g')]
         ordered, text = cw.order(brief('lighter'), rows, 'en')
         self.assertEqual(ids(ordered), ['o3', 'o1', 'o2'])
         self.assertEqual(text, 'Ordered by your wishes (lighter), from the shop pages read just now:\n'
@@ -186,6 +188,175 @@ class OrderTests(unittest.TestCase):
         # "2 in 1" is a convertible, not a 2-inch screen.
         rows = [row(1, '', title='Yoga 2 in 1'), row(2, '13 inch display')]
         self.assertEqual(ids(cw.order(brief('smaller screen'), rows, 'en')[0]), ['o2', 'o1'])
+
+
+def variant_page(description, variant, options, siblings=(), title='MacBook Air 13 M2'):
+    """A page with named options and the listing's variants, as a re-check or a search binds it."""
+    return dict(title=title, variant=variant, options=list(options.values()), named_options=dict(options),
+                variants=[dict(title=t, options=dict(o)) for t, o in siblings] or [dict(title=variant, options=options)],
+                description=description, condition_quote=None)
+
+
+class ReviewFigureTests(unittest.TestCase):
+    """The review of #587 task 4.3c, findings 0-3: a figure is this card's only by rule (``ca.figure``)."""
+
+    def test_finding_0_a_storage_or_ram_variant_never_gets_the_base_models_figure(self):
+        shared = 'Storage: 256GB SSD. Memory: 8GB.'
+        siblings = [('256GB', {'Storage': '256GB'}), ('1TB', {'Storage': '1TB'})]
+        tb = variant_page(shared, '1TB', {'Storage': '1TB'}, siblings)
+        self.assertEqual(ca.figure(tb, 'storage'), '1TB')        # (a) the variant's own option value wins
+        self.assertEqual(ca.figure(tb, 'ram'), '8GB')            # RAM is not a variant here: the spec line counts
+        # Unnamed options: the variant's own bare "1TB" disagrees with the description, so it is not stated.
+        self.assertIsNone(ca.figure(page(shared, variant='1TB', options=['1TB']), 'storage'))
+        self.assertIsNone(ca.figure(page('Memory: 8GB RAM, Storage: 256GB SSD', variant='16GB / 512GB',
+                                         options=['16GB', '512GB']), 'ram'))
+        # A spec that differs between variants is never read from the shared description.
+        colour = variant_page('RAM: 16GB', 'Black', {'Color': 'Black'},
+                              [('Black / 8GB', {'Color': 'Black', 'RAM': '8GB'}),
+                               ('Black / 16GB', {'Color': 'Black', 'RAM': '16GB'})])
+        self.assertIsNone(ca.figure(colour, 'ram'))
+        # "Memory" of 64 GB or more is storage, under it RAM.
+        phone = variant_page('', '256GB', {'Memory': '256GB'}, [('128GB', {'Memory': '128GB'}),
+                                                                 ('256GB', {'Memory': '256GB'})], title='iPhone 15')
+        self.assertEqual((ca.figure(phone, 'storage'), ca.figure(phone, 'ram')), ('256GB', None))
+        rows = [dict(row(1), page=tb, title='MacBook Air 13 M2'), row(2, 'Storage: 512GB SSD')]
+        ordered, text = cw.order(brief('more storage'), rows, 'en')
+        self.assertEqual(ids(ordered), ['o1', 'o2'])
+        self.assertIn('1. MacBook Air 13 M2 at Alpha Shop: storage 1TB, as the shop page states', text)
+        self.assertNotIn('256GB', text)
+
+    def test_finding_1_lightweight_5g_is_not_a_weight(self):
+        for text in ('Slim and lightweight 5G smartphone.', 'Lightweight 5G phone with 120Hz display.',
+                     'A lightweight 5G tablet for everyone'):
+            with self.subTest(text=text):
+                self.assertIsNone(ca.figure(page(text), 'weight'))
+        self.assertIsNone(ca.figure(page('', title='Galaxy A55 Lightweight 5G'), 'weight'))
+        rows = [row(1, 'Slim and lightweight 5G smartphone.'), row(2, 'Weight: 209 g')]
+        ordered, text = cw.order(brief('lighter'), rows, 'en')
+        self.assertEqual(ids(ordered), ['o2', 'o1'])
+        self.assertIn('1. Model 1 at Alpha Shop: weight not stated', text)
+
+    def test_finding_2_package_gift_bag_and_case_figures_are_not_the_devices(self):
+        cases = [('weight', 'Package weight: 3.2 kg'), ('weight', 'Shipping weight: 0.9 kg'),
+                 ('weight', 'Specs: 15.6 inch. Package Weight: 2.9 kg'),
+                 ('battery', 'Free gift: 20000mAh power bank with every order!'),
+                 ('battery', 'Offer: get a free 10000mAh power bank with this phone!'),
+                 ('storage', 'Gift: 128GB flash drive included.'),
+                 ('weight', 'Free laptop bag (weighs 300 g) with this laptop.'),
+                 ('battery', 'Case: 500mAh'), ('battery', 'Charging case: 500mAh'),
+                 ('weight', 'Weight: 1.2 kg (with the free bag)')]
+        for topic, text in cases:
+            with self.subTest(text=text):
+                self.assertIsNone(ca.figure(page(text), topic))
+        rows = [row(1, 'Free gift: 20000mAh power bank with every order!'), row(2, 'Battery: 5000 mAh')]
+        ordered, text = cw.order(brief('good battery'), rows, 'en')
+        self.assertEqual(ids(ordered), ['o2', 'o1'])
+        self.assertNotIn('20000', text)
+
+    def test_finding_3_a_dot_and_three_digits_is_thousands_for_mah_and_grams(self):
+        self.assertEqual(ca._value('battery', '5.000 mAh'), ('mah', 5000))
+        self.assertEqual(ca._value('weight', '1.250 g'), ('g', 1250))
+        self.assertEqual(ca._value('weight', '1.250 kg'), ('g', 1250))   # kilograms keep their decimal
+        self.assertEqual(ca._value('battery', '4.5 Wh'), ('wh', Decimal('4.5')))
+        rows = [row(1, 'Battery: 5.000 mAh'), row(2, 'Battery: 3000 mAh'), row(3, 'Battery: 4,000 mAh')]
+        self.assertEqual(ids(cw.order(brief('good battery'), rows, 'en')[0]), ['o1', 'o3', 'o2'])
+
+    def test_labelled_spec_lines_in_the_description(self):
+        cases = [('weight', '<p>Weight: 192 g</p>', '192 g'), ('weight', '- Net weight: 1.24 kg', '1.24 kg'),
+                 ('battery', 'Battery life: up to 30 hours', '30 hours'), ('battery', 'Battery: 5000 mAh', '5000 mAh'),
+                 ('battery', '5000 mAh battery', '5000 mAh'), ('screen', 'Display: 15.6 inch FHD', '15.6 inch'),
+                 ('screen', '15.6" FHD display', '15.6"'), ('storage', 'Storage: 512GB SSD', '512GB'),
+                 ('storage', '512GB NVMe SSD', '512GB'), ('ram', 'RAM: 16GB', '16GB'), ('ram', '16GB DDR5 RAM', '16GB'),
+                 ('ram', '16GB RAM 512GB SSD', '16GB'), ('storage', '16GB RAM 512GB SSD', '512GB'),
+                 ('weight', 'الوزن: 1.2 kg', '1.2 kg'), ('battery', 'البطارية: 5000 mAh', '5000 mAh'),
+                 ('weight', 'Wazn: 1.3 kg', '1.3 kg'),
+                 ('battery', 'Battery capacity: 10 hours', None), ('weight', 'Ultra light at 1.1 kg', None),
+                 ('weight', 'Weight: 1.6 kg (1.9 kg with the dock)', None)]
+        for topic, text, want in cases:
+            with self.subTest(topic=topic, text=text):
+                self.assertEqual(ca.figure(page(text), topic), want)
+
+
+class ReviewMappingTests(unittest.TestCase):
+    """The review of #587 task 4.3c, findings 4-6 and 8: a wish ranks only when stated positively as a device wish."""
+
+    def mapped(self, text, quote=None):
+        b = brief(text, quotes={text: quote or text})
+        return [(w.spec, w.high) for w in cw.wishes(b)[0]]
+
+    def test_finding_4_a_negated_wish_is_not_ranked(self):
+        for text, quote in [('not a big screen', "I don't want a big screen"), ('no big screen', 'no big screen please'),
+                            ('مش شاشة كبيرة', 'ما بدي شاشة كبيرة'), ('mesh shashe kbire', 'ma baddi shashe kbire'),
+                            ('بلا شاشة كبيرة', 'بلا شاشة كبيرة'), ("doesn't need more storage", "doesn't need more storage"),
+                            ('battery not important', "battery isn't important to me"),
+                            ("battery doesn't matter", "battery doesn't matter"), ('not too light', 'not too light'),
+                            ('light or heavy, I do not care', 'light or heavy, I do not care'),
+                            ('not too heavy', 'not too heavy')]:
+            with self.subTest(text=text):
+                self.assertEqual(self.mapped(text, quote), [])
+        rows = [row(1, '13 inch display'), row(2, '16 inch display')]
+        b = brief('not a big screen', quotes={'not a big screen': "I don't want a big screen"})
+        self.assertEqual(cw.order(b, rows, 'en'), (rows, None))
+
+    def test_finding_5_light_use_rgb_light_and_battery_health_are_not_wishes(self):
+        for text in ('للاستعمال الخفيف', 'استعمال خفيف', 'esti3mal khafif', 'gaming khafif', 'RGB light',
+                     'keyboard light', 'keyboard with light', 'battery health above 90%', 'battery health 90%+',
+                     'removable battery', 'a5af 3al jeibe'):
+            with self.subTest(text=text):
+                self.assertEqual(self.mapped(text), [])
+        rows = [row(1, 'Weight: 2.1 kg'), row(2, 'Weight: 1.3 kg')]
+        self.assertEqual(cw.order(brief('للاستعمال الخفيف', lang='ar'), rows, 'ar'), (rows, None))
+
+    def test_finding_6_lighter_that_is_not_about_weight_is_not_ranked(self):
+        for text in ('a lighter colour', 'lighter shade', 'lighter on the wallet', 'light blue', 'light-grey'):
+            with self.subTest(text=text):
+                self.assertEqual(self.mapped(text), [])
+        for text in ('big battery', 'battery bteswa', 'battery tawile', 'long battery life', 'بطارية بتعيش',
+                     'light weight', 'khafif', 'خفيف'):
+            with self.subTest(text=text):
+                self.assertEqual(len(self.mapped(text)), 1)
+
+    def test_finding_8_several_specs_in_one_wish_keep_the_buyers_order(self):
+        self.assertEqual(self.mapped('lighter with a long battery life'), [('weight', False), ('battery', True)])
+        self.assertEqual(self.mapped('lightweight but a bigger screen'), [('weight', False), ('screen', True)])
+        self.assertEqual(self.mapped('long battery and lighter'), [('battery', True), ('weight', False)])
+        self.assertEqual(self.mapped('بدي شي خفيف وبطارية طويلة'), [('weight', False), ('battery', True)])
+        self.assertEqual(self.mapped('baddi shi khafif w battery tawile'), [('weight', False), ('battery', True)])
+        rows = [row(1, 'Weight: 1.1 kg. Battery: 40Wh'), row(2, 'Weight: 1.9 kg. Battery: 90Wh')]
+        ordered, text = cw.order(brief('lighter with a long battery life'), rows, 'en')
+        self.assertEqual(ids(ordered), ['o1', 'o2'])
+        self.assertIn('(lighter, longer battery)', text)
+
+
+class ReviewOrderTests(unittest.TestCase):
+    def test_no_figure_on_any_card_orders_nothing_and_claims_nothing(self):
+        rows = [row(1, 'nothing', price='120'), row(2, 'nothing', price='90'), row(3, 'nothing', price='100')]
+        self.assertEqual(cw.order(brief('lighter'), rows, 'en'), (rows, None))
+
+    def test_an_odd_price_never_breaks_the_order(self):
+        rows = [row(1, 'Weight: 1 kg', price='NaN'), row(2, 'Weight: 1 kg', price='100')]
+        self.assertEqual(ids(cw.order(brief('lighter'), rows, 'en')[0]), ['o2', 'o1'])
+
+    def test_finding_7_an_explicit_order_wins_over_wishes(self):
+        b = brief('lighter')
+        b.order = 'price'
+        rows = [row(1, 'Weight: 260 g', price='95'), row(2, 'Weight: 192 g', price='110'),
+                row(3, 'Weight: 180 g', price='125')]
+        self.assertEqual(cw.order(b, rows, 'en'), (rows, None))
+
+    def test_finding_7_a_search_shows_one_order_and_the_first_is_the_first_shown(self):
+        found = [cited(offer(5, 'JBL Tune 770NC', '95.00'), 'O5'), cited(offer(6, 'Sony WH-CH720N', '110.00'), 'O6'),
+                 cited(offer(7, 'Bose QC45', '125.00'), 'O7')]
+        observations = [observation('O5', 5, 'JBL Tune 770NC', 'Weight: 260 g'),
+                        observation('O6', 6, 'Sony WH-CH720N', 'Weight: 192 g'),
+                        observation('O7', 7, 'Bose QC45', 'Weight: 180 g')]
+        b = brief('lighter')
+        b.order = 'price'
+        b.sources['order'] = dict(turn=1, quote='cheapest first')
+        t, _ = turns(runner=FakeRunner(Result(offers=found, observations=observations, message='Cheapest first.')))
+        _, out, _ = run(t, conversation(b, {}, EARLIER), dict(n=2, text=None, action=dict(type='show_options')))
+        msg = out['messages'][0]
+        self.assertEqual((msg['offers'], msg['text']), (['o1', 'o2', 'o3'], 'Cheapest first.'))
 
 
 def observation(obs, n, title, description, variants=('Black',), shop_id='alpha'):

@@ -7,12 +7,15 @@ shows: a search's options, a refine's re-checked cards and the cards an answer c
 
 - **Which wishes count.** A wish ranks only when code maps it to one spec, in English, Arabic or Arabizi: "lighter"
   (weight, lower first), "good/long battery" (battery, higher first), "bigger" or "smaller screen", "more storage",
-  "more RAM". The wish's own words and the buyer's quote that set it must both say so, so a reader paraphrase cannot
-  invent one. Two wishes that pull one spec both ways cancel. A wish with no mapping ("less bulky", "nice colour")
-  keeps today's order and is never claimed; the reply says it could not rank by it.
+  "more RAM". The wish's own words and the buyer's quote that set it must both state it positively as a wish about
+  the device (``_mapped``): no negation, and not "light use", "RGB light", "a lighter colour", "battery health" or
+  "removable battery". When unsure, it is not ranked. Several specs in one wish keep the order the buyer said them in.
+  Two wishes that pull one spec both ways cancel. A wish with no mapping ("less bulky", "nice colour") keeps today's
+  order and is never claimed; the reply says it could not rank by it. An explicit order ("cheapest first") wins: then
+  wishes are not applied.
 - **What counts as evidence.** A card meets a wish only with a figure read in this turn on its own page, read by
-  ``conversation_answer.figure`` with its rules (the figure's word next to it, thousands separators, "2 in 1",
-  charging times, and figures of another product, variant or configuration are never taken). A search uses the
+  ``conversation_answer.figure`` with its rules (the variant's own values, the title, or a labelled spec line of the
+  description; never a package, gift or case figure, a marketing sentence, or another variant's value). A search uses the
   product data its run read (``search_pages``), bound to the card's listing and variant; a refine or an answer uses the
   page re-read in that turn.
 - **Unknown stays unknown.** A card with no figure for a wish ranks after the cards that have one, and its line says
@@ -37,36 +40,63 @@ from app.scout import conversation_answer as ca
 from app.scout.agent import listing_page
 from app.scout.evidence import normalize
 
-# Each wish: (spec, higher is better, pattern on the wish's words). Conservative: a wish maps only when it names the
-# spec and its direction plainly. Bare "light" counts, but not "light use", "light gaming" or a light colour.
-_LIGHT_NOT = (r'(?!\s*(?:use|usage|users?|gaming|games?|work|tasks?|editing|browsing|blue|green|grey|gray|pink|'
-              r'purple|gold|silver|colou?rs?|mode|sensor|bar|weight)\b)')
+# A wish maps to a spec only by rule (review of #587 task 4.3c, findings 4-6, 8):
+# - it is stated positively: no negation anywhere in its words ("not a big screen", "battery doesn't matter",
+#   "ma baddi shashe kbire", "ما بدي شاشة كبيرة", "bala"), and no other direction of the same spec ("light or heavy");
+# - the phrase that maps is the spec wish itself: a weight word about the device ("lighter", "lightweight",
+#   "khafif", "خفيف"), a battery word with a word of quality ("good battery", "battery tawile", "بطارية قوية"), a
+#   bigger or smaller screen, more storage, more RAM. "Light use", "gaming khafif", "RGB light", "a lighter colour",
+#   "battery health", "removable battery" are not;
+# - when unsure, it is not ranked and not claimed.
+_NEGATION = re.compile(
+    r"(\b(?:not|no|nor|never|without|neither|regardless|whatever|nothing)\b|n't\b|\bdont\b|\bdoesnt\b|\bisnt\b|"
+    r"\b(?:ma|mesh|mish|msh|mush|mosh|bala|bidun|bedun|la2|mano|mafi)\b|"
+    r"(?<!\w)(?:ما|مش|مو|مب|لا|بلا|بدون|ليس|مافي|مابدي)(?!\w))", re.IGNORECASE)
+# Wish: (spec, higher is better, the phrase, words just before it that make it something else, words just after).
+_LIGHT_AFTER = (r'\s*-?\s*(?:use|usage|users?|gaming|games?|work|tasks?|editing|browsing|colou?rs?|shades?|tones?|'
+                r'blue|green|grey|gray|pink|purple|gold|silver|white|beige|brown|mode|sensor|bar|bulb|show|up|on|in|'
+                r'price|prices|budget|wallet|pocket|3a|3al|3ala|bel|على|عال|عل|بالسعر)\b')
+_LIGHT_BEFORE = (r'(?:rgb|keyboard|key|back|led|ring|flash|night|status|screen|display|indicator|torch|lamp|tail|'
+                 r'head|sun|day|ambient|desk|use|usage|esti3mal|ista3mal|isti3mal|este3mal|gaming|shoghl|sho8l|'
+                 r'l3ab|استعمال|للاستعمال|الاستعمال|ألعاب|العاب|شغل|للشغل|اضاءة|إضاءة|ضو)'
+                 r'(?:\s+(?:with|and|w|ma3|مع|و))?\W*$')
+_BATTERY = r'(?:batter(?:y|ies)|batter[iy]e|better[iy]e|baterie|betri)'
+_BATTERY_AR = r'(?:البطارية|بطارية|بطاريه|بطاريته|بطاريتها)'
+_GOOD_EN = (r'(?:good|long|longer|longest|big|bigger|biggest|large|larger|strong|stronger|great|better|best|huge|'
+            r'solid|decent|excellent|long[- ]lasting|all[- ]day|more)')
+_GOOD_ZI = r'(?:tawile?h?|tawil|mni7a?h?|mnee7a?|2awiy+e?h?|kbire?h?|bteswa|bt3ish|bt3eesh|btdoum|btdum|btetwal|aktar|atwal|akbar|a2wa)'
+_GOOD_AR = r'(?:طويلة|طويله|قوية|قويه|منيحة|منيحه|كبيرة|كبيره|بتعيش|بتطول|بتدوم|أكبر|اكبر|أطول|اطول|أقوى|اقوى|ممتازة|ممتازه)'
 _WISHES = [
     ('weight', False, re.compile(
-        r"(\blight(?:er|est)\b|\blight[- ]?weight\b|\bless heavy\b|\bnot (?:too |so |very )?heavy\b|\bweighs? less\b|"
-        r"\blow(?:er)? weight\b|\blight\b" + _LIGHT_NOT + r"|\bakhaf\b|\ba5af\b|\bkhaf[iy]f\w*|\b5af[iy]f\w*|"
-        r"\bmesh t2[ei]+l\b|\bmish t2[ei]+l\b|أخف|اخف|خفيف|مش ثقيل|مش تقيل)", re.IGNORECASE)),
+        r"(\blight[- ]?weight\b|\bweighs?\s+less\b|\b(?:low|lower|less)\s+weight\b|\blight(?:er|est)?\b(?!" + _LIGHT_AFTER
+        + r")|\b(?:akhaf|a5af|khaf[iy]f\w*|5af[iy]f\w*)\b(?!" + _LIGHT_AFTER + r")|(?<!\w)(?:أخف|اخف|خفيف\w*)(?!\w)(?!"
+        + _LIGHT_AFTER + r"))", re.IGNORECASE), re.compile(_LIGHT_BEFORE, re.IGNORECASE)),
     ('battery', True, re.compile(
-        r"(\bbatter(?:y|ies)\b|\bbatter[iy]e\b|\bbetter[iy]e\b|\bbaterie\b|\bbattery[- ]?life\b|بطارية|بطاريه|"
-        r"بطاريته|بطاريتها)", re.IGNORECASE)),
+        r"(\b" + _GOOD_EN + r"\s+(?:\w+\s+)?" + _BATTERY + r"\b|\b" + _BATTERY + r"\s+(?:life\s+)?(?:that\s+|which\s+|is\s+)?"
+        r"(?:lasts?|" + _GOOD_EN + r"|" + _GOOD_ZI + r")\b|\b(?:atwal|akbar|a2wa)\s+" + _BATTERY + r"\b|"
+        + _BATTERY_AR + r"\s*" + _GOOD_AR + r"|(?:أطول|اطول|أكبر|اكبر|أقوى|اقوى)\s+" + _BATTERY_AR + r"|عمر\s+"
+        + _BATTERY_AR + r"\s+(?:طويل|منيح))", re.IGNORECASE), None),
     ('screen', True, re.compile(
         r"(\b(?:bigger|larger|big|large|wider|huge)\s+(?:screen|display)s?\b|\b(?:screen|display)\s+(?:is\s+)?"
         r"(?:bigger|larger)\b|\bshash[ae]\s+(?:akbar|kbire?h?|kbir)\b|\b(?:akbar|kbire?h?)\s+shash[ae]\b|"
-        r"شاشة\s*(?:أكبر|اكبر|كبيرة|كبيره)|(?:أكبر|اكبر)\s+شاشة)", re.IGNORECASE)),
+        r"شاشة\s*(?:أكبر|اكبر|كبيرة|كبيره)|(?:أكبر|اكبر)\s+شاشة)", re.IGNORECASE), None),
     ('screen', False, re.compile(
         r"(\b(?:smaller|small|compact|tiny)\s+(?:screen|display)s?\b|\b(?:screen|display)\s+(?:is\s+)?smaller\b|"
         r"\bshash[ae]\s+(?:asghar|a9ghar|z[8g3]h?[iy]re?h?|zgh[ie]+re?h?)\b|\basghar\s+shash[ae]\b|"
-        r"شاشة\s*(?:أصغر|اصغر|صغيرة|صغيره)|(?:أصغر|اصغر)\s+شاشة)", re.IGNORECASE)),
+        r"شاشة\s*(?:أصغر|اصغر|صغيرة|صغيره)|(?:أصغر|اصغر)\s+شاشة)", re.IGNORECASE), None),
     ('storage', True, re.compile(
         r"(\b(?:more|bigger|larger|big|large|lots of|plenty of|extra)\s+(?:storage|space|ssd)\b|"
         r"\b(?:storage|ssd)\s+(?:aktar|akbar|akthar)\b|\b(?:mesa7a|masa7a|mse7a)\s+(?:aktar|akbar|kbire?h?)\b|"
-        r"تخزين\s*(?:أكتر|اكتر|أكثر|اكثر|أكبر|اكبر)|مساحة\s*(?:أكتر|اكتر|أكثر|اكثر|أكبر|اكبر))", re.IGNORECASE)),
+        r"تخزين\s*(?:أكتر|اكتر|أكثر|اكثر|أكبر|اكبر)|مساحة\s*(?:أكتر|اكتر|أكثر|اكثر|أكبر|اكبر))", re.IGNORECASE), None),
     ('ram', True, re.compile(
         r"(\b(?:more|bigger|extra|lots of|plenty of)\s+ram\b|\bram\s+(?:aktar|akbar|akthar)\b|"
-        r"رام\s*(?:أكتر|اكتر|أكثر|اكثر|أكبر|اكبر))", re.IGNORECASE)),
+        r"رام\s*(?:أكتر|اكتر|أكثر|اكثر|أكبر|اكبر))", re.IGNORECASE), None),
 ]
-# A wish about charging ("fast charging battery") is not a wish for a bigger battery figure.
-_CHARGING = re.compile(r'(charg|شحن)', re.IGNORECASE)
+# Words that make a battery phrase about something else: its health, a removable or spare battery, a case, charging.
+_NOT_BATTERY_WISH = re.compile(r'(health|removable|replaceable|swappable|spare|\bcase\b|percent|%|cycle|charg|7ale|صحة|'
+                               r'شحن|بتنشال)', re.IGNORECASE)
+# The other direction of weight in the same words ("light or heavy"): unsure, not ranked.
+_HEAVY = re.compile(r'(heav|t2[ei]+l|ثقيل|تقيل)', re.IGNORECASE)
 _TIER = {'best': 0, 'alternative': 1}
 _BATTERY_KINDS = ('mah', 'wh', 'hours')   # which battery kind is compared when the cards mix them (most cards first)
 
@@ -102,31 +132,45 @@ class Wish:
     high: bool    # a higher figure meets it better
 
 
-def _mapped(text: str) -> set[tuple[str, bool]]:
+def _mapped(text: str) -> list[tuple[str, bool]]:
+    """The (spec, higher is better) pairs ``text`` states as wishes, in the order it states them; [] when unsure."""
     text = text if isinstance(text, str) else ''
-    found = {(spec, high) for spec, high, rx in _WISHES if rx.search(text)}
-    if any(spec == 'battery' for spec, _ in found) and _CHARGING.search(text):
-        found = {f for f in found if f[0] != 'battery'}
-    return found
+    if _NEGATION.search(text):
+        return []
+    found = []
+    for spec, high, rx, before in _WISHES:
+        for m in rx.finditer(text):
+            if before is not None and before.search(text[max(0, m.start() - 30):m.start()]):
+                continue
+            if spec == 'battery' and _NOT_BATTERY_WISH.search(text):
+                continue
+            if spec == 'weight' and _HEAVY.search(text):
+                continue
+            found.append((m.start(), spec, high))
+            break
+    return [(spec, high) for _, spec, high in sorted(found)]
 
 
 def wishes(brief) -> tuple[list[Wish], list[str]]:
     """The wishes code can rank by, in the order the buyer stated them, and the ones it cannot (their own words).
 
     The wishes are the list's preferences and its soft needs. Each maps only when its words and the buyer's quote that
-    set it (when the list keeps one) both name the same spec and direction."""
+    set it (when the list keeps one) both state the same spec and direction positively (``_mapped``). Several specs in
+    one wish keep the order its words give them."""
     items = [(p, (brief.sources.get(f'preferences/{p}') or {}).get('quote')) for p in brief.preferences]
     items += [(r['text'], (brief.sources.get(f'requirements/{r["text"]}') or {}).get('quote'))
               for r in brief.requirements if not r.get('hard')]
     ranked, unranked = [], []
     for text, quote in items:
+        if not isinstance(text, str):
+            continue
         found = _mapped(text)
         if isinstance(quote, str) and quote.strip():
-            found &= _mapped(quote)
+            said = set(_mapped(quote))
+            found = [f for f in found if f in said]
         if not found:
             unranked.append(text)
-        for spec, high in sorted(found):
-            ranked.append(Wish(spec, high))
+        ranked += [Wish(spec, high) for spec, high in found]
     # Two wishes that pull one spec both ways ("bigger screen" and "smaller screen") cancel: neither is claimed.
     torn = {w.spec for w in ranked if Wish(w.spec, not w.high) in ranked}
     out = []
@@ -137,12 +181,7 @@ def wishes(brief) -> tuple[list[Wish], list[str]]:
 
 
 def _comparable(spec: str, fig: str | None) -> tuple[str, Decimal] | None:
-    value = ca._value(spec, fig) if fig else None
-    if value is None:
-        return None
-    if spec == 'storage':
-        return 'gb', value[1]   # "512GB" and "1TB" (1024 GB) are one kind
-    return value
+    return ca._value(spec, fig) if fig else None
 
 
 def _kind(spec: str, values: list) -> str | None:
@@ -158,22 +197,28 @@ def _price(o: dict) -> Decimal | None:
     if o.get('price') in (None, '') or (o.get('currency') or 'USD').upper() != 'USD':
         return None
     try:
-        return Decimal(str(o['price']))
+        d = Decimal(str(o['price']))
     except InvalidOperation:
         return None
+    return d if d.is_finite() else None
 
 
 def order(brief, rows: list[dict], lang: str) -> tuple[list[dict], str | None]:
     """``rows`` (each ``{oid, number, title, shop, offer, page}``: a suitable card shown in this turn, its offer as
     checked in this turn and its page as read in this turn, or None) in the order the wishes give, and the reply block
-    that explains it. Unchanged, with no block, when there are fewer than two cards or no wish code can rank by."""
+    that explains it. Unchanged, with no block, when there are fewer than two cards or no wish code can rank by.
+
+    An explicit order the buyer set ("cheapest first", ``brief.order``) wins over wishes (review of #587 4.3c,
+    finding 7): the wishes are then not applied, so the turn shows the one order the search or refine gave."""
     lang = lang if lang in ('en', 'ar', 'arabizi') else 'en'
     ranked, unranked = wishes(brief)
-    if len(rows) < 2 or not ranked:
+    if len(rows) < 2 or not ranked or getattr(brief, 'order', None):
         return list(rows), None
     figs = [{w.spec: ca.figure(r.get('page'), w.spec) for w in ranked} for r in rows]
     values = [{s: _comparable(s, f) for s, f in fig.items()} for fig in figs]
     kinds = {w.spec: _kind(w.spec, [v[w.spec] for v in values]) for w in ranked}
+    if all(k is None for k in kinds.values()):
+        return list(rows), None   # no card states any wished figure: nothing is ordered by wishes, nothing claimed
 
     def key(i: int):
         k = [_TIER.get((rows[i].get('offer') or {}).get('tier'), 2)]
@@ -244,6 +289,11 @@ def _bound_page(product: dict, o: dict) -> dict | None:
     if page is None or listing_page(v.get('url') or product.get('url')) != page:
         return None
     options = v.get('options') if isinstance(v.get('options'), dict) else {}
+    siblings = [dict(title=str(x.get('title') or '')[:200],
+                     options={str(k)[:80]: str(y)[:200] for k, y in list((x.get('options') or {}).items())[:8]}
+                     if isinstance(x.get('options'), dict) else {})
+                for x in (product.get('variants') or [])[:40] if isinstance(x, dict)]
     return dict(title=str(product.get('title') or '')[:300], variant=str(v.get('title') or '')[:200],
                 options=[str(x)[:200] for x in list(options.values())[:8]],
-                description=str(product.get('description') or '')[:4000], condition_quote=None)
+                named_options={str(k)[:80]: str(x)[:200] for k, x in list(options.items())[:8]},
+                variants=siblings, description=str(product.get('description') or '')[:4000], condition_quote=None)

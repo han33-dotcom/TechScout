@@ -189,6 +189,11 @@ def page_facts(product, variant) -> dict:
     """What this read of the page says about the bound variant, as plain text pieces (see ``Rechecked.page``)."""
     return dict(title=str(product.title or '')[:300], variant=str(variant.title or '')[:200],
                 options=[str(v)[:200] for v in list(variant.options.values())[:8]],
+                # Option names and the listing's other variants: which figures are this variant's own (#587 4.3c).
+                named_options={str(k)[:80]: str(v)[:200] for k, v in list(variant.options.items())[:8]},
+                variants=[dict(title=str(v.title or '')[:200],
+                               options={str(k)[:80]: str(x)[:200] for k, x in list(v.options.items())[:8]})
+                          for v in product.variants[:40]],
                 description=str(product.description or '')[:4000], condition_quote=condition_quote(product, variant))
 
 
