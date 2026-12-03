@@ -9,9 +9,9 @@
  "reader_effort": "low",
  "shops_source": "database",
  "started": "2026-12-03T12:47:49.515236+00:00",
- "finished": "2026-12-03T13:10:31.752981+00:00",
+ "finished": "2026-12-03T13:26:34.873184+00:00",
  "cap_usd": "5.00",
- "spent_usd": "3.4552950",
+ "spent_usd": "4.7176630",
  "held_usd": "0E-7",
  "refused_calls": 0,
  "stopped": [],
@@ -300,6 +300,28 @@
     47.9
    ],
    "spend_usd": "1.0082668"
+  },
+  "six-hybrid": {
+   "conversations": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+   ],
+   "cut": [],
+   "rules": {
+    "lost_limits": [],
+    "rejected_shown": [],
+    "unread_facts": []
+   },
+   "mixed": [],
+   "mixed_ok_by_code": 0,
+   "simple": [],
+   "simple_median_s": null,
+   "simple_range_s": null,
+   "spend_usd": "1.2623680"
   }
  }
 }
