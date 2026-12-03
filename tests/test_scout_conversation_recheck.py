@@ -59,7 +59,7 @@ class RecheckKeepsTests(unittest.TestCase):
         self.assertNotIn('not re-checked', msg['text'])
         self.assertEqual([(e['type'], e['id']) for e in events], [('offer', 'o1'), ('offer', 'o3')])
         self.assertEqual((out['searched'], runner.requests), (False, []))
-        self.assertEqual(out['offers']['o2']['state'], 'current')   # rejected in the brief; not read, not shown
+        self.assertEqual(out['offers']['o2']['state'], 'rejected')   # rejected in the brief; not read, not shown
         self.assertEqual(len(shelf.reads()), 2)                      # o1 and o3 only
 
     def test_the_reply_is_in_the_buyers_language(self):

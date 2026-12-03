@@ -44,7 +44,7 @@ LANGUAGES = ('en', 'ar', 'arabizi')
 # change a "yes" applies; a soft question may be worded by the model but a "yes" to it can change only a preference
 # or a use. ``use``, ``budget``, ``budget_usd``, ``reference`` and ``clarify`` are open questions.
 QUESTION_KINDS = ('use', 'budget', 'budget_usd', 'used', 'raise_max', 'remove_max', 'check_max', 'soft', 'clarify',
-                  'reference', 'undo', 'drop_need', 'widen_model', 'replace_need')
+                  'reference', 'undo', 'drop_need', 'widen_model', 'replace_need', 'undo_change')
 # The pending question's name in the design's list shape (API section 8, the reader test) -> its kind here.
 LIST_QUESTIONS = {'condition': 'used', 'used': 'used', 'budget': 'budget', 'max_usd': 'check_max',
                   'raise_max': 'raise_max', 'check_max': 'check_max', 'remove_max': 'remove_max',
@@ -62,6 +62,9 @@ MAX_AMOUNT = W.MAX_AMOUNT        # no buyer means a maximum above this; larger n
 MIN_CODE_MAX = Decimal('10')     # code's own reading of a maximum below this is a misreading ("$1" from "$1,500")
 OFFER_ID = re.compile(r'o[1-9]\d{0,3}')
 QUESTION_ID = re.compile(r'q[1-9]\d{0,3}')
+# A change the list took in a turn (#587 task 4.1b, `conversation_undo`): turn and number, "u4.1". An ``undo_change``
+# question carries one; the turn runner applies it on a yes (the record lives in Scout's message).
+CHANGE_ID = re.compile(r'u[1-9]\d{0,3}\.[1-9]\d{0,2}')
 MONEY_TEXT = re.compile(r'[1-9]\d{0,6}(?:\.\d{1,2})?|0\.(?:[1-9]\d?|0[1-9])')
 # Words that make a short Latin-letter message clearly English (a short unclear reply keeps the language).
 ENGLISH_CLEAR = ENGLISH_HINTS | {'i', 'you', 'it', 'this', 'that', 'one', 'not', 'please', 'show', 'like', 'take', 'first',
@@ -655,6 +658,7 @@ def _validate_question(q: Question) -> None:
         and isinstance(value['text'], str) and 0 < len(value['text']) <= MAX_ITEM,
         'widen_model': fieldname == 'exact_model' and (value is None or (isinstance(value, str)
                                                                          and 0 < len(value) <= MAX_ITEM)),
+        'undo_change': fieldname == 'undo' and isinstance(value, str) and bool(CHANGE_ID.fullmatch(value)),
         'replace_need': fieldname == 'requirements' and c.get('op') == 'replace' and isinstance(value, dict)
         and set(value) == {'from', 'to'} and all(isinstance(value[k], str) and 0 < len(value[k]) <= MAX_ITEM
                                                  for k in ('from', 'to')),
