@@ -439,7 +439,7 @@ en:{you:'You: ',undo:'Undo',open:'Open at ',rejected:'Not this one',
  cond:{new:'New',unknown:'Condition not stated',used:'Used',refurbished:'Refurbished',open_box:'Open box'},exact:'Exact match',near:'Similar model',different:'Different product',
  unreviewed:'Seller not reviewed by TechScout',note:"Scout's note, not checked: ",
  listing:'Not a recommendation. This seller is outside the shop directory: its merchant, location and stock have not been checked. Its price and stock are as read from the page in this search.',
- asOf:'As read at ',unchecked:"Couldn't re-check this one just now",gone:'No longer available',recheck:{failed:"Couldn't re-check this one just now",unmatched:'The listing changed',out_of_stock:'Out of stock now',over_max:'Over your maximum now',not_suitable:'No longer fits your list'},
+ asOf:'As read at ',unconfirmed:'not confirmed: ',checks:'Checks: ',gaps:{'new condition is not stated by the shop':'new condition is not stated by the shop','no current price published':'no current price published','currency is not published':'currency is not published','stock is not published':'stock is not published','seller location not established':'seller location not established'},unchecked:"Couldn't re-check this one just now",gone:'No longer available',recheck:{failed:"Couldn't re-check this one just now",unmatched:'The listing changed',out_of_stock:'Out of stock now',over_max:'Over your maximum now',not_suitable:'No longer fits your list'},
  reading:'Reading your message...',rechecking:'Checking prices again...',searching:'Searching the shops...',writing:'Writing the answer...',
  wait1:'Waiting for another search to finish...',waitA:'Waiting. You are number ',waitB:' in line...',
  stop:'Stop',send:'Send',again:'Try again',fresh:'New search',cut:'Scout was interrupted before it finished.',stopped:'Stopped.',limit:'This conversation has reached its limit.',
@@ -453,7 +453,7 @@ ar:{you:'أنت: ',undo:'تراجع',open:'افتح لدى ',rejected:'ليس ه
  cond:{new:'جديد',unknown:'الحالة غير مذكورة',used:'مستعمل',refurbished:'مجدد',open_box:'علبة مفتوحة'},exact:'مطابق تماماً',near:'طراز مشابه',different:'منتج مختلف',
  unreviewed:'بائع لم تراجعه TechScout',note:'ملاحظة من Scout، غير مؤكدة: ',
  listing:'ليست توصية. هذا البائع خارج قائمة المتاجر: لم يتم التحقق من هويته أو موقعه أو مخزونه. السعر والتوفر كما وردا في الصفحة خلال هذا البحث.',
- asOf:'كما قُرئ عند ',unchecked:'تعذر التحقق منه الآن',gone:'لم يعد متوفراً',recheck:{failed:'تعذر التحقق منه الآن',unmatched:'تغيرت الصفحة',out_of_stock:'نفد من المتجر الآن',over_max:'فوق الحد الأقصى الآن',not_suitable:'لم يعد مناسباً لطلبك'},
+ asOf:'كما قُرئ عند ',unconfirmed:'غير مؤكد: ',checks:'الفحوصات: ',gaps:{'new condition is not stated by the shop':'المتجر لا يذكر أنه جديد','no current price published':'لا سعر حالي معلن','currency is not published':'العملة غير مذكورة','stock is not published':'التوفر غير مذكور','seller location not established':'موقع البائع غير مؤكد'},unchecked:'تعذر التحقق منه الآن',gone:'لم يعد متوفراً',recheck:{failed:'تعذر التحقق منه الآن',unmatched:'تغيرت الصفحة',out_of_stock:'نفد من المتجر الآن',over_max:'فوق الحد الأقصى الآن',not_suitable:'لم يعد مناسباً لطلبك'},
  reading:'أقرأ رسالتك...',rechecking:'أتحقق من الأسعار مجدداً...',searching:'أبحث في المتاجر...',writing:'أكتب الجواب...',
  wait1:'بانتظار انتهاء بحث آخر...',waitA:'بالانتظار. رقمك ',waitB:' في الدور...',
  stop:'إيقاف',send:'إرسال',again:'حاول مجدداً',fresh:'بحث جديد',cut:'انقطع Scout قبل أن ينتهي.',stopped:'تم الإيقاف.',limit:'وصلت هذه المحادثة إلى حدها الأقصى.',
@@ -468,7 +468,7 @@ arabizi:{you:'Enta: ',undo:'Rajje3',open:'Efta7 3and ',rejected:'Mesh hayda',
  cond:{new:'Jdid',unknown:'El 7ale mesh mazkoura',used:'Mosta3mal',refurbished:'Mjadded',open_box:'3elbe maftou7a'},exact:'Nafs el model',near:'Model 2arib',different:'Product ghayr',
  unreviewed:'Baye3 ma raja3o TechScout',note:'Mla7aza men Scout, mesh m2akkade: ',
  listing:'Mesh tawsiye. Hal baye3 barrat list el mahallet: ma t2akkadna men el tejer, el makan aw el stock. El se3er wel stock metel ma n2aro men el page b hal ba7s.',
- asOf:'Metel ma n2ara 3al ',unchecked:'Ma 2derna nerja3 nefa7so halla2',gone:'Ma 3ad mawjoud',recheck:{failed:'Ma 2derna nerja3 nefa7so halla2',unmatched:'El listing tghayyar',out_of_stock:'Khalas men el mahal halla2',over_max:'Sar fo2 el max taba3ak',not_suitable:'Ma 3ad byenseb el list taba3ak'},
+ asOf:'Metel ma n2ara 3al ',unconfirmed:'mesh m2akkad: ',checks:'El fu7usat: ',gaps:{'new condition is not stated by the shop':'el mahal ma byezkor iza jdid','no current price published':'ma fi se3er ma3roud','currency is not published':'el 3emle mesh mazkoura','stock is not published':'el stock mesh mazkour','seller location not established':'makan el baye3 mesh m2akkad'},unchecked:'Ma 2derna nerja3 nefa7so halla2',gone:'Ma 3ad mawjoud',recheck:{failed:'Ma 2derna nerja3 nefa7so halla2',unmatched:'El listing tghayyar',out_of_stock:'Khalas men el mahal halla2',over_max:'Sar fo2 el max taba3ak',not_suitable:'Ma 3ad byenseb el list taba3ak'},
  reading:'3am be2ra risaltak...',rechecking:'3am erja3 efa7es el as3ar...',searching:'3am dawwer bel mahallet...',writing:'3am ektob el jaweb...',
  wait1:'Natir ba7s tene ta yekhlas...',waitA:'Natir. Ra2mak ',waitB:' bel dor...',
  stop:'Stop',send:'Send',again:'Jarreb kamen marra',fresh:'Ba7s jdid',cut:'Scout t2ata3 abel ma yekhlas.',stopped:'Wa2af.',limit:'Hal conversation woslet lal 7ad taba3a.',
@@ -496,6 +496,10 @@ function stamp(m){return m.read_at||m.at}
 function older(rec,m){const a=Date.parse(rec.read_at),b=Date.parse(stamp(m));return !(b-a<120000)}
 // The final card of a confirmed choice holds only what was read in that turn, so it wins over the stored offer.
 function picked(id,m){const c=m.card;if(!c||c.offer!==id)return null;const x={};for(const k of ['title','shop','price','currency','condition','url','in_stock'])if(k in c)x[k]=c[k];return x}
+// The checker writes its notes in English: the ones buyers see most are shown in the conversation's language (#665).
+// Which group a card is in already says that it is another option.
+const INNER=['not among the three picks for your needs: listed as another option','no reason tied to your stated use: listed as another option'];
+function gapText(g,w){const p='not confirmed: ';return g.startsWith(p)?w.unconfirmed+g.slice(p.length):(w.gaps||{})[g]||g}
 function offerCard(id,rec,m,w,newest){const pick=picked(id,m),current=newest&&(rec.state==='current'||rec.state==='buyer_link'),o=pick?{...rec.offer,...pick}:(m.cards||{})[id]||rec.offer||{},n=rec.number,name=(o.shop||'')+', '+(o.title||'');
  const slim=text=>{const c=el('article','card slim'),i=el('div','info');if(n)i.appendChild(el('span','num',n));i.appendChild(el('bdi','',name));i.appendChild(document.createTextNode(' · '));i.appendChild(text);c.appendChild(i);return c};
  if(rec.state==='rejected'){const c=slim(el('span','',w.rejected));if(newest&&writable()){const b=button('textbtn',w.undo,()=>act({type:'undo_reject',offer:id}),'back-'+id);b.setAttribute('aria-label',w.undo+': '+name);b.disabled=working();c.appendChild(b)}return c}
@@ -513,13 +517,13 @@ function offerCard(id,rec,m,w,newest){const pick=picked(id,m),current=newest&&(r
  if(o.outside_directory){const x=el('div','seller-note caution');x.appendChild($('warn-icon').content.cloneNode(true));x.appendChild(el('span','',w.unreviewed));info.appendChild(x)}
  if(o.identity_reason&&o.identity!=='exact'){const r=el('div','title',w.note+o.identity_reason);r.dir='auto';info.appendChild(r)}
  const gaps=(o.gaps||[]).filter(g=>!(o.condition==='unknown'&&g==='new condition is not stated by the shop'));
- if(gaps.length){const ul=el('ul','gaps');for(const g of gaps)ul.appendChild(el('li','',g));info.appendChild(ul)}
- if((o.downgrades||[]).length)info.appendChild(el('div','meta','Checks: '+o.downgrades.join('; ')));
+ if(gaps.length){const ul=el('ul','gaps');for(const g of gaps){const li=el('li','',gapText(g,w));li.dir='auto';ul.appendChild(li)}info.appendChild(ul)}
+ const downs=(o.downgrades||[]).filter(x=>!INNER.includes(x));if(downs.length){const d=el('div','meta',w.checks+downs.join('; '));d.dir='auto';info.appendChild(d)}
  const go=link(o.url,w.open+o.shop);go.classList.add('view');buy.appendChild(go);return c}
 function cardGroups(ids,m,w,current){const box=el('div'),rows=ids.map(id=>[id,((chat&&chat.offers)||{})[id]]).filter(x=>x[1]&&(x[1].offer||(m.cards||{})[x[0]]));
  // Only the buyer's own link belongs under "Your link: checked and excluded": an option of an earlier turn that a later
  // search excluded stays in its place, as a card that no longer fits (#665).
- const tier=([id,r])=>{const t=picked(id,m)?'chosen':((m.cards||{})[id]||r.offer).tier;return t==='rejected'&&r.state!=='buyer_link'?'best':t};
+ const tier=([id,r])=>{const t=picked(id,m)?'chosen':((m.cards||{})[id]||{}).tier||(m.tiers||{})[id]||(r.offer||{}).tier;return t==='rejected'&&r.state!=='buyer_link'?'best':t};
  for(const t of ['chosen','best','alternative','buyer_listing','rejected']){const list=rows.filter(r=>tier(r)===t);if(!list.length)continue;
   box.appendChild(el('h2','',t==='rejected'?w.rejected_link:w[t]));if(t==='buyer_listing')box.appendChild(el('p','ev',w.listing));
   const g=el('div','cards');for(const [id,rec] of list)g.appendChild(offerCard(id,rec,m,w,current));box.appendChild(g)}

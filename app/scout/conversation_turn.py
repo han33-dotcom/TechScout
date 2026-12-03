@@ -1315,6 +1315,12 @@ def with_changes(conversation: dict, out: dict, turn: int) -> dict:
     if marked:
         out['offers'] = dict(out.get('offers') or {}, **marked)
         offers.update(marked)
+    # The tier each card had when this message was written: a later search can change a card's tier, and the heading
+    # above an earlier message's cards must not change with it (#665).
+    for m in messages:
+        tiers = {oid: (offers[oid].get('offer') or {}).get('tier') for oid in m.get('offers') or [] if oid in offers}
+        if tiers:
+            m['tiers'] = tiers
     messages[0]['changes'] = cu.changes(before, after, turn, offers)
     messages[0]['got_it'] = cu.got_it(after, offers)
     return out

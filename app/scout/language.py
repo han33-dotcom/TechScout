@@ -389,11 +389,24 @@ TEXT = {
         'arabizi': 'Shelt jez2 ma 2deret akkdo men safa7at el mahallet.',
     },
     'replaced_brief': {
-        'en': "I couldn't confirm my written answer on the shop pages, so I left it out. The cards show what I "
-              'checked.',
-        'ar': 'لم أستطع تأكيد جوابي المكتوب من صفحات المتاجر فحذفته. البطاقات تعرض ما تحققت منه.',
-        'arabizi': 'Ma 2deret akked jawebe el maktoub men safa7at el mahallet, fa shelto. El cards bi warjo shu '
-                   't2akkadet menno.',
+        'en': 'Here is what the shop pages confirm.',
+        'ar': 'هذا ما تؤكده صفحات المتاجر.',
+        'arabizi': 'Hayda li bi2akkdo safa7at el mahallet.',
+    },
+    'unconfirmed_reqs': {
+        'en': 'Not confirmed on the shop page: {items}.',
+        'ar': 'غير مؤكد من صفحة المتجر: {items}.',
+        'arabizi': 'Mesh m2akkad men safhet el mahal: {items}.',
+    },
+    'lowest_listed': {
+        'en': 'The lowest listed price among the best matches is {price}, at {shop}.',
+        'ar': 'أقل سعر معلن بين أفضل النتائج هو {price} لدى {shop}.',
+        'arabizi': 'A2al se3er ma3roud ben a7san el khiyarat howwe {price}, 3and {shop}.',
+    },
+    'lowest_listed_new': {
+        'en': 'The lowest one the shop lists as new is {price}, at {shop}.',
+        'ar': 'وأقلها سعراً مما يذكر المتجر أنه جديد هو {price} لدى {shop}.',
+        'arabizi': 'W a2al wa7ad el mahal kateb enno jdid howwe {price}, 3and {shop}.',
     },
     'searched_live': {
         'en': 'Searched live: no fresh catalogue for {shops}.',
