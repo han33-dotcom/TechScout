@@ -1,7 +1,8 @@
-"""The multi-step run of a later turn (#585, design revision row 1). The default path since 3 Dec 2026
-(``TECHSCOUT_CONVERSATION_TURNS`` unset or ``steps``), after the six live development conversations
-(`acceptance/scout/reader-583/development-conversations-runs/2026-12-03-steps`); ``table`` keeps the one-step table, the
-fallback, and ``run`` the table plus spare-offer re-checks (row 7).
+"""The multi-step run of a later turn (#585, design revision row 1), on ``TECHSCOUT_CONVERSATION_TURNS=steps`` for every
+turn that needs judgment, and on the ``hybrid`` default (``conversation_hybrid``, since 3 Dec 2026, after the mixed
+development conversations: `acceptance/scout/reader-583/development-mixed`) for every such turn except a question about
+shown cards that code's answer fully covers. ``table`` keeps the one-step table, the fallback, and ``run`` the table plus
+spare-offer re-checks (row 7).
 
 A typed message that needs judgment (a question about shown offers, a reaction no code row settles, a new need, or any
 turn the table would answer with a search) gets one run of the existing tool loop (``ScoutAgent``) instead of a plain

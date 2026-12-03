@@ -1,5 +1,6 @@
 """The switchable path for typed messages (#585: "the one-step version is the fallback", design revision rows 1 and 7):
-'steps' is the default since 3 Dec 2026; TECHSCOUT_CONVERSATION_TURNS=table keeps the one-step decision table (the
+'hybrid' is the default since 3 Dec 2026 (the mixed development conversations; 'steps' stays selectable);
+TECHSCOUT_CONVERSATION_TURNS=table keeps the one-step decision table (the
 fallback); 'run' first re-checks the spare offers on a reaction the table would answer with a new search. Offline: a
 scripted reader, a fake search runner and the synthetic shop of the turn tests."""
 import os
@@ -36,16 +37,18 @@ def turns(mode):
 
 
 class SwitchTests(unittest.TestCase):
-    def test_the_switch_defaults_to_steps_and_the_table_stays_selectable(self):
-        # Steps is the default since 3 Dec 2026 (the six live development conversations, #585); table is the fallback.
-        self.assertEqual(turn_mode({}), 'steps')
+    def test_the_switch_defaults_to_hybrid_and_the_others_stay_selectable(self):
+        # Hybrid is the default since 3 Dec 2026 (the pre-registered mixed development conversations, #585); steps and
+        # run stay selectable, and table is the fallback.
+        self.assertEqual(turn_mode({}), 'hybrid')
         self.assertEqual(turn_mode({TURNS_ENV: ' RUN '}), 'run')
         self.assertEqual(turn_mode({TURNS_ENV: 'Table'}), 'table')
+        self.assertEqual(turn_mode({TURNS_ENV: 'steps'}), 'steps')
         for value in ('', 'off', 'multi', 'tablex'):
-            self.assertEqual(turn_mode({TURNS_ENV: value}), 'steps')
+            self.assertEqual(turn_mode({TURNS_ENV: value}), 'hybrid')
         with self.assertRaises(ValueError):
             ScoutTurns(reader_provider=None, runner_factory=lambda: None, mode='other')
-        self.assertEqual(ScoutTurns(reader_provider=None, runner_factory=lambda: None).mode, 'steps')
+        self.assertEqual(ScoutTurns(reader_provider=None, runner_factory=lambda: None).mode, 'hybrid')
         self.assertEqual(ScoutTurns(reader_provider=None, runner_factory=lambda: None, mode='table').mode, 'table')
 
     def test_the_table_searches_on_a_reaction_with_a_new_wish(self):
@@ -71,7 +74,7 @@ class SwitchTests(unittest.TestCase):
     def test_the_server_reads_the_switch(self):
         from app.scout.server import create_app
         with TemporaryDirectory() as tmp:
-            for value, want in ((None, 'steps'), ('run', 'run'), ('table', 'table')):
+            for value, want in ((None, 'hybrid'), ('steps', 'steps'), ('run', 'run'), ('table', 'table')):
                 env = {DIR_ENV: str(Path(tmp) / 'c')}
                 if value:
                     env[TURNS_ENV] = value
