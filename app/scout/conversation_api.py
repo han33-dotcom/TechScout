@@ -382,8 +382,12 @@ class ConversationService:
     """The conversations of one server process: store, limits, lanes and the in-memory events of running turns."""
 
     def __init__(self, store: ConversationStore | None = None, runner: TurnRunner | None = None, *,
-                 clock: Callable[[], datetime] | None = None, day_file: Path | None = None):
+                 clock: Callable[[], datetime] | None = None, day_file: Path | None = None,
+                 search_slot: threading.Semaphore | None = None):
         self.store = store or ConversationStore()
+        # One search at a time on the server: the page's older search worker (/api/runs) takes the same slot, so the two
+        # never run a search side by side (threat model R20; the demo server has 2 GB).
+        self.search_slot = search_slot or threading.Semaphore(1)
         self.clock = clock or self.store.clock or utc_now
         self.runner = runner or NullRunner()
         self.day = DaySpend(day_file or self.store.root / 'day-spend.json', self.clock)
@@ -647,10 +651,12 @@ class ConversationService:
             if turn is None:
                 return
             if isinstance(turn, _Background):
-                self._run_background(turn)
+                with self.search_slot:
+                    self._run_background(turn)
                 continue
             try:
-                self._run(turn)
+                with self.search_slot:
+                    self._run(turn)
             except Exception:  # noqa: BLE001
                 log.exception('search lane')
                 self._finish_safely(turn, SEARCH_FAILED)

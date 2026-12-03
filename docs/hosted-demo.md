@@ -127,7 +127,7 @@ keeps today's single-search page.
 (rule 1 above), unless `FROZEN` exists. Its conditions, from #593:
 
 - [ ] The load check (6.3, [#609](https://github.com/han33-dotcom/TechScout/issues/609)) under the same 1,500 MB
-  container limit. Two searches at once on this 2 GB server have not been measured.
+  container limit. Searches run one at a time: `/api/runs` and the conversation share one search slot.
 - [ ] The gate's go ([#591](https://github.com/han33-dotcom/TechScout/issues/591)): the paid tests on the conversation.
 - [ ] The hosted page checked right after the deploy (below).
 
@@ -138,7 +138,7 @@ keeps today's single-search page.
 | Saved conversations | `/srv/techscout-data/scout-conversations/` on the server disk: one file per conversation, deleted after 30 untouched days, and `day-spend.json` with the page's spend for the UTC day. They survive restarts and deploys. |
 | Who can continue | Only the browser that started a conversation (it keeps the write key). Everyone with the passcode can read every conversation in Recent (design decision 5). |
 | Money | Per conversation 30 messages, 8 searches, 600 shop requests and USD 1.50; USD 5 a day for the page. Every reader and search call is still reserved in the shared ledger, which stays the final guard, and the OpenRouter key's own limit is behind it. |
-| Work at once | One conversation search and two quick turns, five waiting. `/api/runs` stays mounted with its own worker; the chat page doesn't call it, but a direct call could run a second search beside a conversation search. |
+| Work at once | One conversation search and two quick turns, five waiting. `/api/runs` stays mounted; the chat page doesn't call it, and a direct call waits for the same search slot as the conversation, so searches never run side by side. |
 | A deploy or restart | Ends the turns in progress. They are marked `interrupted` with the list as the last completed turn left it; the page offers "Try again". Nothing is rerun or charged by itself; what the turn had reserved counts as uncertain spend. |
 
 **Rolling back (switching it off).** Revert the switch-on commit on `main` with a pull request. When CI passes, the

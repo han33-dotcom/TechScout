@@ -991,5 +991,44 @@ class ReviewFindingsTests(ApiCase):
         self.assertNotEqual((other['conversation'], other['key']), (r1['conversation'], r1['key']))
 
 
+class OneSearchSlotTests(ApiCase):
+    """Threat model R20: with the conversation on, the page's older search worker (/api/runs) and the conversation's
+    search lane share one search slot, so two searches never run side by side on the server."""
+
+    def test_an_older_page_search_waits_while_the_conversation_holds_the_slot(self):
+        calls = []
+
+        class Runner:
+            on_event = None
+
+            def run(self, request):
+                calls.append(request['text'])
+                raise RuntimeError('fake search ends here')
+        app = create_app(budget_factory=None, team_budget_factory=None, runs_dir=self.root / 'runs',
+                         allowed_hosts=('testserver',), conversations=self.service, agent_factory=Runner)
+        client = TestClient(app)
+        self.assertTrue(self.service.search_slot.acquire(timeout=2))   # a conversation search is running
+        try:
+            r = client.post('/api/runs', json=dict(text='Sony WH-CH520 black'), headers=SAME)
+            self.assertEqual(r.status_code, 200)
+            time.sleep(0.4)
+            self.assertEqual(calls, [])   # waits for the slot
+        finally:
+            self.service.search_slot.release()
+        self.until(lambda: calls == ['Sony WH-CH520 black'])
+
+    def test_the_conversation_search_lane_waits_for_the_slot(self):
+        search = self.runner.add(Step('search'))
+        self.assertTrue(self.service.search_slot.acquire(timeout=2))   # an older page search is running
+        try:
+            cid, key = self.start()
+            time.sleep(0.4)
+            self.assertFalse(search.ran.is_set())
+        finally:
+            self.service.search_slot.release()
+        self.wait(cid, key)
+        self.assertTrue(search.ran.is_set())
+
+
 if __name__ == '__main__':
     unittest.main()

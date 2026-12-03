@@ -250,7 +250,17 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
         return ScoutTurns(reader_provider=conversation_reader or LazyReader(), runner_factory=search_runner,
                           reader_budget=reader_budget, shop_access=shop_access, mode=turn_mode(os.environ))
 
+    # One search at a time on the server, shared with the conversation's search lane when it is on (threat model R20).
+    if conversations is not None and not isinstance(conversations, bool) and hasattr(conversations, 'search_slot'):
+        search_slot = conversations.search_slot
+    else:
+        search_slot = threading.Semaphore(1)
+
     def work(run_id: str, request: dict):
+        with search_slot:
+            _work(run_id, request)
+
+    def _work(run_id: str, request: dict):
         record = runs[run_id]
         try:
             if refresh_catalog:
@@ -463,7 +473,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
     if conversations:
         from app.scout import conversation_api
         if conversations is True:
-            conversations = conversation_api.ConversationService(runner=conversation_turns())
+            conversations = conversation_api.ConversationService(runner=conversation_turns(), search_slot=search_slot)
         conversation_api.mount(app, conversations)
 
     return app
