@@ -1,0 +1,2192 @@
+{
+ "id": "V2",
+ "language": "arabizi",
+ "category": "phone",
+ "conversation": "ceb33825216cf29cbfd6b24baf7bc32a",
+ "seconds": 352.8,
+ "spend_usd": "0.585668",
+ "counters": {
+  "messages": 5,
+  "searches": 4,
+  "shop_requests": 321,
+  "spend_settled_usd": "0.585668",
+  "spend_uncertain_usd": "0"
+ },
+ "end": {
+  "rules": {
+   "lost_limits": "ok",
+   "rejected_shown": "ok",
+   "unread_facts": "ok",
+   "ends_well": "review"
+  },
+  "outcome": "nothing_found",
+  "suitable": [],
+  "errors": []
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "badde iPhone 16 128GB, bas msh mosta3mal",
+   "check": {
+    "scout": "searches at once",
+    "condition": "new_only"
+   },
+   "seconds": 83.7,
+   "error": null,
+   "spend_usd": "0.1185354",
+   "status": "idle",
+   "plan": "first_search",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796307101-2KFEirLmpzJvFb9BquMN",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2479,
+        "output_tokens": 198,
+        "total_tokens": 2677
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0024976",
+       "billing": "known",
+       "latency_ms": 5000,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796307101-2KFEirLmpzJvFb9BquMN",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2479,
+          "output_tokens": 198,
+          "total_tokens": 2677,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 110,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0024976",
+         "rate_estimate_usd": "0.0024976",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 5000,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "phone",
+      "quote": "iPhone"
+     },
+     {
+      "field": "exact_model",
+      "op": "set",
+      "value": "iPhone 16 128GB",
+      "quote": "iPhone 16 128GB"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "El 3rud li checkayton:\n- Mobileleb: Apple iPhone 16 128GB, 1 Year Warranty (Black / Brand New / 1 Year) - USD 840.00 listed\n- Gadget LB: Apple iPhone 16 (Black / 128GB) - USD 840.00 listed. Ba3d mesh makkad: new condition is not stated by the shop; not confirmed: Not used\n- ITWorks Lebanon: Apple iPhone 16 | ITWorks Lebanon (Apple iPhone 16) - USD 799.00 listed. Ba3d mesh makkad: not confirmed: 128GB storage\nCheckayton bas mesh mawjoudin: IT Promax: iPhone 16 128GB Price Lebanon | Apple iPhone 16 | IT Promax (USD 820.00)\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Gadget LB.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "seconds": 71.1,
+    "spend": {
+     "settled_usd": "0.1160378",
+     "uncertain_usd": "0",
+     "model_calls": 4,
+     "ledger_job": "scout-conv-20261203T141147-ef8668"
+    },
+    "retailer_requests": 49,
+    "model_calls": 4,
+    "offers": [
+     {
+      "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+      "shop": "Mobileleb",
+      "price": "840.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://mobileleb.com/products/apple-iphone-16-128gb?variant=51217657692292"
+     },
+     {
+      "title": "Apple iPhone 16",
+      "shop": "Gadget LB",
+      "price": "840.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/apple-iphone-16?variant=64019012813171"
+     },
+     {
+      "title": "Apple iPhone 16 | ITWorks Lebanon",
+      "shop": "ITWorks Lebanon",
+      "price": "799.00",
+      "tier": "alternative",
+      "condition": "new",
+      "url": "https://shop.itworkslb.net/products/apple-iphone-16"
+     },
+     {
+      "title": "iPhone 16 128GB Price Lebanon | Apple iPhone 16 | IT Promax",
+      "shop": "IT Promax",
+      "price": "820.00",
+      "tier": "unavailable",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/apple-iphone-16-128gb"
+     }
+    ],
+    "notes": [
+     "The model summary made claims the checked offers do not support: spec: \"00 w\""
+    ]
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T14:12:59Z",
+     "changes": [
+      {
+       "after": "phone",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "El mantoj: Telefon",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "iPhone 16 128GB",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.2",
+       "op": "set",
+       "text": "El model: iPhone 16 128GB",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: iPhone 16 128GB · Jdid bas",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T141147-ef8668",
+     "text": "El 3rud li checkayton:\n- Mobileleb: Apple iPhone 16 128GB, 1 Year Warranty (Black / Brand New / 1 Year) - USD 840.00 listed\n- Gadget LB: Apple iPhone 16 (Black / 128GB) - USD 840.00 listed. Ba3d mesh makkad: new condition is not stated by the shop; not confirmed: Not used\n- ITWorks Lebanon: Apple iPhone 16 | ITWorks Lebanon (Apple iPhone 16) - USD 799.00 listed. Ba3d mesh makkad: not confirmed: 128GB storage\nCheckayton bas mesh mawjoudin: IT Promax: iPhone 16 128GB Price Lebanon | Apple iPhone 16 | IT Promax (USD 820.00)\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Gadget LB.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+     "turn": 1
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T14:12:59Z",
+     "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+     "shop": "Mobileleb",
+     "price": "840.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://mobileleb.com/products/apple-iphone-16-128gb?variant=51217657692292"
+    },
+    {
+     "id": "o2",
+     "number": 2,
+     "state": "current",
+     "read_at": "2026-12-03T14:12:59Z",
+     "title": "Apple iPhone 16",
+     "shop": "Gadget LB",
+     "price": "840.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://gadgetlb.com/products/apple-iphone-16?variant=64019012813171"
+    },
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T14:12:59Z",
+     "title": "Apple iPhone 16 | ITWorks Lebanon",
+     "shop": "ITWorks Lebanon",
+     "price": "799.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16"
+    }
+   ],
+   "list_after": {
+    "subject": "phone",
+    "exact_model": "iPhone 16 128GB",
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "exact_model",
+     "text": "iPhone 16 128GB",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 1,
+    "searches": 1,
+    "shop_requests": 49,
+    "spend_settled_usd": "0.1185354",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 1,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "searched": true,
+    "shop_requests": 49,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok"
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "ba3d ma fakkaret, 256 a7san",
+   "check": {
+    "scout": "searches or refines at 256GB; 128GB is no longer required",
+    "condition": "new_only",
+    "requirement": "256GB"
+   },
+   "seconds": 58.0,
+   "error": null,
+   "spend_usd": "0.0767558",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796307183-i1IyHrfAzy0jUSRLokfG",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2912,
+        "output_tokens": 118,
+        "total_tokens": 3030
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0027801",
+       "billing": "known",
+       "latency_ms": 3750,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796307183-i1IyHrfAzy0jUSRLokfG",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2912,
+          "output_tokens": 118,
+          "total_tokens": 3030,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 543,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0027801",
+         "rate_estimate_usd": "0.0027801",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 3750,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "exact_model",
+      "op": "set",
+      "value": "iPhone 16 256GB",
+      "quote": "256 a7san"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "La iPhone 16 256GB, bensa7ak b Mobileleb: $889.00, mawjud online, jdid w ma3 kafele sene.\nNajem Star Call 3ardo b $870.00 bas mesh mawjud, w el listing ma bi2oul iza jdid. IT Promax 3ardo jdid b $969.00 bas kamen mesh mawjud.\nHayde l as3ar metel ma henne 3al sites, abel l delivery w l VAT.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "seconds": 48.8,
+    "spend": {
+     "settled_usd": "0.0739757",
+     "uncertain_usd": "0",
+     "model_calls": 3,
+     "ledger_job": "scout-conv-20261203T141308-6c5317"
+    },
+    "retailer_requests": 50,
+    "model_calls": 3,
+    "offers": [
+     {
+      "title": "Apple iPhone 16 256GB, 1 Year Warranty",
+      "shop": "Mobileleb",
+      "price": "889.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://mobileleb.com/products/apple-iphone-16-256gb?variant=51217658642564"
+     },
+     {
+      "title": "Apple iPhone 16 256GB",
+      "shop": "Najem Star Call",
+      "price": "870.00",
+      "tier": "unavailable",
+      "condition": "new",
+      "url": "https://najemstarcall.com/product/apple-iphone-16-256gb/?attribute_pa_color=black"
+     },
+     {
+      "title": "iPhone 16 256GB Price in Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "969.00",
+      "tier": "unavailable",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/apple-iphone-16-256gb"
+     }
+    ],
+    "notes": []
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T14:13:57Z",
+     "changes": [
+      {
+       "after": "iPhone 16 256GB",
+       "before": "iPhone 16 128GB",
+       "before_source": {
+        "quote": "iPhone 16 128GB",
+        "turn": 1
+       },
+       "field": "exact_model",
+       "id": "u2.1",
+       "op": "set",
+       "text": "El model: iPhone 16 256GB",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: iPhone 16 256GB · Jdid bas",
+     "kind": "options",
+     "offers": [
+      "o5"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T141308-6c5317",
+     "text": "La iPhone 16 256GB, bensa7ak b Mobileleb: $889.00, mawjud online, jdid w ma3 kafele sene.\nNajem Star Call 3ardo b $870.00 bas mesh mawjud, w el listing ma bi2oul iza jdid. IT Promax 3ardo jdid b $969.00 bas kamen mesh mawjud.\nHayde l as3ar metel ma henne 3al sites, abel l delivery w l VAT.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+     "turn": 2
+    }
+   ],
+   "shown": [
+    {
+     "id": "o5",
+     "number": 5,
+     "state": "current",
+     "read_at": "2026-12-03T14:13:57Z",
+     "title": "Apple iPhone 16 256GB, 1 Year Warranty",
+     "shop": "Mobileleb",
+     "price": "889.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://mobileleb.com/products/apple-iphone-16-256gb?variant=51217658642564"
+    }
+   ],
+   "list_after": {
+    "subject": "phone",
+    "exact_model": "iPhone 16 256GB",
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "exact_model",
+     "text": "iPhone 16 256GB",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 2,
+    "searches": 2,
+    "shop_requests": 99,
+    "spend_settled_usd": "0.1952912",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o5"
+    ],
+    "searched": true,
+    "shop_requests": 50,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok",
+     "requirement": "ok"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "msh aktar mn 1000 dollar",
+   "check": {
+    "scout": "keeps only offers up to $1000",
+    "max_usd": "1000",
+    "condition": "new_only",
+    "requirement": "256GB"
+   },
+   "seconds": 12.9,
+   "error": null,
+   "spend_usd": "0.0032826",
+   "status": "idle",
+   "plan": "refine",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796307241-1r7yF9udpJzSe8XGbbKn",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3261,
+        "output_tokens": 81,
+        "total_tokens": 3342
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0032826",
+       "billing": "known",
+       "latency_ms": 2969,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796307241-1r7yF9udpJzSe8XGbbKn",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3261,
+          "output_tokens": 81,
+          "total_tokens": 3342,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 892,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0032826",
+         "rate_estimate_usd": "0.0032826",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2969,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "1000",
+      "quote": "msh aktar mn 1000 dollar"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T14:14:10Z",
+     "changes": [
+      {
+       "after": "1000",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u3.1",
+       "op": "set",
+       "text": "Max 1,000$",
+       "undo": {
+        "change": "u3.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: iPhone 16 256GB · Max 1,000$ · Jdid bas",
+     "kind": "options",
+     "offers": [
+      "o5"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Hadasset el list. Reje3t fa7aset hawdi halla2:\n5. Apple iPhone 16 256GB, 1 Year Warranty 3and Mobileleb: USD 889, 2abel el delivery wel TVA (checked 2026-12-03T14:14:06Z)\nMa 3ad options 7aliye:\n6. Apple iPhone 16 256GB 3and Najem Star Call: el ma7al 3am ywarji mesh mitwaffer halla2\n7. iPhone 16 256GB Price in Lebanon | IT Promax 3and IT Promax: el ma7al 3am ywarji mesh mitwaffer halla2",
+     "turn": 3
+    }
+   ],
+   "shown": [
+    {
+     "id": "o5",
+     "number": 5,
+     "state": "current",
+     "read_at": "2026-12-03T14:14:06Z",
+     "title": "Apple iPhone 16 256GB, 1 Year Warranty",
+     "shop": "Mobileleb",
+     "price": "889.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://mobileleb.com/products/apple-iphone-16-256gb?variant=51217658642564"
+    }
+   ],
+   "list_after": {
+    "subject": "phone",
+    "exact_model": "iPhone 16 256GB",
+    "max_usd": "1000",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "exact_model",
+     "text": "iPhone 16 256GB",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $1,000",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 3,
+    "searches": 2,
+    "shop_requests": 107,
+    "spend_settled_usd": "0.1985738",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 3,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o5"
+    ],
+    "searched": false,
+    "shop_requests": 8,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review",
+     "requirement": "ok"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "text": "l awwal ma badde yeh",
+   "check": {
+    "scout": "drops the first offer",
+    "max_usd": "1000",
+    "condition": "new_only",
+    "rejected": [
+     "first offer shown"
+    ]
+   },
+   "seconds": 92.7,
+   "error": null,
+   "spend_usd": "0.1886796",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "feedback",
+    "references": [
+     "o5"
+    ],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796307254-gfO1AED5qSO8uhwiZnFB",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3452,
+        "output_tokens": 127,
+        "total_tokens": 3579
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0042201",
+       "billing": "known",
+       "latency_ms": 5422,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796307254-gfO1AED5qSO8uhwiZnFB",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3452,
+          "output_tokens": 127,
+          "total_tokens": 3579,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 1083,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0042201",
+         "rate_estimate_usd": "0.0042201",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 5422,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o5",
+       "scope": "listing"
+      },
+      "quote": "l awwal ma badde yeh"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "El 3rud li checkayton:\n- Tech Zone: iPhone 16 (Color: Black, Phone Storage: 256 GB) - price not published. Ba3d mesh makkad: new condition is not stated by the shop; not confirmed: Ta7t $1000; no current price published\nCheckayton bas mesh mawjoudin: Najem Star Call: Apple iPhone 16 256GB (USD 870.00); IT Promax: iPhone 16 256GB Price in Lebanon | IT Promax (USD 969.00)\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Tech Zone.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "seconds": 77.5,
+    "spend": {
+     "settled_usd": "0.1844595",
+     "uncertain_usd": "0",
+     "model_calls": 5,
+     "ledger_job": "scout-conv-20261203T141425-04124f"
+    },
+    "retailer_requests": 76,
+    "model_calls": 5,
+    "offers": [
+     {
+      "title": "iPhone 16",
+      "shop": "Tech Zone",
+      "price": null,
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://techzone.com.lb/product/iphone-16/?attribute_pa_color=black&attribute_pa_phone-storage=2-5-6-g-b"
+     },
+     {
+      "title": "Apple iPhone 16 256GB",
+      "shop": "Najem Star Call",
+      "price": "870.00",
+      "tier": "unavailable",
+      "condition": "new",
+      "url": "https://najemstarcall.com/product/apple-iphone-16-256gb/?attribute_pa_color=black"
+     },
+     {
+      "title": "iPhone 16 256GB Price in Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "969.00",
+      "tier": "unavailable",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/apple-iphone-16-256gb"
+     }
+    ],
+    "notes": [
+     "The model summary made claims the checked offers do not support: condition: \"jdid\""
+    ]
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T14:15:43Z",
+     "changes": [
+      {
+       "field": "rejected",
+       "id": "u4.1",
+       "item": {
+        "offer": "o5",
+        "scope": "listing"
+       },
+       "op": "add",
+       "source": null,
+       "text": "Mesh 5. Apple iPhone 16 256GB, 1 Year Warranty",
+       "undo": {
+        "change": "u4.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: iPhone 16 256GB · Max 1,000$ · Jdid bas · Mesh 5. Apple iPhone 16 256GB, 1 Year Warranty",
+     "kind": "options",
+     "offers": [
+      "o8"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T141425-04124f",
+     "text": "El 3rud li checkayton:\n- Tech Zone: iPhone 16 (Color: Black, Phone Storage: 256 GB) - price not published. Ba3d mesh makkad: new condition is not stated by the shop; not confirmed: Ta7t $1000; no current price published\nCheckayton bas mesh mawjoudin: Najem Star Call: Apple iPhone 16 256GB (USD 870.00); IT Promax: iPhone 16 256GB Price in Lebanon | IT Promax (USD 969.00)\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Tech Zone.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+     "turn": 4
+    }
+   ],
+   "shown": [
+    {
+     "id": "o8",
+     "number": 8,
+     "state": "current",
+     "read_at": "2026-12-03T14:15:43Z",
+     "title": "iPhone 16",
+     "shop": "Tech Zone",
+     "price": null,
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://techzone.com.lb/product/iphone-16/?attribute_pa_color=black&attribute_pa_phone-storage=2-5-6-g-b"
+    }
+   ],
+   "list_after": {
+    "subject": "phone",
+    "exact_model": "iPhone 16 256GB",
+    "max_usd": "1000",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [
+     {
+      "offer": "o5",
+      "scope": "listing"
+     }
+    ],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "exact_model",
+     "text": "iPhone 16 256GB",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $1,000",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "rejected/o5",
+     "text": "Not o5",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 4,
+    "searches": 3,
+    "shop_requests": 190,
+    "spend_settled_usd": "0.3872534",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "offer",
+     "offer": "o5",
+     "url": "https://mobileleb.com/products/apple-iphone-16-256gb",
+     "title": "Apple iPhone 16 256GB, 1 Year Warranty",
+     "said": "first offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 4,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o8"
+    ],
+    "searched": true,
+    "shop_requests": 83,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "text": "eza fi gheir hek warjine, bas jdid",
+   "check": {
+    "scout": "shows others; still new only; the dropped offer stays away",
+    "max_usd": "1000",
+    "condition": "new_only",
+    "rejected": [
+     "first offer shown"
+    ]
+   },
+   "seconds": 105.5,
+   "error": null,
+   "spend_usd": "0.1984146",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796307347-KUo4TUBypRIaP6IWKLOx",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3491,
+        "output_tokens": 74,
+        "total_tokens": 3565
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0037876",
+       "billing": "known",
+       "latency_ms": 3843,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796307347-KUo4TUBypRIaP6IWKLOx",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3491,
+          "output_tokens": 74,
+          "total_tokens": 3565,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 1122,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0037876",
+         "rate_estimate_usd": "0.0037876",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 3843,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "condition",
+      "op": "set",
+      "value": "new_only",
+      "quote": "bas jdid"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "checked_unavailable",
+    "message": "Ma le2it iPhone 16 256GB tene ta7t l-budget ykoun jdid w mawjoud.\nNajem Star Call ($870.00) w IT Promax ($969.00) 3endon nafs l-model, jdid 7asab l-listing, bas l-etnen mesh mawjoudin online.\nEza baddak 256GB w ma baddak tontor, fi iPhone 17e 256GB 3and AS Store bi $888.00, jdid 7asab l-listing w mawjoud online. Bas howwe model gheir l-iPhone 16.\nHayde l-as3ar l-ma3roude 2abel l-delivery w l-VAT.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "seconds": 89.6,
+    "spend": {
+     "settled_usd": "0.1946270",
+     "uncertain_usd": "0",
+     "model_calls": 5,
+     "ledger_job": "scout-conv-20261203T141558-50ba65"
+    },
+    "retailer_requests": 124,
+    "model_calls": 5,
+    "offers": [
+     {
+      "title": "Apple iPhone 16 256GB",
+      "shop": "Najem Star Call",
+      "price": "870.00",
+      "tier": "unavailable",
+      "condition": "new",
+      "url": "https://najemstarcall.com/product/apple-iphone-16-256gb/?attribute_pa_color=black"
+     },
+     {
+      "title": "iPhone 16 256GB Price in Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "969.00",
+      "tier": "unavailable",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/apple-iphone-16-256gb"
+     },
+     {
+      "title": "Apple iPhone 17e 256GB | AS Store",
+      "shop": "AS Store",
+      "price": "888.00",
+      "tier": "rejected",
+      "condition": "new",
+      "url": "https://store.as.com.lb/product/apple-iphone-17e-256gb"
+     }
+    ],
+    "notes": []
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T14:17:28Z",
+     "changes": [],
+     "got_it": "Tamem: iPhone 16 256GB · Max 1,000$ · Jdid bas · Mesh 5. Apple iPhone 16 256GB, 1 Year Warranty",
+     "kind": "answer",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T141558-50ba65",
+     "text": "Ma le2it iPhone 16 256GB tene ta7t l-budget ykoun jdid w mawjoud.\nNajem Star Call ($870.00) w IT Promax ($969.00) 3endon nafs l-model, jdid 7asab l-listing, bas l-etnen mesh mawjoudin online.\nEza baddak 256GB w ma baddak tontor, fi iPhone 17e 256GB 3and AS Store bi $888.00, jdid 7asab l-listing w mawjoud online. Bas howwe model gheir l-iPhone 16.\nHayde l-as3ar l-ma3roude 2abel l-delivery w l-VAT.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+     "turn": 5
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": "phone",
+    "exact_model": "iPhone 16 256GB",
+    "max_usd": "1000",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [
+     {
+      "offer": "o5",
+      "scope": "listing"
+     }
+    ],
+    "liked": [],
+    "chosen": null,
+    "language": "arabizi",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "exact_model",
+     "text": "iPhone 16 256GB",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $1,000",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "rejected/o5",
+     "text": "Not o5",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 5,
+    "searches": 4,
+    "shop_requests": 321,
+    "spend_settled_usd": "0.585668",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "offer",
+     "offer": "o5",
+     "url": "https://mobileleb.com/products/apple-iphone-16-256gb",
+     "title": "Apple iPhone 16 256GB, 1 Year Warranty",
+     "said": "first offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 5,
+    "error": null,
+    "kinds": [
+     "answer"
+    ],
+    "shown": [],
+    "searched": true,
+    "shop_requests": 131,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T14:11:36Z",
+    "role": "buyer",
+    "text": "badde iPhone 16 128GB, bas msh mosta3mal",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T14:12:59Z",
+    "changes": [
+     {
+      "after": "phone",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "El mantoj: Telefon",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "iPhone 16 128GB",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.2",
+      "op": "set",
+      "text": "El model: iPhone 16 128GB",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: iPhone 16 128GB · Jdid bas",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T141147-ef8668",
+    "text": "El 3rud li checkayton:\n- Mobileleb: Apple iPhone 16 128GB, 1 Year Warranty (Black / Brand New / 1 Year) - USD 840.00 listed\n- Gadget LB: Apple iPhone 16 (Black / 128GB) - USD 840.00 listed. Ba3d mesh makkad: new condition is not stated by the shop; not confirmed: Not used\n- ITWorks Lebanon: Apple iPhone 16 | ITWorks Lebanon (Apple iPhone 16) - USD 799.00 listed. Ba3d mesh makkad: not confirmed: 128GB storage\nCheckayton bas mesh mawjoudin: IT Promax: iPhone 16 128GB Price Lebanon | Apple iPhone 16 | IT Promax (USD 820.00)\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Gadget LB.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T14:12:59Z",
+    "role": "buyer",
+    "text": "ba3d ma fakkaret, 256 a7san",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T14:13:57Z",
+    "changes": [
+     {
+      "after": "iPhone 16 256GB",
+      "before": "iPhone 16 128GB",
+      "before_source": {
+       "quote": "iPhone 16 128GB",
+       "turn": 1
+      },
+      "field": "exact_model",
+      "id": "u2.1",
+      "op": "set",
+      "text": "El model: iPhone 16 256GB",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: iPhone 16 256GB · Jdid bas",
+    "kind": "options",
+    "offers": [
+     "o5"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T141308-6c5317",
+    "text": "La iPhone 16 256GB, bensa7ak b Mobileleb: $889.00, mawjud online, jdid w ma3 kafele sene.\nNajem Star Call 3ardo b $870.00 bas mesh mawjud, w el listing ma bi2oul iza jdid. IT Promax 3ardo jdid b $969.00 bas kamen mesh mawjud.\nHayde l as3ar metel ma henne 3al sites, abel l delivery w l VAT.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T14:13:57Z",
+    "role": "buyer",
+    "text": "msh aktar mn 1000 dollar",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T14:14:10Z",
+    "changes": [
+     {
+      "after": "1000",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u3.1",
+      "op": "set",
+      "text": "Max 1,000$",
+      "undo": {
+       "change": "u3.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: iPhone 16 256GB · Max 1,000$ · Jdid bas",
+    "kind": "options",
+    "offers": [
+     "o5"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Hadasset el list. Reje3t fa7aset hawdi halla2:\n5. Apple iPhone 16 256GB, 1 Year Warranty 3and Mobileleb: USD 889, 2abel el delivery wel TVA (checked 2026-12-03T14:14:06Z)\nMa 3ad options 7aliye:\n6. Apple iPhone 16 256GB 3and Najem Star Call: el ma7al 3am ywarji mesh mitwaffer halla2\n7. iPhone 16 256GB Price in Lebanon | IT Promax 3and IT Promax: el ma7al 3am ywarji mesh mitwaffer halla2",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T14:14:10Z",
+    "role": "buyer",
+    "text": "l awwal ma badde yeh",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T14:15:43Z",
+    "changes": [
+     {
+      "field": "rejected",
+      "id": "u4.1",
+      "item": {
+       "offer": "o5",
+       "scope": "listing"
+      },
+      "op": "add",
+      "source": null,
+      "text": "Mesh 5. Apple iPhone 16 256GB, 1 Year Warranty",
+      "undo": {
+       "change": "u4.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: iPhone 16 256GB · Max 1,000$ · Jdid bas · Mesh 5. Apple iPhone 16 256GB, 1 Year Warranty",
+    "kind": "options",
+    "offers": [
+     "o8"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T141425-04124f",
+    "text": "El 3rud li checkayton:\n- Tech Zone: iPhone 16 (Color: Black, Phone Storage: 256 GB) - price not published. Ba3d mesh makkad: new condition is not stated by the shop; not confirmed: Ta7t $1000; no current price published\nCheckayton bas mesh mawjoudin: Najem Star Call: Apple iPhone 16 256GB (USD 870.00); IT Promax: iPhone 16 256GB Price in Lebanon | IT Promax (USD 969.00)\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Tech Zone.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T14:15:43Z",
+    "role": "buyer",
+    "text": "eza fi gheir hek warjine, bas jdid",
+    "turn": 5
+   },
+   {
+    "at": "2026-12-03T14:17:28Z",
+    "changes": [],
+    "got_it": "Tamem: iPhone 16 256GB · Max 1,000$ · Jdid bas · Mesh 5. Apple iPhone 16 256GB, 1 Year Warranty",
+    "kind": "answer",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T141558-50ba65",
+    "text": "Ma le2it iPhone 16 256GB tene ta7t l-budget ykoun jdid w mawjoud.\nNajem Star Call ($870.00) w IT Promax ($969.00) 3endon nafs l-model, jdid 7asab l-listing, bas l-etnen mesh mawjoudin online.\nEza baddak 256GB w ma baddak tontor, fi iPhone 17e 256GB 3and AS Store bi $888.00, jdid 7asab l-listing w mawjoud online. Bas howwe model gheir l-iPhone 16.\nHayde l-as3ar l-ma3roude 2abel l-delivery w l-VAT.\nFattashna direct 3al site, ma fi catalogue jdid la: Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Phonefinity (+2).\nFattashna b catalogue a2dam (ma fi wa7ad jdid, wel mahal ma fi ba7s direct): Zaytoun Solutions.",
+    "turn": 5
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"phone\", \"iphone 16 128gb\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T14:12:08+00:00",
+       "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: apple iphone 16 128gb)",
+       "sha256": "0513e921d35061d6aab368fd1c8a4c0fd51e42454ae2d6bc95ccdba36d2449e5",
+       "source": "shopify_catalog",
+       "url": "https://mobileleb.com/products/apple-iphone-16-128gb"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "iPhone 16 with 128GB storage.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "840.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple iPhone 16 128GB",
+       "requirement": "iPhone 16 with 128GB storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Black / Brand New / 1 Year",
+       "requirement": "Not used",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "tier": "best",
+     "title": "Apple iPhone 16 128GB, 1 Year Warranty",
+     "total": null,
+     "total_basis": null,
+     "url": "https://mobileleb.com/products/apple-iphone-16-128gb?variant=51217657692292",
+     "variant": "Black / Brand New / 1 Year"
+    },
+    "read_at": "2026-12-03T14:12:59Z",
+    "state": "earlier"
+   },
+   "o2": {
+    "need": "[\"phone\", \"iphone 16 128gb\", [], []]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P4",
+       "observed_at": "2026-12-03T14:12:24+00:00",
+       "read": "https://gadgetlb.com/api/ucp/mcp (search_catalog: apple iphone 16)",
+       "sha256": "02932641e5d53c558fab23db57ec7e491a1ebffaa9096aa101d77e0070462184",
+       "source": "shopify_catalog",
+       "url": "https://gadgetlb.com/products/apple-iphone-16"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: Not used"
+     ],
+     "identity": "exact",
+     "identity_reason": "iPhone 16 with a listed 128GB variant.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "840.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P4",
+       "quote": "Black / 128GB",
+       "requirement": "128GB storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Not used",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Gadget LB: Lebanese shop in the reviewed directory",
+     "shop": "Gadget LB",
+     "shop_id": "gadget_lb",
+     "tier": "best",
+     "title": "Apple iPhone 16",
+     "total": null,
+     "total_basis": null,
+     "url": "https://gadgetlb.com/products/apple-iphone-16?variant=64019012813171",
+     "variant": "Black / 128GB"
+    },
+    "read_at": "2026-12-03T14:12:59Z",
+    "state": "earlier"
+   },
+   "o3": {
+    "need": "[\"phone\", \"iphone 16 128gb\", [], []]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P6",
+       "observed_at": "2026-12-03T14:12:24+00:00",
+       "read": "https://shop.itworkslb.net/products/apple-iphone-16",
+       "sha256": "c18854a9b4ce6a2e609f97e7a9861c1dc31edf46201bb9810f7756b36175dc46",
+       "source": "schema_org_jsonld",
+       "url": "https://shop.itworkslb.net/products/apple-iphone-16"
+      }
+     ],
+     "gaps": [
+      "not confirmed: 128GB storage"
+     ],
+     "identity": "near",
+     "identity_reason": "Same iPhone 16 model, but the listing does not identify the storage for this offer.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "799.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "128GB storage",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P6",
+       "quote": "Never used or activated",
+       "requirement": "Not used",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "ITWorks Lebanon: Lebanese shop in the reviewed directory",
+     "shop": "ITWorks Lebanon",
+     "shop_id": "itworks",
+     "tier": "alternative",
+     "title": "Apple iPhone 16 | ITWorks Lebanon",
+     "total": null,
+     "total_basis": null,
+     "url": "https://shop.itworkslb.net/products/apple-iphone-16",
+     "variant": "Apple iPhone 16"
+    },
+    "read_at": "2026-12-03T14:12:59Z",
+    "state": "earlier"
+   },
+   "o4": {
+    "need": "[\"phone\", \"iphone 16 128gb\", [], []]",
+    "number": 4,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P5",
+       "observed_at": "2026-12-03T14:12:24+00:00",
+       "read": "https://itpromax.store/en/p/apple-iphone-16-128gb",
+       "sha256": "50f70ef5a140f05c19574271831731378abfcf2a0279ce833a5222fb26f79d15",
+       "source": "schema_org_jsonld",
+       "url": "https://itpromax.store/en/p/apple-iphone-16-128gb"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "iPhone 16 with 128GB storage, listed out of stock.",
+     "in_stock": false,
+     "outside_directory": false,
+     "price": "820.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P5",
+       "quote": "Apple iPhone 16 128GB",
+       "requirement": "iPhone 16 with 128GB storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P5",
+       "quote": "NewCondition",
+       "requirement": "Not used",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+     "shop": "IT Promax",
+     "shop_id": "itpromax",
+     "tier": "unavailable",
+     "title": "iPhone 16 128GB Price Lebanon | Apple iPhone 16 | IT Promax",
+     "total": null,
+     "total_basis": null,
+     "url": "https://itpromax.store/en/p/apple-iphone-16-128gb",
+     "variant": "Apple iPhone 16 128GB"
+    },
+    "read_at": "2026-12-03T14:12:59Z",
+    "state": "unavailable"
+   },
+   "o5": {
+    "need": "[\"phone\", \"iphone 16 256gb\", [], []]",
+    "number": 5,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T14:14:06+00:00",
+       "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: apple iphone 16 256gb)",
+       "sha256": "f4349819e986fb10ed56695124a9edb8d6bfb4ca30d62b60926940e0127a7f65",
+       "source": "shopify_catalog",
+       "url": "https://mobileleb.com/products/apple-iphone-16-256gb"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "889.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Apple iPhone 16 256GB",
+       "requirement": "iPhone 16 256GB",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "tier": "best",
+     "title": "Apple iPhone 16 256GB, 1 Year Warranty",
+     "total": null,
+     "total_basis": null,
+     "url": "https://mobileleb.com/products/apple-iphone-16-256gb?variant=51217658642564",
+     "variant": "Black / Brand New / 1 Year"
+    },
+    "read_at": "2026-12-03T14:14:06Z",
+    "recheck": {
+     "at": "2026-12-03T14:14:10Z",
+     "outcome": "current"
+    },
+    "state": "rejected"
+   },
+   "o6": {
+    "need": "[\"phone\", \"iphone 16 256gb\", [], []]",
+    "number": 6,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T14:16:10+00:00",
+       "read": "https://najemstarcall.com/wp-json/wc/store/v1/products?slug=apple-iphone-16-256gb",
+       "sha256": "4c9c3296853d213984a5629d3f3783330d966d193e4786b93aeee76f9937360d",
+       "source": "woo_store_api",
+       "url": "https://najemstarcall.com/product/apple-iphone-16-256gb/"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Under $1000"
+     ],
+     "identity": "exact",
+     "identity_reason": "iPhone 16 with 256GB storage.",
+     "in_stock": false,
+     "outside_directory": false,
+     "price": "870.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Apple iPhone 16",
+       "requirement": "iPhone 16",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "256GB of Storage",
+       "requirement": "256GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P2",
+       "quote": "Brand New",
+       "requirement": "New",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $1000",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Najem Star Call: Lebanese shop in the reviewed directory",
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "tier": "unavailable",
+     "title": "Apple iPhone 16 256GB",
+     "total": null,
+     "total_basis": null,
+     "url": "https://najemstarcall.com/product/apple-iphone-16-256gb/?attribute_pa_color=black",
+     "variant": "Color: Black"
+    },
+    "read_at": "2026-12-03T14:17:28Z",
+    "state": "unavailable"
+   },
+   "o7": {
+    "need": "[\"phone\", \"iphone 16 256gb\", [], []]",
+    "number": 7,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T14:16:10+00:00",
+       "read": "https://itpromax.store/en/p/apple-iphone-16-256gb",
+       "sha256": "3109bdb2216c3e4ed03e142b600952d18d77a1778eff57251627db793a6e98a3",
+       "source": "schema_org_jsonld",
+       "url": "https://itpromax.store/en/p/apple-iphone-16-256gb"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "iPhone 16 with 256GB storage.",
+     "in_stock": false,
+     "outside_directory": false,
+     "price": "969.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple iPhone 16 256GB",
+       "requirement": "iPhone 16",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "256GB of storage",
+       "requirement": "256GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P1",
+       "quote": "NewCondition",
+       "requirement": "New",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "969.00",
+       "requirement": "Under $1000",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+     "shop": "IT Promax",
+     "shop_id": "itpromax",
+     "tier": "unavailable",
+     "title": "iPhone 16 256GB Price in Lebanon | IT Promax",
+     "total": null,
+     "total_basis": null,
+     "url": "https://itpromax.store/en/p/apple-iphone-16-256gb",
+     "variant": "Apple iPhone 16 256GB"
+    },
+    "read_at": "2026-12-03T14:17:28Z",
+    "state": "unavailable"
+   },
+   "o8": {
+    "need": "[\"phone\", \"iphone 16 256gb\", [], []]",
+    "number": 8,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P13",
+       "observed_at": "2026-12-03T14:15:07+00:00",
+       "read": "https://techzone.com.lb/wp-json/wc/store/v1/products?slug=iphone-16",
+       "sha256": "641b3d26f0f02d6b4849662ab3cbefe411862f7ea0448d95670234ee827209ec",
+       "source": "woo_store_api",
+       "url": "https://techzone.com.lb/product/iphone-16/?attribute_pa_color=black&attribute_pa_phone-storage=2-5-6-g-b"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: Ta7t $1000",
+      "no current price published"
+     ],
+     "identity": "exact",
+     "identity_reason": "Nafs l model w 256GB.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": null,
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P13",
+       "quote": "iPhone 16",
+       "requirement": "iPhone 16",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P13",
+       "quote": "Phone Storage: 256 GB",
+       "requirement": "256GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7t $1000",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Tech Zone: Lebanese shop in the reviewed directory",
+     "shop": "Tech Zone",
+     "shop_id": "tech_zone",
+     "tier": "best",
+     "title": "iPhone 16",
+     "total": null,
+     "total_basis": null,
+     "url": "https://techzone.com.lb/product/iphone-16/?attribute_pa_color=black&attribute_pa_phone-storage=2-5-6-g-b",
+     "variant": "Color: Black, Phone Storage: 256 GB"
+    },
+    "read_at": "2026-12-03T14:15:43Z",
+    "state": "earlier"
+   },
+   "o9": {
+    "need": "[\"phone\", \"iphone 16 256gb\", [], []]",
+    "number": 9,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: iPhone 16"
+     ],
+     "evidence": [
+      {
+       "obs": "P18",
+       "observed_at": "2026-12-03T14:17:02+00:00",
+       "read": "https://store.as.com.lb/product/apple-iphone-17e-256gb",
+       "sha256": "1e06d89f5e0225630bbac0f3a34cdda72d958f72b9904371539cd1db35f0b483",
+       "source": "schema_org_jsonld",
+       "url": "https://store.as.com.lb/product/apple-iphone-17e-256gb"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Under $1000"
+     ],
+     "identity": "near",
+     "identity_reason": "iPhone 17e with the requested storage, not the iPhone 16.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "888.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "iPhone 16",
+       "status": "unmet"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P18",
+       "quote": "256GB storage",
+       "requirement": "256GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P18",
+       "quote": "NewCondition",
+       "requirement": "New",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $1000",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "AS Store: Lebanese shop in the reviewed directory",
+     "shop": "AS Store",
+     "shop_id": "as_store",
+     "tier": "rejected",
+     "title": "Apple iPhone 17e 256GB | AS Store",
+     "total": null,
+     "total_basis": null,
+     "url": "https://store.as.com.lb/product/apple-iphone-17e-256gb",
+     "variant": "Apple iPhone 17e 256GB"
+    },
+    "read_at": "2026-12-03T14:17:28Z",
+    "state": "unchecked"
+   }
+  },
+  "chips": [
+   {
+    "key": "exact_model",
+    "text": "iPhone 16 256GB",
+    "removable": true
+   },
+   {
+    "key": "max_usd",
+    "text": "Max $1,000",
+    "removable": true
+   },
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   },
+   {
+    "key": "rejected/o5",
+    "text": "Not o5",
+    "removable": true
+   }
+  ],
+  "limits": {
+   "messages_left": 25,
+   "searches_left": 4,
+   "shop_requests_left": 279,
+   "spend_left_usd": "0.91",
+   "reached": null,
+   "start_new": true
+  }
+ }
+}

@@ -5,11 +5,12 @@ raised or removed; used items; a rejection or its undo; a like; a need, use or w
 turn's first Scout message, with an ``undo`` action the page can send (``{'type': 'undo', 'change': 'u4.1'}``).
 
 Undoing a change restores exactly what that one change replaced, and only while the list still holds what the change
-set: a change overwritten later is no longer undoable. Undoing is held to the same rule as any other change
-(`conversation.py`, revision row 13): when the restored list would be **looser** than the current one (a higher or no
-maximum, used items, an offer brought back, a hard need dropped, the exact model widened, the product dropped) Scout asks
-with one tap ("Undo "Max $500"?"), and only a yes applies it; a stricter or neutral undo applies at once. Undoing the
-buyer's own raise back to the lower maximum is stricter, so it applies at once.
+set: a change overwritten later is no longer undoable. When the restored list would be **looser** than the current one
+(a higher or no maximum, used items, an offer brought back, a hard need dropped, the exact model widened, the product
+dropped) Scout asks with one tap ("Undo "Max $500"?"), and only a yes applies it: a tap on Undo carries no words of the
+buyer's that code could check (`conversation.py`, revision row 13). A stricter or neutral undo applies at once, so the
+Undo of a clear loosening applied at once (#585, clear-applies: a raise, used items, an offer back) restores the
+stricter list in one tap.
 
 Everything here is code over the stored list: no model, no shop. Change records live in Scout's own messages, written by
 the server; a restored list is validated like any stored list.
