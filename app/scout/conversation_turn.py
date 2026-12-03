@@ -40,6 +40,7 @@ from app.scout.conversation import (Brief, BriefError, Change, Outcome, apply_ac
 from app.scout.conversation_cards import CardStream
 from app.scout.conversation_reader import interpret, read_message
 from app.scout import conversation_answer as ca
+from app.scout import conversation_hybrid as ch
 from app.scout import conversation_recheck as rc
 from app.scout import conversation_steps as cs
 from app.scout import conversation_undo as cu
@@ -55,15 +56,18 @@ QUICK, SEARCH = 'quick', 'search'
 # multi-step run (``conversation_steps``): a typed message the table would answer with a search, or a question about
 # shown offers, gets one tool-loop run that may re-check, compare, search or ask. 'table' is the one-step decision table
 # of design section 1, the fallback; 'run' is the table plus the spare-first re-check (revision row 7): a reaction the
-# table would answer with a new search first re-checks the spare offers the searches already opened. Set by
-# TECHSCOUT_CONVERSATION_TURNS; unset or any other value is the default.
+# table would answer with a new search first re-checks the spare offers the searches already opened. 'hybrid'
+# (``conversation_hybrid``) is 'steps' except that a question about shown cards that code's answer fully covers is
+# answered by code (about 10 s, no model call), and a reaction with a new request goes to the run, not the spare-first
+# refine. Set by TECHSCOUT_CONVERSATION_TURNS; unset or any other value is the default.
 TURNS_ENV = 'TECHSCOUT_CONVERSATION_TURNS'
-TURN_MODES = ('table', 'run', 'steps')
+TURN_MODES = ('table', 'run', 'steps', ch.HYBRID)
+RUN_MODES = (cs.STEPS, ch.HYBRID)   # the modes whose later searches are the multi-step run
 DEFAULT_TURN_MODE = 'steps'
 
 
 def turn_mode(environ) -> str:
-    """The configured path for typed messages: 'table' or 'run' only when asked for exactly; otherwise the default."""
+    """The configured path for typed messages: one of ``TURN_MODES`` when asked for exactly; otherwise the default."""
     value = str(environ.get(TURNS_ENV, '') or '').strip().lower()
     return value if value in TURN_MODES else DEFAULT_TURN_MODE
 
@@ -696,14 +700,16 @@ class ScoutTurns:
                 return Plan(SEARCH, 'first_search', b, n, text=text, reading=reading, spend=spend)
             return Plan(QUICK, 'failed', b, n, reply=REPLIES['failed'][_lang(b)], reading=reading, spend=spend)
         plan = self._after(conversation, brief, tr.outcome, n, text, reading=reading, intent=tr.intent,
-                           references=tr.references, question=tr.question, first=first)
-        if self.mode == cs.STEPS and plan.kind == 'search' and not first:
+                           references=tr.references, question=tr.question, first=first, read=tr.reading)
+        if self.mode in RUN_MODES and plan.kind == 'search' and not first:
             plan.kind, plan.references = 'run', list(tr.references or ())   # the multi-step run (#585)
         plan.spend += spend
         return plan
 
     def _after(self, conversation: dict, before: Brief, out: Outcome, n: int, text: str, *, reading, intent=None,
-               references=(), question=None, first=False) -> Plan:
+               references=(), question=None, first=False, read=None) -> Plan:
+        """The first row that applies to a message or a one-tap answer. ``read``: the reader's ``Reading`` (None for a
+        click), which the hybrid mode uses to tell a question code fully answers from one the run should take."""
         b = out.brief
         lang = _lang(b)
         about_shown = bool(conversation.get('offers'))
@@ -745,7 +751,10 @@ class ScoutTurns:
         if intent == 'acknowledge' and not out.applied:
             return Plan(QUICK, 'reply', b, n, reply=REPLIES['thanks'][lang], reading=reading)
         if intent == 'ask_offers' and conversation.get('offers'):
-            if self.mode == cs.STEPS:   # the run re-opens the cards and compares them (#585)
+            # steps: the run re-opens the cards and compares them (#585). hybrid: code answers when its answer covers
+            # the whole message, else the run (``conversation_hybrid``).
+            if self.mode == cs.STEPS or (self.mode == ch.HYBRID and not ch.code_answers(
+                    read, intent, references, text, conversation)):
                 return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
             return self._answer(conversation, b, n, text, references, reading)
         # Section 1 row 6: a rejection, a sort or a stricter limit ("make it $960 instead", read as a need) refines
