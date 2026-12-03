@@ -54,13 +54,22 @@ def money(value) -> Decimal | None:
 
 def expected_limits(turns: list[dict]) -> list[dict]:
     """Each turn's expected maximum and condition: a check without ``max_usd`` keeps the one before (none at first)."""
-    out, max_usd = [], None
+    out, max_usd, requirement = [], None, None
     for t in turns:
         c = t['check']
         if 'max_usd' in c:
             max_usd = c['max_usd']
-        out.append(dict(max_usd=max_usd, condition=c.get('condition', 'new_only')))
+        requirement = c.get('requirement', requirement)
+        out.append(dict(max_usd=max_usd, condition=c.get('condition', 'new_only'), requirement=requirement))
     return out
+
+
+def has_requirement(title: str, requirement: str | None) -> bool:
+    """The requirement's number in the card's title ("256GB" in "iPhone 16 256GB"); True when there is none."""
+    if not requirement:
+        return True
+    m = re.match(r'\d+', requirement.replace(' ', ''))
+    return m is None or m.group(0) in (title or '').lower().replace(' ', '')
 
 
 def turn_messages(state: dict, n: int) -> list[dict]:
@@ -241,6 +250,8 @@ def conversation_end(spec: dict, state: dict, brief: dict, rejections: list[dict
             continue
         if any(matches_rejection(r, oid, state) for r in rejections):
             continue
+        if not has_requirement(str(o.get('title') or ''), final.get('requirement')):
+            continue
         suitable.append(oid)
     if suitable:
         outcome = 'options'
@@ -266,6 +277,16 @@ def load_env_key(path: Path, name: str) -> None:
         if k.strip() == name and v.strip():
             os.environ[name] = v.strip().strip('"').strip("'")
             return
+
+
+def is_failure_notice(text: str) -> bool:
+    """A Scout notice that reports a failed turn (reader, search, stop or the API's section 7 wording), any language."""
+    from app.scout import conversation_api as api
+    from app.scout.conversation_turn import REPLIES
+    fixed = {api.READER_FAILED, api.QUICK_FAILED, api.SEARCH_FAILED, api.STOPPED}
+    for key in ('failed', 'search_failed', 'stopped'):
+        fixed |= set((REPLIES.get(key) or {}).values())
+    return (text or '').strip() in {f.strip() for f in fixed}
 
 
 def stored(service, cid: str):
@@ -381,7 +402,7 @@ def run_conversation(client, service, recorder, spec: dict, log=print) -> dict:
         if any(m.get('turn') == n and m.get('role') == 'scout' and m.get('kind') == 'notice' for m in state['messages']) \
                 and error is None:
             notice = [m['text'] for m in turn_messages(state, n) if m.get('kind') == 'notice']
-            if notice and any(x in notice[0] for x in ("couldn't", 'could not', 'ما قدرت', 'Ma 2deret')):
+            if notice and is_failure_notice(notice[0]):
                 error = f'notice: {notice[0][:120]}'
         m = mark_turn(spec_turn, expected[i], state, brief, n, started, rejections, shop_requests=requests,
                       searched=searched, error=error)
@@ -425,7 +446,49 @@ def run_conversation(client, service, recorder, spec: dict, log=print) -> dict:
                                  limits=state.get('limits')))
 
 
+def remark(folder: Path) -> list[dict]:
+    """Mark a saved run's conversation ends again with today's marking code, offline (no model, shop or ledger). The
+    end recorded at run time stays beside it as ``end_as_run``; turn marks are not changed. A turn whose Scout notice
+    reports a failure counts as an error."""
+    specs = {c['id']: c for c in json.loads(CONVERSATIONS.read_text(encoding='utf-8'))['conversations']}
+    out = []
+    for path in sorted(folder.glob('V*.json')):
+        r = json.loads(path.read_text(encoding='utf-8'))
+        marks = []
+        for t in r['turns']:
+            if 'mark' not in t:
+                continue
+            m = dict(t['mark'])
+            failed = [x['text'] for x in t.get('scout') or [] if x.get('kind') == 'notice' and is_failure_notice(x['text'])]
+            if failed and not m.get('error'):
+                m['error'] = t['error'] = f'notice: {failed[0][:120]}'
+            marks.append(m)
+        rejections = (r['turns'][-1].get('rejections_in_force') or []) if r['turns'] else []
+        state = dict(r['final_state'])
+        r.setdefault('end_as_run', r['end'])
+        r['end'] = conversation_end(specs[r['id']], state, {}, rejections, marks)
+        path.write_text(json.dumps(r, indent=1, ensure_ascii=False, default=str), encoding='utf-8')
+        out.append(dict(id=r['id'], end=r['end'], end_as_run=r['end_as_run']))
+    summary = folder / 'summary.json'
+    if summary.exists():
+        s = json.loads(summary.read_text(encoding='utf-8'))
+        ends = {o['id']: o for o in out}
+        for c in s['conversations']:
+            if c['id'] in ends:
+                c.setdefault('rules_as_run', c['rules'])
+                c.setdefault('outcome_as_run', c['outcome'])
+                c['rules'], c['outcome'] = ends[c['id']]['end']['rules'], ends[c['id']]['end']['outcome']
+        summary.write_text(json.dumps(s, indent=1, ensure_ascii=False, default=str), encoding='utf-8')
+    return out
+
+
 def main(argv=None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv and argv[0] == 'remark':
+        for o in remark(Path(argv[1])):
+            print(o['id'], o['end']['outcome'], o['end']['rules'], 'errors', o['end']['errors'])
+        return 0
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--inference', type=Path, required=True, help='inference JSON for the route')
     ap.add_argument('--cap', type=Decimal, default=Decimal('6.00'), help='total USD this run may spend')
