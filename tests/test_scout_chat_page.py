@@ -146,6 +146,21 @@ class ThreadTests(unittest.TestCase):
             self.assertIn(part, got['text'])
         self.assertNotIn('As read at', got['text'])
 
+    def test_the_buyers_link_is_its_own_group_drawn_like_a_current_card(self):
+        # #658: the conversation sends the buyer's link with the state buyer_link: its own group and label, not an option.
+        got = draw(state(buyer(1, 'is this a good deal? https://other.example/p'),
+                         scout(1, 'options', offers=['o1', 'o2', 'o3']),
+                         offers=dict(o1=record(1), o2=record(2, 'buyer_link', tier='buyer_listing', shop='Other Seller',
+                                                             outside_directory=True),
+                                     o3=record(3, 'buyer_link', tier='rejected', shop='Third Seller',
+                                               outside_directory=True))),
+                   "print({text:$('conv').textContent,old:$('conv').find('old').length,cards:$('conv').find('card').length})")
+        for part in ('Best matches', 'Your link: a seller TechScout has not reviewed', 'Not a recommendation.',
+                     'Your link: checked and excluded', 'Seller not reviewed by TechScout', 'Open at Other Seller'):
+            self.assertIn(part, got['text'])
+        self.assertEqual((got['cards'], got['old']), (3, 0))
+        self.assertNotIn('Not this one', got['text'])
+
     def test_cards_have_no_like_reject_or_choose_buttons(self):
         got = draw(state(buyer(1, 'x'), scout(1, 'options', offers=['o1']), offers=dict(o1=record(1))),
                    "print($('conv').all(x=>x.tag==='button').length)")

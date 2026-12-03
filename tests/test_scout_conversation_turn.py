@@ -284,7 +284,7 @@ class LaterMessageTests(unittest.TestCase):
                           shelf=shelf)
         out = t.prepare(self.conv(), dict(n=2, text="I'll take the first", action=None)).run(lambda e: None, lambda: False)
         self.assertEqual(out['brief']['chosen'], 'o1')
-        self.assertIn('https://shop.example/products/p1', out['messages'][0]['text'])
+        self.assertIn('https://shop.example/products/p1', out['messages'][0]['card']['url'])
         self.assertIn('before delivery and VAT', out['messages'][0]['text'])
         self.assertIn('USD 105', out['messages'][0]['text'])   # the price re-read in this turn
         self.assertNotIn('110', out['messages'][0]['text'])    # an earlier price is never restated as current
@@ -701,6 +701,132 @@ class AgentConversationTests(unittest.TestCase):
                          'https://alpha.example/products/sony-ch520')
         self.assertEqual([o.url for o in result.offers], [])
         self.assertTrue(any('rejected earlier' in w for w in result.warnings))
+
+
+class BuyerLinkTests(unittest.TestCase):
+    """#658 (Hasan's chat page, gap 1): the conversation passed only best and alternative offers on, so the buyer's own
+    link never reached the page. Per the buyer contract it is shown apart, labelled as the buyer's link from a seller
+    TechScout has not reviewed, never an option and never a pick; when it was excluded or could not be read, the reply
+    says why, in the buyer's language."""
+    LINK = 'https://other.example/products/sony-ch520'
+    TEXT = f'Is this a good deal? {LINK}'
+
+    def listing(self, tier='buyer_listing', **kw):
+        return dict(offer(9, 'Sony WH-CH520', kw.pop('price', '39.00'), shop='Other Seller'), url=self.LINK, tier=tier,
+                    outside_directory=True, complete=False, **kw)
+
+    def first(self, *offers_, reader=None, **result):
+        t, runner = turns(reader or answer('need', [ch('exact_model', 'set', 'Sony WH-CH520', value_text='Sony WH-CH520')]),
+                          runner=FakeRunner(Result(offers=list(offers_), **result)))
+        p = t.prepare(conversation(), dict(n=1, text=self.TEXT, action=None))
+        return t, runner, p.run(lambda e: None, lambda: False)
+
+    def test_the_buyers_listing_is_shown_apart_and_never_an_option_or_a_pick(self):
+        from app.scout.conversation_turn import BUYER_LINK, newest_list, suitable
+        _, _, out = self.first(offer(1, 'Sony WH-CH520', '42.00'), self.listing())
+        msg = out['messages'][0]
+        self.assertEqual((msg['kind'], msg['offers']), ('options', ['o1', 'o2']))
+        self.assertEqual((out['offers']['o2']['state'], out['offers']['o2']['offer']['tier']), (BUYER_LINK, 'buyer_listing'))
+        b = Brief.from_dict(out['brief'])
+        self.assertFalse(suitable(b, 'o2', out['offers']['o2']))
+        conv = dict(conversation(b, out['offers']), messages=[dict(msg, turn=1, role='scout')])
+        self.assertEqual(newest_list(conv, 2), ['o1'])   # "the first" and "the second" are the options only
+
+    def test_choosing_the_buyers_link_is_never_confirmed_as_a_pick(self):
+        from app.scout.conversation_turn import REPLIES
+        t, _, out = self.first(offer(1, 'Sony WH-CH520', '42.00'), self.listing())
+        conv = dict(conversation(Brief.from_dict(out['brief']), out['offers']), messages=out['messages'])
+        reads = len(t.shelf.reads())
+        p = t.prepare(conv, dict(n=2, text=None, action=dict(type='choose', offer='o2')))
+        later = p.run(lambda e: None, lambda: False)
+        self.assertEqual(later['messages'][0]['text'], REPLIES['choose_link']['en'])
+        self.assertIsNone(later['brief']['chosen'])
+        self.assertNotIn('card', later['messages'][0])
+        self.assertEqual(len(t.shelf.reads()), reads)   # nothing is re-read from an unreviewed seller
+
+    def test_an_excluded_link_is_shown_with_why_in_the_buyers_language(self):
+        from app.scout.conversation_turn import LINK_EXCLUDED, LINK_REASON
+        over = self.listing('rejected', price='150.00', downgrades=['over the stated maximum of USD 100'])
+        _, _, out = self.first(offer(1, 'Sony WH-CH520', '42.00'), over)
+        msg = out['messages'][0]
+        self.assertEqual(msg['offers'], ['o1', 'o2'])
+        self.assertIn(LINK_EXCLUDED['en'].format(shop='Other Seller', reason=LINK_REASON['over_max']['en']), msg['text'])
+        for lang in ('ar', 'arabizi'):
+            b = headphones_under_130()
+            b.language = lang
+            t, _ = turns(answer('need', [ch('use', 'add', 'gym', value_text='gym')], language=lang),
+                         runner=FakeRunner(Result(offers=[offer(4, 'JBL Live 670NC', '99.00'), over])))
+            later = t.prepare(conversation(b, THREE, EARLIER), dict(n=2, text=f'w hayda? {self.LINK}', action=None))
+            text = later.run(lambda e: None, lambda: False)['messages'][0]['text']
+            self.assertIn(LINK_EXCLUDED[lang].format(shop='Other Seller', reason=LINK_REASON['over_max'][lang]), text)
+
+    def test_the_multi_step_run_shows_the_link_apart_too(self):
+        from app.scout.conversation_turn import BUYER_LINK
+        over = self.listing('rejected', price='150.00', downgrades=['over the stated maximum of USD 100'])
+        t, _ = turns(answer('need', [ch('use', 'add', 'gym', value_text='gym')]), mode='hybrid',
+                     runner=FakeRunner(Result(offers=[offer(4, 'JBL Live 670NC', '99.00'), over])))
+        p = t.prepare(conversation(headphones_under_130(), THREE, EARLIER),
+                      dict(n=2, text=f'for the gym, and this one? {self.LINK}', action=None))
+        self.assertEqual(p.plan.kind, 'run')
+        out = p.run(lambda e: None, lambda: False)
+        msg = out['messages'][0]
+        link = next(k for k, e in out['offers'].items() if e['offer'].get('url') == self.LINK)
+        self.assertEqual((msg['offers'][-1], out['offers'][link]['state']), (link, BUYER_LINK))
+        self.assertIn('I read your link (Other Seller), but it is not one of the options', msg['text'])
+
+    def test_a_link_that_could_not_be_read_is_said_once(self):
+        from app.scout.language import t as words
+        row = dict(url='https://instagram.com/p/x', host='instagram.com', outside_directory=True, status='login',
+                   obs=None, error=None)
+        line = words('link_login', 'en', host='instagram.com')
+        _, _, out = self.first(offer(1, 'Sony WH-CH520', '42.00'), buyer_links=[row])
+        self.assertEqual(out['messages'][0]['text'].count(line), 1)
+        _, _, out = self.first(offer(1, 'Sony WH-CH520', '42.00'), buyer_links=[row], message=f'Checked.\n{line}')
+        self.assertEqual(out['messages'][0]['text'].count(line), 1)   # the search said it already: not twice
+
+    def test_a_link_in_a_later_message_is_read_by_that_search(self):
+        t, runner = turns(answer('need', [ch('use', 'add', 'gym', value_text='gym')]))
+        t.prepare(conversation(headphones_under_130(), THREE, EARLIER),
+                  dict(n=2, text=f'for the gym, like this one {self.LINK}', action=None)).run(lambda e: None,
+                                                                                              lambda: False)
+        self.assertIn(self.LINK, runner.requests[0]['text'].split('\n'))
+        self.assertEqual(runner.requests[0]['brief']['max_usd'], '130')
+
+
+class HumanTimeTests(unittest.TestCase):
+    """#658 (Hasan's go/no-go): replies showed "checked 2026-12-03T11:50:40Z". The buyer reads Beirut time, with the
+    day only when it is not today; the data keeps UTC."""
+
+    def test_beirut_time_today_and_another_day(self):
+        from app.scout.conversation_words import beirut, clock_text
+        now = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+        self.assertEqual(clock_text('2026-12-03T11:50:40Z', 'en', now), '13:50')        # winter: UTC+2
+        self.assertEqual(clock_text('2026-12-02T21:30:00Z', 'en', now), '2 Dec, 23:30')
+        self.assertEqual(clock_text('2026-12-02T21:30:00Z', 'ar', now), '2 كانون الأول، 23:30')
+        self.assertEqual(clock_text('2026-12-02T21:30:00Z', 'arabizi', now), '2 Dec, 23:30')
+        self.assertEqual(clock_text('2026-12-03T22:10:00Z', 'en', now), '4 Dec, 00:10')  # tomorrow in Beirut
+        self.assertEqual(clock_text('not a time', 'en', now), '')
+        summer = datetime(2026, 7, 1, 9, 0, tzinfo=timezone.utc)
+        self.assertEqual(clock_text(summer, 'en', summer), '12:00')                       # summer: UTC+3
+        self.assertEqual(beirut(summer).utcoffset().total_seconds(), 3 * 3600)
+
+    def test_the_rule_without_a_tz_database_matches_lebanons_clock_changes(self):
+        from unittest import mock
+        from app.scout import conversation_words as W
+        with mock.patch.dict('sys.modules', {'zoneinfo': None}):
+            for when, hours in ((datetime(2026, 3, 28, 21, 59, tzinfo=timezone.utc), 2),   # Sun 29 Mar 2026, 00:00
+                                (datetime(2026, 3, 28, 22, 0, tzinfo=timezone.utc), 3),
+                                (datetime(2026, 10, 24, 20, 59, tzinfo=timezone.utc), 3),  # Sun 25 Oct 2026, 00:00
+                                (datetime(2026, 10, 24, 21, 0, tzinfo=timezone.utc), 2)):
+                self.assertEqual(W.beirut(when).utcoffset().total_seconds(), hours * 3600, when)
+
+    def test_no_code_reply_template_carries_a_raw_time(self):
+        from app.scout import conversation_answer as ca
+        from app.scout.conversation_turn import REPLIES
+        for table in (REPLIES, dict(head=ca.HEAD, cards=ca.HEAD_CARDS)):
+            for key, words in table.items():
+                for lang, text in words.items():
+                    self.assertNotIn('{read_at}' if table is REPLIES else '({read_at})', text, (key, lang))
 
 
 if __name__ == '__main__':

@@ -14,9 +14,61 @@ Nothing here calls a model, a shop or a database.
 """
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 import re
 import unicodedata
+
+# -------------------------------------------------------------------------------------------------- times
+
+# Buyer-facing times are Beirut time (#658, Hasan's go/no-go: replies showed "checked 2026-12-03T11:50:40Z"). The data
+# keeps UTC (``read_at``); only the words the buyer reads change.
+MONTHS = {
+    'en': ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'),
+    'ar': ('كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني',
+           'كانون الأول'),
+}
+MONTHS['arabizi'] = MONTHS['en']
+
+
+def _last_sunday(year: int, month: int) -> datetime:
+    day = datetime(year, month + 1, 1) - timedelta(days=1) if month < 12 else datetime(year, 12, 31)
+    return day - timedelta(days=(day.weekday() + 1) % 7)
+
+
+def beirut(t: datetime) -> datetime:
+    """A time in Beirut: the tz database when this machine has it, else Lebanon's rule (UTC+3 from the last Sunday of
+    March to the last Sunday of October, at midnight local time; UTC+2 otherwise)."""
+    t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return t.astimezone(ZoneInfo('Asia/Beirut'))
+    except Exception:  # noqa: BLE001 - no tz database (a slim image or Windows without tzdata)
+        pass
+    u = t.astimezone(timezone.utc).replace(tzinfo=None)
+    start = _last_sunday(u.year, 3) - timedelta(hours=2)    # 00:00 at UTC+2
+    end = _last_sunday(u.year, 10) - timedelta(hours=3)     # 00:00 at UTC+3
+    hours = 3 if start <= u < end else 2
+    return t.astimezone(timezone(timedelta(hours=hours)))
+
+
+def clock_text(when, lang: str = 'en', now: datetime | None = None) -> str:
+    """A time for the buyer: "13:50" in Beirut, with the day ("2 Dec, 13:50") only when it is not today there. ``when``
+    is a datetime or ISO text ('2026-12-03T11:50:40Z'); '' when it cannot be read."""
+    if isinstance(when, str):
+        try:
+            when = datetime.fromisoformat(when.strip().replace('Z', '+00:00'))
+        except ValueError:
+            return ''
+    if not isinstance(when, datetime):
+        return ''
+    local = beirut(when)
+    today = beirut(now or datetime.now(timezone.utc)).date()
+    clock = f'{local:%H:%M}'
+    if local.date() == today:
+        return clock
+    month = MONTHS.get(lang, MONTHS['en'])[local.month - 1]
+    return f'{local.day} {month}، {clock}' if lang == 'ar' else f'{local.day} {month}, {clock}'
 
 # -------------------------------------------------------------------------------------------------- normalising
 

@@ -186,7 +186,8 @@ class RunTests(unittest.TestCase):
                 self.assertIn(4, leads)          # the spare card is a lead of the run
                 self.assertNotIn(1, leads)       # the rejected one is not
                 q, *_ = prepare(step, text, mode='steps', conversation_=with_spare())
-                self.assertEqual((q.lane, q.plan.kind), ('quick', 'refine'))
+                # steps re-checks the spare offer in code first; one card left searches for more (#658)
+                self.assertEqual((q.lane, q.plan.kind, q.plan.keep), ('search', 'run', ['o4']))
 
     def test_a_new_need_that_is_not_a_plain_search(self):
         for lang, text, use in (('en', 'actually they are for my son, for his online classes', 'online classes'),

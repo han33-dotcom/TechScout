@@ -413,9 +413,7 @@ class TurnTests(unittest.TestCase):
         self.assertIn('Ordered by your wishes (lighter), from the shop pages read just now:\n'
                       '3. Samsung Galaxy Buds3 at Alpha Shop: weight 5.4 g, as the shop page states\n'
                       '1. Sony WH-CH720N at Alpha Shop: weight not stated', msg['text'])
-        lines = msg['text'].split('\n')
-        self.assertLess(lines.index(next(x for x in lines if x.startswith('3. Samsung') and 'USD' in x)),
-                        lines.index(next(x for x in lines if x.startswith('1. Sony') and 'USD' in x)))
+        self.assertNotIn('USD', msg['text'])   # #658: the cards, in this order, carry the prices read now
         self.assertEqual([e['id'] for e in events if e['type'] == 'offer'], ['o3', 'o1'])
         self.assertEqual(runner.requests, [])   # no search
 

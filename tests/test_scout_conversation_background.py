@@ -320,7 +320,7 @@ class TurnTests(unittest.TestCase):
         out = p.run(lambda e: None, lambda: False)
         msg = out['messages'][0]
         self.assertEqual(msg['offers'], ['o3'])   # the two over $800 are left out by the answer
-        self.assertIn('USD 620', msg['text'])     # the price read in this turn
+        self.assertEqual(out['offers']['o3']['offer']['price'][:3], '620')   # the price read in this turn
         self.assertNotIn('640', msg['text'])
         self.assertEqual(out['offers']['o3']['state'], 'current')
         self.assertEqual({out['offers'][k]['state'] for k in ('o1', 'o2')}, {'unchecked'})

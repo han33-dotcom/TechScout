@@ -472,7 +472,7 @@ function stamp(m){return m.read_at||m.at}
 function older(rec,m){const a=Date.parse(rec.read_at),b=Date.parse(stamp(m));return !(b-a<120000)}
 // The final card of a confirmed choice holds only what was read in that turn, so it wins over the stored offer.
 function picked(id,m){const c=m.card;if(!c||c.offer!==id)return null;const x={};for(const k of ['title','shop','price','currency','condition','url','in_stock'])if(k in c)x[k]=c[k];return x}
-function offerCard(id,rec,m,w,newest){const pick=picked(id,m),current=newest&&rec.state==='current',o=pick?{...rec.offer,...pick}:(m.cards||{})[id]||rec.offer||{},n=rec.number,name=(o.shop||'')+', '+(o.title||'');
+function offerCard(id,rec,m,w,newest){const pick=picked(id,m),current=newest&&(rec.state==='current'||rec.state==='buyer_link'),o=pick?{...rec.offer,...pick}:(m.cards||{})[id]||rec.offer||{},n=rec.number,name=(o.shop||'')+', '+(o.title||'');
  const slim=text=>{const c=el('article','card slim'),i=el('div','info');if(n)i.appendChild(el('span','num',n));i.appendChild(el('bdi','',name));i.appendChild(document.createTextNode(' · '));i.appendChild(text);c.appendChild(i);return c};
  if(rec.state==='rejected'){const c=slim(el('span','',w.rejected));if(newest&&writable()){const b=button('textbtn',w.undo,()=>act({type:'undo_reject',offer:id}),'back-'+id);b.setAttribute('aria-label',w.undo+': '+name);b.disabled=working();c.appendChild(b)}return c}
  if(!pick&&(rec.state==='unchecked'||rec.state==='unavailable')){const why=(rec.recheck||{}).outcome;return slim(el('span','caution',w.recheck[why]||(rec.state==='unchecked'?w.unchecked:w.gone)))}
