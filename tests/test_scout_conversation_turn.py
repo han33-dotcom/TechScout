@@ -288,6 +288,105 @@ class LaterMessageTests(unittest.TestCase):
         self.assertNotIn('110', out['messages'][0]['text'])    # an earlier price is never restated as current
         self.assertEqual(runner.requests, [])
 
+    def newest_ten_eleven(self):
+        offers = dict(THREE)
+        for oid in offers:
+            offers[oid] = dict(offers[oid], state='earlier')
+        newest = shown(*[offer(i, 'x', '1') for i in range(1, 10)], offer(10, 'HP Victus 15', '100.00'),
+                       offer(11, 'HP OmniBook 7', '105.00'))
+        offers.update(o10=newest['o10'], o11=newest['o11'])
+        messages = EARLIER + [dict(turn=2, role='buyer', text='skip Lenovo'),
+                              dict(turn=2, role='scout', kind='options', text='HP OmniBook first, then Victus.',
+                                   offers=['o10', 'o11'])]
+        shelf = default_shelf().put(10, 'HP Victus 15', '100.00').put(11, 'HP OmniBook 7', '105.00')
+        return dict(self.conv(), offers=offers, messages=messages), shelf
+
+    def test_an_ordinal_that_disagrees_with_the_readers_card_is_asked_never_overridden(self):
+        """#592, V1 turn 5 of the live development run: on a list numbered 10, 11, 12, "The first one it is" was read
+        as card 11, the one the model's summary named first. Review of #592 (findings 1-4): code never rewrites the
+        reader's card; when code's ordinal disagrees, Scout asks which option the buyer means."""
+        conv, shelf = self.newest_ten_eleven()
+        t, runner = turns(answer('choose', [ch('chosen', 'set', 'The first one it is', offer='o11')], references=['o11']),
+                          shelf=shelf)
+        p = t.prepare(conv, dict(n=3, text='The first one it is', action=None))
+        out = p.run(lambda e: None, lambda: False)
+        self.assertEqual((p.plan.kind, out['brief']['chosen']), ('ask', None))
+        self.assertEqual(out['messages'][0]['text'], QUESTIONS['reference']['en'])
+        self.assertEqual(shelf.reads(), [])   # nothing chosen, nothing re-read
+        # The reader named no card: code's ordinal fills it (the newest list's first card).
+        t, _ = turns(answer('choose', [], references=[]), shelf=shelf)
+        out = t.prepare(conv, dict(n=3, text='The first one it is', action=None)).run(lambda e: None, lambda: False)
+        self.assertEqual(out['brief']['chosen'], 'o10')
+        # The reader and code agree: the reading stands.
+        t, _ = turns(answer('feedback', [ch('rejected', 'add', 'وشيل التاني', offer='o11', scope='listing')],
+                            references=['o11']), shelf=shelf)
+        p = t.prepare(conv, dict(n=3, text='لا خلص، جديد وبس. وشيل التاني', action=None))
+        self.assertEqual(p.plan.brief.rejected, [dict(offer='o11', scope='listing')])
+        # They disagree on a rejection: nothing is rejected yet, and a stricter limit in the same message still applies.
+        t, _ = turns(answer('feedback', [ch('rejected', 'add', 'وشيل التاني', offer='o10', scope='listing'),
+                                         ch('max_usd', 'set', 'تحت ١٠٣', value_text='103')], references=['o10']),
+                     shelf=shelf)
+        p = t.prepare(conv, dict(n=3, text='وشيل التاني، تحت ١٠٣', action=None))
+        self.assertEqual((p.plan.kind, p.plan.brief.rejected, p.plan.brief.max_usd), ('ask', [], '103'))
+
+    def test_words_that_only_look_like_ordinals_never_move_the_readers_card(self):
+        """Review of #592, findings 1-4: "wa7ad tene" (another one), "marra tene" (again), the verb "last", "last
+        time", "at last", "second-hand", "first-hand" and "أول مرة" (the first time) were read as positions and moved
+        a choice, a like or a rejection to another card."""
+        from app.scout.conversation_reader import Reading, interpret
+        from app.scout.conversation import Change
+        from app.scout.conversation_turn import resolve_ordinals
+        newest = ['o10', 'o11', 'o12']
+        offers = [dict(id=o, number=int(o[1:]), title=t, price_usd='100', condition='new')
+                  for o, t in zip(newest, ('Lenovo IdeaPad 5', 'HP Victus 15', 'Asus Vivobook 16'))]
+        cases = [
+            ('ma 7abbet l Lenovo, farjine wa7ad tene', 'feedback', ['o10'],
+             [Change('rejected', 'add', {'offer': 'o10', 'scope': 'listing'}, 'ma 7abbet l Lenovo')]),
+            ('l Asus 7elo, bas farjine yeh tene marra', 'feedback', ['o12'], [Change('liked', 'add', 'o12', 'l Asus 7elo')]),
+            ('How long does the battery last on the Lenovo?', 'ask_offers', ['o10'], []),
+            ("I don't want the Lenovo, last time I bought from that shop it was fake", 'feedback', ['o10'],
+             [Change('rejected', 'add', {'offer': 'o10', 'scope': 'listing'}, "I don't want the Lenovo")]),
+            ('I will take the Lenovo, at last a good price', 'choose', ['o10'],
+             [Change('chosen', 'set', 'o10', 'I will take the Lenovo')]),
+            ('Is a second-hand Lenovo cheaper?', 'ask_offers', ['o10'], []),
+            ('I will take the Asus, I want it first-hand', 'choose', ['o12'],
+             [Change('chosen', 'set', 'o12', 'I will take the Asus')]),
+            ('أول مرة بشتري لابتوب، اللينوفو منيح؟', 'ask_offers', ['o10'], []),
+        ]
+        for text, intent, refs, changes in cases:
+            with self.subTest(text=text):
+                r = Reading(intent, refs, None, 'en', changes, False, 'completed')
+                self.assertIs(resolve_ordinals(r, text, newest), r)
+                tr = interpret(headphones_under_130(), 3, text, offers, resolve_ordinals(r, text, newest))
+                self.assertEqual(tr.references, refs)
+        # A real ordinal that names another card than the reader's ("the first one I saw" with the Sony liked) is
+        # asked, never applied to either card.
+        r = Reading('feedback', ['o12'], None, 'en', [Change('liked', 'add', 'o12', 'I like the Asus')], False,
+                    'completed')
+        asked = resolve_ordinals(r, 'I like the Asus more than the first one I saw', newest)
+        self.assertEqual((asked.intent, asked.question, asked.references, asked.changes), ('unclear', 'reference', [], []))
+
+    def test_ordinal_words_in_three_languages(self):
+        from app.scout.conversation_reader import Reading
+        from app.scout.conversation_turn import ordinal_positions, resolve_ordinals
+        for text, want in (('On second thought $800 is the ceiling', []), ('بدي واحد تاني', []), ('eza fi shi tani', []),
+                           ('farjine wa7ad tene', []), ('tene marra', []), ('battery last', []), ('last year model', []),
+                           ('second hand ok?', []), ('أول مرة', []), ('akher shi', []),
+                           ('Compare the first two', [1, 2]), ('l awwal ma badde yeh', [1]), ('الأولى حلوة بس بدي أرخص', [1]),
+                           ('ma 3ajabne l tene', [2]), ('shil el tani', [2]), ('وشيل التاني', [2]), ('the last one', [-1]),
+                           ('el akher', [-1]), ('الأخير', [-1]), ('the third', [3])):
+            with self.subTest(text=text):
+                self.assertEqual(ordinal_positions(text), want)
+        r = Reading('choose', ['o3'], None, 'en', [], False, 'completed')
+        self.assertIs(resolve_ordinals(r, 'the third one', ['o1', 'o2']), r)      # no third card: kept
+        self.assertIs(resolve_ordinals(r, 'the Samsung', ['o1', 'o2']), r)        # no ordinal: kept
+        self.assertEqual(resolve_ordinals(r, 'the last one', ['o1', 'o3']).references, ['o3'])   # agree: kept
+        self.assertEqual(resolve_ordinals(r, 'the last one', ['o1', 'o2']).intent, 'unclear')     # disagree: asked
+        both = Reading('ask_offers', [], None, 'en', [], False, 'completed')
+        self.assertEqual(resolve_ordinals(both, 'Compare the first two', ['o4', 'o5', 'o6']).references, ['o4', 'o5'])
+        need = Reading('need', [], None, 'en', [], False, 'completed')
+        self.assertIs(resolve_ordinals(need, 'first, a bigger screen', ['o4']), need)   # names no card: kept
+
     def test_thanks_gets_a_fixed_reply(self):
         t, runner = turns(answer('acknowledge'))
         out = t.prepare(self.conv(), dict(n=2, text='thanks!', action=None)).run(lambda e: None, lambda: False)
@@ -485,6 +584,47 @@ class AllowanceTests(unittest.TestCase):
         capped.seconds = 12                                          # the agent sets the hold time on the ledger budget
         self.assertEqual((inner.seconds, inner.held), (12, [Decimal('0.30'), Decimal('0.20')]))
         self.assertIsNone(CappedBudget(None, Decimal('1')).reserve_spend(None))
+
+    def test_a_settled_call_holds_its_real_cost_not_its_worst_case(self):
+        """#592, V1 turn 3 of the live development run: a later search with about $0.95 left was cut after a few calls
+        whose worst cases (about $0.24 each) filled the allowance, while they had really cost about $0.03 each."""
+        from app.scout.conversation_turn import CappedBudget
+
+        class Hold:
+            def __init__(self, log):
+                self.log = log
+
+            def commit(self, actual):
+                self.log.append(('commit', actual))
+
+            def release(self):
+                self.log.append(('release',))
+
+        class Ledger:
+            def __init__(self):
+                self.log = []
+
+            def reserve_spend(self, amount):
+                return Hold(self.log)
+        inner = Ledger()
+        capped = CappedBudget(inner, Decimal('0.95'))
+        for _ in range(10):   # ten calls, each reserving $0.24 and costing $0.03: all fit, $0.30 really spent
+            hold = capped.reserve_spend(Decimal('0.24'))
+            self.assertIsNotNone(hold)
+            hold.commit(Decimal('0.03'))
+        self.assertEqual(capped._held, Decimal('0.30'))
+        self.assertEqual(inner.log[0], ('commit', Decimal('0.03')))   # the ledger still settles every call itself
+        # An unknown cost keeps the whole worst case; an unsent call holds nothing; the cap still refuses.
+        capped.reserve_spend(Decimal('0.24')).commit(None)
+        capped.reserve_spend(Decimal('0.24')).release()
+        self.assertEqual(capped._held, Decimal('0.54'))
+        three = [capped.reserve_spend(Decimal('0.24')) for _ in range(2)]
+        self.assertIsNotNone(three[0])
+        self.assertIsNone(three[1])                                     # 0.54 + 0.24 + 0.24 would pass 0.95
+        # A cost above the worst case (a provider fault) is not believed: the worst case stays held.
+        held = capped._held
+        three[0].commit(Decimal('5'))
+        self.assertEqual(capped._held, held)
 
     def test_the_runner_gets_a_capped_budget_and_the_reader_cost_is_reported(self):
         made = []
