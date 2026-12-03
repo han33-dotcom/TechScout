@@ -84,6 +84,7 @@ class ConnectedTests(unittest.TestCase):
         self.assertEqual(self.providers, [])   # both searches ran
 
     def test_a_raise_is_asked_and_a_yes_tap_applies_it(self):
+        # A hedged raise ("maybe") is asked; a clear one applies at once with an Undo (#585, clear-applies).
         self.reader.steps += [answer('need', [ch('subject', 'set', 'headphones', value_text='headphones'),
                                               ch('max_usd', 'set', 'under $30', value_text='30')]),
                               answer('need', [ch('max_usd', 'set', 'I can go to $60', value_text='60')])]
@@ -93,7 +94,7 @@ class ConnectedTests(unittest.TestCase):
         cid, key = r['conversation'], r['key']
         s = self.wait(cid, key)
         self.client.post(f'/api/conversations/{cid}/messages', headers={**SAME, KEY_HEADER: key},
-                         json=dict(client_id='c2', expects=s['version'], text='I can go to $60'))
+                         json=dict(client_id='c2', expects=s['version'], text='maybe I can go to $60'))
         s = self.wait(cid, key)
         question = s['messages'][-1]
         self.assertEqual((question['kind'], question['text']), ('question', 'Raise your maximum to $60?'))

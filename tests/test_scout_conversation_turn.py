@@ -210,9 +210,20 @@ class LaterMessageTests(unittest.TestCase):
     def conv(self, brief=None, offers=THREE):
         return conversation(brief or headphones_under_130(), offers, EARLIER)
 
-    def test_a_raise_is_asked_with_one_tap_and_yes_searches_with_the_new_maximum(self):
+    def test_a_clear_raise_applies_at_once_with_an_undo_and_searches(self):
+        # #585, clear-applies: the buyer's own clear words raise the maximum at once; the change carries its Undo.
         t, runner = turns(answer('need', [ch('max_usd', 'set', 'I can go to $200', value_text='200')]))
         p = t.prepare(self.conv(), dict(n=2, text='I can go to $200', action=None))
+        self.assertEqual((p.lane, p.plan.brief.max_usd), ('search', '200'))
+        out = p.run(lambda e: None, lambda: False)
+        self.assertEqual(runner.requests[0]['brief']['max_usd'], '200')
+        recs = [c for m in out['messages'] for c in m.get('changes') or []]
+        self.assertEqual([(c['field'], c['before'], c['after'], c['undo']['type']) for c in recs],
+                         [('max_usd', '130', '200', 'undo')])
+
+    def test_a_hedged_raise_is_asked_with_one_tap_and_yes_searches_with_the_new_maximum(self):
+        t, runner = turns(answer('need', [ch('max_usd', 'set', 'I can go to $200', value_text='200')]))
+        p = t.prepare(self.conv(), dict(n=2, text='maybe I can go to $200', action=None))
         out = p.run(lambda e: None, lambda: False)
         msg = out['messages'][0]
         self.assertEqual((p.lane, msg['kind'], msg['text']), ('quick', 'question', 'Raise your maximum to $200?'))

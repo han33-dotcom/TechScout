@@ -78,8 +78,8 @@ class RoutingTests(unittest.TestCase):
         b.max_usd, b.sources['max_usd'] = '50', dict(turn=1, quote='under $50')
         conv['brief'] = b.to_dict()
         raise_max = answer('feedback', [ch('max_usd', 'set', 'I can go to $900', value_text='900')])
-        p, *_ = steps_turn(conv, raise_max, [], 'I can go to $900')
-        self.assertEqual((p.lane, p.plan.kind), ('quick', 'ask'))   # a loosening: code's one-tap question
+        p, *_ = steps_turn(conv, raise_max, [], 'maybe I can go to $900')
+        self.assertEqual((p.lane, p.plan.kind), ('quick', 'ask'))   # a hedged loosening: code's one-tap question
 
 
 class CompareWithoutSearchTests(unittest.TestCase):

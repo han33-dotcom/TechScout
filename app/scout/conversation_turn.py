@@ -760,7 +760,8 @@ class ScoutTurns:
         # Section 1 row 6: a rejection, a sort or a stricter limit ("make it $960 instead", read as a need) refines
         # the cards already checked; a new product, model, use, need or wish searches.
         if intent in ('feedback', 'reply', 'need') and out.applied and not any(
-                c.field in ('subject', 'exact_model', 'use', 'requirements', 'preferences') for c in out.applied):
+                c.field in ('subject', 'exact_model', 'use', 'requirements', 'preferences') for c in out.applied) \
+                and not cu.loosens(before, b):   # a looser list (a clear raise, used, an offer back) searches again
             return self._refine_or_search(conversation, b, n, text, reading)
         if out.answered == 'no':
             return Plan(QUICK, 'reply', b, n, reply=REPLIES['noted'][lang], reading=reading)

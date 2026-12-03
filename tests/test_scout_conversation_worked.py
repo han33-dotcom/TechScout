@@ -386,15 +386,15 @@ class ArabiziTests(WorkedCase):
         self.assertEqual((b['max_usd'], b['condition']), ('600', 'new_only'))
         self.assertEqual(current(s), [])
 
-        # 5. "eh 3ade iza mosta3mal": used items open only with a tap (revision row 13).
+        # 5. "eh 3ade iza mosta3mal": a clear acceptance opens used items at once, with an Undo (#585, clear-applies;
+        #    it was asked with one tap under revision row 13).
         self.read(answer('need', [ch('condition', 'set', 'eh 3ade iza mosta3mal', value_text='used_ok')],
                          language='arabizi'))
-        s = chat.say('eh 3ade iza mosta3mal')
-        q = last(s)
-        self.assertEqual((q['kind'], q['text']), ('question', QUESTIONS['used']['arabizi']))
-        self.assertEqual(chat.brief()['condition'], 'new_only')
         self.search(15)
-        s = chat.tap(q['quick_replies'][0]['action'])   # Eh
+        s = chat.say('eh 3ade iza mosta3mal')
+        self.assertTrue(any(c['field'] == 'condition' and c['after'] == 'used_ok' and c['undo']
+                            for m in s['messages'] for c in m.get('changes') or []))
+        self.assertNotEqual(last(s)['kind'], 'question')
         b = chat.brief()
         self.assertEqual((b['condition'], b['max_usd'], b['rejected']), ('used_ok', '600',
                                                                          [dict(offer='o2', scope='listing')]))
@@ -409,14 +409,13 @@ class ArabiziTests(WorkedCase):
         self.assertEqual(chat.brief()['condition'], 'new_only')
         self.assertEqual(current(s), [])
 
-        # 7. "fiyyi etla3 la 690$": a raise is asked with one tap; Eh applies it; o2 stays out; Slim 13 not called new.
+        # 7. "fiyyi etla3 la 690$": a clear raise applies at once with an Undo (#585, clear-applies); o2 stays out;
+        #    Slim 13 not called new.
         self.read(answer('need', [ch('max_usd', 'set', 'etla3 la 690$', value_text='690')], language='arabizi'))
-        s = chat.say('fiyyi etla3 la 690$')
-        q = last(s)
-        self.assertEqual(q['text'], QUESTIONS['raise_max']['arabizi'].format(amount='690'))
-        self.assertEqual(chat.brief()['max_usd'], '600')
         self.search(14, 13, 12)
-        s = chat.tap(q['quick_replies'][0]['action'])
+        s = chat.say('fiyyi etla3 la 690$')
+        self.assertTrue(any(c['field'] == 'max_usd' and (c['before'], c['after']) == ('600', '690') and c['undo']
+                            for m in s['messages'] for c in m.get('changes') or []))
         b = chat.brief()
         self.assertEqual((b['max_usd'], b['condition'], b['rejected']), ('690', 'new_only',
                                                                          [dict(offer='o2', scope='listing')]))

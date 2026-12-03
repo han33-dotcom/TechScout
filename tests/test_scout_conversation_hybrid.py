@@ -222,7 +222,7 @@ class UnchangedCodeRowTests(unittest.TestCase):
 
     def test_a_raise_is_codes_one_tap_question(self):
         step = answer('need', [ch('max_usd', 'set', 'بقدر وصل لـ 200', value_text='200')], language='ar')
-        self.same_in_all_modes(step, 'بقدر وصل لـ 200', ('quick', 'ask'))
+        self.same_in_all_modes(step, 'يمكن بقدر وصل لـ 200', ('quick', 'ask'))   # hedged: still asked (#585)
 
     def test_a_choice_is_rechecked_by_code(self):
         step = answer('choose', [ch('chosen', 'set', "I'll take the Sony", offer='o1')], references=['o1'])

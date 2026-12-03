@@ -284,7 +284,8 @@ def interpret(brief: Brief, turn: int, message: str, offers: list[dict], reading
     if reading.failed:
         out = Outcome(brief=copy.deepcopy(brief))
         return TurnReading(None, [], None, out, reading)
-    out = apply_turn(brief, turn, message, reading.changes, shown)
+    # A reading whose intent is unclear never loosens the list at once: every looser change is asked (#585).
+    out = apply_turn(brief, turn, message, reading.changes, shown, unclear=reading.intent == 'unclear')
     intent = reading.intent
     pending = brief.pending
     if out.answered or (pending is not None and pending.change is not None and pending.turn == turn - 1

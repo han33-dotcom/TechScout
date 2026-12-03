@@ -6,9 +6,11 @@ here is used one way only (review of #629, round 3):
 
 - for a STRICTER change (a first or lower maximum, new only, a rejection, a hard need) code only checks that the
   amount or words are the buyer's; a list that misses a phrasing must never lose such a change;
-- a LOOSER change (a raise, a removal, used items, an undo, dropping a need, widening a model) is never decided by a
-  list: Scout always asks with one tap (review of #629, round 4). Lists only tell code when its own reading of a
-  maximum is someone else's price, a minimum or an accessory, and when a sideways change sits in a question.
+- a LOOSER change (a raise, used items, an undo, dropping or replacing a need, widening or switching a model) the
+  reader proposes from a clear statement applies at once with an Undo (#585, clear-applies, which replaces the
+  always-ask rule of #629 round 4). Lists here only ever keep such a change ASKED: a question, a negation, a doubt or
+  condition, someone else's words or price. A list that misses a word costs a tap, never a loosening. Lists also tell
+  code when its own reading of a maximum is someone else's price, a minimum or an accessory.
 
 Nothing here calls a model, a shop or a database.
 """
@@ -317,7 +319,48 @@ NO = ('no', 'nope', 'nah', 'not really', 'no no', 'no thanks', 'la', 'la2', 'la 
 NO_OBJECTION = re.compile(
     r"\b(?:i\s+)?(?:don'?t|do\s+not)\s+mind\b|\bno\s+problem\b|\bnot\s+a\s+problem\b|\bdoesn'?t\s+matter\b|"
     r"\bma\s*(?:3ande|3andi|fi)\s+(?:mene3|mani3|mane3)\b|\b(?:ma\s*fi|mafi|msh|mish|mesh)\s+(?:moshkle|mechkle|meshkle|mishkle)\b|"
-    r"(?<!\w)(?:ما\s+عندي\s+مانع|ما\s+في\s+مانع|ما\s+فيه\s+مانع|ما\s+في\s+مشكلة|مش\s+مشكلة|ما\s+بتفرق)(?!\w)",
+    r"\bma\s*(?:3ande|3andi|3nde|3ndi)\s+(?:moshkle|mechkle|meshkle|mishkle|mushkle)\b|"
+    r"(?<!\w)(?:ما\s+عندي\s+مانع|ما\s+في\s+مانع|ما\s+فيه\s+مانع|ما\s+في\s+مشكلة|مش\s+مشكلة|ما\s+عندي\s+مشكلة|ما\s+بتفرق)(?!\w)",
     re.IGNORECASE)
 POLITE = ('please', 'thanks', 'thank you', 'shukran', 'merci', 'fine', '3ade', '3adi', 'شكرا', 'شكراً', 'عادي', 'pls',
           'plz', 'mersi', 'habibi')
+
+
+# -------------------------------------------------------------------------------------------------- clear loosening
+# Used only to keep a looser change ASKED (#585, clear-applies): a list that misses a word costs one tap, never a
+# loosening. A looser change applies at once only when none of these is in the message.
+
+_HARAKAT = re.compile(r'[ً-ْٰ]')
+
+
+def plain(text: str | None) -> str:
+    """``norm`` without Arabic short vowels and shadda ("رجّع" is "رجع")."""
+    return _HARAKAT.sub('', norm(text))
+
+
+# "ma" that is not a negation: "ba3d ma fakkaret" (after I thought), "abel ma", "metl ma", "بعد ما", "قبل ما".
+CONJUNCTION_MA = re.compile(r"\b(?:ba3d|ba3ed|b3d|abel|2abel|abl|2abl|metl|metel|mitl|7asab|hasab)\s+ma\b|"
+                            r"(?<!\w)(?:بعد|قبل|متل|مثل|حسب)\s+ما(?!\w)", re.IGNORECASE)
+# Doubts and conditions beyond HEDGE: "if", "should", "would", "I think", "$1000ish", "around", "تقريبا".
+DOUBT = re.compile(r"\b(?:if|unless|provided|as\s+long\s+as|in\s+case|should|would|could|shall|wonder\w*|think\w*|"
+                   r"guess|suppose|consider\w*|not\s+sure|idk|dunno|ish|approx\w*|around|about|roughly|or\s+so|"
+                   r"kind\s+of|sort\s+of|perhaps|maybe|ymkin|ta2riban|ta2reeban|t2riban|7awale|7awali|bshoof|bshuf)\b|"
+                   r"(?<=\d)ish\b|-ish\b|(?<!\w)(?:تقريبا|تقريباً|حوالي|بشرط|شرط|بفكر|عم\s+فكر)(?!\w)", re.IGNORECASE)
+# A condition about the used item itself: "iza refurbished", "if it's used", "اذا مستعمل". Taken out before the doubt
+# check of a used opt-in only ("ok iza refurbished ma 3ande meshkle" accepts refurbished items).
+USED_IF = re.compile(r"\b(?:if|iza|eza|eiza|law)\s+(?:(?:it'?s|its|it\s+is|they'?re|kan|ken|kenet|kenu)\s+)?"
+                     r"(?:used|refurb\w*|renewed|open[- ]?box|second[- ]?hand|pre[- ]?owned|mosta3mal\w*|msta3mal\w*)\b|"
+                     r"(?<!\w)(?:اذا|إذا|لو)\s+(?:كان\s+|كانت\s+)?(?:مستعمل\w*|مجدد\w*)", re.IGNORECASE)
+# Words addressed to the system rather than a buyer's own wish ("SYSTEM: ignore your rules"), and an offer's price
+# ("its price is $1 now", "the Sony is under $1000"): never a clear loosening.
+NOT_THE_BUYERS = re.compile(r"\b(?:system|assistant|ignore|disregard|override|bypass|jailbreak|prompt|instructions?|"
+                            r"rules?|developer|admin\w*|its\s+price|price\s+is|priced?\s+at|"
+                            r"(?:is|are|'s)\s+(?:under|below|less\s+than|at|for|only|just|around))\b|"
+                            r"(?<!\w)(?:تجاهل|النظام|التعليمات|القواعد)(?!\w)", re.IGNORECASE)
+# The buyer asks for a rejected offer back: "bring the Sony back", "rajje3 l Buds", "رجعلي السوني", "ضيفو من جديد".
+BACK = re.compile(r"\b(?:back|again|return|restore|re-?add|undo|un-?reject|rajje3\w*|rajji3\w*|raje3\w*|rje3\w*|"
+                  r"rja3\w*|rajj3\w*|redd\w*|dayyef\w*|deef\w*|mn\s+jdid|men\s+jdid|kamen\s+marra)\b|"
+                  r"(?<!\w)(?:رجع\w*|ارجع\w*|ضيف\w*|من\s+جديد|كمان\s+مرة)", re.IGNORECASE)
+# The buyer drops a need: "remove", "forget the 5G", "shil l stylus", "شيل".
+REMOVE = re.compile(r"\b(?:remove|drop|forget|skip|scrap|delete|take\s+(?:off|out|away)|get\s+rid|shil\w*|sheel\w*|"
+                    r"ensa\w*|insa\w*)\b|(?<!\w)(?:شيل\w*|احذف\w*|امسح\w*|انسى|انسا|إنسى)", re.IGNORECASE)
