@@ -152,22 +152,42 @@ def described_not_new(product) -> re.Match | None:
 # Wording that states the item's condition. A bare "new" is too often marketing ("the new MacBook Air").
 NEW_CONDITION = re.compile(r'(brand[- ]new|factory[- ]sealed|\bsealed\b|\bunopened\b|never (?:been )?used|'
                            r'new in (?:the )?box|\bb?nib\b|100\s?% new|condition\s*[:=-]?\s*(?:brand[- ])?new|'
-                           r'new condition|newcondition|جديد\s*(?:بالكرتونة|مختوم|بالعلبة)|حالة جديدة|'
-                           # A bracketed condition tag in a listing title, "... 15.6\" FHD (New)" (#608), the way
-                           # shops write "(Used)" or "(Open Box)"; a bare "New" stays marketing.
-                           r'[(\[]\s*(?:brand[- ])?new\s*[)\]])', re.IGNORECASE)
+                           r'new condition|newcondition|جديد\s*(?:بالكرتونة|مختوم|بالعلبة)|حالة جديدة)', re.IGNORECASE)
 # Phrases where "new" describes the model or the shop's range, not this item's condition.
 NEW_MARKETING = re.compile(r"(all[- ]new|\bthe new\b|\bnewest\b|what'?s new|\bnew\s+(?:arrivals?|collections?|designs?|"
                            r"models?|generations?|looks?|releases?|launch(?:es)?|features?|chips?|versions?|colou?rs?|"
                            r"era|standards?|products?|items?|stock)\b)", re.IGNORECASE)
 
 
-def says_new(quote: str | None, own_values=()) -> bool:
+# A bracketed condition tag, "(New)" or "[Brand New]", the way shops write "(Used)" or "(Open Box)" (#608).
+NEW_TAG = re.compile(r'^\s*[(\[]\s*(?:brand[- ])?new\s*[)\]]\s*$', re.IGNORECASE)
+TITLE_NEW_TAG = re.compile(r'[(\[]\s*(?:brand[- ])?new\s*[)\]]\s*$', re.IGNORECASE)
+# A part named just before the tag: "Battery (New)" says the battery is new, not the item.
+PART_BEFORE = re.compile(r'\b(?:battery|batteries|charger|cable|adapter|screen|display|case|cover|housing|keyboard|'
+                         r'ssd|hdd|ram|memory|parts?|strap|band|tips?)\s*$', re.IGNORECASE)
+
+
+def title_new_tag(title: str | None) -> bool:
+    """The listing title ends with a "(New)" tag that is neither denied ("not (New)") nor said of a part
+    ("Battery (New)"). Only the title's end counts: never a tag inside a description (#608 review)."""
+    m = TITLE_NEW_TAG.search(title or '')
+    if not m:
+        return False
+    before = (title or '')[:m.start()]
+    return not CONDITION_DENIAL.search(before) and not PART_BEFORE.search(before)
+
+
+def says_new(quote: str | None, own_values=(), title: str | None = None) -> bool:
     """True when a quote states that the item is new: condition wording such as "Brand New", "sealed" or
     "Condition: New", never marketing ("all-new", "the new MacBook Air", "new arrivals"). A bare "New"
-    counts only as one of the listing's own option or condition values."""
+    counts only as one of the listing's own option or condition values. A bracketed "(New)" tag counts only as
+    such a value or at the end of the listing's own ``title`` (``title_new_tag``), never from a description."""
     if not quote or USED.search(quote) or NEW_MARKETING.search(quote):
         return False
+    if NEW_TAG.match(quote):
+        inner = normalize(re.sub(r'[()\[\]]', ' ', quote))
+        values = {normalize(re.sub(r'[()\[\]]', ' ', v)) for v in own_values if v}
+        return inner in values or title_new_tag(title)
     if NEW_CONDITION.search(quote):
         return True
     q = normalize(quote)
@@ -650,7 +670,7 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
         elif listed and published:
             condition, condition_conflict = 'unknown', True
             gaps.append(f'the shop lists the condition as "{published_condition.strip()}", not as new')
-        elif claim.condition == 'new' and says_new(claim.condition_quote, own_values) \
+        elif claim.condition == 'new' and says_new(claim.condition_quote, own_values, title) \
                 and any(contains_quote(own_text if (listed and o.obs_id == obs.obs_id) else o.text,
                                        claim.condition_quote)
                         for o in condition_sources(evidence, obs, claim.condition_obs, url)) \

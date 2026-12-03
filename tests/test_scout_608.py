@@ -179,8 +179,41 @@ class LaptopSummaryTests(unittest.TestCase):
         for quote in ('New', 'The new Acer Aspire Go 15', '(New arrivals)', 'New 2024 model'):
             with self.subTest(quote):
                 self.assertFalse(says_new(quote))
-        self.assertTrue(says_new('[Brand New]'))
+        self.assertTrue(says_new('[Brand New]', title='Acer Aspire Go 15 [Brand New]'))
+        self.assertTrue(says_new('(New)', own_values=['(New)']))   # the variant's own option value
+        self.assertFalse(says_new('(New)'))                         # a tag with no title end or option behind it
         self.assertFalse(says_new('(Used)'))
+
+    def test_a_new_tag_counts_only_at_the_title_end_and_not_when_denied_or_said_of_a_part(self):
+        """Review of #608, finding 1: '(New)' anywhere in the description ('Battery replaced (New)', 'not (New)')
+        made a laptop 'new'."""
+        reqs = [dict(requirement='At least 16 GB RAM', status='met', evidence_obs=None, quote='16GB RAM')]
+        cases = [
+            ('Lenovo ThinkPad T14 Gen 2 i5 16GB RAM 512GB SSD', 'Battery replaced (New). Minor scratches on the lid.'),
+            ('Lenovo ThinkPad T14 Gen 2 i5 16GB RAM 512GB SSD', 'Comes with a charger (new). Unit tested and working.'),
+            ('Lenovo ThinkPad T14 Gen 2 i5 16GB RAM 512GB SSD', 'This laptop is not (New).'),
+            ('Lenovo ThinkPad T14 16GB RAM 512GB not (New)', ''),
+            ('iPhone 13 128GB Battery (New)', ''),
+            ('Lenovo ThinkPad T14 (New) 16GB RAM 512GB refurbished keyboard', ''),
+        ]
+        for title, description in cases:
+            with self.subTest(title=title, description=description):
+                ev = Evidence()
+                from dataclasses import replace
+                obs = product_obs(ev, replace(laptop('north', title, '725.00'), description=description))
+                offer = check_offers(needs_final(claim(obs.obs_id, variant_id='1', condition_quote='(New)',
+                                                       requirements=reqs)), ev, SHOPS, LAPTOP_REQ)[0]
+                self.assertNotEqual(offer.condition, 'new')
+                self.assertTrue(unsupported_claims('North Mobile has the ThinkPad, listed as new.', [offer],
+                                                   LAPTOP_REQ, ev, SHOPS))
+
+    def test_a_new_tag_as_the_variants_option_counts(self):
+        ev = Evidence()
+        obs = product_obs(ev, laptop('north', 'Lenovo ThinkPad T14 16GB RAM 512GB', '725.00',
+                                     options={'Condition': '(New)'}, variant='(New)'))
+        offer = check_offers(needs_final(claim(obs.obs_id, variant_id='1', condition_quote='(New)')), ev, SHOPS,
+                             LAPTOP_REQ)[0]
+        self.assertEqual(offer.condition, 'new')
 
     def test_a_minimum_storage_is_met_by_a_larger_drive(self):
         """D04-r3: 'spec: "512 GB"' flagged a summary that said the picks have at least 512 GB, because one pick has
