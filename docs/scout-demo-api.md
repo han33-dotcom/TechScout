@@ -572,7 +572,7 @@ says where the built API differs or adds to it. What a turn does with a message 
 | Variable | Values | Effect |
 | --- | --- | --- |
 | `TECHSCOUT_CONVERSATION` | `on`, anything else (default) | `on` mounts the routes below and makes `GET /` the chat page (`app/scout/page.py`, [#590](https://github.com/han33-dotcom/TechScout/issues/590)). Otherwise the routes are not there (`404 {"detail": "Not Found"}`) and the page is the single search. `/api/runs` and `/api/saved` stay in both cases. |
-| `TECHSCOUT_CONVERSATION_TURNS` | `table` (default), `run`, `steps` | How a later typed message is handled: the one-step table; the table plus re-checking spare offers before a search; or the multi-step run (`app/scout/conversation_steps.py`). Any other value is `table`. |
+| `TECHSCOUT_CONVERSATION_TURNS` | `steps` (default), `table`, `run` | How a later typed message is handled: the multi-step run (`app/scout/conversation_steps.py`); the one-step table (the fallback); or the table plus re-checking spare offers before a search. Unset or any other value is `steps`. |
 | `TECHSCOUT_CONVERSATIONS_DIR` | a folder | Where conversations are saved. Default `var/scout-conversations/` (on the hosted demo, the server disk). |
 
 The rules for every request above (Host list, passcode, same-origin POST, response headers) apply to these routes

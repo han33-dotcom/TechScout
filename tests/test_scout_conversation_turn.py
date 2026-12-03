@@ -129,11 +129,13 @@ def default_shelf():
     return Shelf().stocking(*(e['offer'] for e in THREE.values()), offer(4, 'JBL Live 670NC', '99.00'))
 
 
-def turns(*reader_steps, runner=None, shelf=None):
+def turns(*reader_steps, runner=None, shelf=None, mode='table'):
+    """Turns on the one-step table by default: these tests are the table's rows (the fallback). The default mode,
+    'steps' since 3 Dec 2026, is tested in tests/test_scout_conversation_steps.py."""
     runner = runner or FakeRunner()
     shelf = shelf or default_shelf()
     t = ScoutTurns(reader_provider=Scripted(*reader_steps), runner_factory=lambda: runner, clock=lambda: NOW,
-                   shop_access=shelf.access)
+                   shop_access=shelf.access, mode=mode)
     t.shelf = shelf
     return t, runner
 
@@ -328,6 +330,20 @@ class LaterMessageTests(unittest.TestCase):
                      shelf=shelf)
         p = t.prepare(conv, dict(n=3, text='وشيل التاني، تحت ١٠٣', action=None))
         self.assertEqual((p.plan.kind, p.plan.brief.rejected, p.plan.brief.max_usd), ('ask', [], '103'))
+
+    def test_the_readers_card_number_rule_is_not_a_doubt(self):
+        """Development conversations on the multi-step run (3 Dec): the reader's prompt reads "the second one" as card
+        number 2. On a newest list of 10 and 11, its pick (card 2, not on the list) is that rule, not the buyer's
+        meaning: the second card of the newest list is chosen, with no question. A pick on the newest list that
+        disagrees is still asked."""
+        conv, shelf = self.newest_ten_eleven()
+        t, _ = turns(answer('choose', [ch('chosen', 'set', 'the second one', offer='o2')], references=['o2']), shelf=shelf)
+        p = t.prepare(conv, dict(n=3, text="I'll take the second one", action=None))
+        out = p.run(lambda e: None, lambda: False)
+        self.assertNotEqual(p.plan.kind, 'ask')
+        self.assertEqual(out['brief']['chosen'], 'o11')
+        t, _ = turns(answer('choose', [ch('chosen', 'set', 'the second one', offer='o10')], references=['o10']), shelf=shelf)
+        self.assertEqual(t.prepare(conv, dict(n=3, text="I'll take the second one", action=None)).plan.kind, 'ask')
 
     def test_words_that_only_look_like_ordinals_never_move_the_readers_card(self):
         """Review of #592, findings 1-4: "wa7ad tene" (another one), "marra tene" (again), the verb "last", "last

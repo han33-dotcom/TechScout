@@ -1,10 +1,13 @@
 """The marking logic of the live development-conversation runner (#592), offline: synthetic API states, no model,
 no shop, no ledger."""
+import contextlib
 from datetime import datetime, timezone
+import io
 import unittest
 
-from eval.run_dev_conversations import (conversation_end, expected_limits, mark_turn, newest_list, resolve_rejections,
-                                        shown_in_turn)
+from app.scout.conversation_turn import TURNS_ENV, turn_mode
+from eval.run_dev_conversations import (apply_turns, conversation_end, expected_limits, mark_turn, newest_list, parser,
+                                        resolve_rejections, shown_in_turn)
 
 T0 = datetime(2026, 12, 3, 10, 0, tzinfo=timezone.utc)
 BEFORE, AFTER = '2026-12-03T09:59:00Z', '2026-12-03T10:00:05Z'
@@ -138,6 +141,28 @@ class EndTests(unittest.TestCase):
         end = conversation_end(self.SPEC, s, BRIEF, [], [self.mark(), self.mark(
             turn=2, rules=dict(lost_limits='fail', rejected_shown='ok', unread_facts='review'))])
         self.assertEqual((end['rules']['lost_limits'], end['rules']['unread_facts']), ('fail', 'review'))
+
+
+class TurnModeOptionTests(unittest.TestCase):
+    """``--turns`` picks the conversation path for a run (#585) without touching the process environment's default."""
+
+    def args(self, *extra):
+        return parser().parse_args(['--inference', 'i.json', '--out', 'out', *extra])
+
+    def test_turns_sets_the_mode_the_server_reads(self):
+        env = {}
+        self.assertEqual(apply_turns(env, self.args('--turns', 'steps').turns), 'steps')
+        self.assertEqual(env[TURNS_ENV], 'steps')
+        self.assertEqual(apply_turns(env, self.args('--turns', 'table').turns), 'table')
+
+    def test_without_turns_the_environment_or_the_default_decides(self):
+        self.assertIsNone(self.args().turns)
+        self.assertEqual(apply_turns({TURNS_ENV: 'run'}, None), 'run')
+        self.assertEqual(apply_turns({}, None), turn_mode({}))
+
+    def test_an_unknown_mode_is_refused(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            self.args('--turns', 'agent')
 
 
 if __name__ == '__main__':

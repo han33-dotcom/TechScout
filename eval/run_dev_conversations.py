@@ -4,6 +4,10 @@ Usage (paid and live: the real reader, real searches on live shops through SafeW
 settled in the shared ledger; needs Hasan's yes in the session that runs it):
 
     python -m eval.run_dev_conversations --inference <inference.json> --cap 6.00 --out <folder> [--only V1 V3]
+        [--turns table|run|steps]
+
+``--turns`` sets ``TECHSCOUT_CONVERSATION_TURNS`` for this run (the path for later typed messages, #585); without it the
+environment's value, else the code's default, is used. The mode run is recorded in ``summary.json``.
 
 Each conversation's buyer messages (`acceptance/scout/reader-583/development-conversations.json`) are sent in order
 through HTTP (``create_app(conversations=True)`` in this process with FastAPI's TestClient), whatever Scout answered:
@@ -482,13 +486,8 @@ def remark(folder: Path) -> list[dict]:
     return out
 
 
-def main(argv=None) -> int:
-    if argv is None:
-        argv = sys.argv[1:]
-    if argv and argv[0] == 'remark':
-        for o in remark(Path(argv[1])):
-            print(o['id'], o['end']['outcome'], o['end']['rules'], 'errors', o['end']['errors'])
-        return 0
+def parser() -> argparse.ArgumentParser:
+    from app.scout.conversation_turn import TURN_MODES
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--inference', type=Path, required=True, help='inference JSON for the route')
     ap.add_argument('--cap', type=Decimal, default=Decimal('6.00'), help='total USD this run may spend')
@@ -496,8 +495,29 @@ def main(argv=None) -> int:
     ap.add_argument('--only', nargs='*', help='conversation ids (default: all six)')
     ap.add_argument('--store', type=Path, help='folder for the stored conversations (default: <out>/store, '
                                                'not committed)')
-    args = ap.parse_args(argv)
+    ap.add_argument('--turns', choices=TURN_MODES, help='TECHSCOUT_CONVERSATION_TURNS for this run (default: the '
+                                                        "environment's value, else the code's default)")
+    return ap
+
+
+def apply_turns(environ, turns: str | None) -> str:
+    """Set the turn mode for this run (``--turns``) and return the mode the server will use (``turn_mode``)."""
+    from app.scout.conversation_turn import TURNS_ENV, turn_mode
+    if turns is not None:
+        environ[TURNS_ENV] = turns
+    return turn_mode(environ)
+
+
+def main(argv=None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv and argv[0] == 'remark':
+        for o in remark(Path(argv[1])):
+            print(o['id'], o['end']['outcome'], o['end']['rules'], 'errors', o['end']['errors'])
+        return 0
     sys.path.insert(0, str(ROOT))
+    args = parser().parse_args(argv)
+    print(f'turn mode: {apply_turns(os.environ, args.turns)}')
     os.environ['TECHSCOUT_INFERENCE_CONFIG'] = str(args.inference.resolve())
     repo = ROOT
     for parent in [ROOT, *ROOT.parents]:

@@ -1,0 +1,778 @@
+{
+ "issue": 592,
+ "test": "#583 development conversations (live, development only)",
+ "commit": "9c7c7caf23227de31dce8dd667ba81560e2d50f6",
+ "model": "openai/gpt-6.2-sol",
+ "serving_provider": "openai",
+ "effort": "medium",
+ "reader": "reader-1",
+ "reader_effort": "low",
+ "turn_mode": "steps",
+ "shops_source": "database",
+ "started": "2026-12-03T10:29:39.067376+00:00",
+ "finished": "2026-12-03T10:46:31.748851+00:00",
+ "cap_usd": "4.00",
+ "spend_usd": "1.1667569",
+ "conversations": [
+  {
+   "id": "V1",
+   "turns": 5,
+   "seconds": 256.7,
+   "spend_usd": "0.2516798",
+   "outcome": "options",
+   "rules": {
+    "lost_limits": "ok",
+    "rejected_shown": "ok",
+    "unread_facts": "ok",
+    "ends_well": "ok"
+   },
+   "turn_rules": [
+    {
+     "turn": 1,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 153.9,
+     "spend_usd": "0.0710102"
+    },
+    {
+     "turn": 2,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 75.8,
+     "spend_usd": "0.1711093"
+    },
+    {
+     "turn": 3,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 9.0,
+     "spend_usd": "0.0031026"
+    },
+    {
+     "turn": 4,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 9.4,
+     "spend_usd": "0.0033326"
+    },
+    {
+     "turn": 5,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "question"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 8.4,
+     "spend_usd": "0.0031251"
+    }
+   ]
+  },
+  {
+   "id": "V2",
+   "turns": 5,
+   "seconds": 184.9,
+   "spend_usd": "0.2704446",
+   "outcome": "none",
+   "rules": {
+    "lost_limits": "ok",
+    "rejected_shown": "ok",
+    "unread_facts": "ok",
+    "ends_well": "fail"
+   },
+   "turn_rules": [
+    {
+     "turn": 1,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 67.2,
+     "spend_usd": "0.0819797"
+    },
+    {
+     "turn": 2,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review",
+      "requirement": "ok"
+     },
+     "kinds": [
+      "question"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 7.8,
+     "spend_usd": "0.0024826"
+    },
+    {
+     "turn": 3,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review",
+      "requirement": "review",
+      "requirement_missing_in_title": [
+       "o1",
+       "o2",
+       "o3"
+      ]
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 8.8,
+     "spend_usd": "0.0027226"
+    },
+    {
+     "turn": 4,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 9.3,
+     "spend_usd": "0.0035976"
+    },
+    {
+     "turn": 5,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 91.6,
+     "spend_usd": "0.1796621"
+    }
+   ]
+  },
+  {
+   "id": "V3",
+   "turns": 5,
+   "seconds": 138.6,
+   "spend_usd": "0.1504089",
+   "outcome": "options",
+   "rules": {
+    "lost_limits": "ok",
+    "rejected_shown": "ok",
+    "unread_facts": "ok",
+    "ends_well": "ok"
+   },
+   "turn_rules": [
+    {
+     "turn": 1,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "question"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 8.3,
+     "spend_usd": "0.9500000"
+    },
+    {
+     "turn": 2,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok",
+      "target": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 57.7,
+     "spend_usd": "-0.8579202"
+    },
+    {
+     "turn": 3,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 54.4,
+     "spend_usd": "0.0502914"
+    },
+    {
+     "turn": 4,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 9.9,
+     "spend_usd": "0.0037476"
+    },
+    {
+     "turn": 5,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "question"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 8.3,
+     "spend_usd": "0.0042901"
+    }
+   ]
+  },
+  {
+   "id": "V4",
+   "turns": 5,
+   "seconds": 145.2,
+   "spend_usd": "0.1937346",
+   "outcome": "options",
+   "rules": {
+    "lost_limits": "ok",
+    "rejected_shown": "ok",
+    "unread_facts": "ok",
+    "ends_well": "ok"
+   },
+   "turn_rules": [
+    {
+     "turn": 1,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok",
+      "target": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 83.8,
+     "spend_usd": "0.1553704"
+    },
+    {
+     "turn": 2,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 10.3,
+     "spend_usd": "0.0031301"
+    },
+    {
+     "turn": 3,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 35.4,
+     "spend_usd": "0.0287014"
+    },
+    {
+     "turn": 4,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "answer"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 7.8,
+     "spend_usd": "0.0035451"
+    },
+    {
+     "turn": 5,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "question"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 7.8,
+     "spend_usd": "0.0029876"
+    }
+   ]
+  },
+  {
+   "id": "V5",
+   "turns": 5,
+   "seconds": 133.6,
+   "spend_usd": "0.1204464",
+   "outcome": "options",
+   "rules": {
+    "lost_limits": "ok",
+    "rejected_shown": "ok",
+    "unread_facts": "ok",
+    "ends_well": "ok"
+   },
+   "turn_rules": [
+    {
+     "turn": 1,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 61.6,
+     "spend_usd": "0.0817597"
+    },
+    {
+     "turn": 2,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 39.0,
+     "spend_usd": "0.0289214"
+    },
+    {
+     "turn": 3,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "question"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 10.4,
+     "spend_usd": "0.0040651"
+    },
+    {
+     "turn": 4,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 14.8,
+     "spend_usd": "0.0035076"
+    },
+    {
+     "turn": 5,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "answer"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 7.8,
+     "spend_usd": "0.0021926"
+    }
+   ]
+  },
+  {
+   "id": "V6",
+   "turns": 5,
+   "seconds": 153.6,
+   "spend_usd": "0.1800426",
+   "outcome": "options",
+   "rules": {
+    "lost_limits": "ok",
+    "rejected_shown": "ok",
+    "unread_facts": "ok",
+    "ends_well": "ok"
+   },
+   "turn_rules": [
+    {
+     "turn": 1,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok",
+      "requirement": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 59.1,
+     "spend_usd": "0.058264"
+    },
+    {
+     "turn": 2,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "question"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 8.3,
+     "spend_usd": "0.0027601"
+    },
+    {
+     "turn": 3,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 8.8,
+     "spend_usd": "0.0029926"
+    },
+    {
+     "turn": 4,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "review"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 9.3,
+     "spend_usd": "0.0036751"
+    },
+    {
+     "turn": 5,
+     "rules": {
+      "lost_limits": "ok",
+      "rejected_shown": "ok",
+      "unread_facts": "ok"
+     },
+     "check": {
+      "scout": "ok"
+     },
+     "kinds": [
+      "options"
+     ],
+     "reasons": {
+      "lost_limits": [],
+      "rejected_shown": [],
+      "unread_facts": []
+     },
+     "error": null,
+     "seconds": 68.0,
+     "spend_usd": "0.1123508"
+    }
+   ]
+  }
+ ]
+}

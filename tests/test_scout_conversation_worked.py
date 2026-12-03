@@ -11,6 +11,10 @@ Adjusted to the merged rules (design revision rows 2 and 13, and what code asks 
   asks to raise the maximum; each test sends the Yes tap;
 - a new wish ("too bulky", "akhaf", "lighter") is a new search in the one-step table, not a refine;
 - code asks no model-worded question, so the Arabizi "Baddak shi 7awali 13 inch?" is not asked and "eh" is a thanks.
+
+Turn mode: the Arabizi and hostile conversations run on the default (``steps`` since 3 Dec 2026); the English one pins
+``table``, the fallback, because its turn 6 ("the second one's battery?") is the table's code answer. In ``steps`` that
+question is a run of the tool loop, tested in `tests/test_scout_conversation_steps.py`.
 """
 from decimal import Decimal
 import json
@@ -28,7 +32,7 @@ from app.scout.agent import RunConfig, ScoutAgent
 from app.scout.catalog import ShopSearch
 from app.scout.conversation_api import KEY_HEADER
 from app.scout.conversation_store import DIR_ENV
-from app.scout.conversation_turn import QUESTIONS, REPLIES
+from app.scout.conversation_turn import QUESTIONS, REPLIES, TURNS_ENV
 from app.scout.server import create_app
 from app.scout.shops import Shop
 from app.scout.web import SafeWeb
@@ -154,11 +158,18 @@ def current(s):
 
 
 class WorkedCase(unittest.TestCase):
+    turns = None   # TECHSCOUT_CONVERSATION_TURNS for this conversation; None: the default
+
     def setUp(self):
         self.tmp = TemporaryDirectory()
-        patcher = mock.patch.dict(os.environ, {DIR_ENV: str(Path(self.tmp.name) / 'conversations')})
+        env = {DIR_ENV: str(Path(self.tmp.name) / 'conversations')}
+        if self.turns is not None:
+            env[TURNS_ENV] = self.turns
+        patcher = mock.patch.dict(os.environ, env)
         patcher.start()
         self.addCleanup(patcher.stop)
+        if self.turns is None:
+            os.environ.pop(TURNS_ENV, None)   # the default; the patcher restores the environment
         self.shop = Laptops()
         self.searches = []      # one list of scripted model steps per search, in order
 
@@ -186,6 +197,8 @@ class WorkedCase(unittest.TestCase):
 
 
 class EnglishTests(WorkedCase):
+    turns = 'table'   # turn 6 is the table's code answer (the fallback); see the module note
+
     def test_the_english_worked_conversation(self):
         shop, chat = self.shop, self.chat
         # Cards are numbered in the order the checker lists them (cheapest first): o1 Creator, o2 Studio, o3 TravelBook.

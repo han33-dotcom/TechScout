@@ -1,5 +1,7 @@
-"""The multi-step run of a later turn (#585, design revision row 1). Selected by ``TECHSCOUT_CONVERSATION_TURNS=steps``;
-the default stays the one-step table (``table``), and ``run`` keeps the table plus spare-offer re-checks (row 7).
+"""The multi-step run of a later turn (#585, design revision row 1). The default path since 3 Dec 2026
+(``TECHSCOUT_CONVERSATION_TURNS`` unset or ``steps``), after the six live development conversations
+(`acceptance/scout/reader-583/development-conversations-runs/2026-12-03-steps`); ``table`` keeps the one-step table, the
+fallback, and ``run`` the table plus spare-offer re-checks (row 7).
 
 A typed message that needs judgment (a question about shown offers, a reaction no code row settles, a new need, or any
 turn the table would answer with a search) gets one run of the existing tool loop (``ScoutAgent``) instead of a plain
@@ -137,7 +139,8 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
     """The turn's output after the run: code's question when it asks; otherwise its checked cards and checked message.
     When the run ended without an answer (its fallback), the cards it re-checked during the run stay shown."""
     from app.scout.conversation import ask
-    from app.scout.conversation_turn import (_lang, card_rejected, merge_offers, question_text, search_spend)
+    from app.scout.conversation_turn import (REPLIES, _lang, asks_about_used, card_rejected, merge_offers,
+                                             question_text, search_spend)
     b = plan.brief
     spend = plan.spend + search_spend(public, cap)
     requests = plan.shop_requests + int(public.get('retailer_requests') or 0)
@@ -168,5 +171,10 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
     text = public.get('message') or ''
     if wish:
         text = f'{text}\n\n{wish}' if text else wish
+    if b.condition == 'new_only' and asks_about_used(plan.text):
+        # "Would used be cheaper?" with the list new only: the run read new offers only, so code says it can't tell
+        # and how to include used ones, as the table's answer does (#592 F4); used stays closed.
+        used = REPLIES['used_unknown'][_lang(b)]
+        text = f'{text}\n\n{used}' if text else used
     message = turns._message(plan, 'options' if shown else 'answer', text, shown, b, run_id=public.get('run_id'))
     return turns._output(b, [message], offers, spend, True, requests, plan.reading, run=public)

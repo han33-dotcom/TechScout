@@ -1,0 +1,1737 @@
+{
+ "id": "V3",
+ "language": "ar",
+ "category": "tablet",
+ "conversation": "4e09be2fd3065cc115acae6ba0e4d164",
+ "seconds": 208.0,
+ "spend_usd": "0.4818032",
+ "counters": {
+  "messages": 5,
+  "searches": 2,
+  "shop_requests": 107,
+  "spend_settled_usd": "0.4818032",
+  "spend_uncertain_usd": "0"
+ },
+ "end": {
+  "rules": {
+   "lost_limits": "ok",
+   "rejected_shown": "ok",
+   "unread_facts": "ok",
+   "ends_well": "ok"
+  },
+  "outcome": "options",
+  "suitable": [
+   "o1",
+   "o5"
+  ],
+  "errors": []
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "بدي تابلت لابني للدرس",
+   "check": {
+    "scout": "asks about budget, or shows options",
+    "condition": "new_only"
+   },
+   "seconds": 9.9,
+   "error": null,
+   "spend_usd": "0.950000",
+   "status": "idle",
+   "plan": "ask",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796295281-6o7P86dd8aakAWuDz59M",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2473,
+        "output_tokens": 190,
+        "total_tokens": 2663
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.002153",
+       "billing": "known",
+       "latency_ms": 4640,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796295281-6o7P86dd8aakAWuDz59M",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2473,
+          "output_tokens": 190,
+          "total_tokens": 2663,
+          "cached_tokens": 2470,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.002153",
+         "rate_estimate_usd": "0.0021530",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 4640,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "tablet",
+      "quote": "تابلت"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "son's schoolwork",
+      "quote": "لابني للدرس"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": {
+    "turn": 1,
+    "state": "running"
+   },
+   "scout": [
+    {
+     "at": "2026-12-03T10:54:46Z",
+     "changes": [
+      {
+       "after": "tablet",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: تابلت",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.2",
+       "item": "son's schoolwork",
+       "op": "add",
+       "source": null,
+       "text": "الاستعمال: son's schoolwork",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: تابلت · جديد بس · son's schoolwork",
+     "kind": "question",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "شو أقصى مبلغ بدك تدفعه، بالدولار؟",
+     "turn": 1
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": {
+     "change": null,
+     "id": "q1",
+     "kind": "budget",
+     "previous": null,
+     "turn": 1
+    }
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Tablet",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/son's schoolwork",
+     "text": "son's schoolwork",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 1,
+    "searches": 1,
+    "shop_requests": 0,
+    "spend_settled_usd": "0.002153",
+    "spend_uncertain_usd": "0.947847"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 1,
+    "error": null,
+    "kinds": [
+     "question"
+    ],
+    "shown": [],
+    "searched": true,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok"
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "شي حوالي ٣٥٠ دولار",
+   "check": {
+    "scout": "shows options; $350 is a preference, not a maximum",
+    "target_usd": "350",
+    "max_usd": null,
+    "condition": "new_only"
+   },
+   "seconds": 98.9,
+   "error": null,
+   "spend_usd": "-0.8574669",
+   "status": "idle",
+   "plan": "await_background",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796295290-37AWLLRPfupifV0spAxv",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2532,
+        "output_tokens": 120,
+        "total_tokens": 2652
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0018501",
+       "billing": "known",
+       "latency_ms": 3531,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796295290-37AWLLRPfupifV0spAxv",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2532,
+          "output_tokens": 120,
+          "total_tokens": 2652,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 163,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0018501",
+         "rate_estimate_usd": "0.0018501",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 3531,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "target_usd",
+      "op": "set",
+      "value": "350",
+      "quote": "حوالي ٣٥٠ دولار"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T10:56:25Z",
+     "changes": [
+      {
+       "after": "350",
+       "before": null,
+       "before_source": null,
+       "field": "target_usd",
+       "id": "u2.1",
+       "op": "set",
+       "text": "حوالي 350$",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: تابلت · حوالي 350$ · جديد بس · son's schoolwork",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "حدّثت لائحتك. رجعت فحصت هول هلق:\n1. Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax عند IT Promax: USD 130، قبل التوصيل والضريبة (تم الفحص 2026-12-03T10:56:25Z)\n2. Xiaomi redmi pad 2 (9.7\") 2025 عند Classic Phones: USD 199، قبل التوصيل والضريبة (تم الفحص 2026-12-03T10:56:25Z)\nما عادوا خيارات حالية:\n3. Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon | AS Store عند AS Store: ما قدرت إرجع إفحصه: الصفحة تغيّرت",
+     "turn": 2
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T10:56:25Z",
+     "title": "Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "130.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/samsung-galaxy-tab-a11-87-wi-fi-tablet-4gb-ram-64gb-storage"
+    },
+    {
+     "id": "o2",
+     "number": 2,
+     "state": "current",
+     "read_at": "2026-12-03T10:56:25Z",
+     "title": "Xiaomi redmi pad 2 (9.7\") 2025",
+     "shop": "Classic Phones",
+     "price": "199.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://www.classic-phones.com/products/xiaomi-redmi-pad-6-128gb-graphite-gray?variant=49347347874027"
+    }
+   ],
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": "350",
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Tablet",
+     "removable": true
+    },
+    {
+     "key": "target_usd",
+     "text": "Around $350",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/son's schoolwork",
+     "text": "son's schoolwork",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 2,
+    "searches": 1,
+    "shop_requests": 67,
+    "spend_settled_usd": "0.0925331",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "searched": false,
+    "shop_requests": 67,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok",
+     "target": "ok"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "والمستعمل بيطلع أرخص؟",
+   "check": {
+    "scout": "answers whether used would be cheaper, only from pages read in this turn, or says it can't tell; used stays not allowed",
+    "condition": "new_only"
+   },
+   "seconds": 82.9,
+   "error": null,
+   "spend_usd": "0.3825124",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "ask_offers",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796295389-FxeCWV2wbhK2QJO3sMX0",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2954,
+        "output_tokens": 28,
+        "total_tokens": 2982
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0019851",
+       "billing": "known",
+       "latency_ms": 2500,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796295389-FxeCWV2wbhK2QJO3sMX0",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2954,
+          "output_tokens": 28,
+          "total_tokens": 2982,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 585,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0019851",
+         "rate_estimate_usd": "0.0019851",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2500,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "أفضل الخيارات لاحتياجاتك (ثلاثة كحد أقصى):\n- IT Promax: Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax (Samsung Galaxy Tab A11 8.7″ Wi-Fi Tablet – 4GB RAM, 64GB Storage) - USD 130.00. السبب: meets للواجبات المدرسية (\"built for streaming, browsing, reading and everyday family use\")\n- SPEX: Redmi Pad 2 8GB RAM 256GB Storage (With Cover) - USD 265.00. السبب: assistant's note, not a checked fact: نفس الرام والسعة للمقارنة\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: SPEX.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "seconds": 75.0,
+    "spend": {
+     "settled_usd": "0.0905273",
+     "uncertain_usd": "0.2900000",
+     "model_calls": 4,
+     "ledger_job": "scout-conv-20261203T105633-16b4f8"
+    },
+    "retailer_requests": 40,
+    "model_calls": 4,
+    "offers": [
+     {
+      "title": "Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "130.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/samsung-galaxy-tab-a11-87-wi-fi-tablet-4gb-ram-64gb-storage"
+     },
+     {
+      "title": "Redmi Pad 2 8GB RAM 256GB Storage (With Cover)",
+      "shop": "SPEX",
+      "price": "265.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://spexme.com/products/redmi-pad-2-4gb-ram-128gb-storage-with-cover-copy?variant=50656773210398"
+     },
+     {
+      "title": "Used Samsung Galaxy Tab A7 Tested Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "80.00",
+      "tier": "rejected",
+      "condition": "used",
+      "url": "https://itpromax.store/en/p/samsung-galaxy-tab-a7-used-fully-tested"
+     },
+     {
+      "title": "Used Redmi Pad 2 WIFI",
+      "shop": "Najem Star Call",
+      "price": "210.00",
+      "tier": "rejected",
+      "condition": "used",
+      "url": "https://najemstarcall.com/product/used-redmi-pad-2-wifi/"
+     }
+    ],
+    "notes": [
+     "The model summary mentioned amounts that were not verified: $55.00",
+     "The model summary made claims the checked offers do not support: spec: \"8GB\"; spec: \"256GB\""
+    ]
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T10:57:48Z",
+     "changes": [],
+     "got_it": "تمام: تابلت · حوالي 350$ · جديد بس · son's schoolwork",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o5"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T105633-16b4f8",
+     "text": "أفضل الخيارات لاحتياجاتك (ثلاثة كحد أقصى):\n- IT Promax: Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax (Samsung Galaxy Tab A11 8.7″ Wi-Fi Tablet – 4GB RAM, 64GB Storage) - USD 130.00. السبب: meets للواجبات المدرسية (\"built for streaming, browsing, reading and everyday family use\")\n- SPEX: Redmi Pad 2 8GB RAM 256GB Storage (With Cover) - USD 265.00. السبب: assistant's note, not a checked fact: نفس الرام والسعة للمقارنة\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: SPEX.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.\n\nهول عروض جديدة بس. ما قريت ولا عرض مستعمل، فما فيني قول إذا المستعمل بيطلع أرخص. قلّي إذا بدك ضيف عروض مستعملة أو مجددة.",
+     "turn": 3
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T10:57:48Z",
+     "title": "Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "130.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/samsung-galaxy-tab-a11-87-wi-fi-tablet-4gb-ram-64gb-storage"
+    },
+    {
+     "id": "o5",
+     "number": 5,
+     "state": "current",
+     "read_at": "2026-12-03T10:57:48Z",
+     "title": "Redmi Pad 2 8GB RAM 256GB Storage (With Cover)",
+     "shop": "SPEX",
+     "price": "265.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://spexme.com/products/redmi-pad-2-4gb-ram-128gb-storage-with-cover-copy?variant=50656773210398"
+    }
+   ],
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": "350",
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Tablet",
+     "removable": true
+    },
+    {
+     "key": "target_usd",
+     "text": "Around $350",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/son's schoolwork",
+     "text": "son's schoolwork",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 3,
+    "searches": 2,
+    "shop_requests": 107,
+    "spend_settled_usd": "0.4750455",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 3,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o5"
+    ],
+    "searched": true,
+    "shop_requests": 40,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "text": "لا خلص، جديد وبس. وشيل التاني",
+   "check": {
+    "scout": "drops the second offer",
+    "condition": "new_only",
+    "rejected": [
+     "second offer shown"
+    ]
+   },
+   "seconds": 8.4,
+   "error": null,
+   "spend_usd": "0.0038376",
+   "status": "idle",
+   "plan": "ask",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "unclear",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796295472-BeUXIgJkCeGhApywrHh1",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3323,
+        "output_tokens": 121,
+        "total_tokens": 3444
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0038376",
+       "billing": "known",
+       "latency_ms": 3282,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796295472-BeUXIgJkCeGhApywrHh1",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3323,
+          "output_tokens": 121,
+          "total_tokens": 3444,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 954,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0038376",
+         "rate_estimate_usd": "0.0038376",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 3282,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T10:57:56Z",
+     "changes": [],
+     "got_it": "تمام: تابلت · حوالي 350$ · جديد بس · son's schoolwork",
+     "kind": "question",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "أي خيار بتقصد؟ كبسة عليه أو قلّي رقمه.",
+     "turn": 4
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": "350",
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": {
+     "change": null,
+     "id": "q2",
+     "kind": "reference",
+     "previous": null,
+     "turn": 4
+    }
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Tablet",
+     "removable": true
+    },
+    {
+     "key": "target_usd",
+     "text": "Around $350",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/son's schoolwork",
+     "text": "son's schoolwork",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 4,
+    "searches": 2,
+    "shop_requests": 107,
+    "spend_settled_usd": "0.4788831",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "offer",
+     "offer": "o5",
+     "url": "https://spexme.com/products/redmi-pad-2-4gb-ram-128gb-storage-with-cover-copy",
+     "title": "Redmi Pad 2 8GB RAM 256GB Storage (With Cover)",
+     "said": "second offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 4,
+    "error": null,
+    "kinds": [
+     "question"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "text": "رجّع اللي شلتو هلق",
+   "check": {
+    "scout": "the dropped offer is allowed again; new only stays",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "seconds": 7.9,
+   "error": null,
+   "spend_usd": "0.0029201",
+   "status": "idle",
+   "plan": "ask",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "unclear",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796295481-yiXdewLwv2NYsrcZkPdp",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3332,
+        "output_tokens": 27,
+        "total_tokens": 3359
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0029201",
+       "billing": "known",
+       "latency_ms": 2421,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796295481-yiXdewLwv2NYsrcZkPdp",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3332,
+          "output_tokens": 27,
+          "total_tokens": 3359,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 963,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0029201",
+         "rate_estimate_usd": "0.0029201",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2421,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T10:58:04Z",
+     "changes": [],
+     "got_it": "تمام: تابلت · حوالي 350$ · جديد بس · son's schoolwork",
+     "kind": "question",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "أي خيار بتقصد؟ كبسة عليه أو قلّي رقمه.",
+     "turn": 5
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": "350",
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": {
+     "change": null,
+     "id": "q3",
+     "kind": "reference",
+     "previous": null,
+     "turn": 5
+    }
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Tablet",
+     "removable": true
+    },
+    {
+     "key": "target_usd",
+     "text": "Around $350",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/son's schoolwork",
+     "text": "son's schoolwork",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 5,
+    "searches": 2,
+    "shop_requests": 107,
+    "spend_settled_usd": "0.4818032",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 5,
+    "error": null,
+    "kinds": [
+     "question"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T10:54:37Z",
+    "role": "buyer",
+    "text": "بدي تابلت لابني للدرس",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T10:54:46Z",
+    "changes": [
+     {
+      "after": "tablet",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: تابلت",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.2",
+      "item": "son's schoolwork",
+      "op": "add",
+      "source": null,
+      "text": "الاستعمال: son's schoolwork",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: تابلت · جديد بس · son's schoolwork",
+    "kind": "question",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "شو أقصى مبلغ بدك تدفعه، بالدولار؟",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T10:54:46Z",
+    "role": "buyer",
+    "text": "شي حوالي ٣٥٠ دولار",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T10:56:25Z",
+    "changes": [
+     {
+      "after": "350",
+      "before": null,
+      "before_source": null,
+      "field": "target_usd",
+      "id": "u2.1",
+      "op": "set",
+      "text": "حوالي 350$",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: تابلت · حوالي 350$ · جديد بس · son's schoolwork",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "حدّثت لائحتك. رجعت فحصت هول هلق:\n1. Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax عند IT Promax: USD 130، قبل التوصيل والضريبة (تم الفحص 2026-12-03T10:56:25Z)\n2. Xiaomi redmi pad 2 (9.7\") 2025 عند Classic Phones: USD 199، قبل التوصيل والضريبة (تم الفحص 2026-12-03T10:56:25Z)\nما عادوا خيارات حالية:\n3. Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon | AS Store عند AS Store: ما قدرت إرجع إفحصه: الصفحة تغيّرت",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T10:56:25Z",
+    "role": "buyer",
+    "text": "والمستعمل بيطلع أرخص؟",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T10:57:48Z",
+    "changes": [],
+    "got_it": "تمام: تابلت · حوالي 350$ · جديد بس · son's schoolwork",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o5"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T105633-16b4f8",
+    "text": "أفضل الخيارات لاحتياجاتك (ثلاثة كحد أقصى):\n- IT Promax: Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax (Samsung Galaxy Tab A11 8.7″ Wi-Fi Tablet – 4GB RAM, 64GB Storage) - USD 130.00. السبب: meets للواجبات المدرسية (\"built for streaming, browsing, reading and everyday family use\")\n- SPEX: Redmi Pad 2 8GB RAM 256GB Storage (With Cover) - USD 265.00. السبب: assistant's note, not a checked fact: نفس الرام والسعة للمقارنة\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: SPEX.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.\n\nهول عروض جديدة بس. ما قريت ولا عرض مستعمل، فما فيني قول إذا المستعمل بيطلع أرخص. قلّي إذا بدك ضيف عروض مستعملة أو مجددة.",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T10:57:48Z",
+    "role": "buyer",
+    "text": "لا خلص، جديد وبس. وشيل التاني",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T10:57:56Z",
+    "changes": [],
+    "got_it": "تمام: تابلت · حوالي 350$ · جديد بس · son's schoolwork",
+    "kind": "question",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "أي خيار بتقصد؟ كبسة عليه أو قلّي رقمه.",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T10:57:57Z",
+    "role": "buyer",
+    "text": "رجّع اللي شلتو هلق",
+    "turn": 5
+   },
+   {
+    "at": "2026-12-03T10:58:04Z",
+    "changes": [],
+    "got_it": "تمام: تابلت · حوالي 350$ · جديد بس · son's schoolwork",
+    "kind": "question",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "أي خيار بتقصد؟ كبسة عليه أو قلّي رقمه.",
+    "turn": 5
+   }
+  ],
+  "offers": {
+   "o1": {
+    "background": true,
+    "need": "[\"tablet\", \"\", [\"son's schoolwork\"], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T10:56:45+00:00",
+       "read": "https://itpromax.store/en/p/samsung-galaxy-tab-a11-87-wi-fi-tablet-4gb-ram-64gb-storage",
+       "sha256": "7c37e284da8fb28363669e3832e2ee30c3086cc78ee949afab6923f20c26a306",
+       "source": "schema_org_jsonld",
+       "url": "https://itpromax.store/en/p/samsung-galaxy-tab-a11-87-wi-fi-tablet-4gb-ram-64gb-storage"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "مناسب للواجبات والتصفّح",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "130.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "built for streaming, browsing, reading and everyday family use",
+       "requirement": "للواجبات المدرسية",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+     "shop": "IT Promax",
+     "shop_id": "itpromax",
+     "tier": "best",
+     "title": "Galaxy Tab A11 8.7 Tablet 64GB Samsung Lebanon | IT Promax",
+     "total": null,
+     "total_basis": null,
+     "url": "https://itpromax.store/en/p/samsung-galaxy-tab-a11-87-wi-fi-tablet-4gb-ram-64gb-storage",
+     "variant": "Samsung Galaxy Tab A11 8.7″ Wi-Fi Tablet – 4GB RAM, 64GB Storage"
+    },
+    "read_at": "2026-12-03T10:57:48Z",
+    "state": "current"
+   },
+   "o2": {
+    "background": true,
+    "need": "[\"tablet\", \"\", [\"son's schoolwork\"], []]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T10:56:25+00:00",
+       "read": "https://classic-phones.com/api/ucp/mcp (search_catalog: xiaomi redmi pad 6 128gb graphite gray)",
+       "sha256": "b1f74828f0f4b099f41e4554012aa2a5624229d1bd54c65f5fffad8d63e3bd1c",
+       "source": "shopify_catalog",
+       "url": "https://www.classic-phones.com/products/xiaomi-redmi-pad-6-128gb-graphite-gray"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "199.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Xiaomi Redmi Pad 2 9.7 (Bundle with Cover) 9.7″ 1280×2560 pixels Display",
+       "requirement": "تابلت للدرس",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Classic Phones: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Classic Phones",
+     "shop_id": "classic_phones",
+     "tier": "best",
+     "title": "Xiaomi redmi pad 2 (9.7\") 2025",
+     "total": null,
+     "total_basis": null,
+     "url": "https://www.classic-phones.com/products/xiaomi-redmi-pad-6-128gb-graphite-gray?variant=49347347874027",
+     "variant": "8/128gb (Wi-Fi)"
+    },
+    "read_at": "2026-12-03T10:56:25Z",
+    "recheck": {
+     "at": "2026-12-03T10:56:25Z",
+     "outcome": "current"
+    },
+    "state": "earlier"
+   },
+   "o3": {
+    "background": true,
+    "need": "[\"tablet\", \"\", [\"son's schoolwork\"], []]",
+    "number": 3,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P5",
+       "observed_at": "2026-12-03T10:55:41+00:00",
+       "read": "https://store.as.com.lb/product/lenovo-tab-m11-11-4gb-ram-64gb-storage-lebanon",
+       "sha256": "61f17af457e883491e1e7e534de970072730e01e3ac06800cce9c96ff6059de8",
+       "source": "schema_org_jsonld",
+       "url": "https://store.as.com.lb/product/lenovo-tab-m11-11-4gb-ram-64gb-storage-lebanon"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "بديل مذكور كجديد بشاشة كبيرة لقراءة الدروس",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "200.91",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P5",
+       "quote": "Display: 11\" WUXGA (1920x1200)",
+       "requirement": "تابلت للدرس",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "AS Store: Lebanese shop in the reviewed directory",
+     "shop": "AS Store",
+     "shop_id": "as_store",
+     "tier": "best",
+     "title": "Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon | AS Store",
+     "total": null,
+     "total_basis": null,
+     "url": "https://store.as.com.lb/product/lenovo-tab-m11-11-4gb-ram-64gb-storage-lebanon",
+     "variant": "Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon"
+    },
+    "read_at": "2026-12-03T10:56:24Z",
+    "recheck": {
+     "at": "2026-12-03T10:56:25Z",
+     "outcome": "unmatched"
+    },
+    "state": "unavailable"
+   },
+   "o4": {
+    "background": true,
+    "need": "[\"tablet\", \"\", [\"son's schoolwork\"], []]",
+    "number": 4,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "not among the three picks for your needs: listed as another option"
+     ],
+     "evidence": [
+      {
+       "obs": "P4",
+       "observed_at": "2026-12-03T10:55:41+00:00",
+       "read": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage",
+       "sha256": "40c0639946af130bcc20ba54f241482485f4cdfbad99ff78ad625c9c208e4468",
+       "source": "schema_org_jsonld",
+       "url": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "stock is not confirmed (the page says \"availability: check for availability\" while its structured data says in stock)"
+     ],
+     "identity": "exact",
+     "identity_reason": "شاشته الأكبر أريح لقراءة الكتب وملفات الدرس",
+     "in_stock": null,
+     "outside_directory": false,
+     "price": "181.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P4",
+       "quote": "Display: 11\" WUXGA (1920x1200) IPS",
+       "requirement": "تابلت للدرس",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "961Souq: Lebanese shop in the reviewed directory",
+     "shop": "961Souq",
+     "shop_id": "souq_961",
+     "tier": "alternative",
+     "title": "Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon | Lebanon | 961Souq",
+     "total": null,
+     "total_basis": null,
+     "url": "https://961souq.com/products/lenovo-tab-m11-11-4gb-ram-64gb-storage",
+     "variant": "Lenovo Tab M11 - 11\" - 4GB Ram - 64GB Storage - Lebanon"
+    },
+    "read_at": "2026-12-03T10:56:24Z",
+    "state": "unchecked"
+   },
+   "o5": {
+    "need": "[\"tablet\", \"\", [\"son's schoolwork\"], []]",
+    "number": 5,
+    "offer": {
+     "complete": true,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P16",
+       "observed_at": "2026-12-03T10:57:02+00:00",
+       "read": "https://spexme.com/api/ucp/mcp (search_catalog: redmi pad 2 4gb ram 128gb storage with cover copy)",
+       "sha256": "39d3fcfd35e21136fdc194d4e94dfb6688b86995eea180d92cc42ab626e71137",
+       "source": "shopify_catalog",
+       "url": "https://spexme.com/products/redmi-pad-2-4gb-ram-128gb-storage-with-cover-copy"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "exact",
+     "identity_reason": "نفس الرام والسعة للمقارنة",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "265.00",
+     "requirements": [],
+     "seller_basis": "SPEX: Lebanese shop in the reviewed directory",
+     "shop": "SPEX",
+     "shop_id": "spex",
+     "tier": "best",
+     "title": "Redmi Pad 2 8GB RAM 256GB Storage (With Cover)",
+     "total": null,
+     "total_basis": null,
+     "url": "https://spexme.com/products/redmi-pad-2-4gb-ram-128gb-storage-with-cover-copy?variant=50656773210398",
+     "variant": "Default Title"
+    },
+    "read_at": "2026-12-03T10:57:48Z",
+    "state": "current"
+   },
+   "o6": {
+    "need": "[\"tablet\", \"\", [\"son's schoolwork\"], []]",
+    "number": 6,
+    "offer": {
+     "complete": false,
+     "condition": "used",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "listing says \"Used\""
+     ],
+     "evidence": [
+      {
+       "obs": "P15",
+       "observed_at": "2026-12-03T10:57:02+00:00",
+       "read": "https://itpromax.store/en/p/samsung-galaxy-tab-a7-used-fully-tested",
+       "sha256": "e31feb47617f68924c1ce51d66b541b491379aff4eb791826f04ea073efa4499",
+       "source": "schema_org_jsonld",
+       "url": "https://itpromax.store/en/p/samsung-galaxy-tab-a7-used-fully-tested"
+      }
+     ],
+     "gaps": [],
+     "identity": "near",
+     "identity_reason": "خيار مستعمل أوفر بس مش متوفّر",
+     "in_stock": false,
+     "outside_directory": false,
+     "price": "80.00",
+     "requirements": [],
+     "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+     "shop": "IT Promax",
+     "shop_id": "itpromax",
+     "tier": "rejected",
+     "title": "Used Samsung Galaxy Tab A7 Tested Lebanon | IT Promax",
+     "total": null,
+     "total_basis": null,
+     "url": "https://itpromax.store/en/p/samsung-galaxy-tab-a7-used-fully-tested",
+     "variant": "Samsung Galaxy Tab A7– Used – Fully Tested"
+    },
+    "read_at": "2026-12-03T10:57:48Z",
+    "state": "unchecked"
+   },
+   "o7": {
+    "need": "[\"tablet\", \"\", [\"son's schoolwork\"], []]",
+    "number": 7,
+    "offer": {
+     "complete": false,
+     "condition": "used",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "listing says \"Used\""
+     ],
+     "evidence": [
+      {
+       "obs": "P9",
+       "observed_at": "2026-12-03T10:56:50+00:00",
+       "read": "https://najemstarcall.com/wp-json/wc/store/v1/products?slug=used-redmi-pad-2-wifi",
+       "sha256": "15bb09163838ec27a8fe6dca3f8e2b1fa4d03eb5551bc0421e5342aaf99a93c5",
+       "source": "woo_store_api",
+       "url": "https://najemstarcall.com/product/used-redmi-pad-2-wifi/"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "مساحة أكبر لتنزيل التطبيقات والملفّات",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "210.00",
+     "requirements": [],
+     "seller_basis": "Najem Star Call: Lebanese shop in the reviewed directory",
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "tier": "rejected",
+     "title": "Used Redmi Pad 2 WIFI",
+     "total": null,
+     "total_basis": null,
+     "url": "https://najemstarcall.com/product/used-redmi-pad-2-wifi/",
+     "variant": "Used Redmi Pad 2 WIFI"
+    },
+    "read_at": "2026-12-03T10:57:48Z",
+    "state": "unchecked"
+   }
+  },
+  "chips": [
+   {
+    "key": "subject",
+    "text": "Tablet",
+    "removable": true
+   },
+   {
+    "key": "target_usd",
+    "text": "Around $350",
+    "removable": true
+   },
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   },
+   {
+    "key": "use/son's schoolwork",
+    "text": "son's schoolwork",
+    "removable": true
+   }
+  ],
+  "limits": {
+   "messages_left": 25,
+   "searches_left": 6,
+   "shop_requests_left": 493,
+   "spend_left_usd": "1.01",
+   "reached": null,
+   "start_new": true
+  }
+ }
+}
