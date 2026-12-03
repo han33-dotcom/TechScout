@@ -146,6 +146,16 @@ class ThreadTests(unittest.TestCase):
             self.assertIn(part, got['text'])
         self.assertNotIn('As read at', got['text'])
 
+    def test_bold_marks_in_a_reply_are_not_drawn(self):
+        # #665: an Arabic reply showed "**Cepter Atilius X1 — PrimeLeb**" with its marks.
+        text = '**Cepter X1 — PrimeLeb، $177.00**: خياري الأول. **LG 27MR400**: ok.
+2 ** 3 and **open stay'
+        conv = draw(state(buyer(1, 'x **mine**'), scout(1, 'answer', text)))['conv']
+        for part in ('Cepter X1 — PrimeLeb، $177.00: خياري', 'LG 27MR400: ok.', '2 ** 3 and **open stay', 'x **mine**'):
+            self.assertIn(part, conv)
+        self.assertNotIn('**Cepter', conv)
+        self.assertNotIn('**LG', conv)
+
     def test_the_buyers_link_is_its_own_group_drawn_like_a_current_card(self):
         # #658: the conversation sends the buyer's link with the state buyer_link: its own group and label, not an option.
         got = draw(state(buyer(1, 'is this a good deal? https://other.example/p'),
