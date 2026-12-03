@@ -662,7 +662,8 @@ first.
 
 **Money.** Each accepted input reserves USD 0.30 for the conversation and for the day before anything runs. A turn
 that goes to search reserves what the conversation and the day have left, up to the USD 1.00 turn cap, and is refused
-when the search itself could spend less than USD 0.25; the search runner is told that allowance and stays within it.
+when the search itself could spend less than USD 0.25; the search runner is told that allowance and stays within it (a model call holds its worst case while it runs and
+what it really cost once it has finished, so cheap calls don't use up the allowance early).
 When the turn ends, the reservation is replaced by what it spent. Spend that is unknown (an interrupted, failed or
 stopped turn that states no cost) stays uncertain for good and counts as spent, never as zero. A turn that reports
 more than USD 100 is not believed: its output is refused and its reservation stays uncertain. The shared ledger stays the final guard

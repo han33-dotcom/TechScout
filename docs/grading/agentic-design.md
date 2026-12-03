@@ -69,7 +69,7 @@ mattered).
 | **Admitting a shop** to the [shop directory](../shop-directory.md) (`catalog.shops`) | the contract in code, through the Shop discovery and Shop trial workflows; the team, through the Shop decision workflow | the [admission contract](../shop-admission.md#the-contract-version-2-402) is checked by code (`app/scout/admission.py`): a pass goes on trial and a clean first full read takes it live; a failed or unclear check goes to a `shop-review` issue that any team member may approve (waivable checks only; the contract is re-run in code) or reject with the Shop decision workflow, which records their login in the append-only history. No pull request changes the directory. The agent never adds a shop. |
 | **The evaluation lock** | the team | while a lock is active no catalogue refresh or publish runs and the snapshot stays pinned ([evaluation lock](../shared-accounting.md#evaluation-lock-324)); no scout, prompt or directory change and no tuning on eval-20 or holdout-20 during it (#289) |
 | **Loosening the buyer's list in a conversation** | the buyer | a one-tap yes to Scout's question; code never loosens from typed words (section 6) |
-| **Design and integration decisions** | the team | A over C was Hasan's decision on 1 Dec ([report](../../acceptance/scout/eval-289/report.md#4-design-choice-a)); the scout is not wired into the app until the team decides ([`AGENTS.md`](../../AGENTS.md#project-and-architecture)) |
+| **Design and integration decisions** | the team | A over C was Hasan's decision on 1 Dec ([report](../../acceptance/scout/eval-289/report.md#4-design-choice-a)); on 1 Dec the team also decided to integrate: the hosted scout page is the product buyers and graders use, and the retired flow's buyer API is not extended ([`AGENTS.md`](../../AGENTS.md#project-and-architecture), [decision log](../decisions.md)); switching conversation search on for buyers is the team's decision too ([#593](https://github.com/han33-dotcom/TechScout/issues/593)) |
 
 ## 2. Why rules alone struggle
 
@@ -346,7 +346,7 @@ code, with tests. It was not hidden by loosening the rule that the model propose
 
 Conversation search ([#579](https://github.com/han33-dotcom/TechScout/issues/579),
 [design](../conversation-design.md)) keeps the boundary of section 1 and adds a list of what the buyer asked for across
-turns. It is built and merged on main (checked at `1cc0205`) behind `TECHSCOUT_CONVERSATION`, off on the hosted demo
+turns. It is built and merged on main (checked at `35e63c5`) behind `TECHSCOUT_CONVERSATION`, off on the hosted demo
 until [#593](https://github.com/han33-dotcom/TechScout/issues/593). The principle is the one this page argues for:
 the model reads language, code holds the facts and the buyer's limits, and only the buyer loosens them.
 
@@ -377,7 +377,10 @@ measured only on development material: the reader on the 60 visible messages of 
 loosened ([development runs](../../acceptance/scout/reader-583/development-runs.md)), and six live development
 conversations (#592), where no ceiling was lost, no rejected offer came back and no fact was shown without a page read
 in that turn, and all six ended well after four fixes made on them
-(`acceptance/scout/reader-583/development-conversations-runs/2026-12-03/README.md`). The sealed reader half and the paid
+([development conversations](../../acceptance/scout/reader-583/development-conversations-runs/2026-12-03/README.md)).
+After the review of #592, two of those fixes moved further toward this page's boundary: a new storage size for the
+exact model is now asked with one tap ("Switch to iPhone 16 256GB?") instead of applied, and code's reading of "the
+first one" fills a reference only when the reader named none, asking when the two disagree. The sealed reader half and the paid
 gate ([#591](https://github.com/han33-dotcom/TechScout/issues/591)) have not run, and `steps` mode has no development
 conversation yet.
 
