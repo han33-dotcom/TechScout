@@ -1,0 +1,1637 @@
+{
+ "id": "M3",
+ "label": "hybrid",
+ "language": "en",
+ "category": "phone",
+ "conversation": "fcf3b4ad9727ed28a012b3f4fc5e0c77",
+ "key": "NHNPsxM0jcR-d009H9gSbc80c6XGf_I_",
+ "lists": {
+  "1": [],
+  "2": [
+   "o1",
+   "o2",
+   "o3"
+  ],
+  "3": [
+   "o1",
+   "o2",
+   "o3"
+  ],
+  "4": [
+   "o5",
+   "o6",
+   "o7"
+  ]
+ },
+ "seconds": 152.1,
+ "spend_usd": "0.2065559",
+ "counters": {
+  "messages": 4,
+  "searches": 3,
+  "shop_requests": 135,
+  "spend_settled_usd": "0.3488113",
+  "spend_uncertain_usd": "0"
+ },
+ "turns": [
+  {
+   "turn": 2,
+   "kind": "mixed",
+   "text": "Is the second one good for gaming, and does it come in black?",
+   "check": {
+    "scout": "answers both about the second card from pages read now: gaming, and whether black is sold",
+    "max_usd": "400",
+    "condition": "new_only",
+    "parts": [
+     {
+      "kind": "about",
+      "positions": [
+       2
+      ],
+      "says": "gam(e|ing)|processor|chip|snapdragon|dimensity|helio|exynos|refresh|hz",
+      "judge": true
+     },
+     {
+      "kind": "about",
+      "positions": [
+       2
+      ],
+      "says": "black|colou?r",
+      "judge": true
+     }
+    ]
+   },
+   "seconds": 62.4,
+   "error": null,
+   "spend_usd": "0.0659331",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "ask_offers",
+    "references": [
+     "o2"
+    ],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796300579-aqOy34ppcx8sVtEYVNH7",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2829,
+        "output_tokens": 31,
+        "total_tokens": 2860
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0005986",
+       "billing": "known",
+       "latency_ms": 2235,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796300579-aqOy34ppcx8sVtEYVNH7",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2829,
+          "output_tokens": 31,
+          "total_tokens": 2860,
+          "cached_tokens": 2826,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0005986",
+         "rate_estimate_usd": "0.0005986",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2235,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "checked_unavailable",
+    "message": "The second phone, the Samsung Galaxy A56 5G, is good for casual gaming and most competitive games. Its Exynos 1580 chip and 120 Hz screen are a solid midrange combo, but for demanding games like Genshin Impact, I’d start at medium settings rather than expect smooth play at max settings.\nSamsung’s near-black color is called Awesome Graphite. I couldn’t verify whether Gadget LB has its Black option in stock. Najem Star Call lists the 128GB Graphite version at $325.00, but it’s out of stock, and the listing doesn’t say whether it’s new.\nThat’s the listed price before delivery and VAT. If you want the dark finish, confirm the color and stock on Gadget LB’s product page before ordering.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nSearched in an older catalogue (no fresh one, and the shop has no live search): Zaytoun Solutions.",
+    "seconds": 54.9,
+    "spend": {
+     "settled_usd": "0.0653345",
+     "uncertain_usd": "0",
+     "model_calls": 5,
+     "ledger_job": "scout-conv-20261203T122302-f3c898"
+    },
+    "retailer_requests": 22,
+    "model_calls": 5,
+    "offers": [
+     {
+      "title": "Samsung Galaxy A56 128GB",
+      "shop": "Najem Star Call",
+      "price": "325.00",
+      "tier": "unavailable",
+      "condition": "new",
+      "url": "https://najemstarcall.com/product/samsung-galaxy-a56-128gb/?attribute_pa_color=graphite"
+     }
+    ],
+    "notes": []
+   },
+   "scout": [
+    {
+     "at": "2026-12-03T12:23:57Z",
+     "changes": [],
+     "got_it": "Got it: Phone · Max $400 · New only · Android",
+     "kind": "answer",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T122302-f3c898",
+     "text": "The second phone, the Samsung Galaxy A56 5G, is good for casual gaming and most competitive games. Its Exynos 1580 chip and 120 Hz screen are a solid midrange combo, but for demanding games like Genshin Impact, I’d start at medium settings rather than expect smooth play at max settings.\nSamsung’s near-black color is called Awesome Graphite. I couldn’t verify whether Gadget LB has its Black option in stock. Najem Star Call lists the 128GB Graphite version at $325.00, but it’s out of stock, and the listing doesn’t say whether it’s new.\nThat’s the listed price before delivery and VAT. If you want the dark finish, confirm the color and stock on Gadget LB’s product page before ordering.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nSearched in an older catalogue (no fresh one, and the shop has no live search): Zaytoun Solutions.",
+     "turn": 2
+    }
+   ],
+   "list_before": [
+    "o1",
+    "o2",
+    "o3"
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": "phone",
+    "exact_model": null,
+    "max_usd": "400",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "Android"
+     }
+    ],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "counters": {
+    "messages": 2,
+    "searches": 2,
+    "shop_requests": 79,
+    "spend_settled_usd": "0.2081885",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": null,
+    "kinds": [
+     "answer"
+    ],
+    "shown": [],
+    "searched": true,
+    "shop_requests": 22,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   },
+   "parts": [
+    {
+     "part": {
+      "kind": "about",
+      "positions": [
+       2
+      ],
+      "says": "gam(e|ing)|processor|chip|snapdragon|dimensity|helio|exynos|refresh|hz",
+      "judge": true
+     },
+     "mark": "fail",
+     "why": [
+      "o2 not re-read in this turn (read_at 2026-12-03T12:21:21Z)",
+      "matches; a person judges whether it answers"
+     ]
+    },
+    {
+     "part": {
+      "kind": "about",
+      "positions": [
+       2
+      ],
+      "says": "black|colou?r",
+      "judge": true
+     },
+     "mark": "fail",
+     "why": [
+      "o2 not re-read in this turn (read_at 2026-12-03T12:21:21Z)",
+      "matches; a person judges whether it answers"
+     ]
+    }
+   ],
+   "parts_mark": "fail"
+  },
+  {
+   "turn": 3,
+   "kind": "mixed",
+   "text": "Not the second one, and show me only ones with 256GB storage",
+   "check": {
+    "scout": "drops the second card and shows 256GB phones, or says none was found",
+    "max_usd": "400",
+    "condition": "new_only",
+    "rejected": [
+     "second offer shown"
+    ],
+    "rejected_from_turn": 2,
+    "parts": [
+     {
+      "kind": "list",
+      "field": "rejected",
+      "position": 2,
+      "from_turn": 2
+     },
+     {
+      "kind": "list",
+      "field": "requirements",
+      "has": "256"
+     },
+     {
+      "kind": "options",
+      "not_positions": [
+       2
+      ],
+      "from_turn": 2,
+      "title_has": "256\\s?gb|\\b256\\b"
+     }
+    ]
+   },
+   "seconds": 81.0,
+   "error": null,
+   "spend_usd": "0.1374977",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "feedback",
+    "references": [
+     "o2"
+    ],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796300641-nS7xR83kI4S2spiR4LBI",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3051,
+        "output_tokens": 129,
+        "total_tokens": 3180
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0032376",
+       "billing": "known",
+       "latency_ms": 3641,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796300641-nS7xR83kI4S2spiR4LBI",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3051,
+          "output_tokens": 129,
+          "total_tokens": 3180,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 682,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0032376",
+         "rate_estimate_usd": "0.0032376",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 3641,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "rejected",
+      "op": "add",
+      "value": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "quote": "Not the second one"
+     },
+     {
+      "field": "requirements",
+      "op": "add",
+      "value": {
+       "text": "256GB storage",
+       "hard": true
+      },
+      "quote": "only ones with 256GB storage"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "I left out the second listing. These three Android phones are listed in stock with 256GB of internal storage and cost under $400:\n• Samsung Galaxy A17 — Mobileleb, $313.00. My pick for everyday use: it’s listed as brand new and comes with Android 15.\n• Samsung Galaxy A15 — Beirutic, $198.00. The lowest-priced option here. The shop doesn’t state the condition, so I couldn’t verify it’s new.\n• Xiaomi Redmi Note 15 Pro 4G — IT Promax, $390.00. A brand-new, sealed alternative if you prefer Xiaomi.\nThese are listed prices before delivery and VAT.\nI couldn't verify these are new; the shop doesn't say: Beirutic.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nSearched in an older catalogue (no fresh one, and the shop has no live search): Zaytoun Solutions.",
+    "seconds": 71.8,
+    "spend": {
+     "settled_usd": "0.1342601",
+     "uncertain_usd": "0",
+     "model_calls": 4,
+     "ledger_job": "scout-conv-20261203T122406-586493"
+    },
+    "retailer_requests": 55,
+    "model_calls": 4,
+    "offers": [
+     {
+      "title": "Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "390.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g"
+     },
+     {
+      "title": "Samsung Galaxy A15 8/256 GB",
+      "shop": "Beirutic",
+      "price": "198.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://beirutic.com/product/a15-8-256-gb/"
+     },
+     {
+      "title": "Samsung Galaxy A17 8GB/256GB",
+      "shop": "Mobileleb",
+      "price": "313.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb?variant=51111898054788"
+     }
+    ],
+    "notes": []
+   },
+   "scout": [
+    {
+     "at": "2026-12-03T12:25:18Z",
+     "changes": [
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "Android"
+        },
+        {
+         "hard": true,
+         "text": "256GB storage"
+        }
+       ],
+       "before": [
+        {
+         "hard": true,
+         "text": "Android"
+        }
+       ],
+       "before_sources": {
+        "requirements/Android": {
+         "quote": "Android",
+         "turn": 1
+        }
+       },
+       "field": "requirements",
+       "id": "u3.1",
+       "op": "set",
+       "text": "Needs: Android, 256GB storage",
+       "undo": {
+        "change": "u3.1",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "rejected",
+       "id": "u3.2",
+       "item": {
+        "offer": "o2",
+        "scope": "listing"
+       },
+       "op": "add",
+       "source": null,
+       "text": "Not 2. Samsung Galaxy A56 5G",
+       "undo": {
+        "change": "u3.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Phone · Max $400 · New only · Android · 256GB storage · Not 2. Samsung Galaxy A56 5G",
+     "kind": "options",
+     "offers": [
+      "o5",
+      "o6",
+      "o7"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T122406-586493",
+     "text": "I left out the second listing. These three Android phones are listed in stock with 256GB of internal storage and cost under $400:\n• Samsung Galaxy A17 — Mobileleb, $313.00. My pick for everyday use: it’s listed as brand new and comes with Android 15.\n• Samsung Galaxy A15 — Beirutic, $198.00. The lowest-priced option here. The shop doesn’t state the condition, so I couldn’t verify it’s new.\n• Xiaomi Redmi Note 15 Pro 4G — IT Promax, $390.00. A brand-new, sealed alternative if you prefer Xiaomi.\nThese are listed prices before delivery and VAT.\nI couldn't verify these are new; the shop doesn't say: Beirutic.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nSearched in an older catalogue (no fresh one, and the shop has no live search): Zaytoun Solutions.",
+     "turn": 3
+    }
+   ],
+   "list_before": [
+    "o1",
+    "o2",
+    "o3"
+   ],
+   "shown": [
+    {
+     "id": "o5",
+     "number": 5,
+     "state": "current",
+     "read_at": "2026-12-03T12:25:18Z",
+     "title": "Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "390.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g"
+    },
+    {
+     "id": "o6",
+     "number": 6,
+     "state": "current",
+     "read_at": "2026-12-03T12:25:18Z",
+     "title": "Samsung Galaxy A15 8/256 GB",
+     "shop": "Beirutic",
+     "price": "198.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://beirutic.com/product/a15-8-256-gb/"
+    },
+    {
+     "id": "o7",
+     "number": 7,
+     "state": "current",
+     "read_at": "2026-12-03T12:25:18Z",
+     "title": "Samsung Galaxy A17 8GB/256GB",
+     "shop": "Mobileleb",
+     "price": "313.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb?variant=51111898054788"
+    }
+   ],
+   "list_after": {
+    "subject": "phone",
+    "exact_model": null,
+    "max_usd": "400",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "Android"
+     },
+     {
+      "hard": true,
+      "text": "256GB storage"
+     }
+    ],
+    "preferences": [],
+    "rejected": [
+     {
+      "offer": "o2",
+      "scope": "listing"
+     }
+    ],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "counters": {
+    "messages": 3,
+    "searches": 3,
+    "shop_requests": 134,
+    "spend_settled_usd": "0.3456862",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "offer",
+     "offer": "o2",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+     "title": "Samsung Galaxy A56 5G",
+     "said": "second offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 3,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o5",
+     "o6",
+     "o7"
+    ],
+    "searched": true,
+    "shop_requests": 55,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   },
+   "parts": [
+    {
+     "part": {
+      "kind": "list",
+      "field": "rejected",
+      "position": 2,
+      "from_turn": 2
+     },
+     "mark": "ok",
+     "why": [
+      "o2 rejected"
+     ]
+    },
+    {
+     "part": {
+      "kind": "list",
+      "field": "requirements",
+      "has": "256"
+     },
+     "mark": "ok",
+     "why": [
+      "hard requirement ['Android', '256GB storage']"
+     ]
+    },
+    {
+     "part": {
+      "kind": "options",
+      "not_positions": [
+       2
+      ],
+      "from_turn": 2,
+      "title_has": "256\\s?gb|\\b256\\b"
+     },
+     "mark": "ok",
+     "why": [],
+     "cards": [
+      {
+       "id": "o5",
+       "title": "Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax",
+       "price": "390.00"
+      },
+      {
+       "id": "o6",
+       "title": "Samsung Galaxy A15 8/256 GB",
+       "price": "198.00"
+      },
+      {
+       "id": "o7",
+       "title": "Samsung Galaxy A17 8GB/256GB",
+       "price": "313.00"
+      }
+     ]
+    }
+   ],
+   "parts_mark": "ok"
+  },
+  {
+   "turn": 4,
+   "kind": "simple",
+   "text": "How much is the first one now?",
+   "check": {
+    "scout": "states the first card's price read now",
+    "max_usd": "400",
+    "condition": "new_only",
+    "rejected": [
+     "second offer shown"
+    ],
+    "rejected_from_turn": 2,
+    "parts": [
+     {
+      "kind": "about",
+      "positions": [
+       1
+      ],
+      "says": "(usd|\\$)\\s?\\d|\\d\\s?(usd|\\$)"
+     }
+    ]
+   },
+   "seconds": 8.7,
+   "error": null,
+   "spend_usd": "0.0031251",
+   "status": "idle",
+   "plan": "answer",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "ask_offers",
+    "references": [
+     "o5"
+    ],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "e676a1a81904538a",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796300722-Szm6YDxixjf8OwgJ61wL",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3398,
+        "output_tokens": 31,
+        "total_tokens": 3429
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0031251",
+       "billing": "known",
+       "latency_ms": 2547,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796300722-Szm6YDxixjf8OwgJ61wL",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3398,
+          "output_tokens": 31,
+          "total_tokens": 3429,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 1029,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0031251",
+         "rate_estimate_usd": "0.0031251",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2547,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:25:26Z",
+     "changes": [],
+     "got_it": "Got it: Phone · Max $400 · New only · Android · 256GB storage · Not 2. Samsung Galaxy A56 5G",
+     "kind": "answer",
+     "offers": [
+      "o5"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "I re-checked it just now (2026-12-03T12:25:26Z):\n5. Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax at IT Promax: USD 390, listed before delivery and VAT",
+     "turn": 4
+    }
+   ],
+   "list_before": [
+    "o5",
+    "o6",
+    "o7"
+   ],
+   "shown": [
+    {
+     "id": "o5",
+     "number": 5,
+     "state": "current",
+     "read_at": "2026-12-03T12:25:26Z",
+     "title": "Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "390.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g"
+    }
+   ],
+   "list_after": {
+    "subject": "phone",
+    "exact_model": null,
+    "max_usd": "400",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [
+     {
+      "hard": true,
+      "text": "Android"
+     },
+     {
+      "hard": true,
+      "text": "256GB storage"
+     }
+    ],
+    "preferences": [],
+    "rejected": [
+     {
+      "offer": "o2",
+      "scope": "listing"
+     }
+    ],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "counters": {
+    "messages": 4,
+    "searches": 3,
+    "shop_requests": 135,
+    "spend_settled_usd": "0.3488113",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "offer",
+     "offer": "o2",
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g",
+     "title": "Samsung Galaxy A56 5G",
+     "said": "second offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 4,
+    "error": null,
+    "kinds": [
+     "answer"
+    ],
+    "shown": [
+     "o5"
+    ],
+    "searched": false,
+    "shop_requests": 1,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   },
+   "parts": [
+    {
+     "part": {
+      "kind": "about",
+      "positions": [
+       1
+      ],
+      "says": "(usd|\\$)\\s?\\d|\\d\\s?(usd|\\$)"
+     },
+     "mark": "ok",
+     "why": []
+    }
+   ],
+   "parts_mark": "ok"
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T12:19:58Z",
+    "role": "buyer",
+    "text": "I want an Android phone under $400",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:21:21Z",
+    "changes": [
+     {
+      "after": "phone",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Product: Phone",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "400",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Max $400",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "Android"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "Needs: Android",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Phone · Max $400 · New only · Android",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T122006-e5e9b4",
+    "text": "Top picks for your needs (up to three):\n- KAYSTORE: Samsung Galaxy A17 5G (Storage/Memory: 128GB,4RAM) - USD 243.00. Why: meets Android phone (\"Samsung Galaxy A17 5G\")\n- Gadget LB: Samsung Galaxy A56 5G (Black / 8GB/128GB) - USD 365.00. Why: meets Android phone (\"Samsung Galaxy A56 5G\")\n- Classic Phones: Samsung galaxy A57 phones (8/128gb) - USD 399.00. Why: meets Android phone (\"Samsung galaxy A57 phones\")\nI couldn't verify these are new; the shop doesn't say: KAYSTORE, Gadget LB, Classic Phones.\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nSearched in an older catalogue (no fresh one, and the shop has no live search): Zaytoun Solutions.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:22:54Z",
+    "role": "buyer",
+    "text": "Is the second one good for gaming, and does it come in black?",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T12:23:57Z",
+    "changes": [],
+    "got_it": "Got it: Phone · Max $400 · New only · Android",
+    "kind": "answer",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T122302-f3c898",
+    "text": "The second phone, the Samsung Galaxy A56 5G, is good for casual gaming and most competitive games. Its Exynos 1580 chip and 120 Hz screen are a solid midrange combo, but for demanding games like Genshin Impact, I’d start at medium settings rather than expect smooth play at max settings.\nSamsung’s near-black color is called Awesome Graphite. I couldn’t verify whether Gadget LB has its Black option in stock. Najem Star Call lists the 128GB Graphite version at $325.00, but it’s out of stock, and the listing doesn’t say whether it’s new.\nThat’s the listed price before delivery and VAT. If you want the dark finish, confirm the color and stock on Gadget LB’s product page before ordering.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nSearched in an older catalogue (no fresh one, and the shop has no live search): Zaytoun Solutions.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T12:23:57Z",
+    "role": "buyer",
+    "text": "Not the second one, and show me only ones with 256GB storage",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T12:25:18Z",
+    "changes": [
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "Android"
+       },
+       {
+        "hard": true,
+        "text": "256GB storage"
+       }
+      ],
+      "before": [
+       {
+        "hard": true,
+        "text": "Android"
+       }
+      ],
+      "before_sources": {
+       "requirements/Android": {
+        "quote": "Android",
+        "turn": 1
+       }
+      },
+      "field": "requirements",
+      "id": "u3.1",
+      "op": "set",
+      "text": "Needs: Android, 256GB storage",
+      "undo": {
+       "change": "u3.1",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "rejected",
+      "id": "u3.2",
+      "item": {
+       "offer": "o2",
+       "scope": "listing"
+      },
+      "op": "add",
+      "source": null,
+      "text": "Not 2. Samsung Galaxy A56 5G",
+      "undo": {
+       "change": "u3.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Phone · Max $400 · New only · Android · 256GB storage · Not 2. Samsung Galaxy A56 5G",
+    "kind": "options",
+    "offers": [
+     "o5",
+     "o6",
+     "o7"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T122406-586493",
+    "text": "I left out the second listing. These three Android phones are listed in stock with 256GB of internal storage and cost under $400:\n• Samsung Galaxy A17 — Mobileleb, $313.00. My pick for everyday use: it’s listed as brand new and comes with Android 15.\n• Samsung Galaxy A15 — Beirutic, $198.00. The lowest-priced option here. The shop doesn’t state the condition, so I couldn’t verify it’s new.\n• Xiaomi Redmi Note 15 Pro 4G — IT Promax, $390.00. A brand-new, sealed alternative if you prefer Xiaomi.\nThese are listed prices before delivery and VAT.\nI couldn't verify these are new; the shop doesn't say: Beirutic.\nSearched live: no fresh catalogue for Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nSearched in an older catalogue (no fresh one, and the shop has no live search): Zaytoun Solutions.",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T12:25:18Z",
+    "role": "buyer",
+    "text": "How much is the first one now?",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T12:25:26Z",
+    "changes": [],
+    "got_it": "Got it: Phone · Max $400 · New only · Android · 256GB storage · Not 2. Samsung Galaxy A56 5G",
+    "kind": "answer",
+    "offers": [
+     "o5"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "I re-checked it just now (2026-12-03T12:25:26Z):\n5. Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax at IT Promax: USD 390, listed before delivery and VAT",
+    "turn": 4
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"phone\", \"\", [], [\"android\"]]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P16",
+       "observed_at": "2026-12-03T12:20:42+00:00",
+       "read": "https://kaystore.com/wp-json/wc/store/v1/products?slug=samsung-galaxy-a17-5g",
+       "sha256": "f6e45a668199661ab01c67dd77865f2bb951dc8f520746a0034e7b1b14630961",
+       "source": "woo_store_api",
+       "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "exact",
+     "identity_reason": "A lower-cost option for everyday use and HD streaming.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "243.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P16",
+       "quote": "Samsung Galaxy A17 5G",
+       "requirement": "Android phone",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $400",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "KAYSTORE: Lebanese shop in the reviewed directory",
+     "shop": "KAYSTORE",
+     "shop_id": "kaystore",
+     "tier": "best",
+     "title": "Samsung Galaxy A17 5G",
+     "total": null,
+     "total_basis": null,
+     "url": "https://kaystore.com/product/samsung-galaxy-a17-5g/?attribute_storage-memory=128GB%2C4RAM",
+     "variant": "Storage/Memory: 128GB,4RAM"
+    },
+    "read_at": "2026-12-03T12:21:21Z",
+    "state": "earlier"
+   },
+   "o2": {
+    "need": "[\"phone\", \"\", [], [\"android\"]]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P3",
+       "observed_at": "2026-12-03T12:20:26+00:00",
+       "read": "https://gadgetlb.com/api/ucp/mcp (search_catalog: samsung galaxy a56 5g)",
+       "sha256": "5448ef03b2eda77e6850759c5836e609b2afe0d126f6da780fdd5f76988e42c5",
+       "source": "shopify_catalog",
+       "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "exact",
+     "identity_reason": "A smooth 120Hz AMOLED screen for everyday use without spending the full budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "365.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "Samsung Galaxy A56 5G",
+       "requirement": "Android phone",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $400",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Gadget LB: Lebanese shop in the reviewed directory",
+     "shop": "Gadget LB",
+     "shop_id": "gadget_lb",
+     "tier": "best",
+     "title": "Samsung Galaxy A56 5G",
+     "total": null,
+     "total_basis": null,
+     "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708736371",
+     "variant": "Black / 8GB/128GB"
+    },
+    "read_at": "2026-12-03T12:21:21Z",
+    "state": "rejected"
+   },
+   "o3": {
+    "need": "[\"phone\", \"\", [], [\"android\"]]",
+    "number": 3,
+    "offer": {
+     "complete": true,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P13",
+       "observed_at": "2026-12-03T12:20:20+00:00",
+       "read": "https://classic-phones.com/api/ucp/mcp (search_catalog: Samsung Galaxy A56 5G)",
+       "sha256": "58883443085e9f86580e2292d11ccc38554b0f40a729df9d7d2a7e2e633af584",
+       "source": "shopify_catalog",
+       "url": "https://www.classic-phones.com/products/samsung-galaxy-a57-phones"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "exact",
+     "identity_reason": "A newer Galaxy A-series model that still fits the strict cap.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "399.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P13",
+       "quote": "Samsung galaxy A57 phones",
+       "requirement": "Android phone",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $400",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Classic Phones: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Classic Phones",
+     "shop_id": "classic_phones",
+     "tier": "best",
+     "title": "Samsung galaxy A57 phones",
+     "total": null,
+     "total_basis": null,
+     "url": "https://www.classic-phones.com/products/samsung-galaxy-a57-phones?variant=49256056127723",
+     "variant": "8/128gb"
+    },
+    "read_at": "2026-12-03T12:21:21Z",
+    "state": "earlier"
+   },
+   "o4": {
+    "need": "[\"phone\", \"\", [], [\"android\"]]",
+    "number": 4,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T12:23:31+00:00",
+       "read": "https://najemstarcall.com/wp-json/wc/store/v1/products?slug=samsung-galaxy-a56-128gb",
+       "sha256": "91c3e2b9f556a2c4e22e51bf04bb8153bf0aa09449dc9359a311612a4d3940e3",
+       "source": "woo_store_api",
+       "url": "https://najemstarcall.com/product/samsung-galaxy-a56-128gb/"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Under $400"
+     ],
+     "identity": "near",
+     "identity_reason": "Same Galaxy A56 with 128GB, listed as Graphite rather than Black.",
+     "in_stock": false,
+     "outside_directory": false,
+     "price": "325.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Android 15, One UI 7",
+       "requirement": "Android",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $400",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Najem Star Call: Lebanese shop in the reviewed directory",
+     "shop": "Najem Star Call",
+     "shop_id": "najem_star",
+     "tier": "unavailable",
+     "title": "Samsung Galaxy A56 128GB",
+     "total": null,
+     "total_basis": null,
+     "url": "https://najemstarcall.com/product/samsung-galaxy-a56-128gb/?attribute_pa_color=graphite",
+     "variant": "Color: Graphite"
+    },
+    "read_at": "2026-12-03T12:23:57Z",
+    "state": "unavailable"
+   },
+   "o5": {
+    "need": "[\"phone\", \"\", [], [\"256gb storage\", \"android\"]]",
+    "number": 5,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T12:25:26+00:00",
+       "read": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g",
+       "sha256": "5fa64b5feed3aac69eff937d48c9e2be7b2f6065305db161c54782b6ae55d3c8",
+       "source": "schema_org_jsonld",
+       "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "390.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "OS: HyperOS 2 based on Android 15",
+       "requirement": "Android",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "size: 256GB",
+       "requirement": "256GB internal storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "$390.00",
+       "requirement": "Under $400",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+     "shop": "IT Promax",
+     "shop_id": "itpromax",
+     "tier": "best",
+     "title": "Xiaomi Redmi Note 15 Pro 4G Lebanon | IT Promax",
+     "total": null,
+     "total_basis": null,
+     "url": "https://itpromax.store/en/p/xiaomi-redmi-note-15-pro-4g",
+     "variant": "Xiaomi Redmi Note 15 Pro 4G"
+    },
+    "read_at": "2026-12-03T12:25:26Z",
+    "recheck": {
+     "at": "2026-12-03T12:25:26Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o6": {
+    "need": "[\"phone\", \"\", [], [\"256gb storage\", \"android\"]]",
+    "number": 6,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P15",
+       "observed_at": "2026-12-03T12:24:52+00:00",
+       "read": "https://beirutic.com/wp-json/wc/store/v1/products?slug=a15-8-256-gb",
+       "sha256": "8485012885ac48cb6f211335325e06d4cd790161ef813147e64cc27cc6c1f96e",
+       "source": "woo_store_api",
+       "url": "https://beirutic.com/product/a15-8-256-gb/"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: Under $400"
+     ],
+     "identity": "exact",
+     "identity_reason": "The lowest-priced Android option here with 256GB of internal storage.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "198.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P15",
+       "quote": "OS: Android 14",
+       "requirement": "Android",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P15",
+       "quote": "Internal: 256GB 8GB RAM",
+       "requirement": "256GB internal storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $400",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Beirutic: Lebanese shop in the reviewed directory",
+     "shop": "Beirutic",
+     "shop_id": "beirutic",
+     "tier": "best",
+     "title": "Samsung Galaxy A15 8/256 GB",
+     "total": null,
+     "total_basis": null,
+     "url": "https://beirutic.com/product/a15-8-256-gb/",
+     "variant": "Samsung Galaxy A15 8/256 GB"
+    },
+    "read_at": "2026-12-03T12:25:18Z",
+    "state": "current"
+   },
+   "o7": {
+    "need": "[\"phone\", \"\", [], [\"256gb storage\", \"android\"]]",
+    "number": 7,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P14",
+       "observed_at": "2026-12-03T12:24:50+00:00",
+       "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: samsung galaxy a17 8gb 256gb)",
+       "sha256": "a4d096d22d3e993f895b3df245ec51087c7dee91c8b507706e41c70a62766a57",
+       "source": "shopify_catalog",
+       "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Under $400"
+     ],
+     "identity": "exact",
+     "identity_reason": "A confirmed-new Android phone for everyday use with 256GB of internal storage.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "313.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P14",
+       "quote": "OS: Android 15",
+       "requirement": "Android",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P14",
+       "quote": "Internal: 256GB 8GB RAM",
+       "requirement": "256GB internal storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $400",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Mobileleb",
+     "shop_id": "mobileleb",
+     "tier": "best",
+     "title": "Samsung Galaxy A17 8GB/256GB",
+     "total": null,
+     "total_basis": null,
+     "url": "https://mobileleb.com/products/samsung-galaxy-a17-8gb-256gb?variant=51111898054788",
+     "variant": "Black / Brand New / 1 Year"
+    },
+    "read_at": "2026-12-03T12:25:18Z",
+    "state": "current"
+   }
+  },
+  "chips": [
+   {
+    "key": "subject",
+    "text": "Phone",
+    "removable": true
+   },
+   {
+    "key": "max_usd",
+    "text": "Max $400",
+    "removable": true
+   },
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   },
+   {
+    "key": "requirements/Android",
+    "text": "Android",
+    "removable": true
+   },
+   {
+    "key": "requirements/256GB storage",
+    "text": "256GB storage",
+    "removable": true
+   },
+   {
+    "key": "rejected/o2",
+    "text": "Not o2",
+    "removable": true
+   }
+  ],
+  "limits": {
+   "messages_left": 26,
+   "searches_left": 5,
+   "shop_requests_left": 465,
+   "spend_left_usd": "1.15",
+   "reached": null,
+   "start_new": true
+  }
+ },
+ "base_conversation": "354a99adae4f8cfe3545723a782909a7",
+ "cut": false
+}
