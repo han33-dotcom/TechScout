@@ -158,6 +158,22 @@ class AnswerTests(unittest.TestCase):
         self.assertIn('the shop shows it in stock', text)
         self.assertIn("the shop doesn't state its condition", text)   # the JBL page has no condition wording
 
+    def test_would_used_be_cheaper_is_answered_with_cant_tell_and_used_stays_closed(self):
+        """#592, V3 turn 3 of the live development run: "والمستعمل بيطلع أرخص؟" got the new offers' prices and no word
+        about used. Only new offers were read in this turn, so Scout says it can't tell, and the list stays new only."""
+        for language, text, want in (('ar', 'والمستعمل بيطلع أرخص؟', REPLIES['used_unknown']['ar']),
+                                     ('en', 'would a used one be cheaper?', REPLIES['used_unknown']['en']),
+                                     ('arabizi', 'w l mosta3mal arkhas?', REPLIES['used_unknown']['arabizi'])):
+            with self.subTest(language=language):
+                b = headphones_under_130()
+                b.language = language
+                _, out, _, runner = ask(default_shelf(), text, brief=b)
+                self.assertIn(want, out['messages'][0]['text'])
+                self.assertEqual(out['brief']['condition'], 'new_only')
+                self.assertEqual(runner.requests, [])   # no search, no used price
+        _, out, _, _ = ask(default_shelf(), 'which one is cheaper?')
+        self.assertNotIn(REPLIES['used_unknown']['en'], out['messages'][0]['text'])
+
     def test_no_references_means_the_current_options(self):
         _, out, _, _ = ask(default_shelf(), 'which is lighter?')
         self.assertEqual(out['messages'][0]['offers'], ['o1', 'o2', 'o3'])
