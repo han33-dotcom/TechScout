@@ -18,7 +18,7 @@ How listings are matched (see docs/grading/user-and-workflow.md for the discussi
 ------------------------------------------------------------------------------------
 Matching is deliberately strict: a missed pair only shrinks the sample, a wrong pair invents a spread.
 
-1. Kept listings: shop enabled in ``config/scout-shops.json``, USD price, ``available`` is true, inside our
+1. Kept listings: shop enabled in the shop directory, USD price, ``available`` is true, inside our
    five categories (the scout's own ``in_our_categories`` rule plus part and accessory words), new or
    condition not stated (any used, refurbished, open-box or activated wording in the title, the condition
    field or the variant names drops the listing), price at or above the scout's per-category floor.
@@ -529,7 +529,7 @@ def examples(found: list[Product], per_category: int = 3) -> dict[str, list[dict
 def render(run_id: str, shops: list[str], tally: Tally, items: list[Listing], summary: dict,
            samples: dict) -> str:
     lines = [f'# Price spread, catalogue run {run_id}', '',
-             f'Shops read: {len(shops)} (enabled in config/scout-shops.json). Rows read: {tally.rows}. '
+             f'Shops read: {len(shops)} (enabled in the shop directory). Rows read: {tally.rows}. '
              f'Matchable listings: {tally.kept}.', '', 'Rows not matched, by first reason:', '']
     for reason, n in tally.dropped.most_common():
         lines.append(f'- {reason}: {n}')
@@ -594,7 +594,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.registry is None:
         from app.scout import shops as shop_dir
-        args.registry = shop_dir.ensure_current() / 'scout-shops.json'
+        args.registry = shop_dir.directory_file()
     items, tally, shops = load_snapshot(args.catalog, args.run_id, enabled_shops(args.registry))
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')

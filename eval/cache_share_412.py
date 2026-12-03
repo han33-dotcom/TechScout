@@ -383,7 +383,7 @@ def prefixes() -> list[dict]:
     from app.model_provider import _schema
     from app.scout import pipeline as pl
     from app.scout.agent import RunConfig, Step, listed_prompt
-    from app.scout.shops import load as load_shops
+    from app.scout.shops import load as load_shops   # offline: TECHSCOUT_SHOPS_FILE names an exported directory
     shops = [s for s in load_shops() if s.enabled and not getattr(s, 'trial', False)]
     fixed = json.dumps(dict(directory=[dict(id=s.shop_id, name=s.name, platform=s.platform, city=s.city)
                                        for s in shops],

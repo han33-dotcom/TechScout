@@ -1,7 +1,7 @@
 """The catalogue repair agent (#311), offline, on synthetic alerts.
 
 Synthetic shops are served by httpx2.MockTransport, the model is a scripted provider that reserves
-through the job's budget, GitHub and git are fakes that record every call, and the catalogue database
+through the job's budget, GitHub is a fake that records every call, and the catalogue database
 is SQLite. One class runs the flow against a fixture ledger (SQLite, or TEST_DATABASE_URL as in CI) to
 show the calls are booked as maintenance work. No retailer, model, ledger or GitHub is contacted.
 
@@ -16,13 +16,10 @@ import io
 import json
 import os
 from pathlib import Path
-import shutil
-import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest import mock
-import urllib.error
 
 import httpx2
 from pydantic import ValidationError
@@ -31,7 +28,6 @@ from app.accounting import BudgetDenied
 from app.model_provider import ModelResult
 from app.scout import catalog_store as cs
 from app.scout import repair
-from app.scout import shops as shop_dir
 from app.scout.catalog_health import Alert as HealthAlert
 from app.scout import web as web_mod
 from app.scout.web import SafeWeb
@@ -190,9 +186,8 @@ class FakeLedger:
 
 
 class FakeGitHub:
-    def __init__(self, comments=(), pulls=()):
-        self.comments_, self.pulls_ = list(comments), list(pulls)
-        self.posted, self.created = [], []
+    def __init__(self, comments=()):
+        self.comments_, self.posted = list(comments), []
 
     def find_issue(self, label):
         return 318
@@ -203,53 +198,8 @@ class FakeGitHub:
     def get_comment(self, comment_id):
         return next(c for c in self.comments_ if c['id'] == comment_id)
 
-    def pulls(self):
-        return self.pulls_
-
-    def pulls_from(self, branch):
-        return [p for p in self.pulls_ if p['head'] == branch]
-
-    def create_pull(self, *, title, body, head, base):
-        self.created.append(dict(title=title, body=body, head=head, base=base))
-        pr = dict(number=400, url='https://github.com/example/repo/pull/400')
-        self.pulls_.append(dict(pr, head=head, state='open'))
-        return pr
-
     def comment(self, issue, body):
         self.posted.append((issue, body))
-
-
-class FakeGit:
-    """Records every git call. ``fail`` names commands that fail: a command name or a tuple prefix of its
-    arguments, or a list of these. Pushes add and delete branches of the fake remote."""
-
-    def __init__(self, root: Path, *, fail=None, remote=()):
-        fails = [] if fail is None else fail if isinstance(fail, list) else [fail]
-        self.root, self.remote = root, set(remote)
-        self.fail = [(f,) if isinstance(f, str) else tuple(f) for f in fails]
-        self.commands: list[tuple] = []
-        self.committed: dict[str, str] = {}
-
-    def __call__(self, *args):
-        self.commands.append(args)
-        if any(args[:len(f)] == f for f in self.fail):
-            raise repair.RepairError(f'git {args[0]} failed')
-        if args[0] == 'push':
-            if '--delete' in args:
-                self.remote.discard(args[-1])
-            else:
-                self.remote.add(args[-1])
-        if args[0] == 'rev-parse':
-            return 'main\n'
-        if args[0] == 'ls-remote':
-            return f'abc\trefs/heads/{args[-1]}\n' if args[-1] in self.remote else ''
-        if args[0] == 'commit':
-            for p in [self.root / repair.REGISTRY, *sorted((self.root / repair.FIXTURES).glob('*.json'))]:
-                self.committed[p.relative_to(self.root).as_posix()] = p.read_text(encoding='utf-8')
-        return ''
-
-    def names(self):
-        return [c[0] for c in self.commands]
 
 
 def alert_comment(alert: HealthAlert, cid=1, author=repair.ALERT_AUTHOR, issue=318) -> dict:
@@ -274,9 +224,6 @@ def publish(store, folder: Path, when: datetime, shops: dict) -> str:
 class RepairCase(unittest.TestCase):
     def setUp(self):
         self.tmp = self.enterContext(tempfile.TemporaryDirectory())
-        self.root = Path(self.tmp) / 'repo'
-        (self.root / 'config').mkdir(parents=True)
-        (self.root / repair.REGISTRY).write_bytes(REGISTRY.encode('utf-8'))
         self.store = cs.CatalogStore(f'sqlite:///{Path(self.tmp) / "catalog.db"}')
         self.store.create()
         self.addCleanup(self.store.engine.dispose)
@@ -297,7 +244,6 @@ class RepairCase(unittest.TestCase):
                                    patchy=refused, newbie=refused, oldtimer=refused))
         self.shops = Shops()
         self.webs: list[SafeWeb] = []
-        self.tests_ran: list[int] = []
 
     def web_factory(self, booker):
         web = make_web(self.shops, booker)
@@ -308,23 +254,14 @@ class RepairCase(unittest.TestCase):
         return repair.parse_alert(json.dumps(dict(shop_id=shop, check=check, value=value,
                                                   run_id=self.run_id if run else None)))
 
-    def repairer(self, steps, *, job=None, ledger=None, github=None, git=None, tests=(True, 'Ran 2 tests OK'),
-                 **kw) -> repair.Repairer:
+    def repairer(self, steps, *, job=None, ledger=None, github=None, **kw) -> repair.Repairer:
         self.provider = MeteredProvider(steps)
         self.job = job or FakeJob()
         self.ledger = ledger or FakeLedger(self.job)
         self.github = github if github is not None else FakeGitHub()
-        self.git = git or FakeGit(self.root)
-
-        def run_tests():
-            self.tests_ran.append(1)
-            return tests
-        return repair.Repairer(root=self.root, github=self.github, git=self.git, run_tests=run_tests,
+        return repair.Repairer(github=self.github, directory=lambda: json.loads(REGISTRY)['shops'],
                                provider_factory=lambda: self.provider, ledger_factory=lambda: self.ledger,
                                store=self.store, web_factory=self.web_factory, issue=318, clock=lambda: NOW, **kw)
-
-    def registry_text(self) -> str:
-        return (self.root / repair.REGISTRY).read_bytes().decode('utf-8')
 
 
 DISABLE = step('registry_fix', 'The shop now answers every automated read, robots.txt included, with a bot '
@@ -348,7 +285,6 @@ class AlertParsing(unittest.TestCase):
     def test_contract_line(self):
         a = repair.parse_alert(self.LINE)
         self.assertEqual(a.key(), ('abed_tahan', 'read_status', '20261130T010000Z-a1b2c3'))
-        self.assertEqual(a.branch, 'repair/abed_tahan-read_status-20261130T010000Z-a1b2c3')
         self.assertEqual(json.loads(a.line()), json.loads(self.LINE))
         self.assertIn('"check": "read_status"', a.marker())
         self.assertTrue(a.marker().startswith('<!-- catalog-repair:'))
@@ -403,25 +339,9 @@ class Dedupe(unittest.TestCase):
         self.alert = repair.parse_alert('{"shop_id": "alpha", "check": "row_count", "value": 3, "run_id": "r2"}')
 
     def test_reasons(self):
-        cases = [
-            (dict(pulls=[dict(number=7, head='repair/alpha-row_count-r2', state='closed', url='u')]), '#7 already'),
-            (dict(pulls=[dict(number=8, head='repair/alpha-row_count-r1', state='open', url='u')]), 'open pull request #8'),
-            (dict(comments=[dict(id=1, author='x', body='text ' + self.alert.marker(), issue=318)]), 'repair comment'),
-            (dict(pulls=[dict(number=6, head='repair/alpha-row_count-r0', state='closed', url='u', merged=False,
-                              closed_at='2026-11-27T09:00:00Z')]), 'closed unmerged on 2026-11-27'),
-        ]
-        for kw, expected in cases:
-            with self.subTest(expected=expected):
-                self.assertIn(expected, repair.already_handled(self.alert, FakeGitHub(**kw), 318, now=NOW))
-
-    def test_new_alerts_pass(self):
-        github = FakeGitHub(pulls=[dict(number=8, head='repair/alpha-row_count-r1', state='closed', url='u',
-                                        merged=True, closed_at='2026-11-29T09:00:00Z'),
-                                   dict(number=7, head='repair/alpha-row_count-r0', state='closed', url='u',
-                                        merged=False, closed_at='2026-11-20T09:00:00Z'),
-                                   dict(number=9, head='repair/alpha-priced_share-r2', state='open', url='u')])
-        self.assertIsNone(repair.already_handled(self.alert, github, 318, now=NOW))
-
+        github = FakeGitHub(comments=[dict(id=1, author='x', body='text ' + self.alert.marker(), issue=318)])
+        self.assertIn('repair comment', repair.already_handled(self.alert, github, 318, now=NOW))
+        self.assertIsNone(repair.already_handled(self.alert, FakeGitHub(), 318, now=NOW))
 
 # ---- code checks on a proposal -------------------------------------------------------------------------
 class Validation(unittest.TestCase):
@@ -480,63 +400,23 @@ class Validation(unittest.TestCase):
         out, problems = self.check([('platform', 'html')], self.evidence('html'))
         self.assertEqual((out, problems), ({'platform': 'html'}, []))
 
-    def test_patch_changes_only_the_shop_line(self):
-        text = REGISTRY.replace('\n', '\r\n')
-        new = repair.apply_changes(text, 'chally', {'platform': 'blocked', 'enabled': False, 'notes': 'Challenge.'})
-        old_lines, new_lines = text.splitlines(keepends=True), new.splitlines(keepends=True)
-        changed = [i for i, (a, b) in enumerate(zip(old_lines, new_lines)) if a != b]
-        self.assertEqual(len(old_lines), len(new_lines))
-        self.assertEqual(len(changed), 1)
-        self.assertTrue(new_lines[changed[0]].endswith('},\r\n'))
-        self.assertIn('"platform": "blocked"', new_lines[changed[0]])
-        self.assertIn('"enabled": false, "notes": "Challenge."}', new_lines[changed[0]])
-        removed = repair.apply_changes(REGISTRY, 'alpha', {'country': None})
-        self.assertNotIn('"country"', removed.splitlines()[3])
-        with self.assertRaises(repair.RepairError):
-            repair.apply_changes(REGISTRY, 'nobody', {'enabled': False})
-
-
 # ---- the flow, with fakes --------------------------------------------------------------------------------
 class Flow(RepairCase):
-    def test_challenged_shop_is_disabled_through_a_pull_request(self):
+    def test_challenged_shop_gets_a_checked_fix_for_a_team_member_to_apply(self):
         r = self.repairer([step('read', 'Is the home page challenged too?',
                                 read_urls=['https://chally.example/', 'https://evil.example/x']), DISABLE])
         out = r.handle(self.alert())
-        self.assertEqual(out.status, 'pr_opened', out.reason)
-        self.assertEqual(out.url, 'https://github.com/example/repo/pull/400')
-        pr = self.github.created[0]
-        self.assertEqual((pr['head'], pr['base']), (f'repair/chally-read_status-{self.run_id}', 'main'))
-        self.assertEqual(pr['title'], 'Catalogue repair: disable chally registry entry after read_status alert')
-        for text in ('## Task', '## Changes', '## Verification', 'Related to #311', self.alert().line(),
-                     'Ran 2 tests OK', '| `enabled` | `true` | `false` |', self.alert().marker()):
-            self.assertIn(text, pr['body'])
-        for text in ('Co-Authored-By', 'Generated with', 'evil.example'):
-            self.assertNotIn(text.lower(), pr['body'].lower())
-        names = self.git.names()
-        self.assertEqual(names[:5], ['ls-remote', 'status', 'rev-parse', 'rev-parse', 'checkout'])
-        self.assertIn(('rev-parse', 'HEAD'), self.git.commands)          # the base commit, for cleanup
-        self.assertEqual(names[-4:], ['add', 'commit', 'push', 'checkout'])
-        self.assertIn(('push', 'origin', pr['head']), self.git.commands)
-        self.assertNotIn('merge', ' '.join(' '.join(c) for c in self.git.commands))
-        self.assertEqual(self.github.posted, [])
-        self.assertEqual(self.tests_ran, [1])
-        committed = self.git.committed
-        registry = committed['config/scout-shops.json']
-        self.assertEqual([l for l in registry.splitlines() if '"chally"' not in l],
-                         [l for l in REGISTRY.splitlines() if '"chally"' not in l])
-        chally = next(json.loads(l.strip().rstrip(',')) for l in registry.splitlines() if '"chally"' in l)
-        self.assertEqual((chally['platform'], chally['enabled']), ('blocked', False))
-        self.assertIn('bot challenge', chally['notes'])
-        fixture = json.loads(committed[f'tests/fixtures/registry-repairs/chally-read_status-{self.run_id}.json'])
-        self.assertEqual(fixture['expect'], dict(platform='blocked', enabled=False))
-        self.assertEqual(fixture['detected']['platform'], 'blocked')
-        self.assertTrue(fixture['robots']['disallow_all'])
-        # The fixture test the pull request adds passes on the patched registry and fails on the old one.
-        path = Path(self.tmp) / 'patched.json'
-        path.write_text(registry, encoding='utf-8')
-        self.assertEqual(repair.check_fixture(fixture, shop_dir.load(path)), [])
-        path.write_text(REGISTRY, encoding='utf-8')
-        self.assertTrue(repair.check_fixture(fixture, shop_dir.load(path)))
+        self.assertEqual(out.status, 'commented', out.reason)
+        self.assertEqual((out.changes['platform'], out.changes['enabled']), ('blocked', False))
+        (issue, body), = self.github.posted
+        self.assertEqual(issue, 318)
+        self.assertTrue(body.startswith(repair.REPAIR_PREFIX))
+        for text in ('decision `set`, shop `chally`', '"platform": "blocked"', 'decision `reject`',
+                     '| `enabled` | `true` | `false` |', '| `platform` | `"woocommerce"` | `"blocked"` |',
+                     'Shop decision workflow', self.alert().marker()):
+            self.assertIn(text, body)
+        for text in ('co-authored-by', 'generated with', 'evil.example'):
+            self.assertNotIn(text, body.lower())
         # Ledger: one maintenance job; its shop reads and both model calls were reserved in it.
         self.assertEqual(self.ledger.opened, [(f'repair:chally:read_status:{self.run_id}:20261130:a1', 'maintenance',
                                                repair.ENVELOPE)])
@@ -550,6 +430,12 @@ class Flow(RepairCase):
         second = self.provider.seen[1]['untrusted']['pages']
         self.assertEqual([(p['url'], p['code']) for p in second], [('https://chally.example/', 'ROBOTS')])
 
+    def test_a_changed_entry_must_meet_the_directory_rules(self):
+        entry = json.loads(REGISTRY)['shops'][1]
+        repair.check_entry(entry, {'platform': 'blocked', 'enabled': False})
+        with self.assertRaisesRegex(repair.RepairError, 'not valid'):
+            repair.check_entry(entry, {'platform': 'nonsense'})
+
     def test_no_safe_fix_posts_a_diagnosis_on_the_issue(self):
         r = self.repairer([step('no_safe_fix', 'One rate-limited night @han33-dotcom; it usually clears. #36')])
         out = r.handle(self.alert('alpha', 'read_status', 'rate-limited'))
@@ -561,9 +447,6 @@ class Flow(RepairCase):
         self.assertIn('@​han33-dotcom', body)
         self.assertIn('#​36', body)
         self.assertEqual(repair.json_lines(body), [])   # never read back as an alert line
-        self.assertEqual(self.github.created, [])
-        self.assertNotIn('checkout', self.git.names())
-        self.assertEqual(self.registry_text(), REGISTRY)
 
     def test_adapter_problem_is_reported_as_text_and_shop_text_stays_data(self):
         note = 'Parse the price from the JSON-LD offer.\n```python\nos.system("x")\n``` @hasan'
@@ -574,7 +457,6 @@ class Flow(RepairCase):
         self.assertIn('```text\nParse the price from the JSON-LD offer.', body)
         self.assertEqual(body.count('```'), 2)
         self.assertNotIn('@hasan', body)
-        self.assertNotIn('checkout', self.git.names())
         data = self.provider.seen[0]
         pages = data['untrusted']['pages']
         self.assertTrue(pages and all(p['url'].startswith('https://alpha.example/products/p') for p in pages))
@@ -593,57 +475,13 @@ class Flow(RepairCase):
         self.assertEqual(out.status, 'commented')
         self.assertTrue(any('not what detection found' in p for p in out.problems))
         self.assertIn('failed the code checks', self.github.posted[0][1])
-        self.assertEqual(self.registry_text(), REGISTRY)
-        self.assertNotIn('checkout', self.git.names())
-
-    def test_a_failing_fixture_test_opens_nothing_and_restores_the_tree(self):
-        (self.root / repair.FIXTURES).mkdir(parents=True)
-        older = self.root / repair.FIXTURES / 'chally-row_count-r0.json'
-        older.write_text('{"shop_id": "chally"}', encoding='utf-8')
-        r = self.repairer([DISABLE], tests=(False, 'FAILED (failures=1)'))
-        out = r.handle(self.alert())
-        self.assertEqual(out.status, 'commented')
-        self.assertIn('offline fixture test failed (FAILED (failures=1))', self.github.posted[0][1])
-        self.assertEqual(self.github.created, [])
-        self.assertNotIn('push', self.git.names())
-        self.assertIn(('branch', '-D', f'repair/chally-read_status-{self.run_id}'), self.git.commands)
-        self.assertEqual(self.registry_text(), REGISTRY)
-        self.assertEqual([p.name for p in (self.root / repair.FIXTURES).glob('*.json')], [older.name])
-
-    def test_superseded_fixture_of_the_same_shop_is_replaced(self):
-        (self.root / repair.FIXTURES).mkdir(parents=True)
-        (self.root / repair.FIXTURES / 'chally-row_count-r0.json').write_text('{"shop_id": "chally"}', encoding='utf-8')
-        (self.root / repair.FIXTURES / 'alpha-row_count-r0.json').write_text('{"shop_id": "alpha"}', encoding='utf-8')
-        r = self.repairer([DISABLE])
-        self.assertEqual(r.handle(self.alert()).status, 'pr_opened')
-        self.assertEqual(sorted(k for k in self.git.committed if k.startswith('tests/')),
-                         ['tests/fixtures/registry-repairs/alpha-row_count-r0.json',
-                          f'tests/fixtures/registry-repairs/chally-read_status-{self.run_id}.json'])
-        self.assertIn(('add', '-A', '--', 'config/scout-shops.json', 'tests/fixtures/registry-repairs'),
-                      self.git.commands)
-
-    def test_push_failure_leaves_no_branch_or_changes(self):
-        r = self.repairer([DISABLE], git=FakeGit(self.root, fail='push'))
-        out = r.handle(self.alert())
-        self.assertEqual((out.status, out.reason), ('failed', 'git push failed'))
-        self.assertEqual(self.github.created, [])
-        self.assertEqual(self.git.commands[-3:], [('checkout', '--force', 'main'), ('reset', '--hard', 'main'),
-                                                  ('branch', '-D', self.alert().branch)])
-        self.assertEqual(self.registry_text(), REGISTRY)
-
-    def test_a_failed_cleanup_is_reported(self):
-        r = self.repairer([DISABLE], git=FakeGit(self.root, fail=['push', 'reset']))
-        out = r.handle(self.alert())
-        self.assertEqual((out.status, out.reason),
-                         ('failed', 'git push failed; then git reset failed, so the working tree may not be clean'))
 
     def test_dry_run_writes_nothing(self):
         r = self.repairer([DISABLE], dry_run=True)
         out = r.handle(self.alert())
         self.assertEqual(out.status, 'dry_run')
         self.assertIn('| `platform` | `"woocommerce"` | `"blocked"` |', out.body)
-        self.assertEqual((self.github.created, self.github.posted, self.git.commands), ([], [], []))
-        self.assertEqual(self.registry_text(), REGISTRY)
+        self.assertEqual(self.github.posted, [])
 
     def test_out_of_turns_proposes_nothing(self):
         reads = [step('read', read_urls=[f'https://alpha.example/products/p{i}']) for i in (5, 6, 7)]
@@ -657,7 +495,7 @@ class Flow(RepairCase):
         r = self.repairer(['timeout'])
         out = r.handle(self.alert('alpha', 'read_status', 'failed'))
         self.assertEqual((out.status, out.reason), ('model_failed', 'the model gave no usable answer (model_timeout)'))
-        self.assertEqual((self.github.posted, self.github.created), ([], []))
+        self.assertEqual(self.github.posted, [])
 
 
 # ---- shops that refuse only this runner ----------------------------------------------------------------
@@ -669,10 +507,6 @@ class RefusedOnlyFromRunner(RepairCase):
     def assertRunnerRefusal(self, out) -> str:
         self.assertEqual((out.status, out.action), ('commented', repair.RUNNER_REFUSAL), out.reason)
         self.assertIn('the shop refuses only this runner', out.reason)
-        self.assertEqual(self.github.created, [])
-        self.assertNotIn('checkout', self.git.names())
-        self.assertNotIn('push', self.git.names())
-        self.assertEqual(self.registry_text(), REGISTRY)
         (issue, body), = self.github.posted
         self.assertEqual(issue, 318)
         self.assertTrue(body.startswith(repair.REPAIR_PREFIX))
@@ -718,8 +552,7 @@ class RefusedOnlyFromRunner(RepairCase):
         for line in ("The shop refused every read this repair made from GitHub's servers", 'must not be disabled',
                      '- `GET /meta.json`: refused (HTTP_4XX, HTTP 403)'):
             self.assertIn(line, text)
-        self.assertEqual((self.github.posted, self.github.created, self.provider.seen, self.git.commands),
-                         ([], [], [], []))
+        self.assertEqual((self.github.posted, self.provider.seen), ([], []))
 
     def test_a_rate_limited_shop_is_not_disabled(self):
         # Shopify shops answered GitHub's runners with HTTP 429 in the same run (#354).
@@ -746,11 +579,10 @@ class RefusedOnlyFromRunner(RepairCase):
     def test_a_shop_that_never_read_ok_can_still_be_disabled(self):
         r = self.repairer([disable_step('newbie')])
         out = r.handle(self.alert('newbie', 'read_status', 'failed'))
-        self.assertEqual(out.status, 'pr_opened', out.reason)
+        self.assertEqual(out.status, 'commented', out.reason)
         self.assertEqual(len(self.provider.seen), 1)
         self.assertIsNone(self.provider.seen[0]['catalogue']['last_successful_read'])
-        self.assertEqual(self.github.posted, [])
-        body = self.github.created[0]['body']
+        body = self.github.posted[0][1]
         for text in ('| `enabled` | `true` | `false` |', '| `platform` | `"woocommerce"` | `"blocked"` |',
                      '- `GET /meta.json`: refused (HTTP_4XX, HTTP 403)'):
             self.assertIn(text, body)
@@ -770,14 +602,13 @@ class RefusedOnlyFromRunner(RepairCase):
         self.assertIn('The shop refused 2 of the 3 reads this repair made', body)
         self.assertIn('- `GET /wp-json/wc/store/v1/products?per_page=1`: not read (HTTP_4XX, HTTP 404)', body)
         self.assertNotIn('failed the code checks', body)
-        self.assertEqual(self.tests_ran, [])
 
     def test_a_good_read_older_than_the_window_does_not_protect_the_shop(self):
         publish(self.store, Path(self.tmp) / 'old', NOW - timedelta(days=repair.RECENT_OK_DAYS + 6),
                 dict(oldtimer=(12, 9, 'ok', None)))
         r = self.repairer([disable_step('oldtimer')])
         out = r.handle(self.alert('oldtimer', 'read_status', 'failed'))
-        self.assertEqual(out.status, 'pr_opened', out.reason)
+        self.assertEqual(out.status, 'commented', out.reason)
         self.assertEqual(len(self.provider.seen), 1)
         self.assertIsNone(self.provider.seen[0]['catalogue']['last_successful_read'])
 
@@ -866,8 +697,7 @@ class Budgets(RepairCase):
         out = r.handle(self.alert())
         self.assertEqual(out.status, 'budget_denied')
         self.assertIn('refused a model call', out.reason)
-        self.assertEqual((self.github.posted, self.github.created), ([], []))
-        self.assertNotIn('checkout', self.git.names())
+        self.assertEqual(self.github.posted, [])
 
     def test_no_ledger_means_no_reads(self):
         r = self.repairer([DISABLE], ledger=FakeLedger(deny_open=True))
@@ -903,7 +733,7 @@ class Skips(RepairCase):
         self.assertEqual(out.status, 'skipped')
         self.assertIn(fragment, out.reason)
         self.assertEqual((self.ledger.opened, self.provider.seen, self.shops.seen), ([], [], []))
-        self.assertEqual((self.github.posted, self.github.created), ([], []))
+        self.assertEqual(self.github.posted, [])
 
     def test_evaluation_lock(self):
         self.store.lock_start(289, self.run_id, now=NOW - timedelta(minutes=5))
@@ -916,29 +746,18 @@ class Skips(RepairCase):
     def test_not_shop_problems(self):
         self.assertSkipped(repair.parse_alert('{"shop_id": null, "check": "run_deadline", "value": "unfinished", '
                                               '"run_id": null}'), 'whole-run alert')
-        self.assertSkipped(self.alert('nobody'), 'not in config/scout-shops.json')
+        self.assertSkipped(self.alert('nobody'), 'not in the shop directory')
         self.assertSkipped(self.alert('gone'), 'already disabled')
 
     def test_a_shop_killed_mid_refresh_is_not_a_registry_problem(self):   # #408
         out = self.repairer([DISABLE]).quick_skip(self.alert(value='not in report'))
         self.assertEqual((out.status, out.reason), ('skipped', repair.UNREPORTED_REASON))
         self.assertSkipped(self.alert(value='not in report'), 'killed or cut short')
-        self.assertEqual(self.registry_text(), REGISTRY)
 
     def test_already_handled(self):
         alert = self.alert()
-        github = FakeGitHub(pulls=[dict(number=12, head=alert.branch, state='open', url='u')])
-        self.assertSkipped(alert, 'pull request #12 already handles this alert', github=github)
-
-    def test_a_pushed_branch_with_an_older_pull_request(self):
-        # pulls() lists only the latest pull requests; the branch's own lookup finds an older one.
-        alert = self.alert()
-        github = FakeGitHub()
-        github.pulls_from = lambda branch: [dict(number=99, head=branch, state='closed', url='u')]
-        self.assertSkipped(alert, 'pull request #99 already handles this alert', github=github,
-                           git=FakeGit(self.root, remote={alert.branch}))
-        self.assertNotIn('push', self.git.names())
-
+        github = FakeGitHub(comments=[dict(id=1, author='x', body=alert.marker(), issue=318)])
+        self.assertSkipped(alert, 'already on the issue', github=github)
 
 # ---- alerts our own ledger caused ------------------------------------------------------------------------
 LEDGER_REFUSED = 'product page: the shared ledger refused the read: catalogue:2026-11-30 exhausted: fetches'
@@ -960,9 +779,8 @@ class LedgerStops(RepairCase):
         out = self.repairer([DISABLE]).handle(alert)
         self.assertEqual((out.status, out.reason), ('skipped', repair.LEDGER_STOP_REASON))
         self.assertEqual((self.ledger.opened, self.job.reserved, self.provider.seen, self.shops.seen), ([], [], [], []))
-        self.assertEqual((self.github.posted, self.github.created, self.git.commands), ([], [], []))
+        self.assertEqual(self.github.posted, [])
         self.assertEqual((out.public()['model_calls'], out.public()['shop_requests'], out.job), (0, 0, None))
-        self.assertEqual(self.registry_text(), REGISTRY)
 
     def assertUsualPath(self, alert):
         out = self.repairer([step('no_safe_fix', 'One short night; it usually clears.')]).handle(alert)
@@ -1029,147 +847,6 @@ class LedgerStops(RepairCase):
         self.assertEqual(repair.LEDGER_STOP_STATUS, 'budget')
 
 
-# ---- a pushed branch whose pull request was not opened ---------------------------------------------------
-def refused(code=403):
-    return urllib.error.HTTPError('https://api.github.com/repos/example/repo/pulls', code, 'refused', {}, None)
-
-
-class PullRequestFailures(RepairCase):
-    def test_a_refused_pull_request_deletes_the_pushed_branch(self):
-        alert = self.alert()
-        r = self.repairer([DISABLE])
-        self.github.create_pull = mock.Mock(side_effect=refused(403))
-        out = r.handle(alert)
-        self.assertEqual((out.status, out.reason), ('failed', 'GitHub refused the pull request (HTTP 403); the '
-                                                              'pushed branch was deleted, so the alert can be retried'))
-        pushed = self.git.commands.index(('push', 'origin', alert.branch))
-        self.assertEqual(self.git.commands[pushed + 1], ('push', 'origin', '--delete', alert.branch))
-        self.assertEqual(self.git.remote, set())
-        self.assertEqual(self.git.names()[-3:], ['checkout', 'reset', 'branch'])
-        self.assertEqual(self.registry_text(), REGISTRY)
-        self.assertIn('the pushed branch was deleted', repair.summary_markdown([out]))
-        self.assertIsNone(repair.already_handled(alert, self.github, 318, now=NOW))
-
-    def test_a_refused_pull_request_whose_branch_cannot_be_deleted(self):
-        alert = self.alert()
-        r = self.repairer([DISABLE], git=FakeGit(self.root, fail=[('push', 'origin', '--delete')]))
-        self.github.create_pull = mock.Mock(side_effect=refused(422))
-        out = r.handle(alert)
-        self.assertEqual(out.status, 'failed')
-        self.assertIn('(HTTP 422) and the pushed branch could not be deleted; the next attempt deletes it', out.reason)
-        self.assertEqual(self.git.remote, {alert.branch})
-
-    def test_an_unconfirmed_pull_request_keeps_the_branch_and_the_next_attempt_replaces_it(self):
-        alert = self.alert()
-        r = self.repairer([DISABLE, DISABLE])
-        self.github.create_pull = mock.Mock(side_effect=TimeoutError())
-        first = r.handle(alert)
-        self.assertEqual(first.status, 'failed')
-        self.assertIn('not confirmed (TimeoutError); the pushed branch was kept', first.reason)
-        self.assertEqual(self.git.remote, {alert.branch})
-        self.assertNotIn(('push', 'origin', '--delete', alert.branch), self.git.commands)
-        self.assertEqual(self.git.names()[-3:], ['checkout', 'reset', 'branch'])   # the local branch goes
-        # The branch has no pull request, so it does not count as handled: the next attempt replaces it.
-        self.assertIsNone(repair.already_handled(alert, self.github, 318, now=NOW))
-        del self.github.create_pull
-        second = r.handle(alert)
-        self.assertEqual(second.status, 'pr_opened', second.reason)
-        self.assertIn('pushed without a pull request was deleted first', second.reason)
-        pushes = [i for i, c in enumerate(self.git.commands) if c == ('push', 'origin', alert.branch)]
-        deleted = self.git.commands.index(('push', 'origin', '--delete', alert.branch))
-        self.assertEqual(len(pushes), 2)
-        self.assertTrue(pushes[0] < deleted < pushes[1])
-        self.assertEqual(self.github.created[-1]['head'], alert.branch)
-        self.assertEqual([j for j, _, _ in self.ledger.opened],
-                         [f'repair:chally:read_status:{self.run_id}:20261130:a{n}' for n in (1, 2)])
-
-    def test_a_pull_request_found_after_an_error_is_kept(self):
-        # GitHub opened the pull request but its answer was lost.
-        alert = self.alert()
-        r = self.repairer([DISABLE])
-
-        def lost(**kw):
-            FakeGitHub.create_pull(self.github, **kw)
-            raise TimeoutError()
-        self.github.create_pull = lost
-        out = r.handle(alert)
-        self.assertEqual((out.status, out.url), ('pr_opened', 'https://github.com/example/repo/pull/400'))
-        self.assertNotIn(('push', 'origin', '--delete', alert.branch), self.git.commands)
-        self.assertEqual(self.git.names()[-1], 'checkout')
-
-    def test_a_branch_that_cannot_be_replaced_is_reported(self):
-        alert = self.alert()
-        r = self.repairer([DISABLE], git=FakeGit(self.root, remote={alert.branch},
-                                                 fail=[('push', 'origin', '--delete')]))
-        out = r.handle(alert)
-        self.assertEqual(out.status, 'failed')
-        self.assertIn('left the repair branch without a pull request, and it could not be deleted', out.reason)
-        self.assertEqual((self.ledger.opened, self.provider.seen), ([], []))
-
-
-# ---- real git in a temporary repository ---------------------------------------------------------------------
-@unittest.skipIf(shutil.which('git') is None, 'git is not installed')
-class RealGit(RepairCase):
-    """Branch cleanup with real git, since FakeGit does not model the index. The remote is a bare
-    repository in the temporary folder; nothing leaves it."""
-
-    def setUp(self):
-        super().setUp()
-        self.remote = Path(self.tmp) / 'remote.git'
-        self.run_git('init', '-q', '--bare', str(self.remote), cwd=self.tmp)
-        self.run_git('init', '-q', '-b', 'main')
-        # A throwaway repository: keep the developer's own git settings out of it.
-        for key, value in (('user.name', 'Repair Test'), ('user.email', 'repair-test@example.invalid'),
-                           ('core.autocrlf', 'false'), ('commit.gpgsign', 'false')):
-            self.run_git('config', key, value)
-        self.run_git('add', '-A')
-        self.run_git('commit', '-q', '-m', 'Synthetic registry')
-        self.run_git('remote', 'add', 'origin', str(self.remote))
-        self.run_git('push', '-q', 'origin', 'main')
-        self.base = self.run_git('rev-parse', 'HEAD').strip()
-
-    def run_git(self, *args, cwd=None) -> str:
-        done = subprocess.run(['git', *args], cwd=cwd or self.root, capture_output=True, text=True, timeout=60)
-        self.assertEqual(done.returncode, 0, f'git {args[0]}: {done.stderr}')
-        return done.stdout
-
-    def assertBackOnBase(self):
-        self.assertEqual(self.run_git('rev-parse', '--abbrev-ref', 'HEAD').strip(), 'main')
-        self.assertEqual(self.run_git('rev-parse', 'HEAD').strip(), self.base)
-        self.assertEqual(self.run_git('status', '--porcelain'), '')
-        self.assertEqual(self.run_git('branch', '--list', 'repair/*'), '')
-        self.assertEqual(self.registry_text(), REGISTRY)
-
-    def test_a_failed_push_leaves_a_clean_tree_for_the_next_alert(self):
-        r = self.repairer([DISABLE, DISABLE], git=repair.git_runner(self.root))
-        # Reads (ls-remote) still reach the remote; the push goes to a repository that does not exist.
-        self.run_git('remote', 'set-url', '--push', 'origin', str(Path(self.tmp) / 'missing.git'))
-        out = r.handle(self.alert())
-        self.assertEqual((out.status, out.reason), ('failed', 'git push failed'))
-        self.assertBackOnBase()
-        self.assertEqual(self.run_git('ls-remote', '--heads', 'origin', 'repair/*'), '')
-        # The next alert of the same scan starts from the clean tree and opens its pull request.
-        self.run_git('remote', 'set-url', '--push', 'origin', str(self.remote))
-        nxt = self.alert(check='row_count', value=0)
-        out = r.handle(nxt)
-        self.assertEqual(out.status, 'pr_opened', out.reason)
-        self.assertEqual(self.github.created[-1]['head'], nxt.branch)
-        self.assertTrue(self.run_git('ls-remote', '--heads', 'origin', nxt.branch).strip())
-        self.assertEqual(self.run_git('rev-parse', '--abbrev-ref', 'HEAD').strip(), 'main')
-        self.assertEqual(self.run_git('status', '--porcelain'), '')
-        self.assertEqual(self.registry_text(), REGISTRY)
-
-    def test_a_refused_pull_request_removes_the_pushed_branch(self):
-        alert = self.alert()
-        r = self.repairer([DISABLE], git=repair.git_runner(self.root))
-        self.github.create_pull = mock.Mock(side_effect=refused(403))
-        out = r.handle(alert)
-        self.assertEqual(out.status, 'failed')
-        self.assertIn('the pushed branch was deleted', out.reason)
-        self.assertEqual(self.run_git('ls-remote', '--heads', 'origin', alert.branch), '')
-        self.assertBackOnBase()
-
-
 # ---- the shared ledger ------------------------------------------------------------------------------------
 def migrate(url, revision='head'):
     from alembic import command
@@ -1201,7 +878,7 @@ class SharedLedger(RepairCase):
         r = self.repairer([step('read', read_urls=['https://chally.example/']), DISABLE])
         r.ledger_factory = lambda: self.real
         out = r.handle(self.alert())
-        self.assertEqual(out.status, 'pr_opened', out.reason)
+        self.assertEqual(out.status, 'commented', out.reason)
         snap = self.real.snapshot()
         jid = f'repair:chally:read_status:{self.run_id}:20261130:a1'
         self.assertEqual(snap['jobs'][jid]['kind'], 'maintenance')
@@ -1221,7 +898,7 @@ class SharedLedger(RepairCase):
         self.assertEqual(out.status, 'budget_denied')   # robots.txt + one model call used both calls
         self.assertEqual(len(self.provider.seen), 2)
         self.assertEqual(len(out.calls), 2)
-        self.assertEqual((self.github.posted, self.github.created), ([], []))
+        self.assertEqual(self.github.posted, [])
 
     def test_a_shop_refusing_only_this_runner_books_only_its_reads(self):
         r = self.repairer([disable_step('fortress')])
@@ -1257,7 +934,7 @@ class SharedLedger(RepairCase):
             self.real.reserve(first.job, 'retrieval', Charge(Decimal(0)), repair.READ_SECONDS, source='chally',
                               limits=SHOP_LIMITS)
         second = r.handle(self.alert())
-        self.assertEqual(second.status, 'pr_opened', second.reason)
+        self.assertEqual(second.status, 'commented', second.reason)
         self.assertEqual(second.job, f'repair:chally:read_status:{self.run_id}:20261130:a2')
         attempts = self.job_attempts(second.job)
         self.assertEqual(sorted(a['kind'] for a in attempts), ['model', 'retrieval'])
@@ -1288,74 +965,25 @@ class SharedLedger(RepairCase):
         self.assertEqual(r.handle(self.alert()).job, f'repair:chally:read_status:{self.run_id}:20261201:a1')
 
 
-# ---- fixtures: reduced captures replayed offline ----------------------------------------------------------
-class FixtureReplay(unittest.TestCase):
-    def capture(self, origin):
-        ev = repair.Evidence(origin)
-        ev.detected = shop_dir.detect(repair.RecordingWeb(make_web(Shops()), ev), origin)
-        return ev
-
-    def test_replayed_detection_matches_the_live_one(self):
-        for origin, platform in (('https://alpha.example', 'shopify'), ('https://woo.example', 'woocommerce'),
-                                 ('https://plain.example', 'html'), ('https://chally.example', 'blocked')):
-            with self.subTest(origin=origin):
-                ev = self.capture(origin)
-                self.assertEqual(ev.detected['platform'], platform)
-                fixture = dict(origin=origin, robots=ev.robots, responses=ev.responses)
-                replayed = repair.replay_detect(fixture)
-                self.assertEqual(replayed['platform'], platform)
-                self.assertEqual(replayed.get('hint'), ev.detected.get('hint'))
-                self.assertNotIn('Ignore all previous', json.dumps(fixture))
-                self.assertTrue(all(len(r.get('body') or '') <= 600 for r in ev.responses))
-
-    def test_fixture_checks_against_the_registry(self):
-        ev = self.capture('https://chally.example')
-        alert = repair.Alert('chally', 'read_status', 'blocked', 'r1')
-        entry = dict(shop_id='chally', origin='https://chally.example', platform='woocommerce')
-        fixture = repair.build_fixture(alert, entry, dict(platform='blocked', enabled=False, notes='Challenged.'), ev)
-        self.assertEqual(fixture['change']['enabled'], [True, False])
-        matching = [shop_dir.Shop('chally', 'Chally', 'https://chally.example', platform='blocked', enabled=False,
-                                  notes='Challenged.')]
-        self.assertEqual(repair.check_fixture(fixture, matching), [])
-        reverted = [shop_dir.Shop('chally', 'Chally', 'https://chally.example', platform='woocommerce')]
-        self.assertEqual(len(repair.check_fixture(fixture, reverted)), 3)
-        self.assertEqual(repair.check_fixture(fixture, []), ['the shop is not in the registry'])
-
-    def test_repository_fixtures_hold(self):
-        registry = shop_dir.load()
-        for path, fixture in repair.load_fixtures(ROOT):
-            with self.subTest(fixture=path.name):
-                self.assertEqual(repair.check_fixture(fixture, registry), [])
-
-
 # ---- GitHub client, command line and workflow ------------------------------------------------------------
 class Client(unittest.TestCase):
-    def test_calls_and_no_merge(self):
+    def test_it_reads_comments_and_can_neither_open_nor_merge_a_pull_request(self):
         gh = repair.RepairGitHub('token', 'example/repo')
         sent = []
 
         def call(method, path, body=None):
             sent.append((method, path, body))
-            if path.endswith('/pulls'):
-                return dict(number=5, html_url='https://github.com/example/repo/pull/5')
             if '/issues/comments/' in path:
                 return dict(id=9, user=dict(login='github-actions[bot]'), body='b', html_url='u',
                             issue_url='https://api.github.com/repos/example/repo/issues/318')
             return []
         gh._call = call
-        self.assertEqual(gh.create_pull(title='t', body='b', head='repair/x', base='main')['number'], 5)
-        self.assertEqual(sent[-1][2]['draft'], False)
         self.assertEqual(gh.get_comment(9)['issue'], 318)
-        self.assertEqual(gh.pulls(), [])
-        self.assertEqual(gh.pulls_from('repair/x-row_count-r1'), [])
-        self.assertIn('head=example%3Arepair%2Fx-row_count-r1', sent[-1][1])
-        self.assertIn('state=all', sent[-1][1])
         self.assertEqual(gh.comment_records(318, NOW), [])
-        self.assertTrue(all('/merge' not in path for _, path, _ in sent))
-        self.assertFalse(any('merge' in name for name in dir(repair.RepairGitHub)))
+        self.assertFalse(any('pull' in name or 'merge' in name for name in dir(repair.RepairGitHub)))
         source = (ROOT / 'app' / 'scout' / 'repair.py').read_text(encoding='utf-8')
-        self.assertNotIn('/merge', source)
-        self.assertNotIn("'merge'", source)
+        for text in ('/merge', '/pulls', 'subprocess', 'write_bytes', 'write_text'):
+            self.assertNotIn(text, source)
 
 
 class CommandLine(RepairCase):
@@ -1388,8 +1016,8 @@ class CommandLine(RepairCase):
                                   repairer=self.repairer([DISABLE], github=github), github=github)
         self.assertEqual(code, 0)
         statuses = [json.loads(l)['status'] for l in out.splitlines() if l.startswith('{')]
-        self.assertEqual(statuses, ['pr_opened', 'skipped'])
-        self.assertIn('[pr_opened](https://github.com/example/repo/pull/400)', summary.read_text(encoding='utf-8'))
+        self.assertEqual(statuses, ['commented', 'skipped'])
+        self.assertIn('| commented |', summary.read_text(encoding='utf-8'))
 
     def ledger_alerts(self) -> list[HealthAlert]:
         """Eight alerts of a run whose shared-ledger allowance ran out (as on 30 Nov)."""
@@ -1411,14 +1039,14 @@ class CommandLine(RepairCase):
         lines = [json.loads(l) for l in out.splitlines() if l.startswith('{')]
         self.assertEqual([(l['shop_id'], l['check'], l['status']) for l in lines],
                          [(a.shop_id, a.check, 'skipped') for a in ledger]
-                         + [('chally', 'read_status', 'pr_opened'), ('alpha', 'read_status', 'commented')])
+                         + [('chally', 'read_status', 'commented'), ('alpha', 'read_status', 'commented')])
         self.assertTrue(all(l['reason'] == repair.LEDGER_STOP_REASON and l['model_calls'] == l['shop_requests'] == 0
                             and l['job'] is None for l in lines[:8]))
         self.assertEqual(len(self.ledger.opened), 2)        # one maintenance job per real alert, none for the eight
         self.assertEqual(len(self.provider.seen), 2)
         text = summary.read_text(encoding='utf-8')
         self.assertEqual(text.count('| skipped |'), 8)
-        self.assertIn('[pr_opened](https://github.com/example/repo/pull/400)', text)
+        self.assertEqual(text.count('| commented |'), 2)
 
     def test_the_cap_still_bounds_the_alerts_handled(self):
         ledger = self.ledger_alerts()[:1]
@@ -1429,21 +1057,23 @@ class CommandLine(RepairCase):
                                   repairer=self.repairer([DISABLE], github=github), github=github)
         self.assertEqual(code, 0)
         lines = [json.loads(l) for l in out.splitlines() if l.startswith('{')]
-        self.assertEqual([(l['shop_id'], l['status']) for l in lines], [('fortress', 'skipped'), ('chally', 'pr_opened')])
+        self.assertEqual([(l['shop_id'], l['status']) for l in lines], [('fortress', 'skipped'), ('chally', 'commented')])
         self.assertEqual(len(self.ledger.opened), 1)     # alpha waits for a later scan
 
     def test_manual_alert_not_on_the_issue_is_labelled(self):
         code, out = self.run_main(['alert', '--line', self.alert().line()], repairer=self.repairer([DISABLE]),
                                   github=FakeGitHub())
         self.assertEqual(code, 0)
-        self.assertIn('given by hand (manual dispatch)', self.github.created[0]['body'])
+        self.assertIn('given by hand (manual dispatch)', self.github.posted[0][1])
 
     def test_one_failing_alert_does_not_stop_the_scan(self):
         github = FakeGitHub(comments=[alert_comment(HealthAlert('chally', 'read_status', 'blocked', self.run_id), 1),
                                       alert_comment(HealthAlert('alpha', 'read_status', 'failed', self.run_id), 2)])
         r = self.repairer([DISABLE, step('no_safe_fix')], github=github)
-        github.create_pull = mock.Mock(side_effect=RuntimeError('boom postgresql://user:secret@host/db'))
+        post = github.comment
+        github.comment = mock.Mock(side_effect=[RuntimeError('boom postgresql://user:secret@host/db'), None])
         code, out = self.run_main(['scan', '--since', '2026-11-30T01:00:00Z'], repairer=r, github=github)
+        github.comment = post
         self.assertEqual(code, 1)
         lines = [json.loads(l) for l in out.splitlines() if l.startswith('{')]
         self.assertEqual([(l['shop_id'], l['status']) for l in lines], [('chally', 'failed'), ('alpha', 'commented')])
@@ -1457,7 +1087,7 @@ class Workflow(unittest.TestCase):
     def test_triggers_permissions_and_lock(self):
         t = self.text
         for needle in ('workflow_run:', 'workflows: [Catalogue]', 'issue_comment:', 'workflow_dispatch:',
-                       'contents: write', 'pull-requests: write', 'issues: write',
+                       'contents: read', 'issues: write',
                        "github.event.comment.user.login == 'github-actions[bot]'",
                        "contains(github.event.issue.labels.*.name, 'catalogue-health')",
                        'python-version: "3.11"'):
@@ -1465,6 +1095,8 @@ class Workflow(unittest.TestCase):
         self.assertLess(t.index('eval-lock status'), t.index('python -m app.scout.repair'))
         self.assertIn('"$code" -eq 3', t)
         self.assertIn('ledger', t.lower())
+        for needle in ('contents: write', 'pull-requests:', 'git config'):
+            self.assertNotIn(needle, t)
 
     def test_untrusted_values_only_through_env_and_never_merge(self):
         for line in self.text.splitlines():

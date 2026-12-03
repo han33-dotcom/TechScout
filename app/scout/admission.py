@@ -1,4 +1,4 @@
-"""The shop admission contract (#310): which shops may join ``config/scout-shops.json``, decided by code.
+"""The shop admission contract (#310): which shops may join the shop directory, decided by code.
 
 A candidate shop passes only if every check holds (``AGENTS.md``, Shop directory rule):
 
@@ -14,20 +14,20 @@ A candidate shop passes only if every check holds (``AGENTS.md``, Shop directory
 * ``own_stock``: no marketplace or classifieds markers ("become a seller", "Sold by:", "post an ad",
   multi-vendor plugins, vendor-store sitemaps) on the pages read;
 * ``not_duplicate``, ``not_blocked``, ``not_evaluation``: the host, domain, name and phone numbers are not
-  already in the directory, the host is not (a subdomain of a host) in ``config/shop-admission/blocked.json``,
+  already in the directory, the host is not (a subdomain of a host) on the blocked list,
   and it is not mentioned in the evaluation request or expectations files. Those files are searched for the
   shop's host and name only; nothing else in them is read or shown.
 
 ``collect`` reads a few public pages per candidate through ``SafeWeb`` (robots.txt obeyed, 2 s a page) and
-writes the evidence as ``config/shop-admission/<shop_id>.json``: URLs, page hashes and short quotes, never
+writes the evidence record, one JSON file per shop (``EVIDENCE_DIR``): URLs, page hashes and short quotes, never
 anything secret. ``decide`` re-derives every check from that record: a quote counts only if it matches the
 check's pattern, and the stored verdict is never trusted. Shop pages are data: they are matched against fixed
 patterns, so no text on a page can change the contract or the decision.
 
 The directory and the evidence records live in the catalogue database (#556, ``app/scout/shop_store.py``);
 the workflows that decide (discovery, shop trial, shop decision) record every result there, so no pull request
-changes shop data. ``guard`` is the ``shop-admission`` CI check: it fails a pull request that adds or edits
-the old directory files. ``ci_check`` still re-derives the verdict of a registry change from its records.
+changes shop data. ``guard`` is the ``shop-admission`` CI check: it fails a pull request that brings back or
+edits the old directory files, deleted in #576. ``ci_check`` still re-derives the verdict of a registry change from its records.
 
 The same-day trial: ``first-read`` checks the shop's first full catalogue file; a clean first read takes the
 shop off trial. There is no separate live spot-check (decided 1 Dec 2026, #310): the scout never shows a buyer
@@ -64,7 +64,7 @@ from app.scout import shops as shop_dir
 from app.scout.web import FetchError, SafeWeb
 
 ROOT = Path(__file__).resolve().parents[2]
-# config/ in repo mode; the folder written from the catalogue database in database mode (#556, shops.py).
+# The folder written from the catalogue database for this process (#556, shops.py).
 EVIDENCE_DIR = shop_dir.directory_dir() / 'shop-admission'
 BLOCKED_PATH = EVIDENCE_DIR / 'blocked.json'
 APPROVED_PATH = EVIDENCE_DIR / 'approved.json'   # the team's decisions on shop-review exceptions
@@ -1003,13 +1003,20 @@ class Collector:
 
 
 # ---- the decision (no network) -----------------------------------------------------------------------
+def _ensure(path: Path) -> None:
+    """Write this process's directory from the database (once) before one of its own files is read; a file or
+    folder given by the caller is read as it is."""
+    if Path(path) in (REGISTRY_PATH, BLOCKED_PATH, APPROVED_PATH, EVIDENCE_DIR):
+        shop_dir.ensure_current()
+
+
 def load_registry(path: Path = REGISTRY_PATH) -> list[dict]:
-    shop_dir.ensure_current()   # database mode: written from the database once per process
+    _ensure(path)
     return json.loads(Path(path).read_text(encoding='utf-8'))['shops']
 
 
 def load_blocked(path: Path = BLOCKED_PATH) -> list[dict]:
-    shop_dir.ensure_current()
+    _ensure(path)
     path = Path(path)
     return json.loads(path.read_text(encoding='utf-8')).get('blocked', []) if path.exists() else []
 
@@ -1282,7 +1289,7 @@ def record_path(shop_id: str, folder: Path = EVIDENCE_DIR) -> Path:
 
 
 def read_record(shop_id: str, folder: Path = EVIDENCE_DIR) -> dict | None:
-    shop_dir.ensure_current()
+    _ensure(folder)
     path = record_path(shop_id, folder)
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
 
@@ -1445,16 +1452,8 @@ def blocked_additions(before: list[dict], after: list[dict]) -> list[str]:
     return out
 
 
-def registry_at(ref: str, root: Path = ROOT) -> list[dict]:
-    out = subprocess.run(['git', 'show', f'{ref}:config/scout-shops.json'], cwd=root, capture_output=True,
-                         text=True, encoding='utf-8')
-    if out.returncode != 0:
-        return []
-    return json.loads(out.stdout)['shops']
-
-
 def load_approved(path: Path = APPROVED_PATH) -> list[dict]:
-    shop_dir.ensure_current()
+    _ensure(path)
     path = Path(path)
     return json.loads(path.read_text(encoding='utf-8')).get('approved', []) if path.exists() else []
 
@@ -1490,7 +1489,7 @@ def ci_check(before: list[dict], after: list[dict], *, folder: Path = EVIDENCE_D
         returning = prior is not None and prior.get('enabled') is False and entry.get('enabled', True) is not False
         if prior is None or returning:
             if record is None:
-                problems.append(f'{sid}: added without an evidence record in config/shop-admission/{sid}.json')
+                problems.append(f'{sid}: added without an evidence record')
                 continue
             if record.get('origin') != entry.get('origin') or record.get('shop_id') != sid:
                 problems.append(f'{sid}: the evidence record is for {record.get("origin")}, '
@@ -1712,8 +1711,8 @@ def main(argv: list[str]) -> int:
             print(json.dumps(dict(shop_id=sid, **d), ensure_ascii=False))
         return 0
     if cmd == 'guard':
-        # #556: the shop directory lives in the catalogue database. A PR may not add or change the old
-        # directory files; deleting them (the last step of #556) is allowed.
+        # #556, #576: the shop directory lives in the catalogue database and the old directory files are
+        # gone. A PR may not bring them back (or change them, on a branch from before); deleting is allowed.
         base = _opt(args, '--base')
         if not base:
             print(USAGE, file=sys.stderr)

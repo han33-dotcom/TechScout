@@ -1008,17 +1008,6 @@ class DuplicateTests(Base):
             got = adm.registry_phones([dict(shop_id='mobile_x'), dict(shop_id='none')], Path(tmp))
             self.assertEqual({'mobile_x': {'70686066'}}, got)
 
-    def test_the_real_directory_has_no_duplicates_under_the_new_rules(self):
-        registry = adm.load_registry()
-        phones = adm.registry_phones(registry)
-        for shop in registry:
-            record = adm.read_record(shop['shop_id']) or dict(shop_id=shop['shop_id'], name=shop.get('name'),
-                                                               origin=shop['origin'])
-            mine = {k: v for k, v in phones.items() if k != shop['shop_id']}
-            check = adm.decide(record, registry=registry, blocked=[], eval_text='', self_entry=True,
-                               known_phones=mine)['checks']['not_duplicate']
-            self.assertEqual('pass', check['state'], (shop['shop_id'], check))
-
     def test_blocked_list_matches_subdomains(self):
         blocked = [dict(host='olx.com.lb', reason='classifieds')]
         for origin, state in (('https://beirut.olx.com.lb', 'fail'), ('https://www.olx.com.lb', 'fail'),
@@ -1140,11 +1129,6 @@ class TrialFlagTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             shop_dir.load(bad)
 
-    def test_the_directory_skips_tech_zone_nightly_and_keeps_it_live(self):
-        tech_zone = next(s for s in shop_dir.load() if s.shop_id == 'tech_zone')
-        self.assertFalse(tech_zone.nightly_refresh)
-        self.assertTrue(tech_zone.enabled and not tech_zone.trial)
-
     def test_the_lock_does_not_count_trial_shops_as_live(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location('lock_289', adm.ROOT / 'eval' / 'lock_289.py')
@@ -1153,13 +1137,8 @@ class TrialFlagTests(unittest.TestCase):
         path = self.registry([dict(shop_id='a', name='A', origin='https://a.example'),
                               dict(shop_id='b', name='B', origin='https://b.example', trial=True),
                               dict(shop_id='c', name='C', origin='https://c.example', enabled=False)])
-        self.assertEqual(['a'], lock.live_shops(path.parents[1]))
-
-    def test_the_real_registry_loads_and_has_evidence_for_every_onesouq_shop(self):
-        shops = shop_dir.load()
-        for shop in shops:
-            if shop.provenance == 'onesouq-2026-11-29':
-                self.assertIsNotNone(adm.read_record(shop.shop_id), shop.shop_id)
+        with mock.patch.object(shop_dir, 'ensure_current', return_value=path.parent):
+            self.assertEqual(['a'], lock.live_shops())
 
 
 class TrialReadTests(unittest.TestCase):

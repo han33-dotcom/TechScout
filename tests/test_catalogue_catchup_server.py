@@ -193,6 +193,8 @@ class ServerQueue(QueueCase):
             self.assertEqual((code, runner.specs, len(queue)), (sr.NOT_NOW, [], 2))
 
     def test_the_command_waits_for_the_guards_and_a_backup_skips_after_the_timers_run(self):
+        self.enterContext(mock.patch('app.scout.shops.load', return_value=[]))
+        self.enterContext(mock.patch.object(adm, 'load_registry', return_value=[]))
         with mock.patch.object(cs.CatalogStore, 'from_env', return_value=self.store), \
                 mock.patch.object(sr, 'ServerRunner') as runner, mock.patch('sys.stdout', new=io.StringIO()) as out:
             with mock.patch.object(sr, 'current_guard', return_value='outside Beirut night hours'):
