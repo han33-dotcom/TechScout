@@ -148,8 +148,7 @@ class ThreadTests(unittest.TestCase):
 
     def test_bold_marks_in_a_reply_are_not_drawn(self):
         # #665: an Arabic reply showed "**Cepter Atilius X1 — PrimeLeb**" with its marks.
-        text = '**Cepter X1 — PrimeLeb، $177.00**: خياري الأول. **LG 27MR400**: ok.
-2 ** 3 and **open stay'
+        text = '**Cepter X1 — PrimeLeb، $177.00**: خياري الأول. **LG 27MR400**: ok.\n2 ** 3 and **open stay'
         conv = draw(state(buyer(1, 'x **mine**'), scout(1, 'answer', text)))['conv']
         for part in ('Cepter X1 — PrimeLeb، $177.00: خياري', 'LG 27MR400: ok.', '2 ** 3 and **open stay', 'x **mine**'):
             self.assertIn(part, conv)
