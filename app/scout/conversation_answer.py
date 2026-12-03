@@ -165,8 +165,14 @@ NO_COMPARE = {'en': "I can't compare their {name}: not every shop page states it
               'arabizi': "Ma fiye 2aren el {name}: mesh kell safhet el ma7alet btezkora."}
 SAME = {'en': 'Same {name} on both pages ({value}).', 'ar': 'نفس {name} عالصفحتين ({value}).',
         'arabizi': 'Nafs el {name} 3al safhtein ({value}).'}
-HEAD = {'en': 'I re-checked {these} just now ({read_at}):', 'ar': 'رجعت فحصت {these} هلق ({read_at}):',
-        'arabizi': 'Reje3t fa7aset {these} halla2 ({read_at}):'}
+# {read_at} is the buyer-facing time (Beirut, "13:50"), never raw UTC (#658).
+HEAD = {'en': 'I re-checked {these} at {read_at}:', 'ar': 'رجعت فحصت {these} الساعة {read_at}:',
+        'arabizi': 'Reje3t fa7aset {these} 3al {read_at}:'}
+# A general question ("tell me more"): the cards already show price, stock and condition as read now (#658).
+HEAD_CARDS = {'en': 'I re-checked {these} at {read_at}; the cards show the price, stock and condition read now.',
+              'ar': 'رجعت فحصت {these} الساعة {read_at}؛ البطاقات بتفرجيك السعر والتوفر والحالة متل ما قريتهن هلق.',
+              'arabizi': 'Reje3t fa7aset {these} 3al {read_at}; el cards bitwarjik el se3er wel tawaffor wel 7ale metel '
+                         'ma 2reton halla2.'}
 THESE = {'en': ('it', 'these'), 'ar': ('هيدا', 'هول'), 'arabizi': ('hayda', 'hawdi')}
 LINE = {'en': '{number}. {title} at {shop}: {facts}', 'ar': '{number}. {title} عند {shop}: {facts}',
         'arabizi': '{number}. {title} 3and {shop}: {facts}'}
@@ -503,8 +509,12 @@ def compose(lang: str, message: str, rows: list[dict], read_at: str) -> str:
     turn): one line per card with the facts asked about, then which one is cheaper, lighter... when every card has a
     comparable value. A general question gets price, stock and condition."""
     lang = lang if lang in ('en', 'ar', 'arabizi') else 'en'
-    asked = topics(message) or ['price', 'stock', 'condition']
+    asked = topics(message)
     these = THESE[lang][0 if len(rows) == 1 else 1]
+    if not asked:   # the cards say it; only which one is cheaper is added
+        lines = [HEAD_CARDS[lang].format(these=these, read_at=read_at)]
+        line = _best('price', rows, message, lang) if len(rows) >= 2 else None
+        return '\n'.join(lines + ([line] if line else []))
     lines = [HEAD[lang].format(these=these, read_at=read_at)]
     for r in rows:
         parts = [f for f in (facts(r['offer'], r.get('page'), t, lang) for t in asked) if f]

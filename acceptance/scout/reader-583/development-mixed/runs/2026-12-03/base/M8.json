@@ -1,0 +1,133 @@
+{
+ "id": "M8",
+ "label": "base",
+ "language": "arabizi",
+ "category": "monitor",
+ "conversation": "15e2747b64ea460b0826a2b7e41fb10a",
+ "key": "8oI_PRUNKCHih5vnlcIvDVL0msjccN8S",
+ "lists": {
+  "1": []
+ },
+ "seconds": 1.1,
+ "spend_usd": "0.3",
+ "counters": {
+  "messages": 1,
+  "searches": 0,
+  "shop_requests": 0,
+  "spend_settled_usd": "0",
+  "spend_uncertain_usd": "0.3"
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "first",
+   "text": "baddi monitor 27 inch lal gaming ta7t 350$",
+   "check": {
+    "scout": "searches",
+    "max_usd": "350",
+    "condition": "new_only"
+   },
+   "seconds": 1.1,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:17Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 1
+    }
+   ],
+   "list_before": [],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "counters": {
+    "messages": 1,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.3"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 1,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 350"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   },
+   "parts": [],
+   "parts_mark": null
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T12:40:17Z",
+    "role": "buyer",
+    "text": "baddi monitor 27 inch lal gaming ta7t 350$",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:40:17Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 1
+   }
+  ],
+  "offers": {},
+  "chips": [
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   }
+  ],
+  "limits": {
+   "messages_left": 29,
+   "searches_left": 8,
+   "shop_requests_left": 600,
+   "spend_left_usd": "1.20",
+   "reached": null,
+   "start_new": true
+  }
+ }
+}

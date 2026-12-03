@@ -22,7 +22,7 @@ The same run is shown as screenshots in [architecture.md](architecture.md#the-bu
 | --- | --- | --- |
 | Bound to loopback | The server listens on `127.0.0.1:8010` only, unless it is [hosted](hosted-demo.md). | |
 | Host check | `Host` must be `127.0.0.1:8010` or `localhost:8010`, which stops DNS rebinding. A hosted server also accepts the host of `TECHSCOUT_DEMO_ORIGIN`. | `403 {"detail": "unknown host"}` |
-| Passcode (hosted only) | With `TECHSCOUT_DEMO_PASSCODE` set, every request needs it as the HTTP Basic password; the browser asks once. Off loopback the server refuses to start without it. | `401 {"detail": "passcode required"}` |
+| Passcode (hosted only) | With `TECHSCOUT_DEMO_PASSCODE` set, every request needs the sign-in cookie that `POST /login` sets (HttpOnly, Secure, SameSite=Strict, 7 days; `POST /logout` removes it), or the passcode as the HTTP Basic password. A browser opening a page without either gets the login page (`401`). Ten wrong passcodes in 10 minutes make that address wait (`429`). Off loopback the server refuses to start without it. | `401 {"detail": "passcode required"}` |
 | Same origin for POST | `Origin` must be `http://127.0.0.1:8010` or `http://localhost:8010` (or the hosted `TECHSCOUT_DEMO_ORIGIN`), or absent with `Sec-Fetch-Site: same-origin`. | `403 {"detail": "cross-origin request refused"}` |
 | One search at a time | A new run is refused while one is queued or running. The conversation API has its own search lane (one search, [lanes](#lanes-and-limits)); the two do not wait for each other. | `429 {"detail": "A search is already running; wait for it to finish."}` |
 | Strict bodies | Unknown fields are refused (`extra='forbid'`). The page sends no delivery city or pickup mode: prices are listed prices, before VAT and delivery. | `422` with the validation detail |
@@ -572,7 +572,7 @@ says where the built API differs or adds to it. What a turn does with a message 
 | Variable | Values | Effect |
 | --- | --- | --- |
 | `TECHSCOUT_CONVERSATION` | `on`, anything else (default) | `on` mounts the routes below and makes `GET /` the chat page (`app/scout/page.py`, [#590](https://github.com/han33-dotcom/TechScout/issues/590)). Otherwise the routes are not there (`404 {"detail": "Not Found"}`) and the page is the single search. `/api/runs` and `/api/saved` stay in both cases. |
-| `TECHSCOUT_CONVERSATION_TURNS` | `steps` (default), `table`, `run` | How a later typed message is handled: the multi-step run (`app/scout/conversation_steps.py`); the one-step table (the fallback); or the table plus re-checking spare offers before a search. Unset or any other value is `steps`. |
+| `TECHSCOUT_CONVERSATION_TURNS` | `hybrid` (default), `steps`, `table`, `run` | How a later typed message is handled: code's answer for a question about shown cards it fully covers and the multi-step run for the rest (`app/scout/conversation_hybrid.py`); the multi-step run for every message that needs judgment (`app/scout/conversation_steps.py`); the one-step table (the fallback); or the table plus re-checking spare offers before a search. Unset or any other value is `hybrid`. |
 | `TECHSCOUT_CONVERSATIONS_DIR` | a folder | Where conversations are saved. Default `var/scout-conversations/` (on the hosted demo, the server disk). |
 
 The rules for every request above (Host list, passcode, same-origin POST, response headers) apply to these routes

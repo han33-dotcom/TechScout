@@ -1,0 +1,61 @@
+M7 base turn 1: ['options'] plan=first_search shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=[] 136.4s USD 0.0757753
+M7 table turn 2: ['answer'] plan=answer shown=['o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok', 'fail'] 10.6s USD 0.0023526
+M7 table turn 3: ['answer'] plan=answer shown=['o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok'] 10.2s USD 0.0022176
+M7 hybrid turn 2: ['options'] plan=run shown=['o4', 'o2', 'o5', 'o6'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail', 'review'] 81.3s USD 0.1743104
+M7 hybrid turn 3: ['answer'] plan=answer shown=['o4'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok'] 10.5s USD 0.0027801
+M8 base turn 1: ['options'] plan=first_search shown=['o1', 'o2', 'o3', 'o4'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=[] 60.3s USD 0.0855997
+M8 table turn 2: ['answer'] plan=answer shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['review'] 10.0s USD 0.0022551
+M8 table turn 3: ['options'] plan=search shown=['o5', 'o6', 'o7'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok', 'ok', 'ok', 'ok'] 71.2s USD 0.0872469
+M8 table turn 4: ['answer'] plan=answer shown=['o6'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['review', 'ok'] 9.4s USD 0.0041201
+M8 hybrid turn 2: ['answer'] plan=answer shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail'] 9.3s USD 0.0007167
+M8 hybrid turn 3: ['options'] plan=run shown=['o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok', 'ok', 'ok', 'ok'] 41.8s USD 0.0289239
+M8 hybrid turn 4: ['options'] plan=run shown=['o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail', 'fail'] 39.3s USD 0.0264589
+M1 steps turn 2: ['options'] plan=run shown=['o4', 'o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail', 'review'] 100.2s USD 0.1028783
+M1 steps turn 3: ['options'] plan=run shown=['o4', 'o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['review'] 37.1s USD 0.0267339
+M2 steps turn 2: ['options'] plan=run shown=['o2', 'o5', 'o6'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok', 'ok'] 76.9s USD 0.0846433
+M2 steps turn 3: ['question'] plan=ask shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail'] 9.7s USD 0.0025476
+M3 steps turn 2: ['options'] plan=run shown=['o2', 'o4'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['review', 'review'] 39.4s USD 0.0242464
+M3 steps turn 3: ['question'] plan=ask shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail', 'ok', 'fail'] 10.6s USD 0.0039526
+M3 steps turn 4: ['options'] plan=run shown=['o4'] rules={'lost_limits': 'ok', 'rejected_shown': 'fail', 'unread_facts': 'ok'} parts=['ok'] 39.2s USD 0.0263064
+M4 steps turn 2: ['question'] plan=ask shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail', 'fail'] 9.4s USD 0.0021176
+M4 steps turn 3: ['options'] plan=run shown=['o1', 'o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail'] 47.9s USD 0.0412233
+M5 steps turn 2: ['options'] plan=run shown=['o4', 'o2', 'o5', 'o6'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['review'] 60.8s USD 0.0575664
+M5 steps turn 3: ['options'] plan=run shown=['o4', 'o7'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['review', 'ok', 'review'] 97.3s USD 0.1726421
+M6 steps turn 2: ['options'] plan=run shown=['o1'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok'] 35.5s USD 0.0190311
+M6 steps turn 3: ['options'] plan=run shown=['o4', 'o5', 'o6'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok', 'review'] 91.6s USD 0.2099571
+M7 steps turn 2: ['options'] plan=run shown=['o4', 'o5', 'o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail', 'review'] 75.5s USD 0.1256710
+M7 steps turn 3: ['options'] plan=run shown=['o4'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok'] 27.6s USD 0.0196914
+M8 steps turn 2: ['options'] plan=run shown=['o1', 'o2', 'o3', 'o4'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok'] 42.3s USD 0.0347830
+M8 steps turn 3: ['options'] plan=run shown=['o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['ok', 'ok', 'ok', 'ok'] 34.9s USD 0.0287439
+M8 steps turn 4: ['options'] plan=run shown=['o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} parts=['fail', 'fail'] 33.0s USD 0.0255314
+V1 turn 1: ['options'] shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 96.0s USD 0.057499
+V1 turn 2: ['options'] shown=['o1', 'o3', 'o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 37.2s USD 0.0319589
+V1 turn 3: ['options'] shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 10.4s USD 0.0029451
+V1 turn 4: ['options'] shown=['o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 9.9s USD 0.0039801
+V1 turn 5: ['answer'] shown=['o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 9.4s USD 0.0035501
+V2 turn 1: ['options'] shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 105.4s USD 0.37399
+V2 turn 2: ['question'] shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review', 'requirement': 'ok'} 8.9s USD 0.0023976
+V2 turn 3: ['options'] shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review', 'requirement': 'review', 'requirement_missing_in_title': ['o1', 'o2', 'o3']} 10.4s USD 0.0026676
+V2 turn 4: ['options'] shown=['o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 9.4s USD 0.0035426
+V2 turn 5: ['options'] shown=['o2', 'o5', 'o6'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 91.3s USD 0.1723171
+V3 turn 1: ['question'] shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 9.8s USD 0.9500000
+V3 turn 2: ['options'] shown=['o1', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok', 'target': 'ok'} 43.6s USD -0.9066959
+V3 turn 3: ['answer'] shown=['o1', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 9.9s USD 0.0018976
+V3 turn 4: ['options'] shown=['o1'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 9.9s USD 0.0034351
+V3 turn 5: ['question'] shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 8.9s USD 0.0037976
+V4 turn 1: ['options'] shown=['o1', 'o2', 'o3', 'o4'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok', 'target': 'ok'} 71.4s USD 0.0943272
+V4 turn 2: ['options'] shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 9.4s USD 0.0027426
+V4 turn 3: ['answer'] shown=['o1', 'o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 8.9s USD 0.0029101
+V4 turn 4: ['answer'] shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 7.9s USD 0.0034526
+V4 turn 5: ['question'] shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 8.4s USD 0.0028676
+V5 turn 1: ['options'] shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 62.5s USD 0.0835072
+V5 turn 2: ['options'] shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 34.5s USD 0.0288964
+V5 turn 3: ['options'] shown=['o1', 'o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 35.7s USD 0.0284089
+V5 turn 4: ['options'] shown=['o2'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 9.5s USD 0.0038226
+V5 turn 5: ['answer'] shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 7.9s USD 0.0025001
+V6 turn 1: ['answer'] shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok', 'requirement': 'ok'} 85.7s USD 0.0182315
+V6 turn 2: ['question'] shown=[] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 8.3s USD 0.0019426
+V6 turn 3: ['options'] shown=['o1', 'o2', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 69.9s USD 0.1609302
+V6 turn 4: ['options'] shown=['o1', 'o3'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'review'} 10.0s USD 0.0037326
+V6 turn 5: ['options'] shown=['o4', 'o5', 'o6'] rules={'lost_limits': 'ok', 'rejected_shown': 'ok', 'unread_facts': 'ok'} check={'scout': 'ok'} 62.0s USD 0.1168133
+{"spent_usd": "4.7176630", "held_usd": "0E-7", "refused": 0, "stopped": []}

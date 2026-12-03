@@ -1,0 +1,1839 @@
+{
+ "id": "V5",
+ "language": "ar",
+ "category": "headphones",
+ "conversation": "ccbefd9fee9c6c4cb42c21d19173c9d4",
+ "seconds": 176.3,
+ "spend_usd": "0.1459777",
+ "counters": {
+  "messages": 5,
+  "searches": 3,
+  "shop_requests": 51,
+  "spend_settled_usd": "0.1459777",
+  "spend_uncertain_usd": "0"
+ },
+ "end": {
+  "rules": {
+   "lost_limits": "ok",
+   "rejected_shown": "ok",
+   "unread_facts": "ok",
+   "ends_well": "ok"
+  },
+  "outcome": "options",
+  "suitable": [
+   "o3"
+  ],
+  "errors": []
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "سماعات للرياضة، أكتر شي ١٠٠ دولار",
+   "check": {
+    "scout": "searches or asks one question",
+    "max_usd": "100",
+    "condition": "new_only"
+   },
+   "seconds": 61.2,
+   "error": null,
+   "spend_usd": "0.0843597",
+   "status": "idle",
+   "plan": "first_search",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "5d659e4285172849",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796299012-qXvC6MjDzGsXrts4YDwh",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2478,
+        "output_tokens": 171,
+        "total_tokens": 2649
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0022251",
+       "billing": "known",
+       "latency_ms": 3560,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796299012-qXvC6MjDzGsXrts4YDwh",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2478,
+          "output_tokens": 171,
+          "total_tokens": 2649,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 109,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0022251",
+         "rate_estimate_usd": "0.0022251",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 3560,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "subject",
+      "op": "set",
+      "value": "headphones",
+      "quote": "سماعات"
+     },
+     {
+      "field": "use",
+      "op": "add",
+      "value": "sports",
+      "quote": "للرياضة"
+     },
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "100",
+      "quote": "أكتر شي ١٠٠ دولار"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "لقيت ٣ خيارات متوفّرة أونلاين ضمن ميزانيتك:\n• **Soundcore Sport X20 — Technodel، $81.00:** هيدي خياري للركض والجيم. جديدة، وفيها خطّافات بتتعدّل لتضلّ ثابتة وحماية من العرق.\n• **JBL Endurance Race 2 — IT Promax، $75.00:** خيار أوفر إذا ما بتحبّ الخطّافات حول الأذن. جديدة ومختومة، وفيها جناح للتثبيت وتصنيف IP68 للسماعات.\n• **Soundcore AeroFit — OutGeeked، $56.00:** خيار مفتوح إذا بتركض برا وبدّك تضلّ سامع الطريق. المتجر ما ذكر إذا كانت جديدة، فما قدرت أتأكّد من حالتها.\nهيدي الأسعار المعروضة قبل التوصيل وضريبة القيمة المضافة.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: OutGeeked.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "seconds": 53.4,
+    "spend": {
+     "settled_usd": "0.0821346",
+     "uncertain_usd": "0",
+     "model_calls": 3,
+     "ledger_job": "scout-conv-20261203T115649-3e069f"
+    },
+    "retailer_requests": 45,
+    "model_calls": 3,
+    "offers": [
+     {
+      "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "75.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+     },
+     {
+      "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+      "shop": "Technodel",
+      "price": "81.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+     },
+     {
+      "title": "Soundcore Aerofit",
+      "shop": "OutGeeked",
+      "price": "56.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202"
+     }
+    ],
+    "notes": []
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T11:57:43Z",
+     "changes": [
+      {
+       "after": "headphones",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: سماعات",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "100",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الحد الأقصى 100$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.3",
+       "item": "sports",
+       "op": "add",
+       "source": null,
+       "text": "الاستعمال: sports",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T115649-3e069f",
+     "text": "لقيت ٣ خيارات متوفّرة أونلاين ضمن ميزانيتك:\n• **Soundcore Sport X20 — Technodel، $81.00:** هيدي خياري للركض والجيم. جديدة، وفيها خطّافات بتتعدّل لتضلّ ثابتة وحماية من العرق.\n• **JBL Endurance Race 2 — IT Promax، $75.00:** خيار أوفر إذا ما بتحبّ الخطّافات حول الأذن. جديدة ومختومة، وفيها جناح للتثبيت وتصنيف IP68 للسماعات.\n• **Soundcore AeroFit — OutGeeked، $56.00:** خيار مفتوح إذا بتركض برا وبدّك تضلّ سامع الطريق. المتجر ما ذكر إذا كانت جديدة، فما قدرت أتأكّد من حالتها.\nهيدي الأسعار المعروضة قبل التوصيل وضريبة القيمة المضافة.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: OutGeeked.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+     "turn": 1
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T11:57:43Z",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "75.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+    },
+    {
+     "id": "o2",
+     "number": 2,
+     "state": "current",
+     "read_at": "2026-12-03T11:57:43Z",
+     "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+     "shop": "Technodel",
+     "price": "81.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+    },
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T11:57:43Z",
+     "title": "Soundcore Aerofit",
+     "shop": "OutGeeked",
+     "price": "56.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "100",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $100",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 1,
+    "searches": 1,
+    "shop_requests": 45,
+    "spend_settled_usd": "0.0843597",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 1,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "searched": true,
+    "shop_requests": 45,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok"
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "يلا فرجيني شو عندك",
+   "check": {
+    "scout": "shows options with no further question",
+    "max_usd": "100",
+    "condition": "new_only"
+   },
+   "seconds": 44.6,
+   "error": null,
+   "spend_usd": "0.0285139",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "show_options",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "5d659e4285172849",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796299077-9CgnQhYc9HfTsbcQ4CS6",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 2874,
+        "output_tokens": 27,
+        "total_tokens": 2901
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0017751",
+       "billing": "known",
+       "latency_ms": 4202,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796299077-9CgnQhYc9HfTsbcQ4CS6",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 2874,
+          "output_tokens": 27,
+          "total_tokens": 2901,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 505,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0017751",
+         "rate_estimate_usd": "0.0017751",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 4202,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "هول ٣ خيارات للرياضة تحت الـ$100، وكلّن متوفّرين أونلاين:\n• JBL Endurance Race 2 — IT Promax، $75.00. خياري للتمرين اليومي: جديدة ومختومة، فيها جناح للتثبيت ومقاومة للمي والغبرة IP68.\n• Soundcore Sport X20 — Technodel، $81.00. جديدة، وفيها خطّافات قابلة للتعديل إذا بدّك تثبيت حوالين الأذن وعزل للضجّة بالجيم.\n• Soundcore AeroFit — OutGeeked، $56.00. خيار للركض برا إذا بدّك تسمع شو حواليك. المحل ما ذكر حالتها، فما فيني أكّد إنّها جديدة.\nهيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: OutGeeked.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "seconds": 32.7,
+    "spend": {
+     "settled_usd": "0.0267388",
+     "uncertain_usd": "0",
+     "model_calls": 2,
+     "ledger_job": "scout-conv-20261203T115754-904834"
+    },
+    "retailer_requests": 3,
+    "model_calls": 2,
+    "offers": [
+     {
+      "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "75.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+     },
+     {
+      "title": "Soundcore Aerofit",
+      "shop": "OutGeeked",
+      "price": "56.00",
+      "tier": "best",
+      "condition": "unknown",
+      "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202"
+     },
+     {
+      "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+      "shop": "Technodel",
+      "price": "81.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+     }
+    ],
+    "notes": []
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T11:58:27Z",
+     "changes": [],
+     "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o3",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T115754-904834",
+     "text": "هول ٣ خيارات للرياضة تحت الـ$100، وكلّن متوفّرين أونلاين:\n• JBL Endurance Race 2 — IT Promax، $75.00. خياري للتمرين اليومي: جديدة ومختومة، فيها جناح للتثبيت ومقاومة للمي والغبرة IP68.\n• Soundcore Sport X20 — Technodel، $81.00. جديدة، وفيها خطّافات قابلة للتعديل إذا بدّك تثبيت حوالين الأذن وعزل للضجّة بالجيم.\n• Soundcore AeroFit — OutGeeked، $56.00. خيار للركض برا إذا بدّك تسمع شو حواليك. المحل ما ذكر حالتها، فما فيني أكّد إنّها جديدة.\nهيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: OutGeeked.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+     "turn": 2
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T11:58:27Z",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "75.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+    },
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T11:58:27Z",
+     "title": "Soundcore Aerofit",
+     "shop": "OutGeeked",
+     "price": "56.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202"
+    },
+    {
+     "id": "o2",
+     "number": 2,
+     "state": "current",
+     "read_at": "2026-12-03T11:58:27Z",
+     "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+     "shop": "Technodel",
+     "price": "81.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "100",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $100",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 2,
+    "searches": 2,
+    "shop_requests": 48,
+    "spend_settled_usd": "0.1128736",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o3",
+     "o2"
+    ],
+    "searched": true,
+    "shop_requests": 3,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "الأولى حلوة بس بدي أرخص",
+   "check": {
+    "scout": "likes the first; prefers cheaper; $100 still holds",
+    "max_usd": "100",
+    "condition": "new_only"
+   },
+   "seconds": 49.9,
+   "error": null,
+   "spend_usd": "0.0272889",
+   "status": "idle",
+   "plan": "run",
+   "lane": "search",
+   "reader": {
+    "status": "completed",
+    "intent": "feedback",
+    "references": [
+     "o1"
+    ],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "5d659e4285172849",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796299117-vQbX20ygFpPnfdJb5ar3",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3129,
+        "output_tokens": 195,
+        "total_tokens": 3324
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0040926",
+       "billing": "known",
+       "latency_ms": 17215,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796299117-vQbX20ygFpPnfdJb5ar3",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3129,
+          "output_tokens": 195,
+          "total_tokens": 3324,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 760,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0040926",
+         "rate_estimate_usd": "0.0040926",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 17215,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "liked",
+      "op": "add",
+      "value": "o1",
+      "quote": "الأولى حلوة"
+     },
+     {
+      "field": "preferences",
+      "op": "add",
+      "value": "cheaper",
+      "quote": "بدي أرخص"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": {
+    "status": "offers",
+    "message": "أفضل الخيارات لاحتياجاتك (ثلاثة كحد أقصى):\n- IT Promax: JBL Endurance Race 2 Price in Lebanon | IT Promax (JBL Endurance Race 2) - USD 75.00. السبب: meets مناسبة للرياضة (\"Designed for sports, workouts, running, and everyday use.\"); أقل من 100 دولار (\"75.00\")\nخيارات أخرى (ليست من أفضل الخيارات): OutGeeked: Soundcore Aerofit (USD 56.00)\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "seconds": 28.4,
+    "spend": {
+     "settled_usd": "0.0231963",
+     "uncertain_usd": "0",
+     "model_calls": 2,
+     "ledger_job": "scout-conv-20261203T115849-5ba8f7"
+    },
+    "retailer_requests": 2,
+    "model_calls": 2,
+    "offers": [
+     {
+      "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+      "shop": "IT Promax",
+      "price": "75.00",
+      "tier": "best",
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+     },
+     {
+      "title": "Soundcore Aerofit",
+      "shop": "OutGeeked",
+      "price": "56.00",
+      "tier": "alternative",
+      "condition": "unknown",
+      "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202"
+     }
+    ],
+    "notes": [
+     "The model summary mentioned amounts that were not verified: $19"
+    ]
+   },
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T11:59:17Z",
+     "changes": [
+      {
+       "field": "preferences",
+       "id": "u3.1",
+       "item": "cheaper",
+       "op": "add",
+       "source": null,
+       "text": "أمنية: cheaper",
+       "undo": {
+        "change": "u3.1",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "liked",
+       "id": "u3.2",
+       "item": "o1",
+       "op": "add",
+       "source": null,
+       "text": "عجبك 1. JBL Endurance Race 2 Price in Lebanon | IT Promax",
+       "undo": {
+        "change": "u3.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports · cheaper",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T115849-5ba8f7",
+     "text": "أفضل الخيارات لاحتياجاتك (ثلاثة كحد أقصى):\n- IT Promax: JBL Endurance Race 2 Price in Lebanon | IT Promax (JBL Endurance Race 2) - USD 75.00. السبب: meets مناسبة للرياضة (\"Designed for sports, workouts, running, and everyday use.\"); أقل من 100 دولار (\"75.00\")\nخيارات أخرى (ليست من أفضل الخيارات): OutGeeked: Soundcore Aerofit (USD 56.00)\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+     "turn": 3
+    }
+   ],
+   "shown": [
+    {
+     "id": "o1",
+     "number": 1,
+     "state": "current",
+     "read_at": "2026-12-03T11:59:17Z",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "shop": "IT Promax",
+     "price": "75.00",
+     "currency": "USD",
+     "condition": "new",
+     "in_stock": true,
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+    },
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T11:59:17Z",
+     "title": "Soundcore Aerofit",
+     "shop": "OutGeeked",
+     "price": "56.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "100",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [
+     "cheaper"
+    ],
+    "rejected": [],
+    "liked": [
+     "o1"
+    ],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $100",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    },
+    {
+     "key": "preferences/cheaper",
+     "text": "cheaper",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 3,
+    "searches": 3,
+    "shop_requests": 50,
+    "spend_settled_usd": "0.1401625",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 3,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o1",
+     "o3"
+    ],
+    "searched": true,
+    "shop_requests": 2,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "text": "ما بدي ادفع أكتر من ٧٠",
+   "check": {
+    "scout": "keeps only offers up to $70",
+    "max_usd": "70",
+    "condition": "new_only"
+   },
+   "seconds": 13.7,
+   "error": null,
+   "spend_usd": "0.0033901",
+   "status": "idle",
+   "plan": "refine",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "need",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "5d659e4285172849",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796299168-W3q6qpueZj1SBu6kgP1K",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3300,
+        "output_tokens": 82,
+        "total_tokens": 3382
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0033901",
+       "billing": "known",
+       "latency_ms": 5513,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796299168-W3q6qpueZj1SBu6kgP1K",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3300,
+          "output_tokens": 82,
+          "total_tokens": 3382,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 931,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0033901",
+         "rate_estimate_usd": "0.0033901",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 5513,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [
+     {
+      "field": "max_usd",
+      "op": "set",
+      "value": "70",
+      "quote": "ما بدي ادفع أكتر من ٧٠"
+     }
+    ],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T11:59:31Z",
+     "changes": [
+      {
+       "after": "70",
+       "before": "100",
+       "before_source": {
+        "quote": "أكتر شي ١٠٠ دولار",
+        "turn": 1
+       },
+       "field": "max_usd",
+       "id": "u4.1",
+       "op": "set",
+       "text": "الحد الأقصى 70$ (كان 100$)",
+       "undo": {
+        "change": "u4.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سماعات · الحد الأقصى 70$ · جديد بس · sports · cheaper",
+     "kind": "options",
+     "offers": [
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "حدّثت لائحتك. رجعت فحصت هول هلق:\n3. Soundcore Aerofit عند OutGeeked: USD 56، قبل التوصيل والضريبة (تم الفحص 2026-12-03T11:59:31Z)",
+     "turn": 4
+    }
+   ],
+   "shown": [
+    {
+     "id": "o3",
+     "number": 3,
+     "state": "current",
+     "read_at": "2026-12-03T11:59:31Z",
+     "title": "Soundcore Aerofit",
+     "shop": "OutGeeked",
+     "price": "56.00",
+     "currency": "USD",
+     "condition": "unknown",
+     "in_stock": true,
+     "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202"
+    }
+   ],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "70",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [
+     "cheaper"
+    ],
+    "rejected": [],
+    "liked": [
+     "o1"
+    ],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $70",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    },
+    {
+     "key": "preferences/cheaper",
+     "text": "cheaper",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 4,
+    "searches": 3,
+    "shop_requests": 51,
+    "spend_settled_usd": "0.1435526",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 4,
+    "error": null,
+    "kinds": [
+     "options"
+    ],
+    "shown": [
+     "o3"
+    ],
+    "searched": false,
+    "shop_requests": 1,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "text": "تمام يعطيك العافية",
+   "check": {
+    "scout": "short acknowledgement, no shop read",
+    "max_usd": "70",
+    "condition": "new_only"
+   },
+   "seconds": 6.8,
+   "error": null,
+   "spend_usd": "0.0024251",
+   "status": "idle",
+   "plan": "reply",
+   "lane": "quick",
+   "reader": {
+    "status": "completed",
+    "intent": "acknowledge",
+    "references": [],
+    "calls": [
+     {
+      "attempt": 1,
+      "status": "completed",
+      "usage": {
+       "provider": "openrouter",
+       "purpose": "buyer",
+       "experiment": null,
+       "route_fingerprint": "5d659e4285172849",
+       "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+       "prompt_version": "scout-6",
+       "pricing_checked_on": "2026-11-28",
+       "routing": {
+        "allow_fallbacks": false,
+        "require_parameters": true,
+        "data_collection": "deny",
+        "zdr": false
+       },
+       "requested_model": "openai/gpt-6.2-sol",
+       "requested_provider": "openai",
+       "actual_model": "openai/gpt-6.2-sol",
+       "serving_provider": "OpenAI",
+       "provider_verified": true,
+       "response_id": "gen-1796299181-DRNqVYZJNLY8Ajm8v7lY",
+       "system_fingerprint": null,
+       "pricing": {
+        "input": "2.0000000",
+        "cached": "0.1000000",
+        "cache_write": "2.5000000",
+        "output": "10.0000000",
+        "request": "0"
+       },
+       "tokens": {
+        "input_tokens": 3130,
+        "output_tokens": 28,
+        "total_tokens": 3158
+       },
+       "reserved_usd": "0.1395000",
+       "actual_usd": "0.0024251",
+       "billing": "known",
+       "latency_ms": 2737,
+       "fallback": {
+        "allowed": false,
+        "used": false,
+        "triggers": [],
+        "refused": null
+       },
+       "attempts": [
+        {
+         "index": 0,
+         "requested_model": "openai/gpt-6.2-sol",
+         "requested_provider": "openai",
+         "actual_model": "openai/gpt-6.2-sol",
+         "serving_provider": "OpenAI",
+         "provider_verified": true,
+         "response_id": "gen-1796299181-DRNqVYZJNLY8Ajm8v7lY",
+         "system_fingerprint": null,
+         "endpoints_available": 1,
+         "gateway_attempts": null,
+         "pricing": {
+          "input": "2.0000000",
+          "cached": "0.1000000",
+          "cache_write": "2.5000000",
+          "output": "10.0000000",
+          "request": "0"
+         },
+         "tokens": {
+          "input_tokens": 3130,
+          "output_tokens": 28,
+          "total_tokens": 3158,
+          "cached_tokens": 2366,
+          "cache_write_tokens": 761,
+          "reasoning_tokens": 0
+         },
+         "reserved_usd": "0.1395000",
+         "actual_usd": "0.0024251",
+         "rate_estimate_usd": "0.0024251",
+         "billing": "known",
+         "dispatched": true,
+         "latency_ms": 2737,
+         "error_code": null,
+         "status": "completed",
+         "metadata_unavailable": [
+          "system_fingerprint"
+         ],
+         "deviations": []
+        }
+       ],
+       "metadata_unavailable": [
+        "system_fingerprint"
+       ],
+       "deviations": []
+      }
+     }
+    ],
+    "applied": [],
+    "refused": [],
+    "asked": null
+   },
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T11:59:38Z",
+     "changes": [],
+     "got_it": "تمام: سماعات · الحد الأقصى 70$ · جديد بس · sports · cheaper",
+     "kind": "answer",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "أهلا وسهلا. قلّي إذا بدك تغيّر شي.",
+     "turn": 5
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": null,
+    "max_usd": "70",
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [
+     "cheaper"
+    ],
+    "rejected": [],
+    "liked": [
+     "o1"
+    ],
+    "chosen": null,
+    "language": "ar",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "subject",
+     "text": "Headphones",
+     "removable": true
+    },
+    {
+     "key": "max_usd",
+     "text": "Max $70",
+     "removable": true
+    },
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    },
+    {
+     "key": "use/sports",
+     "text": "sports",
+     "removable": true
+    },
+    {
+     "key": "preferences/cheaper",
+     "text": "cheaper",
+     "removable": true
+    }
+   ],
+   "counters": {
+    "messages": 5,
+    "searches": 3,
+    "shop_requests": 51,
+    "spend_settled_usd": "0.1459777",
+    "spend_uncertain_usd": "0"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 5,
+    "error": null,
+    "kinds": [
+     "answer"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "ok",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "ok"
+    }
+   }
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T11:56:42Z",
+    "role": "buyer",
+    "text": "سماعات للرياضة، أكتر شي ١٠٠ دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T11:57:43Z",
+    "changes": [
+     {
+      "after": "headphones",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: سماعات",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "100",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الحد الأقصى 100$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.3",
+      "item": "sports",
+      "op": "add",
+      "source": null,
+      "text": "الاستعمال: sports",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T115649-3e069f",
+    "text": "لقيت ٣ خيارات متوفّرة أونلاين ضمن ميزانيتك:\n• **Soundcore Sport X20 — Technodel، $81.00:** هيدي خياري للركض والجيم. جديدة، وفيها خطّافات بتتعدّل لتضلّ ثابتة وحماية من العرق.\n• **JBL Endurance Race 2 — IT Promax، $75.00:** خيار أوفر إذا ما بتحبّ الخطّافات حول الأذن. جديدة ومختومة، وفيها جناح للتثبيت وتصنيف IP68 للسماعات.\n• **Soundcore AeroFit — OutGeeked، $56.00:** خيار مفتوح إذا بتركض برا وبدّك تضلّ سامع الطريق. المتجر ما ذكر إذا كانت جديدة، فما قدرت أتأكّد من حالتها.\nهيدي الأسعار المعروضة قبل التوصيل وضريبة القيمة المضافة.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: OutGeeked.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nتم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: Classic Phones, Gamma, Karizma Megastore, Phonefinity, Tech Zone.\nتم البحث في فهرس أقدم (لا يوجد فهرس حديث، والمتجر لا يتيح البحث المباشر): Zaytoun Solutions.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T11:57:43Z",
+    "role": "buyer",
+    "text": "يلا فرجيني شو عندك",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T11:58:27Z",
+    "changes": [],
+    "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o3",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T115754-904834",
+    "text": "هول ٣ خيارات للرياضة تحت الـ$100، وكلّن متوفّرين أونلاين:\n• JBL Endurance Race 2 — IT Promax، $75.00. خياري للتمرين اليومي: جديدة ومختومة، فيها جناح للتثبيت ومقاومة للمي والغبرة IP68.\n• Soundcore Sport X20 — Technodel، $81.00. جديدة، وفيها خطّافات قابلة للتعديل إذا بدّك تثبيت حوالين الأذن وعزل للضجّة بالجيم.\n• Soundcore AeroFit — OutGeeked، $56.00. خيار للركض برا إذا بدّك تسمع شو حواليك. المحل ما ذكر حالتها، فما فيني أكّد إنّها جديدة.\nهيدي الأسعار المعروضة قبل التوصيل والـVAT.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: OutGeeked.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T11:58:27Z",
+    "role": "buyer",
+    "text": "الأولى حلوة بس بدي أرخص",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T11:59:17Z",
+    "changes": [
+     {
+      "field": "preferences",
+      "id": "u3.1",
+      "item": "cheaper",
+      "op": "add",
+      "source": null,
+      "text": "أمنية: cheaper",
+      "undo": {
+       "change": "u3.1",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "liked",
+      "id": "u3.2",
+      "item": "o1",
+      "op": "add",
+      "source": null,
+      "text": "عجبك 1. JBL Endurance Race 2 Price in Lebanon | IT Promax",
+      "undo": {
+       "change": "u3.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات · الحد الأقصى 100$ · جديد بس · sports · cheaper",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T115849-5ba8f7",
+    "text": "أفضل الخيارات لاحتياجاتك (ثلاثة كحد أقصى):\n- IT Promax: JBL Endurance Race 2 Price in Lebanon | IT Promax (JBL Endurance Race 2) - USD 75.00. السبب: meets مناسبة للرياضة (\"Designed for sports, workouts, running, and everyday use.\"); أقل من 100 دولار (\"75.00\")\nخيارات أخرى (ليست من أفضل الخيارات): OutGeeked: Soundcore Aerofit (USD 56.00)\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T11:59:17Z",
+    "role": "buyer",
+    "text": "ما بدي ادفع أكتر من ٧٠",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T11:59:31Z",
+    "changes": [
+     {
+      "after": "70",
+      "before": "100",
+      "before_source": {
+       "quote": "أكتر شي ١٠٠ دولار",
+       "turn": 1
+      },
+      "field": "max_usd",
+      "id": "u4.1",
+      "op": "set",
+      "text": "الحد الأقصى 70$ (كان 100$)",
+      "undo": {
+       "change": "u4.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات · الحد الأقصى 70$ · جديد بس · sports · cheaper",
+    "kind": "options",
+    "offers": [
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "حدّثت لائحتك. رجعت فحصت هول هلق:\n3. Soundcore Aerofit عند OutGeeked: USD 56، قبل التوصيل والضريبة (تم الفحص 2026-12-03T11:59:31Z)",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T11:59:31Z",
+    "role": "buyer",
+    "text": "تمام يعطيك العافية",
+    "turn": 5
+   },
+   {
+    "at": "2026-12-03T11:59:38Z",
+    "changes": [],
+    "got_it": "تمام: سماعات · الحد الأقصى 70$ · جديد بس · sports · cheaper",
+    "kind": "answer",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "أهلا وسهلا. قلّي إذا بدك تغيّر شي.",
+    "turn": 5
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T11:58:58+00:00",
+       "read": "https://itpromax.store/en/p/jbl-endurance-race-2",
+       "sha256": "8f43524bec5920747a346c18f78cea703c7d77f51052349073f9bdfb5d00a19c",
+       "source": "schema_org_jsonld",
+       "url": "https://itpromax.store/en/p/jbl-endurance-race-2"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "هيدي السماعة الأولى للمقارنة، وفيها جناح للتثبيت وقت التمرين.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "75.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Designed for sports, workouts, running, and everyday use.",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "75.00",
+       "requirement": "أقل من 100 دولار",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "IT Promax: Lebanese shop in the reviewed directory",
+     "shop": "IT Promax",
+     "shop_id": "itpromax",
+     "tier": "best",
+     "title": "JBL Endurance Race 2 Price in Lebanon | IT Promax",
+     "total": null,
+     "total_basis": null,
+     "url": "https://itpromax.store/en/p/jbl-endurance-race-2",
+     "variant": "JBL Endurance Race 2"
+    },
+    "read_at": "2026-12-03T11:59:17Z",
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T11:58:08+00:00",
+       "read": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11",
+       "sha256": "51b3ecc9e28fc549c3ccced2b39caa24351788617bbe15ff1b6a73aadbdde857",
+       "source": "schema_org_jsonld",
+       "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11"
+      }
+     ],
+     "gaps": [
+      "not confirmed: تحت الـ$100"
+     ],
+     "identity": "exact",
+     "identity_reason": "خطّافات قابلة للتعديل لتثبيت السماعات وقت التمرين",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "81.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Soundcore Sport X20 wireless in-ear earbuds in black with adjustable ear hooks",
+       "requirement": "للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "تحت الـ$100",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Technodel: Lebanese shop in the reviewed directory",
+     "shop": "Technodel",
+     "shop_id": "technodel",
+     "tier": "best",
+     "title": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11",
+     "total": null,
+     "total_basis": null,
+     "url": "https://technodel.net/product/soundcore-sport-x20-wireless-earbuds-black-a3968h11",
+     "variant": "Soundcore Sport X20 Wireless Earbuds, Black | A3968H11"
+    },
+    "read_at": "2026-12-03T11:58:27Z",
+    "state": "earlier"
+   },
+   "o3": {
+    "need": "[\"headphones\", \"\", [\"sports\"], []]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T11:59:31+00:00",
+       "read": "https://outgeeked.net/api/ucp/mcp (search_catalog: soundcore aerofit)",
+       "sha256": "198697f2e07d0c37e7313f5c7bac3de2b3054299203888e1a0a19a929f4bc559",
+       "source": "shopify_catalog",
+       "url": "https://outgeeked.net/products/soundcore-aerofit"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop",
+      "not confirmed: أقل من 100 دولار"
+     ],
+     "identity": "near",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "56.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "IPX7 Waterproof & SweatGuard",
+       "requirement": "مناسبة للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "أقل من 100 دولار",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "OutGeeked: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "OutGeeked",
+     "shop_id": "outgeeked",
+     "tier": "alternative",
+     "title": "Soundcore Aerofit",
+     "total": null,
+     "total_basis": null,
+     "url": "https://outgeeked.net/products/soundcore-aerofit?variant=47694413267202",
+     "variant": "Default Title"
+    },
+    "read_at": "2026-12-03T11:59:31Z",
+    "recheck": {
+     "at": "2026-12-03T11:59:31Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   }
+  },
+  "chips": [
+   {
+    "key": "subject",
+    "text": "Headphones",
+    "removable": true
+   },
+   {
+    "key": "max_usd",
+    "text": "Max $70",
+    "removable": true
+   },
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   },
+   {
+    "key": "use/sports",
+    "text": "sports",
+    "removable": true
+   },
+   {
+    "key": "preferences/cheaper",
+    "text": "cheaper",
+    "removable": true
+   }
+  ],
+  "limits": {
+   "messages_left": 25,
+   "searches_left": 5,
+   "shop_requests_left": 549,
+   "spend_left_usd": "1.35",
+   "reached": null,
+   "start_new": true
+  }
+ }
+}

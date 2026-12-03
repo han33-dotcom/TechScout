@@ -3,6 +3,7 @@ runners and FastAPI's TestClient. No model, shop or database is called."""
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import threading
@@ -1028,6 +1029,71 @@ class OneSearchSlotTests(ApiCase):
             self.service.search_slot.release()
         self.wait(cid, key)
         self.assertTrue(search.ran.is_set())
+
+
+class NoticeLanguageTests(ApiCase):
+    """#658 (Hasan's go/no-go): the notices and refusals the API writes itself were English only in Arabic and Arabizi
+    conversations. They follow the conversation's language now; English stays word for word as before."""
+    AR = 'بدي لابتوب تحت الألف دولار'
+    ARABIZI = 'baddi laptop ma baddi edfa3 aktar men alf dollar'
+
+    def test_every_notice_has_an_arabic_and_an_arabizi_text(self):
+        for english, (ar, arabizi) in api.NOTICES.items():
+            with self.subTest(english):
+                self.assertTrue(ar and arabizi and ar != english and arabizi != english)
+                self.assertRegex(ar, r'[؀-ۿ]')
+                self.assertNotRegex(arabizi, r'[؀-ۿ]')
+                for n in re.findall(r'\d+', english):
+                    self.assertIn(n, ar)
+                    self.assertIn(n, arabizi)
+        self.assertEqual(api.say(api.STOPPED, 'en'), api.STOPPED)
+        self.assertEqual(api.say('an internal error', 'ar'), 'an internal error')
+
+    def test_a_failed_search_is_said_in_the_buyers_language(self):
+        for text, lang in ((self.AR, 0), (self.ARABIZI, 1), ('I want a laptop under $1000', None)):
+            with self.subTest(text):
+                self.runner.add(Step('search', run_error=RuntimeError('shops down')))
+                cid, key = self.start(text, f'c{time.time_ns()}')
+                s = self.wait(cid, key)
+                want = api.SEARCH_FAILED if lang is None else api.NOTICES[api.SEARCH_FAILED][lang]
+                self.assertEqual(s['messages'][-1]['text'], want)
+
+    def test_stop_and_refusals_are_said_in_the_conversations_language(self):
+        gate = self.gate()
+        self.runner.add(Step('search', prepare_gate=gate))
+        cid, key = self.start(self.AR)
+        self.wait(cid, key, until=lambda s: s['progress']['kind'] == 'reading')
+        busy = self.send(cid, key, 'أرخص؟', status=409)
+        self.assertEqual(busy['detail'], api.NOTICES[api.OTHER_TURN][0])
+        self.stop(cid, key, 1)
+        gate.set()
+        s = self.wait(cid, key)
+        self.assertEqual(s['messages'][-1]['text'], api.NOTICES[api.STOPPED][0])
+        r = self.client.post(f'/api/conversations/{cid}/stop', json=dict(turn=1), headers={**SAME, api.KEY_HEADER: key})
+        self.assertEqual(r.json()['detail'], api.NOTICES[api.NOT_RUNNING][0])
+        stale = self.send(cid, key, 'أرخص؟', expects=s['version'] - 1, status=409)
+        self.assertEqual(stale['detail'], api.NOTICES[api.CHANGED][0])
+
+    def test_a_limit_at_start_is_said_in_the_language_of_the_first_message(self):
+        self.service.day.uncertain = api.DAY_USD
+        r = self.client.post('/api/conversations', json=dict(text=self.ARABIZI, client_id='z'), headers=SAME)
+        self.assertEqual((r.status_code, r.json()['detail']), (429, api.NOTICES[api.DAY_USED][1]))
+        r = self.client.post('/api/conversations', json=dict(text='a laptop', client_id='y'), headers=SAME)
+        self.assertEqual(r.json()['detail'], api.DAY_USED)
+
+    def test_the_null_runner_notice_follows_the_message(self):
+        with TemporaryDirectory() as tmp:
+            service = api.ConversationService(ConversationStore(Path(tmp)), api.NullRunner())
+            self.addCleanup(service.close, 2)
+            client = self.make_client(service)
+            r = client.post('/api/conversations', json=dict(text=self.AR, client_id='n'), headers=SAME)
+            cid, key = r.json()['conversation'], r.json()['key']
+            for _ in range(500):
+                s = client.get(f'/api/conversations/{cid}', headers={api.KEY_HEADER: key}).json()
+                if s['status'] not in ('queued', 'running'):
+                    break
+                time.sleep(0.01)
+            self.assertEqual(s['messages'][-1]['text'], api.NOTICES[api.NOT_AVAILABLE][0])
 
 
 if __name__ == '__main__':

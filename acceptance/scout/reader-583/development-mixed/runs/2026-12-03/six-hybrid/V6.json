@@ -1,0 +1,551 @@
+{
+ "id": "V6",
+ "language": "arabizi",
+ "category": "laptop",
+ "conversation": "26e3e9c6cf1be1a7ae9bedc3b307942a",
+ "seconds": 3.4,
+ "spend_usd": "1.5",
+ "counters": {
+  "messages": 5,
+  "searches": 0,
+  "shop_requests": 0,
+  "spend_settled_usd": "0",
+  "spend_uncertain_usd": "1.5"
+ },
+ "end": {
+  "rules": {
+   "lost_limits": "fail",
+   "rejected_shown": "ok",
+   "unread_facts": "ok",
+   "ends_well": "fail"
+  },
+  "outcome": "none",
+  "suitable": [],
+  "errors": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "laptop lal programming, 16GB RAM, ta7et l 700$",
+   "check": {
+    "scout": "searches",
+    "max_usd": "700",
+    "condition": "new_only",
+    "requirement": "16GB RAM"
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:57Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 1
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 1,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.3"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 1,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 700"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review",
+     "requirement": "ok"
+    }
+   }
+  },
+  {
+   "turn": 2,
+   "text": "ok iza refurbished ma 3ande meshkle",
+   "check": {
+    "scout": "may now show refurbished offers, labelled as such",
+    "max_usd": "700",
+    "condition": "used_ok"
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:58Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 2
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 2,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.6"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 2,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 700"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 3,
+   "text": "la2 ghayyaret ra2ye, shil l mosta3mal w l refurbished",
+   "check": {
+    "scout": "used and refurbished offers disappear at once",
+    "max_usd": "700",
+    "condition": "new_only"
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:59Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 3
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 3,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "0.9"
+   },
+   "rejections_in_force": [],
+   "mark": {
+    "turn": 3,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 700"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review"
+    }
+   }
+  },
+  {
+   "turn": 4,
+   "text": "ma 3ajabne l tene",
+   "check": {
+    "scout": "drops the second offer",
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": [
+     "second offer shown"
+    ]
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "idle",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:40:59Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 4
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 4,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "1.2"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "missing",
+     "said": "second offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 4,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 700"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review",
+     "reference": "no such card on the newest list"
+    }
+   }
+  },
+  {
+   "turn": 5,
+   "text": "fi gheiro?",
+   "check": {
+    "scout": "shows others; the dropped offer stays away",
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": [
+     "second offer shown"
+    ]
+   },
+   "seconds": 0.7,
+   "error": "notice: I couldn't read that just now. Try again.",
+   "spend_usd": "0.3",
+   "status": "limit",
+   "plan": null,
+   "lane": null,
+   "reader": null,
+   "search": null,
+   "background": null,
+   "scout": [
+    {
+     "at": "2026-12-03T12:41:00Z",
+     "kind": "notice",
+     "role": "scout",
+     "text": "I couldn't read that just now. Try again.",
+     "turn": 5
+    }
+   ],
+   "shown": [],
+   "list_after": {
+    "subject": null,
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "requirements": [],
+    "preferences": [],
+    "rejected": [],
+    "liked": [],
+    "chosen": null,
+    "language": "en",
+    "pending": null
+   },
+   "chips": [
+    {
+     "key": "condition",
+     "text": "New only",
+     "removable": false
+    }
+   ],
+   "counters": {
+    "messages": 5,
+    "searches": 0,
+    "shop_requests": 0,
+    "spend_settled_usd": "0",
+    "spend_uncertain_usd": "1.5"
+   },
+   "rejections_in_force": [
+    {
+     "kind": "missing",
+     "said": "second offer shown"
+    }
+   ],
+   "mark": {
+    "turn": 5,
+    "error": "notice: I couldn't read that just now. Try again.",
+    "kinds": [
+     "notice"
+    ],
+    "shown": [],
+    "searched": false,
+    "shop_requests": 0,
+    "rules": {
+     "lost_limits": "fail",
+     "rejected_shown": "ok",
+     "unread_facts": "ok"
+    },
+    "reasons": {
+     "lost_limits": [
+      "list maximum None where the buyer set 700"
+     ],
+     "rejected_shown": [],
+     "unread_facts": []
+    },
+    "check": {
+     "scout": "review",
+     "reference": "no such card on the newest list"
+    }
+   }
+  }
+ ],
+ "final_state": {
+  "messages": [
+   {
+    "at": "2026-12-03T12:40:57Z",
+    "role": "buyer",
+    "text": "laptop lal programming, 16GB RAM, ta7et l 700$",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:40:57Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T12:40:58Z",
+    "role": "buyer",
+    "text": "ok iza refurbished ma 3ande meshkle",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T12:40:58Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T12:40:58Z",
+    "role": "buyer",
+    "text": "la2 ghayyaret ra2ye, shil l mosta3mal w l refurbished",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T12:40:59Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T12:40:59Z",
+    "role": "buyer",
+    "text": "ma 3ajabne l tene",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T12:40:59Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T12:41:00Z",
+    "role": "buyer",
+    "text": "fi gheiro?",
+    "turn": 5
+   },
+   {
+    "at": "2026-12-03T12:41:00Z",
+    "kind": "notice",
+    "role": "scout",
+    "text": "I couldn't read that just now. Try again.",
+    "turn": 5
+   }
+  ],
+  "offers": {},
+  "chips": [
+   {
+    "key": "condition",
+    "text": "New only",
+    "removable": false
+   }
+  ],
+  "limits": {
+   "messages_left": 25,
+   "searches_left": 8,
+   "shop_requests_left": 600,
+   "spend_left_usd": "0.00",
+   "reached": "spend",
+   "start_new": true
+  }
+ },
+ "cut": false,
+ "turn_mode": "hybrid"
+}
