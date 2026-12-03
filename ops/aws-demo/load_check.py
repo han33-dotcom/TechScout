@@ -3,7 +3,7 @@
     python ops/aws-demo/load_check.py --image techscout-demo:local --env-file C:\\Users\\<you>\\demo-load.env
     python ops/aws-demo/load_check.py --image ... --env-file ... --set TECHSCOUT_CONVERSATION=on --minutes 20
 
-Starts the image exactly as server-deploy.sh does (--memory 1500m, same command), on http://localhost:8080,
+Starts the image exactly as server-deploy.sh does (--memory 1500m, same command), on http://localhost:<--port>,
 and samples `docker stats` every 2 s until --minutes have passed or Ctrl+C. It starts no search itself: the
 catalogue load at start-up is measured on its own, and any search made on the page while it samples (paid,
 only with Hasan's yes) is measured with it. The report gives the idle, start-up and peak memory, whether
@@ -75,19 +75,24 @@ def main(argv=None) -> int:
                         help='extra setting, for example TECHSCOUT_CONVERSATION=on')
     parser.add_argument('--minutes', type=float, default=10)
     parser.add_argument('--startup-seconds', type=float, default=120)
+    parser.add_argument('--port', type=int, default=8080, help='port on this machine (the container keeps 8080)')
     parser.add_argument('--passcode', default='load-check-passcode', help='at least 12 characters')
     args = parser.parse_args(argv)
     if ROOT in args.env_file.resolve().parents:
         raise SystemExit('keep the env file outside the repository')
     subprocess.run(['docker', 'rm', '-f', NAME], capture_output=True)
     extra = [x for s in args.set for x in ('-e', s)]
-    subprocess.run(['docker', 'run', '-d', '--name', NAME, '--memory', f'{LIMIT_MB}m', '-p', '127.0.0.1:8080:8080',
-                    '--env-file', str(args.env_file), '-e', 'TECHSCOUT_DEMO_BIND=0.0.0.0', '-e', 'PORT=8080',
-                    '-e', 'TECHSCOUT_DEMO_ORIGIN=http://localhost:8080', '-e',
-                    f'TECHSCOUT_DEMO_PASSCODE={args.passcode}', *extra, args.image, 'python', '-m',
-                    'app.scout.server'], check=True, capture_output=True)
-    print(f'page on http://localhost:8080 (any user name, the passcode given); sampling for {args.minutes} min, '
-          'Ctrl+C to stop early')
+    started = subprocess.run(['docker', 'run', '-d', '--name', NAME, '--memory', f'{LIMIT_MB}m', '-p',
+                              f'127.0.0.1:{args.port}:8080', '--env-file', str(args.env_file),
+                              '-e', 'TECHSCOUT_DEMO_BIND=0.0.0.0', '-e', 'PORT=8080',
+                              '-e', f'TECHSCOUT_DEMO_ORIGIN=http://localhost:{args.port}', '-e',
+                              f'TECHSCOUT_DEMO_PASSCODE={args.passcode}', *extra, args.image, 'python', '-m',
+                              'app.scout.server'], text=True, capture_output=True)
+    if started.returncode != 0:
+        subprocess.run(['docker', 'rm', '-f', NAME], capture_output=True)
+        raise SystemExit(f'docker run failed: {started.stderr.strip()}')
+    print(f'page on http://localhost:{args.port} (any user name, the passcode given); sampling for {args.minutes} '
+          'min, Ctrl+C to stop early')
     samples, start = [], time.monotonic()
     try:
         while time.monotonic() - start < args.minutes * 60:
