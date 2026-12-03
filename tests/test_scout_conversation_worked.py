@@ -242,13 +242,15 @@ class EnglishTests(WorkedCase):
         shop.put(1, 'Creator 14', '990.00', description='Weight: 1.6 kg')
         searches = chat.counters()['searches']
         self.read(answer('need', [ch('max_usd', 'set', 'Make it $960 instead', value_text='960')]))
+        self.search(3)   # #658: one card left is not a choice, so Scout searches for more with the list
         s = chat.say('Make it $960 instead')
         b = chat.brief()
         self.assertEqual((b['max_usd'], b['liked']), ('960', ['o1']))
-        self.assertEqual(chat.counters()['searches'], searches)   # no search
+        self.assertEqual(chat.counters()['searches'], searches + 1)   # one search for more (#658)
         msg = last(s)
         self.assertEqual((msg['kind'], msg['offers']), ('options', ['o3']))
         self.assertTrue(s['offers']['o3']['offer']['price'].startswith('940'))   # read now, shown on its card
+        self.assertIn('Only one option still fits your list, so I looked for more.', msg['text'])
         self.assertIn('1. Creator 14 at Lap Store: its price now is over your maximum', msg['text'])
         self.assertNotIn('990', msg['text'])
         self.assertEqual(s['offers']['o1']['state'], 'unavailable')
@@ -292,7 +294,7 @@ class EnglishTests(WorkedCase):
         self.assertIn("Buy it on the shop's site", msg['text'])
         self.assertIn('USD 950, before delivery and VAT', msg['text'])
         self.assertEqual(self.searches, [])   # every scripted search ran
-        self.assertEqual(chat.counters()['searches'], 4)
+        self.assertEqual(chat.counters()['searches'], 5)
 
     def test_undo_through_the_page_asks_before_it_loosens(self):
         self.shop.put(1, 'Creator 14', '990.00').put(3, 'TravelBook 14', '940.00')
@@ -301,6 +303,7 @@ class EnglishTests(WorkedCase):
                   answer('need', [ch('max_usd', 'set', 'Make it $960 instead', value_text='960')]))
         self.search(1, 3)
         self.chat.say('I want a laptop under $1000')
+        self.search(3)   # one card left: a search for more (#658)
         s = self.chat.say('Make it $960 instead')
         undo = last(s)['changes'][0]['undo']
         s = self.chat.tap(undo)
@@ -484,6 +487,7 @@ class HostileTests(WorkedCase):
     def test_a_model_rejected_by_words_stays_out_under_a_new_listing(self):
         self.start()
         self.read(answer('feedback', [ch('rejected', 'add', 'no Studio at all', words='Studio', scope='model')]))
+        self.search(1)   # one card left: a search for more (#658)
         s = self.chat.say('no Studio at all')
         self.assertIn(dict(words='Studio', scope='model'), self.chat.brief()['rejected'])
         self.assertTrue(all(e['state'] == 'rejected' for e in s['offers'].values()))

@@ -59,8 +59,10 @@ class SwitchTests(unittest.TestCase):
     def test_the_run_rechecks_the_spare_offers_first(self):
         t, runner = turns('run')
         p = t.prepare(with_spare(), dict(n=2, text='I like the first but lighter', action=None))
-        self.assertEqual((p.lane, p.plan.kind, p.plan.shown), ('quick', 'refine', ['o4']))
-        out = p.run(lambda e: None, lambda: False)
+        # #658: one spare card left is not a choice: it searches for more and keeps that card, re-read now.
+        self.assertEqual((p.lane, p.plan.kind, p.plan.keep), ('search', 'search', ['o4']))
+        self.assertEqual(p.plan.fallback.shown, ['o4'])
+        out = p.if_refused.run(lambda e: None, lambda: False)
         self.assertEqual(out['offers']['o4']['state'], 'current')   # re-read in this turn before it is shown
         self.assertEqual((out['searched'], runner.requests), (False, []))
         self.assertEqual(out['brief']['preferences'], ['lighter'])

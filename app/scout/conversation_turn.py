@@ -52,6 +52,8 @@ TIERS_SHOWN = ('best', 'alternative')
 SEARCH_CAP_USD = Decimal('1.00')
 MAX_EARLIER_LEADS = 12
 QUICK, SEARCH = 'quick', 'search'
+# A refine that leaves fewer suitable cards than this searches for more (#658, Hasan's V1.4 and V5.4).
+MIN_OPTIONS = 2
 # Which path a typed message takes (#585, design revision row 1). 'hybrid' (``conversation_hybrid``, the default since
 # 3 Dec 2026, after the pre-registered mixed development conversations:
 # acceptance/scout/reader-583/development-mixed) answers a question about shown cards that code's answer fully covers in
@@ -142,6 +144,13 @@ REPLIES = {
     'refine_one': {'en': 'This one still fits your list. I re-checked it at {time}.',
                    'ar': 'هيدا بعده بيناسب لائحتك. رجعت فحصته الساعة {time}.',
                    'arabizi': 'Hayda ba3do byenseb el list taba3ak. Reje3t fa7asto 3al {time}.'},
+    # Before the message of a search that a rejection or a stricter limit started (#658).
+    'few_left': {'en': 'Only one option still fits your list, so I looked for more.',
+                 'ar': 'بس خيار واحد بعده بيناسب لائحتك، فدوّرت على غيره.',
+                 'arabizi': 'Bas option wa7ad ba3do byenseb el list taba3ak, fa dawwart 3a ghayro.'},
+    'none_left': {'en': 'None of the options shown fits your list any more, so I searched again.',
+                  'ar': 'ولا خيار من اللي عرضتهن بعده بيناسب لائحتك، فدوّرت من جديد.',
+                  'arabizi': 'Wala option men li 3radton ba3do byenseb el list taba3ak, fa dawwart men jdid.'},
     'not_current': {'en': 'Not current options now:', 'ar': 'ما عادوا خيارات حالية:',
                     'arabizi': 'Ma 3ad options 7aliye:'},
     'noted': {'en': 'Noted.', 'ar': 'تمام.', 'arabizi': 'Tamem.'},
@@ -480,6 +489,9 @@ class Plan:
     background: bool = False      # a question asked while one search runs in the background (#625)
     uses_background: bool = False  # this turn takes the background search's offers (#625)
     references: list = field(default_factory=list)   # cards the buyer referred to, for the multi-step run (#585)
+    lead: str | None = None       # code's line before a search's message: why it searched (#658)
+    keep: list = field(default_factory=list)   # cards re-read in this turn that stay shown after the search (#658)
+    fallback: 'Plan | None' = None   # the quick plan to run when the conversation's limits refuse this search (#658)
 
 
 class Prepared:
@@ -501,6 +513,14 @@ class Prepared:
         if not self.plan.background:
             return None
         return BackgroundSearch(self._turns, self.plan.text or '', self.plan.turn, self.plan.brief.subject)
+
+    @property
+    def if_refused(self) -> 'Prepared | None':
+        """What to run instead when the API refuses this search for a limit (#658): the refine of the cards that still
+        fit, re-read in this turn. None: the API's refusal notice."""
+        if self.plan.fallback is None or self.lane != SEARCH:
+            return None
+        return Prepared(self._turns, self._conversation, self.plan.fallback)
 
     @property
     def uses_background(self) -> bool:
@@ -915,13 +935,25 @@ class ScoutTurns:
             elif r.current:   # read and checked, but the list no longer allows it
                 r.outcome = rc.NOT_SUITABLE
                 offers[oid].update(state='unavailable', recheck=dict(offers[oid]['recheck'], outcome=rc.NOT_SUITABLE))
-        if not shown:
-            return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=offers, shop_requests=requests)
+        lang = _lang(b)
         gone = [oid for oid in candidates if oid not in shown]
+        if not shown:
+            # Why the cards on screen went, before the new search's own message (#658).
+            lead = [] if spare_only else [REPLIES['none_left'][lang]] + self._gone_lines(b, offers, gone, results)
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=offers, shop_requests=requests,
+                        lead='\n'.join(lead) or None)
         shown, wish = wish_order(b, offers, shown, {oid: results[oid].page for oid in shown})
         reply = self._shown_lines(b, offers, shown, gone, results, wish)
-        return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=reading, offers=offers,
-                    shop_requests=requests)
+        refine = Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=reading, offers=offers,
+                      shop_requests=requests)
+        if len(shown) < MIN_OPTIONS:
+            # #658 (Hasan's V1.4, V5.4): one card left is not a choice. Search with the list, as a later search does;
+            # the card that still fits was re-read in this turn and stays on the list (``keep``) unless the search reads
+            # it again. When the conversation's limits refuse the search, the refine is shown instead (``fallback``).
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading, offers=offers, shop_requests=requests,
+                        lead='\n'.join([REPLIES['few_left'][lang]] + self._gone_lines(b, offers, gone, results)),
+                        keep=list(shown), fallback=refine)
+        return refine
 
     def _shown_lines(self, b: Brief, offers: dict, shown: list[str], gone: list[str], results: dict,
                      wish: str | None = None) -> str:
@@ -932,14 +964,20 @@ class ScoutTurns:
         lines = [REPLIES['refine' if len(shown) != 1 else 'refine_one'][lang].format(time=self._time(read, lang))]
         if wish:
             lines.append(wish)
-        if gone:
-            lines.append(REPLIES['not_current'][lang])
-            for oid in gone:
-                e = offers[oid]
-                lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
-                                                    shop=(e.get('offer') or {}).get('shop', ''),
-                                                    reason=RECHECK_REASON[results[oid].outcome][lang]))
-        return '\n'.join(lines)
+        return '\n'.join(lines + self._gone_lines(b, offers, gone, results))
+
+    def _gone_lines(self, b: Brief, offers: dict, gone: list[str], results: dict) -> list[str]:
+        """The cards re-read in this turn that are not current options now, each with why (no price repeated)."""
+        lang = _lang(b)
+        if not gone:
+            return []
+        lines = [REPLIES['not_current'][lang]]
+        for oid in gone:
+            e = offers[oid]
+            lines.append(GONE_LINE[lang].format(number=e.get('number'), title=_offer_title(e),
+                                                shop=(e.get('offer') or {}).get('shop', ''),
+                                                reason=RECHECK_REASON[results[oid].outcome][lang]))
+        return lines
 
     # ---------------------------------------------------------------------------------------------------- run
     def _run(self, conversation: dict, plan: Plan, emit, cancelled, allowance: Decimal | None = None, *,
@@ -1003,7 +1041,9 @@ class ScoutTurns:
         offers, shown = merge_offers(conversation.get('offers') or {}, public, b, stream.stamp(), stream.reserved)
         status = public.get('status')
         wish = None
-        if status != 'clarify':   # the options ordered by the wishes, from the product data this run read (#587 4.3c)
+        if status != 'clarify':
+            shown = kept_after_search(plan, conversation, offers, shown, public)
+            # The options ordered by the wishes, from the product data this run read (#587 4.3c).
             shown, wish = wish_order(b, offers, shown, cw.search_pages(public, offers, shown))
         stream.finish(offers, shown, public)
         spend = plan.spend + search_spend(public, cap)
@@ -1013,6 +1053,8 @@ class ScoutTurns:
         text = public.get('message') or ''
         if wish:
             text = f'{text}\n\n{wish}' if text else wish
+        if plan.lead and status != 'clarify':
+            text = f'{plan.lead}\n{text}' if text else plan.lead
         message = self._message(plan, kind, text, shown, b, run_id=public.get('run_id'))
         return self._output(b, [message], offers, spend, True,
                             plan.shop_requests + int(public.get('retailer_requests') or 0), plan.reading, run=public)
@@ -1072,6 +1114,27 @@ class ScoutTurns:
         if run is not None:
             out['run'] = run
         return out
+
+
+def kept_after_search(plan: Plan, conversation: dict, offers: dict, shown: list[str], public: dict | None = None
+                      ) -> list[str]:
+    """The cards a refine re-read in this turn before it searched for more (#658, ``Plan.keep``), added after the
+    search's own options when the search did not read them again (``merge_offers`` just made them 'earlier'). A card
+    whose listing page the search read again keeps the search's verdict. Each one passed its re-check in this turn, so
+    its price is current."""
+    before = conversation.get('offers') or {}
+    read_again = {listing_page(o.get('url')) for o in (public or {}).get('offers') or [] if isinstance(o, dict)}
+    out = list(shown)
+    for oid in plan.keep:
+        entry = before.get(oid)
+        if oid in out or entry is None or entry.get('state') != 'current' or (offers.get(oid) or {}).get('state') != \
+                'earlier' or card_rejected(plan.brief, oid, entry, dict(conversation, offers=offers)):
+            continue
+        if listing_page((entry.get('offer') or {}).get('url')) in read_again - {None}:
+            continue
+        offers[oid] = copy.deepcopy(entry)
+        out.append(oid)
+    return out
 
 
 def search_spend(public: dict, cap: Decimal) -> Decimal:

@@ -201,7 +201,9 @@ class SpareOfferTests(unittest.TestCase):
         shelf = default_shelf()
         shelf.failing = {'p1', 'p3'}
         t, runner = turns(shelf=shelf)
-        _, out, _ = run(t, conv(offers, b))
+        p = t.prepare(conv(offers, b), REJECT_O2)
+        self.assertEqual((p.lane, p.plan.keep), ('search', ['o4']))   # #658: one card left searches for more
+        out = p.if_refused.run(lambda e: None, lambda: False)        # what shows when no search is left
         self.assertEqual(out['messages'][0]['offers'], ['o4'])
         self.assertEqual([out['offers'][k]['state'] for k in ('o1', 'o3', 'o4')], ['unavailable', 'unavailable',
                                                                                     'current'])
@@ -306,10 +308,11 @@ class LimitsTests(unittest.TestCase):
     def test_the_conversations_shop_request_limit_bounds_a_recheck(self):
         shelf = default_shelf()
         t, _ = turns(shelf=shelf)
-        _, out, _ = run(t, conv(shop_requests=api.MAX_SHOP_REQUESTS - 3))
-        self.assertLessEqual(out['shop_requests'], 3)
-        self.assertEqual(out['shop_requests'], len(shop_reads(shelf)))
-        self.assertEqual(len(out['messages'][0]['offers']), 1)   # each card needs two requests: one fits
+        p = t.prepare(conv(shop_requests=api.MAX_SHOP_REQUESTS - 3), REJECT_O2)
+        self.assertLessEqual(p.shop_requests, 3)
+        self.assertEqual(p.shop_requests, len(shop_reads(shelf)))
+        self.assertEqual(len(p.plan.keep), 1)   # each card needs two requests: one fits
+        self.assertEqual(p.if_refused.plan.shown, p.plan.keep)   # #658: shown alone only if no search is left
         shelf = default_shelf()
         t, _ = turns(shelf=shelf)
         p = t.prepare(conv(shop_requests=api.MAX_SHOP_REQUESTS), REJECT_O2)
@@ -401,6 +404,101 @@ class ApiCountsTests(ApiCase):
         cid, key = self.start()
         self.wait(cid, key)
         self.assertEqual(self.stored(cid).counters['shop_requests'], 5)
+
+
+class FewLeftTests(unittest.TestCase):
+    """#658 (Hasan's V1.4 and V5.4): after a rejection or a stricter limit, a refine left one card and showed only that.
+    Now fewer than two suitable cards search with the list for more; the card that still fits was re-read in this turn
+    and stays shown; the reply says why it searched and why the other cards went."""
+
+    def test_one_card_left_searches_for_more_and_keeps_that_card(self):
+        shelf = default_shelf()
+        shelf.failing = {'p1'}   # o1 cannot be re-read; o2 is rejected; only o3 still fits
+        new = offer(5, 'Bose QC45', '115.00')
+        t, runner = turns(shelf=shelf, runner=FakeRunner(Result(offers=[new], message='Bose QC45 at Alpha Shop.')))
+        p = t.prepare(conv(), REJECT_O2)
+        self.assertEqual((p.lane, p.plan.kind, p.plan.keep), ('search', 'search', ['o3']))
+        out = p.run(lambda e: None, lambda: False)
+        msg = out['messages'][0]
+        self.assertEqual((msg['kind'], msg['offers']), ('options', ['o4', 'o3']))
+        self.assertEqual((out['offers']['o3']['state'], out['offers']['o3']['read_at']), ('current', READ_AT))
+        self.assertTrue(msg['text'].startswith(REPLIES['few_left']['en']))
+        self.assertIn("1. Sony WH-CH720N at Alpha Shop: couldn't re-check it just now", msg['text'])
+        self.assertIn('Bose QC45 at Alpha Shop.', msg['text'])
+        self.assertEqual(len(runner.requests), 1)
+        self.assertIn('https://shop.example/products/p2',
+                      [x['url'] for x in runner.requests[0]['conversation']['excluded']])   # the rejection holds
+        self.assertTrue(out['searched'])
+
+    def test_a_card_the_search_reads_again_keeps_the_searchs_verdict(self):
+        shelf = default_shelf()
+        shelf.failing = {'p1'}
+        again = dict(offer(3, 'Samsung Galaxy Buds3', '120.00'), tier='unavailable', in_stock=False)
+        t, _ = turns(shelf=shelf, runner=FakeRunner(Result(offers=[again])))
+        out = t.prepare(conv(), REJECT_O2).run(lambda e: None, lambda: False)
+        self.assertEqual(out['messages'][0]['offers'], [])
+        self.assertNotEqual(out['offers']['o3']['state'], 'current')   # the search read it now: out of stock
+
+    def test_two_cards_left_stay_a_refine_with_no_search(self):
+        t, runner = turns()
+        p = t.prepare(conv(), REJECT_O2)
+        self.assertEqual((p.lane, p.plan.kind, p.plan.shown), ('quick', 'refine', ['o1', 'o3']))
+        self.assertIsNone(p.if_refused)
+        self.assertTrue(p.plan.reply.startswith('These still fit your list. I re-checked them at 20:00.'))
+
+    def test_arabic_and_arabizi_say_why_they_searched(self):
+        for lang in ('ar', 'arabizi'):
+            shelf = default_shelf()
+            shelf.failing = {'p1'}
+            b = headphones_under_130()
+            b.language = lang
+            t, _ = turns(shelf=shelf)
+            out = t.prepare(conv(brief=b), REJECT_O2).run(lambda e: None, lambda: False)
+            self.assertTrue(out['messages'][0]['text'].startswith(REPLIES['few_left'][lang]), lang)
+
+
+class FewLeftLimitTests(ApiCase):
+    """When the conversation's limits refuse the search for more, the refine of the card left is shown, with why."""
+
+    class Prepared:
+        lane = 'search'
+        spend_usd = '0.01'
+
+        def __init__(self, step, conversation, turn):
+            self.quick = Step(text='This one still fits your list.')
+            self.inner = __import__('tests.test_scout_conversation_api', fromlist=['FakePrepared']).FakePrepared(
+                self.quick, conversation, turn)
+
+        @property
+        def if_refused(self):
+            return self.inner
+
+        def run(self, emit, cancelled):   # pragma: no cover - the search is refused
+            raise AssertionError('searched')
+
+    class Runner(ApiRunner):
+        def prepare(self, conversation, turn):
+            if turn['n'] == 1:
+                return super().prepare(conversation, turn)
+            return FewLeftLimitTests.Prepared(None, conversation, turn)
+
+    def setUp(self):
+        super().setUp()
+        self.runner = self.Runner()
+        self.service = self.make_service(self.runner)
+        self.client = self.make_client(self.service)
+
+    def test_no_search_left_shows_the_refine_and_says_why(self):
+        cid, key = self.start()
+        self.wait(cid, key)
+        c = self.stored(cid)
+        c.counters['searches'] = api.MAX_SEARCHES
+        self.service.store.save(c, expects=c.version)
+        self.send(cid, key, 'not the second one')
+        s = self.wait(cid, key)
+        said = [m for m in s['messages'] if m['role'] == 'scout' and m['turn'] == 2]
+        self.assertEqual([m['text'] for m in said], ['This one still fits your list.', api.SEARCHES_USED])
+        self.assertEqual(self.stored(cid).counters['searches'], api.MAX_SEARCHES)   # nothing more was searched
 
 
 if __name__ == '__main__':

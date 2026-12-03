@@ -165,13 +165,16 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
                 if oid not in shown:
                     shown.append(oid)
     # The options ordered by the wishes, from the product data this run read (#587 task 4.3c).
-    from app.scout.conversation_turn import wish_order
+    from app.scout.conversation_turn import kept_after_search, wish_order
     from app.scout.conversation_wishes import search_pages
+    shown = kept_after_search(plan, conversation, offers, shown, public)   # a refine's card re-read this turn (#658)
     shown, wish = wish_order(b, offers, shown, search_pages(public, offers, shown))
     stream.finish(offers, shown, public)
     text = public.get('message') or ''
     if wish:
         text = f'{text}\n\n{wish}' if text else wish
+    if getattr(plan, 'lead', None):
+        text = f'{plan.lead}\n{text}' if text else plan.lead
     if b.condition == 'new_only' and asks_about_used(plan.text):
         # "Would used be cheaper?" with the list new only: the run read new offers only, so code says it can't tell
         # and how to include used ones, as the table's answer does (#592 F4); used stays closed.

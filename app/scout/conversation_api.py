@@ -864,8 +864,16 @@ class ConversationService:
                 except StoreError:
                     refusal = DISK_REFUSED
             if refusal is not None:
-                self._finish(turn, notice=refusal, spend=spend)
-                return
+                instead = getattr(turn.prepared, 'if_refused', None)
+                if instead is None or getattr(instead, 'lane', None) != 'quick' or refusal == DISK_REFUSED:
+                    self._finish(turn, notice=refusal, spend=spend)
+                    return
+        if refusal is not None:
+            # #658: a search for more after a refine left one card. The limits refuse it, so the refine is shown, re-read
+            # in this turn, with the refusal said under it; nothing more is reserved or searched.
+            turn.prepared, turn.fallback_notice = instead, refusal
+            self._run(turn)
+            return
 
         def queued(c: Conversation):
             c.status = 'queued'
@@ -920,6 +928,8 @@ class ConversationService:
             log.warning('runner output refused')
             self._finish(turn, notice=failed, spend=spend)
             return
+        if getattr(turn, 'fallback_notice', None) and not checked['notice']:
+            checked['notice'] = turn.fallback_notice   # why it did not search for more (#658)
         self._finish(turn, output=checked, spend=spend)
 
     # -- events -------------------------------------------------------------------------------------------------------
