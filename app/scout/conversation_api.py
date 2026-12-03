@@ -85,6 +85,9 @@ QUICK_LANES = 2
 MAX_QUEUED = 5
 # Events of the turn in progress, kept in memory.
 PROGRESS_KINDS = ('reading', 'rechecking', 'searching', 'writing')
+# Why a card already sent as an event was dropped later in the same run (#624): the page removes it.
+DROP_REASONS = ('rejected_by_buyer', 'outside_scope', 'over_max', 'out_of_stock', 'failed_check', 'asking',
+                'not_in_answer')
 MAX_EVENTS = 200
 MAX_EVENT_BYTES = 20_000
 MAX_SPEND_USD = Decimal('100')         # a runner reporting more than this for one turn is broken, not believed
@@ -125,7 +128,8 @@ class Prepared(Protocol):
     #    'shop_requests': int, 'notice': str|None}
     # spend_usd covers the whole turn, prepare included (one ledger job per buyer input).
     # emit({'type': 'progress', 'kind': 'reading'|'rechecking'|'searching'|'writing', 'text'?: str}) and
-    # emit({'type': 'offer', 'id': 'o4', 'entry': {...section-8 offer entry...}}) for each verified card.
+    # emit({'type': 'offer', 'id': 'o4', 'entry': {...section-8 offer entry...}}) for each verified card, and
+    # emit({'type': 'drop', 'id': 'o4', 'reason': <DROP_REASONS>}) when a later step of the same run drops it (#624).
     # cancelled() turns true after Stop: return between steps with what is done.
     # Optional attribute spend_usd ('<Decimal text>'): spent by prepare, used when the turn ends before run.
     # Optional attribute shop_requests (int): shop requests prepare made (a re-check of shown offers, #587 task 4.2);
@@ -1131,6 +1135,11 @@ def _check_event(event) -> dict | None:
                 and isinstance(event.get('entry'), dict)):
             return None
         return dict(type='offer', id=event['id'], entry=json.loads(json.dumps(event['entry'])))
+    if event.get('type') == 'drop':
+        if not (isinstance(event.get('id'), str) and OFFER_ID.fullmatch(event['id'])
+                and event.get('reason') in DROP_REASONS):
+            return None
+        return dict(type='drop', id=event['id'], reason=event['reason'])
     return None
 
 

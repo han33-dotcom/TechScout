@@ -36,9 +36,11 @@ from app.scout import scope as scope_gate
 from app.scout.agent import listing_page
 from app.scout.conversation import (Brief, BriefError, Change, Outcome, apply_action, apply_turn, ask, carry_language,
                                     checker_request, first_search_request, turn_scope)
+from app.scout.conversation_cards import CardStream
 from app.scout.conversation_reader import read_turn
 from app.scout import conversation_answer as ca
 from app.scout import conversation_recheck as rc
+from app.scout import conversation_steps as cs
 from app.scout import conversation_undo as cu
 
 TIERS_SHOWN = ('best', 'alternative')
@@ -49,13 +51,15 @@ QUICK, SEARCH = 'quick', 'search'
 # Which path a typed message takes (#585, design revision row 1). 'table' (the default) is the one-step decision table of
 # design section 1, the fallback; 'run' adds the run's steps that are built so far: a reaction the table would answer
 # with a new search first re-checks the spare offers the searches already opened (revision row 7) and searches only if
-# none fits. Set by TECHSCOUT_CONVERSATION_TURNS; anything but 'run' keeps the table.
+# none fits. 'steps' adds the multi-step run (revision row 1, ``conversation_steps``): a typed message the table would
+# answer with a search, or a question about shown offers, gets one tool-loop run that may re-check, compare, search or
+# ask. Set by TECHSCOUT_CONVERSATION_TURNS; anything else keeps the table.
 TURNS_ENV = 'TECHSCOUT_CONVERSATION_TURNS'
-TURN_MODES = ('table', 'run')
+TURN_MODES = ('table', 'run', 'steps')
 
 
 def turn_mode(environ) -> str:
-    """The configured path for typed messages: 'run' only when asked for exactly; otherwise the table."""
+    """The configured path for typed messages: 'run' or 'steps' only when asked for exactly; otherwise the table."""
     value = str(environ.get(TURNS_ENV, '') or '').strip().lower()
     return value if value in TURN_MODES else 'table'
 
@@ -333,6 +337,7 @@ class Plan:
     card: dict | None = None      # the final card of a confirmed choice (#587 task 4.3a)
     background: bool = False      # a question asked while one search runs in the background (#625)
     uses_background: bool = False  # this turn takes the background search's offers (#625)
+    references: list = field(default_factory=list)   # cards the buyer referred to, for the multi-step run (#585)
 
 
 class Prepared:
@@ -447,7 +452,7 @@ class ScoutTurns:
         that search's offers instead: the list (with the buyer's answer) is already applied; the offers are filtered by
         it and re-read before they are shown. Still running: the turn waits for it in the search lane."""
         bg = conversation.get('background')
-        if not isinstance(bg, dict) or plan.kind != 'search' or plan.lane != SEARCH:
+        if not isinstance(bg, dict) or plan.kind not in ('search', 'run') or plan.lane != SEARCH:
             return plan
         b = plan.brief
         if b.exact_model is not None or b.subject is None or b.subject != bg.get('subject'):
@@ -549,6 +554,8 @@ class ScoutTurns:
             return Plan(QUICK, 'failed', b, n, reply=REPLIES['failed'][_lang(b)], reading=reading, spend=spend)
         plan = self._after(conversation, brief, tr.outcome, n, text, reading=reading, intent=tr.intent,
                            references=tr.references, question=tr.question, first=first)
+        if self.mode == cs.STEPS and plan.kind == 'search' and not first:
+            plan.kind, plan.references = 'run', list(tr.references or ())   # the multi-step run (#585)
         plan.spend += spend
         return plan
 
@@ -595,6 +602,8 @@ class ScoutTurns:
         if intent == 'acknowledge' and not out.applied:
             return Plan(QUICK, 'reply', b, n, reply=REPLIES['thanks'][lang], reading=reading)
         if intent == 'ask_offers' and conversation.get('offers'):
+            if self.mode == cs.STEPS:   # the run re-opens the cards and compares them (#585)
+                return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
             return self._answer(conversation, b, n, text, references, reading)
         # Section 1 row 6: a rejection, a sort or a stricter limit ("make it $960 instead", read as a need) refines
         # the cards already checked; a new product, model, use, need or wish searches.
@@ -611,7 +620,7 @@ class ScoutTurns:
             if asked in ('check_max', 'soft'):
                 return self._refine_or_search(conversation, b, n, text, reading)   # stricter, or a wish
             return Plan(SEARCH, 'search', b, n, text=text, reading=reading)          # a looser list: search again
-        if self.mode == 'run' and intent == 'feedback' and b.subject == before.subject \
+        if self.mode in ('run', cs.STEPS) and intent == 'feedback' and b.subject == before.subject \
                 and b.exact_model == before.exact_model:
             # Revision row 7: a reaction ("like the first, but lighter") tries the spare offers first.
             return self._refine_or_search(conversation, b, n, text, reading, spare_only=True)
@@ -806,21 +815,32 @@ class ScoutTurns:
         run_id = f'scout-conv-{self.clock().strftime("%Y%m%dT%H%M%S")}-{uuid.uuid4().hex[:6]}'
         if plan.kind == 'first_search':
             request = first_search_request(plan.text or '', run_id, self.design)
+        elif plan.kind == 'run':
+            request = cs.steps_request(self, conversation, b, plan.text, run_id, plan.references)
         else:
             request = self.search_request(conversation, b, plan.text, run_id)
         emit(dict(type='progress', kind='searching'))   # the API's event shapes (#584)
-        runner, cap = self._runner(allowance, emit)
+        # Each card is sent as soon as the checker passes it, and dropped if a later step drops it (#624).
+        stream = CardStream(conversation.get('offers') or {}, b, emit, self.clock)
+        runner, cap = self._runner(allowance, emit, stream=stream)
+        if plan.kind == 'run':
+            try:   # the cards the run re-opens are checked as soon as they are read (#624)
+                runner.on_reads = cs.LeadChecks(conversation, b, stream, run_id)
+            except AttributeError:
+                pass
         try:
             result = runner.run(request)
         except Exception:  # noqa: BLE001 - the buyer sees a fixed message; the list is kept
+            stream.finish({}, [], None, kept=conversation.get('offers') or {})
             # What the failed search spent is unknown: it counts at its whole allowance, never as zero.
             return self._output(b, [self._message(plan, 'notice', REPLIES['search_failed'][lang], [], b)],
                                 copy.deepcopy(conversation.get('offers') or {}), plan.spend + cap, True,
                                 plan.shop_requests, plan.reading)
         public = result.public() if hasattr(result, 'public') else dict(result)
-        offers, shown = merge_offers(conversation.get('offers') or {}, public, b, self.clock())
-        for oid in shown:
-            emit(dict(type='offer', id=oid, entry=offers[oid]))
+        if plan.kind == 'run':
+            return cs.run_output(self, conversation, plan, public, stream, cap)
+        offers, shown = merge_offers(conversation.get('offers') or {}, public, b, stream.stamp(), stream.reserved)
+        stream.finish(offers, shown, public)
         spend = plan.spend + search_spend(public, cap)
         status = public.get('status')
         kind = 'question' if status == 'clarify' else ('options' if shown else 'answer')
@@ -830,17 +850,24 @@ class ScoutTurns:
         return self._output(b, [message], offers, spend, True,
                             plan.shop_requests + int(public.get('retailer_requests') or 0), plan.reading, run=public)
 
-    def _runner(self, allowance, emit, cancelled=None):
+    def _runner(self, allowance, emit, cancelled=None, stream: 'CardStream | None' = None):
         """A search runner kept within ``allowance`` (and the turn cap): every model call reserves its worst case
         first; once the allowance is used up, or ``cancelled()`` turns true, further calls are refused and the run ends
-        with its honest fallback answer (#584 limits)."""
+        with its honest fallback answer (#584 limits). With ``stream``, the offers the checker passes are sent as cards
+        at once (#624)."""
         runner = self.runner_factory()
         cap = SEARCH_CAP_USD if allowance is None else min(SEARCH_CAP_USD, Decimal(str(allowance)))
         inner_factory = getattr(runner, 'budget_factory', None)
         if inner_factory is not None:
             runner.budget_factory = lambda run_id: _capped(inner_factory(run_id), cap, cancelled)
+
+        def on_event(e):
+            if stream is not None and isinstance(e, dict) and e.get('kind') == 'checked':
+                stream.checked(e.get('offers'))
+            else:
+                emit(dict(type='progress', kind='searching'))   # never the model's notes
         try:
-            runner.on_event = lambda e: emit(dict(type='progress', kind='searching'))   # never the model's notes
+            runner.on_event = on_event
         except AttributeError:
             pass
         return runner, cap
@@ -966,19 +993,23 @@ def final_card(oid: str, entry: dict, page: dict | None, lang: str) -> dict:
                 facts=dict(stock=ca.facts(o, page, 'stock', lang), condition=ca.facts(o, page, 'condition', lang)))
 
 
-def merge_offers(existing: dict, public: dict, b: Brief, now: datetime) -> tuple[dict, list[str]]:
+def merge_offers(existing: dict, public: dict, b: Brief, now: datetime,
+                 reserved: dict | None = None) -> tuple[dict, list[str]]:
     """Give each checked offer of a search its card id: the same listing keeps its id across turns; new ones get the
     next number. Offers of this search that fit become 'current'; earlier current ones become 'earlier'; ones the
-    buyer rejected never come back as current."""
+    buyer rejected never come back as current. ``reserved`` maps card keys to the ids already sent to the page in this
+    run (#624), so a card keeps its id from its first event to the saved turn."""
     offers = copy.deepcopy(existing)
     for e in offers.values():
         if e.get('state') == 'current':
             e['state'] = 'earlier'
     by_url = {_card_key(e.get('offer') or {}): oid for oid, e in offers.items()}
+    for key, oid in (reserved or {}).items():
+        by_url.setdefault(key, oid)
     # A rejected listing stays rejected when a search finds its page again with another variant or query.
     rejected_pages = {listing_page((e.get('offer') or {}).get('url')) for oid, e in offers.items()
                       if b.is_rejected(oid, '')} - {None}
-    numbers = [e.get('number', 0) for e in offers.values()]
+    numbers = [e.get('number', 0) for e in offers.values()] + [int(oid[1:]) for oid in (reserved or {}).values()]
     shown = []
     read_at = _stamp(now)
     for o in public.get('offers') or []:
@@ -995,6 +1026,8 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime) -> tuple
             oid = f'o{nxt}'
             offers[oid] = dict(number=nxt)
             by_url[key] = oid
+        elif oid not in offers:   # an id reserved by this run's earlier event
+            offers[oid] = dict(number=int(oid[1:]))
         rejected = b.is_rejected(oid, str(o.get('title') or '')) or listing_page(url) in rejected_pages
         if o.get('tier') in TIERS_SHOWN and not rejected:
             state = 'current'
