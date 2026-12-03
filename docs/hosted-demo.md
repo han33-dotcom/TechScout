@@ -159,6 +159,31 @@ with any image that has the conversation code (merged from 3 Dec). An image roll
 - [ ] On: a second browser can read that conversation but not continue it.
 - [ ] `deploy.py status`: the container's memory stays under its limit during a search.
 
+## Appended messages: switch and roll back
+
+Since 3 Dec the hosted page runs searches with `TECHSCOUT_SCOUT_MESSAGES=append`
+([#412](https://github.com/han33-dotcom/TechScout/issues/412) follow-up,
+[#663](https://github.com/han33-dotcom/TechScout/pull/663)): each model call re-sends the earlier messages of its
+search unchanged and adds one, so the route reads them from its prompt cache instead of paying for them again. The
+words sent to the model, the tools, the checker and the page are the same; a run made this way has
+`"messages": "append"` in its record. On the development requests it cut settled model spend by 44.3% with the same
+statuses ([figures](../acceptance/scout/caching-412/README.md#follow-up-3-dec-appended-messages-measured-on-development-requests)).
+It was measured on development requests only: the evaluated configuration is one message, so a run for an
+evaluation that must match it needs the switch off.
+
+**The switch** is one line that `ops/aws-demo/server-deploy.sh` writes to the server's `demo.env`. It covers every
+search of the page, the conversation's searches included.
+
+**Switching it off.** Delete that line from `server-deploy.sh` with a pull request. When CI passes, the automatic
+deploy releases it (it changes `ops/aws-demo/`); if `FROZEN` exists, run Actions → Deploy demo by hand. Searches then
+send one message again, exactly as before; nothing else changes and no data is touched. Rolling back only the image
+does not switch it off, for the same reason as the conversation switch above.
+
+**Check after switching on or off.**
+
+- [ ] The page loads over HTTPS with the passcode and one development request finishes with offer cards.
+- [ ] That run's record (Recent, or `var/scout-runs/`) has `"messages": "append"` when on and no such key when off.
+
 ## Shop reads on the server
 
 The same server also reads the shop pages GitHub's runners can't (trial reads, the nightly read of
