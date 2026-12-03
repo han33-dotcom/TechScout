@@ -197,6 +197,64 @@ class ApiTests(ApiCase):
         time.sleep(0.05)
         self.assertFalse(job.started.is_set())   # never runs after Stop
 
+    def test_stop_in_the_gap_after_the_lane_took_it_settles_it_at_once(self):
+        # Review of #587, finding 7: the search lane has popped the background search (state 'running') but not yet
+        # started it when Stop arrives. It must end at once, settled at zero with its search given back, and an answer
+        # turn must not wait for it.
+        popped, window = threading.Event(), threading.Event()
+        real = self.service._run_background
+
+        def held(bg):
+            popped.set()
+            window.wait(5)   # the worker is descheduled between taking it and starting it
+            return real(bg)
+        self.service._run_background = held
+        g = self.gate()
+        cid, key, job, _ = self.asked(g)
+        wait_for(popped.is_set)
+        bg = self.service._background[cid]
+        self.assertEqual((bg.state, bg.started), ('running', False))
+        self.assertEqual(self.stop(cid, key, 1), dict(stopping=True, turn=1))
+        window.set()
+        wait_for(bg.finished.is_set)
+        self.assertFalse(job.started.is_set())
+        wait_for(lambda: self.state(cid, key)['background'] is None)
+        c = self.counters(cid)
+        self.assertEqual((c['searches'], Decimal(c['spend_uncertain_usd'])), (0, Decimal('0')))
+        self.assertEqual(self.service.day.inflight, Decimal('0'))
+        answer_step = self.runner.add(BgStep('search', uses=False, spend='0.03'))
+        started = time.time()
+        self.send(cid, key, '$800')
+        self.wait(cid, key)
+        self.assertLess(time.time() - started, 5)   # never waits for a search that will not run
+        self.assertTrue(answer_step.ran.is_set())
+        c = self.counters(cid)
+        self.assertEqual((c['searches'], Decimal(c['spend_uncertain_usd'])), (1, Decimal('0')))
+        self.assertNotIn(cid, self.service._background)
+
+    def test_a_background_search_that_raises_ends_once_and_its_spend_stays_uncertain(self):
+        class Broken(FakeJob):
+            def run(self, cancelled, allowance):
+                self.started.set()
+                raise RuntimeError('boom')
+        j = Broken()
+        self.runner.add(BgStep('quick', job=j, spend='0.01'))
+        cid, key = self.start('I want a laptop')
+        self.wait(cid, key)
+        bg = self.service._background[cid]
+        wait_for(bg.finished.is_set)
+        self.assertEqual(bg.state, 'failed')
+        self.assertEqual(self.service.day.inflight, Decimal('0'))
+        answer_step = self.runner.add(BgStep('search', uses=True, spend='0.03'))
+        self.send(cid, key, '$800')
+        self.wait(cid, key)
+        self.assertIsNone(answer_step.got)   # nothing to take: the answer turn searches normally
+        c = self.counters(cid)
+        self.assertEqual(c['searches'], 2)    # the failed one counts, and the answer's own search; its unknown
+        #                                       spend stays uncertain, never zero
+        self.assertEqual(Decimal(c['spend_uncertain_usd']), Decimal('0.94'))
+        self.assertNotIn(cid, self.service._background)
+
     def test_no_search_while_asking_when_too_little_money_is_left(self):
         j = FakeJob()
         self.runner.add(BgStep('quick', job=j, spend='0.80'))

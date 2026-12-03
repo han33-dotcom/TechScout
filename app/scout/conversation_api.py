@@ -925,31 +925,48 @@ class ConversationService:
                            reserved=reserve)
 
     def _run_background(self, bg: _Background) -> None:
-        with self._lock:
-            if bg.cancelled.is_set() or bg.state == 'cancelled':
-                return   # ended by _cancel_background while queued
-            bg.started = True
+        """Run a search while asking in the search lane. Every exit (cancelled before it starts, including Stop in the
+        gap after the lane took it; an error; the end) ends it exactly once through ``_end_background``."""
         try:
-            result = bg.job.run(bg.cancelled.is_set, bg.reserved)
-        except Exception:  # noqa: BLE001 - a bug here must never stop the lane
-            log.exception('background search')
-            result = None
-        spend = _dec(result.get('spend_usd')) if isinstance(result, dict) else None
-        requests = result.get('shop_requests') if isinstance(result, dict) else 0
-        public = result.get('public') if isinstance(result, dict) else None
-        with self._lock:
-            bg.spend = spend
-            bg.requests = requests if type(requests) is int and 0 <= requests <= MAX_SHOP_REQUESTS else 0
-            if bg.cancelled.is_set():
-                bg.state = 'cancelled'
-            elif isinstance(public, dict):
-                bg.state, bg.result = 'done', public
-            else:
-                bg.state = 'failed'
-            self.day.settle(bg.day, bg.reserved, spend)
-            bg.finished.set()
-            if bg.state == 'cancelled' and bg.cid not in self._active:
-                self._save_background(bg)
+            with self._lock:
+                if bg.finished.is_set():
+                    return   # already ended (cancelled while queued)
+                if bg.cancelled.is_set():
+                    self._end_background(bg, 'cancelled', Decimal('0'), 0, None, started=False)
+                    return   # Stop arrived after the lane took it, before it started: nothing was spent
+                bg.started = True
+            try:
+                result = bg.job.run(bg.cancelled.is_set, bg.reserved)
+            except Exception:  # noqa: BLE001 - a bug here must never stop the lane
+                log.exception('background search')
+                result = None
+            spend = _dec(result.get('spend_usd')) if isinstance(result, dict) else None
+            requests = result.get('shop_requests') if isinstance(result, dict) else 0
+            public = result.get('public') if isinstance(result, dict) else None
+            started = result.get('started') is not False if isinstance(result, dict) else True
+            with self._lock:
+                state = 'cancelled' if bg.cancelled.is_set() else ('done' if isinstance(public, dict) else 'failed')
+                self._end_background(bg, state, spend, requests, public if state == 'done' else None,
+                                     started=started)
+        finally:
+            with self._lock:
+                if not bg.finished.is_set():   # pragma: no cover - a fault in the code above: unknown spend
+                    self._end_background(bg, 'failed', None, 0, None, started=bg.started)
+
+    def _end_background(self, bg: _Background, state: str, spend: Decimal | None, requests, result: dict | None, *,
+                        started: bool) -> None:
+        """End a search while asking once: its state, its day reservation settled (unknown spend stays uncertain),
+        ``finished`` set so an answer turn waiting for it goes on, and, when no turn of its conversation is running and
+        it was cancelled, its counters saved now. Under the lock; a second call does nothing."""
+        if bg.finished.is_set():
+            return
+        bg.started = started
+        bg.state, bg.result, bg.spend = state, result, spend
+        bg.requests = requests if type(requests) is int and 0 <= requests <= MAX_SHOP_REQUESTS else 0
+        self.day.settle(bg.day, bg.reserved, spend)
+        bg.finished.set()
+        if state == 'cancelled' and bg.cid not in self._active:
+            self._save_background(bg)
 
     def _cancel_background(self, bg: _Background) -> None:
         """Stop or a new search. Not started: removed from the lane, its search given back, settled at zero. Running:
@@ -960,11 +977,7 @@ class ConversationService:
                 self._search.remove(bg)
             except ValueError:
                 pass
-            bg.state, bg.spend = 'cancelled', Decimal('0')
-            self.day.settle(bg.day, bg.reserved, Decimal('0'))
-            bg.finished.set()
-            if bg.cid not in self._active:
-                self._save_background(bg)
+            self._end_background(bg, 'cancelled', Decimal('0'), 0, None, started=False)
         elif bg.state in ('done', 'failed'):
             bg.dropped = True
 
