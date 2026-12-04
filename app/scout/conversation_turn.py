@@ -837,6 +837,10 @@ class ScoutTurns:
                     read, intent, references, text, conversation)):
                 return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
             return self._answer(conversation, b, n, text, references, reading)
+        # A plainly typed looser change applied at once (a raise, used items, another storage size; 4 Dec 2026)
+        # lets in offers the cards shown never held: search again, as after a yes to a looser question.
+        if out.applied and cu.loosens(before, b):
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
         # Section 1 row 6: a rejection, a sort or a stricter limit ("make it $960 instead", read as a need) refines
         # the cards already checked; a new product, model, use, need or wish searches.
         if intent in ('feedback', 'reply', 'need') and out.applied and not any(
