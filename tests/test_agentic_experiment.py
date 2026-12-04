@@ -500,3 +500,73 @@ class ImprovementTests(unittest.TestCase):
         self.assertIn('"offers_shown"', sent2[0]['messages'][-1]['content'])
         self.assertEqual([(c['turn'], c['n']) for c in state['shown']], [(1, 1), (2, 1)])
         self.assertIn('open_pages', [t['function']['name'] for t in sent2[0]['tools']])
+
+
+class SellerAndLimitTests(unittest.TestCase):
+    def outside(self, text):
+        return verify.Page(url='https://gadgets.example.com/p/phone-x', shop='gadgets.example.com', directory=False,
+                           read_at='2026-12-04T15:00:00Z', text=text, prices=[(Decimal('395'), 'USD')],
+                           available=[True], conditions=['new'], title='Phone X', core='Phone X brand new')
+
+    def test_an_outside_seller_must_show_it_sells_in_lebanon(self):
+        p = pick(url='https://gadgets.example.com/p/phone-x', quotes=[dict(claim='price', text='$395')])
+        for text, ok in (('Phone X $395. Ships worldwide.', False), ('Phone X $395. Call +961 70 123 456', True),
+                         ('Phone X $395. Showroom: Hamra, Beirut', True), ('هاتف $395 توصيل لكل لبنان', True)):
+            problems = verify.check(dict(message='x', picks=[p]), {verify.key(p['url']): self.outside(text)},
+                                    listing.fresh(), '')[0]
+            self.assertEqual(not any('sells in Lebanon' in x for x in problems), ok, text)
+        alt = dict(p, why='other')
+        self.assertEqual(verify.check(dict(message='x', picks=[], alternatives=[alt]),
+                                      {verify.key(p['url']): self.outside('Phone X $395.')}, listing.fresh(), '')[0], [])
+
+    def test_lebtech_calls_are_capped_per_turn(self):
+        calls = [call('search_lebtech', dict(query=f'phone {i}'), i) for i in range(agent.MAX_LEBTECH + 2)]
+        d, sent = deps([reply(*calls), reply(call('final_answer', dict(message='No offer I could check.', picks=[]), 99))])
+        agent.run_turn({}, 'phone', [], d)
+        results = [m['content'] for m in sent[-1]['messages'] if m['role'] == 'tool']
+        self.assertEqual(sum('LebTech limit' in r for r in results), 2)
+        self.assertEqual(agent.SOFT_SECONDS, 75.0)
+
+
+class ReaderFallbackTests(unittest.TestCase):
+    def test_product_data_only_after_a_slowed_or_failed_page(self):
+        from eval import grade_links as links
+        now = lambda: T0
+        slowed = (dict(url='u', status='slowed', attempts=1, requested=True, read_at=None), None)
+        refused = (dict(url='u', status='refused', attempts=1, requested=True, read_at=None), None)
+        data = (dict(facts=dict(title='Phone X', text='', product={}), read_at='2026-12-04T15:00:00+00:00',
+                     final_url='https://shop.example/products/phone-x', sha256='0'), b'{}')
+        orig_open, orig_data = links._open_page, links.product_data
+        try:
+            links.product_data = lambda web, url: data
+            links._open_page = lambda web, url, now: slowed
+            row, body = links.open_link(None, 'https://shop.example/products/phone-x', now, fallback=True)
+            self.assertEqual((row['status'], row['by'], body), ('opened', 'product-data', b'{}'))
+            row, _ = links.open_link(None, 'https://shop.example/products/phone-x', now, fallback=False)
+            self.assertEqual(row['status'], 'slowed')
+            links._open_page = lambda web, url, now: refused
+            row, _ = links.open_link(None, 'https://shop.example/products/phone-x', now, fallback=True)
+            self.assertEqual(row['status'], 'refused')           # a refusal is never worked around
+        finally:
+            links._open_page, links.product_data = orig_open, orig_data
+
+    def test_product_data_reads_a_shopify_product(self):
+        from eval import grade_links as links
+        from app.scout import storefronts
+        seen = []
+
+        class Reader:
+            def __init__(self, web, shop):
+                seen.append(shop.origin)
+
+            def product(self, url):
+                return product('https://shop.example/products/phone-x')
+        orig = storefronts.Shopify
+        try:
+            storefronts.Shopify = Reader
+            facts, body = links.product_data(None, 'https://shop.example/products/phone-x?variant=1')
+        finally:
+            storefronts.Shopify = orig
+        self.assertEqual(seen, ['https://shop.example'])
+        self.assertEqual(facts['facts']['product']['variants'][0]['price'], '395')
+        self.assertIsNone(links.product_data(None, 'https://shop.example/about'))

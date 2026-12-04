@@ -61,6 +61,7 @@ def settings() -> dict:
     a = agent
     return dict(model=a.MODEL, provider=a.PROVIDER, effort=a.EFFORT, turn_seconds=a.TURN_SECONDS,
                 soft_seconds=a.SOFT_SECONDS, max_tool_calls=a.MAX_TOOL_CALLS, max_web_searches=a.MAX_WEB_SEARCHES,
+                max_lebtech=a.MAX_LEBTECH,
                 rounds=a.ROUNDS, turn_usd=str(a.TURN_USD), prompt_sha256=hashlib.sha256(a.PROMPT.encode()).hexdigest())
 
 

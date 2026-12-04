@@ -309,7 +309,46 @@ def wanted(transcripts: list[dict], evidence: Evidence, now: datetime) -> list[d
     return sorted(out.values(), key=lambda r: r['shown_at'])
 
 
-def open_link(web: SafeWeb, url: str, now) -> tuple[dict, bytes | None]:
+# After a page was slowed or timed out (never after a refusal, a login, a bot check or robots.txt), the same product may
+# be read from the shop's own public product data: Shopify's product .js or WooCommerce's Store API, the reads Scout's
+# reader makes, under the same robots rules. Opt-in (--product-data), the same for every product's links.
+FALLBACK_AFTER = ('slowed', 'failed')
+FIRST_SITE_GAP_S = 10.0       # --gentle: between two first reads of one site
+
+
+def product_data(web: SafeWeb, url: str) -> tuple[dict, bytes] | None:
+    """(facts, body) from the shop's public product data for ``url``, or None when it has none or refuses."""
+    from app.scout.storefronts import Shopify, WooCommerce
+    parts = urlsplit(url)
+    host = (parts.hostname or '').lower()
+    shop = SimpleNamespace(shop_id=host, name=host, host=host, origin=f'{parts.scheme}://{parts.netloc}', platform='')
+    readers = ([Shopify] if '/products/' in parts.path else []) + ([WooCommerce] if '/product/' in parts.path else [])
+    for reader in readers:
+        try:
+            product = reader(web, shop).product(url)
+        except Exception:            # no such data, refused, or not that platform
+            continue
+        c = product.compact()
+        facts = dict(title=str(c.get('title') or '')[:300], text=str(c.get('description') or '')[:MAX_TEXT],
+                     product={k: c.get(k) for k in ('title', 'vendor', 'condition', 'variants', 'description')})
+        return dict(facts=facts, read_at=product.observed_at.astimezone(timezone.utc).isoformat(timespec='seconds'),
+                    final_url=product.url, sha256=product.sha256), json.dumps(c, ensure_ascii=False).encode('utf-8')
+    return None
+
+
+def open_link(web: SafeWeb, url: str, now, fallback: bool = False) -> tuple[dict, bytes | None]:
+    row, body = _open_page(web, url, now)
+    if fallback and row['status'] in FALLBACK_AFTER:
+        got = product_data(web, url)
+        if got is not None:
+            data, raw = got
+            row = dict(row, status='opened', by='product-data', http=None, attempts=row['attempts'] + 1,
+                       reason=f'the page was {row["status"]}; read from the shop\'s product data', **data)
+            return row, raw
+    return row, body
+
+
+def _open_page(web: SafeWeb, url: str, now) -> tuple[dict, bytes | None]:
     row = dict(url=url, host=host_of(url), read_at=None, status=None, reason=None, requested=False, final_url=None,
                http=None, sha256=None, facts=None, attempts=0, by='reader')
 
@@ -343,10 +382,13 @@ def open_link(web: SafeWeb, url: str, now) -> tuple[dict, bytes | None]:
 
 
 def read_links(transcripts: list[dict], evidence: Evidence, *, web: SafeWeb | None = None, now=None,
-               workers: int = 8, emit=print) -> Counter:
-    """Open every link still wanted. Links of one host go one after another; different hosts run side by side."""
+               workers: int = 8, emit=print, gentle: bool = False, fallback: bool = False) -> Counter:
+    """Open every link still wanted. Links of one host go one after another; different hosts run side by side.
+    ``gentle`` spaces reads of one site from the first pass; ``fallback`` adds the product-data read."""
     now = now or (lambda: datetime.now(timezone.utc))
-    web = web or SafeWeb(min_interval_s=MIN_INTERVAL_S, per_host_cap=BATCH_HOST_CAP, run_cap=BATCH_CAP)
+    if web is None:
+        web = (GentleWeb(site_gap_s=FIRST_SITE_GAP_S, gap_s=MIN_INTERVAL_S) if gentle else
+               SafeWeb(min_interval_s=MIN_INTERVAL_S, per_host_cap=BATCH_HOST_CAP, run_cap=BATCH_CAP))
     by_host = defaultdict(list)
     for link in wanted(transcripts, evidence, now()):
         by_host[link['host']].append(link['url'])
@@ -358,7 +400,7 @@ def read_links(transcripts: list[dict], evidence: Evidence, *, web: SafeWeb | No
         left = HOST_DAILY_CAP - evidence.host_reads(host, day)
         for url in urls:
             if left > 0:
-                row, body = open_link(web, url, now)
+                row, body = open_link(web, url, now, fallback)
                 left -= row['attempts'] if row['requested'] else 0
             else:
                 row, body = dict(url=url, host=host, read_at=now().isoformat(timespec='seconds'), status='host_cap',
@@ -423,7 +465,8 @@ def slowed_links(transcripts: list[dict], evidence: Evidence) -> list[dict]:
 
 
 def retry_slowed(transcripts: list[dict], evidence: Evidence, *, web: GentleWeb | None = None, now=None,
-                 clock=time.monotonic, sleep=time.sleep, workers: int = RETRY_WORKERS, emit=print) -> Counter:
+                 clock=time.monotonic, sleep=time.sleep, workers: int = RETRY_WORKERS, emit=print,
+                 fallback: bool = False) -> Counter:
     """Read every slowed link once more. The first attempt's record stays; the new one carries ``retry``. A link the
     site would not let us ask for (robots.txt slowed, the site resting, its reads of the day used) gets no record, so a
     later start asks for it; a link asked for is never asked again."""
@@ -459,7 +502,7 @@ def retry_slowed(transcripts: list[dict], evidence: Evidence, *, web: GentleWeb 
                 return max(web.site_gap_s, rest_left(url, clock()))
             checked.add(host)
             return web.site_gap_s
-        row, body = open_link(web, url, now)
+        row, body = open_link(web, url, now, fallback)
         if row['status'] == 'slowed' and (row['reason'] or '').startswith('RESTING'):
             return max(web.site_gap_s, rest_left(url, clock()))      # nothing was sent: not an attempt
         evidence.add(dict(row, retry=True), body)
@@ -526,6 +569,9 @@ def main(argv=None) -> int:
         if name == 'read':
             s.add_argument('--live', action='store_true', help='really open the links (needs a yes first)')
             s.add_argument('--retry-slowed', action='store_true', help='read slowed links once more, gently')
+            s.add_argument('--gentle', action='store_true', help='space first reads of one site (agentic stage 1)')
+            s.add_argument('--product-data', action='store_true',
+                           help="after a slowed or timed-out page, read the shop's public product data (agentic stage 1)")
     args = ap.parse_args(argv)
     try:
         transcripts = load(args.transcripts)
@@ -548,7 +594,8 @@ def main(argv=None) -> int:
               f'{max(longest + 1, (len(links) + len(sites)) * RETRY_GAP_S / 60):.0f} minutes; {len(full)} hosts used '
               'their reads of the day')
         if args.live:
-            print(dict(retry_slowed(transcripts, evidence)), f'{len(slowed_links(transcripts, evidence))} still to retry')
+            print(dict(retry_slowed(transcripts, evidence, fallback=args.product_data)),
+                  f'{len(slowed_links(transcripts, evidence))} still to retry')
         else:
             print('Nothing was opened: --live was not given.')
         return 0
@@ -557,7 +604,7 @@ def main(argv=None) -> int:
     if not args.live:
         print('Nothing was opened: --live was not given.')
         return 0
-    print(dict(read_links(transcripts, evidence)))
+    print(dict(read_links(transcripts, evidence, gentle=args.gentle, fallback=args.product_data)))
     return 0
 
 

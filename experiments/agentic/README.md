@@ -141,3 +141,18 @@ a leak check (clean).
 | 5 | **`open_pages`:** up to 6 shop pages at once | Fewer model round trips: faster and cheaper, more checking inside 120 s |
 | 6 | **"Cheapest" checked:** a sentence calling an offer the cheapest must name the lowest price among the offers checked | A superlative is a claim like any other |
 | 7 | **The checker says what the page shows** (its prices, stock or condition) when it refuses a claim | The agent can correct an offer instead of dropping it |
+
+## Three more changes (5 Dec 2026, before stage 1)
+
+- **An outside seller must show it sells in Lebanon.** A seller outside the reviewed directory is a pick only if its
+  own page shows a +961 number, a Lebanese place, or a `.lb` site: the signals of the shop admission contract.
+  Otherwise it may be shown as an alternative (why: other). In development, a final pick came from such a seller.
+- **Answer at 75 s, not 90 s, and at most 6 LebTech calls a turn.** Two development turns took 102 and 112 s of the
+  120 s limit.
+- **The grading reader, for every arm's links** (`eval/grade_links.py`, opt-in flags so #614's reader stays as it
+  was):
+  - `--product-data`: after a page was slowed or timed out, read the same product from the shop's public product data
+    (Shopify's product `.js`, WooCommerce's Store API), as Scout's reader does, under the same robots rules. Never
+    after a refusal, a login, a bot check or robots.txt.
+  - `--gentle`: space the first reads of one site (10 s).
+  - The one retry of slowed links is run later in the hour, not straight away.

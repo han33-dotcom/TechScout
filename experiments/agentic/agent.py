@@ -23,8 +23,8 @@ from urllib.parse import urlsplit
 from experiments.agentic import listing, verify
 
 MODEL, PROVIDER, EFFORT = 'openai/gpt-6.2-sol', 'openai', 'medium'
-TURN_SECONDS, SOFT_SECONDS = 120.0, 90.0
-MAX_TOOL_CALLS, MAX_WEB_SEARCHES, ROUNDS = 20, 2, 3
+TURN_SECONDS, SOFT_SECONDS = 120.0, 75.0      # answer at 75 s: development turns reached 112 s of 120
+MAX_TOOL_CALLS, MAX_WEB_SEARCHES, MAX_LEBTECH, ROUNDS = 20, 2, 6, 3
 TURN_USD = Decimal('0.80')
 MODEL_HOLD_USD, SEARCH_HOLD_USD = Decimal('0.40'), Decimal('1')
 MAX_OUTPUT = 8000
@@ -54,7 +54,10 @@ How to work
   another shop. Comparison sites (LebTech and others) are not shop pages.
 - "offers_shown" lists every offer shown so far, numbered as the buyer saw it in each reply. Use it for "the second
   one", "the cheapest", "the first one you showed" and the like; "cards_on_screen" is the latest reply's.
-- You may call several tools at once. You have about 90 seconds; when told time is up, answer with what you verified.
+- You may call several tools at once. You have about 75 seconds and up to 6 LebTech calls a turn; when told time is
+  up, answer with what you verified.
+- A seller outside our reviewed shops is a pick only if its own page shows it sells in Lebanon (a +961 number, a
+  Lebanese address or a .lb site); otherwise show it as an alternative or leave it out.
 
 Rules
 - "Under" and "up to" are hard limits on the listed price; "around" is a preference. New only unless the buyer
@@ -183,7 +186,7 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
                    time_utc=deps.now())
     messages = [dict(role='system', content=PROMPT), *history,
                 dict(role='user', content=f"{buyer}\n\n[From code, not the buyer]\n{json.dumps(context, ensure_ascii=False)}")]
-    calls = webs = 0
+    calls = webs = lebtechs = 0
     while True:
         left = TURN_SECONDS - (deps.clock() - started)
         force = None
@@ -240,6 +243,11 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
                         results[c['id']] = dict(error='web search limit reached for this turn')
                         continue
                     webs += 1
+                if name in ('search_lebtech', 'get_product_prices', 'cheapest_in_category', 'price_history'):
+                    if lebtechs >= MAX_LEBTECH:
+                        results[c['id']] = dict(error='LebTech limit reached for this turn: open the shop pages you have')
+                        continue
+                    lebtechs += 1
                 calls += 1
                 todo.append(c)
             left = TURN_SECONDS - (deps.clock() - started)

@@ -52,6 +52,15 @@ SENTENCE = re.compile(r'[^.!?؟\n]+')
 SUPERLATIVE = re.compile(r'(cheapest|lowest[- ]priced|lowest price|least expensive|best price|أرخص|ارخص|arkhas|ar5as|'
                          r'arkha9)', re.I)
 WHY = ('over_budget', 'other_model', 'condition_unknown', 'other')
+# A seller outside the reviewed directory must show on its own page that it sells in Lebanon: the signals of the shop
+# admission contract (a +961 number, a Lebanese place, or a .lb site).
+LEBANESE = re.compile(r'(\+\s?961|\b00961|\b961[\s\-]?\d{1,2}[\s\-]?\d{3}|\blebanon\b|\bliban\b|لبنان|\bbeirut\b|بيروت|'
+                      r'\btripoli\b|\bsaida\b|\bjounieh\b|\bzahle\b)', re.I)
+
+
+def lebanese(page: 'Page') -> bool:
+    host = (urlsplit(page.url).hostname or '').lower()
+    return page.directory or host.endswith('.lb') or bool(LEBANESE.search(page.text))
 NOT_SHOPS = ('lebtechlb.com', 'priceteq.com', 'onesouqlb.com')
 
 
@@ -140,6 +149,10 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict, alt: bool = False)
     if page is None:
         return [w + 'its page was not opened in this turn: call open_page on it first, or list it under "unverified"']
     out = []
+    if not alt and not lebanese(page):
+        out.append(w + "this seller is outside our reviewed list and its page doesn't show that it sells in Lebanon "
+                       '(a +961 number, a Lebanese address or a .lb site): it is not a pick; show it as an alternative '
+                       '(why: other) or leave it out')
     named = set(re.findall(r'\w+', norm(f"{p.get('title') or ''} {page.title} {url}")))
     for r in lst.get('rejected') or []:
         words = re.findall(r'\w+', norm(r))
