@@ -561,8 +561,8 @@ PARTS = dict(summary='Top picks for your needs (up to three):\n- Alpha Shop: Son
 
 
 def public(**kw):
-    message = '\n'.join([PARTS['summary'], "I couldn't verify these are new; the shop doesn't say: Alpha Shop.",
-                         'Prices are the listed prices, before VAT and delivery.', PARTS['catalogue']['live'],
+    message = '\n'.join([PARTS['summary'], "I couldn't confirm from the shop pages that these are new: Alpha Shop.",
+                         "Prices are the shops' listed prices as shown. We don't check VAT or delivery.", PARTS['catalogue']['live'],
                          PARTS['catalogue']['older'], "TechScout doesn't arrange delivery."])
     return dict(dict(message=message, parts=dict(PARTS)), **kw)
 
@@ -571,8 +571,8 @@ class ChatTextTests(unittest.TestCase):
     def test_the_coverage_lines_are_for_the_team_not_the_buyer(self):
         text = chat_text(public(parts=dict(PARTS, replaced=False)), True)
         self.assertNotIn('catalogue', text)
-        self.assertEqual(text.split('\n')[-3:], ["I couldn't verify these are new; the shop doesn't say: Alpha Shop.",
-                                                 'Prices are the listed prices, before VAT and delivery.',
+        self.assertEqual(text.split('\n')[-3:], ["I couldn't confirm from the shop pages that these are new: Alpha Shop.",
+                                                 "Prices are the shops' listed prices as shown. We don't check VAT or delivery.",
                                                  "TechScout doesn't arrange delivery."])
         self.assertIn('Top picks', text)   # the model's own summary stays
 
@@ -580,7 +580,7 @@ class ChatTextTests(unittest.TestCase):
         text = chat_text(public(), True)
         self.assertTrue(text.startswith('(brief)\n'))
         self.assertNotIn('Top picks', text)
-        self.assertIn("the shop doesn't say: Alpha Shop", text)   # code's own lines stay
+        self.assertIn("that these are new: Alpha Shop", text)   # code's own lines stay
 
     def test_a_coverage_line_inside_a_sentence_of_the_reply_is_left_alone(self):
         live = PARTS['catalogue']['live']

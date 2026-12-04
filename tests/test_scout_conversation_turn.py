@@ -285,7 +285,7 @@ class LaterMessageTests(unittest.TestCase):
         out = t.prepare(self.conv(), dict(n=2, text="I'll take the first", action=None)).run(lambda e: None, lambda: False)
         self.assertEqual(out['brief']['chosen'], 'o1')
         self.assertIn('https://shop.example/products/p1', out['messages'][0]['card']['url'])
-        self.assertIn('before delivery and VAT', out['messages'][0]['text'])
+        self.assertIn('VAT and delivery not checked', out['messages'][0]['text'])
         self.assertIn('USD 105', out['messages'][0]['text'])   # the price re-read in this turn
         self.assertNotIn('110', out['messages'][0]['text'])    # an earlier price is never restated as current
         self.assertEqual(runner.requests, [])

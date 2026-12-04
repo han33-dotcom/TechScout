@@ -96,7 +96,7 @@ class SummaryClaimTests(unittest.TestCase):
 
     def test_advice_hedges_and_denials_pass(self):
         for message in [
-            'Prices are the listed prices, before VAT and delivery.',
+            "Prices are the shops' listed prices as shown. We don't check VAT or delivery.",
             'I recommend North Mobile; buy on the shop\'s own site.',
             'If you need more storage, consider waiting for a 512GB model to come back.',
             'You asked for 256GB; East Tech only has a smaller one.',

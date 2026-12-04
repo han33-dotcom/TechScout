@@ -1148,8 +1148,8 @@ class View(unittest.TestCase):
         st['offers'] = dict(o1=record(1, title='Phone X 128GB', url='https://a.example/p/(x) y'))
         got = view.render(st, 1)
         self.assertEqual(got['text'].splitlines(), [
-            'Found one.', 'Best matches', '(1) [**Phone X 128GB**](https://a.example/p/%28x%29%20y): USD 100.00 (listed price, '
-            'before VAT and delivery) · In stock · New · Exact match · Open at Alpha Shop'])
+            'Found one.', 'Best matches', '(1) [**Phone X 128GB**](https://a.example/p/%28x%29%20y): USD 100.00 (listed price; VAT '
+            'and delivery not checked) · In stock · New · Exact match · Open at Alpha Shop'])
         self.assertEqual(got['links'], ['https://a.example/p/%28x%29%20y'])
         c = got['cards'][0]
         self.assertEqual((c['number'], c['shop'], c['title'], c['price'], c['currency'], c['in_stock'], c['condition'],
@@ -1159,7 +1159,7 @@ class View(unittest.TestCase):
         st = self.state(said(1, 'options', 'x', offers=['o1'], run_id='r'))
         st['offers'] = dict(o1=record(1, price=None, currency=None, in_stock=None, condition='unknown', url='http://a.example/p'))
         got = view.render(st, 1)
-        for part in ('No price (the shop shows no price)', 'Stock not published', 'Condition not stated', '**Phone X 128GB**'):
+        for part in ('No price (the shop shows no price)', 'Stock not published', 'Condition not confirmed', '**Phone X 128GB**'):
             self.assertIn(part, got['text'])
         self.assertEqual((got['links'], got['cards'][0]['price']), ([], None))
         self.assertNotIn('http://', got['text'])              # the page makes only https links clickable

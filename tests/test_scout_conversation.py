@@ -548,7 +548,7 @@ class UsedBackstopTests(unittest.TestCase):
 
 class FirstSearchTests(unittest.TestCase):
     """Task 1.1: a conversation's first search is today's evaluated search, byte for byte."""
-    PINNED_PROMPT = 'c037ea7e694422806832e2063ff6a4d01879ff5e386a5a90375c89c61368c364'
+    PINNED_PROMPT = 'd4eb489caf306c92b2bd9c96dc66dbefac3d857913b269f0de2044bad373763b'   # 4 Dec: VAT wording (#610 fixes)
 
     def test_the_first_search_prompt_is_unchanged(self):
         # If this fails, the evaluated first-search prompt changed: that needs its own decision and a re-run, never a

@@ -292,7 +292,7 @@ class EnglishTests(WorkedCase):
         self.assertEqual((msg['card']['price'], msg['card']['shop']), ('950.00', 'Lap Store'))
         self.assertTrue(msg['card']['url'].startswith(url(4)))
         self.assertIn("Buy it on the shop's site", msg['text'])
-        self.assertIn('USD 950, before delivery and VAT', msg['text'])
+        self.assertIn('USD 950, as listed (VAT and delivery not checked)', msg['text'])
         self.assertEqual(self.searches, [])   # every scripted search ran
         self.assertEqual(chat.counters()['searches'], 5)
 
