@@ -330,3 +330,27 @@ the sealed items and before any grading. Items, SHA-256, arms, pass rules and th
   catalogue and link reader together. Its results are not part of the comparison.
 - **The catalogue run pinned is `20261204T011819Z-f46b27`** (4 Dec, 01:18 to 03:52 UTC; 3 live shops not fresh: mobileleb,
   phonefinity, tech_zone), if the runner's own check finds it covers at least 90% of live shops.
+
+## Amendment 8, after the runs, before any grade was seen
+
+4 Dec 2026. Hasan approved the new cap in the #614 grading session; the timeout fix is the grading session's. Made after all 260 transcripts were collected and before any grade
+was read. Items, SHA-256, arms, graders, rubric, pass rules and the drop order are unchanged.
+
+- **The graders' cap rises from USD 12 to USD 24.** The first 12 calls showed that USD 12 could not grade even the four main
+  arms' run 1. Gemini 4 Carbon wrote about 1,500 output tokens a call, as `grade_compare estimate` assumes, and that
+  estimate puts all 260 items at USD 21.54. The runs had booked USD 31.30 under the USD 60 working stop, so the stop is
+  unchanged: 31.30 + 24 = 55.30.
+- **The graders' calls get the full 60 s they were meant to have.** `app/openrouter.py`'s own HTTP client reads for the
+  configured 30 s whatever limit a call is given, so every call slower than 30 s timed out (all of Grok 4.7's first calls;
+  the two Gemini calls that finished took 29.4 s). `eval/grade_compare.py` now gives the provider a client that reads for
+  the call's limit, which is 60 s, the most the provider allows (it was 50 s). Scout's code is untouched. The limit
+  changes no grade.
+- **What the failed attempts cost.** The tool's own tally booked every timed-out call and every call stopped by hand at
+  its whole hold: USD 7.95 in all. That leaves out 25 calls refused locally, before any request, by a 150 s limit over the
+  provider's cap; those cost nothing.
+  OpenRouter's meter for the key bounds the real cost: USD 22.85 used on 4 Dec (UTC), of which the runs took 20.10, so
+  at most USD 2.75 for the three attempts, plus at most USD 0.27 for three single test calls. Grading then went on with
+  `--max-usd 20.98 --already-usd 34.32`, so the graders' total stays within USD 24. The set-aside tallies are kept
+  with the grades.
+- Grading runs in the drop order's reverse: the four main arms' run 1, then the repeats, then the defaults. A part
+  not graded within the cap is reported as dropped.

@@ -21,6 +21,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from decimal import Decimal
+import functools
 import hashlib
 import json
 import os
@@ -52,7 +53,7 @@ EXPECTED_OUTPUT_TOKENS = 1500          # the pilot's calls used 150 to 2,200, wi
 UNSETTLED_SHARE = Decimal('0.05')      # calls that time out keep their whole reservation; 1 of the pilot's 42 did
 MAX_INPUT_BYTES = 80_000
 MAX_OUTPUT_TOKENS = 6_000
-TIMEOUT_SECONDS = 50
+TIMEOUT_SECONDS = 60                   # the provider's cap; 50 s timed out every Grok 4.7 call on 4 Dec (#614)
 RETRIES = 1
 
 
@@ -207,9 +208,19 @@ def live_graders(tag: str) -> dict[str, gb.Grader]:
     from app.openrouter import OpenRouterProvider, _bound
     load_env_file(names=('OPENROUTER_API_KEY',))
     ledger, out = Ledger.configured(), {}
+    from app.provider_http import post_json
+    key = os.environ.get('OPENROUTER_API_KEY')
+
+    def client(payload, read_seconds=None, *, endpoint):
+        # The provider's own client reads for its configured 30 s whatever the call's limit (#614): this one reads
+        # for the limit given to the call.
+        return post_json(endpoint, key, payload, seconds=read_seconds or TIMEOUT_SECONDS,
+                         headers={'X-OpenRouter-Metadata': 'enabled'}, parse_float=Decimal)
     for name, spec in GRADERS.items():
         settings = route_settings(spec)
-        provider = OpenRouterProvider(settings, api_key=os.environ.get('OPENROUTER_API_KEY'))
+        timed = functools.partial(client, endpoint=settings.endpoint)
+        timed.accepts_read_seconds = True
+        provider = OpenRouterProvider(settings, client=timed)
 
         def call(instructions, case, text, *, provider=provider, name=name):
             job = ledger.open_job(f'grade612-{tag}-{name}-{secrets.token_hex(6)}', 'buyer')
