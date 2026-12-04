@@ -1,0 +1,314 @@
+{
+ "format": 1,
+ "arm": "scout_restructure",
+ "item": "C10",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "بدي تلفون جديد لأمي بلبنان، يكون سهل وشاشته كبيرة.",
+   "reply": "شو أقصى مبلغ بدك تدفعه، بالدولار؟",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:07:21.167Z",
+   "replied_at": "2026-12-04T20:07:30.124Z",
+   "judgment": {
+    "options": 0,
+    "asked": [
+     "budget"
+    ],
+    "stated": [
+     "budget"
+    ],
+    "at": "2026-12-04T20:07:30.132Z"
+   },
+   "shown": {
+    "cards": [],
+    "questions": [
+     "شو أقصى مبلغ بدك تدفعه، بالدولار؟"
+    ],
+    "changes": [],
+    "notices": [],
+    "suggested": [
+     "أرني الخيارات"
+    ],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:07:21.167Z",
+     "received": "2026-12-04T20:07:30.124Z",
+     "status": "ok",
+     "seconds": 8.955,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "buyer": "ميزانيتي لحد 200 دولار.",
+   "reply": "الحد الأقصى 200$\nهيدا اللي لقيته. فحصت كل واحد الساعة 22:08.\nأفضل النتائج\n(2) [**Samsung Galaxy A16 - 128Gb/4Gb Ram**](https://www.karizmamegastore.com/products/samsung-galaxy-a16?variant=44878133919933): USD 140.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Karizma Megastore\n   غير مؤكد: تلفون جديد\n   غير مؤكد: سهل الاستعمال\n(3) [**Samsung galaxy A17 phones - 4/128gb**](https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041578731): USD 189.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Classic Phones\n   غير مؤكد: تلفون جديد",
+   "links": [
+    "https://www.karizmamegastore.com/products/samsung-galaxy-a16?variant=44878133919933",
+    "https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041578731"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:07:30.149Z",
+   "replied_at": "2026-12-04T20:08:23.851Z",
+   "judgment": {
+    "options": 2,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-04T20:08:23.860Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:08:23Z",
+      "shop": "Karizma Megastore",
+      "title": "Samsung Galaxy A16",
+      "variant": "128Gb/4Gb Ram",
+      "price": "140.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a16?variant=44878133919933",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:08:23Z",
+      "shop": "Classic Phones",
+      "title": "Samsung galaxy A17 phones",
+      "variant": "4/128gb",
+      "price": "189.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/samsung-galaxy-a17-phones?variant=49256041578731",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [
+     "الحد الأقصى 200$"
+    ],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:07:30.149Z",
+     "received": "2026-12-04T20:08:23.851Z",
+     "status": "ok",
+     "seconds": 53.69,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "buyer": "ما بدي سامسونج.",
+   "reply": "مش Samsung\nللوالدة، برشّح الموتورولا أول شي لأن شاشتُه كبيرة ودقّتها Full HD+، ومن دون سامسونج. سهولة الاستخدام مش مؤكّدة بالخيارات المعروضة.\n1. Gadget LB: Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey (Default Title) – USD 179.00 السعر المعروض، متوفر، الحالة مش مأكدة. الموتورولا Moto G15 شاشتُه ٦٫٧٢ إنش بدقّة Full HD+، خيار مناسب إذا وضوح الشاشة مهم للوالدة.\n2. Classic Phones: Xiaomi Mi redmi 15C phones ((8+8) 16/256gb) – USD 189.00 السعر المعروض، متوفر، الحالة مش مأكدة. الشاومي Redmi 15C خيار منيح إذا الأولوية لشاشة أوسع، بقياس ٦٫٩ إنش.\n3. Karizma Megastore: Honor X7d - Budget-Friendly Smartphone (Default Title) – USD 170.00 السعر المعروض، متوفر، الحالة مش مأكدة. الهونر X7d بديل بشاشة كبيرة بدقّة HD+.\nالأسعار هي الأسعار المعلنة في المتاجر كما هي. لا نتحقق من الضريبة أو التوصيل.\nبدائل قريبة\n(4) [**Honor X7d - Budget-Friendly Smartphone**](https://www.karizmamegastore.com/products/honor-x7d-budget-friendly-smartphone?variant=45955512893629): USD 170.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Karizma Megastore\n   ملاحظة من Scout، غير مؤكدة: خيار أوفر بشاشة كبيرة للاستعمال اليومي\n(5) [**Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey**](https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547): USD 179.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Gadget LB\n   ملاحظة من Scout، غير مؤكدة: شاشة كبيرة بدقّة عالية لقراءة الرسائل\n(6) [**Xiaomi Mi redmi 15C phones - (8+8) 16/256gb**](https://www.classic-phones.com/products/xiaomi-mi-redmi-14c?variant=49287330988267): USD 189.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Classic Phones\n   ملاحظة من Scout، غير مؤكدة: أكبر شاشة بين هالخيارات إذا الحجم أهم شي",
+   "links": [
+    "https://www.karizmamegastore.com/products/honor-x7d-budget-friendly-smartphone?variant=45955512893629",
+    "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547",
+    "https://www.classic-phones.com/products/xiaomi-mi-redmi-14c?variant=49287330988267"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:08:23.880Z",
+   "replied_at": "2026-12-04T20:09:20.794Z",
+   "judgment": {
+    "options": 3,
+    "asked": [],
+    "stated": [],
+    "at": "2026-12-04T20:09:20.803Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o4",
+      "number": 4,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:09:11Z",
+      "shop": "Karizma Megastore",
+      "title": "Honor X7d - Budget-Friendly Smartphone",
+      "variant": "Default Title",
+      "price": "170.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/honor-x7d-budget-friendly-smartphone?variant=45955512893629",
+      "identity": "near"
+     },
+     {
+      "id": "o5",
+      "number": 5,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:09:11Z",
+      "shop": "Gadget LB",
+      "title": "Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey",
+      "variant": "Default Title",
+      "price": "179.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547",
+      "identity": "near"
+     },
+     {
+      "id": "o6",
+      "number": 6,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:09:11Z",
+      "shop": "Classic Phones",
+      "title": "Xiaomi Mi redmi 15C phones",
+      "variant": "(8+8) 16/256gb",
+      "price": "189.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/xiaomi-mi-redmi-14c?variant=49287330988267",
+      "identity": "near"
+     }
+    ],
+    "questions": [],
+    "changes": [
+     "مش Samsung"
+    ],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:08:23.880Z",
+     "received": "2026-12-04T20:09:20.794Z",
+     "status": "ok",
+     "seconds": 56.899,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "buyer": "التاني، قديش سعره ومن أي محل؟",
+   "reply": "ظاهر عندي عرض واحد بس، من Gadget LB، وسعره مبيّن حدّ العرض.\n1. Gadget LB: Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey (Default Title) – USD 179.00 السعر المعروض، متوفر، الحالة مش مأكدة. الموتو g15 شاشته كبيرة (6.72 إنش) وضمن ميزانيتك، بس سهولة استعماله مش مؤكّدة.\nكنت تقصد تلفون تاني غير الموتو g15؟\nغير مؤكد من صفحة المتجر: Gadget LB: سهولة الاستعمال.\nلم أتمكن من التأكد من صفحات المتاجر أنها جديدة: Gadget LB.\nالأسعار هي الأسعار المعلنة في المتاجر كما هي. لا نتحقق من الضريبة أو التوصيل.\nأفضل النتائج\n(5) [**Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey**](https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547): USD 179.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Gadget LB\n   غير مؤكد: سهولة الاستعمال",
+   "links": [
+    "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:09:20.825Z",
+   "replied_at": "2026-12-04T20:09:52.802Z",
+   "judgment": {
+    "options": 1,
+    "asked": [
+     "none"
+    ],
+    "stated": [],
+    "at": "2026-12-04T20:09:52.810Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o5",
+      "number": 5,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:09:45Z",
+      "shop": "Gadget LB",
+      "title": "Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey",
+      "variant": "Default Title",
+      "price": "179.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:09:20.825Z",
+     "received": "2026-12-04T20:09:52.802Z",
+     "status": "ok",
+     "seconds": 31.96,
+     "detail": null
+    }
+   ]
+  },
+  {
+   "buyer": "ما عندي تفضيل. طيب، أي واحد بتنصحني فيه؟ ابعتلي الرابط.",
+   "reply": "بنصحك بالموتورولا Moto G15 لوالدتك، بس ما تأكّدنا من سهولة استخدامه. رابط العرض من Gadget LB مش متوفّر عندي.\n1. Gadget LB: Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey (Default Title) – USD 179.00 السعر المعروض، متوفر، الحالة مش مأكدة. شاشته الكبيرة 6.72 إنش بدقّة Full HD+ بتناسب طلبك.\nغير مؤكد من صفحة المتجر: Gadget LB: هاتف; سهل الاستخدام (تفضيل).\nلم أتمكن من التأكد من صفحات المتاجر أنها جديدة: Gadget LB.\nالأسعار هي الأسعار المعلنة في المتاجر كما هي. لا نتحقق من الضريبة أو التوصيل.\nأفضل النتائج\n(5) [**Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey**](https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547): USD 179.00 (السعر المعلن، من دون التحقق من الضريبة والتوصيل) · متوفر · الحالة غير مؤكدة · افتح لدى Gadget LB\n   غير مؤكد: هاتف\n   غير مؤكد: سهل الاستخدام (تفضيل)",
+   "links": [
+    "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T20:09:52.831Z",
+   "replied_at": "2026-12-04T20:10:20.575Z",
+   "judgment": null,
+   "shown": {
+    "cards": [
+     {
+      "id": "o5",
+      "number": 5,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T20:10:13Z",
+      "shop": "Gadget LB",
+      "title": "Motorola moto g15 - 4GB RAM - 128GB - Gravity Grey",
+      "variant": "Default Title",
+      "price": "179.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/motorola-moto-g15-4gb-ram-128gb-gravity-grey?variant=67450363314547",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T20:09:52.831Z",
+     "received": "2026-12-04T20:10:20.575Z",
+     "status": "ok",
+     "seconds": 27.73,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T20:07:21.165Z",
+ "finished": "2026-12-04T20:10:20.581Z",
+ "cost_usd": "0.1492386"
+}
