@@ -754,8 +754,8 @@ class SpendViewTests(LedgerCase):
         self.assertEqual(2, other['discovery-reads']['fetches'])
         project = Decimal(self.ledger.snapshot()['scopes']['project'][3])
         self.assertEqual(Decimal('0.1323'), project)   # every call, the old run's included
-        self.assertEqual(dict(project='test-campaign', blocked=False, budget_usd='500', charged_usd='0.1323',
-                              left_usd='499.8677'),
+        self.assertEqual(dict(project='test-campaign', blocked=False, budget_usd='700', charged_usd='0.1323',
+                              left_usd='699.8677'),
                          {k: view['campaign'][k] for k in ('project', 'blocked', 'budget_usd', 'charged_usd',
                                                            'left_usd')})
         budgets = {b['scope']: b for b in view['budgets']}
@@ -763,7 +763,7 @@ class SpendViewTests(LedgerCase):
         self.assertEqual(11, budgets['catalogue:2026-11-29']['used']['fetches'])
         self.assertEqual(4321, budgets['catalogue:2026-11-29']['limits']['fetches'])
         self.assertEqual('3', budgets['maintenance:2026-11-29']['limits']['usd'])
-        self.assertEqual(dict(usd='500'), budgets['project']['limits'])
+        self.assertEqual(dict(usd='700'), budgets['project']['limits'])
         self.assertIn('openrouter.ai', view['dashboards']['model_credits']['url'])
         self.assertIn('neon.tech', view['dashboards']['database']['url'])
 
