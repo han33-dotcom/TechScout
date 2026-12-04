@@ -15,7 +15,7 @@ reads. Hasan asked for this rerun the same day. Its changes, all decided before 
 | both arms run at the same time: Scout in the background, paced one question every 150 s; LebTech by hand alongside | no hours-long gap in prices and stock |
 | every link, of both arms, read 25 to 55 minutes after its reply (`readloop`) | the shops' "slow down" came from reading right after Scout's own reads; 60 minutes stays the limit |
 | grader timeout 180 s instead of 50 s | 10 of the first check's grader calls timed out, each booked at its worst cost |
-| money: Scout up to USD 8, graders up to USD 15; the working stop raised from USD 60 to 85 | grading stops only when real money runs out; Hasan's decision in the session |
+| money: Scout up to USD 8, graders up to USD 15; the working stop raised from USD 60 to 85 (the protocol's USD 80 metered stop of #610 is unchanged); booked before the rerun USD 55.98, worst case 78.98 | grading stops only when real money runs out; Hasan's decision in the session |
 
 ## Limitations, read first
 
