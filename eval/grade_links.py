@@ -545,6 +545,124 @@ def retry_slowed(transcripts: list[dict], evidence: Evidence, *, web: GentleWeb 
 
 # ---------------------------------------------------------------- what became of a link ----------
 
+
+# ---------------------------------------------------------------- a browser read, after a miss ----
+
+# The agentic experiment's stage 1 (--browser): a link whose page was slowed, timed out or came back empty (a page
+# built by scripts) is opened once in a real browser, a few minutes later, at a calm pace. robots.txt is checked first;
+# a login, a refusal or a bot check ends it and is never worked around. The page text the browser shows is saved.
+BROWSER_AFTER = ('slowed', 'failed', 'empty')
+BROWSER_SITE_GAP_S = 20.0
+BROWSER_TIMEOUT_S = 30
+BOT_PAGE = re.compile(r'(captcha|cf-chl|just a moment|verify you are human|are you a robot|attention required|'
+                      r'access denied)', re.I)
+
+
+def browser_exe() -> str | None:
+    """A Chromium already on this computer (TECHSCOUT_BROWSER, else the newest Playwright one); nothing is downloaded."""
+    import os
+    if os.environ.get('TECHSCOUT_BROWSER'):
+        return os.environ['TECHSCOUT_BROWSER']
+    root = Path(os.environ.get('LOCALAPPDATA') or Path.home() / 'AppData' / 'Local') / 'ms-playwright'
+    found = sorted(root.glob('chromium-*/chrome-win*/chrome.exe'), key=lambda p: int(p.parts[-3].split('-')[1]))
+    return str(found[-1]) if found else None
+
+
+def browser_status(http: int | None, title: str, text: str) -> str:
+    if BOT_PAGE.search(f'{title}\n{text[:3000]}'):
+        return 'bot_check'
+    if http == 429:
+        return 'slowed'
+    if http in (401, 403):
+        return 'refused'
+    if http in (404, 410):
+        return 'gone'
+    if http is None or http >= 400:
+        return 'failed'
+    return 'opened'
+
+
+def browser_read(web: SafeWeb, url: str, now, *, opener=None) -> tuple[dict, bytes | None]:
+    """One calm browser visit. ``opener(url)`` returns (http status, final url, title, html, visible text)."""
+    row = dict(url=url, host=host_of(url), read_at=now().isoformat(timespec='seconds'), status=None, reason=None,
+               requested=False, final_url=None, http=None, sha256=None, facts=None, attempts=1, by='browser')
+    if login_wall(row['host']):
+        return dict(row, status='login', reason='the site shows its pages only after a login'), None
+    try:
+        allowed = web.robots_for(url).allows(url)
+    except FetchError as exc:
+        return dict(row, status='failed', reason=f'robots.txt: {exc.code}'), None
+    if not allowed:
+        return dict(row, status='robots', reason='robots.txt does not allow this page'), None
+    try:
+        http, final, title, html, text = (opener or _chromium)(url)
+    except Exception as exc:  # noqa: BLE001 - a browser failure is a failed read, never a pass
+        return dict(row, status='failed', reason=f'browser: {type(exc).__name__}', requested=True), None
+    row.update(requested=True, http=http, final_url=final, read_at=now().isoformat(timespec='seconds'))
+    status = browser_status(http, title, text)
+    if status != 'opened':
+        return dict(row, status=status, reason='as the browser showed it'), None
+    body = html.encode('utf-8')
+    page = Page(url, final or url, http or 200, 'text/html', body, hashlib.sha256(body).hexdigest(), now(), 0)
+    facts = facts_of(page)
+    if not facts['product'] and len(facts['text']) < MIN_TEXT:
+        return dict(row, status='empty', reason='no readable text even in a browser', facts=facts), body
+    return dict(row, status='opened', facts=facts, sha256=page.sha256), body
+
+
+def _chromium(url: str):
+    from playwright.sync_api import sync_playwright
+    exe = browser_exe()
+    if exe is None:
+        raise RuntimeError('no Chromium on this computer')
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=exe, headless=True)
+        try:
+            page = browser.new_page()
+            response = page.goto(url, wait_until='domcontentloaded', timeout=BROWSER_TIMEOUT_S * 1000)
+            page.wait_for_timeout(2500)              # let the page's own scripts fill in prices and stock
+            return (response.status if response else None, page.url, page.title(), page.content(),
+                    page.inner_text('body'))
+        finally:
+            browser.close()
+
+
+def browser_links(transcripts: list[dict], evidence: Evidence) -> list[str]:
+    """Links some reply is graded on as slowed, failed or empty that have no browser read yet, for every product."""
+    out = {}
+    for t in transcripts:
+        for turn in t['turns']:
+            if turn['status'] != 'ok':
+                continue
+            at = utc(turn['replied_at'])
+            for url in links_of(turn):
+                row = evidence.best(url, at)
+                if row and row['status'] in BROWSER_AFTER and not any(
+                        r['url'] == url and r.get('by') == 'browser' for r in evidence.rows):
+                    out.setdefault(url, at)
+    return sorted(out, key=out.get)
+
+
+def browser_pass(transcripts: list[dict], evidence: Evidence, *, web: SafeWeb | None = None, now=None, opener=None,
+                 clock=time.monotonic, sleep=time.sleep, emit=print) -> Counter:
+    """Open each wanted link once in the browser, one site at a time per BROWSER_SITE_GAP_S."""
+    now = now or (lambda: datetime.now(timezone.utc))
+    web = web or SafeWeb(min_interval_s=MIN_INTERVAL_S, per_host_cap=BATCH_HOST_CAP, run_cap=BATCH_CAP)
+    last: dict[str, float] = {}
+    counts: Counter = Counter()
+    for url in browser_links(transcripts, evidence):
+        site = site_of(host_of(url))
+        wait = last.get(site, float('-inf')) + BROWSER_SITE_GAP_S - clock()
+        if wait > 0:
+            sleep(wait)
+        row, body = browser_read(web, url, now, opener=opener)
+        last[site] = clock()
+        evidence.add(row, body)
+        counts[row['status']] += 1
+        emit(f'{row["status"]}: {host_of(url)} (browser)')
+    return counts
+
+
 def state_of(row: dict | None) -> str:
     """How a link ended, in one word. "gone" is the site's own answer that the page does not exist (404 or 410)."""
     if row is None:
@@ -570,6 +688,8 @@ def main(argv=None) -> int:
             s.add_argument('--live', action='store_true', help='really open the links (needs a yes first)')
             s.add_argument('--retry-slowed', action='store_true', help='read slowed links once more, gently')
             s.add_argument('--gentle', action='store_true', help='space first reads of one site (agentic stage 1)')
+            s.add_argument('--browser', action='store_true',
+                           help='open slowed, timed-out or empty pages once in a browser (agentic stage 1)')
             s.add_argument('--product-data', action='store_true',
                            help="after a slowed or timed-out page, read the shop's public product data (agentic stage 1)")
     args = ap.parse_args(argv)
@@ -584,6 +704,14 @@ def main(argv=None) -> int:
         print(f'not run yet: {len(set(c610.plan()) - have)} of {len(c610.plan())}')
         return 0
     evidence = Evidence(args.out)
+    if getattr(args, 'browser', False):
+        links = browser_links(transcripts, evidence)
+        print(f'{len(links)} links for a browser read on {len({site_of(host_of(u)) for u in links})} sites')
+        if args.live:
+            print(dict(browser_pass(transcripts, evidence)))
+        else:
+            print('Nothing was opened: --live was not given.')
+        return 0
     if args.retry_slowed:
         links = slowed_links(transcripts, evidence)
         sites = Counter(site_of(x['host']) for x in links)

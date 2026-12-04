@@ -156,3 +156,11 @@ a leak check (clean).
     after a refusal, a login, a bot check or robots.txt.
   - `--gentle`: space the first reads of one site (10 s).
   - The one retry of slowed links is run later in the hour, not straight away.
+- **`--browser`: a browser read after a miss** (`eval/grade_links.py`, for every arm's links). A link whose page was
+  slowed, timed out or came back empty gets one calm visit in a headless Chromium already on the computer (Playwright,
+  `pip install playwright`; no browser is downloaded). robots.txt is checked first. A login, a refusal or a bot check
+  ends it and is never worked around. The visits are 20 s apart per site, and the page text is saved as evidence.
+  - **Tested on the 8 development links our reader could not open, hours later:** 7 opened, every one with the
+    product and the prices the experiment showed. One showed a bot check and was left.
+  - **The product-data fallback recovered none of them.** The shops slowed every request from our address, but not a
+    real browser.

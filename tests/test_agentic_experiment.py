@@ -570,3 +570,39 @@ class ReaderFallbackTests(unittest.TestCase):
         self.assertEqual(seen, ['https://shop.example'])
         self.assertEqual(facts['facts']['product']['variants'][0]['price'], '395')
         self.assertIsNone(links.product_data(None, 'https://shop.example/about'))
+
+
+class BrowserReadTests(unittest.TestCase):
+    def web(self, allows=True):
+        return SimpleNamespace(robots_for=lambda url: SimpleNamespace(allows=lambda u: allows))
+
+    def test_statuses_and_never_past_a_block(self):
+        from eval import grade_links as links
+        self.assertEqual(links.browser_status(200, 'Phone X', 'Price $395'), 'opened')
+        self.assertEqual(links.browser_status(200, 'Just a moment...', ''), 'bot_check')
+        self.assertEqual(links.browser_status(429, '', ''), 'slowed')
+        self.assertEqual(links.browser_status(403, '', ''), 'refused')
+        self.assertEqual(links.browser_status(404, '', ''), 'gone')
+        opened = []
+        opener = lambda url: opened.append(url) or (200, url, 'Phone X', '<html><title>Phone X</title><body>'
+                                                    + 'Phone X 256GB Price $395 in stock. ' * 20 + '</body></html>', 'x')
+        row, body = links.browser_read(self.web(allows=False), 'https://shop.example/p/x', lambda: T0, opener=opener)
+        self.assertEqual((row['status'], opened), ('robots', []))
+        row, body = links.browser_read(self.web(), 'https://shop.example/p/x', lambda: T0, opener=opener)
+        self.assertEqual((row['status'], row['by']), ('opened', 'browser'))
+        self.assertIn('$395', row['facts']['text'])
+
+    def test_only_misses_get_a_browser_read_and_only_once(self):
+        from eval import grade_links as links
+        with tempfile.TemporaryDirectory() as tmp:
+            ev = links.Evidence(Path(tmp))
+            t = dict(format=1, arm='agentic', item='S01', run=1, language='en', turns=[dict(
+                buyer='x', reply='see', status='ok', links=['https://a.example/p/1', 'https://b.example/p/2'],
+                sent_at='2026-12-04T15:00:00+00:00', replied_at='2026-12-04T15:00:30+00:00')], departures=[])
+            ev.add(dict(url='https://a.example/p/1', host='a.example', read_at='2026-12-04T15:01:00+00:00', status='slowed'))
+            ev.add(dict(url='https://b.example/p/2', host='b.example', read_at='2026-12-04T15:01:00+00:00', status='opened'))
+            self.assertEqual(links.browser_links([t], ev), ['https://a.example/p/1'])
+            got = links.browser_pass([t], ev, web=self.web(), now=lambda: T0, sleep=lambda s: None, emit=lambda m: None,
+                                     opener=lambda url: (429, url, '', '', ''))
+            self.assertEqual(dict(got), {'slowed': 1})
+            self.assertEqual(links.browser_links([t], ev), [])        # one browser read per link
