@@ -270,27 +270,48 @@ class Timeouts(Base):
         self.assertIn('1 resends, 1 unanswered turns', line)
 
     def test_a_turn_that_ended_is_kept_even_when_seen_after_the_limit(self):
-        t = iter([0, 5, 130, 130, 130, 130, 130, 130])
-        self.scout.clock = lambda: next(t)
+        now = [0]
+        self.scout.clock = lambda: now[0]
         self.scout.quiet = lambda *a, **k: None
+        read, send = self.scout.state, self.scout.send
+
+        def sends(*a):
+            now[0] = 5                                         # the post is 5 s after the attempt began
+            return send(*a)
+
+        def state(rec):                                        # first seen ended at 130 s, however fast the thread is
+            r = read(rec)
+            if not self.scout.running(r):
+                now[0] = 130
+            return r
+        self.scout.state, self.scout.send = state, sends
         self.runner.job(K1)
         a = self.rec(K1)['turns'][0]['attempts'][0]
         self.assertEqual(a['status'], 'ok')
         self.assertEqual(a['seconds'], 125)                     # measured from the send, not from before it
 
     def test_the_time_is_measured_from_the_post(self):
-        clock = [0.0]
-        self.scout.clock = lambda: clock[0]
-        real = self.scout.state
+        clock, sending = [0.0], [False]
+        self.scout.clock = lambda: clock[0]                    # only reads inside send() move this clock
+        read, send = self.scout.state, self.scout.send
 
-        def slow_read(rec):                                    # reads before the post take 100 s of the harness clock
-            clock[0] += 100
-            return real(rec)
-        self.scout.state = slow_read
+        def slow_read(rec):                                    # the version read before the post takes 100 s
+            if sending[0]:
+                clock[0] += 100
+            return read(rec)
+
+        def sends(*a):
+            sending[0] = True
+            try:
+                return send(*a)
+            finally:
+                sending[0] = False
+        self.scout.state, self.scout.send = slow_read, sends
         self.runner.job(KC)
         rec = self.rec(KC)
         self.assertEqual([t['status'] for t in rec['turns']], ['ok'] * 5)
-        self.assertTrue(all(a['seconds'] <= 120 for t in rec['turns'] for a in t['attempts']))
+        self.assertEqual(clock[0], 400)                        # turns 2 to 5 each read the version once
+        self.assertEqual([a['seconds'] for t in rec['turns'] for a in t['attempts']], [0] * 5)
 
     def test_a_turn_still_running_after_the_limit_is_stopped(self):
         self.start(seconds=0.2)
