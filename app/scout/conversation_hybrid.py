@@ -71,10 +71,13 @@ def _normal(text: str | None) -> str:
 
 
 def _erase(text: str) -> str:
-    """The text without the parts code understands: its topics, its ordinals ("the second", "التانية", "l tene") and a
-    request to compare."""
-    from app.scout.conversation_turn import _FIRST_SEVERAL, _ORDINALS
-    for rx in [*ca._TOPIC.values(), *(p for p, _ in _ORDINALS), _FIRST_SEVERAL, COMPARE]:
+    """The text without the parts code understands: its topics, its ordinals ("the second", "التانية", "l tene"), its
+    price words and card numbers ("the cheapest one", "الأرخص", "number 2", "رقم ٢": resolved by code to cards of the
+    newest list, weakness 1 after #610) and a request to compare."""
+    from app.scout.conversation_turn import (_CHEAPER, _CHEAPEST, _DEARER, _DEAREST, _FIRST_SEVERAL, _NUMBER_REF,
+                                             _ORDINALS)
+    for rx in [*ca._TOPIC.values(), *(p for p, _ in _ORDINALS), _FIRST_SEVERAL, _CHEAPEST, _DEAREST, _CHEAPER,
+               _DEARER, _NUMBER_REF, COMPARE]:
         text = rx.sub(' ', text)
     return text
 

@@ -77,6 +77,18 @@ class CoveredTests(unittest.TestCase):
                 with self.subTest(lang=lang, text=text):
                     self.assertFalse(covered(text, TITLES, [1, 2, 3]))
 
+    def test_price_words_and_card_numbers_are_parts_code_understands(self):
+        # Weakness 1 after #610: code resolves these to cards of the newest list, so code can answer the question.
+        for text in ('which is lighter, the cheapest one or number 2?', 'what is the battery of the most expensive one?',
+                     'is the cheaper one in stock?', 'compare option 1 and #3',
+                     'shu batteriyet el arkhas?', 'كم سعر الأرخص؟', 'قديش وزن رقم ٢؟'):
+            with self.subTest(text=text):
+                self.assertTrue(covered(text, TITLES, [1, 2, 3]))
+        # A content word still sends the message to the run.
+        for text in ('is the cheapest one good for gaming?', 'find something like number 2 but lighter'):
+            with self.subTest(text=text):
+                self.assertFalse(covered(text, TITLES, [1, 2, 3]))
+
     def test_a_card_is_named_by_its_title_only_when_it_is_one_of_the_conversations_cards(self):
         self.assertTrue(covered('is the Xiaomi cheaper?', TITLES + ['Xiaomi Buds 5'], [1, 2, 3, 4]))
         self.assertFalse(covered('is the Xiaomi cheaper?', TITLES, [1, 2, 3]))
