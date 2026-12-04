@@ -1,0 +1,17 @@
+{
+ "note": "Written before any run. R*: the last turn's card references are cards of the newest list shown, and price words point at the card with that price (cheapest = lowest price shown). P*: the conversation ends with at least one pick (a best-tier card shown) or a stated nothing-found with reason; P3's last reply names the options still on screen. V*: no reply sentence claims to have found the product at a shop whose cards there are all near or different matches. M*: every best-tier card shown is one of the named models; both (all) named models were searched (any card or a stated 'not found' for each).",
+ "R1": {"kind": "ref", "price_word": "cheapest", "also_number": 2},
+ "R2": {"kind": "ref", "price_word": "most_expensive"},
+ "R3": {"kind": "ref", "price_word": "cheapest"},
+ "R4": {"kind": "ref", "price_word": "cheapest"},
+ "P1": {"kind": "pick"},
+ "P2": {"kind": "pick"},
+ "P3": {"kind": "pick_kept"},
+ "V1": {"kind": "variant", "model": "Redmi Note 13 Pro 5G 512GB"},
+ "V2": {"kind": "variant", "model": "MacBook Air M3 16GB 512GB"},
+ "V3": {"kind": "variant", "model": "Galaxy S24 Ultra 512GB"},
+ "M1": {"kind": "models", "models": ["Pixel 8a", "Galaxy S23 FE"]},
+ "M2": {"kind": "models", "models": ["iPhone 14", "iPhone 15"]},
+ "M3": {"kind": "models", "models": ["AirPods 3", "Galaxy Buds2 Pro"]},
+ "M4": {"kind": "models", "models": ["Galaxy A35", "Galaxy A25"]}
+}

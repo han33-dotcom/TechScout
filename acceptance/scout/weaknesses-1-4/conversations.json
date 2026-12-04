@@ -1,0 +1,19 @@
+{
+ "note": "Made-up development conversations for the weakness 1-4 fixes (4 Dec 2026), written knowing the weaknesses, to check them in live runs. Not an evaluation set. Products avoid every product named in the sealed #610 items. R*: references to shown cards (weakness 1); P*: a pick when one fits (weakness 2); V*: exact-variant requests where near matches are likely (weakness 3); M*: two or three named models (weakness 4).",
+ "conversations": [
+  {"id": "R1", "turns": [{"text": "wireless earbuds under $60"}, {"text": "which is lighter, the cheapest one or number 2?"}]},
+  {"id": "R2", "turns": [{"text": "gaming mouse under $50"}, {"text": "tell me more about the most expensive one"}]},
+  {"id": "R3", "turns": [{"text": "baddi power bank 20000mAh ta7et 40$"}, {"text": "shu wazn el arkhas?"}]},
+  {"id": "R4", "turns": [{"text": "Samsung Galaxy Tab A9 under $250"}, {"text": "I'll take the cheapest of them"}]},
+  {"id": "P1", "turns": [{"text": "phone with a good camera, around $400"}]},
+  {"id": "P2", "turns": [{"text": "laptop for my daughter's school, up to $600"}]},
+  {"id": "P3", "turns": [{"text": "tablet for reading, max $300"}, {"text": "can you deliver to Tripoli?"}]},
+  {"id": "V1", "turns": [{"text": "Redmi Note 13 Pro 5G 512GB"}]},
+  {"id": "V2", "turns": [{"text": "MacBook Air M3 16GB 512GB"}]},
+  {"id": "V3", "turns": [{"text": "Galaxy S24 Ultra 512GB"}]},
+  {"id": "M1", "turns": [{"text": "Pixel 8a or Galaxy S23 FE, under $500, which is better?"}]},
+  {"id": "M2", "turns": [{"text": "compare iPhone 14 and iPhone 15 128GB"}]},
+  {"id": "M3", "turns": [{"text": "AirPods 3 aw Galaxy Buds2 Pro, shu a7san?"}]},
+  {"id": "M4", "turns": [{"text": "Galaxy A35 128GB"}, {"text": "or the Galaxy A25"}]}
+ ]
+}

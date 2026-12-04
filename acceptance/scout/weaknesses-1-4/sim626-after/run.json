@@ -1,0 +1,21 @@
+{
+ "commit": "ebe39f521690919fdc6e906c7f256082e7487a25",
+ "goals": "1ded6ae93769fca0aa7184e16bf699b0f32b032a3874a8643cfcc9005828517f",
+ "shops": "5948241cbb13d66218d9bfb01169d8b8cf674bb629283895b5a5ce5084c4a01b",
+ "cap_usd": "2.50",
+ "scout": [
+  "openai/gpt-6.2-sol",
+  "openai",
+  "medium"
+ ],
+ "turns": "hybrid",
+ "messages": "one",
+ "TECHSCOUT_CONVERSATION_TURNS": null,
+ "TECHSCOUT_SCOUT_MESSAGES": null,
+ "buyer": [
+  "openai/gpt-6-luna",
+  "openai",
+  "low",
+  "simulated-buyer-626-1"
+ ]
+}

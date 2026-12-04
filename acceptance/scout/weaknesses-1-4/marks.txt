@@ -1,0 +1,42 @@
+== acceptance/scout/weaknesses-1-4/before: USD 0.5926562
+   ref        ok 1/2
+   ref_not_run ok 2/2
+   pick       ok 2/2
+   pick_kept  ok 0/1
+   variant    ok 3/3
+   models     ok 3/4
+    M1 BAD {"off_model_picks": [], "models_covered": "1/2", "brief_models": null}
+    M2 OK  {"off_model_picks": [], "models_covered": "2/2", "brief_models": null}
+    M3 OK  {"off_model_picks": [], "models_covered": "2/2", "brief_models": null}
+    M4 OK  {"off_model_picks": [], "models_covered": "2/2", "brief_models": null}
+    P1 OK  {"picks": 3}
+    P2 OK  {"picks": 3}
+    P3 BAD {"options_named": false, "first_had_picks": true}
+    R1 OK  {"target": "o1", "refs": ["o1", "o2"], "off_list": [], "asked": false}
+    R2 OK  {"note": "no cards shown in turn 1"}
+    R3 OK  {"note": "no cards shown in turn 1"}
+    R4 BAD {"target": "o1", "refs": ["o4", "o5"], "off_list": ["o4", "o5"], "asked": false}
+    V1 OK  {"false_found": [], "exact_shown": 0}
+    V2 OK  {"false_found": [], "exact_shown": 1}
+    V3 OK  {"false_found": [], "exact_shown": 1}
+== acceptance/scout/weaknesses-1-4/after: USD 0.7483384
+   ref        ok 2/2
+   ref_not_run ok 2/2
+   pick       ok 2/2
+   pick_kept  ok 1/1
+   variant    ok 2/3
+   models     ok 4/4
+    M1 OK  {"off_model_picks": [], "models_covered": "2/2", "brief_models": ["Pixel 8a", "Galaxy S23 FE"]}
+    M2 OK  {"off_model_picks": [], "models_covered": "2/2", "brief_models": ["iPhone 14", "iPhone 15 128GB"]}
+    M3 OK  {"off_model_picks": [], "models_covered": "2/2", "brief_models": ["AirPods 3", "Galaxy Buds2 Pro"]}
+    M4 OK  {"off_model_picks": [], "models_covered": "2/2", "brief_models": ["Galaxy A35 128GB", "Galaxy A25"]}
+    P1 OK  {"picks": 3}
+    P2 OK  {"picks": 3}
+    P3 OK  {"options_named": true, "first_had_picks": true}
+    R1 OK  {"target": "o1", "refs": ["o1", "o2"], "off_list": [], "asked": false}
+    R2 OK  {"note": "no cards shown in turn 1"}
+    R3 OK  {"note": "no cards shown in turn 1"}
+    R4 OK  {"target": "o1", "refs": ["o1"], "off_list": [], "asked": false}
+    V1 OK  {"false_found": [], "exact_shown": 0}
+    V2 BAD {"false_found": ["Classic Phones lists a 13.6-inch 16GB/512GB variant in stock at $1,160.00."], "exact_shown": 1}
+    V3 OK  {"false_found": [], "exact_shown": 1}
