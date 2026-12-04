@@ -311,3 +311,32 @@ class RunnerTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SetShapeTests(unittest.TestCase):
+    def doc(self):
+        from eval import comparison_610 as c610
+        from eval import grade_dry as dry
+        made = dry.made_up_items()
+        shape = c610.SHAPES['agentic-1']
+        out = dict(format=1, issue='agentic-1', singles=[], cards=[])
+        for name, prefix in (('singles', 'S'), ('cards', 'C')):
+            pool = {lang: [r for r in made[name] if r['language'] == lang and r['expect'] == 'answerable']
+                    for lang in c610.LANGS}
+            for lang, ids in c610.ids(prefix, shape[name]).items():
+                for i, x in zip(ids, pool[lang]):
+                    row = json.loads(json.dumps(x).replace(x['id'], i))
+                    out[name].append(dict(row, id=i, category=('phone', 'laptop', 'tablet', 'monitor', 'headphones',
+                                                               'phone')[len(out[name]) % 6]))
+        out['singles'][1]['expect'] = 'nothing'
+        out['singles'][2].update(expect='out_of_scope', category='other')
+        out['cards'][1]['expect'] = 'nothing'
+        return out
+
+    def test_the_smaller_set_is_accepted_and_checked(self):
+        from eval import comparison_610 as c610
+        doc = self.doc()
+        self.assertEqual(c610.validate(doc), [])
+        doc['singles'] = doc['singles'][:-1]
+        self.assertIn('singles: ids, order or languages', c610.validate(doc))
+        self.assertIn('file: format or issue', c610.validate(dict(self.doc(), issue='agentic-9')))

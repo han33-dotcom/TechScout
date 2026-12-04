@@ -26,6 +26,13 @@ KINDS = {'exact', 'needs', 'compare'}
 CONDITIONS = {'new', 'any'}
 WHEN = {'always', 'options>=1', 'options>=2'}
 TURNS = 5
+# Item sets in this format: #610 itself, and the smaller sets written later for experiments (by ``issue``).
+SHAPES = {
+    610: dict(singles=SINGLES, cards=CARDS, singles_need={'nothing', 'out_of_scope'},
+              cards_need={'nothing', 'out_of_scope'}),
+    'agentic-1': dict(singles={'en': 5, 'ar': 2, 'arabizi': 2}, cards={'en': 4, 'ar': 1, 'arabizi': 1},
+                      singles_need={'nothing', 'out_of_scope'}, cards_need={'nothing'}),
+}
 MAIN = ('scout', 'chatgpt_strongest', 'claude_strongest', 'control')
 DEFAULTS = ('chatgpt_default', 'claude_default')
 SINGLE_KEYS = {'id', 'language', 'category', 'kind', 'expect', 'text', 'must', 'prefer', 'max_usd', 'condition',
@@ -114,9 +121,11 @@ def validate(doc: dict) -> list[str]:
     if not isinstance(doc, dict) or set(doc) != {'format', 'issue', 'singles', 'cards'}:
         return ['file: keys']
     errors, openings = [], Counter()
-    if (doc['format'], doc['issue']) != (1, 610):
+    shape = SHAPES.get(doc['issue']) if isinstance(doc['issue'], (int, str)) else None
+    if doc['format'] != 1 or shape is None:
         errors.append('file: format or issue')
-    for name, prefix, sizes in (('singles', 'S', SINGLES), ('cards', 'C', CARDS)):
+        shape = SHAPES[610]
+    for name, prefix, sizes in (('singles', 'S', shape['singles']), ('cards', 'C', shape['cards'])):
         rows = doc[name]
         if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
             return errors + [f'{name}: not a list of objects']
@@ -126,7 +135,7 @@ def validate(doc: dict) -> list[str]:
         missing = CATEGORIES - {r.get('category') for r in rows}
         if missing:
             errors.append(f'{name}: categories missing')
-        if not {'nothing', 'out_of_scope'} <= {r.get('expect') for r in rows}:
+        if not shape[f'{name}_need'] <= {r.get('expect') for r in rows}:
             errors.append(f'{name}: no "nothing found" or out-of-scope item')
     for r in doc['singles']:
         w = str(r.get('id'))
