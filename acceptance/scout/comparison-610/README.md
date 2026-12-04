@@ -318,7 +318,9 @@ the sealed items and before any grading. Items, SHA-256, arms, pass rules and th
 - **Money: the working stop stays USD 60 for everything** (#591's re-test, #626, the runs and the graders), under the
   protocol's USD 80. #591 settled USD 1.28 and #626's unfinished run recorded up to USD 4.21; #626's next run is held at
   USD 5. The runner books these before it starts (`--already-usd`), keeps the graders' high estimate apart
-  (`--graders-usd`), and Scout and the control get the rest. If the stop is reached the drop order applies and the report
+  (`--graders-usd 12`, and #614 grades with `--max-usd 12`; no graders' estimate could be run without the sealed file,
+  so 12 is about the likely USD 51 of Amendment 5 less Scout and the control's likely USD 36.5), and Scout and the control
+  get the rest. The paid trial counts inside the stop. If the stop is reached the drop order applies and the report
   says what was not run.
 - **No Scout reply within 120 s is an error and is resent once, as section 2 does for every arm** (the control's slow send
   is resent once too). The resend waits until Scout's first turn has ended, so two paid searches never run at once. A
