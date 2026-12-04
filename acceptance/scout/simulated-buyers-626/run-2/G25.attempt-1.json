@@ -1,0 +1,605 @@
+{
+ "id": "G25",
+ "language": "en",
+ "category": "audio",
+ "behaviours": [
+  "lowers the maximum",
+  "compares two shops"
+ ],
+ "status": "done",
+ "spend_usd": "0.0306255",
+ "spend_upper_usd": "0.0306255",
+ "buyer_usd": "0.000076",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "Logitech H111 wired headset, max $15. Which shop is cheaper?"
+   },
+   "seconds": 27.9,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:29:54Z",
+     "changes": [
+      {
+       "after": "headphones",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "Product: Headphones",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "Logitech H111",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Model: Logitech H111",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "15",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.3",
+       "op": "set",
+       "text": "Max $15",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "wired"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.4",
+       "op": "set",
+       "text": "Needs: wired",
+       "undo": {
+        "change": "u1.4",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Logitech H111 · Max $15 · New only · wired",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142936-790e55",
+     "text": "Cedar Tech is the cheaper option at $10.00. Bekaa Audio lists the same Logitech H111 wired headset at $12.00. Both list it as brand new and in stock, and both are under your $15 cap. I’d go with Cedar Tech. These are listed prices before delivery and VAT.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "15",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": "Logitech H111",
+    "max_usd": "15",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "wired"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.015374"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "Let's say 11 dollars max"
+   },
+   "seconds": 26.5,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:30:21Z",
+     "changes": [
+      {
+       "after": "11",
+       "before": "15",
+       "before_source": {
+        "quote": "max $15",
+        "turn": 1
+       },
+       "field": "max_usd",
+       "id": "u2.1",
+       "op": "set",
+       "text": "Max $11 (was $15)",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Logitech H111 · Max $11 · New only · wired",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T143000-a5a0c0",
+     "text": "Only one option still fits your list, so I looked for more.\nI’d go with Cedar Tech’s wired Logitech H111: it’s listed as brand new and in stock at $10.00, within your $11 max. The Bekaa Audio listing is over budget. Prices are listed prices before delivery and VAT, so check the checkout total if $11 is your all-in limit.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "11",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": "Logitech H111",
+    "max_usd": "11",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "wired"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0284719"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "I'll take number 1"
+   },
+   "seconds": 6.2,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:30:32Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "the shop states it is new (\"NewCondition\")",
+       "stock": "the shop shows it in stock"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "10.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:30:32Z",
+      "shop": "Cedar Tech",
+      "title": "Logitech H111 Stereo Headset 3.5mm Wired",
+      "url": "https://cedartech.example/p/h14"
+     },
+     "changes": [],
+     "got_it": "Got it: Logitech H111 · Max $11 · New only · wired",
+     "kind": "answer",
+     "lang": "en",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Good choice. I re-checked it at 16:30: USD 10, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "11",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "headphones",
+    "exact_model": "Logitech H111",
+    "max_usd": "11",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "wired"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0306255"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "e7d467d957dada14d07477bcdd07d8b6",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "h14"
+  ],
+  "on_screen": [
+   "h14"
+  ],
+  "chosen": "h14",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 66.1,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:29:26Z",
+    "role": "buyer",
+    "text": "Logitech H111 wired headset, max $15. Which shop is cheaper?",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:29:54Z",
+    "changes": [
+     {
+      "after": "headphones",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Product: Headphones",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "Logitech H111",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Model: Logitech H111",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "15",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.3",
+      "op": "set",
+      "text": "Max $15",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "wired"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.4",
+      "op": "set",
+      "text": "Needs: wired",
+      "undo": {
+       "change": "u1.4",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Logitech H111 · Max $15 · New only · wired",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142936-790e55",
+    "text": "Cedar Tech is the cheaper option at $10.00. Bekaa Audio lists the same Logitech H111 wired headset at $12.00. Both list it as brand new and in stock, and both are under your $15 cap. I’d go with Cedar Tech. These are listed prices before delivery and VAT.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:29:54Z",
+    "role": "buyer",
+    "text": "Let's say 11 dollars max",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:30:21Z",
+    "changes": [
+     {
+      "after": "11",
+      "before": "15",
+      "before_source": {
+       "quote": "max $15",
+       "turn": 1
+      },
+      "field": "max_usd",
+      "id": "u2.1",
+      "op": "set",
+      "text": "Max $11 (was $15)",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Logitech H111 · Max $11 · New only · wired",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T143000-a5a0c0",
+    "text": "Only one option still fits your list, so I looked for more.\nI’d go with Cedar Tech’s wired Logitech H111: it’s listed as brand new and in stock at $10.00, within your $11 max. The Bekaa Audio listing is over budget. Prices are listed prices before delivery and VAT, so check the checkout total if $11 is your all-in limit.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:30:26Z",
+    "role": "buyer",
+    "text": "I'll take number 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:30:32Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "the shop states it is new (\"NewCondition\")",
+      "stock": "the shop shows it in stock"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "10.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:30:32Z",
+     "shop": "Cedar Tech",
+     "title": "Logitech H111 Stereo Headset 3.5mm Wired",
+     "url": "https://cedartech.example/p/h14"
+    },
+    "changes": [],
+    "got_it": "Got it: Logitech H111 · Max $11 · New only · wired",
+    "kind": "answer",
+    "lang": "en",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Good choice. I re-checked it at 16:30: USD 10, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"headphones\", \"logitech h111\", [], [\"wired\"]]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:30:32+00:00",
+       "read": "https://cedartech.example/p/h14",
+       "sha256": "05d3cfe59dc14b46538ddf6ffce1ae44dacf9cba8f83e77d570659dd3940f8a5",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/h14"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "10.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Logitech H111 Stereo Headset 3.5mm Wired",
+       "requirement": "Logitech H111, wired",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "$11 maximum listed price",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "Logitech H111 Stereo Headset 3.5mm Wired",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/h14",
+     "variant": "Logitech H111 Stereo Headset 3.5mm Wired"
+    },
+    "read_at": "2026-12-04T14:30:32Z",
+    "recheck": {
+     "at": "2026-12-04T14:30:32Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"headphones\", \"logitech h111\", [], [\"wired\"]]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: $11 maximum listed price"
+     ],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T14:30:08+00:00",
+       "read": "https://bekaaaudio.example/p/h13",
+       "sha256": "9de4118191ca5c09277215d83a8a1dc4395e2b9185e11b16fec6ec943f563c0d",
+       "source": "schema_org_jsonld",
+       "url": "https://bekaaaudio.example/p/h13"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "The requested wired Logitech H111, but over budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "12.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Logitech H111 Wired 3.5 mm Headset",
+       "requirement": "Logitech H111, wired",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "$11 maximum listed price",
+       "status": "unmet"
+      }
+     ],
+     "seller_basis": "Bekaa Audio: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Bekaa Audio",
+     "shop_id": "bekaaaudio",
+     "tier": "rejected",
+     "title": "Logitech H111 Wired 3.5 mm Headset",
+     "total": null,
+     "total_basis": null,
+     "url": "https://bekaaaudio.example/p/h13",
+     "variant": "Logitech H111 Wired 3.5 mm Headset"
+    },
+    "read_at": "2026-12-04T14:30:21Z",
+    "state": "unchecked"
+   }
+  }
+ },
+ "pass": true
+}

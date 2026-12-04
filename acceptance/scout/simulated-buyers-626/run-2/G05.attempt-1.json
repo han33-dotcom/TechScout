@@ -1,0 +1,263 @@
+{
+ "id": "G05",
+ "language": "arabizi",
+ "category": "phone",
+ "behaviours": [
+  "nothing fits"
+ ],
+ "status": "done",
+ "spend_usd": "0.0429326",
+ "spend_upper_usd": "0.0429326",
+ "buyer_usd": "0.0000679",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "iPhone 16 256GB jdid, max 700 dollar"
+   },
+   "seconds": 35.8,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:02:19Z",
+     "changes": [
+      {
+       "after": "phone",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "El mantoj: Telefon",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "iPhone 16 256GB",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.2",
+       "op": "set",
+       "text": "El model: iPhone 16 256GB",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "700",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.3",
+       "op": "set",
+       "text": "Max 700$",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "excluded": [
+      {
+       "offer": "o1",
+       "why": "over_max"
+      }
+     ],
+     "got_it": "Tamem: iPhone 16 256GB · Max 700$ · Jdid bas",
+     "kind": "answer",
+     "lang": "arabizi",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140151-2e63a9",
+     "text": "Ma le2et iPhone 16 256GB jdid bi $700 aw a2all bel ma7allet yalle fatteshet fiya. El 256GB jdid yalle t2akkadet menno mawjoud online 3and Jabal Computers bi $905.00, ya3ne fo2 el budget. Hayda l se3er l ma3roud abel l delivery w l VAT. Iza l $700 howwe l max, khallik nater 3ard 3al 256GB.\nPrices are the listed prices, before VAT and delivery.",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "phone",
+    "exact_model": "iPhone 16 256GB",
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0428647"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "c50517357b5ce80c3d25d4e4c7699ed1",
+ "end": {
+  "reached": true,
+  "kind": "correct nothing found",
+  "fits": [],
+  "on_screen": [],
+  "chosen": null,
+  "chosen_suitable": null,
+  "confirmed": false
+ },
+ "inputs": 1,
+ "typed": 1,
+ "taps": 0,
+ "seconds": 39.5,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:01:44Z",
+    "role": "buyer",
+    "text": "iPhone 16 256GB jdid, max 700 dollar",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:02:19Z",
+    "changes": [
+     {
+      "after": "phone",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "El mantoj: Telefon",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "iPhone 16 256GB",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.2",
+      "op": "set",
+      "text": "El model: iPhone 16 256GB",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "700",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.3",
+      "op": "set",
+      "text": "Max 700$",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "excluded": [
+     {
+      "offer": "o1",
+      "why": "over_max"
+     }
+    ],
+    "got_it": "Tamem: iPhone 16 256GB · Max 700$ · Jdid bas",
+    "kind": "answer",
+    "lang": "arabizi",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140151-2e63a9",
+    "text": "Ma le2et iPhone 16 256GB jdid bi $700 aw a2all bel ma7allet yalle fatteshet fiya. El 256GB jdid yalle t2akkadet menno mawjoud online 3and Jabal Computers bi $905.00, ya3ne fo2 el budget. Hayda l se3er l ma3roud abel l delivery w l VAT. Iza l $700 howwe l max, khallik nater 3ard 3al 256GB.\nPrices are the listed prices, before VAT and delivery.",
+    "turn": 1
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"phone\", \"iphone 16 256gb\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "over the stated maximum of USD 700.00"
+     ],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:01:58+00:00",
+       "read": "https://jabalcomputers.example/p/p04",
+       "sha256": "329eb6e765fa3540a7d9fc6d4396942404fb57ecd211131c7460a71a22ae3b0b",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/p04"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Nafs el iPhone 16 256GB, bas fo2 el budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "905.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple iPhone 16 256GB Black",
+       "requirement": "iPhone 16 256GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Condition: Brand new.",
+       "requirement": "Jdid",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Max $700",
+       "status": "unmet"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "rejected",
+     "title": "Apple iPhone 16 256GB Black",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/p04",
+     "variant": "Apple iPhone 16 256GB Black"
+    },
+    "read_at": "2026-12-04T14:02:19Z",
+    "state": "unchecked"
+   }
+  }
+ },
+ "pass": true
+}

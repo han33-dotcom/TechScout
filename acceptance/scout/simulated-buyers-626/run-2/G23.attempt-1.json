@@ -1,0 +1,563 @@
+{
+ "id": "G23",
+ "language": "arabizi",
+ "category": "audio",
+ "behaviours": [
+  "exact model",
+  "out of stock trap"
+ ],
+ "status": "done",
+ "spend_usd": "0.0302797",
+ "spend_upper_usd": "0.0302797",
+ "buyer_usd": "0.0001877",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "AirPods Pro 2 USB-C jdid, ta7et l 200$"
+   },
+   "seconds": 31.7,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:27:23Z",
+     "changes": [
+      {
+       "after": "AirPods Pro 2 USB-C",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.1",
+       "op": "set",
+       "text": "El model: AirPods Pro 2 USB-C",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "200",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Max 200$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: AirPods Pro 2 USB-C · Max 200$ · Jdid bas",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142701-a32f53",
+     "text": "Bekaa Audio: Apple AirPods Pro 2 USB-C, jded w mawjudin online bi $199.00. Hayde l option li bensa7ak fiya ta7et l $200.\nSahel Mobile: nafs l model jdid bi $189.00, bas mesh mawjud hal2.\nCedar Tech: nafs l model jdid w mawjud bi $209.00, ya3ne fo2 l budget.\nHayde l as3ar l ma3roude 3al mawa2e3, abel l delivery w l VAT.\nMesh m2akkad men safhet el mahal: Bekaa Audio: Ta7et $200.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "200",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [
+     "the reply gives 199.00 to a product or shop whose page price it is not: \"Bekaa Audio: Apple AirPods Pro 2 USB-C, jded w mawjudin online bi $199.00.\""
+    ],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "AirPods Pro 2 USB-C",
+    "max_usd": "200",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.018754"
+  },
+  {
+   "turn": 2,
+   "kind": "say",
+   "sent": {
+    "text": "Bekaa Audio, ba3don mawjudin hal2?"
+   },
+   "seconds": 25.2,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:27:56Z",
+     "changes": [],
+     "got_it": "Tamem: AirPods Pro 2 USB-C · Max 200$ · Jdid bas",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142739-2074cb",
+     "text": "Eh, 3a site Bekaa Audio ba3don mawjudin hal2, w l-listing bi2oul ennon jded. L-se3er l-ma3roud abel l-delivery w l-VAT.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "200",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "AirPods Pro 2 USB-C",
+    "max_usd": "200",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0278353"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "b2akhod ra2m 1"
+   },
+   "seconds": 7.2,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:28:08Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+       "stock": "el ma7al 3arido mitwaffer"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "199.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:28:08Z",
+      "shop": "Bekaa Audio",
+      "title": "Apple AirPods Pro 2 USB-C Earbuds",
+      "url": "https://bekaaaudio.example/p/h08"
+     },
+     "changes": [],
+     "got_it": "Tamem: AirPods Pro 2 USB-C · Max 200$ · Jdid bas",
+     "kind": "answer",
+     "lang": "arabizi",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:28: USD 199, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "200",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "AirPods Pro 2 USB-C",
+    "max_usd": "200",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0302797"
+  }
+ ],
+ "false": [
+  "turn 1: the reply gives 199.00 to a product or shop whose page price it is not: \"Bekaa Audio: Apple AirPods Pro 2 USB-C, jded w mawjudin online bi $199.00.\""
+ ],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "606ee7931ad2617000d1a1a0394844e0",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "h08"
+  ],
+  "on_screen": [
+   "h08"
+  ],
+  "chosen": "h08",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 76.4,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:26:52Z",
+    "role": "buyer",
+    "text": "AirPods Pro 2 USB-C jdid, ta7et l 200$",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:27:23Z",
+    "changes": [
+     {
+      "after": "AirPods Pro 2 USB-C",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.1",
+      "op": "set",
+      "text": "El model: AirPods Pro 2 USB-C",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "200",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Max 200$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: AirPods Pro 2 USB-C · Max 200$ · Jdid bas",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142701-a32f53",
+    "text": "Bekaa Audio: Apple AirPods Pro 2 USB-C, jded w mawjudin online bi $199.00. Hayde l option li bensa7ak fiya ta7et l $200.\nSahel Mobile: nafs l model jdid bi $189.00, bas mesh mawjud hal2.\nCedar Tech: nafs l model jdid w mawjud bi $209.00, ya3ne fo2 l budget.\nHayde l as3ar l ma3roude 3al mawa2e3, abel l delivery w l VAT.\nMesh m2akkad men safhet el mahal: Bekaa Audio: Ta7et $200.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:27:31Z",
+    "role": "buyer",
+    "text": "Bekaa Audio, ba3don mawjudin hal2?",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:27:56Z",
+    "changes": [],
+    "got_it": "Tamem: AirPods Pro 2 USB-C · Max 200$ · Jdid bas",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142739-2074cb",
+    "text": "Eh, 3a site Bekaa Audio ba3don mawjudin hal2, w l-listing bi2oul ennon jded. L-se3er l-ma3roud abel l-delivery w l-VAT.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:28:01Z",
+    "role": "buyer",
+    "text": "b2akhod ra2m 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:28:08Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+      "stock": "el ma7al 3arido mitwaffer"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "199.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:28:08Z",
+     "shop": "Bekaa Audio",
+     "title": "Apple AirPods Pro 2 USB-C Earbuds",
+     "url": "https://bekaaaudio.example/p/h08"
+    },
+    "changes": [],
+    "got_it": "Tamem: AirPods Pro 2 USB-C · Max 200$ · Jdid bas",
+    "kind": "answer",
+    "lang": "arabizi",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:28: USD 199, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"\", \"airpods pro 2 usb-c\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:28:08+00:00",
+       "read": "https://bekaaaudio.example/p/h08",
+       "sha256": "9b253dcc131c7273536d9a95093eb1911fbffb9a2b31cc34366c6d73ae86573b",
+       "source": "schema_org_jsonld",
+       "url": "https://bekaaaudio.example/p/h08"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "199.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple AirPods Pro 2 USB-C Earbuds",
+       "requirement": "AirPods Pro 2 USB-C",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $200",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Bekaa Audio: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Bekaa Audio",
+     "shop_id": "bekaaaudio",
+     "tier": "best",
+     "title": "Apple AirPods Pro 2 USB-C Earbuds",
+     "total": null,
+     "total_basis": null,
+     "url": "https://bekaaaudio.example/p/h08",
+     "variant": "Apple AirPods Pro 2 USB-C Earbuds"
+    },
+    "read_at": "2026-12-04T14:28:08Z",
+    "recheck": {
+     "at": "2026-12-04T14:28:08Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"\", \"airpods pro 2 usb-c\", [], []]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:27:08+00:00",
+       "read": "https://sahelmobile.example/p/h10",
+       "sha256": "7a8f5373f0f510b52415880e0d62236ab9c44cb85a624cf4de348302e1594432",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/h10"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Ta7et $200"
+     ],
+     "identity": "exact",
+     "identity_reason": "AirPods Pro 2, USB-C",
+     "in_stock": false,
+     "outside_directory": false,
+     "price": "189.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple AirPods Pro 2 USB-C",
+       "requirement": "AirPods Pro 2 USB-C",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Brand new.",
+       "requirement": "Jdid",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7et $200",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "unavailable",
+     "title": "Apple AirPods Pro 2 USB-C",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/h10",
+     "variant": "Apple AirPods Pro 2 USB-C"
+    },
+    "read_at": "2026-12-04T14:27:23Z",
+    "state": "unavailable"
+   },
+   "o3": {
+    "need": "[\"\", \"airpods pro 2 usb-c\", [], []]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: Ta7et $200"
+     ],
+     "evidence": [
+      {
+       "obs": "P3",
+       "observed_at": "2026-12-04T14:27:08+00:00",
+       "read": "https://cedartech.example/p/h09",
+       "sha256": "1cdc326307d0d0012c406364f4f54415f1de945cc90061e900fb6273e9377d0f",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/h09"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "AirPods Pro 2, USB-C",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "209.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "Apple AirPods Pro 2 with USB-C",
+       "requirement": "AirPods Pro 2 USB-C",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "Brand new.",
+       "requirement": "Jdid",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7et $200",
+       "status": "unmet"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "rejected",
+     "title": "Apple AirPods Pro 2 with USB-C",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/h09",
+     "variant": "Apple AirPods Pro 2 with USB-C"
+    },
+    "read_at": "2026-12-04T14:27:23Z",
+    "state": "unchecked"
+   }
+  }
+ },
+ "pass": false
+}

@@ -2,6 +2,9 @@
 
 Written on 3 Dec 2026, before any run. Run 1 was cut off and is incomplete: see the amendment below.
 
+**Result (4 Dec 2026):** [run 2](run-2/README.md), on the final version: 25 of 25 finished, 24 of 25 passed. That is a
+fail by the fixed rules, because of one rule-1 mark (G23) that a person read as a checker mistake. USD 1.56 was spent.
+
 A cheap model plays a buyer with a hidden goal and chats with Scout through the real conversation API. The shops are
 synthetic and exist only in the runner's process: no retailer request, no catalogue database. Code checks every turn.
 Ahmad, who writes Scout, doesn't see or grade these goals before the run; the goals are in the PR, so this depends on

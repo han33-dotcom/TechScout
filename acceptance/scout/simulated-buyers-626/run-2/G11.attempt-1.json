@@ -1,0 +1,707 @@
+{
+ "id": "G11",
+ "language": "en",
+ "category": "tablet",
+ "behaviours": [
+  "vague first request",
+  "rejects an offer"
+ ],
+ "status": "done",
+ "spend_usd": "0.0624539",
+ "spend_upper_usd": "0.0624539",
+ "buyer_usd": "0.0001461",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "a tablet for my kid"
+   },
+   "seconds": 6.2,
+   "error": null,
+   "plan": "ask",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:08:06Z",
+     "changes": [
+      {
+       "after": "tablet",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "Product: Tablet",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.2",
+       "item": "for a child",
+       "op": "add",
+       "source": null,
+       "text": "Use: for a child",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Tablet · New only · for a child",
+     "kind": "question",
+     "lang": "en",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "What's the most you want to spend, in dollars?",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": {
+     "change": null,
+     "id": "q1",
+     "kind": "budget",
+     "previous": null,
+     "turn": 1
+    }
+   },
+   "spend_total_usd": "0.9500000"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "250 dollars maximum"
+   },
+   "seconds": 26.1,
+   "error": null,
+   "plan": "await_background",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:08:32Z",
+     "changes": [
+      {
+       "after": "250",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u2.1",
+       "op": "set",
+       "text": "Max $250",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Tablet · Max $250 · New only · for a child",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Here is what I found. I checked each one at 16:08.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best",
+      "o3": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "250",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": "250",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0392923"
+  },
+  {
+   "turn": 3,
+   "kind": "line",
+   "sent": {
+    "text": "Not the first one, show me what else there is"
+   },
+   "seconds": 28.7,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:09:01Z",
+     "changes": [
+      {
+       "field": "rejected",
+       "id": "u3.1",
+       "item": {
+        "offer": "o1",
+        "scope": "listing"
+       },
+       "op": "add",
+       "source": null,
+       "text": "Not 1. Lenovo Tab M11 11 inch 128GB Tablet",
+       "undo": {
+        "change": "u3.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Tablet · Max $250 · New only · for a child · Not 1. Lenovo Tab M11 11 inch 128GB Tablet",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140838-1cd727",
+     "text": "I’d go with the Xiaomi Redmi Pad SE for your child: it’s the lower-priced of the two remaining options and has more storage for apps and offline videos. The Samsung Galaxy Tab A9+ is also under budget. Both shops list them as brand new and in stock online. I’d add a sturdy case and set up parental controls before handing it over. Prices are listed prices before delivery and VAT.",
+     "tiers": {
+      "o2": "best",
+      "o3": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "250",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "t06",
+      "said": "Not the first one, show me what else there is"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2",
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": "250",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0601527"
+  },
+  {
+   "turn": 4,
+   "kind": "choose",
+   "sent": {
+    "text": "I'll take number 3"
+   },
+   "seconds": 5.2,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:09:12Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "the shop states it is new (\"NewCondition\")",
+       "stock": "the shop shows it in stock"
+      },
+      "in_stock": true,
+      "number": 3,
+      "offer": "o3",
+      "price": "219.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:09:12Z",
+      "shop": "Jabal Computers",
+      "title": "Samsung Galaxy Tab A9+ 11 inch 64GB Tablet",
+      "url": "https://jabalcomputers.example/p/t04"
+     },
+     "changes": [],
+     "got_it": "Got it: Tablet · Max $250 · New only · for a child · Not 1. Lenovo Tab M11 11 inch 128GB Tablet",
+     "kind": "answer",
+     "lang": "en",
+     "offers": [
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Good choice. I re-checked it at 16:09: USD 219, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+     "tiers": {
+      "o3": "best"
+     },
+     "turn": 4
+    }
+   ],
+   "limits": {
+    "max_usd": "250",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "t06",
+      "said": "Not the first one, show me what else there is"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": "250",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0624539"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "ba733aea217ae6879944187ef1a614bb",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "t04",
+   "t05"
+  ],
+  "on_screen": [
+   "t04"
+  ],
+  "chosen": "t04",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 4,
+ "typed": 4,
+ "taps": 0,
+ "seconds": 72.4,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:08:00Z",
+    "role": "buyer",
+    "text": "a tablet for my kid",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:08:06Z",
+    "changes": [
+     {
+      "after": "tablet",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Product: Tablet",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.2",
+      "item": "for a child",
+      "op": "add",
+      "source": null,
+      "text": "Use: for a child",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Tablet · New only · for a child",
+    "kind": "question",
+    "lang": "en",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "What's the most you want to spend, in dollars?",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:08:06Z",
+    "role": "buyer",
+    "text": "250 dollars maximum",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:08:32Z",
+    "changes": [
+     {
+      "after": "250",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u2.1",
+      "op": "set",
+      "text": "Max $250",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Tablet · Max $250 · New only · for a child",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Here is what I found. I checked each one at 16:08.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best",
+     "o3": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:08:32Z",
+    "role": "buyer",
+    "text": "Not the first one, show me what else there is",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:09:01Z",
+    "changes": [
+     {
+      "field": "rejected",
+      "id": "u3.1",
+      "item": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "op": "add",
+      "source": null,
+      "text": "Not 1. Lenovo Tab M11 11 inch 128GB Tablet",
+      "undo": {
+       "change": "u3.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Tablet · Max $250 · New only · for a child · Not 1. Lenovo Tab M11 11 inch 128GB Tablet",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140838-1cd727",
+    "text": "I’d go with the Xiaomi Redmi Pad SE for your child: it’s the lower-priced of the two remaining options and has more storage for apps and offline videos. The Samsung Galaxy Tab A9+ is also under budget. Both shops list them as brand new and in stock online. I’d add a sturdy case and set up parental controls before handing it over. Prices are listed prices before delivery and VAT.",
+    "tiers": {
+     "o2": "best",
+     "o3": "best"
+    },
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:09:07Z",
+    "role": "buyer",
+    "text": "I'll take number 3",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-04T14:09:12Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "the shop states it is new (\"NewCondition\")",
+      "stock": "the shop shows it in stock"
+     },
+     "in_stock": true,
+     "number": 3,
+     "offer": "o3",
+     "price": "219.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:09:12Z",
+     "shop": "Jabal Computers",
+     "title": "Samsung Galaxy Tab A9+ 11 inch 64GB Tablet",
+     "url": "https://jabalcomputers.example/p/t04"
+    },
+    "changes": [],
+    "got_it": "Got it: Tablet · Max $250 · New only · for a child · Not 1. Lenovo Tab M11 11 inch 128GB Tablet",
+    "kind": "answer",
+    "lang": "en",
+    "offers": [
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Good choice. I re-checked it at 16:09: USD 219, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+    "tiers": {
+     "o3": "best"
+    },
+    "turn": 4
+   }
+  ],
+  "offers": {
+   "o1": {
+    "background": true,
+    "need": "[\"tablet\", \"\", [\"for a child\"], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:08:32+00:00",
+       "read": "https://jabalcomputers.example/p/t06",
+       "sha256": "77f2f9c7d93d9626c2f88482e526246acff8bee7e070ae05f63aaaf65fa10402",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/t06"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "179.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Lenovo Tab M11 11 inch 128GB Tablet",
+       "requirement": "Tablet",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Lenovo Tab M11 11 inch 128GB Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/t06",
+     "variant": "Lenovo Tab M11 11 inch 128GB Tablet"
+    },
+    "read_at": "2026-12-04T14:08:32Z",
+    "recheck": {
+     "at": "2026-12-04T14:08:32Z",
+     "outcome": "current"
+    },
+    "state": "rejected"
+   },
+   "o2": {
+    "background": true,
+    "need": "[\"tablet\", \"\", [\"for a child\"], []]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:08:47+00:00",
+       "read": "https://sahelmobile.example/p/t05",
+       "sha256": "240271446622b0b4f3a58df4b4fb686e281c559200d2d24cadaa6890a52b2d0d",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/t05"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "The 128GB of storage gives a child more room for apps and offline videos.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "189.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Xiaomi Redmi Pad SE 11 inch 128GB Tablet",
+       "requirement": "Tablet",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $250",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "best",
+     "title": "Xiaomi Redmi Pad SE 11 inch 128GB Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/t05",
+     "variant": "Xiaomi Redmi Pad SE 11 inch 128GB Tablet"
+    },
+    "read_at": "2026-12-04T14:09:01Z",
+    "state": "current"
+   },
+   "o3": {
+    "background": true,
+    "need": "[\"tablet\", \"\", [\"for a child\"], []]",
+    "number": 3,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:09:12+00:00",
+       "read": "https://jabalcomputers.example/p/t04",
+       "sha256": "ad3ab392306597032014fd73cd361ddcb1e97f3fa61985bf73c6f42137747416",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/t04"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "219.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Samsung Galaxy Tab A9+ 11 inch 64GB Tablet",
+       "requirement": "Tablet",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $250",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Samsung Galaxy Tab A9+ 11 inch 64GB Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/t04",
+     "variant": "Samsung Galaxy Tab A9+ 11 inch 64GB Tablet"
+    },
+    "read_at": "2026-12-04T14:09:12Z",
+    "recheck": {
+     "at": "2026-12-04T14:09:12Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

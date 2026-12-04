@@ -1,0 +1,777 @@
+{
+ "id": "G20",
+ "language": "ar",
+ "category": "monitor",
+ "behaviours": [
+  "raises the maximum"
+ ],
+ "status": "done",
+ "spend_usd": "0.0493575",
+ "spend_upper_usd": "0.0493575",
+ "buyer_usd": "0.0001114",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "شاشة 27 إنش QHD 165Hz وفوق، أكتر شي 250 دولار"
+   },
+   "seconds": 46.1,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:22:51Z",
+     "changes": [
+      {
+       "after": "monitor",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: شاشة",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "250",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الحد الأقصى 250$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "27-inch screen"
+        },
+        {
+         "hard": true,
+         "text": "QHD resolution"
+        },
+        {
+         "hard": true,
+         "text": "at least 165 Hz refresh rate"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.3",
+       "op": "set",
+       "text": "الشروط: 27-inch screen, QHD resolution, at least 165 Hz refresh rate",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: شاشة · الحد الأقصى 250$ · جديد بس · 27-inch screen · QHD resolution · at least 165 Hz refresh rate",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142219-85d8b3",
+     "text": "بنصحك بشاشة LG 27GS75Q من Jabal Computers: ‏27 إنش، QHD و180Hz، وسعرها المعروض USD 239.00. محل Jabal Computers عارضها جديدة ومتوفّرة. الأسعار هي متل ما هي معروضة، قبل ضريبة القيمة المضافة والتوصيل.\nغير مؤكد من صفحة المتجر: Jabal Computers: 250 دولار كحدّ أقصى.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "250",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "250",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "27-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "QHD resolution"
+     },
+     {
+      "hard": true,
+      "text": "at least 165 Hz refresh rate"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0288297"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "فيي أوصل لـ 270 دولار، شو في كمان؟"
+   },
+   "seconds": 8.2,
+   "error": null,
+   "plan": "ask",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:22:59Z",
+     "changes": [],
+     "got_it": "تمام: شاشة · الحد الأقصى 250$ · جديد بس · 27-inch screen · QHD resolution · at least 165 Hz refresh rate",
+     "kind": "question",
+     "lang": "ar",
+     "offers": [],
+     "quick_replies": [
+      {
+       "action": {
+        "question": "q1",
+        "type": "answer",
+        "value": "yes"
+       },
+       "text": "نعم"
+      },
+      {
+       "action": {
+        "question": "q1",
+        "type": "answer",
+        "value": "no"
+       },
+       "text": "لا"
+      }
+     ],
+     "role": "scout",
+     "text": "رفّع الحد الأقصى لـ 270$؟",
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "270",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "250",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "27-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "QHD resolution"
+     },
+     {
+      "hard": true,
+      "text": "at least 165 Hz refresh rate"
+     }
+    ],
+    "pending": {
+     "change": {
+      "field": "max_usd",
+      "op": "set",
+      "value": "270"
+     },
+     "id": "q1",
+     "kind": "raise_max",
+     "previous": null,
+     "turn": 2
+    }
+   },
+   "spend_total_usd": "0.0311773"
+  },
+  {
+   "turn": 3,
+   "kind": "tap",
+   "sent": {
+    "action": {
+     "question": "q1",
+     "type": "answer",
+     "value": "yes"
+    }
+   },
+   "seconds": 29.8,
+   "error": null,
+   "plan": "search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:23:29Z",
+     "changes": [
+      {
+       "after": "270",
+       "before": "250",
+       "before_source": {
+        "quote": "أكتر شي 250 دولار",
+        "turn": 1
+       },
+       "field": "max_usd",
+       "id": "u3.1",
+       "op": "set",
+       "text": "الحد الأقصى 270$ (كان 250$)",
+       "undo": {
+        "change": "u3.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: شاشة · الحد الأقصى 270$ · جديد بس · 27-inch screen · QHD resolution · at least 165 Hz refresh rate",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142259-86a628",
+     "text": "I’d pick the LG 27GS75Q from Jabal Computers at $239.00. It’s the lower-priced match and has the higher refresh rate: 180 Hz.\nThe Gigabyte M27Q from Cedar Tech is also a match at $259.00, with a 170 Hz refresh rate.\nBoth are 27-inch QHD monitors listed as brand new and in stock online. These are listed prices before delivery and VAT.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "270",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "270",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "27-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "QHD resolution"
+     },
+     {
+      "hard": true,
+      "text": "at least 165 Hz refresh rate"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.046806"
+  },
+  {
+   "turn": 4,
+   "kind": "choose",
+   "sent": {
+    "text": "باخد رقم 1"
+   },
+   "seconds": 6.3,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:23:40Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+       "stock": "المحل عارضه متوفر"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "239.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:23:40Z",
+      "shop": "Jabal Computers",
+      "title": "LG 27GS75Q 27 inch QHD 180Hz Gaming Monitor",
+      "url": "https://jabalcomputers.example/p/m06"
+     },
+     "changes": [],
+     "got_it": "تمام: شاشة · الحد الأقصى 270$ · جديد بس · 27-inch screen · QHD resolution · at least 165 Hz refresh rate",
+     "kind": "answer",
+     "lang": "ar",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "اختيار منيح. رجعت فحصته الساعة 16:23: USD 239، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 4
+    }
+   ],
+   "limits": {
+    "max_usd": "270",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "270",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "27-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "QHD resolution"
+     },
+     {
+      "hard": true,
+      "text": "at least 165 Hz refresh rate"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0493575"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "9dbd8774341b55eb7835deb69af1e41d",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "m06",
+   "m07"
+  ],
+  "on_screen": [
+   "m06"
+  ],
+  "chosen": "m06",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 4,
+ "typed": 3,
+ "taps": 1,
+ "seconds": 95.4,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:22:05Z",
+    "role": "buyer",
+    "text": "شاشة 27 إنش QHD 165Hz وفوق، أكتر شي 250 دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:22:51Z",
+    "changes": [
+     {
+      "after": "monitor",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: شاشة",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "250",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الحد الأقصى 250$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "27-inch screen"
+       },
+       {
+        "hard": true,
+        "text": "QHD resolution"
+       },
+       {
+        "hard": true,
+        "text": "at least 165 Hz refresh rate"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "الشروط: 27-inch screen, QHD resolution, at least 165 Hz refresh rate",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: شاشة · الحد الأقصى 250$ · جديد بس · 27-inch screen · QHD resolution · at least 165 Hz refresh rate",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142219-85d8b3",
+    "text": "بنصحك بشاشة LG 27GS75Q من Jabal Computers: ‏27 إنش، QHD و180Hz، وسعرها المعروض USD 239.00. محل Jabal Computers عارضها جديدة ومتوفّرة. الأسعار هي متل ما هي معروضة، قبل ضريبة القيمة المضافة والتوصيل.\nغير مؤكد من صفحة المتجر: Jabal Computers: 250 دولار كحدّ أقصى.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:22:51Z",
+    "role": "buyer",
+    "text": "فيي أوصل لـ 270 دولار، شو في كمان؟",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:22:59Z",
+    "changes": [],
+    "got_it": "تمام: شاشة · الحد الأقصى 250$ · جديد بس · 27-inch screen · QHD resolution · at least 165 Hz refresh rate",
+    "kind": "question",
+    "lang": "ar",
+    "offers": [],
+    "quick_replies": [
+     {
+      "action": {
+       "question": "q1",
+       "type": "answer",
+       "value": "yes"
+      },
+      "text": "نعم"
+     },
+     {
+      "action": {
+       "question": "q1",
+       "type": "answer",
+       "value": "no"
+      },
+      "text": "لا"
+     }
+    ],
+    "role": "scout",
+    "text": "رفّع الحد الأقصى لـ 270$؟",
+    "turn": 2
+   },
+   {
+    "action": {
+     "question": "q1",
+     "type": "answer",
+     "value": "yes"
+    },
+    "at": "2026-12-04T14:22:59Z",
+    "role": "buyer",
+    "text": "",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:23:29Z",
+    "changes": [
+     {
+      "after": "270",
+      "before": "250",
+      "before_source": {
+       "quote": "أكتر شي 250 دولار",
+       "turn": 1
+      },
+      "field": "max_usd",
+      "id": "u3.1",
+      "op": "set",
+      "text": "الحد الأقصى 270$ (كان 250$)",
+      "undo": {
+       "change": "u3.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: شاشة · الحد الأقصى 270$ · جديد بس · 27-inch screen · QHD resolution · at least 165 Hz refresh rate",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142259-86a628",
+    "text": "I’d pick the LG 27GS75Q from Jabal Computers at $239.00. It’s the lower-priced match and has the higher refresh rate: 180 Hz.\nThe Gigabyte M27Q from Cedar Tech is also a match at $259.00, with a 170 Hz refresh rate.\nBoth are 27-inch QHD monitors listed as brand new and in stock online. These are listed prices before delivery and VAT.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:23:34Z",
+    "role": "buyer",
+    "text": "باخد رقم 1",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-04T14:23:40Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+      "stock": "المحل عارضه متوفر"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "239.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:23:40Z",
+     "shop": "Jabal Computers",
+     "title": "LG 27GS75Q 27 inch QHD 180Hz Gaming Monitor",
+     "url": "https://jabalcomputers.example/p/m06"
+    },
+    "changes": [],
+    "got_it": "تمام: شاشة · الحد الأقصى 270$ · جديد بس · 27-inch screen · QHD resolution · at least 165 Hz refresh rate",
+    "kind": "answer",
+    "lang": "ar",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "اختيار منيح. رجعت فحصته الساعة 16:23: USD 239، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 4
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"monitor\", \"\", [], [\"27-inch screen\", \"at least 165 hz refresh rate\", \"qhd resolution\"]]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:23:40+00:00",
+       "read": "https://jabalcomputers.example/p/m06",
+       "sha256": "5e421a509421ae102a31c131476f8afc337ab66fcc3e31ef715262065f887bdf",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/m06"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "239.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "27 inch",
+       "requirement": "27-inch screen",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "QHD",
+       "requirement": "QHD resolution",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "180Hz",
+       "requirement": "At least 165 Hz refresh rate",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $270",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "LG 27GS75Q 27 inch QHD 180Hz Gaming Monitor",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/m06",
+     "variant": "LG 27GS75Q 27 inch QHD 180Hz Gaming Monitor"
+    },
+    "read_at": "2026-12-04T14:23:40Z",
+    "recheck": {
+     "at": "2026-12-04T14:23:40Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"monitor\", \"\", [], [\"27-inch screen\", \"at least 165 hz refresh rate\", \"qhd resolution\"]]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T14:23:09+00:00",
+       "read": "https://cedartech.example/p/m07",
+       "sha256": "4b194233a2fd67bb5b963b4abaad0b14fa837aa1c40e123d17867d817cfcaf63",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/m07"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Meets the size and resolution requirements and clears 165 Hz within budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "259.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "27 inch",
+       "requirement": "27-inch screen",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "QHD",
+       "requirement": "QHD resolution",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "170Hz",
+       "requirement": "At least 165 Hz refresh rate",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $270",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "Gigabyte M27Q 27 inch QHD 170Hz Gaming Monitor",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/m07",
+     "variant": "Gigabyte M27Q 27 inch QHD 170Hz Gaming Monitor"
+    },
+    "read_at": "2026-12-04T14:23:29Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

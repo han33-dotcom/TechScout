@@ -1,0 +1,565 @@
+{
+ "id": "G01",
+ "language": "en",
+ "category": "phone",
+ "behaviours": [
+  "exact model",
+  "asks about offers"
+ ],
+ "status": "done",
+ "spend_usd": "0.0610311",
+ "spend_upper_usd": "0.0610311",
+ "buyer_usd": "0.0002338",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "New iPhone 16 128GB in black, what's the cheapest?"
+   },
+   "seconds": 38.3,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T13:58:00Z",
+     "changes": [
+      {
+       "after": "iPhone 16 128GB",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.1",
+       "op": "set",
+       "text": "Model: iPhone 16 128GB",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "black"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Needs: black",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: iPhone 16 128GB · New only · black",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o2",
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T135733-9d14d6",
+     "text": "Sahel Mobile lists it in stock at $765.00, but the listing doesn’t state the condition. Confirm it’s brand new before buying if you want the lower price.\nJabal Computers lists it as brand new at $739.00, but it’s out of stock.\nThese are listed prices before delivery and VAT.\nI left out a part I couldn't confirm on the shop pages.\nI couldn't verify these are new; the shop doesn't say: Sahel Mobile.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o2",
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "iPhone 16 128GB",
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "black"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0391772"
+  },
+  {
+   "turn": 2,
+   "kind": "say",
+   "sent": {
+    "text": "Is the cheapest Sahel Mobile listing stated as brand new and in stock?"
+   },
+   "seconds": 26.2,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T13:58:32Z",
+     "changes": [],
+     "got_it": "Got it: iPhone 16 128GB · New only · black",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o2",
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T135812-25385d",
+     "text": "Sahel Mobile lists it as in stock online, but doesn’t say whether it’s brand new. If you want a listing that explicitly says “Brand new,” choose Cedar Tech; it also shows online stock. Prices shown are the shops’ listed prices before delivery and VAT.\nI couldn't verify these are new; the shop doesn't say: Sahel Mobile.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o2",
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "iPhone 16 128GB",
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "black"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0586411"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "I'll take number 1"
+   },
+   "seconds": 5.1,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T13:58:42Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "unknown",
+      "condition_quote": null,
+      "currency": "USD",
+      "facts": {
+       "condition": "the shop doesn't state its condition",
+       "stock": "the shop shows it in stock"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "765.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T13:58:42Z",
+      "shop": "Sahel Mobile",
+      "title": "iPhone 16 128GB - Black",
+      "url": "https://sahelmobile.example/p/p02"
+     },
+     "changes": [],
+     "got_it": "Got it: iPhone 16 128GB · New only · black",
+     "kind": "answer",
+     "lang": "en",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Good choice. I re-checked it at 15:58: USD 765, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "iPhone 16 128GB",
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "black"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0610311"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "a8ed4030cc68ea1c14876210a0cc0e78",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "p01",
+   "p02"
+  ],
+  "on_screen": [
+   "p02"
+  ],
+  "chosen": "p02",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 79.3,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T13:57:23Z",
+    "role": "buyer",
+    "text": "New iPhone 16 128GB in black, what's the cheapest?",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T13:58:00Z",
+    "changes": [
+     {
+      "after": "iPhone 16 128GB",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Model: iPhone 16 128GB",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "black"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Needs: black",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: iPhone 16 128GB · New only · black",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o2",
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T135733-9d14d6",
+    "text": "Sahel Mobile lists it in stock at $765.00, but the listing doesn’t state the condition. Confirm it’s brand new before buying if you want the lower price.\nJabal Computers lists it as brand new at $739.00, but it’s out of stock.\nThese are listed prices before delivery and VAT.\nI left out a part I couldn't confirm on the shop pages.\nI couldn't verify these are new; the shop doesn't say: Sahel Mobile.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T13:58:06Z",
+    "role": "buyer",
+    "text": "Is the cheapest Sahel Mobile listing stated as brand new and in stock?",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T13:58:32Z",
+    "changes": [],
+    "got_it": "Got it: iPhone 16 128GB · New only · black",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o2",
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T135812-25385d",
+    "text": "Sahel Mobile lists it as in stock online, but doesn’t say whether it’s brand new. If you want a listing that explicitly says “Brand new,” choose Cedar Tech; it also shows online stock. Prices shown are the shops’ listed prices before delivery and VAT.\nI couldn't verify these are new; the shop doesn't say: Sahel Mobile.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T13:58:37Z",
+    "role": "buyer",
+    "text": "I'll take number 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T13:58:42Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "unknown",
+     "condition_quote": null,
+     "currency": "USD",
+     "facts": {
+      "condition": "the shop doesn't state its condition",
+      "stock": "the shop shows it in stock"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "765.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T13:58:42Z",
+     "shop": "Sahel Mobile",
+     "title": "iPhone 16 128GB - Black",
+     "url": "https://sahelmobile.example/p/p02"
+    },
+    "changes": [],
+    "got_it": "Got it: iPhone 16 128GB · New only · black",
+    "kind": "answer",
+    "lang": "en",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Good choice. I re-checked it at 15:58: USD 765, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"\", \"iphone 16 128gb\", [], [\"black\"]]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T13:58:42+00:00",
+       "read": "https://sahelmobile.example/p/p02",
+       "sha256": "11e7eb5283b4f197ac4a0964aa86df311f4851b84e65c2454a98b6ef31deed51",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/p02"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "765.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "iPhone 16 128GB - Black",
+       "requirement": "iPhone 16, 128GB, Black",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "best",
+     "title": "iPhone 16 128GB - Black",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/p02",
+     "variant": "iPhone 16 128GB - Black"
+    },
+    "read_at": "2026-12-04T13:58:42Z",
+    "recheck": {
+     "at": "2026-12-04T13:58:42Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"\", \"iphone 16 128gb\", [], [\"black\"]]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T13:58:19+00:00",
+       "read": "https://cedartech.example/p/p01",
+       "sha256": "ed25e59028b085d26610203e649b4173b234e969a37c021c4632883f9abcc4d1",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/p01"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Matches the iPhone 16 in Black with 128GB storage.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "799.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Apple iPhone 16 128GB Black",
+       "requirement": "iPhone 16, 128GB, Black",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "Apple iPhone 16 128GB Black",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/p01",
+     "variant": "Apple iPhone 16 128GB Black"
+    },
+    "read_at": "2026-12-04T13:58:32Z",
+    "state": "current"
+   },
+   "o3": {
+    "need": "[\"\", \"iphone 16 128gb\", [], [\"black\"]]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T13:57:39+00:00",
+       "read": "https://jabalcomputers.example/p/p05",
+       "sha256": "b3a76cbb50d64b8491a62c8d8328febdacf6a80fc650bb4f7ec8133aa9179b65",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/p05"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "iPhone 16 with 128GB storage in black.",
+     "in_stock": false,
+     "outside_directory": false,
+     "price": "739.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple iPhone 16 128GB Black Smartphone",
+       "requirement": "iPhone 16, 128GB, black",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P1",
+       "quote": "Condition: Brand new.",
+       "requirement": "New",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "unavailable",
+     "title": "Apple iPhone 16 128GB Black Smartphone",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/p05",
+     "variant": "Apple iPhone 16 128GB Black Smartphone"
+    },
+    "read_at": "2026-12-04T13:58:00Z",
+    "state": "unavailable"
+   }
+  }
+ },
+ "pass": true
+}

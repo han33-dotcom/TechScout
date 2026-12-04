@@ -1,0 +1,263 @@
+{
+ "id": "G10",
+ "language": "ar",
+ "category": "laptop",
+ "behaviours": [
+  "nothing fits"
+ ],
+ "status": "done",
+ "spend_usd": "0.0428623",
+ "spend_upper_usd": "0.0428623",
+ "buyer_usd": "0.0000676",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "بدي ماك بوك اير M3 16GB جديد، أكتر شي 900 دولار"
+   },
+   "seconds": 32.6,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:07:56Z",
+     "changes": [
+      {
+       "after": "laptop",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: لابتوب",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "ماك بوك اير M3 16GB",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الموديل: ماك بوك اير M3 16GB",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "900",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.3",
+       "op": "set",
+       "text": "الحد الأقصى 900$",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "excluded": [
+      {
+       "offer": "o1",
+       "why": "over_max"
+      }
+     ],
+     "got_it": "تمام: ماك بوك اير M3 16GB · الحد الأقصى 900$ · جديد بس",
+     "kind": "answer",
+     "lang": "ar",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140731-613a30",
+     "text": "فتّشت عند ٤ محلات وما لقيت MacBook Air M3 بذاكرة 16GB جديد ضمن سقف الـ900 دولار. النسخة الوحيدة المطابقة اللي لقيتها متوفّرة أونلاين عند Cedar Tech: ‏13 إنش، 512GB، وجديدة بحسب وصف المحل، بس سعرها $1149.00، فوق ميزانيتك. السعر المعلن قبل التوصيل والضريبة على القيمة المضافة.\nحذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "900",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": "ماك بوك اير M3 16GB",
+    "max_usd": "900",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0427947"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "1417ce9e15caaabb54014580e24a189b",
+ "end": {
+  "reached": true,
+  "kind": "correct nothing found",
+  "fits": [],
+  "on_screen": [],
+  "chosen": null,
+  "chosen_suitable": null,
+  "confirmed": false
+ },
+ "inputs": 1,
+ "typed": 1,
+ "taps": 0,
+ "seconds": 36.9,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:07:23Z",
+    "role": "buyer",
+    "text": "بدي ماك بوك اير M3 16GB جديد، أكتر شي 900 دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:07:56Z",
+    "changes": [
+     {
+      "after": "laptop",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: لابتوب",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "ماك بوك اير M3 16GB",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الموديل: ماك بوك اير M3 16GB",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "900",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.3",
+      "op": "set",
+      "text": "الحد الأقصى 900$",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "excluded": [
+     {
+      "offer": "o1",
+      "why": "over_max"
+     }
+    ],
+    "got_it": "تمام: ماك بوك اير M3 16GB · الحد الأقصى 900$ · جديد بس",
+    "kind": "answer",
+    "lang": "ar",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140731-613a30",
+    "text": "فتّشت عند ٤ محلات وما لقيت MacBook Air M3 بذاكرة 16GB جديد ضمن سقف الـ900 دولار. النسخة الوحيدة المطابقة اللي لقيتها متوفّرة أونلاين عند Cedar Tech: ‏13 إنش، 512GB، وجديدة بحسب وصف المحل، بس سعرها $1149.00، فوق ميزانيتك. السعر المعلن قبل التوصيل والضريبة على القيمة المضافة.\nحذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.",
+    "turn": 1
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"laptop\", \"ماك بوك اير m3 16gb\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: السعر 900 دولار أو أقل"
+     ],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:07:37+00:00",
+       "read": "https://cedartech.example/p/l07",
+       "sha256": "aee865800c590aa6749b0707daeb76b0354ff0a7e81c6b764ff3319bbcbc9190",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/l07"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "نفس الموديل بمعالج M3 وذاكرة 16GB؛ حجم الشاشة وسعة التخزين مش محدّدين بالطلب.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "1149.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple MacBook Air 13 inch M3 Laptop 16GB RAM 512GB SSD",
+       "requirement": "MacBook Air M3 بذاكرة 16GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Condition: Brand new.",
+       "requirement": "جديد",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "السعر 900 دولار أو أقل",
+       "status": "unmet"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "rejected",
+     "title": "Apple MacBook Air 13 inch M3 Laptop 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/l07",
+     "variant": "Apple MacBook Air 13 inch M3 Laptop 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:07:56Z",
+    "state": "unchecked"
+   }
+  }
+ },
+ "pass": true
+}
