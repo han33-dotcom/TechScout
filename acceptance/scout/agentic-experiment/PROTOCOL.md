@@ -142,3 +142,24 @@ withdrawn and the three arms above stand unchanged.
 - **Stage 2's rule** is still about the `agentic` arm, compared now with `scout`, `scout_restructure` and
   `claude_strongest`. The control is reported beside them. Any stage 2 test would correct over every comparison it
   makes, and would be recorded by an amendment before stage 2 items are written.
+
+## Amendment 3 (4 Dec 2026, decided by Hasan, before any run): a quick direction check first
+
+To choose a design direction tonight, a quick check runs before stage 1. Stage 1 above is unchanged and runs after.
+
+- **Items:** the #610 "same four", drawn with seed 610 before any #610 run: singles S07, S08, S15, S19 and cards
+  C06, C09, C10, C14, from the #610 sealed file (SHA-256 `bbec3d8b…2642`). The new 15 items stay unseen for stage 1.
+- **Arms:** `agentic` (`3609862`), `scout` (`app/` at `b1801f2`) and `scout_restructure` (`app/` at `1a898c0`,
+  `TECHSCOUT_SCOUT_COMPOSE=on`). Each runs once, as in stage 1, side by side.
+- **Baseline:** the #614 grades of Scout `437c4ba`, the control, ChatGPT and Claude on the same items, as they stand.
+- **Grading:** the 24 new transcripts in one blind pool with the #614 graders, rubric, client and both ways of
+  counting. The #614 grades are not re-graded.
+- **What it is:**
+  - a guide for choosing a direction, never a claim;
+  - all three new designs were made after the #610 failures were read (the experiment from this session's analysis,
+    `b1801f2` from #689, `1a898c0` after the #610 grades), so these items favour each of them;
+  - the baseline ran one to two days earlier.
+
+  The report states all of this.
+- **Money:** at most USD 5 for the quick check. Stage 1 keeps its USD 20 cap. The whole experiment may reach USD 27
+  (Hasan, 4 Dec), development included.
