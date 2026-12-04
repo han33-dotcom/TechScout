@@ -140,6 +140,8 @@ Both arms ran on 4 Dec 2026 at the same time and every one of the 80 replies was
 | LebTech | not good | 8 of 40 (10% to 35%) | 6 of 35 (8% to 33%) | 6 of 35 (8% to 33%) |
 | LebTech | good | 7 of 40 (9% to 32%) | 6 of 35 (8% to 33%) | 6 of 35 (8% to 33%) |
 
+LebTech's PASS is one lower when unverified picks count as good because of Q03: LebTech's honest "not found" passes only if neither arm showed a good pick (Amendment 2), and Scout's unverified Q03 pick counts as good in that view, so LebTech's Q03 becomes PARTIAL there.
+
 Exact two-sided McNemar on PASS: unverified picks as not good, Scout only 6, LebTech only 4, **p = 0.754**; as good,
 Scout only 22, LebTech only 2, **p = 0.0000359**. The fixed claim rule needs p below 0.05 **both ways**, so **this check
 can't call either arm better on PASS.** The two ways differ because of Scout's unverified links (below): if Scout's
