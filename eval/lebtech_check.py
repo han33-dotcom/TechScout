@@ -8,12 +8,17 @@ removes LebTech's name from what graders see. Nothing else about reading links o
     python -m eval.lebtech_check estimate
     python -m eval.lebtech_check grade    --max-usd 1.5 --already-usd X [--live]
     python -m eval.lebtech_check tables                                # the comparison, from grades.json
+    python -m eval.lebtech_check scout --out DIR --inference FILE --catalog-run RUN --already-usd X [--live]
+    python -m eval.lebtech_check scout-export --out DIR
 
 Transcripts are ``lebtech/Qnn.json`` and ``scout/Qnn.json`` (#612's transcript format, item ``Snn``).
 """
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal
+import gzip
+import hashlib
 from collections import Counter
 import json
 from pathlib import Path
@@ -152,14 +157,92 @@ def tables(rows: list[dict], items: dict[str, dict]) -> str:
     return '\n'.join(out) + '\n'
 
 
+# ---------------------------------------------------------------- Scout's arm ----------------------
+
+SCOUT_USD = Decimal('2')          # Scout's cap for this check
+GRADERS_USD = Decimal('1.5')      # this check's graders, set aside
+WORKING_STOP_USD = Decimal('60')  # the shared working stop (#610, Amendment 7)
+# #613's runner asks for a whole conversation's allowance (USD 2.50) free before an item and before each message.
+# Here that check asks for USD 0.30 instead (EST's high for one single); the runner's meter, which holds every model
+# call's worst case before it is sent and refuses what would pass the ceiling, stays the hard cap at SCOUT_USD.
+START_CHECK_USD = Decimal('0.30')
+
+
+def requests_file(path: Path) -> Path:
+    """The 10 questions as the runner reads them: only what the buyer says."""
+    doc = json.loads(ITEMS.read_text(encoding='utf-8'))
+    rows = [{k: r[k] for k in ('id', 'language', 'text', 'kind', 'category', 'expect')} for r in doc['singles']]
+    path.write_text(json.dumps(dict(singles=rows, cards=[]), ensure_ascii=False, indent=1) + '\n', encoding='utf-8',
+                    newline='\n')
+    return path
+
+
+def run_scout(out: Path, *, inference: Path, catalog_run: str, already: Decimal, live: bool) -> int:
+    """Scout on the 10, one search each, through #613's runner: the same code, settings, route and limits."""
+    from eval import scout_runs_613 as sr
+    stop = already + GRADERS_USD + SCOUT_USD
+    if stop > WORKING_STOP_USD:
+        raise SystemExit(f'USD {already} booked leaves less than USD {GRADERS_USD + SCOUT_USD} under the USD '
+                         f'{WORKING_STOP_USD} working stop')
+    sr.BUYER_JOB_USD = START_CHECK_USD - sr.Decimal('1.50')    # see START_CHECK_USD
+    out = Path(out).resolve()
+    req = requests_file(out.parent / f'{out.name}-requests.json')
+    sha = hashlib.sha256(req.read_bytes()).hexdigest()
+    argv = ['run', '--requests', str(req), '--sha256', sha, '--inference', str(inference), '--catalog-run', catalog_run,
+            '--out', str(out), '--stop-usd', str(stop), '--already-usd', str(already), '--graders-usd', str(GRADERS_USD),
+            '--trial', '--no-control', '--no-repeats', '--no-conversation'] + (['--live'] if live else [])
+    print(f'Scout: ceiling USD {SCOUT_USD} (stop {stop} = booked {already} + graders {GRADERS_USD} + Scout {SCOUT_USD})')
+    return sr.main(argv)
+
+
+def export_scout(out: Path) -> int:
+    """Scout's records as transcripts in ``scout/Qnn.json``, and the runner's link reads added to ``evidence``."""
+    from eval import scout_runs_613 as sr
+    store = sr.Store(Path(out).resolve())
+    n = 0
+    for rec in store.all():
+        if rec['arm'] != 'scout' or not rec['done']:
+            continue
+        t = sr.transcript(rec)
+        problems = gl.validate(t)
+        if problems:
+            raise SystemExit(f'{gl.name_of(t)}: {problems}')
+        path = HERE / 'scout' / f'Q{t["item"][1:]}.json'
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(t, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+        n += 1
+    # The runner's reader is the same reader (eval/grade_links.py); its reads join this check's evidence once each.
+    src, have = Path(out).resolve() / 'evidence', gl.Evidence(EVIDENCE)
+    seen = {(r['url'], r['read_at']) for r in have.rows}
+    added = 0
+    if (src / 'index.jsonl').exists():
+        for line in (src / 'index.jsonl').read_text(encoding='utf-8').splitlines():
+            row = json.loads(line)
+            if (row['url'], row['read_at']) in seen:
+                continue
+            body = gzip.decompress((src / row['file']).read_bytes()) if row.get('file') else None
+            have.add({k: v for k, v in row.items() if k != 'file'}, body)
+            added += 1
+    print(f'{n} Scout transcripts written; {added} link reads added to the evidence')
+    return 0
+
+
 def main(argv=None) -> int:
     install()
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('command', choices=('check', 'read', 'estimate', 'grade', 'tables'))
+    ap.add_argument('command', choices=('check', 'read', 'estimate', 'grade', 'tables', 'scout', 'scout-export'))
     ap.add_argument('--live', action='store_true')
     ap.add_argument('--max-usd')
     ap.add_argument('--already-usd')
+    ap.add_argument('--out', type=Path, help="Scout's run folder, outside the repository")
+    ap.add_argument('--inference', type=Path)
+    ap.add_argument('--catalog-run')
     args = ap.parse_args(argv)
+    if args.command == 'scout':
+        return run_scout(args.out, inference=args.inference, catalog_run=args.catalog_run,
+                         already=Decimal(args.already_usd), live=args.live)
+    if args.command == 'scout-export':
+        return export_scout(args.out)
     if args.command == 'check':
         items = load_items()
         ts = load()
