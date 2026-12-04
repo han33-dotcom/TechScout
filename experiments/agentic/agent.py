@@ -44,10 +44,14 @@ How to work
 - In the list, "needs" holds only concrete product requirements the buyer stated (a spec, size, feature or colour).
   What the product is for goes in "use"; the product itself goes in "subject" or "exact_model"; never Lebanon or the
   seller.
-- Find candidates in this order: search_catalogue (reviewed Lebanese shops), then the LebTech tools (160+ Lebanese
-  shops, prices re-checked nightly), then web_search as a last resort (at most 2 per turn).
+- Find candidates by the kind of request. One exact model: find it with search_lebtech, then get_product_prices
+  lists every Lebanese shop that has it, cheapest first, with each shop's own link; add search_catalogue. Needs and a
+  budget: search_catalogue and cheapest_in_category. web_search is a last resort (at most 2 per turn).
 - Search results are leads, not facts. Before you claim a price, stock, condition or spec, open the shop's own product
-  page with open_page in this turn. Comparison sites (LebTech and others) are not shop pages.
+  page in this turn; open several at once with open_pages. If a shop's page won't open, try the same product at
+  another shop. Comparison sites (LebTech and others) are not shop pages.
+- "offers_shown" lists every offer shown so far, numbered as the buyer saw it in each reply. Use it for "the second
+  one", "the cheapest", "the first one you showed" and the like; "cards_on_screen" is the latest reply's.
 - You may call several tools at once. You have about 90 seconds; when told time is up, answer with what you verified.
 
 Rules
@@ -59,15 +63,19 @@ Rules
   (price, weight, battery, screen, storage) come only from a page you opened in this turn.
 - Never invent a price. Prices are compared as the shops list them; say nothing about VAT, and don't quote delivery
   fees (if asked, say you compare listed prices and the buyer checks delivery on the shop's site).
-- If nothing fits, say so plainly and show the nearest options as alternatives only if they are clearly labelled
-  (for example over budget, another model) in the message, not as picks.
+- If nothing fits, say so plainly and put the nearest checked offers under "alternatives" with why they don't fit.
+- Say "cheapest" (or "lowest price") only of the lowest price among the offers you checked, and say it is the
+  cheapest you checked.
 - Answer in the buyer's language (English, Arabic, or Lebanese Arabic in Latin letters), short and direct.
 
 Your answer: call final_answer.
 - message: your reply text. Don't repeat the offer lines; code adds them with their facts and links.
-- picks: up to 3 products you recommend as meeting the request, best first, each from a page you opened in this turn,
-  with price and currency as the page states them, stock (in_stock or not_stated), condition (new, used, refurbished,
-  open_box or not_stated), and quotes copied exactly from the page for the price and for each claim you make.
+- picks: the products you recommend as meeting the request, best first: 2 or 3 when several fit, so the buyer can
+  choose; 1 when only one does. Each from a page you opened in this turn, with price and currency as the page states
+  them, stock (in_stock or not_stated), condition (new, used, refurbished, open_box or not_stated), and quotes copied
+  exactly from the page for the price and for each claim you make.
+- alternatives: checked offers that don't fully fit (why: over_budget, other_model, condition_unknown or other), in
+  the same form as picks. They are shown labelled, never as recommendations.
 - unverified: products you found but whose page did not open; they are shown without facts.
 - question: one short question, or null.
 Code checks every pick against its page and tells you what to fix."""
@@ -101,7 +109,10 @@ FUNCTIONS = [
          parameters=dict(type='object', properties=dict(query=dict(type='string')), required=['query'])),
     dict(name='open_page', description="Open a shop's product page now. Returns its facts and text; quotes must come "
          'from here.', parameters=dict(type='object', properties=dict(url=dict(type='string')), required=['url'])),
-    dict(name='compare', description='The facts of offers on screen or opened in this turn, side by side.',
+    dict(name='open_pages', description="Open up to 6 shops' product pages at once; the same as open_page for each.",
+         parameters=dict(type='object', properties=dict(urls=dict(type='array', items=dict(type='string'),
+                                                                   maxItems=6)), required=['urls'])),
+    dict(name='compare', description='The facts of offers shown so far or opened in this turn, side by side.',
          parameters=dict(type='object', properties=dict(urls=dict(type='array', items=dict(type='string'))),
                          required=['urls'])),
     dict(name='final_answer', description='Your reply to the buyer. Code checks it before the buyer sees it.',
@@ -116,6 +127,15 @@ FUNCTIONS = [
                      claim=dict(type='string', enum=['price', 'stock', 'condition', 'spec']), text=dict(type='string')),
                      required=['claim', 'text']))),
                  required=['url', 'title', 'price', 'currency', 'stock', 'condition', 'quotes'])),
+             alternatives=dict(type='array', items=dict(type='object', properties=dict(
+                 why=dict(type='string', enum=list(verify.WHY)), url=dict(type='string'), title=dict(type='string'),
+                 price=dict(type='string'), currency=dict(type='string', enum=['USD', 'LBP']),
+                 stock=dict(type='string', enum=list(verify.STOCKS)),
+                 condition=dict(type='string', enum=list(verify.CONDITIONS)),
+                 quotes=dict(type='array', items=dict(type='object', properties=dict(
+                     claim=dict(type='string', enum=['price', 'stock', 'condition', 'spec']), text=dict(type='string')),
+                     required=['claim', 'text']))),
+                 required=['why', 'url', 'title', 'price', 'currency', 'stock', 'condition', 'quotes'])),
              unverified=dict(type='array', items=dict(type='object', properties=dict(
                  url=dict(type='string'), title=dict(type='string'), shop=dict(type='string')), required=['url'])),
              question=dict(type=['string', 'null'])), required=['message', 'picks'])),
@@ -157,7 +177,8 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
         state['language'] = detect(buyer)
     box = Box(state, buyer, deps, deps.tools_factory())
     context = dict(your_list={k: v for k, v in lst.items() if k not in ('sources', 'changes')},
-                   cards_on_screen=state.get('cards', []), time_utc=deps.now())
+                   offers_shown=state.get('shown', [])[-20:], cards_on_screen=state.get('cards', []),
+                   time_utc=deps.now())
     messages = [dict(role='system', content=PROMPT), *history,
                 dict(role='user', content=f"{buyer}\n\n[From code, not the buyer]\n{json.dumps(context, ensure_ascii=False)}")]
     calls = webs = 0
@@ -240,10 +261,15 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
                 line = listing.line(lst, state['language'], turn_no)
                 out.reply, out.links = verify.render(final, box.pages, state['language'], line, message_ok=message_ok)
                 out.status = 'ok'
-                state['cards'] = [dict(n=n, url=p['url'], title=p.get('title'), price=p['price'], currency=p['currency'],
-                                       shop=box.pages[verify.key(p['url'])].shop,
-                                       read_at=box.pages[verify.key(p['url'])].read_at)
-                                  for n, p in enumerate(final['picks'], 1)] or state.get('cards', [])
+                offers = [('pick', p) for p in final['picks']] + [('alternative', p) for p in final['alternatives']]
+                cards = [dict(turn=turn_no, n=n, kind=kind, why=p.get('why'), url=p['url'], title=p.get('title'),
+                              price=p['price'], currency=p['currency'], condition=p.get('condition'),
+                              shop=box.pages[verify.key(p['url'])].shop,
+                              read_at=box.pages[verify.key(p['url'])].read_at)
+                         for n, (kind, p) in enumerate(offers, 1)]
+                if cards:
+                    state['cards'] = cards
+                    state.setdefault('shown', []).extend(cards)
                 out.steps[-1]['dropped'] = len(failed) if problems else 0
                 return out
             results[c['id']] = dict(accepted=False, problems=problems,
@@ -281,6 +307,10 @@ class Box:
                 return self.deps.web(str(args.get('query') or ''), min(60.0, max(5.0, left - 10)))
             if name == 'open_page':
                 return self.open_page(str(args.get('url') or '')), Decimal(0)
+            if name == 'open_pages':
+                urls = [u for u in args.get('urls') or [] if isinstance(u, str)][:6]
+                with ThreadPoolExecutor(max_workers=6) as pool:
+                    return dict(pages=list(pool.map(self.open_page, urls))), Decimal(0)
             if name == 'compare':
                 return self.compare(args.get('urls') or []), Decimal(0)
         except StopRun:
@@ -335,7 +365,7 @@ class Box:
 
     def compare(self, urls: list) -> dict:
         rows = []
-        cards = {verify.key(c['url']): c for c in self.state.get('cards', [])}
+        cards = {verify.key(c['url']): c for c in self.state.get('shown', []) + self.state.get('cards', [])}
         for u in [x for x in urls if isinstance(x, str)][:6]:
             p = self.pages.get(verify.key(u))
             if p is not None:

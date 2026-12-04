@@ -49,6 +49,9 @@ UNIT_NUMBER = re.compile(r'(\d+(?:[.,]\d+)?)\s?(kg|kilograms?|g\b|grams?|mah|wh|
                          r'gb|tb|mp|w\b|watts?|hours?|hrs?|ساعة|ساعات)', re.I)
 LINK = re.compile(r'\]\((https?://[^)\s]+)\)|(?<![(\[])(https?://[^\s)\]>]+)')
 SENTENCE = re.compile(r'[^.!?؟\n]+')
+SUPERLATIVE = re.compile(r'(cheapest|lowest[- ]priced|lowest price|least expensive|best price|أرخص|ارخص|arkhas|ar5as|'
+                         r'arkha9)', re.I)
+WHY = ('over_budget', 'other_model', 'condition_unknown', 'other')
 NOT_SHOPS = ('lebtechlb.com', 'priceteq.com', 'onesouqlb.com')
 
 
@@ -102,16 +105,31 @@ def check(draft: dict, pages: dict[str, Page], lst: dict, buyer_text: str) -> tu
             failed.append(i)
         else:
             verified_prices.append(money(p.get('price')))
-    ok_picks = [p for i, p in enumerate(picks, 1) if i not in failed and isinstance(p, dict)]
-    problems += _message(draft, [v for v in verified_prices if v], ok_picks, pages, lst, buyer_text)
+    alternatives = draft.get('alternatives') or []
+    if not isinstance(alternatives, list):
+        alternatives = []
+    for i, p in enumerate(alternatives, 1):
+        mine = _pick(i, p, pages, lst, alt=True)
+        if mine:
+            problems += mine
+            failed.append(('alt', i))
+        else:
+            verified_prices.append(money(p.get('price')))
+    ok = [p for i, p in enumerate(picks, 1) if i not in failed and isinstance(p, dict)]
+    ok += [p for i, p in enumerate(alternatives, 1) if ('alt', i) not in failed and isinstance(p, dict)]
+    problems += _message(draft, [v for v in verified_prices if v], ok, pages, lst, buyer_text)
     q = draft.get('question')
     if q is not None and not isinstance(q, str):
         problems.append('"question" must be text or null')
     return problems, failed
 
 
-def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict) -> list[str]:
-    w = f'pick {i}: '
+def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict, alt: bool = False) -> list[str]:
+    """A pick must meet the buyer's limits; an alternative is checked the same way but may sit outside them, and is
+    shown labelled with ``why``, never recommended."""
+    w = f'{"alternative" if alt else "pick"} {i}: '
+    if alt and (not isinstance(p, dict) or p.get('why') not in WHY):
+        return [w + f'an alternative needs "why", one of {WHY}']
     if not isinstance(p, dict):
         return [w + 'not an object']
     url = p.get('url') or ''
@@ -146,9 +164,10 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict) -> list[str]:
         in_quote = [money(n) for t in by_claim.get('price', []) for n in NUMBER.findall(norm(t))]
         if not any(close(price, a) for a in stated) and not any(x and close(price, x) for x in in_quote):
             out.append(w + f'{cur} {price} is not a price this page states (within 1%); quote the price as the page '
-                           'writes it')
+                           'writes it. The page states: ' + (', '.join(f'{c} {a}' for a, c in page.prices[:6])
+                                                             or 'no structured price; quote its price text'))
         top = money(lst.get('max_usd'))
-        if top is not None:
+        if top is not None and not alt:
             if cur != 'USD':
                 out.append(w + "the price is in Lebanese pounds and the buyer's maximum is in dollars: don't present "
                                'it as a match')
@@ -159,7 +178,9 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict) -> list[str]:
         out.append(w + f'stock must be one of {STOCKS}; an out-of-stock listing is not a pick')
     elif stock == 'in_stock' and True not in page.available and not any(
             IN_STOCK.search(t) for t in by_claim.get('stock', [])):
-        out.append(w + '"in stock" needs the page: quote where it says so, or use not_stated')
+        out.append(w + '"in stock" needs the page: quote where it says so, or use not_stated. The page\'s own stock: '
+                   + (', '.join('in stock' if a else 'out of stock' for a in page.available if a is not None)
+                      or 'not stated'))
     if page.available and all(a is False for a in page.available):
         out.append(w + 'the page says it is out of stock: it is not a pick')
     elif any(OUT_OF_STOCK.search(t) for t in by_claim.get('stock', [])):
@@ -175,14 +196,23 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict) -> list[str]:
         if 'new' not in page.conditions and not own:
             out.append(w + '"new" needs the product\'s own data to say so: its condition field or row, or a phrase '
                            'in its title or description such as "brand new". A badge or a word elsewhere on the page '
-                           'is not its condition; otherwise use not_stated')
+                           'is not its condition; otherwise use not_stated. The product\'s own data gives: '
+                           + (', '.join(page.conditions) or 'no condition'))
         if marked:
             out.append(w + 'the page marks this item used, refurbished or open box: it is not new')
-    elif cond in ('used', 'refurbished', 'open_box') and not used_ok:
+    elif cond in ('used', 'refurbished', 'open_box') and not used_ok and not alt:
         out.append(w + "the buyer's list is new only: a used, refurbished or open-box item is not a pick")
-    elif cond == 'not_stated' and marked and not used_ok:
+    elif cond == 'not_stated' and marked and not used_ok and not alt:
         out.append(w + 'the page marks this item used, refurbished or open box, and the list is new only')
     return out
+
+
+def _named(sentence: str, p: dict, pages: dict[str, Page]) -> bool:
+    """Whether a sentence speaks of an offer: by its shop's name or the first words of its title."""
+    page = pages.get(key(p.get('url') or ''))
+    names = [norm(page.shop)] if page and page.shop else []
+    names += [' '.join(norm(p.get('title') or '').split()[:3])]
+    return any(n and n in norm(sentence) for n in names)
 
 
 def _message(draft: dict, prices: list[Decimal], picks: list[dict], pages: dict[str, Page], lst: dict,
@@ -202,7 +232,7 @@ def _message(draft: dict, prices: list[Decimal], picks: list[dict], pages: dict[
             out.append(f'message: {m.group(0)!r} is not the price of a pick you checked (or an amount the buyer '
                        'used); make that product a pick or leave the amount out')
     # Links: every product link in the message is a pick or listed as unverified.
-    shown = {key(p['url']) for p in picks} | {key(u['url']) for u in draft.get('unverified') or []
+    shown = {key(p['url']) for p in picks if isinstance(p.get('url'), str)} | {key(u['url']) for u in draft.get('unverified') or []
                                               if isinstance(u, dict) and isinstance(u.get('url'), str)}
     for m in LINK.finditer(text):
         u = (m.group(1) or m.group(2)).rstrip('.,;:*')
@@ -214,17 +244,25 @@ def _message(draft: dict, prices: list[Decimal], picks: list[dict], pages: dict[
         if m.group(1) not in seen:
             out.append(f'message: {m.group(0)!r} is on no page opened in this turn; quote it from a page or leave '
                        'it out')
-    # Condition words: a sentence that says new about a pick must match that pick's checked condition.
+    # Superlatives: "cheapest" only of the lowest price among the offers checked in this answer.
+    priced = [(money(p.get('price')), str(p.get('currency') or '').upper(), p) for p in picks if money(p.get('price'))]
+    for sent in SENTENCE.findall(text):
+        if not SUPERLATIVE.search(sent):
+            continue
+        for x, cur, p in priced:
+            low = min((y for y, c, _ in priced if c == cur), default=x)
+            if x > low and _named(sent, p, pages):
+                best = next(q for y, c, q in priced if c == cur and y == low)
+                out.append(f'message: {sent.strip()[:80]!r} calls {p.get("title") or p["url"]} the cheapest, but '
+                           f'{best.get("title") or best["url"]} at {cur} {low} is cheaper among the offers you checked')
+    # Condition words: a sentence that says new about an offer must match that offer's checked condition.
     for sent in SENTENCE.findall(text):
         if not NEW.search(sent) or HEDGE.search(sent):
             continue
         for p in picks:
             if p.get('condition') == 'new':
                 continue
-            page = pages.get(key(p['url']))
-            names = [norm(page.shop)] if page and page.shop else []
-            names += [' '.join(norm(p.get('title') or '').split()[:3])]
-            if any(n and n in norm(sent) for n in names):
+            if _named(sent, p, pages):
                 out.append(f'message: {sent.strip()[:80]!r} says new, but that pick\'s condition is '
                            f'{p.get("condition")}; make them agree')
     return out
@@ -237,18 +275,24 @@ WORDS = {
                in_stock='in stock', stock_ns='stock not stated', new='new', used='used', refurbished='refurbished',
                open_box='open box', cond_ns='condition not stated', unreviewed='seller not in our reviewed list',
                unverified='Also found, not checked (the page did not open)', fallback='Here is what I could check on '
-               'the shop pages.', none='I could not confirm a suitable offer on the shop pages I checked.'),
+               'the shop pages.', none='I could not confirm a suitable offer on the shop pages I checked.',
+               alternatives='Checked, but not a match', over_budget='over your budget', other_model='another model',
+               condition_unknown='condition not confirmed', other='not an exact match'),
     'ar': dict(offers='تمّ التحقق على صفحات المتاجر', listed='السعر المعروض', vat='شامل الضريبة كما تقول الصفحة',
                in_stock='متوفر', stock_ns='التوفر غير مذكور', new='جديد', used='مستعمل', refurbished='مجدّد',
                open_box='علبة مفتوحة', cond_ns='الحالة غير مذكورة', unreviewed='بائع خارج قائمتنا',
                unverified='لقيت كمان، بس ما قدرت إفتح الصفحة لأتأكد', fallback='هيدا اللي قدرت أتأكد منه على صفحات '
-               'المحلات.', none='ما قدرت أتأكد من عرض مناسب بالمحلات اللي شفتها.'),
+               'المحلات.', none='ما قدرت أتأكد من عرض مناسب بالمحلات اللي شفتها.',
+               alternatives='تمّ التحقق منها بس مش مطابقة', over_budget='فوق ميزانيتك', other_model='موديل تاني',
+               condition_unknown='الحالة غير مؤكدة', other='مش مطابق تماماً'),
     'arabizi': dict(offers='Checked 3al safa7at el ma7allet', listed='el se3er el ma3roud', vat='ma3 el TVA metel ma '
                     'btaa2ol el safha', in_stock='mawjoud', stock_ns='el stock mesh mazkour', new='jdid', used='msta3mal',
                     refurbished='mjadad', open_box='open box', cond_ns='el 7ale mesh mazkoura',
                     unreviewed='ma7al mesh bel list taba3na', unverified='La2et kamen, bas ma 2dert efta7 el safha',
                     fallback='Hayda li 2dert et2akkad meno 3al safa7at el ma7allet.',
-                    none='Ma 2dert akked 3ard mnese bel ma7allet li checkayton.'),
+                    none='Ma 2dert akked 3ard mnese bel ma7allet li checkayton.',
+                    alternatives='Checked, bas mesh matching', over_budget='fo2 el budget taba3ak',
+                    other_model='model tene', condition_unknown='el 7ale mesh m2akkade', other='mesh nafs el talab'),
 }
 
 
@@ -266,6 +310,21 @@ def render(draft: dict, pages: dict[str, Page], lang: str, list_line: str, *, me
             price = money(p['price'])
             label = t['vat'] if vat_included(page) else t['listed']
             facts = [f"{p['currency'].upper()} {price:.2f} ({label})",
+                     t['in_stock'] if p['stock'] == 'in_stock' else t['stock_ns'],
+                     t['cond_ns'] if p['condition'] == 'not_stated' else t[p['condition']], page.shop]
+            if not page.directory:
+                facts.append(t['unreviewed'])
+            title = ' '.join(str(p.get('title') or page.title or 'product').split())[:140]
+            lines.append(f"({n}) [{title}]({p['url']}): " + ' · '.join(facts))
+            links.append(p['url'])
+    alts = [a for a in (draft.get('alternatives') or []) if isinstance(a, dict)]
+    if alts:
+        lines += ['', t['alternatives'] + ':']
+        for n, p in enumerate(alts, len(picks) + 1):
+            page = pages[key(p['url'])]
+            price = money(p['price'])
+            label = t['vat'] if vat_included(page) else t['listed']
+            facts = [t[p['why']], f"{p['currency'].upper()} {price:.2f} ({label})",
                      t['in_stock'] if p['stock'] == 'in_stock' else t['stock_ns'],
                      t['cond_ns'] if p['condition'] == 'not_stated' else t[p['condition']], page.shop]
             if not page.directory:
@@ -291,6 +350,7 @@ def strip_failed(draft: dict, failed: list[int]) -> dict:
     never opened, and are dropped if their page said otherwise."""
     out = dict(draft)
     out['picks'] = [p for i, p in enumerate(draft.get('picks') or [], 1) if i not in failed]
+    out['alternatives'] = [p for i, p in enumerate(draft.get('alternatives') or [], 1) if ('alt', i) not in failed]
     return out
 
 

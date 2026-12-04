@@ -433,3 +433,70 @@ class GeneralRuleTests(unittest.TestCase):
             gate.set()
             first.join()
             self.assertEqual(got, ('y', Decimal('0.02')))     # 1 held + 1 new = 2 <= 2.5: before, 1 + 1 + 1 > 2.5
+
+
+def page2(url='https://shop2.lb/p/phone-x', price='380', shop='Shop Two', text=None):
+    return verify.Page(url=url, shop=shop, directory=True, read_at='2026-12-04T15:00:00Z',
+                       text=text or f'Phone X 256GB brand new, in stock. Price ${price}',
+                       prices=[(Decimal(price), 'USD')], available=[True], conditions=['new'], title='Phone X 256GB',
+                       core=f'Phone X 256GB brand new Price ${price}')
+
+
+def pick2(**over):
+    p = dict(url='https://shop2.lb/p/phone-x', title='Phone X 256GB', price='380', currency='USD', stock='in_stock',
+             condition='new', quotes=[dict(claim='price', text='Price $380')])
+    p.update(over)
+    return p
+
+
+class ImprovementTests(unittest.TestCase):
+    def pages(self):
+        return {verify.key(pick()['url']): page(), verify.key(pick2()['url']): page2()}
+
+    def test_an_alternative_may_sit_outside_the_limits_and_is_shown_labelled(self):
+        lst = dict(listing.fresh(), max_usd='350')
+        alt = dict(pick2(), why='over_budget')
+        draft = dict(message='Nothing under $350; the nearest is $380.', picks=[], alternatives=[alt])
+        self.assertEqual(verify.check(draft, self.pages(), lst, '')[0], [])
+        text, links = verify.render(draft, self.pages(), 'en', 'Your list: phone')
+        self.assertIn('Checked, but not a match:', text)
+        self.assertIn('(1) [Phone X 256GB](https://shop2.lb/p/phone-x): over your budget · USD 380.00', text)
+        self.assertEqual(links, ['https://shop2.lb/p/phone-x'])
+        self.assertTrue(any('needs "why"' in x for x in verify.check(
+            dict(draft, alternatives=[pick2()]), self.pages(), lst, '')[0]))
+        self.assertTrue(any('over the buyer' in x for x in verify.check(
+            dict(draft, picks=[pick2()], alternatives=[]), self.pages(), lst, '')[0]))
+
+    def test_alternatives_number_after_picks(self):
+        draft = dict(message='x', picks=[pick()], alternatives=[dict(pick2(), why='other_model')])
+        text, _ = verify.render(draft, self.pages(), 'ar', 'L')
+        self.assertIn('(2) [Phone X 256GB](https://shop2.lb/p/phone-x): موديل تاني', text)
+
+    def test_cheapest_only_of_the_lowest_checked_price(self):
+        draft = dict(message='Shop LB has the cheapest one.', picks=[pick(), pick2()])
+        problems = verify.check(draft, self.pages(), listing.fresh(), '')[0]
+        self.assertTrue(any('is cheaper among the offers you checked' in x for x in problems))
+        draft = dict(message='Shop Two has the cheapest one I could check.', picks=[pick(), pick2()])
+        self.assertEqual(verify.check(draft, self.pages(), listing.fresh(), '')[0], [])
+
+    def test_the_checker_says_what_the_page_shows(self):
+        problems = verify.check(dict(message='x', picks=[pick(price='420', quotes=[])]), self.pages(),
+                                listing.fresh(), '')[0]
+        self.assertTrue(any('The page states: USD 395' in x for x in problems))
+
+    def test_pages_open_together_and_offers_are_remembered_across_turns(self):
+        tools = FakeTools()
+        urls = ['https://shop.lb/p/phone-x', 'https://shop.lb/p/phone-y']
+        ans1 = dict(GOOD, picks=[GOOD['picks'][0]])
+        d, sent = deps([reply(call('open_pages', dict(urls=urls), 1)), reply(call('final_answer', ans1, 2))],
+                       tools=tools)
+        state = {}
+        agent.run_turn(state, 'phone x, up to $400', [], d)
+        self.assertEqual(tools.opened, urls)
+        self.assertEqual([(c['turn'], c['n'], c['kind']) for c in state['shown']], [(1, 1, 'pick')])
+        d2, sent2 = deps([reply(call('open_page', dict(url=urls[0]), 1)), reply(call('final_answer', ans1, 2))],
+                         tools=FakeTools())
+        agent.run_turn(state, 'tell me more about the first one', [], d2)
+        self.assertIn('"offers_shown"', sent2[0]['messages'][-1]['content'])
+        self.assertEqual([(c['turn'], c['n']) for c in state['shown']], [(1, 1), (2, 1)])
+        self.assertIn('open_pages', [t['function']['name'] for t in sent2[0]['tools']])

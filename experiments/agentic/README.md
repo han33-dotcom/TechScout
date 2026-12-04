@@ -126,3 +126,18 @@ of the output contract in AGENTS.md ("bind every claim to page evidence"), never
 | The runner counts calls in flight once in its stop check, not twice | `run.Meter.paid` |
 
 Dropped: "prefer shops our reader can open". It concerned the grading reader, not the buyer, and would have named shops.
+
+## Design improvements (5 Dec 2026, before stage 1)
+
+Seven general changes, made and checked under the same rules as the fixes above: no quick-check items, invented tests,
+a leak check (clean).
+
+| # | Change | Why, in general |
+|---|---|---|
+| 1 | **`alternatives`** in the answer: checked like picks (page opened, quotes, price) but allowed outside the buyer's limits, with `why` (over budget, another model, condition unknown, other). Shown under "Checked, but not a match", numbered after the picks, never recommended | Without it, the rules on amounts and links left no checked way to say "nothing fits; the nearest is …" |
+| 2 | **Conversation memory:** every offer shown, with its turn, its number in that reply, and its facts (`offers_shown`). The agent receives it each turn, and `compare` uses it | "The second one", "the cheapest", "the first one you showed" need more than the last reply |
+| 3 | **2–3 options** when several fit | The buyer gets a choice, and there is something to compare and refer back to |
+| 4 | **Search by kind of request:** one exact model → `get_product_prices` (every shop, cheapest first); needs and budget → catalogue and `cheapest_in_category`; web last. A page that won't open → the same product at another shop | Fewer missed shops for "where is it cheapest" |
+| 5 | **`open_pages`:** up to 6 shop pages at once | Fewer model round trips: faster and cheaper, more checking inside 120 s |
+| 6 | **"Cheapest" checked:** a sentence calling an offer the cheapest must name the lowest price among the offers checked | A superlative is a claim like any other |
+| 7 | **The checker says what the page shows** (its prices, stock or condition) when it refuses a claim | The agent can correct an offer instead of dropping it |
