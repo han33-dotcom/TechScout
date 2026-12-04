@@ -345,12 +345,13 @@ was read. Items, SHA-256, arms, graders, rubric, pass rules and the drop order a
   the two Gemini calls that finished took 29.4 s). `eval/grade_compare.py` now gives the provider a client that reads for
   the call's limit, which is 60 s, the most the provider allows (it was 50 s). Scout's code is untouched. The limit
   changes no grade.
-- **What the failed attempts cost.** The tool's own tally booked every timed-out call and every call stopped by hand at
-  its whole hold: USD 7.95 in all. That leaves out 25 calls refused locally, before any request, by a 150 s limit over the
-  provider's cap; those cost nothing.
-  OpenRouter's meter for the key bounds the real cost: USD 22.85 used on 4 Dec (UTC), of which the runs took 20.10, so
-  at most USD 2.75 for the three attempts, plus at most USD 0.27 for three single test calls. Grading then went on with
-  `--max-usd 20.98 --already-usd 34.32`, so the graders' total stays within USD 24. The set-aside tallies are kept
-  with the grades.
+- **Money is checked against OpenRouter's meter.** The tool books a call that timed out, or was stopped, at its whole
+  hold, so its tally overstates the spend many times over (it reached USD 55 of holds against USD 11.92 settled
+  exactly). After each stop, the meter for the key gave an upper bound: today's use minus the runs' USD 20.10. That
+  bound also counts the LebTech check and anything else on the key, so it can only overstate the graders' share. The next
+  attempt got `--max-usd` = USD 24 minus that bound. The tally never undercounts, so no attempt could pass USD 24.
+  The last reading was USD 42.61, so **the graders spent at most USD 22.51**. Calls refused locally before any
+  request (25, by a 150 s limit over the provider's cap) cost nothing. Every attempt's tally is in `grades/spend/`.
 - Grading runs in the drop order's reverse: the four main arms' run 1, then the repeats, then the defaults. A part
-  not graded within the cap is reported as dropped.
+  not graded within the cap is reported as dropped. **Outcome:** run 1 was graded except 11 items on which the graders
+  kept timing out; the repeats and the defaults were dropped, so pass^3 is not reported ([results](grades/README.md)).
