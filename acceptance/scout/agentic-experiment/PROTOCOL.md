@@ -87,3 +87,25 @@ on new requests that nobody involved in the design has read?
 - LebTech is one of the experiment's sources, so no fair comparison with LebTech afterwards.
 - Claude runs in Claude Code, not on claude.ai.
 - Nothing is claimed about other dates, models, shops or buyers.
+
+## Amendment 1 (proposed 4 Dec 2026 by Mohammad, before any question or run): a fourth arm, `scout_restructure`
+
+Takes effect only if Hasan accepts it before the items are sealed and before any run; otherwise this section is
+withdrawn and the three arms above stand unchanged.
+
+| Arm | What | Settings |
+|---|---|---|
+| `scout_restructure` | Scout with the restructure: one fact reader, not-new offers removed before writing, the reply written after the check | `app/` and `config/` exactly at `1a898c0` (main `b1801f2`, which is the `scout` arm's commit, plus the restructure); the `scout` arm's runner, settings and limits, plus `TECHSCOUT_SCOUT_COMPOSE=on`; 120 s per message |
+
+- **Same everything else.** Same items, scripted buyer, catalogue run, shop directory export, link reading, graders
+  and rubric as the other arms; each item run by all four arms within the same 60 minutes.
+- **Where it runs.** From this arm's branch (`mohamad/agentic-restructure-arm`), whose `app/` is `1a898c0`. The
+  `agentic` and `scout` arms do not run from it: `experiments/agentic` imports Scout's search and page reader, and the
+  `scout` arm is pinned to `b1801f2`, so this branch's `app/` must not be merged into the experiment branch.
+- **Question it answers.** Whether the restructure gives better answers than Scout at `b1801f2`, at no more than 10%
+  more time per message. Like the rest of stage 1, it is reported item by item with no "better" claim; the stage 2
+  rule for the experiment is unchanged.
+- **Reported beside the other arms:** strict PASS, PARTIAL and FAIL, the safety-only count, Success@1 and
+  Precision@3, wrong and unsupported claims, times per message and no-answers.
+- **Money.** A fourth arm costs about as much as the `scout` arm. Whether the stage 1 cap of USD 10 is raised for it,
+  or the arm is dropped to stay under it, is Hasan's decision before any run. Each paid step still needs his yes.
