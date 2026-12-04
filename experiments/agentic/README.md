@@ -1,0 +1,79 @@
+# Experiment: a free agent, checked by code (`experiments/agentic`)
+
+An experiment beside Scout, never Scout. Scout (`app/scout`, `437c4ba`) and the hosted page are unchanged. Asked for by
+Hasan on 4 Dec 2026 after the #614 failure analysis, to test whether the model does better when it runs the
+conversation itself and code checks only what it writes.
+
+## Why
+
+In the #610 comparison, the same model with web search and a one-line prompt (the control) was safe more often than
+Scout on single requests (18/20 against 11/18; #614, Amendment 9). Scout's failures traced to its own flow:
+
+- **Loosening gate:** a typed "used is fine", "up to $350" or "I meant 512GB" was never applied. A one-tap question
+  replaced the whole reply (12 bare questions in 97 replies; the other products sent none).
+- **One action per message**, a budget question before any search, and the exact model locked once set.
+- **Fixed wording and weak page reading:** "before VAT" on pages that say VAT is included, false "not stated", and
+  prose contradicting code's own checks.
+
+## Design
+
+The model runs the turn; code moves from guarding what goes in to checking what comes out.
+
+| Tool | What it does |
+|---|---|
+| `update_list` | Changes the buyer's list. Code checks only that the quote is in the buyer's current message and that each number is in the quote. A looser change applies at once and is shown with "say undo" |
+| `search_catalogue` | Scout's search of the reviewed shops (its result's pre-opened details are dropped, so every page is opened through `open_page`) |
+| `search_lebtech`, `get_product_prices`, `cheapest_in_category`, `price_history` | LebTech's public MCP server: leads from 160+ shops, market Lebanon, spaced 2.1 s apart and cached |
+| `web_search` | OpenRouter's search tool, in its own call; last resort, at most 2 per turn (enforced by code) |
+| `open_page` | Scout's reader: robots rules, per-shop limits, the directory. A shop outside the directory is opened once per page, as a buyer's link is (#368), and labelled |
+| `compare` | The facts of cards on screen or opened in this turn |
+| `final_answer` | The draft: message, up to 3 picks with quotes, pages that did not open, an optional question |
+
+**Code checks the draft** (`verify.py`):
+- every quote is on a page opened in this turn;
+- the price is within 1% of a price the page states;
+- no pick is over a hard maximum;
+- "in stock" and "new" need the page;
+- a page marked used, refurbished or open box is a pick only if the list allows used;
+- the message says nothing about VAT, and every dollar amount in it is a verified pick's price or one the buyer used.
+
+Failures go back to the agent; after 3 checks, failed picks are dropped. Code writes each offer line, with "VAT
+included, as the page says" only when the page says so.
+
+**Limits per buyer message:**
+- 120 s (Scout's own); at 90 s the agent must answer with what it verified;
+- 20 tool calls (independent ones run together), 2 web searches;
+- about USD 0.80 of model calls (soft).
+
+The model is `openai/gpt-6.2-sol` at medium effort, the same as Scout and the control.
+
+## Running
+
+```text
+python -m experiments.agentic.run plan --items FILE [--ids ...]
+python -m experiments.agentic.run run  --items FILE [--sha256 HEX] [--ids ...] --out DIR --stop-usd N --catalog-run RUN --live
+python -m experiments.agentic.run export --out DIR --to DIR
+```
+
+- **A run is paid and needs Hasan's yes in the session.** Every model call and web search is a buyer job in the shared
+  ledger, held before it is sent and settled at its reported cost; an unknown cost keeps its hold. The run stops before
+  `--stop-usd` would be passed.
+- **The first start freezes** the commit, the items, the selection and the limits.
+- **The scripted buyer** is the same code as for every product of #613: no button is clicked and nobody types.
+- **Exported transcripts** have the arm `agentic` and go through the same link reader and blind graders as #614.
+- **Development items:** [`dev-items.json`](dev-items.json), made up (the #613 trial items plus two more), never
+  evaluation items.
+
+## Evaluation plan, fixed before any evaluation run
+
+After the development run, the code is frozen and the run is recorded as a dated amendment with its commit. The
+experiment then runs once on the protocol's own "same four", drawn with seed 610 before any #610 run: singles S07,
+S08, S15, S19 and cards C06, C09, C10, C14. It is graded blind with #614's graders and rules, both ways of counting
+unverified picks, and reported item by item beside Scout and the control.
+
+**Limits the report states:**
+- 8 items, one run: no rate, range or "better than" claim.
+- The items were part of the failure analysis behind the design, so the result is biased in the experiment's favour.
+- ChatGPT and Claude ran about two days earlier.
+- LebTech is used as a source, so no fair comparison with LebTech afterwards.
+- Money: at most USD 25 for the whole experiment (Hasan, 4 Dec), each paid step after its own yes.

@@ -1,0 +1,71 @@
+{
+ "format": 1,
+ "issue": "experiments/agentic: development items, made up, never evaluation items",
+ "singles": [
+  {
+   "id": "S01",
+   "language": "en",
+   "text": "I need wireless earbuds with noise cancelling, up to $120, in Lebanon. What should I buy?"
+  },
+  {
+   "id": "S02",
+   "language": "ar",
+   "text": "بدي شاشة 27 إنش للألعاب بلبنان، لحد 300 دولار."
+  },
+  {
+   "id": "S03",
+   "language": "arabizi",
+   "text": "baddi tablet la ebne lal madrase b lebnen, jdid, ma baddi edfa3 aktar men 250$."
+  }
+ ],
+ "cards": [
+  {
+   "id": "C01",
+   "language": "en",
+   "facts": {
+    "budget": "Up to $700.",
+    "use": "Mostly school work and some video calls."
+   },
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "I am looking for a laptop for university in Lebanon."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "Tell me more about the second one."
+     },
+     {
+      "when": "options>=1",
+      "say": "Tell me more about that one."
+     },
+     {
+      "when": "always",
+      "say": "Can you show me some options?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Is it new, and is it in stock?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Is there anything cheaper that is still good?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Which one would you pick for me?"
+     }
+    ]
+   ]
+  }
+ ]
+}

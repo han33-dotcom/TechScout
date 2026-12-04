@@ -48,6 +48,8 @@ from eval import comparison_610 as c610  # noqa: E402
 
 WINDOW = timedelta(minutes=60)
 MAX_WAIT = timedelta(minutes=10)
+# Experiments outside the #610 plan, run once on items of the plan (experiments/agentic): read and graded the same way.
+EXPERIMENT_ARMS = ('agentic',)
 HOST_DAILY_CAP = 200          # reads of one host per UTC day, over all invocations that share an evidence folder
 BATCH_HOST_CAP = 40
 BATCH_CAP = 400
@@ -85,7 +87,8 @@ def validate(t: dict) -> list[str]:
     key = (t.get('arm'), t.get('item'), t.get('run'))
     if t.get('format') != 1:
         out.append('format')
-    if key not in set(c610.plan()):
+    if key not in set(c610.plan()) and not (t.get('arm') in EXPERIMENT_ARMS and t.get('run') == 1
+                                            and ('scout', t.get('item'), 1) in set(c610.plan())):
         out.append('arm, item or run is not in the plan')
     if t.get('language') not in c610.LANGS:
         out.append('language')
