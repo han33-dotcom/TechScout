@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S33",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "قديش سعر AirPods 4 مع إلغاء الضجيج بلبنان؟",
+   "reply": "لقيت Apple AirPods 4 مع إلغاء الضجيج النشط (ANC) متوفّرة أونلاين بهالأسعار:\n• Najem Star Call: $125.00 — أرخص عرض لقيته، بس الصفحة ما بتذكر إذا جديدة.\n• Abed Tahan: $139.00 — الصفحة كمان ما بتذكر إذا جديدة.\n• IT Promax وITWorks Lebanon: $145.00 عند كل واحد، ومعروضة على إنها جديدة.\nإذا بدّك تكون مذكورة بوضوح إنّها جديدة، خُد واحد من عرضَي الـ$145.00.\nهيدي الأسعار المعروضة قبل التوصيل والـTVA.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Abed Tahan.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nأفضل النتائج\n(1) [**Apple AirPods 4 with Active Noise Cancellation**](https://najemstarcall.com/product/apple-airpods-4-with-active-noise-cancellation/): USD 125.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد · مطابق تماماً · افتح لدى Najem Star Call\n(2) [**Apple Airpods 4 Wireless Active Noise Cancellation - White**](https://abedtahan.com/products/apple-airpods-4-wireless-active-noise-cancellation-white?variant=44104844542131): USD 139.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · الحالة غير مذكورة · مطابق تماماً · افتح لدى Abed Tahan\n(3) [**AirPods 4 with ANC Lebanon – Apple Earbuds | IT Promax - Apple AirPods 4 with ANC**](https://itpromax.store/en/p/apple-airpods-4-with-anc): USD 145.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد · مطابق تماماً · افتح لدى IT Promax\n(4) [**Apple AirPods 4 with ANC | ITWorks Lebanon**](https://shop.itworkslb.net/products/apple-airpods-4-with-anc-814956): USD 145.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد · مطابق تماماً · افتح لدى ITWorks Lebanon",
+   "links": [
+    "https://najemstarcall.com/product/apple-airpods-4-with-active-noise-cancellation/",
+    "https://abedtahan.com/products/apple-airpods-4-wireless-active-noise-cancellation-white?variant=44104844542131",
+    "https://itpromax.store/en/p/apple-airpods-4-with-anc",
+    "https://shop.itworkslb.net/products/apple-airpods-4-with-anc-814956"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:19:10.313Z",
+   "replied_at": "2026-12-04T16:20:00.348Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:20:00.357Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:20:00Z",
+      "shop": "Najem Star Call",
+      "title": "Apple AirPods 4 with Active Noise Cancellation",
+      "variant": "Apple AirPods 4 with Active Noise Cancellation",
+      "price": "125.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://najemstarcall.com/product/apple-airpods-4-with-active-noise-cancellation/",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:20:00Z",
+      "shop": "Abed Tahan",
+      "title": "Apple Airpods 4 Wireless Active Noise Cancellation - White",
+      "variant": "Default Title",
+      "price": "139.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://abedtahan.com/products/apple-airpods-4-wireless-active-noise-cancellation-white?variant=44104844542131",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:20:00Z",
+      "shop": "IT Promax",
+      "title": "AirPods 4 with ANC Lebanon – Apple Earbuds | IT Promax",
+      "variant": "Apple AirPods 4 with ANC",
+      "price": "145.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/apple-airpods-4-with-anc",
+      "identity": "exact"
+     },
+     {
+      "id": "o4",
+      "number": 4,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:20:00Z",
+      "shop": "ITWorks Lebanon",
+      "title": "Apple AirPods 4 with ANC | ITWorks Lebanon",
+      "variant": "Apple AirPods 4 with ANC",
+      "price": "145.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://shop.itworkslb.net/products/apple-airpods-4-with-anc-814956",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:19:10.313Z",
+     "received": "2026-12-04T16:20:00.348Z",
+     "status": "ok",
+     "seconds": 50.031,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:19:10.289Z",
+ "finished": "2026-12-04T16:20:00.357Z",
+ "cost_usd": "0.0390330"
+}

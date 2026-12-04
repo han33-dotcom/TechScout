@@ -1,0 +1,120 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S27",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "قديش سعر Samsung Galaxy A56 بلبنان؟ بدي ياه جديد.",
+   "reply": "لقيت Samsung Galaxy A56 جديد ومختوم بـ$400.00 عند IT Promax، ومبيّن متوفّر أونلاين. سعة التخزين مش مذكورة بالإعلان.\n• Gadget LB: نسخة 128GB بـ$365.00 ونسخة 256GB بـ$395.00، والتنتين متوفّرين أونلاين.\n• Karizma Megastore: نسخة 256GB بـ$400.00، متوفّرة أونلاين مع كفالة BMS الرسمية.\n• Najem Star Call: نسخة 128GB معروضة بـ$325.00، بس مش متوفّرة.\nما قدرت أتأكّد إنّ عروض Gadget LB وKarizma Megastore وNajem Star Call جديدة، لأنّ الإعلانات ما بتذكر حالة الجهاز. بما إنّك بدّك ياه جديد، بنصحك بخيار IT Promax بعد ما تتأكّد من السعة.\nهيدي الأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة (VAT).\nغير مؤكد من صفحة المتجر: Gadget LB (Samsung Galaxy A56 5G): جديد | Karizma Megastore: جديد.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Gadget LB, Karizma Megastore.\nأفضل النتائج\n(1) [**Samsung Galaxy A56 price Lebanon | IT Promax**](https://itpromax.store/en/p/samsung-galaxy-a56): USD 400.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد · مطابق تماماً · افتح لدى IT Promax\n(2) [**Samsung Galaxy A56 5G - Black / 8GB/128GB**](https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708736371): USD 365.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · الحالة غير مذكورة · مطابق تماماً · افتح لدى Gadget LB\n   غير مؤكد: جديد\n(3) [**Samsung Galaxy A56 5G - Black / 8GB/256GB**](https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708769139): USD 395.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · الحالة غير مذكورة · مطابق تماماً · افتح لدى Gadget LB\n   غير مؤكد: جديد\n(4) [**Samsung Galaxy A56 BMS Official Warranty - White / 256GB/8RAM**](https://www.karizmamegastore.com/products/samsung-galaxy-a56-256gb-12gb-ram-bms-official-warranty?variant=46553638895805): USD 400.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · الحالة غير مذكورة · مطابق تماماً · افتح لدى Karizma Megastore\n   غير مؤكد: جديد",
+   "links": [
+    "https://itpromax.store/en/p/samsung-galaxy-a56",
+    "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708736371",
+    "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708769139",
+    "https://www.karizmamegastore.com/products/samsung-galaxy-a56-256gb-12gb-ram-bms-official-warranty?variant=46553638895805"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:04:10.321Z",
+   "replied_at": "2026-12-04T16:04:53.062Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:04:53.073Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:04:52Z",
+      "shop": "IT Promax",
+      "title": "Samsung Galaxy A56 price Lebanon | IT Promax",
+      "variant": "Samsung Galaxy A56",
+      "price": "400.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/samsung-galaxy-a56",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:04:52Z",
+      "shop": "Gadget LB",
+      "title": "Samsung Galaxy A56 5G",
+      "variant": "Black / 8GB/128GB",
+      "price": "365.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708736371",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:04:52Z",
+      "shop": "Gadget LB",
+      "title": "Samsung Galaxy A56 5G",
+      "variant": "Black / 8GB/256GB",
+      "price": "395.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://gadgetlb.com/products/samsung-galaxy-a56-5g?variant=63054708769139",
+      "identity": "exact"
+     },
+     {
+      "id": "o4",
+      "number": 4,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:04:52Z",
+      "shop": "Karizma Megastore",
+      "title": "Samsung Galaxy A56 BMS Official Warranty",
+      "variant": "White / 256GB/8RAM",
+      "price": "400.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/samsung-galaxy-a56-256gb-12gb-ram-bms-official-warranty?variant=46553638895805",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:04:10.321Z",
+     "received": "2026-12-04T16:04:53.062Z",
+     "status": "ok",
+     "seconds": 42.738,
+     "detail": null
+    }
+   ],
+   "check": "4 cards were shown and the rules counted 1 options"
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:04:10.318Z",
+ "finished": "2026-12-04T16:04:53.073Z",
+ "cost_usd": "0.0485182"
+}

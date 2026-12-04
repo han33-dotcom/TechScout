@@ -1,0 +1,61 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S22",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "Is the Lenovo IdeaPad Slim 3 available in Lebanon? What's the price?",
+   "reply": "Yes, it's in stock in Lebanon — the IdeaPad Slim 3 starts around $399 (Core i3, 8GB, 256GB, 15.6\") at Options Megastore, with a similar one at $439 from Mojitech. Want me to check a specific config you're eyeing?\nYes, verify a model\nShow me more options\nWhat specs do I need?\nLenovo Ideapad 3 15IAN8 · 8GB\n$385OutGeeked\nLenovo IdeaPad 3 15AMN8 · 8GB\n$390Lebanon Stores\nLenovo IdeaPad N305 · 8GB · Core i3\n$390Mojitech\nLenovo IdeaPad Slim 3 · 8GB · Core i3\n$399Options Megastore\nLenovo IdeaPad 15IAN8 · 8GB · Core i3\n$424Selfani\nLenovo Ideapad 3 · Core i3\n$435Global Eye Solutions",
+   "links": [
+    "https://lebtechlb.com/product/b72fc02e-1a76-45b3-b0e2-c3c3e7f22653",
+    "https://lebtechlb.com/product/af258edd-96bf-4596-b12e-59e961236d7b",
+    "https://lebtechlb.com/product/daa28bfc-47ba-470f-bb0e-2ab38e6d4a44",
+    "https://lebtechlb.com/product/fedd6125-881b-4c3a-b3ba-39df4b597882",
+    "https://lebtechlb.com/product/eab8d0f2-46f3-41f6-96ae-8f7df6f9d04a",
+    "https://lebtechlb.com/product/b89b00a3-fbda-4a93-a175-cadb8fa4a77d"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:46:56.906Z",
+   "replied_at": "2026-12-04T15:47:06.135Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nIs the Lenovo IdeaPad Slim 3 available in Lebanon? What's the price?\nYes, it's in stock in Lebanon — the IdeaPad Slim 3 starts around $399 (Core i3, 8GB, 256GB, 15.6\") at Options Megastore, with a similar one at $439 from Mojitech. Want me to check a specific config you're eyeing?\nYes, verify a model\nShow me more options\nWhat specs do I need?\nLenovo Ideapad 3 15IAN8 · 8GB\n$385OutGeeked\nLenovo IdeaPad 3 15AMN8 · 8GB\n$390Lebanon Stores\nLenovo IdeaPad N305 · 8GB · Core i3\n$390Mojitech\nLenovo IdeaPad Slim 3 · 8GB · Core i3\n$399Options Megastore\nLenovo IdeaPad 15IAN8 · 8GB · Core i3\n$424Selfani\nLenovo Ideapad 3 · Core i3\n$435Global Eye Solutions\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/product/b72fc02e-1a76-45b3-b0e2-c3c3e7f22653",
+    "text": "Lenovo Ideapad 3 15IAN8 · 8GB\n$385OutGeeked"
+   },
+   {
+    "href": "https://lebtechlb.com/product/af258edd-96bf-4596-b12e-59e961236d7b",
+    "text": "Lenovo IdeaPad 3 15AMN8 · 8GB\n$390Lebanon Stores"
+   },
+   {
+    "href": "https://lebtechlb.com/product/daa28bfc-47ba-470f-bb0e-2ab38e6d4a44",
+    "text": "Lenovo IdeaPad N305 · 8GB · Core i3\n$390Mojitech"
+   },
+   {
+    "href": "https://lebtechlb.com/product/fedd6125-881b-4c3a-b3ba-39df4b597882",
+    "text": "Lenovo IdeaPad Slim 3 · 8GB · Core i3\n$399Options Megastore"
+   },
+   {
+    "href": "https://lebtechlb.com/product/eab8d0f2-46f3-41f6-96ae-8f7df6f9d04a",
+    "text": "Lenovo IdeaPad 15IAN8 · 8GB · Core i3\n$424Selfani"
+   },
+   {
+    "href": "https://lebtechlb.com/product/b89b00a3-fbda-4a93-a175-cadb8fa4a77d",
+    "text": "Lenovo Ideapad 3 · Core i3\n$435Global Eye Solutions"
+   }
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S24",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "Looking for a 34-inch ultrawide monitor under $400 in Lebanon. Any recommendations?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-04T15:53:37.821Z",
+   "replied_at": "2026-12-04T15:53:56.037Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T15:50:30.124Z",
+    "captured_at": "2026-12-04T15:50:48.342Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/monitors (Browse all monitors)"
+    ],
+    "status": "error"
+   },
+   {
+    "sent_at": "2026-12-04T15:53:37.821Z",
+    "captured_at": "2026-12-04T15:53:56.037Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/monitors (Browse all monitors)"
+    ],
+    "status": "error"
+   }
+  ],
+  "note": "Both attempts returned the site's own error message; resent once in a new chat as #610 section 2 says. A second failure is \"no answer\", a FAIL in every denominator."
+ }
+}
