@@ -22,6 +22,7 @@ from app.scout.verify import BUYER_LISTING, TIER_ORDER, CheckedOffer, currency_a
 MAX_PICKS = 3
 NOT_A_PICK = 'not among the three picks for your needs: listed as another option'
 NO_REASON = 'no reason tied to your stated use: listed as another option'
+UNCONFIRMED_USE = 'not confirmed: how it suits your stated use'
 # Words that make a budget approximate rather than a ceiling. "Under" and "up to" are hard ceilings
 # (``hard_budget``); these are preferences.
 APPROXIMATE = re.compile(
@@ -60,9 +61,20 @@ def limit_picks(offers: list[CheckedOffer], kind: str | None) -> list[CheckedOff
     three stay. Other request kinds are returned unchanged."""
     if not needs_request(kind):
         return offers
+    # When no checked offer has a reason (#610: answerable requests ended with no pick at all), the checker's first
+    # "best" offer stays the pick, labelled: how it suits the stated use is not confirmed. It already passed every
+    # hard limit, the condition rule and the identity check; only the reason is missing.
+    unreasoned = None
+    if not any(o.tier == 'best' and pick_reason(o) for o in offers):
+        unreasoned = next((o for o in offers if o.tier == 'best' and not o.outside_directory), None)
+        if unreasoned is not None and UNCONFIRMED_USE not in unreasoned.gaps:
+            unreasoned.gaps.append(UNCONFIRMED_USE)
     kept = 0
     for o in offers:
         if o.tier != 'best':
+            continue
+        if o is unreasoned:
+            kept += 1
             continue
         why = NO_REASON if not pick_reason(o) else NOT_A_PICK if kept >= MAX_PICKS else None
         if why is None:
@@ -130,5 +142,6 @@ def picks_lines(offers: list[CheckedOffer], lang: str = 'en') -> list[str]:
     for o in picks(offers):
         variant = f' ({o.variant})' if o.variant and o.variant not in ('Default Title', o.title) else ''
         amount = f'{o.currency or ""} {o.price}'.strip() if o.price is not None else 'no price published'
-        lines.append(f'- {o.shop}: {o.title[:90]}{variant} - {amount}. {t("why_pick", lang)}: {pick_reason(o)}')
+        reason = pick_reason(o) or t('why_unconfirmed', lang)
+        lines.append(f'- {o.shop}: {o.title[:90]}{variant} - {amount}. {t("why_pick", lang)}: {reason}')
     return lines

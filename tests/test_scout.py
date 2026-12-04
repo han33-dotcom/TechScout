@@ -719,6 +719,21 @@ class ClarifyTests(unittest.TestCase):
         self.assertEqual((result.status, result.question, result.message, result.offers),
                          ('clarify', question, question, []))
 
+    def test_a_question_after_checked_picks_for_a_stated_budget_comes_after_the_picks(self):
+        # #610: answerable requests ended with only a question. With a budget stated the request "is never clarified",
+        # so a question the run asks after checking picks is shown after them, never instead of them.
+        question = 'Do you prefer over-ear or in-ear?'
+        fin = dict(status='clarify', request_kind='needs', message='Which style do you prefer?',
+                   offers=[claim('P1')], question=question, budget_max_usd='60')
+        result = self.agent([
+            step('search', [dict(tool='search', query='sony wh-ch520', shop_ids=['alpha'])]),
+            step('open', [dict(tool='open', url='https://alpha.example/products/sony-ch520')]),
+            step('done', final_=fin)]).run(dict(text='headphones for my commute under $60'))
+        self.assertEqual(result.status, 'offers')
+        self.assertEqual([o.tier for o in result.offers], ['best'])
+        self.assertIn('Alpha Shop', result.message)              # code named the pick: the model's text did not
+        self.assertTrue(result.message.rstrip().endswith(question))
+
     def test_a_clarify_about_an_exact_product_keeps_the_offers_found(self):
         fin = dict(status='clarify', request_kind='exact', message='Alpha Shop has it at USD 42.',
                    offers=[claim('P1')], question='Which colour do you want?', budget_max_usd=None)

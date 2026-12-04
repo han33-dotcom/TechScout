@@ -423,6 +423,19 @@ class LaterMessageTests(unittest.TestCase):
         p = t.prepare(self.conv(), dict(n=2, text='can you deliver it to Zahle and take payment?', action=None))
         self.assertEqual(p.lane, 'quick')
         self.assertEqual(runner.requests, [])
+        # #610: the decline keeps the options that still fit named (by number and title, no price read now).
+        text = p.run(lambda e: None, lambda: False)['messages'][0]['text']
+        self.assertNotIn('Tell me which phone', text)
+        self.assertIn('Your options above still fit your list: 1. ', text)
+        self.assertNotRegex(text.split('Your options above')[1], r'USD|\$')
+
+    def test_a_decline_with_no_option_still_fitting_names_none(self):
+        b = headphones_under_130()
+        b.max_usd = '10'   # every card on screen is now over the maximum
+        t, _ = turns(answer('out_of_scope'))
+        out = t.prepare(self.conv(b), dict(n=2, text='can you deliver it to Zahle?', action=None)).run(
+            lambda e: None, lambda: False)
+        self.assertNotIn('still fit', out['messages'][0]['text'])
 
     def test_a_failed_read_leaves_the_list_and_asks_to_try_again(self):
         t, runner = turns('timeout', 'timeout')

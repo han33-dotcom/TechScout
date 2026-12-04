@@ -327,6 +327,25 @@ def suitable(brief: Brief, oid: str, entry: dict, conversation: dict | None = No
     return True
 
 
+STILL_FITS = {'en': 'Your options above still fit your list: {cards}. Pick one, or tell me what to change.',
+              'ar': 'الخيارات اللي فوق بعدها بتناسب لائحتك: {cards}. اختار واحد، أو قلّي شو بدك تغيّر.',
+              'arabizi': 'El options li fo2 ba3da btenseb el list taba3ak: {cards}. Na2e wa7ad, aw 2elle shu baddak '
+                         't8ayyer.'}
+
+
+def still_fits_line(brief: Brief, conversation: dict, n: int) -> str:
+    """A line naming the options of the newest list that still fit the buyer's list, by number and title (no price:
+    nothing was read in this turn), or '' when none does. Said after a reply that answers no shopping question, so
+    the turn never ends with the buyer's options forgotten (#610)."""
+    offers = conversation.get('offers') or {}
+    listed = newest_list(conversation, n) or sorted(offers, key=lambda k: offers[k].get('number') or 0)
+    fit = [oid for oid in listed if oid in offers and suitable(brief, oid, offers[oid], conversation)]
+    if not fit:
+        return ''
+    cards = ', '.join(f'{offers[oid].get("number")}. {_offer_title(offers[oid])[:60]}' for oid in fit[:3])
+    return '\n' + STILL_FITS[_lang(brief)].format(cards=cards)
+
+
 def _same_need(brief: Brief, entry: dict, *, missing_ok: bool) -> bool:
     need = entry.get('need')
     return missing_ok if need is None else need == rc.need_key(brief)
@@ -792,10 +811,18 @@ class ScoutTurns:
         else:
             gate = turn_scope(text, about_shown_offers=about_shown)
             if gate.answer_now:
-                return Plan(QUICK, 'reply', b, n, reply=scope_gate.reply(gate, lang), reading=reading)
+                reply = scope_gate.reply(gate, lang)
+                fits = still_fits_line(b, conversation, n)
+                if fits:
+                    # Options are on screen: never ask the buyer to name a product again (#610: a declined delivery
+                    # question ended with "tell me which phone ... you want" and no product).
+                    reply = '\n'.join(x for x in reply.split('\n') if x != scope_gate.TEXT['ask_product'][lang])
+                return Plan(QUICK, 'reply', b, n, reply=reply + fits, reading=reading)
             if intent == 'out_of_scope' and not out.applied and out.ask is None:
                 # Delivery, payment, chit-chat or another product kind the regex gate misses: code's reply, no search.
-                return Plan(QUICK, 'reply', b, n, reply=REPLIES['out_of_scope'][lang], reading=reading)
+                # The options that still fit stay named (#610: a declined delivery question ended with no product).
+                return Plan(QUICK, 'reply', b, n, reading=reading,
+                            reply=REPLIES['out_of_scope'][lang] + still_fits_line(b, conversation, n))
         if out.ask is not None:
             return self._question(b, n, conversation, reading)
         if first and links_in(text) and not (intent == 'unclear' and question in ('max_usd', 'currency')):

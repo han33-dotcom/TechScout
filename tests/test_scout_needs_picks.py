@@ -155,6 +155,21 @@ class PickRuleTests(unittest.TestCase):
         self.assertEqual([(o.shop, o.tier) for o in out], [('Note Shop', 'best'), ('Quiet Shop', 'alternative')])
         self.assertIn(NO_REASON, silent.downgrades)
 
+    def test_when_no_offer_has_a_reason_the_first_stays_a_labelled_pick(self):
+        # #610: an answerable needs request ended with no pick when no checked offer had a reason.
+        from app.scout.picks import NO_REASON, UNCONFIRMED_USE, limit_picks, picks_lines
+        from tests.test_scout_team_reply import card
+        first = card('best', '90.00', shop='Quiet Shop', complete=True)
+        second = card('best', '95.00', shop='Other Shop', complete=True)
+        out = limit_picks([first, second], 'needs')
+        self.assertEqual([(o.shop, o.tier) for o in out], [('Quiet Shop', 'best'), ('Other Shop', 'alternative')])
+        self.assertIn(UNCONFIRMED_USE, first.gaps)
+        self.assertIn(NO_REASON, second.downgrades)
+        self.assertIn('how it suits your use is not confirmed', picks_lines(out)[0])
+        # Nothing else is relaxed: no "best" offer, no pick.
+        alt = card('alternative', '80.00', shop='Near Shop', complete=False)
+        self.assertEqual([o.tier for o in limit_picks([alt], 'needs')], ['alternative'])
+
     def test_exact_model_requests_keep_every_matching_shop(self):
         from app.scout.picks import limit_picks
         from tests.test_scout_team_reply import card

@@ -277,6 +277,9 @@ TEXT = {
         'arabizi': 'A7san el khiyarat la 7ajtak (la 7ad tlete):',
     },
     'why_pick': {'en': 'Why', 'ar': 'السبب', 'arabizi': 'Lesh'},
+    'why_unconfirmed': {'en': 'it fits your limits; how it suits your use is not confirmed',
+                        'ar': 'ضمن حدودك؛ لم أتأكد كيف يناسب استعمالك',
+                        'arabizi': 'dmn el 7dud taba3ak; ma t2akkadt kif byenseb este3melak'},
     'more_options': {
         'en': 'Other options (not among the top picks):', 'ar': 'خيارات أخرى (ليست من أفضل الخيارات):',
         'arabizi': 'Khiyarat tenye (mesh men a7san el khiyarat):'},

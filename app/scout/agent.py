@@ -37,7 +37,8 @@ from app.scout.tools import catalogue_lines
 from app.scout.language import detect, has_scope_note, t
 from app.scout.links import LINK_READ_S, directory_candidates, link_notes, read_buyer_links
 from app.scout.order import order_note, ordered, requested_order
-from app.scout.picks import budget_overshoot_note, limit_picks, picks, picks_lines, too_many_picks
+from app.scout.picks import (approximate_budget, budget_overshoot_note, limit_picks, mentioned_offers, picks,
+                             picks_lines, too_many_picks)
 from app.scout import scope as scope_gate
 from app.scout.evidence import Evidence, contains_quote
 from app.scout.tools import Tools, catalog_record, with_catalogue_note
@@ -659,6 +660,18 @@ class ScoutAgent:
         elif not shortened and too_many_picks(message, offers, final.request_kind):
             warnings.append(TOO_MANY_PICKS_WARNING)
             message, replaced = deterministic_message(final, offers, lang, terms.text), True
+        # A question asked after the run already checked picks (#610: answerable requests ended with only a question):
+        # the picks are the answer and the question comes after them, when the buyer stated a budget (the prompt:
+        # such a request "is never clarified") or this is a later turn of a conversation. A vague request with no
+        # budget is still answered with the question alone (#272 E11), and asking before searching is unchanged.
+        answer_first = (final.status == 'clarify' and final.request_kind == 'needs' and bool(final.question)
+                        and any(o.tier == 'best' and not o.outside_directory for o in offers)
+                        and (conversation is not None or hard_budget(terms.text or '') is not None
+                             or approximate_budget(terms.text) is not None))
+        if answer_first:
+            warnings.append('The run asked a question after checking picks: the picks are shown, the question after.')
+            if not any(o.tier == 'best' for o in mentioned_offers(message, offers)):
+                message, replaced = deterministic_message(final, offers, lang, terms.text), True
         parts = dict(summary=message, replaced=replaced, shortened=shortened,
                      catalogue=catalogue_lines(tools.searches, shops, lang))
         if replaced:
@@ -675,9 +688,13 @@ class ScoutAgent:
         unread_links = link_notes(link_rows, offers, lang, unreadable_only=True)
         message = with_catalogue_note(message, tools.searches, shops, lang)
         status = final.status
-        if status == 'clarify' and final.request_kind == 'needs' and final.question:
-            # Asking comes first: picks made before the buyer answers are not shown alongside the question. Why a
-            # link they sent could not be read is still said (#368).
+        if answer_first:
+            status = 'offers'
+            if not CODE_QUESTION_WORD.match(final.question):   # a later turn's one-word kind is code's to word
+                message = message.rstrip() + '\n' + final.question.strip()
+        elif status == 'clarify' and final.request_kind == 'needs' and final.question:
+            # Asking before any pick was checked: the question is the reply. Why a link the buyer sent could not be
+            # read is still said (#368).
             offers, message = [], final.question + unread_links
         if status == 'offers' and not any(o.tier in ('best', 'alternative') for o in offers):
             status = 'no_match' if not offers else 'checked_unavailable'
@@ -1045,6 +1062,8 @@ def unsupported_amounts(message: str, offers: list[CheckedOffer], request: dict,
 
 
 SCOPE_NOTE = "Prices are the shops' listed prices as shown. We don't check VAT or delivery."
+# The one-word question kinds a later conversation turn names (STEPS_NOTE); code writes those questions itself.
+CODE_QUESTION_WORD = re.compile(r'^\s*(?:budget|use|clarify)\s*[.!?]?\s*$', re.IGNORECASE)
 
 
 def with_contract_notes(message: str, offers: list[CheckedOffer], lang: str = 'en') -> str:
