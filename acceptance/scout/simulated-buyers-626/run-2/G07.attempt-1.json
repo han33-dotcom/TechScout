@@ -1,0 +1,549 @@
+{
+ "id": "G07",
+ "language": "ar",
+ "category": "laptop",
+ "behaviours": [
+  "vague first request",
+  "answers the budget question"
+ ],
+ "status": "done",
+ "spend_usd": "0.3001301",
+ "spend_upper_usd": "0.3001301",
+ "buyer_usd": "0.0000885",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "بدي لابتوب"
+   },
+   "seconds": 6.8,
+   "error": null,
+   "plan": "ask",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:03:30Z",
+     "changes": [
+      {
+       "after": "laptop",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: لابتوب",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: لابتوب · جديد بس",
+     "kind": "question",
+     "lang": "ar",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "شو أقصى مبلغ بدك تدفعه، بالدولار؟",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": {
+     "change": null,
+     "id": "q1",
+     "kind": "budget",
+     "previous": null,
+     "turn": 1
+    }
+   },
+   "spend_total_usd": "0.9500000"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "أكتر شي 700 دولار"
+   },
+   "seconds": 45.9,
+   "error": null,
+   "plan": "await_background",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:04:16Z",
+     "changes": [
+      {
+       "after": "700",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u2.1",
+       "op": "set",
+       "text": "الحد الأقصى 700$",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: لابتوب · الحد الأقصى 700$ · جديد بس",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+     ],
+     "quick_replies": [],
+     "retry": "list",
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140337-c78a85",
+     "text": "The assistant stopped early: TechScout's spending limit for AI calls was reached. These related listings were read in this run; check the exact model and options before buying.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+     "tiers": {
+      "o1": "alternative",
+      "o2": "alternative",
+      "o3": "alternative",
+      "o4": "alternative"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.297469"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "باخد رقم 3"
+   },
+   "seconds": 5.6,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:04:26Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+       "stock": "المحل عارضه متوفر"
+      },
+      "in_stock": true,
+      "number": 3,
+      "offer": "o3",
+      "price": "589.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:04:26Z",
+      "shop": "Cedar Tech",
+      "title": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD",
+      "url": "https://cedartech.example/p/l02"
+     },
+     "changes": [],
+     "got_it": "تمام: لابتوب · الحد الأقصى 700$ · جديد بس",
+     "kind": "answer",
+     "lang": "ar",
+     "offers": [
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "اختيار منيح. رجعت فحصته الساعة 16:04: USD 589، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+     "tiers": {
+      "o3": "alternative"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.3001301"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "1fe920e597c1206ccca0d82ef570c98a",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "l01",
+   "l02",
+   "l04",
+   "l11"
+  ],
+  "on_screen": [
+   "l02"
+  ],
+  "chosen": "l02",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 62.4,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:03:24Z",
+    "role": "buyer",
+    "text": "بدي لابتوب",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:03:30Z",
+    "changes": [
+     {
+      "after": "laptop",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: لابتوب",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: لابتوب · جديد بس",
+    "kind": "question",
+    "lang": "ar",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "شو أقصى مبلغ بدك تدفعه، بالدولار؟",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:03:31Z",
+    "role": "buyer",
+    "text": "أكتر شي 700 دولار",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:04:16Z",
+    "changes": [
+     {
+      "after": "700",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u2.1",
+      "op": "set",
+      "text": "الحد الأقصى 700$",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: لابتوب · الحد الأقصى 700$ · جديد بس",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ],
+    "quick_replies": [],
+    "retry": "list",
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140337-c78a85",
+    "text": "The assistant stopped early: TechScout's spending limit for AI calls was reached. These related listings were read in this run; check the exact model and options before buying.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "tiers": {
+     "o1": "alternative",
+     "o2": "alternative",
+     "o3": "alternative",
+     "o4": "alternative"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:04:21Z",
+    "role": "buyer",
+    "text": "باخد رقم 3",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:04:26Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+      "stock": "المحل عارضه متوفر"
+     },
+     "in_stock": true,
+     "number": 3,
+     "offer": "o3",
+     "price": "589.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:04:26Z",
+     "shop": "Cedar Tech",
+     "title": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD",
+     "url": "https://cedartech.example/p/l02"
+    },
+    "changes": [],
+    "got_it": "تمام: لابتوب · الحد الأقصى 700$ · جديد بس",
+    "kind": "answer",
+    "lang": "ar",
+    "offers": [
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "اختيار منيح. رجعت فحصته الساعة 16:04: USD 589، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+    "tiers": {
+     "o3": "alternative"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"laptop\", \"\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:03:48+00:00",
+       "read": "https://sahelmobile.example/p/l11",
+       "sha256": "1cea4d3553cb4bfd44aae1e18b84ae119fc55dd642c40106cf077cef067b61ea",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/l11"
+      }
+     ],
+     "gaps": [],
+     "identity": "near",
+     "identity_reason": "Not reviewed by the assistant; check the model and options.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "429.00",
+     "requirements": [],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "alternative",
+     "title": "Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/l11",
+     "variant": "Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:04:16Z",
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"laptop\", \"\", [], []]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P3",
+       "observed_at": "2026-12-04T14:03:48+00:00",
+       "read": "https://cedartech.example/p/l04",
+       "sha256": "986a0a0796217c06edaee943fd0a0059dc40983cbfdced6810da6c6941bc81bd",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/l04"
+      }
+     ],
+     "gaps": [],
+     "identity": "near",
+     "identity_reason": "Not reviewed by the assistant; check the model and options.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "479.00",
+     "requirements": [],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "alternative",
+     "title": "Acer Aspire 5 15.6 inch Laptop Core i5 8GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/l04",
+     "variant": "Acer Aspire 5 15.6 inch Laptop Core i5 8GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:04:16Z",
+    "state": "current"
+   },
+   "o3": {
+    "need": "[\"laptop\", \"\", [], []]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:04:26+00:00",
+       "read": "https://cedartech.example/p/l02",
+       "sha256": "429daddc3ad5833d13d7ea916a8d67bbf3d071bd56ad2d055b97737fc852ffe1",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/l02"
+      }
+     ],
+     "gaps": [],
+     "identity": "near",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "589.00",
+     "requirements": [],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "alternative",
+     "title": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/l02",
+     "variant": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:04:26Z",
+    "recheck": {
+     "at": "2026-12-04T14:04:26Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o4": {
+    "need": "[\"laptop\", \"\", [], []]",
+    "number": 4,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T14:03:48+00:00",
+       "read": "https://jabalcomputers.example/p/l01",
+       "sha256": "ec96669f7d8af15eaac21ae7ce14cc9691ab782c764e38442654d761e6838fa9",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/l01"
+      }
+     ],
+     "gaps": [],
+     "identity": "near",
+     "identity_reason": "Not reviewed by the assistant; check the model and options.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "649.00",
+     "requirements": [],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "alternative",
+     "title": "Lenovo IdeaPad Slim 5 14 inch Laptop Ryzen 7 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/l01",
+     "variant": "Lenovo IdeaPad Slim 5 14 inch Laptop Ryzen 7 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:04:16Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

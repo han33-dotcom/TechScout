@@ -1,0 +1,509 @@
+{
+ "id": "G24",
+ "language": "ar",
+ "category": "audio",
+ "behaviours": [
+  "exact model",
+  "asks about offers"
+ ],
+ "status": "done",
+ "spend_usd": "0.0300751",
+ "spend_upper_usd": "0.0300751",
+ "buyer_usd": "0.0001796",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "ساوندكور Q20i سودا جديدة، أي محل أرخص؟"
+   },
+   "seconds": 34.9,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:28:43Z",
+     "changes": [
+      {
+       "after": "ساوندكور Q20i",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.1",
+       "op": "set",
+       "text": "الموديل: ساوندكور Q20i",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "black"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الشروط: black",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: ساوندكور Q20i · جديد بس · black",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142816-e97446",
+     "text": "بلّش بـ Bekaa Audio: الـ Soundcore Q20i السودا جديدة ومتوفّرة بـ USD 45.00. عند Cedar Tech كمان جديدة ومتوفّرة بـ USD 49.00. هيدي الأسعار المعروضة قبل ضريبة القيمة المضافة والتوصيل.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "ساوندكور Q20i",
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "black"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0181525"
+  },
+  {
+   "turn": 2,
+   "kind": "say",
+   "sent": {
+    "text": "شو حالة السماعة الأرخص من Bekaa Audio؟"
+   },
+   "seconds": 23.6,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:29:14Z",
+     "changes": [],
+     "got_it": "تمام: ساوندكور Q20i · جديد بس · black",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142857-1a2246",
+     "text": "السماعة الأرخص من Bekaa Audio جديدة، ومذكور صراحةً بالصفحة إنها «Brand new». الأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "ساوندكور Q20i",
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "black"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0279727"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "باخد رقم 1"
+   },
+   "seconds": 6.3,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:29:26Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+       "stock": "المحل عارضه متوفر"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "45.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:29:26Z",
+      "shop": "Bekaa Audio",
+      "title": "Soundcore Q20i Wireless Headphones Black",
+      "url": "https://bekaaaudio.example/p/h02"
+     },
+     "changes": [],
+     "got_it": "تمام: ساوندكور Q20i · جديد بس · black",
+     "kind": "answer",
+     "lang": "ar",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "اختيار منيح. رجعت فحصته الساعة 16:29: USD 45، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "ساوندكور Q20i",
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "black"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0300751"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "fe665a8263ea03ec127efad173faf45e",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "h02",
+   "h03"
+  ],
+  "on_screen": [
+   "h02"
+  ],
+  "chosen": "h02",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 78.4,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:28:08Z",
+    "role": "buyer",
+    "text": "ساوندكور Q20i سودا جديدة، أي محل أرخص؟",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:28:43Z",
+    "changes": [
+     {
+      "after": "ساوندكور Q20i",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.1",
+      "op": "set",
+      "text": "الموديل: ساوندكور Q20i",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "black"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الشروط: black",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: ساوندكور Q20i · جديد بس · black",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142816-e97446",
+    "text": "بلّش بـ Bekaa Audio: الـ Soundcore Q20i السودا جديدة ومتوفّرة بـ USD 45.00. عند Cedar Tech كمان جديدة ومتوفّرة بـ USD 49.00. هيدي الأسعار المعروضة قبل ضريبة القيمة المضافة والتوصيل.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:28:51Z",
+    "role": "buyer",
+    "text": "شو حالة السماعة الأرخص من Bekaa Audio؟",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:29:14Z",
+    "changes": [],
+    "got_it": "تمام: ساوندكور Q20i · جديد بس · black",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142857-1a2246",
+    "text": "السماعة الأرخص من Bekaa Audio جديدة، ومذكور صراحةً بالصفحة إنها «Brand new». الأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:29:20Z",
+    "role": "buyer",
+    "text": "باخد رقم 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:29:26Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+      "stock": "المحل عارضه متوفر"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "45.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:29:26Z",
+     "shop": "Bekaa Audio",
+     "title": "Soundcore Q20i Wireless Headphones Black",
+     "url": "https://bekaaaudio.example/p/h02"
+    },
+    "changes": [],
+    "got_it": "تمام: ساوندكور Q20i · جديد بس · black",
+    "kind": "answer",
+    "lang": "ar",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "اختيار منيح. رجعت فحصته الساعة 16:29: USD 45، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"\", \"ساوندكور q20i\", [], [\"black\"]]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:29:26+00:00",
+       "read": "https://bekaaaudio.example/p/h02",
+       "sha256": "9f4a11d9ae733e230228e9d795065541fc1b2afeca850894c62987f41fc1fb3a",
+       "source": "schema_org_jsonld",
+       "url": "https://bekaaaudio.example/p/h02"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "45.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Soundcore Q20i Wireless Headphones Black",
+       "requirement": "اللون الأسود",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Bekaa Audio: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Bekaa Audio",
+     "shop_id": "bekaaaudio",
+     "tier": "best",
+     "title": "Soundcore Q20i Wireless Headphones Black",
+     "total": null,
+     "total_basis": null,
+     "url": "https://bekaaaudio.example/p/h02",
+     "variant": "Soundcore Q20i Wireless Headphones Black"
+    },
+    "read_at": "2026-12-04T14:29:26Z",
+    "recheck": {
+     "at": "2026-12-04T14:29:26Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"\", \"ساوندكور q20i\", [], [\"black\"]]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T14:29:04+00:00",
+       "read": "https://cedartech.example/p/h03",
+       "sha256": "0cde985f0abb3ad6761f02c74172a50f41ece94d0f65cb61de3aa7faf5176c48",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/h03"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "مطابقة لموديل Soundcore Q20i باللون الأسود.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "49.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Anker Soundcore Q20i Headphones Black",
+       "requirement": "اللون الأسود",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "Anker Soundcore Q20i Headphones Black",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/h03",
+     "variant": "Anker Soundcore Q20i Headphones Black"
+    },
+    "read_at": "2026-12-04T14:29:14Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

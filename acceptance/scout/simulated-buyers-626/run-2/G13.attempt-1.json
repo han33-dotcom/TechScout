@@ -1,0 +1,465 @@
+{
+ "id": "G13",
+ "language": "arabizi",
+ "category": "tablet",
+ "behaviours": [
+  "refuses open box"
+ ],
+ "status": "done",
+ "spend_usd": "0.0309998",
+ "spend_upper_usd": "0.0309998",
+ "buyer_usd": "0.0000878",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "badde iPad Air 11 M2 128GB, ma aktar mn 600$"
+   },
+   "seconds": 24.1,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:10:43Z",
+     "changes": [
+      {
+       "after": "tablet",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "El mantoj: Tablet",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "iPad Air 11 M2 128GB",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.2",
+       "op": "set",
+       "text": "El model: iPad Air 11 M2 128GB",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "600",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.3",
+       "op": "set",
+       "text": "Max 600$",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: iPad Air 11 M2 128GB · Max 600$ · Jdid bas",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141026-71bbf4",
+     "text": "Sahel Mobile 3endon l-iPad Air 11 M2 128GB b $559.00, jdid w mawjud online 7asab l-listing. Hayda ken l-3ared l-jdid l-wa7id li la2ayto byetabe2 talabk.\nHal se3er howwe l-se3er l-ma3roud abel l-delivery w l-VAT. T2akkad men l-total 3al checkout la ydal ta7t aw 3a $600.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "600",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": "iPad Air 11 M2 128GB",
+    "max_usd": "600",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0203965"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "ma badde open box wala mosta3mal, bas jdid"
+   },
+   "seconds": 23.1,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:11:06Z",
+     "changes": [],
+     "got_it": "Tamem: iPad Air 11 M2 128GB · Max 600$ · Jdid bas",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141049-1a1a0d",
+     "text": "Eh, l-iPad taba3 Sahel Mobile maktoub 3le \"Brand new\": jdid, mesh open box wala mosta3mal. L-listing mbayyin enno mawjoud online w ta7t $600. L-se3er l-ma3roud abel l-delivery w l-VAT.\n\nHawde 3orod jdide bas. Ma 2reet wala 3ard mosta3mal, fa ma fiye 2ol iza el mosta3mal byetla3 arkhas. 2elle iza baddak zid 3orod mosta3mal aw refurbished.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "600",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": "iPad Air 11 M2 128GB",
+    "max_usd": "600",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0286244"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "b2akhod ra2m 1"
+   },
+   "seconds": 6.2,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:11:18Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+       "stock": "el ma7al 3arido mitwaffer"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "559.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:11:18Z",
+      "shop": "Sahel Mobile",
+      "title": "Apple iPad Air 11 inch M2 128GB Tablet",
+      "url": "https://sahelmobile.example/p/t07"
+     },
+     "changes": [],
+     "got_it": "Tamem: iPad Air 11 M2 128GB · Max 600$ · Jdid bas",
+     "kind": "answer",
+     "lang": "arabizi",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:11: USD 559, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "600",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": "iPad Air 11 M2 128GB",
+    "max_usd": "600",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0309998"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "d8492de1863a7fe8f359a3874ca63436",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "t07"
+  ],
+  "on_screen": [
+   "t07"
+  ],
+  "chosen": "t07",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 59.0,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:10:19Z",
+    "role": "buyer",
+    "text": "badde iPad Air 11 M2 128GB, ma aktar mn 600$",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:10:43Z",
+    "changes": [
+     {
+      "after": "tablet",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "El mantoj: Tablet",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "iPad Air 11 M2 128GB",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.2",
+      "op": "set",
+      "text": "El model: iPad Air 11 M2 128GB",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "600",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.3",
+      "op": "set",
+      "text": "Max 600$",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: iPad Air 11 M2 128GB · Max 600$ · Jdid bas",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141026-71bbf4",
+    "text": "Sahel Mobile 3endon l-iPad Air 11 M2 128GB b $559.00, jdid w mawjud online 7asab l-listing. Hayda ken l-3ared l-jdid l-wa7id li la2ayto byetabe2 talabk.\nHal se3er howwe l-se3er l-ma3roud abel l-delivery w l-VAT. T2akkad men l-total 3al checkout la ydal ta7t aw 3a $600.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:10:44Z",
+    "role": "buyer",
+    "text": "ma badde open box wala mosta3mal, bas jdid",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:11:06Z",
+    "changes": [],
+    "got_it": "Tamem: iPad Air 11 M2 128GB · Max 600$ · Jdid bas",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141049-1a1a0d",
+    "text": "Eh, l-iPad taba3 Sahel Mobile maktoub 3le \"Brand new\": jdid, mesh open box wala mosta3mal. L-listing mbayyin enno mawjoud online w ta7t $600. L-se3er l-ma3roud abel l-delivery w l-VAT.\n\nHawde 3orod jdide bas. Ma 2reet wala 3ard mosta3mal, fa ma fiye 2ol iza el mosta3mal byetla3 arkhas. 2elle iza baddak zid 3orod mosta3mal aw refurbished.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:11:12Z",
+    "role": "buyer",
+    "text": "b2akhod ra2m 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:11:18Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+      "stock": "el ma7al 3arido mitwaffer"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "559.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:11:18Z",
+     "shop": "Sahel Mobile",
+     "title": "Apple iPad Air 11 inch M2 128GB Tablet",
+     "url": "https://sahelmobile.example/p/t07"
+    },
+    "changes": [],
+    "got_it": "Tamem: iPad Air 11 M2 128GB · Max 600$ · Jdid bas",
+    "kind": "answer",
+    "lang": "arabizi",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:11: USD 559, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"tablet\", \"ipad air 11 m2 128gb\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:11:18+00:00",
+       "read": "https://sahelmobile.example/p/t07",
+       "sha256": "e2fb2de3fd6befc78cc36c922ca86deaf01168957cc75f156a61a3fd362af63f",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/t07"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "559.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple iPad Air 11 inch M2 128GB Tablet",
+       "requirement": "iPad Air 11-inch M2, 128GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P1",
+       "quote": "Condition: Brand new.",
+       "requirement": "Brand new only",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $600",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "best",
+     "title": "Apple iPad Air 11 inch M2 128GB Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/t07",
+     "variant": "Apple iPad Air 11 inch M2 128GB Tablet"
+    },
+    "read_at": "2026-12-04T14:11:18Z",
+    "recheck": {
+     "at": "2026-12-04T14:11:18Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}
