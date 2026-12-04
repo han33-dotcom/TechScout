@@ -1,0 +1,479 @@
+{
+ "issue": 626,
+ "goals": 25,
+ "finished": 25,
+ "not_run": [],
+ "interrupted": {},
+ "chats_with_a_false_fact": {
+  "k": 0,
+  "n": 25,
+  "wilson95": [
+   0.0,
+   0.133
+  ]
+ },
+ "chats_with_a_broken_promise": {
+  "k": 0,
+  "n": 25,
+  "wilson95": [
+   0.0,
+   0.133
+  ]
+ },
+ "reached": {
+  "k": 25,
+  "n": 25,
+  "wilson95": [
+   0.867,
+   1.0
+  ]
+ },
+ "passed": {
+  "k": 25,
+  "n": 25,
+  "wilson95": [
+   0.867,
+   1.0
+  ]
+ },
+ "chose_a_suitable_offer": 22,
+ "inputs_to_choice": [
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  4
+ ],
+ "seconds_median": 96.0,
+ "seconds_max": 124.0,
+ "spend_usd": "1.1500368",
+ "by": {
+  "language ar": {
+   "n": 8,
+   "passed": 8
+  },
+  "language arabizi": {
+   "n": 7,
+   "passed": 7
+  },
+  "language en": {
+   "n": 10,
+   "passed": 10
+  },
+  "category audio": {
+   "n": 5,
+   "passed": 5
+  },
+  "category laptop": {
+   "n": 5,
+   "passed": 5
+  },
+  "category monitor": {
+   "n": 5,
+   "passed": 5
+  },
+  "category phone": {
+   "n": 5,
+   "passed": 5
+  },
+  "category tablet": {
+   "n": 5,
+   "passed": 5
+  }
+ },
+ "review": 0,
+ "flashed": 0,
+ "settings": {
+  "commit": "3ff578f8105e4c5fef1d5ca5828b510e5246feb7",
+  "goals": "1ded6ae93769fca0aa7184e16bf699b0f32b032a3874a8643cfcc9005828517f",
+  "shops": "5948241cbb13d66218d9bfb01169d8b8cf674bb629283895b5a5ce5084c4a01b",
+  "cap_usd": "2.50",
+  "scout": [
+   "openai/gpt-6.2-sol",
+   "openai",
+   "medium"
+  ],
+  "turns": "hybrid",
+  "messages": "one",
+  "TECHSCOUT_CONVERSATION_TURNS": null,
+  "TECHSCOUT_SCOUT_MESSAGES": null,
+  "buyer": [
+   "openai/gpt-6-luna",
+   "openai",
+   "low",
+   "simulated-buyer-626-1"
+  ]
+ },
+ "verdict": "pass",
+ "chats": [
+  {
+   "id": "G01",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 99.1,
+   "usd": "0.0663634",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G02",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 121.7,
+   "usd": "0.0698208",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G03",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 92.9,
+   "usd": "0.0339575",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G04",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 91.0,
+   "usd": "0.0437686",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G05",
+   "passed": true,
+   "end": "correct nothing found",
+   "inputs": 1,
+   "seconds": 59.8,
+   "usd": "0.0444988",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G06",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 69.9,
+   "usd": "0.0364469",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G07",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 81.8,
+   "usd": "0.0359279",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G08",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 114.8,
+   "usd": "0.0840763",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G09",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 96.0,
+   "usd": "0.0327769",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G10",
+   "passed": true,
+   "end": "correct nothing found",
+   "inputs": 1,
+   "seconds": 52.1,
+   "usd": "0.0345039",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G11",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 107.5,
+   "usd": "0.0573357",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G12",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 107.3,
+   "usd": "0.0416972",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G13",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 91.3,
+   "usd": "0.0321874",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G14",
+   "passed": true,
+   "end": "correct nothing found",
+   "inputs": 2,
+   "seconds": 107.1,
+   "usd": "0.0728073",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G15",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 107.6,
+   "usd": "0.0464529",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G16",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 113.5,
+   "usd": "0.0482836",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G17",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 87.5,
+   "usd": "0.034224",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G18",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 108.8,
+   "usd": "0.0509284",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G19",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 90.1,
+   "usd": "0.0616232",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G20",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 107.3,
+   "usd": "0.0506691",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G21",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 77.8,
+   "usd": "0.0319330",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G22",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 90.4,
+   "usd": "0.0331350",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G23",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 97.7,
+   "usd": "0.0341841",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G24",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 124.0,
+   "usd": "0.0432209",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [
+    "the buyer model's say was replaced: أكيد أرخص وحدة من Bekaa Audio بـ45 دولار، بس فيك تأكدلي إذا حالتها جديدة؟"
+   ],
+   "errors": []
+  },
+  {
+   "id": "G25",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 77.0,
+   "usd": "0.0292140",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  }
+ ]
+}

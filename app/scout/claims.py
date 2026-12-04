@@ -55,7 +55,9 @@ STOCK = re.compile(r"(\bin[- ]stock\b|\bavailable (?:now|today|to (?:order|buy)|
                    r"(?<!غير )(?<!مش )متو[فا]ر(?:ة|ين)?|\bm[ie]tw?a?ff?ar\w*|\bmawjou?d\w*)", re.IGNORECASE)
 NEW = re.compile(r"(\bbrand[- ]new\b|\bnew in (?:the )?box\b|"
                  r"\bcondition\s*[:=-]?\s*new\b|\bnew condition\b|"
-                 r"\b(?:is|are|it's|they're|be|listed as|sold as|marked(?: as)?)\s+(?:also\s+|both\s+|all\s+)?new\b|"
+                 r"\b(?:is|are|it's|they're|be|listed as|sold as|marked(?: as)?|tagged(?: as)?|labell?ed(?: as)?)\s+"
+                 r"(?:also\s+|both\s+|all\s+)?[\"“'‘]?new\b|"
+                 r"[\"“‘]new[\"”’]|"   # a quoted "New", the shop's tag repeated as a condition (#610 S07)
                  r"\b(?:has|have|sells?|offers?)\s+(?:it|them|one)\s+new\b|"
                  r"(?<!ال)جديد(?:ة)?|\bjdide?\b)", re.IGNORECASE)
 EXACT = re.compile(r"(\bexact(?:ly)?[- ](?:match(?:es|ing)?|model|one|product|item|version|variant|configuration|spec\w*)\b|"

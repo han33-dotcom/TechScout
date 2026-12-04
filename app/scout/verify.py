@@ -165,10 +165,46 @@ def described_not_new(product) -> re.Match | None:
     if len(product.variants) > 1 and any(USED.search(' '.join([v.title, *v.options.values(), v.condition or '']))
                                          for v in product.variants):
         return None
-    for m in DESCRIBED_NOT_NEW.finditer(product.description):
-        if not CONDITION_DENIAL.search(product.description[max(0, m.start() - 40):m.start()]):
+    return not_new_in(product.description)
+
+
+def not_new_in(text: str, pattern: re.Pattern = DESCRIBED_NOT_NEW) -> re.Match | None:
+    """The first not-new condition ``pattern`` finds in ``text`` that is not denied a few words before it."""
+    for m in pattern.finditer(text or ''):
+        if not CONDITION_DENIAL.search(text[max(0, m.start() - 40):m.start()]):
             return m
     return None
+
+
+# A condition row in the page's own text ("Condition Used with 0 Scratch", "Condition: Refurbished"). Narrower
+# than DESCRIBED_NOT_NEW: a whole page also holds menus and other products ("Refurbished Phones" in the header),
+# so only the word "condition" (الحالة) followed by the not-new word counts (#610 C11).
+PAGE_NOT_NEW = re.compile(r'(?:\bcondition|الحالة|حالة\s+المنتج)\s*[:=-]?\s*'
+                          r'(\bused\b|\bpre-?owned\b|\brefurb\w*|\brenewed\b|\bopen(?:ed)?[- ]?box\b|'
+                          r'\bsecond[- ]?hand\b|\blike[- ]new\b|مستعمل\w*)', re.IGNORECASE)
+# The shop's own category for the product ("Laptops > Used Laptops"). A category is the shop's filing, not
+# marketing, but not "activated", "grade" or "cpo", which name other things there.
+CATEGORY_NOT_NEW = re.compile(r'(\bused\b|\bpre-?owned\b|\brefurb\w*|\brenewed\b|\bopen(?:ed)?[- ]?box\b|'
+                              r'\bsecond[- ]?hand\b|مستعمل\w*)', re.IGNORECASE)
+
+
+def page_not_new(page_specs: str) -> re.Match | None:
+    """A not-new condition row in the product page's own text read in this run (single-variant pages only, as
+    ``page_specs`` already is). The match's group 1 is the condition word."""
+    return not_new_in(page_specs, PAGE_NOT_NEW)
+
+
+def category_not_new(product) -> re.Match | None:
+    """A not-new word in the shop's own category for the product ("Used Laptops"), when every variant shares it:
+    a product whose variants differ in condition is decided by each variant's own options."""
+    if product is None or not getattr(product, 'product_type', None):
+        return None
+    if len(product.variants) > 1 and any(USED.search(' '.join([v.title, *v.options.values(), v.condition or '']))
+                                         for v in product.variants):
+        return None
+    return not_new_in(product.product_type, CATEGORY_NOT_NEW)
+
+
 # Wording that states the item's condition. A bare "new" is too often marketing ("the new MacBook Air").
 NEW_CONDITION = re.compile(r'(brand[- ]new|factory[- ]sealed|\bsealed\b|\bunopened\b|never (?:been )?used|'
                            r'new in (?:the )?box|\bb?nib\b|100\s?% new|condition\s*[:=-]?\s*(?:brand[- ])?new|'
@@ -712,6 +748,9 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
         marker = USED.search(offer_text) or USED.search(published) or (
             re.search(r'damaged|refurbished', published) if published else None)
         described = described_not_new(obs.product) if obs.kind == 'product' and not marker else None
+        spec_row = page_not_new(page_specs) if obs.kind == 'product' and not (marker or described) else None
+        filed = (category_not_new(obs.product) if obs.kind == 'product' and not (marker or described or spec_row)
+                 else None)
         if marker:
             condition = condition_word(marker.group(0))
             downgrades.append(f'listing says "{marker.group(0)}"')
@@ -719,6 +758,14 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             # The listing's own description wins over a structured "new" (#473): "Brand New Open Box".
             condition = condition_word(described.group(0))
             downgrades.append(f'the description says "{described.group(0)}"')
+        elif spec_row:
+            # The page's own condition row read in this run (#610 C11: "Condition Used with 0 Scratch").
+            condition = condition_word(spec_row.group(1))
+            downgrades.append(f'the page says "{spec_row.group(0).strip()}"')
+        elif filed:
+            # The shop files the product under a not-new category (#610 C11: "Laptops > Used Laptops").
+            condition = condition_word(filed.group(0))
+            downgrades.append(f'the shop files it under "{obs.product.product_type.strip()[:80]}"')
         elif published.startswith(('new', 'جديد')) or published in ('brand new', 'sealed'):
             condition = 'new'
         elif listed and published:

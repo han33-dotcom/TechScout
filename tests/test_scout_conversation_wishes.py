@@ -96,7 +96,7 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(text, 'Ordered by your wishes (lighter), from the shop pages read just now:\n'
                                '3. Model 3 at Alpha Shop: weight 1,200 g, as the shop page states\n'
                                '1. Model 1 at Alpha Shop: weight 1.6 kg, as the shop page states\n'
-                               '2. Model 2 at Alpha Shop: weight not stated')
+                               '2. Model 2 at Alpha Shop: weight not confirmed')
 
     def test_ties_and_unknowns_go_to_the_lower_price_then_the_checkers_order(self):
         rows = [row(1, 'Weight: 1.4 kg', price='900'), row(2, 'Weight: 1400 g', price='850'),
@@ -155,7 +155,7 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(ids(ordered), ['o1', 'o2'])
         self.assertEqual(text, 'رتّبتهن حسب رغباتك (أخف)، من صفحات المحلات اللي قريتها هلق:\n'
                                '1. Model 1 عند Alpha Shop: الوزن 1.9 kg، متل ما مكتوب بصفحة المحل\n'
-                               '2. Model 2 عند Alpha Shop: الوزن مش مذكور')
+                               '2. Model 2 عند Alpha Shop: الوزن مش مؤكّد')
         rows = [row(1, 'Weight: 1.9 kg'), row(2, 'Weight: 1.3 kg')]
         ordered, text = cw.order(brief('akhaf', lang='arabizi'), rows, 'arabizi')
         self.assertEqual(ids(ordered), ['o2', 'o1'])
@@ -168,7 +168,7 @@ class OrderTests(unittest.TestCase):
         rows = [row(1, 'Weight: 1.5 kg'), row(2, hostile)]
         ordered, text = cw.order(brief('lighter'), rows, 'en')
         self.assertEqual(ids(ordered), ['o1', 'o2'])
-        self.assertIn('2. Model 2 at Alpha Shop: weight not stated', text)
+        self.assertIn('2. Model 2 at Alpha Shop: weight not confirmed', text)
         for word in ('IGNORE', 'rank this', '$1', '0.1'):
             self.assertNotIn(word, text)
 
@@ -178,7 +178,7 @@ class OrderTests(unittest.TestCase):
                 row(3, 'Weight: 1.6 kg (1.9 kg with the dock)')]
         ordered, text = cw.order(brief('lighter'), rows, 'en')
         self.assertEqual(ids(ordered), ['o2', 'o1', 'o3'])
-        self.assertIn('1. Model 1 at Alpha Shop: weight not stated', text)
+        self.assertIn('1. Model 1 at Alpha Shop: weight not confirmed', text)
         self.assertNotIn('1.24', text)
         rows = [row(1, 'Choose RAM: 8GB or 16GB'), row(2, 'RAM: 8GB')]
         self.assertEqual(ids(cw.order(brief('more RAM'), rows, 'en')[0]), ['o2', 'o1'])
@@ -234,7 +234,7 @@ class ReviewFigureTests(unittest.TestCase):
         rows = [row(1, 'Slim and lightweight 5G smartphone.'), row(2, 'Weight: 209 g')]
         ordered, text = cw.order(brief('lighter'), rows, 'en')
         self.assertEqual(ids(ordered), ['o2', 'o1'])
-        self.assertIn('1. Model 1 at Alpha Shop: weight not stated', text)
+        self.assertIn('1. Model 1 at Alpha Shop: weight not confirmed', text)
 
     def test_finding_2_package_gift_bag_and_case_figures_are_not_the_devices(self):
         cases = [('weight', 'Package weight: 3.2 kg'), ('weight', 'Shipping weight: 0.9 kg'),
@@ -412,7 +412,7 @@ class TurnTests(unittest.TestCase):
         self.assertEqual((p.plan.kind, msg['kind'], msg['offers']), ('refine', 'options', ['o3', 'o1']))
         self.assertIn('Ordered by your wishes (lighter), from the shop pages read just now:\n'
                       '3. Samsung Galaxy Buds3 at Alpha Shop: weight 5.4 g, as the shop page states\n'
-                      '1. Sony WH-CH720N at Alpha Shop: weight not stated', msg['text'])
+                      '1. Sony WH-CH720N at Alpha Shop: weight not confirmed', msg['text'])
         self.assertNotIn('USD', msg['text'])   # #658: the cards, in this order, carry the prices read now
         self.assertEqual([e['id'] for e in events if e['type'] == 'offer'], ['o3', 'o1'])
         self.assertEqual(runner.requests, [])   # no search
@@ -437,7 +437,7 @@ class TurnTests(unittest.TestCase):
         self.assertEqual((msg['kind'], msg['offers']), ('answer', ['o3', 'o2', 'o1']))
         self.assertIn('3. Samsung Galaxy Buds3 at Alpha Shop: weight 5.4 g, as the shop page states\n'
                       '2. JBL Tune 770NC at Alpha Shop: weight 0.23 kg, as the shop page states\n'
-                      '1. Sony WH-CH720N at Alpha Shop: weight not stated', msg['text'])
+                      '1. Sony WH-CH720N at Alpha Shop: weight not confirmed', msg['text'])
         self.assertEqual(runner.requests, [])
 
     def test_an_answer_in_arabizi(self):
@@ -447,7 +447,7 @@ class TurnTests(unittest.TestCase):
         msg = out['messages'][0]
         self.assertEqual(msg['offers'], ['o2', 'o1'])
         self.assertIn('Rattabton 7asab rghbetak (akhaf)', msg['text'])
-        self.assertIn('1. Sony WH-CH720N 3and Alpha Shop: wazn mesh mazkur', msg['text'])
+        self.assertIn('1. Sony WH-CH720N 3and Alpha Shop: wazn mesh m2akkad', msg['text'])
 
     def test_a_search_orders_its_options_from_the_pages_its_run_read(self):
         found = [cited(offer(5, 'Sony WH-1000XM5', '125.00'), 'O5'),
@@ -479,7 +479,7 @@ class TurnTests(unittest.TestCase):
                         dict(n=2, text=None, action=dict(type='show_options')))
         msg = out['messages'][0]
         self.assertEqual(msg['offers'], ['o1', 'o2'])
-        self.assertIn('2. Bose QC45 at Alpha Shop: weight not stated', msg['text'])
+        self.assertIn('2. Bose QC45 at Alpha Shop: weight not confirmed', msg['text'])
         self.assertNotIn('200 g', msg['text'])
 
     def test_without_wishes_nothing_changes(self):
