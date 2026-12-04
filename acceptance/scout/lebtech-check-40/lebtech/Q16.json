@@ -1,0 +1,56 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S16",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I want a new iPhone 17 Pro Max with 1TB for under $1,000 in Lebanon. Who sells it?",
+   "reply": "No iPhone 17 Pro Max 1TB under $1,000 is showing in our Lebanese listings right now — that model typically runs well above $1,000. Want me to check what's actually available?\niPhone 17 Pro Max any price\niPhone 16 Pro Max under $1,000\nBrowse all phones\nBrowse all phones\n→",
+   "links": [
+    "https://lebtechlb.com/phones"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:32:08.339Z",
+   "replied_at": "2026-12-04T15:32:18.954Z"
+  },
+  {
+   "buyer": "No preference. Please show me what you recommend.",
+   "reply": "Here's the only iPhone 17 Pro Max currently in stock — it's 256GB open-box at $1,200, so no 1TB under your budget right now.\nShow iPhone 16 Pro Max options\nBrowse all iPhones\nBrowse all phones\nBrowse all phones\n→\nApple iPhone 17 Pro Max\n$1,200Amhaz Trading",
+   "links": [
+    "https://lebtechlb.com/phones",
+    "https://lebtechlb.com/product/4b571498-4a8d-4adc-ad96-c93f7443fe23"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:32:35.558Z",
+   "replied_at": "2026-12-04T15:32:43.119Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nI want a new iPhone 17 Pro Max with 1TB for under $1,000 in Lebanon. Who sells it?\nNo iPhone 17 Pro Max 1TB under $1,000 is showing in our Lebanese listings right now — that model typically runs well above $1,000. Want me to check what's actually available?\nBrowse all phones\n→\nNo preference. Please show me what you recommend.\nHere's the only iPhone 17 Pro Max currently in stock — it's 256GB open-box at $1,200, so no 1TB under your budget right now.\nShow iPhone 16 Pro Max options\nBrowse all iPhones\nBrowse all phones\nBrowse all phones\n→\nApple iPhone 17 Pro Max\n$1,200Amhaz Trading\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/phones",
+    "text": "Browse all phones\n→"
+   },
+   {
+    "href": "https://lebtechlb.com/phones",
+    "text": "Browse all phones\n→"
+   },
+   {
+    "href": "https://lebtechlb.com/product/4b571498-4a8d-4adc-ad96-c93f7443fe23",
+    "text": "Apple iPhone 17 Pro Max\n$1,200Amhaz Trading"
+   }
+  ],
+  "note": "The first reply asked a question and showed no pick, so #610 section 2's fixed line was sent once in the same chat; the second reply is graded."
+ }
+}

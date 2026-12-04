@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S39",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "badde headphones wireless over-ear ta7t 60$ bi lebnen. fi shi mni7?",
+   "reply": "Hayda li bi2akkdo safa7at el mahallet.\nA2al se3er ma3roud ben a7san el khiyarat howwe USD 40.00, 3and Mobileleb.\nMesh m2akkad men safhet el mahal: Classic Phones: Wireless and over-ear.\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: iStore Plus.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.\nA7san el khiyarat\n(1) [**Anker, Soundcore Q20i Hybrid Active Noise Cancelling Headphones, Wireless Over-Ear Bluetooth, 40H Long ANC Playtime, Hi-Res Audio, Big Bass, Customize via an App, Transparency Mode - Black / Brand New**](https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth?variant=41772513034372): USD 40.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and Mobileleb\n(2) [**Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile - Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black**](https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black): USD 40.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Efta7 3and Expert Mobile\n(3) [**JBL Tune 720BT - Black**](https://istoreplus.me/products/jbl-tune-720bt?variant=46273293091031): USD 45.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Efta7 3and iStore Plus\nBadayel 2aribe\n(4) [**Anker soundcore Q20i - black**](https://www.classic-phones.com/products/anker-soundcore-q20i?variant=44928147554539): USD 35.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Efta7 3and Classic Phones\n   mesh m2akkad: Wireless and over-ear",
+   "links": [
+    "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth?variant=41772513034372",
+    "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black",
+    "https://istoreplus.me/products/jbl-tune-720bt?variant=46273293091031",
+    "https://www.classic-phones.com/products/anker-soundcore-q20i?variant=44928147554539"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:34:10.292Z",
+   "replied_at": "2026-12-04T16:34:53.805Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:34:53.833Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:34:53Z",
+      "shop": "Mobileleb",
+      "title": "Anker, Soundcore Q20i Hybrid Active Noise Cancelling Headphones, Wireless Over-Ear Bluetooth, 40H Long ANC Playtime, Hi-Res Audio, Big Bass, Customize via an App, Transparency Mode",
+      "variant": "Black / Brand New",
+      "price": "40.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth?variant=41772513034372",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:34:53Z",
+      "shop": "Expert Mobile",
+      "title": "Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile",
+      "variant": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black",
+      "price": "40.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:34:53Z",
+      "shop": "iStore Plus",
+      "title": "JBL Tune 720BT",
+      "variant": "Black",
+      "price": "45.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://istoreplus.me/products/jbl-tune-720bt?variant=46273293091031",
+      "identity": "exact"
+     },
+     {
+      "id": "o4",
+      "number": 4,
+      "group": "alternative",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:34:53Z",
+      "shop": "Classic Phones",
+      "title": "Anker soundcore Q20i",
+      "variant": "black",
+      "price": "35.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/anker-soundcore-q20i?variant=44928147554539",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:34:10.292Z",
+     "received": "2026-12-04T16:34:53.805Z",
+     "status": "ok",
+     "seconds": 43.51,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:34:10.288Z",
+ "finished": "2026-12-04T16:34:53.833Z",
+ "cost_usd": "0.0447537"
+}

@@ -1,0 +1,41 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S02",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "What's the cheapest new MacBook Air M4 13-inch with 16GB RAM and 256GB storage in Lebanon?",
+   "reply": "The cheapest new 13‑inch MacBook Air M4 with 16 GB RAM and 256 GB storage is $1,110 from ADKOM.\nCheck other shops\nDone\nApple MacBook Air M4 · 24GB · Apple M4\n$875Classic Phones\nApple MacBook Air M4 13\" · 16GB · Apple M4\n$1,110ADKOM",
+   "links": [
+    "https://lebtechlb.com/product/173faae6-a643-41c6-8a30-6e4806cdb53d",
+    "https://lebtechlb.com/product/5d1e97ce-b7b0-45f7-b14d-04d38d710bd3"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:00:34.126Z",
+   "replied_at": "2026-12-04T15:00:41.679Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nWhat's the cheapest new MacBook Air M4 13-inch with 16GB RAM and 256GB storage in Lebanon?\nThe cheapest new 13‑inch MacBook Air M4 with 16 GB RAM and 256 GB storage is $1,110 from ADKOM.\nCheck other shops\nDone\nApple MacBook Air M4 · 24GB · Apple M4\n$875Classic Phones\nApple MacBook Air M4 13\" · 16GB · Apple M4\n$1,110ADKOM\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/product/173faae6-a643-41c6-8a30-6e4806cdb53d",
+    "text": "Apple MacBook Air M4 · 24GB · Apple M4\n$875Classic Phones"
+   },
+   {
+    "href": "https://lebtechlb.com/product/5d1e97ce-b7b0-45f7-b14d-04d38d710bd3",
+    "text": "Apple MacBook Air M4 13\" · 16GB · Apple M4\n$1,110ADKOM"
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S19",
+ "run": 1,
+ "language": "en",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "I want a new Apple Pro Display XDR for under $2,000 in Lebanon. Where can I find it?",
+   "reply": "Scout's note, not checked:\nI couldn’t find a new Apple Pro Display XDR under $2,000 at the Lebanese shops I checked. I searched for both standard-glass and nano-texture versions by name and Apple part number.\nI left out a part I couldn't confirm on the shop pages.\nPrices are the listed prices, before VAT and delivery.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:44:10.304Z",
+   "replied_at": "2026-12-04T15:44:48.728Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T15:44:48.733Z"
+   },
+   "shown": {
+    "cards": [],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "en"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T15:44:10.304Z",
+     "received": "2026-12-04T15:44:48.728Z",
+     "status": "ok",
+     "seconds": 38.417,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T15:44:10.300Z",
+ "finished": "2026-12-04T15:44:48.733Z",
+ "cost_usd": "0.0392561"
+}

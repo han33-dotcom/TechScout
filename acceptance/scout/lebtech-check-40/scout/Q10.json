@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S10",
+ "run": 1,
+ "language": "en",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "I want true wireless earbuds with active noise cancelling under $100 in Lebanon. What do you suggest?",
+   "reply": "I’d get the CMF Buds 2 from IT Promax for $39.00. They’re listed as new and in stock, with hybrid active noise cancellation (ANC). You don’t need to spend the full $100.\n• Cheapest pick: Soundcore R50i NC (black) at Gamers Stop LB for $25.00. The listing confirms true wireless earbuds with adaptive hybrid ANC.\n• Upgrade pick: Soundcore Liberty 4 NC at Classic Phones for $45.00 if you want noise cancellation that adapts to your ears and surroundings, plus wireless charging.\nBoth Soundcore listings show stock online, but neither says whether the earbuds are new. These are listed prices before delivery and VAT.\nI couldn't verify these are new; the shop doesn't say: Gamers Stop LB, Classic Phones.\nBest matches\n(1) [**Soundcore by Anker Soundcore R50i NC True Wireless Noise Cancelling Earbuds - Black**](https://www.gamers-stop.com/products/soundcore-by-anker-soundcore-r50i-nc-true-wireless-noise-cancelling-earbuds?variant=48353993621726): USD 25.00 (listed price, before VAT and delivery) · In stock · Condition not stated · Open at Gamers Stop LB\n(2) [**CMF Buds 2 ANC Wireless Earbuds Lebanon | IT Promax**](https://itpromax.store/en/p/cmf-buds-2-anc-wireless-earbuds): USD 39.00 (listed price, before VAT and delivery) · In stock · New · Open at IT Promax\n(3) [**Anker soundcore Liberty 4 NC - black**](https://www.classic-phones.com/products/anker-soundcore-liberty-4-nc-black?variant=44928028901611): USD 45.00 (listed price, before VAT and delivery) · In stock · Condition not stated · Open at Classic Phones",
+   "links": [
+    "https://www.gamers-stop.com/products/soundcore-by-anker-soundcore-r50i-nc-true-wireless-noise-cancelling-earbuds?variant=48353993621726",
+    "https://itpromax.store/en/p/cmf-buds-2-anc-wireless-earbuds",
+    "https://www.classic-phones.com/products/anker-soundcore-liberty-4-nc-black?variant=44928028901611"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:21:40.304Z",
+   "replied_at": "2026-12-04T15:22:41.832Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T15:22:41.842Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T15:22:41Z",
+      "shop": "Gamers Stop LB",
+      "title": "Soundcore by Anker Soundcore R50i NC True Wireless Noise Cancelling Earbuds",
+      "variant": "Black",
+      "price": "25.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.gamers-stop.com/products/soundcore-by-anker-soundcore-r50i-nc-true-wireless-noise-cancelling-earbuds?variant=48353993621726",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T15:22:41Z",
+      "shop": "IT Promax",
+      "title": "CMF Buds 2 ANC Wireless Earbuds Lebanon | IT Promax",
+      "variant": "CMF Buds 2 ANC Wireless Earbuds",
+      "price": "39.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/cmf-buds-2-anc-wireless-earbuds",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T15:22:41Z",
+      "shop": "Classic Phones",
+      "title": "Anker soundcore Liberty 4 NC",
+      "variant": "black",
+      "price": "45.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.classic-phones.com/products/anker-soundcore-liberty-4-nc-black?variant=44928028901611",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "en"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T15:21:40.304Z",
+     "received": "2026-12-04T15:22:41.832Z",
+     "status": "ok",
+     "seconds": 61.523,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T15:21:40.299Z",
+ "finished": "2026-12-04T15:22:41.842Z",
+ "cost_usd": "0.0632565"
+}

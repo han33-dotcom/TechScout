@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S32",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "بدي شاشة 32 إنش 4K تحت 400 دولار بلبنان. شو في؟",
+   "reply": "لقيت ٣ عروض لشاشات 4K من فئة 32 إنش تحت الـ400 دولار، وكلّن ظاهرين متوفّرين أونلاين:\n• 961Souq — Samsung UJ592 بـ$350.00: أرخص خيار لقيته. قياس اللوحة الفعلي 31.5 إنش، والمتجر ما ذكر إذا الشاشة جديدة.\n• ITWorks Lebanon — Samsung Smart Monitor M70D بـ$375.34: معروضة كجديدة، وفيها سماعات وواي فاي وريموت وUSB‑C.\nحذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: 961Souq.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nأفضل النتائج\n(1) [**Samsung 32\" VA 4K UHD Flat Smart Monitor M70D | ITWorks**](https://shop.itworkslb.net/products/samsung-32-va-4k-uhd-flat-smart-monitor-m70d-751499): USD 375.34 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد · افتح لدى ITWorks Lebanon\n(2) [**Samsung 32\" UJ592 UHD 4K Monitor | AS Store**](https://store.as.com.lb/product/samsung-32-uj592-uhd-4k-monitor): USD 388.50 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد · افتح لدى AS Store\n(3) [**Samsung 32\" UJ592 UHD 4K Monitor | Lebanon | 961Souq**](https://961souq.com/products/samsung-32-uj592-uhd-4k-monitor): USD 350.00 (السعر المعلن، قبل الضريبة والتوصيل) · التوفر غير مذكور · الحالة غير مذكورة · افتح لدى 961Souq\n   stock is not confirmed (the page says \"availability: check for availability\" while its structured data says in stock)",
+   "links": [
+    "https://shop.itworkslb.net/products/samsung-32-va-4k-uhd-flat-smart-monitor-m70d-751499",
+    "https://store.as.com.lb/product/samsung-32-uj592-uhd-4k-monitor",
+    "https://961souq.com/products/samsung-32-uj592-uhd-4k-monitor"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:16:40.312Z",
+   "replied_at": "2026-12-04T16:17:15.441Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:17:15.470Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:17:15Z",
+      "shop": "ITWorks Lebanon",
+      "title": "Samsung 32\" VA 4K UHD Flat Smart Monitor M70D | ITWorks",
+      "variant": "Samsung 32\" VA 4K UHD Flat Smart Monitor M70D",
+      "price": "375.34",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://shop.itworkslb.net/products/samsung-32-va-4k-uhd-flat-smart-monitor-m70d-751499",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:17:15Z",
+      "shop": "AS Store",
+      "title": "Samsung 32\" UJ592 UHD 4K Monitor | AS Store",
+      "variant": "Samsung 32\" UJ592 UHD 4K Monitor",
+      "price": "388.50",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://store.as.com.lb/product/samsung-32-uj592-uhd-4k-monitor",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T16:17:15Z",
+      "shop": "961Souq",
+      "title": "Samsung 32\" UJ592 UHD 4K Monitor | Lebanon | 961Souq",
+      "variant": "Samsung 32\" UJ592 UHD 4K Monitor ",
+      "price": "350.00",
+      "currency": "USD",
+      "in_stock": null,
+      "condition": "unknown",
+      "url": "https://961souq.com/products/samsung-32-uj592-uhd-4k-monitor",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:16:40.312Z",
+     "received": "2026-12-04T16:17:15.441Z",
+     "status": "ok",
+     "seconds": 35.126,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:16:40.289Z",
+ "finished": "2026-12-04T16:17:15.470Z",
+ "cost_usd": "0.0430380"
+}

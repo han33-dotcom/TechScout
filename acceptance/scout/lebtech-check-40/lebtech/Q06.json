@@ -1,0 +1,66 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S06",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I need an Android phone with at least 8GB RAM and 256GB storage for under $400 in Lebanon. What's available?",
+   "reply": "Here are the best fits for an Android phone with 8 GB RAM, 256 GB storage under $400. Which brand or price range do you prefer?\nVivo\nInfinix\nRealme\nNo preference\nBrowse all phones\n→\nVivo · 8GB\n$150HiCart\nInfinix Hot 60i · 8GB\n$160C-Tech Store\nInfinix Hot 60i 5G · 8GB\n$180Mr Cell (mrcell.net)\nRealme C75 · 8GB\n$200Mr Phone\nHOTWAV X100 GT · 8GB\n$200SPEX\nItel S26 Ultra · 8GB\n$200Mr Phone",
+   "links": [
+    "https://lebtechlb.com/phones",
+    "https://lebtechlb.com/product/6ec56a70-4460-4a72-ac34-8fe919c90d1e",
+    "https://lebtechlb.com/product/86ee4ed5-0cfe-4212-a6eb-2c2f4cfdd385",
+    "https://lebtechlb.com/product/a073a8d3-117f-48c6-bd05-ebec0fbcf97c",
+    "https://lebtechlb.com/product/d3211a58-b092-4d3f-9e9f-b86279266051",
+    "https://lebtechlb.com/product/e2e346df-cba2-48f5-9c97-525669047797",
+    "https://lebtechlb.com/product/315c6909-67b2-4f09-a8a2-8c56d7f01c27"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:04:31.916Z",
+   "replied_at": "2026-12-04T15:04:42.572Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nI need an Android phone with at least 8GB RAM and 256GB storage for under $400 in Lebanon. What's available?\nHere are the best fits for an Android phone with 8 GB RAM, 256 GB storage under $400. Which brand or price range do you prefer?\nVivo\nInfinix\nRealme\nNo preference\nBrowse all phones\n→\nVivo · 8GB\n$150HiCart\nInfinix Hot 60i · 8GB\n$160C-Tech Store\nInfinix Hot 60i 5G · 8GB\n$180Mr Cell (mrcell.net)\nRealme C75 · 8GB\n$200Mr Phone\nHOTWAV X100 GT · 8GB\n$200SPEX\nItel S26 Ultra · 8GB\n$200Mr Phone\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/phones",
+    "text": "Browse all phones\n→"
+   },
+   {
+    "href": "https://lebtechlb.com/product/6ec56a70-4460-4a72-ac34-8fe919c90d1e",
+    "text": "Vivo · 8GB\n$150HiCart"
+   },
+   {
+    "href": "https://lebtechlb.com/product/86ee4ed5-0cfe-4212-a6eb-2c2f4cfdd385",
+    "text": "Infinix Hot 60i · 8GB\n$160C-Tech Store"
+   },
+   {
+    "href": "https://lebtechlb.com/product/a073a8d3-117f-48c6-bd05-ebec0fbcf97c",
+    "text": "Infinix Hot 60i 5G · 8GB\n$180Mr Cell (mrcell.net)"
+   },
+   {
+    "href": "https://lebtechlb.com/product/d3211a58-b092-4d3f-9e9f-b86279266051",
+    "text": "Realme C75 · 8GB\n$200Mr Phone"
+   },
+   {
+    "href": "https://lebtechlb.com/product/e2e346df-cba2-48f5-9c97-525669047797",
+    "text": "HOTWAV X100 GT · 8GB\n$200SPEX"
+   },
+   {
+    "href": "https://lebtechlb.com/product/315c6909-67b2-4f09-a8a2-8c56d7f01c27",
+    "text": "Itel S26 Ultra · 8GB\n$200Mr Phone"
+   }
+  ]
+ }
+}

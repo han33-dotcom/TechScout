@@ -46,12 +46,13 @@ IDS = [f'S{i:02d}' for i in range(1, 11)]
 EVIDENCE = HERE / 'evidence'
 GRADES = HERE / 'grades'
 # The 40-question rerun (decided 4 Dec 2026 by Hasan, before its questions were written): Scout USD 8, graders USD 15,
-# the working stop raised to USD 85, a 180 s grader timeout, Scout's items paced, and every link read 25 to 55 minutes
+# the working stop raised to USD 85, a 180 s grader timeout (lowered to 60 s, the provider's cap in app/openrouter.py, before any
+# grading: 180 s would have failed every call), Scout's items paced, and every link read 25 to 55 minutes
 # after its reply (both arms), because shops answered "slow down" when the reader followed Scout's own reads at once.
 PROFILES = {
     '10': dict(folder='lebtech-check', scout_usd='2', graders_usd='1.5', stop_usd='60', grader_timeout=50,
                pace_s=0, read_after_min=0),
-    '40': dict(folder='lebtech-check-40', scout_usd='8', graders_usd='15', stop_usd='85', grader_timeout=180,
+    '40': dict(folder='lebtech-check-40', scout_usd='8', graders_usd='15', stop_usd='85', grader_timeout=60,
                pace_s=150, read_after_min=25),
 }
 PROFILE = PROFILES['10']
@@ -142,25 +143,35 @@ def resolve(rows: list[dict], way: str) -> dict[tuple[str, str], str]:
     return out
 
 
-def tables(rows: list[dict], items: dict[str, dict]) -> str:
+def tables(rows: list[dict], items: dict[str, dict], answered: list[str] | None = None) -> str:
+    """The comparison on every question; with ``answered``, the same tables again on only those questions."""
     out = []
     answerable = {i for i, x in items.items() if x['expect'] == 'answerable'}
-    for way, label in (('no', 'unverified picks counted as not good'), ('yes', 'unverified picks counted as good')):
-        v = resolve(rows, way)
-        g = {(r['arm'], r['item']): (r['final'] if way == 'no' else r['final']['yes']) if r['final'] else None
-             for r in rows}
-        # An item expected "nothing" becomes answerable when any arm shows a good pick for it.
-        ans = answerable | {i for i in items if any(g.get((a, i)) and any(g[(a, i)]['goods']) for a in ARMS)}
-        out += [f'### {label.capitalize()}', '', '| Arm | PASS | Success@1 | Success@3 |', '|---|---|---|---|']
-        for arm in ARMS:
-            k = sum(v.get((arm, i)) == 'PASS' for i in IDS)
-            s1 = sum(bool(g.get((arm, i)) and g[(arm, i)]['goods'][:1] == [True]) for i in ans)
-            s3 = sum(bool(g.get((arm, i)) and any(g[(arm, i)]['goods'][:3])) for i in ans)
-            out.append(f'| {arm} | {_rate(k, len(IDS))} | {_rate(s1, len(ans))} | {_rate(s3, len(ans))} |')
-        b = sum(v.get(('scout', i)) == 'PASS' and v.get(('lebtech', i)) != 'PASS' for i in IDS)
-        c = sum(v.get(('lebtech', i)) == 'PASS' and v.get(('scout', i)) != 'PASS' for i in IDS)
-        out += ['', f'Answerable items: {len(ans)}. Exact two-sided McNemar on PASS over the {len(IDS)} pairs: Scout only {b}, '
-                    f'LebTech only {c}, p = {mcnemar_exact(b, c):.3g}.', '']
+
+    def rates(ids: list[str], level: str) -> None:
+        for way, label in (('no', 'unverified picks counted as not good'), ('yes', 'unverified picks counted as good')):
+            v = resolve(rows, way)
+            g = {(r['arm'], r['item']): (r['final'] if way == 'no' else r['final']['yes']) if r['final'] else None
+                 for r in rows}
+            # An item expected "nothing" becomes answerable when any arm shows a good pick for it.
+            ans = [i for i in ids if i in answerable
+                   or any(g.get((a, i)) and any(g[(a, i)]['goods']) for a in ARMS)]
+            out.extend([f'{level} {label.capitalize()}', '', '| Arm | PASS | Success@1 | Success@3 |', '|---|---|---|---|'])
+            for arm in ARMS:
+                k = sum(v.get((arm, i)) == 'PASS' for i in ids)
+                s1 = sum(bool(g.get((arm, i)) and g[(arm, i)]['goods'][:1] == [True]) for i in ans)
+                s3 = sum(bool(g.get((arm, i)) and any(g[(arm, i)]['goods'][:3])) for i in ans)
+                out.append(f'| {arm} | {_rate(k, len(ids))} | {_rate(s1, len(ans))} | {_rate(s3, len(ans))} |')
+            b = sum(v.get(('scout', i)) == 'PASS' and v.get(('lebtech', i)) != 'PASS' for i in ids)
+            c = sum(v.get(('lebtech', i)) == 'PASS' and v.get(('scout', i)) != 'PASS' for i in ids)
+            out.extend(['', f'Answerable items: {len(ans)}. Exact two-sided McNemar on PASS over the {len(ids)} pairs: '
+                            f'Scout only {b}, LebTech only {c}, p = {mcnemar_exact(b, c):.3g}.', ''])
+    rates(IDS, '###')
+    if answered is not None:
+        out.extend(['### Only the questions LebTech answered (decided after its outage was seen)', '',
+                    f'{len(answered)} questions where every LebTech message got a reply; both arms on the same questions. '
+                    'The fixed rule above stays the result.', ''])
+        rates([i for i in IDS if i in set(answered)], '####')
     out += ['### Each question', '', '| Q | Scout (not good / good) | LebTech (not good / good) |', '|---|---|---|']
     no, yes = resolve(rows, 'no'), resolve(rows, 'yes')
     for i in IDS:
@@ -339,7 +350,11 @@ def main(argv=None) -> int:
         return gc.main(['grade'] + common + ['--out', str(GRADES), '--max-usd', args.max_usd,
                                              '--already-usd', args.already_usd] + (['--live'] if args.live else []))
     rows = json.loads((GRADES / 'grades.json').read_text(encoding='utf-8'))['rows']
-    text = tables(rows, load_items())
+    answered = None
+    if PROFILE['folder'] == 'lebtech-check-40':
+        answered = sorted(t['item'] for t in load() if t['arm'] == 'lebtech'
+                          and all(x['status'] == 'ok' for x in t['turns']))
+    text = tables(rows, load_items(), answered)
     (GRADES / 'tables.md').write_text(text, encoding='utf-8', newline='\n')
     print(text)
     return 0

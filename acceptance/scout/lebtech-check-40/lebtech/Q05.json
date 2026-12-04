@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S05",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "How much are the Sony WH-1000XM5 headphones in Lebanon? New please.",
+   "reply": "I couldn’t find any new Sony WH‑1000XM5 headphones in stock right now.\nYou can check the full list here: /audio.\nBrowse Audio\nSearch Other Products\nBrowse all headphones & speakers\n→",
+   "links": [
+    "https://lebtechlb.com/audio"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:03:27.101Z",
+   "replied_at": "2026-12-04T15:03:37.715Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nHow much are the Sony WH-1000XM5 headphones in Lebanon? New please.\nI couldn’t find any new Sony WH‑1000XM5 headphones in stock right now.\nYou can check the full list here: /audio.\nBrowse Audio\nSearch Other Products\nBrowse all headphones & speakers\n→\nMode\nGuide me\nMarket options\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/audio",
+    "text": "Browse all headphones & speakers\n→"
+   }
+  ]
+ }
+}

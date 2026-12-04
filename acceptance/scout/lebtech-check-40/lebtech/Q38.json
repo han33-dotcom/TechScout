@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S38",
+ "run": 1,
+ "language": "arabizi",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "badde screen lal PS5, 27 inch, ma badde edfa3 aktar men 300$. shu fi bi lebnen?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-04T16:49:23.111Z",
+   "replied_at": "2026-12-04T16:49:38.264Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T16:46:18.794Z",
+    "captured_at": "2026-12-04T16:46:33.953Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/consoles (Browse all consoles)"
+    ],
+    "status": "error"
+   },
+   {
+    "sent_at": "2026-12-04T16:49:23.111Z",
+    "captured_at": "2026-12-04T16:49:38.264Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/consoles (Browse all consoles)"
+    ],
+    "status": "error"
+   }
+  ],
+  "note": "Both attempts returned the site's own error message; resent once in a new chat as #610 section 2 says. A second failure is \"no answer\", a FAIL in every denominator."
+ }
+}

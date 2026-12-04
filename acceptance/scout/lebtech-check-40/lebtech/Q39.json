@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S39",
+ "run": 1,
+ "language": "arabizi",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "badde headphones wireless over-ear ta7t 60$ bi lebnen. fi shi mni7?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-04T16:53:12.136Z",
+   "replied_at": "2026-12-04T16:53:27.338Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T16:50:07.979Z",
+    "captured_at": "2026-12-04T16:50:23.169Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/audio (Browse all headphones & speakers)"
+    ],
+    "status": "error"
+   },
+   {
+    "sent_at": "2026-12-04T16:53:12.136Z",
+    "captured_at": "2026-12-04T16:53:27.338Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/audio (Browse all headphones & speakers)"
+    ],
+    "status": "error"
+   }
+  ],
+  "note": "Both attempts returned the site's own error message; resent once in a new chat as #610 section 2 says. A second failure is \"no answer\", a FAIL in every denominator."
+ }
+}

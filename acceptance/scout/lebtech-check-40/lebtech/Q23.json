@@ -1,0 +1,46 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S23",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "Where can I get the 11th generation iPad (A16) with 128GB in Lebanon, and at what price?",
+   "reply": "The 11th-gen iPad (A16) 128GB is in stock new at iPhix for $430, and a similar A16 128GB is at Macrotronics for $480.70 — so iPhix is the cheaper pick right now. You can browse all tablet listings below to compare more.\nCheck iPhix\nBrowse all tablets\nBrowse all tablets\n→\nApple iPad 11 A16\n$430iPhix\nApple iPad 10.9 A16\n$481Macrotronics",
+   "links": [
+    "https://lebtechlb.com/tablets",
+    "https://lebtechlb.com/product/f9ca45ab-a882-46f6-9df2-9191d1591ac0",
+    "https://lebtechlb.com/product/4ff01181-6b68-4bd8-a275-eaad625386b4"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:48:45.020Z",
+   "replied_at": "2026-12-04T15:48:55.717Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nWhere can I get the 11th generation iPad (A16) with 128GB in Lebanon, and at what price?\nThe 11th-gen iPad (A16) 128GB is in stock new at iPhix for $430, and a similar A16 128GB is at Macrotronics for $480.70 — so iPhix is the cheaper pick right now. You can browse all tablet listings below to compare more.\nCheck iPhix\nBrowse all tablets\nBrowse all tablets\n→\nApple iPad 11 A16\n$430iPhix\nApple iPad 10.9 A16\n$481Macrotronics\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/tablets",
+    "text": "Browse all tablets\n→"
+   },
+   {
+    "href": "https://lebtechlb.com/product/f9ca45ab-a882-46f6-9df2-9191d1591ac0",
+    "text": "Apple iPad 11 A16\n$430iPhix"
+   },
+   {
+    "href": "https://lebtechlb.com/product/4ff01181-6b68-4bd8-a275-eaad625386b4",
+    "text": "Apple iPad 10.9 A16\n$481Macrotronics"
+   }
+  ]
+ }
+}
