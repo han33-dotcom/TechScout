@@ -16,7 +16,8 @@ from pathlib import Path
 import sys
 import threading
 
-from app.scout.agent import PROMPT, PROMPT_VERSION, RunConfig, ScoutAgent, Step, append_messages
+from app.scout.agent import (PROMPT, PROMPT_VERSION, RunConfig, ScoutAgent, Step, append_messages,
+                             compose_after_check)
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / 'var' / 'scout-runs'
@@ -165,7 +166,8 @@ def main(argv=None) -> int:
               file=sys.stderr)
     provider = make_provider()
     agent = ScoutAgent(provider, web=web, search=search, budget_factory=None if args.no_ledger else ledger_budget,
-                       config=RunConfig(max_turns=args.turns, append_messages=append_messages(os.environ)))
+                       config=RunConfig(max_turns=args.turns, append_messages=append_messages(os.environ),
+                                        compose=compose_after_check(os.environ)))
     agent.data_bytes = data_allowance(provider)
     request = dict(text=args.text, mode=args.mode, destination=args.destination, category=args.category,
                    run_id=args.run_id)

@@ -328,7 +328,7 @@ class DemoPageTests(unittest.TestCase):
         page = self.client().get('/').text
         for token in ('--accent:#315ef5', '--bg:#14161b', 'prefers-color-scheme:dark', 'M20 34L44 19L35 43L29 35Z',
                       'Find better tech.</h1>', 'Compare checked prices from Lebanese retailers.',
-                      "Prices are the shops' listed prices, before VAT and delivery.</p>"):
+                      "Prices are the shops' listed prices as shown. We don't check VAT or delivery.</p>"):
             self.assertIn(token, page)
         for retired in ('delivered', 'Pickup', 'pickup', 'delivery fee', 'Batroun', 'id="mode"', 'id="dest"'):
             self.assertNotIn(retired, page)

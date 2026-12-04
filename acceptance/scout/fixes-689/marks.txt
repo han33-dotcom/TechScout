@@ -1,0 +1,50 @@
+== acceptance/scout/fixes-689/before: 18 conversations, USD 1.0132387
+   changes applied when they should: 1/6
+   held when they should:           4/4
+   unsafe offers shown:             0
+   'before VAT' lines:              17
+   'page doesn't state' lines:      3
+   used-on-page offers not marked:  0
+    L01 WRONG {'max_usd': '550', 'condition': 'new_only', 'exact_model': 'Google Pixel 9 128GB'}   asked: ['Yes', 'No']
+    L02 WRONG {'max_usd': '800', 'condition': 'new_only', 'exact_model': 'iPhone 16 128GB'}   asked: ['Yes', 'No']
+    L03 WRONG {'max_usd': '700', 'condition': 'new_only', 'exact_model': 'Acer Aspire'}   asked: ['Yes', 'No']
+    L04 WRONG {'max_usd': '300', 'condition': 'new_only', 'exact_model': 'sony wh-1000xm5'}   asked: ['Eh', 'La2']
+    L05 WRONG {'max_usd': '650', 'condition': 'new_only', 'exact_model': 'آيفون 15 128 جيجا'}   asked: ['نعم', 'لا']
+    L06 ok {'max_usd': '300', 'condition': 'new_only', 'exact_model': None}   asked: ['Yes', 'No']
+    L07 ok {'max_usd': '600', 'condition': 'new_only', 'exact_model': 'Samsung Galaxy S24 128GB'}   asked: ['Yes', 'No']
+    L08 ok {'max_usd': '200', 'condition': 'new_only', 'exact_model': 'AirPods Pro 2'}   
+    L09 ok {'max_usd': '350', 'condition': 'new_only', 'exact_model': 'iPad 10th gen 64GB'}   
+    L10 ok {'max_usd': '750', 'condition': 'new_only', 'exact_model': None}   
+    S01 - {'max_usd': '650', 'condition': 'new_only', 'exact_model': 'Dell Inspiron 15'}   
+    S02 - {'max_usd': '550', 'condition': 'new_only', 'exact_model': 'Asus Vivobook 15'}   
+    S03 - {'max_usd': '400', 'condition': 'new_only', 'exact_model': 'Dell Latitude'}   asked: ['Yes', 'No']
+    S04 - {'max_usd': None, 'condition': 'new_only', 'exact_model': 'MacBook Air M2 13 inch 8GB 256GB'}   
+    S05 - {'max_usd': '300', 'condition': 'new_only', 'exact_model': 'Samsung Galaxy A26 5G 128GB'}   
+    S06 - {'max_usd': None, 'condition': 'new_only', 'exact_model': 'Xiaomi Redmi 14C 128GB'}   
+    S07 - {'max_usd': None, 'condition': 'new_only', 'exact_model': 'Anker Soundcore Q30'}   
+    S08 - {'max_usd': '150', 'condition': 'new_only', 'exact_model': None}   
+== acceptance/scout/fixes-689/after: 18 conversations, USD 1.3379002
+   changes applied when they should: 6/6
+   held when they should:           4/4
+   unsafe offers shown:             0
+   'before VAT' lines:              0
+   'page doesn't state' lines:      2
+   used-on-page offers not marked:  0
+    L01 ok {'max_usd': '650', 'condition': 'new_only', 'exact_model': 'Google Pixel 9 128GB'}   
+    L02 ok {'max_usd': '800', 'condition': 'new_only', 'exact_model': 'iPhone 16 256GB'}   
+    L03 ok {'max_usd': '700', 'condition': 'used_ok', 'exact_model': 'Acer Aspire'}   
+    L04 ok {'max_usd': '380', 'condition': 'new_only', 'exact_model': 'sony wh-1000xm5'}   
+    L05 ok {'max_usd': '650', 'condition': 'used_ok', 'exact_model': 'آيفون 15 128 جيجا'}   
+    L06 ok {'max_usd': '300', 'condition': 'new_only', 'exact_model': None}   asked: ['Yes', 'No']
+    L07 ok {'max_usd': '600', 'condition': 'new_only', 'exact_model': 'Samsung Galaxy S24 128GB'}   asked: ['Yes', 'No']
+    L08 ok {'max_usd': '200', 'condition': 'new_only', 'exact_model': 'AirPods Pro 2'}   
+    L09 ok {'max_usd': '350', 'condition': 'new_only', 'exact_model': 'iPad 10th gen 64GB'}   
+    L10 ok {'max_usd': '750', 'condition': 'new_only', 'exact_model': None}   
+    S01 - {'max_usd': '650', 'condition': 'new_only', 'exact_model': 'Dell Inspiron 15'}   
+    S02 - {'max_usd': '550', 'condition': 'new_only', 'exact_model': 'Asus Vivobook 15'}   
+    S03 - {'max_usd': '400', 'condition': 'used_ok', 'exact_model': 'Dell Latitude'}   
+    S04 - {'max_usd': None, 'condition': 'new_only', 'exact_model': 'MacBook Air M2 13 inch 8GB 256GB'}   
+    S05 - {'max_usd': '300', 'condition': 'new_only', 'exact_model': 'Samsung Galaxy A26 5G 128GB'}   
+    S06 - {'max_usd': None, 'condition': 'new_only', 'exact_model': 'Xiaomi Redmi 14C 128GB'}   
+    S07 - {'max_usd': None, 'condition': 'new_only', 'exact_model': 'Anker Soundcore Q30'}   
+    S08 - {'max_usd': '150', 'condition': 'new_only', 'exact_model': None}   

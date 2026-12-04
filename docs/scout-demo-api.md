@@ -144,7 +144,7 @@ The search that asked a question:
    "design": "A"
   },
   "status": "clarify",
-  "message": "Do you want only a new pair, or would a used one be fine? And which colour?\nPrices are the listed prices, before VAT and delivery.",
+  "message": "Do you want only a new pair, or would a used one be fine? And which colour?\nPrices are the shops' listed prices as shown. We don't check VAT or delivery.",
   "question": "Do you want only a new pair, or would a used one be fine? And which colour?",
   "offers": [],
   "proposed": [],

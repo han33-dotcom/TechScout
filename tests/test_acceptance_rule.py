@@ -116,7 +116,7 @@ class FieldsExistTests(unittest.TestCase):
         for name in ('status', 'warnings', 'fallback'):
             self.assertIn(f'r.{name}', PAGE, name)
         for label in ('Exact match', "fact('In stock')", "new:['New']",
-                      'Condition not stated', 'Best matches'):
+                      'Condition not confirmed', 'Best matches'):
             self.assertIn(label, PAGE, label)
 
     def test_the_wordings_the_rule_matches_come_from_the_checker(self):

@@ -394,10 +394,13 @@ class WooCommerce:
         attrs = {a.get('name'): [t.get('name') for t in a.get('terms') or []][:12]
                  for a in p.get('attributes') or [] if isinstance(a, dict)}
         description = strip_html((p.get('short_description') or '') + '\n' + (p.get('description') or ''))
+        # The shop's own categories ("Laptops > Used Laptops"), as the search row keeps them: a not-new category
+        # makes the offer not new (verify.category_not_new, #610 C11).
+        categories = [_unescape(c.get('name', '')) for c in p.get('categories') or [] if isinstance(c, dict)]
         return Product(self.shop.shop_id, self.shop.name, 'woocommerce', str(p.get('id')),
                        _unescape(p.get('name', ''))[:240], p.get('permalink') or url, 'woo_store_api', endpoint,
-                       page.sha256, page.observed_at, description=description, variants=variants,
-                       extra={'attributes': attrs} if attrs else {})
+                       page.sha256, page.observed_at, product_type=' > '.join(c for c in categories if c)[:200] or None,
+                       description=description, variants=variants, extra={'attributes': attrs} if attrs else {})
 
 
     def catalog_page(self, page_no: int, *, per_page: int = 100, deadline=None) -> tuple[list[dict], Page]:
@@ -649,8 +652,38 @@ def product_from_html(page: Page, shop) -> tuple[Product | None, pages.ParsedPag
     return Product(shop.shop_id, shop.name, getattr(shop, 'platform', 'html'), variants[0].variant_id, title,
                    page.final_url, 'schema_org_jsonld' if found else 'opengraph', page.final_url, page.sha256,
                    page.observed_at, vendor=vendor, condition=condition,
+                   product_type=_jsonld_category(found, parsed.jsonld),
                    description=(long_text or parsed.meta.get('description', ''))[:MAX_DESCRIPTION],
                    variants=variants), parsed
+
+
+def _jsonld_category(found: list[dict], jsonld: list[dict]) -> str | None:
+    """The shop's own filing of the product: its schema.org ``category`` and the page's breadcrumb trail
+    ("Home > Laptops > Used Laptops"), without the trail's last step, which is the product itself. Read so that a
+    not-new category makes the offer not new (verify.category_not_new, #610 C11)."""
+    parts: list[str] = []
+    for item in found:
+        cat = item.get('category')
+        for c in (cat if isinstance(cat, list) else [cat]):
+            name = c.get('name') if isinstance(c, dict) else c
+            if isinstance(name, str) and name.strip():
+                parts.append(name.strip()[:80])
+    for item in jsonld:
+        kinds = item.get('@type') if isinstance(item.get('@type'), list) else [item.get('@type')]
+        if 'BreadcrumbList' not in kinds or not isinstance(item.get('itemListElement'), list):
+            continue
+        steps = []
+        for el in item['itemListElement'][:12]:
+            if not isinstance(el, dict):
+                continue
+            name = el.get('name') or (el.get('item') or {}).get('name') if isinstance(el.get('item'), dict) \
+                else el.get('name')
+            if isinstance(name, str) and name.strip():
+                steps.append(name.strip()[:80])
+        parts.extend(steps[:-1])
+        break
+    parts = list(dict.fromkeys(parts))
+    return ' > '.join(parts)[:200] or None
 
 
 def as_dict(obj) -> dict:

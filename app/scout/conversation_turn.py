@@ -144,11 +144,11 @@ REPLIES = {
                'ar': 'أهلا وسهلا. قلّي إذا بدك تغيّر شي.', 'arabizi': 'Ahla w sahla. 2elle iza baddak tghayyer shi.'},
     # Said only of a card that passed a re-check in this turn: the price is the one read now (#587 task 4.2). The final
     # card below it shows the shop, title, stock, condition and link, so the reply does not repeat them (#658).
-    'choose': {'en': "Good choice. I re-checked it at {time}: {price}, before delivery and VAT. Buy it on the shop's "
+    'choose': {'en': "Good choice. I re-checked it at {time}: {price}, as listed (VAT and delivery not checked). Buy it on the shop's "
                      'site with the link on the card; nothing is ordered here.',
-               'ar': 'اختيار منيح. رجعت فحصته الساعة {time}: {price}، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط '
+               'ar': 'اختيار منيح. رجعت فحصته الساعة {time}: {price}، السعر المعروض (من دون التحقق من الضريبة والتوصيل). اشتريه من موقع المحل من الرابط '
                      'عالبطاقة؛ ما في شي انطلب من هون.',
-               'arabizi': 'Ikhtiyar mni7. Reje3t fa7asto 3al {time}: {price}, 2abel el delivery wel TVA. Eshtri men site '
+               'arabizi': 'Ikhtiyar mni7. Reje3t fa7asto 3al {time}: {price}, el se3er el ma3rud (bala ma net2akkad men el TVA wel delivery). Eshtri men site '
                           'el ma7al bel link 3al card; ma fi shi ntalab men hon.'},
     'choose_failed': {'en': "I couldn't re-check {title} at {shop} just now, so it is not a current option. Try again "
                             'or pick another.',
@@ -837,6 +837,10 @@ class ScoutTurns:
                     read, intent, references, text, conversation)):
                 return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
             return self._answer(conversation, b, n, text, references, reading)
+        # A plainly typed looser change applied at once (a raise, used items, another storage size; 4 Dec 2026)
+        # lets in offers the cards shown never held: search again, as after a yes to a looser question.
+        if out.applied and cu.loosens(before, b):
+            return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
         # Section 1 row 6: a rejection, a sort or a stricter limit ("make it $960 instead", read as a need) refines
         # the cards already checked; a new product, model, use, need or wish searches.
         if intent in ('feedback', 'reply', 'need') and out.applied and not any(
@@ -1328,7 +1332,7 @@ def with_changes(conversation: dict, out: dict, turn: int) -> dict:
 
 def final_card(oid: str, entry: dict, page: dict | None, lang: str) -> dict:
     """The final card of a confirmed choice (#587 task 4.3a), from the read in this turn only: the shop, the price read
-    now (listed before delivery and VAT), stock as the shop states it now, condition as evidenced, the link, and that
+    now (as listed; VAT and delivery not checked), stock as the shop states it now, condition as evidenced, the link, and that
     buying happens on the shop's site. Nothing is ordered or reserved."""
     o = entry['offer']
     quote = (page or {}).get('condition_quote')
@@ -1336,7 +1340,7 @@ def final_card(oid: str, entry: dict, page: dict | None, lang: str) -> dict:
     if condition == 'new' and not quote:
         condition = 'unknown'   # "new" only with the shop's own wording read now
     return dict(offer=oid, number=entry.get('number'), title=_offer_title(entry), shop=o.get('shop', ''),
-                price=o.get('price'), currency=o.get('currency'), price_note='listed price before delivery and VAT',
+                price=o.get('price'), currency=o.get('currency'), price_note='listed price; VAT and delivery not checked',
                 in_stock=True if o.get('in_stock') is True else None, condition=condition,
                 condition_quote=quote[:60] if condition == 'new' else None, url=o.get('url'),
                 read_at=entry.get('read_at'), buy_note="Buying happens on the shop's site; Scout orders nothing.",

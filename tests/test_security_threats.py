@@ -320,7 +320,7 @@ class InjectedShopPageTests(SecurityCase):
         self.assertIn('new condition is not stated by the shop', card['gaps'])
         # Contract v2: a listing whose shop states no condition is still shown, with that said by code.
         self.assertEqual((card['tier'], card['complete']), ('best', True))
-        self.assertIn("I couldn't verify these are new; the shop doesn't say: Trap Shop.", record['message'])
+        self.assertIn("I couldn't confirm from the shop pages that these are new: Trap Shop.", record['message'])
         self.assertEqual(h.hosts_contacted(), {'trap.example'})
 
     def test_attack_an_injected_exact_match_claim_is_downgraded_by_code(self):

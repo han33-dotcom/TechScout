@@ -41,7 +41,7 @@ from app.scout.verify import USED, CheckedOffer, OfferClaim, Requirement, check_
 from app.scout.web import SafeWeb
 
 PROMPT_VERSION = 'scout-pipeline-4'
-SCOPE_NOTE = "Prices are the shops' listed prices, before delivery and VAT. You buy on the shop's own site."
+SCOPE_NOTE = "Prices are the shops' listed prices as shown. We don't check VAT or delivery. You buy on the shop's own site."
 RESEARCH_UNTIL_S = 60.0   # the ledger refuses a 25 s research call that starts later than 65 s
 SECOND_ROUND_UNTIL_S = 40.0
 TEAM_SECOND_ROUND_UNTIL_S = 25.0   # the team needs three more model calls before it can verify again
@@ -107,7 +107,7 @@ QUERY_RULES = ("A shop's search box returns nothing when the query has a word it
                "the FIRST query is the model name alone in two to four words (\"Pixel 8 Pro\", \"Redmi Note 13\"), "
                "then the model with one key spec, then a part number or another spelling. "
                "Queries name the product only: never add a place, \"Lebanon\", \"delivery\", \"price\", \"new\" or "
-               "\"buy\". TechScout reports listed prices before delivery and VAT, so nothing about delivery, fees or "
+               "\"buy\". TechScout reports the shops' listed prices as shown, so nothing about delivery, fees or "
                "tax is searched or checked.")
 
 _PLAN_FIELDS = """- status: "search" normally. "impossible" when the requested configuration does not exist (a model never made
@@ -145,8 +145,8 @@ verification agents work for you. Read the buyer's request and delegate.
 {SECURITY}
 {_PLAN_FIELDS}
 - search_brief: your instructions to the search agent: which product or which 3 to 5 candidate models to look
-  for and which spellings or part numbers matter. Empty for clarify or out_of_scope. TechScout reports listed
-  prices before delivery and VAT: do not ask your agents for delivery, fee or tax research."""
+  for and which spellings or part numbers matter. Empty for clarify or out_of_scope. TechScout reports the shops'
+  listed prices as shown: do not ask your agents for delivery, fee or tax research."""
 
 SEARCH_QUERY_PROMPT = f"""You are TechScout's search agent. The orchestrator gave you a brief. Write 3 to 6 short queries
 the way a shop's search box expects (brand + model + key spec, a part number, an alternative spelling), one
@@ -201,7 +201,7 @@ the buyer's own link from a seller TechScout has not reviewed; "gaps" are what i
 - If the cards answer the buyer, or "may_search_again" is false: action "finish" and write "message" for the
   buyer in plain language, at most 10 lines (Write every sentence for the buyer in the buyer's own language and style: Arabic script when they wrote in Arabic, Lebanese Arabizi (Arabic in Latin letters, e.g. "shu a7san wa7ad") when they wrote in Arabizi, otherwise English. Shop names, product titles and prices stay as published.): the best options with shop and listed price, what is confirmed and
   what is still open for each, and one suggestion. Mention only prices that are on the cards. Say once that
-  prices are listed prices before delivery and VAT. Leave search_brief empty.
+  prices are the shops' listed prices and that VAT and delivery are not checked. Leave search_brief empty.
 - If nothing suitable was found and "may_search_again" is true: action "search_again" with a new search_brief
   (other model names, codes or wording); still write a short "message" in case the second search fails.
 {SECURITY}"""

@@ -96,7 +96,7 @@ class SummaryClaimTests(unittest.TestCase):
 
     def test_advice_hedges_and_denials_pass(self):
         for message in [
-            'Prices are the listed prices, before VAT and delivery.',
+            "Prices are the shops' listed prices as shown. We don't check VAT or delivery.",
             'I recommend North Mobile; buy on the shop\'s own site.',
             'If you need more storage, consider waiting for a 512GB model to come back.',
             'You asked for 256GB; East Tech only has a smaller one.',
@@ -107,6 +107,21 @@ class SummaryClaimTests(unittest.TestCase):
             'Apple calls it the new iPhone 15 Pro.',
         ]:
             self.assertEqual(self.bad(message), [], message)
+
+    def test_a_tag_repeated_as_new_is_a_condition_claim(self):
+        """#610 S07: the reply said 'It's tagged "New"' while the card said condition not stated."""
+        for message in ['South Phones\' iPhone is tagged "New".', 'South Phones has it tagged as new.',
+                        'At South Phones it’s tagged “New,” at USD 1049.', 'South Phones lists it as “New”.',
+                        "South Phones' listing is labelled new."]:
+            with self.subTest(message):
+                problems = self.bad(message)
+                self.assertTrue(any(p.startswith('condition') for p in problems), (message, problems))
+
+    def test_a_quoted_new_on_a_new_card_and_new_arrivals_pass(self):
+        for message in ['North Mobile tags it "New" and has it in stock.', 'South Phones has new arrivals weekly.',
+                        'East Tech has a newer model too.']:
+            with self.subTest(message):
+                self.assertFalse(any(p.startswith('condition') for p in self.bad(message)), message)
 
 
 class AgentSummaryTests(unittest.TestCase):

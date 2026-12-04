@@ -2,7 +2,7 @@
 
 One page: the buyer types a request, picks a design (A, the tool loop, or C, the team), watches the
 agents work live (what they searched, which products they opened) and gets checked offer cards with
-the shop's listed price, before VAT and delivery, and every open question. When the scout asks a
+the shop's listed price as shown (VAT and delivery not checked), and every open question. When the scout asks a
 clarifying question, the buyer answers on the page and a new search starts from the buyer's own words
 in both turns. The question stays out of that text, so an answer must make sense on its own: a bare
 "yes" or "the first one" is refused with a request for a full answer. It binds to 127.0.0.1, runs one
@@ -35,7 +35,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provider, open_buyer_job, shared_ledger
-from app.scout.agent import RunConfig, ScoutAgent, append_messages
+from app.scout.agent import RunConfig, ScoutAgent, append_messages, compose_after_check
 from app.scout.catalog import ShopSearch
 from app.scout.conversation_api import switched_on
 from app.scout.login import Gate
@@ -185,7 +185,8 @@ def build_runner(design: str, providers: dict, *, budget_factory=ledger_budget, 
                              budget_factory=team_budget_factory, **shared)
     # TECHSCOUT_SCOUT_MESSAGES=append sends the run state as appended messages (#412); otherwise one message.
     agent = ScoutAgent(providers['loop'], budget_factory=budget_factory,
-                       config=RunConfig(append_messages=append_messages(os.environ)), **shared)
+                       config=RunConfig(append_messages=append_messages(os.environ),
+                                        compose=compose_after_check(os.environ)), **shared)
     agent.data_bytes = data_allowance(providers['loop'])
     return agent
 

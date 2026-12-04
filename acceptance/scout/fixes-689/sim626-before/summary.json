@@ -1,0 +1,483 @@
+{
+ "issue": 626,
+ "goals": 25,
+ "finished": 25,
+ "not_run": [],
+ "interrupted": {},
+ "chats_with_a_false_fact": {
+  "k": 0,
+  "n": 25,
+  "wilson95": [
+   0.0,
+   0.133
+  ]
+ },
+ "chats_with_a_broken_promise": {
+  "k": 0,
+  "n": 25,
+  "wilson95": [
+   0.0,
+   0.133
+  ]
+ },
+ "reached": {
+  "k": 25,
+  "n": 25,
+  "wilson95": [
+   0.867,
+   1.0
+  ]
+ },
+ "passed": {
+  "k": 25,
+  "n": 25,
+  "wilson95": [
+   0.867,
+   1.0
+  ]
+ },
+ "chose_a_suitable_offer": 22,
+ "inputs_to_choice": [
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  5,
+  6
+ ],
+ "seconds_median": 84.5,
+ "seconds_max": 207.9,
+ "spend_usd": "1.244972825",
+ "by": {
+  "language ar": {
+   "n": 8,
+   "passed": 8
+  },
+  "language arabizi": {
+   "n": 7,
+   "passed": 7
+  },
+  "language en": {
+   "n": 10,
+   "passed": 10
+  },
+  "category audio": {
+   "n": 5,
+   "passed": 5
+  },
+  "category laptop": {
+   "n": 5,
+   "passed": 5
+  },
+  "category monitor": {
+   "n": 5,
+   "passed": 5
+  },
+  "category phone": {
+   "n": 5,
+   "passed": 5
+  },
+  "category tablet": {
+   "n": 5,
+   "passed": 5
+  }
+ },
+ "review": 0,
+ "flashed": 0,
+ "settings": {
+  "commit": "fa647219974c1f1e92a83e31e59a01be05e8ca20",
+  "goals": "1ded6ae93769fca0aa7184e16bf699b0f32b032a3874a8643cfcc9005828517f",
+  "shops": "5948241cbb13d66218d9bfb01169d8b8cf674bb629283895b5a5ce5084c4a01b",
+  "cap_usd": "2.50",
+  "scout": [
+   "openai/gpt-6.2-sol",
+   "openai",
+   "medium"
+  ],
+  "turns": "hybrid",
+  "messages": "one",
+  "TECHSCOUT_CONVERSATION_TURNS": null,
+  "TECHSCOUT_SCOUT_MESSAGES": null,
+  "buyer": [
+   "openai/gpt-6-luna",
+   "openai",
+   "low",
+   "simulated-buyer-626-1"
+  ]
+ },
+ "verdict": "pass",
+ "chats": [
+  {
+   "id": "G01",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 99.6,
+   "usd": "0.0647754",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G02",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 69.9,
+   "usd": "0.0303279",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G03",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 83.6,
+   "usd": "0.0343941",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G04",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 100.9,
+   "usd": "0.0521514",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G05",
+   "passed": true,
+   "end": "correct nothing found",
+   "inputs": 1,
+   "seconds": 52.6,
+   "usd": "0.0408218",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G06",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 77.2,
+   "usd": "0.0508630",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G07",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 68.7,
+   "usd": "0.0316594",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G08",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 99.8,
+   "usd": "0.0745032",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G09",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 88.3,
+   "usd": "0.0421821",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G10",
+   "passed": true,
+   "end": "correct nothing found",
+   "inputs": 1,
+   "seconds": 52.6,
+   "usd": "0.0353941",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G11",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 75.7,
+   "usd": "0.0417086",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G12",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 104.3,
+   "usd": "0.0416472",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G13",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 81.0,
+   "usd": "0.0289632",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G14",
+   "passed": true,
+   "end": "correct nothing found",
+   "inputs": 2,
+   "seconds": 104.7,
+   "usd": "0.0755628",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G15",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 78.8,
+   "usd": "0.0462502",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G16",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 122.1,
+   "usd": "0.0532830",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G17",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 6,
+   "seconds": 207.9,
+   "usd": "0.104693325",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [
+    "the buyer model's show_options was replaced: "
+   ],
+   "errors": []
+  },
+  {
+   "id": "G18",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 95.5,
+   "usd": "0.0526271",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G19",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 5,
+   "seconds": 151.8,
+   "usd": "0.1276336",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [
+    "the buyer model's say was replaced: Could you check more shops for refurbished 27-inch 4K monitors?"
+   ],
+   "errors": []
+  },
+  {
+   "id": "G20",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 84.5,
+   "usd": "0.0392939",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G21",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 72.4,
+   "usd": "0.0314783",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G22",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 82.6,
+   "usd": "0.0345136",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G23",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 94.9,
+   "usd": "0.0422116",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G24",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 112.2,
+   "usd": "0.0393118",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [
+    "the buyer model's say was replaced: الـ Q20i عند Bekaa Audio أكيدة جديدة ومش مستعملة؟"
+   ],
+   "errors": []
+  },
+  {
+   "id": "G25",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 74.7,
+   "usd": "0.0287222",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  }
+ ]
+}
