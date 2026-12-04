@@ -500,6 +500,13 @@ def _clearly_typed(message: str, quote: str, *, conditions: bool) -> bool:
     return True
 
 
+def _plain_opt_in(message: str, quote: str) -> bool:
+    """A used opt-in or a storage size stated plainly: no question, doubt or someone else's words around the quote, and
+    no condition in the message ("used is fine if it has a warranty", "512GB if under $800": asked, review of #689).
+    Refusal words are left to the callers' own checks: Arabizi "ma" opens "ma fi moshkle" and "ba3d ma fakkaret"."""
+    return _clearly_typed(message, quote, conditions=False) and not _CONDITIONAL.search(message or '')
+
+
 # "No" that refuses nothing ("No preference. I can go to $1000"): taken out before the refusal check of a raise.
 _BENIGN_NO = re.compile(r"\bno\s+(?:preference|rush|hurry|worries)\b|\bma\s+fi\s+far2\b|(?<!\w)ما\s+في\s+فرق(?!\w)",
                         re.IGNORECASE)
@@ -843,6 +850,12 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
     max_changes = []
     for c in changes:
         swapped = _storage_swap(b, c, message)
+        if swapped is not None and not _plain_opt_in(message, c.quote):
+            # Under a condition or in someone else's words ("512GB if it is under $800", "my friend says 512GB"):
+            # asked with one tap, never applied by itself (review of #689).
+            out.want('swap_model', dict(field='exact_model', op='set', value=swapped))
+            out.refused.append((c, 'swap_asked'))
+            continue
         if swapped is not None:
             # Another storage size for the exact model, stated plainly: applied at once as the model chip, which the
             # buyer can undo (4 Dec 2026; it was asked with one tap and lost when the reply was not a bare yes).
@@ -1006,7 +1019,8 @@ def _apply_simple(out: Outcome, turn: int, c: Change, offers: Mapping, message: 
             # asked with one tap when it is a question or a doubt; neither when the message refuses them.
             if refuses_used(message):
                 return 'loosening_asked'
-            if not _accepts_used(c.quote) or not _clearly_typed(message, c.quote, conditions=False):
+            # "used is fine if it has a warranty" is a conditional opt-in and is asked (review of #689).
+            if not _accepts_used(c.quote) or not _plain_opt_in(message, c.quote):
                 out.want('used', dict(field='condition', op='set', value='used_ok'))
                 return 'loosening_asked'
         b.condition = v

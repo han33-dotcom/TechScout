@@ -343,6 +343,18 @@ class PlainLooserAppliesTests(unittest.TestCase):
         out = turn(first, 2, 'make it 512GB', C('preferences', '512GB storage', '512GB', 'add'))
         self.assertEqual((out.brief.exact_model, out.ask), ('iPhone 17 512GB', None))
 
+    def test_a_conditional_or_someone_elses_looser_change_is_still_asked(self):
+        # Review of #689: a condition or another person's words keep the one-tap question.
+        for message in ('used is fine if it has a warranty', 'mosta3mal 3ade iza fi warranty'):
+            out = turn(Brief(subject='laptop'), 2, message, C('condition', 'used_ok', message))
+            self.assertEqual(out.brief.condition, 'new_only', message)
+            self.assertEqual(out.ask.kind if out.ask else None, 'used', message)
+        first = turn(Brief(), 1, 'iPhone 17 256GB', C('exact_model', 'iPhone 17 256GB', 'iPhone 17 256GB')).brief
+        for message in ('make it 512GB if they have it in black', 'My friend says make it 512GB'):
+            out = turn(first, 2, message, C('preferences', '512GB storage', '512GB', 'add'))
+            self.assertEqual(out.brief.exact_model, 'iPhone 17 256GB', message)
+            self.assertEqual(out.ask.kind if out.ask else None, 'swap_model', message)
+
     def test_a_looser_question_is_never_asked_twice_in_a_row(self):
         b = Brief(subject='laptop', max_usd='800')
         first = turn(b, 2, 'maybe I can go to $1000', C('max_usd', '1000', 'go to $1000'))
