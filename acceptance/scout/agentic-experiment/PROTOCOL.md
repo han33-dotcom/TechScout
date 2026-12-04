@@ -109,3 +109,36 @@ withdrawn and the three arms above stand unchanged.
   Precision@3, wrong and unsupported claims, times per message and no-answers.
 - **Money.** A fourth arm costs about as much as the `scout` arm. Whether the stage 1 cap of USD 10 is raised for it,
   or the arm is dropped to stay under it, is Hasan's decision before any run. Each paid step still needs his yes.
+
+## Amendment 2 (4 Dec 2026, decided by Hasan, before any run and before any answer was seen)
+
+- **Amendment 1 is accepted.** It said "before the items are sealed". The 15 items were in fact final before it was
+  accepted, but nothing had run, no answer existed, and Mohammad had not seen the items. The rule that matters, "no
+  arm is added after any answer is seen", holds.
+- **The control is added as a fifth arm:** `control`, the #611 harness (`eval/control_611.py`): `openai/gpt-6.2-sol` at
+  medium effort with OpenRouter's web search and the one fixed line, no TechScout. "No control is run" above is
+  replaced. With it, each arm can be compared with the same model under plain web search.
+- **The five arms:**
+
+| Arm | Code | Notes |
+|---|---|---|
+| `agentic` | `experiments/agentic` at `3609862` | Imports Scout's search and reader from its own checkout, which is older than #689: it does not get #689's used-condition reading. This is kept as frozen and stated in the report |
+| `scout` | `app/` and `config/` at `b1801f2` (main after #689) | Run locally at that commit; the deployment is not waited for |
+| `scout_restructure` | `app/` and `config/` at `1a898c0`, `TECHSCOUT_SCOUT_COMPOSE=on` | As Amendment 1 |
+| `claude_strongest` | Claude Code, `claude-fable-5-2`, high | As above |
+| `control` | `eval/control_611.py` | As above |
+
+- **Running:** each arm runs from its own checkout at its pinned commit, with the shared runners of this branch for
+  the buyer, transcripts and links. Each item is run by all five arms within the same 60 minutes; the arms may run
+  side by side.
+- **Grading:** all 75 transcripts are graded in one blind, shuffled pool.
+- **The sealed items:** `Documents/techscout-sealed/agentic-1/items.json`, SHA-256
+  `7976b4ce0130d77d56e426ba6c523afb0006ff39d2079bd4eece4444328bc730`. They were written by an isolated assistant
+  session under [the brief](writer-brief.md) and reviewed by Hasan with no changes. Neither the session that built the
+  experiment nor Mohammad nor Ahmad has seen them.
+- **Money:** the stage 1 cap rises from USD 10 to USD 20 (the experiment, both Scout arms, the control and the
+  graders). The whole experiment stays within USD 25, development included (USD 1.28). Each paid step still needs
+  Hasan's yes.
+- **Stage 2's rule** is still about the `agentic` arm, compared now with `scout`, `scout_restructure` and
+  `claude_strongest`. The control is reported beside them. Any stage 2 test would correct over every comparison it
+  makes, and would be recorded by an amendment before stage 2 items are written.
