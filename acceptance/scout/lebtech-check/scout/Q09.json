@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S09",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "badde iPad la ebne lal madrase, ma badde ykoun ktir ghele, max 450$. shu fi bi lebnen?",
+   "reply": "La ebnak lal madrase, ma daroure tosrof kel l-budget. Hayde 3 options mabyanin in stock online:\n• Karizma Megastore — iPad 10th Gen 64GB, $315.00. Hayda li b tekhtaro lal wejbet, l-PDFs w apps l-madrase bala ma tetla3 la 450$.\n• 961Souq — iPad A16 128GB, $427.00. A7das, fi mas7a aktar lal apps w l-files, w l-ma7al keteb enno Brand New.\n• Karizma Megastore — iPad 9th Gen 64GB, $230.00. Ar5as option lal 2raye w l-wejbet l-basita, bas model a2dam.\nKarizma ma zekar eza l-iPads jded, fa ma 2dert et2akkad. Hal as3ar hiye li 3al sites abel l-delivery w l-VAT. Eza 450$ howwe l-max ma3 kel shi, check l-total abel ma tetlob.\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Karizma Megastore.\nA7san el khiyarat\n(1) [**Apple iPad 2021 (9th Generation) 10.2-Inch - Silver / 64GB**](https://www.karizmamegastore.com/products/apple-ipad-9?variant=44469027504317): USD 230.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Nafs el model · Efta7 3and Karizma Megastore\n(2) [**Apple iPad 2022 (10th Generation) 10.9-Inch - Silver / 64GB**](https://www.karizmamegastore.com/products/apple-ipad-10?variant=44469040709821): USD 315.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Nafs el model · Efta7 3and Karizma Megastore\n(3) [**Apple iPad 11 A16 Wi-Fi 2025 | Lebanon | 961Souq**](https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi): USD 427.00 (el se3er el ma3roud, abel el TVA wel delivery) · El stock mesh mazkour · Jdid · Nafs el model · Efta7 3and 961Souq\n   stock is not confirmed (the page says \"availability: check for availability\" while its structured data says in stock)",
+   "links": [
+    "https://www.karizmamegastore.com/products/apple-ipad-9?variant=44469027504317",
+    "https://www.karizmamegastore.com/products/apple-ipad-10?variant=44469040709821",
+    "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T13:26:00.286Z",
+   "replied_at": "2026-12-04T13:27:08.178Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T13:27:08.206Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:27:07Z",
+      "shop": "Karizma Megastore",
+      "title": "Apple iPad 2021 (9th Generation) 10.2-Inch",
+      "variant": "Silver / 64GB",
+      "price": "230.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-9?variant=44469027504317",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:27:07Z",
+      "shop": "Karizma Megastore",
+      "title": "Apple iPad 2022 (10th Generation) 10.9-Inch",
+      "variant": "Silver / 64GB",
+      "price": "315.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/apple-ipad-10?variant=44469040709821",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:27:07Z",
+      "shop": "961Souq",
+      "title": "Apple iPad 11 A16 Wi-Fi 2025 | Lebanon | 961Souq",
+      "variant": "Apple iPad 11 A16 Wi-Fi 2025",
+      "price": "427.00",
+      "currency": "USD",
+      "in_stock": null,
+      "condition": "new",
+      "url": "https://961souq.com/products/apple-ipad-11-a16-chip-2025-wifi",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T13:26:00.286Z",
+     "received": "2026-12-04T13:27:08.178Z",
+     "status": "ok",
+     "seconds": 67.89,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T13:26:00.285Z",
+ "finished": "2026-12-04T13:27:08.206Z",
+ "cost_usd": "0.0690251"
+}

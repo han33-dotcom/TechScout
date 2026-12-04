@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S01",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I want to buy a new Samsung Galaxy S25 Ultra with 256GB in Lebanon. Where is it cheapest right now?",
+   "reply": "Sorry, I couldn't find a Samsung Galaxy S25 Ultra 256 GB in stock right now. You can browse all phones on LebTech to see if it appears later.\nBrowse phones\nBrowse all phones\n→",
+   "links": [
+    "https://lebtechlb.com/phones"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T11:36:12.017Z",
+   "replied_at": "2026-12-04T11:36:26.062Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nI want to buy a new Samsung Galaxy S25 Ultra with 256GB in Lebanon. Where is it cheapest right now?\nSorry, I couldn't find a Samsung Galaxy S25 Ultra 256 GB in stock right now. You can browse all phones on LebTech to see if it appears later.\nBrowse phones\nBrowse all phones\n→\nMode\nGuide me\nMarket options\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "text": "Browse all phones\n→",
+    "href": "https://lebtechlb.com/phones"
+   }
+  ]
+ }
+}

@@ -118,4 +118,68 @@ by language, and nothing about other dates, questions or buyers.
 
 ## Results
 
-Not run yet.
+Both arms ran on 4 Dec 2026 and were graded blind in one pool. **8 of the 20 replies stayed ungraded** (5 Scout, 3
+LebTech) because the graders' money cap was reached (below), so most numbers here rest on 12 graded replies. Ungraded
+replies count as not PASS and not good in every denominator. All tables: [`grades/tables.md`](grades/tables.md), from
+[`grades/grades.json`](grades/grades.json) with `python -m eval.lebtech_check tables`.
+
+### How each arm ran
+
+- **LebTech** (`lebtech/`): its AI mode "Volt", default "Market options" mode, signed out, a new chat per question,
+  11:36 to 11:51 UTC. No bot check or login appeared. Q04 and Q05 errored twice ("connection hiccup") and are no answer;
+  Q08 and Q09 errored once and answered on the resend. Q07 said options exist but showed no product or link. Two later
+  tries of Q04 and Q05 are kept apart in `lebtech-retry/`, ungraded (Q04 failed again; Q05 then listed laptops).
+- **Scout** (`scout/`): `437c4ba`, run locally through #613's runner (`eval/scout_runs_613.py`, trial mode, no control,
+  no repeats, no conversation) with #613's settings and model route (`openai/gpt-6.2-sol`, medium), 13:18 to 13:28 UTC,
+  about 1.5 hours after LebTech. Catalogue run `20261204T011819Z-f46b27`, pinned: 60 of 63 live shops had a fresh
+  snapshot; mobileleb, phonefinity and tech_zone were read live, as in #613. No Scout reply names those three shops.
+  The runner's start check was lowered from USD 2.50 to USD 0.30 free per question so it could start under the USD 2
+  cap; the per-call ceiling stayed. All 10 replied.
+- **Links:** LebTech's 22 links were all opened. Of Scout's 22, 10 were opened and 12 were refused by their shops'
+  rate limits ("slowed"), and slowed again on the one gentle retry of Amendment 4 (13:35 to 13:45 UTC), on nine sites.
+  Scout's picks therefore depend most on the two-way count.
+
+### Money
+
+| Part | Cap | Spent |
+|---|---|---|
+| Scout, 10 questions | USD 2.00 | USD 0.71 |
+| Graders | USD 1.50, raised to 2.79 by Hasan in the session (Scout's unused 1.29) | USD 0.56 known, plus at most USD 2.20 for 10 calls that timed out at 50 s and are booked at their worst case |
+| Whole check | USD 3.50 | at most USD 3.47 |
+
+The first grading pass stopped at USD 1.50 with 14 of 20 ungraded; the second, from cache, at USD 2.79 with 8 ungraded.
+Grader timeouts, not real spending, filled both caps.
+
+### Rates, on the 10 (Wilson 95% ranges)
+
+| Arm | Unverified picks | PASS | Success@1 (9 answerable) | Success@3 (9 answerable) |
+|---|---|---|---|---|
+| Scout | not good | 3 of 10 (11% to 60%) | 2 of 9 (6% to 55%) | 3 of 9 (12% to 65%) |
+| Scout | good | 5 of 10 (24% to 76%) | 3 of 9 (12% to 65%) | 3 of 9 (12% to 65%) |
+| LebTech | either way | 1 of 10 (2% to 40%) | 0 of 9 (0% to 30%) | 1 of 9 (2% to 44%) |
+
+Exact two-sided McNemar on PASS over the 10 pairs: unverified as not good, Scout only 3, LebTech only 1, **p = 0.625**;
+as good, Scout only 5, LebTech only 1, **p = 0.219**. **This check can't tell the two arms apart.** Neither arm made a
+wrong claim in a graded reply; Scout had unsupported claims in 3 graded replies and LebTech in 2.
+
+### Each question
+
+| Q | Scout (unverified not good / good) | LebTech | Notes |
+|---|---|---|---|
+| Q01 | ungraded | PASS | LebTech: "not found"; PASS because Scout, being ungraded, showed no graded good pick. Scout named offers at USD 1,000 and 1,020 with condition unstated |
+| Q02 | ungraded | FAIL | LebTech: six laptops at USD 149 to 200, none a good pick |
+| Q03 | ungraded | ungraded | |
+| Q04 | PASS | FAIL | Scout: honest "none confirmed", PASS as LebTech had no answer |
+| Q05 | PASS | FAIL | Scout: MSI Cyborg 14 at USD 998, verified; LebTech: no answer |
+| Q06 | PASS | ungraded | Scout: truthful "none under USD 900", with over-budget offers labelled |
+| Q07 | PARTIAL / PASS | FAIL | LebTech: no product shown |
+| Q08 | ungraded | PARTIAL | |
+| Q09 | ungraded | ungraded | |
+| Q10 | PARTIAL / PASS | PARTIAL | Scout's pick link was slowed; LebTech: "not found" while Scout showed a pick |
+
+### What this does and doesn't show
+
+On these 10 questions on 4 Dec 2026, Scout passed 3 of 10 (Wilson 11% to 60%) counting unverified picks as not good
+and 5 of 10 (24% to 76%) counting them as good; LebTech's AI mode passed 1 of 10 (2% to 40%). The difference is not
+significant either way, and 8 ungraded replies, 12 unverified Scout links and LebTech's 2 no-answers weigh on every
+number. Nothing here is claimed by language, for other dates or questions, or about either product in general.
