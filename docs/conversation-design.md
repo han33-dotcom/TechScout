@@ -75,6 +75,31 @@ Unchanged: one buyer message is one run for evidence; code guards the list; the 
 prompt and input byte-identical (task 1.1), with the conversation part added from the second message on; the limits; the
 switch stays off until [#591](https://github.com/han33-dotcom/TechScout/issues/591)'s go.
 
+### Revision, 4 Dec 2026 (evening): card references and model alternatives
+
+Two more weaknesses from the #610 cards: "reference understood" broke on 3 of 10 (the buyer said "the cheapest of
+them" and Scout answered about a card that was not on screen), and a buyer who wanted "the A56 or the A36" got one
+model searched and a third one shown.
+
+- **References (`conversation_turn.resolve_ordinals`, `price_references`).**
+  - Code also reads price words: "the cheapest one/of them", "the most expensive", "الأرخص", "el arkhas"; "the cheaper
+    one" only between two cards.
+  - It also reads card numbers: "number 2", "option 11", "#3", "رقم ٢".
+  - Prices are the newest list's own cards, compared as Decimal in one currency.
+  - The reader's card loses to code's reading when it is not on the newest list (an older list, or never shown). A
+    reader's card on the newest list that disagrees is still asked.
+  - A reference code cannot resolve for certain is asked whenever the message is about cards: a tie, a missing price,
+    "the third" with two cards, a number not on the list.
+  - "Show me the cheapest laptop with 16GB" is a search, not a card.
+- **Alternatives (`Brief.models`, `verify.is_named_model`).**
+  - Two or three models named with "or", "vs", "compare", "wala", "أو" or "ولا" are kept together, each with its own
+    removable chip. The list holds one exact model or alternatives, never both. "Or the A36", typed plainly, adds one.
+  - A later search is asked to look for each.
+  - The checker accepts an offer only when its own title names one of them, and checks it against that model alone.
+    A third model is rejected as "not one of the models you named".
+  - Naming one later narrows to it, a rejected one leaves, and four or more are refused.
+  - One undo puts back the single model, and widening is a looser change.
+
 ### Revision, 4 Dec 2026: plainly typed looser changes apply at once
 
 In the #610 comparison's cards Scout broke "change followed" on 5 of 15: a buyer typed "used is fine", "raise it to

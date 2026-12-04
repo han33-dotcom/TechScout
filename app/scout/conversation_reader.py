@@ -148,6 +148,8 @@ OUTPUT
   Never quote earlier messages or Scout's words.
   * subject set: value_text one of phone, laptop, tablet, monitor, headphones, earbuds.
   * exact_model set: value_text the exact model the buyer names ("iPhone 16 128GB"); never add words they did not say.
+    Two or three models named as alternatives ("the A56 or the A36", "compare the iPhone 15 and the Galaxy S24"): one
+    exact_model set change per model, each with its own quote.
   * use add: value_text what it is for, a few English words ("university", "video editing", "gaming").
   * max_usd set: a HARD ceiling only: under, up to, max, at most, not over, no more than, budget is, can go to, "ta7t",
     "la7ad", "bel ktir", "تحت", "لحد", "ما بدي ادفع اكتر من". value_text = the amount in USD digits ("700"), Western

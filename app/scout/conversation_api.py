@@ -566,7 +566,7 @@ class ConversationService:
         named_model = False
         try:
             brief = Brief.from_dict(conv.brief)
-            chips, named_model = brief.chips(), brief.exact_model is not None
+            chips, named_model = brief.chips(), brief.exact_model is not None or bool(brief.models)
         except BriefError:   # pragma: no cover - the store validates the brief on every read
             chips = []
         reached = _limit_reached(conv)

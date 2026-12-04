@@ -113,7 +113,7 @@ class LeadChecks:
         if claim is None:
             return None
         b = self.brief
-        final = Final(status='offers', request_kind='exact' if b.exact_model else 'needs', message='Re-check.',
+        final = Final(status='offers', request_kind='exact' if (b.exact_model or b.models) else 'needs', message='Re-check.',
                       offers=[claim], question=None, budget_max_usd=None)
         for c in check_offers(final, evidence, shops, checker_request(b, b.checker_text(), self.run_id)):
             if c.tier not in TIERS_SHOWN or c.price is None:

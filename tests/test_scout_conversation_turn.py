@@ -403,14 +403,70 @@ class LaterMessageTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(ordinal_positions(text), want)
         r = Reading('choose', ['o3'], None, 'en', [], False, 'completed')
-        self.assertIs(resolve_ordinals(r, 'the third one', ['o1', 'o2']), r)      # no third card: kept
+        # No third card (weakness 1 after #610): asked, never guessed.
+        self.assertEqual(resolve_ordinals(r, 'the third one', ['o1', 'o2']).question, 'reference')
         self.assertIs(resolve_ordinals(r, 'the Samsung', ['o1', 'o2']), r)        # no ordinal: kept
         self.assertEqual(resolve_ordinals(r, 'the last one', ['o1', 'o3']).references, ['o3'])   # agree: kept
-        self.assertEqual(resolve_ordinals(r, 'the last one', ['o1', 'o2']).intent, 'unclear')     # disagree: asked
+        # The reader's o3 is not on the newest list: code's "last" stands (weakness 1 after #610).
+        self.assertEqual(resolve_ordinals(r, 'the last one', ['o1', 'o2']).references, ['o2'])
+        on_list = Reading('choose', ['o1'], None, 'en', [], False, 'completed')
+        self.assertEqual(resolve_ordinals(on_list, 'the last one', ['o1', 'o2']).intent, 'unclear')   # on the list: asked
         both = Reading('ask_offers', [], None, 'en', [], False, 'completed')
         self.assertEqual(resolve_ordinals(both, 'Compare the first two', ['o4', 'o5', 'o6']).references, ['o4', 'o5'])
         need = Reading('need', [], None, 'en', [], False, 'completed')
         self.assertIs(resolve_ordinals(need, 'first, a bigger screen', ['o4']), need)   # names no card: kept
+
+    def test_price_words_and_numbers_name_cards_of_the_newest_list(self):
+        """Weakness 1 after #610 (reference understood broke on 3 of 10 cards): "the cheapest of them" was read as a card
+        that was not on screen. Code reads price words and card numbers from the newest list's own prices."""
+        from app.scout.conversation import Change
+        from app.scout.conversation_reader import Reading
+        from app.scout.conversation_turn import price_references, resolve_ordinals
+        newest = ['o10', 'o11', 'o12']
+        numbers = {'o10': 10, 'o11': 11, 'o12': 12, 'o2': 2}
+        prices = {'o10': (Decimal('105.00'), 'USD'), 'o11': (Decimal('99.50'), 'USD'), 'o12': (Decimal('120'), 'USD')}
+
+        def read(intent, text, refs=(), changes=()):
+            r = Reading(intent, list(refs), None, 'en', list(changes), False, 'completed')
+            return resolve_ordinals(r, text, newest, numbers, prices)
+        for text, want in (("I'll take the cheapest one", ['o11']), ('the cheapest of them please', ['o11']),
+                           ('بدي الأرخص', ['o11']), ('baddi el arkhas', ['o11']), ('arkhas wa7ad', ['o11']),
+                           ('the most expensive one', ['o12']), ('الأغلى', ['o12']), ('el a8la', ['o12']),
+                           ('number 2', ['o11']), ('option 12', ['o12']), ('#10', ['o10']), ('رقم ٢', ['o11']),
+                           ('ra2m 3', ['o12'])):
+            with self.subTest(text=text):
+                self.assertEqual(read('choose', text).references, want)
+        self.assertEqual(read('ask_offers', 'compare the cheapest one and the most expensive one').references,
+                         ['o11', 'o12'])
+        # A card the reader took from an older list (o2) never stands: code's card replaces it.
+        moved = read('feedback', 'skip the cheapest one', ['o2'],
+                     [Change('rejected', 'add', {'offer': 'o2', 'scope': 'listing'}, 'skip the cheapest one')])
+        self.assertEqual((moved.references, moved.changes[0].value['offer']), (['o11'], 'o11'))
+        # A card on the newest list that disagrees is asked, as for ordinals.
+        self.assertEqual(read('choose', 'the cheapest one', ['o10']).question, 'reference')
+        # Doubts ask, whenever the message is about cards: "the cheaper one" among three, a number not on the list.
+        self.assertEqual(read('choose', 'the cheaper one').question, 'reference')
+        self.assertEqual(read('choose', 'number 7').question, 'reference')
+        self.assertEqual(resolve_ordinals(Reading('choose', [], None, 'en', [], False, 'completed'), 'the cheaper one',
+                                          ['o10', 'o11'], numbers, prices).references, ['o11'])
+        tie = dict(prices, o12=(Decimal('99.50'), 'USD'))
+        self.assertEqual(price_references('the cheapest one', newest, tie), ([], True))
+        self.assertEqual(price_references('the cheapest one', newest, dict(prices, o12=None)), ([], True))
+        self.assertEqual(price_references('the cheapest one', newest, dict(prices, o12=(Decimal('5'), 'LBP'))), ([], True))
+        # Not a reference: a new search for the cheapest of a kind, or a need with nothing named, stays as read.
+        for text in ('show me the cheapest laptop with 16GB', 'I want the cheapest model with a stylus'):
+            r = Reading('need', [], None, 'en', [], False, 'completed')
+            self.assertIs(resolve_ordinals(r, text, newest, numbers, prices), r)
+
+    def test_the_cheapest_of_them_after_two_searches_is_the_newest_lists_cheapest(self):
+        """The turn as the page runs it: two lists shown; "the cheapest of them" is chosen from the newest one, even
+        when the reader names a card of the older list."""
+        conv, shelf = self.newest_ten_eleven()
+        t, _ = turns(answer('choose', [ch('chosen', 'set', "I'll take the cheapest of them", offer='o1')],
+                            references=['o1']), shelf=shelf)
+        out = t.prepare(conv, dict(n=3, text="I'll take the cheapest of them", action=None)).run(lambda e: None,
+                                                                                               lambda: False)
+        self.assertEqual(out['brief']['chosen'], 'o10')   # HP Victus at 100.00, the newest list's cheapest
 
     def test_thanks_gets_a_fixed_reply(self):
         t, runner = turns(answer('acknowledge'))

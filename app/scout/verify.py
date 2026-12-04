@@ -548,6 +548,32 @@ def price_limit(requirement: str) -> Decimal | None:
     return amount if _PRICE_CEILING.fullmatch(shape) else None
 
 
+_MODEL_PIECE = re.compile(r'[a-z]+|\d+')
+_NOT_MODEL_WORD = re.compile(r'^(?:\d+(?:gb|tb|mb|hz|mah|w|inch|in|mp)|[2345]g|lte|wifi|wi-?fi)$')
+
+
+def is_named_model(model: str, offer_text: str) -> bool:
+    """Whether a listing is this model by its own words: every word of the model that holds a digit ("A56", "15",
+    "WH-1000XM5"), with the word before a bare number ("iPhone 15"), appears in the listing in that order, letters and
+    digits read apart ("Galaxy A56 5G" is the A56; "Galaxy A17" and "Galaxy S15" are not "A56" or "iPhone 15"). Sizes,
+    "5G" and "Wi-Fi" are left to the other checks. A model without a digit needs all its words."""
+    offer = _MODEL_PIECE.findall((offer_text or '').lower())
+    words = re.findall(r'[\w-]+', (model or '').lower())
+
+    def has(seq):
+        return bool(seq) and any(offer[i:i + len(seq)] == seq for i in range(len(offer) - len(seq) + 1))
+    keys = [i for i, w in enumerate(words) if re.search(r'\d', w) and not _NOT_MODEL_WORD.match(w)]
+    if not keys:
+        return all(has(_MODEL_PIECE.findall(w)) for w in words if not _NOT_MODEL_WORD.match(w))
+    for i in keys:
+        seq = _MODEL_PIECE.findall(words[i])
+        if words[i].isdigit() and i > 0:
+            seq = _MODEL_PIECE.findall(words[i - 1]) + seq
+        if not has(seq):
+            return False
+    return True
+
+
 def identity_conflicts(request_text: str, offer_text: str, kind: str, description: str = '') -> list[str]:
     """Reasons an 'exact' claim cannot stand. Only applied to exact-model requests.
 
@@ -638,6 +664,7 @@ class BuyerTerms:
     used_ok: bool
     language: str
     from_brief: bool
+    models: tuple = ()   # the alternatives the buyer named ("A56 or A36"): an offer must be one of them
 
 
 def buyer_terms(request: dict) -> BuyerTerms:
@@ -652,7 +679,7 @@ def buyer_terms(request: dict) -> BuyerTerms:
         from app.scout.conversation import Brief   # conversation imports this module
         b = Brief.from_dict(brief)
         return BuyerTerms(b.checker_text(), dec(b.max_usd) if b.max_usd else None, b.condition == 'used_ok',
-                          b.language, True)
+                          b.language, True, tuple(b.models))
     text = request.get('text', '') or ''
     return BuyerTerms(text, hard_budget(text), accepts_used(text), detect(text), False)
 
@@ -739,6 +766,16 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
         identity = claim.identity
         conflicts = (identity_conflicts(request_text, offer_text, final.request_kind, description)
                      if identity == 'exact' else [])
+        if terms.models:
+            # Alternatives the buyer named (weakness 4 after #610): the offer must be one of them by its own model
+            # words, and is checked against that one model only, never against all of them together.
+            ones = [m for m in terms.models if is_named_model(m, offer_text)]
+            if not ones:
+                identity = 'different'
+                downgrades.append('not one of the models you named (' + ', '.join(terms.models) + ')')
+                conflicts = []
+            elif identity == 'exact':
+                conflicts = min((identity_conflicts(m, offer_text, 'exact', description) for m in ones), key=len)
         if conflicts:
             identity = 'near'
             downgrades.extend(conflicts)

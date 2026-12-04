@@ -28,7 +28,7 @@ from __future__ import annotations
 import copy
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import logging
 import re
 import uuid
@@ -400,6 +400,18 @@ def asks_about_used(text: str | None) -> bool:
     return bool(_USED_WORDS.search(text or ''))
 
 
+def card_price(entry: dict) -> tuple | None:
+    """A shown card's own price as (Decimal, currency), or None when it has no usable price."""
+    o = (entry or {}).get('offer') or {}
+    try:
+        price = Decimal(str(o.get('price'))) if o.get('price') not in (None, '') else None
+    except (InvalidOperation, ValueError):
+        price = None
+    if price is None or not price.is_finite() or price <= 0:
+        return None
+    return price, str(o.get('currency') or '').upper() or None
+
+
 def newest_list(conversation: dict, n: int) -> list[str]:
     """The cards of the newest Scout message that listed offers before turn ``n``, in the order shown: what "the first"
     and "the second" mean (design section 3)."""
@@ -453,6 +465,63 @@ def ordinal_positions(text: str) -> list[int]:
     return [p for _, p in sorted(found)]
 
 
+# Price words that point at shown cards (weakness 1 after #610: "the cheapest of them" was read as a card that was not
+# on screen). Only the reference form counts: "the cheapest one", "the cheapest of them/these", "the cheapest" ending a
+# clause, "الأرخص", "el arkhas"; "show me the cheapest laptop with 16GB" asks for a search, not a card.
+_REF_END = r'(?=\s*(?:one\b|ones\b|of\b|option\b|card\b|$|[.,!?;:؟،]|and\b|or\b|please\b|pls\b))'
+_CHEAPEST = re.compile(r'\bthe\s+(?:very\s+)?(?:cheapest|least\s+expensive|lowest[- ]priced)\b' + _REF_END +
+                       r'|(?<!\w)(?:الأرخص|الارخص)(?!\w)|(?<!\w)(?:أرخص|ارخص)\s+(?:واحد|وحدة|وحده|فيهن|فيهم|بينهن)(?!\w)'
+                       r'|\b(?:el|l)\s+(?:arkhas|ar5as|arkhass|ar5ass)\b'
+                       r'|\b(?:arkhas|ar5as)\s+(?:wa7ad|wa7de|wa7da|fihon|fiyon|benon)\b', re.I)
+_DEAREST = re.compile(r'\bthe\s+(?:very\s+)?(?:most\s+expensive|priciest|highest[- ]priced)\b' + _REF_END +
+                      r'|(?<!\w)(?:الأغلى|الاغلى)(?!\w)|(?<!\w)(?:أغلى|اغلى)\s+(?:واحد|وحدة|وحده|فيهن|فيهم|بينهن)(?!\w)'
+                      r'|\b(?:el|l)\s+(?:a8la|aghla|a8le|aghle)\b'
+                      r'|\b(?:a8la|aghla)\s+(?:wa7ad|wa7de|wa7da|fihon|fiyon|benon)\b', re.I)
+# "The cheaper one" names a card only between two.
+_CHEAPER = re.compile(r'\bthe\s+(?:cheaper|less\s+expensive|lower[- ]priced)\b' + _REF_END, re.I)
+_DEARER = re.compile(r'\bthe\s+(?:more\s+expensive|pricier|higher[- ]priced)\b' + _REF_END, re.I)
+# A card by its number ("number 2", "option 11", "#3", "رقم ٢", "ra2m 2").
+_NUMBER_REF = re.compile(r'\b(?:number|no\.|option|card|choice)\s*#?\s*(\d{1,3})\b|(?<![\w#])#(\d{1,3})\b'
+                         r'|(?<!\w)(?:رقم|الخيار|خيار)\s*([0-9٠-٩]{1,3})(?!\w)'
+                         r'|\b(?:ra2m|raqam|ra2em|r2m)\s*(\d{1,3})\b', re.I)
+_ARABIC_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+
+
+def price_references(text: str, newest: list[str], prices: dict | None, numbers: dict | None = None
+                     ) -> tuple[list[str], bool]:
+    """Cards of the newest list the message names by price or by number, and whether a reference it makes cannot be
+    resolved for certain (a tie, a card with no price or another currency, "the cheaper one" among three, a number
+    not on the list). Prices are the cards' own, compared as Decimal in one currency."""
+    t = _NOT_ORDINAL.sub(' ', text or '')
+    targets, doubt = [], False
+    words = [(_CHEAPEST, min, False), (_DEAREST, max, False), (_CHEAPER, min, True), (_DEARER, max, True)]
+    found = [(m.start(), pick, pair) for rx, pick, pair in words for m in [rx.search(t)] if m]
+    for _, pick, pair in sorted(found, key=lambda x: x[0]):
+        if pair and len(newest) != 2:
+            doubt = True
+            continue
+        priced = [(oid, (prices or {}).get(oid)) for oid in newest]
+        if any(p is None or p[0] is None for _, p in priced) or len({p[1] for _, p in priced}) != 1:
+            doubt = True
+            continue
+        best = pick(p[0] for _, p in priced)
+        hits = [oid for oid, p in priced if p[0] == best]
+        if len(hits) != 1:
+            doubt = True
+            continue
+        targets.append(hits[0])
+    for m in _NUMBER_REF.finditer(t):
+        n = int(next(g for g in m.groups() if g).translate(_ARABIC_DIGITS))
+        by_number = [oid for oid in newest if (numbers or {}).get(oid) == n]
+        if by_number:
+            targets.append(by_number[0])
+        elif 1 <= n <= len(newest):
+            targets.append(newest[n - 1])
+        else:
+            doubt = True
+    return list(dict.fromkeys(targets)), doubt
+
+
 def _names_offer(c: Change) -> str | None:
     """The card a change names (a like, a choice or a listing rejection), if any."""
     if c.field in ('liked', 'chosen') and isinstance(c.value, str):
@@ -469,7 +538,7 @@ def _with_offer(c: Change, oid: str) -> Change:
     return replace(c, value=dict(c.value, offer=oid))
 
 
-def resolve_ordinals(reading, text: str, newest: list[str], numbers: dict | None = None):
+def resolve_ordinals(reading, text: str, newest: list[str], numbers: dict | None = None, prices: dict | None = None):
     """"First", "second", "third" and "the last" mean cards of the newest list, in the order shown (design section 3).
     Card numbers keep counting across searches (10, 11, 12), so the reader can take "the first one" for another card
     (#592, V1 turn 5 of the live development run). The rule (review of #592, findings 1-4): code never overrides the
@@ -481,29 +550,47 @@ def resolve_ordinals(reading, text: str, newest: list[str], numbers: dict | None
     One disagreement is not a doubt: the reader's own rule reads "the second one" as card number 2 (its prompt), while
     the newest list shows other cards (4, 5, 6). When every card the reader named has the number of the ordinal and none
     of them is on the newest list, the reader followed that rule, not the buyer's meaning: code's position stands, with
-    no question (development conversations on the multi-step run, 3 Dec). ``numbers``: card id -> its number."""
+    no question (development conversations on the multi-step run, 3 Dec). ``numbers``: card id -> its number.
+
+    Weakness 1 after #610 (reference understood broke on 3 of 10 cards): price words ("the cheapest of them", "the
+    more expensive one", "الأرخص", "el arkhas") and card numbers ("number 2", "option 11") resolve here too, from the
+    newest list's own prices (``prices``: card id -> (Decimal price, currency)). A card the reader named that is not on
+    the newest list (an older list, or never shown) never stands against code's reading: code's card replaces it. A
+    reference code cannot resolve for certain (a position past the list, a tie, a missing price) asks which option,
+    whenever the message is about cards; nothing is guessed."""
     if reading is None or reading.failed or not newest:
         return reading
     positions = ordinal_positions(text)
-    if not positions or any(p > len(newest) for p in positions):
+    by_price, doubt = price_references(text, newest, prices, numbers)
+    if any(p > len(newest) for p in positions):
+        doubt = True
+    if not positions and not by_price and not doubt:
         return reading
-    targets = list(dict.fromkeys(newest[p - 1] if p > 0 else newest[-1] for p in positions))
     named = list(dict.fromkeys(list(reading.references) + [o for o in map(_names_offer, reading.changes) if o]))
+    about_cards = bool(named) or reading.intent in ('choose', 'feedback', 'ask_offers')
+
+    def asked():
+        return replace(reading, intent='unclear', question='reference', references=[],
+                       changes=[c for c in reading.changes if _names_offer(c) is None])
+    if doubt:
+        return asked() if about_cards else reading
+    targets = list(dict.fromkeys([newest[p - 1] if p > 0 else newest[-1] for p in positions] + by_price))
     if not named:
         if reading.intent in ('choose', 'feedback', 'ask_offers'):
             return replace(reading, references=targets)
         return reading
     if set(named) <= set(targets):
         return reading
-    numbers = numbers or {}
-    ordinal_numbers = {p for p in positions if p > 0}
-    if (len(named) == 1 and len(targets) == 1 and named[0] not in newest
-            and numbers.get(named[0]) in ordinal_numbers):
-        old, new = named[0], targets[0]
-        return replace(reading, references=[new if r == old else r for r in reading.references],
-                       changes=[_with_offer(c, new) if _names_offer(c) == old else c for c in reading.changes])
-    return replace(reading, intent='unclear', question='reference', references=[],
-                   changes=[c for c in reading.changes if _names_offer(c) is None])
+    off_list = [o for o in named if o not in newest]
+    if off_list and len(off_list) == len(named):
+        # The reader's cards are all from another list or never shown: code's reading of the fixed words wins.
+        if len(named) == 1 and len(targets) == 1:
+            old, new = named[0], targets[0]
+            return replace(reading, references=[new if r == old else r for r in reading.references],
+                           changes=[_with_offer(c, new) if _names_offer(c) == old else c for c in reading.changes])
+        if not any(_names_offer(c) for c in reading.changes):
+            return replace(reading, references=targets)   # a question or comparison about those cards
+    return asked()
 
 
 def is_first(conversation: dict, n: int) -> bool:
@@ -660,7 +747,7 @@ class ScoutTurns:
         if not isinstance(bg, dict) or plan.kind not in ('search', 'run') or plan.lane != SEARCH:
             return plan
         b = plan.brief
-        if b.exact_model is not None or b.subject is None or b.subject != bg.get('subject'):
+        if b.exact_model is not None or b.models or b.subject is None or b.subject != bg.get('subject'):
             return plan   # the buyer now wants something else: a new search (the API stops the background one)
         if bg.get('state') == 'running':
             plan.kind, plan.uses_background = 'await_background', True
@@ -752,7 +839,9 @@ class ScoutTurns:
         held = CappedBudget(budget, READER_HOLDS_USD) if budget is not None else None
         raw = read_message(self.reader_provider, brief, offers, recent, text, budget=held if held is not None else budget)
         numbers = {oid: e.get('number') for oid, e in (conversation.get('offers') or {}).items() if isinstance(e, dict)}
-        tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n), numbers))
+        prices = {oid: card_price(e) for oid, e in (conversation.get('offers') or {}).items() if isinstance(e, dict)}
+        tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n), numbers,
+                                                                prices))
         reading = dict(status=tr.reading.status, intent=tr.intent, references=tr.references,
                        calls=tr.reading.calls, applied=[_change_view(c) for c in tr.outcome.applied],
                        refused=[[_change_view(c), r] for c, r in tr.outcome.refused],
@@ -813,7 +902,7 @@ class ScoutTurns:
         if first:
             # Budget first (revision row 2): a broad request with no budget gets code's budget question, once. An
             # exact model, a link, "just show me" or a stated budget goes straight to today's search.
-            broad = (b.exact_model is None and b.max_usd is None and b.target_usd is None
+            broad = (b.exact_model is None and not b.models and b.max_usd is None and b.target_usd is None
                      and intent == 'need' and 'http' not in text.lower())
             if broad and b.questions_asked == 0:
                 ask(b, 'budget', n)
@@ -857,7 +946,7 @@ class ScoutTurns:
                 return self._refine_or_search(conversation, b, n, text, reading)   # stricter, or a wish
             return Plan(SEARCH, 'search', b, n, text=text, reading=reading)          # a looser list: search again
         if self.mode in ('run', cs.STEPS) and intent == 'feedback' and b.subject == before.subject \
-                and b.exact_model == before.exact_model:
+                and b.exact_model == before.exact_model and b.models == before.models:
             # Revision row 7: a reaction ("like the first, but lighter") tries the spare offers first.
             return self._refine_or_search(conversation, b, n, text, reading, spare_only=True)
         return Plan(SEARCH, 'search', b, n, text=text, reading=reading)
@@ -1652,6 +1741,9 @@ def model_text(b: Brief) -> str:
     lines = []
     if b.exact_model:
         lines.append(b.exact_model)
+    elif b.models:
+        # Alternatives (weakness 4 after #610): each one is searched, and only these count.
+        lines.append('one of these models; search for each: ' + '; '.join(b.models))
     elif b.subject:
         lines.append(b.subject)
     if b.use:

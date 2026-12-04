@@ -38,21 +38,22 @@ NOT_UNDOABLE = {'en': "That change can't be undone any more: your list has chang
 WORDS = {
     'en': dict(max='Max {amount}', was=' (was {amount})', max_removed='Max removed (was {amount})',
                around='Around {amount}', around_removed='Around removed', new_only='New only', used_ok='Used OK',
-               product='Product: {x}', product_removed='Product removed', model='Model: {x}',
+               models='Models: {x}', models_cleared='Models cleared', product='Product: {x}', product_removed='Product removed', model='Model: {x}',
                model_removed='Exact model removed', order='Sorted by {x}', order_removed='Order removed',
                needs='Needs: {x}', needs_cleared='Needs cleared', not_='Not {x}', back='Brought back {x}',
                liked='Liked {x}', unliked='No longer liked {x}', use='Use: {x}', use_removed='Use removed: {x}',
                wish='Wish: {x}', wish_removed='Wish removed: {x}', option='option {n}'),
     'ar': dict(max='الحد الأقصى {amount}', was=' (كان {amount})', max_removed='شلنا الحد الأقصى (كان {amount})',
                around='حوالي {amount}', around_removed='شلنا "حوالي"', new_only='جديد بس', used_ok='المستعمل مقبول',
-               product='المنتج: {x}', product_removed='شلنا المنتج', model='الموديل: {x}',
+               models='الموديلات: {x}', models_cleared='شلنا الموديلات', product='المنتج: {x}', product_removed='شلنا المنتج', model='الموديل: {x}',
                model_removed='شلنا الموديل بالضبط', order='الترتيب حسب {x}', order_removed='شلنا الترتيب',
                needs='الشروط: {x}', needs_cleared='شلنا الشروط', not_='مش {x}', back='رجّعنا {x}',
                liked='عجبك {x}', unliked='ما عاد عاجبك {x}', use='الاستعمال: {x}', use_removed='شلنا الاستعمال: {x}',
                wish='أمنية: {x}', wish_removed='شلنا الأمنية: {x}', option='الخيار {n}'),
     'arabizi': dict(max='Max {amount}', was=' (ken {amount})', max_removed='Shilna el max (ken {amount})',
                     around='7awale {amount}', around_removed='Shilna "7awale"', new_only='Jdid bas',
-                    used_ok='El mosta3mal ma2boul', product='El mantoj: {x}', product_removed='Shilna el mantoj',
+                    used_ok='El mosta3mal ma2boul', models='El models: {x}',
+                    models_cleared='Shilna el models', product='El mantoj: {x}', product_removed='Shilna el mantoj',
                     model='El model: {x}', model_removed='Shilna el model bel zabet', order='Mratab 7asab {x}',
                     order_removed='Shilna el tartib', needs='El shurut: {x}', needs_cleared='Shilna el shurut',
                     not_='Mesh {x}', back='Rajja3na {x}', liked='3ajabak {x}', unliked='Ma 3ad 3ajbak {x}',
@@ -124,6 +125,10 @@ def label(rec: dict, offers: dict | None = None, lang: str = 'en') -> str:
     if f == 'order':
         return w['order_removed'] if rec['after'] is None else w['order'].format(
             x=ORDERS[lang].get(rec['after'], rec['after']))
+    if f == 'models':
+        if rec['after']:
+            return w['models'].format(x=' / '.join(rec['after']))
+        return w['model'].format(x=rec['after_exact']) if rec.get('after_exact') else w['models_cleared']
     if f == 'requirements':
         texts = [r['text'] for r in rec['after']]
         return w['needs'].format(x=', '.join(texts)) if texts else w['needs_cleared']
@@ -142,9 +147,16 @@ def changes(before: Brief, after: Brief, turn: int, offers: dict | None = None) 
     language and the pending question are not list changes."""
     recs = []
     for f in SCALARS:
+        if f == 'exact_model' and before.models != after.models:
+            continue   # one record with the alternatives below, so one undo puts both back
         b, a = getattr(before, f), getattr(after, f)
         if b != a:
             recs.append(dict(field=f, op='set', before=b, after=a, before_source=copy.deepcopy(before.sources.get(f))))
+    if before.models != after.models:
+        recs.append(dict(field='models', op='set', before=list(before.models), after=list(after.models),
+                         before_exact=before.exact_model, after_exact=after.exact_model,
+                         before_sources={k: v for k, v in before.sources.items()
+                                         if k.startswith('models/') or k == 'exact_model'}))
     if before.requirements != after.requirements:
         recs.append(dict(field='requirements', op='set', before=copy.deepcopy(before.requirements),
                          after=copy.deepcopy(after.requirements),
@@ -203,6 +215,12 @@ def undo(brief: Brief, rec: dict, turn: int) -> Brief:
                 b.sources[f] = copy.deepcopy(rec['before_source'])
             else:
                 b.sources.pop(f, None)
+        elif f == 'models' and op == 'set':
+            if b.models != rec['after'] or b.exact_model != rec.get('after_exact'):
+                raise BriefError('changed since')
+            b.models, b.exact_model = list(rec['before']), rec.get('before_exact')
+            b.sources = {k: v for k, v in b.sources.items() if not (k.startswith('models/') or k == 'exact_model')}
+            b.sources.update(copy.deepcopy(rec.get('before_sources') or {}))
         elif f == 'requirements' and op == 'set':
             if b.requirements != rec['after']:
                 raise BriefError('changed since')
@@ -254,6 +272,9 @@ def loosens(current: Brief, restored: Brief) -> bool:
         return True
     if current.exact_model and (restored.exact_model is None or _widens(current.exact_model, restored.exact_model)):
         return True
+    if current.models and ({_norm(m) for m in restored.models} - {_norm(m) for m in current.models}
+                           or (not restored.models and restored.exact_model is None)):
+        return True   # an alternative the list does not hold now, or no model at all
     if current.subject and restored.subject is None:
         return True
     return False
@@ -267,6 +288,8 @@ def got_it(brief: Brief, offers: dict | None = None) -> str:
     items = []
     if brief.exact_model:
         items.append(brief.exact_model)
+    elif brief.models:
+        items.append(' / '.join(brief.models))
     elif brief.subject:
         items.append(_subject(brief.subject, lang))
     if brief.max_usd is not None:
