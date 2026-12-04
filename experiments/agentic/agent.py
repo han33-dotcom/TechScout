@@ -168,7 +168,7 @@ def run_turn(state: dict, buyer: str, history: list[dict], deps: Deps) -> Turn:
             out.forced = force
             messages.append(dict(role='user', content=f'[From code] Stop using tools ({force} is up): call final_answer '
                                                       'now with what you have verified.'))
-        body = dict(model=MODEL, messages=_fit(messages), tools=TOOLS, parallel_tool_calls=True,
+        body = dict(model=MODEL, messages=_fit(messages), tools=TOOLS,
                     tool_choice=dict(type='function', function=dict(name='final_answer')) if force else 'auto',
                     reasoning=dict(effort=EFFORT), max_tokens=MAX_OUTPUT, stream=False,
                     provider=dict(order=[PROVIDER], only=[PROVIDER], allow_fallbacks=False, require_parameters=True,
