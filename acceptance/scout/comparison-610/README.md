@@ -320,9 +320,10 @@ the sealed items and before any grading. Items, SHA-256, arms, pass rules and th
   USD 5. The runner books these before it starts (`--already-usd`), keeps the graders' high estimate apart
   (`--graders-usd`), and Scout and the control get the rest. If the stop is reached the drop order applies and the report
   says what was not run.
-- **No Scout reply within 120 s is "no answer" for that message, with no resend.** That is what a buyer would see, and a
-  resend would start a second paid search while the first may still be running. The control's one resend of a slow send
-  stays as built. The report gives each arm's no-answer count.
+- **No Scout reply within 120 s is an error and is resent once, as section 2 does for every arm** (the control's slow send
+  is resent once too). The resend waits until Scout's first turn has ended, so two paid searches never run at once. A
+  reply that finished but was seen a moment late is kept as the answer. A second failure is "no answer". The report gives
+  each arm's resend and no-answer counts.
 - **A small paid trial on made-up items runs first** (about USD 2, inside the stop), to check the live server, ledger,
   catalogue and link reader together. Its results are not part of the comparison.
 - **The catalogue run pinned is `20261204T011819Z-f46b27`** (4 Dec, 01:18 to 03:52 UTC; 3 live shops not fresh: mobileleb,
