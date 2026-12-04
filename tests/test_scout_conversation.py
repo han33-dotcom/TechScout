@@ -667,6 +667,102 @@ class FirstSearchTests(unittest.TestCase):
         self.assertEqual((dec('NaN'), dec('sNaN'), dec('Infinity'), dec('12.5')), (None, None, None, Decimal('12.50')))
 
 
+class AlternativeModelsTests(unittest.TestCase):
+    """Weakness 4 after #610: the buyer named two models as alternatives, Scout searched one and drifted to a third.
+    The list now holds up to three named alternatives; each is searched and an offer counts only as one of them."""
+
+    def two(self, message='Galaxy Z10 or Galaxy Z20, under $400'):
+        return turn(Brief(subject='phone'), 1, message, C('exact_model', 'Galaxy Z10', 'Galaxy Z10'),
+                    C('exact_model', 'Galaxy Z20', 'Galaxy Z20'), C('max_usd', '400', 'under $400'))
+
+    def test_two_models_named_as_alternatives_are_both_kept_in_three_languages(self):
+        for message in ('Galaxy Z10 or Galaxy Z20, under $400', 'compare the Galaxy Z10 and the Galaxy Z20, under $400',
+                        'baddi Galaxy Z10 wala Galaxy Z20, under $400', 'بدي Galaxy Z10 أو Galaxy Z20، under $400'):
+            out = self.two(message)
+            self.assertEqual((out.brief.models, out.brief.exact_model), (['Galaxy Z10', 'Galaxy Z20'], None), message)
+            self.assertIn(dict(key='models/Galaxy Z20', text='Galaxy Z20', removable=True), out.brief.chips())
+            self.assertIn('one of: Galaxy Z10 | Galaxy Z20', out.brief.checker_text())
+            self.assertEqual(out.brief.max_usd, '400')
+
+    def test_two_models_without_an_alternative_word_are_not_alternatives(self):
+        out = turn(Brief(subject='phone'), 1, 'Galaxy Z10, Galaxy Z20', C('exact_model', 'Galaxy Z10', 'Galaxy Z10'),
+                   C('exact_model', 'Galaxy Z20', 'Galaxy Z20'))
+        self.assertEqual(out.brief.models, [])
+
+    def test_or_adds_a_model_to_the_one_held_only_when_typed_plainly(self):
+        held = turn(Brief(), 1, 'Galaxy Z10', C('exact_model', 'Galaxy Z10', 'Galaxy Z10')).brief
+        out = turn(held, 2, 'or the Galaxy Z20 is fine too', C('exact_model', 'Galaxy Z20', 'Galaxy Z20'))
+        self.assertEqual(out.brief.models, ['Galaxy Z10', 'Galaxy Z20'])
+        asked = turn(held, 2, 'or maybe the Galaxy Z20?', C('exact_model', 'Galaxy Z20', 'Galaxy Z20'))
+        self.assertEqual((asked.brief.models, asked.brief.exact_model), ([], 'Galaxy Z10'))
+
+    def test_four_models_are_refused_never_cut(self):
+        out = turn(Brief(), 1, 'Z10 or Z20 or Z30 or Z40', *(C('exact_model', f'Z{n}0', f'Z{n}0') for n in (1, 2, 3, 4)))
+        self.assertEqual(out.brief.models, [])
+        self.assertEqual({r for _, r in out.refused}, {'too_many_models'})
+
+    def test_one_model_named_later_narrows_and_a_rejected_one_leaves(self):
+        b = self.two().brief
+        out = turn(b, 2, "I'll go with the Galaxy Z20", C('exact_model', 'Galaxy Z20', 'the Galaxy Z20'))
+        self.assertEqual((out.brief.exact_model, out.brief.models), ('Galaxy Z20', []))
+        out = turn(b, 2, 'not the Galaxy Z20', C('rejected', {'words': 'Galaxy Z20', 'scope': 'model'}, 'not the Galaxy Z20',
+                                                 'add'))
+        self.assertEqual((out.brief.exact_model, out.brief.models), ('Galaxy Z10', []))
+        out = apply_action(b, 2, dict(type='remove_chip', key='models/Galaxy Z10'))
+        self.assertEqual((out.brief.exact_model, out.brief.models), ('Galaxy Z20', []))
+
+    def test_stored_lists_old_and_new_are_read_and_bad_ones_refused(self):
+        old = Brief(subject='phone').to_dict()
+        del old['models']
+        self.assertEqual(Brief.from_dict(old).models, [])
+        self.assertEqual(Brief.from_dict(self.two().brief.to_dict()).models, ['Galaxy Z10', 'Galaxy Z20'])
+        for bad in (dict(models=['Galaxy Z10']), dict(models=['A', 'B'], exact_model='A'), dict(models=['A', 'B', 'C', 'D']),
+                    dict(models=['A', 'a'])):
+            with self.assertRaises(BriefError, msg=bad):
+                Brief.from_dict(dict(Brief().to_dict(), **bad))
+
+    def test_one_undo_puts_back_the_single_model(self):
+        from app.scout import conversation_undo as cu
+        held = turn(Brief(), 1, 'Galaxy Z10', C('exact_model', 'Galaxy Z10', 'Galaxy Z10')).brief
+        after = turn(held, 2, 'or the Galaxy Z20 is fine too', C('exact_model', 'Galaxy Z20', 'Galaxy Z20')).brief
+        recs = cu.changes(held, after, 2)
+        self.assertEqual([r['field'] for r in recs], ['models'])
+        self.assertEqual(recs[0]['text'], 'Models: Galaxy Z10 / Galaxy Z20')
+        back = cu.undo(after, recs[0], 3)
+        self.assertEqual((back.exact_model, back.models), ('Galaxy Z10', []))
+        self.assertTrue(cu.loosens(held, after))           # a second model lets more through
+        self.assertFalse(cu.loosens(after, held))          # undoing back to one model is stricter: at once
+        self.assertTrue(cu.loosens(after, Brief(subject='phone')))   # back to no model at all: asked first
+
+    def checked(self, title, models=('Galaxy Z10', 'Galaxy Z20')):
+        ev = Evidence()
+        p = product_obs(ev, listing(Variant('11', 'Black', {'Color': 'Black'}, Decimal('300.00'), currency='USD',
+                                            available=True), title=title))
+        b = Brief(subject='phone', models=list(models))
+        return check_offers(final([unstated_claim(p.obs_id)]), ev, SHOPS, checker_request(b, 'x', 'r'))[0]
+
+    def test_the_checker_takes_only_a_named_model(self):
+        self.assertEqual(self.checked('Samsung Galaxy Z10 5G 8GB 256GB').tier, 'best')
+        self.assertEqual(self.checked('Samsung Galaxy Z20 128GB').tier, 'best')
+        drift = self.checked('Samsung Galaxy Z17 5G 128GB')   # a third model the buyer never named
+        self.assertEqual((drift.tier, drift.identity), ('rejected', 'different'))
+        self.assertIn('not one of the models you named', ' '.join(drift.downgrades))
+        tier = self.checked('Samsung Galaxy Z20 Ultra 256GB')   # a named model's other tier is not it
+        self.assertNotEqual(tier.identity, 'exact')
+
+    def test_a_listing_is_a_named_model_only_by_its_own_model_words(self):
+        from app.scout.verify import is_named_model
+        for model, title, want in (('Galaxy A56', 'Samsung Galaxy A56 5G 256GB', True),
+                                   ('Galaxy A56', 'Samsung Galaxy A17 5G', False),
+                                   ('iPhone 15', 'Apple iPhone 15 128GB Black', True),
+                                   ('iPhone 15', 'Samsung Galaxy S15', False),
+                                   ('Sony WH-1000XM5', 'Sony WH1000XM5 Wireless', True),
+                                   ('Sony WH-1000XM5', 'Sony WH-1000XM4', False),
+                                   ('Pixel Fold', 'Google Pixel Fold 256GB', True),
+                                   ('Pixel Fold', 'Google Pixel 9', False)):
+            self.assertEqual(is_named_model(model, title), want, (model, title))
+
+
 class CheckerReadsTheBriefTests(unittest.TestCase):
     """Task 1.3: the checker takes the maximum and the used opt-in from the brief, not from joined messages."""
 

@@ -66,6 +66,7 @@ OPS = {'subject': {'set'}, 'exact_model': {'set'}, 'use': {'add', 'remove'}, 'ma
 MAX_QUOTE = 300
 MAX_ITEM = 120
 MAX_ITEMS = 12
+MAX_MODELS = 3                   # alternatives the buyer may name at once ("A56 or A36 or A26")
 MAX_AMOUNT = W.MAX_AMOUNT        # no buyer means a maximum above this; larger numbers are refused
 MIN_CODE_MAX = Decimal('10')     # code's own reading of a maximum below this is a misreading ("$1" from "$1,500")
 OFFER_ID = re.compile(r'o[1-9]\d{0,3}')
@@ -141,6 +142,10 @@ class Question:
 class Brief:
     subject: str | None = None
     exact_model: str | None = None
+    # Two or three models the buyer named as alternatives ("A56 or A36", "compare the iPhone 15 and the Galaxy S24"):
+    # each is searched, and an offer counts only as one of them (weakness 4 after #610). Empty, or 2 to MAX_MODELS
+    # models with ``exact_model`` None: the list holds one exact model or alternatives, never both.
+    models: list[str] = field(default_factory=list)
     use: list[str] = field(default_factory=list)
     max_usd: str | None = None
     target_usd: str | None = None
@@ -210,6 +215,8 @@ class Brief:
         lines = []
         if self.exact_model:
             lines.append(self.exact_model)
+        if self.models:
+            lines.append('one of: ' + ' | '.join(self.models))
         lines += [r['text'] for r in self.requirements if r['hard']]
         if self.max_usd is not None:
             lines.append(f'under ${self.max_usd}')
@@ -246,6 +253,8 @@ class Brief:
         out = []
         if self.exact_model:
             out.append(dict(key='exact_model', text=self.exact_model, removable=True))
+        elif self.models:
+            out += [dict(key=f'models/{m}', text=m, removable=True) for m in self.models]
         elif self.subject:
             out.append(dict(key='subject', text=self.subject.capitalize(), removable=True))
         if self.max_usd is not None:
@@ -670,6 +679,9 @@ def validate(brief: Brief) -> None:
     checks = [
         (brief.subject is None or (isinstance(brief.subject, str) and brief.subject in SUBJECTS), 'subject'),
         (brief.exact_model is None or text_ok(brief.exact_model), 'exact_model'),
+        (isinstance(brief.models, list) and (not brief.models or (
+            2 <= len(brief.models) <= MAX_MODELS and brief.exact_model is None and all(map(text_ok, brief.models))
+            and len({_norm(m) for m in brief.models}) == len(brief.models))), 'models'),
         (isinstance(brief.use, list) and len(brief.use) <= MAX_ITEMS and all(map(text_ok, brief.use)), 'use'),
         (_money_ok(brief.max_usd), 'max_usd'),
         (_money_ok(brief.target_usd), 'target_usd'),
@@ -848,6 +860,9 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
     answering = pending.change if (pending is not None and pending.change is not None and asked_just_before
                                    and agrees(message)) else None
     max_changes = []
+    out._turn = turn
+    handled = _apply_alternatives(out, turn, changes, message)
+    changes = [c for c in changes if not any(c is h for h in handled)]
     for c in changes:
         swapped = _storage_swap(b, c, message)
         if swapped is not None and not _plain_opt_in(message, c.quote):
@@ -884,6 +899,8 @@ def apply_turn(brief: Brief, turn: int, message: str, changes=(), offers: Mappin
                 out.refused.append((c, reason))
             else:
                 out.applied.append(c)
+
+    _prune_rejected_models(b, turn)
 
     # 2. The maximum: the reader's proposal against what code reads in the message.
     budget_asked = asked_just_before and pending.kind in ('budget', 'budget_usd')
@@ -995,6 +1012,20 @@ def _apply_simple(out: Outcome, turn: int, c: Change, offers: Mapping, message: 
             return 'loosening_not_applied'   # dropping the category is looser; the buyer can remove the chip
         b.subject = v
     elif f == 'exact_model':
+        if b.models and v is not None:
+            # One model named while alternatives are held: one of them narrows the list; another model replaces them
+            # (newest wins, as for one exact model). Either way the list holds that one model now.
+            v = _text_value(v)
+            if v is None:
+                return 'bad_value'
+            if not _numbers(v) <= _said_numbers(c.quote) or not _said(v, c.quote):
+                return 'model_words_not_said'
+            text, at, _ = _quote_at(message, c.quote)
+            if at >= 0 and (W.is_question_at(text, at) or W.UNSURE.search(text[slice(*W.phrase_at(text, at))])):
+                return 'question_not_a_change'
+            _keep_models(b, [], out_turn(out, c))
+            b.exact_model = v
+            return None
         reason = _model_change(out, c, message)
         if reason:
             return reason
@@ -1072,6 +1103,83 @@ def _apply_simple(out: Outcome, turn: int, c: Change, offers: Mapping, message: 
     else:
         b.sources[f] = source
     return None
+
+
+# Words that make two or three models alternatives of one purchase ("A56 or A36", "compare X and Y", "X wala Y").
+_ALTERNATIVES = re.compile(r'\b(?:or|vs\.?|versus|compare|comparing|comparison|between|either|aw|wala|willa|walla|'
+                           r'2aren|9aren|qaren)\b|(?<!\w)(?:ولا|أو|او|بين|قارن|قارنلي)(?!\w)', re.I)
+
+
+def out_turn(out: Outcome, c: Change) -> int:
+    """The turn a change belongs to, for its source (the outcome records it on the brief's sources)."""
+    return getattr(out, '_turn', 0)
+
+
+def _keep_models(b: Brief, models: list[str], turn: int, quote: str = '') -> None:
+    """Set the alternatives: two or more are kept as ``models``; one left becomes the exact model; none clears them."""
+    for key in [k for k in b.sources if k.startswith('models/')]:
+        if key.split('/', 1)[1] not in models:
+            b.sources.pop(key)
+    if len(models) >= 2:
+        b.models = list(models)[:MAX_MODELS]
+        b.exact_model = None
+        for m in b.models:
+            b.sources.setdefault(f'models/{m}', dict(turn=turn, quote=(quote or '[models]')[:MAX_QUOTE]))
+        return
+    b.models = []
+    if len(models) == 1:
+        b.exact_model = models[0]
+        b.sources['exact_model'] = dict(turn=turn, quote=(quote or '[models]')[:MAX_QUOTE])
+
+
+def _model_said(c, message: str) -> str | None:
+    """The model a change names when its words and numbers are the buyer's in this message, else None."""
+    if not isinstance(c, Change) or c.field != 'exact_model' or c.op != 'set' or _common_refusal(c, message):
+        return None
+    v = _text_value(c.value) if c.value is not None else None
+    if v is None or not _numbers(v) <= _said_numbers(c.quote):
+        return None
+    if not (_said(v, c.quote) or _translated(c.quote)):
+        return None
+    return v
+
+
+def _apply_alternatives(out: Outcome, turn: int, changes: list, message: str) -> list:
+    """Two or three models named as alternatives in this message ("A56 or A36", "compare the iPhone 15 and the
+    Galaxy S24", "A56 wala A36") become the list's ``models``: each is searched and an offer counts only as one of them
+    (weakness 4 after #610: the buyer asked for the A56 or the A36, Scout searched one and drifted to an A17). One model
+    added with "or" to the model already held ("or the A36") adds it, when typed plainly. Returns the changes handled."""
+    b = out.brief
+    named = [(c, _model_said(c, message)) for c in changes]
+    named = [(c, v) for c, v in named if v is not None]
+    if not named or not _ALTERNATIVES.search(message or ''):
+        return []
+    held = list(b.models) or ([b.exact_model] if b.exact_model else [])
+    values = list(dict.fromkeys(v for _, v in named))
+    if len(values) >= 2:
+        models = values
+    elif held and _norm(values[0]) not in {_norm(m) for m in held}:
+        c = named[0][0]
+        if not _clearly_typed(message, c.quote, conditions=False):
+            return []   # "or maybe the A36?": a question adds nothing; the reader's change goes the usual way
+        models = held + values
+    else:
+        return []
+    if len(models) > MAX_MODELS:
+        for c, _ in named:
+            out.refused.append((c, 'too_many_models'))
+        return [c for c, _ in named]
+    _keep_models(b, models, turn, ' / '.join(c.quote.strip() for c, _ in named))
+    out.applied.extend(c for c, _ in named)
+    return [c for c, _ in named]
+
+
+def _prune_rejected_models(b: Brief, turn: int) -> None:
+    """An alternative the buyer rejects by its words ("not the A36") leaves the list's alternatives."""
+    if b.models:
+        left = [m for m in b.models if not b.is_rejected(None, m)]
+        if left != b.models:
+            _keep_models(b, left, turn)
 
 
 def _model_change(out: Outcome, c: Change, message: str) -> str | None:
@@ -1353,6 +1461,8 @@ def apply_action(brief: Brief, turn: int, action: dict, offers=frozenset()) -> O
             b.requirements = [r for r in b.requirements if r['text'] != value]
         elif prefix == 'rejected' and any(_reject_key(r) == value for r in b.rejected):
             b.rejected = [r for r in b.rejected if _reject_key(r) != value]
+        elif prefix == 'models' and value in b.models:
+            _keep_models(b, [m for m in b.models if m != value], turn)   # fewer alternatives: stricter, at once
         else:
             raise BriefError('unknown chip')
         b.sources.pop(key, None)
