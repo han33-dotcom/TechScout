@@ -1,0 +1,56 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S08",
+ "run": 1,
+ "language": "ar",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "بدي شاشة 27 إنش للألعاب، 144 هرتز أو أكتر، تحت 250 دولار بلبنان. شو في؟",
+   "reply": "Here are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A\nSamsung 27\" 144Hz\nPhilips 27M2N3200NF\nShow me all\nBrowse all monitors\n→\nPhilips 27M2N3200NF\n$120961Souq\nSamsung LS27HG314E\n$150Rano's Cell",
+   "links": [
+    "https://lebtechlb.com/monitors",
+    "https://lebtechlb.com/product/de6cd65e-b8af-49c2-b0ac-013b920ca90c",
+    "https://lebtechlb.com/product/c9a1481f-0e61-46d9-ab2b-9dbc910fa0e1"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T11:46:05.716Z",
+   "replied_at": "2026-12-04T11:46:25.820Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nبدي شاشة 27 إنش للألعاب، 144 هرتز أو أكتر، تحت 250 دولار بلبنان. شو في؟\nHere are the best 27\" 144Hz+ gaming monitors under $250 in Lebanon.\nLG 27G411A\nSamsung 27\" 144Hz\nPhilips 27M2N3200NF\nShow me all\nBrowse all monitors\n→\nPhilips 27M2N3200NF\n$120961Souq\nSamsung LS27HG314E\n$150Rano's Cell\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "text": "Browse all monitors\n→",
+    "href": "https://lebtechlb.com/monitors"
+   },
+   {
+    "text": "Philips 27M2N3200NF\n$120961Souq",
+    "href": "https://lebtechlb.com/product/de6cd65e-b8af-49c2-b0ac-013b920ca90c"
+   },
+   {
+    "text": "Samsung LS27HG314E\n$150Rano's Cell",
+    "href": "https://lebtechlb.com/product/c9a1481f-0e61-46d9-ab2b-9dbc910fa0e1"
+   }
+  ],
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T11:43:29.731Z",
+    "captured_at": "2026-12-04T11:43:53.470Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [],
+    "status": "error"
+   }
+  ],
+  "note": "The first attempt returned the site's error message; resent once, about two minutes later, in a new chat. The second reply is graded. In the card text '$120961Souq' is the price $120 followed by the shop name 961Souq."
+ }
+}

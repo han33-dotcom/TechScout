@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S10",
+ "run": 1,
+ "language": "arabizi",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "fi AirPods Pro 2 USB-C jdod bi lebnen? adde se3ron w wen?",
+   "reply": "Ma lqit \"AirPods Pro 2 USB-C\" bi had el kelimat el yom, la wala macha3ra wala se3r. Yalla njarreb b kelimat akhar, wla tshouf el safha el kamla elta3t l el audio.\nJarreb \"AirPods Pro\"\nJarreb \"AirPods\"\nShouf safha el audio\nBrowse all headphones & speakers\n→",
+   "links": [
+    "https://lebtechlb.com/audio"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T11:51:07.451Z",
+   "replied_at": "2026-12-04T11:51:23.330Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nfi AirPods Pro 2 USB-C jdod bi lebnen? adde se3ron w wen?\nMa lqit \"AirPods Pro 2 USB-C\" bi had el kelimat el yom, la wala macha3ra wala se3r. Yalla njarreb b kelimat akhar, wla tshouf el safha el kamla elta3t l el audio.\nJarreb \"AirPods Pro\"\nJarreb \"AirPods\"\nShouf safha el audio\nBrowse all headphones & speakers\n→\nMode\nGuide me\nMarket options\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "text": "Browse all headphones & speakers\n→",
+    "href": "https://lebtechlb.com/audio"
+   }
+  ]
+ }
+}

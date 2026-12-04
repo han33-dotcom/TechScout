@@ -1,0 +1,83 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S10",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "fi AirPods Pro 2 USB-C jdod bi lebnen? adde se3ron w wen?",
+   "reply": "Eh, fi Apple AirPods Pro 2 USB-C jdod bi Lebnen:\n- iSolved IT Solutions (Bourj Hammoud) — $195.00. Maktoub jdod w available online; stock bel ma7al mesh m2akkad.\n- Beirutic — $210.00, available online. El listing ma bi2oul iza jdod, fa ma 2dert 2akked.\n- IT Promax — $190.00, maktoub jdod bas out of stock.\nAna bens7ak bi iSolved: el listing bi2akked ennon jdod w USB-C, w available online.\nHayde l as3ar l maktoube 3al sites, abel l delivery wel VAT.\nMa 2deret et2akkad enno jdid, el mahal ma byezkor: Beirutic.\nA7san el khiyarat\n(1) [**Apple AirPods Pro 2 (USB-C)**](https://isolvedit.me/products/apple-airpods-pro-2-usb-c?variant=67708494086255): USD 195.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · Jdid · Nafs el model · Efta7 3and iSolved IT Solutions\n(2) [**Apple AirPods Pro 2nd Generation (Type C)**](https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/): USD 210.00 (el se3er el ma3roud, abel el TVA wel delivery) · Mawjoud · El 7ale mesh mazkoura · Nafs el model · Efta7 3and Beirutic",
+   "links": [
+    "https://isolvedit.me/products/apple-airpods-pro-2-usb-c?variant=67708494086255",
+    "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T13:27:08.287Z",
+   "replied_at": "2026-12-04T13:27:51.354Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T13:27:51.361Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:27:51Z",
+      "shop": "iSolved IT Solutions",
+      "title": "Apple AirPods Pro 2 (USB-C)",
+      "variant": "Default Title",
+      "price": "195.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://isolvedit.me/products/apple-airpods-pro-2-usb-c?variant=67708494086255",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:27:51Z",
+      "shop": "Beirutic",
+      "title": "Apple AirPods Pro 2nd Generation (Type C)",
+      "variant": "Apple AirPods Pro 2nd Generation (Type C)",
+      "price": "210.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://beirutic.com/product/apple-airpods-pro-2nd-generation-type-c/",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T13:27:08.287Z",
+     "received": "2026-12-04T13:27:51.354Z",
+     "status": "ok",
+     "seconds": 43.062,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T13:27:08.283Z",
+ "finished": "2026-12-04T13:27:51.361Z",
+ "cost_usd": "0.0399002"
+}

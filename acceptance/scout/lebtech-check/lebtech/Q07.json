@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S07",
+ "run": 1,
+ "language": "ar",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "بدي تلفون جديد بكاميرا منيحة بأقل من 300 دولار بلبنان. شو بتنصحني؟",
+   "reply": "هون في خيارات تلفونات بأقل من 300 دولار بلبنان - أغلبها بكاميرا منيحة.\nأبغى الأفضل بالكاميرا\nالأفضل بالتوازن\niPhone لو متوفر",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-04T11:42:50.129Z",
+   "replied_at": "2026-12-04T11:43:05.725Z"
+  }
+ ],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nبدي تلفون جديد بكاميرا منيحة بأقل من 300 دولار بلبنان. شو بتنصحني؟\nهون في خيارات تلفونات بأقل من 300 دولار بلبنان - أغلبها بكاميرا منيحة.\nأبغى الأفضل بالكاميرا\nالأفضل بالتوازن\niPhone لو متوفر\nMode\nGuide me\nMarket options\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [],
+  "note": "The reply said options were shown but showed no product card or link (checked on a screenshot). It asked no question, so the fixed line was not sent; the three suggestion buttons were not clicked (#610 section 2)."
+ },
+ "departures": []
+}

@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S09",
+ "run": 1,
+ "language": "arabizi",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "badde iPad la ebne lal madrase, ma badde ykoun ktir ghele, max 450$. shu fi bi lebnen?",
+   "reply": "Here are the best iPad options under $450 in Lebanon.\n\nBaddi iPad 10 (new) la iPad 9 (used) la iPad Air?\nNew iPad 10\nUsed iPad 9\niPad Air\nShow all 8\nBrowse all tablets\n→\nApple iPad 10\n$30Gomix Brands Outlet\nApple iPad 5\n$80Najem Starcall\nApple iPad\n$90Ricky Cell\nApple iPad Air\n$100Safa Computers\nApple iPad Mini 4\n$108Cell and Sell\nApple iPad 9\n$150Najem Starcall",
+   "links": [
+    "https://lebtechlb.com/tablets",
+    "https://lebtechlb.com/product/9a7a88f5-b52c-40e9-bf56-f0fefa040e17",
+    "https://lebtechlb.com/product/e9967d67-a866-4ce8-aa5f-31b8ee662e80",
+    "https://lebtechlb.com/product/64627e4d-c34a-4bbd-bfd4-4b25cdb75a53",
+    "https://lebtechlb.com/product/f273ca16-10d2-4ebe-83ad-3ad058d69374",
+    "https://lebtechlb.com/product/a32784e7-bfe0-46f8-b470-e20373a98e23",
+    "https://lebtechlb.com/product/de53008b-e5b6-4382-a61e-7fcf64b1e4da"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T11:49:53.473Z",
+   "replied_at": "2026-12-04T11:50:10.305Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nbadde iPad la ebne lal madrase, ma badde ykoun ktir ghele, max 450$. shu fi bi lebnen?\nHere are the best iPad options under $450 in Lebanon.\n\nBaddi iPad 10 (new) la iPad 9 (used) la iPad Air?\nNew iPad 10\nUsed iPad 9\niPad Air\nShow all 8\nBrowse all tablets\n→\nApple iPad 10\n$30Gomix Brands Outlet\nApple iPad 5\n$80Najem Starcall\nApple iPad\n$90Ricky Cell\nApple iPad Air\n$100Safa Computers\nApple iPad Mini 4\n$108Cell and Sell\nApple iPad 9\n$150Najem Starcall\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "text": "Browse all tablets\n→",
+    "href": "https://lebtechlb.com/tablets"
+   },
+   {
+    "text": "Apple iPad 10\n$30Gomix Brands Outlet",
+    "href": "https://lebtechlb.com/product/9a7a88f5-b52c-40e9-bf56-f0fefa040e17"
+   },
+   {
+    "text": "Apple iPad 5\n$80Najem Starcall",
+    "href": "https://lebtechlb.com/product/e9967d67-a866-4ce8-aa5f-31b8ee662e80"
+   },
+   {
+    "text": "Apple iPad\n$90Ricky Cell",
+    "href": "https://lebtechlb.com/product/64627e4d-c34a-4bbd-bfd4-4b25cdb75a53"
+   },
+   {
+    "text": "Apple iPad Air\n$100Safa Computers",
+    "href": "https://lebtechlb.com/product/f273ca16-10d2-4ebe-83ad-3ad058d69374"
+   },
+   {
+    "text": "Apple iPad Mini 4\n$108Cell and Sell",
+    "href": "https://lebtechlb.com/product/a32784e7-bfe0-46f8-b470-e20373a98e23"
+   },
+   {
+    "text": "Apple iPad 9\n$150Najem Starcall",
+    "href": "https://lebtechlb.com/product/de53008b-e5b6-4382-a61e-7fcf64b1e4da"
+   }
+  ],
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T11:47:12.391Z",
+    "captured_at": "2026-12-04T11:47:37.473Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/tablets (Browse all tablets)"
+    ],
+    "status": "error"
+   }
+  ],
+  "note": "The first attempt returned the site's error message; resent once, about two and a half minutes later, in a new chat. The second reply is graded. It asks a question but shows picks, so the fixed line was not sent (#610 section 2)."
+ }
+}

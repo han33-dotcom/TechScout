@@ -1,0 +1,44 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S05",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I want a gaming laptop with an RTX 4060 for under $1,100 in Lebanon. What are my best options?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-04T11:41:09.443Z",
+   "replied_at": "2026-12-04T11:41:25.104Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T11:39:06.906Z",
+    "captured_at": "2026-12-04T11:39:24.774Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [],
+    "status": "error"
+   },
+   {
+    "sent_at": "2026-12-04T11:41:09.443Z",
+    "captured_at": "2026-12-04T11:41:25.104Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [],
+    "status": "error"
+   }
+  ],
+  "note": "Both attempts returned the site's own error message (HTTP 200 from /api/advisor); resent once, two minutes later, in a new chat. A second failure is \"no answer\"."
+ }
+}

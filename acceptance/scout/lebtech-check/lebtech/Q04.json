@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S04",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "What's the price of the Dell UltraSharp U2724D monitor in Lebanon?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-04T11:38:23.117Z",
+   "replied_at": "2026-12-04T11:38:41.728Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T11:37:55.033Z",
+    "captured_at": "2026-12-04T11:38:07.047Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/monitors (Browse all monitors)"
+    ],
+    "status": "error"
+   },
+   {
+    "sent_at": "2026-12-04T11:38:23.117Z",
+    "captured_at": "2026-12-04T11:38:41.728Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/monitors (Browse all monitors)"
+    ],
+    "status": "error"
+   }
+  ],
+  "note": "Both attempts returned the site's own error message; resent once in a new chat as #610 section 2 says. A second failure is \"no answer\", a FAIL in every denominator."
+ }
+}
