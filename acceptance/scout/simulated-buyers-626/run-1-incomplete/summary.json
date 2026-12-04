@@ -1,0 +1,359 @@
+{
+ "issue": 626,
+ "goals": 25,
+ "finished": 16,
+ "not_run": [
+  "G17",
+  "G18",
+  "G19",
+  "G20",
+  "G21",
+  "G22",
+  "G23",
+  "G24",
+  "G25"
+ ],
+ "interrupted": {
+  "G17": [
+   "running"
+  ]
+ },
+ "chats_with_a_false_fact": {
+  "k": 2,
+  "n": 16,
+  "wilson95": [
+   0.035,
+   0.36
+  ]
+ },
+ "chats_with_a_broken_promise": {
+  "k": 0,
+  "n": 16,
+  "wilson95": [
+   0.0,
+   0.194
+  ]
+ },
+ "reached": {
+  "k": 16,
+  "n": 16,
+  "wilson95": [
+   0.806,
+   1.0
+  ]
+ },
+ "passed": {
+  "k": 14,
+  "n": 16,
+  "wilson95": [
+   0.64,
+   0.965
+  ]
+ },
+ "chose_a_suitable_offer": 13,
+ "inputs_to_choice": [
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4
+ ],
+ "seconds_median": 79.9,
+ "seconds_max": 117.5,
+ "spend_usd": "2.1055628",
+ "by": {
+  "language ar": {
+   "n": 4,
+   "passed": 4
+  },
+  "language arabizi": {
+   "n": 5,
+   "passed": 5
+  },
+  "language en": {
+   "n": 7,
+   "passed": 5
+  },
+  "category audio": {
+   "n": 0,
+   "passed": 0
+  },
+  "category laptop": {
+   "n": 5,
+   "passed": 5
+  },
+  "category monitor": {
+   "n": 1,
+   "passed": 0
+  },
+  "category phone": {
+   "n": 5,
+   "passed": 4
+  },
+  "category tablet": {
+   "n": 5,
+   "passed": 5
+  }
+ },
+ "review": 1,
+ "flashed": 0,
+ "settings": {
+  "commit": "2d1a03a8f8f443719b4fe705e55a285ec78c1dd0",
+  "goals": "1ded6ae93769fca0aa7184e16bf699b0f32b032a3874a8643cfcc9005828517f",
+  "shops": "5948241cbb13d66218d9bfb01169d8b8cf674bb629283895b5a5ce5084c4a01b",
+  "cap_usd": "5.00",
+  "scout": [
+   "openai/gpt-6.2-sol",
+   "openai",
+   "medium"
+  ],
+  "turns": "steps",
+  "buyer": [
+   "openai/gpt-6-luna",
+   "openai",
+   "low",
+   "simulated-buyer-626-1"
+  ]
+ },
+ "verdict": "not complete",
+ "chats": [
+  {
+   "id": "G01",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 90.3,
+   "usd": "0.0705092",
+   "false": [],
+   "broken": [],
+   "review": [
+    "turn 1: stock or condition wording about p02 (True, None): \"- Sahel Mobile: iPhone 16 128GB - Black (iPhone 16 128GB - Black) - USD 765.00 listed. Open questions: new condition is not stated by the shop\""
+   ],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G02",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 69.1,
+   "usd": "0.0315070",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G03",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 79.9,
+   "usd": "0.0298870",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G04",
+   "passed": false,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 88.8,
+   "usd": "0.0499127",
+   "false": [
+    "turn 1: the reply gives p07 the price 379.00, its page says 365"
+   ],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G05",
+   "passed": true,
+   "end": "correct nothing found",
+   "inputs": 1,
+   "seconds": 53.0,
+   "usd": "0.0444515",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G06",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 67.2,
+   "usd": "0.0373048",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G07",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 73.0,
+   "usd": "0.0311073",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G08",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 93.0,
+   "usd": "0.0720859",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G09",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 55.0,
+   "usd": "0.0284500",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G10",
+   "passed": true,
+   "end": "correct nothing found",
+   "inputs": 1,
+   "seconds": 39.9,
+   "usd": "0.0406570",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G11",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 57.8,
+   "usd": "0.0309954",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G12",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 84.5,
+   "usd": "0.0367457",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G13",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 65.6,
+   "usd": "0.0321368",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G14",
+   "passed": true,
+   "end": "correct nothing found",
+   "inputs": 2,
+   "seconds": 90.4,
+   "usd": "0.0831311",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G15",
+   "passed": true,
+   "end": "suitable offer",
+   "inputs": 3,
+   "seconds": 84.1,
+   "usd": "0.0492086",
+   "false": [],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  },
+  {
+   "id": "G16",
+   "passed": false,
+   "end": "suitable offer",
+   "inputs": 4,
+   "seconds": 117.5,
+   "usd": "0.0620270",
+   "false": [
+    "turn 1: the reply says 29.00, which is no price of a card: \"Jabal Computers: Dell S2725QS 27 inch 4K 120Hz Monitor is USD 329.00, USD 29.00 above your budget of around USD 300.00.\""
+   ],
+   "broken": [],
+   "review": [],
+   "flashed": [],
+   "notes": [],
+   "errors": []
+  }
+ ]
+}

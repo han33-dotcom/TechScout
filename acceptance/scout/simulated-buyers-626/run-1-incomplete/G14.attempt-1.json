@@ -1,0 +1,393 @@
+{
+ "id": "G14",
+ "language": "en",
+ "category": "tablet",
+ "behaviours": [
+  "nothing fits",
+  "refuses used"
+ ],
+ "status": "done",
+ "spend_usd": "0.0831311",
+ "spend_upper_usd": "0.0831311",
+ "buyer_usd": "0.0000881",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "New iPad Pro 11 M4, no more than $700"
+   },
+   "seconds": 42.5,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-03T13:12:31Z",
+     "changes": [
+      {
+       "after": "tablet",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "Product: Tablet",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "iPad Pro 11 M4",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Model: iPad Pro 11 M4",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "700",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.3",
+       "op": "set",
+       "text": "Max $700",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: iPad Pro 11 M4 · Max $700 · New only",
+     "kind": "answer",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T131158-00261c",
+     "text": "I couldn’t find a new 11-inch iPad Pro M4 within your $700 limit. Cedar Tech had the only exact match I found: the new 256GB model, listed in stock at $949.00, over budget.\nIf you’re flexible on the model, Sahel Mobile lists a brand-new 11-inch iPad Air M2 (128GB) in stock at $559.00. It’s an alternative, not the Pro M4.\nThese are listed prices before delivery and VAT.",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": "iPad Pro 11 M4",
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0405797"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "No used ones please, new only"
+   },
+   "seconds": 39.2,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-03T13:13:10Z",
+     "changes": [],
+     "got_it": "Got it: iPad Pro 11 M4 · Max $700 · New only",
+     "kind": "answer",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T131239-1bc6bd",
+     "text": "No suitable offer could be confirmed at the shops checked.\nClosest alternatives found (not the product you asked for; how each differs is noted):\n- Sahel Mobile: Apple iPad Air 11 inch M2 128GB Tablet - USD 559.00 listed. Differs: iPad Pro with M4\nPrices are the listed prices, before VAT and delivery.\n\nThese are new offers only. I didn't read any used offers, so I can't tell whether a used one would be cheaper. Say so if you want me to include used or refurbished offers.",
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "700",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": "iPad Pro 11 M4",
+    "max_usd": "700",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.083043"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "4bd028ee92d4a8b9c7a11c3a377e6157",
+ "end": {
+  "reached": true,
+  "kind": "correct nothing found",
+  "fits": [],
+  "on_screen": [],
+  "chosen": null,
+  "chosen_suitable": null,
+  "confirmed": false
+ },
+ "inputs": 2,
+ "typed": 2,
+ "taps": 0,
+ "seconds": 90.4,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-03T13:11:48Z",
+    "role": "buyer",
+    "text": "New iPad Pro 11 M4, no more than $700",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T13:12:31Z",
+    "changes": [
+     {
+      "after": "tablet",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Product: Tablet",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "iPad Pro 11 M4",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Model: iPad Pro 11 M4",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "700",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.3",
+      "op": "set",
+      "text": "Max $700",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: iPad Pro 11 M4 · Max $700 · New only",
+    "kind": "answer",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T131158-00261c",
+    "text": "I couldn’t find a new 11-inch iPad Pro M4 within your $700 limit. Cedar Tech had the only exact match I found: the new 256GB model, listed in stock at $949.00, over budget.\nIf you’re flexible on the model, Sahel Mobile lists a brand-new 11-inch iPad Air M2 (128GB) in stock at $559.00. It’s an alternative, not the Pro M4.\nThese are listed prices before delivery and VAT.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T13:12:31Z",
+    "role": "buyer",
+    "text": "No used ones please, new only",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T13:13:10Z",
+    "changes": [],
+    "got_it": "Got it: iPad Pro 11 M4 · Max $700 · New only",
+    "kind": "answer",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T131239-1bc6bd",
+    "text": "No suitable offer could be confirmed at the shops checked.\nClosest alternatives found (not the product you asked for; how each differs is noted):\n- Sahel Mobile: Apple iPad Air 11 inch M2 128GB Tablet - USD 559.00 listed. Differs: iPad Pro with M4\nPrices are the listed prices, before VAT and delivery.\n\nThese are new offers only. I didn't read any used offers, so I can't tell whether a used one would be cheaper. Say so if you want me to include used or refurbished offers.",
+    "turn": 2
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"tablet\", \"ipad pro 11 m4\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: iPad Pro with M4"
+     ],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T13:12:56+00:00",
+       "read": "https://sahelmobile.example/p/t07",
+       "sha256": "e2fb2de3fd6befc78cc36c922ca86deaf01168957cc75f156a61a3fd362af63f",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/t07"
+      }
+     ],
+     "gaps": [],
+     "identity": "near",
+     "identity_reason": "Same 11-inch size, but an iPad Air with M2 instead of an iPad Pro with M4.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "559.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "11 inch",
+       "requirement": "11-inch display",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "iPad Pro with M4",
+       "status": "unmet"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P2",
+       "quote": "Condition: Brand new.",
+       "requirement": "Brand new only",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $700",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "rejected",
+     "title": "Apple iPad Air 11 inch M2 128GB Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/t07",
+     "variant": "Apple iPad Air 11 inch M2 128GB Tablet"
+    },
+    "read_at": "2026-12-03T13:13:10Z",
+    "state": "unchecked"
+   },
+   "o2": {
+    "need": "[\"tablet\", \"ipad pro 11 m4\", [], []]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: Listed price under $700"
+     ],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T13:12:48+00:00",
+       "read": "https://cedartech.example/p/t10",
+       "sha256": "2b036d1c0fe96420d37b29ec01f6a08834045ccf9982e7b92c26529e6f688f85",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/t10"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "The requested 11-inch iPad Pro M4, but over budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "949.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "11 inch",
+       "requirement": "11-inch display",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "iPad Pro 11 inch M4",
+       "requirement": "iPad Pro with M4",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P1",
+       "quote": "Condition: Brand new.",
+       "requirement": "Brand new only",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $700",
+       "status": "unmet"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "rejected",
+     "title": "Apple iPad Pro 11 inch M4 256GB Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/t10",
+     "variant": "Apple iPad Pro 11 inch M4 256GB Tablet"
+    },
+    "read_at": "2026-12-03T13:13:10Z",
+    "state": "unchecked"
+   }
+  }
+ },
+ "pass": true
+}

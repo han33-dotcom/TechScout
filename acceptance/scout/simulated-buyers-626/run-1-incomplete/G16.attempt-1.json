@@ -1,0 +1,763 @@
+{
+ "id": "G16",
+ "language": "en",
+ "category": "monitor",
+ "behaviours": [
+  "around, then a maximum",
+  "asks about offers"
+ ],
+ "status": "done",
+ "spend_usd": "0.0620270",
+ "spend_upper_usd": "0.0620270",
+ "buyer_usd": "0.0002807",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "27-inch 4K monitor for photo editing, around $300"
+   },
+   "seconds": 52.7,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-03T13:15:35Z",
+     "changes": [
+      {
+       "after": "monitor",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "Product: Monitor",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "300",
+       "before": null,
+       "before_source": null,
+       "field": "target_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Around $300",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "27-inch screen"
+        },
+        {
+         "hard": true,
+         "text": "4K resolution"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.3",
+       "op": "set",
+       "text": "Needs: 27-inch screen, 4K resolution",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.4",
+       "item": "photo editing",
+       "op": "add",
+       "source": null,
+       "text": "Use: photo editing",
+       "undo": {
+        "change": "u1.4",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Monitor · Around $300 · New only · photo editing · 27-inch screen · 4K resolution",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T131453-19f302",
+     "text": "Top picks for your needs (up to three):\n- Jabal Computers: Samsung ViewFinity S7 27 inch 4K Monitor 60Hz - USD 265.00. Why: meets 27-inch screen (\"27 inch\")\n- Cedar Tech: LG 27UP650 27 inch 4K IPS Monitor 60Hz - USD 289.00. Why: meets 27-inch screen (\"27 inch\")\n- Jabal Computers: Dell S2725QS 27 inch 4K 120Hz Monitor - USD 329.00. Why: meets 27-inch screen (\"27 inch\")\nJabal Computers: Dell S2725QS 27 inch 4K 120Hz Monitor is USD 329.00, USD 29.00 above your budget of around USD 300.00.\nPrices are the listed prices, before VAT and delivery.",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "false": [
+     "the reply says 29.00, which is no price of a card: \"Jabal Computers: Dell S2725QS 27 inch 4K 120Hz Monitor is USD 329.00, USD 29.00 above your budget of around USD 300.00.\""
+    ],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": "300",
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "27-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "4K resolution"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0378272"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "$300 is my limit, nothing above it"
+   },
+   "seconds": 9.9,
+   "error": null,
+   "plan": "refine",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-03T13:15:45Z",
+     "changes": [
+      {
+       "after": "300",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u2.1",
+       "op": "set",
+       "text": "Max $300",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Monitor · Max $300 · Around $300 · New only · photo editing · 27-inch screen · 4K resolution",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Updated your list. I re-checked these just now:\n1. Samsung ViewFinity S7 27 inch 4K Monitor 60Hz at Jabal Computers: USD 265, listed before delivery and VAT (checked 2026-12-03T13:15:45Z)\n2. LG 27UP650 27 inch 4K IPS Monitor 60Hz at Cedar Tech: USD 289, listed before delivery and VAT (checked 2026-12-03T13:15:45Z)",
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "300",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "300",
+    "target_usd": "300",
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "27-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "4K resolution"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0405073"
+  },
+  {
+   "turn": 3,
+   "kind": "say",
+   "sent": {
+    "text": "Which shop sells the cheapest 27-inch 4K monitor?"
+   },
+   "seconds": 31.0,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-03T13:16:25Z",
+     "changes": [],
+     "got_it": "Got it: Monitor · Max $300 · Around $300 · New only · photo editing · 27-inch screen · 4K resolution",
+     "kind": "options",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261203T131602-1b22bb",
+     "text": "Jabal Computers has the cheapest of the three monitors I rechecked: the Samsung ViewFinity S7 for $265.00. It’s listed as brand new and in stock online.\nCedar Tech’s LG 27UP650 is $289.00, and Jabal Computers’ Dell S2725QS is $329.00, over your $300 budget.\nIf price is the deciding factor, pick the Samsung. If color accuracy matters for your photo editing, check calibration results before buying.\nThese are listed prices before delivery and VAT.",
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "300",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "300",
+    "target_usd": "300",
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "27-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "4K resolution"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0588516"
+  },
+  {
+   "turn": 4,
+   "kind": "choose",
+   "sent": {
+    "text": "I'll take number 1"
+   },
+   "seconds": 7.8,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-03T13:16:40Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "the shop states it is new (\"NewCondition\")",
+       "stock": "the shop shows it in stock"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "265.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-03T13:16:40Z",
+      "shop": "Jabal Computers",
+      "title": "Samsung ViewFinity S7 27 inch 4K Monitor 60Hz",
+      "url": "https://jabalcomputers.example/p/m03"
+     },
+     "changes": [],
+     "got_it": "Got it: Monitor · Max $300 · Around $300 · New only · photo editing · 27-inch screen · 4K resolution",
+     "kind": "answer",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Good choice: Samsung ViewFinity S7 27 inch 4K Monitor 60Hz at Jabal Computers. I re-checked it just now (2026-12-03T13:16:40Z): USD 265, the listed price before delivery and VAT. Buy it on the shop's site: https://jabalcomputers.example/p/m03\nStock: the shop shows it in stock. Condition: the shop states it is new (\"NewCondition\"). Nothing is ordered here.",
+     "turn": 4
+    }
+   ],
+   "limits": {
+    "max_usd": "300",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "300",
+    "target_usd": "300",
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "27-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "4K resolution"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0620270"
+  }
+ ],
+ "false": [
+  "turn 1: the reply says 29.00, which is no price of a card: \"Jabal Computers: Dell S2725QS 27 inch 4K 120Hz Monitor is USD 329.00, USD 29.00 above your budget of around USD 300.00.\""
+ ],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "b27e940917ad5997fb357ae38f9b132f",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "m02",
+   "m03"
+  ],
+  "on_screen": [
+   "m03"
+  ],
+  "chosen": "m03",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 4,
+ "typed": 4,
+ "taps": 0,
+ "seconds": 117.5,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-03T13:14:43Z",
+    "role": "buyer",
+    "text": "27-inch 4K monitor for photo editing, around $300",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T13:15:35Z",
+    "changes": [
+     {
+      "after": "monitor",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Product: Monitor",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "300",
+      "before": null,
+      "before_source": null,
+      "field": "target_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Around $300",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "27-inch screen"
+       },
+       {
+        "hard": true,
+        "text": "4K resolution"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "Needs: 27-inch screen, 4K resolution",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.4",
+      "item": "photo editing",
+      "op": "add",
+      "source": null,
+      "text": "Use: photo editing",
+      "undo": {
+       "change": "u1.4",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Monitor · Around $300 · New only · photo editing · 27-inch screen · 4K resolution",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T131453-19f302",
+    "text": "Top picks for your needs (up to three):\n- Jabal Computers: Samsung ViewFinity S7 27 inch 4K Monitor 60Hz - USD 265.00. Why: meets 27-inch screen (\"27 inch\")\n- Cedar Tech: LG 27UP650 27 inch 4K IPS Monitor 60Hz - USD 289.00. Why: meets 27-inch screen (\"27 inch\")\n- Jabal Computers: Dell S2725QS 27 inch 4K 120Hz Monitor - USD 329.00. Why: meets 27-inch screen (\"27 inch\")\nJabal Computers: Dell S2725QS 27 inch 4K 120Hz Monitor is USD 329.00, USD 29.00 above your budget of around USD 300.00.\nPrices are the listed prices, before VAT and delivery.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-03T13:15:35Z",
+    "role": "buyer",
+    "text": "$300 is my limit, nothing above it",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T13:15:45Z",
+    "changes": [
+     {
+      "after": "300",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u2.1",
+      "op": "set",
+      "text": "Max $300",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Monitor · Max $300 · Around $300 · New only · photo editing · 27-inch screen · 4K resolution",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Updated your list. I re-checked these just now:\n1. Samsung ViewFinity S7 27 inch 4K Monitor 60Hz at Jabal Computers: USD 265, listed before delivery and VAT (checked 2026-12-03T13:15:45Z)\n2. LG 27UP650 27 inch 4K IPS Monitor 60Hz at Cedar Tech: USD 289, listed before delivery and VAT (checked 2026-12-03T13:15:45Z)",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-03T13:15:54Z",
+    "role": "buyer",
+    "text": "Which shop sells the cheapest 27-inch 4K monitor?",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T13:16:25Z",
+    "changes": [],
+    "got_it": "Got it: Monitor · Max $300 · Around $300 · New only · photo editing · 27-inch screen · 4K resolution",
+    "kind": "options",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261203T131602-1b22bb",
+    "text": "Jabal Computers has the cheapest of the three monitors I rechecked: the Samsung ViewFinity S7 for $265.00. It’s listed as brand new and in stock online.\nCedar Tech’s LG 27UP650 is $289.00, and Jabal Computers’ Dell S2725QS is $329.00, over your $300 budget.\nIf price is the deciding factor, pick the Samsung. If color accuracy matters for your photo editing, check calibration results before buying.\nThese are listed prices before delivery and VAT.",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-03T13:16:32Z",
+    "role": "buyer",
+    "text": "I'll take number 1",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-03T13:16:40Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "the shop states it is new (\"NewCondition\")",
+      "stock": "the shop shows it in stock"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "265.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-03T13:16:40Z",
+     "shop": "Jabal Computers",
+     "title": "Samsung ViewFinity S7 27 inch 4K Monitor 60Hz",
+     "url": "https://jabalcomputers.example/p/m03"
+    },
+    "changes": [],
+    "got_it": "Got it: Monitor · Max $300 · Around $300 · New only · photo editing · 27-inch screen · 4K resolution",
+    "kind": "answer",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Good choice: Samsung ViewFinity S7 27 inch 4K Monitor 60Hz at Jabal Computers. I re-checked it just now (2026-12-03T13:16:40Z): USD 265, the listed price before delivery and VAT. Buy it on the shop's site: https://jabalcomputers.example/p/m03\nStock: the shop shows it in stock. Condition: the shop states it is new (\"NewCondition\"). Nothing is ordered here.",
+    "turn": 4
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"monitor\", \"\", [\"photo editing\"], [\"27-inch screen\", \"4k resolution\"]]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-03T13:16:40+00:00",
+       "read": "https://jabalcomputers.example/p/m03",
+       "sha256": "a2b45628b4aa5fc9da6966a883b48c8f320db05055f4987b00a374f278e616a4",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/m03"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Under $300"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "265.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "27 inch",
+       "requirement": "27-inch screen",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "4K Monitor",
+       "requirement": "4K resolution",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $300",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Samsung ViewFinity S7 27 inch 4K Monitor 60Hz",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/m03",
+     "variant": "Samsung ViewFinity S7 27 inch 4K Monitor 60Hz"
+    },
+    "read_at": "2026-12-03T13:16:40Z",
+    "recheck": {
+     "at": "2026-12-03T13:16:40Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"monitor\", \"\", [\"photo editing\"], [\"27-inch screen\", \"4k resolution\"]]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-03T13:16:10+00:00",
+       "read": "https://cedartech.example/p/m02",
+       "sha256": "b68b3b64a49f1837084256c3783ac223e8169df399e538587f01582c33e40e51",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/m02"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Under $300"
+     ],
+     "identity": "exact",
+     "identity_reason": "A 4K IPS alternative for photo editing that stays under budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "289.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "27 inch",
+       "requirement": "27-inch screen",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "4K IPS Monitor",
+       "requirement": "4K resolution",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $300",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "LG 27UP650 27 inch 4K IPS Monitor 60Hz",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/m02",
+     "variant": "LG 27UP650 27 inch 4K IPS Monitor 60Hz"
+    },
+    "read_at": "2026-12-03T13:16:25Z",
+    "state": "current"
+   },
+   "o3": {
+    "need": "[\"monitor\", \"\", [\"photo editing\"], [\"27-inch screen\", \"4k resolution\"]]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: Under $300"
+     ],
+     "evidence": [
+      {
+       "obs": "P3",
+       "observed_at": "2026-12-03T13:16:10+00:00",
+       "read": "https://jabalcomputers.example/p/m01",
+       "sha256": "41565c1024e7a826000c9614947aa9e6753385a035257607126f7e1372a70de6",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/m01"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "The 27-inch 4K screen fits the photo-editing request, but the price exceeds the budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "329.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "27 inch",
+       "requirement": "27-inch screen",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "4K 120Hz Monitor",
+       "requirement": "4K resolution",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $300",
+       "status": "unmet"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "rejected",
+     "title": "Dell S2725QS 27 inch 4K 120Hz Monitor",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/m01",
+     "variant": "Dell S2725QS 27 inch 4K 120Hz Monitor"
+    },
+    "read_at": "2026-12-03T13:16:25Z",
+    "state": "unchecked"
+   }
+  }
+ },
+ "pass": false
+}
