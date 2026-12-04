@@ -227,28 +227,78 @@ class Buyer(Base):
 
 
 class Timeouts(Base):
-    def test_no_reply_in_time_is_no_answer_and_is_not_sent_again(self):
-        self.start(seconds=0.2)
+    def slow(self):
         gate = threading.Event()
         self.addCleanup(gate.set)
-        slow = self.turns.add(Step(gate=gate))
+        return self.turns.add(Step(gate=gate))
+
+    def test_a_timeout_is_sent_again_once_after_the_first_turn_has_ended(self):
+        self.start(seconds=0.2)
+        slow = self.slow()
+        quiet, calls = self.scout.quiet, []
+
+        def watched(rec, *, stop_background):
+            calls.append(stop_background)
+            quiet(rec, stop_background=stop_background)
+            self.assertFalse(self.scout.running(self.scout.state(rec)))   # nothing of the first send runs any more
+        self.scout.quiet = watched
+        for _ in range(5):
+            self.turns.say()
+        self.runner.job(KC)
+        rec = self.rec(KC)
+        self.assertEqual([t['status'] for t in rec['turns']], ['ok'] * 5)
+        self.assertTrue(slow.saw_cancel)                       # the turn was stopped, so it can't run into the next
+        self.assertEqual(len(self.sent()), 6)
+        self.assertEqual([a['status'] for a in rec['turns'][0]['attempts']], ['timeout', 'ok'])
+        self.assertEqual(calls[0], True)                       # before the resend: the background is stopped too
+        self.assertIn('turn 1: sent again after timeout', rec['departures'])
+        self.assertEqual(gl.validate(s.transcript(rec)), [])
+
+    def test_a_second_timeout_is_no_answer_and_the_card_goes_on(self):
+        self.start(seconds=0.2)
+        self.slow(), self.slow()
         for _ in range(4):
             self.turns.say()
         self.runner.job(KC)
         rec = self.rec(KC)
         self.assertEqual([t['status'] for t in rec['turns']], ['no_answer', 'ok', 'ok', 'ok', 'ok'])
-        self.assertTrue(slow.saw_cancel)                       # the turn was stopped, so it can't run into the next
-        self.assertEqual(len(self.sent()), 5)
-        self.assertEqual(rec['turns'][0]['attempts'][0]['status'], 'timeout')
+        self.assertEqual([a['status'] for a in rec['turns'][0]['attempts']], ['timeout', 'timeout'])
+        self.assertEqual(len(self.sent()), 6)
         self.assertEqual(gl.validate(s.transcript(rec)), [])
+        s.write_json(self.store.out / 'settings.json', dict(selection=[list(KC)]))
+        line = s.status(self.store, self.control)[0]
+        self.assertIn('1 resends, 1 unanswered turns', line)
 
-    def test_a_reply_after_the_limit_is_not_an_answer(self):
-        t = iter([0, 130, 130, 130, 130, 130])
+    def test_a_turn_that_ended_is_kept_even_when_seen_after_the_limit(self):
+        t = iter([0, 5, 130, 130, 130, 130, 130, 130])
         self.scout.clock = lambda: next(t)
         self.scout.quiet = lambda *a, **k: None
-        self.scout.running = lambda state: False
         self.runner.job(K1)
-        self.assertEqual(self.rec(K1)['turns'][0]['attempts'][0]['status'], 'timeout')
+        a = self.rec(K1)['turns'][0]['attempts'][0]
+        self.assertEqual(a['status'], 'ok')
+        self.assertEqual(a['seconds'], 125)                     # measured from the send, not from before it
+
+    def test_the_time_is_measured_from_the_post(self):
+        clock = [0.0]
+        self.scout.clock = lambda: clock[0]
+        real = self.scout.state
+
+        def slow_read(rec):                                    # reads before the post take 100 s of the harness clock
+            clock[0] += 100
+            return real(rec)
+        self.scout.state = slow_read
+        self.runner.job(KC)
+        rec = self.rec(KC)
+        self.assertEqual([t['status'] for t in rec['turns']], ['ok'] * 5)
+        self.assertTrue(all(a['seconds'] <= 120 for t in rec['turns'] for a in t['attempts']))
+
+    def test_a_turn_still_running_after_the_limit_is_stopped(self):
+        self.start(seconds=0.2)
+        slow = self.slow()
+        self.turns.say()
+        self.runner.job(K1)
+        self.assertTrue(slow.saw_cancel)
+        self.assertEqual([a['status'] for a in self.rec(K1)['turns'][0]['attempts']], ['timeout', 'ok'])
 
     def test_the_limit_is_scouts_120_seconds(self):
         self.assertEqual(s.Scout(None, None, None).seconds, 120)
@@ -297,7 +347,10 @@ class Resume(Base):
         for _ in range(2):
             self.turns.add(Step(run_error=RuntimeError('x')))
         self.runner.job(K1)
-        self.assertEqual([a['status'] for a in self.rec(K1)['turns'][0]['attempts']], ['interrupted', 'error', 'error'])
+        rec = self.rec(K1)
+        self.assertEqual([a['status'] for a in rec['turns'][0]['attempts']], ['interrupted', 'error', 'error'])
+        self.assertEqual(rec['departures'][:2], ['turn 1: the run was interrupted while a message was out',
+                                                 'turn 1: sent again after the run stopped (interrupted)'])
 
     def test_the_conversation_goes_on_after_a_restart(self):
         self.turns.say('What is your budget?', kind='question')
@@ -325,6 +378,83 @@ class Resume(Base):
                 self.assertRaises(PermissionError):
             s.write_json(path, dict(a=2))
         self.assertEqual(json.loads(path.read_text('utf-8')), dict(a=1))
+
+
+class ControlResume(Base):
+    """The control after a crash: an interrupted send is not a used try, and its booked hold stays counted."""
+
+    def control_runner(self, send, log):
+        return s.ControlRunner(self.control, send=send, hold=lambda job: Hold(log, job), stop_usd=D(20),
+                               reader=cli.judge)
+
+    def test_an_interrupted_send_is_sent_again_and_its_money_kept(self):
+        log, n = [], []
+
+        def interrupted(body):
+            n.append(1)
+            raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self.control_runner(interrupted, log).item(SINGLES['S01'])
+        rec = json.loads(self.control.path('S01').read_text('utf-8'))
+        self.assertEqual(rec['turns'][0]['attempts'][0]['status'], 'sending')
+        self.assertEqual(self.control.spent(), D(1))
+
+        def failing(body):
+            n.append(2)
+            raise RuntimeError('x')
+        self.control_runner(failing, log).item(SINGLES['S01'])        # two real tries after the interruption
+        rec = json.loads(self.control.path('S01').read_text('utf-8'))
+        self.assertEqual([a['status'] for a in rec['turns'][0]['attempts']], ['interrupted', 'transport_error',
+                                                                               'transport_error'])
+        self.assertEqual((rec['turns'][0]['status'], n), ('no_answer', [1, 2, 2]))
+        self.assertEqual(rec['turns'][0]['attempts'][0]['booked_usd'], '1')
+        self.assertEqual(self.control.spent(), D(3))
+        self.assertEqual(rec['departures'], ['turn 1: the run was interrupted while a message was out',
+                                             'turn 1: sent again after the run stopped (interrupted)'])
+        t = s.control_transcript(rec)
+        self.assertEqual(gl.validate(t), [])
+        self.assertIn('turn 1: sent again after the run stopped (interrupted)', t['departures'])
+        s.write_json(self.store.out / 'settings.json', dict(selection=[['control', 'S01', 1]]))
+        self.assertIn('control: 1 done, 0 not finished, 1 resends, 1 unanswered turns', s.status(self.store, self.control)[1])
+
+    def test_an_ordinary_failure_still_uses_a_try(self):
+        replies = iter([RuntimeError('x'), control_reply('Take the **Dell XPS 13**: https://shop.example/p/a')])
+
+        def send(body):
+            r = next(replies)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        self.control_runner(send, []).item(SINGLES['S01'])
+        rec = json.loads(self.control.path('S01').read_text('utf-8'))
+        self.assertEqual([a['status'] for a in rec['turns'][0]['attempts']], ['transport_error', 'ok'])
+        self.assertEqual(rec.get('departures', []), [])
+
+
+class Catalogue(unittest.TestCase):
+    def search(self, ages, run='r1'):
+        return SimpleNamespace(shops=[SimpleNamespace(shop_id=k) for k in ages], allowed_age=lambda: timedelta(hours=36),
+                               catalog=lambda: SimpleNamespace(pinned_run=run, age=lambda i, at: ages[i]))
+
+    def test_shops_that_fall_to_live_reads_are_written_once(self):
+        with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            ages = dict(a=timedelta(hours=1), b=None, c=timedelta(hours=35))
+            said = []
+            path = Path(tmp) / 'stale-shops.jsonl'
+            check = s.Freshness(self.search(ages), 'r1', path, now=lambda: dry.START, emit=said.append)
+            check(K1)
+            ages['c'] = timedelta(hours=37)
+            check(KC)
+            check(KC)
+            rows = [json.loads(x) for x in path.read_text('utf-8').splitlines()]
+            self.assertEqual([r['stale'] for r in rows], [['b'], ['c']])
+            self.assertEqual(rows[1]['before'], 'scout/C01/1')
+            self.assertEqual(len(said), 2)
+            again = s.Freshness(self.search(ages), 'r1', path, now=lambda: dry.START, emit=said.append)
+            again(K1)                                          # a restart does not write them again
+            self.assertEqual(len(path.read_text('utf-8').splitlines()), 2)
+            with self.assertRaisesRegex(s.Stop, 'catalogue changed'):
+                s.Freshness(self.search(ages, run='r2'), 'r1', path)(K1)
 
 
 class Ledger:
@@ -424,12 +554,50 @@ class Money(Base):
             return prepare
         with mock.patch.object(self.turns, 'prepare', step('Cut short.')), self.assertRaises(s.Stop):
             self.runner.job(K1)
-        self.assertEqual((self.rec(K1)['turns'][0]['status'], self.rec(K1)['turns'][0]['reply']), (None, None))
+        rec = self.rec(K1)
+        self.assertEqual((rec['turns'][0]['status'], rec['turns'][0]['reply']['text']), ('ok', 'Cut short.'))
+        self.assertIn('insufficient_credits', rec['departures'][0])
+        self.assertIn('the answer is kept', rec['departures'][0])
+        self.assertNotIn('sent again', ' '.join(rec['departures']))
+        self.start()
+        self.runner.job(K1)                                    # the restart goes on; nothing is asked twice
+        self.assertEqual(len(self.sent()), 1)
+        self.assertEqual(self.rec(K1)['turns'][0]['reply']['text'], 'Cut short.')
+
+    def test_a_fault_on_our_side_with_no_answer_is_not_counted_and_is_sent_again(self):
+        self.turns.add(Step(run_error=RuntimeError('x')))
+        inner = self.turns.prepare
+
+        def prepare(c, t):
+            self.watch.fault('the ledger refused a call: project')
+            return inner(c, t)
+        with mock.patch.object(self.turns, 'prepare', prepare), self.assertRaises(s.Stop):
+            self.runner.job(K1)
+        rec = self.rec(K1)
+        self.assertEqual([a['status'] for a in rec['turns'][0]['attempts']], ['setup'])
+        self.assertEqual(rec['departures'], ['turn 1: a send stopped the run (the ledger refused a call: project)'])
+        self.start()
         self.turns.say('The answer.')
         self.runner.job(K1)
         rec = self.rec(K1)
-        self.assertEqual(rec['turns'][0]['reply']['text'], 'The answer.')
-        self.assertIn('insufficient_credits', rec['departures'][0])
+        self.assertEqual([a['status'] for a in rec['turns'][0]['attempts']], ['setup', 'ok'])
+        self.assertEqual(rec['departures'][1], 'turn 1: sent again after the run stopped (setup)')
+
+    def test_a_fault_between_messages_is_written_down(self):
+        self.turns.say('What is your budget?', kind='question')
+        quiet = self.scout.quiet
+
+        def faulty(rec, **kw):
+            quiet(rec, **kw)
+            self.watch.fault('the ledger refused a call: background')
+        self.scout.quiet = faulty
+        self.turns.say()
+        self.runner.job(K1)
+        rec = self.rec(K1)
+        self.assertEqual([t['status'] for t in rec['turns']], ['ok', 'ok'])
+        self.assertIn('turn 2: before this message: a fault on our side (the ledger refused a call: background)',
+                      rec['departures'])
+        self.assertTrue(rec['departures'][-1].startswith('after the last message: a fault on our side'))
 
     def test_amounts(self):
         def left(stop='60', already='10', graders='15'):
@@ -768,6 +936,7 @@ class Live(Base):
         self.assertEqual(self.go(stop='24.40'), 1)             # 4.40 for both arms: 4.50 is needed to start a pair
         self.assertIn('stop limit', self.out)
         self.assertEqual(self.log, [])
+        (self.store.out / 'money.json').unlink()               # nothing was sent: as if this were a new folder
         self.assertEqual(self.go(stop='24.52'), 1)             # one pair fits, then it stops cleanly
         self.assertEqual({x.split('/')[0] for x in self.log}, {'scout', 'control'})
         done, left = s.coverage(self.store, self.control)
@@ -776,16 +945,35 @@ class Live(Base):
         self.assertFalse((self.store.out / 'run.lock').exists())
         self.assertTrue(self.reads)                            # what was answered was still read
         self.start()
-        self.assertEqual(self.go(), 0, self.out)               # and the same folder goes on with more money
+        self.assertEqual(self.go(), 1)                         # the first start's amounts can't be raised
+        self.assertIn('may not raise the limit', self.out)
+        self.assertIn('--stop-usd 24.52', self.out)
+
+    def test_the_amounts_of_the_first_start_are_frozen(self):
+        self.assertEqual(self.go(stop='24.52'), 1)
+        sent = len(self.log)
+        for extra, kw in ((('--already-usd', '4'), {}), ((), dict(stop='25'))):
+            with self.subTest(extra=extra, kw=kw):
+                cmd = self.command(**kw)
+                if extra:
+                    cmd[cmd.index('--already-usd') + 1] = extra[1]
+                with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as err:
+                    self.assertEqual(s.main(cmd, builder=self.env, code=lambda: self.code), 1)
+                self.assertIn('may not raise the limit', err.getvalue())
+        self.assertEqual(len(self.log), sent)
+        self.assertEqual(self.go(stop='24'), 1)                # lower is allowed; it then stops for money
+        self.assertIn('stop limit', self.out)
+        money = json.loads((self.store.out / 'money.json').read_text('utf-8'))
+        self.assertEqual((money['stop_usd'], money['already_usd'], money['graders_usd']), ('24.52', '5', '15'))
 
     def test_the_control_gets_only_what_scout_leaves(self):
         seen = []
-        real = c611.Runner
+        real = s.ControlRunner
 
         def runner(store, **kw):
             seen.append(kw['stop_usd'])
             return real(store, **kw)
-        with mock.patch.object(c611, 'Runner', runner):
+        with mock.patch.object(s, 'ControlRunner', runner):
             self.meter.path.parent.mkdir(parents=True, exist_ok=True)
             i = self.meter.hold(D('7'))
             self.assertIsNotNone(i)

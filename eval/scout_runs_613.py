@@ -194,6 +194,35 @@ def check_catalogue(search, run_id: str, now: datetime, hours: int = RUN_HOURS) 
     return dict(run_id=run_id, live_shops=len(ages), fresh_shops=fresh)
 
 
+def stale_shops(search, now: datetime) -> list[str]:
+    """Live shops whose snapshot of the pinned run is missing or too old now: Scout reads those live."""
+    folder, allowed = search.catalog(), search.allowed_age()
+    return sorted(s.shop_id for s in search.shops if (age := folder.age(s.shop_id, now)) is None or age > allowed)
+
+
+class Freshness:
+    """Before each item: the catalogue is still the pinned run, and shops that fell to live reads are written down."""
+
+    def __init__(self, search, run_id: str, path: Path, *, now=now_utc, emit=print):
+        self.search, self.run_id, self.path, self.now, self.emit = search, run_id, path, now, emit
+        self.seen = set()
+        if path.exists():
+            for line in path.read_text('utf-8').splitlines():
+                self.seen.update(json.loads(line)['stale'])
+
+    def __call__(self, key) -> None:
+        if self.search.catalog().pinned_run != self.run_id:
+            raise Stop('the local catalogue changed during the run')
+        at = self.now()
+        new = [x for x in stale_shops(self.search, at) if x not in self.seen]
+        if new:
+            self.seen.update(new)
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open('a', encoding='utf-8', newline='\n') as fh:
+                fh.write(json.dumps(dict(at=iso(at), before='/'.join(map(str, key)), stale=new)) + '\n')
+            self.emit(f'snapshot no longer fresh, read live from now on: {", ".join(new)}')
+
+
 # ---- money ---------------------------------------------------------------------------------------------------------
 
 class Meter:
@@ -443,6 +472,33 @@ class ControlStore(c611.Store):
         write_json(self.path(rec['id']), rec)
 
 
+class ControlRunner(c611.Runner):
+    """The control's runner, with a crash treated as for Scout: a send left ``sending`` (the process died or was
+    stopped by hand while it was out) is interrupted, not a used try, and its booked hold stays counted."""
+
+    def turn(self, rec: dict) -> None:
+        turn, n = rec['turns'][-1], len(rec['turns'])
+        departures = rec.setdefault('departures', [])
+        for a in turn['attempts']:
+            if a['status'] == 'sending':
+                a['status'] = 'interrupted'          # booked_usd is left as it is
+                departures.append(f'turn {n}: the run was interrupted while a message was out')
+                self.store.put(rec)
+        used = sum(a['status'] not in ('not_sent', 'interrupted') and a['status'] not in c611.SETUP_FAULTS
+                   for a in turn['attempts'])
+        for _ in range(used, SEND_TRIES):
+            sent = [a for a in turn['attempts'] if a['status'] != 'not_sent']
+            last = sent[-1]['status'] if sent else None
+            status = self.attempt(rec)
+            if last == 'interrupted' or last in c611.SETUP_FAULTS:
+                departures.append(f'turn {n}: sent again after the run stopped ({last})')
+                self.store.put(rec)
+            if status == 'ok':
+                return
+        turn['status'] = 'no_answer'
+        self.store.put(rec)
+
+
 # ---- Scout ---------------------------------------------------------------------------------------------------------
 
 SAME = {'origin': 'http://testserver'}
@@ -455,6 +511,7 @@ class Scout:
                  clock=time.monotonic, sleep=time.sleep):
         self.client, self.service, self.watch = client, service, watch
         self.seconds, self.settle, self.poll, self.clock, self.sleep = seconds, settle, poll, clock, sleep
+        self.posted = None                 # the clock when the message itself was posted
 
     def headers(self, rec: dict) -> dict:
         from app.scout.conversation_api import KEY_HEADER
@@ -472,10 +529,12 @@ class Scout:
     def send(self, rec: dict, text: str, a: dict, saved) -> dict | None:
         """Post the message; None and ``a`` filled when it was refused. ``saved`` writes the record."""
         if rec['conversation'] is None:
+            self.posted = self.clock()
             r = self.client.post('/api/conversations', json=dict(text=text, client_id=a['client_id']), headers=SAME)
         else:
             for _ in range(3):     # a background search that has just ended may have saved a new version: read it again
                 version = self.state(rec)['version']
+                self.posted = self.clock()
                 r = self.client.post(f'/api/conversations/{rec["conversation"]}/messages', headers=self.headers(rec),
                                      json=dict(text=text, client_id=a['client_id'], expects=version))
                 if r.status_code != 409:
@@ -494,11 +553,12 @@ class Scout:
         return None
 
     def wait(self, rec: dict, a: dict, started: float) -> dict | None:
-        """The state once the turn has ended, or None after the limit (the turn is then stopped)."""
+        """The state once the turn has ended, or None when it still runs after the limit (it is then stopped).
+        ``started``: when the message was posted. A turn seen ended is kept, even when this loop sees it late."""
         while True:
             state = self.state(rec)
             if not self.running(state):
-                return state if self.clock() - started <= self.seconds else None
+                return state
             if self.clock() - started > self.seconds:
                 self.client.post(f'/api/conversations/{rec["conversation"]}/stop', json=dict(turn=a['turn']),
                                  headers=self.headers(rec))
@@ -588,6 +648,7 @@ class Runner:
         self.store.put(rec)
         if rec['conversation']:
             self.scout.quiet(rec, stop_background=True)
+            self.faults(rec, 'after the last message')
         rec['spend_usd'] = str(self.meter.total(self.meter.who))
         self.store.put(rec)
         self.emit(f'{"/".join(map(str, key))} ' + ' '.join(t['status'] for t in rec['turns']))
@@ -612,29 +673,37 @@ class Runner:
                                                       if m.get('turn') == a['turn'] and m['role'] == 'scout'))
                 else:
                     a['status'] = 'interrupted'
-                    rec['departures'].append(f'turn {n}: the run was interrupted while a message was out; it was sent again')
+                    rec['departures'].append(f'turn {n}: the run was interrupted while a message was out')
                 self.store.put(rec)
         while turn['status'] is None:
             counted = [a for a in turn['attempts'] if a['status'] in COUNTED]
-            if counted and (len(counted) >= SEND_TRIES or counted[-1]['status'] == 'timeout'):
+            if len(counted) >= SEND_TRIES:                     # protocol, section 2: an error is resent once
                 turn['status'] = 'no_answer'
                 return
             if rec['conversation'] is not None:
-                self.scout.quiet(rec, stop_background=False)   # a turn stopped at its limit may still be ending
+                # A turn stopped at its limit may still be ending. Before a resend after a timeout nothing of the first
+                # send may still run, so two paid searches are never out at once.
+                self.scout.quiet(rec, stop_background=bool(counted) and counted[-1]['status'] == 'timeout')
+            self.faults(rec, f'turn {n}: before this message')
             worst = self.scout.worst(rec)
             if worst > self.meter.left():
                 raise Stop(f'stop limit: USD {self.meter.left()} left, USD {worst} needed for the next message')
-            if counted:
-                rec['departures'].append(f'turn {n}: sent again after {counted[-1]["status"]}')
+            last = turn['attempts'][-1]['status'] if turn['attempts'] else None
+            if last in COUNTED:
+                rec['departures'].append(f'turn {n}: sent again after {last}')
+            elif last is not None:
+                rec['departures'].append(f'turn {n}: sent again after the run stopped ({last})')
             elif n > 1 and rec['conversation'] is None:
                 rec['departures'].append(f'turn {n}: no earlier message was taken, so this one opens a new conversation')
             a = dict(sent=c611.now(), received=None, status='sending', client_id=secrets.token_hex(12), turn=None, seconds=0,
                      detail=None)
             turn['attempts'].append(a)
             self.store.put(rec)
-            self.scout.watch.faults.clear()
+            self.scout.posted = None
             started = self.scout.clock()
-            if self.scout.send(rec, turn['say'], a, lambda: self.store.put(rec)) is None:
+            body = self.scout.send(rec, turn['say'], a, lambda: self.store.put(rec))
+            started = self.scout.posted if self.scout.posted is not None else started   # measured from the send
+            if body is None:
                 a.update(received=c611.now(), seconds=round(self.scout.clock() - started, 3))
             else:
                 state = self.scout.wait(rec, a, started)
@@ -643,14 +712,28 @@ class Runner:
                     a['status'] = 'timeout'
                 else:
                     self.close(rec, a, state)
-            if self.scout.watch.faults:                        # our side: the reply is not Scout's, and nothing is counted
-                a.update(status='setup', detail='; '.join(dict.fromkeys(self.scout.watch.faults))[:300])
+            faults = '; '.join(dict.fromkeys(self.scout.watch.faults))[:300]
+            self.scout.watch.faults.clear()
+            if faults and a['status'] == 'ok':
+                # Scout answered and the answer was paid for: it is kept, and the run stops for a person to look.
+                rec['departures'].append(f'turn {n}: a fault on our side during this answer ({faults}); the answer is kept')
+                self.store.put(rec)
+                raise Stop(f'{rec["arm"]}/{rec["item"]}: {faults}')
+            if faults:                                         # our side: the failure is not Scout's, and is not counted
+                a.update(status='setup', detail=faults)
                 turn.update(status=None, reply=None)
             self.store.put(rec)
             if a['status'] == 'setup':
-                rec['departures'].append(f'turn {n}: a send stopped the run ({a["detail"]}); it was sent again')
+                rec['departures'].append(f'turn {n}: a send stopped the run ({a["detail"]})')
                 self.store.put(rec)
                 raise Stop(f'{rec["arm"]}/{rec["item"]}: {a["detail"]}')
+
+    def faults(self, rec: dict, where: str) -> None:
+        """Faults on our side between messages (a background search, a stop) are written down, never lost."""
+        if self.scout.watch.faults:
+            rec['departures'].append(f'{where}: a fault on our side ({"; ".join(dict.fromkeys(self.scout.watch.faults))[:300]})')
+            self.scout.watch.faults.clear()
+            self.store.put(rec)
 
     def close(self, rec: dict, a: dict, state: dict, at: str | None = None) -> None:
         """Fill the attempt and the turn from a turn that ended. ``at``: when Scout saved it (after a restart)."""
@@ -824,7 +907,7 @@ def run(keys, items, env, *, store: Store, control: ControlStore, reading: Readi
                 limit = meter.ceiling - meter.total()
                 if limit <= 0:
                     raise Stop('stop limit: nothing left for the control')
-                result = c611.Runner(control, send=env.control_send, hold=env.control_hold, stop_usd=limit,
+                result = ControlRunner(control, send=env.control_send, hold=env.control_hold, stop_usd=limit,
                                      reader=runs.judge).item(items[key[1]])
                 emit(f'control/{key[1]} {result}')
         reading.read()
@@ -853,6 +936,21 @@ def money_of(args) -> Decimal:
     return left
 
 
+def frozen_money(out: Path, args) -> None:
+    """The amounts of the first start hold for every restart; a restart may lower the limit, never raise it."""
+    path = out / 'money.json'
+    now = dict(stop_usd=str(args.stop_usd), already_usd=str(args.already_usd), graders_usd=str(args.graders_usd))
+    if not path.exists():
+        write_json(path, dict(now, at=c611.now()))
+        return
+    old = json.loads(path.read_text('utf-8'))
+    raised = [k for k, up in (('stop_usd', 1), ('already_usd', -1), ('graders_usd', -1))
+              if (Decimal(now[k]) - Decimal(old[k])) * up > 0]
+    if raised:
+        raise Stop('a restart may not raise the limit of the first start (' + ', '.join(
+            f'--{k.replace("_", "-")} {old[k]}' for k in raised) + ')')
+
+
 def api_limits() -> dict:
     from app.scout import conversation_api as api
     return {k: str(getattr(api, k)) for k in ('MAX_TEXT', 'MAX_MESSAGES', 'MAX_SEARCHES', 'MAX_SHOP_REQUESTS',
@@ -870,6 +968,7 @@ def live(args, builder) -> int:
         raise Stop('the request file must not be inside --out')
     with c611.Lock(SimpleNamespace(out=store.out)):
         commit = args.check_code()
+        frozen_money(store.out, args)
         meter = Meter(store.out / 'spend.jsonl', ceiling, others=control.spent)
         watch = Watch()
         # Fixed before anything is built or sent: this folder belongs to these items, this code and this order.
@@ -945,9 +1044,7 @@ def build(args, store: Store, meter: Meter, watch: Watch):
         api.DAY_USD = old_day
         raise Stop('the catalogue and the shop indexes did not load')
 
-    def before(key_):
-        if search.catalog().pinned_run != args.catalog_run:
-            raise Stop('the local catalogue changed during the run')
+    before = Freshness(search, args.catalog_run, store.out / 'stale-shops.jsonl')
 
     def close():
         service.close(10)
@@ -969,6 +1066,13 @@ def coverage(store: Store, control: ControlStore) -> tuple[list[tuple], list[tup
     return [k for k in keys if k in have], [k for k in keys if k not in have]
 
 
+def tried(arm: str, status: str) -> bool:
+    """A send that counts as one of a turn's two tries."""
+    if arm == 'scout':
+        return status in COUNTED
+    return status not in ('not_sent', 'sending', 'interrupted') and status not in c611.SETUP_FAULTS
+
+
 def status(store: Store, control: ControlStore) -> list[str]:
     done, left = coverage(store, control)
     out = []
@@ -976,8 +1080,14 @@ def status(store: Store, control: ControlStore) -> list[str]:
         recs = [r for r in (store.all() if arm == 'scout' else control.all())]
         turns = [t for r in recs for t in r['turns']]
         sends = Counter(a['status'] for t in turns for a in t['attempts'])
+        resent = sum(max(0, sum(tried(arm, a['status']) for a in t['attempts']) - 1) for t in turns)
         out.append(f'{arm}: {sum(k[0] == arm for k in done)} done, {sum(k[0] == arm for k in left)} not finished, '
-                   f'{sum(t["status"] == "no_answer" for t in turns)} unanswered turns, sends {dict(sends)}')
+                   f'{resent} resends, {sum(t["status"] == "no_answer" for t in turns)} unanswered turns, '
+                   f'sends {dict(sends)}')
+    stale = store.out / 'stale-shops.jsonl'
+    if stale.exists():
+        out.append('shops read live after their snapshot aged: ' + ', '.join(
+            x for line in stale.read_text('utf-8').splitlines() for x in json.loads(line)['stale']))
     out.append('not finished: ' + (' '.join('/'.join(map(str, k)) for k in left) or 'none'))
     out.append('rules to check by hand: ' + (' '.join(f'{r["arm"]}/{r["item"]}/{r["run"]} turn {n}' for r in store.all()
                                                       for n, t in enumerate(r['turns'], 1) if t.get('check')) or 'none'))
