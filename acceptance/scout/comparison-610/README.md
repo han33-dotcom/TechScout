@@ -309,3 +309,21 @@ grading (as recorded on #613). Items, SHA-256, arms, pass rules and the drop ord
 - **Scout changed after those replies were collected** (#665 to `437c4ba`). The report says so. The changes came from made-up
   development requests. Overlap between those requests and the sealed items was not checked.
 - **Scout's version is `437c4ba`.** Only minimal page changes may follow, never Scout, its checks or its prompts.
+
+## Amendment 7, before any Scout or control run
+
+4 Dec 2026, approved by Hasan (full go on the open questions, as recorded on #613), before any Scout or control run on
+the sealed items and before any grading. Items, SHA-256, arms, pass rules and the drop order are unchanged.
+
+- **Money: the working stop stays USD 60 for everything** (#591's re-test, #626, the runs and the graders), under the
+  protocol's USD 80. #591 settled USD 1.28 and #626's unfinished run recorded up to USD 4.21; #626's next run is held at
+  USD 5. The runner books these before it starts (`--already-usd`), keeps the graders' high estimate apart
+  (`--graders-usd`), and Scout and the control get the rest. If the stop is reached the drop order applies and the report
+  says what was not run.
+- **No Scout reply within 120 s is "no answer" for that message, with no resend.** That is what a buyer would see, and a
+  resend would start a second paid search while the first may still be running. The control's one resend of a slow send
+  stays as built. The report gives each arm's no-answer count.
+- **A small paid trial on made-up items runs first** (about USD 2, inside the stop), to check the live server, ledger,
+  catalogue and link reader together. Its results are not part of the comparison.
+- **The catalogue run pinned is `20261204T011819Z-f46b27`** (4 Dec, 01:18 to 03:52 UTC; 3 live shops not fresh: mobileleb,
+  phonefinity, tech_zone), if the runner's own check finds it covers at least 90% of live shops.
