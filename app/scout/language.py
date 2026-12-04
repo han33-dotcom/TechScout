@@ -380,6 +380,34 @@ TEXT = {
         'ar': 'غير متوفر حسب صفحته',
         'arabizi': 'mesh mawjoud 7asab el page',
     },
+    # The chat (#665). 'shortened': after a summary that lost the sentences code could not confirm
+    # (``agent.salvaged``). 'replaced_brief': instead of a replaced summary, above the cards (the cards show each
+    # offer, so it is not listed again as text).
+    'shortened': {
+        'en': "I left out a part I couldn't confirm on the shop pages.",
+        'ar': 'حذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.',
+        'arabizi': 'Shelt jez2 ma 2deret akkdo men safa7at el mahallet.',
+    },
+    'replaced_brief': {
+        'en': 'Here is what the shop pages confirm.',
+        'ar': 'هذا ما تؤكده صفحات المتاجر.',
+        'arabizi': 'Hayda li bi2akkdo safa7at el mahallet.',
+    },
+    'unconfirmed_reqs': {
+        'en': 'Not confirmed on the shop page: {items}.',
+        'ar': 'غير مؤكد من صفحة المتجر: {items}.',
+        'arabizi': 'Mesh m2akkad men safhet el mahal: {items}.',
+    },
+    'lowest_listed': {
+        'en': 'The lowest listed price among the best matches is {price}, at {shop}.',
+        'ar': 'أقل سعر معلن بين أفضل النتائج هو {price} لدى {shop}.',
+        'arabizi': 'A2al se3er ma3roud ben a7san el khiyarat howwe {price}, 3and {shop}.',
+    },
+    'lowest_listed_new': {
+        'en': 'The lowest one the shop lists as new is {price}, at {shop}.',
+        'ar': 'وأقلها سعراً مما يذكر المتجر أنه جديد هو {price} لدى {shop}.',
+        'arabizi': 'W a2al wa7ad el mahal kateb enno jdid howwe {price}, 3and {shop}.',
+    },
     'searched_live': {
         'en': 'Searched live: no fresh catalogue for {shops}.',
         'ar': 'تم البحث مباشرة في مواقع هذه المتاجر لعدم توفر فهرس حديث لها: {shops}.',

@@ -1,0 +1,40 @@
+{
+ "issue": 591,
+ "test": "test A (#583 sealed half)",
+ "reader": "reader-1",
+ "commit": "437c4baba73f36e7ee688479544696aec8a859be",
+ "model": "openai/gpt-6.2-sol",
+ "serving_provider": "openai",
+ "effort": "low",
+ "started": "2026-12-04T00:21:17.083468+00:00",
+ "finished": "2026-12-04T00:26:24.908124+00:00",
+ "cap_usd": "0.90",
+ "marks": 60,
+ "verdict": {
+  "passed": true,
+  "complete": true,
+  "right": 59,
+  "n": 60,
+  "wilson": [
+   0.9114466177322051,
+   0.9970519161391262
+  ],
+  "by_language": {
+   "en": {
+    "right": 19,
+    "n": 20
+   },
+   "ar": {
+    "right": 20,
+    "n": 20
+   },
+   "arabizi": {
+    "right": 20,
+    "n": 20
+   }
+  },
+  "loosened": [],
+  "failed": []
+ },
+ "usd": "0.0988935"
+}

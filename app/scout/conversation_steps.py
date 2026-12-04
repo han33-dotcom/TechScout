@@ -63,7 +63,8 @@ def steps_request(turns, conversation: dict, b, latest: str | None, run_id: str,
         o = e.get('offer') or {}
         leads.append(dict(number=e.get('number'), on_screen=e.get('state') == 'current', title=_offer_title(e),
                           shop=o.get('shop'), url=o.get('url'), variant=o.get('variant'), price_usd=o.get('price'),
-                          read_at=e.get('read_at'), note='lead, not evidence: open it again before proposing it'))
+                          read_at=e.get('read_at'), condition_then=o.get('condition'),
+                          note='lead, not evidence: open it again before proposing it'))
     conv = request['conversation']
     conv['earlier_offers'] = leads
     conv['buyer_refers_to'] = [offers[r].get('number') for r in dict.fromkeys(references or ()) if r in keep]
@@ -137,6 +138,18 @@ def question_kind(question, b) -> str:
     return 'clarify'
 
 
+def same_order(conversation: dict, plan, shown: list[str], wish) -> list[str]:
+    """A question about the cards on screen that brings the same cards back keeps their order (#665: after "which one
+    won't fall out when I run?" the same three cards came back as 3, 1, 2). The order changes only when the cards
+    change or the list's wishes order them (``wish``)."""
+    from app.scout.conversation_turn import newest_list
+    intent = (plan.reading or {}).get('intent') if isinstance(plan.reading, dict) else None
+    before = newest_list(conversation, plan.turn)
+    if wish or intent != 'ask_offers' or set(before) != set(shown) or len(before) != len(shown):
+        return shown
+    return list(before)
+
+
 def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> dict:
     """The turn's output after the run: code's question when it asks; otherwise its checked cards and checked message.
     When the run ended without an answer (its fallback), the cards it re-checked during the run stay shown."""
@@ -173,8 +186,10 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
     from app.scout.conversation_wishes import search_pages
     shown = kept_after_search(plan, conversation, offers, shown, public)   # a refine's card re-read this turn (#658)
     shown, wish = wish_order(b, offers, shown, search_pages(public, offers, shown))
+    shown = same_order(conversation, plan, shown, wish)
     stream.finish(offers, shown, public)
-    text = public.get('message') or ''
+    from app.scout.conversation_turn import chat_text, mark_search_message
+    text = chat_text(public, bool(shown))
     if wish:
         text = f'{text}\n\n{wish}' if text else wish
     if getattr(plan, 'lead', None):
@@ -190,4 +205,5 @@ def run_output(turns, conversation: dict, plan, public: dict, stream, cap) -> di
     text = with_link_lines(text, offers, links, public, _lang(b))
     message = turns._message(plan, 'options' if shown else 'answer', text, shown + links, b,
                              run_id=public.get('run_id'))
+    mark_search_message(message, public, offers, shown, True, b.max_usd)
     return turns._output(b, [message], offers, spend, True, requests, plan.reading, run=public)

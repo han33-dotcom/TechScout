@@ -71,19 +71,30 @@ OUT_OF_CATEGORY = (
     ('printers', re.compile(r'\b(?:printers?|scanners?)\b', re.IGNORECASE), re.compile(r'طابع[ةه]|طابعات')),
     ('drones', re.compile(r'\bdrones?\b', re.IGNORECASE), re.compile(r'درون|طائرة مسيرة')),
     ('routers', re.compile(r'\b(?:routers?|modems?|access\s?points?)\b', re.IGNORECASE), re.compile(r'راوتر|مودم')),
-    ('desktops', re.compile(r'\b(?:desktop\s?(?:pcs?|computers?)|gaming\s?pcs?|all[-\s]?in[-\s]?one\s?pcs?|pc\s?builds?|'
-                            r'graphics?\s?cards?|gpus?)\b', re.IGNORECASE),
-     re.compile(r'كمبيوتر مكتبي|كرت شاشة|كرت شاشه')),
+    ('desktops', re.compile(r'\b(?:desktop\s?(?:pcs?|computers?)|gaming\s?pcs?|all[-\s]?in[-\s]?one\s?pcs?|pc\s?builds?)\b',
+                            re.IGNORECASE),
+     re.compile(r'كمبيوتر مكتبي')),
     ('ereaders', re.compile(r'\b(?:kindle|e-?readers?)\b', re.IGNORECASE), None),
 )
 # Weak: they also describe a covered device ("a phone with a good camera", "laptop speakers"), so they count only
 # when the request names no covered device.
 WEAK_OUT_OF_CATEGORY = (
+    # Home appliances (#665). Not when the request is about their noise ("block the washing machine noise").
+    ('appliances', re.compile(
+        r'^(?!.*\b(?:noise|noisy|sound|hum|cancel\w*|block|sawt|sot)\b).*?\b(?:washing\s?machines?|washer[- ]dryers?|clothes\s?dryers?|'
+        r'dish\s?washers?|refrigerators?|fridges?|microwave\s?ovens?|microwaves|air[- ]?conditioners?|'
+        r'vacuum\s?cleaners?|ghess[ae]l[ei])\b', re.IGNORECASE | re.DOTALL),
+     re.compile(r'^(?!.*(?:صوت|ضجيج|ضوضاء)).*?(?<!\w)(?:ال)?(?:غسالة|غسالات|براد|برادات|ثلاجة|ثلاجات|مكيف هواء|ميكروويف|جلاية)(?!\w)',
+                re.DOTALL)),
     ('cameras', re.compile(r'\b(?:cameras?|kamera|camera)\b', re.IGNORECASE), re.compile(r'كاميرا|كاميرات')),
     ('watches', re.compile(r'\b(?:(?:a|an|the|new|smart)\s+watch|watches)\b', re.IGNORECASE), None),
     ('speakers', re.compile(r'\b(?:speakers?|soundbars?|sound\s?bars?)\b', re.IGNORECASE), re.compile(r'سبيكر|مكبر صوت')),
-    ('desktops', re.compile(r'\b(?:desktops?|pcs?)\b', re.IGNORECASE), re.compile(r'كمبيوتر')),
+    # A graphics card is also a laptop's part ("a laptop with an RTX graphics card"): on 3 Dec 2026 that request got
+    # the notice that TechScout doesn't cover desktop computers and PC parts (#665). Alone, it is still a PC part.
+    ('desktops', re.compile(r'\b(?:desktops?|pcs?|graphics?\s?cards?|gpus?)\b', re.IGNORECASE),
+     re.compile(r'كمبيوتر|كرت شاشة|كرت شاشه')),
 )
+GRAPHICS_CARD_AR = re.compile(r'كرت شاشة|كرت شاشه')
 ACCESSORY = (
     re.compile(r'\b(?:screen\s?protectors?|tempered\s?glass|power\s?banks?|powerbanks?|cases?|covers?|chargers?|'
                r'charging\s?(?:cables?|bricks?|adapters?|pads?|stands?|docks?)|cables?|adapters?|sleeves?|skins?|'
@@ -313,7 +324,9 @@ def classify(text: str | None, *, listed: bool = True) -> Scope:
     if accessory:
         excluded.append('accessories')
     # An accessory asked for as the product ("iPhone 16 case") is not a request for the device it fits.
-    covered = accessory != 'request' and (covered_strong or not real and _covered(rest, True))
+    # The Arabic for a graphics card holds the word for a screen: alone it is not a request for a monitor.
+    weak_rest = _blank(rest, _spans(GRAPHICS_CARD_AR, rest))
+    covered = accessory != 'request' and (covered_strong or not real and _covered(weak_rest, True))
     if not covered:
         for label, latin, arabic in WEAK_OUT_OF_CATEGORY:
             if (_spans(latin, rest) or _spans(arabic, rest)) and label not in excluded:
@@ -343,6 +356,7 @@ LABELS = {
     'routers': {'en': 'routers and modems', 'ar': 'الراوترات', 'arabizi': 'el routers'},
     'desktops': {'en': 'desktop computers and PC parts', 'ar': 'أجهزة الكمبيوتر المكتبية وقطعها',
                  'arabizi': 'el desktop PCs w 2ita3on'},
+    'appliances': {'en': 'home appliances', 'ar': 'الأجهزة المنزلية', 'arabizi': 'el appliances taba3 el bet'},
     'ereaders': {'en': 'e-readers', 'ar': 'أجهزة القراءة الإلكترونية', 'arabizi': 'el e-readers'},
     'speakers': {'en': 'speakers', 'ar': 'مكبرات الصوت', 'arabizi': 'el speakers'},
     'accessories': {'en': 'accessories (cases, chargers, cables and the like)',

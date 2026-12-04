@@ -29,6 +29,7 @@ import copy
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from decimal import Decimal
+import logging
 import re
 import uuid
 from typing import Callable
@@ -38,6 +39,7 @@ from app.scout.agent import listing_page
 from app.scout.conversation import (Brief, BriefError, Change, Outcome, apply_action, apply_turn, ask, carry_language,
                                     checker_request, first_search_request, turn_scope)
 from app.scout.conversation_cards import CardStream
+from app.scout.links import links_in
 from app.scout.conversation_reader import interpret, read_message
 from app.scout import conversation_answer as ca
 from app.scout import conversation_hybrid as ch
@@ -47,7 +49,10 @@ from app.scout import conversation_undo as cu
 from app.scout import conversation_wishes as cw
 from app.scout import conversation_words as W
 
+log = logging.getLogger(__name__)
+
 TIERS_SHOWN = ('best', 'alternative')
+READER_HOLDS_USD = Decimal('1000')   # only follows what the reader's calls hold; never a limit of its own
 # A search that fails, or reports no cost, may still have spent up to the turn's cap: counted, never zero.
 SEARCH_CAP_USD = Decimal('1.00')
 MAX_EARLIER_LEADS = 12
@@ -160,6 +165,14 @@ REPLIES = {
     'refine_one': {'en': 'This one still fits your list. I re-checked it at {time}.',
                    'ar': 'هيدا بعده بيناسب لائحتك. رجعت فحصته الساعة {time}.',
                    'arabizi': 'Hayda ba3do byenseb el list taba3ak. Reje3t fa7asto 3al {time}.'},
+    # The first options of a conversation, from the search that ran while Scout asked the budget (#625): the buyer has
+    # no list yet, so "still fit your list" would be wrong (#665).
+    'found': {'en': 'Here is what I found. I checked each one at {time}.',
+              'ar': 'هيدا اللي لقيته. فحصت كل واحد الساعة {time}.',
+              'arabizi': 'Hayda li l2ito. Fa7ast kel wa7ad 3al {time}.'},
+    'found_one': {'en': 'Here is the one I found. I checked it at {time}.',
+                  'ar': 'هيدا اللي لقيته. فحصته الساعة {time}.',
+                  'arabizi': 'Hayda li l2ito. Fa7asto 3al {time}.'},
     # Before the message of a search that a rejection or a stricter limit started (#658).
     'few_left': {'en': 'Only one option still fits your list, so I looked for more.',
                  'ar': 'بس خيار واحد بعده بيناسب لائحتك، فدوّرت على غيره.',
@@ -689,7 +702,7 @@ class ScoutTurns:
             return search
         gone = [oid for oid in candidates if oid not in shown]
         shown, wish = wish_order(b, rechecked, shown, {oid: results[oid].page for oid in shown})
-        reply = self._shown_lines(b, rechecked, shown, gone, results, wish)
+        reply = self._shown_lines(b, rechecked, shown, gone, results, wish, first=True)
         return Plan(QUICK, 'refine', b, n, reply=reply, shown=shown, reading=plan.reading, spend=plan.spend,
                     offers=rechecked, shop_requests=plan.shop_requests + requests)
 
@@ -728,8 +741,16 @@ class ScoutTurns:
     def _typed(self, conversation: dict, brief: Brief, n: int, text: str) -> Plan:
         offers = reader_offers(conversation)
         recent = [m for m in conversation.get('messages') or [] if m.get('turn', 0) < n]
-        budget = self.reader_budget(f'reader-{conversation.get("id", "x")}-{n}') if self.reader_budget else None
-        raw = read_message(self.reader_provider, brief, offers, recent, text, budget=budget)
+        try:
+            budget = self.reader_budget(f'reader-{conversation.get("id", "x")}-{n}') if self.reader_budget else None
+        except Exception as exc:  # noqa: BLE001 - the ledger could not be reached: nothing was reserved or sent
+            log.exception("conversation %s turn %s: the reader's ledger job could not be opened",
+                          conversation.get('id'), n)
+            raise TurnStopped('the ledger could not be reached', spend=Decimal('0')) from exc
+        # The reader's holds are followed as a search's are (``CappedBudget``; the cap is never reached): a call that
+        # raised after it was sent reports no usage, and would count as nothing (found in review, #665).
+        held = CappedBudget(budget, READER_HOLDS_USD) if budget is not None else None
+        raw = read_message(self.reader_provider, brief, offers, recent, text, budget=held if held is not None else budget)
         numbers = {oid: e.get('number') for oid, e in (conversation.get('offers') or {}).items() if isinstance(e, dict)}
         tr = interpret(brief, n, text, offers, resolve_ordinals(raw, text, newest_list(conversation, n), numbers))
         reading = dict(status=tr.reading.status, intent=tr.intent, references=tr.references,
@@ -737,6 +758,8 @@ class ScoutTurns:
                        refused=[[_change_view(c), r] for c, r in tr.outcome.refused],
                        asked=tr.outcome.ask.kind if tr.outcome.ask else None)
         spend = _reader_spend(tr.reading.calls)
+        if held is not None:
+            spend = max(spend, held._held)
         first = is_first(conversation, n)
         if tr.reading.language in ('en', 'ar', 'arabizi') and tr.outcome.brief.language != tr.reading.language \
                 and not first:
@@ -775,8 +798,16 @@ class ScoutTurns:
                 return Plan(QUICK, 'reply', b, n, reply=REPLIES['out_of_scope'][lang], reading=reading)
         if out.ask is not None:
             return self._question(b, n, conversation, reading)
+        if first and links_in(text) and not (intent == 'unclear' and question in ('max_usd', 'currency')):
+            # A link in the first message is read by today's search, whatever the reader made of the words around it:
+            # "is this a good price? <link>" was read as unclear and answered "Which option do you mean?" with no
+            # option on screen (#665). A question about the buyer's money ("for 500000?": which currency) is still
+            # asked first.
+            return Plan(SEARCH, 'first_search', b, n, text=text, reading=reading)
         if intent == 'unclear':
             kind = {'max_usd': 'budget', 'currency': 'budget_usd', 'reference': 'reference'}.get(question, 'clarify')
+            if kind == 'reference' and not about_shown:
+                kind = 'clarify'   # no card is on screen to point at
             ask(b, kind, n)
             return self._question(b, n, conversation, reading)
         if first:
@@ -986,12 +1017,14 @@ class ScoutTurns:
         return refine
 
     def _shown_lines(self, b: Brief, offers: dict, shown: list[str], gone: list[str], results: dict,
-                     wish: str | None = None) -> str:
+                     wish: str | None = None, *, first: bool = False) -> str:
         """A refine's reply: one line above the cards (#658: the cards show each card's facts), the lines that explain
-        the wishes' order, then the ones that are not current options."""
+        the wishes' order, then the ones that are not current options. ``first``: these are the conversation's first
+        options (the search while asking), so the line says what was found, not what still fits."""
         lang = _lang(b)
         read = max((offers[oid].get('read_at') or '' for oid in shown), default='')
-        lines = [REPLIES['refine' if len(shown) != 1 else 'refine_one'][lang].format(time=self._time(read, lang))]
+        key = ('found' if first else 'refine') + ('_one' if len(shown) == 1 else '')
+        lines = [REPLIES[key][lang].format(time=self._time(read, lang))]
         if wish:
             lines.append(wish)
         return '\n'.join(lines + self._gone_lines(b, offers, gone, results))
@@ -1030,6 +1063,8 @@ class ScoutTurns:
             if plan.kind == 'failed':
                 kind = 'notice'
             message = self._message(plan, kind, plan.reply, plan.shown, b)
+            if plan.kind == 'failed':
+                message['retry'] = True   # the page offers "Try again" (#665)
             if plan.card is not None:
                 message['card'] = plan.card
             offers = copy.deepcopy(conversation.get('offers') or {})
@@ -1051,7 +1086,7 @@ class ScoutTurns:
         emit(dict(type='progress', kind='searching'))   # the API's event shapes (#584)
         # Each card is sent as soon as the checker passes it, and dropped if a later step drops it (#624).
         stream = CardStream(conversation.get('offers') or {}, b, emit, self.clock)
-        runner, cap = self._runner(allowance, emit, stream=stream)
+        runner, cap, held = self._runner(allowance, emit, stream=stream)
         if plan.kind == 'run':
             try:   # the cards the run re-opens are checked as soon as they are read (#624)
                 runner.on_reads = cs.LeadChecks(conversation, b, stream, run_id)
@@ -1060,11 +1095,12 @@ class ScoutTurns:
         try:
             result = runner.run(request)
         except Exception:  # noqa: BLE001 - the buyer sees a fixed message; the list is kept
+            log.exception('conversation %s turn %s: the search failed (%s)', conversation.get('id'), plan.turn, run_id)
             stream.finish({}, [], None, kept=conversation.get('offers') or {})
-            # What the failed search spent is unknown: it counts at its whole allowance, never as zero.
-            return self._output(b, [self._message(plan, 'notice', REPLIES['search_failed'][lang], [], b)],
-                                copy.deepcopy(conversation.get('offers') or {}), plan.spend + cap, True,
-                                plan.shop_requests, plan.reading)
+            # What the failed search can have spent: what its ledger budget held when it failed (``failed_spend``).
+            notice = dict(self._message(plan, 'notice', REPLIES['search_failed'][lang], [], b), retry=RETRY_LIST)
+            return self._output(b, [notice], copy.deepcopy(conversation.get('offers') or {}),
+                                plan.spend + failed_spend(held, cap), True, plan.shop_requests, plan.reading)
         public = result.public() if hasattr(result, 'public') else dict(result)
         if plan.kind == 'run':
             return cs.run_output(self, conversation, plan, public, stream, cap)
@@ -1080,7 +1116,7 @@ class ScoutTurns:
         kind = 'question' if status == 'clarify' else ('options' if shown else 'answer')
         if plan.kind == 'first_search' and b.language is None:
             b.language = carry_language(None, plan.text or '')
-        text = public.get('message') or ''
+        text = chat_text(public, bool(shown))
         if wish:
             text = f'{text}\n\n{wish}' if text else wish
         if plan.lead and status != 'clarify':
@@ -1089,6 +1125,7 @@ class ScoutTurns:
         links = buyer_link_cards(offers, public, plan.text) if status != 'clarify' else []
         text = with_link_lines(text, offers, links, public, _lang(b), unreadable_only=status == 'clarify')
         message = self._message(plan, kind, text, shown + links, b, run_id=public.get('run_id'))
+        mark_search_message(message, public, offers, shown, status != 'clarify', b.max_usd)
         return self._output(b, [message], offers, spend, True,
                             plan.shop_requests + int(public.get('retailer_requests') or 0), plan.reading, run=public)
 
@@ -1100,8 +1137,17 @@ class ScoutTurns:
         runner = self.runner_factory()
         cap = SEARCH_CAP_USD if allowance is None else min(SEARCH_CAP_USD, Decimal(str(allowance)))
         inner_factory = getattr(runner, 'budget_factory', None)
+        # The ledger budgets this search opened (one, normally), for ``failed_spend``; None when the runner has no
+        # budget factory, so what it spends cannot be known here.
+        held: list | None = None
         if inner_factory is not None:
-            runner.budget_factory = lambda run_id: _capped(inner_factory(run_id), cap, cancelled)
+            held = []
+
+            def factory(run_id):
+                budget, job = _capped(inner_factory(run_id), cap, cancelled)
+                held.append(budget)
+                return budget, job
+            runner.budget_factory = factory
 
         def on_event(e):
             if stream is not None and isinstance(e, dict) and e.get('kind') == 'checked':
@@ -1112,7 +1158,12 @@ class ScoutTurns:
             runner.on_event = on_event
         except AttributeError:
             pass
-        return runner, cap
+        try:
+            # The chat keeps the sentences of a summary that code can confirm (``agent.salvaged``, #665).
+            runner.keep_confirmed_sentences = True
+        except AttributeError:
+            pass
+        return runner, cap, held
 
     def search_request(self, conversation: dict, b: Brief, latest: str | None, run_id: str) -> dict:
         """A later search: the list for the checker, the buyer's words still in force for the model, earlier offers
@@ -1143,7 +1194,7 @@ class ScoutTurns:
 
     def _message(self, plan: Plan, kind: str, text: str, shown: list[str], b: Brief, run_id: str | None = None) -> dict:
         m = dict(turn=plan.turn, role='scout', kind=kind, text=text, offers=list(shown),
-                 quick_replies=quick_replies(b) if kind == 'question' else [], at=_stamp(self.clock()))
+                 quick_replies=quick_replies(b) if kind == 'question' else [], at=_stamp(self.clock()), lang=_lang(b))
         if run_id:
             m['run_id'] = run_id
         return m
@@ -1178,6 +1229,27 @@ def kept_after_search(plan: Plan, conversation: dict, offers: dict, shown: list[
     return out
 
 
+class TurnStopped(RuntimeError):
+    """A turn that ended in ``prepare`` with a known cost. The API reads ``spend_usd`` from any exception a runner
+    raises (``conversation_api.TurnFailed`` has the same field) and settles the turn at that amount."""
+
+    def __init__(self, message: str, *, spend: Decimal):
+        super().__init__(message)
+        self.spend_usd = format(spend, 'f')
+
+
+def failed_spend(held: list | None, cap: Decimal) -> Decimal:
+    """What a search that raised can have spent, for the conversation's limits (#665: on 3 Dec 2026 a search that
+    failed before any model call still counted its whole USD 1.00 allowance, and a few such failures would use up the
+    page's day). ``held``: the ``CappedBudget`` of each ledger job the search opened. Each holds its settled calls at
+    their real cost and every call that was reserved and not settled at its worst case, so the sum is never less than
+    the real spend; a search that failed before it reserved anything spent nothing. With no ledger budget at all
+    (``held`` is None) the cost cannot be known and the whole allowance counts, as before."""
+    if held is None:
+        return cap
+    return min(cap, sum((b._held for b in held), Decimal('0')))
+
+
 def search_spend(public: dict, cap: Decimal) -> Decimal:
     """What a search spent (settled + uncertain); no cost reported counts at its whole allowance, never zero."""
     spent = public.get('spend') if isinstance(public.get('spend'), dict) else None
@@ -1198,17 +1270,18 @@ class BackgroundSearch:
 
     def run(self, cancelled: Callable[[], bool], allowance) -> dict:
         """Returns ``{'public': the search's result or None, 'spend_usd': Decimal text, 'shop_requests': int,
-        'started': bool}``. A failed search counts at its whole allowance, never zero."""
+        'started': bool}``. A failed search counts what its ledger budget held (``failed_spend``), never less."""
         if cancelled():
             return dict(public=None, spend_usd='0', shop_requests=0, started=False)
         t = self.turns
         run_id = f'scout-conv-{t.clock().strftime("%Y%m%dT%H%M%S")}-{uuid.uuid4().hex[:6]}'
         request = first_search_request(self.text, run_id, t.design)
-        runner, cap = t._runner(allowance, lambda e: None, cancelled)
+        runner, cap, held = t._runner(allowance, lambda e: None, cancelled)
         try:
             result = runner.run(request)
         except Exception:  # noqa: BLE001 - a failed background search: the answer turn searches normally
-            return dict(public=None, spend_usd=format(cap, 'f'), shop_requests=0, started=True)
+            log.exception('the search while asking failed (%s)', run_id)
+            return dict(public=None, spend_usd=format(failed_spend(held, cap), 'f'), shop_requests=0, started=True)
         public = result.public() if hasattr(result, 'public') else dict(result)
         requests = public.get('retailer_requests')
         out = dict(public=public, spend_usd=format(search_spend(public, cap), 'f'),
@@ -1242,6 +1315,12 @@ def with_changes(conversation: dict, out: dict, turn: int) -> dict:
     if marked:
         out['offers'] = dict(out.get('offers') or {}, **marked)
         offers.update(marked)
+    # The tier each card had when this message was written: a later search can change a card's tier, and the heading
+    # above an earlier message's cards must not change with it (#665).
+    for m in messages:
+        tiers = {oid: (offers[oid].get('offer') or {}).get('tier') for oid in m.get('offers') or [] if oid in offers}
+        if tiers:
+            m['tiers'] = tiers
     messages[0]['changes'] = cu.changes(before, after, turn, offers)
     messages[0]['got_it'] = cu.got_it(after, offers)
     return out
@@ -1314,6 +1393,97 @@ def merge_offers(existing: dict, public: dict, b: Brief, now: datetime,
         offers[oid].update(state=state, offer=o, read_at=read_at, need=rc.need_key(b))
         offers[oid].pop('recheck', None)
     return offers, shown
+
+
+def chat_text(public: dict, cards: bool) -> str:
+    """A search's message as the chat shows it (#665); the run record and the single-search page keep the whole
+    message. Two things are left out, using the parts the run reports (``RunResult.parts``; a result without them is
+    shown as it is): the lines about which shops were searched on their sites or in an older catalogue file (wording
+    for the team, no use to a buyer), and, when code replaced the model's summary and ``cards`` are shown under the
+    message, the offers listed again as text (the run's ``brief`` replacement says so in one line)."""
+    text = public.get('message') or ''
+    parts = public.get('parts')
+    if not isinstance(parts, dict):
+        return text
+    coverage = parts.get('catalogue') if isinstance(parts.get('catalogue'), dict) else {}
+    dropped = {line for line in coverage.values() if isinstance(line, str) and line}
+    text = '\n'.join(line for line in text.split('\n') if line not in dropped)   # whole lines only
+    summary, brief = parts.get('summary'), parts.get('brief')
+    if cards and parts.get('replaced') and isinstance(summary, str) and summary and isinstance(brief, str) and brief \
+            and summary in text:
+        text = text.replace(summary, brief, 1)
+    return text.strip()
+
+
+EXCLUDED_SHOWN = 3
+# A message's ``retry`` when the turn saved the list before its search failed or ran out of time: after a click (a
+# tapped "Yes", which is applied and cannot be tapped again) the page's Try again searches with the list as it stands.
+# A turn that changed nothing has ``retry: true``: the page sends the same words or the same click again.
+RETRY_LIST = 'list'
+
+
+def excluded_cards(offers: dict, public: dict, max_usd=None) -> list[dict]:
+    """The cards of this search that the checker read and excluded, with why, for an answer that shows no option
+    (#665: a reply named an offer and its price, and there was no card or link to open). At most ``EXCLUDED_SHOWN``,
+    in the search's order; never a card the buyer rejected, never a listing of a seller outside the directory or a
+    link the checker excluded (those are shown apart, as the buyer's link) and never one without a page to open.
+
+    Why, the first that applies, facts read from the page before the model's judgment: 'not_new' (used, refurbished
+    or open box), 'over_max' (its USD price is over the list's maximum ``max_usd``, or the checker said so),
+    'out_of_stock', 'different' (the checker found it is another product, or a similar one that does not meet what
+    was asked), 'unmet', else 'other'. A "similar" verdict alone is not a reason: it is also what a listing gets
+    that no model reviewed."""
+    try:
+        ceiling = Decimal(str(max_usd)) if max_usd not in (None, '') else None
+    except ArithmeticError:
+        ceiling = None
+    ids = {}
+    for oid, e in offers.items():
+        ids.setdefault(_card_key(e.get('offer') or {}), oid)
+    out = []
+    for o in public.get('offers') or []:
+        if not isinstance(o, dict) or o.get('tier') not in ('rejected', 'unavailable') or o.get('outside_directory') \
+                or not o.get('url'):
+            continue
+        oid = ids.get(_card_key(o))
+        if oid is None or offers[oid].get('state') in ('rejected', BUYER_LINK) or any(x['offer'] == oid for x in out):
+            continue
+        downgrades = ' '.join(str(d) for d in o.get('downgrades') or [])
+        unmet = 'does not meet' in downgrades
+        try:
+            price = Decimal(str(o['price'])) if (o.get('currency') or 'USD').upper() == 'USD' else None
+        except (ArithmeticError, KeyError, TypeError):
+            price = None
+        if o.get('condition') in ('used', 'refurbished', 'open_box'):
+            why = 'not_new'
+        elif 'over the stated maximum' in downgrades or (ceiling is not None and price is not None and price > ceiling):
+            why = 'over_max'
+        elif o.get('tier') == 'unavailable' or o.get('in_stock') is False:
+            why = 'out_of_stock'
+        elif o.get('identity') == 'different' or (o.get('identity') == 'near' and unmet):
+            why = 'different'
+        elif unmet:
+            why = 'unmet'
+        else:
+            why = 'other'
+        out.append(dict(offer=oid, why=why))
+        if len(out) == EXCLUDED_SHOWN:
+            break
+    return out
+
+
+def mark_search_message(message: dict, public: dict, offers: dict, shown: list[str], answered: bool,
+                        max_usd=None) -> None:
+    """What the page needs beside a search's text (#665): ``retry`` (``RETRY_LIST``) when the search ended without an
+    answer of its own (its fallback: out of time, a failed model call), so the page offers "Try again"; and
+    ``excluded``, the cards the search read and excluded, when the answer shows no option."""
+    if public.get('fallback'):
+        message['retry'] = RETRY_LIST
+    # After a fallback no model reviewed the listings, so the checker's verdicts on them are defaults, not reasons.
+    if answered and not shown and not public.get('fallback'):
+        excluded = excluded_cards(offers, public, max_usd)
+        if excluded:
+            message['excluded'] = excluded
 
 
 def buyer_link_cards(offers: dict, public: dict, text: str | None) -> list[str]:

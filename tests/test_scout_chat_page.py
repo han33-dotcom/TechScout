@@ -146,6 +146,15 @@ class ThreadTests(unittest.TestCase):
             self.assertIn(part, got['text'])
         self.assertNotIn('As read at', got['text'])
 
+    def test_bold_marks_in_a_reply_are_not_drawn(self):
+        # #665: an Arabic reply showed "**Cepter Atilius X1 — PrimeLeb**" with its marks.
+        text = '**Cepter X1 — PrimeLeb، $177.00**: خياري الأول. **LG 27MR400**: ok.\n2 ** 3 and **open stay'
+        conv = draw(state(buyer(1, 'x **mine**'), scout(1, 'answer', text)))['conv']
+        for part in ('Cepter X1 — PrimeLeb، $177.00: خياري', 'LG 27MR400: ok.', '2 ** 3 and **open stay', 'x **mine**'):
+            self.assertIn(part, conv)
+        self.assertNotIn('**Cepter', conv)
+        self.assertNotIn('**LG', conv)
+
     def test_the_buyers_link_is_its_own_group_drawn_like_a_current_card(self):
         # #658: the conversation sends the buyer's link with the state buyer_link: its own group and label, not an option.
         got = draw(state(buyer(1, 'is this a good deal? https://other.example/p'),
@@ -266,7 +275,7 @@ class ThreadTests(unittest.TestCase):
     def test_every_recheck_outcome_has_its_words(self):
         from app.scout import conversation_recheck as rc
         for outcome in (rc.FAILED, rc.UNMATCHED, rc.OUT_OF_STOCK, rc.OVER_MAX, rc.NOT_SUITABLE):
-            self.assertEqual(len(re.findall(r"[{,]" + outcome + r":", "".join(re.findall(r"recheck:{[^}]*}", TALK_SCRIPT)))), 2, outcome)
+            self.assertEqual(len(re.findall(r"[{,]" + outcome + r":", "".join(re.findall(r"recheck:{[^}]*}", TALK_SCRIPT)))), 3, outcome)
 
     def test_a_tapped_answer_reads_as_the_buyers_reply(self):
         talk = state(buyer(1, 'x'), scout(1, 'question', 'Raise it?', quick_replies=[
@@ -444,6 +453,210 @@ class SendingTests(unittest.TestCase):
         self.assertNotIn('Phone X', got[0])
         self.assertEqual(got[1], dict(c1='k1'))
         self.assertFalse(got[2])
+
+
+def run_with(before, body):
+    """As ``run``, with ``before`` executed after the document is made and before the page's scripts (a page that is
+    opened with something already in its address)."""
+    scripts = TALK_PAGE.split('<script>')[1:]
+    first, second = (s.split('</script>', 1)[0] for s in scripts)
+    code = (f'const PAGE={json.dumps(TALK_PAGE)};globalThis.MEM={{}};{DOM}\n{MORE}\n{before}\n{first}\n{second}\n'
+            f'(async()=>{{{body}}})().catch(e=>{{console.error(e);process.exit(1)}})')
+    done = subprocess.run([NODE, '-'], input=code, capture_output=True, text=True, encoding='utf-8', timeout=60)
+    if done.returncode:
+        raise AssertionError(done.stderr)
+    return json.loads(done.stdout)
+
+
+# The address the page keeps: history.replaceState only changes location.hash here.
+ADDRESS = ("globalThis.history={replaceState(a,b,u){const i=String(u).indexOf('#');"
+           "location.hash=i<0?'':String(u).slice(i)}};")
+
+
+@unittest.skipUnless(NODE, 'Node is not installed')
+class ReviewTests(unittest.TestCase):
+    """What the review of the hosted chat on 3 Dec 2026 asked of the page (#665)."""
+
+    def test_a_failed_turn_offers_try_again_and_sends_the_same_words(self):
+        talk = state(buyer(1, 'Phone X'), scout(1, 'notice', 'The search could not finish.', retry=True))
+        got = draw(talk, "const had=!!btn('Try again');srv['POST /api/conversations/c1/messages']=[202,{turn:2}];"
+                         "await press('Try again');print({had,sent:calls.filter(c=>c.method==='POST').map(c=>c.body.text)})")
+        self.assertEqual(got, dict(had=True, sent=['Phone X']))
+
+    def test_after_a_click_try_again_sends_the_click_or_searches_with_the_list(self):
+        yes = dict(turn=2, role='buyer', text='', action=dict(type='answer', question='q1', value='yes'))
+        before = [buyer(1, 'Galaxy S25, used is fine'), scout(1, 'question', 'Include used offers too?'), yes]
+        sent = ("srv['POST /api/conversations/c1/messages']=[202,{turn:3}];await press('Try again');"
+                "print(calls.filter(c=>c.method==='POST').map(c=>c.body.action))")
+        # The turn changed nothing (the API's own notice): the same tap again.
+        self.assertEqual(draw(state(*before, scout(2, 'notice', "The search couldn't finish just now.", retry=True)), sent),
+                         [dict(type='answer', question='q1', value='yes')])
+        # The list was saved before the search ran out of time: a search with the list as it stands.
+        self.assertEqual(draw(state(*before, scout(2, 'answer', 'Could not finish in time.', run_id='r', retry='list')),
+                              sent), [dict(type='show_options')])
+
+    def test_after_typed_words_that_changed_the_list_try_again_searches_with_the_list(self):
+        """Found in review: the list was saved before the search failed, so sending "$30 cheaper" again would lower
+        the maximum twice. A question, which changed nothing, is sent again as it was."""
+        sent = ("srv['POST /api/conversations/c1/messages']=[202,{turn:3}];await press('Try again');"
+                "print(calls.filter(c=>c.method==='POST').map(c=>c.body.action||c.body.text))")
+        before = [buyer(1, 'a phone under $300'), scout(1, 'options', 'Here.'), buyer(2, 'make it $30 cheaper')]
+        changed = scout(2, 'answer', 'Could not finish in time.', run_id='r', retry='list',
+                        changes=[change('c1', 'max_usd', 'Max $270')])
+        self.assertEqual(draw(state(*before, changed), sent), [dict(type='show_options')])
+        asked = [buyer(1, 'a phone under $300'), scout(1, 'options', 'Here.'), buyer(2, 'which one is lighter?')]
+        self.assertEqual(draw(state(*asked, scout(2, 'answer', 'Could not finish in time.', run_id='r', retry='list')),
+                              sent), ['which one is lighter?'])
+
+    def test_try_again_needs_the_mark_and_the_right_to_write(self):
+        look = "print(!!btn('Try again'))"
+        cases = dict(
+            unmarked=state(buyer(1, 'Phone X'), scout(1, 'notice', 'Stopped.')),
+            read_only=state(buyer(1, 'Phone X'), scout(1, 'notice', 'x', retry=True), can_write=False),
+            an_older_turn=state(buyer(1, 'Phone X'), scout(1, 'notice', 'x', retry=True), buyer(2, 'again'),
+                                scout(2, text='Here.')))
+        for name, talk in cases.items():
+            self.assertFalse(draw(talk, look), name)
+
+    def test_the_three_languages_have_the_same_words(self):
+        block = TALK_SCRIPT[TALK_SCRIPT.index('const WORDS'):TALK_SCRIPT.index('// chat: the conversation')]
+        keys = ("const keys=o=>Object.keys(o).sort().flatMap(k=>typeof o[k]==='object'?keys(o[k]).map(x=>k+'.'+x):[k]);"
+                "console.log(JSON.stringify(['en','ar','arabizi'].map(l=>keys(WORDS[l]))))")
+        got = subprocess.run([NODE, '-e', block + keys], capture_output=True, text=True, encoding='utf-8')
+        en, ar, arabizi = json.loads(got.stdout)
+        self.assertEqual(en, ar)
+        self.assertEqual(en, arabizi)
+        self.assertIn('why.over_max', en)
+
+    def test_a_turn_scout_answered_in_arabizi_has_arabizi_labels(self):
+        talk = state(buyer(1, 'baddi telephone'), scout(1, 'options', 'Hayde el options.', offers=['o1'], lang='arabizi'),
+                     offers=dict(o1=record(1)), language='arabizi')
+        got = draw(talk, "print([$('conv').textContent,$('reply').placeholder,$('conv').kids[0].dir,$('conv').kids[0].lang])")
+        for part in ('A7san el khiyarat', 'Mawjoud', 'Jdid', 'Efta7 3and Alpha Shop'):
+            self.assertIn(part, got[0])
+        self.assertNotIn('In stock', got[0])
+        self.assertEqual(got[1:], ['Ktob la Scout', 'ltr', 'ar-Latn'])
+
+    def test_without_the_servers_language_the_page_still_tells_arabic_from_english(self):
+        talk = state(buyer(1, 'بدي تلفون'), scout(1, 'options', 'هيدا', offers=['o1']), offers=dict(o1=record(1)))
+        got = draw(talk, "print([$('conv').textContent,$('reply').placeholder,$('conv').kids[0].dir])")
+        self.assertIn('متوفر', got[0])
+        self.assertEqual(got[1:], ['اكتب إلى Scout', 'rtl'])
+
+    def test_exact_match_is_said_only_when_the_buyer_named_a_model(self):
+        cards = dict(offers=dict(o1=record(1)))
+        look = "print($('conv').textContent)"
+        talk = [buyer(1, 'a cheap phone'), scout(1, 'options', 'Here.', offers=['o1'])]
+        self.assertIn('Exact match', draw(state(*talk, **cards), look))                       # as before
+        self.assertIn('Exact match', draw(state(*talk, named_model=True, **cards), look))
+        vague = draw(state(*talk, named_model=False, **cards), look)
+        self.assertNotIn('Exact match', vague)
+        self.assertIn('In stock|New', vague)
+        near = dict(offers=dict(o1=record(1, identity='near')))
+        self.assertIn('Similar model', draw(state(*talk, named_model=False, **near), look))   # a caution stays
+
+    def test_offers_the_search_excluded_are_listed_under_an_answer_with_no_option(self):
+        answer = scout(1, 'answer', 'No Galaxy S25 within your maximum.', run_id='r1',
+                       excluded=[dict(offer='o1', why='different'), dict(offer='o2', why='over_max'),
+                                 dict(offer='o3', why='out_of_stock'), dict(offer='o9', why='other')])
+        offers = dict(o1=record(1, 'unchecked', title='Galaxy S25 FE', price='640.00'),
+                      o2=record(2, 'rejected', title='Galaxy S25 512GB'),                     # the buyer rejected it
+                      o3=record(3, 'unavailable', title='Galaxy S25 256GB', price='850.00'))
+        got = draw(state(buyer(1, 'Galaxy S25 max $650'), answer, offers=offers),
+                   "print([$('conv').textContent,$('conv').all(x=>x.tag==='a').map(a=>[a.textContent,a.href])])")
+        text = got[0]
+        self.assertIn('Checked, not an option:', text)
+        self.assertIn('Alpha Shop, Galaxy S25 FE', text)
+        self.assertIn('USD 640.00', text)
+        self.assertIn('a different model', text)
+        self.assertIn('out of stock', text)
+        self.assertNotIn('Galaxy S25 512GB', text)
+        self.assertEqual([a[0] for a in got[1]], ['Open at Alpha Shop', 'Open at Alpha Shop'])
+        self.assertTrue(all(a[1].startswith('https://') for a in got[1]))
+
+    def test_an_earlier_option_a_later_search_excluded_is_not_called_the_buyers_link(self):
+        earlier = scout(1, 'options', 'Here.', offers=['o1'])
+        later = scout(2, 'answer', 'It no longer fits.', run_id='r2', excluded=[dict(offer='o1', why='over_max')])
+        offers = dict(o1=record(1, 'unchecked', tier='rejected'))
+        got = draw(state(buyer(1, 'a phone'), earlier, buyer(2, 'max 100 now'), later, offers=offers))['conv']
+        self.assertNotIn('Your link', got)
+        self.assertIn('No longer fits your list', got)
+        self.assertIn('Checked, not an option:', got)
+        linked = dict(o1=record(1, 'buyer_link', tier='rejected'))
+        own = draw(state(buyer(1, 'is this good? https://x.example/p'), scout(1, 'answer', 'Read.', offers=['o1'], run_id='r'),
+                         offers=linked))['conv']
+        self.assertIn('Your link: checked and excluded', own)   # the buyer's own link keeps its label
+
+    def test_the_server_decides_when_excluded_offers_are_listed(self):
+        """The server sends ``excluded`` only on an answer with no option (``mark_search_message``); the page draws
+        what it is sent."""
+        plain = scout(1, 'options', 'Here.', offers=['o1'])
+        got = draw(state(buyer(1, 'x'), plain, offers=dict(o1=record(1), o2=record(2, 'unchecked', title='Other'))))
+        self.assertNotIn('Checked, not an option', got['conv'])
+
+    def test_a_running_turn_shows_how_long_it_has_waited_and_says_when_it_is_slow(self):
+        going = state(buyer(1, 'Phone X'), status='running', progress=dict(kind='searching', queue=0, events=[], last=0))
+        got = draw(going, "const a=$('conv').textContent,status=$('talk-status').textContent;const real=Date.now;"
+                          "Date.now=()=>real()+83000;updateWait();const b=$('conv').textContent;"
+                          "srv['GET /api/conversations/c1'].status='idle';await wait();print({a,status,b,c:$('conv').textContent})")
+        self.assertRegex(got['a'], r'Searching the shops\.\.\. 0:0\d')
+        self.assertNotIn('longer than usual', got['a'])
+        self.assertEqual(got['status'], 'Searching the shops...')        # read aloud once, not every second
+        self.assertRegex(got['b'], r'Searching the shops\.\.\. 1:2\d')
+        self.assertIn('This is taking longer than usual. You can wait, or stop and try again.', got['b'])
+        self.assertNotIn('Searching', got['c'])
+
+    def test_each_turn_has_its_own_waiting_clock(self):
+        """Found in review: the clock of the second turn started where the first one had been left."""
+        first = state(buyer(1, 'Phone X'), status='running', progress=dict(kind='searching', queue=0, events=[], last=0))
+        done = state(buyer(1, 'Phone X'), scout(1, 'options', 'Here.'))
+        second = state(buyer(1, 'Phone X'), scout(1, 'options', 'Here.'), buyer(2, 'cheaper?'), status='running',
+                       turn=2, version=5, progress=dict(kind='searching', queue=0, events=[], last=0))
+        got = draw(first, "const real=Date.now;let shift=0;Date.now=()=>real()+shift;"
+                          f"srv['GET /api/conversations/c1']={json.dumps(done)};await wait();shift=240000;"
+                          f"srv['POST /api/conversations/c1/messages']=[202,{{turn:2}}];"
+                          f"srv['GET /api/conversations/c1']={json.dumps(second)};await say('cheaper?','f2');"
+                          "print($('conv').textContent)")
+        self.assertRegex(got, r'Searching the shops\.\.\. 0:0\d')
+        self.assertNotIn('longer than usual', got)
+
+    def test_excluded_offers_are_listed_beside_the_buyers_own_link(self):
+        answer = scout(1, 'answer', 'Your link is over the maximum.', run_id='r1', offers=['o1'],
+                       excluded=[dict(offer='o2', why='out_of_stock')])
+        offers = dict(o1=record(1, 'buyer_link', tier='rejected'), o2=record(2, 'unavailable', title='Galaxy S25 256GB'))
+        got = draw(state(buyer(1, 'is this good? https://x.example/p'), answer, offers=offers))['conv']
+        self.assertIn('Your link: checked and excluded', got)
+        self.assertIn('Checked, not an option:', got)
+        self.assertIn('Galaxy S25 256GB', got)
+
+    def test_the_address_remembers_the_open_conversation_and_a_reload_returns_to_it(self):
+        talk = state(buyer(1, 'Phone X'), scout(1, text='Hi'))
+        opened = run_with(ADDRESS, f"srv['GET /api/conversations/c1']={json.dumps(talk)};await openTalk('c1');"
+                                   "const a=location.hash;$('top-new').click();document.click&&0;"
+                                   "print([a])")
+        self.assertEqual(opened, ['#c=c1'])
+        back = run_with(ADDRESS + f"location.hash='#c=c1';srv['GET /api/conversations/c1']={json.dumps(talk)};",
+                        "for(let i=0;i<60;i++)await null;print([$('conv').textContent,!$('view-chat').hidden,location.hash])")
+        self.assertIn('Hi', back[0])
+        self.assertEqual(back[1:], [True, '#c=c1'])
+
+    def test_a_reload_with_an_unknown_or_odd_address_stays_home(self):
+        for hash_ in ('#c=gone', '#c=../../x', '#c='):
+            got = run_with(ADDRESS + f"location.hash={json.dumps(hash_)};",
+                           "for(let i=0;i<60;i++)await null;print([$('conv').textContent,!$('view-home').hidden,location.hash,"
+                           "calls.filter(c=>c.u.includes('..')).length])")
+            self.assertEqual((got[0], got[1], got[3]), ('', True, 0), hash_)
+        self.assertEqual(got[2], '#c=')
+        gone = run_with(ADDRESS + "location.hash='#c=gone';", "for(let i=0;i<60;i++)await null;print(location.hash)")
+        self.assertEqual(gone, '')   # a conversation that no longer exists leaves the address
+
+    def test_recent_marks_a_conversation_that_is_running_before_it_is_opened(self):
+        got = run("srv['GET /api/conversations']=[{id:'c7',first:'Earbuds',status:'running'},{id:'c8',first:'Laptop',status:'idle'}];"
+                  "await loadSaved();const a=$('recent').kids.map(k=>[k.textContent,k.className]);"
+                  "srv['GET /api/conversations']=[{id:'c7',first:'Earbuds',status:'idle'},{id:'c8',first:'Laptop',status:'idle'}];"
+                  "await wait();print({a,b:$('recent').kids.map(k=>[k.textContent,k.className])})")
+        self.assertEqual(got['a'], [['Earbuds', 'recent running'], ['Laptop', 'recent']])
+        self.assertEqual(got['b'], [['Earbuds', 'recent'], ['Laptop', 'recent']])   # the list is read again while one runs
 
 
 if __name__ == '__main__':

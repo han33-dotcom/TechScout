@@ -693,6 +693,12 @@ def install(app: FastAPI, config: AdminConfig, data: AdminData, *, github: GitHu
         session = required(request)
         return json_out(data.review(TokenGitHubReader(github, session.token), fresh=fresh))
 
+    @app.get('/admin/api/server')
+    def server(request: Request):
+        """Health's fast half: this server's own state, without the catalogue or GitHub."""
+        required(request)
+        return json_out(data.server_status())
+
     @app.get('/admin/api/health')
     def health(request: Request):
         session = required(request)
@@ -743,45 +749,68 @@ def install(app: FastAPI, config: AdminConfig, data: AdminData, *, github: GitHu
 
 
 # ---- pages -----------------------------------------------------------------------------------------------------------
+LOGO = ('<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" '
+        'stroke="white" stroke-width="2" opacity=".5"/><path d="M32 8V16 M32 48V56 M8 32H16 M48 32H56" stroke="white" '
+        'stroke-width="2.5" stroke-linecap="round"/><path d="M20 34L44 19L35 43L29 35Z" fill="white"/></svg>')
+# The colours, and the saved theme ('techscout-theme'), are the scout page's (app/scout/page.py).
 STYLE = r"""
 :root{color-scheme:light;--bg:#f9f9fb;--side:#f0f1f5;--surface:#fff;--text:#161923;--muted:#646b78;--border:#e4e6ec;
---accent:#315ef5;--accent-hover:#254bd1;--warn-bg:#fff1d6;--warn:#75500c;--ok-bg:#dff5ea;--ok:#126341;--bad-bg:#fde5e5;
---bad:#9b1c1c}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14161b;--side:#1a1d24;--surface:#20242d;--text:#f0f1f5;
---muted:#a4adbd;--border:#343a46;--accent:#5b7cff;--accent-hover:#7a95ff;--warn-bg:#392c19;--warn:#f5cf88;--ok-bg:#19382c;
---ok:#8fe0b6;--bad-bg:#3d1d1d;--bad:#f5a5a5}}
+--field:#d9dce4;--accent:#315ef5;--accent-hover:#254bd1;--blue:#315ef5;--active:#e8edff;--warn-bg:#fff1d6;--warn:#75500c;
+--ok-bg:#e5f4eb;--ok:#18633c;--bad-bg:#fff0ef;--bad:#a12624}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14161b;--side:#1a1d24;
+--surface:#20242d;--text:#f0f1f5;--muted:#a4adbd;--border:#343a46;--field:#414857;--blue:#9aafff;--active:#2b3659;
+--warn-bg:#392c19;--warn:#f5cf88;--ok-bg:#19382c;--ok:#a3e2be;--bad-bg:#3b2024;--bad:#ffb4b2}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14161b;--side:#1a1d24;--surface:#20242d;--text:#f0f1f5;--muted:#a4adbd;
+--border:#343a46;--field:#414857;--blue:#9aafff;--active:#2b3659;--warn-bg:#392c19;--warn:#f5cf88;--ok-bg:#19382c;
+--ok:#a3e2be;--bad-bg:#3b2024;--bad:#ffb4b2}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text)}
+html,body{margin:0}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text)}
 button,input,textarea,select{font:inherit;color:inherit}
-a{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{cursor:pointer;touch-action:manipulation}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:0;border-radius:10px;
-background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+svg{display:block}
+.logo{flex:none;width:28px;height:28px;border-radius:8px;background:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border:0;
+border-radius:11px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
 .btn:hover{background:var(--accent-hover)}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{background:var(--active)}
 .btn:disabled{opacity:.6;cursor:wait}
-.error{color:var(--bad);background:var(--bad-bg);padding:10px 12px;border-radius:8px}
+.error{margin:0 0 12px;color:var(--bad);background:var(--bad-bg);padding:10px 12px;border-radius:10px}
 """
+
+THEME_SCRIPT = ("try{const t=localStorage.getItem('techscout-theme');"
+                "if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}")
 
 SIGN_IN_PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><meta name="referrer" content="same-origin">
 <title>TechScout team console</title>
+<script nonce="{{nonce}}">""" + THEME_SCRIPT + r"""</script>
 <style nonce="{{nonce}}">""" + STYLE + r"""
-main{max-width:420px;margin:12vh auto;padding:32px 24px;background:var(--surface);border:1px solid var(--border);
-border-radius:16px}
-h1{margin:0 0 4px;font-size:22px}
-p{color:var(--muted)}
-</style></head><body><main>
-<h1>TechScout team console</h1>
-<p>For the TechScout team only. Sign in with your GitHub account. Buyers don't need an account to search.</p>
+body{display:flex;min-height:100vh;min-height:100dvh}
+main{width:min(100%,400px);margin:auto;padding:16px 0}
+.card{margin:0 16px;padding:34px 32px 28px;border:1px solid var(--field);border-radius:22px;background:var(--surface);
+box-shadow:0 14px 44px #1619230f}
+.logo{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;box-shadow:0 8px 24px #315ef52b}
+h1{margin:0;text-align:center;font-size:24px;font-weight:750;letter-spacing:-1px}h1 span{color:var(--blue)}
+.sub{margin:2px 0 22px;text-align:center;color:var(--muted)}
+.btn{width:100%;height:48px;border-radius:13px;font-size:15px}
+small{display:block;margin:14px 0;color:var(--muted)}
+.back{margin:0;text-align:center}
+@media(max-width:480px){.card{padding:30px 22px 24px}}
+</style></head><body><main><div class="card">
+""" + LOGO + r"""
+<h1>techscout<span>.</span></h1><p class="sub">Team console, for the TechScout team only</p>
 {{message}}
 <form method="post" action="/admin/login"><button class="btn" type="submit">Sign in with GitHub</button></form>
-<p><small>GitHub will ask you to authorize the TechScout team console. It can read this repository's issues and
-start the Shop decision workflow as you, for 8 hours at most.</small></p>
-<p><a href="/">Back to the search page</a></p>
-</main></body></html>"""
+<small>GitHub will ask you to authorize the TechScout team console. It can read this repository's issues and
+start the Shop decision workflow as you, for 8 hours at most.</small>
+<p class="back"><a href="/">Back to the search page</a></p>
+</div></main></body></html>"""
 
 BOUNCE_PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="same-origin">
@@ -790,228 +819,428 @@ BOUNCE_PAGE = r"""<!doctype html>
 <script nonce="{{nonce}}">location.replace('/admin')</script>
 </body></html>"""
 
-CONSOLE_PAGE = r"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><meta name="referrer" content="same-origin">
-<meta name="csrf" content="{{csrf}}">
-<title>TechScout team console</title>
-<style nonce="{{nonce}}">""" + STYLE + r"""
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 20px;background:var(--side);
-border-bottom:1px solid var(--border)}
-header h1{margin:0;font-size:18px;flex:1}
-.who{color:var(--muted)}
-nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px;border-bottom:1px solid var(--border)}
-nav button{border:0;background:transparent;padding:8px 14px;border-radius:9px;color:var(--muted);cursor:pointer}
-nav button[aria-selected=true]{background:var(--surface);color:var(--text);font-weight:650;box-shadow:0 1px 3px #0001}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:0 0 14px}
-.card h2,.card h3{margin:0 0 6px}
-.card h2{font-size:17px}.card h3{font-size:15px}
+CONSOLE_STYLE = r"""
+.app{display:flex;height:100vh;height:100dvh;overflow:hidden}
+.side{flex:0 0 220px;display:flex;flex-direction:column;padding:14px 10px;background:var(--side);
+border-right:1px solid var(--border);overflow:auto}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:16px;padding:4px 10px;font-size:20px;letter-spacing:-1px;
+font-weight:750;color:var(--text);text-decoration:none;white-space:nowrap}
+.brand i{color:var(--blue);font-style:normal}
+.tabs{display:flex;flex-direction:column;gap:2px}
+.tabs button,.foot a,.foot button{display:flex;align-items:center;gap:11px;min-height:40px;padding:9px 12px;border:0;
+border-radius:9px;background:transparent;color:var(--muted);text-align:left;text-decoration:none}
+.tabs svg,.foot svg,.icon-btn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;
+stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{background:var(--active);color:var(--text);font-weight:600}
+.tabs .short{display:none}
+.foot{display:grid;margin-top:auto;padding-top:10px;border-top:1px solid var(--border)}
+.who{padding:6px 12px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.right{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{flex:none;display:flex;align-items:center;gap:10px;height:65px;padding:0 24px;border-bottom:1px solid var(--border)}
+.top h1{flex:1;margin:0;font-size:18px;letter-spacing:-.4px}
+.top .brand{display:none;flex:1;margin:0;padding:0;font-size:19px}
+.icon-btn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--border);border-radius:8px;
+background:var(--surface);color:var(--text)}
+.icon-btn.phone{display:none}
+.content{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#main{max-width:1060px;margin:0 auto;padding:22px 24px 60px;outline:none}
+.sr{position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:0 0 14px;
+overflow-wrap:anywhere}
+.card h2,.card h3,.card h4{margin:0 0 6px;letter-spacing:-.2px}
+.card h2{font-size:17px}.card h3{font-size:16px}.card h4{margin-top:14px;font-size:14px}
+.card p{margin:0 0 8px}
 .muted{color:var(--muted)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.head{justify-content:space-between;margin-bottom:14px}
 .pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--side)}
 .pill.failed{background:var(--bad-bg);color:var(--bad)}
 .pill.unclear{background:var(--warn-bg);color:var(--warn)}
 .pill.ok{background:var(--ok-bg);color:var(--ok)}
-blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--border);color:var(--text);white-space:pre-wrap;
-overflow-wrap:anywhere}
-.check{margin:10px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
-details{margin:8px 0}
+blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--field);white-space:pre-wrap;overflow-wrap:anywhere}
+.check{margin:8px 0;padding:12px 14px;border:1px solid var(--border);border-radius:11px}
+.check p{margin:6px 0}
+dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:6px 0;font-size:13px}
+dl.facts dt{color:var(--muted)}dl.facts dd{margin:0}dl.facts dl.facts{margin:0}
+details{margin:10px 0}
 summary{cursor:pointer;font-weight:600}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:10px;border-radius:8px;margin:6px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);padding:12px;border-radius:10px;margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
-th{color:var(--muted);font-weight:600}
-.scroll{overflow-x:auto}
-form.decide{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
-form.decide label{display:grid;gap:4px;font-weight:600}
-form.decide select,form.decide input[type=text],form.decide textarea{padding:8px 10px;border:1px solid var(--border);
-border-radius:8px;background:var(--bg);font-weight:400}
-.checks{display:flex;flex-wrap:wrap;gap:12px;font-weight:400}
-.note{padding:10px 12px;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
-.done{padding:10px 12px;border-radius:8px;background:var(--ok-bg);color:var(--ok)}
-.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
-.stat b{display:block;font-size:18px}
-</style></head><body>
-<header><h1>TechScout team console</h1><span class="who">Signed in as <b>{{login}}</b></span>
-<a class="btn ghost" href="/">Search page</a><button class="btn ghost" id="logout" type="button">Sign out</button></header>
-<nav role="tablist" aria-label="Console sections">
-<button role="tab" data-tab="review" aria-selected="true">Shops to review</button>
-<button role="tab" data-tab="health" aria-selected="false">Health</button>
-<button role="tab" data-tab="searches" aria-selected="false">Recent searches</button>
-<button role="tab" data-tab="spend" aria-selected="false">Spend</button>
-<button role="tab" data-tab="history" aria-selected="false">Shop history</button>
-</nav>
-<main id="main" aria-live="polite"></main>
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+time,td.num,td .pill{white-space:nowrap}
+table{overflow-wrap:break-word}
+.sub{color:var(--muted);font-size:12px}
+.empty{padding:26px 12px;text-align:center;color:var(--muted)}
+form.decide{display:grid;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+form.decide label.f{display:grid;gap:5px;font-weight:600}
+form.decide select,form.decide input[type=text],form.decide textarea{width:100%;padding:10px 12px;
+border:1px solid var(--field);border-radius:11px;background:var(--bg);font-weight:400}
+fieldset{margin:0;padding:0;border:0}legend{padding:0;margin-bottom:4px;font-weight:600}
+.tick{display:flex;align-items:center;gap:9px;min-height:32px}
+.tick input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+form.decide .btn{justify-self:start}
+form.decide p{margin:0}
+.note{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn)}
+.done{padding:10px 12px;border-radius:10px;background:var(--ok-bg);color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.stat{background:var(--bg);border-radius:11px;padding:10px 13px}
+.stat b{display:block;font-size:16px}
+.big{font-size:30px;font-weight:700;letter-spacing:-1px}
+progress{display:block;width:100%;height:10px;margin:8px 0;border:0;border-radius:9px;background:var(--side);
+overflow:hidden;appearance:none}
+progress::-webkit-progress-bar{background:var(--side)}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+.panel{display:grid;justify-items:center;gap:14px;padding:60px 16px;text-align:center}
+.panel p{margin:0;font-size:16px}
+@media(hover:hover) and (pointer:fine){.tabs button:hover,.foot a:hover,.foot button:hover,.icon-btn:hover{background:var(--active)}}
+@media(max-width:720px){
+.app{display:block;height:auto;min-height:100dvh;overflow:visible}
+.side{position:fixed;z-index:2;left:0;right:0;bottom:0;padding:4px 3px calc(6px + env(safe-area-inset-bottom,0px));
+border:0;border-top:1px solid var(--border);background:var(--surface)}
+.side .brand,.foot{display:none}
+.tabs{flex-direction:row;gap:0}
+.tabs button{flex:1;flex-direction:column;justify-content:center;gap:3px;min-height:48px;padding:4px 2px;font-size:11px;
+text-align:center}
+.tabs button[aria-selected=true]{background:transparent;color:var(--blue)}
+.tabs svg{width:20px;height:20px}
+.tabs .long{display:none}.tabs .short{display:block}
+.top{position:sticky;z-index:1;top:0;height:56px;padding:0 16px;background:var(--bg)}
+.top .brand{display:flex}
+.top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.icon-btn{width:44px;height:44px}
+.icon-btn.phone{display:grid}
+.content{overflow:visible}
+#main{padding:16px 16px calc(90px + env(safe-area-inset-bottom,0px))}
+.card{padding:15px 16px}
+form.decide select,form.decide input[type=text],form.decide textarea{font-size:16px}
+form.decide .btn{justify-self:stretch;min-height:46px}
+.tick{min-height:44px}
+.stats{grid-template-columns:1fr 1fr}
+dl.facts{grid-template-columns:1fr;gap:0}dl.facts dd{margin-bottom:6px}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table,tbody,tr,td{display:block}
+tr{padding:10px 0;border-bottom:1px solid var(--border)}
+tr:last-child{border-bottom:0}
+td,td.num{display:flex;gap:12px;padding:2px 0;border:0;text-align:left}
+td::before{content:attr(data-label);flex:0 0 86px;color:var(--muted)}
+td>div{min-width:0;overflow-wrap:anywhere}
+td .pill{white-space:normal}
+td.none{display:none}
+}
+"""
+
+CONSOLE_PAGE = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="referrer" content="same-origin">
+<meta name="csrf" content="{{csrf}}">
+<title>TechScout team console</title>
+<script nonce="{{nonce}}">""" + THEME_SCRIPT + r"""</script>
+<style nonce="{{nonce}}">""" + STYLE + CONSOLE_STYLE + r"""</style></head><body>
+<div class="app">
+<aside class="side" aria-label="Team console">
+<a class="brand" href="/admin">""" + LOGO + r"""<span>techscout<i>.</i></span></a>
+<div class="tabs" role="tablist" aria-label="Console sections">
+<button role="tab" id="tab-review" aria-controls="main" data-tab="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6M9 20v-5h6v5"/></svg><span class="long">Shops to review</span><span class="short">Review</span></button>
+<button role="tab" id="tab-health" aria-controls="main" data-tab="health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Health</button>
+<button role="tab" id="tab-searches" aria-controls="main" data-tab="searches"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span class="long">Recent searches</span><span class="short">Searches</span></button>
+<button role="tab" id="tab-spend" aria-controls="main" data-tab="spend"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Spend</button>
+<button role="tab" id="tab-history" aria-controls="main" data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></svg><span class="long">Shop history</span><span class="short">History</span></button>
+</div>
+<div class="foot"><span class="who">Signed in as <b>{{login}}</b></span>
+<a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg>Search page</a>
+<button type="button" data-logout><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Sign out</button></div>
+</aside>
+<div class="right">
+<header class="top"><a class="brand" href="/admin"><span>techscout<i>.</i></span></a><h1 id="title">Team console</h1>
+<a class="icon-btn phone" href="/" aria-label="Search page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></svg></a>
+<button class="icon-btn phone" type="button" data-logout aria-label="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg></button>
+<button class="icon-btn" id="theme-toggle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg></button></header>
+<main class="content"><div id="main" role="tabpanel" tabindex="-1"></div></main>
+</div></div>
+<div class="sr" id="status" role="status"></div>
 <script nonce="{{nonce}}">
 'use strict';
 const CSRF=document.querySelector('meta[name=csrf]').content;
+const ME=document.querySelector('.who b').textContent;
 // Mark this browser as a team member's, so the main page shows its Team console link here only.
 try{localStorage.setItem('techscout-team','1')}catch(e){}
 const main=document.getElementById('main');
 // Every value from the server, GitHub or a shop page is set as text, never parsed as HTML.
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){
  if(v===null||v===undefined||v===false)continue;if(k==='text')n.textContent=String(v);else if(k==='cls')n.className=v;
- else n.setAttribute(k,v===true?'':String(v));}for(const c of kids.flat()){if(c===null||c===undefined||c===false)continue;
+ else n.setAttribute(k,v===true?'':String(v));}for(const c of kids.flat(4)){if(c===null||c===undefined||c===false)continue;
  n.append(c instanceof Node?c:document.createTextNode(String(c)));}return n;}
 function link(href,text){const safe=/^https:\/\//.test(String(href||''));return safe?el('a',{href,target:'_blank',rel:'noopener noreferrer',text:text||href}):el('span',{text:text||href||''});}
-const unknown=v=>v===null||v===undefined?'unknown':v;
+const absent=v=>v===null||v===undefined;
+const unknown=v=>absent(v)?'unknown':v;
 const yesNo=v=>v===true?'yes':v===false?'no':'unknown';
 // null: the shop is not in the directory (a known answer, not an unknown one)
-function listed(d){if(d===null)return 'no';if(!d||typeof d!=='object')return 'unknown';return d.trial?'on trial':d.enabled===false?'disabled':'live';}
-function when(t){if(!t)return 'unknown';const d=new Date(t);return isNaN(d)?String(t):d.toLocaleString();}
-async function api(path,opts){const r=await fetch(path,Object.assign({credentials:'same-origin',headers:{'Accept':'application/json'}},opts||{}));
- if(r.status===401){location.reload();throw new Error('signed out');}
+function listed(d){if(d===null)return 'no';if(!d||typeof d!=='object')return 'unknown';return d.enabled===false?'disabled':d.trial?'on trial':'live';}
+
+// ---- plain words, amounts and dates ----
+const WORDS={lebanese:'Lebanese shop',currency:'USD or LBP prices',delivery:'Delivery or pickup in Lebanon',products:'Enough products',
+ own_stock:'Sells its own stock',platform:'Platform',robots:'Robots rules',not_duplicate:'Not a duplicate',not_blocked:'Not blocked',
+ not_evaluation:'Not an evaluation shop',offers:'Offers found',no_match:'No match',clarify:'Asked a question',
+ checked_unavailable:'Not available',out_of_scope:'Out of scope',impossible:'Not possible',queued:'Waiting',ok:'OK',
+ read_status:'Read result',by_category:'Products',priced_by_category:'Priced products',
+ incomplete:'Incomplete because',first_read:'First full read',catalog_run:'Catalogue run',checked_at:'Checked'};
+function words(v){if(absent(v)||v==='')return 'unknown';const s=String(v);if(Object.hasOwn(WORDS,s))return WORDS[s];
+ const t=s.replace(/_/g,' ');return t.charAt(0).toUpperCase()+t.slice(1);}
+function grouped(digits){return digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function num(v){return typeof v==='number'&&Number.isInteger(v)?grouped(String(v)):unknown(v);}
+// Amounts are decimal strings and are rounded as strings, so none goes through a float.
+function usd(v){if(absent(v))return 'unknown';const m=/^(-?)(\d+)(?:\.(\d+))?$/.exec(String(v));if(!m)return String(v);
+ const frac=m[3]||'',places=/^0+$/.test(m[2])&&/[1-9]/.test(frac)?4:2,kept=(frac+'0000').slice(0,places);
+ let n=BigInt(m[2]+kept);if(Number(frac[places]||0)>=5)n+=1n;
+ if(n===0n&&/[1-9]/.test(frac))return 'under $0.0001';
+ const s=n.toString().padStart(places+1,'0');return m[1]+'$'+grouped(s.slice(0,-places))+'.'+s.slice(-places);}
+function when(t){if(!t)return 'unknown';const d=new Date(t);if(isNaN(d))return String(t);
+ const o={day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false};
+ if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';
+ return el('time',{datetime:d.toISOString(),title:d.toLocaleString('en-GB',{dateStyle:'full',timeStyle:'long'}),text:d.toLocaleString('en-GB',o)});}
+const dash=()=>[el('span',{'aria-hidden':'true',text:'—'}),el('span',{cls:'sr',text:'not recorded'})];
+const orDash=(v,f)=>absent(v)?dash():(f?f(v):v);
+
+// ---- the server: restarts, ended sessions and other errors ----
+class Trouble extends Error{constructor(kind,text,status){super(text);this.kind=kind;this.status=status||0;}}
+const RESTARTING='The site is restarting. Try again in a minute.';
+async function api(path,opts){let r;
+ try{r=await fetch(path,Object.assign({credentials:'same-origin',headers:{'Accept':'application/json'}},opts||{}));}
+ catch(e){throw new Trouble('restart',RESTARTING);}
+ if(r.status===401)throw new Trouble('signin','Your session has ended. Sign in again. A reason you typed is kept in this tab.');
  let body=null;try{body=await r.json();}catch(e){}
- if(!r.ok)throw new Error(body&&typeof body.detail==='string'?body.detail:('Error '+r.status));return body;}
-function errors(list){return (list||[]).length?el('div',{cls:'note',role:'status'},'Some data could not be read: ',(list||[]).join('; ')):null;}
-function loading(){main.replaceChildren(el('p',{cls:'muted',text:'Loading…'}));}
-function failed(e){main.replaceChildren(el('p',{cls:'error',role:'alert',text:String(e.message||e)}));}
+ const detail=body&&typeof body.detail==='string'?body.detail:null;   // the console's own 502 says what GitHub refused
+ if([502,503,504].includes(r.status)&&!detail)throw new Trouble('restart',RESTARTING);
+ if(!r.ok)throw new Trouble('error',detail||(r.status===422?'Some fields are not valid. Check the shop id and the reason (10 to 500 characters).':'Error '+r.status),r.status);
+ if(body===null)throw new Trouble('restart',RESTARTING);   // the connection failed in the middle of the answer
+ return body;}
+// Only a refusal is certain: after a lost connection or a server error, GitHub may have taken the decision.
+const maybeSent=e=>e.kind==='restart'||(e.status>=500&&!/^GitHub (refused|could not find)/.test(e.message));
+function errors(list){return (list||[]).length?el('div',{cls:'note'},'Some data could not be read: ',(list||[]).join('; ')):null;}
+function trouble(e,retry){const again=el('button',{cls:'btn',type:'button',text:'Try again'});again.addEventListener('click',retry);
+ return el('div',{cls:'panel',role:'alert'},el('p',{cls:e.kind?'':'error',text:String(e.message||e)}),
+  e.kind==='signin'?el('a',{cls:'btn',href:'/admin',text:'Sign in again'}):again);}
+function table(heads,rows,none){if(!rows.length)return el('p',{cls:'empty',text:none});
+ const tr=cells=>el('tr',{},cells.map((c,i)=>{const num=heads[i].startsWith('#'),body=el('div',{},c);
+  return el('td',{cls:(num?'num':'')+(body.textContent===''?' none':''),'data-label':heads[i].replace('#','')},body);}));
+ return el('table',{},el('thead',{},el('tr',{},heads.map(h=>el('th',{scope:'col',cls:h.startsWith('#')?'num':'',text:h.replace('#','')})))),el('tbody',{},rows.map(tr)));}
+
+// ---- drafts: kept in this tab until the decision is sent or the member signs out; the confirmation is never kept ----
+const DRAFT='techscout-draft:';
+const draftKey=(issue,sid)=>DRAFT+ME+':'+issue+':'+sid;
+function readDraft(k){try{const d=JSON.parse(sessionStorage.getItem(k)||'null');return d&&typeof d==='object'?d:{};}catch(e){return {};}}
+function saveDraft(k,d){try{sessionStorage.setItem(k,JSON.stringify(d));}catch(e){}}
+function dropDraft(k){try{sessionStorage.removeItem(k);}catch(e){}}
+function dropDrafts(){try{for(const k of Object.keys(sessionStorage))if(k.startsWith(DRAFT))sessionStorage.removeItem(k);}catch(e){}}
 
 // ---- shops to review ----
 function checkBlock(c){return el('div',{cls:'check'},
- el('div',{cls:'row'},el('span',{cls:'pill '+(c.state==='failed'?'failed':'unclear'),text:c.state}),el('b',{text:c.check})),
- el('p',{text:c.reason||''}),
- evidenceOf(c.evidence));}
+ el('div',{cls:'row'},el('b',{text:words(c.check)}),el('span',{cls:'pill '+(c.state==='failed'?'failed':'unclear'),text:words(c.state)})),
+ el('p',{text:c.reason||''}),evidenceOf(c.evidence));}
 // Quoted checks carry a list of {url, quote}; platform, robots and products carry one object of what was detected
 // or counted; duplicate, blocked and evaluation checks carry none (their reason is the evidence).
 function evidenceOf(ev){
  if(ev===null||ev===undefined)return null;
- if(!Array.isArray(ev))return el('pre',{text:typeof ev==='object'?JSON.stringify(ev,null,1):String(ev)});
- return ev.map(e=>typeof e==='object'&&e?el('div',{},e.url?link(e.url,e.url):null,e.quote?el('blockquote',{text:e.quote}):null,
-   e.quote||e.url?null:el('pre',{text:JSON.stringify(e,null,1)})):el('pre',{text:String(e)}));}
+ if(!Array.isArray(ev))return typeof ev==='object'?facts(ev):el('p',{text:ev});
+ return ev.map(e=>typeof e==='object'&&e?(e.quote||e.url?el('div',{},e.url?link(e.url,e.url):null,e.quote?el('blockquote',{dir:'auto',text:e.quote}):null):facts(e)):el('p',{text:e}));}
+function plain(v,key){if(absent(v))return 'unknown';if(v===true)return 'yes';if(v===false)return 'no';
+ if(typeof v==='number')return num(v);
+ if(Array.isArray(v))return v.length?v.map(x=>el('div',{},plain(x))):'none';
+ if(typeof v==='object'){const e=Object.entries(v);return !e.length?'none':e.every(([,x])=>typeof x==='number')?e.map(([k,x])=>k+' '+num(x)).join(', '):facts(v);}
+ if(/_at$/.test(key||''))return when(v);
+ return link(v,v);}
+function facts(o){return el('dl',{cls:'facts'},Object.entries(o).filter(([k,v])=>!(k==='incomplete'&&absent(v))).map(([k,v])=>[el('dt',{text:words(k)}),el('dd',{},plain(v,k))]));}
+// Decisions being sent or sent from this page, by form. Kept outside the form: Refresh and tab changes rebuild it.
+const sends=new Map(),painters=new Map();
+function approveText(shop){const d=shop&&shop.in_directory;return d&&d.enabled!==false&&d.trial?'Approve: move from trial to live':shop&&d===null?'Approve: add on trial':'Approve';}
 function decisionForm(item,shop){
- const sid=shop?shop.shop_id:'';const open=shop?(shop.checks||[]).map(c=>c.check):[];
- const waivable=open.filter(c=>['lebanese','currency','delivery','products','own_stock'].includes(c));
+ const sid=shop?shop.shop_id:'';const flagged=shop?(shop.checks||[]).map(c=>c.check):[];
+ const waivable=flagged.filter(c=>['lebanese','currency','delivery','products','own_stock'].includes(c));
+ const key=draftKey(item.number,sid),old=readDraft(key);
  const f=el('form',{cls:'decide'});
- const decision=el('select',{name:'decision'},el('option',{value:'approve',text:'Approve: add on trial'}),
+ const decision=el('select',{name:'decision',required:true},el('option',{value:'',text:'Choose a decision'}),
+  el('option',{value:'approve',text:approveText(shop)}),
   el('option',{value:'reject',text:'Reject'}),el('option',{value:'block',text:'Block: never add this shop'}));
- const shopInput=shop?null:el('input',{type:'text',name:'shop_id',required:true,placeholder:'shop id named in the issue',autocomplete:'off'});
- const boxes=waivable.map(c=>el('label',{},el('input',{type:'checkbox',name:'checks',value:c}),' '+c));
- const checksRow=boxes.length?el('div',{},el('div',{text:'Checks to waive (only for approve)'}),el('div',{cls:'checks'},boxes)):null;
- const reason=el('textarea',{name:'reason',rows:3,minlength:10,maxlength:500,required:true,placeholder:'Why: this goes into the shop history and the issue comment'});
- const confirm=el('input',{type:'text',name:'confirm',required:true,autocomplete:'off',spellcheck:'false',
+ const shopInput=shop?null:el('input',{type:'text',name:'shop_id',required:true,maxlength:80,placeholder:'Shop id named in the issue',autocomplete:'off'});
+ const boxes=waivable.map(c=>el('input',{type:'checkbox',name:'checks',value:c}));
+ const checksRow=boxes.length?el('fieldset',{},el('legend',{text:'Checks to waive'}),boxes.map(b=>el('label',{cls:'tick'},b,words(b.value)))):null;
+ const reason=el('textarea',{name:'reason',rows:3,dir:'auto',minlength:10,maxlength:500,required:true,placeholder:'Why: this goes into the shop history and the issue comment'});
+ const confirm=el('input',{type:'text',name:'confirm',required:true,maxlength:80,autocomplete:'off',spellcheck:'false',
   'aria-label':'Type the shop id to confirm'});
  const out=el('div',{role:'status'});const submit=el('button',{cls:'btn',type:'submit',text:'Send decision to GitHub'});
- decision.addEventListener('change',()=>{boxes.forEach(b=>{const i=b.querySelector('input');i.disabled=decision.value!=='approve';if(i.disabled)i.checked=false;});});
- f.append(...[el('label',{},'Decision',decision),shopInput?el('label',{},'Shop id',shopInput):null,checksRow,
-  el('label',{},'Reason',reason),
-  el('label',{},el('span',{},'Type the shop id ',el('code',{text:sid||'(as above)'}),' to confirm'),confirm),
-  el('p',{cls:'muted',text:'GitHub runs the Shop decision workflow as you. It re-checks the shop against the admission contract, records you as the decider and comments on the issue.'}),
+ const sync=()=>{const on=decision.value==='approve';if(checksRow)checksRow.hidden=!on;boxes.forEach(b=>{b.disabled=!on;if(!on)b.checked=false;});};
+ if(['approve','reject','block'].includes(old.decision))decision.value=old.decision;
+ if(typeof old.reason==='string')reason.value=old.reason;
+ if(shopInput&&typeof old.shop==='string')shopInput.value=old.shop;
+ if(Array.isArray(old.checks))boxes.forEach(b=>{b.checked=old.checks.includes(b.value);});
+ sync();
+ const keep=()=>saveDraft(key,{decision:decision.value,reason:reason.value,shop:shopInput?shopInput.value:'',checks:boxes.filter(b=>b.checked).map(b=>b.value)});
+ decision.addEventListener('change',sync);f.addEventListener('input',keep);f.addEventListener('change',keep);
+ f.append(...[el('label',{cls:'f'},'Decision',decision),shopInput?el('label',{cls:'f'},'Shop id',shopInput):null,checksRow,
+  el('label',{cls:'f'},'Reason',reason),
+  el('label',{cls:'f'},el('span',{},'Type the shop id ',el('code',{text:sid||'(as above)'}),' to confirm'),confirm),
+  el('p',{cls:'muted',text:'GitHub runs the Shop decision workflow as you ('+ME+'). It re-checks the shop against the admission contract, records you as the decider and comments on the issue.'}),
   submit,out].filter(Boolean));
- f.addEventListener('submit',async ev=>{ev.preventDefault();submit.disabled=true;out.replaceChildren();
+ f.addEventListener('submit',async ev=>{ev.preventDefault();if((sends.get(key)||{}).lock)return;
   const body={decision:decision.value,issue:item.number,shop_id:shop?sid:shopInput.value.trim(),reason:reason.value,
-   checks:boxes.map(b=>b.querySelector('input')).filter(i=>i.checked).map(i=>i.value),confirm:confirm.value.trim()};
+   checks:boxes.filter(i=>i.checked).map(i=>i.value),confirm:confirm.value.trim()};
+  const tell=(lock,show,sent)=>{sends.set(key,{lock,show,sent});const p=painters.get(key);if(p)p();};
+  tell(true,()=>el('p',{cls:'muted',text:'Sending. Keep this page open.'}));
   try{const r=await api('/admin/api/decisions',{method:'POST',body:JSON.stringify(body),
     headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-Token':CSRF}});
-   out.replaceChildren(el('div',{cls:'done'},'Sent: GitHub is running the decision. ',link(r.runs_url,'Watch the run'),' · ',link(r.issue_url,'Open the issue')));
-   f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
-  }catch(e){out.replaceChildren(el('p',{cls:'error',role:'alert',text:e.message}));submit.disabled=false;}});
+   dropDraft(key);
+   tell(true,()=>el('div',{cls:'done'},'Sent: GitHub is running the decision. ',link(r.runs_url,'Watch the run'),' · ',link(r.issue_url,'Open the issue'),'. To decide again, reload the page.'),true);
+  }catch(e){tell(false,()=>el('div',{cls:'error',role:'alert'},e.message,
+   maybeSent(e)?[' The decision may already have been sent: check ',link(item.url,'the issue'),' before sending it again.']:null,
+   e.kind==='signin'?[' ',el('a',{href:'/admin',text:'Sign in again'})]:null));}});
+ const paint=()=>{const s=sends.get(key)||{};f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=Boolean(s.lock));
+  if(!s.lock)sync();out.replaceChildren(...(s.show?[s.show()]:[]));};
+ painters.set(key,paint);paint();
  return f;}
 function reviewItem(item){
  const card=el('article',{cls:'card'},el('h2',{},link(item.url,'#'+item.number+' '+item.title)),
-  el('p',{cls:'muted',text:'Opened '+when(item.opened_at)+' · updated '+when(item.updated_at)+' · '+unknown(item.comments)+' comments'}));
+  el('p',{cls:'muted'},'Opened ',when(item.opened_at),' · updated ',when(item.updated_at),' · '+unknown(item.comments)+(item.comments===1?' comment':' comments')));
  if(item.kind!=='issue'){card.append(el('p',{cls:'note',text:'This is a pull request; decide on GitHub.'}));return card;}
  if(item.note)card.append(el('p',{cls:'note',text:'No stored evidence record: '+item.note}));
  for(const s of item.shops||[]){
   const failedChecks=(s.checks||[]);
-  card.append(el('section',{},el('h3',{},s.name||s.shop_id,' ',el('code',{text:s.shop_id}),' ',link(s.origin,s.origin)),
-   el('p',{cls:'muted',text:'Checked '+when(s.checked_at)+' · in the directory: '+listed(s.in_directory)+' · pages read: '+(s.pages_read||[]).length}),
-   el('h3',{text:'Why it was flagged'}),failedChecks.length?failedChecks.map(checkBlock):el('p',{text:'No failed or unclear checks.'}),
-   el('p',{},'Passed: ',(s.passed_checks||[]).map(c=>el('span',{cls:'pill ok',text:c})).reduce((a,b)=>a.concat([b,' ']),[])),
-   (s.waivers||[]).length?el('p',{cls:'muted',text:'Earlier waivers: '+s.waivers.map(w=>(w.checks||[]).join(', ')+' by '+w.approved_by).join('; ')}):null,
+  card.append(el('section',{},el('h3',{},s.name||s.shop_id,' ',el('code',{cls:'sub',text:s.shop_id})),
+   el('p',{},link(s.origin,s.origin)),
+   el('p',{cls:'muted'},'Checked ',when(s.checked_at),' · in the directory: '+listed(s.in_directory)),
+   el('h4',{text:'Why it was flagged'}),failedChecks.length?failedChecks.map(checkBlock):el('p',{text:'No failed or unclear checks.'}),
+   el('details',{},el('summary',{text:'Passed checks ('+(s.passed_checks||[]).length+')'}),el('p',{},(s.passed_checks||[]).map(c=>[el('span',{cls:'pill ok',text:words(c)}),' ']))),
+   (s.waivers||[]).length?el('p',{cls:'muted',text:'Earlier waivers: '+s.waivers.map(w=>(w.checks||[]).map(words).join(', ')+' by '+w.approved_by).join('; ')}):null,
    el('details',{},el('summary',{text:'Pages read ('+(s.pages_read||[]).length+')'}),
-    el('ul',{},(s.pages_read||[]).map(p=>el('li',{},link(p.url,p.url),' '+when(p.read_at)))))));
+    el('ul',{},(s.pages_read||[]).map(p=>el('li',{},link(p.url,p.url),' ',when(p.read_at)))))));
   card.append(decisionForm(item,s));}
  const rec=item.recommendation||{};
- card.append(el('details',{},el('summary',{text:'Recommendation by '+(rec.author||'unknown')+' (read the evidence first)'}),el('pre',{text:rec.text||''})));
+ card.append(el('details',{},el('summary',{text:'Recommendation by '+(rec.author||'unknown')+' (read the evidence first)'}),el('pre',{dir:'auto',text:rec.text||''})));
  if(!(item.shops||[]).length)card.append(decisionForm(item,null));
  return card;}
-async function showReview(fresh){loading();try{const r=await api('/admin/api/review'+(fresh?'?fresh=1':''));
- const head=el('div',{cls:'row'},el('p',{cls:'muted',text:'Open shop-review issues, oldest first. Read at '+when(r.generated_at)+'.'}),
-  el('button',{cls:'btn ghost',type:'button',text:'Refresh'}));head.querySelector('button').addEventListener('click',()=>showReview(true));
- const list=r.items===null?[el('p',{cls:'error',text:'The review queue could not be read.'})]:
+async function showReview(put,fresh){const r=await api('/admin/api/review'+(fresh?'?fresh=1':''));
+ const again=el('button',{cls:'btn ghost',type:'button',text:'Refresh'});again.addEventListener('click',()=>openTab('review',true));
+ const head=el('div',{cls:'row head'},el('span',{cls:'muted'},'Oldest first. Read at ',when(r.generated_at),'.'),again);
+ const list=absent(r.items)?[el('p',{cls:'error',text:'The review queue could not be read.'})]:
   (r.items.length?r.items.map(i=>{try{return reviewItem(i);}catch(e){   // one bad item never hides the others
    return el('article',{cls:'card'},el('p',{cls:'error',text:'#'+i.number+' could not be shown ('+e.message+'). Open it on GitHub: '}),link(i.url,i.url));}}):[el('p',{cls:'done',text:'Nothing to review. Every flagged shop has been decided.'})]);
- main.replaceChildren(head,errors(r.errors)||'',...list);}catch(e){failed(e);}}
+ put(head,errors(r.errors)||'',...list);}
 
 // ---- health ----
-function stat(label,value,tone){return el('div',{cls:'stat'},el('span',{cls:'muted',text:label}),el('b',{cls:tone||'',text:unknown(value)}));}
-async function showHealth(){loading();try{const r=await api('/admin/api/health');const s=r.server||{},c=r.catalogue||{};
- const cat=s.catalog||{};
- const server=el('section',{cls:'card'},el('h2',{text:'This server'}),el('div',{cls:'stats'},
-  stat('Running since',when(s.started_at)),stat('Search running now',s.busy?'yes':'no'),
-  stat('Model provider key',s.provider_configured?'set':'missing'),stat('Ledger (budget) setting',s.ledger_configured?'set':'missing'),
-  stat('Catalogue database setting',s.catalog_configured?'set':'missing'),stat('Shop list source',s.shops_source),
-  stat('Latest catalogue',cat.run_id||cat.action||'unknown'),stat('Catalogue check',cat.action||cat.error||'not yet')));
- const shops=c.shops||[];const rows=shops.map(sh=>{const last=(sh.runs||[])[0]||{};const read=last.read||{};const snap=last.snapshot||{};
-  const bad=(sh.alerts||[]).length;return el('tr',{},el('td',{},sh.name||sh.shop_id,el('div',{cls:'muted',text:sh.shop_id})),
-   el('td',{},el('span',{cls:'pill '+(sh.state==='live'?'ok':sh.state==='trial'?'unclear':''),text:sh.state})),
-   el('td',{text:sh.runs===null?'unknown':(last.run_id?when(last.started_at):'no run this week')}),
-   el('td',{text:unknown(read.status)}),el('td',{text:snap.rows===undefined?'unknown':unknown(snap.rows)}),
-   el('td',{},bad?el('span',{cls:'pill failed',text:bad+' alert'+(bad>1?'s':'')}):el('span',{cls:'muted',text:'none'})));});
+function stat(label,value){return el('div',{cls:'stat'},el('span',{cls:'muted',text:label}),el('b',{},unknown(value)));}
+function serverCard(s){const cat=s.catalog||{};
+ return el('section',{cls:'card'},el('h2',{text:'This server'}),el('div',{cls:'stats'},
+  stat('Running since',when(s.started_at)),stat('Search running now',yesNo(s.busy)),
+  stat('Model provider key',s.provider_configured?'set':'missing'),stat('Ledger setting',s.ledger_configured?'set':'missing'),
+  stat('Catalogue setting',s.catalog_configured?'set':'missing'),stat('Shop list source',words(s.shops_source)),
+  stat('Latest catalogue',cat.run_id||'unknown'),stat('Catalogue check',cat.error||(cat.action?words(cat.action):'not yet'))));}
+function shopRow(sh){const last=(sh.runs||[])[0]||{},read=last.read||{},snap=last.snapshot||{};
+ return [[el('b',{text:sh.name||sh.shop_id}),el('div',{cls:'sub',text:sh.shop_id})],
+  el('span',{cls:'pill '+(sh.state==='live'?'ok':sh.state==='trial'?'unclear':''),text:words(sh.state)}),
+  absent(sh.runs)?'unknown':(last.run_id?when(last.started_at):'No run this week'),
+  last.run_id?[words(read.status),read.reason?el('div',{cls:'sub',text:read.reason}):null]:dash(),
+  last.run_id?num(snap.rows):dash(),
+  absent(sh.alerts)?'unknown':sh.alerts.map(a=>el('div',{},el('span',{cls:'pill failed',text:words(a.check)+': '+words(a.value)}),' ',a.url?link(a.url,'Open'):null))];}
+// Alerts first, then shops whose last read was not OK; the rest keep the directory's order.
+function rank(sh){const read=(((sh.runs||[])[0]||{}).read||{}).status;return (sh.alerts||[]).length?0:absent(sh.alerts)||(read&&read!=='ok')?1:2;}
+async function showHealth(put){
+ const card=serverCard(await api('/admin/api/server'));
+ put(card,el('section',{cls:'card'},el('h2',{text:'Shops, last 7 days'}),el('p',{cls:'empty',text:'Reading the catalogue. This can take some seconds.'})));
+ let c;try{c=(await api('/admin/api/health')).catalogue||{};}
+ catch(e){if(e.kind==='signin')throw e;put(card,el('section',{cls:'card'},el('h2',{text:'Shops, last 7 days'}),trouble(e,()=>openTab('health'))));return;}
  const lock=c.evaluation_lock;
- const cards=[server,el('section',{cls:'card'},el('h2',{text:'Catalogue: shops in the last 7 days'}),
-  el('p',{cls:'muted',text:'Evaluation lock: '+(lock===null||lock===undefined?'unknown':lock.active?('active (issue #'+lock.issue+')'):'none')+
-   ' · catalogue runs this week: '+(c.runs===null||c.runs===undefined?'unknown':c.runs.length)}),
-  errors(c.errors)||'',el('div',{cls:'scroll'},el('table',{},el('thead',{},el('tr',{},['Shop','State','Last read','Read result','Rows','Alerts'].map(h=>el('th',{text:h})))),el('tbody',{},rows))))];
- const other=c.other_alerts||[];if(other.length)cards.push(el('section',{cls:'card'},el('h2',{text:'Whole-run alerts'}),
-  el('ul',{},other.map(a=>el('li',{},a.check+': '+unknown(a.value)+' ',link(a.url,'(alert)'))))));
- main.replaceChildren(...cards);}catch(e){failed(e);}}
+ const shops=absent(c.shops)?null:[...c.shops].sort((a,b)=>rank(a)-rank(b));
+ const cards=[card,el('section',{cls:'card'},el('h2',{text:'Shops, last 7 days'}),
+  el('p',{cls:'muted',text:'Evaluation lock: '+(absent(lock)?'unknown':lock.active?('active (issue #'+lock.issue+')'):'none')+
+   ' · catalogue runs: '+(absent(c.runs)?'unknown':c.runs.length)}),
+  errors(c.errors)||'',shops?table(['Shop','State','Last read','Result','#Rows','Alerts'],shops.map(shopRow),'No shops in the directory.'):el('p',{cls:'empty',text:'The shops could not be read.'}))];
+ const other=c.other_alerts||[];if(absent(c.other_alerts))cards[1].insertBefore(el('p',{cls:'muted',text:'Whole-run alerts: unknown'}),cards[1].children[2]);
+ if(other.length)cards.splice(1,0,el('section',{cls:'card'},el('h2',{text:'Other alerts'}),
+  el('ul',{},other.map(a=>el('li',{},(a.shop_id?a.shop_id+' · ':'')+words(a.check)+': '+words(a.value)+' ',link(a.url,'Open'))))));
+ put(...cards);}
 
 // ---- recent searches ----
-function tone(x){if(x.error||x.state==='error'||['error','no_match','failed'].includes(x.outcome))return 'failed';
- if(['offers','ok','done'].includes(x.outcome))return 'ok';return x.outcome==='clarify'?'unclear':'';}
-async function showSearches(){loading();try{const r=await api('/admin/api/searches');
- if(r.runs===null){main.replaceChildren(errors(r.errors));return;}
- const rows=r.runs.map(x=>el('tr',{},el('td',{text:when(x.when)}),el('td',{text:x.request}),el('td',{text:x.design||''}),
-  el('td',{},el('span',{cls:'pill '+tone(x),text:x.error?'error':(x.outcome||x.state||'unknown')})),
-  el('td',{text:x.seconds===null||x.seconds===undefined?'unknown':Math.round(x.seconds)+' s'}),
-  el('td',{text:unknown(x.model_calls)+(x.failed_model_calls?' ('+x.failed_model_calls+' failed)':'')}),
-  el('td',{text:unknown(x.offers)}),el('td',{text:yesNo(x.fallback)}),
-  el('td',{},x.error?el('div',{cls:'error',text:x.error}):null,(x.warnings||[]).map(w=>el('div',{cls:'muted',text:w})))));
- main.replaceChildren(el('section',{cls:'card'},el('h2',{text:'Recent buyer searches'}),
-  el('p',{cls:'muted',text:'Newest first: searches running on this server and saved runs. Use it to see where the agent fails.'}),
-  errors(r.errors)||'',el('div',{cls:'scroll'},el('table',{},el('thead',{},el('tr',{},['When','Request','Design','Result','Time','Model calls','Offers','Fallback','Errors and warnings'].map(h=>el('th',{text:h})))),el('tbody',{},rows)))));
-}catch(e){failed(e);}}
+function broke(x){return Boolean(x.error)||x.state==='error'||['error','failed'].includes(x.outcome);}
+function tone(x){return broke(x)?'failed':['offers','ok','done'].includes(x.outcome)?'ok':x.outcome==='clarify'?'unclear':'';}
+async function showSearches(put){const r=await api('/admin/api/searches');
+ if(absent(r.runs)){put(errors(r.errors)||'',el('p',{cls:'empty',text:'The searches could not be read.'}));return;}
+ put(el('section',{cls:'card'},errors(r.errors)||'',
+  table(['When','Request','Result','#Time','#Model calls','#Offers','Notes'],r.runs.map(x=>[when(x.when),el('div',{dir:'auto',text:x.request}),
+   el('span',{cls:'pill '+tone(x),text:broke(x)?'Error':words(x.outcome||x.state)}),
+   orDash(x.seconds,s=>Math.round(s)+' s'),orDash(x.model_calls,n=>num(n)+(x.failed_model_calls?' ('+x.failed_model_calls+' failed)':'')),orDash(x.offers,num),
+   [x.error?el('div',{cls:'error',text:x.error}):null,x.fallback?el('div',{cls:'sub',text:'Fallback answer used'}):null,
+    (x.warnings||[]).map(w=>el('div',{cls:'sub',text:w}))]]),'No searches yet.')));}
 
 // ---- spend ----
-async function showSpend(){loading();try{const r=await api('/admin/api/spend');const c=r.campaign;
- const cards=[el('section',{cls:'card'},el('h2',{text:'Campaign budget'}),errors(r.errors)||'',c?el('div',{cls:'stats'},
-  stat('Budget (USD)',c.budget_usd),stat('Spent (USD)',c.charged_usd),stat('Left (USD)',c.left_usd),stat('Paid model calls',c.paid_calls),
-  stat('Page reads',c.fetches),stat('Blocked',yesNo(c.blocked))):el('p',{cls:'muted',text:'Unknown: the ledger could not be read.'}),
-  r.dashboards?el('p',{},Object.values(r.dashboards).map(d=>[link(d.url,d.name),' ']).flat()):null)];
- if(r.budgets)cards.push(el('section',{cls:'card'},el('h2',{text:'Budget scopes'}),el('div',{cls:'scroll'},el('table',{},
-  el('thead',{},el('tr',{},['Scope','USD used','USD limit','Page reads','Read limit'].map(h=>el('th',{text:h})))),
-  el('tbody',{},r.budgets.map(b=>el('tr',{},el('td',{text:b.scope}),el('td',{text:unknown((b.used||{}).usd)}),
-   el('td',{text:(b.limits||{}).usd===undefined?'—':unknown(b.limits.usd)}),el('td',{text:unknown((b.used||{}).fetches)}),
-   el('td',{text:(b.limits||{}).fetches===undefined?'—':unknown(b.limits.fetches)}))))))));
- if(r.scout_runs)cards.push(el('section',{cls:'card'},el('h2',{text:'Scout runs this week'}),el('div',{cls:'scroll'},el('table',{},
-  el('thead',{},el('tr',{},['Run','Started','Model calls','Charged USD','Unsettled USD'].map(h=>el('th',{text:h})))),
-  el('tbody',{},r.scout_runs.map(s=>el('tr',{},el('td',{text:s.run_id}),el('td',{text:when(s.started_at)}),el('td',{text:unknown(s.model_calls)}),
-   el('td',{text:unknown(s.charged_usd)}),el('td',{text:unknown(s.unsettled_usd)}))))))));
- main.replaceChildren(...cards);}catch(e){failed(e);}}
+function bar(used,limit){const u=Number(used),l=Number(limit);return absent(used)||absent(limit)||!(l>0)||isNaN(u)?null:el('progress',{max:l,value:Math.min(u,l),'aria-label':'Budget used'});}
+async function showSpend(put){const r=await api('/admin/api/spend');const c=r.campaign;
+ const cards=[el('section',{cls:'card'},el('h2',{text:'Campaign budget'}),errors(r.errors)||'',c?[
+  el('div',{},el('span',{cls:'big',text:usd(c.charged_usd)}),el('span',{cls:'muted',text:' spent of '+usd(c.budget_usd)+', '+usd(c.left_usd)+' left'})),
+  bar(c.charged_usd,c.budget_usd),
+  el('div',{cls:'stats'},stat('Paid model calls',num(c.paid_calls)),stat('Page reads',num(c.fetches)),stat('Blocked',yesNo(c.blocked)))]:
+  el('p',{cls:'empty',text:'The ledger could not be read, so the spend is unknown.'}),
+  r.dashboards?el('p',{cls:'row'},Object.values(r.dashboards).map(d=>link(d.url,String(d.name).split(':')[0]))):null)];
+ if(r.scout_runs)cards.push(el('section',{cls:'card'},el('h2',{text:'Scout runs this week'}),
+  table(['Started','Run','#Model calls','#Charged','#Not settled'],r.scout_runs.map(s=>[when(s.started_at),el('span',{cls:'sub',text:s.run_id}),num(s.model_calls),usd(s.charged_usd),usd(s.unsettled_usd)]),'No scout runs this week.')));
+ if(r.budgets){const rest=r.budgets.filter(b=>b.scope!=='project');
+  const cell=(b,k,f)=>absent(b.limits)?'unknown':b.limits[k]===undefined?'no limit':f(b.limits[k]);
+  cards.push(el('section',{cls:'card'},el('details',{},el('summary',{text:'Other budgets ('+rest.length+')'}),
+   table(['Budget','#Used','#Limit','#Page reads','#Read limit'],rest.map(b=>[b.scope,usd((b.used||{}).usd),cell(b,'usd',usd),num((b.used||{}).fetches),cell(b,'fetches',num)]),'No other budgets.'))));}
+ put(...cards);}
 
 // ---- shop history ----
-async function showHistory(){loading();try{const r=await api('/admin/api/history');const cards=[];
+function who(a){const s=String(a||'unknown');if(s.startsWith('github:'))return s.slice(7);
+ if(s.startsWith('workflow:')){const [name,run]=s.slice(9).split('#');return [name,run?el('div',{cls:'sub',text:'run '+run}):null];}return s;}
+function change(e){const main=e.to_status&&e.to_status!==e.from_status?words(e.from_status||'new')+' → '+words(e.to_status):words(e.kind);
+ return [main,e.changes.length?el('div',{cls:'sub',text:'Changed: '+e.changes.map(c=>c.replace(/_/g,' ')).join(', ')}):null];}
+async function showHistory(put){const r=await api('/admin/api/history');const cards=[];
  if((r.console_decisions||[]).length)cards.push(el('section',{cls:'card'},el('h2',{text:'Decisions sent from this console'}),
-  el('ul',{},r.console_decisions.map(d=>el('li',{},when(d.at)+' · '+d.login+' · '+d.decision+' '+d.shop_id+' (#'+d.issue+')'+(d.checks.length?' waiving '+d.checks.join(', '):'')+': '+d.reason)))));
+  el('ul',{},r.console_decisions.map(d=>el('li',{},when(d.at),' · '+d.login+' · '+d.decision+' '+d.shop_id+' (#'+d.issue+')'+(d.checks.length?' waiving '+d.checks.map(words).join(', '):'')+': '+d.reason)))));
  cards.push(el('section',{cls:'card'},el('h2',{text:'Discovery rounds'}),errors(r.errors)||'',
-  r.discovery===null?el('p',{cls:'muted',text:'Unknown: the shop history could not be read.'}):
-  r.discovery.length?el('ul',{},r.discovery.map(d=>el('li',{},when(d.last_at)+' · run '+(d.run_id||'?')+': '+Object.entries(d.to_status).map(([k,v])=>v+' '+k).join(', ')))):
-  el('p',{cls:'muted',text:'No discovery round in the latest history.'})));
- if(r.events)cards.push(el('section',{cls:'card'},el('h2',{text:'Every shop change, newest first'}),el('div',{cls:'scroll'},el('table',{},
-  el('thead',{},el('tr',{},['When','Shop','Change','Who','Why'].map(h=>el('th',{text:h})))),
-  el('tbody',{},r.events.map(e=>el('tr',{},el('td',{text:when(e.at)}),el('td',{text:e.shop_id||'(host)'}),
-   el('td',{text:e.kind+(e.to_status?': '+(e.from_status||'new')+' → '+e.to_status:'')+(e.changes.length?' ('+e.changes.join(', ')+')':'')}),
-   el('td',{text:e.actor}),el('td',{},e.reason,e.evidence_ref&&/^https:\/\//.test(e.evidence_ref)?[' ',link(e.evidence_ref,'(evidence)')]:''))))))));
- main.replaceChildren(...cards);}catch(e){failed(e);}}
+  absent(r.discovery)?el('p',{cls:'empty',text:'The shop history could not be read.'}):
+  r.discovery.length?el('ul',{},r.discovery.map(d=>el('li',{},when(d.last_at),' · run '+(d.run_id||'unknown')+': '+Object.entries(d.to_status).map(([k,v])=>v+' '+k).join(', ')))):
+  el('p',{cls:'empty',text:'No discovery round in the latest history.'})));
+ if(r.events)cards.push(el('section',{cls:'card'},el('h2',{text:'Every shop change, newest first'}),
+  table(['When','Shop','Change','Who','Why'],r.events.map(e=>[when(e.at),e.shop_id||'(host)',change(e),who(e.actor),
+   [e.reason,e.evidence_ref&&/^https:\/\//.test(e.evidence_ref)?[' ',link(e.evidence_ref,'Evidence')]:null]]),'No shop changes yet.')));
+ put(...cards);}
 
-const VIEWS={review:()=>showReview(false),health:showHealth,searches:showSearches,spend:showSpend,history:showHistory};
-document.querySelectorAll('nav [data-tab]').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('nav [data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));VIEWS[b.dataset.tab]();}));
-document.getElementById('logout').addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST',
- headers:{'X-CSRF-Token':CSRF,'Accept':'application/json'}});}catch(e){}location.replace('/admin');});
-showReview(false);
+// ---- tabs: each opening has a number, and an answer for an older opening is dropped ----
+const VIEWS={review:showReview,health:showHealth,searches:showSearches,spend:showSpend,history:showHistory};
+const tabs=[...document.querySelectorAll('[data-tab]')];let opening=0;
+async function openTab(name,fresh){const mine=++opening,current=()=>mine===opening;
+ for(const b of tabs){const on=b.dataset.tab===name;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;
+  if(on){document.getElementById('title').textContent=(b.querySelector('.long')||b).textContent.trim();main.setAttribute('aria-labelledby',b.id);}}
+ try{sessionStorage.setItem('techscout-console-tab',name);}catch(e){}
+ document.querySelector('.content').scrollTop=0;scrollTo(0,0);
+ const within=main.contains(document.activeElement);
+ main.setAttribute('aria-busy','true');document.getElementById('status').textContent='';main.replaceChildren(el('p',{cls:'empty',text:'Loading…'}));if(within)main.focus();
+ const put=(...kids)=>{if(current())main.replaceChildren(...kids);};
+ let failed=false;
+ try{await VIEWS[name](put,fresh);}catch(e){failed=true;put(trouble(e,()=>openTab(name,fresh)));}
+ if(current()){main.removeAttribute('aria-busy');document.getElementById('status').textContent=document.getElementById('title').textContent+(failed?' could not be loaded':' loaded');}}
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>openTab(b.dataset.tab));
+ b.addEventListener('keydown',ev=>{const n={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[ev.key];
+  if(n===undefined)return;ev.preventDefault();const to=tabs[(n+tabs.length)%tabs.length];to.focus();openTab(to.dataset.tab);});});
+document.querySelectorAll('[data-logout]').forEach(b=>b.addEventListener('click',async()=>{
+ if([...sends.values()].some(s=>s.lock&&!s.sent)){document.getElementById('status').textContent='A decision is being sent.';return;}
+ b.disabled=true;
+ try{await api('/admin/logout',{method:'POST',headers:{'X-CSRF-Token':CSRF,'Accept':'application/json'}});}
+ catch(e){b.disabled=false;if(e.kind!=='signin'){++opening;main.removeAttribute('aria-busy');
+  if(e.status===403)main.replaceChildren(el('div',{cls:'panel',role:'alert'},el('p',{text:'You are still signed in. This page is out of date.'}),el('a',{cls:'btn',href:'/admin',text:'Reload'})));
+  else main.replaceChildren(trouble(new Trouble(e.kind,'You may still be signed in. '+e.message),()=>b.click()));return;}}
+ dropDrafts();location.replace('/admin');}));
+
+// ---- theme: the scout page's choice, shared ----
+const dark=matchMedia('(prefers-color-scheme:dark)'),root=document.documentElement,themeBtn=document.getElementById('theme-toggle');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':dark.matches;
+function themeName(){const t='Switch to '+(isDark()?'light':'dark')+' mode';themeBtn.setAttribute('aria-label',t);themeBtn.title=t;}
+themeBtn.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('techscout-theme',root.dataset.theme);}catch(e){}themeName();});
+dark.addEventListener('change',themeName);themeName();
+
+let first='review';try{const t=sessionStorage.getItem('techscout-console-tab');if(Object.hasOwn(VIEWS,t))first=t;}catch(e){}
+openTab(first);
 </script></body></html>"""

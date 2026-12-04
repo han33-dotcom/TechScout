@@ -128,6 +128,26 @@ CONDITION_DENIAL = re.compile(r"(\bnot\b|\bno\b|\bnever\b|\bnon\b|\bwithout\b|n'
                               re.IGNORECASE)
 
 
+ASKS_NEW = re.compile(NEW.pattern + r'|\bjdide?\b', re.IGNORECASE)
+
+
+def stated_new_first(offers: list, request: dict) -> list:
+    """The same offers, with the picks whose page says "new" ahead of the picks whose page does not say, for a buyer
+    whose own words ask for new (#665: "new laptop ..." showed a cheaper laptop of unstated condition as card 1, above
+    the one marked new that the reply recommended). Only the order among the directory shops' "best" offers changes,
+    and only by that one fact: which offers are picks, and every other offer's place, stay as the checker and
+    ``picks.limit_picks`` left them, and within each group the price order stays. Nothing changes when the buyer
+    accepts used items, or did not say "new" (the list of a later conversation turn holds no such word)."""
+    terms = buyer_terms(request)
+    if terms.used_ok or not ASKS_NEW.search(terms.text or ''):
+        return offers
+
+    def pick(o) -> bool:
+        return o.tier == 'best' and not o.outside_directory
+    ordered = iter(sorted((o for o in offers if pick(o)), key=lambda o: o.condition != 'new'))   # stable
+    return [next(ordered) if pick(o) else o for o in offers]
+
+
 def condition_word(marker: str) -> str:
     """The card condition a not-new marker states: open box, refurbished (also "renewed"), else used."""
     m = marker.lower()
@@ -460,6 +480,38 @@ def hard_budget(text: str) -> Decimal | None:
     return min(found)[1] if found else None
 
 
+# The whole phrases that restate a price ceiling or an approximate budget, "#" being the amount ("Listed price up to
+# $1400 USD", "Under $100", "السعر المعروض ما يتخطّى ٢٠٠ دولار"). An allow-list: any other wording (a floor, a negated
+# ceiling, a VAT or delivery amount, a second condition) is not a price limit and is checked as before.
+_PRICE_CEILING = re.compile(
+    r"(?:(?:the|listed|current|hard|stated|maximum|max|buyer's|price|cost|budget|is|of|must|should|be|:)\s+)*"
+    r"(?:(?:under|below|up to|at most|no more than|not more than|less than|within|not over|not exceeding|"
+    r"does not exceed|max(?:imum)?(?: of)?|around|about|approximately|roughly)\s*#(?:\s+max(?:imum)?)?"
+    r"|#\s*(?:max(?:imum)?|or less|at most))"
+    r"|(?:hard |stated )?(?:maximum|max|budget|price limit)(?: (?:listed )?price)?(?: of| is|:)?\s*#"
+    r"|(?:(?:el|l|se3er|se3ro|budget)\s+)*(?:ta7t|a2al men|7awal[ei]|(?:ma|mesh|mish) aktar men)\s*#"
+    r"|(?:(?:السعر|سعر|سعره|المعروض|المعلن|ميزانية|الميزانية)\s+)*"
+    r"(?:(?:ما|لا|أن لا)\s+(?:يتخطى|بيتخطى|يتجاوز|بيتجاوز)|(?:ما|لا|أن لا)\s+يزيد\s+عن|تحت|(?:أقل|اقل)\s+من|لحد|لغاية|"
+    r"ضمن|حوالي|حوالى|(?:ما|لا|مش)\s+(?:أكثر|اكثر|أكتر|اكتر)\s+من)\s*#", re.IGNORECASE)
+_BEFORE_TAX = re.compile(r'[,\s]*\b(?:before|excluding)\s+(?:vat|delivery)(?:\s*(?:and|&|,)\s*(?:vat|delivery))*\s*$|'
+                         r'[،,\s]*قبل\s+(?:الضريبة|التوصيل)(?:\s+و(?:الضريبة|التوصيل))*\s*$', re.IGNORECASE)
+_ARABIC_MARKS = re.compile('[\u064b-\u0652\u0640]')
+
+
+def price_limit(requirement: str) -> Decimal | None:
+    """The USD amount of a requirement that is nothing but a price ceiling or an approximate budget, else None. Code
+    compares prices with the buyer's maximum itself, so such a requirement needs no quote from the page (#665)."""
+    text = _ARABIC_DOLLAR.sub('USD', _ARABIC_MARKS.sub('', requirement or '').translate(_EASTERN_DIGITS))
+    text = _BEFORE_TAX.sub('', text).strip().rstrip('.')
+    amounts = [a for a in currency_amounts(text) if a[1] == 'USD']
+    if len(amounts) != 1:
+        return None
+    amount, _, start, end = amounts[0]
+    tail = re.sub(r'^\s*(?:USD|\$)', '', text[end:], flags=re.IGNORECASE)   # "$1400 USD"
+    shape = ' '.join((text[:start] + '#' + tail).split())
+    return amount if _PRICE_CEILING.fullmatch(shape) else None
+
+
 def identity_conflicts(request_text: str, offer_text: str, kind: str, description: str = '') -> list[str]:
     """Reasons an 'exact' claim cannot stand. Only applied to exact-model requests.
 
@@ -588,6 +640,8 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
     mode = request.get('mode') or 'delivery'
     # In a conversation the brief's maximum is the only one: a model-suggested budget never sets it (#582).
     budget = terms.max_usd if terms.from_brief else (terms.max_usd or dec(final.budget_max_usd))
+    figures = _ARABIC_DOLLAR.sub('USD', (request_text or '').translate(_EASTERN_DIGITS))
+    buyer_figures = {a[0] for a in currency_amounts(figures) if a[1] == 'USD'}   # "around $150" is not a maximum
     out: list[CheckedOffer] = []
     seen = set()
     for claim in final.offers:
@@ -702,21 +756,36 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             if status == 'met' and not implied and not (r.quote and contains_quote(quoted_in, r.quote) and bound):
                 status = 'unknown'
             deadline = bool(DEADLINE.search(r.requirement))
-            if deadline and status == 'met':
+            if deadline and status == 'met' and price_limit(r.requirement) is None:
                 status = 'unknown'  # a published delivery estimate is not a guaranteed date
             covered = not deadline and re.search(
                 r'\b(new|condition|deliver\w*|shipping|stock|available|price|vat|pick ?up|branch)\b',
                 r.requirement, re.IGNORECASE)
+            # A requirement that only restates the buyer's price limit is decided by code from the checked price,
+            # never by a quote (#665: "not confirmed: Up to $1400" was shown under a price of $1299).
+            limit = price_limit(r.requirement)
+            if limit is not None and (limit == budget or limit in buyer_figures):
+                usd_price = price if currency and currency.upper() == 'USD' else None
+                if limit == budget and usd_price is not None:
+                    quoted = status == 'met'
+                    status = 'met' if usd_price <= budget else 'unmet'   # code's comparison, whatever the model said
+                    if status == 'met' and not quoted:
+                        covered, implied = True, True
+                elif status == 'unknown':
+                    covered = True   # an approximate budget, or a price not in USD, which has its own gap
+                if status == 'met' and not implied and not (r.quote and contains_quote(quoted_in, r.quote) and bound):
+                    covered, implied = True, True
+                deadline = False
             if deadline and status == 'unknown':
                 gaps.append(f'not guaranteed: {r.requirement} (delivery estimates are not guarantees)')
             elif status == 'unknown' and not covered:
                 # condition, delivery, stock, price and VAT already have their own gap wording
                 gaps.append(f'not confirmed: {r.requirement}')
-            if status == 'unmet':
+            if status == 'unmet' and not (limit is not None and limit == budget):   # over the maximum: the budget check below says it
                 unmet.append(r.requirement)
             reqs.append(dict(requirement=r.requirement, status=status,
-                             quote=('implied: this model is only sold with 5G' if implied else r.quote)
-                             if status == 'met' else None,
+                             quote=None if status != 'met' or limit is not None and implied and covered
+                             else 'implied: this model is only sold with 5G' if implied else r.quote,
                              obs=None if implied else (src.obs_id if status == 'met' else None),
                              covered_elsewhere=bool(covered)))
         identity_gaps = [r['requirement'] for r in reqs if r['status'] == 'unknown'

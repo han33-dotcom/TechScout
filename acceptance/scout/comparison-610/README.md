@@ -293,3 +293,19 @@ grading. Items and SHA-256 are unchanged.
 - **The metered stop rises from $50 to $80** (Scout, the control and the graders). The control's one paid check cost $0.18 a
   message, about double the earlier guess; the likely total is about $51 (high $80; estimates only). Nothing is cut and the
   drop order is unchanged. This approves no paid run.
+
+## Amendment 6, before any Scout or control run
+
+3 Dec 2026, 23:50 UTC, approved by Hasan, after the ChatGPT and Claude replies, before any Scout or control run and before any
+grading (as recorded on #613). Items, SHA-256, arms, pass rules and the drop order are unchanged.
+
+- **Hasan does the hand grading, not Mohammad.** The sample (section 7) and the rules are the same: 52 of 260, plus every
+  item marked as having a wrong claim, without knowing who wrote what. Hasan is on the team that built Scout, checked the
+  14 Arabic and Arabizi items before the runs and keeps the sealed file, so his grades are blind to the arm but not
+  independent of the project. The report says so. Any part not graded is reported as not done.
+- **The ChatGPT and Claude replies of 2-3 Dec (23:05 to 02:01 UTC) stand and are not run again;** there is not enough usage
+  left on the ChatGPT plan. Scout and the control run later. The report gives each arm's times and the gap in hours beside
+  the results and makes no claim that needs the same moment, such as a cheaper price.
+- **Scout changed after those replies were collected** (#665 to `437c4ba`). The report says so. The changes came from made-up
+  development requests. Overlap between those requests and the sealed items was not checked.
+- **Scout's version is `437c4ba`.** Only minimal page changes may follow, never Scout, its checks or its prompts.

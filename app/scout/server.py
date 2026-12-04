@@ -34,7 +34,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provider
+from app.scout.__main__ import RUNS, data_allowance, ledger_budget, make_provider, open_buyer_job, shared_ledger
 from app.scout.agent import RunConfig, ScoutAgent, append_messages
 from app.scout.catalog import ShopSearch
 from app.scout.conversation_api import switched_on
@@ -143,12 +143,34 @@ VAGUE_ANSWER = ('Answer in words that make sense on their own: the new search re
                 'this answer, not the question. For example "Used is fine, up to $40" or "Only new, in black".')
 
 
+CGROUP = Path('/sys/fs/cgroup')
+# The container's own memory counters: (now, peak since it started, cap), cgroup v2 then v1.
+MEMORY_FILES = (('memory.current', 'memory.peak', 'memory.max'),
+                ('memory/memory.usage_in_bytes', 'memory/memory.max_usage_in_bytes', 'memory/memory.limit_in_bytes'))
+
+
+def memory_status(root: Path = CGROUP) -> dict | None:
+    """The page's memory in MB as its container counts it: now, the highest since the container started, and the
+    cap (#593 task 6.3: the hosted page runs under a 1.5 GB cap, and its memory during a search could only be read
+    on the server with AWS access). None where there are no such counters (a laptop); a value that cannot be read,
+    or a cap of "max", is None."""
+    def read(name: str) -> int | None:
+        try:
+            value = int((root / name).read_text(encoding='ascii').strip())
+        except (OSError, ValueError):
+            return None
+        return round(value / 2**20) if 0 <= value < 2**50 else None   # no cap is a huge number on cgroup v1
+    for now, peak, cap in MEMORY_FILES:
+        if (root / now).is_file():
+            return dict(now_mb=read(now), peak_mb=read(peak), limit_mb=read(cap))
+    return None
+
+
 def team_budget(run_id: str):
     """Design C's ledger budget, as eval/run_scout.py gives it: the buyer job with 30 s reservations, so a
     call that waited for the ledger can still settle."""
-    from app.accounting import Ledger
     from app.model_provider import JobBudget
-    job = Ledger.configured().open_job(run_id, 'buyer')
+    job = open_buyer_job(shared_ledger(), run_id)   # the process's one ledger pool, as ``ledger_budget`` (#665)
     return JobBudget(job, seconds=30), job
 
 
@@ -415,6 +437,12 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
             raise HTTPException(404, 'unknown saved run')
         return json.loads(rows[index]['path'].read_text(encoding='utf-8'))
 
+    @app.get('/api/health')
+    def health():
+        """The page's memory as its container counts it (``memory_status``), behind the page's passcode like every
+        other route: the figure of task 6.3 (#593, #609) without AWS access. Nothing else, and no setting's value."""
+        return dict(memory=memory_status())
+
     @app.get('/api/offers')
     def recent_offers():
         """Checked offers from finished searches, newest reading first, for the page's Offers list.
@@ -468,7 +496,7 @@ def create_app(*, provider=None, providers=None, budget_factory=ledger_budget, t
                         provider_configured=bool(os.environ.get('OPENROUTER_API_KEY', '').strip()),
                         ledger_configured=bool(os.environ.get('TECHSCOUT_ACCOUNTING_URL', '').strip()),
                         catalog_configured=bool(os.environ.get(CATALOG_URL_ENV, '').strip()),
-                        shops_source=shop_dir.source(),
+                        shops_source=shop_dir.source(), memory=memory_status(),
                         catalog={k: catalog[k] for k in ('action', 'run_id', 'pinned', 'reason', 'error',
                                                          'directory_error') if k in catalog})
 

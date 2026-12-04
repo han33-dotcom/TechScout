@@ -389,23 +389,32 @@ def catalogue_fields(report) -> dict:
                 older_catalogue={k: v for k, v in no_fresh.items() if sources.get(k) == 'index' and v == 'stale'})
 
 
-def catalogue_note(searches: list[dict], shops: dict, lang: str = 'en') -> str:
-    """The buyer-facing line naming shops searched without a fresh catalogue in this run ('' if none)."""
-    from app.scout.language import t
-
+def catalogue_shops(searches: list[dict], shops: dict) -> dict:
+    """The names of the shops this run searched without a fresh catalogue: ``live`` (asked on the shop's own site)
+    and ``older`` (searched in an older catalogue file), each as one text ('' when none), at most six names."""
     def names(key):
         ids = list(dict.fromkeys(i for s in searches for i in (s.get(key) or {})))
         shown = [getattr(shops.get(i), 'name', i) for i in ids[:6]]
         return ', '.join(shown) + (f' (+{len(ids) - 6})' if len(ids) > 6 else '') if ids else ''
-    lines = []
-    live, older = names('searched_live'), names('older_catalogue')
+    return dict(live=names('searched_live'), older=names('older_catalogue'))
+
+
+def catalogue_lines(searches: list[dict], shops: dict, lang: str = 'en') -> dict:
+    """The buyer-facing lines of ``catalogue_note``, apart (#665, for the chat): ``live`` (the shops were asked on
+    their own sites instead: nothing is missing) and ``older`` (searched in an older catalogue file: newer items may
+    be missing). Only the lines that apply are present."""
+    from app.scout.language import t
+    named = catalogue_shops(searches, shops)
+    live, older = named['live'], named['older']
     if (live or older) and not any(s.get('catalogue_shops') for s in searches):
-        return t('no_catalogue', lang)   # no shop had a fresh catalogue: one line, not the whole directory
-    if live:
-        lines.append(t('searched_live', lang, shops=live))
-    if older:
-        lines.append(t('older_catalogue', lang, shops=older))
-    return '\n'.join(lines)
+        return dict(live=t('no_catalogue', lang))   # no shop had a fresh catalogue: one line, not the whole directory
+    return {k: v for k, v in (('live', t('searched_live', lang, shops=live) if live else ''),
+                              ('older', t('older_catalogue', lang, shops=older) if older else '')) if v}
+
+
+def catalogue_note(searches: list[dict], shops: dict, lang: str = 'en') -> str:
+    """The buyer-facing line naming shops searched without a fresh catalogue in this run ('' if none)."""
+    return '\n'.join(catalogue_lines(searches, shops, lang).values())
 
 
 def with_catalogue_note(message: str, searches: list[dict], shops: dict, lang: str = 'en') -> str:

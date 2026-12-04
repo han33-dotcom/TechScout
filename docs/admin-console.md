@@ -28,24 +28,33 @@ are in the [threat model](threat-model.md).
 | Tab | Contents | Source |
 | --- | --- | --- |
 | Shops to review | Each open `shop-review` issue: per shop, the failed and unclear admission checks with the quoted page text and its URL, the checks that passed, earlier waivers and the pages read. The issue's own recommendation comes after the evidence, folded, so a reviewer reads the evidence first. A decision form follows (below). | `overview.review_queue`, read with the member's GitHub token |
-| Health | This server: when it started, whether a search is running, whether the model key, ledger and catalogue settings are present (never their values), the last catalogue check. Per shop: state, last read and its result, rows, open alerts from #318. Whole-run alerts and the evaluation lock. | `server.py` state, `overview.catalogue_view` |
-| Recent searches | Newest first, the searches on this server and the saved runs. Each row shows the request, result, time, model calls (and how many failed), offers, whether the fallback answer was used, and the errors and warnings. | the server's runs and `var/scout-runs` |
-| Spend | The USD 500 campaign: spent, left, paid calls, page reads, every budget scope against its limit, scout runs this week. Links to the OpenRouter and Neon dashboards. | `overview.spend_view` |
+| Health | This server: when it started, whether a search is running, whether the model key, ledger and catalogue settings are present (never their values), the last catalogue check. Per shop: state, last read and its result, rows, open alerts from #318. Whole-run alerts and the evaluation lock. The server part shows at once (`/admin/api/server`); shops with alerts come first. | `server.py` state, `overview.catalogue_view` |
+| Recent searches | Newest first, the searches on this server and the saved runs. Each row shows the request, result, time, model calls (and how many failed), offers, the fallback answer when it was used, and the errors and warnings. A dash means not recorded. | the server's runs and `var/scout-runs` |
+| Spend | The USD 500 campaign first: spent, left, paid calls, page reads; scout runs this week; the other budget scopes against their limits, folded. Links to the OpenRouter and Neon dashboards. | `overview.spend_view` |
 | Shop history | Decisions sent from this console since the server started; the weekly discovery rounds (what each one put on trial or recorded as a candidate); every shop change with who made it and why. | `catalog.shop_events` |
 
-Unknown values show as "unknown", never as zero. When one source can't be read, its panel names the error and
+Unknown values show as "unknown" (or a dash for a search), never as zero. Amounts are rounded from decimal strings,
+not floats: two decimals, four under USD 1, and "under $0.0001" below that. When one source can't be read, its panel names the error and
 the other tabs still load. GitHub-backed data is cached for a minute; **Refresh** on the review tab reads it
 again.
+
+While the server restarts (502, 503, 504 or a failed connection) the console says so and offers **Try again**. When
+the session has ended it offers **Sign in again**. An answer for a tab that is no longer open is dropped.
 
 ## Deciding on a flagged shop
 
 The form under each shop has five fields:
 
-1. **Decision:** approve (put on trial), reject, or block (never add this shop).
+1. **Decision:** approve (a new shop goes on trial, a shop on trial goes live), reject, or block (never add this shop). None is preselected.
 2. **Checks to waive:** only for approve, and only checks that failed or were unclear for this shop.
 3. **Reason:** recorded in the shop history and posted on the issue.
 4. **Confirmation:** the shop id, typed again.
 5. **Send decision to GitHub.**
+
+An unsent decision, shop id, waivers and reason are kept in that browser tab (`sessionStorage`) through Refresh, other
+tabs and signing in again, until sent, signed out there, or the browser tab closes. The confirmation is never kept. If the connection or the server
+fails while a decision is sent, the form says it may already have gone through and links the issue. A form stays locked
+while its decision is sent and after it, until the page is reloaded.
 
 Before asking GitHub, the server re-reads the review queue and refuses the decision when:
 
@@ -165,7 +174,8 @@ These are offline tests: GitHub is a fake HTTP function and the data sources are
 - the rate limit;
 - GitHub refusing a dispatch;
 - tokens never appearing in a response or the log;
-- the panels' unknown values and isolated failures.
+- the panels' unknown values and isolated failures;
+- the page script's amounts and restart messages (skipped where Node is not installed).
 
 ## Limits
 
