@@ -1221,12 +1221,34 @@ def _widens(old: str, new: str) -> bool:
     return len([t for t in added if re.search(r'\d', t)]) < len(dropped)
 
 
+# "Besides X", "other than X", "غير الـX", "ghayr X": asks for something else, never removes X by itself.
+_OTHER_THAN = re.compile(r"\b(?:other\s+than|besides|apart\s+from|aside\s+from|except(?:\s+for)?|instead\s+of)\b|"
+                         r"(?<!\w)(?:غير|سوى|عدا|بدل)\s*(?:ال|الـ|هيدا|هيدي|هاي|هول)?|"
+                         r"\b(?:ghayr|gher|8er|8eir|ghér|siwa|badal)\b", re.IGNORECASE)
+
+
+def _other_than_question(c: Change, message: str) -> bool:
+    """The rejection's words come from a question asking for something other than the offer ("is there another option
+    besides the AOC?", "في خيار تاني غير الـAOC؟"): the buyer asks for more options, and has not said they don't want
+    that one (#626 G17 after the weakness 1-4 fixes: the reader read it as a rejection and both cards were gone)."""
+    quote = c.quote if isinstance(c.quote, str) else ''
+    msg, at, end = _quote_at(message, quote)
+    if at < 0:
+        return False
+    p0, p1 = W.phrase_at(msg, at)
+    phrase = msg[min(p0, at):max(p1, end)]
+    return bool(_OTHER_THAN.search(phrase)) and W.is_question_at(msg, at)
+
+
 def _apply_rejection(out: Outcome, c: Change, offers: Mapping, source: dict, message: str) -> str | None:
-    """A typed rejection is stricter and applies at once; an undo needs the buyer's clear words naming the offer."""
+    """A typed rejection is stricter and applies at once; an undo needs the buyer's clear words naming the offer.
+    A question asking for something other than an offer is not a rejection of it (``_other_than_question``)."""
     b = out.brief
     v = c.value
     if not isinstance(v, Mapping) or not _valid_rejection(dict(v)):
         return 'bad_value'
+    if c.op == 'add' and _other_than_question(c, message):
+        return 'not_a_rejection'
     v = dict(v)
     if 'offer' in v and v['offer'] not in offers:
         return 'unknown_offer'

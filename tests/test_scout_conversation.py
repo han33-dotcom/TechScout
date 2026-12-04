@@ -158,6 +158,20 @@ class StricterTests(unittest.TestCase):
         out = turn(laptop_under_1000(), 2, "The JBL isn't for me",
                    C('rejected', {'offer': 'o2', 'scope': 'listing'}, "The JBL isn't for me", 'add'))
         self.assertEqual(out.brief.rejected, [{'offer': 'o2', 'scope': 'listing'}])
+        # A question asking for something besides an offer is not a rejection of it (#626 G17 after the weakness 1-4
+        # fixes); a plain "not the JBL" or a request to remove it still applies at once, even as a question.
+        reject = {'offer': 'o2', 'scope': 'listing'}
+        for message, quote in (('is there another option besides the JBL?', 'besides the JBL'),
+                               ('anything other than the JBL?', 'other than the JBL'),
+                               ('في خيار تاني غير الـJBL؟', 'غير الـJBL'),
+                               ('fi shi tene ghayr el JBL?', 'ghayr el JBL')):
+            out = turn(laptop_under_1000(), 2, message, C('rejected', reject, quote, 'add'))
+            self.assertEqual(out.brief.rejected, [], message)
+        for message, quote in (('can you remove the JBL?', 'remove the JBL'), ("I don't want the JBL", "don't want the JBL"),
+                               ('show me something else, not the JBL', 'not the JBL'),
+                               ('الـJBL ما بدي ياه', 'ما بدي ياه')):
+            out = turn(laptop_under_1000(), 2, message, C('rejected', reject, quote, 'add'))
+            self.assertEqual(out.brief.rejected, [reject], message)
         for message, text in (('they need noise cancelling, that is a must', 'noise cancellation'),
                               ('lezem ykoun shasha 15 inch', '15 inch screen'), ('must have 16 GB RAM', '16GB RAM')):
             out = turn(Brief(), 1, message, C('requirements', {'text': text, 'hard': True}, message, 'add'))
