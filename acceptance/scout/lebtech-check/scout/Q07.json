@@ -1,0 +1,83 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S07",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "بدي تلفون جديد بكاميرا منيحة بأقل من 300 دولار بلبنان. شو بتنصحني؟",
+   "reply": "بنصحك بـ Samsung Galaxy A17 5G من Martix Stores: جديد ومتوفّر بـ USD 255.00. كاميرته الأساسية عند Martix Stores هي 50 ميغابيكسل مع تثبيت بصري بيساعد يخفّف الغبش من رجفة الإيد. إذا التصوير أولويتك، فيك تطّلع على Redmi Note 14 Pro (256GB) من Karizma Megastore بـ USD 285.00، بكاميرا أساسية 200 ميغابيكسل مع تثبيت بصري. بس عرض Karizma Megastore ما بيذكر إذا التلفون جديد، فتأكّد من حالته قبل ما تطلبه. هيدي الأسعار المعروضة قبل ضريبة القيمة المضافة والتوصيل.\nغير مؤكد من صفحة المتجر: Karizma Megastore: تلفون جديد.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Karizma Megastore.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.\nأفضل النتائج\n(1) [**Samsung Galaxy A17 5G — Martix Stores Lebanon**](https://martixstores.com/products/samsung-galaxy-a17-5g): USD 255.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · جديد · افتح لدى Martix Stores\n(2) [**Redmi Note 14 Pro 256Gb 8Gb Ram**](https://www.karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram?variant=44878038204605): USD 285.00 (السعر المعلن، قبل الضريبة والتوصيل) · متوفر · الحالة غير مذكورة · افتح لدى Karizma Megastore\n   غير مؤكد: تلفون جديد",
+   "links": [
+    "https://martixstores.com/products/samsung-galaxy-a17-5g",
+    "https://www.karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram?variant=44878038204605"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T13:24:04.614Z",
+   "replied_at": "2026-12-04T13:25:11.090Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T13:25:11.103Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:25:04Z",
+      "shop": "Martix Stores",
+      "title": "Samsung Galaxy A17 5G — Martix Stores Lebanon",
+      "variant": "Samsung Galaxy A17 5G",
+      "price": "255.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://martixstores.com/products/samsung-galaxy-a17-5g",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "best",
+      "state": "current",
+      "status": null,
+      "read_at": "2026-12-04T13:25:04Z",
+      "shop": "Karizma Megastore",
+      "title": "Redmi Note 14 Pro 256Gb 8Gb Ram",
+      "variant": "Default Title",
+      "price": "285.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "unknown",
+      "url": "https://www.karizmamegastore.com/products/redmi-note-14-pro-256gb-8gb-ram?variant=44878038204605",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "ar"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T13:24:04.614Z",
+     "received": "2026-12-04T13:25:11.090Z",
+     "status": "ok",
+     "seconds": 66.473,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T13:24:04.610Z",
+ "finished": "2026-12-04T13:25:11.103Z",
+ "cost_usd": "0.0701067"
+}
