@@ -171,3 +171,8 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
 - **Corrected again (Hasan, before either Scout arm sent anything):** the Scout runner sets aside USD 2.50 of an
   item's worst case before starting it, so each Scout arm gets USD 2.60. The quick check's worst case is USD 8.70, and
   stage 1's cap becomes USD 17.00 (1.28 + 8.70 + 17.00 = 26.98).
+- **Corrected a third time (Hasan, after S07 and S08 of each arm, before any other item):** the caps hold room for one
+  worst-case step (a web search's USD 1 hold, a Scout item's USD 2.50), so they are headroom, not expected spending.
+  The experiment resumes with USD 2.00. Each Scout arm runs the six remaining items in a new folder with USD 4.10;
+  S07 and S08 are kept from the first folders. Stage 1's cap is set after the quick check from its actual spending,
+  so the whole experiment stays within USD 27.
