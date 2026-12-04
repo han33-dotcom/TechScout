@@ -1,0 +1,46 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S25",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "Is the Samsung Galaxy Buds3 Pro available new in Lebanon? What's the price?",
+   "reply": "No new Samsung Galaxy Buds3 Pro is showing in LebTech's live audio listings right now. You can browse other earbuds and headphones on the audio page.\nBrowse audio\nSearch another model\nBrowse all headphones & speakers\n→",
+   "links": [
+    "https://lebtechlb.com/audio"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:57:53.454Z",
+   "replied_at": "2026-12-04T15:58:04.095Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nIs the Samsung Galaxy Buds3 Pro available new in Lebanon? What's the price?\nNo new Samsung Galaxy Buds3 Pro is showing in LebTech's live audio listings right now. You can browse other earbuds and headphones on the audio page.\nBrowse audio\nSearch another model\nBrowse all headphones & speakers\n→\nMode\nGuide me\nMarket options\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/audio",
+    "text": "Browse all headphones & speakers\n→"
+   }
+  ],
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T15:54:46.857Z",
+    "captured_at": "2026-12-04T15:55:02.058Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [],
+    "status": "error"
+   }
+  ],
+  "note": "First attempt returned the site's own error; resent once in a new chat after 3 minutes."
+ }
+}

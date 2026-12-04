@@ -28,7 +28,7 @@ class LebtechCheckTest(unittest.TestCase):
             langs = [x['language'] for x in items.values()]
             self.assertEqual((langs.count('en'), langs.count('ar'), langs.count('arabizi')), (26, 7, 7))
             self.assertEqual([x['expect'] for x in items.values()].count('nothing'), 5)
-            self.assertEqual(lc.gc.TIMEOUT_SECONDS, 180)
+            self.assertEqual(lc.gc.TIMEOUT_SECONDS, 60)
             self.assertEqual((lc.SCOUT_USD, lc.GRADERS_USD, lc.WORKING_STOP_USD), (8, 15, 85))
         finally:
             lc.use('10')

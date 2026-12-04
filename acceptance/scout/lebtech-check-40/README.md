@@ -127,4 +127,98 @@ ungraded, the report says how many and from which arm.
 
 ## Results
 
-Not run yet.
+Both arms ran on 4 Dec 2026 at the same time and every one of the 80 replies was graded blind. Full tables:
+[`grades/tables.md`](grades/tables.md), from [`grades/grades.json`](grades/grades.json) with
+`python -m eval.lebtech_check tables --check 40`.
+
+### Headline, by the fixed rules (all 40 questions)
+
+| Arm | Unverified picks | PASS | Success@1 (35 answerable) | Success@3 (35 answerable) |
+|---|---|---|---|---|
+| Scout | not good | 10 of 40 (Wilson 14% to 40%) | 23 of 35 (49% to 79%) | 30 of 35 (71% to 94%) |
+| Scout | good | 27 of 40 (52% to 80%) | 31 of 35 (74% to 95%) | 32 of 35 (78% to 97%) |
+| LebTech | not good | 8 of 40 (10% to 35%) | 6 of 35 (8% to 33%) | 6 of 35 (8% to 33%) |
+| LebTech | good | 7 of 40 (9% to 32%) | 6 of 35 (8% to 33%) | 6 of 35 (8% to 33%) |
+
+Exact two-sided McNemar on PASS: unverified picks as not good, Scout only 6, LebTech only 4, **p = 0.754**; as good,
+Scout only 22, LebTech only 2, **p = 0.0000359**. The fixed claim rule needs p below 0.05 **both ways**, so **this check
+can't call either arm better on PASS.** The two ways differ because of Scout's unverified links (below): if Scout's
+picks on the shops that refused our reader are good, Scout is far ahead; if not, the two are level on PASS.
+
+Success@1 and Success@3 are reported, not tested: Scout's first pick was good on 23 of 35 answerable questions even
+with unverified picks counted as not good (Wilson 49% to 79%), LebTech's on 6 of 35 (8% to 33%); the ranges do not
+overlap.
+
+### Second view: only the 20 questions LebTech answered (decided after its outage was seen)
+
+LebTech's AI returned its own error ("I'm having a brief connection hiccup with the AI") to both tries of 18 questions
+and to both tries of the fixed follow-up line on 2 more (Q18, Q28), nearly all after about 15:58 UTC. This table keeps
+only the 20 questions where every LebTech message got a reply, both arms on the same questions. It was decided after
+the outage was seen; the fixed result above stays the result.
+
+| Arm | Unverified picks | PASS | Success@1 (16 answerable) | Success@3 |
+|---|---|---|---|---|
+| Scout | not good | 6 of 20 (15% to 52%) | 10 of 16 (39% to 82%) | 14 of 16 (64% to 97%) |
+| Scout | good | 15 of 20 (53% to 89%) | 14 of 16 (64% to 97%) | 15 of 16 (72% to 99%) |
+| LebTech | not good | 8 of 20 (22% to 61%) | 6 of 16 (18% to 61%) | 6 of 16 (18% to 61%) |
+| LebTech | good | 7 of 20 (18% to 57%) | 6 of 16 (18% to 61%) | 6 of 16 (18% to 61%) |
+
+McNemar: p = 0.688 (not good) and p = 0.0386 (good). Not below 0.05 both ways: no "better" here either.
+
+### Links, claims and what went wrong
+
+| Arm | Links shown | Opened | Not opened | Picks | Picks verified | Replies with a wrong claim | With an unsupported claim |
+|---|---|---|---|---|---|---|---|
+| Scout | 119 | 69 | 46 slowed by the shop, 2 failed, 2 refused | 92 | 55 | 8 | 33 |
+| LebTech | 62 | 62 | none | 18 | 17 | 4 | 4 |
+
+- **Scout's links.** Reading 25 to 55 minutes after each reply did not stop the shops' "slow down": 46 links on 15 shop
+  sites (mobileleb, gadgetlb, classic-phones, outgeeked, abedtahan, karizma and others) were refused, again on the one
+  gentle retry each, two retry passes (17:05 and 17:35 UTC) opened one more. LebTech's links point to its own pages,
+  which all opened. So the two-way count is the whole story of PASS.
+- **Scout's wrong claims (8 replies).** Mostly a reply contradicting itself or the page: a condition said "not
+  stated" where the page says "NEW" (Q07), "in stock and out of stock" where the page shows in stock (Q25), storage
+  "not stated" where the page states 256GB (Q27), a listing shown as the asked model while its own check says it is not
+  (Q30), and twice prices called "before VAT" where the shop's page says VAT is included (Q29, Q32). These are real
+  faults of Scout's replies, not grading noise.
+- **LebTech's wrong claims (4 replies).** Wired earbuds among "true wireless" cards (Q10), "the only listing" while its
+  own pages list more shops (Q16, Q21), and a "starts around $399" contradicted by cheaper cards (Q22).
+- **LebTech's outage.** 18 no-answers and 2 failed follow-ups count as FAIL, as fixed. Q13 and Q40 answered without a
+  product. An ungraded retry of the 20, started in the page at 17:20 UTC, was still getting the same error on its first
+  questions; it is not part of any number.
+
+### How each arm ran
+
+- **LebTech** (`lebtech/`): Volt, "Market options", signed out, a new chat per question, by hand from 14:59 to 16:54 UTC,
+  questions about 2 to 4 minutes apart (spaced out further after the errors began). No bot check or login. An error was
+  resent once in a new chat, after 30 s to 3 minutes; the fixed line was sent once where a reply asked a question with
+  no pick (Q16, Q18, Q28). `sent_at` is taken right after pressing Enter.
+- **Scout** (`scout/`): `437c4ba` through #613's runner and settings (`openai/gpt-6.2-sol`, medium), 14:59 to 16:37 UTC,
+  paced 150 s, all 40 replied, none needed the fixed line. Catalogue run `20261204T011819Z-f46b27`, pinned: 60 of 63
+  live shops fresh; mobileleb, phonefinity and tech_zone were read live, as in #613, and 8 Scout replies mention one of
+  them.
+- **Graders:** 60 replies graded by the two graders (agreement 30, Qwen4 tie-break 27, tie-break alone 3), 20 decided by
+  code (LebTech's no-answers). The grader timeout was set to 60 s, not the 180 s planned: the provider's cap in
+  `app/openrouter.py` is 60 s and 180 s would have failed every call (found before any grading call). After the second
+  retry pass opened one more page, grading was rerun from cache, which re-graded the replies that link appears in.
+
+### Money
+
+| Part | Cap | Spent |
+|---|---|---|
+| Scout, 40 questions | USD 8 | USD 2.38 |
+| Graders | USD 13.95 (lowered from 15 to keep the working stop, see below) | USD 3.97 known, plus at most USD 4.16 for calls that timed out |
+| Rerun total | | at most USD 10.51 |
+
+Booked before grading: USD 65.43 (#610 including #614 up to 53.81, which already holds the first LebTech check; #626
+up to 5.77; this Scout run 2.38), set by the orchestrating session after #614's graders were raised to USD 24; worst
+case 79.38, under the USD 80 and USD 85 stops.
+
+### What this does and doesn't show
+
+On these 40 questions on 4 Dec 2026, by the fixed rules, Scout passed 10 of 40 (Wilson 14% to 40%) with unverified
+picks counted as not good and 27 of 40 (52% to 80%) with them counted as good; LebTech's AI mode passed 8 of 40 (10% to
+35%) and 7 of 40 (9% to 32%). The McNemar test is below 0.05 only when unverified picks count as good, so this check
+can't call Scout better on PASS. Scout's first picks were good far more often (23 of 35 against 6 of 35 even when
+unverified picks count as not good), and LebTech failed to answer half the questions during an outage. Nothing here is
+claimed by language or category, for other dates or questions, or about either product in general.

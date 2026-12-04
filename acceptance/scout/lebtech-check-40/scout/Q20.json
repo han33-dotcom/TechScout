@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S20",
+ "run": 1,
+ "language": "en",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "I want brand-new Apple AirPods Max with USB-C for under $300 in Lebanon. Who sells them?",
+   "reply": "Scout's note, not checked:\nI couldn’t verify any Lebanese shop selling brand-new Apple AirPods Max with USB-C for under $300. The lowest new listing I found was Technodel at $400.00 (Starlight, listed in stock). IT Promax and ITWorks Lebanon each list them as brand-new, sealed and in stock at $470.00. These are listed prices before delivery and VAT. If $300 is firm, I’d wait for a sale and skip listings marked “Copy.”\nChecked, not an option:\n(1) [**Apple AirPods Max - Starlight with smart case MWW53AM/A**](https://technodel.net/product/apple-apple-airpods-max-starlight-with-smart-case-mww53ama): USD 400.00 · over your maximum · Open at Technodel\n(2) [**AirPods Max USB-C Lebanon Price - Apple | IT Promax**](https://itpromax.store/en/p/apple-airpods-max-usb-c): USD 470.00 · over your maximum · Open at IT Promax\n(3) [**Apple AirPods Max USB-C | ITWorks Lebanon**](https://shop.itworkslb.net/products/apple-airpods-max-usb-c-815651): USD 470.00 · over your maximum · Open at ITWorks Lebanon",
+   "links": [
+    "https://technodel.net/product/apple-apple-airpods-max-starlight-with-smart-case-mww53ama",
+    "https://itpromax.store/en/p/apple-airpods-max-usb-c",
+    "https://shop.itworkslb.net/products/apple-airpods-max-usb-c-815651"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:46:40.297Z",
+   "replied_at": "2026-12-04T15:47:29.302Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T15:47:29.311Z"
+   },
+   "shown": {
+    "cards": [
+     {
+      "id": "o1",
+      "number": 1,
+      "group": "excluded",
+      "state": "unchecked",
+      "status": "over your maximum",
+      "read_at": "2026-12-04T15:47:29Z",
+      "shop": "Technodel",
+      "title": "Apple AirPods Max - Starlight with smart case MWW53AM/A",
+      "variant": "Apple AirPods Max - Starlight with smart case MWW53AM/A",
+      "price": "400.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://technodel.net/product/apple-apple-airpods-max-starlight-with-smart-case-mww53ama",
+      "identity": "exact"
+     },
+     {
+      "id": "o2",
+      "number": 2,
+      "group": "excluded",
+      "state": "unchecked",
+      "status": "over your maximum",
+      "read_at": "2026-12-04T15:47:29Z",
+      "shop": "IT Promax",
+      "title": "AirPods Max USB-C Lebanon Price - Apple | IT Promax",
+      "variant": "Apple AirPods Max USB-C",
+      "price": "470.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://itpromax.store/en/p/apple-airpods-max-usb-c",
+      "identity": "exact"
+     },
+     {
+      "id": "o3",
+      "number": 3,
+      "group": "excluded",
+      "state": "unchecked",
+      "status": "over your maximum",
+      "read_at": "2026-12-04T15:47:29Z",
+      "shop": "ITWorks Lebanon",
+      "title": "Apple AirPods Max USB-C | ITWorks Lebanon",
+      "variant": "Apple AirPods Max USB-C",
+      "price": "470.00",
+      "currency": "USD",
+      "in_stock": true,
+      "condition": "new",
+      "url": "https://shop.itworkslb.net/products/apple-airpods-max-usb-c-815651",
+      "identity": "exact"
+     }
+    ],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "en"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T15:46:40.297Z",
+     "received": "2026-12-04T15:47:29.302Z",
+     "status": "ok",
+     "seconds": 49.003,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T15:46:40.294Z",
+ "finished": "2026-12-04T15:47:29.311Z",
+ "cost_usd": "0.0486039"
+}

@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S13",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I need a tablet for reading and watching Netflix, nothing expensive, max $200, in Lebanon. What do you suggest?",
+   "reply": "Here are the best fits for a $200 tablet that’s great for reading and Netflix:\nBrowse all tablets\n→",
+   "links": [
+    "https://lebtechlb.com/tablets"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:23:35.786Z",
+   "replied_at": "2026-12-04T15:23:41.835Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nI need a tablet for reading and watching Netflix, nothing expensive, max $200, in Lebanon. What do you suggest?\nHere are the best fits for a $200 tablet that’s great for reading and Netflix:\nBrowse all tablets\n→\nMode\nGuide me\nMarket options\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/tablets",
+    "text": "Browse all tablets\n→"
+   }
+  ],
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T15:20:01.131Z",
+    "captured_at": "2026-12-04T15:20:19.336Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [
+     "https://lebtechlb.com/tablets (Browse all tablets)"
+    ],
+    "status": "error"
+   }
+  ],
+  "note": "First attempt returned the site's own error; resent once in a new chat after 3 minutes. The second reply showed no product (checked again 10 s later) and asked no question, so it is graded as it is."
+ }
+}

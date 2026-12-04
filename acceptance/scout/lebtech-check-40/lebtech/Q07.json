@@ -1,0 +1,61 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S07",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I need a laptop under $500 in Lebanon with an SSD and a Full HD screen, mostly for office work and browsing. What do you recommend?",
+   "reply": "Here are the best fits:\nToshiba 6INCHES · 16GB · Core i5\n$149Merhi Trading\nDell Latitude 5590 · 8GB · Core i5\n$230CompuOne\nDell Latitude 5500 · 8GB · Core i5\n$250ITWorks Lebanon\nLenovo ThinkPad L580 G8 · 8GB · Core i5\n$259Mediatech LB\nHP Elitebook 6Ghz · 8GB · Core i5\n$280Terabyte Computers\nLenovo Thinkpad T560 G6 · 8GB · Core i7\n$285Mediatech LB",
+   "links": [
+    "https://lebtechlb.com/product/a744419a-5b3f-4c25-ae50-90b5c452675e",
+    "https://lebtechlb.com/product/25361f0e-075c-43f6-9382-5f2df59dc41d",
+    "https://lebtechlb.com/product/132a78be-ad73-4593-89d8-0c41a8e0d7a2",
+    "https://lebtechlb.com/product/72533f89-5a87-4005-93fb-71bd66eddc82",
+    "https://lebtechlb.com/product/2d808267-e587-40c9-9076-ab71064f04a4",
+    "https://lebtechlb.com/product/ed6d0348-bb00-44be-b214-9d943405062d"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:05:38.796Z",
+   "replied_at": "2026-12-04T15:05:47.902Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nI need a laptop under $500 in Lebanon with an SSD and a Full HD screen, mostly for office work and browsing. What do you recommend?\nHere are the best fits:\nToshiba 6INCHES · 16GB · Core i5\n$149Merhi Trading\nDell Latitude 5590 · 8GB · Core i5\n$230CompuOne\nDell Latitude 5500 · 8GB · Core i5\n$250ITWorks Lebanon\nLenovo ThinkPad L580 G8 · 8GB · Core i5\n$259Mediatech LB\nHP Elitebook 6Ghz · 8GB · Core i5\n$280Terabyte Computers\nLenovo Thinkpad T560 G6 · 8GB · Core i7\n$285Mediatech LB\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/product/a744419a-5b3f-4c25-ae50-90b5c452675e",
+    "text": "Toshiba 6INCHES · 16GB · Core i5\n$149Merhi Trading"
+   },
+   {
+    "href": "https://lebtechlb.com/product/25361f0e-075c-43f6-9382-5f2df59dc41d",
+    "text": "Dell Latitude 5590 · 8GB · Core i5\n$230CompuOne"
+   },
+   {
+    "href": "https://lebtechlb.com/product/132a78be-ad73-4593-89d8-0c41a8e0d7a2",
+    "text": "Dell Latitude 5500 · 8GB · Core i5\n$250ITWorks Lebanon"
+   },
+   {
+    "href": "https://lebtechlb.com/product/72533f89-5a87-4005-93fb-71bd66eddc82",
+    "text": "Lenovo ThinkPad L580 G8 · 8GB · Core i5\n$259Mediatech LB"
+   },
+   {
+    "href": "https://lebtechlb.com/product/2d808267-e587-40c9-9076-ab71064f04a4",
+    "text": "HP Elitebook 6Ghz · 8GB · Core i5\n$280Terabyte Computers"
+   },
+   {
+    "href": "https://lebtechlb.com/product/ed6d0348-bb00-44be-b214-9d943405062d",
+    "text": "Lenovo Thinkpad T560 G6 · 8GB · Core i7\n$285Mediatech LB"
+   }
+  ]
+ }
+}

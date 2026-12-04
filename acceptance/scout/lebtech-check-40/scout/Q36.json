@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "scout",
+ "item": "S36",
+ "run": 1,
+ "language": "arabizi",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "badde tablet ma3a 2alam (stylus) bel 3elbe, ta7t 400$ bi lebnen, la ektebe w erssom. shu fi?",
+   "reply": "Mla7aza men Scout, mesh m2akkade:\nTechScout ma bighatte el accessories (cover, charger, cable w hek). Bi2aren bas telefonet, laptops, tablets, monitors, w headphones w earbuds men mahallet b Lebnen.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-04T16:26:40.316Z",
+   "replied_at": "2026-12-04T16:26:51.520Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-04T16:26:51.525Z"
+   },
+   "shown": {
+    "cards": [],
+    "questions": [],
+    "changes": [],
+    "notices": [],
+    "suggested": [],
+    "language": "arabizi"
+   },
+   "sends": [
+    {
+     "sent": "2026-12-04T16:26:40.316Z",
+     "received": "2026-12-04T16:26:51.520Z",
+     "status": "ok",
+     "seconds": 11.199,
+     "detail": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "conversation API in process",
+ "started": "2026-12-04T16:26:40.292Z",
+ "finished": "2026-12-04T16:26:51.525Z",
+ "cost_usd": "0.0041526"
+}

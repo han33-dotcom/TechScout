@@ -1,0 +1,46 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S19",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I want a new Apple Pro Display XDR for under $2,000 in Lebanon. Where can I find it?",
+   "reply": "Nothing in our live monitor listings matches “Pro Display XDR” under $2,000 right now. You can browse all available monitors below to see what’s actually in stock.\nBrowse monitors\nTry “Apple monitor”\nCheck TVs\nBrowse all monitors\n→",
+   "links": [
+    "https://lebtechlb.com/monitors"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T15:42:25.892Z",
+   "replied_at": "2026-12-04T15:42:36.480Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt · AI Advisor\n\nOnline · grounded in Lebanon's live shop prices\n\nNew chat\nI want a new Apple Pro Display XDR for under $2,000 in Lebanon. Where can I find it?\nNothing in our live monitor listings matches “Pro Display XDR” under $2,000 right now. You can browse all available monitors below to see what’s actually in stock.\nBrowse monitors\nTry “Apple monitor”\nCheck TVs\nBrowse all monitors\n→\nMode\nGuide me\nMarket options\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shop’s site.",
+  "link_texts": [
+   {
+    "href": "https://lebtechlb.com/monitors",
+    "text": "Browse all monitors\n→"
+   }
+  ],
+  "attempts": [
+   {
+    "sent_at": "2026-12-04T15:39:16.862Z",
+    "captured_at": "2026-12-04T15:39:36.536Z",
+    "reply": "I'm having a brief connection hiccup with the AI. Try again in a moment - or use the search bar and filters to browse laptops by budget, brand and use.",
+    "links": [],
+    "status": "error"
+   }
+  ],
+  "note": "First attempt returned the site's own error; resent once in a new chat after 3 minutes."
+ }
+}
