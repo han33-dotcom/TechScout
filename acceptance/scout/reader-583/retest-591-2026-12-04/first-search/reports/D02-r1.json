@@ -1,0 +1,1911 @@
+{
+ "run_id": "r591-d02-r1-20261204T000329",
+ "request": {
+  "id": "D02",
+  "text": "I'm looking for new black Soundcore Q20i headphones. Which Lebanese shop has the lower total for one pair delivered to Batroun?",
+  "mode": "delivery",
+  "destination": "Batroun",
+  "category": "audio",
+  "run_id": "r591-d02-r1-20261204T000329"
+ },
+ "status": "offers",
+ "message": "Checked offers:\n- Mobileleb: Anker, Soundcore Q20i Hybrid Active Noise Cancelling Headphones, Wireless Over-Ear Bluetooth, 40H Long ANC Playtime, Hi-Res Audio, Big Bass, Customize via an App, Transparency Mode (Black / Brand New) - USD 40.00 listed\n- Expert Mobile: Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile (Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black) - USD 40.00 listed\n- Martix Stores: Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black — Martix Stores Lebanon (Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black) - USD 40.00 listed\n- Classic Phones: Anker soundcore Q20i (black) - USD 35.00 listed. Open questions: new condition is not stated by the shop\nChecked but out of stock: Najem Star Call: Soundcore Q20i Headphones by Anker (USD 38.00)\nI couldn't verify these are new; the shop doesn't say: Classic Phones.\nPrices are the listed prices, before VAT and delivery.\nSearched live: no fresh catalogue for Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Mobileleb (+3).\nTechScout doesn't quote delivery fees: it compares the shops' listed prices, and you buy on the shop's own site.",
+ "question": null,
+ "offers": [
+  {
+   "tier": "best",
+   "shop": "Mobileleb",
+   "shop_id": "mobileleb",
+   "title": "Anker, Soundcore Q20i Hybrid Active Noise Cancelling Headphones, Wireless Over-Ear Bluetooth, 40H Long ANC Playtime, Hi-Res Audio, Big Bass, Customize via an App, Transparency Mode",
+   "variant": "Black / Brand New",
+   "url": "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth?variant=41772513034372",
+   "price": "40.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "quote": "Black / Brand New",
+     "obs": "P2",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "quote": "Black / Brand New",
+     "obs": "P2",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P2",
+     "url": "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth",
+     "read": "https://mobileleb.com/api/ucp/mcp (search_catalog: Soundcore Q20i Black)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-04T00:03:36+00:00",
+     "sha256": "e2ebb5c823ebad5da63c6dc38d208277af28a7499cf5d7f7a0f0afed2c1ce0b5"
+    }
+   ],
+   "seller_basis": "Mobileleb: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Expert Mobile",
+   "shop_id": "expert_mobile",
+   "title": "Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile",
+   "variant": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black",
+   "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black",
+   "price": "40.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "quote": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black",
+     "obs": "P4",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "quote": "NewCondition",
+     "obs": "P4",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P4",
+     "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black",
+     "read": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-04T00:03:40+00:00",
+     "sha256": "7d24eaeaa683dd2e3148350b825eb9c5c8b0078059651b28b721603502d6edf6"
+    }
+   ],
+   "seller_basis": "Expert Mobile: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Martix Stores",
+   "shop_id": "martix",
+   "title": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black — Martix Stores Lebanon",
+   "variant": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black",
+   "url": "https://martixstores.com/products/soundcore-sound-core-q20i-black",
+   "price": "40.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "quote": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black",
+     "obs": "P3",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "quote": "NewCondition",
+     "obs": "P3",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P3",
+     "url": "https://martixstores.com/products/soundcore-sound-core-q20i-black",
+     "read": "https://martixstores.com/products/soundcore-sound-core-q20i-black",
+     "source": "schema_org_jsonld",
+     "observed_at": "2026-12-04T00:03:40+00:00",
+     "sha256": "d4f62220b7995be27259142646f8e9a8495cdf0eb1903bf402e581adf0d49258"
+    }
+   ],
+   "seller_basis": "Martix Stores: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "best",
+   "shop": "Classic Phones",
+   "shop_id": "classic_phones",
+   "title": "Anker soundcore Q20i",
+   "variant": "black",
+   "url": "https://www.classic-phones.com/products/anker-soundcore-q20i?variant=44928147554539",
+   "price": "35.00",
+   "currency": "USD",
+   "in_stock": true,
+   "condition": "unknown",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black; condition is not stated.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": true,
+   "gaps": [
+    "new condition is not stated by the shop"
+   ],
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "quote": "black",
+     "obs": "P1",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New",
+     "status": "unknown",
+     "quote": null,
+     "obs": null,
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P1",
+     "url": "https://www.classic-phones.com/products/anker-soundcore-q20i",
+     "read": "https://classic-phones.com/api/ucp/mcp (search_catalog: Soundcore Q20i Black)",
+     "source": "shopify_catalog",
+     "observed_at": "2026-12-04T00:03:36+00:00",
+     "sha256": "f6fff409c6a2dda9c008a84b410dcc973206998165249731d21d71317e277b3b"
+    }
+   ],
+   "seller_basis": "Classic Phones: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+   "downgrades": [],
+   "outside_directory": false
+  },
+  {
+   "tier": "unavailable",
+   "shop": "Najem Star Call",
+   "shop_id": "najem_star",
+   "title": "Soundcore Q20i Headphones by Anker",
+   "variant": "Color: Black",
+   "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/?attribute_pa_color=black",
+   "price": "38.00",
+   "currency": "USD",
+   "in_stock": false,
+   "condition": "new",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black; out of stock.",
+   "delivery_fee": null,
+   "total": null,
+   "total_basis": null,
+   "complete": false,
+   "gaps": [],
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "quote": "Color: Black",
+     "obs": "P9",
+     "covered_elsewhere": false
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "quote": "Brand New",
+     "obs": "P9",
+     "covered_elsewhere": true
+    }
+   ],
+   "evidence": [
+    {
+     "obs": "P9",
+     "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/",
+     "read": "https://najemstarcall.com/wp-json/wc/store/v1/products?slug=soundcore-q20i-headphones-by-anker",
+     "source": "woo_store_api",
+     "observed_at": "2026-12-04T00:03:49+00:00",
+     "sha256": "102fe6aae91e22ede0c602760ff408ddd20ff1c8fe3e50e5fc256c7ac715e92c"
+    }
+   ],
+   "seller_basis": "Najem Star Call: Lebanese shop in the reviewed directory",
+   "downgrades": [],
+   "outside_directory": false
+  }
+ ],
+ "proposed": [
+  {
+   "obs": "P2",
+   "variant_id": "41772513034372",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black.",
+   "condition": "new",
+   "condition_quote": "Black / Brand New",
+   "condition_obs": "P2",
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "Black / Brand New"
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "evidence_obs": "P2",
+     "quote": "Black / Brand New"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P4",
+   "variant_id": "A3004H12",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P4",
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black"
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "evidence_obs": "P4",
+     "quote": "NewCondition"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P3",
+   "variant_id": "A3004H22",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black.",
+   "condition": "new",
+   "condition_quote": "NewCondition",
+   "condition_obs": "P3",
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "evidence_obs": "P3",
+     "quote": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black"
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "evidence_obs": "P3",
+     "quote": "NewCondition"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P1",
+   "variant_id": "44928147554539",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black; condition is not stated.",
+   "condition": "unknown",
+   "condition_quote": null,
+   "condition_obs": null,
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "evidence_obs": "P1",
+     "quote": "black"
+    },
+    {
+     "requirement": "New",
+     "status": "unknown",
+     "evidence_obs": null,
+     "quote": null
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  },
+  {
+   "obs": "P9",
+   "variant_id": "77972",
+   "identity": "exact",
+   "identity_reason": "Soundcore Q20i in black; out of stock.",
+   "condition": "new",
+   "condition_quote": "Brand New",
+   "condition_obs": "P9",
+   "requirements": [
+    {
+     "requirement": "Black",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "Color: Black"
+    },
+    {
+     "requirement": "New",
+     "status": "met",
+     "evidence_obs": "P9",
+     "quote": "Brand New"
+    }
+   ],
+   "delivery_obs": null,
+   "delivery_quote": null,
+   "delivery_fee_usd": null,
+   "free_delivery_over_usd": null,
+   "vat_quote": null,
+   "price_quote": null
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "notes": "Search for the exact headphones and black variant; compare listed prices only.",
+   "at_s": 5.9,
+   "calls": [
+    {
+     "tool": "search",
+     "query": "Soundcore Q20i Black"
+    },
+    {
+     "tool": "search",
+     "query": "Anker Soundcore Q20i"
+    },
+    {
+     "tool": "search",
+     "query": "A3004"
+    },
+    {
+     "tool": "search",
+     "query": "Soundcore Q20 i"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "notes": "Check whether the lowest-priced black listing states its condition, and verify lower-priced out-of-stock leads.",
+   "at_s": 18.7,
+   "calls": [
+    {
+     "tool": "read",
+     "url": "https://www.classic-phones.com/products/anker-soundcore-q20i",
+     "terms": [
+      "brand new",
+      "condition",
+      "sealed",
+      "refurbished",
+      "open box"
+     ],
+     "error": "RATE_LIMITED"
+    },
+    {
+     "tool": "open",
+     "url": "https://outgeeked.net/products/anker-soundcore-q20i-black",
+     "error": "RATE_LIMITED"
+    },
+    {
+     "tool": "open",
+     "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "notes": "",
+   "at_s": 38.2,
+   "finished": true
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "search",
+   "ms": 5021,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 5825,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 6476,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "search",
+   "ms": 6790,
+   "ok": true,
+   "error": null
+  },
+  {
+   "tool": "read",
+   "ms": 503,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "open",
+   "ms": 915,
+   "ok": false,
+   "error": "RATE_LIMITED"
+  },
+  {
+   "tool": "open",
+   "ms": 1975,
+   "ok": true,
+   "error": null
+  }
+ ],
+ "model_calls": [
+  {
+   "turn": 1,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 5557,
+   "usage": {
+    "actual_usd": "0.0063957",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 4784,
+     "output_tokens": 133,
+     "total_tokens": 4917
+    },
+    "latency_ms": 2974,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45,
+   "messages": 1
+  },
+  {
+   "turn": 2,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 5989,
+   "usage": {
+    "actual_usd": "0.0192891",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 11518,
+     "output_tokens": 197,
+     "total_tokens": 11715
+    },
+    "latency_ms": 3794,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45,
+   "messages": 2
+  },
+  {
+   "turn": 3,
+   "attempt": 1,
+   "status": "completed",
+   "ms": 17592,
+   "usage": {
+    "actual_usd": "0.01635",
+    "reserved_usd": "0.2900000",
+    "billing": "known",
+    "tokens": {
+     "input_tokens": 12459,
+     "output_tokens": 1284,
+     "total_tokens": 13743
+    },
+    "latency_ms": 15370,
+    "actual_model": "openai/gpt-6.2-sol",
+    "serving_provider": "OpenAI"
+   },
+   "must_finish": false,
+   "limit_s": 45,
+   "messages": 3
+  }
+ ],
+ "retailer_requests": 48,
+ "seconds": 38.3,
+ "spend": {
+  "settled_usd": "0.0420348",
+  "uncertain_usd": "0",
+  "model_calls": 3,
+  "ledger_job": "r591-d02-r1-20261204T000329"
+ },
+ "fallback": false,
+ "warnings": [
+  "The model summary made claims the checked offers do not support: price rank: \"lowest listed price\"; condition: \"Brand New\""
+ ],
+ "prompt_version": "scout-6",
+ "observations": [
+  {
+   "obs": "P1",
+   "kind": "product",
+   "url": "https://www.classic-phones.com/products/anker-soundcore-q20i",
+   "shop_id": "classic_phones",
+   "observed_at": "2026-12-04T00:03:36+00:00",
+   "sha256": "f6fff409c6a2dda9c008a84b410dcc973206998165249731d21d71317e277b3b",
+   "product": {
+    "shop": "Classic Phones",
+    "shop_id": "classic_phones",
+    "title": "Anker soundcore Q20i",
+    "url": "https://www.classic-phones.com/products/anker-soundcore-q20i",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-04T00:03:36+00:00",
+    "variants": [
+     {
+      "variant_id": "44928147554539",
+      "title": "black",
+      "options": {
+       "Color": "black"
+      },
+      "price": "35.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/anker-soundcore-q20i?variant=44928147554539"
+     },
+     {
+      "variant_id": "47189000782059",
+      "title": "Blue",
+      "options": {
+       "Color": "Blue"
+      },
+      "price": "35.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/anker-soundcore-q20i?variant=47189000782059"
+     },
+     {
+      "variant_id": "47189000814827",
+      "title": "White",
+      "options": {
+       "Color": "White"
+      },
+      "price": "35.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://www.classic-phones.com/products/anker-soundcore-q20i?variant=47189000814827"
+     }
+    ],
+    "description": "Soundcore Q20i Headphones by Anker Hybrid ANC, Active Noise Cancellation 40mm dynamic drivers Dual-Connections (Connect to two devices) App for EQ Customization Up to 60 Hours (ANC off), 40 Hours (ANC on) Fast Charging 5 mins = 4 hours Soundcore Q20i Headphones by Anker Hybrid Active Noise Cancelling: 2 internal and 2 external mics work in tandem to detect external noise and effectively reduce up to 90% of it, such as planes and car engines. Immerse Yourself in Detailed Audio: The noise cancelling headphones have oversized 40mm dynamic drivers that produce detailed sound and thumping beats with BassUp technology. Compatible with Hi-Res certified audio via the AUX cable for more detail. 40-Hour Long Battery Life and Fast Charging: With 40 hours of battery life with ANC on and 60 hours in normal mode, you can commute in peace without thinking about recharging. Fast charge for 5 mins to get an extra 4 hours of playtime. Dual-Connections: Connect to two devices simultaneously with Bluetooth 5.0 and instantly switch between them. Whether you’re working on your laptop, or need to take a phone call, audio will automatically play from the device you need to hear from. App for EQ Customization: Download the soundcore app to tailor your sound using the customizable EQ, with 22 presets, or adjust it yourself. You can also switch between 3 modes: ANC, Normal, and Transparency, and relax with white noise. Hear Your Surroundings: Switch to Transparency mode on your noise cancelling headpho",
+    "extra": {
+     "tags": [
+      "Accessories",
+      "anker",
+      "Audio",
+      "Headphones",
+      "New"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P2",
+   "kind": "product",
+   "url": "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth",
+   "shop_id": "mobileleb",
+   "observed_at": "2026-12-04T00:03:36+00:00",
+   "sha256": "e2ebb5c823ebad5da63c6dc38d208277af28a7499cf5d7f7a0f0afed2c1ce0b5",
+   "product": {
+    "shop": "Mobileleb",
+    "shop_id": "mobileleb",
+    "title": "Anker, Soundcore Q20i Hybrid Active Noise Cancelling Headphones, Wireless Over-Ear Bluetooth, 40H Long ANC Playtime, Hi-Res Audio, Big Bass, Customize via an App, Transparency Mode",
+    "url": "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-04T00:03:36+00:00",
+    "variants": [
+     {
+      "variant_id": "41772513034372",
+      "title": "Black / Brand New",
+      "options": {
+       "Color": "Black",
+       "Product Condition": "Brand New"
+      },
+      "price": "40.00",
+      "compare_at": "55.00",
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": "Q20IB",
+      "url": "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth?variant=41772513034372",
+      "condition": "Brand New"
+     }
+    ],
+    "description": "Hybrid Active Noise Cancelling: 2 internal and 2 external mics work in tandem to detect external noise and effectively reduce up to 90% of it, such as planes and car engines. Immerse Yourself in Detailed Audio: The noise canceling headphones have oversized 40mm dynamic drivers that produce detailed sound and thumping beats with BassUp technology. Compatible with Hi-Res certified audio via the AUX cable for more detail. 40-Hour Long Battery Life and Fast Charging: With 40 hours of battery life with ANC on and 60 hours in normal mode, you can commute in peace with your Bluetooth headphones without thinking about recharging. Fast charge for 5 mins to get an extra 4 hours of playtime. Dual-Connections: Connect to two devices simultaneously with Bluetooth 5.0 and instantly switch between them. Whether you're working on your laptop, or need to take a phone call, audio from your Bluetooth headphones will automatically play from the device you need to hear from. App for EQ Customization: Download the sound core app to tailor your sound using the customizable EQ, with 22 presets, or adjust it yourself. You can also switch between 3 modes: ANC, Normal, and Transparency, and relax with white noise. Hear Your Surroundings: Switch to Transparency mode on your noise-canceling headphones when you need to be aware of your surroundings, such as transportation announcements, crossing the road, or just staying connected to the world around you.",
+    "extra": {
+     "tags": [
+      "Headphones & Headsets"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P3",
+   "kind": "product",
+   "url": "https://martixstores.com/products/soundcore-sound-core-q20i-black",
+   "shop_id": "martix",
+   "observed_at": "2026-12-04T00:03:40+00:00",
+   "sha256": "d4f62220b7995be27259142646f8e9a8495cdf0eb1903bf402e581adf0d49258",
+   "product": {
+    "shop": "Martix Stores",
+    "shop_id": "martix",
+    "title": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black — Martix Stores Lebanon",
+    "url": "https://martixstores.com/products/soundcore-sound-core-q20i-black",
+    "vendor": "Expert Mobile",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-04T00:03:40+00:00",
+    "variants": [
+     {
+      "variant_id": "A3004H22",
+      "title": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black",
+      "options": {},
+      "price": "40.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "A3004H22",
+      "url": "https://martixstores.com/products/soundcore-sound-core-q20i-black",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Buy Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black online at Martix Stores Lebanon from Expert Mobile. Fast delivery across Lebanon."
+   }
+  },
+  {
+   "obs": "P4",
+   "kind": "product",
+   "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black",
+   "shop_id": "expert_mobile",
+   "observed_at": "2026-12-04T00:03:40+00:00",
+   "sha256": "7d24eaeaa683dd2e3148350b825eb9c5c8b0078059651b28b721603502d6edf6",
+   "product": {
+    "shop": "Expert Mobile",
+    "shop_id": "expert_mobile",
+    "title": "Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile",
+    "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black",
+    "vendor": null,
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-04T00:03:40+00:00",
+    "variants": [
+     {
+      "variant_id": "A3004H12",
+      "title": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black",
+      "options": {},
+      "price": "40.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "A3004H12",
+      "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black",
+      "condition": "NewCondition"
+     },
+     {
+      "variant_id": "A3004H22",
+      "title": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black",
+      "options": {},
+      "price": "40.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "A3004H22",
+      "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Experience immersive audio with the Soundcore Q20i wireless over-ear headphones in Black. Featuring hybrid active noise cancellation, they effectively reduce ambient sounds so you can stay focused on your music, calls, or work. Designed for extended wear, these Bluetooth headphones feature soft memory foam earcups and dynamic drivers that deliver clear highs and deep bass performance ideal for daily travel and productivity."
+   }
+  },
+  {
+   "obs": "P5",
+   "kind": "product",
+   "url": "https://961souq.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones",
+   "shop_id": "souq_961",
+   "observed_at": "2026-12-04T00:03:41+00:00",
+   "sha256": "d912684bf337c828ade63741ed6fc4c638fdd019da8bbbed4bb60dfa1c574d1d",
+   "product": {
+    "shop": "961Souq",
+    "shop_id": "souq_961",
+    "title": "Anker Soundcore Q20i ANC Headphones | Lebanon | 961Souq",
+    "url": "https://961souq.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones",
+    "vendor": "Anker",
+    "product_type": null,
+    "condition": null,
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-04T00:03:41+00:00",
+    "variants": [
+     {
+      "variant_id": "A3004H11-SD26-K",
+      "title": "Anker Soundcore Q20i ANC Headphones",
+      "options": {},
+      "price": "55.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "A3004H11-SD26-K",
+      "url": "https://961souq.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones"
+     }
+    ],
+    "description": "Anker Soundcore Q20i Bluetooth headphones feature hybrid active noise cancellation for focused listening."
+   }
+  },
+  {
+   "obs": "P6",
+   "kind": "product",
+   "url": "https://technodel.net/product/soundcore-q20i-wireless-hybrid-anc-headphones",
+   "shop_id": "technodel",
+   "observed_at": "2026-12-04T00:03:41+00:00",
+   "sha256": "0ed3b81e6e054dd8fc0ccd5f2c127b6f84287b1dfb467eab4d94b80d500d047d",
+   "product": {
+    "shop": "Technodel",
+    "shop_id": "technodel",
+    "title": "Soundcore Q20i Wireless Hybrid ANC Headphones | Technodel Lebanon",
+    "url": "https://technodel.net/product/soundcore-q20i-wireless-hybrid-anc-headphones",
+    "vendor": "soundcore",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-04T00:03:41+00:00",
+    "variants": [
+     {
+      "variant_id": "HF-XA3ZEA5W",
+      "title": "Soundcore Q20i Wireless Hybrid ANC Headphones",
+      "options": {},
+      "price": "50.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "HF-XA3ZEA5W",
+      "url": "https://technodel.net/product/soundcore-q20i-wireless-hybrid-anc-headphones",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Soundcore Q20i wireless hybrid ANC over-ear headphones in Black, White and Blue. Model A3004H12, A3004H22, A3004H32."
+   }
+  },
+  {
+   "obs": "P7",
+   "kind": "product",
+   "url": "https://wincell.store/products/soundcore-by-anker-q20i-wireless-over-ear-headphones-black",
+   "shop_id": "wincell",
+   "observed_at": "2026-12-04T00:03:42+00:00",
+   "sha256": "888d2bcd6c81adf414013177cdb253fee8383fccba8c2962c0170a9af308196b",
+   "product": {
+    "shop": "WinCell",
+    "shop_id": "wincell",
+    "title": "Soundcore by Anker Q20i Wireless Over-Ear Headphones – Black",
+    "url": "https://wincell.store/products/soundcore-by-anker-q20i-wireless-over-ear-headphones-black",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "shopify_catalog",
+    "observed_at": "2026-12-04T00:03:42+00:00",
+    "variants": [
+     {
+      "variant_id": "53481533014314",
+      "title": "Default Title",
+      "options": {
+       "Title": "Default Title"
+      },
+      "price": "55.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": null,
+      "sku": null,
+      "url": "https://wincell.store/products/soundcore-by-anker-q20i-wireless-over-ear-headphones-black?variant=53481533014314"
+     }
+    ],
+    "description": "Soundcore by Anker Q20i Wireless Over-Ear Headphones – Black Experience powerful sound, advanced noise cancellation, and exceptional comfort with the Soundcore by Anker Q20i headphones. Featuring Hybrid Active Noise Cancelling technology, these headphones reduce up to 90% of external noise, allowing you to enjoy your music without distractions. Equipped with oversized 40mm dynamic drivers and BassUp technology, they deliver rich bass, detailed sound, and an immersive listening experience. Enjoy up to 60 hours of battery life in normal mode and up to 40 hours with ANC enabled. With Bluetooth connectivity, dual-device connection, and customizable EQ settings through the Soundcore app, you can personalize your listening experience. The comfortable over-ear design makes the Q20i perfect for travel, work, studying, and everyday entertainment. Key Features: Hybrid Active Noise Cancelling (ANC) Reduces up to 90% of external noise 40mm dynamic drivers BassUp technology for enhanced bass Up to 60 hours of battery life (ANC off) Up to 40 hours with ANC on Bluetooth 5.0 connectivity Multipoint connection (connect two devices) Transparency mode Customizable EQ with 22 presets Hi-Res Audio support via AUX cable USB-C fast charging 5 minutes of charging provides up to 4 hours of playback Comfortable over-ear design Color: Black",
+    "extra": {
+     "tags": [
+      "Audio"
+     ]
+    }
+   }
+  },
+  {
+   "obs": "P8",
+   "kind": "product",
+   "url": "https://itpromax.store/en/p/soundcore-q20i-anc-headphones",
+   "shop_id": "itpromax",
+   "observed_at": "2026-12-04T00:03:42+00:00",
+   "sha256": "305b8e1a094ea4b845b252b49d60ed5d083d611f2ff6b9fe1db44661d7102bc9",
+   "product": {
+    "shop": "IT Promax",
+    "shop_id": "itpromax",
+    "title": "Soundcore Q20i ANC headphones buy Lebanon | IT Promax",
+    "url": "https://itpromax.store/en/p/soundcore-q20i-anc-headphones",
+    "vendor": "soundcore",
+    "product_type": null,
+    "condition": "NewCondition",
+    "source": "schema_org_jsonld",
+    "observed_at": "2026-12-04T00:03:42+00:00",
+    "variants": [
+     {
+      "variant_id": "Q20i-ANC-black",
+      "title": "Soundcore Q20i ANC Headphones",
+      "options": {},
+      "price": "48.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": true,
+      "stock_text": "InStock",
+      "sku": "Q20i-ANC-black",
+      "url": "https://itpromax.store/en/p/soundcore-q20i-anc-headphones",
+      "condition": "NewCondition"
+     }
+    ],
+    "description": "Hybrid Active Noise Cancelling Headphones: 2 internal and 2 external mics work in tandem to detect external noise and effectively reduce up to 90% of it, such as planes and car engines. Immerse Yourself in Detailed Audio: The noise cancelling headphones have oversized 40mm dynamic drivers that produce detailed sound and thumping beats with BassUp technology. Compatible with Hi-Res certified audio via the AUX cable for more detail. 40-Hour Long Battery Life and Fast Charging: With 40 hours of battery life with ANC on and 60 hours in normal mode, you can commute in peace without thinking about recharging. Fast charge for 5 mins to get an extra 4 hours of playtime. Dual-Connections: Connect to two devices simultaneously with Bluetooth 5.0 and instantly switch between them. Whether you're working on your laptop, phone or audio will automatically play from the device you need to hear from. App for EQ Customization: Download the soundcore app to tailor your sound using the customizable EQ, with 22 presets, or adjust it yourself. You can also switch between 3 modes: ANC, Normal, and Transparency, and relax with white noise. Hear Your Surroundings: Switch to Transparency mode on your noise cancelling headphones when you need to be aware of your surroundings, such as transportation announcements, crossing the road, or just staying connected to the world around you. TCO Certified: For Better Sustainability"
+   }
+  },
+  {
+   "obs": "P9",
+   "kind": "product",
+   "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/",
+   "shop_id": "najem_star",
+   "observed_at": "2026-12-04T00:03:49+00:00",
+   "sha256": "102fe6aae91e22ede0c602760ff408ddd20ff1c8fe3e50e5fc256c7ac715e92c",
+   "product": {
+    "shop": "Najem Star Call",
+    "shop_id": "najem_star",
+    "title": "Soundcore Q20i Headphones by Anker",
+    "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/",
+    "vendor": null,
+    "product_type": null,
+    "condition": null,
+    "source": "woo_store_api",
+    "observed_at": "2026-12-04T00:03:49+00:00",
+    "variants": [
+     {
+      "variant_id": "77972",
+      "title": "Color: Black",
+      "options": {
+       "Color": "black"
+      },
+      "price": "38.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Soundcore Q20i-blk",
+      "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/?attribute_pa_color=black"
+     },
+     {
+      "variant_id": "77973",
+      "title": "Color: Blue",
+      "options": {
+       "Color": "blue"
+      },
+      "price": "38.00",
+      "compare_at": null,
+      "currency": "USD",
+      "available": false,
+      "stock_text": "Out of stock",
+      "sku": "Soundcore Q20i-blue",
+      "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/?attribute_pa_color=blue"
+     }
+    ],
+    "description": "Hybrid ANC, Active Noise Cancellation\n40mm dynamic drivers\nDual-Connections (Connect to two devices)\nApp for EQ Customization\nUp to 60 Hours (ANC off), 40 Hours (ANC on)\nFast Charging 5 mins = 4 hours\nSoundcore Q20i Headphones by Anker\nHybrid Active Noise Cancelling: 2 internal and 2 external mics work in tandem to detect external noise and effectively reduce up to 90% of it, such as planes and car engines.\nImmerse Yourself in Detailed Audio: The noise cancelling headphones have oversized 40mm dynamic drivers that produce detailed sound and thumping beats with BassUp technology. Compatible with Hi-Res certified audio via the AUX cable for more detail.\n40-Hour Long Battery Life and Fast Charging: With 40 hours of battery life with ANC on and 60 hours in normal mode, you can commute in peace without thinking about recharging. Fast charge for 5 mins to get an extra 4 hours of playtime.\nDual-Connections: Connect to two devices simultaneously with Bluetooth 5.0 and instantly switch between them. Whether you’re working on your laptop, or need to take a phone call, audio will automatically play from the device you need to hear from.\nApp for EQ Customization: Download the soundcore app to tailor your sound using the customizable EQ, with 22 presets, or adjust it yourself. You can also switch between 3 modes: ANC, Normal, and Transparency, and relax with white noise.\nHear Your Surroundings: Switch to Transparency mode on your noise cancelling headphones when you need to be aware of yo",
+    "extra": {
+     "attributes": {
+      "Brand": [
+       "Soundcore"
+      ],
+      "Condition": [
+       "Brand New"
+      ],
+      "Color": [
+       "Black",
+       "Blue"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "searches": [
+  {
+   "query": "Soundcore Q20i Black",
+   "seconds": 4.44,
+   "local_s": 0.58,
+   "slowest_live": [
+    [
+     "gamma",
+     4.4
+    ],
+    [
+     "top_accessories",
+     3.05
+    ],
+    [
+     "beirutic",
+     2.1
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "beirutic": "stale",
+    "classic_phones": "stale",
+    "electroslab": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mobileleb": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale",
+    "top_accessories": "stale"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "expert_mobile",
+     "title": "Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile",
+     "price": "40.00",
+     "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black"
+    },
+    {
+     "shop": "martix",
+     "title": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black — Mart",
+     "price": "40.00",
+     "url": "https://martixstores.com/products/soundcore-sound-core-q20i-black"
+    },
+    {
+     "shop": "wincell",
+     "title": "Soundcore by Anker Q20i Wireless Over-Ear Headphones – Black",
+     "price": "55.00",
+     "url": "https://wincell.store/products/soundcore-by-anker-q20i-wireless-over-ear-headphones-black"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "ANKER Soundcore Q20i Hybrid Active Noise Cancelling Black",
+     "price": "61.00",
+     "url": "https://abedtahan.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-black"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Soundcore Q20i ANC headphones buy Lebanon | IT Promax",
+     "price": "48.00",
+     "url": "https://itpromax.store/en/p/soundcore-q20i-anc-headphones"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Soundcore Q20i Headphones by Anker",
+     "price": "38.00",
+     "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Soundcore Q20i",
+     "price": "40.00",
+     "url": "https://outgeeked.net/products/anker-soundcore-q20i-black"
+    },
+    {
+     "shop": "technodel",
+     "title": "Soundcore Q20i Wireless Hybrid ANC Headphones",
+     "price": "50.00",
+     "url": "https://technodel.net/product/soundcore-q20i-wireless-hybrid-anc-headphones"
+    },
+    {
+     "shop": "mobile_x",
+     "title": "soundcore Q20i Wireless Headphones | Hybrid ANC | Mobile X",
+     "price": "55.00",
+     "url": "https://mobilexlb.com/product/soundcore-q20i-wireless-headphones-hybrid-anc"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Anker Soundcore Q20i ANC Headphones | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Anker Soundcore Q20i Hybrid Active Noise Cancelling Headphones",
+     "price": "61.00",
+     "url": "https://gadgetlb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones"
+    },
+    {
+     "shop": "itworks",
+     "title": "Soundcore Q20i ANC Headphones | ITWorks Lebanon",
+     "price": "61.04",
+     "url": "https://shop.itworkslb.net/products/soundcore-q20i-anc-748819"
+    },
+    {
+     "shop": "as_store",
+     "title": "Anker Soundcore Q20i ANC Headphones | AS Store",
+     "price": "61.05",
+     "url": "https://store.as.com.lb/product/anker-soundcore-q20i-anc-headphones"
+    },
+    {
+     "shop": "classic_phones",
+     "title": "Anker soundcore Q20i",
+     "price": "35.00",
+     "url": "https://www.classic-phones.com/products/anker-soundcore-q20i"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Anker, Soundcore Q20i Hybrid Active Noise Cancelling Headphones, Wireless Over-E",
+     "price": "40.00",
+     "url": "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth"
+    }
+   ]
+  },
+  {
+   "query": "Anker Soundcore Q20i",
+   "seconds": 4.61,
+   "local_s": 0.37,
+   "slowest_live": [
+    [
+     "gamma",
+     4.57
+    ],
+    [
+     "top_accessories",
+     3.44
+    ],
+    [
+     "beirutic",
+     2.23
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "beirutic": "stale",
+    "classic_phones": "stale",
+    "electroslab": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mobileleb": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale",
+    "top_accessories": "stale"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "classic_phones",
+     "title": "Anker soundcore Q20i",
+     "price": "35.00",
+     "url": "https://www.classic-phones.com/products/anker-soundcore-q20i"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Anker, Soundcore Q20i Hybrid Active Noise Cancelling Headphones, Wireless Over-E",
+     "price": "40.00",
+     "url": "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Anker Soundcore Q20i ANC Headphones | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones"
+    },
+    {
+     "shop": "wincell",
+     "title": "Soundcore by Anker Q20i Wireless Over-Ear Headphones – Black",
+     "price": "55.00",
+     "url": "https://wincell.store/products/soundcore-by-anker-q20i-wireless-over-ear-headphones-black"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "ANKER Soundcore Q20i Hybrid Active Noise Cancelling Black",
+     "price": "61.00",
+     "url": "https://abedtahan.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-black"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Anker Soundcore Q20i Hybrid Active Noise Cancelling Headphones",
+     "price": "61.00",
+     "url": "https://gadgetlb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones"
+    },
+    {
+     "shop": "as_store",
+     "title": "Anker Soundcore Q20i ANC Headphones | AS Store",
+     "price": "61.05",
+     "url": "https://store.as.com.lb/product/anker-soundcore-q20i-anc-headphones"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Soundcore Q20i Headphones by Anker",
+     "price": "38.00",
+     "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/"
+    },
+    {
+     "shop": "outgeeked",
+     "title": "Soundcore Q20i",
+     "price": "40.00",
+     "url": "https://outgeeked.net/products/anker-soundcore-q20i-black"
+    },
+    {
+     "shop": "expert_mobile",
+     "title": "Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile",
+     "price": "40.00",
+     "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black"
+    },
+    {
+     "shop": "martix",
+     "title": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black — Mart",
+     "price": "40.00",
+     "url": "https://martixstores.com/products/soundcore-sound-core-q20i-black"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Soundcore Q20i ANC headphones buy Lebanon | IT Promax",
+     "price": "48.00",
+     "url": "https://itpromax.store/en/p/soundcore-q20i-anc-headphones"
+    },
+    {
+     "shop": "technodel",
+     "title": "Soundcore Q20i Wireless Hybrid ANC Headphones",
+     "price": "50.00",
+     "url": "https://technodel.net/product/soundcore-q20i-wireless-hybrid-anc-headphones"
+    },
+    {
+     "shop": "mobile_x",
+     "title": "soundcore Q20i Wireless Headphones | Hybrid ANC | Mobile X",
+     "price": "55.00",
+     "url": "https://mobilexlb.com/product/soundcore-q20i-wireless-headphones-hybrid-anc"
+    },
+    {
+     "shop": "itworks",
+     "title": "Soundcore Q20i ANC Headphones | ITWorks Lebanon",
+     "price": "61.04",
+     "url": "https://shop.itworkslb.net/products/soundcore-q20i-anc-748819"
+    }
+   ]
+  },
+  {
+   "query": "A3004",
+   "seconds": 5.02,
+   "local_s": 0.38,
+   "slowest_live": [
+    [
+     "gamma",
+     5.0
+    ],
+    [
+     "top_accessories",
+     3.69
+    ],
+    [
+     "beirutic",
+     2.66
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "beirutic": "stale",
+    "classic_phones": "stale",
+    "electroslab": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mobileleb": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale",
+    "top_accessories": "stale"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "expert_mobile",
+     "title": "سماعات ساوند كور Q20i لاسلكية مانعة للضوضاء - أسود — Expert Mobile",
+     "price": "40.00",
+     "url": "https://expertmobilelb.com/ar/product/soundcore-sound-core-q20i-black"
+    },
+    {
+     "shop": "martix",
+     "title": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black — Mart",
+     "price": "40.00",
+     "url": "https://martixstores.com/products/soundcore-sound-core-q20i-black"
+    },
+    {
+     "shop": "house_of_excellence",
+     "title": "Joseph Joseph 30046 Compo Easy-Fill Compost Bin Food Waste Caddy",
+     "price": "55.00",
+     "url": "https://houseofexcellence.store/products/joseph-joseph-30046-compo-easy-fill-compost-bin-food-waste-caddy"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Anker Soundcore Q20i ANC Headphones | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "ANKER Soundcore Q20i Hybrid Active Noise Cancelling Black",
+     "price": "61.00",
+     "url": "https://abedtahan.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-black"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Anker Soundcore Q20i Hybrid Active Noise Cancelling Headphones",
+     "price": "61.00",
+     "url": "https://gadgetlb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones"
+    },
+    {
+     "shop": "expert_mobile",
+     "title": "Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile",
+     "price": "40.00",
+     "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black"
+    },
+    {
+     "shop": "martix",
+     "title": "soundcore By Anker Q20i Hybrid ANC Wireless Over-Ear Bluetooth Headphones, Hi-Re",
+     "price": "39.00",
+     "url": "https://martixstores.com/products/soundcore-by-anker-q20i-hybrid-anc-wireless-over-ear-bluetooth-headphones-hi-res-audio-bassup-40h-anc-battery-multipoint-bt-5-0-aux-transparency-mode-customize-via-an-app-white"
+    }
+   ]
+  },
+  {
+   "query": "Soundcore Q20 i",
+   "seconds": 5.19,
+   "local_s": 0.48,
+   "slowest_live": [
+    [
+     "gamma",
+     5.14
+    ],
+    [
+     "top_accessories",
+     4.07
+    ],
+    [
+     "beirutic",
+     2.97
+    ]
+   ],
+   "shops_asked": 63,
+   "shops_answered": 63,
+   "failed": {},
+   "catalogue_shops": 54,
+   "searched_live": {
+    "beirutic": "stale",
+    "classic_phones": "stale",
+    "electroslab": "stale",
+    "gamma": "stale",
+    "karizma": "stale",
+    "mobileleb": "stale",
+    "phonefinity": "missing",
+    "tech_zone": "stale",
+    "top_accessories": "stale"
+   },
+   "older_catalogue": {},
+   "top": [
+    {
+     "shop": "classic_phones",
+     "title": "Anker soundcore Q20i",
+     "price": "35.00",
+     "url": "https://www.classic-phones.com/products/anker-soundcore-q20i"
+    },
+    {
+     "shop": "expert_mobile",
+     "title": "Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile",
+     "price": "40.00",
+     "url": "https://expertmobilelb.com/en/product/soundcore-sound-core-q20i-black"
+    },
+    {
+     "shop": "martix",
+     "title": "Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black — Mart",
+     "price": "40.00",
+     "url": "https://martixstores.com/products/soundcore-sound-core-q20i-black"
+    },
+    {
+     "shop": "mobileleb",
+     "title": "Anker, Soundcore Q20i Hybrid Active Noise Cancelling Headphones, Wireless Over-E",
+     "price": "40.00",
+     "url": "https://mobileleb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones-wireless-over-ear-bluetooth"
+    },
+    {
+     "shop": "itpromax",
+     "title": "Soundcore Q20i ANC headphones buy Lebanon | IT Promax",
+     "price": "48.00",
+     "url": "https://itpromax.store/en/p/soundcore-q20i-anc-headphones"
+    },
+    {
+     "shop": "technodel",
+     "title": "Soundcore Q20i Wireless Hybrid ANC Headphones",
+     "price": "50.00",
+     "url": "https://technodel.net/product/soundcore-q20i-wireless-hybrid-anc-headphones"
+    },
+    {
+     "shop": "karizma",
+     "title": "Soundcore Q20i ANC",
+     "price": "54.99",
+     "url": "https://www.karizmamegastore.com/products/soundcore-q20i-anc"
+    },
+    {
+     "shop": "mobile_x",
+     "title": "soundcore Q20i Wireless Headphones | Hybrid ANC | Mobile X",
+     "price": "55.00",
+     "url": "https://mobilexlb.com/product/soundcore-q20i-wireless-headphones-hybrid-anc"
+    },
+    {
+     "shop": "souq_961",
+     "title": "Anker Soundcore Q20i ANC Headphones | Lebanon | 961Souq",
+     "price": "55.00",
+     "url": "https://961souq.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones"
+    },
+    {
+     "shop": "wincell",
+     "title": "Soundcore by Anker Q20i Wireless Over-Ear Headphones – Black",
+     "price": "55.00",
+     "url": "https://wincell.store/products/soundcore-by-anker-q20i-wireless-over-ear-headphones-black"
+    },
+    {
+     "shop": "abed_tahan",
+     "title": "ANKER Soundcore Q20i Hybrid Active Noise Cancelling Black",
+     "price": "61.00",
+     "url": "https://abedtahan.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-black"
+    },
+    {
+     "shop": "gadget_lb",
+     "title": "Anker Soundcore Q20i Hybrid Active Noise Cancelling Headphones",
+     "price": "61.00",
+     "url": "https://gadgetlb.com/products/anker-soundcore-q20i-hybrid-active-noise-cancelling-headphones"
+    },
+    {
+     "shop": "itworks",
+     "title": "Soundcore Q20i ANC Headphones | ITWorks Lebanon",
+     "price": "61.04",
+     "url": "https://shop.itworkslb.net/products/soundcore-q20i-anc-748819"
+    },
+    {
+     "shop": "as_store",
+     "title": "Anker Soundcore Q20i ANC Headphones | AS Store",
+     "price": "61.05",
+     "url": "https://store.as.com.lb/product/anker-soundcore-q20i-anc-headphones"
+    },
+    {
+     "shop": "najem_star",
+     "title": "Soundcore Q20i Headphones by Anker",
+     "price": "38.00",
+     "url": "https://najemstarcall.com/product/soundcore-q20i-headphones-by-anker/"
+    }
+   ]
+  }
+ ],
+ "catalog": {
+  "catalog_first": true,
+  "folder": "var/scout-catalog",
+  "run_id": "20261202T232517Z-b399ed",
+  "pinned_run": null,
+  "runs": [
+   "20261202T232517Z-b399ed",
+   "20261203T173143Z-eef715"
+  ],
+  "max_age_hours": 36.0,
+  "at": "2026-12-04T00:04:07+00:00",
+  "shops": {
+   "abed_tahan": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.0,
+    "sha256": "970fe0b4008b9bb9147a4b1184ebd36afcebb7d59aa30fedd1dc2e0142b4009b",
+    "search": "catalog"
+   },
+   "adkom": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "2bc599703238dbd5f9e0cf0f0b4abd4038726cbff59a3eb01c5fdb665080cf1a",
+    "search": "catalog"
+   },
+   "afif_itani": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "73929104aba6ff0b0fc566e9741251b632f32a468cccbf5f6d5adbf9368c6524",
+    "search": "catalog"
+   },
+   "as_store": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.1,
+    "sha256": "c5b66038594a77d1c0d552f61a61a5b0c3b99ef5b0c89119888b152976bb3069",
+    "search": "catalog"
+   },
+   "beirutic": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 46.7,
+    "sha256": "0627d6358af59cf8b8ed8e00cba2cf81c462ce6458cfa7a5b478aee6a7ca6106",
+    "search": "live"
+   },
+   "beytech": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.5,
+    "sha256": "5b8858f6c55f7d395a28f2e5e1674a524b0b503396b48c87c160abd27845be3f",
+    "search": "catalog"
+   },
+   "bms_samsung_lebanon": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.3,
+    "sha256": "a3f30acaf4cabf6f5e192ce3e5228b56aeb5bbfca2efcfea343c14483d199231",
+    "search": "catalog"
+   },
+   "buyrouth": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.2,
+    "sha256": "9f697f679577a129911dcf0872b48c465c3c7dea6dcdf6e07bebd7ee6723420d",
+    "search": "catalog"
+   },
+   "cinegear": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.3,
+    "sha256": "c5371f232fa319ebc2e8fd99a377f821bde58d64e121f620ce515116b6d111c0",
+    "search": "catalog"
+   },
+   "classic_phones": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 69.9,
+    "sha256": "d58ac8206387ea8a387ba740b7be33ca51c6126b2980ef2c6a94dd2a21dc3088",
+    "search": "live"
+   },
+   "compuline": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.5,
+    "sha256": "49102b9ab9aec57fa8acf85f1e3e46dc9ca247ed162a3cb77918e468fa1cd074",
+    "search": "catalog"
+   },
+   "compuone": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "cd103dba529a0916f182c496f49ab7b1c32937abffaff87aeb03a7a68e68aa8a",
+    "search": "catalog"
+   },
+   "corex": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.2,
+    "sha256": "a6099969cf62bdb5189e404c3a673245ce9fd2c6b6fe923a0ec4c14ce36e0d01",
+    "search": "catalog"
+   },
+   "dr_pc": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "da4fbbc51715232e2f1f0780ecc484283c76744bfe81bd7358824b4b46040f62",
+    "search": "catalog"
+   },
+   "drs_vision": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "7c27340c93f6b380a755bf075ad71c4792f1901fafc5eddeca3f202e9374a98e",
+    "search": "catalog"
+   },
+   "electroslab": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 46.5,
+    "sha256": "92f90979158b09aea22553cd1bda6c73e86b79edfb47fe464c558ca910273c55",
+    "search": "live"
+   },
+   "expert_mobile": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "d53b0c3292d2887a45771ba1938fb07be51710f04ae48c079a3511f2962cf4b4",
+    "search": "catalog"
+   },
+   "fawtech": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.3,
+    "sha256": "90d3542d86b8d0812eb69351c67be79551cdcfac26cb89e6a39784c2a91a03ab",
+    "search": "catalog"
+   },
+   "gadget_lb": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.4,
+    "sha256": "442058e2dc35378815a4548cd162f6d5a1900f1cf7781d710f5c8ef95f636d75",
+    "search": "catalog"
+   },
+   "game_bros_lb": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.1,
+    "sha256": "16fe9470d1f63e42363a8100817d792469ec869ce8ee868bc301c73cd9435765",
+    "search": "catalog"
+   },
+   "gamers_stop_lb": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.1,
+    "sha256": "0e3180bdb876cde64af4a135c6b8f88db5fee2c20926b1164d6bec20b95796f5",
+    "search": "catalog"
+   },
+   "gametricks": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.0,
+    "sha256": "ae57f006ba5ae7ec5756219ecc2156e748cbdbfbdee34b739b4168347b2320ff",
+    "search": "catalog"
+   },
+   "gamma": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 70.7,
+    "sha256": "bc91577be49705273bb26c74323bc9d7e93705c0ff0c25f5e4f57cffbe46a52f",
+    "search": "live"
+   },
+   "global_tech": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.7,
+    "sha256": "98d804862360b33dd426ebee222bcfb744f29c149829f8051c9e023c8483629c",
+    "search": "catalog"
+   },
+   "hamdan_electronics": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.0,
+    "sha256": "6eae0cccc8ba08125378584b37c835a563255c3896e5317f36aaaa1ec747ec8d",
+    "search": "catalog"
+   },
+   "house_of_excellence": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.1,
+    "sha256": "1c899356ae6569e7bd2580e3f39a459373a2b15cdfd35234302c7c7640d6bb84",
+    "search": "catalog"
+   },
+   "ifixlb": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "cd5cab3c633088a14b302c17494e54e00aced95be2d0547384902b0d4783fa32",
+    "search": "catalog"
+   },
+   "isolvedit": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.8,
+    "sha256": "9a88f2377ce76c61072b0027a9054abc4274a22827f405fc558aec4d7323b27a",
+    "search": "catalog"
+   },
+   "istore_plus": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.8,
+    "sha256": "0516e3b308fc66ca4c1659df60a93d1970ef4829be8c18ad5784f85433e90159",
+    "search": "catalog"
+   },
+   "istyle_lebanon": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.9,
+    "sha256": "01983449bc5de6021401e7db4ed95d4f440f5b9267c431131860918df487e96a",
+    "search": "catalog"
+   },
+   "itpromax": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.2,
+    "sha256": "bffdba7a168df0a7cef38aa1dd01ecbec208e902a1962cc5b837af7b198df32c",
+    "search": "catalog"
+   },
+   "itworks": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.3,
+    "sha256": "ecd9bf6da5b9225ed2534ca569d706e6dabec3a1b126457527f72d9d0c508426",
+    "search": "catalog"
+   },
+   "jak_computer": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 22.9,
+    "sha256": "4c1763b9a23e32bc4fbe7adac5e065c614edbb9e5cc12774a7fe13db10ef0456",
+    "search": "catalog"
+   },
+   "karizma": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 70.5,
+    "sha256": "f443842639adeea9e31e3159ddd20b12df653a450bc5144af67e847447bd6332",
+    "search": "live"
+   },
+   "kaystore": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.5,
+    "sha256": "68f21a6d6890cd02a6d8475929b6921a72b55730cf8931a09e8ab0d1d4c748bd",
+    "search": "catalog"
+   },
+   "laptops_king": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.7,
+    "sha256": "6dc7e86b88eb71111b267efc6e60b42f201430f760f3d8f202b3b179e4362bf3",
+    "search": "catalog"
+   },
+   "lebanon_stores": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.2,
+    "sha256": "e997acac8bd1e7da47b4ba2eb1a2ef7607c6b304ce367baaca76f804cbb4b222",
+    "search": "catalog"
+   },
+   "m2": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "d758616685265ef0c25e63009e26ddffb47328eb479d2190a0af0831bb4ba7c2",
+    "search": "catalog"
+   },
+   "macrotronics": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.5,
+    "sha256": "85360f00529cf5724956965edbf9667ab493409772c0eea7d928daf3e359fbbb",
+    "search": "catalog"
+   },
+   "martix": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.4,
+    "sha256": "7373b24a0add7236e5d66ee578f474f04ec2ac6c6924fd70465ae96eb301fc20",
+    "search": "catalog"
+   },
+   "mediatech": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.5,
+    "sha256": "3526bdb700adb9927e4cf163c1138a48bf21fa327a1c7a5fc6d66cbea7027983",
+    "search": "catalog"
+   },
+   "microcity": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.5,
+    "sha256": "12741714ab3de52e23ba2c448613e68cad658177ca8aabca84073994904920c1",
+    "search": "catalog"
+   },
+   "mobile_x": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "887243cdf199237c9281ccfdea233c4da7d64a44eea8415ffc6a10103f76ec59",
+    "search": "catalog"
+   },
+   "mobileleb": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 45.4,
+    "sha256": "c6ed85840bca499df9088448bcc7b3fdf4cce8940a5863482950e394a499c8e7",
+    "search": "live"
+   },
+   "mt_store_xiaomi": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.5,
+    "sha256": "27ce2ac58089fa7bb849048c54c4b42aa59795277ec1d571384e754b125c8ed4",
+    "search": "catalog"
+   },
+   "mtech": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.2,
+    "sha256": "e7f379cb4bb1f46f0bdd741cb8b883b8896cbc64a223fa6d4dc8976c52867737",
+    "search": "catalog"
+   },
+   "najem_star": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.5,
+    "sha256": "c361a425f241058f708d68c1a391dc09b7475e2c11206713cb5d03ec6b974249",
+    "search": "catalog"
+   },
+   "outgeeked": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 22.9,
+    "sha256": "2f67af1800ea32d25f96ff6b70e9f3d575898d413bf9f2cc0e7cd59923151b6d",
+    "search": "catalog"
+   },
+   "payless_photo": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.3,
+    "sha256": "2dee4e8d4c76230138d6cb50320fd9cc36bcda8b010b04276d3d5ecfd34ccab2",
+    "search": "catalog"
+   },
+   "pc_station_lb": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.2,
+    "sha256": "bef9087e7d5a4adefd766bfe233f005e237529dfed245fce09c660f13405590e",
+    "search": "catalog"
+   },
+   "phonefinity": {
+    "run_id": null,
+    "age_hours": null,
+    "sha256": null,
+    "search": "live"
+   },
+   "phonehub": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.1,
+    "sha256": "c4e140c930f20a031065c5bcee7a7ce8161eec3af3e234cea053c40910fec57f",
+    "search": "catalog"
+   },
+   "primeleb": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.5,
+    "sha256": "d96681481a57a91209f7c99221a89a1d909f283c0e59fad3d0782de62a5a70de",
+    "search": "catalog"
+   },
+   "sabbagh_tech_shop": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.2,
+    "sha256": "b817511f6db934382cac6a383d7cc56b26fa8be8b99e6c0ed5699b57c8756b4b",
+    "search": "catalog"
+   },
+   "safa": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.5,
+    "sha256": "02ba0ca7091f100e6d6f05058a7a0a2fd4f2cc61145acca5d73e75bd6d8cad50",
+    "search": "catalog"
+   },
+   "sbeity": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "2ef6331e465197920a9e4a090ee7a48246bcef4189007653553cace9b0638a74",
+    "search": "catalog"
+   },
+   "souq_961": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 23.0,
+    "sha256": "7c9f626db3328731e25f9f078cf1db9784c4487a5fc958746454e9045fef5a76",
+    "search": "catalog"
+   },
+   "spex": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.1,
+    "sha256": "c25d3f86aa01cd8faf4f8c8ac72f4a8b64b23c67d29ce6574e800dac4dc03003",
+    "search": "catalog"
+   },
+   "tech_zone": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 101.0,
+    "sha256": "158037afb48ea1669792d3371d303cfd2cbcea42c2a861b1e2743f51dadb07d6",
+    "search": "live"
+   },
+   "technodel": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.6,
+    "sha256": "2c0baab5dede6fc06d58fdd20c16288fda58f0ec8aa430981b51162a2311e11e",
+    "search": "catalog"
+   },
+   "top_accessories": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 46.7,
+    "sha256": "64a3eacba9b9b381c17602ebd9039055a1b0cb97960d6d12a6c760916785a90b",
+    "search": "live"
+   },
+   "wincell": {
+    "run_id": "20261202T232517Z-b399ed",
+    "age_hours": 24.2,
+    "sha256": "ed43760cd34eb2fd9afb2af650354e1e7fde442a735f438b37920ba32ccba28e",
+    "search": "catalog"
+   },
+   "zaytoun": {
+    "run_id": "20261203T173143Z-eef715",
+    "age_hours": 5.0,
+    "sha256": "4ed26f631364467692ff9e9806cd7f75c187f12b742e346c7fa496c58368d0ea",
+    "search": "catalog"
+   }
+  },
+  "no_fresh": [
+   "beirutic",
+   "classic_phones",
+   "electroslab",
+   "gamma",
+   "karizma",
+   "mobileleb",
+   "phonefinity",
+   "tech_zone",
+   "top_accessories"
+  ],
+  "trial_skipped": [],
+  "snapshot": {
+   "action": "fetched",
+   "reason": "no local catalogue",
+   "run_id": "20261202T232517Z-b399ed",
+   "shops": 62,
+   "rows": 162464,
+   "priced": 161206,
+   "runs": 2
+  }
+ },
+ "scope": {
+  "excluded": [],
+  "declined": [
+   "delivery"
+  ],
+  "covered": true,
+  "answer_now": false
+ },
+ "buyer_links": [],
+ "directory_candidates": [],
+ "parts": {
+  "summary": "Checked offers:\n- Mobileleb: Anker, Soundcore Q20i Hybrid Active Noise Cancelling Headphones, Wireless Over-Ear Bluetooth, 40H Long ANC Playtime, Hi-Res Audio, Big Bass, Customize via an App, Transparency Mode (Black / Brand New) - USD 40.00 listed\n- Expert Mobile: Soundcore Q20i Noise Cancelling Headphones - Black — Expert Mobile (Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black) - USD 40.00 listed\n- Martix Stores: Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black — Martix Stores Lebanon (Soundcore Q20i Hybrid Active Noise Cancelling Wireless Headphones - Black) - USD 40.00 listed\n- Classic Phones: Anker soundcore Q20i (black) - USD 35.00 listed. Open questions: new condition is not stated by the shop\nChecked but out of stock: Najem Star Call: Soundcore Q20i Headphones by Anker (USD 38.00)",
+  "replaced": true,
+  "shortened": 0,
+  "catalogue": {
+   "live": "Searched live: no fresh catalogue for Beirutic, Classic Phones, Electroslab, Gamma, Karizma Megastore, Mobileleb (+3)."
+  },
+  "brief": "Here is what the shop pages confirm.\nThe lowest listed price among the best matches is USD 35.00, at Classic Phones.\nThe lowest one the shop lists as new is USD 40.00, at Mobileleb.\nChecked but out of stock: Najem Star Call: Soundcore Q20i Headphones by Anker (USD 38.00)"
+ },
+ "messages": "append",
+ "arm": "A",
+ "price_scope": "listed",
+ "search": "catalogue",
+ "run": 1,
+ "route": {
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "effort": "medium",
+  "data_collection": "deny",
+  "pricing_checked_on": "2026-11-28"
+ }
+}
