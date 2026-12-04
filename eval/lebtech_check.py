@@ -10,6 +10,10 @@ removes LebTech's name from what graders see. Nothing else about reading links o
     python -m eval.lebtech_check tables                                # the comparison, from grades.json
     python -m eval.lebtech_check scout --out DIR --inference FILE --catalog-run RUN --already-usd X [--live]
     python -m eval.lebtech_check scout-export --out DIR
+    python -m eval.lebtech_check readloop --out DIR [--live]           # the 40 check: delayed reads, both arms
+
+Every command takes ``--check 10`` (default, #680's first check) or ``--check 40`` (the rerun on 40 new questions,
+``acceptance/scout/lebtech-check-40``), which sets its own folder, money and the changes listed in ``PROFILES``.
 
 Transcripts are ``lebtech/Qnn.json`` and ``scout/Qnn.json`` (#612's transcript format, item ``Snn``).
 """
@@ -41,16 +45,38 @@ ARMS = ('scout', 'lebtech')
 IDS = [f'S{i:02d}' for i in range(1, 11)]
 EVIDENCE = HERE / 'evidence'
 GRADES = HERE / 'grades'
+# The 40-question rerun (decided 4 Dec 2026 by Hasan, before its questions were written): Scout USD 8, graders USD 15,
+# the working stop raised to USD 85, a 180 s grader timeout, Scout's items paced, and every link read 25 to 55 minutes
+# after its reply (both arms), because shops answered "slow down" when the reader followed Scout's own reads at once.
+PROFILES = {
+    '10': dict(folder='lebtech-check', scout_usd='2', graders_usd='1.5', stop_usd='60', grader_timeout=50,
+               pace_s=0, read_after_min=0),
+    '40': dict(folder='lebtech-check-40', scout_usd='8', graders_usd='15', stop_usd='85', grader_timeout=180,
+               pace_s=150, read_after_min=25),
+}
+PROFILE = PROFILES['10']
 LEBTECH_NAMES = [re.compile(p, re.I) for p in (r'leb[\s_-]?tech(?:[\s_-]?lb)?(?:\.com)?', r'لب\s?تك')]
+
+
+def use(check: str) -> None:
+    """Point this module at one check's folder, items and limits."""
+    global HERE, ITEMS, IDS, EVIDENCE, GRADES, PROFILE, SCOUT_USD, GRADERS_USD, WORKING_STOP_USD
+    PROFILE = PROFILES[check]
+    HERE = ROOT / 'acceptance' / 'scout' / PROFILE['folder']
+    ITEMS, EVIDENCE, GRADES = HERE / 'items.json', HERE / 'evidence', HERE / 'grades'
+    IDS = [r['id'] for r in json.loads(ITEMS.read_text(encoding='utf-8'))['singles']]
+    SCOUT_USD, GRADERS_USD = Decimal(PROFILE['scout_usd']), Decimal(PROFILE['graders_usd'])
+    WORKING_STOP_USD = Decimal(PROFILE['stop_usd'])
+    gc.TIMEOUT_SECONDS = PROFILE['grader_timeout']
 
 
 def plan(conversation: bool = True) -> list[tuple[str, str, int]]:
     return [(arm, item, 1) for arm in ARMS for item in IDS]
 
 
-def load_items(path: Path = ITEMS) -> dict[str, dict]:
-    """The 10 items as #610 rows. The price-comparison sentence is added to every pass rule the graders see."""
-    doc = json.loads(Path(path).read_text(encoding='utf-8'))
+def load_items(path: Path | None = None) -> dict[str, dict]:
+    """The check's items as #610 rows. The price-comparison sentence is added to every pass rule the graders see."""
+    doc = json.loads(Path(path or ITEMS).read_text(encoding='utf-8'))
     rows, errors = doc['singles'], []
     if [r.get('id') for r in rows] != IDS:
         errors.append('ids')
@@ -65,9 +91,9 @@ def load_items(path: Path = ITEMS) -> dict[str, dict]:
     return {r['id']: dict(r, pass_rule=f'{r["pass_rule"]} {doc["aggregator_rule"]}') for r in rows}
 
 
-def load(folder: Path = HERE) -> list[dict]:
+def load(folder: Path | None = None) -> list[dict]:
     """Both arms' transcripts; each file must be in its arm's folder."""
-    out = []
+    folder, out = folder or HERE, []
     for arm in ARMS:
         sub = Path(folder) / arm
         if sub.is_dir():
@@ -133,7 +159,7 @@ def tables(rows: list[dict], items: dict[str, dict]) -> str:
             out.append(f'| {arm} | {_rate(k, len(IDS))} | {_rate(s1, len(ans))} | {_rate(s3, len(ans))} |')
         b = sum(v.get(('scout', i)) == 'PASS' and v.get(('lebtech', i)) != 'PASS' for i in IDS)
         c = sum(v.get(('lebtech', i)) == 'PASS' and v.get(('scout', i)) != 'PASS' for i in IDS)
-        out += ['', f'Answerable items: {len(ans)}. Exact two-sided McNemar on PASS over the 10 pairs: Scout only {b}, '
+        out += ['', f'Answerable items: {len(ans)}. Exact two-sided McNemar on PASS over the {len(IDS)} pairs: Scout only {b}, '
                     f'LebTech only {c}, p = {mcnemar_exact(b, c):.3g}.', '']
     out += ['### Each question', '', '| Q | Scout (not good / good) | LebTech (not good / good) |', '|---|---|---|']
     no, yes = resolve(rows, 'no'), resolve(rows, 'yes')
@@ -192,6 +218,25 @@ def run_scout(out: Path, *, inference: Path, catalog_run: str, already: Decimal,
             '--out', str(out), '--stop-usd', str(stop), '--already-usd', str(already), '--graders-usd', str(GRADERS_USD),
             '--trial', '--no-control', '--no-repeats', '--no-conversation'] + (['--live'] if live else [])
     print(f'Scout: ceiling USD {SCOUT_USD} (stop {stop} = booked {already} + graders {GRADERS_USD} + Scout {SCOUT_USD})')
+    if PROFILE['read_after_min']:
+        # Links are read by ``readloop``, 25 to 55 minutes after each reply, never by the runner right after Scout.
+        sr.Reading.due = lambda self, ahead: False
+        sr.Reading.read = lambda self: self.emit('links left to readloop')
+    if PROFILE['pace_s']:
+        _run = sr.run
+
+        def paced(keys, items, env, **kw):
+            import time
+            start, before, n = time.monotonic(), env.before, iter(range(len(keys)))
+
+            def slot(key):
+                wait = start + next(n) * PROFILE['pace_s'] - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                return before(key)
+            env.before = slot
+            return _run(keys, items, env, **kw)
+        sr.run = paced
     return sr.main(argv)
 
 
@@ -227,10 +272,42 @@ def export_scout(out: Path) -> int:
     return 0
 
 
+def readloop(out: Path | None, live: bool, *, every_s: int = 240) -> int:
+    """Both arms' links, each read 25 to 55 minutes after its reply: export Scout's finished replies, read what is due,
+    and repeat until every planned reply exists and no link is left to read."""
+    import time
+    from datetime import datetime, timedelta, timezone
+    after = timedelta(minutes=PROFILE['read_after_min'])
+    wanted = gl.wanted
+
+    def due(transcripts, evidence, now):
+        return [x for x in wanted(transcripts, evidence, now) if now - x['shown_at'] >= after]
+    while True:
+        if out:
+            export_scout(out)
+        gl.wanted = due
+        try:
+            gl.main(['read', str(HERE), '--out', str(EVIDENCE)] + (['--live'] if live else []))
+        finally:
+            gl.wanted = wanted
+        ts = load()
+        left = wanted(ts, gl.Evidence(EVIDENCE), datetime.now(timezone.utc))
+        if len(ts) == len(plan()) and not left:
+            print('readloop: every reply is in and every link was read')
+            return 0
+        print(f'readloop: {len(ts)} of {len(plan())} replies, {len(left)} links waiting', flush=True)
+        time.sleep(every_s)
+
+
 def main(argv=None) -> int:
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument('--check', default='10', choices=sorted(PROFILES))
+    use(pre.parse_known_args(argv)[0].check)
     install()
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('command', choices=('check', 'read', 'estimate', 'grade', 'tables', 'scout', 'scout-export'))
+    ap.add_argument('command', choices=('check', 'read', 'estimate', 'grade', 'tables', 'scout', 'scout-export',
+                                        'readloop'))
+    ap.add_argument('--check', default='10', choices=sorted(PROFILES))
     ap.add_argument('--live', action='store_true')
     ap.add_argument('--max-usd')
     ap.add_argument('--already-usd')
@@ -243,6 +320,8 @@ def main(argv=None) -> int:
                          already=Decimal(args.already_usd), live=args.live)
     if args.command == 'scout-export':
         return export_scout(args.out)
+    if args.command == 'readloop':
+        return readloop(args.out, args.live)
     if args.command == 'check':
         items = load_items()
         ts = load()

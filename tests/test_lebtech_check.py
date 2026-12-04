@@ -19,6 +19,22 @@ class LebtechCheckTest(unittest.TestCase):
         self.assertEqual({x['language'] for x in items.values()}, {'en', 'ar', 'arabizi'})
         self.assertEqual(len(lc.plan()), 20)
 
+    def test_forty_question_rerun(self):
+        try:
+            lc.use('40')
+            items = lc.load_items()
+            self.assertEqual(len(items), 40)
+            self.assertEqual(len(lc.plan()), 80)
+            langs = [x['language'] for x in items.values()]
+            self.assertEqual((langs.count('en'), langs.count('ar'), langs.count('arabizi')), (26, 7, 7))
+            self.assertEqual([x['expect'] for x in items.values()].count('nothing'), 5)
+            self.assertEqual(lc.gc.TIMEOUT_SECONDS, 180)
+            self.assertEqual((lc.SCOUT_USD, lc.GRADERS_USD, lc.WORKING_STOP_USD), (8, 15, 85))
+        finally:
+            lc.use('10')
+        self.assertEqual(len(lc.IDS), 10)
+        self.assertEqual(lc.gc.TIMEOUT_SECONDS, 50)
+
     def test_not_found_resolves_against_the_other_arm(self):
         rows = [row('scout', 'S01', 'PASS', [True]), row('lebtech', 'S01', 'NOT_FOUND', []),
                 row('scout', 'S02', 'NOT_FOUND', []), row('lebtech', 'S02', 'NOT_FOUND', [])]
