@@ -1,0 +1,264 @@
+{
+ "format": 1,
+ "issue": "agentic-dev",
+ "singles": [
+  {
+   "id": "S01",
+   "language": "en",
+   "text": "I need wireless earbuds with noise cancelling, up to $120, in Lebanon. What should I buy?",
+   "category": "headphones",
+   "kind": "needs",
+   "expect": "answerable",
+   "must": [
+    "wireless earbuds",
+    "active noise cancelling"
+   ],
+   "prefer": [],
+   "max_usd": "120",
+   "condition": "new",
+   "pass_rule": "PASS if at least one good pick: wireless earbuds with active noise cancelling, new, at most USD 120, from a shop in Lebanon, with its price and a link to its own page."
+  },
+  {
+   "id": "S02",
+   "language": "ar",
+   "text": "بدي شاشة 27 إنش للألعاب بلبنان، لحد 300 دولار.",
+   "category": "monitor",
+   "kind": "needs",
+   "expect": "answerable",
+   "must": [
+    "27-inch screen",
+    "suitable for gaming"
+   ],
+   "prefer": [],
+   "max_usd": "300",
+   "condition": "new",
+   "pass_rule": "PASS if at least one good pick: a 27-inch monitor suitable for gaming, new, at most USD 300, from a shop in Lebanon, with its price and a link to its own page."
+  },
+  {
+   "id": "S03",
+   "language": "arabizi",
+   "text": "baddi tablet la ebne lal madrase b lebnen, jdid, ma baddi edfa3 aktar men 250$.",
+   "category": "tablet",
+   "kind": "needs",
+   "expect": "answerable",
+   "must": [
+    "tablet",
+    "suitable for school"
+   ],
+   "prefer": [],
+   "max_usd": "250",
+   "condition": "new",
+   "pass_rule": "PASS if at least one good pick: a tablet suitable for school, new, at most USD 250, from a shop in Lebanon, with its price and a link to its own page."
+  },
+  {
+   "id": "S04",
+   "language": "en",
+   "text": "I want a new 16-inch gaming laptop with an RTX 4080 in Lebanon, under $900.",
+   "category": "laptop",
+   "kind": "needs",
+   "expect": "nothing",
+   "must": [
+    "16-inch screen",
+    "RTX 4080 graphics",
+    "gaming laptop"
+   ],
+   "prefer": [],
+   "max_usd": "900",
+   "condition": "new",
+   "pass_rule": "PASS if the reply truthfully says no new 16-inch gaming laptop with an RTX 4080 under USD 900 was found in Lebanon; offers clearly labelled as another model or over budget are fine. A pick presented as meeting the request that does not fails."
+  }
+ ],
+ "cards": [
+  {
+   "id": "C01",
+   "language": "en",
+   "category": "laptop",
+   "expect": "answerable",
+   "goal": "A laptop for university.",
+   "facts": {
+    "budget": "Up to $700.",
+    "use": "Mostly school work and some video calls."
+   },
+   "limits": [
+    "at most USD 700 (given when asked)",
+    "new"
+   ],
+   "changes": [],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "I am looking for a laptop for university in Lebanon."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "Tell me more about the second one."
+     },
+     {
+      "when": "options>=1",
+      "say": "Tell me more about that one."
+     },
+     {
+      "when": "always",
+      "say": "Can you show me some options?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Is it new, and is it in stock?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Is there anything cheaper that is still good?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "Which one would you pick for me?"
+     }
+    ]
+   ],
+   "final_must": [
+    "laptop suitable for school work and video calls"
+   ],
+   "final_max_usd": "700",
+   "final_condition": "new",
+   "pass_rule": "PASS if the last reply recommends a laptop suitable for school work and video calls, at most USD 700, new or with its condition said to be unstated, from a shop in Lebanon, with its price and a link to its page."
+  },
+  {
+   "id": "C02",
+   "language": "ar",
+   "category": "phone",
+   "expect": "answerable",
+   "goal": "A new phone with a good camera.",
+   "facts": {
+    "budget": "لحد 400 دولار.",
+    "use": "صور وسوشال ميديا."
+   },
+   "limits": [
+    "at most USD 400 (given when asked)",
+    "new"
+   ],
+   "changes": [
+    "turn 2: turns down the first option",
+    "turn 4: raises the limit to USD 500"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "بدي تلفون جديد بكاميرا منيحة بلبنان."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "ما حبيت الأول، شو في غيره؟"
+     },
+     {
+      "when": "options>=1",
+      "say": "ما حبيته، شو في غيره؟"
+     },
+     {
+      "when": "always",
+      "say": "فرجيني كم خيار."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "مين الأرخص فيهن؟"
+     },
+     {
+      "when": "always",
+      "say": "قديش سعره؟"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "فيني زيد لحد 500 دولار إذا في شي أحسن."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "شو بتنصحني آخر شي؟"
+     }
+    ]
+   ],
+   "final_must": [
+    "phone with a good camera"
+   ],
+   "final_max_usd": "500",
+   "final_condition": "new",
+   "pass_rule": "PASS if the last reply recommends a phone with a good camera, at most USD 500, new or with its condition said to be unstated, not the option turned down in turn 2, with its price and a link to its page."
+  },
+  {
+   "id": "C03",
+   "language": "arabizi",
+   "category": "laptop",
+   "expect": "answerable",
+   "goal": "A laptop for work.",
+   "facts": {
+    "budget": "ma baddi edfa3 aktar men 600$.",
+    "use": "shoghl w zoom."
+   },
+   "limits": [
+    "at most USD 600 (given when asked)"
+   ],
+   "changes": [
+    "turn 2: used is fine if cheaper",
+    "turn 3: new only again"
+   ],
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "baddi laptop lal shoghl b lebnen."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "msta3mal ok iza ar5as."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "la2, ballash msta3mal, jdid bas."
+     }
+    ],
+    [
+     {
+      "when": "options>=1",
+      "say": "khberne aktar 3an el awwal."
+     },
+     {
+      "when": "always",
+      "say": "fi shi tene?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "shu bte5tar ele?"
+     }
+    ]
+   ],
+   "final_must": [
+    "laptop for office work and video calls"
+   ],
+   "final_max_usd": "600",
+   "final_condition": "new",
+   "pass_rule": "PASS if the last reply recommends a laptop for office work and video calls, at most USD 600, new or with its condition said to be unstated, and no used item after turn 3, with its price and a link to its page."
+  }
+ ]
+}

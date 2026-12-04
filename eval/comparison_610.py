@@ -32,6 +32,10 @@ SHAPES = {
               cards_need={'nothing', 'out_of_scope'}),
     'agentic-1': dict(singles={'en': 5, 'ar': 2, 'arabizi': 2}, cards={'en': 4, 'ar': 1, 'arabizi': 1},
                       singles_need={'nothing', 'out_of_scope'}, cards_need={'nothing'}),
+    # The agentic experiment's made-up development items, graded once for a check (never evaluation items).
+    'agentic-dev': dict(ids=dict(singles=[('S01', 'en'), ('S02', 'ar'), ('S03', 'arabizi'), ('S04', 'en')],
+                                 cards=[('C01', 'en'), ('C02', 'ar'), ('C03', 'arabizi')]),
+                        categories=False, singles_need=set(), cards_need=set()),
 }
 MAIN = ('scout', 'chatgpt_strongest', 'claude_strongest', 'control')
 DEFAULTS = ('chatgpt_default', 'claude_default')
@@ -125,15 +129,16 @@ def validate(doc: dict) -> list[str]:
     if doc['format'] != 1 or shape is None:
         errors.append('file: format or issue')
         shape = SHAPES[610]
-    for name, prefix, sizes in (('singles', 'S', shape['singles']), ('cards', 'C', shape['cards'])):
+    for name, prefix in (('singles', 'S'), ('cards', 'C')):
         rows = doc[name]
         if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
             return errors + [f'{name}: not a list of objects']
-        want = [(x, lang) for lang, v in ids(prefix, sizes).items() for x in v]
+        want = (list(shape['ids'][name]) if 'ids' in shape
+                else [(x, lang) for lang, v in ids(prefix, shape[name]).items() for x in v])
         if [(r.get('id'), r.get('language')) for r in rows] != want:
             errors.append(f'{name}: ids, order or languages')
         missing = CATEGORIES - {r.get('category') for r in rows}
-        if missing:
+        if missing and shape.get('categories', True):
             errors.append(f'{name}: categories missing')
         if not shape[f'{name}_need'] <= {r.get('expect') for r in rows}:
             errors.append(f'{name}: no "nothing found" or out-of-scope item')
