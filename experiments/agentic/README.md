@@ -77,3 +77,21 @@ unverified picks, and reported item by item beside Scout and the control.
 - ChatGPT and Claude ran about two days earlier.
 - LebTech is used as a source, so no fair comparison with LebTech afterwards.
 - Money: at most USD 25 for the whole experiment (Hasan, 4 Dec), each paid step after its own yes.
+
+## Frozen for the evaluation run (4 Dec 2026)
+
+Recorded before any evaluation run, after Hasan's yes to the development run:
+- **Code:** commit `3609862`. Nothing under `experiments/agentic` changes before the evaluation run ends.
+- **Development:** three runs on [`dev-items.json`](dev-items.json) only.
+  - The first was refused by the provider: `parallel_tool_calls` is not a supported parameter. USD 0.80 of holds,
+    probably not billed.
+  - The second worked: USD 0.26.
+  - The third followed one fix, `use` in the list and "needs" only for stated requirements: USD 0.22.
+  - Development total: at most USD 1.28.
+- **Evaluation items:** S07, S08, S15, S19, C06, C09, C10, C14 from the sealed #610 file (SHA-256
+  `bbec3d8b7a99ffa936c133400072f152ca8f7d250015b1ad82112e4348ee2642`), one run each, catalogue run
+  `20261204T011819Z-f46b27`.
+- **After the run:** links are read with `eval.grade_links read` within the hour. The transcripts are graded blind
+  with `eval.grade_compare` in their own folder, then reported beside Scout, the control, ChatGPT and Claude on the same
+  items.
+- **Money:** the evaluation run and its grading at most USD 15, after Hasan's yes.
