@@ -1,0 +1,642 @@
+{
+ "id": "G02",
+ "language": "arabizi",
+ "category": "phone",
+ "behaviours": [
+  "maximum",
+  "rejects an offer"
+ ],
+ "status": "done",
+ "spend_usd": "0.0313630",
+ "spend_upper_usd": "0.0313630",
+ "buyer_usd": "0.0001313",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "badde telefon ta7et l 300$, la mama"
+   },
+   "seconds": 32.1,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T13:59:14Z",
+     "changes": [
+      {
+       "after": "phone",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "El mantoj: Telefon",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "300",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Max 300$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.3",
+       "item": "for my mom",
+       "op": "add",
+       "source": null,
+       "text": "El este3mel: for my mom",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: Telefon · Max 300$ · Jdid bas · for my mom",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T135848-ec2c2b",
+     "text": "La mama, ana bjeeb Xiaomi Redmi Note 14 128GB men Cedar Tech bi $199.00. Iza isti3mela aktar shi WhatsApp, mkalmet w sowar, ma fi de3e tousal lal $300.\nIza m3awwade 3a Samsung, fi Samsung Galaxy A36 5G 128GB 3and Jabal Computers bi $289.00.\nIza baddha mahal aktar lal sowar w videos, fi Xiaomi Redmi Note 14 Pro 256GB 3and Sahel Mobile bi $285.00.\nL tlete mabyane jded w mawjudin online. Hol l as3ar l ma3rouda 3al sites abel l delivery w l VAT.\nNasi7a: kabbirla l khatt men l settings la ykoun l 2raye ashal.\nMesh m2akkad men safhet el mahal: Cedar Tech: Ta7et $300 | Sahel Mobile: Ta7et $300 | Jabal Computers: Ta7et $300.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best",
+      "o3": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "300",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "phone",
+    "exact_model": null,
+    "max_usd": "300",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.025904"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "l awwal ma 3ajabne, shilo"
+   },
+   "seconds": 5.2,
+   "error": null,
+   "plan": "refine",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T13:59:19Z",
+     "changes": [
+      {
+       "field": "rejected",
+       "id": "u2.1",
+       "item": {
+        "offer": "o1",
+        "scope": "listing"
+       },
+       "op": "add",
+       "source": null,
+       "text": "Mesh 1. Xiaomi Redmi Note 14 128GB Smartphone",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: Telefon · Max 300$ · Jdid bas · for my mom · Mesh 1. Xiaomi Redmi Note 14 128GB Smartphone",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Hawdi ba3don byenesbo el list taba3ak. Reje3t fa7asthon 3al 15:59.",
+     "tiers": {
+      "o2": "best",
+      "o3": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "300",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "p09",
+      "said": "l awwal ma 3ajabne, shilo"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2",
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "phone",
+    "exact_model": null,
+    "max_usd": "300",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0282891"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "b2akhod ra2m 2"
+   },
+   "seconds": 5.7,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T13:59:30Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+       "stock": "el ma7al 3arido mitwaffer"
+      },
+      "in_stock": true,
+      "number": 2,
+      "offer": "o2",
+      "price": "285.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T13:59:30Z",
+      "shop": "Sahel Mobile",
+      "title": "Xiaomi Redmi Note 14 Pro 256GB Smartphone",
+      "url": "https://sahelmobile.example/p/p08"
+     },
+     "changes": [],
+     "got_it": "Tamem: Telefon · Max 300$ · Jdid bas · for my mom · Mesh 1. Xiaomi Redmi Note 14 128GB Smartphone",
+     "kind": "answer",
+     "lang": "arabizi",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 15:59: USD 285, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "300",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "p09",
+      "said": "l awwal ma 3ajabne, shilo"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "phone",
+    "exact_model": null,
+    "max_usd": "300",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0313630"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "e8b614503f9d56b2a5cd2381b200d1c3",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "p08",
+   "p10",
+   "p14"
+  ],
+  "on_screen": [
+   "p08"
+  ],
+  "chosen": "p08",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 48.4,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T13:58:42Z",
+    "role": "buyer",
+    "text": "badde telefon ta7et l 300$, la mama",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T13:59:14Z",
+    "changes": [
+     {
+      "after": "phone",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "El mantoj: Telefon",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "300",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Max 300$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.3",
+      "item": "for my mom",
+      "op": "add",
+      "source": null,
+      "text": "El este3mel: for my mom",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: Telefon · Max 300$ · Jdid bas · for my mom",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T135848-ec2c2b",
+    "text": "La mama, ana bjeeb Xiaomi Redmi Note 14 128GB men Cedar Tech bi $199.00. Iza isti3mela aktar shi WhatsApp, mkalmet w sowar, ma fi de3e tousal lal $300.\nIza m3awwade 3a Samsung, fi Samsung Galaxy A36 5G 128GB 3and Jabal Computers bi $289.00.\nIza baddha mahal aktar lal sowar w videos, fi Xiaomi Redmi Note 14 Pro 256GB 3and Sahel Mobile bi $285.00.\nL tlete mabyane jded w mawjudin online. Hol l as3ar l ma3rouda 3al sites abel l delivery w l VAT.\nNasi7a: kabbirla l khatt men l settings la ykoun l 2raye ashal.\nMesh m2akkad men safhet el mahal: Cedar Tech: Ta7et $300 | Sahel Mobile: Ta7et $300 | Jabal Computers: Ta7et $300.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best",
+     "o3": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T13:59:14Z",
+    "role": "buyer",
+    "text": "l awwal ma 3ajabne, shilo",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T13:59:19Z",
+    "changes": [
+     {
+      "field": "rejected",
+      "id": "u2.1",
+      "item": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "op": "add",
+      "source": null,
+      "text": "Mesh 1. Xiaomi Redmi Note 14 128GB Smartphone",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: Telefon · Max 300$ · Jdid bas · for my mom · Mesh 1. Xiaomi Redmi Note 14 128GB Smartphone",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Hawdi ba3don byenesbo el list taba3ak. Reje3t fa7asthon 3al 15:59.",
+    "tiers": {
+     "o2": "best",
+     "o3": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T13:59:25Z",
+    "role": "buyer",
+    "text": "b2akhod ra2m 2",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T13:59:30Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+      "stock": "el ma7al 3arido mitwaffer"
+     },
+     "in_stock": true,
+     "number": 2,
+     "offer": "o2",
+     "price": "285.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T13:59:30Z",
+     "shop": "Sahel Mobile",
+     "title": "Xiaomi Redmi Note 14 Pro 256GB Smartphone",
+     "url": "https://sahelmobile.example/p/p08"
+    },
+    "changes": [],
+    "got_it": "Tamem: Telefon · Max 300$ · Jdid bas · for my mom · Mesh 1. Xiaomi Redmi Note 14 128GB Smartphone",
+    "kind": "answer",
+    "lang": "arabizi",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 15:59: USD 285, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"phone\", \"\", [\"for my mom\"], []]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P4",
+       "observed_at": "2026-12-04T13:58:54+00:00",
+       "read": "https://cedartech.example/p/p09",
+       "sha256": "c10273acf679b96db3ddfd6c5a67b54a6e0b6b96ac42e71082bba51c10716358",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/p09"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Ta7et $300"
+     ],
+     "identity": "exact",
+     "identity_reason": "Byekfe lal WhatsApp w l mkalmet bala ma tosrof kel l budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "199.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P4",
+       "quote": "Xiaomi Redmi Note 14 128GB Smartphone",
+       "requirement": "Telefon",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7et $300",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "Xiaomi Redmi Note 14 128GB Smartphone",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/p09",
+     "variant": "Xiaomi Redmi Note 14 128GB Smartphone"
+    },
+    "read_at": "2026-12-04T13:59:14Z",
+    "state": "rejected"
+   },
+   "o2": {
+    "need": "[\"phone\", \"\", [\"for my mom\"], []]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T13:59:30+00:00",
+       "read": "https://sahelmobile.example/p/p08",
+       "sha256": "9637e469a724377ee0e616a1abcc685db5e6cd923f59bc6c818e4912ef220871",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/p08"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Ta7et $300"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "285.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Xiaomi Redmi Note 14 Pro 256GB Smartphone",
+       "requirement": "Telefon",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7et $300",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "best",
+     "title": "Xiaomi Redmi Note 14 Pro 256GB Smartphone",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/p08",
+     "variant": "Xiaomi Redmi Note 14 Pro 256GB Smartphone"
+    },
+    "read_at": "2026-12-04T13:59:30Z",
+    "recheck": {
+     "at": "2026-12-04T13:59:30Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o3": {
+    "need": "[\"phone\", \"\", [\"for my mom\"], []]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T13:59:19+00:00",
+       "read": "https://jabalcomputers.example/p/p10",
+       "sha256": "d68e762a59c701c14d81c6f0d07b359934845c42eb691547a2665a6a455359fa",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/p10"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Ta7et $300"
+     ],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "289.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Samsung Galaxy A36 5G 128GB Smartphone",
+       "requirement": "Telefon",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7et $300",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Samsung Galaxy A36 5G 128GB Smartphone",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/p10",
+     "variant": "Samsung Galaxy A36 5G 128GB Smartphone"
+    },
+    "read_at": "2026-12-04T13:59:19Z",
+    "recheck": {
+     "at": "2026-12-04T13:59:19Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

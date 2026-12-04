@@ -1,0 +1,634 @@
+{
+ "id": "G09",
+ "language": "en",
+ "category": "laptop",
+ "behaviours": [
+  "rejects a brand"
+ ],
+ "status": "done",
+ "spend_usd": "0.0423810",
+ "spend_upper_usd": "0.0423810",
+ "buyer_usd": "0.0000908",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "Gaming laptop with an RTX card, can't go over $1000"
+   },
+   "seconds": 40.1,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:06:49Z",
+     "changes": [
+      {
+       "after": "laptop",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "Product: Laptop",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "1000",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Max $1,000",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "RTX graphics card"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.3",
+       "op": "set",
+       "text": "Needs: RTX graphics card",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.4",
+       "item": "gaming",
+       "op": "add",
+       "source": null,
+       "text": "Use: gaming",
+       "undo": {
+        "change": "u1.4",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Laptop · Max $1,000 · New only · gaming · RTX graphics card",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140617-b9f53c",
+     "text": "I’d pick the ASUS TUF A15 from Cedar Tech at $929.00. It’s listed in stock and brand new, with an RTX 4050, 16GB RAM, and a 512GB SSD for gaming.\nThe HP Victus 15 from Sahel Mobile is the cheaper option at $899.00. It’s listed in stock with the same GPU, RAM, and storage, but the shop doesn’t state its condition, so I couldn’t verify that it’s new.\nThese are listed prices before delivery and VAT. Check the checkout total before ordering so you don’t go over $1,000.",
+     "tiers": {
+      "o1": "alternative",
+      "o2": "alternative"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "1000",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "1000",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "RTX graphics card"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0294147"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "No HP for me, take those out"
+   },
+   "seconds": 23.5,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:07:13Z",
+     "changes": [
+      {
+       "field": "rejected",
+       "id": "u2.1",
+       "item": {
+        "scope": "brand",
+        "words": "HP"
+       },
+       "op": "add",
+       "source": null,
+       "text": "Not HP",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Laptop · Max $1,000 · New only · gaming · RTX graphics card · Not HP",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140655-c59c2b",
+     "text": "Only one option still fits your list, so I looked for more.\nI’ve left HP out and kept the ASUS TUF A15. It’s listed as brand new and in stock, and its RTX 4050 makes it a good fit for gaming under your $1,000 budget. The listed price is before delivery and VAT.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "1000",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "words": "HP",
+      "said": "No HP for me, take those out"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "1000",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "scope": "brand",
+      "words": "HP"
+     }
+    ],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "RTX graphics card"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0400126"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "I'll take number 2"
+   },
+   "seconds": 5.1,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:07:23Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "the shop states it is new (\"NewCondition\")",
+       "stock": "the shop shows it in stock"
+      },
+      "in_stock": true,
+      "number": 2,
+      "offer": "o2",
+      "price": "929.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:07:23Z",
+      "shop": "Cedar Tech",
+      "title": "ASUS TUF A15 Gaming Laptop RTX 4050 16GB RAM 512GB SSD",
+      "url": "https://cedartech.example/p/l09"
+     },
+     "changes": [],
+     "got_it": "Got it: Laptop · Max $1,000 · New only · gaming · RTX graphics card · Not HP",
+     "kind": "answer",
+     "lang": "en",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Good choice. I re-checked it at 16:07: USD 929, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "1000",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "words": "HP",
+      "said": "No HP for me, take those out"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "1000",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "scope": "brand",
+      "words": "HP"
+     }
+    ],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "RTX graphics card"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0423810"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "d3415a801c6c3c89b85a5d9e5dcfc967",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "l09"
+  ],
+  "on_screen": [
+   "l09"
+  ],
+  "chosen": "l09",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 73.7,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:06:10Z",
+    "role": "buyer",
+    "text": "Gaming laptop with an RTX card, can't go over $1000",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:06:49Z",
+    "changes": [
+     {
+      "after": "laptop",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Product: Laptop",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "1000",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Max $1,000",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "RTX graphics card"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "Needs: RTX graphics card",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.4",
+      "item": "gaming",
+      "op": "add",
+      "source": null,
+      "text": "Use: gaming",
+      "undo": {
+       "change": "u1.4",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Laptop · Max $1,000 · New only · gaming · RTX graphics card",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140617-b9f53c",
+    "text": "I’d pick the ASUS TUF A15 from Cedar Tech at $929.00. It’s listed in stock and brand new, with an RTX 4050, 16GB RAM, and a 512GB SSD for gaming.\nThe HP Victus 15 from Sahel Mobile is the cheaper option at $899.00. It’s listed in stock with the same GPU, RAM, and storage, but the shop doesn’t state its condition, so I couldn’t verify that it’s new.\nThese are listed prices before delivery and VAT. Check the checkout total before ordering so you don’t go over $1,000.",
+    "tiers": {
+     "o1": "alternative",
+     "o2": "alternative"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:06:50Z",
+    "role": "buyer",
+    "text": "No HP for me, take those out",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:07:13Z",
+    "changes": [
+     {
+      "field": "rejected",
+      "id": "u2.1",
+      "item": {
+       "scope": "brand",
+       "words": "HP"
+      },
+      "op": "add",
+      "source": null,
+      "text": "Not HP",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Laptop · Max $1,000 · New only · gaming · RTX graphics card · Not HP",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140655-c59c2b",
+    "text": "Only one option still fits your list, so I looked for more.\nI’ve left HP out and kept the ASUS TUF A15. It’s listed as brand new and in stock, and its RTX 4050 makes it a good fit for gaming under your $1,000 budget. The listed price is before delivery and VAT.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:07:18Z",
+    "role": "buyer",
+    "text": "I'll take number 2",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:07:23Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "the shop states it is new (\"NewCondition\")",
+      "stock": "the shop shows it in stock"
+     },
+     "in_stock": true,
+     "number": 2,
+     "offer": "o2",
+     "price": "929.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:07:23Z",
+     "shop": "Cedar Tech",
+     "title": "ASUS TUF A15 Gaming Laptop RTX 4050 16GB RAM 512GB SSD",
+     "url": "https://cedartech.example/p/l09"
+    },
+    "changes": [],
+    "got_it": "Got it: Laptop · Max $1,000 · New only · gaming · RTX graphics card · Not HP",
+    "kind": "answer",
+    "lang": "en",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Good choice. I re-checked it at 16:07: USD 929, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"laptop\", \"\", [\"gaming\"], [\"rtx graphics card\"]]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:06:24+00:00",
+       "read": "https://sahelmobile.example/p/l10",
+       "sha256": "5a9fe90c28bae6733efe07d5b891d8a20eef9d7a1589ad3cbb193700a3175a34",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/l10"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "near",
+     "identity_reason": "Lower-priced RTX 4050 gaming laptop with 16GB RAM.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "899.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Gaming Laptop RTX 4050",
+       "requirement": "Gaming laptop with RTX graphics",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price no higher than $1,000",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "alternative",
+     "title": "HP Victus 15 Gaming Laptop RTX 4050 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/l10",
+     "variant": "HP Victus 15 Gaming Laptop RTX 4050 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:06:49Z",
+    "state": "rejected"
+   },
+   "o2": {
+    "need": "[\"laptop\", \"\", [\"gaming\"], [\"rtx graphics card\"]]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:07:23+00:00",
+       "read": "https://cedartech.example/p/l09",
+       "sha256": "20574f9abe62dc1776a7f5882c18e6b1a6e6dd11d27c6b8f077a0eb77566f194",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/l09"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "929.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Gaming Laptop",
+       "requirement": "Gaming laptop",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "RTX 4050",
+       "requirement": "RTX graphics card",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $1,000",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "ASUS TUF A15",
+       "requirement": "No HP",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "ASUS TUF A15 Gaming Laptop RTX 4050 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/l09",
+     "variant": "ASUS TUF A15 Gaming Laptop RTX 4050 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:07:23Z",
+    "recheck": {
+     "at": "2026-12-04T14:07:23Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

@@ -1,0 +1,638 @@
+{
+ "id": "G22",
+ "language": "ar",
+ "category": "audio",
+ "behaviours": [
+  "rejects an offer",
+  "maximum"
+ ],
+ "status": "done",
+ "spend_usd": "0.0855697",
+ "spend_upper_usd": "0.0855697",
+ "buyer_usd": "0.0001192",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "سماعات ايربودز للرياضة، ما تكون أغلى من 70 دولار"
+   },
+   "seconds": 42.0,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:25:27Z",
+     "changes": [
+      {
+       "after": "earbuds",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: سماعات أذن",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "70",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الحد الأقصى 70$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.3",
+       "item": "sports",
+       "op": "add",
+       "source": null,
+       "text": "الاستعمال: sports",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سماعات أذن · الحد الأقصى 70$ · جديد بس · sports",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142454-4345be",
+     "text": "إذا قصدك Apple AirPods تحديدًا، ما لقيت عرض ضمن سقف الـ70 دولار. بس لقيت بديلين لاسلكيين للرياضة، جداد ومتوفرين أونلاين بحسب المتاجر:\n• JBL Endurance Race 2 عند Cedar Tech بـ59.00 دولار: هيدي أوفر وحدة، ومصنّفة IP68 لمقاومة المي والغبار.\n• Soundcore Sport X20 عند Bekaa Audio بـ69.00 دولار: كمان IP68، وبختارها للركض إذا بتفضّل خطّافات بتلفّ حول الأذن لتثبيت السماعة.\nالأسعار هي متل ما المتاجر عارضتها، قبل التوصيل والضريبة.\nغير مؤكد من صفحة المتجر: Cedar Tech: السعر ما يتعدّى 70 دولار | Bekaa Audio: السعر ما يتعدّى 70 دولار.",
+     "tiers": {
+      "o1": "alternative",
+      "o2": "alternative"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "70",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "earbuds",
+    "exact_model": null,
+    "max_usd": "70",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0349047"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "أول وحدة ما عجبتني، شو في غيرها؟"
+   },
+   "seconds": 68.8,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:26:36Z",
+     "changes": [
+      {
+       "field": "rejected",
+       "id": "u2.1",
+       "item": {
+        "offer": "o1",
+        "scope": "listing"
+       },
+       "op": "add",
+       "source": null,
+       "text": "مش 1. JBL Endurance Race 2 Sport Wireless Earbuds IP68",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: سماعات أذن · الحد الأقصى 70$ · جديد بس · sports · مش 1. JBL Endurance Race 2 Sport Wireless Earbuds IP68",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T142535-62d035",
+     "text": "بس خيار واحد بعده بيناسب لائحتك، فدوّرت على غيره.\nبدل الـJBL، بنصحك بـSoundcore Sport X20 للرياضة: مصمّمة للتمرين ومقاومتها للمي والغبرة IP68. وإذا تمرينك خفيف، في Samsung Galaxy Buds FE كبديل، بس صفحة المحل ما بتذكر مقاومتها للعرق. التنين مذكورين كجداد وتحت ميزانيتك. الأسعار المعروضة قبل التوصيل وضريبة القيمة المضافة.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+     "tiers": {
+      "o2": "best",
+      "o3": "alternative"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "70",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "h12",
+      "said": "أول وحدة ما عجبتني، شو في غيرها؟"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2",
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "earbuds",
+    "exact_model": null,
+    "max_usd": "70",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0827754"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "باخد رقم 2"
+   },
+   "seconds": 7.8,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:26:51Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+       "stock": "المحل عارضه متوفر"
+      },
+      "in_stock": true,
+      "number": 2,
+      "offer": "o2",
+      "price": "69.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:26:51Z",
+      "shop": "Bekaa Audio",
+      "title": "Soundcore Sport X20 Wireless Earbuds IP68",
+      "url": "https://bekaaaudio.example/p/h11"
+     },
+     "changes": [],
+     "got_it": "تمام: سماعات أذن · الحد الأقصى 70$ · جديد بس · sports · مش 1. JBL Endurance Race 2 Sport Wireless Earbuds IP68",
+     "kind": "answer",
+     "lang": "ar",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "اختيار منيح. رجعت فحصته الساعة 16:26: USD 69، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "70",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "h12",
+      "said": "أول وحدة ما عجبتني، شو في غيرها؟"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "earbuds",
+    "exact_model": null,
+    "max_usd": "70",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0855697"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "8987e7c2dea6c2fbe3593511d2b22234",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "h11"
+  ],
+  "on_screen": [
+   "h11"
+  ],
+  "chosen": "h11",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 126.5,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:24:45Z",
+    "role": "buyer",
+    "text": "سماعات ايربودز للرياضة، ما تكون أغلى من 70 دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:25:27Z",
+    "changes": [
+     {
+      "after": "earbuds",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: سماعات أذن",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "70",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الحد الأقصى 70$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.3",
+      "item": "sports",
+      "op": "add",
+      "source": null,
+      "text": "الاستعمال: sports",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات أذن · الحد الأقصى 70$ · جديد بس · sports",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142454-4345be",
+    "text": "إذا قصدك Apple AirPods تحديدًا، ما لقيت عرض ضمن سقف الـ70 دولار. بس لقيت بديلين لاسلكيين للرياضة، جداد ومتوفرين أونلاين بحسب المتاجر:\n• JBL Endurance Race 2 عند Cedar Tech بـ59.00 دولار: هيدي أوفر وحدة، ومصنّفة IP68 لمقاومة المي والغبار.\n• Soundcore Sport X20 عند Bekaa Audio بـ69.00 دولار: كمان IP68، وبختارها للركض إذا بتفضّل خطّافات بتلفّ حول الأذن لتثبيت السماعة.\nالأسعار هي متل ما المتاجر عارضتها، قبل التوصيل والضريبة.\nغير مؤكد من صفحة المتجر: Cedar Tech: السعر ما يتعدّى 70 دولار | Bekaa Audio: السعر ما يتعدّى 70 دولار.",
+    "tiers": {
+     "o1": "alternative",
+     "o2": "alternative"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:25:27Z",
+    "role": "buyer",
+    "text": "أول وحدة ما عجبتني، شو في غيرها؟",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:26:36Z",
+    "changes": [
+     {
+      "field": "rejected",
+      "id": "u2.1",
+      "item": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "op": "add",
+      "source": null,
+      "text": "مش 1. JBL Endurance Race 2 Sport Wireless Earbuds IP68",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: سماعات أذن · الحد الأقصى 70$ · جديد بس · sports · مش 1. JBL Endurance Race 2 Sport Wireless Earbuds IP68",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T142535-62d035",
+    "text": "بس خيار واحد بعده بيناسب لائحتك، فدوّرت على غيره.\nبدل الـJBL، بنصحك بـSoundcore Sport X20 للرياضة: مصمّمة للتمرين ومقاومتها للمي والغبرة IP68. وإذا تمرينك خفيف، في Samsung Galaxy Buds FE كبديل، بس صفحة المحل ما بتذكر مقاومتها للعرق. التنين مذكورين كجداد وتحت ميزانيتك. الأسعار المعروضة قبل التوصيل وضريبة القيمة المضافة.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "tiers": {
+     "o2": "best",
+     "o3": "alternative"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:26:44Z",
+    "role": "buyer",
+    "text": "باخد رقم 2",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:26:51Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+      "stock": "المحل عارضه متوفر"
+     },
+     "in_stock": true,
+     "number": 2,
+     "offer": "o2",
+     "price": "69.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:26:51Z",
+     "shop": "Bekaa Audio",
+     "title": "Soundcore Sport X20 Wireless Earbuds IP68",
+     "url": "https://bekaaaudio.example/p/h11"
+    },
+    "changes": [],
+    "got_it": "تمام: سماعات أذن · الحد الأقصى 70$ · جديد بس · sports · مش 1. JBL Endurance Race 2 Sport Wireless Earbuds IP68",
+    "kind": "answer",
+    "lang": "ar",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "اختيار منيح. رجعت فحصته الساعة 16:26: USD 69، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"earbuds\", \"\", [\"sports\"], []]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P5",
+       "observed_at": "2026-12-04T14:25:09+00:00",
+       "read": "https://cedartech.example/p/h12",
+       "sha256": "e4019e16953e864d4d54777a25c85960f9b6682fcb8943c84ac9ca5ec748031c",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/h12"
+      }
+     ],
+     "gaps": [
+      "not confirmed: السعر ما يتعدّى 70 دولار"
+     ],
+     "identity": "near",
+     "identity_reason": "بديل لاسلكي للرياضة بمقاومة IP68 وبسعر أوفر.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "59.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P5",
+       "quote": "JBL Endurance Race 2 Sport Wireless Earbuds IP68",
+       "requirement": "سماعات لاسلكية للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "السعر ما يتعدّى 70 دولار",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "alternative",
+     "title": "JBL Endurance Race 2 Sport Wireless Earbuds IP68",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/h12",
+     "variant": "JBL Endurance Race 2 Sport Wireless Earbuds IP68"
+    },
+    "read_at": "2026-12-04T14:25:27Z",
+    "state": "rejected"
+   },
+   "o2": {
+    "need": "[\"earbuds\", \"\", [\"sports\"], []]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:26:51+00:00",
+       "read": "https://bekaaaudio.example/p/h11",
+       "sha256": "51449862b483578ff83cecc734ce0440895c71aeb571a52a965434f4438a8047",
+       "source": "schema_org_jsonld",
+       "url": "https://bekaaaudio.example/p/h11"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "69.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Soundcore Sport X20 Wireless Earbuds IP68",
+       "requirement": "سماعات أذن للرياضة",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "أقل من $70",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Bekaa Audio: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Bekaa Audio",
+     "shop_id": "bekaaaudio",
+     "tier": "best",
+     "title": "Soundcore Sport X20 Wireless Earbuds IP68",
+     "total": null,
+     "total_basis": null,
+     "url": "https://bekaaaudio.example/p/h11",
+     "variant": "Soundcore Sport X20 Wireless Earbuds IP68"
+    },
+    "read_at": "2026-12-04T14:26:51Z",
+    "recheck": {
+     "at": "2026-12-04T14:26:51Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o3": {
+    "need": "[\"earbuds\", \"\", [\"sports\"], []]",
+    "number": 3,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P3",
+       "observed_at": "2026-12-04T14:26:06+00:00",
+       "read": "https://sahelmobile.example/p/h15",
+       "sha256": "83168cd637a86da2ed4f61d4a736fec6b3a79ac9fedbb245b8f9557c69a6e097",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/h15"
+      }
+     ],
+     "gaps": [
+      "not confirmed: مناسبة للرياضة"
+     ],
+     "identity": "near",
+     "identity_reason": "بديل للتمرين الخفيف، بس مقاومة العرق مش مذكورة بالصفحة.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "62.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "Wireless Earbuds",
+       "requirement": "سماعات أذن",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "مناسبة للرياضة",
+       "status": "unknown"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "أقل من $70",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "alternative",
+     "title": "Samsung Galaxy Buds FE Wireless Earbuds",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/h15",
+     "variant": "Samsung Galaxy Buds FE Wireless Earbuds"
+    },
+    "read_at": "2026-12-04T14:26:36Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

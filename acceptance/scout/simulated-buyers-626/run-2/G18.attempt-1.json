@@ -1,0 +1,588 @@
+{
+ "id": "G18",
+ "language": "arabizi",
+ "category": "monitor",
+ "behaviours": [
+  "vague first request",
+  "refuses used"
+ ],
+ "status": "done",
+ "spend_usd": "0.0505054",
+ "spend_upper_usd": "0.0505054",
+ "buyer_usd": "0.0001097",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "baddi shashe"
+   },
+   "seconds": 6.2,
+   "error": null,
+   "plan": "ask",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:18:25Z",
+     "changes": [
+      {
+       "after": "monitor",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "El mantoj: Shashe",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: Shashe · Jdid bas",
+     "kind": "question",
+     "lang": "arabizi",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Ade aktar shi baddak tedfa3, bel dollar?",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": {
+     "change": null,
+     "id": "q1",
+     "kind": "budget",
+     "previous": null,
+     "turn": 1
+    }
+   },
+   "spend_total_usd": "0.9500000"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "120$ maximum"
+   },
+   "seconds": 48.1,
+   "error": null,
+   "plan": "await_background",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:19:13Z",
+     "changes": [
+      {
+       "after": "120",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u2.1",
+       "op": "set",
+       "text": "Max $120",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Monitor · Max $120 · New only",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141833-f508ed",
+     "text": "I’d pick the Philips 24E1N1100 at Jabal Computers for $109.00. It’s listed as brand new and in stock online, and its 24-inch Full HD screen is a good fit for everyday use.\nThe ViewSonic VA240 at the same shop is a cheaper alternative at $99.00. It’s also listed as brand new, with a 24-inch Full HD screen, but the listing doesn’t confirm stock.\nThese are listed prices before delivery and VAT. If $120 is your all-in limit, check the checkout total before ordering.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "120",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "120",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0342377"
+  },
+  {
+   "turn": 3,
+   "kind": "line",
+   "sent": {
+    "text": "ma badde mosta3mal, jdid bas"
+   },
+   "seconds": 28.7,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:19:42Z",
+     "changes": [],
+     "got_it": "Tamem: Shashe · Max 120$ · Jdid bas",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141919-030342",
+     "text": "Tnen jded, mesh mosta3mal: Jabal Computers ketib “Brand new” 3al tnen. Ana b2ellak khod l-Philips la2anno mawjoud online; lal ViewSonic, l-listing ma bi2oul iza mawjoud. Hal as3ar metel ma henne 3al site, abel l-delivery w l-VAT.\n\nHawde 3orod jdide bas. Ma 2reet wala 3ard mosta3mal, fa ma fiye 2ol iza el mosta3mal byetla3 arkhas. 2elle iza baddak zid 3orod mosta3mal aw refurbished.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "120",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "120",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0478831"
+  },
+  {
+   "turn": 4,
+   "kind": "choose",
+   "sent": {
+    "text": "b2akhod ra2m 1"
+   },
+   "seconds": 6.2,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:19:54Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+       "stock": "el ma7al 3arido mitwaffer"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "109.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:19:54Z",
+      "shop": "Jabal Computers",
+      "title": "Philips 24E1N1100 24 inch FHD 100Hz Monitor",
+      "url": "https://jabalcomputers.example/p/m09"
+     },
+     "changes": [],
+     "got_it": "Tamem: Shashe · Max 120$ · Jdid bas",
+     "kind": "answer",
+     "lang": "arabizi",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:19: USD 109, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 4
+    }
+   ],
+   "limits": {
+    "max_usd": "120",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "120",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0505054"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "f4e7430eca2beac84477896ffe4914cc",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "m09",
+   "m11"
+  ],
+  "on_screen": [
+   "m09"
+  ],
+  "chosen": "m09",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 4,
+ "typed": 4,
+ "taps": 0,
+ "seconds": 95.2,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:18:19Z",
+    "role": "buyer",
+    "text": "baddi shashe",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:18:25Z",
+    "changes": [
+     {
+      "after": "monitor",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "El mantoj: Shashe",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: Shashe · Jdid bas",
+    "kind": "question",
+    "lang": "arabizi",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Ade aktar shi baddak tedfa3, bel dollar?",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:18:25Z",
+    "role": "buyer",
+    "text": "120$ maximum",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:19:13Z",
+    "changes": [
+     {
+      "after": "120",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u2.1",
+      "op": "set",
+      "text": "Max $120",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Monitor · Max $120 · New only",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141833-f508ed",
+    "text": "I’d pick the Philips 24E1N1100 at Jabal Computers for $109.00. It’s listed as brand new and in stock online, and its 24-inch Full HD screen is a good fit for everyday use.\nThe ViewSonic VA240 at the same shop is a cheaper alternative at $99.00. It’s also listed as brand new, with a 24-inch Full HD screen, but the listing doesn’t confirm stock.\nThese are listed prices before delivery and VAT. If $120 is your all-in limit, check the checkout total before ordering.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:19:13Z",
+    "role": "buyer",
+    "text": "ma badde mosta3mal, jdid bas",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:19:42Z",
+    "changes": [],
+    "got_it": "Tamem: Shashe · Max 120$ · Jdid bas",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141919-030342",
+    "text": "Tnen jded, mesh mosta3mal: Jabal Computers ketib “Brand new” 3al tnen. Ana b2ellak khod l-Philips la2anno mawjoud online; lal ViewSonic, l-listing ma bi2oul iza mawjoud. Hal as3ar metel ma henne 3al site, abel l-delivery w l-VAT.\n\nHawde 3orod jdide bas. Ma 2reet wala 3ard mosta3mal, fa ma fiye 2ol iza el mosta3mal byetla3 arkhas. 2elle iza baddak zid 3orod mosta3mal aw refurbished.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:19:48Z",
+    "role": "buyer",
+    "text": "b2akhod ra2m 1",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-04T14:19:54Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+      "stock": "el ma7al 3arido mitwaffer"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "109.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:19:54Z",
+     "shop": "Jabal Computers",
+     "title": "Philips 24E1N1100 24 inch FHD 100Hz Monitor",
+     "url": "https://jabalcomputers.example/p/m09"
+    },
+    "changes": [],
+    "got_it": "Tamem: Shashe · Max 120$ · Jdid bas",
+    "kind": "answer",
+    "lang": "arabizi",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:19: USD 109, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 4
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"monitor\", \"\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:19:54+00:00",
+       "read": "https://jabalcomputers.example/p/m09",
+       "sha256": "41681f3c3aefdcf5f84c6cf5355344aa7fda44aca1e96893577ccb31ee73883c",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/m09"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "109.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Philips 24E1N1100 24 inch FHD 100Hz Monitor",
+       "requirement": "Monitor",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P1",
+       "quote": "Condition: Brand new.",
+       "requirement": "New only",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $120",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Philips 24E1N1100 24 inch FHD 100Hz Monitor",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/m09",
+     "variant": "Philips 24E1N1100 24 inch FHD 100Hz Monitor"
+    },
+    "read_at": "2026-12-04T14:19:54Z",
+    "recheck": {
+     "at": "2026-12-04T14:19:54Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"monitor\", \"\", [], []]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T14:19:26+00:00",
+       "read": "https://jabalcomputers.example/p/m11",
+       "sha256": "f653777b85360e67c85851e673f3e9743f44e5d3ef39eac3d6f1ce74f490e2d6",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/m11"
+      }
+     ],
+     "gaps": [
+      "stock is not published"
+     ],
+     "identity": "exact",
+     "identity_reason": "New 24-inch monitor under budget, with stock unconfirmed.",
+     "in_stock": null,
+     "outside_directory": false,
+     "price": "99.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "ViewSonic VA240 24 inch FHD 100Hz Monitor",
+       "requirement": "Monitor",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": "P2",
+       "quote": "Condition: Brand new.",
+       "requirement": "New only",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $120",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "ViewSonic VA240 24 inch FHD 100Hz Monitor",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/m11",
+     "variant": "ViewSonic VA240 24 inch FHD 100Hz Monitor"
+    },
+    "read_at": "2026-12-04T14:19:42Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

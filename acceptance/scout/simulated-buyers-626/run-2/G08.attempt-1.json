@@ -1,0 +1,785 @@
+{
+ "id": "G08",
+ "language": "arabizi",
+ "category": "laptop",
+ "behaviours": [
+  "accepts used",
+  "maximum"
+ ],
+ "status": "done",
+ "spend_usd": "0.1040065",
+ "spend_upper_usd": "0.1040065",
+ "buyer_usd": "0.0001048",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "laptop 16GB RAM lal sheghel, ta7et l 500$"
+   },
+   "seconds": 40.2,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:05:06Z",
+     "changes": [
+      {
+       "after": "laptop",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "El mantoj: Laptop",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "500",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Max 500$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "16GB RAM"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.3",
+       "op": "set",
+       "text": "El shurut: 16GB RAM",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.4",
+       "item": "work",
+       "op": "add",
+       "source": null,
+       "text": "El este3mel: work",
+       "undo": {
+        "change": "u1.4",
+        "type": "undo"
+       }
+      }
+     ],
+     "excluded": [
+      {
+       "offer": "o1",
+       "why": "different"
+      },
+      {
+       "offer": "o2",
+       "why": "over_max"
+      }
+     ],
+     "got_it": "Tamem: Laptop · Max 500$ · Jdid bas · work · 16GB RAM",
+     "kind": "answer",
+     "lang": "arabizi",
+     "offers": [],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140433-e58e79",
+     "text": "Fattashet bi 4 ma7allet, bas ma le2et laptop jdid lal sheghel bi 16GB RAM ta7et $500. Yalle le2eton bi 16GB ta7et l budget keno used aw refurbished.\n- Sahel Mobile: Lenovo IdeaPad Slim 3 — $429.00, jdid w mawjud online, bas 8GB RAM.\n- Cedar Tech: ASUS Vivobook 15 — $589.00, jdid w mawjud online, w fi 16GB RAM, bas fo2 l budget.\nShelt jez2 ma 2deret akkdo men safa7at el mahallet.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.",
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "500",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "500",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "16GB RAM"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0558122"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "ok iza mosta3mal aw refurbished ma 3ande meshkle"
+   },
+   "seconds": 5.8,
+   "error": null,
+   "plan": "ask",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:05:12Z",
+     "changes": [],
+     "got_it": "Tamem: Laptop · Max 500$ · Jdid bas · work · 16GB RAM",
+     "kind": "question",
+     "lang": "arabizi",
+     "offers": [],
+     "quick_replies": [
+      {
+       "action": {
+        "question": "q1",
+        "type": "answer",
+        "value": "yes"
+       },
+       "text": "Eh"
+      },
+      {
+       "action": {
+        "question": "q1",
+        "type": "answer",
+        "value": "no"
+       },
+       "text": "La2"
+      }
+     ],
+     "role": "scout",
+     "text": "Baddak zid 3orod mosta3mal aw refurbished kamen?",
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "500",
+    "condition": "used_ok",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "500",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "16GB RAM"
+     }
+    ],
+    "pending": {
+     "change": {
+      "field": "condition",
+      "op": "set",
+      "value": "used_ok"
+     },
+     "id": "q1",
+     "kind": "used",
+     "previous": null,
+     "turn": 2
+    }
+   },
+   "spend_total_usd": "0.0584148"
+  },
+  {
+   "turn": 3,
+   "kind": "tap",
+   "sent": {
+    "action": {
+     "question": "q1",
+     "type": "answer",
+     "value": "yes"
+    }
+   },
+   "seconds": 44.8,
+   "error": null,
+   "plan": "search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:05:57Z",
+     "changes": [
+      {
+       "after": "used_ok",
+       "before": "new_only",
+       "before_source": null,
+       "field": "condition",
+       "id": "u3.1",
+       "op": "set",
+       "text": "El mosta3mal ma2boul",
+       "undo": {
+        "change": "u3.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: Laptop · Max 500$ · El mosta3mal ma2boul · work · 16GB RAM",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140512-e31f25",
+     "text": "I’d pick the used Lenovo ThinkPad T14 Gen 2 from Jabal Computers at $455.00. It’s listed in stock with 16GB RAM and a 512GB SSD, a good setup for everyday office work and multitasking. It’s the only match I verified under $500 in a condition you said was OK.\nI couldn’t verify battery health, so check it before buying. Prices shown are listed prices before delivery and VAT.",
+     "tiers": {
+      "o3": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "500",
+    "condition": "used_ok",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "500",
+    "target_usd": null,
+    "condition": "used_ok",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "16GB RAM"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.1011841"
+  },
+  {
+   "turn": 4,
+   "kind": "choose",
+   "sent": {
+    "text": "b2akhod ra2m 3"
+   },
+   "seconds": 7.7,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:06:09Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "used",
+      "condition_quote": null,
+      "currency": "USD",
+      "facts": {
+       "condition": "ma3rud mosta3mal",
+       "stock": "el ma7al 3arido mitwaffer"
+      },
+      "in_stock": true,
+      "number": 3,
+      "offer": "o3",
+      "price": "455.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:06:09Z",
+      "shop": "Jabal Computers",
+      "title": "Lenovo ThinkPad T14 Gen 2 Laptop 16GB RAM 512GB SSD (Used)",
+      "url": "https://jabalcomputers.example/p/l06"
+     },
+     "changes": [],
+     "got_it": "Tamem: Laptop · Max 500$ · El mosta3mal ma2boul · work · 16GB RAM",
+     "kind": "answer",
+     "lang": "arabizi",
+     "offers": [
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:06: USD 455, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+     "tiers": {
+      "o3": "best"
+     },
+     "turn": 4
+    }
+   ],
+   "limits": {
+    "max_usd": "500",
+    "condition": "used_ok",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "laptop",
+    "exact_model": null,
+    "max_usd": "500",
+    "target_usd": null,
+    "condition": "used_ok",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "16GB RAM"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.1040065"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "9a7a93e9c974a028d1674a4fa46efe2d",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "l05",
+   "l06"
+  ],
+  "on_screen": [
+   "l06"
+  ],
+  "chosen": "l06",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 4,
+ "typed": 3,
+ "taps": 1,
+ "seconds": 103.2,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:04:26Z",
+    "role": "buyer",
+    "text": "laptop 16GB RAM lal sheghel, ta7et l 500$",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:05:06Z",
+    "changes": [
+     {
+      "after": "laptop",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "El mantoj: Laptop",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "500",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Max 500$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "16GB RAM"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "El shurut: 16GB RAM",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.4",
+      "item": "work",
+      "op": "add",
+      "source": null,
+      "text": "El este3mel: work",
+      "undo": {
+       "change": "u1.4",
+       "type": "undo"
+      }
+     }
+    ],
+    "excluded": [
+     {
+      "offer": "o1",
+      "why": "different"
+     },
+     {
+      "offer": "o2",
+      "why": "over_max"
+     }
+    ],
+    "got_it": "Tamem: Laptop · Max 500$ · Jdid bas · work · 16GB RAM",
+    "kind": "answer",
+    "lang": "arabizi",
+    "offers": [],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140433-e58e79",
+    "text": "Fattashet bi 4 ma7allet, bas ma le2et laptop jdid lal sheghel bi 16GB RAM ta7et $500. Yalle le2eton bi 16GB ta7et l budget keno used aw refurbished.\n- Sahel Mobile: Lenovo IdeaPad Slim 3 — $429.00, jdid w mawjud online, bas 8GB RAM.\n- Cedar Tech: ASUS Vivobook 15 — $589.00, jdid w mawjud online, w fi 16GB RAM, bas fo2 l budget.\nShelt jez2 ma 2deret akkdo men safa7at el mahallet.\nHayde l as3ar l ma3rouda bel mahallet, abel el TVA wel delivery.",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:05:06Z",
+    "role": "buyer",
+    "text": "ok iza mosta3mal aw refurbished ma 3ande meshkle",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:05:12Z",
+    "changes": [],
+    "got_it": "Tamem: Laptop · Max 500$ · Jdid bas · work · 16GB RAM",
+    "kind": "question",
+    "lang": "arabizi",
+    "offers": [],
+    "quick_replies": [
+     {
+      "action": {
+       "question": "q1",
+       "type": "answer",
+       "value": "yes"
+      },
+      "text": "Eh"
+     },
+     {
+      "action": {
+       "question": "q1",
+       "type": "answer",
+       "value": "no"
+      },
+      "text": "La2"
+     }
+    ],
+    "role": "scout",
+    "text": "Baddak zid 3orod mosta3mal aw refurbished kamen?",
+    "turn": 2
+   },
+   {
+    "action": {
+     "question": "q1",
+     "type": "answer",
+     "value": "yes"
+    },
+    "at": "2026-12-04T14:05:12Z",
+    "role": "buyer",
+    "text": "",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:05:57Z",
+    "changes": [
+     {
+      "after": "used_ok",
+      "before": "new_only",
+      "before_source": null,
+      "field": "condition",
+      "id": "u3.1",
+      "op": "set",
+      "text": "El mosta3mal ma2boul",
+      "undo": {
+       "change": "u3.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: Laptop · Max 500$ · El mosta3mal ma2boul · work · 16GB RAM",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140512-e31f25",
+    "text": "I’d pick the used Lenovo ThinkPad T14 Gen 2 from Jabal Computers at $455.00. It’s listed in stock with 16GB RAM and a 512GB SSD, a good setup for everyday office work and multitasking. It’s the only match I verified under $500 in a condition you said was OK.\nI couldn’t verify battery health, so check it before buying. Prices shown are listed prices before delivery and VAT.",
+    "tiers": {
+     "o3": "best"
+    },
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:06:02Z",
+    "role": "buyer",
+    "text": "b2akhod ra2m 3",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-04T14:06:09Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "used",
+     "condition_quote": null,
+     "currency": "USD",
+     "facts": {
+      "condition": "ma3rud mosta3mal",
+      "stock": "el ma7al 3arido mitwaffer"
+     },
+     "in_stock": true,
+     "number": 3,
+     "offer": "o3",
+     "price": "455.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:06:09Z",
+     "shop": "Jabal Computers",
+     "title": "Lenovo ThinkPad T14 Gen 2 Laptop 16GB RAM 512GB SSD (Used)",
+     "url": "https://jabalcomputers.example/p/l06"
+    },
+    "changes": [],
+    "got_it": "Tamem: Laptop · Max 500$ · El mosta3mal ma2boul · work · 16GB RAM",
+    "kind": "answer",
+    "lang": "arabizi",
+    "offers": [
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:06: USD 455, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+    "tiers": {
+     "o3": "best"
+    },
+    "turn": 4
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"laptop\", \"\", [\"work\"], [\"16gb ram\"]]",
+    "number": 1,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: 16GB RAM"
+     ],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:04:40+00:00",
+       "read": "https://sahelmobile.example/p/l11",
+       "sha256": "1cea4d3553cb4bfd44aae1e18b84ae119fc55dd642c40106cf077cef067b61ea",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/l11"
+      }
+     ],
+     "gaps": [
+      "not confirmed: Ta7et $500"
+     ],
+     "identity": "near",
+     "identity_reason": "Ryzen 5 lal sheghel l yawmiyye, bas 8GB RAM.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "429.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "16GB RAM",
+       "status": "unmet"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7et $500",
+       "status": "unknown"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "rejected",
+     "title": "Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/l11",
+     "variant": "Lenovo IdeaPad Slim 3 15 inch Laptop Ryzen 5 8GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:05:06Z",
+    "state": "unchecked"
+   },
+   "o2": {
+    "need": "[\"laptop\", \"\", [\"work\"], [\"16gb ram\"]]",
+    "number": 2,
+    "offer": {
+     "complete": false,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "does not meet: Ta7et $500"
+     ],
+     "evidence": [
+      {
+       "obs": "P3",
+       "observed_at": "2026-12-04T14:04:40+00:00",
+       "read": "https://cedartech.example/p/l02",
+       "sha256": "429daddc3ad5833d13d7ea916a8d67bbf3d071bd56ad2d055b97737fc852ffe1",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/l02"
+      }
+     ],
+     "gaps": [],
+     "identity": "near",
+     "identity_reason": "16GB RAM lal sheghel 3a kam app sawa, bas fo2 l budget.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "589.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P3",
+       "quote": "16GB RAM",
+       "requirement": "16GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": null,
+       "quote": null,
+       "requirement": "Ta7et $500",
+       "status": "unmet"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "rejected",
+     "title": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/l02",
+     "variant": "ASUS Vivobook 15 Laptop Core i5 16GB RAM 512GB SSD"
+    },
+    "read_at": "2026-12-04T14:05:06Z",
+    "state": "unchecked"
+   },
+   "o3": {
+    "need": "[\"laptop\", \"\", [\"work\"], [\"16gb ram\"]]",
+    "number": 3,
+    "offer": {
+     "complete": true,
+     "condition": "used",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [
+      "listing says \"Used\""
+     ],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:06:09+00:00",
+       "read": "https://jabalcomputers.example/p/l06",
+       "sha256": "912fbf13c46835bdf9e1fa3461c4529468b74e8892c4d8379f55271b4f928665",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/l06"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "455.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "16GB RAM",
+       "requirement": "16GB RAM",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $500",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Lenovo ThinkPad T14 Gen 2 Laptop 16GB RAM 512GB SSD (Used)",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/l06",
+     "variant": "Lenovo ThinkPad T14 Gen 2 Laptop 16GB RAM 512GB SSD (Used)"
+    },
+    "read_at": "2026-12-04T14:06:09Z",
+    "recheck": {
+     "at": "2026-12-04T14:06:09Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

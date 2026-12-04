@@ -1,0 +1,524 @@
+{
+ "id": "G12",
+ "language": "ar",
+ "category": "tablet",
+ "behaviours": [
+  "asks about offers",
+  "compares two shops"
+ ],
+ "status": "done",
+ "spend_usd": "0.037971",
+ "spend_upper_usd": "0.037971",
+ "buyer_usd": "0.000209",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "آيباد A16 128GB جديد، تحت 420 دولار"
+   },
+   "seconds": 25.1,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:09:37Z",
+     "changes": [
+      {
+       "after": "tablet",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: تابلت",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "آيباد A16 128GB",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الموديل: آيباد A16 128GB",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "420",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.3",
+       "op": "set",
+       "text": "الحد الأقصى 420$",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: آيباد A16 128GB · الحد الأقصى 420$ · جديد بس",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140919-4a4df0",
+     "text": "لقيت عرضين لآيباد A16 بسعة 128GB، والاثنين مذكورين كجديد ومتوفر أونلاين:\n• Sahel Mobile — نسخة Wi-Fi بسعر 379.00 دولار.\n• Cedar Tech — اللون الأزرق بسعر 399.00 دولار.\nإذا اللون مش مهم عندك، خُد عرض Sahel Mobile لأنه الأرخص بين العرضين. هيدي الأسعار المعروضة قبل التوصيل وضريبة القيمة المضافة.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "420",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": "آيباد A16 128GB",
+    "max_usd": "420",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0236215"
+  },
+  {
+   "turn": 2,
+   "kind": "say",
+   "sent": {
+    "text": "شو الفرق بين العرضين؟"
+   },
+   "seconds": 24.2,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:10:07Z",
+     "changes": [],
+     "got_it": "تمام: آيباد A16 128GB · الحد الأقصى 420$ · جديد بس",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140949-4ff100",
+     "text": "إذا ما بهمّك اللون وبدّك Wi‑Fi، خُد عرض Sahel Mobile. هيدي الأسعار المعروضة قبل التوصيل والضريبة (VAT).\nحذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "420",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": "آيباد A16 128GB",
+    "max_usd": "420",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0352939"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "باخد رقم 1"
+   },
+   "seconds": 6.7,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:10:19Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+       "stock": "المحل عارضه متوفر"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "379.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:10:19Z",
+      "shop": "Sahel Mobile",
+      "title": "Apple iPad A16 11-inch 128GB Wi-Fi Tablet",
+      "url": "https://sahelmobile.example/p/t02"
+     },
+     "changes": [],
+     "got_it": "تمام: آيباد A16 128GB · الحد الأقصى 420$ · جديد بس",
+     "kind": "answer",
+     "lang": "ar",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "اختيار منيح. رجعت فحصته الساعة 16:10: USD 379، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "420",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": "آيباد A16 128GB",
+    "max_usd": "420",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.037971"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "b0a6fd17d445a980144d3ee76213b921",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "t01",
+   "t02"
+  ],
+  "on_screen": [
+   "t02"
+  ],
+  "chosen": "t02",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 66.8,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:09:13Z",
+    "role": "buyer",
+    "text": "آيباد A16 128GB جديد، تحت 420 دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:09:37Z",
+    "changes": [
+     {
+      "after": "tablet",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: تابلت",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "آيباد A16 128GB",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الموديل: آيباد A16 128GB",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "420",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.3",
+      "op": "set",
+      "text": "الحد الأقصى 420$",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: آيباد A16 128GB · الحد الأقصى 420$ · جديد بس",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140919-4a4df0",
+    "text": "لقيت عرضين لآيباد A16 بسعة 128GB، والاثنين مذكورين كجديد ومتوفر أونلاين:\n• Sahel Mobile — نسخة Wi-Fi بسعر 379.00 دولار.\n• Cedar Tech — اللون الأزرق بسعر 399.00 دولار.\nإذا اللون مش مهم عندك، خُد عرض Sahel Mobile لأنه الأرخص بين العرضين. هيدي الأسعار المعروضة قبل التوصيل وضريبة القيمة المضافة.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:09:43Z",
+    "role": "buyer",
+    "text": "شو الفرق بين العرضين؟",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:10:07Z",
+    "changes": [],
+    "got_it": "تمام: آيباد A16 128GB · الحد الأقصى 420$ · جديد بس",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140949-4ff100",
+    "text": "إذا ما بهمّك اللون وبدّك Wi‑Fi، خُد عرض Sahel Mobile. هيدي الأسعار المعروضة قبل التوصيل والضريبة (VAT).\nحذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:10:13Z",
+    "role": "buyer",
+    "text": "باخد رقم 1",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:10:19Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+      "stock": "المحل عارضه متوفر"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "379.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:10:19Z",
+     "shop": "Sahel Mobile",
+     "title": "Apple iPad A16 11-inch 128GB Wi-Fi Tablet",
+     "url": "https://sahelmobile.example/p/t02"
+    },
+    "changes": [],
+    "got_it": "تمام: آيباد A16 128GB · الحد الأقصى 420$ · جديد بس",
+    "kind": "answer",
+    "lang": "ar",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "اختيار منيح. رجعت فحصته الساعة 16:10: USD 379، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"tablet\", \"آيباد a16 128gb\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:10:19+00:00",
+       "read": "https://sahelmobile.example/p/t02",
+       "sha256": "1f7f4f6001e2def382c195c0f13a27f96e9edc2beae037fcda84b323df098871",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/t02"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "379.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple iPad A16 11-inch 128GB Wi-Fi Tablet",
+       "requirement": "iPad A16 with 128GB storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $420",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "best",
+     "title": "Apple iPad A16 11-inch 128GB Wi-Fi Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/t02",
+     "variant": "Apple iPad A16 11-inch 128GB Wi-Fi Tablet"
+    },
+    "read_at": "2026-12-04T14:10:19Z",
+    "recheck": {
+     "at": "2026-12-04T14:10:19Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"tablet\", \"آيباد a16 128gb\", [], []]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T14:09:56+00:00",
+       "read": "https://cedartech.example/p/t01",
+       "sha256": "4c1ea2208623158f6ad312646cf2b60faac832e7542bc9b5407d29c3140df21f",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/t01"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Matches iPad A16 with 128GB storage.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "399.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Apple iPad A16 11 inch 128GB Blue Tablet",
+       "requirement": "iPad A16 with 128GB storage",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Under $420",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "Apple iPad A16 11 inch 128GB Blue Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/t01",
+     "variant": "Apple iPad A16 11 inch 128GB Blue Tablet"
+    },
+    "read_at": "2026-12-04T14:10:07Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

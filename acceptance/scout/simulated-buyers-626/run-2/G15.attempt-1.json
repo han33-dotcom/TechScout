@@ -1,0 +1,591 @@
+{
+ "id": "G15",
+ "language": "arabizi",
+ "category": "tablet",
+ "behaviours": [
+  "around, then a maximum"
+ ],
+ "status": "done",
+ "spend_usd": "0.0488287",
+ "spend_upper_usd": "0.0488287",
+ "buyer_usd": "0.0001213",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "tablet lal dirase, shi 7awale 350$"
+   },
+   "seconds": 41.9,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:13:17Z",
+     "changes": [
+      {
+       "after": "tablet",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "El mantoj: Tablet",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "350",
+       "before": null,
+       "before_source": null,
+       "field": "target_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "7awale 350$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.3",
+       "item": "studying",
+       "op": "add",
+       "source": null,
+       "text": "El este3mel: studying",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: Tablet · 7awale 350$ · Jdid bas · studying",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o1",
+      "o2",
+      "o3"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141244-fc81f2",
+     "text": "Lal dirase, ana b ekhtar l Samsung Galaxy Tab S9 FE mn Cedar Tech — $349.00. 3ando sheshe 10.9 inch w 128GB lal PDFs w l notes, w byed3am S Pen. L listing ma by2oul iza l S Pen ma3o, fa t2akkad abel ma teshtre iza badak tektob bel 2alam.\nIza badak twaffir, l Samsung Galaxy Tab A9+ mn Jabal Computers — $219.00 — 3ando sheshe 11 inch lal PDFs w videos l drous, bas 64GB.\nIza btfaddel iPad la apps metel Goodnotes, l Apple iPad A16 128GB mn Sahel Mobile — $379.00 — ya3ne $29 fo2 l budget.\nL tlete mzakarin jded w mawjoudin online. Hayde l as3ar l ma3rouda abel l delivery w l VAT.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best",
+      "o3": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": null,
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": null,
+    "target_usd": "350",
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0439472"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "la2, 360$ aktar shi"
+   },
+   "seconds": 9.2,
+   "error": null,
+   "plan": "refine",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:13:27Z",
+     "changes": [
+      {
+       "after": "360",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u2.1",
+       "op": "set",
+       "text": "Max 360$",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Tamem: Tablet · Max 360$ · 7awale 350$ · Jdid bas · studying",
+     "kind": "options",
+     "lang": "arabizi",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Hawdi ba3don byenesbo el list taba3ak. Reje3t fa7asthon 3al 16:13.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "360",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": "360",
+    "target_usd": "350",
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0462123"
+  },
+  {
+   "turn": 3,
+   "kind": "choose",
+   "sent": {
+    "text": "b2akhod ra2m 2"
+   },
+   "seconds": 6.2,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:13:39Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+       "stock": "el ma7al 3arido mitwaffer"
+      },
+      "in_stock": true,
+      "number": 2,
+      "offer": "o2",
+      "price": "349.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:13:39Z",
+      "shop": "Cedar Tech",
+      "title": "Samsung Galaxy Tab S9 FE 10.9 inch 128GB Tablet",
+      "url": "https://cedartech.example/p/t03"
+     },
+     "changes": [],
+     "got_it": "Tamem: Tablet · Max 360$ · 7awale 350$ · Jdid bas · studying",
+     "kind": "answer",
+     "lang": "arabizi",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:13: USD 349, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "360",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "tablet",
+    "exact_model": null,
+    "max_usd": "360",
+    "target_usd": "350",
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0488287"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "c1e38c5a2fca076a4d019fe4c432d475",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "t03",
+   "t04",
+   "t05",
+   "t06"
+  ],
+  "on_screen": [
+   "t03"
+  ],
+  "chosen": "t03",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 3,
+ "typed": 3,
+ "taps": 0,
+ "seconds": 63.6,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:12:36Z",
+    "role": "buyer",
+    "text": "tablet lal dirase, shi 7awale 350$",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:13:17Z",
+    "changes": [
+     {
+      "after": "tablet",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "El mantoj: Tablet",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "350",
+      "before": null,
+      "before_source": null,
+      "field": "target_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "7awale 350$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.3",
+      "item": "studying",
+      "op": "add",
+      "source": null,
+      "text": "El este3mel: studying",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: Tablet · 7awale 350$ · Jdid bas · studying",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o1",
+     "o2",
+     "o3"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141244-fc81f2",
+    "text": "Lal dirase, ana b ekhtar l Samsung Galaxy Tab S9 FE mn Cedar Tech — $349.00. 3ando sheshe 10.9 inch w 128GB lal PDFs w l notes, w byed3am S Pen. L listing ma by2oul iza l S Pen ma3o, fa t2akkad abel ma teshtre iza badak tektob bel 2alam.\nIza badak twaffir, l Samsung Galaxy Tab A9+ mn Jabal Computers — $219.00 — 3ando sheshe 11 inch lal PDFs w videos l drous, bas 64GB.\nIza btfaddel iPad la apps metel Goodnotes, l Apple iPad A16 128GB mn Sahel Mobile — $379.00 — ya3ne $29 fo2 l budget.\nL tlete mzakarin jded w mawjoudin online. Hayde l as3ar l ma3rouda abel l delivery w l VAT.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best",
+     "o3": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:13:18Z",
+    "role": "buyer",
+    "text": "la2, 360$ aktar shi",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:13:27Z",
+    "changes": [
+     {
+      "after": "360",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u2.1",
+      "op": "set",
+      "text": "Max 360$",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Tamem: Tablet · Max 360$ · 7awale 350$ · Jdid bas · studying",
+    "kind": "options",
+    "lang": "arabizi",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Hawdi ba3don byenesbo el list taba3ak. Reje3t fa7asthon 3al 16:13.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:13:33Z",
+    "role": "buyer",
+    "text": "b2akhod ra2m 2",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:13:39Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "el ma7al kateb enno jdid (\"NewCondition\")",
+      "stock": "el ma7al 3arido mitwaffer"
+     },
+     "in_stock": true,
+     "number": 2,
+     "offer": "o2",
+     "price": "349.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:13:39Z",
+     "shop": "Cedar Tech",
+     "title": "Samsung Galaxy Tab S9 FE 10.9 inch 128GB Tablet",
+     "url": "https://cedartech.example/p/t03"
+    },
+    "changes": [],
+    "got_it": "Tamem: Tablet · Max 360$ · 7awale 350$ · Jdid bas · studying",
+    "kind": "answer",
+    "lang": "arabizi",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Ikhtiyar mni7. Reje3t fa7asto 3al 16:13: USD 349, 2abel el delivery wel TVA. Eshtri men site el ma7al bel link 3al card; ma fi shi ntalab men hon.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 3
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"tablet\", \"\", [\"studying\"], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:13:27+00:00",
+       "read": "https://jabalcomputers.example/p/t04",
+       "sha256": "ad3ab392306597032014fd73cd361ddcb1e97f3fa61985bf73c6f42137747416",
+       "source": "schema_org_jsonld",
+       "url": "https://jabalcomputers.example/p/t04"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "219.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Samsung Galaxy Tab A9+ 11 inch 64GB Tablet",
+       "requirement": "Tablet for studying",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Jabal Computers: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Jabal Computers",
+     "shop_id": "jabalcomputers",
+     "tier": "best",
+     "title": "Samsung Galaxy Tab A9+ 11 inch 64GB Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://jabalcomputers.example/p/t04",
+     "variant": "Samsung Galaxy Tab A9+ 11 inch 64GB Tablet"
+    },
+    "read_at": "2026-12-04T14:13:27Z",
+    "recheck": {
+     "at": "2026-12-04T14:13:27Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"tablet\", \"\", [\"studying\"], []]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:13:39+00:00",
+       "read": "https://cedartech.example/p/t03",
+       "sha256": "d46514b9cd9b3f40c9c5cb52bf16dee51e262b4b1984d1ffb8510616d24e7b56",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/t03"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "349.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Samsung Galaxy Tab S9 FE 10.9 inch 128GB Tablet",
+       "requirement": "Tablet for studying",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "Samsung Galaxy Tab S9 FE 10.9 inch 128GB Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/t03",
+     "variant": "Samsung Galaxy Tab S9 FE 10.9 inch 128GB Tablet"
+    },
+    "read_at": "2026-12-04T14:13:39Z",
+    "recheck": {
+     "at": "2026-12-04T14:13:39Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o3": {
+    "need": "[\"tablet\", \"\", [\"studying\"], []]",
+    "number": 3,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:12:52+00:00",
+       "read": "https://sahelmobile.example/p/t02",
+       "sha256": "1f7f4f6001e2def382c195c0f13a27f96e9edc2beae037fcda84b323df098871",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/t02"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "An 11-inch iPad with 128GB for study apps and course files.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "379.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Apple iPad A16 11-inch 128GB Wi-Fi Tablet",
+       "requirement": "Tablet for studying",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "best",
+     "title": "Apple iPad A16 11-inch 128GB Wi-Fi Tablet",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/t02",
+     "variant": "Apple iPad A16 11-inch 128GB Wi-Fi Tablet"
+    },
+    "read_at": "2026-12-04T14:13:17Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

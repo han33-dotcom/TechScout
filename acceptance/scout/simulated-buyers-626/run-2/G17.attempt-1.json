@@ -1,0 +1,971 @@
+{
+ "id": "G17",
+ "language": "ar",
+ "category": "monitor",
+ "behaviours": [
+  "rejects an offer",
+  "maximum"
+ ],
+ "status": "done",
+ "spend_usd": "0.0943750",
+ "spend_upper_usd": "0.0943750",
+ "buyer_usd": "0.0005771",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "شاشة 24 إنش للألعاب 144Hz وفوق، تحت 160 دولار"
+   },
+   "seconds": 35.9,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:15:42Z",
+     "changes": [
+      {
+       "after": "monitor",
+       "before": null,
+       "before_source": null,
+       "field": "subject",
+       "id": "u1.1",
+       "op": "set",
+       "text": "المنتج: شاشة",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "160",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "الحد الأقصى 160$",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      },
+      {
+       "after": [
+        {
+         "hard": true,
+         "text": "24-inch screen"
+        },
+        {
+         "hard": true,
+         "text": "at least 144 Hz refresh rate"
+        }
+       ],
+       "before": [],
+       "before_sources": {},
+       "field": "requirements",
+       "id": "u1.3",
+       "op": "set",
+       "text": "الشروط: 24-inch screen, at least 144 Hz refresh rate",
+       "undo": {
+        "change": "u1.3",
+        "type": "undo"
+       }
+      },
+      {
+       "field": "use",
+       "id": "u1.4",
+       "item": "gaming",
+       "op": "add",
+       "source": null,
+       "text": "الاستعمال: gaming",
+       "undo": {
+        "change": "u1.4",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141516-3d7ade",
+     "text": "بنصحك بـ AOC 24G4 من Cedar Tech بسعر $149.00: شاشة ألعاب 24 إنش بتردد 180Hz، ومذكور إنها جديدة ومتوفّرة أونلاين.\nإذا بدّك توفّر، MSI G244F من Sahel Mobile بسعر $139.00 هي كمان 24 إنش وبتردد 170Hz ومتوفّرة أونلاين، بس المحل ما ذكر حالتها، فما قدرت أتأكّد إنها جديدة.\nالأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Sahel Mobile.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "160",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "160",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "24-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "at least 144 Hz refresh rate"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0224765"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "الأولى ما بدي ياها، شيلها"
+   },
+   "seconds": 27.8,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:16:09Z",
+     "changes": [
+      {
+       "field": "rejected",
+       "id": "u2.1",
+       "item": {
+        "offer": "o1",
+        "scope": "listing"
+       },
+       "op": "add",
+       "source": null,
+       "text": "مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+       "undo": {
+        "change": "u2.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141551-1b0558",
+     "text": "بس خيار واحد بعده بيناسب لائحتك، فدوّرت على غيره.\nتمام، شلت الأولى من الخيارات. الـAOC 24G4 بعدها خيار مناسب لألعابك: 24 إنش و180 هرتز، والمحل كاتب إنها جديدة ومتوفّرة أونلاين وسعرها ضمن ميزانيتك. الأسعار المعروضة قبل التوصيل والضريبة.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "160",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "m05",
+      "said": "الأولى ما بدي ياها، شيلها"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "160",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "24-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "at least 144 Hz refresh rate"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0332169"
+  },
+  {
+   "turn": 3,
+   "kind": "tap",
+   "sent": {
+    "action": {
+     "type": "show_options"
+    }
+   },
+   "seconds": 38.5,
+   "error": null,
+   "plan": "search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:16:54Z",
+     "changes": [],
+     "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141616-3c8924",
+     "text": "بنصحك بشاشة الألعاب AOC 24G4 من Cedar Tech: قياسها 24 إنش، دقّتها FHD وتردّدها 180 هرتز، وسعرها USD 149.00. الشاشة جديدة ومتوفّرة عند Cedar Tech. هيدا السعر المدرج قبل الضريبة والتوصيل. إذا ميزانيتك الإجمالية $160، تأكّد من المجموع عند الدفع قبل ما تطلب.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "160",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "m05",
+      "said": "الأولى ما بدي ياها، شيلها"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "160",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "24-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "at least 144 Hz refresh rate"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0636945"
+  },
+  {
+   "turn": 4,
+   "kind": "tap",
+   "sent": {
+    "action": {
+     "type": "show_options"
+    }
+   },
+   "seconds": 35.0,
+   "error": null,
+   "plan": "search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:17:36Z",
+     "changes": [],
+     "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141701-24393d",
+     "text": "بنصحك بشاشة الألعاب AOC 24G4 من Cedar Tech: قياسها 24 إنش، بدقّة Full HD وتردّد 180 هرتز، وسعرها USD 149.00. الشاشة جديدة ومتوفّرة عند Cedar Tech. هيدا السعر المدرج عند Cedar Tech قبل الضريبة والتوصيل.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 4
+    }
+   ],
+   "limits": {
+    "max_usd": "160",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "m05",
+      "said": "الأولى ما بدي ياها، شيلها"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "160",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "24-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "at least 144 Hz refresh rate"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0820047"
+  },
+  {
+   "turn": 5,
+   "kind": "say",
+   "sent": {
+    "text": "فرجيني شو في بيناسبني."
+   },
+   "seconds": 22.7,
+   "error": null,
+   "plan": "run",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:18:06Z",
+     "changes": [],
+     "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+     "kind": "options",
+     "lang": "ar",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T141749-791686",
+     "text": "صفحة Cedar Tech بتأكد إنّها جديدة ومتوفّرة أونلاين. السعر المعروض قبل التوصيل والـVAT.\nحذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 5
+    }
+   ],
+   "limits": {
+    "max_usd": "160",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "m05",
+      "said": "الأولى ما بدي ياها، شيلها"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "160",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "24-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "at least 144 Hz refresh rate"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0918356"
+  },
+  {
+   "turn": 6,
+   "kind": "choose",
+   "sent": {
+    "text": "باخد رقم 2"
+   },
+   "seconds": 6.7,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:18:18Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+       "stock": "المحل عارضه متوفر"
+      },
+      "in_stock": true,
+      "number": 2,
+      "offer": "o2",
+      "price": "149.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:18:18Z",
+      "shop": "Cedar Tech",
+      "title": "AOC 24G4 24 inch FHD 180Hz Gaming Monitor",
+      "url": "https://cedartech.example/p/m04"
+     },
+     "changes": [],
+     "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+     "kind": "answer",
+     "lang": "ar",
+     "offers": [
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "اختيار منيح. رجعت فحصته الساعة 16:18: USD 149، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+     "tiers": {
+      "o2": "best"
+     },
+     "turn": 6
+    }
+   ],
+   "limits": {
+    "max_usd": "160",
+    "condition": "new_only",
+    "rejected": [
+     {
+      "product": "m05",
+      "said": "الأولى ما بدي ياها، شيلها"
+     }
+    ]
+   },
+   "check": {
+    "shown": [
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": "monitor",
+    "exact_model": null,
+    "max_usd": "160",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [
+     {
+      "offer": "o1",
+      "scope": "listing"
+     }
+    ],
+    "requirements": [
+     {
+      "hard": true,
+      "text": "24-inch screen"
+     },
+     {
+      "hard": true,
+      "text": "at least 144 Hz refresh rate"
+     }
+    ],
+    "pending": null
+   },
+   "spend_total_usd": "0.0943750"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [
+  "the buyer model's show_options was replaced: "
+ ],
+ "conversation": "4bc6325c2353b4d09b3a504ca9afea2b",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "m04"
+  ],
+  "on_screen": [
+   "m04"
+  ],
+  "chosen": "m04",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 6,
+ "typed": 4,
+ "taps": 2,
+ "seconds": 192.7,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:15:06Z",
+    "role": "buyer",
+    "text": "شاشة 24 إنش للألعاب 144Hz وفوق، تحت 160 دولار",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:15:42Z",
+    "changes": [
+     {
+      "after": "monitor",
+      "before": null,
+      "before_source": null,
+      "field": "subject",
+      "id": "u1.1",
+      "op": "set",
+      "text": "المنتج: شاشة",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "160",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "الحد الأقصى 160$",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     },
+     {
+      "after": [
+       {
+        "hard": true,
+        "text": "24-inch screen"
+       },
+       {
+        "hard": true,
+        "text": "at least 144 Hz refresh rate"
+       }
+      ],
+      "before": [],
+      "before_sources": {},
+      "field": "requirements",
+      "id": "u1.3",
+      "op": "set",
+      "text": "الشروط: 24-inch screen, at least 144 Hz refresh rate",
+      "undo": {
+       "change": "u1.3",
+       "type": "undo"
+      }
+     },
+     {
+      "field": "use",
+      "id": "u1.4",
+      "item": "gaming",
+      "op": "add",
+      "source": null,
+      "text": "الاستعمال: gaming",
+      "undo": {
+       "change": "u1.4",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141516-3d7ade",
+    "text": "بنصحك بـ AOC 24G4 من Cedar Tech بسعر $149.00: شاشة ألعاب 24 إنش بتردد 180Hz، ومذكور إنها جديدة ومتوفّرة أونلاين.\nإذا بدّك توفّر، MSI G244F من Sahel Mobile بسعر $139.00 هي كمان 24 إنش وبتردد 170Hz ومتوفّرة أونلاين، بس المحل ما ذكر حالتها، فما قدرت أتأكّد إنها جديدة.\nالأسعار المعروضة قبل التوصيل والضريبة على القيمة المضافة.\nلم أتمكن من التأكد أنها جديدة، فالمتجر لا يذكر ذلك: Sahel Mobile.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:15:42Z",
+    "role": "buyer",
+    "text": "الأولى ما بدي ياها، شيلها",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:16:09Z",
+    "changes": [
+     {
+      "field": "rejected",
+      "id": "u2.1",
+      "item": {
+       "offer": "o1",
+       "scope": "listing"
+      },
+      "op": "add",
+      "source": null,
+      "text": "مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+      "undo": {
+       "change": "u2.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141551-1b0558",
+    "text": "بس خيار واحد بعده بيناسب لائحتك، فدوّرت على غيره.\nتمام، شلت الأولى من الخيارات. الـAOC 24G4 بعدها خيار مناسب لألعابك: 24 إنش و180 هرتز، والمحل كاتب إنها جديدة ومتوفّرة أونلاين وسعرها ضمن ميزانيتك. الأسعار المعروضة قبل التوصيل والضريبة.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 2
+   },
+   {
+    "action": {
+     "type": "show_options"
+    },
+    "at": "2026-12-04T14:16:16Z",
+    "role": "buyer",
+    "text": "",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:16:54Z",
+    "changes": [],
+    "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141616-3c8924",
+    "text": "بنصحك بشاشة الألعاب AOC 24G4 من Cedar Tech: قياسها 24 إنش، دقّتها FHD وتردّدها 180 هرتز، وسعرها USD 149.00. الشاشة جديدة ومتوفّرة عند Cedar Tech. هيدا السعر المدرج قبل الضريبة والتوصيل. إذا ميزانيتك الإجمالية $160، تأكّد من المجموع عند الدفع قبل ما تطلب.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 3
+   },
+   {
+    "action": {
+     "type": "show_options"
+    },
+    "at": "2026-12-04T14:17:01Z",
+    "role": "buyer",
+    "text": "",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-04T14:17:36Z",
+    "changes": [],
+    "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141701-24393d",
+    "text": "بنصحك بشاشة الألعاب AOC 24G4 من Cedar Tech: قياسها 24 إنش، بدقّة Full HD وتردّد 180 هرتز، وسعرها USD 149.00. الشاشة جديدة ومتوفّرة عند Cedar Tech. هيدا السعر المدرج عند Cedar Tech قبل الضريبة والتوصيل.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 4
+   },
+   {
+    "at": "2026-12-04T14:17:44Z",
+    "role": "buyer",
+    "text": "فرجيني شو في بيناسبني.",
+    "turn": 5
+   },
+   {
+    "at": "2026-12-04T14:18:06Z",
+    "changes": [],
+    "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+    "kind": "options",
+    "lang": "ar",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T141749-791686",
+    "text": "صفحة Cedar Tech بتأكد إنّها جديدة ومتوفّرة أونلاين. السعر المعروض قبل التوصيل والـVAT.\nحذفت جزءاً لم أستطع تأكيده من صفحات المتاجر.\nالأسعار هي الأسعار المعلنة في المتاجر، قبل الضريبة والتوصيل.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 5
+   },
+   {
+    "at": "2026-12-04T14:18:12Z",
+    "role": "buyer",
+    "text": "باخد رقم 2",
+    "turn": 6
+   },
+   {
+    "at": "2026-12-04T14:18:18Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "المحل كاتب إنه جديد (\"NewCondition\")",
+      "stock": "المحل عارضه متوفر"
+     },
+     "in_stock": true,
+     "number": 2,
+     "offer": "o2",
+     "price": "149.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:18:18Z",
+     "shop": "Cedar Tech",
+     "title": "AOC 24G4 24 inch FHD 180Hz Gaming Monitor",
+     "url": "https://cedartech.example/p/m04"
+    },
+    "changes": [],
+    "got_it": "تمام: شاشة · الحد الأقصى 160$ · جديد بس · gaming · 24-inch screen · at least 144 Hz refresh rate · مش 1. MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+    "kind": "answer",
+    "lang": "ar",
+    "offers": [
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "اختيار منيح. رجعت فحصته الساعة 16:18: USD 149، قبل التوصيل والضريبة. اشتريه من موقع المحل من الرابط عالبطاقة؛ ما في شي انطلب من هون.",
+    "tiers": {
+     "o2": "best"
+    },
+    "turn": 6
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"monitor\", \"\", [\"gaming\"], [\"24-inch screen\", \"at least 144 hz refresh rate\"]]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "unknown",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:15:24+00:00",
+       "read": "https://sahelmobile.example/p/m05",
+       "sha256": "53f618e8db64e5b0fa82f1226d6ec5da7449bc9f9caf3b453aa72e5a228078c3",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/m05"
+      }
+     ],
+     "gaps": [
+      "new condition is not stated by the shop"
+     ],
+     "identity": "exact",
+     "identity_reason": "شاشة ألعاب 24 إنش بتردد 170Hz بسعر أقل",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "139.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "24 inch FHD 170Hz Gaming Monitor",
+       "requirement": "شاشة ألعاب 24 إنش",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "170Hz",
+       "requirement": "تردد 144Hz أو أعلى",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "سعر أقل من 160 دولار",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "best",
+     "title": "MSI G244F 24 inch FHD 170Hz Gaming Monitor",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/m05",
+     "variant": "MSI G244F 24 inch FHD 170Hz Gaming Monitor"
+    },
+    "read_at": "2026-12-04T14:15:42Z",
+    "state": "rejected"
+   },
+   "o2": {
+    "need": "[\"monitor\", \"\", [\"gaming\"], [\"24-inch screen\", \"at least 144 hz refresh rate\"]]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:18:18+00:00",
+       "read": "https://cedartech.example/p/m04",
+       "sha256": "74e4da0f3fbbdf57e9e7a66655843796da95378a086d390a2208093071620819",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/m04"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "149.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Gaming Monitor",
+       "requirement": "للألعاب",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "24 inch",
+       "requirement": "شاشة 24 إنش",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "180Hz",
+       "requirement": "تردّد 144 Hz أو أعلى",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "أقل من $160",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "AOC 24G4 24 inch FHD 180Hz Gaming Monitor",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/m04",
+     "variant": "AOC 24G4 24 inch FHD 180Hz Gaming Monitor"
+    },
+    "read_at": "2026-12-04T14:18:18Z",
+    "recheck": {
+     "at": "2026-12-04T14:18:18Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}

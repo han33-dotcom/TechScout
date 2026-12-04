@@ -1,0 +1,645 @@
+{
+ "id": "G04",
+ "language": "en",
+ "category": "phone",
+ "behaviours": [
+  "raises the maximum"
+ ],
+ "status": "done",
+ "spend_usd": "0.0529222",
+ "spend_upper_usd": "0.0529222",
+ "buyer_usd": "0.0000889",
+ "turns": [
+  {
+   "turn": 1,
+   "kind": "open",
+   "sent": {
+    "text": "Samsung Galaxy A56 256GB, up to $370 please"
+   },
+   "seconds": 24.5,
+   "error": null,
+   "plan": "first_search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:00:58Z",
+     "changes": [
+      {
+       "after": "Samsung Galaxy A56 256GB",
+       "before": null,
+       "before_source": null,
+       "field": "exact_model",
+       "id": "u1.1",
+       "op": "set",
+       "text": "Model: Samsung Galaxy A56 256GB",
+       "undo": {
+        "change": "u1.1",
+        "type": "undo"
+       }
+      },
+      {
+       "after": "370",
+       "before": null,
+       "before_source": null,
+       "field": "max_usd",
+       "id": "u1.2",
+       "op": "set",
+       "text": "Max $370",
+       "undo": {
+        "change": "u1.2",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Samsung Galaxy A56 256GB · Max $370 · New only",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140040-2b1bc3",
+     "text": "Sahel Mobile lists the brand-new Samsung Galaxy A56 5G 256GB in stock online for $365.00. It’s the only exact match I found within your $370 budget.\nCedar Tech also lists it brand new and in stock in Graphite for $379.00, which is over budget.\nThese are listed prices before delivery and VAT. I’d start with Sahel Mobile and check the checkout total if $370 is your all-in limit.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 1
+    }
+   ],
+   "limits": {
+    "max_usd": "370",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "Samsung Galaxy A56 256GB",
+    "max_usd": "370",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.020864"
+  },
+  {
+   "turn": 2,
+   "kind": "line",
+   "sent": {
+    "text": "I can go up to $400 actually, what else is there?"
+   },
+   "seconds": 5.6,
+   "error": null,
+   "plan": "ask",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:01:04Z",
+     "changes": [],
+     "got_it": "Got it: Samsung Galaxy A56 256GB · Max $370 · New only",
+     "kind": "question",
+     "lang": "en",
+     "offers": [],
+     "quick_replies": [
+      {
+       "action": {
+        "question": "q1",
+        "type": "answer",
+        "value": "yes"
+       },
+       "text": "Yes"
+      },
+      {
+       "action": {
+        "question": "q1",
+        "type": "answer",
+        "value": "no"
+       },
+       "text": "No"
+      }
+     ],
+     "role": "scout",
+     "text": "Raise your maximum to $400?",
+     "turn": 2
+    }
+   ],
+   "limits": {
+    "max_usd": "400",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "Samsung Galaxy A56 256GB",
+    "max_usd": "370",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": {
+     "change": {
+      "field": "max_usd",
+      "op": "set",
+      "value": "400"
+     },
+     "id": "q1",
+     "kind": "raise_max",
+     "previous": null,
+     "turn": 2
+    }
+   },
+   "spend_total_usd": "0.0231216"
+  },
+  {
+   "turn": 3,
+   "kind": "tap",
+   "sent": {
+    "action": {
+     "question": "q1",
+     "type": "answer",
+     "value": "yes"
+    }
+   },
+   "seconds": 30.6,
+   "error": null,
+   "plan": "search",
+   "searched": true,
+   "scout": [
+    {
+     "at": "2026-12-04T14:01:34Z",
+     "changes": [
+      {
+       "after": "400",
+       "before": "370",
+       "before_source": {
+        "quote": "up to $370",
+        "turn": 1
+       },
+       "field": "max_usd",
+       "id": "u3.1",
+       "op": "set",
+       "text": "Max $400 (was $370)",
+       "undo": {
+        "change": "u3.1",
+        "type": "undo"
+       }
+      }
+     ],
+     "got_it": "Got it: Samsung Galaxy A56 256GB · Max $400 · New only",
+     "kind": "options",
+     "lang": "en",
+     "offers": [
+      "o1",
+      "o2"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "run_id": "scout-conv-20261204T140104-78cbfa",
+     "text": "Two shops list the Samsung Galaxy A56 5G 256GB as brand new and in stock online:\n• Sahel Mobile — $365.00; color isn’t specified.\n• Cedar Tech — $379.00 in Graphite.\nThese are listed prices before delivery and VAT. I’d start with Sahel Mobile for the lower price, or choose Cedar Tech if you want Graphite confirmed.",
+     "tiers": {
+      "o1": "best",
+      "o2": "best"
+     },
+     "turn": 3
+    }
+   ],
+   "limits": {
+    "max_usd": "400",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1",
+     "o2"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "Samsung Galaxy A56 256GB",
+    "max_usd": "400",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0506107"
+  },
+  {
+   "turn": 4,
+   "kind": "choose",
+   "sent": {
+    "text": "I'll take number 1"
+   },
+   "seconds": 5.6,
+   "error": null,
+   "plan": "reply",
+   "searched": false,
+   "scout": [
+    {
+     "at": "2026-12-04T14:01:43Z",
+     "card": {
+      "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+      "condition": "new",
+      "condition_quote": "NewCondition",
+      "currency": "USD",
+      "facts": {
+       "condition": "the shop states it is new (\"NewCondition\")",
+       "stock": "the shop shows it in stock"
+      },
+      "in_stock": true,
+      "number": 1,
+      "offer": "o1",
+      "price": "365.00",
+      "price_note": "listed price before delivery and VAT",
+      "read_at": "2026-12-04T14:01:43Z",
+      "shop": "Sahel Mobile",
+      "title": "Samsung Galaxy A56 5G 256GB",
+      "url": "https://sahelmobile.example/p/p07"
+     },
+     "changes": [],
+     "got_it": "Got it: Samsung Galaxy A56 256GB · Max $400 · New only",
+     "kind": "answer",
+     "lang": "en",
+     "offers": [
+      "o1"
+     ],
+     "quick_replies": [],
+     "role": "scout",
+     "text": "Good choice. I re-checked it at 16:01: USD 365, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+     "tiers": {
+      "o1": "best"
+     },
+     "turn": 4
+    }
+   ],
+   "limits": {
+    "max_usd": "400",
+    "condition": "new_only",
+    "rejected": []
+   },
+   "check": {
+    "shown": [
+     "o1"
+    ],
+    "false": [],
+    "broken": [],
+    "review": [],
+    "flashed": []
+   },
+   "list_after": {
+    "subject": null,
+    "exact_model": "Samsung Galaxy A56 256GB",
+    "max_usd": "400",
+    "target_usd": null,
+    "condition": "new_only",
+    "rejected": [],
+    "requirements": [],
+    "pending": null
+   },
+   "spend_total_usd": "0.0529222"
+  }
+ ],
+ "false": [],
+ "broken": [],
+ "review": [],
+ "flashed": [],
+ "notes": [],
+ "conversation": "7c9a1f611b93fb441e3586dce8bd294c",
+ "end": {
+  "reached": true,
+  "kind": "suitable offer",
+  "fits": [
+   "p06",
+   "p07"
+  ],
+  "on_screen": [
+   "p07"
+  ],
+  "chosen": "p07",
+  "chosen_suitable": true,
+  "confirmed": true
+ },
+ "inputs": 4,
+ "typed": 3,
+ "taps": 1,
+ "seconds": 70.1,
+ "final": {
+  "messages": [
+   {
+    "at": "2026-12-04T14:00:34Z",
+    "role": "buyer",
+    "text": "Samsung Galaxy A56 256GB, up to $370 please",
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:00:58Z",
+    "changes": [
+     {
+      "after": "Samsung Galaxy A56 256GB",
+      "before": null,
+      "before_source": null,
+      "field": "exact_model",
+      "id": "u1.1",
+      "op": "set",
+      "text": "Model: Samsung Galaxy A56 256GB",
+      "undo": {
+       "change": "u1.1",
+       "type": "undo"
+      }
+     },
+     {
+      "after": "370",
+      "before": null,
+      "before_source": null,
+      "field": "max_usd",
+      "id": "u1.2",
+      "op": "set",
+      "text": "Max $370",
+      "undo": {
+       "change": "u1.2",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Samsung Galaxy A56 256GB · Max $370 · New only",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140040-2b1bc3",
+    "text": "Sahel Mobile lists the brand-new Samsung Galaxy A56 5G 256GB in stock online for $365.00. It’s the only exact match I found within your $370 budget.\nCedar Tech also lists it brand new and in stock in Graphite for $379.00, which is over budget.\nThese are listed prices before delivery and VAT. I’d start with Sahel Mobile and check the checkout total if $370 is your all-in limit.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 1
+   },
+   {
+    "at": "2026-12-04T14:00:58Z",
+    "role": "buyer",
+    "text": "I can go up to $400 actually, what else is there?",
+    "turn": 2
+   },
+   {
+    "at": "2026-12-04T14:01:04Z",
+    "changes": [],
+    "got_it": "Got it: Samsung Galaxy A56 256GB · Max $370 · New only",
+    "kind": "question",
+    "lang": "en",
+    "offers": [],
+    "quick_replies": [
+     {
+      "action": {
+       "question": "q1",
+       "type": "answer",
+       "value": "yes"
+      },
+      "text": "Yes"
+     },
+     {
+      "action": {
+       "question": "q1",
+       "type": "answer",
+       "value": "no"
+      },
+      "text": "No"
+     }
+    ],
+    "role": "scout",
+    "text": "Raise your maximum to $400?",
+    "turn": 2
+   },
+   {
+    "action": {
+     "question": "q1",
+     "type": "answer",
+     "value": "yes"
+    },
+    "at": "2026-12-04T14:01:04Z",
+    "role": "buyer",
+    "text": "",
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:01:34Z",
+    "changes": [
+     {
+      "after": "400",
+      "before": "370",
+      "before_source": {
+       "quote": "up to $370",
+       "turn": 1
+      },
+      "field": "max_usd",
+      "id": "u3.1",
+      "op": "set",
+      "text": "Max $400 (was $370)",
+      "undo": {
+       "change": "u3.1",
+       "type": "undo"
+      }
+     }
+    ],
+    "got_it": "Got it: Samsung Galaxy A56 256GB · Max $400 · New only",
+    "kind": "options",
+    "lang": "en",
+    "offers": [
+     "o1",
+     "o2"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "run_id": "scout-conv-20261204T140104-78cbfa",
+    "text": "Two shops list the Samsung Galaxy A56 5G 256GB as brand new and in stock online:\n• Sahel Mobile — $365.00; color isn’t specified.\n• Cedar Tech — $379.00 in Graphite.\nThese are listed prices before delivery and VAT. I’d start with Sahel Mobile for the lower price, or choose Cedar Tech if you want Graphite confirmed.",
+    "tiers": {
+     "o1": "best",
+     "o2": "best"
+    },
+    "turn": 3
+   },
+   {
+    "at": "2026-12-04T14:01:38Z",
+    "role": "buyer",
+    "text": "I'll take number 1",
+    "turn": 4
+   },
+   {
+    "at": "2026-12-04T14:01:43Z",
+    "card": {
+     "buy_note": "Buying happens on the shop's site; Scout orders nothing.",
+     "condition": "new",
+     "condition_quote": "NewCondition",
+     "currency": "USD",
+     "facts": {
+      "condition": "the shop states it is new (\"NewCondition\")",
+      "stock": "the shop shows it in stock"
+     },
+     "in_stock": true,
+     "number": 1,
+     "offer": "o1",
+     "price": "365.00",
+     "price_note": "listed price before delivery and VAT",
+     "read_at": "2026-12-04T14:01:43Z",
+     "shop": "Sahel Mobile",
+     "title": "Samsung Galaxy A56 5G 256GB",
+     "url": "https://sahelmobile.example/p/p07"
+    },
+    "changes": [],
+    "got_it": "Got it: Samsung Galaxy A56 256GB · Max $400 · New only",
+    "kind": "answer",
+    "lang": "en",
+    "offers": [
+     "o1"
+    ],
+    "quick_replies": [],
+    "role": "scout",
+    "text": "Good choice. I re-checked it at 16:01: USD 365, before delivery and VAT. Buy it on the shop's site with the link on the card; nothing is ordered here.",
+    "tiers": {
+     "o1": "best"
+    },
+    "turn": 4
+   }
+  ],
+  "offers": {
+   "o1": {
+    "need": "[\"\", \"samsung galaxy a56 256gb\", [], []]",
+    "number": 1,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P1",
+       "observed_at": "2026-12-04T14:01:43+00:00",
+       "read": "https://sahelmobile.example/p/p07",
+       "sha256": "0b91c6ca7353e89ac6fc0fb9ba5e06a661522d22098956abf24a4e72d726a4dc",
+       "source": "schema_org_jsonld",
+       "url": "https://sahelmobile.example/p/p07"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Re-read in this turn: the same listing, title and variant as the card checked earlier.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "365.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P1",
+       "quote": "Samsung Galaxy A56 5G 256GB",
+       "requirement": "Samsung Galaxy A56 256GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $400",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Sahel Mobile: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Sahel Mobile",
+     "shop_id": "sahelmobile",
+     "tier": "best",
+     "title": "Samsung Galaxy A56 5G 256GB",
+     "total": null,
+     "total_basis": null,
+     "url": "https://sahelmobile.example/p/p07",
+     "variant": "Samsung Galaxy A56 5G 256GB"
+    },
+    "read_at": "2026-12-04T14:01:43Z",
+    "recheck": {
+     "at": "2026-12-04T14:01:43Z",
+     "outcome": "current"
+    },
+    "state": "current"
+   },
+   "o2": {
+    "need": "[\"\", \"samsung galaxy a56 256gb\", [], []]",
+    "number": 2,
+    "offer": {
+     "complete": true,
+     "condition": "new",
+     "currency": "USD",
+     "delivery_fee": null,
+     "downgrades": [],
+     "evidence": [
+      {
+       "obs": "P2",
+       "observed_at": "2026-12-04T14:01:14+00:00",
+       "read": "https://cedartech.example/p/p06",
+       "sha256": "bdff1d4fc183c8cc5e467ee36aedfa8fb74f73afd2366bce7c1424c0eb39eba2",
+       "source": "schema_org_jsonld",
+       "url": "https://cedartech.example/p/p06"
+      }
+     ],
+     "gaps": [],
+     "identity": "exact",
+     "identity_reason": "Matches the requested Galaxy A56 with 256GB of storage; no color was specified.",
+     "in_stock": true,
+     "outside_directory": false,
+     "price": "379.00",
+     "requirements": [
+      {
+       "covered_elsewhere": false,
+       "obs": "P2",
+       "quote": "Samsung Galaxy A56 5G 256GB Graphite",
+       "requirement": "Samsung Galaxy A56 256GB",
+       "status": "met"
+      },
+      {
+       "covered_elsewhere": true,
+       "obs": null,
+       "quote": null,
+       "requirement": "Listed price under $400",
+       "status": "met"
+      }
+     ],
+     "seller_basis": "Cedar Tech: Lebanese shop in the reviewed directory (shop metadata: Beirut, LB)",
+     "shop": "Cedar Tech",
+     "shop_id": "cedartech",
+     "tier": "best",
+     "title": "Samsung Galaxy A56 5G 256GB Graphite",
+     "total": null,
+     "total_basis": null,
+     "url": "https://cedartech.example/p/p06",
+     "variant": "Samsung Galaxy A56 5G 256GB Graphite"
+    },
+    "read_at": "2026-12-04T14:01:34Z",
+    "state": "current"
+   }
+  }
+ },
+ "pass": true
+}
