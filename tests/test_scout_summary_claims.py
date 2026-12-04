@@ -124,6 +124,74 @@ class SummaryClaimTests(unittest.TestCase):
                 self.assertFalse(any(p.startswith('condition') for p in self.bad(message)), message)
 
 
+    def test_found_the_requested_product_at_a_near_match_is_an_identity_claim(self):
+        """#610 S13: the reply said it found the requested model at a shop whose card was another variant."""
+        for message in ['I found the iPhone 15 Pro 256GB at East Tech for USD 899.',
+                        'East Tech has the iPhone 15 Pro 256GB.',
+                        'لقيت iPhone 15 Pro 256GB عند East Tech.',
+                        'La2it el iPhone 15 Pro 256GB 3and East Tech.']:
+            with self.subTest(message):
+                problems = self.bad(message)
+                self.assertTrue(any(p.startswith('identity') for p in problems), (message, problems))
+
+    def test_found_wording_that_is_true_hedged_or_about_a_similar_listing_passes(self):
+        for message in ['I found the iPhone 15 Pro 256GB at North Mobile.',
+                        'North Mobile has the iPhone 15 Pro 256GB in stock.',
+                        "I couldn't find the iPhone 15 Pro 256GB at East Tech.",
+                        'East Tech has a similar iPhone 15 Pro, with 128GB.',
+                        'East Tech has the iPhone 15 Pro 128GB.',          # the listing's own storage, said plainly
+                        'I found two good options for your iPhone 15 Pro.',
+                        'East Tech has the 128GB model for USD 899.']:
+            with self.subTest(message):
+                self.assertFalse(any(p.startswith('identity') for p in self.bad(message)), (message, self.bad(message)))
+
+    def test_calling_an_exact_pick_a_different_model_is_an_identity_claim(self):
+        """#610 C09: the reply listed its own exact picks as "a different model"."""
+        problems = self.bad("North Mobile's iPhone is a different model.")
+        self.assertTrue(any(p.startswith('identity') for p in problems), problems)
+        for message in ["East Tech's listing is a different model.", "North Mobile's iPhone isn't a different model.",
+                        'East Tech is not an option for 256GB.']:
+            with self.subTest(message):
+                self.assertFalse(any(p.startswith('identity') for p in self.bad(message)), (message, self.bad(message)))
+
+
+LAPTOP_REQ = dict(text='ZenBook 14 laptop with 16GB RAM and 512GB SSD', mode='delivery', destination='Beirut')
+
+
+def laptop_offers(ram_status='unknown'):
+    """North: a ZenBook 14 512GB whose 16GB RAM requirement the checker left unknown (or unmet)."""
+    ev = Evidence()
+    v = Variant('1', 'Grey', {'Color': 'Grey'}, Decimal('799.00'), currency='USD', available=True)
+    p = product_obs(ev, Product('north', SHOPS['north'].name, 'shopify', '1', 'Asus ZenBook 14 OLED 512GB SSD',
+                                'https://north.example/products/zenbook', 'shopify_product_js',
+                                'https://north.example/products/zenbook.js', 'h' * 64, NOW, variants=[v]))
+    req = dict(requirement='16GB RAM', status=ram_status, evidence_obs=None, quote=None)
+    out = check_offers(final([claim(p.obs_id, variant_id='1', identity='near', identity_reason='RAM not shown',
+                                    condition='unknown', condition_quote=None, requirements=[req])]),
+                       ev, SHOPS, LAPTOP_REQ)
+    return out, ev
+
+
+class SpecAgainstChecksTests(unittest.TestCase):
+    """#610 S07: the reply said the listing has the requested RAM while the card's check said it was not confirmed."""
+
+    def test_a_requested_figure_the_checks_left_unconfirmed_is_a_spec_claim(self):
+        for status in ('unknown', 'unmet'):
+            out, ev = laptop_offers(status)
+            for message in ['North Mobile lists it with 16GB RAM and 512GB.', 'It comes with 16GB of RAM at North Mobile.']:
+                with self.subTest((status, message)):
+                    problems = unsupported_claims(message, out, LAPTOP_REQ, ev)
+                    self.assertTrue(any(p.startswith('spec') and '16' in p for p in problems), (message, problems))
+
+    def test_the_listings_own_figure_and_the_request_repeated_pass(self):
+        out, ev = laptop_offers('unknown')
+        for message in ['North Mobile has the ZenBook 14 with a 512GB SSD.', 'You asked for 16GB RAM.',
+                        "North Mobile's page doesn't confirm 16GB RAM."]:
+            with self.subTest(message):
+                self.assertFalse(any(p.startswith('spec') for p in unsupported_claims(message, out, LAPTOP_REQ, ev)),
+                                 message)
+
+
 class AgentSummaryTests(unittest.TestCase):
     """Design A: the model's final.message is replaced by the deterministic summary when a claim fails."""
 

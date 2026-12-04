@@ -73,6 +73,20 @@ RECOMMEND = re.compile(r"(\brecommend\w*|\bbest (?:offer|deal|option|choice|buy|
                        r"\bgo (?:with|for)\b|\bworth (?:it|buying)\b|\bgood deal\b|\bgreat deal\b|"
                        r"(?:أنصح|ننصح|أفضل\s+عرض|افضل\s+عرض)|\bansa7\w*|\ba7san\s+(?:3ard|offer|deal)\b)", re.IGNORECASE)
 CHEAPER_THAN = re.compile(r"\b(?:cheaper|less expensive|lower[- ]priced)\s+than\b", re.IGNORECASE)
+# "Found" wording: the reply says a shop has the product the buyer asked for (#610 S13: "I found the <model> at <shop>"
+# while the card said the listing is another tier). Checked only when the clause names the requested product.
+FOUND = re.compile(r"(\b(?:i|we)\s+(?:have\s+)?(?:found|located|got)\b|\bfound\s+(?:the|an?|it|one|you|your)\b|"
+                   r"\bhere(?:'s|’s| is)\s+the\b|\b(?:has|have|carr(?:y|ies)|sells?|stocks?|lists?)\s+(?:the|your)\b|"
+                   r"(?<!\w)(?:لقيت|لقينا|وجدت|وجدنا|عثرت)(?!\w)|\bla2[ae]?[iy]?t\w*|\bl2[ei]t\w*|\b3and(?:o|on|a|hon)\b)",
+                   re.IGNORECASE)
+# Words that make a "found" clause about a similar or other listing, not the requested product.
+NEAR_WORDS = re.compile(r"(\bsimilar\b|\bclose(?:st)?\b|\balternatives?\b|\binstead\b|\bdifferent\b|\banother\b|"
+                        r"\bother\b|\brelated\b|\bolder\b|\bnewer\b|\bversion of\b|\bvariant of\b|\bnearest\b|"
+                        r"شبيه|مشابه|بديل|(?<!\w)غير(?!\w)|\btani\b|\bmetl\w*|\bshi metl\w*)", re.IGNORECASE)
+# Calling a listing another model or no option (#610 C09: the reply called its own exact picks "a different model").
+NOT_IT = re.compile(r"(\b(?:is|are|it's|they're)?\s*(?:a|an)?\s*different\s+(?:model|product|phone|laptop|tablet|"
+                    r"monitor|item|variant|version)\b|\bnot an option\b|\bnot the (?:same|right|requested) model\b)",
+                    re.IGNORECASE)
 # Words that make a statement a denial, a doubt or advice to check, not a claim.
 HEDGE = re.compile(r"(\bnot\b|n't\b|\bno\b|\bnever\b|\bcannot\b|\bunable\b|\bunclear\b|\bunknown\b|\bunconfirmed\b|"
                    r"\bunverified\b|\bwhether\b|\bif\b|\bverify\b|\bconfirm\b|\bcheck\b|\bask\b|\bmay\b|\bmight\b|"
@@ -311,6 +325,7 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
     request_text = buyer_terms(request).text   # in a conversation: the brief's words, never Scout's (#582)
     facts = {id(o): _Facts(o, evidence, request_text) for o in offers}
     asked = _Asked(request_text)
+    wanted = _content_words(request_text)   # the requested product's words, for "found" claims
     shown = [o for o in offers if o.tier in SHOWN]
     bad: list[str] = []
     carried: list[list[CheckedOffer]] | None = None   # shops named in the previous sentence
@@ -340,6 +355,7 @@ def unsupported_claims(message: str, offers: list[CheckedOffer], request: dict,
             check(NEW, lambda o: o.condition == 'new', 'condition')
             check(SEALED, lambda o: o.condition == 'new' and facts[id(o)].sealed, 'condition')
             check(EXACT, lambda o: o.identity == 'exact', 'identity')
+            bad += _found_problems(clause, groups, shown, offers, everyone, facts, asked, wanted, names)
             for m in CHEAPEST.finditer(clause):
                 if _hedged(clause, m.start(), m.end()):
                     continue
@@ -461,6 +477,52 @@ def unknown_requirement_claims(message: str, offers: list[CheckedOffer], shops: 
     return list(dict.fromkeys(bad))
 
 
+_FIGURE_WORD = r'\d*(?:gb|tb|ssd|ram|hz|mah|mp|inch|inches|in|model|version|variant|configuration|option)'
+
+
+def _found_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[CheckedOffer], everyone: bool,
+                    facts: dict, asked: _Asked, wanted: set[str], names: dict[str, list[str]]) -> list[str]:
+    """Identity said in other words than "exact match" (#610 S13, C09):
+
+    * "found" / "has the" / "لقيت" with the requested product's words (at least two of them), said of a shop whose
+      offers are all near or different matches (or not shown): the card says it is not that product. A clause about
+      a similar listing ("a similar model", "instead"), a hedged one, or one that names the listing's own figures or
+      tier rather than the requested ones ("Alpha has the X 128GB" for a 256GB request) is not this claim;
+    * "a different model" / "not an option" said of an exact best pick, bound by its shop or its model code."""
+    problems: list[str] = []
+    f = lambda o: facts[id(o)]   # noqa: E731
+    clean = _without_shop_names(clause, names)
+
+    def describes_own(o) -> bool:
+        own_gb = {g for g in storage_values(clean) if g in f(o).gb and g not in asked.gb}
+        tiers = {('plus' if m.group(0) == '+' else m.group(0).lower()) for m in TIER.finditer(clean)}
+        return bool(own_gb or (tiers & f(o).tiers) - asked.tiers)
+
+    shared = _content_words(clean) & wanted
+    # The requested product is named: two shared words, one of them a name rather than a figure, unit or generic word
+    # ("512 GB model" alone names no product, #608).
+    if len(shared) >= 2 and any(re.search(r'[a-z؀-ۿ]', w) and not re.fullmatch(_FIGURE_WORD, w)
+                                for w in shared) and not NEAR_WORDS.search(clause):
+        for m in FOUND.finditer(clause):
+            if _hedged(clause, m.start(), m.end()):
+                continue
+            if not _holds(groups, shown, everyone,
+                          lambda o: (o.identity == 'exact' and o.tier in SHOWN) or describes_own(o), offers):
+                problems.append(f'identity: "{m.group(0).strip()}"')
+            break
+    for m in NOT_IT.finditer(clause):
+        if _hedged(clause, m.start(), m.end()):
+            continue
+        bound = groups
+        if not bound:
+            models = model_tokens(clause)
+            bound = [[o for o in shown if models & model_tokens(o.title)]] if models else []
+            bound = [g for g in bound if g]
+        if bound and not _holds(bound, shown, False, lambda o: not (o.identity == 'exact' and o.tier == 'best')):
+            problems.append(f'identity: "{m.group(0).strip()}"')
+    return problems
+
+
 def _without_shop_names(text: str, names: dict[str, list[str]]) -> str:
     """A shop's own name ("iStore Pro") is not a tier or spec claim."""
     for aliases in names.values():
@@ -484,14 +546,28 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
     def holds(test):
         return _holds(groups, shown, everyone, test, offers)
 
-    def ok(test, in_request: bool, conflict, pos: int | None = None) -> bool:
+    def ok(test, in_request: bool, conflict, pos: int | None = None, doubt=None) -> bool:
         if not in_request:
             return holds(test)
         if pos is not None and pos >= 0 and EXCLUDED.search(clause[max(0, pos - 40):pos]):
             return True   # the buyer's own exclusion repeated: "not the older 165Hz version"
-        # The buyer's own term: it fails only when an offer it is said of states something else. With no
+        # The buyer's own term: it fails only when an offer it is said of states something else, or when the
+        # checker left that requirement unmet or unconfirmed for it and its own listing does not state it (#610 S07:
+        # "listed with 16GB RAM" for a card whose check said "requested 16 GB not in the listed variant"). With no
         # checked offer and no shop named, it is said of nothing ("no Tab S9 Wi-Fi 128GB was found").
-        return holds(lambda o: not conflict(o)) or (not groups and not offers)
+        return holds(lambda o: not conflict(o) and not (doubt is not None and doubt(o) and not test(o))) \
+            or (not groups and not offers)
+
+    def doubted(match):
+        """The offer's checks leave a requirement on this term unmet or unconfirmed (none met), or a downgrade says the
+        listed variant lacks it."""
+        def test(o) -> bool:
+            reqs = [r for r in o.requirements if match(r.get('requirement') or '') and not r.get('covered_elsewhere')]
+            if any(r.get('status') == 'met' for r in reqs):
+                return False
+            return bool(reqs) or any(match(d) for d in o.downgrades
+                                     if 'not in the listed variant' in d or 'lacks the requested' in d)
+        return test
 
     def storage_conflict(g, minimum=False):
         # Storage (64 GB and up) against the offer's storage figures, RAM against its RAM figures. A minimum ("at
@@ -510,7 +586,8 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
         minimum = hit is not None and bool(MIN_BEFORE.search(clause[max(0, hit.start() - 25):hit.start()])
                                            or MIN_AFTER.search(clause[hit.end():hit.end() + 25]))
         if not ok(lambda o: g in f(o).gb or (minimum and bigger(o, g)),
-                  g in asked.gb, storage_conflict(g, minimum), pos):
+                  g in asked.gb, storage_conflict(g, minimum), pos,
+                  doubted(lambda t, g=g: g in storage_values(t)) if not minimum else None):
             problems.append(f'spec: "{text}"')
     sizes: dict[float, int] = {}
     for m in INCH.finditer(clause) if figures else []:
@@ -520,7 +597,9 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
         # small tablet sizes are written exactly, so 6.1" and 6.7" are different models.
         tolerance = 0.95 if size >= 10 else 0.25
         match = lambda o: any(abs(size - s) < tolerance for s in f(o).inch)   # noqa: E731
-        if not ok(match, asked.has_inch(size), lambda o: bool(f(o).inch) and not match(o), pos):
+        said_size = lambda t, size=size, tolerance=tolerance: any(   # noqa: E731
+            abs(size - float(x)) < tolerance for x in INCH.findall(t))
+        if not ok(match, asked.has_inch(size), lambda o: bool(f(o).inch) and not match(o), pos, doubted(said_size)):
             problems.append(f'spec: "{size:g} inch"')
     for u in UNIT.finditer(clause) if figures else []:
         n, unit = u.group(1), u.group(2)
@@ -556,7 +635,8 @@ def _spec_problems(clause: str, groups, shown: list[CheckedOffer], offers: list[
         for m in rx.finditer(clause):
             if not stated(m) or any(a.start() <= m.start() < a.end() for a in only):
                 continue
-            if not ok(test, in_request, conflict):
+            doubt = doubted(lambda t: bool(FIVE_G.search(t))) if rx is FIVE_G else None
+            if not ok(test, in_request, conflict, None, doubt):
                 problems.append(f'connectivity: "{m.group(0)}"')
     for name, rx in FEATURES.items():
         for m in rx.finditer(clause):
