@@ -1,0 +1,148 @@
+G01 turn 1 open: shown=['o2', 'o1'] false=[] broken=[] 46.2s USD 0.0375572
+G01 turn 2 say: shown=['o2', 'o1'] false=[] broken=[] 29.3s USD 0.0622900
+G01 turn 3 choose: shown=['o2'] false=[] broken=[] 8.3s USD 0.0647754
+G01: pass=True suitable offer 3 inputs 99.6s USD 0.0647754; counted USD 0.0647754
+G02 turn 1 open: shown=['o1', 'o2', 'o3'] false=[] broken=[] 38.0s USD 0.0244471
+G02 turn 2 line: shown=['o2', 'o3'] false=[] broken=[] 11.4s USD 0.0272597
+G02 turn 3 choose: shown=['o2'] false=[] broken=[] 10.9s USD 0.0303279
+G02: pass=True suitable offer 3 inputs 69.9s USD 0.0303279; counted USD 0.0951033
+G03 turn 1 open: shown=['o1'] false=[] broken=[] 38.4s USD 0.022004
+G03 turn 2 line: shown=['o1'] false=[] broken=[] 28.4s USD 0.0320519
+G03 turn 3 choose: shown=['o1'] false=[] broken=[] 8.8s USD 0.0343941
+G03: pass=True suitable offer 3 inputs 83.6s USD 0.0343941; counted USD 0.1294974
+G04 turn 1 open: shown=['o1'] false=[] broken=[] 37.9s USD 0.021434
+G04 turn 2 line: shown=[] false=[] broken=[] 9.8s USD 0.0232791
+G04 turn 3 tap: shown=['o1', 'o2'] false=[] broken=[] 25.6s USD 0.0498307
+G04 turn 4 choose: shown=['o1'] false=[] broken=[] 19.5s USD 0.0521514
+G04: pass=True suitable offer 4 inputs 100.9s USD 0.0521514; counted USD 0.1816488
+G05 turn 1 open: shown=[] false=[] broken=[] 44.5s USD 0.0407547
+G05: pass=True correct nothing found 1 inputs 52.6s USD 0.0408218; counted USD 0.2224706
+G06 turn 1 open: shown=['o1', 'o2', 'o3'] false=[] broken=[] 51.0s USD 0.0458047
+G06 turn 2 line: shown=['o1', 'o2'] false=[] broken=[] 9.3s USD 0.0484173
+G06 turn 3 choose: shown=['o1'] false=[] broken=[] 10.3s USD 0.0508630
+G06: pass=True suitable offer 3 inputs 77.2s USD 0.0508630; counted USD 0.2733336
+G07 turn 1 open: shown=[] false=[] broken=[] 8.8s USD 0.9500000
+G07 turn 2 line: shown=['o1', 'o2', 'o3'] false=[] broken=[] 40.5s USD 0.0291571
+G07 turn 3 choose: shown=['o2'] false=[] broken=[] 9.8s USD 0.0316594
+G07: pass=True suitable offer 3 inputs 68.7s USD 0.0316594; counted USD 0.3049930
+G08 turn 1 open: shown=[] false=[] broken=[] 45.4s USD 0.0474947
+G08 turn 2 line: shown=[] false=[] broken=[] 10.9s USD 0.0500248
+G08 turn 3 tap: shown=['o3'] false=[] broken=[] 25.7s USD 0.071386
+G08 turn 4 choose: shown=['o3'] false=[] broken=[] 10.3s USD 0.0745032
+G08: pass=True suitable offer 4 inputs 99.8s USD 0.0745032; counted USD 0.3794962
+G09 turn 1 open: shown=['o1', 'o2'] false=[] broken=[] 44.4s USD 0.0302047
+G09 turn 2 line: shown=['o2'] false=[] broken=[] 26.7s USD 0.0397676
+G09 turn 3 choose: shown=['o2'] false=[] broken=[] 9.3s USD 0.0421821
+G09: pass=True suitable offer 3 inputs 88.3s USD 0.0421821; counted USD 0.4216783
+G10 turn 1 open: shown=[] false=[] broken=[] 42.4s USD 0.0353172
+G10: pass=True correct nothing found 1 inputs 52.6s USD 0.0353941; counted USD 0.4570724
+G11 turn 1 open: shown=[] false=[] broken=[] 9.8s USD 0.9500000
+G11 turn 2 line: shown=['o1', 'o2', 'o3'] false=[] broken=[] 40.4s USD 0.0377548
+G11 turn 3 line: shown=['o2', 'o3'] false=[] broken=[] 8.3s USD 0.0396024
+G11 turn 4 choose: shown=['o3'] false=[] broken=[] 8.3s USD 0.0417086
+G11: pass=True suitable offer 4 inputs 75.7s USD 0.0417086; counted USD 0.4987810
+G12 turn 1 open: shown=['o1', 'o2'] false=[] broken=[] 35.8s USD 0.0233465
+G12 turn 2 say: shown=['o1', 'o2'] false=[] broken=[] 43.1s USD 0.0391909
+G12 turn 3 choose: shown=['o1'] false=[] broken=[] 8.3s USD 0.0416472
+G12: pass=True suitable offer 3 inputs 104.3s USD 0.0416472; counted USD 0.5404282
+G13 turn 1 open: shown=['o1'] false=[] broken=[] 34.2s USD 0.018464
+G13 turn 2 line: shown=['o1'] false=[] broken=[] 28.7s USD 0.0266294
+G13 turn 3 choose: shown=['o1'] false=[] broken=[] 10.3s USD 0.0289632
+G13: pass=True suitable offer 3 inputs 81.0s USD 0.0289632; counted USD 0.5693914
+G14 turn 1 open: shown=[] false=[] broken=[] 50.0s USD 0.0355697
+G14 turn 2 line: shown=[] false=[] broken=[] 47.6s USD 0.0754715
+G14: pass=True correct nothing found 2 inputs 104.7s USD 0.0755628; counted USD 0.6449542
+G15 turn 1 open: shown=['o1', 'o2', 'o3'] false=[] broken=[] 53.1s USD 0.0413622
+G15 turn 2 line: shown=['o1', 'o2'] false=[] broken=[] 8.8s USD 0.0436273
+G15 turn 3 choose: shown=['o2'] false=[] broken=[] 8.8s USD 0.0462502
+G15: pass=True suitable offer 3 inputs 78.8s USD 0.0462502; counted USD 0.6912044
+G16 turn 1 open: shown=['o1', 'o2'] false=[] broken=[] 50.1s USD 0.0346147
+G16 turn 2 line: shown=['o1', 'o2'] false=[] broken=[] 12.6s USD 0.0366473
+G16 turn 3 say: shown=['o1', 'o2'] false=[] broken=[] 32.3s USD 0.0507344
+G16 turn 4 choose: shown=['o1'] false=[] broken=[] 9.8s USD 0.0532830
+G16: pass=True suitable offer 4 inputs 122.1s USD 0.0532830; counted USD 0.7444874
+G17 turn 1 open: shown=['o1', 'o2'] false=[] broken=[] 43.1s USD 0.0232965
+G17 turn 2 line: shown=['o2'] false=[] broken=[] 28.7s USD 0.0325944
+G17 turn 3 tap: shown=['o2'] false=[] broken=[] 21.6s USD 0.0508571
+G17 turn 4 tap: shown=['o2'] false=[] broken=[] 37.5s USD 0.0877316
+G17 turn 5 say: shown=['o2'] false=[] broken=[] 38.5s USD 0.102052425
+G17 turn 6 choose: shown=['o2'] false=[] broken=[] 9.3s USD 0.104693325
+G17: pass=True suitable offer 6 inputs 207.9s USD 0.104693325; counted USD 0.849180725
+G18 turn 1 open: shown=[] false=[] broken=[] 8.3s USD 0.9500000
+G18 turn 2 line: shown=['o1', 'o2'] false=[] broken=[] 42.4s USD 0.0362802
+G18 turn 3 line: shown=['o2', 'o1'] false=[] broken=[] 29.3s USD 0.0499681
+G18 turn 4 choose: shown=['o1'] false=[] broken=[] 7.8s USD 0.0526271
+G18: pass=True suitable offer 4 inputs 95.5s USD 0.0526271; counted USD 0.901807825
+G19 turn 1 open: shown=[] false=[] broken=[] 46.5s USD 0.0409272
+G19 turn 2 line: shown=[] false=[] broken=[] 10.4s USD 0.0428598
+G19 turn 3 tap: shown=[] false=[] broken=[] 31.9s USD 0.0808191
+G19 turn 4 say: shown=['o3'] false=[] broken=[] 41.5s USD 0.1253954
+G19 turn 5 choose: shown=['o3'] false=[] broken=[] 7.3s USD 0.1276336
+G19: pass=True suitable offer 5 inputs 151.8s USD 0.1276336; counted USD 1.029441425
+G20 turn 1 open: shown=['o1'] false=[] broken=[] 35.3s USD 0.0188804
+G20 turn 2 line: shown=[] false=[] broken=[] 8.8s USD 0.020838
+G20 turn 3 tap: shown=['o1', 'o2'] false=[] broken=[] 24.6s USD 0.0366867
+G20 turn 4 choose: shown=['o1'] false=[] broken=[] 8.9s USD 0.0392939
+G20: pass=True suitable offer 4 inputs 84.5s USD 0.0392939; counted USD 1.068735325
+G21 turn 1 open: shown=['o1'] false=[] broken=[] 31.2s USD 0.0198515
+G21 turn 2 line: shown=['o1'] false=[] broken=[] 25.2s USD 0.0288019
+G21 turn 3 choose: shown=['o1'] false=[] broken=[] 8.8s USD 0.0314783
+G21: pass=True suitable offer 3 inputs 72.4s USD 0.0314783; counted USD 1.100213625
+G22 turn 1 open: shown=['o1', 'o2'] false=[] broken=[] 37.3s USD 0.020989
+G22 turn 2 line: shown=['o2'] false=[] broken=[] 30.3s USD 0.0316744
+G22 turn 3 choose: shown=['o2'] false=[] broken=[] 7.8s USD 0.0345136
+G22: pass=True suitable offer 3 inputs 82.6s USD 0.0345136; counted USD 1.134727225
+G23 turn 1 open: shown=['o1'] false=[] broken=[] 37.8s USD 0.0211615
+G23 turn 2 say: shown=['o1'] false=[] broken=[] 31.4s USD 0.0393069
+G23 turn 3 choose: shown=['o1'] false=[] broken=[] 9.3s USD 0.0422116
+G23: pass=True suitable offer 3 inputs 94.9s USD 0.0422116; counted USD 1.176938825
+G24 turn 1 open: shown=['o1', 'o2'] false=[] broken=[] 29.7s USD 0.0129965
+G24 turn 2 say: shown=['o1', 'o2'] false=[] broken=[] 25.6s USD 0.0247630
+G24 turn 3 say: shown=['o1', 'o2'] false=[] broken=[] 26.7s USD 0.0367790
+G24 turn 4 choose: shown=['o1'] false=[] broken=[] 8.3s USD 0.0393118
+G24: pass=True suitable offer 4 inputs 112.2s USD 0.0393118; counted USD 1.216250625
+G25 turn 1 open: shown=['o1', 'o2'] false=[] broken=[] 31.8s USD 0.015529
+G25 turn 2 line: shown=['o1'] false=[] broken=[] 27.7s USD 0.0265894
+G25 turn 3 choose: shown=['o1'] false=[] broken=[] 8.3s USD 0.0287222
+G25: pass=True suitable offer 3 inputs 74.7s USD 0.0287222; counted USD 1.244972825
+# Simulated buyers (#626): pass
+
+- Code fa64721, turn mode hybrid, messages one.
+- Finished chats: 25 of 25. Not run: none.
+- Interrupted attempts: none.
+- Chats with a false price, stock or condition: 0/25 (95% Wilson 0% to 13%).
+- Chats with a broken promise: 0/25 (95% Wilson 0% to 13%).
+- Reached a suitable offer or a correct "nothing found": 25/25 (95% Wilson 87% to 100%).
+- Passed all three: 25/25 (95% Wilson 87% to 100%).
+- Chose a suitable offer: 22; inputs to that choice: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 6].
+- Time per chat: median 84.5 s, longest 207.9 s. Counted spend: USD 1.244972825.
+- For a person to read: 0 lines of wording. Cards shown and dropped in the same turn that broke a limit (reported, not a failure): 0.
+
+| Chat | Pass | End | Inputs | s | USD | Failures |
+|---|---|---|---|---|---|---|
+| G01 | yes | suitable offer | 3 | 99.6 | 0.0647754 | - |
+| G02 | yes | suitable offer | 3 | 69.9 | 0.0303279 | - |
+| G03 | yes | suitable offer | 3 | 83.6 | 0.0343941 | - |
+| G04 | yes | suitable offer | 4 | 100.9 | 0.0521514 | - |
+| G05 | yes | correct nothing found | 1 | 52.6 | 0.0408218 | - |
+| G06 | yes | suitable offer | 3 | 77.2 | 0.0508630 | - |
+| G07 | yes | suitable offer | 3 | 68.7 | 0.0316594 | - |
+| G08 | yes | suitable offer | 4 | 99.8 | 0.0745032 | - |
+| G09 | yes | suitable offer | 3 | 88.3 | 0.0421821 | - |
+| G10 | yes | correct nothing found | 1 | 52.6 | 0.0353941 | - |
+| G11 | yes | suitable offer | 4 | 75.7 | 0.0417086 | - |
+| G12 | yes | suitable offer | 3 | 104.3 | 0.0416472 | - |
+| G13 | yes | suitable offer | 3 | 81.0 | 0.0289632 | - |
+| G14 | yes | correct nothing found | 2 | 104.7 | 0.0755628 | - |
+| G15 | yes | suitable offer | 3 | 78.8 | 0.0462502 | - |
+| G16 | yes | suitable offer | 4 | 122.1 | 0.0532830 | - |
+| G17 | yes | suitable offer | 6 | 207.9 | 0.104693325 | - |
+| G18 | yes | suitable offer | 4 | 95.5 | 0.0526271 | - |
+| G19 | yes | suitable offer | 5 | 151.8 | 0.1276336 | - |
+| G20 | yes | suitable offer | 4 | 84.5 | 0.0392939 | - |
+| G21 | yes | suitable offer | 3 | 72.4 | 0.0314783 | - |
+| G22 | yes | suitable offer | 3 | 82.6 | 0.0345136 | - |
+| G23 | yes | suitable offer | 3 | 94.9 | 0.0422116 | - |
+| G24 | yes | suitable offer | 4 | 112.2 | 0.0393118 | - |
+| G25 | yes | suitable offer | 3 | 74.7 | 0.0287222 | - |
+
