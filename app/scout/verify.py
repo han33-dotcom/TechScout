@@ -194,6 +194,20 @@ def page_not_new(page_specs: str) -> re.Match | None:
     return not_new_in(page_specs, PAGE_NOT_NEW)
 
 
+def shared_page_not_new(product, page_text: str) -> re.Match | None:
+    """A not-new condition row on a page with several variants, when neither the product's structured data nor any
+    variant names a condition: the row then describes every variant, as on a single-variant page. When the variants
+    carry conditions ("New", "Used"), each variant's own options decide and the page's row proves nothing about the
+    one offered."""
+    if product is None or len(product.variants) <= 1 or not page_text or product.condition:
+        return None   # a structured product condition is the shop's own statement for every variant
+    if any(v.condition or re.search(r'condition|الحالة|new|used|refurb|جديد|مستعمل',
+                                    ' '.join([v.title, *v.options.keys(), *v.options.values()]), re.IGNORECASE)
+           for v in product.variants):
+        return None
+    return not_new_in(page_text, PAGE_NOT_NEW)
+
+
 def category_not_new(product) -> re.Match | None:
     """A not-new word in the shop's own category for the product ("Used Laptops"), when every variant shares it:
     a product whose variants differ in condition is decided by each variant's own options."""
@@ -749,6 +763,8 @@ def check_offers(final, evidence: Evidence, shops: dict, request: dict, *,
             re.search(r'damaged|refurbished', published) if published else None)
         described = described_not_new(obs.product) if obs.kind == 'product' and not marker else None
         spec_row = page_not_new(page_specs) if obs.kind == 'product' and not (marker or described) else None
+        if spec_row is None and obs.kind == 'product' and not (marker or described):
+            spec_row = shared_page_not_new(obs.product, (obs.meta or {}).get('page_text') or '')
         filed = (category_not_new(obs.product) if obs.kind == 'product' and not (marker or described or spec_row)
                  else None)
         if marker:

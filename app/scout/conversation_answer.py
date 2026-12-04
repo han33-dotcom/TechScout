@@ -68,6 +68,9 @@ _NAMED = {
 # Battery hours count only as battery or playback life, never a charging time ("charging time: 2 hours").
 _BATTERY_LIFE = re.compile(r'(battery life|batter\w* lasts?|lasts|playback|playtime|play time|listening|talk time|'
                            r'music time|usage time|battery\s*[:\-]|بطارية)', re.IGNORECASE)
+# Hours followed by the battery's own word: "70H Battery", "30-hour battery life" (#610 C03, a listing title).
+_BATTERY_AFTER = re.compile(r'\s*(?:-\s*)?(?:hours?\s+|hrs?\s+)?(?:of\s+)?(?:battery|playback|playtime|play\s+time)\b',
+                            re.IGNORECASE)
 _CHARGING = re.compile(r'(charg|recharg|شحن)', re.IGNORECASE)
 _SCREEN_WORD = re.compile(r'(screen|display|panel|شاشة)', re.IGNORECASE)
 _TWO_IN_ONE = re.compile(r'^\s*-?\s*1(?!\d)')
@@ -110,7 +113,13 @@ _LABEL_AFTER = {   # "16GB RAM", "512GB NVMe SSD", "5000 mAh battery", '15.6" FH
     'battery': r'battery|batterie|بطارية', 'screen': r'display|screen|شاشة',
     'storage': r'ssd|storage|hdd|emmc|rom|تخزين', 'ram': r'ram|memory|رام',
 }
-_FILLER = r'\s*(?:\([^)]{0,12}\))?\s*[:：=\-–]?\s*(?:up\s+to\s+|approx\s+|approximately\s+|about\s+|around\s+|~\s*|حتى\s+)?'
+# A verb between the label and its value ("Battery life: offers up to 44 hours") is filler, not marketing: the label
+# still opens the clause (#610 C03).
+_FILLER = (r'\s*(?:\([^)]{0,12}\))?\s*[:：=\-–]?\s*(?:(?:offers|provides|delivers|gives|lasts(?:\s+for)?|is|of)\s+)?'
+           r'(?:up\s+to\s+|approx\s+|approximately\s+|about\s+|around\s+|~\s*|حتى\s+)?')
+# A section heading before a labelled spec line ("Key specs: Battery life: up to 35 hours") (#610 C03).
+_HEADING = re.compile(r'^(?:key\s+|main\s+|technical\s+|tech\s+)?(?:specs?|specifications|features|highlights|details|'
+                      r'overview|المواصفات|مواصفات)\s*[:：\-–]\s*', re.IGNORECASE)
 _CLAUSES = re.compile(r'<[^>]*>|\n|•|·|\||;|\s/\s|،|,\s|\.(?=\s|$)|!|\?')
 _BULLET = re.compile(r'^[\s\-–*•·>]*')
 # Up to two technical words between a figure and its label ("DDR5", "NVMe", "FHD"), never another figure or label.
@@ -325,6 +334,7 @@ def _spec_lines(text: str, topic: str) -> list[tuple[str, tuple]]:
         clause = _BULLET.sub('', raw or '').strip()
         if not clause:
             continue
+        clause = _HEADING.sub('', clause, count=1)
         m = first.match(clause)
         label, fig_at = None, None
         if m:
@@ -374,7 +384,8 @@ def _found(text: str, topic: str, *, any_kind: bool = False) -> list[tuple[str, 
         if topic == 'battery':
             if _CHARGING.search(clause):
                 continue   # a charging time or a charger, never the battery
-            if unit not in ('mah', 'wh') and not _BATTERY_LIFE.search(clause):
+            if unit not in ('mah', 'wh') and not _BATTERY_LIFE.search(clause) \
+                    and not _BATTERY_AFTER.match(text[m.end():m.end() + 24]):
                 continue   # hours count only as battery or playback life
         if topic == 'screen' and unit == 'in':
             if _TWO_IN_ONE.match(text[m.end():]) or not _SCREEN_WORD.search(before):
