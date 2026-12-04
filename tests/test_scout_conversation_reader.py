@@ -252,7 +252,7 @@ class CodeChecksTests(unittest.TestCase):
 
     def test_codes_question_is_reported_in_the_tests_words(self):
         t = read_turn(Scripted(answer('need', [ch('max_usd', 'set', '$300 then', '300')])),
-                      Brief(subject='tablet', max_usd='200'), 2, '$300 then', [], [])
+                      Brief(subject='tablet', max_usd='200'), 2, 'maybe $300 then', [], [])
         self.assertEqual((t.question, t.outcome.brief.max_usd), ('max_usd', '200'))
         t = read_turn(Scripted(answer('unclear', question='currency')), Brief(), 1, 'تحت ٤٠ مليون ليرة', [], [])
         self.assertEqual((t.intent, t.question, t.outcome.brief.max_usd), ('unclear', 'currency', None))
