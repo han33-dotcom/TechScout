@@ -514,7 +514,7 @@ class Ledger:
                     raise ValueError('Receipt conflicts with existing funding record')
                 return
             used = state['scopes'].setdefault('project', [0, 0, 0, '0', 0])
-            if Decimal(used[3]) + fee_usd > 500 or state['blocked']:
+            if Decimal(used[3]) + fee_usd > Decimal(LIMITS['project'][3]) or state['blocked']:
                 raise BudgetDenied('Purchase fee exceeds project allowance')
             used[3] = str(Decimal(used[3]) + fee_usd)
             state['credits'][receipt_id] = receipt
