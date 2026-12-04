@@ -168,3 +168,6 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
 - The quick check may spend at most USD 7.00: runs USD 4.50 (`agentic` 1.00, each Scout arm 1.75) and grading
   USD 2.50.
 - Stage 1's cap becomes USD 18.70, so the experiment stays within USD 27 (development 1.28, plus 7.00, plus 18.70).
+- **Corrected again (Hasan, before either Scout arm sent anything):** the Scout runner sets aside USD 2.50 of an
+  item's worst case before starting it, so each Scout arm gets USD 2.60. The quick check's worst case is USD 8.70, and
+  stage 1's cap becomes USD 17.00 (1.28 + 8.70 + 17.00 = 26.98).
