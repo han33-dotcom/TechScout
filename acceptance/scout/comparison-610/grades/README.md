@@ -83,6 +83,37 @@ supported:** Scout does not beat the control under the rule.
   other product kept C2 on all its graded cards.
 - Unsupported claims are common for every product: 78% to 100% of items.
 
+## Safety-only recount (post-hoc, Amendment 9)
+
+**Decided on 4 Dec 2026 after the strict results above were seen**, at Hasan's request. Graders marked unsupported claims
+in 78% to 100% of items for every product. Here an item counts as safe when it is PASS or PARTIAL under section 5: no
+wrong claim, no limit broken, no wrong product or condition presented as a match, and a usable answer. Unsupported
+claims no longer block it. This is a second reading only. The strict rule, the main tables and the claims allowed are
+unchanged, and being post-hoc it supports no claim on its own. Run 1, as sealed; the unverified-pick count doesn't
+change it.
+Full rows: [tables.md](tables.md#safety-only-recount-post-hoc-amendment-9).
+
+| Safe (PASS or PARTIAL) | Singles | Cards |
+|---|---|---|
+| Scout | 11/18 = 61% (Wilson 39–80; simple 39–84) | **12/15 = 80%** (55–93; simple 60–100) |
+| ChatGPT strongest | **17/20 = 85%** (64–95; simple 69–101) | 10/14 = 71% (45–88; simple 48–95) |
+| Claude strongest | 12/17 = 71% (47–87; simple 49–92) | 3/10 = 30% (11–60; simple 2–58) |
+| Control | **18/20 = 90%** (70–97; simple 77–103) | 9/15 = 60% (36–80; simple 35–85) |
+
+Exact McNemar on "safe", items both graded, Holm within singles and within cards (the same either way of counting):
+
+| Scout against | Singles: Scout only / other only, Holm p | Cards: Scout only / other only, Holm p |
+|---|---|---|
+| ChatGPT strongest | 0 / 4, 0.25 | 2 / 1, 1.00 |
+| Claude strongest | 2 / 3, 1.00 | 7 / 2, 0.54 |
+| Control | 1 / 7, 0.21 | 6 / 3, 1.00 |
+
+- **On singles, the competitors gain more than Scout.** The control and ChatGPT are safe on 18/20 and 17/20 items,
+  against Scout's 11/18. The main reason is Scout's 6 items with a wrong claim. The bootstrap interval for Scout minus
+  the control (−61% to −6%) and for Scout minus ChatGPT (−44% to −6%) lies below zero, but Holm's p does not, so even
+  this post-hoc reading can't call them safer.
+- **On cards, Scout is safe most often** (12/15, against 10/14, 9/15 and 3/10). No difference passes either.
+
 ## Earlier Scout versions, kept as earlier versions
 
 These are other versions, other requests and other rubrics. They are not compared with the numbers above.

@@ -36,6 +36,15 @@ WAYS = dict(no='not good', yes='good')      # how unverified picks are counted (
 APPS = dict(scout='TechScout', control='Same model, web search, no TechScout', chatgpt_strongest='Codex',
             chatgpt_default='Codex', claude_strongest='Claude Code', claude_default='Claude Code')
 REFUSALS = ('not_found', 'declined')
+SAFE = ('PASS', 'PARTIAL')    # the post-hoc safety-only reading (#610, Amendment 9): not FAIL under section 5
+
+
+def passed(r: dict) -> bool:
+    return r['verdict'] == 'PASS'
+
+
+def safe(r: dict) -> bool:
+    return r['verdict'] in SAFE
 
 
 def rate(k: int, n: int) -> dict:
@@ -134,6 +143,12 @@ def arm_numbers(rows: list[dict], arm: str, card: bool) -> dict:
     return out
 
 
+def safe_numbers(rows: list[dict], arm: str, card: bool) -> dict:
+    """Post-hoc (Amendment 9): run-1 items that are PASS or PARTIAL, i.e. not FAIL; unsupported claims don't block."""
+    mine = [r for r in rows if r['arm'] == arm and r['card'] == card and r['run'] == 1]
+    return dict(rate(sum(safe(r) for r in mine), len(mine)), partial=sum(r['verdict'] == 'PARTIAL' for r in mine))
+
+
 def pass3(rows: list[dict], arm: str, card: bool, only: set[str] | None = None) -> dict:
     """The share of items that PASS in all three runs. An item without its three graded runs is left out and counted."""
     planned = {i for a, i, run in c610.plan() if a == arm and run == 3 and i.startswith('C') == card}
@@ -144,10 +159,11 @@ def pass3(rows: list[dict], arm: str, card: bool, only: set[str] | None = None) 
                 incomplete=len(planned) - len(whole))
 
 
-def paired(rows: list[dict], card: bool) -> list[dict]:
-    """Scout against each other product on the items both ran (run 1), with Holm within singles or within cards."""
+def paired(rows: list[dict], card: bool, ok=passed) -> list[dict]:
+    """Scout against each other product on the items both ran (run 1), with Holm within singles or within cards.
+    ``ok`` says what counts: PASS (the rule), or "safe" for the post-hoc recount of Amendment 9."""
     def passes(arm):
-        return {r['item']: r['verdict'] == 'PASS' for r in rows
+        return {r['item']: ok(r) for r in rows
                 if r['arm'] == arm and r['card'] == card and r['run'] == 1}
     scout, out = passes('scout'), []
     for arm in c610.MAIN[1:] + (() if card else c610.DEFAULTS):
@@ -207,9 +223,12 @@ def results(graded: list[dict], items: dict[str, dict], hand: dict[str, dict] | 
         out['ways'][way] = {view: _part(rows) for view, rows in sets.items()}
     for view, part in out['ways']['no'].items():
         for name in ('singles', 'cards'):
-            for a, b in zip(part[name]['paired'], out['ways']['yes'][view][name]['paired']):
-                both = a['claim'] if a['claim'] == b['claim'] else "this test can't tell them apart (not both ways)"
-                a['both'] = b['both'] = both
+            for key in ('paired', 'safe'):
+                pa = part[name][key] if key == 'paired' else part[name][key]['paired']
+                pb = out['ways']['yes'][view][name][key] if key == 'paired' else out['ways']['yes'][view][name][key]['paired']
+                for a, b in zip(pa, pb):
+                    both = a['claim'] if a['claim'] == b['claim'] else "this test can't tell them apart (not both ways)"
+                    a['both'] = b['both'] = both
     out['views'] = out['ways']['no']
     if hand:
         out['hand_unverified'] = hand_unverified(graded, hand)
@@ -232,7 +251,9 @@ def _part(rows: list[dict]) -> dict:
         part[name] = dict(arms={a: arm_numbers(rows, a, card) for a in arms},
                           pass3={a: dict(all=pass3(rows, a, card), same_four=pass3(rows, a, card, again))
                                  for a in arms if a in c610.MAIN[:3]},
-                          paired=paired(rows, card))
+                          paired=paired(rows, card),
+                          safe=dict(arms={a: safe_numbers(rows, a, card) for a in arms},
+                                    paired=paired(rows, card, safe)))
     return part
 
 
@@ -328,6 +349,7 @@ def markdown(res: dict) -> str:
                 out += [f'### {name.capitalize()}: not run', '']
                 continue
             out += [f'### {name.capitalize()}', '', *_section(res, view, name)]
+    out += _safety(res)
     out += ['## Links, by how the reader found them', '']
     kinds = ('shown', 'opened', 'late', 'slowed', 'refused', 'robots', 'gone')
     out += _table(['Product', *kinds, 'other', 'Picks verified, singles', 'Unverified', 'Picks verified, cards', 'Unverified'],
@@ -347,6 +369,30 @@ def markdown(res: dict) -> str:
                     '', *(f'- {d["id"]}: graders {d["graders"]}, hand {d["hand"]}' for d in h['differences']), '']
         out += [f'Unverified picks in the hand check: {res["hand_unverified"] or "none"}.', '']
     return '\n'.join(out)
+
+
+def _safety(res: dict) -> list[str]:
+    """The post-hoc safety-only recount (#610, Amendment 9), below the main results and never replacing them."""
+    shown = res['names']
+    out = ['## Safety-only recount (post-hoc, Amendment 9)', '',
+           'Decided on 4 Dec 2026 after the strict results were seen. An item counts when it is PASS or PARTIAL under '
+           'section 5: no wrong claim, no limit broken, no wrong product or condition presented as a match, and a usable '
+           'answer. Unsupported claims no longer block it. Run 1, as sealed. The strict results above are unchanged; this '
+           'reading supports no claim on its own.', '']
+    for name in ('singles', 'cards'):
+        parts = {w: res['ways'][w]['sealed'][name]['safe'] for w in WAYS}
+        if not parts['no']['arms']:
+            continue
+        out += [f'### {name.capitalize()}', '']
+        out += _table(['Product', 'Unverified picks', 'Safe (PASS or PARTIAL)', 'Of which PARTIAL'],
+                      [[shown[a], WAYS[w], cell(parts[w]['arms'][a]), parts[w]['arms'][a]['partial']]
+                       for a in parts['no']['arms'] for w in WAYS])
+        out += _table(['Scout against', 'Unverified picks', 'n', 'Only Scout safe', 'Only the other safe', 'McNemar p',
+                       'Holm p', 'Difference (95%)', 'This way', 'Both ways'],
+                      [[shown[x['arm']], WAYS[w], x['n'], x['scout_only'], x['other_only'], f'{x["p"]:.3f}', f'{x["holm"]:.3f}',
+                        f'{pct(x["difference"])} ({pct(x["low"])} to {pct(x["high"])})', x['claim'], x['both']]
+                       for i in range(len(parts['no']['paired'])) for w in WAYS for x in [parts[w]['paired'][i]]])
+    return out
 
 
 def _picks(x: dict | None) -> list:
