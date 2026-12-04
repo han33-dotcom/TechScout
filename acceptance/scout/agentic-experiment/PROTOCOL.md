@@ -163,3 +163,8 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
   The report states all of this.
 - **Money:** at most USD 5 for the quick check. Stage 1 keeps its USD 20 cap. The whole experiment may reach USD 27
   (Hasan, 4 Dec), development included.
+
+**Amendment 3, money corrected (4 Dec 2026, Hasan, before the quick check ran):**
+- The quick check may spend at most USD 7.00: runs USD 4.50 (`agentic` 1.00, each Scout arm 1.75) and grading
+  USD 2.50.
+- Stage 1's cap becomes USD 18.70, so the experiment stays within USD 27 (development 1.28, plus 7.00, plus 18.70).
