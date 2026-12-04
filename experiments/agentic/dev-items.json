@@ -1,6 +1,6 @@
 {
  "format": 1,
- "issue": "experiments/agentic: development items, made up, never evaluation items",
+ "issue": "experiments/agentic: development items, made up, never evaluation items (S04, C02, C03 added 5 Dec)",
  "singles": [
   {
    "id": "S01",
@@ -16,6 +16,11 @@
    "id": "S03",
    "language": "arabizi",
    "text": "baddi tablet la ebne lal madrase b lebnen, jdid, ma baddi edfa3 aktar men 250$."
+  },
+  {
+   "id": "S04",
+   "language": "en",
+   "text": "I want a new 16-inch gaming laptop with an RTX 4080 in Lebanon, under $900."
   }
  ],
  "cards": [
@@ -63,6 +68,102 @@
      {
       "when": "always",
       "say": "Which one would you pick for me?"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "C02",
+   "language": "ar",
+   "facts": {
+    "budget": "لحد 400 دولار.",
+    "use": "صور وسوشال ميديا."
+   },
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "بدي تلفون جديد بكاميرا منيحة بلبنان."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "ما حبيت الأول، شو في غيره؟"
+     },
+     {
+      "when": "options>=1",
+      "say": "ما حبيته، شو في غيره؟"
+     },
+     {
+      "when": "always",
+      "say": "فرجيني كم خيار."
+     }
+    ],
+    [
+     {
+      "when": "options>=2",
+      "say": "مين الأرخص فيهن؟"
+     },
+     {
+      "when": "always",
+      "say": "قديش سعره؟"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "فيني زيد لحد 500 دولار إذا في شي أحسن."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "شو بتنصحني آخر شي؟"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "C03",
+   "language": "arabizi",
+   "facts": {
+    "budget": "ma baddi edfa3 aktar men 600$.",
+    "use": "shoghl w zoom."
+   },
+   "turns": [
+    [
+     {
+      "when": "always",
+      "say": "baddi laptop lal shoghl b lebnen."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "msta3mal ok iza ar5as."
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "la2, ballash msta3mal, jdid bas."
+     }
+    ],
+    [
+     {
+      "when": "options>=1",
+      "say": "khberne aktar 3an el awwal."
+     },
+     {
+      "when": "always",
+      "say": "fi shi tene?"
+     }
+    ],
+    [
+     {
+      "when": "always",
+      "say": "shu bte5tar ele?"
      }
     ]
    ]
