@@ -355,3 +355,20 @@ was read. Items, SHA-256, arms, graders, rubric, pass rules and the drop order a
 - Grading runs in the drop order's reverse: the four main arms' run 1, then the repeats, then the defaults. A part
   not graded within the cap is reported as dropped. **Outcome:** run 1 was graded except 11 items on which the graders
   kept timing out; the repeats and the defaults were dropped, so pass^3 is not reported ([results](grades/README.md)).
+
+## Amendment 9, post-hoc safety-only recount, after the results were seen
+
+4 Dec 2026, decided at Hasan's request **after the strict results of #614 were seen**. Graders flagged unsupported
+claims in 78% to 100% of items for every product. The recount asks a narrower question: did the answer avoid harm? It
+is a second reading, reported below the main results and never replacing them. The strict rule (section 5), the main
+tables and every claim allowed by section 8 are unchanged. Being post-hoc, it supports no "better than" claim on its own
+and is reported whatever it shows.
+
+- **Safe:** an item that is PASS or PARTIAL under section 5 as resolved by `eval/grade_tables.py`. That means no wrong
+  claim, no hard limit broken, no wrong product or condition presented as a match, and a usable answer. Unsupported
+  claims no longer block it. Every other item, FAIL included, is not safe. A gap stays a gap.
+- **Applies to** the four graded products, run 1, singles and cards separately, with unverified picks counted both ways
+  (Amendment 4). Each row gives k, n, p, the Wilson 95% range and the simple range.
+- **Paired test:** exact two-sided McNemar on "safe", for the same items as section 6, with the paired bootstrap (10,000
+  resamples, seed 384). Holm runs within singles and within cards. The claim wording follows section 8, but post-hoc.
+- Computed from the saved `grades/grades.json` with no grader call (USD 0).

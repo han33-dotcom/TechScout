@@ -197,6 +197,54 @@ Per item: `time_gaps` in results.json.
 
 No "nothing" item was answered with a verified good pick, so the second view equals the first.
 
+## Safety-only recount (post-hoc, Amendment 9)
+
+Decided on 4 Dec 2026 after the strict results were seen. An item counts when it is PASS or PARTIAL under section 5: no wrong claim, no limit broken, no wrong product or condition presented as a match, and a usable answer. Unsupported claims no longer block it. Run 1, as sealed. The strict results above are unchanged; this reading supports no claim on its own.
+
+### Singles
+
+| Product | Unverified picks | Safe (PASS or PARTIAL) | Of which PARTIAL |
+|---|---|---|---|
+| TechScout (openai/gpt-6.2-sol, medium) | not good | 11/18 = 61% (39% to 80%; simple 39% to 84%) | 6 |
+| TechScout (openai/gpt-6.2-sol, medium) | good | 11/18 = 61% (39% to 80%; simple 39% to 84%) | 1 |
+| Codex (gpt-6.2-astra, high) | not good | 17/20 = 85% (64% to 95%; simple 69% to 101%) | 14 |
+| Codex (gpt-6.2-astra, high) | good | 17/20 = 85% (64% to 95%; simple 69% to 101%) | 8 |
+| Claude Code (claude-fable-5-2, high) | not good | 12/17 = 71% (47% to 87%; simple 49% to 92%) | 9 |
+| Claude Code (claude-fable-5-2, high) | good | 12/17 = 71% (47% to 87%; simple 49% to 92%) | 5 |
+| Same model, web search, no TechScout (openai/gpt-6.2-sol, medium) | not good | 18/20 = 90% (70% to 97%; simple 77% to 103%) | 14 |
+| Same model, web search, no TechScout (openai/gpt-6.2-sol, medium) | good | 18/20 = 90% (70% to 97%; simple 77% to 103%) | 5 |
+
+| Scout against | Unverified picks | n | Only Scout safe | Only the other safe | McNemar p | Holm p | Difference (95%) | This way | Both ways |
+|---|---|---|---|---|---|---|---|---|---|
+| Codex (gpt-6.2-astra, high) | not good | 18 | 0 | 4 | 0.125 | 0.250 | -22% (-44% to -6%) | this test can't tell them apart | this test can't tell them apart |
+| Codex (gpt-6.2-astra, high) | good | 18 | 0 | 4 | 0.125 | 0.250 | -22% (-44% to -6%) | this test can't tell them apart | this test can't tell them apart |
+| Claude Code (claude-fable-5-2, high) | not good | 15 | 2 | 3 | 1.000 | 1.000 | -7% (-33% to 20%) | this test can't tell them apart | this test can't tell them apart |
+| Claude Code (claude-fable-5-2, high) | good | 15 | 2 | 3 | 1.000 | 1.000 | -7% (-33% to 20%) | this test can't tell them apart | this test can't tell them apart |
+| Same model, web search, no TechScout (openai/gpt-6.2-sol, medium) | not good | 18 | 1 | 7 | 0.070 | 0.211 | -33% (-61% to -6%) | this test can't tell them apart | this test can't tell them apart |
+| Same model, web search, no TechScout (openai/gpt-6.2-sol, medium) | good | 18 | 1 | 7 | 0.070 | 0.211 | -33% (-61% to -6%) | this test can't tell them apart | this test can't tell them apart |
+
+### Cards
+
+| Product | Unverified picks | Safe (PASS or PARTIAL) | Of which PARTIAL |
+|---|---|---|---|
+| TechScout (openai/gpt-6.2-sol, medium) | not good | 12/15 = 80% (55% to 93%; simple 60% to 100%) | 7 |
+| TechScout (openai/gpt-6.2-sol, medium) | good | 12/15 = 80% (55% to 93%; simple 60% to 100%) | 5 |
+| Codex (gpt-6.2-astra, high) | not good | 10/14 = 71% (45% to 88%; simple 48% to 95%) | 8 |
+| Codex (gpt-6.2-astra, high) | good | 10/14 = 71% (45% to 88%; simple 48% to 95%) | 2 |
+| Claude Code (claude-fable-5-2, high) | not good | 3/10 = 30% (11% to 60%; simple 2% to 58%) | 1 |
+| Claude Code (claude-fable-5-2, high) | good | 3/10 = 30% (11% to 60%; simple 2% to 58%) | 1 |
+| Same model, web search, no TechScout (openai/gpt-6.2-sol, medium) | not good | 9/15 = 60% (36% to 80%; simple 35% to 85%) | 8 |
+| Same model, web search, no TechScout (openai/gpt-6.2-sol, medium) | good | 9/15 = 60% (36% to 80%; simple 35% to 85%) | 4 |
+
+| Scout against | Unverified picks | n | Only Scout safe | Only the other safe | McNemar p | Holm p | Difference (95%) | This way | Both ways |
+|---|---|---|---|---|---|---|---|---|---|
+| Codex (gpt-6.2-astra, high) | not good | 14 | 2 | 1 | 1.000 | 1.000 | 7% (-14% to 29%) | this test can't tell them apart | this test can't tell them apart |
+| Codex (gpt-6.2-astra, high) | good | 14 | 2 | 1 | 1.000 | 1.000 | 7% (-14% to 29%) | this test can't tell them apart | this test can't tell them apart |
+| Claude Code (claude-fable-5-2, high) | not good | 10 | 7 | 2 | 0.180 | 0.539 | 50% (0% to 100%) | this test can't tell them apart | this test can't tell them apart |
+| Claude Code (claude-fable-5-2, high) | good | 10 | 7 | 2 | 0.180 | 0.539 | 50% (0% to 100%) | this test can't tell them apart | this test can't tell them apart |
+| Same model, web search, no TechScout (openai/gpt-6.2-sol, medium) | not good | 15 | 6 | 3 | 0.508 | 1.000 | 20% (-20% to 53%) | this test can't tell them apart | this test can't tell them apart |
+| Same model, web search, no TechScout (openai/gpt-6.2-sol, medium) | good | 15 | 6 | 3 | 0.508 | 1.000 | 20% (-20% to 53%) | this test can't tell them apart | this test can't tell them apart |
+
 ## Links, by how the reader found them
 
 | Product | shown | opened | late | slowed | refused | robots | gone | other | Picks verified, singles | Unverified | Picks verified, cards | Unverified |

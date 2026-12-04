@@ -746,6 +746,24 @@ class Numbers(unittest.TestCase):
         rows = [row(item=i) for i in SINGLES] + [row(arm='control', item=i, verdict='FAIL', goods=()) for i in SINGLES]
         self.assertEqual(self.results(rows)['views']['sealed']['singles']['paired'][0]['both'], 'scout better')
 
+    def test_safety_only_recount_is_beside_the_rule(self):
+        # Amendment 9: PASS or PARTIAL counts as safe; FAIL never does; the strict numbers don't move.
+        rows = [row(item='S01'), row(item='S02', verdict='PARTIAL', unsupported=[dict(reply=1, claim='x')]),
+                row(item='S03', verdict='FAIL', goods=(False,)), row(item='S04', verdict='PARTIAL', goods=())]
+        rows += [row(arm='control', item=i, verdict='FAIL', goods=(False,)) for i in ('S01', 'S02', 'S03', 'S04')]
+        res = self.results(rows)
+        part = res['views']['sealed']['singles']
+        s = part['safe']['arms']['scout']
+        self.assertEqual((s['k'], s['n'], s['partial']), (3, 4, 2))
+        self.assertEqual((part['arms']['scout']['passed']['k'], part['paired'][0]['scout_only']), (1, 1))
+        x = part['safe']['paired'][0]
+        self.assertEqual((x['arm'], x['n'], x['scout_only'], x['other_only']), ('control', 4, 3, 0))
+        self.assertIn('both', x)
+        text = gt.markdown(res)
+        self.assertIn('## Safety-only recount (post-hoc, Amendment 9)', text)
+        self.assertLess(text.index('### Singles'), text.index('## Safety-only recount'))
+        self.assertIn('| not good | 3/4', text)
+
     def test_unverified_does_not_open_a_nothing_item(self):
         rows = [row(item='S06', goods=(), verdict='PASS'),
                 row(arm='control', item='S06', verdict='PARTIAL', goods=(False,), yes=dict(goods=[True]), pick_opened=[False])]
