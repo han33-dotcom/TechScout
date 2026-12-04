@@ -176,3 +176,18 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
   The experiment resumes with USD 2.00. Each Scout arm runs the six remaining items in a new folder with USD 4.10;
   S07 and S08 are kept from the first folders. Stage 1's cap is set after the quick check from its actual spending,
   so the whole experiment stays within USD 27.
+
+## Amendment 4 (4 Dec 2026, decided by Hasan, before any stage 1 run): the experiment arm is re-frozen with general fixes
+
+- **The `agentic` arm for stage 1 is `experiments/agentic` at `865ce0b`.** It replaces `3609862` and adds general output
+  rules made after the quick check: condition evidence from the product's own data, a pick's condition matching the
+  message, set-aside products, links and exact amounts in the message, numbers with units from opened pages, Arabic and
+  Arabizi condition words, and the runner's money check. [README](../../../experiments/agentic/README.md#general-fixes-after-the-quick-check-4-dec-2026-before-stage-1).
+- **How generality was kept:** the rules come from AGENTS.md's evidence rules, not from the failing items. A leak check
+  found no quick-check item, shop or product in the code or tests after two traces were removed. Tests use invented
+  products. The quick-check items were not rerun or re-scored after the fixes.
+- **Development rerun on the made-up items only:** 9 of 9 messages answered, 8 of 9 drafts passed the checks on the
+  first try, USD 0.21. Development total USD 1.49.
+- The quick check's results stay as they were, a "before" picture of `3609862`. The fixes were shaped by those items,
+  so stage 1's unseen items are their test.
+- Nothing under `experiments/agentic` changes before stage 1 ends.
