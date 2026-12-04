@@ -1,5 +1,7 @@
 pydantic==2.13.5
 fastapi==0.143.0
+# fastapi pulls opentelemetry-api unpinned; 1.46.0 crashes the app at startup (get_logger TypeError). Last green: 1.45.3.
+opentelemetry-api==1.45.3
 uvicorn==0.54.0
 SQLAlchemy==2.1.4
 alembic==1.20.0
