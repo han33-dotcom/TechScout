@@ -38,6 +38,17 @@ VAT_WORDS = re.compile(r'\b(vat|tva|t\.v\.a)\b|ضريب|value[- ]added', re.I)
 MONEY = re.compile(r'(?:\$\s?|usd\s?)(\d[\d,]*(?:\.\d{1,2})?)|(\d[\d,]*(?:\.\d{1,2})?)\s?(?:\$|usd|dollars?|دولار|dolar)',
                    re.I)
 NUMBER = re.compile(r'\d[\d,]*(?:\.\d+)?')
+# A condition stated as a property of the product: a labelled row ("Condition: New", "الحالة: جديد") in its own data.
+CONDITION_ROW = re.compile(r'(?:condition|item condition|الحالة|حالة المنتج|el 7ale|7alet)\s*[:：\-–]?\s*'
+                           r'(brand[- ]?new|new|used|pre-?owned|refurbished|renewed|open[- ]?box|like[- ]new|'
+                           r'جديد|مستعمل|مجدد|jdid|msta3mal|mjadad)', re.I)
+# A sentence that asserts nothing: hedges and negations in the three languages.
+HEDGE = re.compile(r"(\bnot\b|n't\b|\bno\b|\bnever\b|\bunconfirmed\b|\bunknown\b|\bconfirm\b|\bcheck\b|\bverify\b|"
+                   r"\bwhether\b|\bif\b|غير|ما |مش |مو |تأكد|تأكّد|بتأكد|\bmesh\b|\bmish\b|\bma\b|t2akkad|et2akkad)", re.I)
+UNIT_NUMBER = re.compile(r'(\d+(?:[.,]\d+)?)\s?(kg|kilograms?|g\b|grams?|mah|wh|hz|inch(?:es)?|in\b|"|″|إنش|انش|'
+                         r'gb|tb|mp|w\b|watts?|hours?|hrs?|ساعة|ساعات)', re.I)
+LINK = re.compile(r'\]\((https?://[^)\s]+)\)|(?<![(\[])(https?://[^\s)\]>]+)')
+SENTENCE = re.compile(r'[^.!?؟\n]+')
 NOT_SHOPS = ('lebtechlb.com', 'priceteq.com', 'onesouqlb.com')
 
 
@@ -91,7 +102,8 @@ def check(draft: dict, pages: dict[str, Page], lst: dict, buyer_text: str) -> tu
             failed.append(i)
         else:
             verified_prices.append(money(p.get('price')))
-    problems += _message(draft['message'], [v for v in verified_prices if v], lst, buyer_text)
+    ok_picks = [p for i, p in enumerate(picks, 1) if i not in failed and isinstance(p, dict)]
+    problems += _message(draft, [v for v in verified_prices if v], ok_picks, pages, lst, buyer_text)
     q = draft.get('question')
     if q is not None and not isinstance(q, str):
         problems.append('"question" must be text or null')
@@ -110,6 +122,11 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict) -> list[str]:
     if page is None:
         return [w + 'its page was not opened in this turn: call open_page on it first, or list it under "unverified"']
     out = []
+    named = set(re.findall(r'\w+', norm(f"{p.get('title') or ''} {page.title} {url}")))
+    for r in lst.get('rejected') or []:
+        words = re.findall(r'\w+', norm(r))
+        if words and all(w in named for w in words):
+            out.append(w + f'the buyer set aside {r!r}: it is not a pick unless they ask for it again')
     quotes = p.get('quotes') or []
     if not isinstance(quotes, list):
         quotes = []
@@ -153,8 +170,12 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict) -> list[str]:
     if cond not in CONDITIONS:
         out.append(w + f'condition must be one of {CONDITIONS}')
     elif cond == 'new':
-        if not any(NEW.search(t) for t in by_claim.get('condition', [])) and 'new' not in page.conditions:
-            out.append(w + '"new" needs a quote from the page that says new; otherwise use not_stated')
+        own = [t for t in by_claim.get('condition', []) if quoted(t, page.core) and NEW.search(t)
+               and len(norm(t).split()) >= 2]
+        if 'new' not in page.conditions and not own:
+            out.append(w + '"new" needs the product\'s own data to say so: its condition field or row, or a phrase '
+                           'in its title or description such as "brand new". A badge or a word elsewhere on the page '
+                           'is not its condition; otherwise use not_stated')
         if marked:
             out.append(w + 'the page marks this item used, refurbished or open box: it is not new')
     elif cond in ('used', 'refurbished', 'open_box') and not used_ok:
@@ -164,17 +185,48 @@ def _pick(i: int, p: dict, pages: dict[str, Page], lst: dict) -> list[str]:
     return out
 
 
-def _message(text: str, prices: list[Decimal], lst: dict, buyer_text: str) -> list[str]:
-    out = []
+def _message(draft: dict, prices: list[Decimal], picks: list[dict], pages: dict[str, Page], lst: dict,
+             buyer_text: str) -> list[str]:
+    """Rules for the message text: it may only state what a checked pick or the buyer's own words support."""
+    text, out = draft['message'], []
     if VAT_WORDS.search(text):
         out.append('message: say nothing about VAT; code labels each price from its page')
-    allowed = list(prices) + [x for x in (money(lst.get('max_usd')), money(lst.get('target_usd'))) if x]
-    allowed += [x for m in MONEY.finditer(norm(buyer_text)) if (x := money(m.group(1) or m.group(2)))]
+    # Amounts: exactly a checked pick's price, or an amount the buyer used or their list holds.
+    allowed = {x.quantize(Decimal('0.01')) for x in prices}
+    allowed |= {x.quantize(Decimal('0.01')) for x in (money(lst.get('max_usd')), money(lst.get('target_usd'))) if x}
+    allowed |= {x.quantize(Decimal('0.01')) for m in MONEY.finditer(norm(buyer_text))
+                if (x := money(m.group(1) or m.group(2)))}
     for m in MONEY.finditer(norm(text)):
         x = money(m.group(1) or m.group(2))
-        if x is not None and not any(close(x, a) for a in allowed):
-            out.append(f'message: {m.group(0)!r} is not the price of a pick you verified (or an amount the buyer '
-                       'used); remove it or make that product a verified pick')
+        if x is not None and x.quantize(Decimal('0.01')) not in allowed:
+            out.append(f'message: {m.group(0)!r} is not the price of a pick you checked (or an amount the buyer '
+                       'used); make that product a pick or leave the amount out')
+    # Links: every product link in the message is a pick or listed as unverified.
+    shown = {key(p['url']) for p in picks} | {key(u['url']) for u in draft.get('unverified') or []
+                                              if isinstance(u, dict) and isinstance(u.get('url'), str)}
+    for m in LINK.finditer(text):
+        u = (m.group(1) or m.group(2)).rstrip('.,;:*')
+        if key(u) not in shown:
+            out.append(f'message: the link {u[:80]} is neither a pick nor listed under "unverified"')
+    # Numbers with units (weight, battery, screen, storage): only from a page opened in this turn or the buyer.
+    seen = norm(' '.join(pg.text for pg in pages.values()) + ' ' + buyer_text)
+    for m in UNIT_NUMBER.finditer(norm(text)):
+        if m.group(1) not in seen:
+            out.append(f'message: {m.group(0)!r} is on no page opened in this turn; quote it from a page or leave '
+                       'it out')
+    # Condition words: a sentence that says new about a pick must match that pick's checked condition.
+    for sent in SENTENCE.findall(text):
+        if not NEW.search(sent) or HEDGE.search(sent):
+            continue
+        for p in picks:
+            if p.get('condition') == 'new':
+                continue
+            page = pages.get(key(p['url']))
+            names = [norm(page.shop)] if page and page.shop else []
+            names += [' '.join(norm(p.get('title') or '').split()[:3])]
+            if any(n and n in norm(sent) for n in names):
+                out.append(f'message: {sent.strip()[:80]!r} says new, but that pick\'s condition is '
+                           f'{p.get("condition")}; make them agree')
     return out
 
 

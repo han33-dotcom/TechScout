@@ -1,7 +1,7 @@
 """Run the experiment on items in the #610 format, with the same scripted buyer as every product of #613.
 
     python -m experiments.agentic.run plan   --items FILE
-    python -m experiments.agentic.run run    --items FILE [--sha256 HEX] [--ids S07 C06 ...] --out DIR \
+    python -m experiments.agentic.run run    --items FILE [--sha256 HEX] [--ids S01 C01 ...] --out DIR \
         --stop-usd 5 --catalog-run RUN --live
     python -m experiments.agentic.run status --out DIR
     python -m experiments.agentic.run export --out DIR --to DIR
@@ -114,7 +114,7 @@ class Meter:
         """``send()`` makes the call; ``read_cost(reply)`` gives its USD or None. Returns (reply, booked)."""
         from app.accounting import BudgetDenied
         with self.lock:
-            spent = self.store.spent() + sum(Decimal(c['usd']) for c in a['calls'] if c['state'] == 'held')
+            spent = self.store.spent()        # the attempt's booked_usd already holds its calls in flight
             if spent + usd > self.stop_usd:
                 raise StopRun(f'stop limit: USD {spent} booked, USD {usd} needed, limit USD {self.stop_usd}')
             self.n += 1

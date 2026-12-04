@@ -95,3 +95,34 @@ Recorded before any evaluation run, after Hasan's yes to the development run:
   with `eval.grade_compare` in their own folder, then reported beside Scout, the control, ChatGPT and Claude on the same
   items.
 - **Money:** the evaluation run and its grading at most USD 15, after Hasan's yes.
+
+## General fixes after the quick check (4 Dec 2026, before stage 1)
+
+The quick check showed where the experiment's output rules were too weak
+([failure analysis](../../acceptance/scout/agentic-experiment/quick-check/FAILURES.md)). The fixes are general rules
+of the output contract in AGENTS.md ("bind every claim to page evidence"), never patterns of those items.
+
+**How generality is kept:**
+- No item, shop or product from the quick check appears in the code or its tests. A leak check (a search for those
+  ids and names) runs before freezing. It found and removed two traces: a LebTech hint that named a phone model from a
+  sealed item, and item ids in a help text.
+- Rules use the structure of pages and of the output, not phrase lists from failing items. The model decides what
+  the buyer meant; code enforces the consequence.
+- Tests use invented products and shops, in English, Arabic and Arabizi.
+- The quick-check items are not rerun or re-scored after the fixes. Only the made-up development items are rerun.
+  Stage 1's unseen items are the test.
+
+**The rules:**
+
+| Rule | In code |
+|---|---|
+| "New" must come from the product's own data: a condition field, a labelled condition row, or a phrase in its title or description. A lone badge or a word elsewhere on the page is not its condition. A labelled row elsewhere on the page counts only when the page names a single condition, so a filter menu never decides it | `verify._pick`, `agent.row_conditions` |
+| A sentence in the message that says a pick is new, without a hedge, must match that pick's checked condition | `verify._message` |
+| A product the buyer set aside is never a pick, unless they ask for it back. The model records it in `rejected` with the buyer's words | `verify._pick`, prompt |
+| Every product link in the message is a pick or listed as unverified | `verify._message` |
+| Dollar amounts in the message are exactly a checked pick's price, or an amount the buyer used | `verify._message` |
+| Numbers with units (kg, mAh, inches, Hz, GB …) in the message appear on a page opened in this turn, or in the buyer's words | `verify._message` |
+| Condition words in Arabic and Arabizi are read | `agent._condition` |
+| The runner counts calls in flight once in its stop check, not twice | `run.Meter.paid` |
+
+Dropped: "prefer shops our reader can open". It concerned the grading reader, not the buyer, and would have named shops.

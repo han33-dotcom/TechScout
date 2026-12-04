@@ -22,15 +22,15 @@ from experiments.agentic.lebtech import GAP_SECONDS, LebTech
 T0 = datetime(2026, 12, 4, 15, 0, tzinfo=timezone.utc)
 
 
-def page(text='Galaxy A56 256GB brand new, in stock. Price $395', prices=((Decimal('395'), 'USD'),),
-         available=(True,), conditions=(), directory=True, core=None, title='Galaxy A56 256GB'):
-    return verify.Page(url='https://shop.lb/p/a56', shop='Shop LB', directory=directory, read_at='2026-12-04T15:00:00Z',
+def page(text='Phone X 256GB brand new, in stock. Price $395', prices=((Decimal('395'), 'USD'),),
+         available=(True,), conditions=(), directory=True, core=None, title='Phone X 256GB'):
+    return verify.Page(url='https://shop.lb/p/phone-x', shop='Shop LB', directory=directory, read_at='2026-12-04T15:00:00Z',
                        text=text, prices=list(prices), available=list(available), conditions=list(conditions),
                        title=title, core=text if core is None else core)
 
 
 def pick(**over):
-    p = dict(url='https://shop.lb/p/a56', title='Galaxy A56 256GB', price='395.00', currency='USD', stock='in_stock',
+    p = dict(url='https://shop.lb/p/phone-x', title='Phone X 256GB', price='395.00', currency='USD', stock='in_stock',
              condition='new', quotes=[dict(claim='price', text='Price $395'), dict(claim='condition', text='brand new'),
                                       dict(claim='stock', text='in stock')])
     p.update(over)
@@ -68,7 +68,7 @@ class ListTests(unittest.TestCase):
 class CheckTests(unittest.TestCase):
     def test_a_good_pick_passes(self):
         draft = dict(message='The Shop LB one is my pick at $395.', picks=[pick()])
-        self.assertEqual(verify.check(draft, {verify.key(pick()['url']): page()}, listing.fresh(), 'a56?'), ([], []))
+        self.assertEqual(verify.check(draft, {verify.key(pick()['url']): page()}, listing.fresh(), 'phone x?'), ([], []))
 
     def test_every_rule(self):
         lst = dict(listing.fresh(), max_usd='350')
@@ -107,22 +107,22 @@ class CheckTests(unittest.TestCase):
         self.assertFalse(any("'$395'" in x for x in problems))
 
     def test_the_reply_labels_prices_from_the_page(self):
-        p = page(text='Galaxy A56 brand new in stock $395 (final price, 11% VAT included)', directory=False)
+        p = page(text='Phone X brand new in stock $395 (final price, 11% VAT included)', directory=False)
         text, links = verify.render(dict(message='Here it is.', picks=[pick()], question='Which colour?',
-                                         unverified=[dict(url='https://x.lb/a', title='A56 at X')]),
+                                         unverified=[dict(url='https://x.lb/a', title='Phone X at X')]),
                                     {verify.key(pick()['url']): p}, 'en', 'Your list: phone')
         self.assertIn('USD 395.00 (VAT included, as the page says)', text)
         self.assertIn('seller not in our reviewed list', text)
         self.assertIn('not checked', text)
         self.assertTrue(text.endswith('Which colour?'))
-        self.assertEqual(links, ['https://shop.lb/p/a56', 'https://x.lb/a'])
+        self.assertEqual(links, ['https://shop.lb/p/phone-x', 'https://x.lb/a'])
         text, _ = verify.render(dict(message='x', picks=[pick()]), {verify.key(pick()['url']): page()}, 'ar', 'L')
         self.assertIn('السعر المعروض', text)
 
 
-def product(url='https://shop.lb/p/a56', price='395', condition='new'):
+def product(url='https://shop.lb/p/phone-x', price='395', condition='new'):
     return Product(shop_id='shoplb', shop_name='Shop LB', platform='shopify', product_id='1',
-                   title='Galaxy A56 256GB', url=url, source='json', endpoint=url, sha256='0', observed_at=T0,
+                   title='Phone X 256GB', url=url, source='json', endpoint=url, sha256='0', observed_at=T0,
                    condition=condition, description='Brand new, sealed. In stock.',
                    variants=[Variant(variant_id='1', title='256GB', price=Decimal(price), currency='USD',
                                      available=True)])
@@ -137,7 +137,7 @@ class FakeTools:
         return object() if 'shop.lb' in url else None
 
     def search(self, query, shop_ids):
-        return dict(hits=[dict(shop='Shop LB', title='Galaxy A56', price='395', url='https://shop.lb/p/a56')],
+        return dict(hits=[dict(shop='Shop LB', title='Phone X', price='395', url='https://shop.lb/p/phone-x')],
                     details=['dropped'])
 
     def allow_link(self, url):
@@ -183,7 +183,7 @@ def deps(script, clock=None, tools=None):
 
 
 GOOD = dict(message='My pick is the Shop LB one at $395.', picks=[dict(
-    url='https://shop.lb/p/a56', title='Galaxy A56 256GB', price='395', currency='USD', stock='in_stock', condition='new',
+    url='https://shop.lb/p/phone-x', title='Phone X 256GB', price='395', currency='USD', stock='in_stock', condition='new',
     quotes=[dict(claim='price', text='"price": "395"'), dict(claim='condition', text='Brand new, sealed'),
             dict(claim='stock', text='In stock')])])
 
@@ -193,12 +193,12 @@ class LoopTests(unittest.TestCase):
         bad = dict(GOOD, picks=[dict(GOOD['picks'][0], quotes=[dict(claim='price', text='$399 only')])])
         d, sent = deps([reply(call('update_list', dict(changes=[dict(field='max_usd', value='400',
                                                                        quote='up to $400')]), 1),
-                              call('search_catalogue', dict(query='galaxy a56'), 2),
-                              call('open_page', dict(url='https://shop.lb/p/a56'), 3)),
+                              call('search_catalogue', dict(query='phone x'), 2),
+                              call('open_page', dict(url='https://shop.lb/p/phone-x'), 3)),
                         reply(call('final_answer', bad, 4)),
                         reply(call('final_answer', GOOD, 5))])
         state = {}
-        out = agent.run_turn(state, 'Galaxy A56 256GB, up to $400, in Lebanon', [], d)
+        out = agent.run_turn(state, 'Phone X 256GB, up to $400, in Lebanon', [], d)
         self.assertEqual(out.status, 'ok')
         self.assertEqual(out.rounds, 2)
         self.assertIn('USD 395.00', out.reply)
@@ -212,18 +212,18 @@ class LoopTests(unittest.TestCase):
 
     def test_an_outside_seller_is_opened_once_and_labelled(self):
         tools = FakeTools()
-        url = 'https://outside.lb/p/a56'
+        url = 'https://outside.lb/p/phone-x'
         ans = dict(GOOD, picks=[dict(GOOD['picks'][0], url=url)])
         d, _ = deps([reply(call('open_page', dict(url=url), 1)), reply(call('final_answer', ans, 2))], tools=tools)
-        out = agent.run_turn({}, 'galaxy a56', [], d)
+        out = agent.run_turn({}, 'phone x', [], d)
         self.assertEqual(tools.allowed, [url])
         self.assertIn('seller not in our reviewed list', out.reply)
 
     def test_failed_picks_are_dropped_after_the_last_check(self):
         bad = dict(message='Nothing verified.', picks=[dict(GOOD['picks'][0], price='999')])
-        d, _ = deps([reply(call('open_page', dict(url='https://shop.lb/p/a56'), 1))] +
+        d, _ = deps([reply(call('open_page', dict(url='https://shop.lb/p/phone-x'), 1))] +
                     [reply(call('final_answer', bad, i)) for i in range(2, 2 + agent.ROUNDS)])
-        out = agent.run_turn({}, 'a56', [], d)
+        out = agent.run_turn({}, 'phone x', [], d)
         self.assertEqual((out.status, out.rounds), ('ok', agent.ROUNDS))
         self.assertNotIn('999', out.reply)
 
@@ -232,7 +232,7 @@ class LoopTests(unittest.TestCase):
                               call('web_search', dict(query='c'), 3)),
                         reply(call('final_answer', dict(message='No offer I could check.', picks=[]), 4))],
                        clock=Clock(step=20))
-        out = agent.run_turn({}, 'a56', [], d)
+        out = agent.run_turn({}, 'phone x', [], d)
         self.assertEqual(out.status, 'ok')
         self.assertEqual(out.forced, 'time')
         self.assertEqual(sent[-1]['tool_choice']['function']['name'], 'final_answer')
@@ -245,8 +245,8 @@ class LebTechTests(unittest.TestCase):
         posts, slept = [], []
         lt = LebTech(post=lambda m: posts.append(m) or dict(result=dict(content=[dict(type='text', text='[1]')])),
                      clock=lambda: 0.0, sleep=slept.append)
-        self.assertEqual(lt.call('search_products', dict(query='galaxy a56', max_price_usd=400))['result'], '[1]')
-        lt.call('search_products', dict(query='galaxy a56', max_price_usd=400))
+        self.assertEqual(lt.call('search_products', dict(query='phone x', max_price_usd=400))['result'], '[1]')
+        lt.call('search_products', dict(query='phone x', max_price_usd=400))
         lt.call('get_product_prices', dict(product='123'))
         self.assertEqual(len(posts), 2)
         self.assertEqual(posts[0]['params']['arguments']['market'], 'LB')
@@ -259,13 +259,13 @@ class LebTechTests(unittest.TestCase):
 class RunnerTests(unittest.TestCase):
     def test_a_single_and_a_card_run_with_the_shared_buyer_and_export_valid_transcripts(self):
         from eval import cli_runs_613 as runs
-        items = dict(S07=dict(id='S07', kind='single', language='en', text='Galaxy A56 256GB in Lebanon?'),
-                     C06=dict(id='C06', kind='card', language='en', facts=dict(budget='Up to $400.'),
+        items = dict(S01=dict(id='S01', kind='single', language='en', text='Phone X 256GB in Lebanon?'),
+                     C01=dict(id='C01', kind='card', language='en', facts=dict(budget='Up to $400.'),
                               turns=[[dict(when='always', say='A phone in Lebanon.')]] + [
                                   [dict(when='always', say=f'Turn {n}.')] for n in range(2, 6)]))
 
         def factory(rec, a):
-            d, _ = deps([reply(call('open_page', dict(url='https://shop.lb/p/a56'), 1)),
+            d, _ = deps([reply(call('open_page', dict(url='https://shop.lb/p/phone-x'), 1)),
                          reply(call('final_answer', GOOD, 2))])
             return d
         with tempfile.TemporaryDirectory() as tmp:
@@ -273,19 +273,19 @@ class RunnerTests(unittest.TestCase):
             runner = runmod.Runner(store, deps_factory=factory, stop_usd=Decimal('5'), reader=runs.judge)
             for i in items.values():
                 self.assertEqual(runner.item(i), 'done')
-            rec = store.get(items['C06'])
+            rec = store.get(items['C01'])
             self.assertEqual(len(rec['turns']), 5)
             for r in store.all():
                 t = runmod.transcript(r)
                 self.assertEqual(gl.validate(t), [], t['item'])
                 self.assertEqual(t['arm'], 'agentic')
-            self.assertEqual(gl.validate(dict(runmod.transcript(store.get(items['S07'])), item='S99')),
+            self.assertEqual(gl.validate(dict(runmod.transcript(store.get(items['S01'])), item='S99')),
                              ['arm, item or run is not in the plan'])
 
     def test_the_meter_stops_before_the_limit(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = runmod.Store(Path(tmp) / 'out')
-            rec = dict(id='S07', turns=[dict(attempts=[])])
+            rec = dict(id='S01', turns=[dict(attempts=[])])
             a = dict(calls=[], booked_usd='0')
             rec['turns'][0]['attempts'].append(a)
             held = []
@@ -348,10 +348,88 @@ class QuickCheckTests(unittest.TestCase):
         args = sr.parser().parse_args(['run', '--requests', 'r.json', '--inference', 'i.json', '--sha256', 'x',
                                        '--catalog-run', 'c', '--stop-usd', '3', '--already-usd', '0',
                                        '--graders-usd', '0.01', '--out', 'o', '--no-control', '--no-repeats',
-                                       '--ids', 'S07', 'C06', '--scout-commit', 'b1801f2'])
-        self.assertEqual((args.ids, args.scout_commit), (['S07', 'C06'], 'b1801f2'))
-        keys = sr.selection(repeats=False, control=False, have={'S07', 'C06'})
-        self.assertEqual(sorted(keys), [('scout', 'C06', 1), ('scout', 'S07', 1)])
+                                       '--ids', 'S01', 'C01', '--scout-commit', 'b1801f2'])
+        self.assertEqual((args.ids, args.scout_commit), (['S01', 'C01'], 'b1801f2'))
+        keys = sr.selection(repeats=False, control=False, have={'S01', 'C01'})
+        self.assertEqual(sorted(keys), [('scout', 'C01', 1), ('scout', 'S01', 1)])
         self.assertEqual(sr.parser().parse_args(['run', '--requests', 'r', '--inference', 'i', '--sha256', 'x',
                                                  '--catalog-run', 'c', '--stop-usd', '1', '--already-usd', '0',
                                                  '--graders-usd', '1', '--out', 'o']).scout_commit, sr.SCOUT_COMMIT)
+
+
+class GeneralRuleTests(unittest.TestCase):
+    """The checker's rules are about the output, never about particular items or shops (made-up pages only)."""
+
+    def pages(self, **kw):
+        return {verify.key(pick()['url']): page(**kw)}
+
+    def problems(self, p, lst=None, message='ok', pages=None, unverified=None):
+        draft = dict(message=message, picks=[p], unverified=unverified or [])
+        return verify.check(draft, pages or self.pages(), lst or listing.fresh(), '')[0]
+
+    def test_new_needs_the_products_own_data_not_a_badge(self):
+        badge = dict(text='Shop menu New Arrivals | Phone X 256GB Price $395 | Related: Phone Y New',
+                     core='{"title": "Phone X 256GB", "description": "Fast phone."}', conditions=())
+        badge_pick = pick(quotes=[dict(claim='price', text='Price $395'), dict(claim='condition', text='New')])
+        self.assertTrue(any('own data' in x for x in self.problems(badge_pick, pages=self.pages(**badge))))
+        two_words = pick(quotes=[dict(claim='price', text='Price $395'), dict(claim='condition', text='Phone Y New')])
+        self.assertTrue(any('own data' in x for x in self.problems(two_words, pages=self.pages(**badge))))
+        own = dict(badge, core='{"title": "Phone X 256GB", "description": "Brand new, sealed box."}',
+                   text=badge['text'] + ' Brand new, sealed box.')
+        ok = pick(quotes=[dict(claim='price', text='Price $395'), dict(claim='condition', text='Brand new, sealed')])
+        self.assertEqual(self.problems(ok, pages=self.pages(**own)), [])
+        self.assertEqual(self.problems(pick(quotes=[dict(claim='price', text='Price $395')]),
+                                       pages=self.pages(**dict(badge, conditions=('new',)))), [])
+
+    def test_a_labelled_condition_row_decides_unless_the_page_lists_several(self):
+        self.assertEqual(agent.row_conditions('', 'Specs | Condition: Used | Battery 90%'), ['used'])
+        self.assertEqual(agent.row_conditions('', 'الحالة: جديد'), ['new'])
+        self.assertEqual(agent.row_conditions('', 'el 7ale: jdid'), ['new'])
+        self.assertEqual(agent.row_conditions('', 'Filter by Condition: New (12) | Condition: Used (3)'), [])
+        self.assertEqual(agent.row_conditions('{"condition row": "Condition: Refurbished"}', 'Condition: New'),
+                         ['refurbished'])
+
+    def test_message_condition_words_must_match_the_pick(self):
+        p = pick(condition='not_stated', quotes=[dict(claim='price', text='Price $395')])
+        for said in ('Shop LB lists it as brand new.', 'Shop LB 3endo jdid.', 'Shop LB بيبيعه جديد.'):
+            self.assertTrue(any('says new' in x for x in self.problems(p, message=said)), said)
+        for hedged in ("Shop LB doesn't say whether it's new.", 'Shop LB ma bi2oul iza jdid.',
+                       'Shop LB ما بيذكر إذا جديد.'):
+            self.assertFalse(any('says new' in x for x in self.problems(p, message=hedged)), hedged)
+
+    def test_a_set_aside_product_is_not_a_pick(self):
+        lst = dict(listing.fresh(), rejected=['Phone X'])
+        self.assertTrue(any('set aside' in x for x in self.problems(pick(), lst=lst)))
+        self.assertFalse(any('set aside' in x for x in self.problems(pick(), lst=dict(lst, rejected=['Phone Z']))))
+
+    def test_links_amounts_and_unit_numbers_in_the_message(self):
+        other = 'https://other.lb/p/phone-y'
+        self.assertTrue(any('neither a pick' in x for x in self.problems(pick(), message=f'See [it]({other}).')))
+        self.assertFalse(any('neither a pick' in x for x in self.problems(
+            pick(), message=f'See [it]({other}).', unverified=[dict(url=other)])))
+        self.assertTrue(any("'$394'" in x for x in self.problems(pick(), message='About $394 at Shop LB.')))
+        self.assertTrue(any('1.2 kg' in x for x in self.problems(pick(), message='It weighs 1.2 kg.')))
+        self.assertFalse(any('kg' in x for x in self.problems(
+            pick(), message='It weighs 1.2 kg.', pages=self.pages(text=page().text + ' Weight 1.2 kg'))))
+
+    def test_held_calls_are_counted_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = runmod.Store(Path(tmp) / 'out')
+            rec = dict(id='S01', turns=[dict(attempts=[])])
+            a = dict(calls=[], booked_usd='0')
+            rec['turns'][0]['attempts'].append(a)
+            store.put(rec)
+            gate = __import__('threading').Event()
+            hold = SimpleNamespace(record=lambda e: None, dispatch=lambda: None, uncertain=lambda: None,
+                                   complete=lambda c, e: None)
+            meter = runmod.Meter(store, __import__('threading').Lock(), Decimal('2.5'), lambda j, u, s: hold, 'r')
+            import threading
+            first = threading.Thread(target=lambda: meter.paid(rec, a, 'web', Decimal('1'), 5,
+                                                               lambda: gate.wait(5) or 'x', lambda r: Decimal('0.05')))
+            first.start()
+            while not a['calls']:
+                pass
+            got = meter.paid(rec, a, 'model', Decimal('1'), 5, lambda: 'y', lambda r: Decimal('0.02'))
+            gate.set()
+            first.join()
+            self.assertEqual(got, ('y', Decimal('0.02')))     # 1 held + 1 new = 2 <= 2.5: before, 1 + 1 + 1 > 2.5

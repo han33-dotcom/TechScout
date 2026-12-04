@@ -41,7 +41,7 @@ class LebTech:
         if 'limit' in clean:
             clean['limit'] = max(1, min(10, int(clean['limit'])))
         if tool == 'search_products' and len(str(clean.get('query', '')).strip()) < 2:
-            return dict(error='write a short product query, e.g. "galaxy a56 256gb"')
+            return dict(error='write a short product query, e.g. "phone model 128gb"')
         clean['market'] = 'LB'
         k = json.dumps([tool, clean], sort_keys=True)
         if k in self.cache:

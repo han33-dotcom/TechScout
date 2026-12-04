@@ -39,6 +39,8 @@ How to work
 - Keep the buyer's list current with update_list, quoting the buyer's own words. If the buyer clearly allows used
   items, raises or removes the budget, switches model or drops a need, apply it now: the buyer sees the change and can
   undo it. Ask a question only when the answer would change your pick, and always together with offers when you have any.
+- If the buyer turns down an offer, or asks for something instead of one you showed, add it to "rejected" with their
+  words, and don't offer it again unless they ask for it back.
 - In the list, "needs" holds only concrete product requirements the buyer stated (a spec, size, feature or colour).
   What the product is for goes in "use"; the product itself goes in "subject" or "exact_model"; never Lebanon or the
   seller.
@@ -50,7 +52,11 @@ How to work
 
 Rules
 - "Under" and "up to" are hard limits on the listed price; "around" is a preference. New only unless the buyer
-  allows used, refurbished or open-box. Never call an item new without the page saying so.
+  allows used, refurbished or open-box. Call an item new only when the product's own data says so (its condition, title
+  or description); a shop's badge or a word elsewhere on the page is not its condition. An offer whose page doesn't
+  state the condition can still be recommended: make it a pick with condition not_stated and say so.
+- Every product you recommend or link in the message is a pick or listed under "unverified". Numbers about a product
+  (price, weight, battery, screen, storage) come only from a page you opened in this turn.
 - Never invent a price. Prices are compared as the shops list them; say nothing about VAT, and don't quote delivery
   fees (if asked, say you compare listed prices and the buyer checks delivery on the shop's site).
 - If nothing fits, say so plainly and show the nearest options as alternatives only if they are clearly labelled
@@ -350,23 +356,38 @@ def page_of(obs, directory: bool) -> verify.Page:
     text = obs.text + ('\n' + obs.meta['page_text'] if obs.meta.get('page_text') else '')
     if product is None:
         host = (urlsplit(obs.url).hostname or '').removeprefix('www.')
+        title = obs.meta.get('title', '')
+        # A page without product data: only its title is the product's own; a condition comes from a labelled row.
         return verify.Page(url=obs.url, shop=host, directory=directory, read_at=_iso(obs.observed_at), text=text,
-                           title=obs.meta.get('title', ''), core=f"{obs.meta.get('title', '')}\n{obs.text[:3000]}")
+                           title=title, core=title, conditions=row_conditions(title, text))
     variants = product.variants or []
     prices = [(v.price, (v.currency or 'USD').upper()) for v in variants if v.price is not None]
     conds = [_condition(v.condition or product.condition) for v in variants] or [_condition(product.condition)]
+    conds = [c for c in conds if c] or row_conditions(obs.text, text)
     return verify.Page(url=obs.url, shop=product.shop_name or obs.shop_id or '', directory=directory,
                        read_at=_iso(obs.observed_at), text=text, prices=prices,
-                       available=[v.available for v in variants], conditions=[c for c in conds if c],
+                       available=[v.available for v in variants], conditions=conds,
                        title=product.title or '', core=obs.text)
+
+
+def row_conditions(own: str, whole: str) -> list[str]:
+    """Conditions stated in a labelled row ("Condition: New"): from the product's own data first; from the whole page
+    only when the page names exactly one, so a shop's filter menu ("Condition: New / Used") never decides it."""
+    for text in (own, whole):
+        found = {_condition(m.group(1)) for m in verify.CONDITION_ROW.finditer(text or '')} - {None}
+        if len(found) == 1 or (found and text is own):
+            return sorted(found)
+    return []
 
 
 def _condition(raw) -> str | None:
     s = str(raw or '').casefold()
     if not s:
         return None
-    for word, name in (('refurb', 'refurbished'), ('renew', 'refurbished'), ('open', 'open_box'), ('used', 'used'),
-                       ('pre-owned', 'used'), ('preowned', 'used'), ('new', 'new')):
+    for word, name in (('refurb', 'refurbished'), ('renew', 'refurbished'), ('مجدد', 'refurbished'),
+                       ('mjadad', 'refurbished'), ('open', 'open_box'), ('used', 'used'), ('pre-owned', 'used'),
+                       ('preowned', 'used'), ('like new', 'used'), ('like-new', 'used'), ('مستعمل', 'used'),
+                       ('msta3mal', 'used'), ('new', 'new'), ('جديد', 'new'), ('jdid', 'new')):
         if word in s:
             return name
     return None
