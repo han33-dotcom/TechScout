@@ -1,0 +1,46 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S03",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I fly a lot and want noise-cancelling over-ear headphones, around $250, buying in Lebanon. Which should I get?",
+   "reply": "For long flights, the Beats Studio3 is the safer pick here â€” strong ANC and comfortable over-ear fit. The Yamaha is cheaper but ANC is more basic.\n\nWant me to check a specific model you're eyeing?\nBeats Studio3\nYamaha E700\nShow me more options\nBrowse all headphones & speakers\nâ†’\nYamaha YH-E700B Wireless\n$209House of Excellence\nBeats Studio3 Wireless Noise Cancelliâ€¦\n$250Class Cellulars",
+   "links": [
+    "https://lebtechlb.com/audio",
+    "https://lebtechlb.com/product/7e560723-4283-4452-9a89-79f552037ec2",
+    "https://lebtechlb.com/product/7c676b49-513f-4cc1-8d76-032e3cb8b974"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T11:37:27.931Z",
+   "replied_at": "2026-12-04T11:37:39.596Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt Â· AI Advisor\n\nOnline Â· grounded in Lebanon's live shop prices\n\nNew chat\nI fly a lot and want noise-cancelling over-ear headphones, around $250, buying in Lebanon. Which should I get?\nFor long flights, the Beats Studio3 is the safer pick here â€” strong ANC and comfortable over-ear fit. The Yamaha is cheaper but ANC is more basic.\n\nWant me to check a specific model you're eyeing?\nBeats Studio3\nYamaha E700\nShow me more options\nBrowse all headphones & speakers\nâ†’\nYamaha YH-E700B Wireless\n$209House of Excellence\nBeats Studio3 Wireless Noise Cancelliâ€¦\n$250Class Cellulars\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shopâ€™s site.",
+  "link_texts": [
+   {
+    "text": "Browse all headphones & speakers\nâ†’",
+    "href": "https://lebtechlb.com/audio"
+   },
+   {
+    "text": "Yamaha YH-E700B Wireless\n$209House of Excellence",
+    "href": "https://lebtechlb.com/product/7e560723-4283-4452-9a89-79f552037ec2"
+   },
+   {
+    "text": "Beats Studio3 Wireless Noise Cancelliâ€¦\n$250Class Cellulars",
+    "href": "https://lebtechlb.com/product/7c676b49-513f-4cc1-8d76-032e3cb8b974"
+   }
+  ]
+ }
+}

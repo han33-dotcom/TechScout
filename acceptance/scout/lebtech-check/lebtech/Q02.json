@@ -1,0 +1,61 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S02",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "Looking for a laptop for university in Lebanon, under $600. It needs at least 16GB RAM and an SSD. What do you recommend?",
+   "reply": "Here are the best fits:\nIf you want to verify a specific model\nToshiba 6INCHES Â· 16GB Â· Core i5\n$149Merhi Trading\nDell Latitude 5470 Â· 16GB Â· Core i7\n$199AR Electronics\nHP Elitebook 850 G3 Â· 16GB Â· Core i5\n$199Laptops King\nDell Latitude 5580 Â· 16GB Â· Core i5\n$199AR Electronics\nDell Latitude 5500 Â· 16GB Â· Core i5\n$199Laptops King\nDell Latitude 7480 Â· 16GB Â· Core i7\n$200JD Trades",
+   "links": [
+    "https://lebtechlb.com/product/a744419a-5b3f-4c25-ae50-90b5c452675e",
+    "https://lebtechlb.com/product/7253501b-793e-4fb9-a92e-f334fc5386f2",
+    "https://lebtechlb.com/product/aa326a10-825e-4157-a3bb-13ea20b2f15e",
+    "https://lebtechlb.com/product/8f1978bc-3508-410d-a9d2-62ef9c84e976",
+    "https://lebtechlb.com/product/e077ce6f-025d-4c8d-8b2a-245cd9f5735e",
+    "https://lebtechlb.com/product/2c0e37ae-b416-4280-89b3-5b06f75fbe6f"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T11:36:55.019Z",
+   "replied_at": "2026-12-04T11:37:08.075Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt Â· AI Advisor\n\nOnline Â· grounded in Lebanon's live shop prices\n\nNew chat\nLooking for a laptop for university in Lebanon, under $600. It needs at least 16GB RAM and an SSD. What do you recommend?\nHere are the best fits:\nIf you want to verify a specific model\nToshiba 6INCHES Â· 16GB Â· Core i5\n$149Merhi Trading\nDell Latitude 5470 Â· 16GB Â· Core i7\n$199AR Electronics\nHP Elitebook 850 G3 Â· 16GB Â· Core i5\n$199Laptops King\nDell Latitude 5580 Â· 16GB Â· Core i5\n$199AR Electronics\nDell Latitude 5500 Â· 16GB Â· Core i5\n$199Laptops King\nDell Latitude 7480 Â· 16GB Â· Core i7\n$200JD Trades\nMode\nGuide me\nMarket options\nCheaper\nMore powerful\nMore RAM\nLighter\nBetter battery\nA different brand\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shopâ€™s site.",
+  "link_texts": [
+   {
+    "text": "Toshiba 6INCHES Â· 16GB Â· Core i5\n$149Merhi Trading",
+    "href": "https://lebtechlb.com/product/a744419a-5b3f-4c25-ae50-90b5c452675e"
+   },
+   {
+    "text": "Dell Latitude 5470 Â· 16GB Â· Core i7\n$199AR Electronics",
+    "href": "https://lebtechlb.com/product/7253501b-793e-4fb9-a92e-f334fc5386f2"
+   },
+   {
+    "text": "HP Elitebook 850 G3 Â· 16GB Â· Core i5\n$199Laptops King",
+    "href": "https://lebtechlb.com/product/aa326a10-825e-4157-a3bb-13ea20b2f15e"
+   },
+   {
+    "text": "Dell Latitude 5580 Â· 16GB Â· Core i5\n$199AR Electronics",
+    "href": "https://lebtechlb.com/product/8f1978bc-3508-410d-a9d2-62ef9c84e976"
+   },
+   {
+    "text": "Dell Latitude 5500 Â· 16GB Â· Core i5\n$199Laptops King",
+    "href": "https://lebtechlb.com/product/e077ce6f-025d-4c8d-8b2a-245cd9f5735e"
+   },
+   {
+    "text": "Dell Latitude 7480 Â· 16GB Â· Core i7\n$200JD Trades",
+    "href": "https://lebtechlb.com/product/2c0e37ae-b416-4280-89b3-5b06f75fbe6f"
+   }
+  ]
+ }
+}

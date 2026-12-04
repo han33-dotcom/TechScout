@@ -1,0 +1,36 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S06",
+ "run": 1,
+ "language": "en",
+ "model": "LebTech Volt AI Advisor (model not shown)",
+ "effort": "Market options (default mode)",
+ "turns": [
+  {
+   "buyer": "I want a brand-new Google Pixel 9 Pro Fold with 512GB, under $900, in Lebanon. Where can I get it?",
+   "reply": "No Pixel 9 Pro Fold 512GB under $900 is showing in our phone listings right now. You can browse all phones below to see what's available.\nBrowse phones\nTry a different model\nCheck other budget\nBrowse all phones\nâ†’",
+   "links": [
+    "https://lebtechlb.com/phones"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-04T11:42:18.523Z",
+   "replied_at": "2026-12-04T11:42:35.683Z"
+  }
+ ],
+ "departures": [],
+ "capture": {
+  "site": "https://lebtechlb.com",
+  "tool": "Volt AI Advisor, opened from the home page",
+  "signed_in": false,
+  "new_chat": true,
+  "replied_at_note": "time the reply was captured, after it had finished",
+  "panel_text": "Volt Â· AI Advisor\n\nOnline Â· grounded in Lebanon's live shop prices\n\nNew chat\nI want a brand-new Google Pixel 9 Pro Fold with 512GB, under $900, in Lebanon. Where can I get it?\nNo Pixel 9 Pro Fold 512GB under $900 is showing in our phone listings right now. You can browse all phones below to see what's available.\nBrowse phones\nTry a different model\nCheck other budget\nBrowse all phones\nâ†’\nMode\nGuide me\nMarket options\n\nVolt grounds every pick in real, in-stock listings. Prices in USD, updated daily. Always confirm on the shopâ€™s site.",
+  "link_texts": [
+   {
+    "text": "Browse all phones\nâ†’",
+    "href": "https://lebtechlb.com/phones"
+   }
+  ]
+ }
+}
