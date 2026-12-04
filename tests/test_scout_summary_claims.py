@@ -108,6 +108,21 @@ class SummaryClaimTests(unittest.TestCase):
         ]:
             self.assertEqual(self.bad(message), [], message)
 
+    def test_a_tag_repeated_as_new_is_a_condition_claim(self):
+        """#610 S07: the reply said 'It's tagged "New"' while the card said condition not stated."""
+        for message in ['South Phones\' iPhone is tagged "New".', 'South Phones has it tagged as new.',
+                        'At South Phones it’s tagged “New,” at USD 1049.', 'South Phones lists it as “New”.',
+                        "South Phones' listing is labelled new."]:
+            with self.subTest(message):
+                problems = self.bad(message)
+                self.assertTrue(any(p.startswith('condition') for p in problems), (message, problems))
+
+    def test_a_quoted_new_on_a_new_card_and_new_arrivals_pass(self):
+        for message in ['North Mobile tags it "New" and has it in stock.', 'South Phones has new arrivals weekly.',
+                        'East Tech has a newer model too.']:
+            with self.subTest(message):
+                self.assertFalse(any(p.startswith('condition') for p in self.bad(message)), message)
+
 
 class AgentSummaryTests(unittest.TestCase):
     """Design A: the model's final.message is replaced by the deterministic summary when a claim fails."""
