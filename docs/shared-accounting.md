@@ -102,7 +102,7 @@ any purchase; no code here buys credits or configures provider billing.
 
 | Scope | Fetch attempts | Paid calls | Active worker time | Spend |
 | --- | ---: | ---: | ---: | ---: |
-| Entire campaign | — | — | — | $500 |
+| Entire campaign | — | — | — | $700 (raised from $500 on 4 Dec 2026) |
 | Initial collection, all jobs/resumes | 3,000 | 200 | 3 hours | $50 |
 | International subset | 1,000 | 60 | 1 hour | $15 |
 | Maintenance per UTC day | 300 | 30 | 30 minutes | $3 |
