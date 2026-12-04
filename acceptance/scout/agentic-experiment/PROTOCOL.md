@@ -191,3 +191,17 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
 - The quick check's results stay as they were, a "before" picture of `3609862`. The fixes were shaped by those items,
   so stage 1's unseen items are their test.
 - Nothing under `experiments/agentic` changes before stage 1 ends.
+
+## Amendment 5 (5 Dec 2026, decided by Hasan, before any stage 1 run): the experiment re-frozen with seven design improvements
+
+- **The `agentic` arm for stage 1 is `experiments/agentic` at `2cba8ba`.** It replaces `865ce0b` and adds seven
+  general improvements: checked alternatives, a memory of every offer shown, 2–3 options, search by kind of request,
+  `open_pages`, checked "cheapest" claims, and checker hints. They are described in the
+  [README](../../../experiments/agentic/README.md#design-improvements-5-dec-2026-before-stage-1). They were made
+  under the same rules as Amendment 4: no quick-check items, invented tests, a clean leak check, and no quick-check
+  rerun.
+- **Development, made-up items only:** three new items were written for situations the first four did not cover
+  (nothing fits; a rejection, "the cheapest" and a raised budget; used allowed then refused). All 19 messages of the 7
+  items were answered, none forced, nothing dropped, USD 0.92. Development total: USD 2.41.
+- **Money:** stage 1's cap is now USD 17.63 (27 − 2.41 − 6.96), unless Hasan raises the whole experiment's limit.
+- Nothing under `experiments/agentic` changes before stage 1 ends.
