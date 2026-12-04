@@ -11,7 +11,7 @@ from decimal import Decimal, InvalidOperation
 import re
 import unicodedata
 
-FIELDS = ('subject', 'exact_model', 'max_usd', 'target_usd', 'condition', 'needs', 'rejected')
+FIELDS = ('subject', 'exact_model', 'use', 'max_usd', 'target_usd', 'condition', 'needs', 'rejected')
 CONDITIONS = ('new_only', 'used_ok')
 LBP = re.compile(r'(l\.?\s?b\.?\s?p|ل\.?ل|ليرة|lira|لبنانية)', re.I)
 DIGITS = re.compile(r'\d+(?:[.,]\d+)*')
@@ -19,7 +19,7 @@ ARABIC_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 
 
 def fresh() -> dict:
-    return dict(subject=None, exact_model=None, max_usd=None, target_usd=None, condition='new_only', needs=[],
+    return dict(subject=None, exact_model=None, use=None, max_usd=None, target_usd=None, condition='new_only', needs=[],
                 rejected=[], sources={}, changes=[])
 
 
@@ -90,7 +90,7 @@ def update(lst: dict, change: dict, message: str, turn: int) -> tuple[bool, str]
             lst[field] = keep
         elif all(norm(x) != norm(value) for x in items):
             items.append(value.strip())
-    else:   # subject, exact_model
+    else:   # subject, exact_model, use
         if value is not None and (not isinstance(value, str) or len(value) > 120):
             return False, 'the value must be a short text or null'
         lst[field] = value.strip() if isinstance(value, str) and value.strip() else None
@@ -100,11 +100,11 @@ def update(lst: dict, change: dict, message: str, turn: int) -> tuple[bool, str]
 
 
 LABELS = {
-    'en': dict(list='Your list', max='max', target='around', new='new only', used='used or refurbished OK',
+    'en': dict(list='Your list', use='for', max='max', target='around', new='new only', used='used or refurbished OK',
                needs='needs', rejected='not', model='model', changed='changed now', undo='say "undo" to take a change back'),
-    'ar': dict(list='طلبك', max='حد أقصى', target='حوالي', new='جديد فقط', used='مستعمل أو مجدّد مقبول',
+    'ar': dict(list='طلبك', use='لـ', max='حد أقصى', target='حوالي', new='جديد فقط', used='مستعمل أو مجدّد مقبول',
                needs='الشروط', rejected='مش', model='الموديل', changed='تغيّر هلّق', undo='قول «رجّع» لتلغي التغيير'),
-    'arabizi': dict(list='Talabak', max='max', target='7awale', new='jdid bass', used='msta3mal aw mjadad ok',
+    'arabizi': dict(list='Talabak', use='la', max='max', target='7awale', new='jdid bass', used='msta3mal aw mjadad ok',
                     needs='shorout', rejected='mesh', model='model', changed='t8ayyar halla2', undo='2oul "undo" la telghe'),
 }
 
@@ -117,6 +117,8 @@ def line(lst: dict, lang: str, turn: int) -> str:
         parts.append(f"{t['model']}: {lst['exact_model']}")
     elif lst.get('subject'):
         parts.append(lst['subject'])
+    if lst.get('use'):
+        parts.append(f"{t['use']}: {lst['use']}")
     if lst.get('max_usd'):
         parts.append(f"{t['max']} ${lst['max_usd']}")
     if lst.get('target_usd'):

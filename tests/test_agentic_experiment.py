@@ -50,6 +50,8 @@ class ListTests(unittest.TestCase):
         self.assertIn('max $550', line)
         self.assertIn('used or refurbished OK', line)
         self.assertIn('undo', line)
+        self.assertTrue(listing.update(lst, dict(field='use', value='school', quote='Used is fine'), msg, 1)[0])
+        self.assertIn('for: school', listing.line(lst, 'en', 1))
 
     def test_a_quote_must_be_the_buyers_and_pounds_are_never_converted(self):
         lst = listing.fresh()
