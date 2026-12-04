@@ -234,11 +234,11 @@ class AccountingTests(unittest.TestCase):
         self.ledger.open_job('interactive').reserve('model', Charge(D('.1')), 10)
 
     def test_separate_processes_share_spend(self):
-        self.ledger.credit_purchase('fee', D(0), D('499.2'))
+        self.ledger.credit_purchase('fee', D(0), D('699.2'))
         with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context('spawn')) as pool:
             results = list(pool.map(contender, [(self.url,i,False) for i in range(8)]))
         self.assertEqual(sum(results), 1)
-        self.assertEqual(D(self.ledger.snapshot()['scopes']['project'][3]), D('499.9'))
+        self.assertEqual(D(self.ledger.snapshot()['scopes']['project'][3]), D('699.9'))
 
     def test_separate_ingestion_processes_share_source_lease(self):
         with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context('spawn')) as pool:
