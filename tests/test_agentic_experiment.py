@@ -340,3 +340,18 @@ class SetShapeTests(unittest.TestCase):
         doc['singles'] = doc['singles'][:-1]
         self.assertIn('singles: ids, order or languages', c610.validate(doc))
         self.assertIn('file: format or issue', c610.validate(dict(self.doc(), issue='agentic-9')))
+
+
+class QuickCheckTests(unittest.TestCase):
+    def test_the_scout_runner_takes_a_subset_and_another_pinned_commit(self):
+        from eval import scout_runs_613 as sr
+        args = sr.parser().parse_args(['run', '--requests', 'r.json', '--inference', 'i.json', '--sha256', 'x',
+                                       '--catalog-run', 'c', '--stop-usd', '3', '--already-usd', '0',
+                                       '--graders-usd', '0.01', '--out', 'o', '--no-control', '--no-repeats',
+                                       '--ids', 'S07', 'C06', '--scout-commit', 'b1801f2'])
+        self.assertEqual((args.ids, args.scout_commit), (['S07', 'C06'], 'b1801f2'))
+        keys = sr.selection(repeats=False, control=False, have={'S07', 'C06'})
+        self.assertEqual(sorted(keys), [('scout', 'C06', 1), ('scout', 'S07', 1)])
+        self.assertEqual(sr.parser().parse_args(['run', '--requests', 'r', '--inference', 'i', '--sha256', 'x',
+                                                 '--catalog-run', 'c', '--stop-usd', '1', '--already-usd', '0',
+                                                 '--graders-usd', '1', '--out', 'o']).scout_commit, sr.SCOUT_COMMIT)
