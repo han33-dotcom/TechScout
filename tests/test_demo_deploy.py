@@ -1,5 +1,6 @@
 """The hosted demo's deploy tool (#609): uptime check, deploy guard and restart. Offline: no AWS, no network."""
 import importlib.util
+import re
 from pathlib import Path
 import unittest
 from unittest import mock
@@ -92,8 +93,25 @@ class ServerScriptTest(unittest.TestCase):
         self.assertLess(SCRIPT.index('docker pull -q "$IMAGE"'), SCRIPT.index('while watched'))
 
     def test_the_guard_looks_for_page_polls_in_the_access_log(self):
-        self.assertIn('"uri":"/api/runs', SCRIPT)
         self.assertIn('log {', SCRIPT)
+        pattern = re.search(r"grep -q -E '([^']+)'", SCRIPT.split('watched() {', 1)[1]).group(1)
+        seen = lambda uri: re.search(pattern, '{"request":{"uri":"%s","method":"GET"}}' % uri) is not None
+        self.assertTrue(seen('/api/runs/scout-20261203T1-abc'))            # the old page's search poll
+        self.assertTrue(seen('/api/conversations/c-123'))                  # a chat turn being followed
+        self.assertTrue(seen('/api/conversations/c-123/messages'))         # a chat message sent
+        self.assertFalse(seen('/api/conversations'))                       # the list on page load is not a search
+        self.assertFalse(seen('/'))
+
+    def test_the_page_memory_limit_follows_the_server_size(self):
+        self.assertIn('--memory "${demo_mb}m"', SCRIPT)
+        self.assertNotIn('--memory 1500m', SCRIPT)
+        rule = SCRIPT.split('total_mb=', 1)[1].split('docker rm -f demo', 1)[0]
+        self.assertIn('total_mb - 1024', rule)
+        self.assertIn('-lt 1500 ] && demo_mb=1500', rule)
+
+    def test_the_hosted_day_cap_is_ten_dollars_for_the_session(self):
+        env = SCRIPT.split('cat >> "$STATE/demo.env.new" <<EOF', 1)[1].split('EOF', 1)[0]
+        self.assertIn('TECHSCOUT_DAY_USD=10', env.splitlines())
 
     def test_a_busy_page_is_left_running(self):
         guard = SCRIPT.split('while watched', 1)[1].split('docker rm -f demo', 1)[0]
