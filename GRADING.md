@@ -10,14 +10,14 @@ This is the starting point for the EECE 503P grading agent and the professor (Ap
 | **Team** | Hasan ([`han33-dotcom`](https://github.com/han33-dotcom)), Ahmad ([`Ahmad860187`](https://github.com/Ahmad860187)), Mohammad ([`MohamadNasrallah`](https://github.com/MohamadNasrallah)) |
 | **Version** | tag `v1.0-course` |
 | **Try it** | https://18-199-4-148.sslip.io, passcode `ZbN6hG4wStNtZPPvPGqS` ([what to try](docs/demo.md)) |
-| **System under test** | The TechScout page with the **Agentic engine** ([`experiments/agentic`](experiments/agentic/README.md), [`app/scout/agentic_turns.py`](app/scout/agentic_turns.py)); the earlier engine, **Scout** ([`app/scout`](app/scout/)), is one setting away and is the subject of the earlier evaluations |
+| **System under test** | The TechScout page with the **Agentic engine** ([`experiments/agentic`](experiments/agentic/README.md), [`app/scout/agentic_turns.py`](app/scout/agentic_turns.py)); the earlier engine, **Scout** ([`app/scout`](app/scout/)), is one setting away and is the subject of the earlier evaluations. On 5 Dec, after the evaluation, three checker fixes found by the new tests were added ([#701](https://github.com/han33-dotcom/TechScout/pull/701), [#704](https://github.com/han33-dotcom/TechScout/pull/704)); stages 1 and 2 ran the code at `c900517` without them |
 | **Scope** | Lebanese shops in the shop directory; the shop's listed price (VAT and delivery are not checked); no checkout, payment or account. The buyer buys on the shop's site ([buyer product contract](docs/buyer-product-contract.md)) |
 | **Rerun without keys** | [REPRODUCE.md](REPRODUCE.md): `python eval/reproduce.py` rebuilds the headline tables (10 of 10 match); `python eval/reproduce.py --failure` runs a failure case |
 
 ## The first fifteen minutes
 
 1. **Who needs it** (2 min): [user and workflow](docs/grading/user-and-workflow.md) — today's search shop by shop, a
-   documented case (H03), and how often it matters (441 products in two or more shops; for 66% the cheapest shop is not
+   documented case (H03), and how often it matters (438 products in two or more shops; for 66% the cheapest shop is not
    one of the three largest).
 2. **What it does** (3 min): sign in at the address above and type `Sony WH-CH520 headphones under $50`
    ([more requests and what should happen](docs/demo.md)).
@@ -49,12 +49,12 @@ This is the starting point for the EECE 503P grading agent and the professor (Ap
 
 | Check | Command (no keys unless stated) |
 | --- | --- |
-| All tests | `python -m unittest discover -s tests -v` (about 12 min); a 47-second subset is in [REPRODUCE.md](REPRODUCE.md#2-run-the-tests) |
+| All tests | `python -m unittest discover -s tests -v` (about 12 min); a one-minute subset is in [REPRODUCE.md](REPRODUCE.md#2-run-the-tests) |
 | Rebuild the headline tables | `python eval/reproduce.py` |
 | A failure case end to end | `python eval/reproduce.py --failure`, or all Failure Matrix rows: `python -m unittest discover -s tests -p test_failure_matrix.py -v` |
 | Read a run step by step | `python eval/trace_view.py acceptance/scout/eval-20/runs/sol62.jsonl.gz B E09` |
 | Replay a fault before and after its fix | `python eval/replay_387.py run tests/fixtures/replay_387/sol62-B-E09.json --code <checkout>` ([how](docs/grading/traces.md#replay-before-and-after-the-fix)) |
-| Tool contracts and the page's interface | `python -m unittest tests.test_tool_contracts tests.test_scout_interface tests.test_agentic_contracts tests.test_agentic_interface -v` |
+| Tool contracts and the page's interface | `python -m unittest discover -s tests -p "test_*contracts.py" -v` and `python -m unittest discover -s tests -p "test_*interface.py" -v` |
 | Verify a sealed file's hash | `git show HEAD:acceptance/scout/agentic-experiment/stage-2/sealed-items.json \| sha256sum` ([hashes](REPRODUCE.md#5-check-the-sealed-files)) |
 | Use the product | the hosted page above (passcode given above) |
 | A live run or a new grading | needs an OpenRouter key and the shared ledger settings ([REPRODUCE.md: what needs keys](REPRODUCE.md#7-what-needs-keys)) |
@@ -69,7 +69,7 @@ Each table quotes the rubric's 1, 3 and 5 descriptions (cumulative) and gives th
 | --- | --- | --- |
 | 1 | Names a user and a specific task | A buyer in Lebanon looking for the exact variant at the lowest listed price ([the user and the task](docs/grading/user-and-workflow.md#the-user-and-the-task)) |
 | 3 | Traces one real or documented case through the current workflow. Identifies the delay, cost, or risk | [Today's workflow](docs/grading/user-and-workflow.md#todays-workflow-and-where-it-goes-wrong); holdout request H03 traced through ChatGPT, Claude and One Souq with same-day page checks: USD 21 and USD 50 gaps, a shop USD 100 cheaper missed, an i5 pre-order shown as an in-stock i7 ([case](docs/grading/user-and-workflow.md#one-documented-case-todays-workflow)) |
-| 5 | Uses representative records, observations, or published evidence to establish who faces the problem and how often it matters | The pinned catalogue snapshot (47 shops, 222,662 rows): 441 products in two or more shops, cheapest shop not one of the three largest for 66%, phones' median gap USD 85 ([price spread](docs/grading/price-spread/20261130T105604Z-20de33.md), [`eval/price_spread.py`](eval/price_spread.py), `tests/test_price_spread.py`); [published evidence](docs/grading/user-and-workflow.md#published-evidence) |
+| 5 | Uses representative records, observations, or published evidence to establish who faces the problem and how often it matters | The pinned catalogue snapshot (47 shops, 222,662 rows): 438 products in two or more shops, cheapest shop not one of the three largest for 66%, phones' median gap USD 85 ([price spread](docs/grading/price-spread/20261130T105604Z-20de33.md), [`eval/price_spread.py`](eval/price_spread.py), `tests/test_price_spread.py`); [published evidence](docs/grading/user-and-workflow.md#published-evidence) |
 
 ### 2. Success and user value
 
@@ -77,7 +77,7 @@ Each table quotes the rubric's 1, 3 and 5 descriptions (cumulative) and gives th
 | --- | --- | --- |
 | 1 | Names an outcome the user values | The item the buyer meant, at the lowest verified listed price, with a link ([outcome](docs/grading/acceptance-threshold.md#1-outcome-the-buyer-values)) |
 | 3 | Defines a task acceptance test and explains the consequences of an incorrect or incomplete result | PASS, PARTIAL, FAIL and misleading per answer ([acceptance test](docs/grading/acceptance-threshold.md#2-acceptance-test-per-answer)); [consequences](docs/grading/acceptance-threshold.md#3-consequences-of-an-incorrect-or-incomplete-result) |
-| 5 | Applies a justified threshold to fresh cases. Shows when the user can accept the result and when review is necessary | Threshold fixed before any holdout grade was read (merge `293ff9b`, hash on [#381](https://github.com/han33-dotcom/TechScout/issues/381)) and applied unmoved: **not met** (rule T1: one misleading answer, H03) ([verdict](docs/grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308), [tables](acceptance/scout/eval-289/threshold-381-384/results.md)); accept or review on the fields the buyer sees: 6 accept, 14 review, none of the accepted wrong (`tests/test_acceptance_rule.py`). For the Agentic engine, Amendment 7 fixed the claim measure and test before stage 2 ([protocol](acceptance/scout/agentic-experiment/PROTOCOL.md)); when a buyer can rely on a card and when to check: [report](docs/report.md#2-success-and-user-value) |
+| 5 | Applies a justified threshold to fresh cases. Shows when the user can accept the result and when review is necessary | Threshold fixed before any holdout grade was read (merge `293ff9b`, hash on [#381](https://github.com/han33-dotcom/TechScout/issues/381)) and applied unmoved: **not met** (rule T1: one misleading answer, H03) ([verdict](docs/grading/acceptance-threshold.md#part-2-applied-to-holdout-20-after-308), [tables](acceptance/scout/eval-289/threshold-381-384/results.md)); accept or review on the fields the buyer sees: 6 accept, 14 review, none of the accepted wrong (`tests/test_acceptance_rule.py`). The error analysis later found that H03's claim is on the page, after the grading dossier's 400-character cut; the verdict stands as graded under the pre-registered rule ([error analysis](docs/grading/error-analysis.md#1-every-non-pass-techscout-answer-in-289)). For the Agentic engine, Amendment 7 fixed the claim measure and test before stage 2 ([protocol](acceptance/scout/agentic-experiment/PROTOCOL.md)); when a buyer can rely on a card and when to check: [report](docs/report.md#2-success-and-user-value) |
 
 ### 3. Agentic design
 
@@ -103,7 +103,7 @@ How the design got here, generation by generation: [design history](docs/design-
 | --- | --- | --- |
 | 1 | Shows one completed task | A recorded run with its answer and trace ([traces](docs/grading/traces.md)) |
 | 3 | Checks final task state on representative cases. Reports successes, failures, and the total attempted | Holdout: 20 attempted per arm, 278 answers graded, none ungraded; Scout Loop 17 / 2 / 1, one misleading ([tables](acceptance/scout/eval-289/grades/tables.md)); stage 2: 30 attempted per arm, 180 graded; safe 28 / 20 / 17 / 17 / 9 / 5; strict PASS 15 / 7 / 5 / 7 / 1 / 3 ([strict.md](acceptance/scout/agentic-experiment/stage-2/strict.md)): on strict PASS the fixed test does not show the Agentic engine better than GPT-6.2 Sol alone |
-| 5 | Independently verifies final state on fresh cases. Compares the outcome with the baseline and quantifies uncertainty where it matters | Live check: 39 offers re-opened about 24 h later, 38 right (97%, 87-100%) ([results](acceptance/scout/eval-289/live-check/results.md)); paired tests with Wilson ranges: holdout McNemar p = 0.0005, bootstrap +0.70 (+0.45 to +0.90) ([paired test](acceptance/scout/eval-289/threshold-381-384/results.md)); stage 2 Holm p ≤ 0.02 against each arm, bootstrap lower bounds above 0 ([test](acceptance/scout/agentic-experiment/stage-2/RESULTS.md#the-test-amendment-7)) |
+| 5 | Independently verifies final state on fresh cases. Compares the outcome with the baseline and quantifies uncertainty where it matters | Live check: 39 offers re-opened about 24 h later, 38 right (97%, 87-100%); 17 of the 39 said "new" on pages that state no condition, reported and not counted as wrong under the rule fixed before the check ([results](acceptance/scout/eval-289/live-check/results.md)); paired tests with Wilson ranges: holdout McNemar p = 0.0005, bootstrap +0.70 (+0.45 to +0.90) ([paired test](acceptance/scout/eval-289/threshold-381-384/results.md)); stage 2 Holm p ≤ 0.02 against each arm, bootstrap lower bounds above 0 ([test](acceptance/scout/agentic-experiment/stage-2/RESULTS.md#the-test-amendment-7)) |
 
 ### 6. Tools, state, and interface
 

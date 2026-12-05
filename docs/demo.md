@@ -28,7 +28,7 @@ The page's conversations are answered by the **Agentic engine** ([how it works](
 [glossary](glossary.md)): the model runs the turn with tools (TechScout's catalogue of reviewed Lebanese shops,
 LebTech's public price data, the web as a last resort, and shop pages read through TechScout's reader), and code checks
 every price, quote and claim against a page opened in that turn before you see it. Its evaluation is the project's
-headline result: safe answers on 28 of 30 new sealed requests, better than five other assistants by a test fixed before
+headline result (the page adds three checker fixes made after the evaluation, [#701](https://github.com/han33-dotcom/TechScout/pull/701) and [#704](https://github.com/han33-dotcom/TechScout/pull/704)): safe answers on 28 of 30 new sealed requests, better than five other assistants by a test fixed before
 the run ([results](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md)).
 
 **What you see.** A short reply, then up to three numbered cards (shop, product title, price, stock, condition and a

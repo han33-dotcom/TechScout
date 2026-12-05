@@ -17,7 +17,7 @@ Contents: [Summary](#summary) · [What we built](#what-we-built) · [How we test
 
 **The problem.** A buyer in Lebanon who wants a specific phone, laptop, tablet, monitor or pair of headphones has no
 service that compares the country's electronics shops. They search shop by shop, and the cheapest-looking listing is
-often a different variant, a used unit or a stale price. In our catalogue, 441 products are listed by two or more
+often a different variant, a used unit or a stale price. In our catalogue, 438 products are listed by two or more
 shops, and for 66% of them the cheapest shop is not one of the three largest ([criterion 1](#1-user-and-workflow)).
 
 **What we built.** TechScout, a chat on a web page. The buyer names a model, pastes a link or describes a need, in
@@ -46,6 +46,8 @@ paired bootstrap), **it was better than each of the five**; the closest is the s
 **When a buyer can rely on it.** The price on a card is checked against the shop's page in the same turn, and limits
 the buyer states are enforced in code. The buyer should still open the link to confirm the exact variant, because the
 Agentic engine does not check identity in code, and should expect prices to change after the turn.
+
+**What the page runs.** On 5 Dec, after the evaluation, three checker fixes found by the new tests were added ([#701](https://github.com/han33-dotcom/TechScout/pull/701), [#704](https://github.com/han33-dotcom/TechScout/pull/704)); stages 1 and 2 ran the code at `c900517` without them.
 
 **Try it.** [docs/demo.md](demo.md) gives the address, the passcode and requests to try.
 
@@ -90,7 +92,7 @@ The evaluations, in order: [design comparison #272](../acceptance/scout/eval-20/
 - One documented case, holdout request H03, traced through ChatGPT, Claude and One Souq with same-day page checks:
   a USD 21 and a USD 50 price gap, a missed shop USD 100 cheaper, and an i5 pre-order shown as an in-stock i7
   ([case](grading/user-and-workflow.md#one-documented-case-todays-workflow)).
-- How often it matters, from the pinned catalogue snapshot (47 shops, 222,662 rows): 441 products are listed by two or
+- How often it matters, from the pinned catalogue snapshot (47 shops, 222,662 rows): 438 products are listed by two or
   more shops; for 66% the cheapest shop is not one of the three largest; for phones the median gap between the dearest
   and cheapest shop is USD 85 ([price spread](grading/price-spread/20261130T105604Z-20de33.md), script
   [`eval/price_spread.py`](../eval/price_spread.py)).
@@ -123,7 +125,7 @@ Check the variant by opening the link, because the Agentic engine does not check
 as the shop's listed price, without VAT or delivery unless the card says "VAT included".
 
 **Limits.** 20 and 30 requests give wide ranges; the misleading count rests on model graders, checked against a
-person's blind hand grading on the sealed comparison (Hasan agreed with the graders).
+person's blind hand grading on the sealed comparison (Hasan agreed with the graders). The error analysis later found that H03's claim is on the page, after the grading dossier's 400-character cut; the T1 verdict stands as graded under the rule fixed in advance ([error analysis](grading/error-analysis.md#1-every-non-pass-techscout-answer-in-289)).
 
 ## 3. Agentic design
 
@@ -191,7 +193,7 @@ and compare with the baselines with their uncertainty.
   Scout Loop against One Souq search: 15 requests only Scout passed, 1 only One Souq; exact McNemar p = 0.0005, paired
   bootstrap +0.70 (+0.45 to +0.90) ([paired test](../acceptance/scout/eval-289/threshold-381-384/results.md)).
 - **Independent final-state check (#384).** 39 sampled offers re-opened about 24 hours later by a separate procedure:
-  38 matched (97%, 87-100%); the one error was USD 0.01 ([live check](../acceptance/scout/eval-289/live-check/results.md)).
+  38 matched (97%, 87-100%); the one error was USD 0.01. 17 of the 39 said "new" on pages that state no condition: reported and not counted as wrong under the rule fixed before the check, and one reason condition claims were later tightened ([live check](../acceptance/scout/eval-289/live-check/results.md)).
 - **Sealed comparison (#610).** No paired difference supports "better than" either way
   ([results](../acceptance/scout/comparison-610/grades/README.md)).
 - **Agentic engine, stage 2 (#614).** 30 attempted per arm, 180 answers graded blind: safe 28 / 20 / 17 / 17 / 9 / 5;
@@ -248,7 +250,7 @@ cost per successful answer, counting failed attempts, and checked where they cha
   ([varied](../acceptance/scout/constraint/varied/README.md)). The cheaper Scout Orchestrator would win only if a correct
   answer were worth less than about USD 0.33 to the buyer, so Scout Loop stayed the choice
   ([where cost changes the recommendation](../acceptance/scout/constraint/records-analysis.md#where-cost-changes-the-recommendation)).
-- **Agentic engine, measured.** Stage 2, counting every attempt: USD 0.220 per safe answer (USD 6.17 over 28 safe answers), USD 0.411 per strict PASS; median 48 s per answered turn, p90 87 s, within the 120 s limit. The other arms' stage 2 costs were not recorded; in stage 1, at list prices, GPT-6.2 Sol alone cost about USD 1.76 per safe answer and Claude Fable 5.2 about USD 5.34. Cost does not change the recommendation: the Agentic engine was both the safest and the cheapest per safe answer ([cost](../acceptance/scout/agentic-experiment/cost.md)).
+- **Agentic engine, measured.** Stage 2, counting every attempt: USD 0.220 per safe answer (USD 6.17 over 28 safe answers), USD 0.411 per strict PASS; median 48 s per answered turn, p90 87 s, within the 120 s limit. The other arms' stage 2 costs were not recorded; in stage 1, at list prices, GPT-6.2 Sol alone cost about USD 1.76 per safe answer and Claude Fable 5.2 about USD 5.34. Cost does not change the recommendation: at about USD 0.22 per safe answer it is affordable for a buyer, and the arms that were cheaper per safe answer in stage 1 (GPT-6 Luna, about USD 0.16) gave far fewer safe answers and more wrong claims ([cost](../acceptance/scout/agentic-experiment/cost.md)).
 
 **Limits.** The varied-limit runs used development requests, and grader agreement on them was low (κ 0.33).
 

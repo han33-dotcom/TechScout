@@ -79,7 +79,7 @@ described below. Each shop counts once per product, at its lowest price.
 | Tablet | 25 | 1.043 | 19.00 | 209.52 | 24% | 24% | 80% (20/25) | 75% (15/20) |
 | Monitor | 176 | 1.092 | 19.00 | 100.00 | 48% | 26% | 57% (100/176) | 32% (35/111) |
 | Headphones and earbuds | 71 | 1.165 | 11.00 | 71.66 | 69% | 17% | 77% (55/71) | 61% (25/41) |
-| **All** | **441** | **1.087** | **23.99** | **177.75** | **45%** | **36%** | **66% (293/441)** | **44% (115/263)** |
+| **All** | **438** | **1.088** | **23.30** | **177.75** | **45%** | **35%** | **66% (290/438)** | **44% (115/263)** |
 
 "The 3 largest shops" are the three with the most matchable listings in the snapshot: 961Souq (351),
 Technodel (248) and ITWorks (182). The output also gives the result against each category's own three

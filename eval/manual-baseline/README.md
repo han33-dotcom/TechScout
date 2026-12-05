@@ -63,7 +63,7 @@ reported with the results.
   search across Google and every shop is more effort than a buyer makes, so it would measure a
   diligent researcher, not today's practice.
 - **It is the alternative TechScout claims to beat.** #380's price-spread evidence shows that the
-  cheapest shop is usually not one of the large shops a buyer checks first: across 441 products listed
+  cheapest shop is usually not one of the large shops a buyer checks first: across 438 products listed
   by two or more shops, the cheapest was not one of the three largest shops in 66% of cases, with a
   median gap of USD 24 between the dearest and the cheapest shop (USD 85 for phones). A baseline of
   habitual shops tests that claim directly.

@@ -58,7 +58,7 @@ The full suite takes about 12 minutes:
 python -m unittest discover -s tests -v
 ```
 
-A fast subset takes under a minute (212 tests, about 45 s on a laptop). It covers the checker, the Failure Matrix,
+A fast subset takes about a minute (212 tests, 45 to 60 s on a laptop). It covers the checker, the Failure Matrix,
 the tool contracts, the result-table scripts and this reproduction:
 
 ```text
@@ -119,7 +119,7 @@ Notes:
 python eval/reproduce.py --failure
 ```
 
-This runs [Failure Matrix](docs/failure-matrix.md#the-matrix) row F5 end to end, through its own test and synthetic
+This runs [Failure Matrix](docs/failure-matrix.md#the-matrix) row F5 (Scout) end to end, through its own test and synthetic
 shops. A shop's page changed and now reads "Price on request". The scripted model still claims USD 45.00. Scout must
 drop the offer, invent no price and tell the buyer nothing was confirmed. The expected text is read from the
 matrix row. Expected output:
@@ -140,7 +140,12 @@ expected (docs/failure-matrix.md, row F5): No suitable offer could be confirmed 
   ok   the claimed 45 is not in the message
   ok   a warning names the unverified amount
 PASS F5: no price invented, the offer dropped, the buyer told nothing was confirmed
+
+PASS Agentic engine row A3 (2 tests): the checker refuses a draft three times: failed picks are dropped, the checked one stays
+PASS Agentic engine row H1 (5 tests): a timeout after tools spent money, then "try again": each call booked once, no card, the next turn works
 ```
+
+The last two lines run the Agentic engine's own Failure Matrix rows A3 and H1 (the engine on the TechScout page) through their offline tests.
 
 Every row of the matrix runs with `python -m unittest discover -s tests -p test_failure_matrix.py -v`.
 
