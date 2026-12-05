@@ -47,13 +47,13 @@ paired bootstrap), **it was better than each of the five**; the closest is the s
 the buyer states are enforced in code. The buyer should still open the link to confirm the exact variant, because the
 Agentic engine does not check identity in code, and should expect prices to change after the turn.
 
-**Try it.** [docs/demo.md](demo.md) gives the address, the passcode and requests to try.
+**Try it.** Open the hosted page with your own OpenRouter key; [docs/demo.md](demo.md) gives the steps and requests to try.
 
 ## What we built
 
 | Part | What it does | Where |
 | --- | --- | --- |
-| The TechScout page | The chat buyers use; passcode sign-in, spend limits per conversation and per day, saved conversations | [`app/scout/server.py`](../app/scout/server.py), [`conversation_api.py`](../app/scout/conversation_api.py), [hosted demo](hosted-demo.md) |
+| The TechScout page | The chat buyers use; each visitor's own OpenRouter key, spend limits per conversation, saved conversations | [`app/scout/server.py`](../app/scout/server.py), [`conversation_api.py`](../app/scout/conversation_api.py), [hosted demo](hosted-demo.md) |
 | Agentic engine | Runs each turn: the model calls tools, code checks the draft | [`experiments/agentic/`](../experiments/agentic/README.md), [`app/scout/agentic_turns.py`](../app/scout/agentic_turns.py) |
 | Scout | The earlier, evaluated engine, one setting away | [`app/scout/agent.py`](../app/scout/agent.py), [Scout design](scout-agent.md) |
 | Reader | Opens shop pages: HTTPS GET only, public addresses, robots rules, per-shop limits | [`app/scout/web.py`](../app/scout/web.py) |
@@ -240,7 +240,7 @@ cost per successful answer, counting failed attempts, and checked where they cha
 
 **Evidence.**
 - **Constraints.** 120 seconds per buyer message (the Agentic engine must answer with what it verified at 75 s);
-  USD 1.50 per conversation and USD 10 a day on the hosted page; per-shop request pacing and robots rules.
+  USD 1.50 per conversation, paid on the visitor's own OpenRouter key on the hosted page; per-shop request pacing and robots rules.
 - **Scout, measured.** On the holdout runs Scout Loop cost USD 0.102 per PASS (33 PASS over two passes), Scout
   Orchestrator USD 0.070; median 41 s against 49 s ([constraint and cost](../acceptance/scout/constraint/README.md)).
 - **Varied condition.** Scout Loop at run time limits of 60, 90 and 120 s, three repeats each (72 runs, graded blind):

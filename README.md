@@ -14,8 +14,9 @@ turn, and handles the money as exact decimals. *The model proposes; code decides
 
 ## Try it
 
-- **The TechScout page (hosted):** `https://18-199-4-148.sslip.io`. It asks for a passcode, which is given with the
-  course submission, not in this repository. Each conversation and day has a spend cap ([hosted demo](docs/hosted-demo.md)).
+- **The TechScout page (hosted):** `https://18-199-4-148.sslip.io`. Paste your own OpenRouter key (from
+  https://openrouter.ai/keys) into the box at the top of the chat; it stays in your browser and pays for your requests
+  (about USD 0.20-0.30 an answer). No sign-in ([how](docs/demo.md)).
 - **Locally:** `python -m app.scout.server` serves the same page at http://127.0.0.1:8010. It needs model and ledger
   settings (see [Run the scout](#run-the-scout)).
 - **Without any keys:** the offline test suite, the trace viewer and the result tables all run from committed files
