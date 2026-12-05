@@ -186,12 +186,11 @@ class MalformedModelOutput(AgenticPageCase):
         self.assertEqual([c['offer']['price'] for c in self.cards(s, m)], ['42.00'])
         self.assert_ledger_settled(cid, 6)
 
-    @unittest.expectedFailure
     def test_a_final_answer_without_a_message_never_shows_an_unchecked_price(self):
-        # Found by this test, not fixed here (reported on the branch): when "message" is missing in all three checks,
+        # Found by this test and fixed: when "message" is missing in all three checks,
         # verify.check returns before it checks any pick, so the last draft's picks are shown unchecked. Here the
         # catalogue's out-of-date USD 99.00 reaches the buyer as a card. Expected: no card at a price the page does not
-        # state. Remove expectedFailure when the checker is fixed.
+        # state. Fixed in verify.check: the picks of such a draft count as failed and are dropped.
         lead = dict(picks=[offer('99.00', quotes=[])])
         self.page([reply(SEARCH), reply(OPEN)] + [reply(call('final_answer', lead, i)) for i in (3, 4, 5)])
         _, _, s = self.turn('Sony WH-CH520 headphones')

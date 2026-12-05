@@ -777,11 +777,12 @@ final_answer again (N checks left)." After the third check (`ROUNDS`), what stil
 check on the shop pages." when picks are left, else "I could not confirm a suitable offer on the shop pages I
 checked." Code writes each offer line itself, with "VAT included, as the page says" only when the page says so.
 
-**A known gap (found by `tests/test_agentic_interface.py`, not fixed on this branch).** When `message` is missing (not
-text) in all three checks, `verify.check` stops before it checks any pick. The last draft's picks are then shown as
-checked cards. The test `test_a_final_answer_without_a_message_never_shows_an_unchecked_price` shows a catalogue price
-(USD 99.00) reaching the buyer that way, and is marked as an expected failure until the checker is fixed. When
-`message` is a number, or `picks` is not a list, the turn instead fails and the buyer gets the retry notice.
+**A gap found and fixed (5 Dec 2026).** `tests/test_agentic_interface.py` found that when `message` was missing in all
+three checks, `verify.check` stopped before it checked any pick, so the last draft's picks reached the buyer as cards:
+a catalogue price of USD 99.00 was shown although the page stated USD 42.00. `verify.check` now counts every pick and
+alternative of such a draft as failed, so after the third check they are dropped. The test
+`test_a_final_answer_without_a_message_never_shows_an_unchecked_price` failed before the fix and passes after it. When
+`message` is a number, or `picks` is not a list, the turn fails and the buyer gets the retry notice.
 
 ### How a turn ends
 
