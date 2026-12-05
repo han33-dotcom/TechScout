@@ -272,3 +272,8 @@ To choose a design direction tonight, a quick check runs before stage 1. Stage 1
   - A dossier that times out at 60 s is retried with a 75 s limit and up to 12,000 output tokens.
   - If the tie-break still fails and the two main graders agree on the verdict, that verdict stands.
 - **Money:** at most USD 30 of metered spending for stage 2, the experiment and the graders.
+- **The sealed stage 2 items** (recorded 5 Dec 2026, before any stage 2 run):
+  `Documents/techscout-sealed/agentic-2/items.json`, SHA-256
+  `7098e3204cde8fbc7a3c84e53772a8cf0857de20fb97febd30a80267e2b8c62c`. They were written by an isolated assistant
+  session under the stage 2 brief and reviewed by Hasan with no changes. Neither the session that built the
+  experiment nor Mohammad nor Ahmad has seen them.
