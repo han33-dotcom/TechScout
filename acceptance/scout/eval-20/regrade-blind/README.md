@@ -1,3 +1,5 @@
+> **Evidence index:** Blind re-grade of the design comparison · status: **supporting** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Blind re-grade of the #272 runs (issue #309)
 
 The 120 #272 run records ([../runs/](../runs/)) were graded again, blind, by

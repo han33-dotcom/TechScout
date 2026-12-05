@@ -1,3 +1,5 @@
+> **Evidence index:** Agentic engine quick direction check · status: **development** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Quick direction check (Amendment 3), 4 Dec 2026
 
 **What it is:**

@@ -1,3 +1,5 @@
+> **Evidence index:** Cost, latency and usage per successful task (#388) · status: **supporting** · [all evaluations](../README.md) · names: [glossary](../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # #388 (criterion 8): cost, latency and usage per successful task
 
 Part 1 is the analysis of the committed records, in this folder. Part 2 is the varied-condition runs on the

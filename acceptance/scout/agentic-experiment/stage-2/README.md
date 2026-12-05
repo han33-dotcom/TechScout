@@ -1,3 +1,5 @@
+> **Evidence index:** Agentic engine evaluation, stage 2 · status: **headline** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Agentic experiment, stage 2: how the run went
 
 How [Amendment 7](../PROTOCOL.md) was carried out, with every departure. The runners, arms and settings are stage 1's

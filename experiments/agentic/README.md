@@ -1,19 +1,19 @@
 # Experiment: a free agent, checked by code (`experiments/agentic`)
 
-An experiment beside Scout, never Scout. Scout (`app/scout`, `437c4ba`) and the hosted page are unchanged. Asked for by
-Hasan on 4 Dec 2026 after the #614 failure analysis, to test whether the model does better when it runs the
+Built beside Scout, never inside it: Scout (`app/scout`) is unchanged by it. Asked for by
+Hasan on 4 Dec 2026 after the failure analysis ([#614](https://github.com/han33-dotcom/TechScout/issues/614)), to test whether the model does better when it runs the
 conversation itself and code checks only what it writes.
 
-**On the scout page (5 Dec 2026):** `app/scout/agentic_turns.py` runs these same turns as the page's conversation
-engine when `TECHSCOUT_ENGINE=agentic`; Scout stays the default and the page is switched back with the same line
+**On the TechScout page (5 Dec 2026):** `app/scout/agentic_turns.py` runs these same turns as the page's conversation
+engine when `TECHSCOUT_ENGINE=agentic`, which the hosted page uses since 5 Dec 2026; Scout is the code default and the page is switched back with the same line
 ([hosted demo](../../docs/hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)). The only change here for
 it is that a turn also returns its checked answer as data (`Turn.final`, `pages`, `list_line`). Stage 1 runs from its
 own frozen checkout (`c900517`).
 
 ## Why
 
-In the #610 comparison, the same model with web search and a one-line prompt (the control) was safe more often than
-Scout on single requests (18/20 against 11/18; #614, Amendment 9). Scout's failures traced to its own flow:
+In the sealed comparison ([#610](https://github.com/han33-dotcom/TechScout/issues/610)), the same model with web search and a one-line prompt (Same model alone) was safe more often than
+Scout on single requests (18/20 against 11/18; [#614](https://github.com/han33-dotcom/TechScout/issues/614), Amendment 9). Scout's failures traced to its own flow:
 
 - **Loosening gate:** a typed "used is fine", "up to $350" or "I meant 512GB" was never applied. A one-tap question
   replaced the whole reply (12 bare questions in 97 replies; the other products sent none).
@@ -31,7 +31,7 @@ The model runs the turn; code moves from guarding what goes in to checking what 
 | `search_catalogue` | Scout's search of the reviewed shops (its result's pre-opened details are dropped, so every page is opened through `open_page`) |
 | `search_lebtech`, `get_product_prices`, `cheapest_in_category`, `price_history` | LebTech's public MCP server: leads from 160+ shops, market Lebanon, spaced 2.1 s apart and cached |
 | `web_search` | OpenRouter's search tool, in its own call; last resort, at most 2 per turn (enforced by code) |
-| `open_page` | Scout's reader: robots rules, per-shop limits, the directory. A shop outside the directory is opened once per page, as a buyer's link is (#368), and labelled |
+| `open_page` | Scout's reader: robots rules, per-shop limits, the directory. A shop outside the directory is opened once per page, as a buyer's link is ([#368](https://github.com/han33-dotcom/TechScout/issues/368)), and labelled |
 | `compare` | The facts of cards on screen or opened in this turn |
 | `final_answer` | The draft: message, up to 3 picks with quotes, pages that did not open, an optional question |
 
@@ -51,7 +51,7 @@ included, as the page says" only when the page says so.
 - 20 tool calls (independent ones run together), 2 web searches;
 - about USD 0.80 of model calls (soft).
 
-The model is `openai/gpt-6.2-sol` at medium effort, the same as Scout and the control.
+The model is `openai/gpt-6.2-sol` at medium effort, the same as Scout and Same model alone.
 
 ## Running
 
@@ -65,21 +65,21 @@ python -m experiments.agentic.run export --out DIR --to DIR
   ledger, held before it is sent and settled at its reported cost; an unknown cost keeps its hold. The run stops before
   `--stop-usd` would be passed.
 - **The first start freezes** the commit, the items, the selection and the limits.
-- **The scripted buyer** is the same code as for every product of #613: no button is clicked and nobody types.
-- **Exported transcripts** have the arm `agentic` and go through the same link reader and blind graders as #614.
-- **Development items:** [`dev-items.json`](dev-items.json), made up (the #613 trial items plus two more), never
+- **The scripted buyer** is the same code as for every product of [#613](https://github.com/han33-dotcom/TechScout/issues/613): no button is clicked and nobody types.
+- **Exported transcripts** have the arm `agentic` and go through the same link reader and blind graders as [#614](https://github.com/han33-dotcom/TechScout/issues/614).
+- **Development items:** [`dev-items.json`](dev-items.json), made up (the [#613](https://github.com/han33-dotcom/TechScout/issues/613) trial items plus two more), never
   evaluation items.
 
 ## Evaluation plan, fixed before any evaluation run
 
 After the development run, the code is frozen and the run is recorded as a dated amendment with its commit. The
-experiment then runs once on the protocol's own "same four", drawn with seed 610 before any #610 run: singles S07,
-S08, S15, S19 and cards C06, C09, C10, C14. It is graded blind with #614's graders and rules, both ways of counting
-unverified picks, and reported item by item beside Scout and the control.
+Agentic engine then runs once on the protocol's own "same four", drawn with seed 610 before any run of the sealed comparison ([#610](https://github.com/han33-dotcom/TechScout/issues/610)): singles S07,
+S08, S15, S19 and cards C06, C09, C10, C14. It is graded blind with [#614](https://github.com/han33-dotcom/TechScout/issues/614)'s graders and rules, both ways of counting
+unverified picks, and reported item by item beside Scout and Same model alone.
 
 **Limits the report states:**
 - 8 items, one run: no rate, range or "better than" claim.
-- The items were part of the failure analysis behind the design, so the result is biased in the experiment's favour.
+- The items were part of the failure analysis behind the design, so the result is biased in the Agentic engine's favour.
 - ChatGPT and Claude ran about two days earlier.
 - LebTech is used as a source, so no fair comparison with LebTech afterwards.
 - Money: at most USD 25 for the whole experiment (Hasan, 4 Dec), each paid step after its own yes.
@@ -94,17 +94,17 @@ Recorded before any evaluation run, after Hasan's yes to the development run:
   - The second worked: USD 0.26.
   - The third followed one fix, `use` in the list and "needs" only for stated requirements: USD 0.22.
   - Development total: at most USD 1.28.
-- **Evaluation items:** S07, S08, S15, S19, C06, C09, C10, C14 from the sealed #610 file (SHA-256
+- **Evaluation items:** S07, S08, S15, S19, C06, C09, C10, C14 from the sealed comparison's file ([#610](https://github.com/han33-dotcom/TechScout/issues/610); SHA-256
   `bbec3d8b7a99ffa936c133400072f152ca8f7d250015b1ad82112e4348ee2642`), one run each, catalogue run
   `20261204T011819Z-f46b27`.
 - **After the run:** links are read with `eval.grade_links read` within the hour. The transcripts are graded blind
-  with `eval.grade_compare` in their own folder, then reported beside Scout, the control, ChatGPT and Claude on the same
+  with `eval.grade_compare` in their own folder, then reported beside Scout, Same model alone, ChatGPT and Claude on the same
   items.
 - **Money:** the evaluation run and its grading at most USD 15, after Hasan's yes.
 
 ## General fixes after the quick check (4 Dec 2026, before stage 1)
 
-The quick check showed where the experiment's output rules were too weak
+The quick check showed where the Agentic engine's output rules were too weak
 ([failure analysis](../../acceptance/scout/agentic-experiment/quick-check/FAILURES.md)). The fixes are general rules
 of the output contract in AGENTS.md ("bind every claim to page evidence"), never patterns of those items.
 
@@ -155,7 +155,7 @@ a leak check (clean).
   Otherwise it may be shown as an alternative (why: other). In development, a final pick came from such a seller.
 - **Answer at 75 s, not 90 s, and at most 6 LebTech calls a turn.** Two development turns took 102 and 112 s of the
   120 s limit.
-- **The grading reader, for every arm's links** (`eval/grade_links.py`, opt-in flags so #614's reader stays as it
+- **The grading reader, for every arm's links** (`eval/grade_links.py`, opt-in flags so [#614](https://github.com/han33-dotcom/TechScout/issues/614)'s reader stays as it
   was):
   - `--product-data`: after a page was slowed or timed out, read the same product from the shop's public product data
     (Shopify's product `.js`, WooCommerce's Store API), as Scout's reader does, under the same robots rules. Never
@@ -167,6 +167,6 @@ a leak check (clean).
   `pip install playwright`; no browser is downloaded). robots.txt is checked first. A login, a refusal or a bot check
   ends it and is never worked around. The visits are 20 s apart per site, and the page text is saved as evidence.
   - **Tested on the 8 development links our reader could not open, hours later:** 7 opened, every one with the
-    product and the prices the experiment showed. One showed a bot check and was left.
+    product and the prices the Agentic engine showed. One showed a bot check and was left.
   - **The product-data fallback recovered none of them.** The shops slowed every request from our address, but not a
     real browser.

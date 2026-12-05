@@ -1,3 +1,5 @@
+> **Evidence index:** Agentic engine evaluation, stage 1 · status: **supporting** · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Agentic experiment, stage 1: how the run is carried out
 
 How [Amendment 6](../PROTOCOL.md) is put into practice. Nothing here changes a rule. Written on 5 Dec 2026 before any

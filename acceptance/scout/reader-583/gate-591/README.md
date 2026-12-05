@@ -1,3 +1,5 @@
+> **Evidence index:** First run of the conversation tests (#591) · status: **superseded** · replaced by [the conversation re-test](../retest-591-2026-12-04/README.md) · [all evaluations](../../README.md) · names: [glossary](../../../../docs/glossary.md) (banner added 5 Dec 2026; not part of the original record)
+
 # Go or no-go tests of the conversation (#591), 3 December 2026
 
 Run before the decision, with Hasan's yes (cap USD 12 for all conversation tests). Code `91d508f` (main `d5c274e` plus
