@@ -41,6 +41,10 @@ WEB_PROMPT = ("Find product pages of shops in Lebanon for the query. List up to 
 MAX_HISTORY_TURNS = 8      # earlier buyer messages and replies sent with each turn (the newest ones)
 MAX_STATE_SHOWN = 40       # offers kept in the saved state for "the second one" and the like
 MIN_HOLD_USD = Decimal('0.05')   # below this much left, the turn stops instead of making another paid call
+# A web search's own worst case: its server tools stop past USD 0.50 (``max_cost`` below), plus one more step and up to
+# 3,000 output tokens. Holding it at this, not at the turn's whole allowance, leaves room for the turn to answer when a
+# search fails or its cost is not stated (its whole hold is then kept, never zero).
+WEB_HOLD_USD = Decimal('0.70')
 
 TYPE_INSTEAD = {
     'en': 'Type what you would like, and I will look.',
@@ -224,7 +228,7 @@ class AgenticTurns:
                         reasoning=dict(effort='low'), max_tokens=3000, stream=False,
                         provider=dict(order=[agent.PROVIDER], only=[agent.PROVIDER], allow_fallbacks=False,
                                       require_parameters=True, data_collection='deny'))
-            reply, usd = meter.paid(agent.SEARCH_HOLD_USD, seconds,
+            reply, usd = meter.paid(WEB_HOLD_USD, seconds,
                                     lambda: post_json(ENDPOINT, key, body, seconds=seconds, parse_float=Decimal,
                                                       headers=headers), web_cost)
             msg = (reply.get('choices') or [{}])[0].get('message') or {}
@@ -340,7 +344,8 @@ def answer(conv: dict, n: int, state: dict, result, lang: str, spend: str, reque
                      condition=p.get('condition') if p.get('condition') in verify.CONDITIONS else 'not_stated',
                      outside_directory=not page.directory,
                      price_note=words['vat'] if verify.vat_included(page) else None,
-                     gaps=[words[p['why']]] if tier == 'alternative' and p.get('why') in verify.WHY else [])
+                     gaps=[words[p['why']]] if tier == 'alternative' and p.get('why') in verify.WHY + (verify.OUTSIDE,)
+                     else [])
         offers[oid] = dict(number=number, state='current', offer=offer, read_at=page.read_at)
         shown.append(oid)
     lines = [final['message'].strip() if result.message_ok and (final.get('message') or '').strip()

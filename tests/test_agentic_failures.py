@@ -9,7 +9,9 @@ from __future__ import annotations
 
 from decimal import Decimal
 import unittest
+from unittest import mock
 
+from app.scout import agentic_turns as at
 from app.scout import conversation_api as api
 from experiments.agentic import agent
 from experiments.agentic.lebtech import LebTech
@@ -72,9 +74,9 @@ class WebSearchFailsTests(AgenticCase):
         self.assertEqual([(c['shop'], c['price']) for c in r.cards], [('Shop LB', '395.00')])
         # Final state: the one search was held, sent once and kept at its whole hold (its cost is unknown).
         self.assertEqual(r.web_calls, ['phone x 256gb lebanon'])
-        web_holds = [h for h in r.ledger.holds if h.usd == agent.SEARCH_HOLD_USD]
+        web_holds = [h for h in r.ledger.holds if h.usd == at.WEB_HOLD_USD]
         self.assertEqual([h.ends for h in web_holds], [[('uncertain', None)]])
-        self.assertEqual(r.output['spend_usd'], str(3 * Decimal('0.02') + agent.SEARCH_HOLD_USD))
+        self.assertEqual(r.output['spend_usd'], str(3 * Decimal('0.02') + at.WEB_HOLD_USD))
         self.assertEveryHoldEndedOnce(r)
 
 
@@ -192,39 +194,36 @@ class PageFailureTests(ApiCase):
         cards = [e['offer'] for e in s['offers'].values()]
         self.assertEqual([(c['shop'], c['price']) for c in cards], [('Shop LB', '395.00')])
 
-    @unittest.expectedFailure
     def test_a_failed_web_search_on_the_page_leaves_the_turn_its_answer(self):
-        """FOUND AND OPEN (docs/failure-matrix.md, A2). On the page the turn runs within the allowance the conversation
-        API gives it (``search_allowance_usd``, at most USD 1.00). A web search holds USD 1.00 or what is left
-        (``Meter.paid``); when it fails, its cost is unknown and the whole hold is kept. The next model call then has
-        under USD 0.05 left, so ``Meter.paid`` raises StopRun: the buyer reads "The search couldn't finish just now.
-        Try again." and the conversation has used USD 1.00 of its USD 1.50. Expected: the turn goes on without the
-        search and answers from the shop page, as it does in the engine without an allowance (A2 above)."""
-        def web(query):
-            raise TimeoutError('web search timed out')
-        self.assertWebFailureLeavesTheTurnItsAnswer(*self.web_turn(web=web))
-
-    @unittest.expectedFailure
-    def test_a_web_search_of_unknown_cost_on_the_page_leaves_the_turn_its_answer(self):
-        """FOUND AND OPEN (A2). The same happens after a web search that worked, when OpenRouter's reply does not
-        state how many searches it made (``agentic_turns.web_cost`` gives None): its whole hold is kept and the turn
-        stops at the next model call."""
-        self.assertWebFailureLeavesTheTurnItsAnswer(*self.web_turn(web_cost=lambda r: None))
-
-    def test_what_a_failed_web_search_does_on_the_page_today(self):
-        """The actual behaviour behind the two expected failures above, pinned so a change is noticed."""
+        """Found and fixed (5 Dec 2026, A2). A web search is held at its own worst case (``WEB_HOLD_USD``), not at
+        what is left of the turn's allowance, so a failed search (its whole hold kept) still leaves room to answer."""
         def web(query):
             raise TimeoutError('web search timed out')
         s, rec = self.web_turn(web=web)
-        last = s['messages'][-1]
-        self.assertEqual((last['kind'], last['text'], last.get('retry')), ('notice', api.SEARCH_FAILED, True))
-        self.assertEqual(s['offers'], {})
+        self.assertWebFailureLeavesTheTurnItsAnswer(s, rec)
         self.assertEqual([(h.usd, h.ends) for h in rec.ledger.holds],
                          [(agent.MODEL_HOLD_USD, [('settled', Decimal('0.02'))]),
-                          (Decimal('0.98'), [('uncertain', None)])])
-        self.assertEqual(len(rec.sent), 2)        # the second model call was refused before its hold: two holds only
-        self.assertEqual(rec.shops.requests, [])
-        self.assertEqual(s['limits']['spend_left_usd'], '0.50')
+                          (at.WEB_HOLD_USD, [('uncertain', None)]),
+                          (Decimal('0.28'), [('settled', Decimal('0.02'))]),
+                          (Decimal('0.26'), [('settled', Decimal('0.02'))])])
+        self.assertEqual(rec.shops.requests, [SHOP])
+        self.assertEqual(s['limits']['spend_left_usd'], str(api.CONVERSATION_USD - Decimal('0.06') - at.WEB_HOLD_USD))
+
+    def test_a_web_search_of_unknown_cost_on_the_page_leaves_the_turn_its_answer(self):
+        """Found and fixed (A2): the same after a web search that worked when OpenRouter's reply does not state how
+        many searches it made (``agentic_turns.web_cost`` gives None)."""
+        s, rec = self.web_turn(web_cost=lambda r: None)
+        self.assertWebFailureLeavesTheTurnItsAnswer(s, rec)
+        self.assertEqual(rec.ledger.holds[1].ends, [('uncertain', None)])
+
+    def test_the_web_hold_fix_is_load_bearing(self):
+        """With the web search held at the turn's whole allowance again (USD 1.00), both tests above fail."""
+        names = ['test_a_failed_web_search_on_the_page_leaves_the_turn_its_answer',
+                 'test_a_web_search_of_unknown_cost_on_the_page_leaves_the_turn_its_answer']
+        result = unittest.TestResult()
+        with mock.patch.object(at, 'WEB_HOLD_USD', agent.SEARCH_HOLD_USD):
+            unittest.TestSuite(PageFailureTests(n) for n in names).run(result)
+        self.assertEqual((result.testsRun, len(result.failures) + len(result.errors)), (2, 2))
 
     def test_harder_variation_a_timeout_after_tools_spent_money_books_each_call_once_and_the_buyer_can_go_on(self):
         """H1. The model answered once, a web search (USD 0.05) and a page read ran, then the next model call timed

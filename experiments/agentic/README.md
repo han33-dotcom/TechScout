@@ -153,6 +153,12 @@ a leak check (clean).
 - **An outside seller must show it sells in Lebanon.** A seller outside the reviewed directory is a pick only if its
   own page shows a +961 number, a Lebanese place, or a `.lb` site: the signals of the shop admission contract.
   Otherwise it may be shown as an alternative (why: other). In development, a final pick came from such a seller.
+  **Changed after the evaluation (5 Dec 2026, [threat model](../../docs/threat-model.md#agentic-engine-threats-t30-t39)
+  T30, T33; page web search hold, [Failure Matrix](../../docs/failure-matrix.md#agentic-engine-failures) A2):** even
+  then, code moves its checked pick to the alternatives, labelled, so it is never the recommendation
+  (`verify.demote_outside`); a price must be one the page states for the product (`verify.page_prices`), never a
+  number from elsewhere in its text; and the TechScout page holds a web search at USD 0.70, not at the rest of the
+  turn's allowance. Stage 1 and stage 2 ran without these changes.
 - **Answer at 75 s, not 90 s, and at most 6 LebTech calls a turn.** Two development turns took 102 and 112 s of the
   120 s limit.
 - **The grading reader, for every arm's links** (`eval/grade_links.py`, opt-in flags so [#614](https://github.com/han33-dotcom/TechScout/issues/614)'s reader stays as it
