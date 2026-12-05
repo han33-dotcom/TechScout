@@ -6,6 +6,9 @@ Issue [#386](https://github.com/han33-dotcom/TechScout/issues/386). This page do
 it gives the input and output schema, the validation, the error codes and what the agent (or the buyer) sees. It
 then sets out what state lives for how long, and shows one tool call and the reply the buyer sees on the TechScout page.
 Last, it shows the malformed-response and stale-state tests run by hand on the TechScout page, with screenshots.
+The last sections cover the Agentic engine, which answers conversations on the TechScout page since 5 Dec 2026:
+[its tools](#the-agentic-engines-tools), [its conversation API](#the-conversation-api-with-the-agentic-engine) and
+[its interface tests](#tested-at-the-interface-with-the-agentic-engine).
 
 [`tests/test_tool_contracts.py`](../../tests/test_tool_contracts.py) checks this page against the code, so it
 cannot drift. The tool names, every error code, every documented field list and the freshness values below are
@@ -666,6 +669,191 @@ shown as a price.
   The retries are in the run record. This is a choice about how much to show, not a wrong answer, and is not filed.
 - An empty progress box is shown when no tool step ran (the not-JSON case). This is cosmetic and is noted here only.
 
+## The Agentic engine's tools
+
+The sections above describe Scout. Since 5 Dec 2026 the TechScout page answers conversations with the **Agentic
+engine** instead (`TECHSCOUT_ENGINE=agentic`, set in `ops/aws-demo/server-deploy.sh`). Its evaluation is stage 2 of
+[#614](https://github.com/han33-dotcom/TechScout/issues/614). The model runs the whole turn with the tools below and
+answers with `final_answer`; code then checks what it wrote. Design: [the experiment's README](../../experiments/agentic/README.md).
+Code: `experiments/agentic/agent.py` (`FUNCTIONS`, `Box`, `run_turn`), `verify.py`, `listing.py`, `lebtech.py`, and
+`app/scout/agentic_turns.py` for the page.
+
+[`tests/test_agentic_contracts.py`](../../tests/test_agentic_contracts.py) checks the tables of this section against
+the code: the tool names, the required and optional parameters of each tool, the fields of a pick, the tools the
+turn can run, and the limits quoted below. It also feeds the checker a broken copy of the table (a tool left out, a
+parameter the code does not have) and asserts that it reports both.
+
+### How a tool call works
+
+The model gets the tool list as OpenRouter function tools (`agent.TOOLS`) and may call several at once. Code runs
+the calls of one reply together, six threads at most, and sends each result back as a `tool` message.
+
+- A result is JSON, cut to 8,000 characters (`MAX_TOOL_CHARS`).
+- Arguments that are not valid JSON give `{"error": "arguments are not valid JSON"}`.
+- A tool that raises gives `{"error": "tool_failure", "reason": <exception type>}`. The page's text never goes into
+  an error.
+- A name the code does not know gives `{"error": "unknown tool"}`.
+- None of these end the turn. The model reads the error and goes on.
+- A reply with no tool call gets "[From code] Answer only by calling final_answer." and the loop goes on.
+- To stay under 150,000 characters of prompt (`MAX_PROMPT_CHARS`), the oldest tool results are cut to 600
+  characters first.
+
+### The tools
+
+<!-- agentic-tools -->
+| Tool | Required | Optional | Returns | Errors |
+| --- | --- | --- | --- | --- |
+| `update_list` | `changes` | | `results` (per change: `field`, `applied`, `reason`) and the new `list`. Each change has `field` (one of `listing.FIELDS`), `op` (`set`, `add`, `remove`), `value` and `quote`. At most 10 changes a call. | A change is refused, with its reason, when its quote is not in the buyer's current message word for word, a number in the value is not in the quote, the amount is in Lebanese pounds (never converted), the field or condition is unknown, or the text is too long. The list is unchanged for that change. |
+| `search_catalogue` | `query` | | Scout's catalogue search of the reviewed shops (`Tools.search`): `hits` with shop, title, price, stock and URL, as leads. The pre-opened `details` are removed, so every page is opened with `open_page`. | `empty_query` for a query under 2 characters. Shops that fail are listed in `failed_shops`. |
+| `search_lebtech` | `query` | `category`, `max_price_usd` | LebTech's `search_products`, market `LB`: `source`, `result` (text, at most 7,000 characters), `cut`. Leads only. | `write a short product query`, `category must be one of ...`, `lebtech_unavailable` (with the exception type), `lebtech_error`, `lebtech_tool_error`. Over the turn's LebTech limit: `LebTech limit reached for this turn`. |
+| `get_product_prices` | `product` | | LebTech: every shop with this exact product in stock, cheapest first, with each shop's own link. Same shape as `search_lebtech`. | As `search_lebtech`. |
+| `cheapest_in_category` | `category` | `max_price_usd`, `brand` | LebTech: the cheapest products in stock in a category. Same shape. | As `search_lebtech`. |
+| `price_history` | `product` | | LebTech: about 90 days of a product's lowest price. Same shape. | As `search_lebtech`. |
+| `web_search` | `query` | | One separate call to the same model with OpenRouter's web search tool: `text` (at most 4,000 characters), up to 10 `sources` (URL and title) and a note that these are leads. | `empty query` under 3 characters. Over the limit: `web search limit reached for this turn`. |
+| `open_page` | `url` | | Reads the page now through Scout's reader (`Tools.open`): `url`, `shop`, `reviewed_shop`, `read_at` (UTC), `title`, up to 12 `variants` (price and currency), `available`, `conditions`, `vat_included_on_page`, `text` (the first 5,000 characters) and a `note` when the text was cut. | `give a full https:// product URL`; a comparison site (LebTech and others in `verify.NOT_SHOPS`) is refused; Scout's reader error codes (see [Error codes](#error-codes)) with their fixed reason; `not_read`. A seller outside the directory is opened once, for that page only, and marked `reviewed_shop: false`. |
+| `open_pages` | `urls` | | `pages`: the `open_page` result of each URL, at most 6, read together. | Per page, as `open_page`. |
+| `compare` | `urls` | | `rows`, at most 6. A page opened in this turn gives its facts (`opened_this_turn: true`). A card shown earlier gives the card with `opened_this_turn: false` and "open_page it again before claiming anything new". | Per row: `not opened in this turn and not on screen`. |
+| `final_answer` | `message`, `picks` | `alternatives`, `unverified`, `question` | Not a tool result: the draft for the buyer. Code checks it (below). If it fails, the model gets `accepted: false`, the `problems` and how many checks are left. | `final_answer arguments are not valid JSON`; `final_answer needs "message" (text) and "picks" (a list)`; one problem per failed rule. |
+<!-- /agentic-tools -->
+
+A pick, and an alternative, is an object with these fields (`final_answer` in `FUNCTIONS`). An alternative also needs
+`why`. An entry in `unverified` needs only `url` (and may give `title` and `shop`); it is shown with its link, never
+with facts.
+
+<!-- agentic-fields:pick -->
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `url` | yes | The shop's own product page, opened in this turn. |
+| `title` | yes | The product's name. |
+| `price` | yes | The price as the page states it, as text. |
+| `currency` | yes | `USD` or `LBP`. |
+| `stock` | yes | `in_stock` or `not_stated`. |
+| `condition` | yes | `new`, `used`, `refurbished`, `open_box` or `not_stated`. |
+| `quotes` | yes | Each with `claim` (`price`, `stock`, `condition`, `spec`) and `text` copied exactly from the page. |
+<!-- /agentic-fields -->
+
+### Limits code enforces in one turn
+
+<!-- agentic-limits -->
+| Limit | Value | What happens |
+| --- | --- | --- |
+| Time | 120 s a turn (`TURN_SECONDS`); answer at 75 s (`SOFT_SECONDS`) | After 75 s code tells the model to stop using tools and forces `final_answer`. With under 5 s left the turn ends as `timeout`. |
+| Tool calls | 20 a turn (`MAX_TOOL_CALLS`) | Later calls get `no more tool calls in this turn: call final_answer`, and `final_answer` is forced. `final_answer` is not counted. |
+| Web searches | 2 a turn (`MAX_WEB_SEARCHES`) | A third gets `web search limit reached for this turn`. |
+| LebTech calls | 6 a turn (`MAX_LEBTECH`) | A seventh gets `LebTech limit reached for this turn`. LebTech calls are also spaced 2.1 s apart and cached for the process. |
+| Checks of the draft | 3 a turn (`ROUNDS`) | After the third check, the picks and alternatives that still fail are dropped. |
+| Model money | USD 0.80 a turn (`TURN_USD`), soft | Once the turn has spent that, `final_answer` is forced. |
+| Ledger holds | USD 0.40 per model call (`MODEL_HOLD_USD`), USD 1 per web search (`SEARCH_HOLD_USD`) | Each paid call is held in the shared ledger before it is sent and settled at OpenRouter's reported cost. An unknown cost keeps its whole hold. A ledger refusal ends the turn (`StopRun`). |
+| The turn's allowance | What the conversation API reserved (at most USD 1.00 a search turn, within USD 1.50 a conversation) | A call never holds more than what is left. With under USD 0.05 left (`MIN_HOLD_USD`), no more paid calls: the turn ends (`StopRun`). |
+| Model output | 8,000 tokens a call (`MAX_OUTPUT`) | |
+<!-- /agentic-limits -->
+
+The model is `openai/gpt-6.2-sol` at medium effort, only from the provider `openai`, with no fallback and
+`data_collection: deny`.
+
+### What `verify.py` checks in the draft
+
+Code checks every `final_answer`, with no model. A pick fails when:
+
+- its page was not opened in this turn (an earlier turn's read does not count), or it is a comparison site's page;
+- a quote is not on that page, word for word (case, spacing, quotes and dashes aside);
+- its price is not within 1% of a price the page states (a variant price, or a number in a quoted price passage);
+- its price is over the buyer's hard maximum (`max_usd`), or it is in Lebanese pounds against a dollar maximum;
+- it says `in_stock` without the page saying so, or the page says out of stock;
+- it says `new` without the product's own data saying so, or the page marks it used, refurbished or open box;
+- it is used, refurbished or open box and the list is new only;
+- the buyer set it aside (`rejected`);
+- the seller is outside the directory and its page shows no sign it sells in Lebanon (+961, a Lebanese place or a
+  `.lb` site).
+
+An alternative is checked the same way, except it may be over the maximum, used, or another model. It must give `why`.
+The message fails when it mentions VAT, states a dollar amount that is not a checked price or one the buyer used, links
+a product that is neither a pick nor unverified, states a number with a unit that is on no page opened in this turn,
+calls an offer the cheapest when a checked one is cheaper, or calls a pick new when its checked condition is not.
+
+**On failure.** The problems go back to the model as the result of its `final_answer` call, with "Fix these and call
+final_answer again (N checks left)." After the third check (`ROUNDS`), what still fails is dropped
+(`verify.strip_failed`). If the message itself failed, code replaces it with a fixed sentence: "Here is what I could
+check on the shop pages." when picks are left, else "I could not confirm a suitable offer on the shop pages I
+checked." Code writes each offer line itself, with "VAT included, as the page says" only when the page says so.
+
+**A gap found and fixed (5 Dec 2026).** `tests/test_agentic_interface.py` found that when `message` was missing in all
+three checks, `verify.check` stopped before it checked any pick, so the last draft's picks reached the buyer as cards:
+a catalogue price of USD 99.00 was shown although the page stated USD 42.00. `verify.check` now counts every pick and
+alternative of such a draft as failed, so after the third check they are dropped. The test
+`test_a_final_answer_without_a_message_never_shows_an_unchecked_price` failed before the fix and passes after it. When
+`message` is a number, or `picks` is not a list, the turn fails and the buyer gets the retry notice.
+
+### How a turn ends
+
+| Turn status | When | What the buyer sees |
+| --- | --- | --- |
+| `ok` | `final_answer` passed, or the third check ended | The reply, the cards, an optional question and the list line. |
+| `timeout` | Under 5 s of the 120 s left | The notice "The search couldn't finish just now. Try again." with a retry. |
+| `model_error` | A model call raised (network, HTTP status, timeout) | The same notice. |
+| `malformed` | The model's reply has no single choice with a message, or `final_answer` was never valid JSON | The same notice. |
+| `StopRun` | The ledger refused a hold, or the turn's allowance ran out | The same notice. |
+
+Every failure keeps its spend: the turn reports what it spent (holds of unknown cost at their whole amount), never zero.
+A failed turn saves no state, so the next message starts from the last good turn.
+
+### State and memory scope
+
+| Scope | What | Where | Ends |
+| --- | --- | --- | --- |
+| **Per turn** | Pages opened in this turn (`Box.pages`: URL, shop, `read_at`, text, prices, stock, conditions) | Memory, in `Box` | When the turn ends. Only these pages can back a pick. |
+| | Tool call, web search and LebTech counters; the money spent; the number of checks | `run_turn`, `Meter` | When the turn ends. |
+| | Scout's reader state: `Tools`, `Evidence`, the `SafeWeb` with robots rules, per-shop pacing and caps | A new `Tools` per turn; `shop_access()` per turn | When the turn ends. |
+| **Per conversation** | The buyer's list (`subject`, `exact_model`, `use`, `max_usd`, `target_usd`, `condition`, `needs`, `rejected`), each change with its turn and the buyer's quote | `agentic` on each reply (role `scout`), in the conversation file | 30 days after the last change, like any conversation. The newest reply that holds `agentic` is read back (`saved_state`). |
+| | The cards on screen (the last reply's) and every offer shown (the newest 40), with turn, number, price, shop and `read_at` | `agentic.cards`, `agentic.shown` | The same. They are references for "the second one" and `compare`, never evidence: a pick needs its page opened again. |
+| | Earlier buyer messages and replies, the newest 8 turns (`MAX_HISTORY_TURNS`) | `agentic_reply` on each reply; sent as chat history | The same. |
+| | The page's cards (`offers`): the current ones and the earlier ones, marked `earlier` | The conversation file | The same. |
+| **Per process** | LebTech's spacing and result cache (one client per process) | `AgenticTurns.lebtech()` | The end of the process. |
+| **Sent to the model each turn** | The list without quotes, the newest 20 offers shown, the cards on screen, the UTC time, marked "From code, not the buyer" | The last user message | That turn. |
+| **Never remembered** | A page read in an earlier turn as evidence, LebTech or web results as facts, one conversation in another, anything about the buyer beyond what they typed | | |
+
+## The conversation API with the Agentic engine
+
+The endpoints, keys, limits and lanes are the same as with Scout (see
+[Conversation search](#conversation-search-the-reader-and-the-conversation-api) and
+[scout-demo-api.md](../scout-demo-api.md#conversation-api-behind-techscout_conversation)). What changes:
+
+- **What the page sends.** `POST /api/conversations` with `{text, client_id}`, then
+  `POST /api/conversations/{id}/messages` with `{text, client_id, expects}` and the `X-Conversation-Key` header. Every
+  typed message is a turn in the search lane and counts as one of the conversation's 8 searches. A click (`action`)
+  is not used: it gets "Type what you would like, and I will look." in the quick lane and spends nothing.
+- **What the page receives.** `GET /api/conversations/{id}` returns the same state. A reply (a message with role `scout`) has `kind`
+  `options` (with cards) or `answer`, `text`, `lines` (the message, the unchecked links, the question, the list line),
+  `offers` (card ids), `agentic` (the saved state above) and `agentic_reply` (the reply as the model will see it next
+  turn). Each card in `offers` has `number`, `state` (`current` or `earlier`), `read_at` and an `offer` with
+  `engine: "agentic"`, `tier` (`best` for a pick, `alternative`), `shop`, `title`, `url`, `price` (Decimal text),
+  `currency`, `in_stock` (`true` or null), `condition`, `outside_directory`, `price_note` and `gaps` (why an
+  alternative does not fit). There is no `identity`: the Agentic engine never claims "Exact match".
+- **Events.** `progress` with `searching`, then `writing`. Cards arrive with the finished turn, not one by one.
+- **Errors.** A failed turn adds a `notice` with `retry: true` ("The search couldn't finish just now. Try again.").
+  The cards and the list stay as the last good turn left them.
+
+## Tested at the interface with the Agentic engine
+
+[`tests/test_agentic_interface.py`](../../tests/test_agentic_interface.py) drives the page's conversation API on an app
+that `create_app` builds with `TECHSCOUT_ENGINE=agentic`. The turn runner, its `Meter`, the loop, the checker and
+Scout's reader and catalogue search are real. Alpha Shop is synthetic (mock transport, a local catalogue snapshot).
+Only the model's HTTP reply, the ledger hold and LebTech are faked. The snapshot says USD 99.00; the live product says
+USD 42.00.
+
+- **Malformed model output.** A call to an unknown tool and a `final_answer` that is not valid JSON both go back to the
+  model; its next answer is checked and shown at USD 42.00 with its read time. A `final_answer` whose `message` is a
+  number in all three checks ends in the retry notice, no card and no saved state, with its four calls counted. The
+  next message in the same conversation gets a checked card.
+- **Stale state.** A pick at the catalogue's USD 99.00 is refused ("not a price this page states"); the corrected card
+  shows USD 42.00 and the page's read time. A pick kept at USD 99.00 is dropped and its "$99" sentence replaced. A
+  product gone from the shop since the snapshot is not offered. A card from an earlier turn is not offered again
+  without a new read in this turn.
+- **A quote on no page opened this turn** is refused, and the pick is dropped after three checks.
+- **A pick over the buyer's hard maximum** ("up to $40", USD 42.00) is refused. Moved to `alternatives` it is shown
+  only as an alternative, labelled "over your budget". Kept as a pick it is dropped.
+- Each test also checks the saved conversation and that every model call was held and settled in the fake ledger.
+
 ## Limitations
 
 - The contract test checks names, codes and field lists. It cannot check that every sentence of prose here is
@@ -674,3 +862,8 @@ shown as a price.
   `app/openrouter.py` and is not repeated here.
 - Scout Orchestrator (`app/scout/pipeline.py`) uses the same readers, evidence and checker but its own roles and
   schemas. This page covers Scout Loop's tool contracts, which are the scout's tools.
+- The Agentic engine's interface tests were not repeated by hand on the running page. Its contract test checks tool
+  names, parameters, pick fields and limits; the rules of `verify.py` are covered by `tests/test_agentic_experiment.py`
+  and the interface tests, not by the contract test.
+- One gap in the Agentic engine's checker is open (a draft with no `message` skips the pick checks; see
+  [What `verify.py` checks in the draft](#what-verifypy-checks-in-the-draft)).
