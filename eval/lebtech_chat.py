@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
+import threading
 import time
 from urllib import robotparser
 
@@ -134,6 +135,7 @@ class LebTechChat:
         self.home = Path(home)
         self.home.mkdir(parents=True, exist_ok=True)
         self.opener, self.robots, self.pages, self.checked = opener, robots, {}, False
+        self.unnamed = {}           # thread -> a conversation whose first message has no answer yet
 
     def version(self, cwd) -> str:
         return VERSION
@@ -150,12 +152,15 @@ class LebTechChat:
                     r.received, r.status, r.detail = utc_now(), 'setup', 'robots.txt does not allow the advisor'
                     return r
                 self.checked = True
-            page = self.pages.get(session) if session else None
-            if page is None:
+            me = threading.get_ident()
+            page = self.pages.get(session) if session else self.unnamed.get(me)
+            if page is None:            # a resend goes into the same chat, as a person's would
                 snap = self._snapshot_path(session) if session else None
                 page = self.opener(json.loads(snap.read_text('utf-8')) if snap and snap.exists() else None)
                 if session:
                     r.notes.append('the conversation was reopened from its saved copy after a restart')
+                else:
+                    self.unnamed[me] = page
             body, shown = page.ask(text, seconds)
         except PermissionError as exc:
             r.received, r.status, r.detail = utc_now(), 'setup', str(exc)[:300]
@@ -176,13 +181,16 @@ class LebTechChat:
         snap = page.snapshot()
         session = session or snap.get('sid') or f'volt-{int(time.time() * 1000)}'
         self.pages[session] = page
+        if self.unnamed.get(threading.get_ident()) is page:
+            del self.unnamed[threading.get_ident()]
         self._snapshot_path(session).write_text(json.dumps(snap, ensure_ascii=False), 'utf-8')
         r.status, r.text, r.session = 'ok', shown, session
         r.events = [dict(type='volt', cards=len(body.get('recommendations') or []), links=len(body.get('links') or []))]
         return r
 
-    def finished(self, session: str) -> None:
-        """The item is over: close its page (called from the thread that ran the conversation)."""
-        page = self.pages.pop(session, None)
-        if page is not None:
-            page.close()
+    def finished(self, session: str | None) -> None:
+        """The item is over: close its page (called from the thread that ran the conversation), also one whose first
+        message never got an answer."""
+        for page in (self.pages.pop(session, None) if session else None, self.unnamed.pop(threading.get_ident(), None)):
+            if page is not None:
+                page.close()

@@ -130,6 +130,19 @@ class LebTechTests(unittest.TestCase):
             self.assertEqual(c2.send(self.arm, 'x', None, None, 600).status, 'setup')
             self.assertEqual(pages, [])
 
+    def test_a_failed_first_message_is_resent_in_the_same_chat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            c, pages = self.chat(tmp, [(dict(reply='hiccup', error=True), 'hiccup'), RuntimeError('page'),
+                                       (dict(error=False), 'Here you go.')])
+            self.assertEqual([c.send(self.arm, 'phone?', None, None, 600).status for _ in range(3)],
+                             ['error', 'error', 'ok'])
+            self.assertEqual(len(pages), 1)                     # one browser for the whole conversation
+            self.assertEqual(pages[0].asked, ['phone?'] * 3)
+            c2, pages2 = self.chat(tmp, [(dict(reply='hiccup', error=True), 'hiccup')])
+            c2.send(self.arm, 'x', None, None, 600)
+            c2.finished(None)                                   # never answered: still closed at the end
+            self.assertTrue(pages2[0].closed)
+
     def test_robots_rules_are_read(self):
         self.assertTrue(allowed(lambda: 'User-Agent: *\nAllow: /\nDisallow: /compare\n'))
         self.assertFalse(allowed(lambda: 'User-Agent: *\nDisallow: /api/\n'))

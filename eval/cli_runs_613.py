@@ -232,7 +232,7 @@ class Runner:
             rec.update(done=True, finished=c611.now())
             self.store.put(rec)
         finished = getattr(self.senders.get(arm.app), 'finished', None)
-        if finished and rec['session']:          # a browser conversation is closed in the thread that opened it
+        if finished:                              # a browser conversation is closed in the thread that opened it
             finished(rec['session'])
         self.emit(f'{"/".join(map(str, key))} ' + ' '.join(t['status'] for t in rec['turns']))
         return 'done'
