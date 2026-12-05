@@ -2,23 +2,19 @@
 
 This page is for anyone who wants to use TechScout on a request of their own. It takes about ten minutes.
 
-## Open the page with your own OpenRouter key
+## Sign in
 
-The page runs on **your own OpenRouter key**, so you pay for your own requests and no project key is involved.
+| | |
+| --- | --- |
+| **Address** | https://18-199-4-148.sslip.io |
+| **Passcode** | `PASSCODE-GOES-HERE` |
 
-1. Get a key at https://openrouter.ai/keys (an OpenRouter account with a few dollars of credit is enough: one answer
-   costs about USD 0.20 to 0.30, see [cost](../acceptance/scout/agentic-experiment/cost.md)).
-2. Open **https://18-199-4-148.sslip.io**. No sign-in is needed.
-3. Paste the key into the **"Your OpenRouter key"** box at the top of the chat and press **Save**.
-4. Type a request (below) and send it.
+Open the address, type the passcode on the sign-in page and press Enter. The browser stays signed in for 7 days.
+The same passcode is given at the top of [GRADING.md](../GRADING.md).
 
-**What happens to your key.** It is kept in your browser's local storage and sent only inside your own messages, over
-HTTPS, in the request body. The server uses it for that message's model calls and never saves or logs it
-([threat model](threat-model.md)). Press **Forget key** to remove it from the browser; you can also delete the key on
-OpenRouter after the review.
-
-**Limits.** Each conversation allows 30 messages, 8 searches and USD 1.50 of model calls on your key. Without a key, or
-with a key OpenRouter refuses, the page says so and spends nothing.
+**Limits.** Each conversation allows 30 messages, 8 searches and USD 1.50 of model calls; the whole page allows USD 10
+a day (UTC). These limits protect the model key. If the page says the day's budget is used up, the
+[offline checks](#if-the-page-is-down-or-the-budget-is-used-up) below need no page and no key.
 
 ## What answers you
 
@@ -75,7 +71,7 @@ such a listing visible with the doubt named and never confirmed, and a regressio
 ([trace and replay](grading/traces.md#locating-the-fault-from-the-trace), [Failure Matrix](failure-matrix.md#the-matrix)).
 The Agentic engine has its own checks for the same risk: a price must be within 1% of one the page states.
 
-## If the page is down
+## If the page is down or the budget is used up
 
 Everything that supports the results runs offline, without the page or any key ([REPRODUCE.md](../REPRODUCE.md)):
 

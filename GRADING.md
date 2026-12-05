@@ -9,7 +9,7 @@ This is the starting point for the EECE 503P grading agent and the professor (Ap
 | **Project** | TechScout: a chat that finds the phone, laptop, tablet, monitor or headphones a buyer in Lebanon wants at the lowest listed price from a reviewed Lebanese shop, with a link to the exact listing |
 | **Team** | Hasan ([`han33-dotcom`](https://github.com/han33-dotcom)), Ahmad ([`Ahmad860187`](https://github.com/Ahmad860187)), Mohammad ([`MohamadNasrallah`](https://github.com/MohamadNasrallah)) |
 | **Version** | tag `v1.0-course` |
-| **Try it** | https://18-199-4-148.sslip.io with **your own OpenRouter key**, pasted into the "Your OpenRouter key" box at the top of the chat (get one at https://openrouter.ai/keys; about USD 0.20-0.30 an answer). No sign-in. Steps and requests to try: [docs/demo.md](docs/demo.md) |
+| **Try it** | https://18-199-4-148.sslip.io, passcode `PASSCODE-GOES-HERE` ([what to try](docs/demo.md)) |
 | **System under test** | The TechScout page with the **Agentic engine** ([`experiments/agentic`](experiments/agentic/README.md), [`app/scout/agentic_turns.py`](app/scout/agentic_turns.py)); the earlier engine, **Scout** ([`app/scout`](app/scout/)), is one setting away and is the subject of the earlier evaluations |
 | **Scope** | Lebanese shops in the shop directory; the shop's listed price (VAT and delivery are not checked); no checkout, payment or account. The buyer buys on the shop's site ([buyer product contract](docs/buyer-product-contract.md)) |
 | **Rerun without keys** | [REPRODUCE.md](REPRODUCE.md): `python eval/reproduce.py` rebuilds the headline tables (10 of 10 match); `python eval/reproduce.py --failure` runs a failure case |
@@ -19,7 +19,7 @@ This is the starting point for the EECE 503P grading agent and the professor (Ap
 1. **Who needs it** (2 min): [user and workflow](docs/grading/user-and-workflow.md) — today's search shop by shop, a
    documented case (H03), and how often it matters (441 products in two or more shops; for 66% the cheapest shop is not
    one of the three largest).
-2. **What it does** (3 min): open the address above, paste your OpenRouter key into the box at the top, and type `Sony WH-CH520 headphones under $50`
+2. **What it does** (3 min): sign in at the address above and type `Sony WH-CH520 headphones under $50`
    ([more requests and what should happen](docs/demo.md)).
 3. **The headline** (3 min): [stage 2 results](acceptance/scout/agentic-experiment/stage-2/RESULTS.md) — safe on 28 of
    30 new sealed requests, better than five other assistants by the test fixed before the run. On strict PASS (15 of 30)
@@ -56,7 +56,7 @@ This is the starting point for the EECE 503P grading agent and the professor (Ap
 | Replay a fault before and after its fix | `python eval/replay_387.py run tests/fixtures/replay_387/sol62-B-E09.json --code <checkout>` ([how](docs/grading/traces.md#replay-before-and-after-the-fix)) |
 | Tool contracts and the page's interface | `python -m unittest tests.test_tool_contracts tests.test_scout_interface tests.test_agentic_contracts tests.test_agentic_interface -v` |
 | Verify a sealed file's hash | `git show HEAD:acceptance/scout/agentic-experiment/stage-2/sealed-items.json \| sha256sum` ([hashes](REPRODUCE.md#5-check-the-sealed-files)) |
-| Use the product | the hosted page above, with your own OpenRouter key ([how](docs/demo.md)) |
+| Use the product | the hosted page above (passcode given above) |
 | A live run or a new grading | needs an OpenRouter key and the shared ledger settings ([REPRODUCE.md: what needs keys](REPRODUCE.md#7-what-needs-keys)) |
 
 ## Criteria
@@ -125,7 +125,7 @@ How the design got here, generation by generation: [design history](docs/design-
 
 | Level | Rubric | Evidence |
 | --- | --- | --- |
-| 1 | Names a real operating constraint | 120 s per buyer message, USD 1.50 per conversation (on the visitor's own key), per-shop request pacing ([report](docs/report.md#8-operating-constraint-and-cost)) |
+| 1 | Names a real operating constraint | 120 s per buyer message, USD 1.50 per conversation and USD 10 a day on the page, per-shop request pacing ([report](docs/report.md#8-operating-constraint-and-cost)) |
 | 3 | Measures it under stated conditions. Reports relevant latency, usage, and cost per successful task where applicable | Scout: median latency, model calls, tokens and USD per PASS counting every run ([constraint and cost](acceptance/scout/constraint/README.md), [tables](acceptance/scout/constraint/records-analysis.md)); the Agentic engine: [cost.md](acceptance/scout/agentic-experiment/cost.md) |
 | 5 | Varies the limiting condition. Counts failed attempts in cost and explains where cost, latency, or reliability changes the recommendation | Run time limits of 60, 90 and 120 s, three repeats each, crashed and hung attempts counted ([varied](acceptance/scout/constraint/varied/README.md)); [where cost changes the recommendation](acceptance/scout/constraint/records-analysis.md#where-cost-changes-the-recommendation) |
 
