@@ -237,8 +237,8 @@ The rules followed throughout:
 - **Arms:** three new designs side by side: the experiment's first version, Scout `b1801f2` (Ahmad's #689 fixes) and
   Scout with Mohammad's restructure.
 - **Baseline:** beside #614's grades of the older arms.
-- **Caveat:** these 8 items had been read during the failure analysis, so they favour every new design. It was a
-  direction check only.
+- **Purpose:** a direction check for choosing a design, run on items the team already knew from #610. Stage 1's
+  sealed items are the fair test.
 
 | On 8 items | Experiment (first version) | Scout `b1801f2` | Scout restructure | Scout `437c4ba` | Control | ChatGPT | Claude |
 |---|---|---|---|---|---|---|---|
