@@ -1,3 +1,5 @@
+> Written for the 5 Dec 2026 defense, before the final results. The final results and argument are in the [report](../report.md).
+
 # Q&A preparation
 
 **Status: skeleton ([#397]).** The likely challenges listed in [#397](https://github.com/han33-dotcom/TechScout/issues/397), plus a few the evidence invites.

@@ -19,7 +19,7 @@ folders are kept where they are, with a status banner (see the [evidence index](
 | 8 | 29 Nov-1 Dec | Scout Loop against Scout Orchestrator on fresh requests ([#289](https://github.com/han33-dotcom/TechScout/issues/289), [#308](https://github.com/han33-dotcom/TechScout/issues/308)) | Scout Loop 17 and 16 PASS of 20 over two passes, Scout Orchestrator 15 and 14; both far above every baseline; the lead between them is not significant | Choose Scout Loop; fix what the evaluation found |
 | 9 | 1-4 Dec | Fixes, then the **conversation layer** | The fixes did their job on the requests that exposed them; the chat passed its re-test | Freeze Scout at `437c4ba` and compare it with general assistants |
 | 10 | 2-4 Dec | **Sealed comparison** against ChatGPT, Claude and Same model alone ([#610](https://github.com/han33-dotcom/TechScout/issues/610)) | No "better than" in either direction; Scout made the most wrong claims on single requests | Find out why, and try a different split between model and code |
-| 11 | 4-5 Dec | **Agentic engine** | Safe on 28 of 30 new sealed requests, better than each of five other arms, the same model on its own included ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2) | On the TechScout page since 5 Dec; results added whatever they show |
+| 11 | 4-5 Dec | **Agentic engine** | Safe on 28 of 30 new sealed requests, better than each of five other arms by the fixed test, the same model on its own included (on strict PASS, not shown better than the same model alone) ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2) | On the TechScout page since 5 Dec; results added whatever they show |
 
 **What stayed the same through all five generations:** every price, stock, condition and identity claim must rest
 on a page read in the same run; money is exact decimals and an unknown amount is never shown as zero; shops are read
@@ -180,8 +180,9 @@ Agentic engine moves code's checks to the end of the turn.
   own (20 of 30; Holm p 0.02, difference +10% to +47%); one item with a wrong claim against 1 to 20 for the others
   ([stage 2](../acceptance/scout/agentic-experiment/stage-2/RESULTS.md)).
 - **What to keep in mind.** "Safe" was made the claim measure after stage 1's results were seen, though before any
-  stage 2 request existed (Amendment 7). The strict verdicts are in the saved grades (`grades.json`) but not yet
-  tabulated. The Agentic engine on the page runs the evaluated code plus the fields the page needs.
+  stage 2 request existed (Amendment 7). On strict PASS it had 15 of 30 against 1 to 9 for the others, and the same
+  test does not show it better than GPT-6.2 Sol alone there; its clear gain is fewer wrong claims
+  ([strict](../acceptance/scout/agentic-experiment/stage-2/strict.md)). The Agentic engine on the page runs the evaluated code plus the fields the page needs.
 - **Status.** On the TechScout page since 5 Dec, behind the `TECHSCOUT_ENGINE` switch, with Scout one setting away
   ([hosted demo](hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)).
 

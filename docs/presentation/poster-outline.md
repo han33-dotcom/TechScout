@@ -1,3 +1,5 @@
+> Written for the 5 Dec 2026 defense, before the final results. The final results and argument are in the [report](../report.md).
+
 # Poster outline
 
 **Status: outline ([#397]).** The same story as the [talk](talk-outline.md) and the
