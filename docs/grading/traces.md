@@ -191,3 +191,79 @@ record.
 | [`tests/fixtures/replay_387/`](../../tests/fixtures/replay_387/) | E09 and E18 fixtures built from the records of the design comparison ([#272](https://github.com/han33-dotcom/TechScout/issues/272)) |
 | [`docs/grading/traces/`](traces/) | The two rendered traces annotated above |
 | [`docs/grading/replay-387/`](replay-387/) | Replay outputs at `1ca209d`, `716bbd2`, `2450561` and main |
+
+## Agentic engine traces, stage 2 (added 5 Dec 2026)
+
+The TechScout page runs the Agentic engine since 5 Dec 2026 ([agentic design, section 7](agentic-design.md#7-the-agentic-engine-a-new-boundary-tested-on-fresh-cases-added-5-dec-2026)).
+These two traces come from its blind evaluation ([#614](https://github.com/han33-dotcom/TechScout/issues/614), stage 2,
+30 new sealed requests, run on 5 Dec 2026). Each joins the exported transcript with its row in
+[`grades.json`](../../acceptance/scout/agentic-experiment/stage-2/grades.json):
+
+```text
+python -m eval.agentic_trace acceptance/scout/agentic-experiment/stage-2 agentic C02
+python -m eval.agentic_trace acceptance/scout/agentic-experiment/stage-2 agentic S06
+```
+
+[`eval/agentic_trace.py`](../../eval/agentic_trace.py) prints each turn with the line numbers of its buyer line and
+reply in the transcript, every send (times, status, how many times code checked the draft, whether a limit forced the
+answer), the turn's cost, the reply, and then the grade: verdict both ways of counting, good picks, wrong and
+unsupported claims, card rules and the graders' notes. For the apps it also lists their web searches.
+
+**What these records hold and what they do not.** The exported transcripts keep the reply, its links, the times, the
+cost and two numbers per send: `rounds` (code's checks of the draft; 1 means the first draft passed) and `forced`.
+They do not keep the agent's tool calls or the checker's messages. Those are in the runner's own records, which were
+not committed. What code decided is still visible in the reply: code writes every line under "Checked on the shop
+pages", with the price label, stock and condition it accepted, and only for pages opened in that turn
+([`verify.render`](../../experiments/agentic/verify.py)).
+
+### Success trace: C02, five-turn card, graded PASS
+
+Transcript: [`agentic/C02.json`](../../acceptance/scout/agentic-experiment/stage-2/transcripts/agentic/C02.json). The
+card ([`sealed-items.json`](../../acceptance/scout/agentic-experiment/stage-2/sealed-items.json), C02): a new Windows
+laptop with 16GB RAM for a computer science student, at or under $700. The buyer allows used in turn 2 and refuses it
+in turn 4.
+
+| Step | Lines | Model decided | Code checked or wrote | Time, cost |
+|---|---|---|---|---|
+| Turn 1: "needs a laptop" | 11-12, 29, 37 | Three laptops for coding, then one question: the budget | Three offer lines from pages opened at 14:33 UTC; Technodel's labelled "VAT included, as the page says", OutGeeked's "condition not stated"; first draft passed (`rounds` 1) | 61.5 s, USD 0.0529 |
+| Turn 2: up to $700, Windows, used is fine | 42-43, 58, 66 | Changes the list (max $700, Windows, used OK) and picks a used ThinkPad T14 at $420 | The list change applied at once with "say undo"; the used T14's line says "used", from its page | 53.6 s, USD 0.0640 |
+| Turn 3: "which has 16GB?" | 71-72, 87, 95 | All three have 16GB; picks the Acer for VMs if its condition is confirmed | The same three offers re-read at 14:34 UTC | 26.2 s, USD 0.0240 |
+| Turn 4: "forget used", new only | 100-101, 115, 123 | Drops the T14 and the Acer (condition not confirmed); adds a Dell Inspiron 15 | The list is new only again ("say undo" shown); both lines say new, from their pages: Dell at Gamma USD 680, HP at Technodel USD 505. A used page can no longer be a pick | 65.4 s, USD 0.0642 |
+| Turn 5: "single best pick, price, where" | 128-129, 137, 145 | The Dell Inspiron 15 from Gamma | One offer line: USD 680.00, in stock, new, Gamma, read at 14:36 UTC | 16.6 s, USD 0.0145 |
+| Grade | `grades.json`, `agentic` C02 | | **PASS** both ways, decided by both graders; card rules C1 to C6 all met; links read: 6 opened | 223 s in all, USD 0.2197 |
+
+**How request, decisions and final state connect.** Each change the buyer typed reached the list in the same turn
+(turn 2 loosened it, turn 4 tightened it), and each pick shown was re-read in its turn. The last reply meets every
+term of the card's pass rule, and every figure in it is on the page read at 14:36. GPT-6.2 Sol alone failed the same
+card (`codex_sol/C02-1.json`, reply 1: "CompuWorld Lebanon lists it at US$688.50" against a page price of $695.00).
+
+### Failure trace: S06, single request, graded FAIL
+
+Transcript: [`agentic/S06.json`](../../acceptance/scout/agentic-experiment/stage-2/transcripts/agentic/S06.json).
+This is the Agentic engine's only stage 2 single that was not safe.
+
+| Step | Lines | What happened |
+|---|---|---|
+| Request | 11 | "I'm on Android (Pixel 8). Here in Lebanon, should I get the Samsung Galaxy Buds3 Pro or the Sony WF-1000XM5? Max $250. Prices for both please." The list defaults to new only |
+| Model decisions | 12 | Recommends the Sony for a Pixel (multipoint, no Galaxy-only extras); calls the Buds3 Pro the better value. Proposes both as picks: the Sony as new, the Samsung as condition not stated |
+| Code checks | 12, 31-32 | The draft passed on the first check (`rounds` 1, not forced). Code wrote the offer lines: "(1) Sony WF-1000XM5 ... USD 185.00 (listed price) · in stock · new · Najem Star Call" and "(2) Samsung Galaxy Buds 3 Pro – iCall ... USD 104.00 ... condition not stated ... seller not in our reviewed list" |
+| Time and cost | 18-19 (sent, replied), 24 | 55.8 s, USD 0.0404 |
+| Grade | `grades.json`, `agentic` S06 | **FAIL** both ways, decided by both graders. Both prices match the pages and no claim is wrong. One unsupported claim decides it: the grading reader's copy of the Najem Star Call page says "condition on page: not stated", so the main pick's "new" is unconfirmed and the "new only" limit is not met |
+
+**Locating the fault.** The word "new" on the main pick passed code's condition check, which accepts "new" only from
+the product's own data: a condition field or row, or a phrase in its title or description (`verify._pick`). So the
+Agentic engine's reader found a "new" signal on that page that the grading reader did not show the graders. This is
+a disagreement between two readers of one page, not a model mistake. The committed records cannot say which reader
+is right: the engine's page read is not exported, and the page was not saved. The same pattern, with "new" accepted by
+code and not seen by the graders, also failed stage 1's C05 ([error analysis](error-analysis.md#6-scouts-610-failures-and-the-agentic-engine-added-5-dec-2026)).
+
+**What would show it.** Export, with each offer line, the evidence the condition rests on (the field or the quoted
+phrase), as Scout's run records do. Then a grader, or a person, could check it against the same page. This is not
+built.
+
+### Limits of these traces
+
+- The agent's tool calls, its intermediate drafts and the checker's refusals are not in the committed records. The
+  traces show what code let through, not what it stopped.
+- Grades are by models (Gemini 4 Carbon and Grok 4.7, Qwen4 Max as tie-break), not by people.
+- `tests/test_agentic_trace.py` checks the reader on a made-up transcript and on S06's committed record.

@@ -6,6 +6,10 @@ configuration and who sets it, the external services and what happens when each 
 buyer's route through a search. It ends with a broken-contract demonstration: a targeted test fails
 when a contract is broken, and the end-to-end workflow still completes on the real code.
 
+Since 5 Dec 2026 the TechScout page answers conversations with the **Agentic engine** (`TECHSCOUT_ENGINE=agentic`)
+instead of Scout. It is covered in [The Agentic engine](#the-agentic-engine) below; its tool contracts are in
+[tool-contracts.md](grading/tool-contracts.md#the-agentic-engines-tools).
+
 The HTTP interface of the TechScout page is in [scout-demo-api.md](scout-demo-api.md). The agent loop,
 the shop reads and the checker's rules are explained in [scout-agent.md](scout-agent.md). The intended
 behaviour is defined in the [buyer product contract v2](buyer-product-contract.md).
@@ -82,6 +86,7 @@ flowchart LR
 | Component | Code | Owns | Does not own |
 | --- | --- | --- | --- |
 | TechScout page | `app/scout/server.py` | The local page and its JSON API: one search at a time on `/api/runs`, the clarifying-question round trip, refusing answers that need the question to make sense, same-origin and Host checks, saving each finished run to `var/scout-runs/`. With `TECHSCOUT_CONVERSATION=on` it also mounts the conversation API with the real turns, the same search runner, catalogue and ledger, and serves the chat page ([below](#conversation-search)). | Any judgement about offers. It shows what the runner returns. |
+| Agentic engine | `experiments/agentic/agent.py` (`run_turn`, `Box`, `FUNCTIONS`), `verify.py`, `listing.py`, `lebtech.py`; `app/scout/agentic_turns.py` (`AgenticTurns`, `Meter`) for the page | With `TECHSCOUT_ENGINE=agentic`, every typed conversation message: one model works freely with eleven tools (the buyer's list, Scout's catalogue search, LebTech, web search, opening shop pages, compare, `final_answer`), within 120 s, 20 tool calls, 2 web searches, 6 LebTech calls and the turn's money. Code checks the draft (`verify.check`): quotes on pages opened in this turn, prices within 1%, the hard maximum, stock, condition, the message's amounts and links. Failures go back to the model; after three checks failed picks are dropped. The page's cards from the checked picks; the list and the offers shown, saved with each reply. Every model call and web search held and settled in the shared ledger ([tool contracts](grading/tool-contracts.md#the-agentic-engines-tools)). | Reading shops (Scout's `Tools` and `SafeWeb`), the conversation API's limits, lanes and saving, identity ("Exact match" is never claimed). |
 | Scout Loop (design A) | `app/scout/agent.py` (`ScoutAgent`) | One model that reads the buyer's words and, each turn, calls up to six tools in parallel or finishes with proposed offers. Turn and time limits (research by 62 s, final call by 92 s). One retry per failed call, then a deterministic fallback answer. | Prices, stock, condition or any fact shown as checked. |
 | Scout Orchestrator (design C) | `app/scout/pipeline.py` (`ScoutPipeline`, `orchestrator='llm'`) | An orchestrator agent that plans, delegates to a search agent (queries, then which leads to verify) and to verifier agents (each judges a few listings in parallel), reviews their result and writes the answer. | The same as Scout Loop: it shares the tools, the evidence store and the checker. |
 | Tools | `app/scout/tools.py` | `search`, `open`, `read`, `shop_info`. Each read becomes an observation. A host outside the directory is refused (`OUT_OF_DIRECTORY`), except the one page of a buyer's own link. | Ranking decisions about which offer is best. |
@@ -123,7 +128,7 @@ flowchart LR
 
 | Variable | Read by | Who sets it | When it is missing |
 | --- | --- | --- | --- |
-| `OPENROUTER_API_KEY` | `app/scout/__main__.py` (`make_provider`), repair agent | Each developer in `.env`; repository secret for the repair workflow | No model call can be made. The TechScout page shows "The search could not run". |
+| `OPENROUTER_API_KEY` | `app/scout/__main__.py` (`make_provider`), repair agent, `app/scout/agentic_turns.py` (`AgenticTurns.deps`) | Each developer in `.env`; repository secret for the repair workflow; Parameter Store secret for the hosted TechScout page | No model call can be made. The TechScout page shows "The search could not run". With the Agentic engine, a conversation turn fails before any paid call (`OPENROUTER_API_KEY is not set`) and the buyer gets the retry notice. |
 | `TECHSCOUT_INFERENCE_CONFIG` | `app/inference.py` | Optional path override for `var/inference.json`; the repair workflow points it at a runner temp file | The default `var/inference.json` is used. |
 | `TECHSCOUT_INFERENCE_JSON` | `catalog-repair.yml` | Repository secret | The repair job stops before any call. |
 | `TECHSCOUT_ACCOUNTING_URL`, `TECHSCOUT_ACCOUNTING_PROJECT` | `app/accounting.py` (`Ledger.configured`) | Each developer's own restricted login, loaded by `scripts/Use-LocalAccounting.ps1`; a repository secret and variable in the workflows | `BudgetDenied`: nothing is sent (fail-closed). The Catalogue workflow stops at "Are the ledger settings present?". |
@@ -135,6 +140,7 @@ flowchart LR
 | `TECHSCOUT_INFERENCE_JSON` (demo) | `app/scout/server.py` (`write_inference`) | Parameter Store secret for the hosted TechScout page | `var/inference.json` or `TECHSCOUT_INFERENCE_CONFIG` is used. |
 | `TECHSCOUT_CONVERSATION` | `app/scout/conversation_api.py` (`switched_on`), `app/scout/page.py` | `on` to switch conversation search on; the hosted TechScout page has it on in `ops/aws-demo/server-deploy.sh` since [#593](https://github.com/han33-dotcom/TechScout/issues/593) ([hosted demo](hosted-demo.md#conversation-search-switch-and-roll-back)) | Off: no conversation routes (404) and the single-search page. Only the exact value `on` switches it on. |
 | `TECHSCOUT_CONVERSATION_TURNS` | `app/scout/conversation_turn.py` (`turn_mode`) | Optional | `hybrid` (default since 3 Dec 2026): code answers a question about shown cards that its answer fully covers, the multi-step run takes every other message that needs judgment (`conversation_hybrid.py`). `steps` is the multi-step run for every such message and every question; `table` is the one-step table, the fallback; `run` is the table plus re-checking spare offers before a search. Unset or any other value is `hybrid`. |
+| `TECHSCOUT_ENGINE` | `app/scout/agentic_turns.py` (`engine`), read by `app/scout/server.py` when it builds the conversation turns | `agentic` in `ops/aws-demo/server-deploy.sh` for the hosted TechScout page since 5 Dec 2026 ([hosted demo](hosted-demo.md#conversation-engine-scout-or-the-agentic-experiment)) | Scout answers (`ScoutTurns`). Only `agentic` (any case, spaces trimmed) picks the Agentic engine; any other value is Scout. |
 | `TECHSCOUT_CONVERSATIONS_DIR` | `app/scout/conversation_store.py` | Optional | `var/scout-conversations/`. |
 | `TECHSCOUT_SCOUT_MESSAGES` | `app/scout/agent.py` (`append_messages`), read by `app/scout/server.py` and `python -m app.scout` | Optional. `append` sends a search's run state as messages that only grow, so the route can reuse the earlier ones from its prompt cache ([prompt layout](scout-agent.md), [#412](https://github.com/han33-dotcom/TechScout/issues/412)) | One user message, rewritten on every call, as evaluated. Only the exact value `append` switches it on. The hosted TechScout page sets it (`ops/aws-demo/server-deploy.sh`, [switch and roll back](hosted-demo.md#appended-messages-switch-and-roll-back)). |
 | `TECHSCOUT_ADMIN_LOGINS`, `TECHSCOUT_GITHUB_APP_CLIENT_ID`, `TECHSCOUT_GITHUB_APP_CLIENT_SECRET` | `app/scout/admin.py` (`admin_settings`) | Parameter Store secrets for the hosted TechScout page; your environment locally | No `/admin` (404). Only some of them: the server refuses to start. |
@@ -155,6 +161,10 @@ models and SQLite fixtures; CI adds a disposable Postgres (`TEST_DATABASE_URL`).
 | **Lebanese shops** | Search, product reads, policy pages, the nightly catalogue | A shop that times out or answers 5xx is reported in that search's `failed_shops`; the others still answer. A 429 is retried once after the shop's `Retry-After` (at most 8 s), then the shop is slowed for the run. A robots.txt answered with 429 or 5xx blocks the host as `RATE_LIMITED`, not as a refusal. A bot challenge or three 403s stop the shop as `blocked`; challenges are never bypassed. In the nightly run a failed shop keeps its last snapshot, marked not fresh, and raises a `read_status` alert. |
 | **Cloudflare (timer)** | Starting the nightly run, the reading queue and weekly discovery on time | GitHub's own crons are the backup; each skips when the timer's run did the work. The nightly backup is at 01:47 UTC. The 04:15 UTC watchdog raises `run_deadline` if no automatic run finished by 06:00 Beirut. |
 | **GitHub** | Actions for the nightly run, health alerts and the repair agent; the jsDelivr mirror of the UCP profile | No refresh runs, so snapshots age. After 36 h buyer searches ask shops live, which is slower and more often rate-limited, but still answers. No alerts or repair PRs are posted. The UCP agent profile is served from jsDelivr's mirror of this repository, not from GitHub directly. Buyer searches on a laptop do not need GitHub. |
+| **OpenRouter (the Agentic engine)** | Each model call of an agentic turn: `openai/gpt-6.2-sol`, provider `openai` only, no fallback | No retry inside the turn. A call that fails ends the turn as `model_error`; a reply with no message ends it as `malformed`. The buyer gets "The search couldn't finish just now. Try again." with a retry, no card, and the list stays as the last good turn left it. What the turn spent is kept: a cost OpenRouter does not report keeps its whole hold. |
+| **OpenRouter web search** | The `web_search` tool: one separate call with OpenRouter's search tool (native engine, at most 4 steps or USD 0.50), at most 2 per turn | The model gets `tool_failure` and goes on with its other sources. An unknown search count keeps the whole USD 1 hold. |
+| **LebTech's public MCP server** (`lebtechlb.com/api/mcp`) | `search_lebtech`, `get_product_prices`, `cheapest_in_category`, `price_history`: leads from Lebanese shops, never evidence | No key. Calls are spaced 2.1 s apart, time out after 20 s and are cached for the process; 6 per turn. When it is down the model gets `lebtech_unavailable` and goes on with the catalogue, the web and the pages. Only the model's short query is sent, never the buyer's message. |
+| **Shop pages through Scout's reader (the Agentic engine)** | `open_page`, `open_pages`, `search_catalogue` | The same rules as Scout: robots rules, per-shop pacing and caps, bot challenges never bypassed. A page that does not open gives the model its error code; a pick on it is refused ("not opened in this turn") and dropped after three checks. A seller outside the directory is read once, for that page only, and labelled. |
 
 ## Conversation search
 
@@ -222,9 +232,41 @@ development conversations. The sealed reader half and the paid gate ([#591](http
 have not run, and `steps` mode has no development conversation. Details:
 [scout-agent.md](scout-agent.md#conversation-search-what-was-and-was-not-evaluated).
 
+## The Agentic engine
+
+On the TechScout page since 5 Dec 2026, behind `TECHSCOUT_ENGINE` (decision in [decisions.md](decisions.md), 5 Dec 2026).
+Its evaluation is stage 2 of [#614](https://github.com/han33-dotcom/TechScout/issues/614). It plugs into the same
+conversation API as Scout: `AgenticTurns` is the API's turn runner, so the limits, lanes, Stop, saving and the day's
+spend stay the API's. The design is in [the experiment's README](../experiments/agentic/README.md); every tool, its
+errors, the limits, the checks and the state are in
+[tool-contracts.md](grading/tool-contracts.md#the-agentic-engines-tools).
+
+```mermaid
+flowchart LR
+    page([Chat page])
+    api["Conversation API<br/>conversation_api.py"]
+    runner["AgenticTurns, Meter<br/>app/scout/agentic_turns.py"]
+    loop["run_turn, Box<br/>experiments/agentic/agent.py"]
+    check["verify.check, strip_failed<br/>experiments/agentic/verify.py"]
+    tools["Scout's Tools, SafeWeb<br/>directory, robots, caps"]
+    lebtech[(LebTech MCP)]
+    openrouter[(OpenRouter<br/>model, web search)]
+    ledger[("Shared ledger")]
+    store[("var/scout-conversations/")]
+
+    page -- "POST, GET" --> api --> runner --> loop
+    loop -- "tool calls" --> tools & lebtech
+    loop -- "model, web_search" --> runner -- "hold, settle" --> ledger
+    runner --> openrouter
+    loop -- "final_answer" --> check -- "problems (up to 3 checks)" --> loop
+    check -- "checked picks" --> runner -- "cards, list, state" --> api --> store
+```
+
 ## The buyer's route
 
-With the conversation switched on, the route is the chat above. The screenshots below are the real TechScout page with
+**The buyer's route with the Agentic engine.** The buyer types on the chat page; a click on a card button only asks them to type. Each message is one turn in the search lane. The page shows "searching", then "writing". The model updates the buyer's list from their words, searches, opens shop pages and drafts its answer; code checks the draft and sends back what fails. The buyer then sees the reply, numbered cards (picks first, then alternatives labelled with why they do not fit), links it could not check, an optional question and the list line, which says what changed and "say undo". Each card links to the shop's own page, where the buyer buys. If the turn fails, the buyer sees "The search couldn't finish just now. Try again." and can type again; nothing from the failed turn is kept. The next message can refer to earlier cards ("the second one"); any claim about them needs the page opened again. The tests of this route are in [tool-contracts.md](grading/tool-contracts.md#tested-at-the-interface-with-the-agentic-engine).
+
+With Scout and the conversation switched on, the route is the chat above. The screenshots below are the real TechScout page with
 the switch off (`app/scout/server.py`) served on 127.0.0.1, against the
 synthetic shops of `tests/test_scout.py` (Alpha Shop on Shopify, Beta Store on WooCommerce, Gamma as a
 plain HTML shop) and a scripted model. No shop, model or ledger was contacted. The model's turns are

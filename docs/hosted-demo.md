@@ -15,7 +15,7 @@ unless it is upgraded.
 
 | Part | What | Cost from the credit |
 | --- | --- | --- |
-| Server | EC2 `t3.small` (2 vCPU burstable, 2 GB), Amazon Linux 2023, `eu-central-1` | about USD 17.50 a month |
+| Server | EC2 `t3.small` (2 vCPU burstable, 2 GB), Amazon Linux 2023, `eu-central-1`; `t3.medium` (4 GB) for the 5 Dec grading session, see [resizing](#resizing-the-server) | about USD 17.50 a month; `t3.medium` about USD 35 (USD 0.58 a day more) |
 | Address | Elastic IP `18.199.4.148` | about USD 3.60 a month |
 | Disk | 20 GB gp3, encrypted, kept if the server is deleted | about USD 1.60 a month |
 | HTTPS | Caddy with an automatic Let's Encrypt certificate for `18-199-4-148.sslip.io` | free |
@@ -138,7 +138,7 @@ keeps the single-search page.
 | --- | --- |
 | Saved conversations | `/srv/techscout-data/scout-conversations/` on the server disk: one file per conversation, deleted after 30 untouched days, and `day-spend.json` with the page's spend for the UTC day. They survive restarts and deploys. |
 | Who can continue | Only the browser that started a conversation (it keeps the write key). Everyone with the passcode can read every conversation in Recent (design decision 5). |
-| Money | Per conversation 30 messages, 8 searches, 600 shop requests and USD 1.50; USD 5 a day for the page. Every reader and search call is still reserved in the shared ledger, which stays the final guard, and the OpenRouter key's own limit is behind it. |
+| Money | Per conversation 30 messages, 8 searches, 600 shop requests and USD 1.50; USD 5 a day for the page, or `TECHSCOUT_DAY_USD` (set to USD 10 in `server-deploy.sh` while the project is graded; a value that is not an amount between 0 and 50 falls back to USD 5). Every reader and search call is still reserved in the shared ledger, which stays the final guard, and the OpenRouter key's own limit is behind it. |
 | Work at once | One conversation search and two quick turns, five waiting. `/api/runs` stays mounted; the chat page doesn't call it, and a direct call waits for the same search slot as the conversation, so searches never run side by side. |
 | A deploy or restart | Ends the turns in progress. They are marked `interrupted` with the list as the last completed turn left it; the page offers "Try again". Nothing is rerun or charged by itself; what the turn had reserved counts as uncertain spend. |
 
@@ -277,7 +277,7 @@ Without the AWS CLI: Actions → Deploy demo → Run workflow with `image_tag` s
 deployed (the last successful run's tag) and `force` ticked. That re-releases the same image without
 rebuilding.
 
-**Memory (design task 6.3).** The page container is capped at 1.5 GB on a 2 GB server. Before switch-on,
+**Memory (design task 6.3).** The page container gets the server's memory less 1 GB, and at least 1.5 GB: 1.5 GB on the 2 GB `t3.small`, about 2.8 GB on the 4 GB `t3.medium`. The release prints both numbers. Before switch-on,
 measure the image locally under the same cap:
 
 ```text
@@ -320,6 +320,26 @@ A failed turn is in the page's log with its cause: `docker logs demo` shows `pre
 (`python -m app.scout.server`) and open a saved run from the Saved list. The page shows it under the
 "Replay" heading with "Replay of saved run …, shop prices and stock may have changed since it ran", so a
 replay is never presented as a live search. Say so out loud as well. Rehearse it once before the session.
+
+## Resizing the server
+
+For the 5 Dec grading session the server moves from `t3.small` (2 GB) to `t3.medium` (4 GB): at 1.17 of 1.5 GB with
+no load (3 Dec), several graders at once had no room. It costs about USD 0.024 an hour more (USD 0.58 a day), from the
+AWS credit. The address (Elastic IP), the disk, the certificate and the saved runs stay. The page is offline for
+2 to 3 minutes, so do it when nobody is searching and no evaluation run is going. With the AWS CLI signed in:
+
+```text
+aws ec2 describe-instances --profile monaqasa --region eu-central-1 --filters Name=tag:Name,Values=techscout-demo --query "Reservations[0].Instances[0].[InstanceId,InstanceType,State.Name]" --output text
+aws ec2 stop-instances --profile monaqasa --region eu-central-1 --instance-ids <id>
+aws ec2 wait instance-stopped --profile monaqasa --region eu-central-1 --instance-ids <id>
+aws ec2 modify-instance-attribute --profile monaqasa --region eu-central-1 --instance-id <id> --instance-type Value=t3.medium
+aws ec2 start-instances --profile monaqasa --region eu-central-1 --instance-ids <id>
+```
+
+The containers restart on their own (`--restart unless-stopped`), still with the old 1.5 GB page limit. Then run
+`deploy.py release` (or merge the PR that changes the deploy script), which sets the page limit from the new size,
+and `deploy.py check` and `status`. To go back after the session, repeat with `t3.small`: the next release sets the
+page limit to 1.5 GB again.
 
 ## Routine operations
 
