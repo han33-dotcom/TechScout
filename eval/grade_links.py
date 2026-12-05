@@ -49,7 +49,8 @@ from eval import comparison_610 as c610  # noqa: E402
 WINDOW = timedelta(minutes=60)
 MAX_WAIT = timedelta(minutes=10)
 # Experiments outside the #610 plan, run once on items of the plan (experiments/agentic): read and graded the same way.
-EXPERIMENT_ARMS = ('agentic', 'scout_b1801f2', 'scout_restructure')
+EXPERIMENT_ARMS = ('agentic', 'scout_b1801f2', 'scout_restructure', 'claude_strongest', 'codex_sol', 'codex_terra',
+                   'codex_luna', 'lebtech')
 HOST_DAILY_CAP = 200          # reads of one host per UTC day, over all invocations that share an evidence folder
 BATCH_HOST_CAP = 40
 BATCH_CAP = 400
