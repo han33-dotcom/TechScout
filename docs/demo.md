@@ -16,6 +16,12 @@ The same passcode is given at the top of [GRADING.md](../GRADING.md).
 a day (UTC). These limits protect the model key. If the page says the day's budget is used up, the
 [offline checks](#if-the-page-is-down-or-the-budget-is-used-up) below need no page and no key.
 
+**Whose key.** The hosted page runs on the project's own OpenRouter key, kept only on the server (it is not in this
+repository). You don't need a key to use the page. The key is read from one setting, `OPENROUTER_API_KEY`: in `.env`
+for a local run, and in the server's secret store when hosted. To run TechScout on your own key, put your key in that
+setting; a live run outside the hosted page also needs the shared ledger settings
+([REPRODUCE.md: what needs keys](../REPRODUCE.md#7-what-needs-keys)).
+
 ## What answers you
 
 The page's conversations are answered by the **Agentic engine** ([how it works](../experiments/agentic/README.md),
