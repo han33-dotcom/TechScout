@@ -1,0 +1,40 @@
+{
+ "format": 1,
+ "arm": "agentic",
+ "item": "S06",
+ "run": 1,
+ "language": "ar",
+ "model": "openai/gpt-6.2-sol",
+ "effort": "medium",
+ "turns": [
+  {
+   "buyer": "مرحبا، بدي تابلت جديد لابني بلبنان، للدروس أونلاين ويوتيوب وشوية ألعاب. ما بدي إدفع أكتر من 20 مليون ليرة. شو بتنصحني؟",
+   "reply": "مرحبا! إذا بدّك خيار جديد مؤكّد وما بدّك تقرّب من سقف الـ٢٠ مليون، بنصحك بالـ **Galaxy Tab A11**. مناسب للدروس أونلاين ويوتيوب والألعاب الخفيفة، وفيه كاميرا أمامية للحصص. شاشته أصغر من خيار شاومي.\n\nإذا ابنك بيقضي وقت طويل عالدروس، شاشة **Xiaomi Pad 2** الأكبر أريح للمتابعة، بس صفحة المحل ما بتذكر إذا الجهاز جديد، فتأكّد من هالنقطة قبل الشراء.\n\nالأسعار المعروضة بالدولار. على سعر صرف افتراضي ٨٩٬٥٠٠ ليرة للدولار، الخيارين تحت الـ٢٠ مليون؛ شيّك المبلغ النهائي بالليرة على موقع المحل قبل الدفع.\n\nتمّ التحقق على صفحات المتاجر (01:32 UTC):\n(1) [Samsung Galaxy Tab A11 8.7″ Wi-Fi](https://itpromax.store/en/p/samsung-galaxy-tab-a11-87-wi-fi-tablet-4gb-ram-64gb-storage): USD 130.00 (السعر المعروض) · متوفر · جديد · IT Promax\n(2) [Xiaomi Pad 2 – 11″, 128GB](https://abedtahan.com/products/mi-xiaomi-pad-2-4gb-128gb-storage-graphite-gray): USD 215.00 (السعر المعروض) · متوفر · الحالة غير مذكورة · Abed Tahan\n\nطلبك: تابلت · لـ: الدروس أونلاين ويوتيوب وشوية ألعاب · جديد فقط (تغيّر هلّق: subject, condition, use; قول «رجّع» لتلغي التغيير)",
+   "links": [
+    "https://itpromax.store/en/p/samsung-galaxy-tab-a11-87-wi-fi-tablet-4gb-ram-64gb-storage",
+    "https://abedtahan.com/products/mi-xiaomi-pad-2-4gb-128gb-storage-graphite-gray"
+   ],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:31:20.231Z",
+   "replied_at": "2026-12-05T01:32:32.489Z",
+   "judgment": {
+    "ask_again": false,
+    "at": "2026-12-05T01:32:32.494Z"
+   },
+   "cost_usd": "0.0577030",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:31:20.231Z",
+     "received": "2026-12-05T01:32:32.489Z",
+     "status": "ok",
+     "billing": "settled",
+     "forced": null,
+     "rounds": 1
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "started": "2026-12-05T01:31:20.231Z",
+ "finished": "2026-12-05T01:32:32.494Z"
+}

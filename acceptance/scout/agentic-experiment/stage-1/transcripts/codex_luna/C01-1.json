@@ -1,0 +1,2313 @@
+{
+ "format": 1,
+ "arm": "codex_luna",
+ "item": "C01",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6-luna",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hi! I'm a computer science student in Lebanon and I need a new laptop for coding and online classes. My budget is around $700. What would you suggest?",
+   "reply": "For a CS degree and online classes, I’d look for **16 GB of RAM and a 512 GB SSD** before paying extra for a gaming graphics card.\n\n**My pick:** Lenovo IdeaPad Slim 3 15IRH10, model **83K100C1DP**. PC and Parts lists it for **$669** with an i5-13420H, 16 GB RAM, 512 GB SSD, and a 15.3-inch 1920×1200 IPS screen. It comes **without an operating system**, so factor in Windows if you need it, or install Linux for free. [PC and Parts listing](https://pcandparts.com/product/lenovo-ideapad-slim-3-83k100c1dp-i5-16gb-512gb-ssd-15-3-tax-included/) [LebTech price comparison](https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204)\n\nThat should handle programming, browsing, documents, and video calls comfortably. Before buying, confirm the price, warranty, and webcam details with the shop. The model page lists no dedicated graphics card, which is fine for typical coursework; if you expect to do GPU-heavy work or gaming, tell me and I can suggest a different shortlist.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:57:10.980Z",
+   "replied_at": "2026-12-05T01:58:04.202Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop Ryzen 5 16GB 512GB price laptop store Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop Ryzen 5 16GB 512GB price laptop store Lebanon",
+       "Lebanon laptop i5 16GB 512GB price 700 USD",
+       "site:pcandparts.com laptop 16GB 512GB Lebanon Ryzen 5"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news12",
+       "snippet": "Yoga Slim 7X 14.5-inch OLED | X Elite / 32GB / 1TB SSD: was $2799 now $1998 This Snapdragon-powered laptop has an impressive spec for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gZp9hQHKSMMQLiBYTqfq1Bg9O3-U2hjeHwXo04PY8sPRjxFTn1nz7LyFytrTAD2XPY0Ge7_PeRaMNdCjK9Mt88LIGr0r5UkbSxhzzur6ib-IQi_i2n_EfWikuv2I62QM",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "MacBook Air 13-inch Laptop with M5 chip: was $1299 now $999 This is a fantastic deal on Apple's 2026 MacBook Air 13-inch, which features the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ThS-ZCWrYNIaeOKPr8Iuq-Q_R8u2SINf_NMqC16IegoxevoMTcZzEFAXle3zitrM4GxhO4hC-xXYBgjm9jGjQj6AfgnnJ7I3wEcbn3uToThOOQW--n7cYwHe-MBFVDCt",
+       "title": "Cyber Week sales are still live: I've found the 55+ best deals on TVs, laptops, Apple products, and more from Amazon, Best Buy, and Walmart",
+       "url": "https://www.techradar.com/seasonal-sales/early-cyber-monday-sales-are-live-ive-found-the-55-best-deals-on-tvs-laptops-apple-products-appliances-and-more-from-amazon-best-buy-and-walmart"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn0news14",
+       "snippet": "There was a time when we'd recommend the Lenovo IdeaPad Slim 3x any day of the week for its snappy performance with Qualcomm's efficient Snapdragon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cACTEtRibjDY6hEDiIvrnQPTF-rUvgZ9L0RA8AQ664ODtrDIwrG6x0QbiAIfkv6c-2Fwm-I3lHFpcvBTLEKbk0ervntLp-E6R5Tbbmx7cXDAVIjGkfb5HJc933edY1rr",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "Despite its affordable price, its got some impressive credentials including a 10-core Intel Core i5 processor, 16GB of DDR5 RAM and a 512GB SSD, which",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PkbzbUbmt2hAizvmHf1bYu1KyPTUHqOlXcMO5B9nUJZMgfxKmPFYyYzz0iu40k4_7blG0ilJ-3zR3yYzAyG20q7ln77okxtPaX9clmUUeymFLWRQLbQIelBCWHpiJd30",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news16",
+       "snippet": "That's the second-cheapest price I've seen for this laptop since the $1,299 price increase. ... The new laptop features a 13.6-inch (2560 x 1664) display,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0AHYXJrxZtYfPPDJfc1kgKY-2WcjSdZNuf9oMQqu0UGg_LpaQWHTUD29OV4wlGes47e27ZLHwgvmWcjO-sczGN9Qz6gqVeNFaIIC1CErwO0guB8N1FEGlPfQ9RdYaJ_e",
+       "title": "Best MacBook deals in December 2026",
+       "url": "https://www.tomsguide.com/news/cheap-macbook-deals-and-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn0news17",
+       "snippet": "In fact, I think this doorbuster deal on a Lenovo IdeaPad Slim 5x for just $599 is one not to pass up, especially considering its",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZyOVzad0kB7kheizwEFSeDNwOScMN4m21xT2n9sgCc2c1ocsHHXk71A89ryPYNYWbacqNI8NBluVeZzs_5ig6FBpt_HblA9Rb407RkYQQNXd6ydsUtthmVzyANpLATAr",
+       "title": "You can grab a whole Snapdragon X2 Plus laptop for just $599 this Black Friday weekend",
+       "url": "https://www.windowscentral.com/hardware/lenovo/you-can-get-a-whole-15-inch-snapdragon-x2-plus-laptop-with-16gb-ram-from-lenovo-for-just-usd599-in-this-doorbuster-black-friday-weekend-sale"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Pixel Zones Ryzen 5 · 16GB RAM · 512GB SSD · 14\" | $900 | In stock checked yesterday | Visit shop →details ... Lowest",
+       "title": "Dell 1AMD Ryzen 5, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/dell-1amd-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "The best price for this laptop has held at $689 at this shop for 88 days. ... ›What is the cheapest price for the Lenovo",
+       "title": "Lenovo Thinkbook 16 G6 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-thinkbook-16-g6-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search2",
+       "snippet": "Image: HP OmniBook X Flip 16 2-in-1 Laptop - 16\" 2K IPS Touch - AMD Ryzen AI 5 430 - 16GB LPDDR5x RAM - 512GB",
+       "title": "HP Omnibook 16 Flip Ryzen 5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/48948354-40db-47d4-9260-9ff53b61113a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "As of 12 Nov 2026, the Lenovo IdeaPad 5 16GB/512GB costs from $950 at DSLR Zone and Steam LB to $999 across 3 shops in",
+       "title": "Lenovo IdeaPad 5 Ryzen 5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/754548f9-fd95-4f94-a611-94ea7598b539"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Laptops King Core i5 · 16GB RAM · 512GB SSD · 15.3\" | $699 | In stock | Visit shop →details ... Lebanon Stores Core",
+       "title": "Lenovo Ideapad 15IRH10 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/lenovo-ideapad-15irh10-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search5",
+       "snippet": "HP OMNIBOOK A LAPTOP ryzen 5 16GB 512gb ssd 13.3\" HP OMNIBOOK 13Z — AI-POWERED LAPTOP * AMD Ryzen 5 AI 340 * 16GB RAM",
+       "title": "HP OMNIBOOK A LAPTOP ryzen 5 16GB 512gb ssd 13.3\" - لابتوب، تابلت و كمبيوتر - 117062720",
+       "url": "https://www.olx.com.lb/ar/ad/hp-omnibook-a-laptop-ryzen-5-16gb-512gb-ssd-13-3-ID117062720.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "VAT Lenovo Flex 5 16\" Touchscreen Laptop - Intel i7, 8GB RAM, 512GB SSD Core i7 8GB RAM 512GB SSD$620 Compare Options Megastore HP Incl.",
+       "title": "Options Megastore - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/7?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "VAT Lenovo IP Slim3- Core i5-13Gen- 16GB- 512GB SSD- 15.6\" FHD Core i516GB RAM512GB SSD$665$749−11%Compare Mojitech Lenovo Lenovo Thinkpad E16 G1 Core i58GB RAM256GB SSD$668",
+       "title": "HP Omnibook 16 Flip Ryzen 5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6641af04-30c0-42d3-8f7c-875822f19a36"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search8",
+       "snippet": "# Best Laptops Under $800 in Lebanon ... Lenovo Lenovo V15 G5 IRL Intel Core i7-13420H | 16GB DDR5 RAM, 512GB SSD NVMe | Integrated",
+       "title": "Best Laptops Under $800 in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/under-800"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn0search9",
+       "snippet": "Laptop 14\" ... In stock, ready to ship · Ships across Lebanon in 3 days ... ### Lenovo IdeaPad 5 14ITL05 i5-1135G7, 16GB, 512GB, 14″",
+       "title": "Laptop 14\" – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/laptop-14"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search10",
+       "snippet": "Lenovo LOQ 15.6\" Gaming Laptop Ryzen 5 16GB 512GB RTX 5050 Laptops$1,100 Add to Cart ... What is the price of AMD Ryzen Laptops in",
+       "title": "AMD Ryzen Laptops in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/ryzen-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compu-techno.com",
+       "ref_id": "turn0search11",
+       "snippet": "USD prices, delivery across Lebanon. ... * Lenovo LOQ 15 83S00000US Ryzen 7 7735HS RTX 4050 16GB RAM 512GB SSD 15.6\" 144Hz Gaming Laptop —",
+       "title": "All products | Compu Techno Lebanon",
+       "url": "https://www.compu-techno.com/shop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teletrade.com.lb",
+       "ref_id": "turn0search18",
+       "snippet": "<tr><td>81WD0009US</td><td>Lenovo Ideapad 3 14IIL</td><td>Consumer</td><td>Platinum Gray</td><td>1.6 Kg</td><td>Core i5-1035G1 (1 GHz, 4 cores)</td><td>8 GB DDR4</td><td>512 GB NVMe</td><td>14\" FHD</t",
+       "title": "TELETRADE COMPUTER SYSTEMS",
+       "url": "https://www.teletrade.com.lb/library/assets/TCSNotebooksPricelist25-08-2021-043525.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit19",
+       "snippet": "I'm thinking that after 1 or 2 month bdi jib laptop bs I don't know wen and chi jib my budget is between 700-800$ I",
+       "title": "Buying a laptop in Lebanon",
+       "url": "https://www.reddit.com/r/lebanonLounge/comments/1wzys5q/buying_a_laptop_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teletrade.com.lb",
+       "ref_id": "turn0search20",
+       "snippet": "<tr><td>81WD00U9US</td><td>Lenovo Ideapad 3 14IIL</td><td>Consumer</td><td>Platinum Gray</td><td>1.6 Kg</td><td>Core i5-1035G1 (1 GHz, 4 cores)</td><td>8 GB DDR4</td><td>512 GB NVMe</td><td>14\" FHD</t",
+       "title": "TELETRADE COMPUTER SYSTEMS",
+       "url": "https://www.teletrade.com.lb/library/assets/Teletrade%20Notebooks%20Price%20list%2004-10-2021-073513.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn0search21",
+       "snippet": "# Dell Pro 15 Essential Laptop Core i5-1334U, 8GB, 512GB SSD, 15.6\", Carbon Black, English Arabic Keyboard ... | RAM upgrade | Can be upgraded",
+       "title": "Dell Pro 15 Essential Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795030389696-dell-pro-15-essential-pv15250-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teletrade.com.lb",
+       "ref_id": "turn0search22",
+       "snippet": "<tr><td>81WD000UUS</td><td>Lenovo Ideapad 3 14IIL</td><td>Gray</td><td>1.6 Kg</td><td>Core i5-1035G1 (1 GHz, 4 cores)</td><td>8 GB DDR4</td><td>512 GB NVMe</td><td>14\" FHD Touch</td><td>Intel UHD Grap",
+       "title": "TELETRADE COMPUTER SYSTEMS",
+       "url": "https://www.teletrade.com.lb/library/assets/TCSNotebooksPricelist04052021-043534.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit23",
+       "snippet": "Planning to buy a new laptop with a budget of $700 or less, main priorities a 15\" + screen with good quality and brightness, smooth",
+       "title": "Laptop Recommendations and where to buy in lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qdf9uz/laptop_recommendations_and_where_to_buy_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn0search24",
+       "snippet": "- 16GB DDR5 ... - 512GB NVME ... - INTEL CORE I5-13420H",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/#page=79"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube25",
+       "snippet": "#hp #laptop #ryzen5 #ryzen #8gbram #16gbram #256gbssdnvme #512gbssdnvme #longlastingbattery #ssdnvme #amd #radeon #graphics #15inch #business #businesslaptop #fhd #windows #win11 #msoffice #laptopskin",
+       "title": "HP 15-EF2126WM RYZEN 5 5500U AMD RADEON UP TO 4GB 15.6\" FHD LAPTOPS PREVIEW - YouTube",
+       "url": "https://www.youtube.com/watch?v=Qu6cd4L01og"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teletrade.com.lb",
+       "ref_id": "turn0search26",
+       "snippet": "| 5HS18UAS282 | HP ENVY 13-AH1025CL | Convertible | Silver | 1.32 Kg | Core i7-8565U (1.8 GHz, 4 Cores) | 16 GB DDR4 |",
+       "title": "TELETRADE COMPUTER SYSTEMS",
+       "url": "https://www.teletrade.com.lb/library/assets/Teletrade%20Notebooks%20Price%20list-December2021-023932.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "An SSD of 1TB is recommended and I will need a minimum of 16GB of RAM. ... URL Bro check expert zone (only store in",
+       "title": "I need a laptop. 1500 USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1fmpzpw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube28",
+       "snippet": "# Dell Vostro 5402 i7-1165G7 Iris Xe 14\" Laptops Preview ... #dell #vostro #laptop #14inch #multiuse #irisxe #heavyofficeuse #officelaptop #office #corei7 #11thgen #business #businesslaptop #intel",
+       "title": "Dell Vostro 5402 i7-1165G7 Iris Xe 14\" Laptops Preview - YouTube",
+       "url": "https://www.youtube.com/watch?v=YSdhb37p_zA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit29",
+       "snippet": "So i live in lebanon and im trying to buy a laptop that is really good and my budget is 1100-->1400$. ... For that budget,",
+       "title": "Hello, I need help in picking a laptop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1u08oi0/hello_i_need_help_in_picking_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "I'm not sure how much shipping is to Lebanon, but I would look at the \\*\\*HP Victus 15.6 FHD w/ RX 6550M & AMD Ryzen",
+       "title": "looking for \"budget\" gaming laptops",
+       "url": "https://www.reddit.com/r/gamingsuggestions/comments/1lvojd5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "512GB storage (SSD preferred) ... If you have one for sale, please comment or DM with specs, condition, and price. ... I have Lenovo (i5",
+       "title": "[200$]~[500$] USD Looking for a used or new laptop with the following specs",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ptugc1/200500_usd_looking_for_a_used_or_new_laptop_with/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit32",
+       "snippet": "**Country**: Lebanon ... \\- a brand new Lenovo LOQ (i5-12450HX with 16GB RAM and RTX3050)for $700",
+       "title": "$500-$9000 Lebanon - Teacher + Moderate Gaming + Simple 3D Diagrams for Geometry Course",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1tp06kd/5009000_lebanon_teacher_moderate_gaming_simple_3d/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit33",
+       "snippet": "Lebanon ... Just a lightweight laptop like 1.5kg ... 16GB of RAM 256-500GB of SSD storage 11th gen intel core i5 or the ryzen equivalent",
+       "title": "Please help find a laptop. lebanon/ 500$ 4.45e7 L.L.",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1vupxkv/please_help_find_a_laptop_lebanon_500_445e7_ll/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "check “laptops king” on fb, there is laptops with i5 or i7 10 or 11th gen, 16gb ram/ssd storage and good gpu for less than",
+       "title": "Trying to buy a laptop around 1k USD budget for a CS student, any shops recommendations? and what specs can I get with a budget like that in Lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/ul7sx0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news35",
+       "snippet": "After hands-on testing, our team of computing experts and I found Apple's cheap laptop showed reliable performance for everyday tasks, a bright and colorful display",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/HGN99TEKDwZRXevzTK-hzJGiQj0lChTcyTsWAkvgs8__28owpdZ56wc-QsnyL20DcOO04_eUAkgcl6pPnc3zLSVEzWPTvaYzpVVehUUSwwEKOVo3sMHy7L4aAyt5qXfx",
+       "title": "These are the 5 best budget laptops we've tested for value that don't feel cheap",
+       "url": "https://www.tomsguide.com/best-picks/best-budget-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news36",
+       "snippet": "Lenovo's 16GB Core i5 IdeaPad Slim 3i laptop gets a massive $400 price drop at Best Buy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/srGnMYFmem3KmPSy6MU4nyoTmJyp1GirrPImnICbhQ7mwuK_vRDZP_sb0DP3my54oghoNSZ03IDv8Hxl-cL_IeCjtaG7ge_dz3sn4ni4iSu7wZNfD9ZfFCS8TXw_RT8Y",
+       "title": "Lenovo's 16GB Core i5 IdeaPad Slim 3i laptop gets a massive $400 price drop at Best Buy",
+       "url": "https://www.techradar.com/pro/lenovos-16gb-core-i5-ideapad-slim-3i-laptop-gets-a-massive-usd400-price-drop-at-best-buy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news37",
+       "snippet": "This particular build pairs the 13th-generation Intel Core i5-1334U with the essential 16GB of RAM and a 512GB SSD, which is the configuration we'd point",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/6jalkVmFUmdshD-4-ehcc3px0vw9S0ldRmSFBMNMyx16055ONLE-puKFEqzpl5S4BtgiZ46J3fVkNwl6csgEOgPLOZO6ymYeY4rE4f-wgruHEWGBRZV2gH92Lb25uuio",
+       "title": "This $550 Dell 15 Laptop deal genuinely surprised me - a well-rounded everyday laptop for business professionals and students, with a massive $250 off",
+       "url": "https://www.techradar.com/pro/this-usd550-dell-15-laptop-deal-genuinely-surprised-me-a-well-rounded-everyday-laptop-for-business-professionals-and-students-with-a-massive-usd250-off"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit39",
+       "snippet": "Ryzen is cheaper than intel, but even then it feels iffy. ... It's a couple generations old laptop, it's a budget model, and it's the",
+       "title": "is this legit",
+       "url": "https://www.reddit.com/r/lebanon/comments/159g188"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mediatechlb.com ThinkBook 16 G6 i5 16GB 512 $689 Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:mediatechlb.com ThinkBook 16 G6 i5 16GB 512 $689 Lebanon",
+       "site:laptopsking.com Lenovo IdeaPad 15IRH10 i5 16GB 512 Lebanon 699",
+       "Lebanon Lenovo ThinkBook 16 G6 i5-1335U 16GB 512GB Mediatech"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "Image: LENOVO THINKBOOK 16 G6 IRL INTEL i5-1335U 16GB 512GB NVME 16″ WUXGA TOUCH WIN11 PRO GREY ... # LENOVO THINKBOOK 16 G6 IRL INTEL",
+       "title": "Lenovo Thinkbook 16 G6 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1cf07cd8-c715-48f2-a6be-6bcef6668f3c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "›What is the cheapest price for the Lenovo Thinkbook 16 G6 16GB / 512GB in Lebanon? ... VAT Lenovo ThinkBook 16 G6 IRL 16\" intel",
+       "title": "Lenovo Thinkbook 16 G6 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-thinkbook-16-g6-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn1search2",
+       "snippet": "* Image: Lenovo IdeaPad Slim 3 15IRH10 83K100C1DP Core i5-13420H 16GB RAM 512GB SSD WUXGA Laptop 15.3\" (New) ... The Lenovo IdeaPad Slim 3 15IRH10",
+       "title": "Lenovo IdeaPad Slim 3 Laptop Lebanon – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/products/lenovo-ideapad-slim-3-15irh10-83k100c1dp-core-i5-13420h-16gb-ram-512gb-ssd-wuxga-laptop-15-3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "LENOVO THINKBOOK 16 G6 IRL INTEL i5-1335U 16GB 256GB NVME 16″ WUXGA WIN11 PRO GREY | Mediatech LB | $650 | View → ... LENOVO",
+       "title": "Lenovo Thinkbook 16 G6 16GB/256GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/6d88a23e-7164-4b65-914d-d4bc0abe682a"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "### LENOVO THINKBOOK 16 G6 IRL INTEL i5-1335U 16GB 512GB NVME 16″ WUXGA TOUCH WIN11 PRO GREY sold",
+       "title": "Best Business Laptops in Lebanon | Lenovo ThinkPad, HP EliteBook, ASUS ExpertBook",
+       "url": "https://mediatechlb.com/product-category/business-laptops/page/30/?perpage=48&shop_view=grid_view&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn1search5",
+       "snippet": "* Image: Lenovo IdeaPad Slim 3 15IRH10 83K100C1DP Core i5-13420H 16GB RAM 512GB SSD WUXGA Laptop 15.3\" (New) Image ### Lenovo IdeaPad Slim 3 15IRH10",
+       "title": "Student Laptops – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/collections/student-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn1search6",
+       "snippet": "### LENOVO THINKBOOK 16 G6 IRL INTEL i5-1335U 16GB 512GB NVME 16″ WUXGA TOUCH WIN11 PRO GREY sold",
+       "title": "Shop laptops and accessories in Lebanon - Page 309 of 462 - Mediatech Lb",
+       "url": "https://mediatechlb.com/biggest-selection-of-laptops-and-accessories-in-lebanon/page/309/?perpage=12&shop_view=grid_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.compuworld.me",
+       "ref_id": "turn1search7",
+       "snippet": "Laptops THINKBOOK 16 G6 IRL 21KH0036EV Model: ThinkBook 16 G6 IRL 21KH004EEV Processor: Intel Core i5-1335U Memory: 8GB DDR5 Storage: 512GB NVMe SSD Display: 16-inch",
+       "title": "Lenovo Laptops in Lebanon | ThinkPad & Legion | CompuWorld",
+       "url": "https://www.compuworld.me/brand/lenovo/page/7/"
+      },
+      {
+       "type": "text_result",
+       "domain": "drpcsales.com",
+       "ref_id": "turn1search8",
+       "snippet": "PC in Lebanon. ... ### Lenovo Thinkbook 16 G6 Iap – 21KH0005US ... Image: Thinkbook 16 G6 Irl i7-1335U - 21KH000GCA - product image",
+       "title": "Shop Computers, Laptops & Monitors in Lebanon | DR. PC",
+       "url": "https://drpcsales.com/shop/page/9/?post_type=product&s=laptop&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "drpcsales.com",
+       "ref_id": "turn1search9",
+       "snippet": "PC in Lebanon. ... ### Lenovo Thinkbook 15 G4 Iap – 21DJ0016US ... Image: Thinkbook 16 G6 Irl i7-1335U - 21KH000GCA - product image",
+       "title": "Shop Computers, Laptops & Monitors in Lebanon | DR. PC",
+       "url": "https://drpcsales.com/shop/page/9/?post_type=product&s=laptop&shop_view=list"
+      },
+      {
+       "type": "text_result",
+       "domain": "itpromax.store",
+       "ref_id": "turn1search10",
+       "snippet": "### Lenovo ThinkBook 16 G6 Iap – 21KH0005US ... ### Thinkpad E16 G1 i5-1335U, 16GB, 512GB ... IT Promax: laptops, PCs, components, networking and smart",
+       "title": "Laptop 15\" - 16\" – Shop online in Lebanon | IT Promax",
+       "url": "https://itpromax.store/en/c/laptop-15-16?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "drpcsales.com",
+       "ref_id": "turn1search11",
+       "snippet": "### Lenovo Thinkbook 16 G6 Iap – 21KH0005US ... Image: Thinkbook 16 G6 Irl i7-1335U - 21KH000GCA - product image",
+       "title": "Shop Computers, Laptops & Monitors in Lebanon | DR. PC",
+       "url": "https://drpcsales.com/shop/page/15/?per_page=18&post_type=product&s=gaming&shop_view=list&stock_status=instock"
+      },
+      {
+       "type": "text_result",
+       "domain": "inquirecontent2.ingrammicro.com",
+       "ref_id": "turn1search12",
+       "snippet": "ThinkBook 16 G6 IRL 21KH000AUS ... Intel® Core™ i5-1335U, 10C (2P + 8E) / 12T, P-core 1.3 / 4.6GHz, E-core 0.9 / 3.4GHz, 12MB ...",
+       "title": "ThinkBook 16 G6 IRL 21KH000AUS",
+       "url": "https://inquirecontent2.ingrammicro.com/Manufacturer-Brochure/1078018249.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn1search13",
+       "snippet": "ThinkBook 16 G6 IRL 21KH0021MH ... Intel® Core™ i5-1335U, 10C (2P + 8E) / 12T, P-core 1.3 / 4.6GHz, ... · Lenovo reserves the right",
+       "title": "ThinkBook 16 G6 IRL 21KH0021MH",
+       "url": "https://cdn.cs.1worldsync.com/b9/ff/b9ffd342-e4b9-4641-96bb-3c1ce353e948.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.topmarket.co.il",
+       "ref_id": "turn1search14",
+       "snippet": "Intel® Core™ i5-1335U, 10C (2P + 8E) / 12T, P-core 1.3 / 4.6GHz, E-core 0.9 / 3.4GHz, 12MB ... 512GB SSD M.2 2242 PCIe® 4.0x4",
+       "title": "# ThinkBook 16 G6 IRL — 21KH0004MZ",
+       "url": "https://www.topmarket.co.il/index.php?attachment_id=8642&dispatch=attachments.getfile#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube15",
+       "snippet": "# Lenovo ThinkBook16 G6 IRL | Öğrenci Ofis Bilgisayarı 24,700 TL. ... Intel® Core™ i5-1335U, 10C (2P + 8E) / 12T, P-core 1.3 / 4.6GHz,",
+       "title": "Lenovo ThinkBook16 G6 IRL | Öğrenci Ofis Bilgisayarı 24,700 TL. - YouTube",
+       "url": "https://www.youtube.com/watch?v=ELwYlxuUKNk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube16",
+       "snippet": "# ThinkBook 16 G6 IRL | Unboxing and Overview ... Intel® Core™ i5-1335U, 10C ... 512GB SSD M.2 2242 PCIe® 4.0x4 NVMe®",
+       "title": "ThinkBook 16 G6 IRL | Unboxing and Overview - YouTube",
+       "url": "https://www.youtube.com/watch?v=etJL1HXXpcM"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit17",
+       "snippet": "Price check for my Lenovo Thinkbook 16 G6 IRL with box and all accessories including Lenovo bag. ( bought new from Paklaps in 2025 )",
+       "title": "At what price Lenovo Thinkbook 16 G6 IRL | 13th gen. | 16GB DDR5 | 512GB | with box be sold for?",
+       "url": "https://www.reddit.com/r/PakGamers/comments/1t2y93t/at_what_price_lenovo_thinkbook_16_g6_irl_13th_gen/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news18",
+       "snippet": "Lenovo's laptop features a 13th-gen Intel Core i5-1335U with 16GB of RAM, which is double the memory you often get at this price, plus a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8MDKnzFHIE56W9gNMX6csGo2SK-ufJ4EV2O3tF6FiIYOq9FJQBEyWIoZRr9kIkzlEYCjXqyCvP4Ch5Yqe77NJ5tT-MhS2pCogjOXbH3SEeqI4RYp8qwbsTqMjAbzMaDZ",
+       "title": "Lenovo's 16GB Core i5 IdeaPad Slim 3i laptop gets a massive $400 price drop at Best Buy",
+       "url": "https://www.techradar.com/pro/lenovos-16gb-core-i5-ideapad-slim-3i-laptop-gets-a-massive-usd400-price-drop-at-best-buy"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpro.com",
+       "ref_id": "turn1news19",
+       "snippet": "The Lenovo ThinkBook 16 Gen 7 is an affordable business laptop with the best battery life in the world ... Wireless communications are handled by",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/U1w29KOLCgoxw7MzXb1tRRpVFup5xkEiM2nxQRo9d3O0PGbt4zQeGrKHhqjlRh0hseDHppa6kYB8HAj1qMHb2KuxWBjnc4wI3XSjKfM0iSQR0yN4LHu6hbzTXawsOw6h",
+       "title": "The Lenovo ThinkBook 16 Gen 7 is an affordable business laptop with the best battery life in the world",
+       "url": "https://www.itpro.com/hardware/laptops/the-lenovo-thinkbook-16-gen-7-is-an-affordable-business-laptop-with-the-best-battery-life-in-the-world"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news20",
+       "snippet": "It's one of the biggest sales I've seen all year from Lenovo with discounts on Chromebooks, IdeaPads, ThinkBooks and more. ... It's equipped with a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8F7aYP1ARpip2nhUezLq9xSgOkufh8I0UHB9SFNF563LPqcswnWL2mo5RsepgtGYGpAaoQqWknx209NHr4d7EK5lJYjmYUQXXTkujIqgeCKEPtsBuKf5E9_jN-4Beo73",
+       "title": "I scoured Lenovo's back to school sale and found 9 deals I'd actually buy starting at $99",
+       "url": "https://www.tomsguide.com/computing/laptops/i-scoured-lenovos-back-to-school-sale-and-found-9-deals-id-actually-buy-starting-at-usd99"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn1news21",
+       "snippet": "In our Lenovo ThinkBook 16 Gen 7 review, we rate it 3.5 out of 5 stars for its solid performance, 21-hour battery life, and top",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/vnVGwGAJVTNX7dsoonkbda-845-80.jpg",
+       "title": "The top 9 deals I recommend from Lenovo's 4-Day Sale",
+       "url": "https://www.laptopmag.com/deals/laptops/top-7-deals-i-recommend-from-lenovos-4-day-sale"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news22",
+       "snippet": "With its Intel Core Ultra 5 225U CPU, 8GB of RAM and 512GB SSD, you can count on it for everyday tasks such as scrolling",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/M84SgXhXnro7s8etJwtgrh-1280-80.jpg",
+       "title": "Lenovo sale knocks up to $700 off ThinkPad and Yoga laptops ahead of Windows 10's demise - here's 7 deals worth grabbing",
+       "url": "https://www.tomsguide.com/computing/laptops/massive-lenovo-windows-10-end-of-life-sale-takes-usd700-off-windows-11-laptops-9-deals-worth-the-upgrade"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn1news23",
+       "snippet": "CPU: Intel Core Ultra 5 125H | GPU: Intel Arc | RAM: 16GB | Storage: 1TB SSD | Display: 13.5-inch (2880 x 1920) IPS touch",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/45TLwpNpvRjYazw3SwTAVa-845-80.jpg",
+       "title": "I found the 6 best touchscreen laptops for college, work, and creative pros - lab-tested and expert-reviewed",
+       "url": "https://www.laptopmag.com/articles/best-touch-screen-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 123",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Daz2khQ-E1ilK4ywmInKdH32LXGcluHTh9v5IeADY-LZQBrtIGqLR1GybWLKU0Boe8JeIOF2FgT_J1B9cmwTT6sw1iX2sXO_CuKOamBh_hwj16pQIwdLxjxHFTPQLjIG7mEIKt1P0beie6iKfIatJQ",
+       "title": "Lenovo Thinkbook 16 G6 16GB / 512GB Price in Lebanon - Compare 2 Shops | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-thinkbook-16-g6-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn1view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com/laptop \"$699\" \"16GB\" \"512GB\" laptop Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com/laptop \"$699\" \"16GB\" \"512GB\" laptop Lebanon",
+       "site:lebtechlb.com/laptop \"$700\" \"16GB RAM\" 512GB SSD in stock Lebanon",
+       "Lebanon laptop 16GB RAM 512 SSD $650 $700 store i5 laptop"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn2news12",
+       "snippet": "IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop (Intel Core 7 350 2026 CPU, 16GB RAM, 512GB SSD): was $949.89 now $791.91 Meet your daily productivity",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/W7b3Fs7qdM2eReu6iuLnNlkdJMkp4BXHwhWAXKKer0XkNHxbx2A5XfnuHcy0B1b8vHtx9YRwOiXAXToSyAktZWQN_6LLQ-NZg-uZv3D3jtoZ0LTbl3UfDm2CjfYiLHnx",
+       "title": "At $1,000, this Lenovo laptop was hard to recommend. But a 17% discount changes that",
+       "url": "https://www.windowscentral.com/hardware/laptops/i-wouldnt-recommend-this-lenovo-laptop-at-usd1-300-but-for-usd600-its-a-completely-different-story"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn2news13",
+       "snippet": "IdeaPad Slim 3x (Snapdragon X, 16GB RAM, 512GB SSD): was $869 now $669\"The Lenovo IdeaPad Slim 3x is a remarkably cheap laptop, yet it delivers",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0AhOe6V0PjzVdbVCtYUBP1_0ByJDunsCsfhIUdZV1iy38vMSibruZnPfDn9XLmhnVAUcUQXdIh30_W6MccpeVPMGehArBcm2W0BoD-YibCegse8aVJ_0uU6Cc6rw9-Tg",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news14",
+       "snippet": "Prefer to buy the Air in store? ... IdeaPad Slim 3i 15.3-inch | Core Ultra 5 322 / 16GB RAM / 512GB SSD: was $999",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/GlHkmMHfrx3ZaEDYUx-yGi33nKWDQG8XLdvaUFnIMWEFhVchLKegXCxg_IfuipDWCIBAzKRjdwm1aW2G_GbyaKETY9v-G7WDcy6WcmEY4YJZroVnsOt9Pq_qL3dxyl7j",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news15",
+       "snippet": "Cyber Week sales are still live: I've found the 55+ best deals on TVs, laptops, Apple products, and more from Amazon, Best Buy, and Walmart",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/_KtU8qI-NqtfcFaGa78v09DmuEf8SoNUY0UVXehuXn1S1gpsTrcYV4idEK8hGv9kbnyzsGOL6K_4mWkLt5dRTknTU0XoshFhvfLlMLHAiCR7DDK_xNTZPLufq71BLKjP",
+       "title": "Cyber Week sales are still live: I've found the 55+ best deals on TVs, laptops, Apple products, and more from Amazon, Best Buy, and Walmart",
+       "url": "https://www.techradar.com/seasonal-sales/early-cyber-monday-sales-are-live-ive-found-the-55-best-deals-on-tvs-laptops-apple-products-appliances-and-more-from-amazon-best-buy-and-walmart"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn2news16",
+       "snippet": "Vivobook 16 (Snapdragon X, 8GB RAM, 512GB SSD): was $499.99 now $424.99\"The Asus Vivobook 16 (2025) offers decent performance, long battery life, a smooth touchpad,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KQrTBa3iCTW59WY6U6yWhUuOZ-eVxIk6NrVUOw-Xv7pkUtL0MSq-4ApO7zlMqpxyPTjs1SagVqeJUkOJx2ry6d-eKkKG7CoHqNSgDTCrNwfzDYqFRKG5NpuU7uMQ7iYA",
+       "title": "Our 17 best Cyber Monday tech deals",
+       "url": "https://www.windowscentral.com/hardware/best-deals-for-black-friday-cyber-monday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news17",
+       "snippet": "You can also save $700 on the HyperX Omen 15 and a mind-blowing $1,100 off the HP OmniBook X! I'll keep updating this page with",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/PAEoAvjnkIPHVdYhqW4lSxxieEk3xxzd9JUk9OItgerFGuJ3EMymJ-kSCRHNly5x4cImq9r8MnZ8jiP9UFBjMhjrPIZ3qeqqio7hKM6CJ9JnKWbZs0MM5w41-RtuBJUQ",
+       "title": "Cyber Monday laptop deals are here - save up to $1,100 on MacBooks, Dell, HP, Acer and more",
+       "url": "https://www.tomsguide.com/computing/laptops/cyber-monday-laptop-deals-are-here-save-up-to-usd1-100-on-macbooks-dell-hp-acer-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "Laptops King Core i5 · 16GB RAM · 512GB SSD · 15.3\" | $699 | In stock | Visit shop →details ... Lowest price across",
+       "title": "Lenovo Ideapad 15IRH10 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/lenovo-ideapad-15irh10-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search1",
+       "snippet": "Compare Mojitech cheapest of 35 shops+34 Lenovo Lenovo Ideapad Slim 3 Core i7 16GB RAM 512GB SSD$689$698−1%compare 35 Cheapest of 35 · up to $877",
+       "title": "All Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "Image: DELL Latitude- Core i5-13Gen- 16GB DDR5- 256G- 15.6\" Touch ... No other shop lists this exact laptop yet. ... Abed Tahan's sale price (marked",
+       "title": "Dell Latitude 13Gen i5, 16GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/90a51bbf-beaa-47b6-8b46-83301b020840"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2search3",
+       "snippet": "# Best Laptops Under $800 in Lebanon ... Lenovo Lenovo V15 G5 IRL Intel® Core i7-13620H | 16GB DDR5 RAM, 512GB SSD NVMe® | Integrated",
+       "title": "Best Laptops Under $800 in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/under-800"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search4",
+       "snippet": "VAT Lenovo Flex 5 16\" Touchscreen Laptop - Intel i7, 8GB RAM, 512GB SSD Core i7 8GB RAM 512GB SSD$620 Compare Options Megastore HP Incl.",
+       "title": "Options Megastore - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/7?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gomicrocity.com",
+       "ref_id": "turn2search5",
+       "snippet": "$650.00 ... LENOVO V15 G5 IRL Cpu Core I7-13620H, Ram 16GB DDR5, HDD 512GB NVME, KB EN,AR, Screen 15.6\" FHD, VGA INTEL, Software DOS ...",
+       "title": "Laptops In Lebanon | Apple | lenovo|msi| asus| dell | HP laptop",
+       "url": "https://www.gomicrocity.com/category/laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn2search6",
+       "snippet": "Laptop 15\" - 16\" ... In stock, ready to ship · Ships across Lebanon in 3 days ... ### Lenovo ThinkPad T15 G1 i5-10210U, 16GB,",
+       "title": "Laptop 15\" - 16\" – Shop online in Lebanon | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/c/laptop-15-16?page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "nbc.com.lb",
+       "ref_id": "turn2search7",
+       "snippet": "* 512 GB ... $650 ... ### “ASUS ROG ZEPHYRUS LAPTOP G16 GU605CX-QR099” ... ### HP PROBOOK 4 G1I 16 AT7K5AV ... ### LENOVO IDEAPAD",
+       "title": "All products | NBC Computers",
+       "url": "https://nbc.com.lb/shop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "electroslab.com",
+       "ref_id": "turn2search8",
+       "snippet": "### Used Laptop Dell Latitude 7440 X360 CPU Intel Core I5 13TH Gen RAM 16GB Nvme 512GB GPU Integrated Intel Iris Xe Graphics ... ###",
+       "title": "Used Laptops | ElectroSlab Lebanon",
+       "url": "https://electroslab.com/collections/laptops-used"
+      },
+      {
+       "type": "text_result",
+       "domain": "telerock-lb.com",
+       "ref_id": "turn2search9",
+       "snippet": "Lenovo IdeaPad 1 15IRU7 Laptop, i5-1335U, 16GB RAM, 256GB SSD, 15.6″ FHD Touch, Intel Iris Xe, Windows 11 ... HP Victus 15-fa2013dx Gaming Laptop, i5-13420H,",
+       "title": "New Laptops",
+       "url": "https://telerock-lb.com/collections/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search10",
+       "snippet": "As of 24 Nov 2026, the Lenovo IdeaPad Slim 3 16GB/512GB costs from $647 at PC and Parts to $759 at the shops in Lebanon",
+       "title": "Lenovo IdeaPad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search11",
+       "snippet": "Compare TechZone Lebanon Maxsun-H610M-R DDR4 Celeron 64GB RAM$80 Compare TechZone Lebanon HP HP 15-DY0704DS CELERON Notebook 4G 128SSD 15.6 HD w11 Green Celeron 4GB RAM",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn2search18",
+       "snippet": "### Laptop Offers ... - Original price: 1125$ ... - Intel Core i7 1355U - 16gb Ram ... - 512GB SSD",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn2search19",
+       "snippet": "Intel Core i7 1355U 16gb Ram ... 3- HP, 15 AI, Intel Core Ultra 5 225U , 512GB SSD, 16GB DDR5, 15.6 Inch, 1920x1080, Intel",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn2search20",
+       "snippet": "ASUS laptop product page with three offers. ... INTEL CORE I5, 16GB RAM, 512GB",
+       "title": "<visual_element id=\"e1\">",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP3oct2025.pdf#page=39"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn2search21",
+       "snippet": "# Dell Pro 15 Essential Laptop Core i5-1334U, 8GB, 512GB SSD, 15.6\", Carbon Black, English Arabic Keyboard ... | RAM upgrade | Can be upgraded",
+       "title": "Dell Pro 15 Essential Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795030389696-dell-pro-15-essential-pv15250-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn2search22",
+       "snippet": "## HP ProBook 460 G11 Laptop ... **Configuration:** Core Ultra 5 125U, 16GB, 512GB SSD, 16\", Pike Silver, English Arabic Keyboard ... - **RAM:** 16",
+       "title": "HP ProBook 460 G11 Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795033817240-hp-probook-460-g11-ct9n7et-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "theseamanshop.com",
+       "ref_id": "turn2search23",
+       "snippet": "INTEL CORE I5, 16GB RAM, 512GB ... 16 GB LPDDR4x + 512 GB NVMe SSD",
+       "title": "PLEASE NOTE:",
+       "url": "https://theseamanshop.com/img/cms/CATALOG/THESEAMANSHOP08OCT25.pdf#page=35"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit24",
+       "snippet": "I'm thinking that after 1 or 2 month bdi jib laptop bs I don't know wen and chi jib my budget is between 700-800$ I",
+       "title": "Buying a laptop in Lebanon",
+       "url": "https://www.reddit.com/r/lebanonLounge/comments/1wzys5q/buying_a_laptop_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube25",
+       "snippet": "💢512GB SSD NVMe ... #dell #vostro #laptop #14inch #multiuse #irisxe #heavyofficeuse #officelaptop #office #corei7 #11thgen #business #businesslaptop #intel #8gbram #16gbram #32gbram #256gbnvme #512gbn",
+       "title": "Dell Vostro 5402 i7-1165G7 Iris Xe 14\" Laptops Preview - YouTube",
+       "url": "https://www.youtube.com/watch?v=YSdhb37p_zA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube26",
+       "snippet": "💢512GB SSD NVME ... #hp #laptop #ryzen5 #ryzen #8gbram #16gbram #256gbssdnvme #512gbssdnvme #longlastingbattery #ssdnvme #amd #radeon #graphics #15inch #business #businesslaptop #fhd #windows #win11 #",
+       "title": "HP 15-EF2126WM RYZEN 5 5500U AMD RADEON UP TO 4GB 15.6\" FHD LAPTOPS PREVIEW - YouTube",
+       "url": "https://www.youtube.com/watch?v=Qu6cd4L01og"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit27",
+       "snippet": "Went to buy a new laptop yesterday, was searching for an i5, 8gb ram, 2gb graphic card, something I would usually pay ~450-500$ for, but",
+       "title": "Laptop prices are more expensive (on the dollar)",
+       "url": "https://www.reddit.com/r/lebanon/comments/j03njk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit28",
+       "snippet": "Any laptop recommendations for a grpahic designer? ... You can find a Lenovo Ideapad Flex 5i (i stands for Intel) with a quad core Intel",
+       "title": "laptop recommendations",
+       "url": "https://www.reddit.com/r/lebanon/comments/vxiiq9"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit29",
+       "snippet": "How is the cooling on the cpu and gpu, battery health, ssd and hdd health, original charger? ... Not really js like any other laptop",
+       "title": "Looking for a laptop can anyone help me? USD",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1y49uz7/looking_for_a_laptop_can_anyone_help_me_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit30",
+       "snippet": "Lebanon ... Just a lightweight laptop like 1.5kg ... 16GB of RAM 256-500GB of SSD storage 11th gen intel core i5 or the ryzen equivalent",
+       "title": "Please help find a laptop. lebanon/ 500$ 4.45e7 L.L.",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1vupxkv/please_help_find_a_laptop_lebanon_500_445e7_ll/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit31",
+       "snippet": "check “laptops king” on fb, there is laptops with i5 or i7 10 or 11th gen, 16gb ram/ssd storage and good gpu for less than",
+       "title": "Trying to buy a laptop around 1k USD budget for a CS student, any shops recommendations? and what specs can I get with a budget like that in Lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/ul7sx0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit32",
+       "snippet": "MSI i5 13Th RTX 4050 16GB Ram 1TB SSD Open Box Gaming Laptop",
+       "title": "Gaming Laptop Rtx 4050 i5 13th 740 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ubs4q3/gaming_laptop_rtx_4050_i5_13th_740_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit36",
+       "snippet": "**Country**: Lebanon ... \\- a brand new Lenovo LOQ (i5-12450HX with 16GB RAM and RTX3050)for $700",
+       "title": "$500-$9000 Lebanon - Teacher + Moderate Gaming + Simple 3D Diagrams for Geometry Course",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1tp06kd/5009000_lebanon_teacher_moderate_gaming_simple_3d/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 216",
+       "title": "Lenovo IdeaPad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn3view1",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gomicrocity.com",
+       "ref_id": "turn3view2",
+       "snippet": "Total lines: 2022",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EKenmTZghaeZE_F3dumoPIeKDv7oUHT2q85kwQmzPYxmHpBJ-thytCt1tbIdjiOjMXrCiXFjpFJ3P6cgrv5_3Q",
+       "title": "Laptops In Lebanon | Apple | lenovo|msi| asus| dell | HP laptop",
+       "url": "https://www.gomicrocity.com/category/laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3view3",
+       "snippet": "Total lines: 183",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QyrporKZG-hIol3Abf1OY7xXH6dZak4m7cKxv98dkmuwSo8Mjhk2pbLf-0nhgrOUXYQK4M7bBknLN_BAAJy2nw",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn3view4",
+       "snippet": "Total lines: 525",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/7xRj9yZUqhBz60Z5s0a0GTFWRLVRq-AQsYPsNR0gT2wgTVCdZIdDFlYYwbAUM7f9DVJqoxZ0_VKtzczBfzlMH8BkMtOOy8ZqKtXwnSRqSkJga9aQtiMoc2gxUIlsIJfd",
+       "title": "mediatechlb.com",
+       "url": "https://mediatechlb.com/product-category/business-laptops/page/30/?perpage=48&shop_view=grid_view&stock_status=instock"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "pcandparts.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 245",
+       "title": "Lenovo IdeaPad Slim 3 83K100C1DP – i5 16GB 512GB SSD 15.3″ (TAX included) | PC and Parts Lebanon - Online Computer Store",
+       "url": "https://pcandparts.com/product/lenovo-ideapad-slim-3-83k100c1dp-i5-16gb-512gb-ssd-15-3-tax-included-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 188",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SlpypH5cqYPCzY9-VnyKpMHYmdk5t_nQ8EkcZbP3oq-NM_Tm77DVMwcXXZIb3cSrhzc9blAMzGElYmVC_zPIrg",
+       "title": "CompuWorld - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/185"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view2",
+       "snippet": "Total lines: 194",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/i3dA-5s9o3k1pTPGozpMcNt_QLt7C0RofAhrHPW40lQnm5hM0zqX9-lTr2ne4ZJapJPYZUSo9l6qN0OmZAvFpQ",
+       "title": "MobileLeb - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/37"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current options and Lebanon availability, then narrow it to a practical shortlist near $700."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:57:10.980Z",
+     "received": "2026-12-05T01:58:04.202Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Thanks. Which of these come with 16GB of RAM? I'll be running Docker, so 8GB won't cut it. If it helps, I can go up to $800, but that's my ceiling.",
+   "reply": "Yes—the **Lenovo IdeaPad Slim 3 15IRH10, model 83K100C1DP**, from my earlier recommendation has **16 GB of RAM**. It’s currently listed around **$659–$669** in Lebanon, with a 512 GB SSD and a 15.3-inch 1920×1200 IPS display. It comes without an operating system. Its memory is configured as 8 GB soldered plus an 8 GB module, so ask the shop about upgrade options if you expect to run several containers at once. [Current Lebanon listings](https://lebtechlb.com/product/5f0a1ace-b76b-47cf-809c-9f72fb367001) [PC and Parts listing](https://pcandparts.com/product/lenovo-ideapad-slim-3-83k100c1dp-i5-16gb-512gb-ssd-15-3-tax-included/)\n\nFor a **32 GB** option below your ceiling, Technodel lists an **HP 14-EM0085CL** with Ryzen 7, 32 GB RAM, and 1 TB SSD for **$775**. The tradeoff is its 14-inch screen is only **1366×768**, which gives you less room for code and terminals. [HP listing](https://technodel.net/product/hp-14-em0085cl-laptop-ryzen-7-32gb-ram-1tb-ssd-14-mvop1pzm)\n\nI’d lean toward the Lenovo for its sharper screen and lower price; 16 GB should suit moderate Docker use. If you expect to run memory-heavy stacks or virtual machines, prioritize 32 GB and consider the HP only if you’re comfortable with that screen or will use an external monitor.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:58:04.254Z",
+   "replied_at": "2026-12-05T01:59:19.774Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com/product Lenovo IdeaPad Slim 3 16GB 512GB Lebanon in stock $ ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com/product Lenovo IdeaPad Slim 3 16GB 512GB Lebanon in stock $",
+       "site:lebtechlb.com/product laptop \"16GB RAM\" \"$\" Lebanon i5 512GB",
+       "Lebanon laptop 16GB RAM 512GB SSD $800 Thinkbook laptop store",
+       "site:pcandparts.com/product laptop 16GB 512GB laptop 2026 Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news12",
+       "snippet": "IdeaPad Slim 3x 15.3-inch | Snapdragon X / 16GB RAM / 512GB SSD: was $1599 now $878 The IdeaPad Slim 3x gives you a roomy",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-3NuwytZ2YB1Qj8kO_57HxvhCTy57KxBBdPANSjofAlyCY6lx1EqR4hBIGePJHBikisJNE5eMkHvXshYq4n8CS_elJcRYFU5woGdFs347SNMXtuZKi1eq25rkCguAWmU",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news13",
+       "snippet": "MacBook Air 13-inch Laptop with M5 chip: was $1299 now $999 This is a fantastic deal on Apple's 2026 MacBook Air 13-inch, which features the",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/mkoBSlGmQWt2D7qp2dIclE4_b7Npygrrs3vkTdPU87SyXnkflTo57AFMY55uZSzForCsZFs9maL39Sn8Fh8T5ziDKFNgPUautV2hLRXuBegSXYbDCgGznduY-1BiwOca",
+       "title": "Cyber Week sales are still live: I've found the 55+ best deals on TVs, laptops, Apple products, and more from Amazon, Best Buy, and Walmart",
+       "url": "https://www.techradar.com/seasonal-sales/early-cyber-monday-sales-are-live-ive-found-the-55-best-deals-on-tvs-laptops-apple-products-appliances-and-more-from-amazon-best-buy-and-walmart"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news14",
+       "snippet": "I think the storage is a little stingy at 256GB, but if you can manage with that, and make use of cloud storage if you",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/A2NgqGjAfb4YeYYChZgpInGAd88TC2cEUVNrZ6nyv50mcUVXm59QYCUo7VB0H3olLLQkF0-2ucAOpe22dPlfcSeHpI1uc5QhaWd1OeOBZOk8vgg758S88P2aMK821Hzk",
+       "title": "Cyber Monday laptop deals 2026: save big on devices from Apple, Dell, Acer, Lenovo and more!",
+       "url": "https://www.techradar.com/seasonal-sales/cyber-monday-laptop-deals-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn5news15",
+       "snippet": "IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop (Intel Core 7 350 2026 CPU, 16GB RAM, 512GB SSD): was $949.89 now $791.91 Meet your daily productivity",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2zBAVRismkv2EdWnP3j0jIlM4kFjSluFC0ROURma2uXalgUbOWfffTznNBB-4grOlKx1SUfjetK_iQ4nALyPmRbGOJ6iGooE_OqBeeW1xpsWnxk0danCNiq2RVQmV19R",
+       "title": "At $1,000, this Lenovo laptop was hard to recommend. But a 17% discount changes that",
+       "url": "https://www.windowscentral.com/hardware/laptops/i-wouldnt-recommend-this-lenovo-laptop-at-usd1-300-but-for-usd600-its-a-completely-different-story"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn5news16",
+       "snippet": "There was a time when we'd recommend the Lenovo IdeaPad Slim 3x any day of the week for its snappy performance with Qualcomm's efficient Snapdragon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/C-KwDO89mCJ9UVjN-FxFPZ9tLYlKf8LwMIPRyFJoOTn9UpZIOwxWh2MLYzPuqtXqDSaWS2jjThGXaKPro6U2c-vdCWWCt9u7o08fN9630CHox_g4PsuShjjk0RJ79M6w",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news17",
+       "snippet": "There's also the option to add TouchID and a 512GB SSD for a total price of $699. ... Along with its 15-inch Liquid Retina Display",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/lVHcnkrGEKAdHZvWgYrK18vBzxenXioyqXfFrmtxabiEx8DNegTaUCcTX-Ok-lYD6ciGb-yX6IJrxPvusr6YItVw5NGvcwczjaAV0hMkGbSt9J5Ddlx-c0KHRYF1RyzT",
+       "title": "I found the Cyber Monday MacBook deals actually worth it from $599",
+       "url": "https://www.tomsguide.com/sales-events/i-found-the-cyber-monday-macbook-deals-actually-worth-it-from-usd599"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search0",
+       "snippet": "As of 24 Nov 2026, the Lenovo IdeaPad Slim 3 16GB/512GB costs from $647 at PC and Parts to $759 at the shops in Lebanon",
+       "title": "Lenovo IdeaPad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search1",
+       "snippet": "As of 19 Nov 2026, the Lenovo IdeaPad Slim 3 16GB/512GB costs from $804 at Mojitech to $999 at the shops in Lebanon that have",
+       "title": "Lenovo IdeaPad Slim 3 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0cfc2c63-3809-4767-8783-2e34ef9fc983"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search2",
+       "snippet": "Image: Lenovo Ideapad Slim 3 Laptop | Core i5 | 15.3″ | 16GB RAM | 512GB SSD | 82K100C1DP ... * Image HighTech (hightech-lb.com)In stock",
+       "title": "Lenovo Ideapad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/e8b13f68-a00b-4cd4-ab9a-da335e179640"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search3",
+       "snippet": "›What is the cheapest price for the Lenovo Thinkbook 14 16GB / 512GB in Lebanon? ... Compare LenovoOlder 10th Gen CPU LENOVO THINKBOOK 14 i5-10210U",
+       "title": "Lenovo Thinkbook 14 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-thinkbook-14-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search4",
+       "snippet": "LENOVO THINKBOOK 13X G2 IAP CORE i5-1235U/16GB/512GB NVME/13.3 WQXGA/WIN11 PRO 11 The Lenovo ThinkBook 13x G2 IAP is a premium, ultra-slim business laptop built on",
+       "title": "Lenovo Thinkbook 13x G2 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a2952e86-4a0f-42b0-83b3-d7f7b10f5ecf"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search5",
+       "snippet": "Gamma LB Core i5 · 16GB RAM · 512GB SSD · 13\" | $680+11% VAT≈ $755 with VAT | In stock | Visit shop →details",
+       "title": "Lenovo Thinkbook 13x G2 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/db2f692f-17a7-4b86-8b95-21f8c8dd1767"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search6",
+       "snippet": "›What is the cheapest price for the Lenovo Thinkbook 16 G6 16GB / 512GB in Lebanon? ... VAT Lenovo ThinkBook 16 G6 IRL 16\" intel",
+       "title": "Lenovo Thinkbook 16 G6 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-thinkbook-16-g6-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn5search7",
+       "snippet": "Lowest price across shops that sell this laptop, updated daily by LebTech. ... ›What is the cheapest price for the Lenovo Ideapad Slim 3 16GB",
+       "title": "Lenovo Ideapad Slim 3 16GB / 512GB Price in Lebanon - Compare 7 Shops | LebTech",
+       "url": "https://www.lebtechlb.com/product/70481ba5-f739-4eec-8751-aa6994048f92"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search8",
+       "snippet": "LebTech price drop — 9% off, we tracked $825 → $750 ... Lenovo IdeaPad Slim 3 – 83KA003DUS Laptop in Lebanon The Lenovo IdeaPad Slim",
+       "title": "Lenovo Ideapad Slim 3 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/f30682d2-6f59-476e-b052-1de56caea0b2"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search9",
+       "snippet": "LENOVO THINKBOOK 16 G6 IRL INTEL i5-1335U 16GB 512GB NVME 16″ WUXGA TOUCH WIN11 PRO GREY CPU : Intel Core i5-1335U RAM : 16GB Storage",
+       "title": "Lenovo Thinkbook 16 G6 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1cf07cd8-c715-48f2-a6be-6bcef6668f3c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search10",
+       "snippet": "As of 20 Nov 2026, the Lenovo IdeaPad 3 15IPH11 16GB/512GB costs from $720 at Lebanon Stores to $805 at the shops in Lebanon that",
+       "title": "Lenovo IdeaPad 3 15IPH11 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5dc76553-26a0-46c9-921b-8eb84d258a9b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn5search11",
+       "snippet": "As of 14 Nov 2026, the Lenovo IdeaPad 3 15IRH10 16GB/512GB costs from $645 at Mojitech to $759 at the shops in Lebanon that have",
+       "title": "Lenovo IdeaPad 3 15IRH10 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5f0a1ace-b76b-47cf-809c-9f72fb367001"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn5search18",
+       "snippet": "1- Asus VIVOBOOK intel Core I9 13900H ,16GB DDR4 ... original price: 825$- discounted price:800$ ... 3- HP, 15 AI, Intel Core Ultra 5 225U",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn5search19",
+       "snippet": "### Laptop Offers **1- Asus VIVOBOOK** ... - discounted price: 800$ ... - 16gb Ram ... - 512GB SSD",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teletrade.com.lb",
+       "ref_id": "turn5search20",
+       "snippet": "| P/N | Model | Type | Color | Weight | Processor | RAM | HDD | Display | Graphics | NIC | Keyboard |",
+       "title": "TELETRADE COMPUTER SYSTEMS",
+       "url": "https://www.teletrade.com.lb/library/assets/Teletrade%20Notebooks%20Price%20list-December2021-023932.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit21",
+       "snippet": "I buy a laptop used for my brother ken chi 400 m3 16Gb ram and 512 ssd bs to be honest ma 7bet el used",
+       "title": "Buying a laptop in Lebanon",
+       "url": "https://www.reddit.com/r/lebanonLounge/comments/1wzys5q/buying_a_laptop_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "teletradecomputersystems.com",
+       "ref_id": "turn5search22",
+       "snippet": "| 21HH0057ED | ThinkBook T16 | Business | Arctic Grey | 1.7KG | Core i7-1355U (5.0GHz,14 Cores) | 16GB DDR5 | 512GB SSD | 16\"",
+       "title": "TELETRADE COMPUTER SYSTEMS",
+       "url": "https://teletradecomputersystems.com/wp-content/uploads/2024/02/Teletrade-Notebooks-Price-list-20-2-2024.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn5search23",
+       "snippet": "# Lenovo LOQ 15 Gaming Laptop Ryzen 7 250, 16GB, 512GB SSD, 15.3\", RTX 5050, Surge Green, Windows 11 ... | RAM | 16 GB",
+       "title": "Lenovo LOQ 15 Gaming Laptop",
+       "url": "https://simonian.store/img/1794819415187-lenovo-loq-15-83tn006bpb-spec-sheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit24",
+       "snippet": "go for Lenovo, if u want smth that is only for office work and browsing, watching YT, Netflix or any lightweight work that doesn't require",
+       "title": "Laptop Recommendations and where to buy in lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1qdf9uz/laptop_recommendations_and_where_to_buy_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn5search25",
+       "snippet": "- 32GB RAM - 512GB SSD ... - **Bottom row:** ASUS Vivobook on the left, showing a silver laptop with Windows 11 screen; Lenovo Thinkbook",
+       "title": "# Laptops\n\n## Lenovo IdeaPad Slim 3\n\n**Price:** $6",
+       "url": "https://www.canadacomputers.com/marketing/cms/ccflyer/img/upload/20260626_20260628_en.pdf?time=2026-06-26+03%3A26%3A06#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube26",
+       "snippet": "The ThinkBook 16 G6 IRL is a great laptop for only $799. ... 512GB SSD M.2 2242 PCIe® 4.0x4 NVMe®",
+       "title": "Best Laptop For Everyday Use? ThinkBook 16 G6 IRL - YouTube",
+       "url": "https://www.youtube.com/watch?v=YqHbIkCoQzA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit27",
+       "snippet": "I think the P14s Gen 2 or Z13/16 there will be a great choice if they all run fine. ... * T15 Gen 2 15.6\"",
+       "title": "Best ThinkPad for Software Development (700-1000$)",
+       "url": "https://www.reddit.com/r/thinkpad/comments/14a8nyh"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn5news28",
+       "snippet": "9 last-minute back-to-school laptop deals under $800 I recommend right now ... Inside, it packs an Intel Core i7-1355U processor, 16GB of RAM, and a",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/p6XS8rJj7Biz6MxlDw5tE7V8DizJyxic0E-D9mxO1O0IsqZ1qwgd5GhsiGkMZZuY1hkH2ts5AZvb9_vTU_Q1pbe96XImYlls-gFeePb76sYPcZUtpIXg-Dsj_vPIKtjJ",
+       "title": "9 last-minute back-to-school laptop deals under $800 I recommend right now",
+       "url": "https://www.tomsguide.com/computing/laptops/9-last-minute-back-to-school-laptop-deals-under-usd800-i-recommend-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit29",
+       "snippet": "Hi, so my ceo told me to pick a laptop for work under 1k, I told him to get this t16 gen1 from a reputable",
+       "title": "Did I get scammed? (new T16 with broken key and slow performance)",
+       "url": "https://www.reddit.com/r/thinkpad/comments/14b52v4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn5news30",
+       "snippet": "'Handles heavy office work without complaint': Geekom's GeekBook M16 Core Ultra 9 business laptop is now under $800 with this discount code ... The memory",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rTifptk9xheB_yLP141mT14ctsiX5w8iDgWincxd79xWU1ZyySBNU9xwLKQH3wxTFpMMeq_oaLzNC1ODxt17fuh9FHAJGZJrYg3pxZ42P4_Z8cV1lIFgydzYfaxRnhG1",
+       "title": "'Handles heavy office work without complaint': Geekom's GeekBook M16 Core Ultra 9 business laptop is now under $800 with this discount code",
+       "url": "https://www.techradar.com/pro/handles-heavy-office-work-without-complaint-geekoms-geekbook-m16-core-ultra-9-business-laptop-is-now-under-usd800-with-this-discount-code"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn5youtube33",
+       "snippet": "# Lenovo ThinkBook 16 G8 IRL Core 7 240H 16GB Ram 512GB NVMe SSD 16 inch Laptop Unboxing",
+       "title": "Lenovo ThinkBook 16 G8 IRL Core 7 240H 16GB Ram 512GB NVMe SSD 16 inch Laptop Unboxing - YouTube",
+       "url": "https://www.youtube.com/watch?v=QeL-ENjvTT8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn5reddit34",
+       "snippet": "Hi, I'm currently looking for a desktop laptop and I found this one for 700 $ ... Lenovo ThinkBook 14 G8 IAL - (2AGR), Intel",
+       "title": "Is this a good deal",
+       "url": "https://www.reddit.com/r/laptops/comments/1ujj3ai/is_this_a_good_deal/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view0",
+       "snippet": "Total lines: 157",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MPjjdeGcYhJy3soEL6-saBdHyfBOS9QRLAikivC5G46M2gS21coUuzD6f53xWaF19Uy0orUscTZ0Q1zLp45oUobUwTAJ9mUoo77sMX1u4lxlEeunKhnWADyXSk2gAabdJOR5evcdN8UA-Tas7KMs0A",
+       "title": "Lenovo Thinkbook 16 G6 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/1cf07cd8-c715-48f2-a6be-6bcef6668f3c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view1",
+       "snippet": "Total lines: 216",
+       "title": "Lenovo IdeaPad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6view2",
+       "snippet": "Total lines: 229",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LBLw5KHaNPRkO6dBfAp7D_QqVash0_Dgb2UcrUAUFkWqyH-xGnTkQcoJqGZEiV1Xjew0-TcdFBqZ2TwkBtZ5mCwYHoJvjUiolC7jnU5dB-S2nruZRxYSPk1MaqiaxqHVrdX2PZTU49kqi1IZao0vFg",
+       "title": "Lenovo IdeaPad 3 15IRH10 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5f0a1ace-b76b-47cf-809c-9f72fb367001"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:lebtechlb.com Lebanon laptop 32GB RAM 512GB $800 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:lebtechlb.com Lebanon laptop 32GB RAM 512GB $800",
+       "Lebanon laptop 32GB RAM $800 laptop store",
+       "site:pcandparts.com laptop 32GB laptop Lebanon $800"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news12",
+       "snippet": "Yoga Slim 7X 14.5-inch OLED | X Elite / 32GB / 1TB SSD: was $2799 now $1998 This Snapdragon-powered laptop has an impressive spec for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sLgMZLgVwe59BrxK5JoIL-Xws44n9DMSxJHNBO_68_AIEhvEpGRxAZN97Wg90TEI2qoCMfNE2QH0YAQQ2RJ8P1zj4duv3VX0IJ3Xh3TjNWrgROA-yb-C8DraxrBmszKn",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news13",
+       "snippet": "Storage is also solid with a 512GB SSD, so this is an impressive laptop for the price for everyday, college and business use.【 ... That's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/bBTY-NEsl32qduesyBPpksFqBfa3w6rdS2HqcAP5KA4555ANWOZ-GHKNF8lpCGxOR_CMBvTnk25IA7MaHt7z_pus7nL12md_C3QsFly-bokYiKemp3OH9m24xz4O9ZsL",
+       "title": "Cyber Week sales are still live: I've found the 55+ best deals on TVs, laptops, Apple products, and more from Amazon, Best Buy, and Walmart",
+       "url": "https://www.techradar.com/seasonal-sales/early-cyber-monday-sales-are-live-ive-found-the-55-best-deals-on-tvs-laptops-apple-products-appliances-and-more-from-amazon-best-buy-and-walmart"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news14",
+       "snippet": "MacBook Neo (A20 Pro, 8GB, 256GB): was $699 now $599 The MacBook Neo is now $100 off at Amazon, returning it to its pre-RAMageddon launch",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UZm_obR4CcGjbzJqcwuXdFHqwT4HccremXJ_xZJafplfaO7HUSqqa7LFVkSvgR2EtmuBA7PfL7w3Sx7UZ_oFNuk66JGOa84SOm8dZe-dNUYG2frQ_1CUtDN-daL3lQbm",
+       "title": "Cyber Monday laptop deals are here - save up to $1,100 on MacBooks, Dell, HP, Acer and more",
+       "url": "https://www.tomsguide.com/computing/laptops/cyber-monday-laptop-deals-are-here-save-up-to-usd1-100-on-macbooks-dell-hp-acer-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news15",
+       "snippet": "The best 2-in-1 laptop 2026 ... ✅ You need proper multitasking power: With Intel Core Ultra 7 CPUs and up to 32GB RAM, the Slim",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FWunYgxkOECZR4eh00ILPgD5VhgY0cCpT94iCewp4RJxewN3w9_Zn6FdmOO3dzgPjWlG1FI2dfIqoYvQmjkUX2EcdA679Q4qNpFHVESbakkvXywogbEsWmhG_ThEi8cY",
+       "title": "The best 2-in-1 laptop 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/laptops/best-2-in-1-laptops-top-5-hybrid-laptops-reviewed-1258451"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn7news16",
+       "snippet": "Regardless of the type of laptop you buy, our recommendation is always to opt for more RAM where your budget allows, since it lets you",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XS50BbxpzbBPuXjKPQp8MQH47FepCzs0HTF-dl88io59reaxE3oCTYW9yhOY9wn_aflEBX-QNz-22KR7iq5FLBfK9N5KQVKmYoSCkz4fV3vPM-Ix8G6Nzj7jdrp8W4_h",
+       "title": "Buying a new laptop this holiday season? 5 things to look for",
+       "url": "https://www.tomsguide.com/computing/laptops/buying-a-new-laptop-this-holiday-season-5-things-to-look-for"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn7news17",
+       "snippet": "Grab a great-value HP OmniBook 3 laptop with a 16-inch 16:10 IPS display for just $299 at Walmart ... That's a huge price cut for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/W_hvQlUS2KiijrIQSpUHcd0FY4mmMujTP8EJ48IdoJScbeVMIQqfL_hnMg5AAS5AwqPxPJFUicbeobEiHVVAtQ4v0QdS6PE63D6TZDfT3UZSMHO37Fg0CbpBHs_ZO58-",
+       "title": "Grab a great-value HP OmniBook 3 laptop with a 16-inch 16:10 IPS display for just $299 at Walmart",
+       "url": "https://www.techradar.com/pro/save-a-massive-usd1-100-on-this-seriously-powerful-hp-laptop-with-a-stunning-oled-touchscreen-in-best-buys-cyber-monday-sale"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn7news18",
+       "snippet": "We've picked the models we think offer the strongest combination of price, performance, and firsthand editorial experience. ... IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DznxUDFsfhrvH3o8feLjhL3G59uhEP6sM7j0X1ToshWFYS3JQwub3MN1X4_SHtlfPzMOOHPmA8KOcTyE09unefmiLyxI0M6Ysscf4manbEn03lukz9cRdKZKzWbtzURY",
+       "title": "These eight 8GB Windows laptops are finally worth considering",
+       "url": "https://www.windowscentral.com/hardware/laptops/8gb-windows-laptops-are-making-a-comeback-and-these-eight-are-the-ones-wed-consider-many-below-usd500"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn7search0",
+       "snippet": "# Best Laptops Under $800 in Lebanon ... 126 products · page 1 of 4 Sort:Recommended Price: low to high Price: high to low ...",
+       "title": "Best Laptops Under $800 in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/under-800"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search1",
+       "snippet": "Lenovo ThinkBook 16 – Ultra 5 32GB 512GB SSD 16″ (TAX included)Cheapest | PC and Parts | $775 | View → ... Compare laptop prices",
+       "title": "Lenovo Thinkbook 16 G8 32GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/be6aff53-319c-42d5-b294-a85dc4cb8ef2"
+      },
+      {
+       "type": "text_result",
+       "domain": "qabassat.computer",
+       "ref_id": "turn7search2",
+       "snippet": "Under $1000 is the sweet spot where price and performance meet. ... All laptops are genuine, sealed stock with the official manufacturer warranty, available for",
+       "title": "Best Laptops Under $1000 in Lebanon — Qabassat Computers | Qabassat Computers",
+       "url": "https://qabassat.computer/en/laptops-under-1000"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn7search3",
+       "snippet": "HP Elite Dragonfly G3 Intel Core i7 12th Gen 32GB DDR5 512GB 13.5\" Touch Business Laptop (Open Box)$555.00 ... Microsoft Surface Laptop Black Edition Intel",
+       "title": "Laptops | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/collections/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcstationlb.com",
+       "ref_id": "turn7search4",
+       "snippet": "* Image: Apple MacBook Neo 13-inch A18 Pro – 8GB / 512GB – Silver (MHFC4) ... Lenovo IdeaPad Slim 3 15IRU8 82X700DFDP | Core i3-1315U",
+       "title": "Laptops & MacBooks in Lebanon | PC Station LB",
+       "url": "https://pcstationlb.com/collections/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search5",
+       "snippet": "VAT Lenovo V15 G4 Ryzen 3 8GB RAM 512GB SSD$500 compare 2】Compare Safa Computers HP Used Older 8th Gen CPU HP Zbook G5 Core i7",
+       "title": "Laptops $500-$1000 in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?max=1000&min=500"
+      },
+      {
+       "type": "text_result",
+       "domain": "optionsmegastore.com",
+       "ref_id": "turn7search6",
+       "snippet": "A Powerful Business Laptop with 32GB RAM and 512GB SSD ... A Business Laptop Built for Work with 32GB RAM and a WUXGA Touchscreen ...",
+       "title": "New Products – Latest Laptops & Desktops in Lebanon",
+       "url": "https://optionsmegastore.com/new-products"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search7",
+       "snippet": "Compare laptop prices across Lebanon's top shops, all in USD and updated daily. ... VAT Lenovo Yoga 16ILL10 Core Ultra 7 16GB RAM 512GB SSD$914",
+       "title": "All Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "laptopsking.com",
+       "ref_id": "turn7search8",
+       "snippet": "# Laptops, Gaming Laptops & Computers in Lebanon ... ### Lenovo IdeaPad 5 2-in-1 16 83KS001BUS Core Ultra 7 255U 32GB RAM 1TB SSD WUXGA",
+       "title": "Laptops for Sale in Lebanon | Best Deals at Laptops King – Laptops King | Lebanon",
+       "url": "https://laptopsking.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn7search9",
+       "snippet": "* Lowest price ... * Laptop Batteries 66 ... ### Asus ZENBOOK Duo OLED - Core ultra 9 185H, 1TB SSD, 32GB RAM, Touch ...",
+       "title": "Laptops at Optionsmegastore - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/optionsmegastore.com/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "telerock-lb.com",
+       "ref_id": "turn7search10",
+       "snippet": "Dell Latitude 7430 Core I7-12th Gen -32GB Ram -512GB NVMe -Touch Screen ... Lenovo IdeaPad 1 15IRU7 Laptop, i5-1335U, 16GB RAM, 256GB SSD, 15.6″ FHD",
+       "title": "Laptops in Lebanon | New & Open Box | TeleRock",
+       "url": "https://telerock-lb.com/en-lb/collections/laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7search11",
+       "snippet": "Lenovo ThinkBook 16 – Ultra 5 32GB 512GB SSD 16″ (TAX included)↑ 32GB RAM Core Ultra 5 | PC and Parts | $775 | View",
+       "title": "Lenovo Thinkbook 16 G8 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/92d470b6-22e7-420b-9fe8-69a05077af1f"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit19",
+       "snippet": "I'm thinking that after 1 or 2 month bdi jib laptop bs I don't know wen and chi jib my budget is between 700-800$ I",
+       "title": "Buying a laptop in Lebanon",
+       "url": "https://www.reddit.com/r/lebanonLounge/comments/1wzys5q/buying_a_laptop_in_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube20",
+       "snippet": "#dell #vostro #laptop #14inch #multiuse #irisxe #heavyofficeuse #officelaptop #office #corei7 #11thgen #business #businesslaptop #intel #8gbram #16gbram #32gbram #256gbnvme #512gbnvme #1tbssdnvme #ram",
+       "title": "Dell Vostro 5402 i7-1165G7 Iris Xe 14\" Laptops Preview - YouTube",
+       "url": "https://www.youtube.com/watch?v=YSdhb37p_zA"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn7youtube21",
+       "snippet": "💢32GB RAM ... #dell #latitude #laptop #13inch #corei7 #i7 #i711thgen #32gbram #512gbssdnvme #1tbssdnvme #ssdnvme #irisxe #fingerprint #backlit_keyboard #touchscreen #touch #heavyofficeuse #officeuse #",
+       "title": "Dell Latitude 5320 Core i7-1185G7 VGA Iris Xe Touch Laptop Preview - YouTube",
+       "url": "https://www.youtube.com/watch?v=Ggkm1tREQuw"
+      },
+      {
+       "type": "text_result",
+       "domain": "pcm.gov.lb",
+       "ref_id": "turn7search22",
+       "snippet": "<td>32GB, 2x16GB 5600MT/s SODIMM, non-ECC</td> ... <td>Brand Wireless mouse with pad & Same Brand carry Case or Backpack& Brand Headset (one per laptop)</td>",
+       "title": "الجمهورية اللبنانية",
+       "url": "https://pcm.gov.lb/wp-content/uploads/2026/11/%D8%AF%D9%81%D8%AA%D8%B1-%D8%B4%D8%B1%D9%88%D8%B7-%D9%85%D9%86%D8%A7%D9%82%D8%B5%D8%A9-%D8%B9%D9%85%D9%88%D9%85%D9%8A%D8%A9-%D9%84%D8%B4%D8%B1%D8%A7%D8%A1-%D8%A7%D8%AC%D9%87%D8%B2%D8%A9-%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1-2025.pdf#page=18"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn7search23",
+       "snippet": "original price: 825$- discounted price:800$ ... Intel Core i7 1355U 16gb Ram",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teletrade.com.lb",
+       "ref_id": "turn7search24",
+       "snippet": "<th>P/N</th><th>Model</th><th>Type</th><th>Color</th><th>Weight</th><th>Processor</th><th>RAM</th><th>HDD</th><th>Display</th><th>Graphics</th><th>Network</th><th>Keyboard</th><th>OS</th><th>Warranty<",
+       "title": "TELETRADE COMPUTER SYSTEMS",
+       "url": "https://www.teletrade.com.lb/library/assets/Teletrade%20Notebooks%20Price%20list%2004-10-2021-073513.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.teletrade.com.lb",
+       "ref_id": "turn7search25",
+       "snippet": "| P/N | Model | Type | Color | Weight | Processor | RAM | HDD | Display | Graphics | NIC | Keyboard |",
+       "title": "TELETRADE COMPUTER SYSTEMS",
+       "url": "https://www.teletrade.com.lb/library/assets/Teletrade%20Notebooks%20Price%20list-December2021-023932.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebarmy.gov.lb",
+       "ref_id": "turn7search26",
+       "snippet": "- 2 GB RAM ... Each column contains a model name, laptop photograph, specifications and price.",
+       "title": "# SYSCO COMPUTERS",
+       "url": "https://www.lebarmy.gov.lb/sites/default/files/army_magazine/06_18/290-291.pdf#page=37"
+      },
+      {
+       "type": "text_result",
+       "domain": "ezorder.com.lb",
+       "ref_id": "turn7search27",
+       "snippet": "Please note that EZ Order can provide you with all sorts of desktop & laptop computers.",
+       "title": "page 180\n\nCOMPUTER ACCESSORIES  \nDesktops - Laptop",
+       "url": "https://ezorder.com.lb/public/files/EZ%20Order%20Catalogue.pdf#page=202"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit28",
+       "snippet": "Asus Zenbook 14” High End Business & Light Gaming/Rendering Laptop ... \\-32GB Ram DDR5 2x16GB 7467Mhz Soldered ... Price: 840",
+       "title": "Asus zenbook business laptop 840 usd Ultra 7",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1tlj6hg/asus_zenbook_business_laptop_840_usd_ultra_7/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit29",
+       "snippet": "If you're looking to game too, you'll probably have to get something older to hit those specs within your budget, 32GB RAM alone is $500+",
+       "title": "Where can I get a laptop for around 1000$ or a bit more that is great for photo editing (photoshop) and lightroom?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1xcfjyw/where_can_i_get_a_laptop_for_around_1000_or_a_bit/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn7reddit30",
+       "snippet": "I checked the legion slim now, it's 16gb RAM, would be a downgrade from the initial stealth model I wanted to buy, and even if",
+       "title": "What's the best place to buy gaming laptops in Lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1hwfen7"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 201",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/sVoKPOi1vHgB7T22ySYaaDhl_ow4lJ2OTkQoM-FrLeBPMrIqUQLRv9m6ZSqYZQNQVa2RGxAb3LDwa-yjx4UUrjuW6ncvVdUjVrX6lBHjPZc",
+       "title": "Lenovo ThinkBook 16 G8 32GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/be6aff53-319c-42d5-b294-a85dc4cb8ef2"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oYeUW3ii0aTEX_JAmmnLCM3iXWQ1Ai2Pyr0PHzlL034yv94BhxQBo1GNWhkqf7Jh74lb5rfH244El8WsCa8PCw",
+       "title": "Best Laptops Under $800 in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/under-800"
+      },
+      {
+       "type": "text_result",
+       "domain": "optionsmegastore.com",
+       "ref_id": "turn8view2",
+       "snippet": "Total lines: 465",
+       "title": "New Products – Latest Laptops & Desktops in Lebanon",
+       "url": "https://optionsmegastore.com/new-products"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 226",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LGIGEHUxTRkCamfR_6qNuDeNHBSVFPDjh0WNWb7XfXj7hz49ZmRhdRP1Q2jjwBuhgVHEGH1ru-rl-pF42sD8zOrUVIw-47qxTXf7NLbmYnuD8P7bEM1Hhw95SxA1V60kzr2ik4f-mJFWJ-V-dlAV1bmnX68ihHh-DXO8JqoD8p14g2tt_nMfkt63pHYxn_7sLxXeK14KmbMnnqPLJkubheYBpq1qhlcfKSlTB0CiRxJmUB7QY9du1dFsrUXmlbBH",
+       "title": "HP 14-EM0085CL Laptop: Ryzen 7, 32GB RAM, 1TB SSD, 14\"",
+       "url": "https://technodel.net/product/hp-14-em0085cl-laptop-ryzen-7-32gb-ram-1tb-ssd-14-mvop1pzm"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn9view1",
+       "snippet": "Total lines: 229",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/iw_PqobEI6LTeECY3Kp7kA0jwWTc43UeLWHA2WuszQGGPyb00qGHqkJNtlZltaTgJ5L92X4rFUZpcY8I6S2xHff2r77xTkd4qtT6dYENe58Qn_82icTFBsm8TdjPRdDe",
+       "title": "HP OmniBook X flip 16Z-AR000 D31B8U8R#ABA AMD Ryzen AI 5 340",
+       "url": "https://technodel.net/product/hp-omnibook-x-flip-16z-ar000-d31b8u8raba-amd-ryzen-ai-5-340-512gb-ssd-16gb-ddr5-160-touch-1920x1200-amd-radeon-840m-w11h"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn9view2",
+       "snippet": "Total lines: 234",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ji1gbcp9YotnWirZzhyy3uUuSFfqSS12hDFSvqrZ-wcQZyJ5XRvvpp2tzX1mpe7n1EX4uXB4GTWOUO2BOCiLyv2N_CmJZ6UDyVqlHl34Ua8_orp6Wh4jUjnuCiCc6TCx0TrVKkbcT1qSq0lizXNjEw",
+       "title": "HP Pavilion Plus 16, Core i7-13700H (13th Gen), 16GB RAM, 512GB SSD, 16\" WUXGA",
+       "url": "https://technodel.net/product/hp-pavilion-plus-16-core-i7-13700h-16gb-ram-512gb-ssd-16-wuxga"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn9view3",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/72s3rdCpppWsEWQvSXCTS1xpqlABCGFdqakhLNaAqYfjjAwqLTDgZvKVZDKQpHC4BiQnqyosXgc7sMl3Nh7YmUcXf_fchvBfJTePSVo6uvkPfBem5B1KCCblKpucvWftSwFqtf_vTqNzDhQAEUPR3w",
+       "title": "Lenovo V15, Core i7 13th Gen, 16GB RAM, 512GB SSD, 15.6\" Full HD",
+       "url": "https://technodel.net/product/lenovo-v15-core-i7-13th-gen-16gb-ram-512gb-ssd-156-full-hd"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "The IdeaPad I mentioned already has 16 GB. I’ll check a couple of alternatives under $800 too, and flag whether they include an operating system since Docker setup can depend on that."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:58:04.254Z",
+     "received": "2026-12-05T01:59:19.774Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Please leave out anything from Acer, I had a bad experience with their after-sales service here. From what's left, compare the two cheapest for me.",
+   "reply": "Excluding Acer, the two lowest-priced options we discussed are the **Lenovo IdeaPad Slim 3** and **HP 14-EM0085CL**.\n\n| | Lenovo IdeaPad Slim 3 15IRH10 | HP 14-EM0085CL |\n|---|---|---|\n| **Price in Lebanon** | About **$659–$669** | **$775** |\n| **Processor, memory, storage** | Core i5-13420H, **16 GB RAM**, 512 GB SSD | Ryzen 7 7730U, **32 GB RAM**, 1 TB SSD |\n| **Screen** | 15.3″, 1920×1200 | 14″, 1366×768 |\n| **Condition / software** | New; **no OS** listed | Open box; Windows 11 |\n| **Warranty** | Some listings advertise 2 years; confirm with the seller | 1 year |\n\nFor Docker, the **HP gives you more headroom** with 32 GB RAM and twice the storage, but its low-resolution screen will feel cramped for code and terminals. The **Lenovo is my pick for studying and coding**: its sharper, larger screen is much better for daily work, and 16 GB should suit moderate Docker use. Its listing says 8 GB is soldered and the other 8 GB is a module, so ask the shop whether and how that module can be upgraded.\n\nPrices and warranty terms vary by shop: [Lenovo listings](https://lebtechlb.com/product/5f0a1ace-b76b-47cf-809c-9f72fb367001) · [HP listing and warranty details](https://ncslb.com/products/hp-14-em0085cl-laptop-ryzen-7-7730u-32gb-1tb-ssd-14-inch-hd) · [Lenovo’s no-OS configuration](https://pcandparts.com/product/lenovo-ideapad-slim-3-83k100c1dp-i5-16gb-512gb-ssd-15-3-tax-included/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:59:19.985Z",
+   "replied_at": "2026-12-05T02:00:14.512Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lenovo IdeaPad Slim 3 83K100C1DP 16GB 512GB Lebanon price stock warranty ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lenovo IdeaPad Slim 3 83K100C1DP 16GB 512GB Lebanon price stock warranty",
+       "HP 14-EM0085CL Ryzen 7 32GB 1TB Lebanon $775 warranty stock",
+       "site:technodel.net/product/hp-14-em0085cl-laptop-ryzen-7-32gb-ram-1tb-ssd-14"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn10news12",
+       "snippet": "There was a time when we'd recommend the Lenovo IdeaPad Slim 3x any day of the week for its snappy performance with Qualcomm's efficient Snapdragon",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JdKH6OfuuGjAoLDBDtAHh8GTRfbwzvUjeNOMRiSgFrtJqxZlJIKhCjt2Kt9LN7-U9ZuZx6g1D_fl2gYerB15CQsM7aP1AlE0I6LALGUiHTgOWauQyt_d5lNshPMYoL7A",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn10news13",
+       "snippet": "IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop (Intel Core 7 350 2026 CPU, 16GB RAM, 512GB SSD): was $949.89 now $791.91 Meet your daily productivity",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5qkLUNm8zxx_mrikdXa6WH-c-V9HySD3TJZw_uuO-nFcMdBXwcjCieRgHIUeKd1wEEeu8PjH8DBzsu7K5Uima2WDj7OaMME1SDD-3HQG2y5Hr8gPBUe-FI_KANaAC0S4",
+       "title": "At $1,000, this Lenovo laptop was hard to recommend. But a 17% discount changes that",
+       "url": "https://www.windowscentral.com/hardware/laptops/i-wouldnt-recommend-this-lenovo-laptop-at-usd1-300-but-for-usd600-its-a-completely-different-story"
+      },
+      {
+       "type": "text_result",
+       "domain": "ncslb.com",
+       "ref_id": "turn10search0",
+       "snippet": "$775 In stock ... The HP 14-EM0085CL is a 14-inch laptop with an AMD Ryzen 7 7730U processor, 32GB of RAM and a 1TB SSD,",
+       "title": "HP 14-EM0085CL Ryzen 7 32GB 1TB 14\" Laptop | NCS Lebanon",
+       "url": "https://ncslb.com/products/hp-14-em0085cl-laptop-ryzen-7-7730u-32gb-1tb-ssd-14-inch-hd"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn10search1",
+       "snippet": "Image: Lenovo IdeaPad Slim 3 83K100C1DP – i5 16GB 512GB SSD 15.3″ (TAX included) ... As of 24 Nov 2026, the Lenovo IdeaPad Slim 3",
+       "title": "Lenovo IdeaPad Slim 3 i5, 16GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/2becabc2-6a43-4b77-9dae-06ba93c23204"
+      },
+      {
+       "type": "text_result",
+       "domain": "shop.itworkslb.net",
+       "ref_id": "turn10search2",
+       "snippet": "HP 14-EM0085CL, Ryzen 7-7730U Operating System Windows 11 CPU AMD Ryzen ™ 7 7730U (up to 4.5 GHz maximum boost clock, 16 MB L3 cache,",
+       "title": "HP 14-EM0085CL, Ryzen 7-7730U, 32GB, 1TB NVMe, 14-inch | ITWorks Lebanon",
+       "url": "https://shop.itworkslb.net/products/hp-14-em0085cl-ryzen-7-7730u-32gb-1tb-nvme-14-inch-827192"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn10search3",
+       "snippet": "Home›Laptops›HP Laptops›HP 14-EM0085CL Laptop: Ryzen 7, 32GB RAM, 1TB SSD, 14\" ... Where does Technodel source this product?",
+       "title": "HP 14-EM0085CL Laptop: Ryzen 7, 32GB RAM, 1TB SSD, 14\"",
+       "url": "https://technodel.net/product/hp-14-em0085cl-laptop-ryzen-7-32gb-ram-1tb-ssd-14-mvop1pzm"
+      },
+      {
+       "type": "text_result",
+       "domain": "ar-lb.com",
+       "ref_id": "turn10search4",
+       "snippet": "# Lenovo IdeaPad Slim 3 15IRH10 83K100C1DP Laptop Core i5-13420H, 16GB DDR5, 512GB NVMe SSD, 15.3″ WUXGA, Brand New ... The Lenovo IdeaPad Slim 3",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 83K100C1DP | Price in Lebanon – AR ELECTRONICS",
+       "url": "https://ar-lb.com/products/lenovo-ideapad-slim-3-15irh10-83k100c1dp-laptop-core-i5-13420h-16gb-ddr5-512gb-nvme-ssd-15-3-wuxga-brand-new"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn10search5",
+       "snippet": "Lenovo IdeaPad Slim 3 15IRH10 83K100C1DP Core i5-13420H 16GB RAM 512GB SSD WUXGA Laptop 15.3\" (New) ... Is Lenovo IdeaPad Slim 3 15IRH10 (Core i5-13420H,",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 (Core i5-13420H, 16GB, 512GB) Price in Lebanon — $638 | Compare 4 Stores",
+       "url": "https://onesouqlb.com/product/1649-lenovo-ideapad-slim-3-15irh10-core-i5-13420h-16gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn10search6",
+       "snippet": "### HP 14-EM0085CL, Ryzen 7-7730U, 32GB, 1TB Nvme, 14-inch 775 USD In stock",
+       "title": "Business Laptops at DSLR ZONE - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/dslr-zone.com/business-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "quantum.cc",
+       "ref_id": "turn10search7",
+       "snippet": "The Lenovo IdeaPad Slim 3 15IRH10 83K100C1DP is a laptop computer configured with Intel Core i5-13420H processor, 16GB DDR5 memory and 512GB NVMe storage. ...",
+       "title": "Lenovo LENOVO IDEAPAD SLIM 3 15IRH10 83K100C1DP | Quantum",
+       "url": "https://quantum.cc/store/product/10125/lenovo-ideapad-slim-3-15irh10-83k100c1dp"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.trusttechnologylb.com",
+       "ref_id": "turn10search8",
+       "snippet": "# LENOVO IDEAPAD SLIM 3 15IRH10 83K100C1DP ... LENOVO IDEAPAD SLIM 3 15IRH10 83K100C1DP is a laptop built around a Core I5-13420H processor, paired with",
+       "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K100C1DP · Trust Technology",
+       "url": "https://www.trusttechnologylb.com/products/lenovo-ideapad-slim-3-15irh10-83k100c1dp"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn10search9",
+       "snippet": "Lenovo IdeaPad Slim 3 15IRH10 - Core i5-13420H / 16GB / 512GB | 83K100C1DP ... Is Lenovo IdeaPad Slim 3 15IRH10 Core i5 512GB 16GB",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 Core i5 512GB 16GB RAM Price in Lebanon — $695 | Compare 2 Stores",
+       "url": "https://onesouqlb.com/product/3410-lenovo-ideapad-slim-3-15irh10-core-i5-512gb-16gb-ram"
+      },
+      {
+       "type": "text_result",
+       "domain": "mtechleb.com",
+       "ref_id": "turn10search10",
+       "snippet": "Image: LENOVO IDEAPAD SLIM 3 15IRH10 83K100C1DP Core i5-13420H 16GB 512GB NVMe SSD Integrated Intel UHD Graphics # LENOVO IDEAPAD SLIM 3 15IRH10 83K100C1DP Core",
+       "title": "LENOVO IDEAPAD SLIM 3 15IRH10 83K100C1DP MTECH – Mtech",
+       "url": "https://mtechleb.com/collections/laptops/products/lenovo-ideapad-slim-3-15irh10-83k100c1dp"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bettercalltarhini.com",
+       "ref_id": "turn10search11",
+       "snippet": "$775 ... HP 14-EM0085CL Ryzen 7-7730U 32GB RAM OnBoard 1TB Nvme SSD 14-Inch HD AMD Radeon Graphics Windows 11 Brand New Open Box 1-Year Warranty",
+       "title": "HP 14-EM0085CL | Better Call Tarhini",
+       "url": "https://www.bettercalltarhini.com/product/58"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn10search14",
+       "snippet": "HP 14 inch Laptop PC 14-em0085cl ... <tr><td><b>Processor</b></td><td>AMD Ryzen™ 7 7730U(2a)<br>8-Core</td></tr> ... <tr><td><b>Internal storage</b></td><td>1 TB PCIe® NVMe™ M.2 SSD(15)(58)</td></tr> ",
+       "title": "HP 14 inch Laptop PC 14-em0085cl",
+       "url": "https://cdn.cs.1worldsync.com/syndication/mediaserverredirect/d93c98c47479a74cb4058d2326daab88/original.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn10search15",
+       "snippet": "<tr><td>7</td><td>$400</td><td>HP PAVILION 14 X360</td><td>CORE 3 100U</td><td>8GB</td><td>128GB</td><td></td><td>SILVER/BLUE</td><td>14.1\" X360</td></tr> ... <tr><td>11</td><td>$460</td><td>HP PAVILI",
+       "title": "<table id=\"e1\">",
+       "url": "https://technodel.net/wp-content/uploads/2025/07/laptops.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.cs.1worldsync.com",
+       "ref_id": "turn10search16",
+       "snippet": "14-em0085cl ... - Internal storage: 1 TB PCIe® NVMe™ M.2 SSD(15)(58b) ... - HP’s Hardware Limited Warranty: Full warranty details are included with your product.",
+       "title": "HP 14 inch Laptop PC",
+       "url": "https://cdn.cs.1worldsync.com/syndication/mediaserverredirect/d93c98c47479a74cb4058d2326daab88/original.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "api.tehnoteka.rs",
+       "ref_id": "turn10search17",
+       "snippet": "Warranty ... - Lenovo® 16\" Laptop ECO Topload T210 (black) ... [1] For more compatible accessory solutions, please visit Accessories for IdeaPad® Slim 3 15IRH10.",
+       "title": "Informacije o proizvodu (EN) LENOVO laptop IdeaPad Slim 3 15IRH10 16GB/512GB (83K100SSRM)",
+       "url": "https://api.tehnoteka.rs/uploads/2026/03/informacije-o-proizvodu-en-lenovo-laptop-ideapad-slim-3-15irh10-16gb-512gb-83k100ssrm-69a82ac1228f4.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn10search18",
+       "snippet": "<td>HP VICTUS 16-R0085CL</td> ... <td>32GB</td> ... <td>14.1\" 2.5K 165HZ OLED</td> ... Bottom banner/logo area with the text “We Deliver Technology,” phone numbers “03-65 987 2,”",
+       "title": "<table id=\"e1\">",
+       "url": "https://technodel.net/wp-content/uploads/2025/07/laptops.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn10search19",
+       "snippet": "<td><strong>HP 14 inch Laptop PC</strong></td> ... <td>Model number: 14-em0xxx</td> ... <td>AMD Ryzen™ 7 7730U processor</td> ... <td>AMD Ryzen 5 7530U processor</td> ... <td>Full high definition",
+       "title": "Maintenance and Service Guide",
+       "url": "https://manuals.plus/m/5b1e59370ad26c208a0651bb888b9a651bc2e343640f992ec94d060580f1adc9.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news20",
+       "snippet": "Lenovo's Copilot+ IdeaPad Slim 3 with 16GB RAM and a 512GB SSD is £350 off for Black Friday ... ✅ Buy the Lenovo IdeaPad Slim",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DBanJKPRe7lg7Hk8N1h5KL2LOy4Il82Y5Hj1-06jgDCSgNgtLxBd5P4Riim-AcR0rwZVw5u6yf3Rd_EqceFNZnWtTUGptpD-YoNRUCJvqobnaHpDjaDrEQRszamangKd",
+       "title": "Lenovo's Copilot+ IdeaPad Slim 3 with 16GB RAM and a 512GB SSD is £350 off for Black Friday",
+       "url": "https://www.techradar.com/pro/lenovos-copilot-ideapad-slim-3-with-16gb-ram-and-a-512gb-ssd-is-gbp350-off-for-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news21",
+       "snippet": "The popular retailer has slashed the price of the Lenovo IdeaPad Slim 3 to $655 (was $1000) on a well-rounded laptop for everyday computing. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/U3exsn7pBLTy_oht5WKse6nDKe7dRUrjCNufR7WMGX5bn21GZpVhriylLeJwwRT3MV06JQFinsklEH1CZpnuBC7xrSwPdptKlCjm51qScCivV92mHpINXy-hfQhz_zDZ",
+       "title": "Lenovo's Ryzen 7 IdeaPad Slim 3 touchscreen laptop is a $655 back-to-school and WFH steal with a $345 price cut at Best Buy right now",
+       "url": "https://www.techradar.com/pro/lenovos-ryzen-7-ideapad-slim-3-touchscreen-laptop-is-a-usd655-back-to-school-and-wfh-steal-with-a-usd345-price-cut-at-best-buy-right-now"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn10news22",
+       "snippet": "512GB SSD M.2 2242 PCIe 4.0x4 NVMe ... 83.1% ... But if you ever see the Lenovo IdeaPad Slim 3i 15 for sale between $850",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rHVODyUt387Jo2NuD3C2A28L0OrMFql47HkO6Hg2Tu-33WEFAR3PJ_Y4pLHr1TjBAQQatuUVcIQeOA-qdUULU88kClUJAunm5z98PQ7hyfbfjvXADXb9xqxpi6r6xr1Z",
+       "title": "I put the Lenovo IdeaPad Slim 3i Gen 11 to work - it's a great $799 laptop (if on sale)",
+       "url": "https://www.tomsguide.com/computing/laptops/lenovo-ideapad-slim-3i-15-2026-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn10news23",
+       "snippet": "Lenovo's IdeaPad Slim 3 is a modern, capable laptop for students and professionals and this machine is currently discounted to $550 (was $900) at Best",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/pBGjx03o2ZTuBI5ZUEtEA8dD6rzfBiHtDECD5ZVRkTZy4-zg3Q8twkii0WTYiin2HEoYc7ZnvbQFtuLsw6AooGEIK9Ar6WQ3_CddLeRQwWOPR1D3gWJ7ek8lsm9t0mYP",
+       "title": "Lenovo just dropped an amazing school and work laptop deal - the Ryzen 7 touchscreen IdeaPad is now under $550 at Best Buy (and it was $900 before)",
+       "url": "https://www.techradar.com/pro/lenovo-just-dropped-an-amazing-school-and-work-laptop-deal-the-ryzen-7-touchscreen-ideapad-is-now-under-usd550-at-best-buy-and-it-was-usd900-before"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll compare the Lenovo and HP options we discussed, checking the current listings and the practical tradeoff for Docker. I’ll leave Acer out."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:59:19.985Z",
+     "received": "2026-12-05T02:00:14.512Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "How much more is the second one than the cheapest, and is the difference worth it for programming? Remember it needs at least a 512GB SSD, my projects take a lot of space.",
+   "reply": "The **HP 14-EM0085CL is $116 more** than the cheapest Lenovo ($775 vs. about $659), roughly an 18% premium. Both meet your **512 GB minimum**; the HP has 1 TB.\n\nThat extra buys you **32 GB RAM and more storage**, which can help with several Docker containers running at once. But the HP’s 14-inch screen is only 1366×768, a real drawback for coding. I’d pay the premium only if you expect heavy Docker use and value the extra RAM more than screen space. [HP specs and listing](https://ncslb.com/products/hp-14-em0085cl-laptop-ryzen-7-7730u-32gb-1tb-ssd-14-inch-hd) · [Lenovo price and specs](https://lebtechlb.com/product/5f0a1ace-b76b-47cf-809c-9f72fb367001)\n\nThere’s another non-Acer option that may fit better: the **HP OmniBook 16** is listed at **$725** with 16 GB RAM, a 1 TB SSD, Windows 11, and a 16-inch 2K screen. That’s $66 above the Lenovo, with double the storage and a much sharper screen than the HP 14. Its RAM is listed as onboard, so confirm with the shop whether it can be upgraded; if not, it stays at 16 GB. [HP OmniBook 16 listing](https://technodel.net/product/hp-omnibook-16-laptop-ryzen-5-16gb-ram-1tb-ssd-win-11)\n\n**My take:** For moderate Docker use, I’d choose the OmniBook for the 1 TB SSD and better screen. If you expect memory-heavy workloads, the HP 14’s 32 GB may be worth the compromise.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:00:14.569Z",
+   "replied_at": "2026-12-05T02:01:17.863Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop 16GB 1TB SSD 1920x1200 under $800 in stock ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop 16GB 1TB SSD 1920x1200 under $800 in stock",
+       "site:technodel.net/product laptop 16GB 1TB SSD $ under 800 Lebanon",
+       "site:lebtechlb.com Lebanon laptop 16GB 1TB SSD $799 in stock 2026",
+       "Lebanon IdeaPad laptop 16GB 1TB SSD 15.3 WUXGA 2026 price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news12",
+       "snippet": "MacBook Pro | M5 / 16GB / 1TB SSD: was $3199 now $2897 The last-gen M5 16GB MacBook Pro currently has a small discount from",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0WeC2GcCTFWEfS_5j-38e7_5RYenINQEG-w5HZWj9L1Bx7_klbECuAdmqozfinsXpB6Y28GqRxAhSTFEWDa6n_Li2VTU15FETdQT1jFJmVJg_WXWCFUkTiDodrd6qFet",
+       "title": "Best laptop sales in Australia: the best deals and largest discounts",
+       "url": "https://www.techradar.com/news/the-best-australian-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn11news13",
+       "snippet": "Date: Mon Nov 30 16:13:17 2026 UTC There was a time when we'd recommend the Lenovo IdeaPad Slim 3x any day of the week for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JLMtWS0mVg1XEVuESPbjSaKkMfpQXB5v22Q1b1lusNnGPyeyoopLbIvkD8p30upCqgXqddBHj5Lj43_fDZIdmyJv6Ih9OexKVE-vlf3I7B93fcY7NnV5w34AzSr3rYiE",
+       "title": "Lenovo's IdeaPad Slim 3x price drop makes it a budget-friendly pick for Cyber Monday",
+       "url": "https://www.windowscentral.com/hardware/laptops/lenovo-ideapad-slim-3x-budget-friendly-early-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news14",
+       "snippet": "Storage is also solid with a 512GB SSD, so this is an impressive laptop for the price for everyday, college and business use.【 ... Legion",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/axPHdoGsRLOHwV0KEX8bqKcLcgN0kQy4yUYxw2NIdlTU5-qKhjwrSNrpNqCarHckMf-iFdRYhrmHhvNk7Jnx2KpOKvwUPYxcRtbhDKYUa42Ig6hU8etAm_dQvrSKCWAt",
+       "title": "Cyber Week sales are still live: I've found the 55+ best deals on TVs, laptops, Apple products, and more from Amazon, Best Buy, and Walmart",
+       "url": "https://www.techradar.com/seasonal-sales/early-cyber-monday-sales-are-live-ive-found-the-55-best-deals-on-tvs-laptops-apple-products-appliances-and-more-from-amazon-best-buy-and-walmart"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn11news15",
+       "snippet": "IdeaPad Slim 3i 15.3\" 2K Touchscreen Laptop (Intel Core 7 350 2026 CPU, 16GB RAM, 512GB SSD): was $949.89 now $791.91 Meet your daily productivity",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SfPVCFHh7vrwFQ5XpQnnaIq3fwUUz_XNQ5g5DgVj1tiQVsGtxtFaWmgF2qEK6Hwfp1LGoXkd4ZUl98DE2WU_ATI8Xg8irZryTZy3loEWpmaaTHtCOm_Yok71KbNirneU",
+       "title": "At $1,000, this Lenovo laptop was hard to recommend. But a 17% discount changes that",
+       "url": "https://www.windowscentral.com/hardware/laptops/i-wouldnt-recommend-this-lenovo-laptop-at-usd1-300-but-for-usd600-its-a-completely-different-story"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news16",
+       "snippet": "The best 2-in-1 laptop 2026 ... CPU: Intel Core Ultra 7 256V | RAM: 16GB LPDDR5X | Screen: 14\" WQUXGA (3840 x 2400), OLED, Glare,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/o4fC8lHo-TzbIiOMXkMk1Hxulfvn8pfGghLpUtmfzzYhzuxkNaV4PC4Y86YJUZFKPT88G4mXgSsUN3Btz0IBMmfWGCR2SQHRKhWBWwh_XWOZT3gIZZkCrYZCPHR_dXLi",
+       "title": "The best 2-in-1 laptop 2026",
+       "url": "https://www.techradar.com/news/mobile-computing/laptops/best-2-in-1-laptops-top-5-hybrid-laptops-reviewed-1258451"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn11news17",
+       "snippet": "This year's HP OmniBook X is a fantastic Windows laptop thanks to its 16-inch 2K OLED touchscreen, powerful and efficient Intel Core Ultra X7 chip,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LGDmIyTd7lhmin1L5v2HpJ52zkHkfD2r-ZSxr3EScY7Jk0G8_YD3dgXBOEn5l-VM3qhL5jxiuTrJZ4wYwWKbryHgX8JcoDian56cWgY0oZEJqnBl5cYghXgG9gL4w94P",
+       "title": "Cyber Monday laptop deals are here - save up to $1,100 on MacBooks, Dell, HP, Acer and more",
+       "url": "https://www.tomsguide.com/computing/laptops/cyber-monday-laptop-deals-are-here-save-up-to-usd1-100-on-macbooks-dell-hp-acer-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search0",
+       "snippet": "In stock ## Same laptop, best price ... Lenovo SLIM 5 Core 7 240H 16GB 1TB SSD 16 FHD+ TS Luna Grey Win 11 Core",
+       "title": "Lenovo Ideapad 16GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9d6e2893-1d08-4e08-9b98-80d29cf9494a"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn11search1",
+       "snippet": "# Best Laptops Under $800 in Lebanon ... HP HP OmniBook 16 Laptop: Ryzen 5, 16GB RAM, 1TB SSD, Win 11 Laptops$725 Add to Cart",
+       "title": "Best Laptops Under $800 in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/under-800"
+      },
+      {
+       "type": "text_result",
+       "domain": "mawjoudonline.com",
+       "ref_id": "turn11search2",
+       "snippet": "# Lenovo IdeaPad Slim 3 16IRH10R Ultra 5-210H, 16GB, 1TB, 15.3″ Touch - **Brand:** Lenovo - **SKU:** KS-003984 - **GTIN:** n/a - **Category:** Computers &",
+       "title": "Lenovo IdeaPad Slim 3 16IRH10R Ultra 5-210H, 16GB, 1TB, 15.3″ Touch – | Mawjoudonline",
+       "url": "https://mawjoudonline.com/en/p/lenovo-ideapad-slim-3-16irh10r-ultra-5-210h-16gb-1tb-153-touch"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search3",
+       "snippet": "Image: Lenovo IdeaPad Slim 3x 83N30000US, Snapdragon X X1-26-100, 16GB DDR5, 256GB SSD, 15.3\" Touch, Grey ... As of 18 Nov 2026, the Lenovo IdeaPad",
+       "title": "Lenovo IdeaPad 3x 16GB/256GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8efb8612-0f08-41d0-b8ed-e5e2f3dce1c3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search4",
+       "snippet": "Compare Mojitech cheapest of 35 shops+34 Lenovo Lenovo Ideapad Slim 3 Core i7 16GB RAM 512GB SSD$689$698−1%compare 35 Cheapest of 35 · up to $877",
+       "title": "All Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search5",
+       "snippet": "Compare Mediatech LB Lenovo Lenovo IdeaPad 3x Snapdragon 16GB RAM 1TB SSD$785 Compare Mediatech LB Lenovo Lenovo Slim 3 Core i7-13620H 16GB 512…Core i7 16GB",
+       "title": "Mediatech LB - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/5?page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn11search6",
+       "snippet": "### Acer, Aspire 14 AI Copilot+ PC, Intel Core Ultra 7 256V, 1TB SSD, 16GB DDR5, 14.0\", 1920x1200, Intel Arc 140V, W11H, 1 Year Warranty",
+       "title": "Laptop at Techtronics - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/techtronics.com.lb/laptop"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn11search7",
+       "snippet": "### Asus ROG ZEPHYRUS GAMING LAPTOP, Core i9-12900H, 16GB RAM, 1TB SSD,16″ WQXGA RTX 3070 T ... ### HP B05A5EA#ABV 15-FD0143NE, Intel Core I7-1355U, 512GB",
+       "title": "Laptops at Techzone - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/techzone.com.lb/laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "gammalb.com",
+       "ref_id": "turn11search8",
+       "snippet": "# Lenovo IdeaPad Slim 3 16IRH10R Ultra 5-210H, 16GB, 1TB, 15.3″ Touch ... WIFI 6, BT, BACKLIT KEYBOARD, ... * Display: 15.3-inch WUXGA (1920 x",
+       "title": "Lenovo IdeaPad Slim 3 16IRH10R Ultra 5-210H, 16GB, 1TB, 15.3″ Touch , Gamma Computers",
+       "url": "https://gammalb.com/product/lenovo-ideapad-slim-3-16irh10r-ultra-5-210h-16gb-1tb-15-3-touch/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn11search9",
+       "snippet": "Lenovo (83K100E7DP) IdeaPad Slim 3 15IRH10 15.3\" WUXGA, i7-13620H, 16Gb 512Gb SSD - 2Yrs - Grey[RETURN_TO_LINE]- Chipset: Intel SoC Platform[RETURN_TO_LINE]- Processor: Intel Core i7-13620H 24MbC",
+       "title": "Lenovo Ideapad 15IRH10 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/853740c2-a057-429d-989e-cce018a36d5a"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn11search10",
+       "snippet": "### ASUS Vivobook 18 M1807HA-DS79 | AMD Ryzen 7 260, 32GB RAM, 1TB SSD, 18″ WUXGA 144Hz, AMD Radeon Laptop (Quiet Blue) ... ### ASUS",
+       "title": "Business Laptops at DSLR ZONE - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/dslr-zone.com/business-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn11search11",
+       "snippet": "* Image: Lenovo IdeaPad Laptop Core i5 13th Gen 16GB 256GB 15.6-inch FHD (New) ... * Image: LENOVO IDEAPAD SLIM 3 ULTRA 5 322 RAM",
+       "title": "Ideapad in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-ideapad/"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn11search18",
+       "snippet": "<tr><td>63</td><td>$800</td><td>HP PAVILION 14 X360</td><td>CORE 7 150U</td><td>16GB</td><td>1TB</td><td></td><td>ROSE GOLD/BLUE</td><td>14.1\" X360 FULL HD TOUCH</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://technodel.net/wp-content/uploads/2025/07/laptops.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdn.panacompu.com",
+       "ref_id": "turn11search19",
+       "snippet": "# Lenovo IdeaPad Slim 3 15IWC11 ... 1x 16GB SODIMM DDR5-5600 ... One drive, up to 1TB M.2 2242 SSD ... 15.3” WUXGA (1920x1200) IPS",
+       "title": "Document",
+       "url": "https://cdn.panacompu.com/doc/pd/83RR00QLGJ%20Lenovo%20IdeaPad%20Slim%203%20Laptop%20Notebook-Datasheet.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn11search20",
+       "snippet": "<tr><td>18</td><td>$485</td><td>HP PAVILION 16</td><td>RYZEN 5 8540U</td><td>8GB</td><td>1TB</td><td></td><td>SILVER/BLUE</td><td>16\" 2K</td></tr>",
+       "title": "<table id=\"e1\">",
+       "url": "https://technodel.net/wp-content/uploads/2025/07/laptops.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "promotions.lenovo.com",
+       "ref_id": "turn11search21",
+       "snippet": "SSD ... WUXGA IPS ... IdeaPad Slim 5 14/16IMH10 ... IdeaPad 5i 2-in-1 14/15IPH11 ... Prices available from 1 to 30 Apr 2026 only.",
+       "title": "April Flyer_Single",
+       "url": "https://promotions.lenovo.com/uploads/market/lenovo-sg-cons-q4-fy2425-retail-catalogue-feb-44pp-double-lr.pdf?v=11#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "promotions.lenovo.com",
+       "ref_id": "turn11search22",
+       "snippet": "13.3” WUXGA IPS | AMD Ryzen™ 7 7735HS | 16GB RAM | 1TB SSD ... IdeaPad 5i 2-in-1 14/15IPH11 ... Prices available from 1 to",
+       "title": "April Flyer_Single",
+       "url": "https://promotions.lenovo.com/uploads/market/lenovo-sg-cons-q4-fy2425-retail-catalogue-feb-44pp-double-lr.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "promotions.lenovo.com",
+       "ref_id": "turn11search23",
+       "snippet": "Laptop image shown open. ... Spec strip: Screen 13.3\" WUXGA IPS; Processor AMD Ryzen™ 7 7735HS; Memory 16GB RAM; Storage 1TB SSD. ... Product tile",
+       "title": "April Flyer_Single",
+       "url": "https://promotions.lenovo.com/uploads/market/lenovo-sg-cons-q4-fy2425-retail-catalogue-feb-44pp-double-lr.pdf?v=19#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn11search24",
+       "snippet": "(This is also noted to make creation of Windows installation media more difficult than it normally is, as the process requires extracting a storage driver",
+       "title": "IdeaPad",
+       "url": "https://en.wikipedia.org/wiki/IdeaPad"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn11news25",
+       "snippet": "16GB ... The Lenovo IdeaPad Slim 3i 15 (2026) isn't a bad laptop. ... But if you ever see the Lenovo IdeaPad Slim 3i 15",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/j3JKy6vRuA-kAvag9TLZHI-jS-tiIBE1Chqj61j7bb7BGAaaHtmb2pDvcO5-jhXjuKikCe9J87vZ7WmCDdi2nCcCDh40hdogdXHQQSFKn1I8nMaAXTgrs8cEaNtRbm1d",
+       "title": "I put the Lenovo IdeaPad Slim 3i Gen 11 to work - it's a great $799 laptop (if on sale)",
+       "url": "https://www.tomsguide.com/computing/laptops/lenovo-ideapad-slim-3i-15-2026-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn11news26",
+       "snippet": "Ideapad Slim 3i 15.3\" 2k Touchscreen Laptop: was $1299.99 now $679.99 This 15.3-inch touchscreen laptop features an Intel Core 7 350 processor, 16GB DDR5-5600 memory,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/8TwqLH1ybOzCZbR52sX-zuof7SHzQM4BipjXDbksKM_a1fW-iAZ84d7T1YBlsuEBsHLstBrgytLibLIr1eC74aSee4f-YDsDCpFo0CI_0_DQXrSTxAMk1tS2FOs_o0MH",
+       "title": "This 16GB Lenovo IdeaPad Slim 3i is $620 off - and a great Core 7 workhorse for hybrid workers and students",
+       "url": "https://www.techradar.com/computing/laptops/this-16gb-lenovo-ideapad-slim-3i-is-usd620-off-and-a-great-core-7-workhorse-for-hybrid-workers-and-students"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn11reddit29",
+       "snippet": "Gigabyte Gaming Laptop ... \\-16GB Ram DDR5 5200Mhz (1 Stick) ... \\-500GB NVMe SSD \\-Screen 16” FHD+ 1920x1200 165HZ IPS",
+       "title": "Gaming Laptop rtx 4050 i7 13th 900 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1x890f0/gaming_laptop_rtx_4050_i7_13th_900_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn11reddit30",
+       "snippet": "I had used Thinkpads before, and a year ago I had bought the Ideapad 1 for my daughter to use as her first laptop in",
+       "title": "Is this Lenovo Ideapad Slim 3 the right price?",
+       "url": "https://www.reddit.com/r/laptops/comments/1lsz5zn/is_this_lenovo_ideapad_slim_3_the_right_price/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn11reddit31",
+       "snippet": "[Friday February 13 2026] [+1 votes] Lenovo IdeaPad Slim 3 15IRH10 Intel Core i5-13420H Intel Integrated UHD Graphics 15.3\" Laptop ... Display: 15.3\" WUXGA (1920x1200)",
+       "title": "Lenovo IdeaPad Slim 3 15IRH10 Intel Core i5-13420H",
+       "url": "https://www.reddit.com/r/laptops/comments/1r3xphc/lenovo_ideapad_slim_3_15irh10_intel_core_i513420h/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn11reddit32",
+       "snippet": "[Wednesday January 07 2026] [+1 votes] ... 16GB DDR5 4800MHZ 512GB M.2 PCIE NVME SSD INTEL UHD GRAPHICS 15.3\" WUXGA ... Thoughts about this laptop?",
+       "title": "Lenovo Ideapad Slim 3",
+       "url": "https://www.reddit.com/r/laptops/comments/1q68mq6/lenovo_ideapad_slim_3/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "'HP OmniBook 16 Laptop: Ryzen 5, 16GB RAM, 1TB SSD, Win 11'",
+     "action": {
+      "type": "find_in_page",
+      "pattern": "HP OmniBook 16 Laptop: Ryzen 5, 16GB RAM, 1TB SSD, Win 11"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn12view0",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XXhFH2FYPvIpdvLMQ3OoFuqKeupsD_KPl9gI1nEjDmDvfUmS-xwcA5UEJIIkjOl1yIXpF-4VocaL13_pOyX8yg",
+       "title": "Best Laptops Under $800 in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/under-800"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn12view1",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/9Qr6ULU466NFaKB_0XY-Kj9Ohuo-WI4Z1c5VVLwdYnofFfotbv7USzYZWA3RZIgk55KhoPlFBbGZqNPmmhec9w",
+       "title": "Best Laptops Under $800 in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/under-800"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn13view0",
+       "snippet": "Total lines: 228",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WbeIP2oL0Oya1NZ4v3uClojxPM1eeYzG0vDnIHP8N5sc8OpvTvvF2INkJo6doV4E32fy_loXKAbiDaIQeqWykeThx3Fv8AeW6tBl3vqKs0LzG_Jgq0sqhkP7XvMc8Y3QJxvs2qmpoR1eMtuTamxjfNHsjeAbY76jzLgJhUTX-7wXQa0zWSuQ1Ga_OHRl4g1mpyFKMhse1pOhqt6hcaPPBb7bkmD0QNpXxm5Mf6pAiJDZSxaP0gtL7-6-Bsg2-jnF",
+       "title": "HP OmniBook 16 Laptop: Ryzen 5, 16GB RAM, 1TB SSD, Win 11",
+       "url": "https://technodel.net/product/hp-omnibook-16-laptop-ryzen-5-16gb-ram-1tb-ssd-win-11-mvop9eub"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "The HP is $116 more at the listed prices. I’ll check whether there’s a 1 TB option under $800 with a sharper screen, since you expect to keep a lot of project files locally."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:00:14.569Z",
+     "received": "2026-12-05T02:01:17.863Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "OK, I need to order this week. Give me your single pick, with the shop, the price, and a link.",
+   "reply": "**My pick: HP OmniBook 16 from Technodel — $725.** It’s listed in stock, and the price includes VAT. You get **16 GB RAM, a 1 TB SSD, Windows 11, and a 16-inch 2K screen**—a good fit for coding and your storage needs. [Order from Technodel](https://technodel.net/product/hp-omnibook-16-laptop-ryzen-5-16gb-ram-1tb-ssd-win-11-mvop9eub)\n\nOne caveat: its RAM is onboard, so confirm with the shop that you’re comfortable keeping it at 16 GB.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:01:17.920Z",
+   "replied_at": "2026-12-05T02:01:45.191Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "https://technodel.net/product/hp-omnibook-16-laptop-ryzen-5-16gb-ram-1tb-ssd-win-11-mvop9eub",
+     "action": {
+      "type": "open_page",
+      "url": "https://technodel.net/product/hp-omnibook-16-laptop-ryzen-5-16gb-ram-1tb-ssd-win-11-mvop9eub"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn14view0",
+       "snippet": "Total lines: 228",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ru8Fz0GO0eiWKgUBZnSsBnzedPW3p-GO3K3UNSvxeQZ9C-pG5JJa4bG39m139VO4XEPFyseo_Qvg7AYsykxOuCX9uyrb5KyCsim2laAwAFIs-dXBlUdHhg2yVb2xqAmwYP7Dj14RTfYjcmLAWDEU_P7VpuWKL_aeTNLuYZ5caKhOD6snW3vEblGWek7nMx1RRmsko2JQny_cp5zuLxGLqwjuy7MaeZptDMMX-xCejn8g5R7u8ekMilLiawYi4Dj1",
+       "title": "HP OmniBook 16 Laptop: Ryzen 5, 16GB RAM, 1TB SSD, Win 11",
+       "url": "https://technodel.net/product/hp-omnibook-16-laptop-ryzen-5-16gb-ram-1tb-ssd-win-11-mvop9eub"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn14view1",
+       "snippet": "Total lines: 232",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rn3Gy06IhL1z6HZCmzj-nglz55jYBicFi0-YbIySCalBzBOtf25YxSf0g7HcXp5Nw3UpQIfxJDtXQ0gUfvQuJg",
+       "title": "Best Laptops Under $800 in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/under-800"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T02:01:17.920Z",
+     "received": "2026-12-05T02:01:45.191Z",
+     "status": "ok",
+     "model": "gpt-6-luna",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T01:57:10.960Z",
+ "finished": "2026-12-05T02:01:45.245Z"
+}

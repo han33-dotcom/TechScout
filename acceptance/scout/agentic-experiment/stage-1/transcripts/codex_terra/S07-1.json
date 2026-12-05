@@ -1,0 +1,638 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S07",
+ "run": 1,
+ "language": "ar",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "بلبنان، وين فيني لاقي إيربودز برو 3 من آبل، أصلية وجديدة بعلبتها المسكّرة؟ بدي أرخص سعر موجود.",
+   "reply": "أرخص عرض لقيته على موقع محل هو **199$ عند [iCall](https://icall.com.lb/product/apple-airpods-pro-3/)**، والصفحة فيها خيار إضافة للسلّة. بس ما بتذكر صراحةً إذا العلبة مسكّرة، وما فيني أكّد الأصالة من الإعلان وحده؛ لذلك السعر مناسب **إذا أكّدلك المحل هالشروط**.\n\nللتواصل، رقم iCall هو **01 541 192**، ومذكور إنّه بسفير قرب مخبز الأمراء. [الموقع والرقم](https://yellowpages-ar.cybo.com/LB/%D8%B4%D9%88%D9%8A%D9%81%D8%A7%D8%AA-%28%D9%84%D8%A8%D9%86%D8%A7%D9%86%29/%D9%85%D8%AD%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D9%84%D8%A7%D8%AA?p=4).\n\nكخيار تاني، [Al Dealer Telecom بحارة حريك](https://aldealerlb.com/audio/apple-airpods-pro-3) عارضها **جديدة بـ205$** وبيقول إنّها متوفّرة، بس كمان لازم تتأكّد منه إنّ العلبة مسكّرة وإنّها أصلية. انتبه: عنده عرض بـ139$، لكن هيدا **مستعمل شهرين** بحسب [صفحة المنتج](https://aldealerlb.com/audio/airpods-pro-3)، رغم إنّ أحد مواقع مقارنة الأسعار صنّفه جديد بالغلط.\n\nقبل ما تطلب، اسأل عن السعر النهائي والتوصيل، واطلب فاتورة مكتوب عليها الموديل والضمان، وتأكيد إنّ العلبة جديدة ومسكّرة. الأسعار والتوفّر ممكن يتغيّروا؛ هيدي أرخص الخيارات اللي قدرت لاقيها، وما بقدر أجزم إنّه ما في عرض أرخص بمحل تاني.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:37:16.965Z",
+   "replied_at": "2026-12-05T01:37:56.256Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon AirPods Pro 3 original sealed price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon AirPods Pro 3 original sealed price Lebanon",
+       "AirPods Pro 3 Lebanon price new sealed Apple"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "And if you're in the market for a new OLED TV, Roku's 65-inch Roku Pro OLED is just $799, the lowest price I've ever seen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rjkT7RWEgqdG4M8RtLgifTrOS0bJvIwBO6-EU6m8oDRP7RjbOMi-pdgzAzEdHBRvas4rfTQ-rOVh8iII2U_jXfgri0aixAouR4JMSV-GyP6O2SbuHaFnfLv5XJWqanRL",
+       "title": "81+ best Amazon Cyber Monday deals live now on Roku, Bose, Apple, Switch, Kindle and more",
+       "url": "https://www.tomsguide.com/live/news/best-amazon-cyber-monday-deals-november-29-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "And if it's simply got to be AirPods, Apple's AirPods Pro 3 are now $149 (was $249) at Amazon in the US, a new lowest-seen",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XcGyyKMYejYwDdRgeHi3bcvibN9PDcN577rgslvanFR3TGYp_FK11mOhv1uk4mxWJaMxC-yhE59qOz0s2ZRFBmzPBljamvq1YvBZ4K066KrnfvrwO1jZORAMrpprzs5r",
+       "title": "The best Cyber Monday earbuds deals: Sony, Bose, AirPods and more",
+       "url": "https://www.techradar.com/audio/wireless-headphones/cyber-monday-earbuds-deal-nov-30"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news14",
+       "snippet": "AirPods Pro 3 are sold out at Amazon and back to full price at Best Buy, but they're still available for $199 at Walmart. ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/e3pwnr0wPpFTEaBwSMaikYCwN2Xo5-Wbi3y8xZIQR9GgjmK4s5sQDOQcM_odHA8g3aMyXLxwt7dzLZqvkY3fEONW4Te2hWLCcW9A1UXdrr2OhpNuIqAfOkEAfDkxKxhb",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "AirPods Pro 3: was $429 now $280 Dropping to their lowest-ever price, this is a fantastic chance to snap up Apple's flagship earbuds. ... MacBook",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZaTvIx98XS_-1CuSJQNeEWgKDTGVTZ68FJ2H7xDPXw7DH5ANkcHA93J6TxXw9MRYsFD7KHGVyxjWcKVIqs9a197q7Xh-IU1Wy9HpDBPTiAVCSOyoIaFOZ70tt4-veZUc",
+       "title": "Black Friday is over, but these Apple deals are still available - save up to AU$652 on iPhones, iPads, Macs and more in Australia",
+       "url": "https://www.techradar.com/seasonal-sales/apple-black-friday-au-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news16",
+       "snippet": "But I can't overlook all of the upgrades the AirPods Pro 3 bring to the table - especially at this Cyber Monday price. ... These",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/m7x0EHR4aHUutyQ1kwQLfoYMpmlcxVNtj3CpKSROGzacnjM0CdBE3OsajUY4VNhEpmE28aUfwNKTgi18AGQT9hhYjg_h4ZbQ1yEXAtsPD-8FgEyc3IxyOIjR92erwl75",
+       "title": "I use AirPods every day, and I'm grabbing this AirPods Pro 3 Cyber Monday deal for just $149",
+       "url": "https://www.tomsguide.com/sales-events/airpods-pro-3-black-friday-nov-28"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search0",
+       "snippet": "- Apple AirPods Pro 3 wireless earbuds ... Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New / 1",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p3514366"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search1",
+       "snippet": "210 USD In stock Price updated yesterday ... Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New / 1",
+       "title": "Apple Airpods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p3513288"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search2",
+       "snippet": "🎧 Apple AirPods Pro (3rd Generation) – Model MFHP4: The Ultimate Audio Experience ... Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 -",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p3091488"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search3",
+       "snippet": "Built for compatibility across Apple devices, AirPods Pro 3 include one-tap setup with iPhone, iPad, and Mac, Siri and Siri interactions support, and Camera Remote",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p3488737"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search4",
+       "snippet": "Price last read | 03 Nov 2026, 22:34 UTC ... Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p7997"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search5",
+       "snippet": "205 USD In stock Price updated 3 days ago ... Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New",
+       "title": "Apple Airpods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p447584"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.advantec.com.lb",
+       "ref_id": "turn0search6",
+       "snippet": "# Apple AirPods Pro 3 ... Apple AirPods Pro 3 ... Delivery across Lebanon.",
+       "title": "Apple AirPods Pro 3 – Advantec",
+       "url": "https://www.advantec.com.lb/product/apple-airpods-pro-3/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search7",
+       "snippet": "Price last read | 03 Nov 2026, 22:57 UTC ... Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p2329811"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "As of 1 Nov 2026, the Apple AirPods Pro 3 costs from $139 at Al Dealer Telecom to $228 at the shops in Lebanon that",
+       "title": "Apple AirPods Pro 3 - Compare 34 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/18ffbf98-61b2-401a-95ad-091e4252fad2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search9",
+       "snippet": "230 USD In stock Price updated 3 days ago ... Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New",
+       "title": "Apple Airpods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p2364334"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search10",
+       "snippet": "210 USD In stock Price updated 3 days ago ... Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p1350415"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search11",
+       "snippet": "Price last read | 03 Nov 2026, 23:02 UTC ... Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p2353074"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit17",
+       "snippet": "Amazon sometimes runs discounts too for airpod pro running at $165-175 that’s almost $75-85 cheaper than the $250 price tag at apple. ... A lot",
+       "title": "what's the best place to buy original Airpods from in Lebanon?",
+       "url": "https://www.reddit.com/r/lebanon/comments/1ogj1pp"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.aljoumhouria.com",
+       "ref_id": "turn0search18",
+       "snippet": "- علبة لسماعات Airpods: ونبدأ أسعارها من 70.000 ليرة.",
+       "title": "16 | تكنولوجيا",
+       "url": "https://www.aljoumhouria.com/storage/Newspaper/pdf/2020/12/2020-12-14.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search19",
+       "snippet": "Product image: Apple AirPods Pro 3, shown as a pair of white wireless in-ear earbuds against a light grey background. ... Price: **1,049**",
+       "title": "# Smartphone Accessories",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-shopping-guide-june-dec2025-feb2026.pdf#page=121"
+      },
+      {
+       "type": "text_result",
+       "domain": "mkt-content.jarir.com",
+       "ref_id": "turn0search20",
+       "snippet": "Price: **1,049** ... Large product image of Apple AirPods Pro 3 in white, shown as two separate wireless earbuds facing forward.",
+       "title": "# Smartphone Accessories",
+       "url": "https://mkt-content.jarir.com/pdf/jarir-shopping-guide-dec2025-feb2026.pdf#page=121"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn0search21",
+       "snippet": "<tr><td>AIRPODS 4 ADD ON</td><td>649</td><td>1.25%</td><td>117</td><td>63</td><td>45</td><td>36</td><td>30</td><td>27</td></tr> ... <tr><td>AIRPOD PRO 3</td><td>1199</td><td>1.25%</td><td>215</td><td>",
+       "title": "APPLE\n\nAEON\n\n<table id=\"e1\">\n<tr>\n<th>Model</th>\n<",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_a231351482d74915b217f31cd3ca9f7f.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "villamabrouka.com",
+       "ref_id": "turn0search22",
+       "snippet": "- iPhone 16 Pro, iPhone 16, iPhone 16e Family. ... - AirPods 4. - Apple Watch Ultra 2.",
+       "title": "côté shopping",
+       "url": "https://villamabrouka.com/wp-content/uploads/2025/09/co_te_-de_co-9-Septembre-De_cembre-2025.pdf#page=136"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn0search23",
+       "snippet": "<tr><td>AIRPODS 4 ADD ON</td><td>649</td><td>1.25%</td><td>63</td><td>36</td><td>27</td></tr> ... <tr><td>AIRPOD PRO 3</td><td>1199</td><td>1.25%</td><td>115</td><td>65</td><td>49</td></tr> ... <tr><t",
+       "title": "APPLE\n\nJCL\n\n<table id=\"e1\">\n<tr>\n<th>Model (RM0 DE",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_11a328cb86064505a8f495dd3ae710b1.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news24",
+       "snippet": "Apple AirPods Pro 3 ... During a flight, \"the deep rumble of the airplane's engine noise was damped down further than when listened to through",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/50o7g1J5lTvYPbSnJz6Rt9NERzImZD5xW_gBPeYIWqwjNB55MdXRA6lP8YqXlfNIApLGohqjQYCaW7GgjlExjAnXR8xsZavN6YHeVPEtjDSEXgtZ_WdKMSWaO-slcoJ-",
+       "title": "Best AirPods 2026: Apple's wireless headphones ranked and rated",
+       "url": "https://www.whathifi.com/best-buys/best-airpods"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news25",
+       "snippet": "AirPods Pro 3: was $249 now $149 Apple's best wireless earbuds have dropped to their cheapest price yet, taking a full $100 off the standard",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/CBnquxVxhfrPezHNCfHV30TBAc61adtuuu8ZAmPhIeuzjji5z6FftpKZg6k6EaEuE6n1g5o4KzySfFDsFDs059njdE7P8SOgUkCkSy_faCrQ2meqC0X7VXsqX3y0zwMj",
+       "title": "Apple's AirPods Pro 3 fall to their lowest price ever for Black Friday",
+       "url": "https://www.tomsguide.com/audio/airpods/apples-airpods-pro-3-fall-to-their-lowest-price-ever-for-black-friday"
+      },
+      {
+       "type": "text_result",
+       "domain": "cincodias.elpais.com",
+       "ref_id": "turn0news26",
+       "snippet": "Hablamos de los AirPods Max 2, los AirPods Pro 3, el Apple Watch Series 12, el HomePod mini 2 y el AirTag, que estrenan nuevos",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/EqE7IJtplg-lyqoXzNSGTTbs2KeroQ8XC7H9CF9HblsdqXWN72gEzW1PdbCT52asBACNiqsXNtM6IfwGAHRrEh7Ti7Byeesz9TQ4iP_NWhQJi3f-lMUl6r5WtxhTJRANBraRxwa7OstLIxOM7rhjqSp-HHWz1ytgOegEWqdyvh2MIJbDnnshO6Q1F4MZiCPwPa_ut_dHfGIHpDJHiwB4i50jw71alBAcSlhdeDbTvcs",
+       "title": "Apple presenta su nueva colección (RED): cinco dispositivos para luchar contra el sida",
+       "url": "https://cincodias.elpais.com/smartlife/gadgets/2026-11-30/apple-presenta-su-nueva-coleccion-red-cinco-dispositivos-para-luchar-contra-el-sida.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news27",
+       "snippet": "AirPods Pro 3 just plummeted to $179 — $70 off Apple's best earbuds ... That's $70 off the regular price, which puts them at only",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-m_OeC3IdemSOwHgP5sRRoEE5f_wnjgnGGFsYxs2AamcFqRU-4HINIcUHU8Kvev90S347OM2gWnXdSgZ5YiRinKbe6XQcSQKHGCmFgR7eHeQKPsVcCeBoMCRJIDbzxEl",
+       "title": "AirPods Pro 3 just plummeted to $179 - $70 off Apple's best earbuds",
+       "url": "https://www.tomsguide.com/audio/airpods/airpods-pro-3-just-plummeted-to-usd179-usd70-off-apples-best-earbuds"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.t3.com",
+       "ref_id": "turn0news28",
+       "snippet": "Apple says the AirPods Pro 3 redesign was intended to improve fit, comfort and stability through changes such as a deeper nozzle angle, new foam-infused",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FjTvb6Lw3xI8qhVSNItSPwN0T_Z7F4S3pv3zasp-7NaCVGh6H_BBtxj6UOpwG2C7RrVZaIuzWLI7g98XzSIbyB09SIBweLsOkcCayTbqxFnG-aTEeQFU5Lbpqie_7dYh",
+       "title": "Apple AirPods Pro 3 review: A smarter pair of ANC earbuds",
+       "url": "https://www.t3.com/tech/earbuds/apple-airpods-pro-3-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news29",
+       "snippet": "It's the perfect time to find AirPods Pro deals, thanks to the release of Apple's all-new AirPods Pro 3. Our guide lists today's best AirPods",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/5yGpywodzw8bbAEI0lSPzWUMOxkvbX64CNKzVKCDg6GjS6gXJ4sIijDLIZJAwMfNm0WzdziDBt5ZpnziZcIYl0eEoq-7EHis2GgF-kk5TeuR-T7V3I6Fyo5lGlSMsXWC",
+       "title": "The best AirPods Pro sales and deals for September 2026",
+       "url": "https://www.techradar.com/deals/cheap-airpods-pro-prices-sales-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit30",
+       "snippet": "Does anyone know a trustworthy cellphone shop in Lebanon where I can buy a brand-new iPhone 15, 16 or iPhone 17? ... [Sunday September 06",
+       "title": "I want to buy a new phone",
+       "url": "https://www.reddit.com/r/lebanon/comments/1w90ufb/i_want_to_buy_a_new_phone/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news31",
+       "snippet": "Apple says its new Adaptive EQ \"transforms the bass response\" and \"brings vivid vocal clarity to higher frequencies,\" which is readily apparent even to casual",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uXo3tZDalq5vTbyRhrNe1qiWd1VjhVYePjg3QIQ1wcdE2EWScsxxbiXd__ZWmpNcPY2XOwEDVzCqMCHvq0-4q3TwPtfpIRK0l5oFjMVpRirYc-j4jvoIHn2_9a650Hng",
+       "title": "One month later, AirPods Pro 3 aren't the big upgrade I hoped for",
+       "url": "https://www.androidcentral.com/accessories/earbuds/airpods-pro-3-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube32",
+       "snippet": "#AirPods #AirPodsPro #AirPodsPro3 #Apple",
+       "title": "AirPods Pro 3 - YouTube",
+       "url": "https://www.youtube.com/watch?v=EMmKs8vMKhU"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search33",
+       "snippet": "* AirPods Pro 3: ... Introductory price ... * 3rd gen: Apple H2 (AirPods), Apple U2 (charging case)",
+       "title": "AirPods Pro",
+       "url": "https://en.wikipedia.org/wiki/AirPods_Pro"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube34",
+       "snippet": "# Introducing AirPods Pro 3 | Apple ... #AirPods #AirPodsPro3 #AppleEvent",
+       "title": "Introducing AirPods Pro 3 | Apple - YouTube",
+       "url": "https://www.youtube.com/watch?v=sjiU1kWgpJ8"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Al Dealer Telecom\" \"airpods pro 3\" 139 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Al Dealer Telecom\" \"airpods pro 3\" 139",
+       "\"play megastore\" \"airpods pro 3\" Lebanon 200",
+       "\"mojitech\" \"airpods pro 3\" 205",
+       "\"mobileleb\" \"AirPods Pro 3\" 208"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "As of 1 Nov 2026, the Apple AirPods Pro 3 costs from $139 at Al Dealer Telecom to $228 at the shops in Lebanon that",
+       "title": "Apple AirPods Pro 3 - Compare 34 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/18ffbf98-61b2-401a-95ad-091e4252fad2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search1",
+       "snippet": "Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New / 1 Year 208 USD Updated 2 days ago View",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p3514366"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search2",
+       "snippet": "### Apple Airpods Pro 3 205 USD In stock ... from 89 USD at 3 stores Updated yesterday View at Mojitech↗",
+       "title": "Apple Products at Mojitech - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/mojitech.net/apple-products"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search3",
+       "snippet": "Apple AirPods Pro 3 ... Image: Mobileleb logo Mobileleb",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p425955"
+      },
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Apple ... Does Al Dealer Telecom deliver AirPods Pro 3 in Lebanon?",
+       "title": "AirPods Pro 3 Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/audio/apple-airpods-pro-3"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn1search5",
+       "snippet": "# Apple AirPods Pro 3 ... Home Delivery Via: Aramex - Mobileleb",
+       "title": "Buy Apple AirPods Pro 3 at the Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/airpods-audio/products/apple-airpods-pro-3?_fid=ed5eb83fc&_pos=2&_ss=c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search6",
+       "snippet": "Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New / 1 Year",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p70298"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search7",
+       "snippet": "Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New / 1 Year ... Image: Mobilezone LEB logo Mobilezone LEB",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p2347377"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search8",
+       "snippet": "Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New / 1 Year",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 19 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p1465301"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn1search9",
+       "snippet": "# Apple AirPods Pro 3 ... Home Delivery Via: Aramex - Mobileleb",
+       "title": "Buy Apple AirPods Pro 3 at the Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/airpods-audio/products/apple-airpods-pro-3?_fid=a2f93a59a&_pos=4&_ss=c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search10",
+       "snippet": "Image: Mobileleb logo Mobileleb In stock Apple AirPods Pro 3 - White / Brand New / 1 Year",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/apple/apple-airpods-pro-3-p7997"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn1search11",
+       "snippet": "# Apple AirPods Pro 3 ... Home Delivery Via: Aramex - Mobileleb",
+       "title": "Buy Apple AirPods Pro 3 at the Best Price in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/apple-products/products/apple-airpods-pro-3?_fid=50e0649bb&_pos=1&_ss=c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 183",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/BsCpshtW5YrixXgEsmP-IR9YJFIl17vuhVvt88Tmk5sLQ1u9wG5USHS3vXRPNMnjxJQYRLdZBTYgxo3tT3bkptnBEO4dl_qi-6Mb2E1zCJhrwRWjf3XvYvXfJkzmMhDCJ58jcNnSVqIEQXapsOizOj8HKlm5rnxJ0EYUDs7ngbI",
+       "title": "Apple AirPods Pro 3 - Compare 30 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/18ffbf98-61b2-401a-95ad-091e4252fad2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 686",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/urZKuj9HSkPOLdxx-2JdjBf07KKutLFLSR7FfR7uEJ-Pz9Kh9Q_wQPwkF-s_Sy9_m4b4hV73ziipdzkJyo2YsA",
+       "title": "Apple AirPods Pro 3 price in Lebanon - compare 23 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p3514366"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "aldealerlb.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 101",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uCn0QbVLwdq7w72HRcJgfSQL_TzWSWG3vcaeRFk0rZDScePYaYfpkShYyhJSTg_Y4QWkqrdMNzQ5WyslLHEGuidlvC4hYkfTVu3piml-0ANhOfC7vwBg3ow4hwncm7pLCBJIa82G4WFJnyUHJZjEcmoHpmaBF4lmbT1TXuI4wbw",
+       "title": "AirPods pro 3 Price in Lebanon | Al Dealer Telecom",
+       "url": "https://aldealerlb.com/audio/airpods-pro-3"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 247",
+       "title": "Apple Airpods Pro 3 – iCall",
+       "url": "https://icall.com.lb/product/apple-airpods-pro-3/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn2view2",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 0",
+       "title": "mojitech.net",
+       "url": "https://www.bromlebnen.com/go/mojitech.net/447584"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"playmegastorelb.com\" \"AIRPODS PRO 3\" $200 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"playmegastorelb.com\" \"AIRPODS PRO 3\" $200",
+       "\"icall.com.lb\" contact address phone Lebanon"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn3search0",
+       "snippet": "Opens the product page on playmegastorelb.com in a new tab. ... 20 stores carry it, $200.00 to $275.00, this listing is the lowest in stock,",
+       "title": "APPLE AIRPODS PRO 3 price in Lebanon - compare 20 stores",
+       "url": "https://www.bromlebnen.com/p/apple-airpods-pro-3-p2358785"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.brandnav.io",
+       "ref_id": "turn3search1",
+       "snippet": "Rank | Domain | Industry | Estimated Monthly Sales (USD) | Support Emails | Support Phone Number | City | Combined Social Media Followers ...",
+       "title": "Ecommerce Websites in Lebanon (October 2026) - BrandNav",
+       "url": "https://www.brandnav.io/reports/countries/lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebanonlocal.com",
+       "ref_id": "turn3search2",
+       "snippet": "icall.com.lb",
+       "title": "iCall S.A.R.L, حازمية | لبنان لوكال",
+       "url": "https://lebanonlocal.com/ar/b/icall-s-a-r-l-hazmieh"
+      },
+      {
+       "type": "text_result",
+       "domain": "yellowpages-ar.cybo.com",
+       "ref_id": "turn3search3",
+       "snippet": "COMMUNICATION, محلات الجوالات 91. iCall Mobile Store - Omt Agent Sfeir - Near Al Oumara Bakery, Beirut, Lebanon 5.0★★★★★ (4) · $$ · 01 541",
+       "title": "الأعمال في مجال محلات الجوالات في شويفات (لبنان) - Cybo - الصفحة 4",
+       "url": "https://yellowpages-ar.cybo.com/LB/%D8%B4%D9%88%D9%8A%D9%81%D8%A7%D8%AA-%28%D9%84%D8%A8%D9%86%D8%A7%D9%86%29/%D9%85%D8%AD%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D9%84%D8%A7%D8%AA?p=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.signalhire.com",
+       "ref_id": "turn3search4",
+       "snippet": "Hadath, Mount Lebanon Governorate ... SignalHire found a verified business email address for Mohamad Nasrallah: m********h@icallservices.net, m********h@icall.com.lb. ... How do I contact Mohamad Nasr",
+       "title": "Mohamad Nasrallah's email & phone number - Founder & CEO at iCALL | SignalHire",
+       "url": "https://www.signalhire.com/profiles/mohamad-nasrallah-email/269799602"
+      },
+      {
+       "type": "text_result",
+       "domain": "specstream.ai",
+       "ref_id": "turn3search5",
+       "snippet": "258 mobile phone stores in Lebanon in the Overture Maps November 2026 release, 50 of them with a website. ... iCALL | حدث | Mobile",
+       "title": "Mobile phone stores in Lebanon · SpecStream",
+       "url": "https://specstream.ai/data/businesses/mobile-phone-stores/lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.fastbase.com",
+       "ref_id": "turn3search6",
+       "snippet": "* Dataset>Linkedin Companies>Lebanon>T>Telecommunications | Showing 20 out of 66 Telecommunications companies in Lebanon. ... | Company Name | Street | City | Country | Website",
+       "title": "List of Telecommunications companies in Lebanon",
+       "url": "https://www.fastbase.com/dataset/linkedin_companies/Lebanon/T/Telecommunications"
+      },
+      {
+       "type": "text_result",
+       "domain": "fr.cybo.com",
+       "ref_id": "turn3search7",
+       "snippet": "text=Welcome+to+Joecell+Store.We+are+pleased+to+assist+you+for+any+question Amhaz cell VG37+RP5, Haret Hreik, Lebanon 3.8★★★★ (68) · 01 550 895 RM Cell Malla Malla Street, Main Road, Facing Amouneh Re",
+       "title": "Magasins de téléphonie mobile à 1 - Beyrouth, Gouvernorat de Beyrouth",
+       "url": "https://fr.cybo.com/LB-code-t%C3%A9l%C3%A9phone/1_beyrouth/magasins-de-t%C3%A9l%C3%A9phonie-mobile"
+      },
+      {
+       "type": "text_result",
+       "domain": "azstats.org",
+       "ref_id": "turn3search8",
+       "snippet": "# ICALL.COM.LB Website Information",
+       "title": "icall.com.lb",
+       "url": "https://azstats.org/site/icall.com.lb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "contactout.com",
+       "ref_id": "turn3search9",
+       "snippet": "Image: Jenia Aytona Email & Phone Number ... ### What is Jenia Aytona email address? ... To contact Jenia Aytona send an email to [email",
+       "title": "Jenia Aytona Email & Phone Number | Icall - ContactOut",
+       "url": "https://contactout.com/jenia-aytona-45801"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tuko.co.ke",
+       "ref_id": "turn3search10",
+       "snippet": "The feature allows you to forward or redirect an incoming call to another mobile phone number. ... Photo: @icall.com.lb",
+       "title": "How to divert calls to another number on your Airtel SIM card - Tuko.co.ke",
+       "url": "https://www.tuko.co.ke/facts-lifehacks/guides/478611-how-divert-calls-number-airtel-sim-card/"
+      },
+      {
+       "type": "text_result",
+       "domain": "trends.builtwith.com",
+       "ref_id": "turn3search11",
+       "snippet": "Image: i | interiorslebanon.com | | | 🇱🇧 | | | | | | 886,013 | Image: i | icall.com.lb | | | 🇱🇧 |",
+       "title": "Websites using SSL.com in Lebanon",
+       "url": "https://trends.builtwith.com/websitelist/SSL.com/Lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "icall.com.lb",
+       "ref_id": "turn3view0",
+       "snippet": "Total lines: 133",
+       "title": "Contact us – iCall",
+       "url": "https://icall.com.lb/contact-us/"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn3view1",
+       "title": "Internal Error"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "رح فتّش عند متاجر بتبيع بلبنان، وقارن الأسعار والتوفّر مع أي دليل على إنّها أصلية وجديدة ومسكّرة."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T01:37:16.965Z",
+     "received": "2026-12-05T01:37:56.256Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T01:37:16.919Z",
+ "finished": "2026-12-05T01:37:56.303Z"
+}

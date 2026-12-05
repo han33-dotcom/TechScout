@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S08",
+ "run": 1,
+ "language": "arabizi",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Baddi laptop gaming jdid b lebnen: RTX 4070 aw RTX 5070 aw a7san, 32GB RAM, w shasha 165Hz 3al a2all. Ma fiye edfa3 aktar men 800$. Shu fi?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T01:45:07.226Z",
+   "replied_at": "2026-12-05T01:45:07.229Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:44:48.982Z",
+     "received": "2026-12-05T01:45:07.198Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T01:45:07.226Z",
+     "received": "2026-12-05T01:45:07.229Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Error: It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead.",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T01:44:48.971Z",
+ "finished": "2026-12-05T01:45:07.235Z"
+}

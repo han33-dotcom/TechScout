@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S06",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "I'm on Android (Pixel 8). Here in Lebanon, should I get the Samsung Galaxy Buds3 Pro or the Sony WF-1000XM5? Max $250. Prices for both please.",
+   "reply": "The Sony WF-1000XM5 is in stock at Rano's Cell for $130 (used). The Galaxy Buds3 Pro isn't showing right now — you can browse /audio in case it lands. For your Pixel 8, both pair fine, but the Sony's noise cancelling and sound are the stronger pick here.\n[Go with Sony]\n[Show me more earbuds]\nBrowse all headphones & speakers → https://lebtechlb.com/audio\nBrowse all phones → https://lebtechlb.com/phones\nSony WF1000XM5 $130 Rano's Cell https://lebtechlb.com/product/ffa23b29-da19-49d2-b06e-20bc282ebdba",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T12:04:14.012Z",
+   "replied_at": "2026-12-05T12:05:09.487Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 1,
+     "links": 2
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T12:04:14.012Z",
+     "received": "2026-12-05T12:05:09.487Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T12:04:13.984Z",
+ "finished": "2026-12-05T12:05:09.547Z"
+}

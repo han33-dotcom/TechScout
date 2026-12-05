@@ -1,0 +1,596 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S07",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Is there any brand-new phone in Lebanon under $150 with 512GB of storage and 12GB of real RAM (not the virtual 'extended' RAM)? Brand doesn't matter.",
+   "reply": "I couldn’t find a **verified brand-new phone in Lebanon under $150** with both **512GB of internal storage and 12GB of physical RAM**. That doesn’t rule out an unindexed shop or short-lived deal, but I wouldn’t count a listing without confirming the exact variant.\n\nFor a price reference, [LebTech lists a Vivo V29 12GB/512GB at HiCart for $489](https://lebtechlb.com/shop/30?cat=phone). That’s an example above budget, not necessarily the cheapest qualifying phone available.\n\nWatch the RAM wording closely: a listing for the [Blackview Oscal Flat 3C advertises 16GB RAM but identifies 12GB as extended RAM](https://www.bromlebnen.com/phones/blackview), leaving **4GB physical RAM**. Before buying, ask the seller to confirm “12GB physical RAM, plus any virtual RAM” and 512GB **built-in** storage, along with the final price and stock.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T12:06:13.021Z",
+   "replied_at": "2026-12-05T12:07:04.334Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon phone 12GB 512GB $149 new smartphone ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon phone 12GB 512GB $149 new smartphone",
+       "site:lb 512gb 12gb ram phone $150 Lebanon",
+       "Lebanon 512GB 12GB RAM phone price 149"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Compare Mojitech cheapest of 27 shops+26 Apple Apple iPhone 17 | 256GB 256GB 5G+2$949 compare 27 Cheapest of 27 · up to $1,294 Compare MT",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "C-Tech Store has the lowest listed price in Lebanon on 22 products that two or more shops sell. ... Compare C-Tech Store cheapest of 18",
+       "title": "C-Tech Store - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/49?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search2",
+       "snippet": "# Ram Used in Lebanon ... * Image: Samsung Tab S11 512gb/12ram super clean ... * Image: 180$ nhyto lllf 150 air1 pro bater 10800",
+       "title": "Ram Used - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-ram-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "As of 21 Nov 2026, the Tecno Phantom V Fold 2 12GB/512GB costs from $960 at Najem Starcall to $1,109 at the shops in Lebanon",
+       "title": "Tecno Phantom V Fold 2 12GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/8ae1d35a-e0dd-496f-831e-17a80b5c0c48"
+      },
+      {
+       "type": "text_result",
+       "domain": "whoismobiles.com",
+       "ref_id": "turn0search4",
+       "snippet": "Latest smartphone prices in Lebanon in LBP, converted from official US launch prices at today's exchange rate, with full specs for every phone. ... Vivo",
+       "title": "Mobile Prices in Lebanon (LBP) – December 2026",
+       "url": "https://whoismobiles.com/lb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobolist.net",
+       "ref_id": "turn0search5",
+       "snippet": "# Mobile Prices in Lebanon ... Xiaomi 17T Pro Display 6.83\" AMOLED CPU MediaTek Dimensity 9500 (3 nm) RAM 12 GB Camera Triple , 50",
+       "title": "Prices List in Lebanon - Latest Prices for Mobile Phones, Tablets & Smart Watches",
+       "url": "https://www.mobolist.net/en/prices-list/lebanon?type=Mobile"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Connect with Laptops, Smartphones and Tablets Microsoft optimized Black$179$287−38%Compare HiCart Vivo Vivo, Mobile Phone V2205 Y35 128Gb+8Gb, Available in Different Colors 128GB 8GB RAM$201$231−13%Co",
+       "title": "HiCart - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/30?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search7",
+       "snippet": "# 512gb in Lebanon ... * Image: Samsung Tab S11 512gb/12ram super clean ... USD 150 Negotiable ... * Image: i phone 17 pro max",
+       "title": "512gb - Mobile Phones & Accessories for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/q-512gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn0search8",
+       "snippet": "For more storage at a mid-range price, look at the 12GB/512GB versions from Redmi, Poco and Realme. ... ## What is the price of smartphones",
+       "title": "Smartphones Price in Lebanon | From $81 | OutGeeked",
+       "url": "https://outgeeked.net/collections/smartphones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search9",
+       "snippet": "# 12gb Ram in Lebanon ... 6.6″ IPS Display, 1080×2400 Android 14 MediaTek Helio G96 (2.05GHz) 24GB RAM ( 12GB+12GB ) 512GB Storage 100MP +",
+       "title": "12gb Ram - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-12gb-ram/"
+      },
+      {
+       "type": "text_result",
+       "domain": "outgeeked.net",
+       "ref_id": "turn0search10",
+       "snippet": "12GB/512GB · 3 colours ... 12GB/512GB ... Price TBA",
+       "title": "Smartphones Price in Lebanon | From $81 | OutGeeked",
+       "url": "https://outgeeked.net/collections/smartphones?shop_view=list_view"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn0search11",
+       "snippet": "## Poco X6 Pro 5G 512GB Ram 12 + 12 GB Black Color ... * Image: Honor Magic V5 Thinnest Foldable Phone",
+       "title": "5 Phones - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-5-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ammansuran.com",
+       "ref_id": "turn0search12",
+       "snippet": "<tr><td>ROG PHONE 9 PRO 16GB+512GB</td><td>4999</td><td>1.25%</td><td>480</td><td>271</td><td>202</td></tr> ... <tr><td>ONE PLUS 12 5G 16GB+512GB</td><td>3699</td><td>1.25%</td><td>355</td><td>201</td",
+       "title": "NEW\n\nJCL\n\n<table id=\"e1\">\n<tr><th>Model (RMO DEPOS",
+       "url": "https://www.ammansuran.com/_files/ugd/95f491_11a328cb86064505a8f495dd3ae710b1.pdf#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "pe.ppa.gov.lb",
+       "ref_id": "turn0search13",
+       "snippet": "<th>Phone type</th> ... <td>256GB 12GB RAM</td>",
+       "title": "FTML",
+       "url": "https://pe.ppa.gov.lb/storage/annual-plans/files/rfq-ref-0184-24-purchase-of-mobile-handsets_20240228-081658_pxtzm7j74hcrynoo.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.alwafahyper.com",
+       "ref_id": "turn0search14",
+       "snippet": "The large mint-green phone is in the foreground on the right, showing three vertically arranged rear camera lenses. ... **Price: 1499** ... - 12GB RAM",
+       "title": "DIGI FEST @ HYPER AL WAFA KSA",
+       "url": "https://www.alwafahyper.com/uploads/offer_gallery/s3q1j0qAhf_1758709887.pdf#page=5"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.alwafahyper.com",
+       "ref_id": "turn0search15",
+       "snippet": "12GB RAM | 512GB STORAGE ... now ﷼1499",
+       "title": "Digi Festival @ Hyper Al Wafa Riyadh, Al kharj & Seiko Dammam",
+       "url": "https://www.alwafahyper.com/uploads/offer_gallery/TMUrCuDdU2_1774430818.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdnprod.mafretailproxy.com",
+       "ref_id": "turn0search16",
+       "snippet": "**Product:** Samsung S25 Ultra dual sim smartphone ... **Specifications:** Camera 50+50+40+12.5MP | Front 13MP | Screen 6.8\" | Memory 16GB/512GB | Battery 5170mAh ... **Visual",
+       "title": "Untitled",
+       "url": "https://cdnprod.mafretailproxy.com/assets/files/DSF_3_Leaflet_30_Dec_LR_9ca06e05a5.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.executive-magazine.com",
+       "ref_id": "turn0search17",
+       "snippet": "“The market is always rolling, there’s consistent demand as clients depend on technology the same way everyone depends on a pharmacy,” he says, adding that",
+       "title": "February - April 2022",
+       "url": "https://www.executive-magazine.com/wp-content/uploads/2022/06/EM_February-april-2022.pdf#page=23"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news18",
+       "snippet": "And the WP210 is around $450 for a phone with 12GB of RAM and 512GB of storage. I believe Oscal has a Pilot 8 version",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DtEyEwzxJgpz4tsaUnPTOJea9vWr32SioanRX-3JgZ6PLOy4J4Nfny-Rzc4KvgLmVIUtkWTpSDle-UGku0MV7dgDaDI84v_NolVNJnrREU1Iq_QQ4GzowTYz3jobuIEo",
+       "title": "Oscal Pilot 8 rugged phone review",
+       "url": "https://www.techradar.com/pro/phone-communications/oscal-pilot-8-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news19",
+       "snippet": "That's paired with a large 6,500 mAh battery with 100W fast charging - both market-leading at the phone's £350 price point. ... The upgraded version",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ztkGgH0xe9_p3ExnRFYIOlUnVESCvL09IUGtiju71WUVe3uOx_rQxj9t3EgwdxLAuHIR2yoKBSZyAz1bBoOXrHhUIWJvejymPk9kQCOQm7H0RrSvhvZciMiomW0lH07M",
+       "title": "Redmi Note 15 Pro Plus 5G review: the ultimate phone for butterfingers",
+       "url": "https://www.techradar.com/phones/redmi-phones/redmi-note-15-pro-plus-5g-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news20",
+       "snippet": "A new chapterThe Nothing Phone 3 marks the brand's first flagship phone, at least, according to the company. ... It's the long-awaited successor to the",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/JoyCbGbDWE9kBhqMtBPwAR-1280-80.jpg",
+       "title": "Nothing Phone 3 vs. Phone 2: An expensive, hard-to-justify upgrade",
+       "url": "https://www.androidcentral.com/phones/nothing-phones/nothing-phone-3-vs-phone-2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.androidcentral.com",
+       "ref_id": "turn0news21",
+       "snippet": "Still priced at $499 (before deals and promotional discounts), it's a feature-laden yet affordable Android phone that gives you (nearly) the full Pixel experience at",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/eThOHK16TVNyaHYGzhynTVz1vlbzxJ2YEug6_kOamJuPmOJw0Y3cwTz2Tkfc9gf8N_qAqACRcZAjmLysvdpTvoKC9AwkSLUUb57-abhs3vFzVWHphbhVIcvxdxIXCGYf",
+       "title": "Best T-Mobile phones",
+       "url": "https://www.androidcentral.com/best-t-mobile-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news22",
+       "snippet": "This new Android-powered device from Xiaomi's mid-range sub-brand is the first of its family to bear the iPhone-copying 'Pro Max' suffix - an odd decision,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LJXxoq9vuEbFkBToH5U588YBawUsd3yJbwqsdLcqOwhVpp81muQidQYJabXL1oZByqFrzwTcmJdYQjMaevCF3x2ug_Dx9CIcgex8v4kH1DH3cbW16rl1XlBJCTl15d2Y",
+       "title": "'The longest-lasting phone I've ever reviewed' - I spent 3 weeks with the Poco X8 Pro Max, and it beats Apple and Samsung rivals in one big way",
+       "url": "https://www.techradar.com/phones/poco-phones/poco-x8-pro-max-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.whathifi.com",
+       "ref_id": "turn0news23",
+       "snippet": "After putting it through its paces against key rivals, including the spiffy new iPhone 18 Pro, we have an answer. ... Unlike the Google Nexus,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YkiIwLW9fHYPnvV9oZrsmA8SRv6oppDFS3FDm7Tz8SEHMl_4aayuFY_S1835NMtmt5fhVbAfjObq470S5I8Ng3DyUQVmEfxPyC3Wb7_H4zW25LqSIlW6Jbw_w7Sl5CpW",
+       "title": "Google Pixel 11 Pro",
+       "url": "https://www.whathifi.com/smartphones-tablets/smartphones/google-pixel-11-pro"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"512GB\" \"12GB\" smartphone Lebanon \"$\" blackview price ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"512GB\" \"12GB\" smartphone Lebanon \"$\" blackview price",
+       "\"512GB\" \"12GB\" \"Lebanon\" phone 199 159",
+       "site:olx.com.lb \"512\" \"12\" \"new\" phone 150",
+       "Lebanon blackview 512 12gb ram phone 2026 price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search0",
+       "snippet": "Price last read | 26 Oct 2026, 15:33 UTC ... Image: Rickycell logo Rickycell In stock Blackview Mega 8 12/512GB - Blue ... Image: Rickycell",
+       "title": "Blackview Mega 8 12/512GB price in Lebanon - Rickycell",
+       "url": "https://www.bromlebnen.com/blackview/blackview-mega-8-12-512gb-p506495"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search1",
+       "snippet": "# Blackview Mobile Phones prices in Lebanon ... ### Blackview FORT 100 6GB 128GB ... ### Blackview Oscal Flat 3C 16GB/128GB (12GB Extended RAM) -",
+       "title": "Blackview Mobile Phones Prices in Lebanon - 13 listings from 2 stores",
+       "url": "https://www.bromlebnen.com/phones/blackview"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mobile57.com",
+       "ref_id": "turn1search2",
+       "snippet": "# Blackview Mobile Phones Prices in Lebanon - December 2026 ... ### What is the latest Blackview Smartphone price in Lebanon?",
+       "title": "Blackview Mobile Phones Prices in Lebanon December 2026 | Lebanese Pound Rates",
+       "url": "https://www.mobile57.com/lb/phones/blackview/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn1search3",
+       "snippet": "* Image: Blackview Mega 8 13\" 12 GB / 512 GB ... The Blackview Mega 8 is a 13-inch tablet with 12 GB of RAM",
+       "title": "Blackview Mega 8 13\" 12 GB / 512 GB | CyberPlus",
+       "url": "https://cyberpluslb.com/products/blackview-mega-8-13-12-gb-512-gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "Compare Mojitech cheapest of 27 shops+26 Apple Apple iPhone 17 | 256GB 256GB 5G+2$949 compare 27 Cheapest of 27 · up to $1,294 Compare MT",
+       "title": "All Phones in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "lb.mobgsm.com",
+       "ref_id": "turn1search5",
+       "snippet": "# Blackview BL9000 Pro Price in Lebanon ... 179.5 x 82.6 x 17 mm (7.07 x 3.25 x 0.67 in) ... 512GB 12GB RAM UFS",
+       "title": "Blackview BL9000 Pro Price in Lebanon & Specifications | MobGsm",
+       "url": "https://lb.mobgsm.com/mobile/blackview-bl9000-pro-price-in-lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search6",
+       "snippet": "# Blackview prices in Lebanon ... Updated 2 days ago View at Phonefinity↗ ... ### Blackview Mega 2 12\" 4G, 24GB/256GB (18GB Extended RAM) -",
+       "title": "Blackview Prices in Lebanon - 140 listings from 9 stores",
+       "url": "https://www.bromlebnen.com/blackview"
+      },
+      {
+       "type": "text_result",
+       "domain": "aramobi.com",
+       "ref_id": "turn1search7",
+       "snippet": "## Blackview Mega 12 ... ## Blackview Color 6",
+       "title": "أسعار موبايلات blackview في لبنان | اراموبي",
+       "url": "https://aramobi.com/mobile-price/blackview/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84%D8%A7%D8%AA-blackview-%D9%81%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86/"
+      },
+      {
+       "type": "text_result",
+       "domain": "igoteck.com",
+       "ref_id": "turn1search8",
+       "snippet": "* TECNO POVA 8 Pro 5G Tonino Lamborghini Limited Edition (LK7) 12GB/512GB ... $159",
+       "title": "iGoteck – Electronics Store in Lebanon | Phones, Laptops, Audio & Gaming",
+       "url": "https://igoteck.com/"
+      },
+      {
+       "type": "text_result",
+       "domain": "cyberpluslb.com",
+       "ref_id": "turn1search9",
+       "snippet": "## Blackview MEGA 2 12\" 6 GB / 256 GB ... The Blackview MEGA 2 is a 12-inch tablet with 6 GB of RAM and",
+       "title": "Blackview in Lebanon | CyberPlus",
+       "url": "https://cyberpluslb.com/collections/vendors?filter.v.price.gte=110&q=Blackview"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn1search10",
+       "snippet": "## iPhone 12 ... * Image: Iphone 11pro 512GB USD 199 ... Barbir, Beirut•1 day ago",
+       "title": "71 Mobile Phones for Sale in Lebanon | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/?filter=delivery_eq_service%2Cprice_max_300"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn1search11",
+       "snippet": "## Blackview BV7300 18GB/256GB Rugged Phone (12GB Extended RAM) 15000mAh Night Vision Camera... ... ## Blackview Tab A6 Kids 10.1\" 12GB/128GB (8GB Extended RAM) Wi-Fi",
+       "title": "Blackview Lebanon | Blackview Best Prices in Lebanon – Mobileleb",
+       "url": "https://mobileleb.com/collections/blackview"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn1search12",
+       "snippet": "- Memory: 12GB+512GB ... - WCDMA: B1/B2/B4/B5/B6/B8/B19 ... Product images of the Blackview BL9000 rugged smartphone, showing three overlapping views:",
+       "title": "# 5G_BL9000",
+       "url": "https://device.report/m/5ce8eb0db4b87876d185d3eef26a38369967c25f25cbd3c503be158a17d5c077.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search13",
+       "snippet": "- Memory: 12GB+512GB ... - WCDMA: B1/B2/B4/B5/B6/B8/B19 ... - Partially obscured by the black rear-view phone in front.",
+       "title": "# 5G_BL9000",
+       "url": "https://manuals.plus/m/5ce8eb0db4b87876d185d3eef26a38369967c25f25cbd3c503be158a17d5c077.pdf#page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn1search14",
+       "snippet": "- Memory: 12GB+512GB ... - WCDMA: B1/B2/B4/B5/B6/B8/B19 ... **Right:** Front view of the phone, showing a black display with curved colourful abstract wave graphics, a",
+       "title": "# 5G_BL9000 Pro",
+       "url": "https://device.report/m/5ce8eb0db4b87876d185d3eef26a38369967c25f25cbd3c503be158a17d5c077.pdf#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "device.report",
+       "ref_id": "turn1search15",
+       "snippet": "- Memory: 12GB+512GB ... - WCDMA: B1/B2/B4/B5/B6/B8/B19(with RXD) ... - **Right:** Front view of the phone with a large display showing a gold and beige",
+       "title": "# 5G_BL8000",
+       "url": "https://device.report/m/5ce8eb0db4b87876d185d3eef26a38369967c25f25cbd3c503be158a17d5c077.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search16",
+       "snippet": "9-core GPU, 6nm TSMC, up to 2.6GHz ... This graphic highlights the internal specifications of the BL9000 Pro, featuring the MediaTek Dimensity 8020 5G processor,",
+       "title": "Blackview BL9000 Pro 5G Rugged Smartphone User Manual",
+       "url": "https://manuals.plus/asin/B0DJR7TD72.pdf#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search17",
+       "snippet": "- Memory: 12GB+512GB ... - WCDMA: B1/B2/B4/B5/B6/B8/B19(with RXD) ... - **Left:** Rear view of a black rugged phone with reinforced protective corners, textured carbon-fiber-style back",
+       "title": "# 5G_BL8000",
+       "url": "https://manuals.plus/m/5ce8eb0db4b87876d185d3eef26a38369967c25f25cbd3c503be158a17d5c077.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube18",
+       "snippet": "Published: 2026-01-06, 1469384 views ... Combined with up to 48GB LPDDR 5 RAM, 512GB UFS3.1 storage, a 10,000mAh ultra-large battery with 55W fast charging, and",
+       "title": "Spilled your coffee? No panic! The Blackview MEGA 12 is built to survive. - YouTube",
+       "url": "https://www.youtube.com/watch?v=xGSemK_2HSc"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "# Blackview BL8000 Rugged Smartphone 12GB+512GB Unboxing and Review | By talk2upro ... 3G: WCDMA: B1/B2/B4/B5/B6/B8/B19 ... Memory: 12GB(can expand plus 12GB virtual) RAM +512GB",
+       "title": "Blackview BL8000 Rugged Smartphone 12GB+512GB Unboxing and Review | By talk2upro - YouTube",
+       "url": "https://www.youtube.com/watch?v=9P2U3s43sBU"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news20",
+       "snippet": "The downside of having a 6.78-inch screen and a 20000 mAh battery is that this phone weighs 640g and is 29.5mm thick, so it won't",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QwcSSG2FK-0SQ8YJeB2NdmHj2_1QpEaIbRWy4zmJuOwx6Fd-xJTQuWkNm-nMU3FCkGqL97pKGsXeYIdt_rGBBo0aLMQmPRhPa-aaGKaOFIL07jw2HRT91VrZ8uIdsV-p",
+       "title": "I tested the Blackview Oscal Tank 1 - a rugged phone that sports some neat features, but it's also implausibly big and heavy",
+       "url": "https://www.techradar.com/pro/phone-communications/blackview-oscal-tank-1-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news21",
+       "snippet": "Date: Sun Oct 11 18:25:00 2026 UTC ... Since then, I've seen a $329 list price for the only SKU, a 12GB and 256GB model.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/wozYW8RwfmV07jLALWJBIUpLlYVY6Jn8L0wJwC4TnGLl1_kk1UT7TyZS96PNkXuqK_QfwIpbEy8shxn_cF09L5uyzoIB1RBLJRB-qYDWcB83pAcuugSXw3gSVi907YEf",
+       "title": "Oscal Pilot 8 rugged phone review",
+       "url": "https://www.techradar.com/pro/phone-communications/oscal-pilot-8-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news22",
+       "snippet": "Date: Tue Nov 24 13:37:38 2026 UTC ... If you want a cheaper rugged phone with a thermal sensor, you can find the Blackview XPLORE",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/0CO3ldXLBBew6bkAmyN_47Y8KAvoCVzd7uX_YP0P0jvxsTKC-x93dN6QNd0Wts9fUn7eoyXsmXWISCwavYQwJMmACAYq7ydDtBpXz7A-B81D44sSGID2zh5PjEnoDKSd",
+       "title": "AGM X7 Pro rugged phone review",
+       "url": "https://www.techradar.com/pro/phone-communications/agm-x7-pro-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news23",
+       "snippet": "OSCAL Pilot 6: Price and availability At present, the Pilot 6 is available on Blackview's fficial website, with the 12GB/256GB model priced at $558.99 /",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uk3ILSRoN4hbUYME3as0G9yxYbicFz0J23A6nkipdpf8RE1qqLTY6UHUYVO6bf8B2AuN6jGRlrjXrpx24uVoXyx8_ag3W4gcwpFx6rHTzzj8oEI66eyl7N1LLK9MlcJu",
+       "title": "Oscal Pilot 6 review: A durable design and added extras make this a serious contender in the rugged phone market",
+       "url": "https://www.techradar.com/computing/oscal-pilot-6-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news24",
+       "snippet": "All of them use the Dimensity 7025 processor, have 12GB of RAM, 512GB of storage and the same 108MP primary camera. ... Direct from Oukitel,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/XrCTtlwuhieJ3f5CznEas3MG8lb1_mJM_IKqnZWIZgpjBlnhLS4SRfcn_urOACtsYMfw2Xb6X6zU3WqGUwMzYxL1j5iXGAiMV-Z18S0l82sAKh-WlZL_-wrzfM4bcbP_",
+       "title": "My testing of the Oukitel WP61 Plus revealed that while it's not a daily driver, this rugged walkie-talkie phone could be perfect for operating off-grid",
+       "url": "https://www.techradar.com/pro/phone-communications/oukitel-wp61-plus-rugged-phone-review"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news25",
+       "snippet": "Best rugged phone in 2026: smartphones that can take a beating and survive ... [Image 5: An AGM G3 Pro rugged smartphone with a thick,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UqxOskADZa_rgHxQgaW9trkwoiGeo08GYKvUVE-uz4jM-53Rhk9y_giAdzNPo1cWOtxUwsrXagEaeuHQ6lyF143EsNhjREydetDFjCnYXRIunax9CqbH_26ZVnkbbGqW",
+       "title": "Best rugged phone in 2026: smartphones that can take a beating and survive",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-rugged-phone"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"12GB\" \"512GB\" \"brand new\" phone Lebanon \"$\" ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"12GB\" \"512GB\" \"brand new\" phone Lebanon \"$\"",
+       "\"12gb\" \"512gb\" \"lebanon\" phone \"$249\"",
+       "\"12gb\" \"512gb\" phone \"lebanon\" \"$199\"",
+       "site:mobileleb.com \"12GB/512GB\" phone"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search0",
+       "snippet": "Honor 400 Lite$249 Centrino Cell 3 shops 1 for this config At its 90-day low ... Honor Magic V3 12GB/512GB$1,840 Phonefinity 2 shops At its",
+       "title": "Honor Phone Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/honor-phone-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search1",
+       "snippet": "Compare C-Tech Store Nokia Nokia 106, 1.8″ TFT Display, Mediatek MT6261D$19 Compare C-Tech Store Tecno Used USED|Tecno Pop 20C 64GB 64GB$100 Compare C-Tech Store IIIF150",
+       "title": "C-Tech Store - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/49?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search2",
+       "snippet": "Image: Samsung Galaxy S26 Ultra 12GB - 512GB Titanium Black ... * Image Abed Tahan In stock · checked today+$249 · 22%$1,399 Go to shop",
+       "title": "Samsung Galaxy S26 Ultra 12GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/52c4d08f-a75d-47d4-8947-fe55a867dbc3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search3",
+       "snippet": "Connect with Laptops, Smartphones and Tablets Microsoft optimized Black$179$287−38%Compare HiCart Vivo Vivo, Mobile Phone V2205 Y35 128Gb+8Gb, Available in Different Colors 128GB 8GB RAM$201$231−13%Co",
+       "title": "HiCart - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/30?cat=phone"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search4",
+       "snippet": "# Mobile Phones for Sale in Lebanon ... * Image: Honor X6b 256 GB 12GB ram ... * Image: Iphone 11pro 512GB USD 199",
+       "title": "71 Mobile Phones for Sale in Lebanon | OLX / dubizzle Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/?filter=delivery_eq_service%2Cprice_max_300"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn2search5",
+       "snippet": "## Samsung Galaxy Z Fold6 12GB/512GB + Free 50W Power Adapter Duo (with...",
+       "title": "Latest Mobile Phones Prices in Lebanon | MobileLeb – Mobileleb",
+       "url": "https://mobileleb.com/collections/all-mobile-phones?filter.v.option.color=Navy&variant=40576592937092"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn2search6",
+       "snippet": "Tayouneh - Beirut ... Honor 400 - 12/256GB $395 6.55″ 1264×2736 pixels Display 200MP 2160p Main Camera 12GB RAM, 256GB St ... apple iphone duo",
+       "title": "Mobile phones for sale in Lebanon — Vivadoo",
+       "url": "https://www.vivadoo.com/en/for-sale/phones-mobile-phones-telecoms/mobile-phones"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.dslr-zone.com",
+       "ref_id": "turn2search7",
+       "snippet": "Green Lion Kids Smartphone Small Phone Big Fun ... Xiaomi 14 – 12 – 512GB ... up to 249 points This product has multiple variants.",
+       "title": "Mobile Phones in Lebanon | DSLR Zone",
+       "url": "https://www.dslr-zone.com/product-category/phones-tablets/mobile-phones/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.ostorz.com",
+       "ref_id": "turn2search8",
+       "snippet": "8GRAM/256GB 12GRAM/512GB ... Powered by a MediaTek Dimensity 7200-Ultra processor and up to 12GB RAM + 512GB UFS 3.1 storage, it offers exceptional performance. ...",
+       "title": "Consumer Electronics :: Cell Phones & Accessories :: Cell Phones - OGifts Lebanon - page 2",
+       "url": "https://www.ostorz.com/ogifts-lb/electronics-en/cell-phones-and-accessories/cell-phones/page-2/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mobileleb.com",
+       "ref_id": "turn2search9",
+       "snippet": "## Honor 400 Lite 5G AI Phone 16GB/256GB (8GB Extended RAM) + 365... ... ## Samsung Galaxy S25 Ultra 12GB/512GB ... Nationwide Coverage Delivering At",
+       "title": "Mobile Phones – Page 12 – Mobileleb",
+       "url": "https://mobileleb.com/collections/mobile-phones?page=12"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search10",
+       "snippet": "Image: Classic Phone Image: Verified Badge Verified Business ... * Image: Honor Magic 8 Pro | 512GB – 12GBRAM (Global Version) Bundle ... ## Honor",
+       "title": "Mobiles - Mobile Phones for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-mobiles/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.vivadoo.com",
+       "ref_id": "turn2search11",
+       "snippet": "# Used Mobile Phones & Accessories for sale in Lebanon - Free Classifieds Ads ... 199 $ ... ## شاومي 15T برو - كاميرا لايكا،",
+       "title": "Used Mobile Phones & Accessories for sale in Lebanon - Vivadoo",
+       "url": "https://www.vivadoo.com/en/for-sale/phones-mobile-phones-telecoms/?Automotive=&IT=&Nannies=&mtfs%5B72%5D%5B%5D=Apple+-+iPhone&mtfs%5B72%5D%5B%5D=Xiaomi&ot=1&sortBy=most-recent"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanese listings and verify the RAM and storage against the manufacturers’ specifications, including whether the price is for a new device."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T12:06:13.021Z",
+     "received": "2026-12-05T12:07:04.334Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T12:06:12.962Z",
+ "finished": "2026-12-05T12:07:04.452Z"
+}

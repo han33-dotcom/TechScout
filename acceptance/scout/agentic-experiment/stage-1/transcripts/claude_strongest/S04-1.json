@@ -1,0 +1,486 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "S04",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Looking for noise cancelling over-ear headphones in Lebanon, around $150. I mostly use them on the bus and at the office. Used or refurbished is fine if it comes from a shop with some kind of warranty.",
+   "reply": "**Buy the Sony ULT Wear (WH-ULT900N), new, at about $143–145.** It is the strongest noise cancelling I found in Lebanon at your budget, and I found no Lebanese shop selling used or refurbished headphones with a warranty, so new is the better route here.\n\nRTINGS rates its isolation as excellent for both traffic rumble and coworker chatter. It measured about 21 dB of office-noise reduction, against about 12 dB for the cheaper Sony WH-CH720N. It also has a good mic for calls, connects to phone and laptop at once, and lasts 30+ hours with noise cancelling on. The main complaint is heavy bass by default, which you can tame with the EQ in Sony's app.\n\n| Shop | Price | What the listing says |\n|---|---|---|\n| [Ayoub Computers](https://ayoubcomputers.com/sony-ult-wear-wireless-noise-canceling-headphones-black-wh-ult900/) | $143 | New, listed in stock, \"comes with warranty\" (length not stated), free delivery or pickup |\n| [Phonefinity](https://phonefinity.net/products/sony-ult-wear-noise-canceling-wireless-headphones/) | $145 | Appears available in black, grey and white; no VAT added; cash on delivery; online only; warranty not stated on the page |\n\nNeither page gives the warranty length, and Ayoub's doesn't say whether VAT is included, so confirm both by WhatsApp before paying.\n\n**Cheaper alternative: Soundcore Space One Pro.** Its noise cancelling is close behind the Sony's, but the mic is weaker, which matters if you take calls at the office. [Classic Phones](https://www.classic-phones.com/products/anker-soundcore-space-one-pro) (Mar Elias, Beirut) lists it in stock at $105, with no condition or warranty stated. [961Souq](https://961souq.com/products/anker-soundcore-space-one-pro) lists the same model at $169 before VAT, so ask Classic Phones whether theirs is new and sealed.\n\nOptions I ruled out:\n- **Sony WH-1000XM4:** the only listing I could open was [961Souq](https://961souq.com/products/sony-wh-1000xm4-wireless-noise-cancelling-headphones) at $226, sold out.\n- **Bose QuietComfort:** search results showed $195–249 at Lebanese shops, which is over budget.\n- **Soundcore Space 2:** well reviewed and $120 at [Phonefinity](https://phonefinity.net/products/soundcore-by-anker-space-q45/), but out of stock.\n- **Sony WH-CH720N:** about $90, but noticeably weaker noise cancelling for a bus commute.\n\nPrices are from shop pages fetched today; I could not open Starcall's or DSLR-Zone's sites to check theirs.\n\nSources:\n- [Ayoub Computers – Sony ULT Wear](https://ayoubcomputers.com/sony-ult-wear-wireless-noise-canceling-headphones-black-wh-ult900/)\n- [Phonefinity – Sony ULT Wear](https://phonefinity.net/products/sony-ult-wear-noise-canceling-wireless-headphones/)\n- [Phonefinity – Soundcore Space 2](https://phonefinity.net/products/soundcore-by-anker-space-q45/)\n- [Classic Phones – Soundcore Space One Pro](https://www.classic-phones.com/products/anker-soundcore-space-one-pro)\n- [961Souq – Soundcore Space One Pro](https://961souq.com/products/anker-soundcore-space-one-pro)\n- [961Souq – Sony WH-1000XM4](https://961souq.com/products/sony-wh-1000xm4-wireless-noise-cancelling-headphones)\n- [Abed Tahan – Bose QuietComfort](https://abedtahan.com/products/bose-quiet-comfort-headphones-black)\n- [RTINGS – Sony ULT Wear review](https://www.rtings.com/headphones/reviews/sony/ult-wear-wireless)\n- [RTINGS – ULT Wear vs WH-CH720N](https://www.rtings.com/headphones/tools/compare/sony-ult-wear-sony-wh-ch720n-wireless/58013/38908)\n- [RTINGS – ULT Wear vs Space One Pro](https://www.rtings.com/headphones/tools/compare/sony-ult-wear-vs-anker-soundcore-space-one-pro/58013/74260)\n- [SoundGuys – Sony ULT Wear review](https://www.soundguys.com/sony-ult-wear-review-113412)\n- [SoundGuys – best budget noise cancelling headphones](https://www.soundguys.com/best-budget-noise-cancelling-headphones-7142/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:16:22.935Z",
+   "replied_at": "2026-12-05T01:18:18.411Z",
+   "searches": 17,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "noise cancelling over-ear headphones price Lebanon Sony WH-CH720N Soundcore Space One JBL Tune 770NC",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Sony WH-1000XM4 price Lebanon USD shop warranty",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "refurbished used headphones Lebanon shop warranty Bose QuietComfort Sony WH-1000XM",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "best noise cancelling headphones under $150 2026",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"noise cancelling over-ear headphones price Lebanon Sony WH-CH720N Soundcore Space One JBL Tune 770NC\"\n\nLinks: [{\"title\":\"Compare Sony WH-CH720N vs JBL Tune 770NC vs Soundcore by Anker Space One vs Soundcore by Anker Space Q45\",\"url\":\"https://www.bhphotovideo.com/c/compare/Sony_WH-CH720N_vs_JBL_Tune+770NC_vs_Soundcore+by+Anker_Space+One_vs_Soundcore+by+Anker_Space+Q45/BHitems/1754497-REG_1808947-REG_1794063-REG_1794064-REG\"},{\"title\":\"Sony WH-CH720N Wireless Headphones vs JBL Tune 770NC Wireless Headphones\",\"url\":\"https://us.smartprix.com/mobile_headphones/sony_wh_ch720n_wireless_headph_vs_jbl_tune_770nc_wireless_headph-cpd1v4cnnd66_pd1r0k2v4ob.php\"},{\"title\":\"Sony WH-CH720N Wireless Headphones vs Soundcore Space One Wireless Headphones\",\"url\":\"https://us.smartprix.com/mobile_headphones/sony_wh_ch720n_wireless_headph_vs_soundcore_space_one_wireless_h-cpd1v4cnnd66_pd1ll1i1gad.php\"},{\"title\":\"JBL Tune 770nc\",\"url\":\"https://spexme.com/products/jbl-tune-770nc\"},{\"title\":\"Sony WH-CH720N\",\"url\":\"https://www.dslr-zone.com/product/sony-wh-ch720n/\"},{\"title\":\"Sony WH-CH720N: Price, Battery Life, Specs and Noise Canceling\",\"url\":\"https://idevice.com/headphones/sony-wh-ch720n/roadmap\"},{\"title\":\"Best Noise Cancelling Over-Ear Headphones under $100 (2026)\",\"url\":\"https://recordingnow.com/blog/best-noise-cancelling-headphones-under-100/\"},{\"title\":\"JBL Tune 770NC Review [Still WORTH IT in 2026?]\",\"url\":\"https://recordingnow.com/blog/jbl-tune-770nc-review/\"},{\"title\":\"Sony WH-CH720N Review: Still WORTH IT? [2026 Update]\",\"url\":\"https://recordingnow.com/blog/sony-wh-ch720n-review/\"}]\n\nI found no Lebanon-specific prices for these models except one listing. Most results are US pricing, quoted in USD.\n\n- **Lebanon:** A dslr-zone page for the Sony WH-CH720N appears to be a Lebanese retailer, since it advertises same-day delivery in Beirut and cash on delivery. It shows a current price of $99, but that page is about 412 days old and the figure is in USD. Check the store directly for current LBP or USD prices.\n- **Sony WH-CH720N:** Its suggested US launch price was $149.99, and recent US sale listings put it around $88 to $89. Retail listings also show it at about $178 to $180.\n- **JBL Tune 770NC:** One review gives a $129.95 retail price, with a sale price near $89. Other US listings show about $82 to $85.\n- **Soundcore Space One:** One US comparison lists it at $79.99, and the same site shows a $99.99 list price on another listing. One reviewer calls it the strongest noise cancelling of the three under $100.\n\nOverall, the three sit roughly in the $80 to $100 range in US pricing. The reviews point to the Soundcore Space One for noise cancelling, the Sony WH-CH720N for comfort, and the JBL Tune 770NC for battery life and value. Prices move often, so verify before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"best noise cancelling headphones under $150 2026\"\n\nLinks: [{\"title\":\"Best daily deals\",\"url\":\"https://www.soundguys.com/best-budget-noise-cancelling-headphones-7142/?utm=airanks.net\"},{\"title\":\"budget noise cancelling headphones\",\"url\":\"https://www.rtings.com/headphones/reviews/best/budget-noise-cancelling-headphones/?utm=airanks.net\"},{\"title\":\"Best daily deals\",\"url\":\"https://www.soundguys.com/noise-cancelling-headphones-100-7142\"},{\"title\":\"budget noise cancelling headphones\",\"url\":\"https://www.rtings.com/headphones/reviews/best/budget-noise-cancelling-headphones\"},{\"title\":\"13 Of The Best Noise-Canceling Earbuds That Won't Break The Bank In 2026\",\"url\":\"https://www.slashgear.com/2266118/best-noise-cancelling-earbuds-can-buy-affordable-2026/\"},{\"title\":\"Best cheap noise-cancelling headphones 2026: expert-tested recommendations\",\"url\":\"https://www.whathifi.com/best-buys/best-cheap-noise-cancelling-headphones\"},{\"title\":\"10 Best Budget And Expensive Noise-Cancelling Headphones In 2026\",\"url\":\"https://www.aol.com/entertainment/10-best-budget-expensive-noise-140200658.html\"},{\"title\":\"Best budget noise-canceling (ANC) headphones and earbuds in 2026\",\"url\":\"https://cybernews.com/headphones/best-budget-noise-canceling-headphones-and-earbuds/\"},{\"title\":\"The 3 Best Noise Cancelling Headphones Under $100 of 2026\",\"url\":\"https://rtings.com/headphones/reviews/best/noise-cancelling-headphones-under-100\"},{\"title\":\"best budget noise cancelling headphones 7142\",\"url\":\"https://www.soundguys.com/best-budget-noise-cancelling-headphones-7142/\"},{\"title\":\"I've picked the best noise cancelling headphones for all budgets, based on real-world testing of nearly 20 models\",\"url\":\"https://techradar.com/audio/headphones/best-noise-cancelling-headphones\"},{\"title\":\"10 Best Budget And Expensive Noise-Cancelling Headphones In 2026\",\"url\":\"https://bgr.com/2116307/best-budget-expensive-noise-cancelling-headphones\"},{\"title\":\"Best cheap noise-canceling headphones\",\"url\":\"https://www.tomsguide.com/us/pictures-story/1357-best-cheap-noise-canceling-headphones.html\"},{\"title\":\"Best cheap noise-canceling headphones\",\"url\":\"https://www.tomsguide.com/uk/us/pictures-story/1357-best-cheap-noise-canceling-headphones.html\"},{\"title\":\"budget cheap\",\"url\":\"https://www.rtings.com/headphones/reviews/best/budget-cheap\"},{\"title\":\"techyorker.com\",\"url\":\"https://techyorker.com/?p=342520\"},{\"title\":\"I compared nearly 20 of the best noise-cancelling headphones, and the two best cheap options have great deals right now\",\"url\":\"https://www.techradar.com/audio/wireless-headphones/i-compared-nearly-20-of-the-best-noise-cancelling-headphones-and-the-two-best-cheap-options-have-great-deals-right-now\"},{\"title\":\"Best noise-cancelling headphones under $100\",\"url\":\"https://www.popsci.com/?p=451465\"}]\n\nSeveral reviewers point to the Soundcore Space 2 as the top pick under $150 for 2026. SoundGuys lists it at $129.99 MSRP and says it's the headphones we'd recommend first to most people shopping under $150.\n\nOther picks that came up:\n- **1More SonoFlow:** SoundGuys says it lasted nearly 57 hours with ANC enabled in our testing, making them our battery-life champions under $150.\n- **Sony WH-CH720N:** TechYorker calls it the safest all-around buy under $150, and What Hi-Fi names it its budget pick.\n- **CMF Headphone Pro:** Tom's Guide calls it its top pick for tight budgets, and RTINGS recommends it as the best durable budget noise cancelling headphones we've tested.\n- **Anker Soundcore Space Q45:** RTINGS names it its best cheap noise cancelling headphones pick.\n\nSources disagree on some details. Prices and rankings differ between outlets, and TechYorker's street prices are only approximate (typically lands around $120-$150, depending on sales). Check current prices before buying, since sales change them often. Several of the review pages are for under $100 rather than under $150, so I'd weight the picks above that are explicitly tested in the $100–$150 range.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Sony WH-1000XM4 price Lebanon USD shop warranty\"\n\nLinks: [{\"title\":\"Sony WH-1000XM4 wireless noise-canceling headphones Black - 1 Year Warranty\",\"url\":\"https://www.ebay.com/itm/165453576117\"},{\"title\":\"Sony WH-1000XM4 Wireless Noise-Canceling Over-Ear Headphones LEBANON\",\"url\":\"https://www.dslr-zone.com/product/sony-wh-1000xm4-wireless-noise-canceling-over-ear-headphones/\"},{\"title\":\"Sony WH-1000XM4 headphones\",\"url\":\"https://www.classic-phones.com/products/headphones-sony\"},{\"title\":\"Sony WH-1000XM4 (35 stores) find prices • Compare today »\",\"url\":\"https://www.klarna.com/us/shopping/pl/cl94/3206882156/Headphones/Sony-WH-1000XM4/\"},{\"title\":\"Sony WH-1000XM4 Black - Wireless NC Headphones, Lebanon\",\"url\":\"https://961souq.com/products/sony-wh-1000xm4-wireless-noise-cancelling-headphones\"},{\"title\":\"Sony WH-1000XM4 Wireless Noise Cancelling Headphones in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/sony-wh-1000xm4/\"},{\"title\":\"Sony WH-1000XM4 Wireless Premium Noise Cancelling Headphones\",\"url\":\"https://outgeeked.net/products/sony-wh-1000xm4-wireless-premium-noise-cancelling-headphones-1\"},{\"title\":\"Sony WH 1000XM4 Wireless Noise Canceling Over Ear Headphones Silver Bundle\",\"url\":\"https://ebay.com/itm/295995770343\"},{\"title\":\"Deal: Sony WH-1000XM4 noise-canceling headphones are currently down to $278\",\"url\":\"https://m.gsmarena.com/sony_wh_1000xm4_us_price_discount-news-46181.php\"}]\n\nThe search turned up several Lebanese retailers listing the WH-1000XM4 in USD, with prices ranging from about $185 to $275. The cached pages are of uneven age, so treat the figures as indicative and confirm before buying.\n\n- **Classic Phones:** Listed at $185 - $190 with delivery All over Lebanon. The page shows no warranty terms in these results.\n- **DSLR-Zone:** Shows a Original price was: $249.$209 Current price is: $209, with Same Day Delivery in Beirut. No warranty terms appear in these results.\n- **Phonefinity:** Lists the headphones at $210 and describes its listing as price in Lebanon with genuine warranty. The length of that warranty isn't stated in the excerpt.\n- **961Souq:** Shows $226 for a black unit, though the excerpt doesn't clearly state the warranty.\n- **OutGeeked:** Offers a 1-year official local warranty, unless mentioned otherwise, with Pay cash on delivery. The listing shows a sale price of $275.00 USD, and the product also appears as Out of stock. Its cached page is about 454 days old.\n\nFor warranty, OutGeeked is the only shop in these results with explicit terms, and its warranty excludes accessories. For the other shops, check the warranty directly with the seller. The lowest price is at Classic Phones, but no warranty terms appear for it here. Phonefinity's $210 listing is the one that claims a genuine warranty, though its length isn't shown.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"refurbished used headphones Lebanon shop warranty Bose QuietComfort Sony WH-1000XM\"\n\nLinks: [{\"title\":\"Shop Certified Refurbished Bose QuietComfort Headphones\",\"url\":\"https://www.bose.com/p/refurbished/quietcomfort-acoustic-noise-cancelling-headphones-refurbished/QC-HEADPHONEARN-FR.html\"},{\"title\":\"Certified Refurbished Headphones for sale\",\"url\":\"https://www.ebay.com/sch/i.html?_nkw=certified+refurbished+headphones\"},{\"title\":\"Shop Certified Refurbished\",\"url\":\"https://www.bose.com/c/refurbished\"},{\"title\":\"Used & Refurbished Sony Headphones\",\"url\":\"https://www.backmarket.com/en-us/l/sony-headphones/c763bcde-bd04-4b11-bdde-e9a7c1830477\"},{\"title\":\"Premium & Certified Refurbished Headphones\",\"url\":\"https://reebelo.com/collections/headphones\"},{\"title\":\"Sony WH-1000XM5/L Wireless Industry Leading Noise Canceling Bluetooth Headphones - Midnight Blue\",\"url\":\"https://secondipity.com/products/sony-wh-1000xm5-l-wireless-industry-leading-noise-canceling-bluetooth-headphones-midnight-blue\"},{\"title\":\"Refurbished Headphones • Wireless\",\"url\":\"https://www.backmarket.com/en-us/l/headphones/1b3f5780-0c52-4041-a529-dd434c916068?connectivity=Wireless\"},{\"title\":\"Premium & Certified Refurbished Sony\",\"url\":\"https://reebelo.com/collections/sony-headphones\"},{\"title\":\"Are Refurbished Headphones Worth Buying? -\",\"url\":\"https://headphoneinfatuation.com/are-refurbished-headphones-worth-buying/\"}]\n\nThe search didn't turn up any Lebanon-based shops. Every result is a global or US-focused retailer, so I can't confirm local sellers, prices, or warranty terms in Lebanon.\n\nWhat the results do show on warranties:\n\n- **Bose:** Bose's own certified refurbished QuietComfort units carry a 1-year limited warranty, with an optional extended plan. Bose Certified Refurbished products purchased directly from Bose include a 1-year limited warranty, the same warranty offered with new Bose products. The paid BoseCare plan adds coverage after that year. Under the BoseCare Protection Plan, mechanical and electrical failures are covered by the Bose warranty for the first year.\n- **Sony:** Warranty terms vary by seller. Back Market lists refurbished Sony headphones with a 1-year warranty, while Secondipity's certified refurbished Sony WH-1000XM5 is backed by a 90-day warranty. Reebelo advertises up to 12 months warranty, 30 days free returns and free shipping, but those terms are for the US.\n- **Marketplaces:** eBay listings show certified refurbished WH-1000XM5 units from third-party sellers, with Allstate warranty included on some listings.\n\nFor a Lebanon purchase, the practical concern is whether a warranty claim can be serviced locally. Buying from Bose or Sony directly, or through an authorized Lebanese distributor, is the most likely way to get that. Other retailers may only honor warranties in the country where they ship. Checking the seller's warranty terms and return policy for shipping to Lebanon would be a good next step.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.dslr-zone.com/product/sony-wh-ch720n/",
+      "prompt": "What is the current price, stock status, warranty terms, and condition (new/used) of this product? Also list any related noise cancelling headphones shown with their prices."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.classic-phones.com/products/headphones-sony",
+      "prompt": "What is the price, stock status, condition (new/used/refurbished) and warranty for the Sony WH-1000XM4? List any other noise cancelling headphones and their prices shown."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/products/sony-wh-1000xm4-wireless-noise-cancelling-headphones",
+      "prompt": "What is the price, stock status, condition and warranty for this product? List any other noise cancelling headphones and prices shown on the page."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://phonefinity.net/products/sony-wh-1000xm4/",
+      "prompt": "What is the price, stock status, condition and warranty length for this product? List any other noise cancelling headphones and prices shown on the page."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Soundcore Space One OR \"Space Q45\" OR \"Space 2\" headphones Lebanon price buy",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Sony ULT Wear WH-ULT900N OR Sennheiser Accentum OR \"JBL Live 770NC\" Lebanon price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**This product (Sony WH-1000XM4, Black)**\n\n- **Price:** $226.00, shown as excluding VAT. The page also lists $300.00, likely a crossed-out original price.\n- **Stock status:** Sold out. The button reads \"Sold out · Ask on WhatsApp,\" but the Availability field says \"Check for availability.\"\n- **Condition:** Not stated. The page says items are genuine and verified, but never says whether this one is new.\n- **Warranty:** Not specified in the content provided. The page has a Warranty tab, but its details aren't included.\n\n**Other noise-cancelling headphones listed on the page**\n\n- Sony WH-1000XM6: $299.00\n- Sony WH-1000XM4C (M4 2nd Gen): $259.00\n- Sony WH-1000XM5: $240.00\n- Sony WI-1000XM2 (neckband): $226.00\n- Sony WH-XB910N: $180.00\n- Sony WH-CH730N: $118.00\n- Sony 1000X The Collexion: $680.00\n- Soundcore R60i NC (true wireless earbuds): $45.00"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Soundcore Space One OR \"Space Q45\" OR \"Space 2\" headphones Lebanon price buy\"\n\nLinks: [{\"title\":\"Buy Space Q45 All-New Noise Cancelling Headphones - soundcore US\",\"url\":\"https://www.soundcore.com/products/space-q45-a3040011?variant=41956218110142\"},{\"title\":\"Soundcore Space Q45 Wireless Headphone Over-Ear Active Noise Cancelling 50h Play\",\"url\":\"https://www.ebay.com/itm/383512859307\"},{\"title\":\"Soundcore Space Q45 Noise cancelling Headphone Bluetooth with microphone - Black\",\"url\":\"https://www.backmarket.com/en-us/p/soundcore-space-q45-noise-cancelling-headphone-bluetooth-with-microphone-black/6fe60ee5-9110-4abb-8466-a2fb17ccb6b8\"},{\"title\":\"Space Q45 Refurbished ANC Headphones Black - soundcore US\",\"url\":\"https://www.soundcore.com/products/a3040011-f0\"},{\"title\":\"Soundcore Space Q45 Noise cancelling Headphone Bluetooth with microphone - Blue\",\"url\":\"https://www.backmarket.com/en-us/p/soundcore-space-q45-noise-cancelling-headphone-bluetooth-with-microphone-blue/d3292198-29b9-407a-b484-1781cab5e709\"},{\"title\":\"Soundcore Space Q45 (8 stores) find the best price now »\",\"url\":\"https://www.klarna.com/us/shopping/pl/cl94/3202534626/Headphones/Soundcore-Space-Q45/\"},{\"title\":\"Soundcore by Anker in Lebanon\",\"url\":\"https://najemstarcall.com/product-category/headphones/soundcore/\"},{\"title\":\"Space One Active Noise Cancelling Wireless Headphones - soundcore US\",\"url\":\"https://www.soundcore.com/products/space-one-a3035011\"},{\"title\":\"Soundcore by Anker Space Q45 in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/soundcore-by-anker-space-q45/\"}]\n\nI ran one search. It found Lebanese retailer listings for the Space Q45 and Space One, but none for a \"Space 2.\"\n\n**Lebanon retailers (prices in USD):**\n- **Starcall (Najem):** The listing shows the Space One at $55, marked down from $60, the Space Q45 at $85, and the Space One Pro at $120. The page is undated, so these prices may be stale. It describes itself as the Soundcore by Anker shop in Lebanon at Starcall.\n- **Phonefinity:** It lists the Space Q45 at $90 and says it comes with a genuine warranty. The listing is about 170 days old.\n\n**Official US pricing, for comparison:** Soundcore's site lists the Space Q45 at $149.99 and the Space One at $99.99. The Space One listing is much older (about 1,160 days), so its price may have changed. Soundcore also sells a refurbished Space Q45 for $79.99.\n\n**Other sellers:** Klarna's comparison page shows the Space Q45 at $89.99 to $149.99 across US retailers.\n\n**Space 2:** No results turned up for a \"Space 2\" model. The name may be wrong, or it may refer to a different product.\n\nLebanese prices vary by retailer and change over time, so check the seller's current price and warranty terms before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Sony ULT Wear WH-ULT900N OR Sennheiser Accentum OR \"JBL Live 770NC\" Lebanon price\"\n\nLinks: [{\"title\":\"Sony ULT Wear WH-ULT900N vs JBL Live 770NC vs Sennheiser MOMENTUM 4 - Compare Prices & Specs\",\"url\":\"https://www.cashify.in/compare-earbuds/sony-wh-ult900n-vs-jbl-live-770nc-vs-sennheiser-momentum-4\"},{\"title\":\"Sony ULT Wear (WH-ULT900N) headphones review: great design and features but sacrifice refinement for excessive bass\",\"url\":\"https://www.whathifi.com/reviews/sony-ult-wear-review\"},{\"title\":\"Sony ULT Wear WH-ULT900N vs JBL Live 770NC - Compare Prices & Specs\",\"url\":\"https://www.cashify.in/compare-earbuds/sony-wh-ult900n-vs-jbl-live-770nc\"},{\"title\":\"Sony ULT Wear WH-ULT900N Wireless Headphones vs JBL Live 770NC Wireless Headphones\",\"url\":\"https://www.smartprix.com/mobile_headphones/sony_ult_wear_wh_ult900n_wirel_vs_jbl_live_770nc_wireless_headph-cpd1y2cjh3cs_pd10yinovu7.php\"},{\"title\":\"Sony ULT Wear WH-ULT900N vs Sennheiser Accentum Plus vs Sennheiser Accentum - Compare Prices & Specs\",\"url\":\"https://www.cashify.in/compare-earbuds/sony-wh-ult900n-vs-sennheiser-accentum-plus-vs-sennheiser-accentum\"},{\"title\":\"Sennheiser Accentum Wireless vs Sony WH-ULT900N: What is the difference?\",\"url\":\"https://versus.com/en/sennheiser-accentum-wireless-vs-sony-wh-ult900n\"},{\"title\":\"Sony ULT Wear WH-ULT900N Wireless Headphones vs Sennheiser Accentum Wireless Headphones\",\"url\":\"https://www.smartprix.com/mobile_headphones/sony_ult_wear_wh_ult900n_wirel_vs_sennheiser_accentum_wireless_h-cpd1y2cjh3cs_pd1vts3rkd7.php\"},{\"title\":\"Sony WH-ULT900N ULT Wear vs JBL Live 770NC - Price in Kenya\",\"url\":\"https://www.priceinkenya.com/compare/113607-sony-wh-ult900n-ult-wear/112986-jbl-live-770nc\"},{\"title\":\"JBL LIVE 770NC Wireless Adaptive Noise Cancelling Over-The-Ear Headphones, Black $129.97Save up to 10% when you buy more\",\"url\":\"https://www.ebay.com/str/novabitz2012\"}]\n\nI found no Lebanon-specific prices in these results, so the figures below come from other markets and won't reflect Lebanese pricing or taxes.\n\n- **Sony ULT Wear WH-ULT900N:** At launch it cost £180 / $200 / AU$440. A current US listing shows $148 at Amazon, and the Kenya comparison lists KSh 17,500.\n- **JBL Live 770NC:** One Kenyan listing shows KSh 17,000, and an eBay listing shows $129.97.\n- **Sennheiser Accentum:** The base Accentum Wireless was tested at £160 / $180 / AU$300, and a US price comparison shows it $95 → on Amazon. The Accentum Plus is listed at around £200 / $230 / AU$400.\n\nIndian retail prices from Cashify and Smartprix are Rs. 16,990 for the Sony, Rs. 15,999 for the Accentum Plus and Rs. 11,990 for the Accentum. The JBL listed at ₹8,999 on Smartprix. These are India prices, so they're only a rough reference.\n\nSeveral of these sources are old. The What Hi-Fi review is about 952 days old, and the Versus page is about 2,956 days old. For Lebanon, check local retailers such as Sony, JBL and Sennheiser Middle East distributors or local electronics stores directly.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Sony WH-1000XM6**\n- **Price:** $330\n- **Stock status:** Not explicitly stated. The page shows \"Add to cart\" and \"Buy now\" buttons and no out-of-stock label.\n- **Condition:** Not stated.\n- **Warranty:** Not stated.\n\n**Other noise-cancelling headphones on the page**\n\n| Product | Price | Stock status |\n|---|---|---|\n| Sony WH-1000XM5SA Premium Noise Cancelling Headphones | Call for price | Not stated |\n| Sony ULT WEAR WH-ULT900N Noise Canceling Wireless Headphones | $145 | Out of stock |\n| Sony WH-1000XM5 Noise-Canceling Wireless Over-Ear Headphones | $245 | Not stated |\n| Sony WH-CH720N Wireless Noise Cancelling Headphones | $90 | Not stated |\n| JBL Tune 660NC | $100 | Out of stock |\n| JBL Live 660NC | $100 | Out of stock |\n| JBL Tune 760NC | $65 | Not stated |\n| JBL Club 950NC | $300 | Not stated |"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://najemstarcall.com/product-category/headphones/soundcore/",
+      "prompt": "List all over-ear headphones with active noise cancelling, with price, stock status, and any warranty info. Also note any warranty policy statements on the page."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://phonefinity.net/products/soundcore-by-anker-space-q45/",
+      "prompt": "Price, stock status, condition, warranty length and terms for this product. Also any store warranty policy, location, and delivery info."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Bose QuietComfort headphones price Lebanon \"$\" 961souq OR mojitech OR ayoub OR \"abed tahan\" OR phonefinity",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon used \"open box\" OR refurbished OR \"like new\" headphones Sony WH-1000XM4 OR XM5 OR Bose warranty Beirut store",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Sony WH-CH730N review noise cancelling vs WH-CH720N",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Soundcore Space One Pro vs Sony WH-CH720N vs Sony ULT Wear noise cancelling rtings commute office",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Soundcore Space 2 (Phonefinity, Lebanon)**\n\n- **Price:** $120. The page says \"Prices are final. We don't charge VAT.\"\n- **Stock:** Out of stock. You can join a waitlist to be emailed when it's available.\n- **Condition:** Not stated.\n- **Warranty length and terms:** Not stated for this product.\n- **Store warranty policy:** Not stated. Reviews mention after-sales service, but the page gives no policy details.\n- **Location:** No physical address is listed. The store is online only: \"We are an online store, we don't have a showroom.\" Business hours are 10:00 to 18:00.\n- **Delivery (under 15kg):**\n  - Inside Beirut: $3, about 1 business day (Christmas cut-off: Dec 21)\n  - Outside Beirut, Standard: $5, 2-4 business days (cut-off: Dec 16)\n  - Outside Beirut, Express: $7, 1-2 business days (cut-off: Dec 21)\n- **Payment:** Cash on delivery and Whish transfers. The store does not accept credit cards.\n\nFor warranty details, condition, or a restock date, you'd need to contact the store directly. The page says regular phone calls are welcome, and WhatsApp messages are answered by text or voice, not calls."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Bose QuietComfort headphones price Lebanon \"$\" 961souq OR mojitech OR ayoub OR \"abed tahan\" OR phonefinity\"\n\nLinks: [{\"title\":\"Bose Quiet Comfort Headphones - White\",\"url\":\"https://abedtahan.com/products/bose-quiet-comfort-headphones-white\"},{\"title\":\"Bose Quiet Comfort Headphones - Black\",\"url\":\"https://abedtahan.com/products/bose-quiet-comfort-headphones-black\"},{\"title\":\"Bose Headphones & Earbuds - Premium Audio Lebanon\",\"url\":\"https://najemstarcall.com/product-category/headphones/bose/\"},{\"title\":\"BOSE QuietComfort SE Headphones at iStore Plus In Lebanon\",\"url\":\"https://istoreplus.me/products/bose-quietcomfort-se-headphones\"},{\"title\":\"Bose QuietComfort 45 Headphones in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/shop/headphones/bose-quietcomfort-45-headphones\"},{\"title\":\"Bose QuietComfort Headphones in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/bose-quietcomfort-headphones/\"},{\"title\":\"Bose QuietComfort SC Headphones - Black\",\"url\":\"https://961souq.com/products/bose-quietcomfort-sc-headphones\"},{\"title\":\"Bose QuietComfort Ultra - Wireless Noise Cancelling Headphones\",\"url\":\"https://961souq.com/products/bose-quietcomfort-ultra-headphones\"},{\"title\":\"Bose QuietComfort Ultra Headphones - 2nd Generation in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/bose-quietcomfort-ultra-headphones/\"}]\n\nThe search turned up Lebanese retailer listings for several Bose QuietComfort models, all priced in US dollars. Listing ages vary, so check each store for current prices.\n\n**Standard QuietComfort Headphones (the model in your query):**\n- Abed Tahan lists the white and black versions at $249, down from $299, but one listing shows as sold out. It advertises delivery across Lebanon, manufacturer's warranty and 9 showrooms.\n- Phonefinity lists the model at $215 with a genuine warranty, in a page that is about 469 days old. Its listing states the price in Lebanon comes with a genuine warranty, shown as $215 with select options.\n- Najem Star Call lists the model at 195$. The listing shows 195$ for the Bose QuietComfort Headphones.\n\n**Related models (not the same product):**\n- Bose QuietComfort 45 is listed at $250 on Phonefinity. Its listing describes noise-cancelling wireless headphones with up to 22 hours of battery life.\n- Bose QuietComfort SE is listed at $269 on iStore Plus, with pickup at its Al Hamra branch in Beirut. The sale price shown is $269.00.\n- Bose QuietComfort SC is listed at $253 on 961souq. The listing shows $253.00.\n- Bose QuietComfort Ultra (2nd Gen) is listed at $360 on 961souq, excluding VAT. Its listing shows $360.00, with availability marked as in stock.\n\n**Caveats:** The Abed Tahan and Phonefinity pages are roughly 15 months and 15 months old. Phonefinity's QuietComfort 45 and Ultra pages are also dated. These prices may have changed, and the results do not show VAT or other local taxes for the standard QuietComfort. Mojitech and Ayoub were not in the results. I ran one search and did not use the site-specific operators from your query.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Sony WH-CH730N review noise cancelling vs WH-CH720N\"\n\nLinks: [{\"title\":\"Sony WH-CH730N review\",\"url\":\"https://www.whathifi.com/us/headphones/sony-wh-ch730n\"},{\"title\":\"Sony WH-CH730N review\",\"url\":\"https://www.whathifi.com/au/headphones/sony-wh-ch730n\"},{\"title\":\"Sony WH-CH730N review\",\"url\":\"https://www.whathifi.com/headphones/sony-wh-ch730n\"},{\"title\":\"Best daily deals\",\"url\":\"https://www.soundguys.com/sony-wh-ch730n-review-162849/\"},{\"title\":\"sony wh ch730n review\",\"url\":\"https://www.techradar.com/audio/wireless-headphones/sony-wh-ch730n-review\"},{\"title\":\"Noise cancelling\",\"url\":\"https://www.sony.co.in/headphones/products/wh-ch730n/feature-1\"},{\"title\":\"sony wh ch720n headphone review 174455069\",\"url\":\"https://www.yahoo.com/lifestyle/sony-wh-ch720n-headphone-review-174455069.html\"},{\"title\":\"sony wh ch730n review\",\"url\":\"https://www.expertreviews.co.uk/technology/headphones-audio/sony-wh-ch730n-review\"},{\"title\":\"CommunityBest daily deals\",\"url\":\"https://www.soundguys.com/product/sony-wh-ch730n/\"},{\"title\":\"Sony WH-CH730N - New Midrange Noise-Cancelling Headphones\",\"url\":\"https://soundandgo.com/en/sony-wh-ch730n-review-noise-cancelling-headphones/\"},{\"title\":\"I tried Sony's new noise-canceling headphones, and they're a big win for budget shoppers\",\"url\":\"https://www.aol.com/lifestyle/tried-sony-wh-ch720n-headphones-174455209.html\"},{\"title\":\"sony wh ch720n\",\"url\":\"https://www.which.co.uk/reviews/headphones/sony-wh-ch720n\"},{\"title\":\"Sony WH-CH720N Review\",\"url\":\"https://www.trustedreviews.com/reviews/sony-wh-ch720n\"},{\"title\":\"sony wh ch720n review\",\"url\":\"https://www.techradar.com/reviews/sony-wh-ch720n-review\"},{\"title\":\"Expert review of the Sony WH-CH720N\",\"url\":\"https://www.coolblue.nl/en/advice/expert-review-of-the-sony-wh-ch720n.html\"},{\"title\":\"Get insider access\",\"url\":\"https://rtings.com/headphones/reviews/sony/wh-ch720n\"},{\"title\":\"4 things about the Sony WH-CH730N I'm excited for – and one that's bothering me\",\"url\":\"https://www.whathifi.com/headphones/wireless-headphones/4-things-about-the-sony-wh-ch730n-im-excited-for-and-one-thats-bothering-me\"}]\n\nThe search turned up mostly launch-era reviews of the WH-CH730N, plus some comparisons with the WH-CH720N, which it replaces.\n\n- **Noise cancelling:** Reviewers describe the 730N's ANC as an improvement. It adds a refreshed V1 processor, dual noise sensors, four beamforming mics, and thicker ear cushions (The new headphones' noise cancelling has been improved, too, with a refined V1 processor and 'Dual Noise Sensor' technology). One weakness is voices: What Hi-Fi's verdict says noise cancelling struggles with external human speech. The 720N also gets some of the same criticism. TrustedReviews calls its ANC solid but notes that switching to the noise-cancelling can make voices more audible when facing individuals.\n- **Battery:** The 730N is rated at 50 hours (ANC on); up to 75 hours (ANC off). A Coolblue listing gives the 720N a 35-hour battery life.\n- **Price:** TechRadar lists the 730N at $179 / £99.99 / AU$229, while the 720N launched at $129 / £99 / AU$259.\n- **Overall:** TechRadar concludes that if you don't need top-tier noise cancelling, the 730N will likely satisfy you. Expert Reviews says it offers solid noise-cancelling, a refreshed, stylish look, a lightweight, portable folding design, and a huge 50-hour runtime.\n\nI didn't find a direct, head-to-head ANC measurement of the two models. The RTINGS page for the 720N has lab data but no 730N comparison in these results. The 720N's ANC appears to be the same as the XM5's, per Yahoo's review, which says it incorporates the same ANC technology (Sony's V1 chip) as the much pricier XM5.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon used \"open box\" OR refurbished OR \"like new\" headphones Sony WH-1000XM4 OR XM5 OR Bose warranty Beirut store\"\n\nLinks: [{\"title\":\"Certified Refurb: Sony WH-1000XM5 Noise Canceling Wireless Headphones (Various) - $180\",\"url\":\"https://slickdeals.net/f/18115753-certified-refurb-sony-wh-1000xm5-noise-canceling-wireless-headphones-various-180\"},{\"title\":\"Used & refurbished Sony Headphones - XM5 for sale\",\"url\":\"https://www.backmarket.com/en-us/l/sony-headphones-xm5/cf6e0fb5-e46d-430c-98b3-172c914eab2c\"},{\"title\":\"Noise Cancelling Headphones\",\"url\":\"https://abedtahan.com/collections/noise-cancelation-headphones\"},{\"title\":\"Buy Refurbished Sony WH-1000XM5 Headphones Black\",\"url\":\"https://buy.itsworthmore.com/products/sony-wh-1000xm5-headphones-black-21a37f89\"},{\"title\":\"Buy Refurbished Sony WH-1000XM5 Headphones Blue\",\"url\":\"https://buy.itsworthmore.com/products/sony-wh-1000xm5-headphones-blue-866b095a\"},{\"title\":\"Sony WH-1000XM5/L Wireless Industry Leading Noise Canceling Bluetooth Headphones - Midnight Blue\",\"url\":\"https://secondipity.com/products/sony-wh-1000xm5-l-wireless-industry-leading-noise-canceling-bluetooth-headphones-midnight-blue\"},{\"title\":\"Sony WH-1000XM5 Wireless Bluetooth Headphones ... - Ben's Bargains\",\"url\":\"https://bensbargains.com/bargain/sony-wh-1000xm5-wireless-bluetooth-headphones-refurb-1076587/\"},{\"title\":\"Sony WH-1000XM5\",\"url\":\"https://relovie.com/us/p/sony-wh-1000xm5\"},{\"title\":\"Sony Headphones & Earbuds in Lebanon\",\"url\":\"https://najemstarcall.com/product-category/headphones/sony/\"}]\n\nThe search didn't turn up a Lebanon-based store selling refurbished, open-box, or \"like new\" Sony or Bose headphones with a stated local warranty. The results were mostly US resellers and Lebanese retailers selling new units.\n\n**Lebanese retailers (new products):** Abed Tahan says its Sony and Bose headphones come with official warranty and are available for in-store listening comparison. It also says delivery is available all over Lebanon, all products come with warranty, and credit facilities are offered. Starcall advertises official warranty & fast delivery on its Sony headphones. Neither page mentions refurbished or open-box stock, and I didn't see a Beirut address in the snippets.\n\n**Refurbished units (warranties are non-Lebanese):** The refurbished listings I found are from US or international sellers:\n- Back Market offers a 1-year warranty on refurbished XM5 units.\n- ItsWorthMore offers a 12-month warranty on refurbished WH-1000XM5 units.\n- A Secondipity listing on Slickdeals says it comes with a 2-year warranty from Allstate, and a commenter there asked whether anyone had dealt with that warranty through eBay.\n\nNone of these pages says whether the warranty applies outside the US or can be claimed in Lebanon. I'd assume it can't be honored locally unless the seller confirms otherwise, but that is my inference, not something the sources state.\n\n**Gap:** I found no source on Lebanese refurbished or open-box Sony or Bose sales, or on how local stores handle warranty claims for them. Asking the specific store directly, or checking whether a refurbished unit carries Sony or Bose's own regional warranty, would be the next step.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Soundcore Space One Pro vs Sony WH-CH720N vs Sony ULT Wear noise cancelling rtings commute office\"\n\nLinks: [{\"title\":\"Sony ULT WEAR vs Anker Soundcore Space One Pro\",\"url\":\"https://www.rtings.com/headphones/tools/compare/anker-soundcore-space-one-pro-sony-ult-wear/74260/58013\"},{\"title\":\"Sony ULT WEAR vs Anker Soundcore Space One Pro\",\"url\":\"https://www.rtings.com/headphones/tools/compare/sony-ult-wear-vs-anker-soundcore-space-one-pro/58013/74260\"},{\"title\":\"Sony ULT WEAR vs Anker Soundcore Space One Pro\",\"url\":\"https://www.rtings.com/headphones/tools/compare/sony-ult-wear-anker-soundcore-space-one-pro/58013/74260\"},{\"title\":\"Sony ULT WEAR  Headphones Review\",\"url\":\"https://www.rtings.com/headphones/reviews/sony/ult-wear-wireless\"},{\"title\":\"wh ch720n wireless\",\"url\":\"https://rtings.com/headphones/reviews/sony/wh-ch720n-wireless\"},{\"title\":\"Sony WH-CH720N vs Anker Soundcore Space One Wireless\",\"url\":\"https://www.rtings.com/headphones/tools/compare/anker-soundcore-space-one-wireless-sony-wh-ch720n-wireless/42021/38908\"},{\"title\":\"Sony WH-CH720N vs Anker Soundcore Space One Wireless\",\"url\":\"https://www.rtings.com/headphones/tools/compare/anker-soundcore-space-one-wireless-vs-sony-wh-ch720n-wireless/42021/38908\"},{\"title\":\"Sony WH-CH720N vs Anker Soundcore Space One Wireless\",\"url\":\"https://www.rtings.com/headphones/tools/compare/sony-wh-ch720n-wireless-anker-soundcore-space-one-wireless/38908/42021\"},{\"title\":\"Anker Soundcore Space One Pro  Headphones Review\",\"url\":\"https://www.rtings.com/headphones/reviews/anker/soundcore-space-one-pro-over-ear\"},{\"title\":\"Sony WH-CH720N vs Anker Soundcore Space One Wireless\",\"url\":\"https://www.rtings.com/headphones/tools/compare/sony-wh-ch720n-wireless-vs-sennheiser-accentum-wireless/38908/42021\"},{\"title\":\"Anker Soundcore Space One Pro  Headphones Review\",\"url\":\"https://www.rtings.com/headphones/reviews/anker/soundcore-space-one-pro\"},{\"title\":\"Get insider access\",\"url\":\"https://rtings.com/headphones/tools/compare/sony-wh-ch720n-wireless-vs-sony-ult-wear/38908/58013\"},{\"title\":\"Get insider access\",\"url\":\"https://rtings.com/headphones/tools/compare/sony-wh-ch720n-wireless-sony-ult-wear/38908/58013\"},{\"title\":\"Sony WH-CH720N Wireless vs ULT WEAR\",\"url\":\"https://www.rtings.com/headphones/tools/compare/sony-ult-wear-sony-wh-ch720n-wireless/58013/38908\"},{\"title\":\"CommunityBest daily deals\",\"url\":\"https://www.soundguys.com/product/anker-soundcore-space-one-pro/\"},{\"title\":\"Anker Soundcore Space One Wireless  Headphones Review\",\"url\":\"https://www.rtings.com/headphones/reviews/anker/soundcore-space-one\"},{\"title\":\"Anker Soundcore Space One Wireless  Headphones Review\",\"url\":\"https://www.rtings.com/headphones/reviews/anker/soundcore-space-one-wireless\"},{\"title\":\"Soundcore Space One Pro Vs Sony ULT Wear\",\"url\":\"https://alexis-herrera-2y3c.squarespace.com/fitness-product-review/2024/9/16/soundcore-space-one-pro-vs-sony-ult-wear\"}]\n\nBased on the search results, RTINGS has no single three-way comparison, so the picture comes from pairwise pages.\n\n- **Sony ULT WEAR:** RTINGS rates its isolation as excellent, saying it blocks traffic noise and coworker chatter, and its mic handles background noise well. It sits between the cheaper Sony WH-CH720N and the flagship WH-1000XM5. It gets 44 hours of battery life with ANC on.\n- **Soundcore Space One Pro:** RTINGS calls it very good for travel, with excellent noise isolation, which should keep you insulated from distracting plane noise and fellow commuters. Its weak point is the mic, which muffles your voice against moderate noise.\n- **Sony WH-CH720N:** Its isolation and ANC can reduce chatty coworkers a bit, but not exceptionally well. Its noise handling is just okay.\n\n**Head-to-head data:**\n- Space One Pro vs ULT WEAR: RTINGS says the Sony has better noise isolation performance, particularly in bass-range attenuation, making them the better option against airplane engine noise.\n- ULT WEAR vs CH720N: The ULT WEAR scores 8.7 vs 7.2 for full-range isolation and 8.9 vs 4.9 for common scenarios. Its office noise attenuation is about -21 dB versus about -12 dB for the CH720N (Noise Isolation - Full Range data).\n- The Space One Wireless (non-Pro) vs CH720N: the Anker offers a longer continuous battery life, an excited sound profile with more EQ options, and comparable noise isolation.\n\n**Third-party view:** SoundGuys gives the Space One Pro an 8.5/10 for noise cancelling, saying its noise cancelling beats 70% of over-ear headphones we've measured. The same page rates its audio quality at 2.4/5.\n\n**Bottom line for commute/office use:** The ULT WEAR appears strongest for blocking office and commute noise and has the best mic in this group. The Space One Pro is a close second on isolation and is cheaper to run, but its mic is weaker. The CH720N is the budget option with the weakest isolation. I did not find the latest pricing.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://abedtahan.com/collections/noise-cancelation-headphones",
+      "prompt": "List every over-ear noise cancelling headphone priced under $230 with exact price, any crossed-out original price, and stock status (sold out or available). Also note warranty statements."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "\"WH-ULT900N\" Lebanon price in stock",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://najemstarcall.com/product-category/headphones/sony/",
+      "prompt": "List all over-ear noise cancelling headphones with price and stock status. Note any warranty statements."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://phonefinity.net/products/sony-wh-1000xm4/",
+      "prompt": "Is there a Sony WH-1000XM4 listed? What is its price and stock status? Also what does the page say about warranty?"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Soundcore \"Space One Pro\" Lebanon price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The provided content doesn't include any noise-cancelling headphone listings. The page text is cut off (\"Content truncated due to length\"), and the only product visible in the \"Most Popular Products\" section is a Wave gas and electric patio heater, not headphones. I can't determine any over-ear headphone prices, crossed-out prices, or stock status from this text.\n\nThe only warranty statement on the page is in the trust badges section, where the site says its products are \"Covered by the brand's official warranty.\" Product-specific warranty terms aren't included.\n\nThe page links to a headphones category at `/collections/noise-cancelation-headphones`. If you share the full, untruncated page or that category page, I can filter the listings for over-ear models under $230 and report their prices, any crossed-out prices, stock status, and warranty details."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page doesn't list a Sony WH-1000XM4, so I can't give its price or stock status. The related products include the WH-1000XM5 at $245 and the WH-1000XM5SA, which is marked \"Call for price.\"\n\nThe page doesn't mention warranty. It does say prices are final with no VAT, payment is cash on delivery or Whish transfer (no credit cards), and regular phone calls are welcome. For warranty details or XM4 availability, you'd need to contact the store."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"\"WH-ULT900N\" Lebanon price in stock\"\n\nLinks: [{\"title\":\"EXCELLENT Sony ULT Wear WH-ULT900N Noise Canceling Bluetooth Headphones\",\"url\":\"https://www.ebay.com/itm/178060266506\"},{\"title\":\"Sony ULT Wear WH-ULT900N Noise Cancellation Wireless Bluetooth Over Ear Headphones with Massive Bass, Up to 50Hrs Battery-Black : Amazon.in: Electronics\",\"url\":\"https://www.amazon.in/Sony-Headphones-Wh-Ult900N-Cancelling-Pair-Black/dp/B0CWVX1GNX\"},{\"title\":\"Sony ULT WEAR Wireless Noise Canceling Headphones Black WH-ULT900N Used Works\",\"url\":\"https://www.ebay.com/itm/206206075420\"},{\"title\":\"Sony WH-ULT900N ULT WEAR Wireless Noise Canceling Headphones - Sony - Direct Dealz\",\"url\":\"https://directdealz.lk/product/sony-wh-ult900n-noise-canceling-headphones/\"},{\"title\":\"Sony Ultwear Ult900\",\"url\":\"https://www.classic-phones.com/products/sony-ultwear-ult900\"},{\"title\":\"SONY WH-ULT900N WIRELESS HEADSET - BLACK WH-ULT900N/BCE\",\"url\":\"https://www.gaincity.com/sony-wh-ult900n-wireless-headset-black-wh-ult900n-bce-t0195309\"},{\"title\":\"Sony WH-ULT900N ULT WEAR Wireless Over-Ear Noise-Canceling Headphones (Black) - CameraLK\",\"url\":\"https://www.cameralk.com/product/sony-ult-wear-wireless-over-ear-noise-canceling-headphones-black\"},{\"title\":\"Etoren.com\",\"url\":\"https://www.etoren.com/products/sony-wh-ult900n-ult-wear-noise-cancelling-headphones-black\"},{\"title\":\"Sony Ult Wear WH-ULT900N\",\"url\":\"https://www.homegearskh.com/product-page/sony-ult-wear-wh-ult900n\"},{\"title\":\"Sony ULT WEAR WH-ULT900N Noise Canceling Wireless Headphones in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/sony-ult-wear-noise-canceling-wireless-headphones/\"}]\n\nThe search turned up two Lebanon-based sellers, and only one is clearly in stock.\n\n- **Phonefinity** (Lebanon) lists the WH-ULT900N at $145, with its page describing the item as sold in Lebanon with genuine warranty. The snippet doesn't show a stock status, so check the page directly.\n- **Classic Phones** lists a Sony UltWear ULT900 at $140 with a stock status of In stock, and it offers delivery available all over Lebanon. This is the ULT900 name rather than the exact WH-ULT900N model number, so confirm the model before buying.\n\nOther results were non-Lebanese: Amazon.in showed the item in stock at ₹13,989, and several eBay listings were out of stock or used. Prices and availability can change quickly, so verify on the Lebanese sellers' pages.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Soundcore \"Space One Pro\" Lebanon price\"\n\nLinks: [{\"title\":\"SOUNDCORE - Space One Pro Over Ear Headphones\",\"url\":\"https://www.selfridges.com/US/en/product/soundcore-space-one-pro-over-ear-headphones_R04433555/\"},{\"title\":\"soundcore Space One Pro\",\"url\":\"https://www.soundcore.com/products/a3062-noise-cancelling-headphones\"},{\"title\":\"Soundcore Space 2 vs Space One Pro: Does the budget model beat the Pro? - SoundGuys\",\"url\":\"https://www.soundguys.com/soundcore-space-2-vs-space-one-pro-does-the-budget-model-beat-the-pro-156826/\"},{\"title\":\"Space One Pro - Soundcore\",\"url\":\"https://beirutco.com.lb/product/space-one-pro/\"},{\"title\":\"Space One - beirutco\",\"url\":\"https://beirutco.com.lb/product/space-one/\"},{\"title\":\"Anker Soundcore Space One Pro\",\"url\":\"https://www.classic-phones.com/products/anker-soundcore-space-one-pro\"},{\"title\":\"soundcore Space One Pro: Price, Battery Life, Specs and Folding Design\",\"url\":\"https://idevice.com/headphones/soundcore-space-one-pro/roadmap\"},{\"title\":\"Anker Soundcore Space One Pro\",\"url\":\"https://961souq.com/products/anker-soundcore-space-one-pro\"},{\"title\":\"Soundcore Space One Pro - Best Price & Reviews\",\"url\":\"https://shopsavvy.com/products/soundcore-space-one-pro\"},{\"title\":\"Soundcore Space One Pro\",\"url\":\"https://clemarkets.com/products/soundcore-space-one-pro\"}]\n\nLebanese retailers list the Space One Pro at roughly $105 to $220, depending on the seller and whether VAT is included. Prices are in USD and no LBP figures appeared.\n\n- **Beirutco** (beirutco.com.lb, a Lebanese retailer) shows a price range of $169.99 to $199.99, excluding VAT. Price range: $169.99 through $199.99 Excl. VAT\n- **961souq** (the \"961\" prefix is Lebanon's dialing code, so this is likely a Lebanese shop, though the page doesn't say so) lists $199.00 excluding VAT and $220.00 with tax.\n- **Classic Phones** lists the Space One Pro at Regular price $105, and its page is tagged as serving Beirut. This is the lowest figure found, but it may be a discounted or older listing.\n\nFor comparison, the US list price is $199.99, and US retailers have sold it for as low as $169.99 at bestbuy, though that listing is dated October 2026.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.classic-phones.com/products/sony-ultwear-ult900",
+      "prompt": "Exact product name/model, price, stock status, condition (new/used), warranty terms, store location/address, delivery and payment info."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 404 Not Found.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.classic-phones.com/products/anker-soundcore-space-one-pro",
+      "prompt": "Exact product name/model, price, stock status, condition (new/used), warranty terms, store location/address."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://phonefinity.net/products/sony-ult-wear-noise-canceling-wireless-headphones/",
+      "prompt": "Price, stock status (in stock or out of stock), color options, warranty terms for the Sony ULT Wear WH-ULT900N."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "classic-phones.com Sony WH-1000XM4 Lebanon price warranty",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Soundcore Space 2 review noise cancelling vs Sony ULT Wear",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Product:** Anker Soundcore Space One Pro (Item model number: A3062)\n\n**Price:** $105 (listed as \"Regular price $105,\" with no separate sale price)\n\n**Stock status:** In stock\n\n**Condition:** Not stated. The page doesn't say whether the item is new or used.\n\n**Warranty terms:** Not stated.\n\n**Store location:** Classic Phones, Mar Elies, Beirut, Lebanon. The page also lists the hotline +961 81 672 136 and the email info@classic-phones.com."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Price:** $145\n- **Stock status:** The page doesn't state this explicitly. The product shows \"Add to cart\" and \"Buy now\" buttons and no \"Out of stock\" label, unlike several related items, so it appears to be available.\n- **Color options:** Black, Forest Gray, and White.\n- **Warranty terms:** The page doesn't mention warranty terms. You'd need to contact the seller, Phonefinity, directly."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"classic-phones.com Sony WH-1000XM4 Lebanon price warranty\"\n\nLinks: [{\"title\":\"Sony Recommends\",\"url\":\"https://www.sony-mea.com/microsite/warranty/country/en/lebanon.html\"},{\"title\":\"www.walmart.com\",\"url\":\"https://www.walmart.com/ip/seort/775436877\"},{\"title\":\"www.walmart.com\",\"url\":\"https://www.walmart.com/ip/5009670027\"},{\"title\":\"www.walmart.com\",\"url\":\"https://www.walmart.com/ip/Restored-Sony-WH-1000XM4-Wireless-Industry-Leading-Noise-Canceling-Overhead-Headphones-Mic-Phone-Call-Alexa-Voice-Control-Black-Refurbished/2799021417\"},{\"title\":\"A Photo Of Sony WH-1000XM4 Wireless Noise Cancelling Headphones - White\",\"url\":\"https://www.961souq.com/products/sony-wh-1000xm4-wireless-noise-cancelling-headphones-white\"},{\"title\":\"Sony~Wireless Headphones\",\"url\":\"https://www.adorama.com/clearance/l/Audio/Headphones-and-Earphones/Sony~Wireless-Headphones\"},{\"title\":\"bestbuy.ca\",\"url\":\"https://bestbuy.ca/en-ca/product/sony-wh-1000xm4-over-ear-noise-cancelling-bluetooth-headphones-black/14777258\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/sony-wh-1000xm4-over-ear-noise-cancelling-bluetooth-headphones-platinum-silver/14777257\"},{\"title\":\"Used Sony WH-1000XM4 Over the Ear Noise Cancelling Headphones, Silver\",\"url\":\"https://www.adorama.com/used-sony-wh-1000xm4-over-the-ear-noise-cancelling-headphones-silver-sku1909202/p/us1909202\"},{\"title\":\"A Photo Of Sony WH-1000XM4 Wireless Noise Cancelling Headphones - Black\",\"url\":\"https://www.961souq.com/products/sony-wh-1000xm4-wireless-noise-cancelling-headphones\"},{\"title\":\"About usThe Back Market Promise\",\"url\":\"https://www.backmarket.ie/en-ie/l/sony-headphones-xm4/e32e3097-91ff-4015-89b7-28192c1d0de9\"},{\"title\":\"Sony SupportBluetooth Headphones\",\"url\":\"https://www.sony-mea.com/en/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm4/downloads\"},{\"title\":\"sony wh 1000xm4\",\"url\":\"https://headphonezone.in/products/sony-wh-1000xm4\"},{\"title\":\"About this product\",\"url\":\"https://cartlow.com/pdp/id10658901/sony-headphone-wireless-bluetooth-noise-cancelling-wh-1000xm4-black\"},{\"title\":\"Wireless Headphones Sony WH-1000XM4 Black\",\"url\":\"https://drhead.ae/product/sony_wh1000xm4_black/\"},{\"title\":\"249197716 wh 1000xm4\",\"url\":\"https://www.desertcart.com.cy/products/249197716-wh-1000xm4\"}]\n\nLinks: [{\"title\":\"sony wh ch720n headphone black ID116875645\",\"url\":\"https://olx.com.lb/ad/sony-wh-ch720n-headphone-black-ID116875645.html\"},{\"title\":\"q sony\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/q-sony/\"},{\"title\":\"Sony Recommends\",\"url\":\"https://www.sony-mea.com/microsite/warranty/country/en/lebanon.html\"},{\"title\":\"A Photo Of Sony MDR-7506 - Stereo professional headphones\",\"url\":\"https://www.961souq.com/products/sony-mdr-7506-stereo-professional-headphones\"},{\"title\":\"q 1\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/sony/q-1/\"},{\"title\":\"ReelUp tracking pixel Read the Privacy Policy\",\"url\":\"https://abedtahan.com/collections/wired-earphones-headphones\"},{\"title\":\"By Classic Phones\",\"url\":\"https://classic-phones.com/products/anker-soundcore-life-tune-multi-mode-noise-cancellation\"},{\"title\":\"www.sony-mea.com\",\"url\":\"https://www.sony-mea.com/en/headphones/gaming\"},{\"title\":\"www.sony-mea.com\",\"url\":\"https://www.sony-mea.com/en/headphones/pro\"},{\"title\":\"brand logo\",\"url\":\"https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-accessories/q-headphones/\"},{\"title\":\"By Classic Phones\",\"url\":\"https://classic-phones.com/products/google-pixel-buds-pro-black\"},{\"title\":\"jbl tune 530bt beige ID117057574\",\"url\":\"https://olx.com.lb/ad/jbl-tune-530bt-beige-ID117057574.html\"},{\"title\":\"By Classic Phones\",\"url\":\"https://classic-phones.com/products/jbl-tune-230nc-tws-black\"},{\"title\":\"q sony\",\"url\":\"https://www.olx.com.lb/mobile-phones-accessories/mobile-phones/philips/q-sony/\"},{\"title\":\"q sony\",\"url\":\"https://www.olx.com.lb/ar/mobile-phones-accessories/mobile-phones/q-sony/\"},{\"title\":\"jbl live 770nc sand ID117008837\",\"url\":\"https://www.olx.com.lb/ad/jbl-live-770nc-sand-ID117008837.html\"},{\"title\":\"Buy Sony Headphone Wireless WH-CH500 Black Online | Carrefour Lebanon\",\"url\":\"https://carrefourlebanon.com/maflbn/en/wireless-headphone/sony-headband-bt-wh-ch500/p/339563\"},{\"title\":\"jbl tune 780nc beige ID116888127\",\"url\":\"https://www.olx.com.lb/ad/jbl-tune-780nc-beige-ID116888127.html\"}]\n\nI couldn't find a classic-phones.com listing for the Sony WH-1000XM4, so I have no price or warranty terms from that store.\n\n- **Classic Phones listings found:** Its product pages for other items show prices and availability, but I found nothing for the XM4. Its OLX Lebanon ads list a Sony WH-1000XM5 at USD 230 and a WH-1000XM6 at USD 315 (Classic Phone Verified Badge appears on these ads), but none for the XM4.\n- **Sony Lebanon warranty:** Sony's Lebanon page offers 12 months of Warranty from the date of purchase. Its covered-product list names televisions and home theatre and sound bars, not headphones, and it says the warranty is only for repair of the product, NOT a replacement. Sony's page does not mention headphones, so I couldn't confirm whether an XM4 is covered.\n- **Store warranty:** I found no warranty terms on classic-phones.com itself, only a tag mentioning Lebanon and warranty on its product pages.\n\nTo get the XM4 price and warranty, check classic-phones.com directly or contact the store.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Soundcore Space 2 review noise cancelling vs Sony ULT Wear\"\n\nLinks: [{\"title\":\"Sony ULT WEAR vs Anker Soundcore Space 2\",\"url\":\"https://www.rtings.com/headphones/tools/compare/sony-ult-wear-vs-anker-soundcore-space-2/58013/135322\"},{\"title\":\"Sony ULT WEAR vs Anker Soundcore Space 2\",\"url\":\"https://www.rtings.com/headphones/tools/compare/anker-soundcore-space-2-sony-ult-wear/135322/58013\"},{\"title\":\"Sony ULT WEAR vs Anker Soundcore Space 2\",\"url\":\"https://www.rtings.com/headphones/tools/compare/sony-ult-wear-anker-soundcore-space-2/58013/135322\"},{\"title\":\"Soundcore Space 2 review: Even better than the Space One\",\"url\":\"https://www.tomsguide.com/uk/audio/headphones/soundcore-space-2-review\"},{\"title\":\"Anker Soundcore Space 2  Headphones Review\",\"url\":\"https://www.rtings.com/headphones/reviews/anker/soundcore-space-2\"},{\"title\":\"sony ult wear vs soundcore space 2\",\"url\":\"https://idevice.com/versus/sony-ult-wear-vs-soundcore-space-2\"},{\"title\":\"Soundcore Space 2 review\",\"url\":\"https://www.whathifi.com/au/headphones/soundcore-space-2\"},{\"title\":\"Anker Soundcore Space 2 Review: Best $130 Value in 2026?\",\"url\":\"https://recordingnow.com/?p=9208\"},{\"title\":\"Anker Soundcore Space 2 Review: Best $130 Value in 2026?\",\"url\":\"https://recordingnow.com/blog/anker-soundcore-space-2-review/\"},{\"title\":\"Soundcore Space 2 review\",\"url\":\"https://www.whathifi.com/headphones/soundcore-space-2\"},{\"title\":\"Review: Soundcore Space 2\",\"url\":\"https://www.lbtechreviews.com/test/soundcore-space-2/\"},{\"title\":\"The Soundcore Space One changed the budget headphone game — and I can say that the follow-up Space 2 are even better\",\"url\":\"https://www.tomsguide.com/audio/headphones/soundcore-space-2-review\"},{\"title\":\"Soundcore's brand-new headphones are so good at noise cancelling, I don't want to stop using them\",\"url\":\"https://www.techradar.com/audio/wireless-headphones/anker-soundcore-space-2-review\"},{\"title\":\"anker soundcore space 2 pro review\",\"url\":\"https://www.techradar.com/audio/wireless-headphones/anker-soundcore-space-2-pro-review\"},{\"title\":\"soundcore space 2\",\"url\":\"https://www.which.co.uk/reviews/headphones/soundcore-space-2\"},{\"title\":\"Mobile menu toggle\",\"url\":\"https://www.cultofmac.com/?p=928542\"},{\"title\":\"Anker Soundcore Space Q45 Wireless vs Sony ULT WEAR\",\"url\":\"https://www.rtings.com/headphones/tools/compare/anker-soundcore-space-q45-wireless-sony-ult-wear/34852/58013\"},{\"title\":\"Soundcore Space 2 review: budget headphones that feel surprisingly premium (aff)\",\"url\":\"https://www.scotsman.com/recommended/soundcore-headphones-anc-audio-review-8643154\"},{\"title\":\"CommunityBest daily deals\",\"url\":\"https://www.soundguys.com/product/anker-soundcore-space-2/\"}]\n\nThe search turned up no head-to-head noise-cancelling test of the two headphones. The Space 2 has strong independent praise for its ANC, while the ULT Wear's ANC is only covered thinly.\n\n- **Space 2 ANC:** Tom's Guide found that on city walks traffic noise was barely audible, and called the ANC \"stellar\" for everyday use. TechRadar gave it \"Fantastic ANC\" in its bullet points. Cult of Mac listed \"strong noise cancellation\" among its positives.\n- **ULT Wear ANC:** The only evidence I found is thin. SoundGuys has just two owner reviews, and one says the noise cancelling beat their expectations. RTINGS' head-to-head comparison, which would include ANC measurements, is locked behind a paywall.\n- **Other differences:** Versus-site idevice.com says the Space 2 costs about $40 less and lasts longer with ANC on (50 hours versus 30). Tom's Guide lists the Space 2 at $129 with a 70-hour battery life when ANC is off.\n\nOverall, the Space 2 is the better-documented choice for noise cancelling and value. Verify the ULT Wear's ANC performance in a full review before deciding.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/products/anker-soundcore-space-one-pro",
+      "prompt": "Price (with and without VAT), stock status, condition, and the full warranty terms/length shown for this product. Also store location."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "olx.com.lb used Sony WH-1000XM4 OR WH-1000XM5 OR \"Bose QC45\" OR \"QuietComfort\" headphones warranty",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Sony ULT Wear WH-ULT900N Lebanon 961souq OR abedtahan OR mojitech OR ayoubcomputers OR \"pcandparts\" price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.rtings.com/headphones/reviews/sony/ult-wear-wireless",
+      "prompt": "Summarize noise isolation performance, comfort, sound profile (bass emphasis), battery life, microphone, multipoint support, and the main cons."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Price:** $169.00 excluding VAT. The page also shows $220.00 with an \"HT\" label, but it doesn't say whether that is a VAT-inclusive price, so I can't confirm a VAT-inclusive price.\n- **Stock status:** Not confirmed. The page lists availability as \"Check for availability.\"\n- **Condition:** Not stated. The page says it sells genuine items, but it doesn't say whether this one is new.\n- **Warranty:** The length and terms aren't shown. The page has a Warranty section, but its content isn't included here.\n- **Store locations:**\n  - Zalka: Zalka Highway, facing White Tower Hotel, ground floor, Zalka, Lebanon.\n  - Jal el Dib: Jal el Dib highway showroom.\n\nThe page doesn't say which store carries this item."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"olx.com.lb used Sony WH-1000XM4 OR WH-1000XM5 OR \"Bose QC45\" OR \"QuietComfort\" headphones warranty\"\n\nLinks: [{\"title\":\"Sony WH-1000XM4 wireless noise-canceling headphones Black - 1 Year Warranty\",\"url\":\"https://www.ebay.com/itm/165453576117\"},{\"title\":\"Refurbished SONY WH-1000XM4\",\"url\":\"https://www.backmarket.com/en-us/l/sony-wh-1000xm4/5594ed2a-88df-4c20-9f69-1dd04a62bcf7\"},{\"title\":\"Used & Refurbished Sony Headphones\",\"url\":\"https://www.backmarket.com/en-us/l/sony-headphones/c763bcde-bd04-4b11-bdde-e9a7c1830477\"},{\"title\":\"Used & refurbished Sony Headphones - XM4 for sale\",\"url\":\"https://www.backmarket.com/en-us/l/sony-headphones-xm4/36a04ba1-46b3-474e-b4df-20a98b82307c\"},{\"title\":\"Used Sony WH-1000XM4 Over the Ear Noise Cancelling Headphones, Black\",\"url\":\"https://www.adorama.com/us1955015.html\"},{\"title\":\"Used Sony WH-1000XM5 Wireless Closed-Back Over-Ear Noise Cancelling Headphones, Black\",\"url\":\"https://www.adorama.com/us1940562.html\"},{\"title\":\"Used Sony WH-1000XM5 Wireless Closed-Back Over-Ear Noise Cancelling Headphones, Silver\",\"url\":\"https://www.adorama.com/us1951707.html\"},{\"title\":\"Used Sony WH-1000XM4 Over the Ear Noise Cancelling Headphones, Silver\",\"url\":\"https://www.adorama.com/us1943228.html\"},{\"title\":\"Used Sony WH-1000XM5 Wireless Closed-Back Over-Ear Noise Cancelling Headphones, Black\",\"url\":\"https://www.adorama.com/us1942876.html\"}]\n\nThe search found no OLX Lebanon (olx.com.lb) listings, so I can't tell you what warranty terms local sellers offer there. The results were all from other retailers.\n\nThose retailers, which are not in Lebanon, generally offer 1-year warranties on used units. eBay lists a WH-1000XM4 with a seller-provided 1-year warranty at a 1 year warranty. Adorama offers used WH-1000XM4 and WH-1000XM5 units with a complimentary 1-year warranty, plus optional paid extensions to 2 or 3 years. One Adorama used WH-1000XM5 listing (silver) instead shows a 90-day warranty, so terms vary by listing. Back Market also advertises a 1-year warranty on refurbished WH-1000XM4 units.\n\nNothing in the results covered Bose QuietComfort (QC45) or other Lebanese marketplaces. For OLX Lebanon, the next step would be a search targeting the listing pages directly, or asking sellers in listings about warranty and receipt proof.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Sony ULT Wear WH-ULT900N Lebanon 961souq OR abedtahan OR mojitech OR ayoubcomputers OR \"pcandparts\" price\"\n\nLinks: [{\"title\":\"Sony ULT WEAR Wireless Noise Canceling Headphones - Black\",\"url\":\"https://ayoubcomputers.com/sony-ult-wear-wireless-noise-canceling-headphones-black-wh-ult900/\"},{\"title\":\"Sony ULT Wear WH-ULT900N Wireless Headphones - Price in United States (Nov 2026), Specs, Reviews\",\"url\":\"https://us.smartprix.com/mobile_headphones/sony-ult-wear-wh-ult900n-wireless-headphones-ppd1nui725gw\"},{\"title\":\"Sony WH-ULT900 ULT WEAR at iStore Plus In Lebanon\",\"url\":\"https://istoreplus.me/products/sony-wh-ult900-ult-wear\"},{\"title\":\"Sony Ultwear Ult900\",\"url\":\"https://www.classic-phones.com/products/sony-ultwear-ult900\"},{\"title\":\"Sony Ult Wear WH-ULT900N\",\"url\":\"https://www.homegearskh.com/product-page/sony-ult-wear-wh-ult900n\"},{\"title\":\"Sony ULT WEAR: Price, Battery Life, Specs and Bass\",\"url\":\"https://idevice.com/headphones/sony-ult-wear/roadmap\"},{\"title\":\"Sony ULT WEAR WH-ULT900N Noise Canceling Wireless Headphones in Lebanon with Warranty - Phonefinity\",\"url\":\"https://phonefinity.net/products/sony-ult-wear-noise-canceling-wireless-headphones/\"},{\"title\":\"www.ebay.de\",\"url\":\"https://www.ebay.de/itm/357470062638\"},{\"title\":\"Sony ULT WEAR Wireless Noise Canceling Headphones - Black WHULT900N/B\",\"url\":\"https://www.ebay.com/p/12067005012\"}]\n\nThe search turned up Lebanese listings for the WH-ULT900N at three different prices, and none from 961souq, Abed Tahan, Mojitech, or PC & Parts.\n\n- **Ayoub Computers:** About $143 (Now: **$143.00**). The listing describes itself as a best tech store in Lebanon.\n- **Phonefinity:** $145, presented as price in Lebanon with genuine warranty. This page is about 210 days old, so the price may be stale.\n- **iStore Plus:** $225, the highest of the Lebanese listings. The page is listed under the WH-ULT900 name, which may be a different variant.\n- **Classic Phones:** $140, but the page is ambiguous. It tags itself with Lebanon and Beirut, yet the price is in USD and it's unclear whether it ships from Lebanon.\n\nFor context, a US-focused price tracker lists the headphones at $149.99, and an eBay listing shows $129.99. Lebanese prices vary and may include local taxes or import costs, so check each store directly before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page doesn't contain the review itself, so I can't summarize its findings on noise isolation, comfort, sound profile, battery life, microphone, multipoint support, or cons.\n\nIt only includes site navigation, a list of other headphone reviews, and a header identifying the page as the Sony ULT WEAR review on RTINGS.com. The site states it has \"939 Headphones bought and tested,\" but gives no test results for this model.\n\nTo get the summary, you could paste the review's body text here, and I'll summarize the topics you listed."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://ayoubcomputers.com/sony-ult-wear-wireless-noise-canceling-headphones-black-wh-ult900/",
+      "prompt": "Price, stock/availability status, condition, warranty length and terms, store location, and whether VAT is included."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Sony ULT Wear review comfort bass multipoint battery cons whathifi soundguys",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Here's what the page says about each item you asked about:\n\n- **Price:** $143.00 USD, shown as \"Now: $143.00.\" No original (\"Was\") price or savings amount is listed. The structured data lists the same price, valid until 2027-12-05.\n- **Stock/availability:** The \"Current Stock\" field is blank, so no quantity is shown. The structured data marks the item as \"InStock.\"\n- **Condition:** New.\n- **Warranty:** The page says items \"comes with warranty,\" but gives no length or terms. Returns and refunds are handled under the store's Return Policy, which isn't reproduced here.\n- **Store location:** No physical address is given. The page lists a WhatsApp number (+961 71 222 667) and an email (customerservice@ayoubcomputers.com). The site describes itself as a Lebanon-based store, and it offers free delivery in Lebanon and in-store pickup.\n- **VAT:** The page doesn't say whether VAT is included in the price."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Sony ULT Wear review comfort bass multipoint battery cons whathifi soundguys\"\n\nLinks: [{\"title\":\"sony wh xb920n 106891\",\"url\":\"https://www.soundguys.com/sony-wh-xb920n-106891\"},{\"title\":\"sony ult wear review 113412\",\"url\":\"https://www.soundguys.com/sony-ult-wear-review-113412\"},{\"title\":\"Main Content\",\"url\":\"https://www.bestbuy.com/site/reviews/sony-ult-wear-wireless-noise-canceling-headphones-white/6576181?page=4\"},{\"title\":\"See more imagesHighly rated by customers for:\",\"url\":\"https://www.bestbuy.com/product/sony-ult-wear-wireless-noise-cancelling-headphones-white/J7XSRH59CV/sku/6576181/reviews?ratings=4\"},{\"title\":\"sony ult wear wireless headphones review\",\"url\":\"https://reviewed.com/headphones/content/sony-ult-wear-wireless-headphones-review\"},{\"title\":\"CommunityBest daily deals\",\"url\":\"https://www.soundguys.com/product/sony-ult-wear/\"},{\"title\":\"Sony ULT Wear review\",\"url\":\"https://www.whathifi.com/us/reviews/sony-ult-wear-review\"},{\"title\":\"Sony ULT WEAR  Headphones Review\",\"url\":\"https://www.rtings.com/headphones/reviews/sony/ult-wear\"},{\"title\":\"Sony ULT Wear review\",\"url\":\"https://www.whathifi.com/reviews/sony-ult-wear-review\"},{\"title\":\"Sony’s Ult Wear headphones offer near-flagship performance for less than $200\",\"url\":\"https://www.yahoo.com/tech/sony-ult-wear-headphones-offer-192509523.html\"},{\"title\":\"Sony ULT Wear review: solid mid-range headphones that are heavy on bass\",\"url\":\"https://www.techradar.com/audio/headphones/sony-ult-wear-review\"},{\"title\":\"sony ult wear\",\"url\":\"https://www.which.co.uk/reviews/headphones/sony-ult-wear\"},{\"title\":\"Winter SaleEnds 1/19. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/sony-ult-wear-wireless-noise-canceling-headphones-black/11422082?page=40\"},{\"title\":\"Sony ULT Wear review: Souped-up bass monsters that lack subtlety\",\"url\":\"https://www.expertreviews.co.uk/technology/headphones-audio/sony-ult-wear-review\"},{\"title\":\"Sony ULT Wear review: Souped-up bass monsters that lack subtlety\",\"url\":\"https://www.expertreviews.co.uk/headphones/sony-ult-wear-review\"},{\"title\":\"Here’s Why Sony’s ULT Wear Headphones Are the Best for Under $200\",\"url\":\"https://www.yahoo.com/tech/why-sony-ult-wear-headphones-142100461.html\"},{\"title\":\"sony ult wear headphones review big bass 476569\",\"url\":\"https://www.attitude.co.uk/life/sony-ult-wear-headphones-review-big-bass-476569/\"},{\"title\":\"sony ult wear headphones review brain shaking bass 160000739\",\"url\":\"https://www.engadget.com/sony-ult-wear-headphones-review-brain-shaking-bass-160000739.html\"},{\"title\":\"www.bestbuy.com\",\"url\":\"https://www.bestbuy.com/site/reviews/sony-ult-wear-wireless-noise-cancelling-headphones-black/10904764?page=17\"}]\n\nThe search turned up enough for a summary, though I couldn't open the full SoundGuys or What Hi-Fi reviews, so those points rest on excerpts.\n\n**Comfort:** Reviewers generally praise it. What Hi-Fi describes a snug, secure fit with good padding. RTINGS calls the fit comfortable and stable. SoundGuys' owner data shows some owners found it more comfortable than they expected, and its product page scores comfort and fit at 9.0/10. A few owners said fit and build held up worse after months.\n\n**Bass:** The bass is the signature trait, and opinions split. Yahoo describes a vibrant, bass-forward sound. Expert Reviews' headline calls the headphones \"souped-up bass monsters that lack subtlety\" and says only die-hard bass fans will enjoy the ULT Power Sound mode. SoundGuys lists over-bassy frequency response as a drawback. RTINGS notes the default profile can make voices harder to make out in busy mixes.\n\n**Battery:** Results vary by test. SoundGuys' standardized test recorded 32 hours 35 minutes at 75dB. RTINGS reports 44 hours with ANC on, while Reviewed and TechRadar cite the manufacturer's figures of 30 hours with ANC on and 50 hours with it off. Yahoo adds that multipoint and spatial audio cut playtime by about 3 hours. SoundGuys owners reported around 40 hours per charge.\n\n**Multipoint:** It is supported, with two devices connectable at once. The main catch is that RTINGS says LDAC can't be used alongside multipoint, and Reviewed says the same.\n\n**Other cons:** Expert Reviews notes the ULT Wear lack Hi-Res certification, unlike the WH-1000XM5.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:16:22.935Z",
+     "received": "2026-12-05T01:18:18.411Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T01:16:22.924Z",
+ "finished": "2026-12-05T01:18:18.431Z"
+}

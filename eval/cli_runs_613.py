@@ -5,15 +5,19 @@
     python -m eval.cli_runs_613 rules-check                               # the buyer rules on labelled made-up replies
     python -m eval.cli_runs_613 run   <setup> --requests <file> --out <dir> [--arms ..] [--ids ..] [--run-no 1]
                                       [--no-conversation] [--live]
+    python -m eval.cli_runs_613 run   <setup> --requests <file> --sha256 <hex> --out <dir> --arms .. [--ids ..]
+                                      [--live]          # another sealed set: run 1 only (agentic experiment, stage 1)
     python -m eval.cli_runs_613 control run <control_611 options>         # the #611 arm (paid) with the same rules
     python -m eval.cli_runs_613 wrong --out <dir> --arm .. --id C01 --run-no 1 --turn 2 --text ".."   # a departure
     python -m eval.cli_runs_613 status --out <dir>
     python -m eval.cli_runs_613 export --out <dir> --to <folder> [--partial]   # #612 transcripts (checked)
     python -m eval.cli_runs_613 blind  --out <dir> --to <folder> --key <file>   # no arm, model, time or tool event
 
-``<setup>`` is ``--work <folder> --codex-home <folder> --claude-home <folder> --codex <codex.exe> --claude <claude.exe>``.
+``<setup>`` is ``--work <folder> --codex-home <folder> --claude-home <folder> --codex <codex.exe> --claude <claude.exe>``
+(and ``--lebtech-home <folder>`` for the ``lebtech`` arm, which keeps its conversations there).
 Nothing is sent without ``--live``, which needs Hasan's yes in the session. The harness reads only the request file
-it is given, checked against the SHA-256 in the #610 manifest, and the apps never see its path.
+it is given, checked against the SHA-256 in the #610 manifest (or ``--sha256`` for another sealed set), and the apps
+never see its path.
 
 The buyer's lines come from ``control_611`` and ``buyer_rules_613``: fixed code, the same for every arm (#610, Amendment 1).
 A run can be stopped and started again at any time: each message is saved before and after it is sent.
@@ -66,6 +70,11 @@ def jobs(arms, *, conversation: bool = True, run_no=None, ids=None) -> list[list
     for k in planned:
         groups.setdefault((stage[k], k[2], k[1][0] != 'S', k[1]), []).append(k)
     return [sorted(groups[g]) for g in sorted(groups)]
+
+
+def set_jobs(arms, items: dict, ids=None) -> list[list[tuple[str, str, int]]]:
+    """Another sealed set (``--sha256``): each item once (run 1), all arms of an item together, in the file's order."""
+    return [[(a, i, 1) for a in sorted(arms)] for i in items if ids is None or i in ids]
 
 
 def messages(keys) -> tuple[int, int]:
@@ -198,7 +207,7 @@ class Runner:
     def __init__(self, store: Store, items: dict, senders: dict, folders: Folders, waiter: Waiter,
                  *, arms=None, clock=time.time, emit=print):
         self.store, self.items, self.senders = store, items, senders
-        self.folders, self.waiter, self.arms = folders, waiter, arms or apps.ARMS
+        self.folders, self.waiter, self.arms = folders, waiter, arms or apps.ALL
         self.clock, self.emit, self.silent = clock, emit, Counter()
 
     def job(self, key) -> str:
@@ -222,6 +231,9 @@ class Runner:
         if not rec['done']:
             rec.update(done=True, finished=c611.now())
             self.store.put(rec)
+        finished = getattr(self.senders.get(arm.app), 'finished', None)
+        if finished:                              # a browser conversation is closed in the thread that opened it
+            finished(rec['session'])
         self.emit(f'{"/".join(map(str, key))} ' + ' '.join(t['status'] for t in rec['turns']))
         return 'done'
 
@@ -276,7 +288,9 @@ class Runner:
 
     def no_search(self, arm, reply) -> None:
         """Answering without a search is the product's choice and is only recorded. Five in a row at the start of an
-        arm looks like search being off, so the run stops for a person to look."""
+        arm looks like search being off, so the run stops for a person to look. LebTech's advisor has no web search."""
+        if arm.app not in ('codex', 'claude'):
+            return
         n = self.silent.get(arm.name, 0)
         if reply.searches:
             self.silent[arm.name] = -1
@@ -310,6 +324,8 @@ class Runner:
 
 def command(arm: apps.Arm) -> list[str]:
     """The exact command of an arm, with the app's path and the conversation's id left out."""
+    if arm.app == 'lebtech':
+        return ['headless Chromium', 'https://lebtechlb.com/', 'Volt advisor', 'type the line', 'Send']
     app = {'codex': apps.Codex, 'claude': apps.Claude}[arm.app](arm.app, Path('home'))
     return app.argv(arm, None) if arm.app == 'codex' else app.argv(arm, None, '<new id>')
 
@@ -343,12 +359,12 @@ def transcript(rec: dict) -> dict:
                           notes=last['notes'], version=last['version'],
                           sends=[{k: a.get(k) for k in ('sent', 'received', 'status', 'model', 'effort', 'detail', 'resets_at')}
                                  for a in t['attempts']]))
-        if ok and not last['searches']:
+        if ok and not last['searches'] and rec['app'] in ('codex', 'claude'):
             turns[-1]['notes'] = turns[-1]['notes'] + ['no web search seen']
         departures += [f'turn {n}: a plan limit paused the run' for a in t['attempts'] if a['status'] == 'limit']
     return dict(format=1, arm=rec['arm'], item=rec['item'], run=rec['run'], language=rec['language'],
                 model=rec['model'], effort=rec['effort'], turns=turns, departures=departures,
-                interface='command-line app', app=rec['app'], started=rec['started'], finished=rec['finished'])
+                interface='website chat' if rec['app'] == 'lebtech' else 'command-line app', app=rec['app'], started=rec['started'], finished=rec['finished'])
 
 
 def blind(transcripts: list[dict], salt: str) -> tuple[list[dict], dict]:
@@ -424,9 +440,12 @@ def parser() -> argparse.ArgumentParser:
                              default=ROOT / f'var/cli-613-{c}')
     for c in ('run',):
         cmds[c].add_argument('--requests', type=Path, required=True)
-    cmds['dry'].add_argument('--arm', choices=sorted(apps.ARMS), required=True)
+        cmds[c].add_argument('--sha256', help="another sealed set's SHA-256 (not #610): run 1 of each item")
+    for c in ('dry', 'run'):
+        cmds[c].add_argument('--lebtech-home', type=Path)
+    cmds['dry'].add_argument('--arm', choices=sorted(apps.ALL), required=True)
     for c in ('plan', 'run'):
-        cmds[c].add_argument('--arms', nargs='+', choices=sorted(apps.ARMS), default=list(apps.ARMS))
+        cmds[c].add_argument('--arms', nargs='+', choices=sorted(apps.ALL), default=list(apps.ARMS))
         cmds[c].add_argument('--no-conversation', action='store_true')
         cmds[c].add_argument('--run-no', nargs='+', type=int, choices=(1, 2, 3))
         cmds[c].add_argument('--ids', nargs='+')
@@ -456,6 +475,11 @@ def build(args, need, store):
             if not exe or not home:
                 raise Stop(f'--{name} and --{name}-home are needed')
             senders[name] = cls(apps.executable(exe), check_home(home))
+    if 'lebtech' in need:
+        from eval.lebtech_chat import LebTechChat
+        if not args.lebtech_home:
+            raise Stop('--lebtech-home is needed')
+        senders['lebtech'] = LebTechChat(check_home(args.lebtech_home))
     return senders, folders, waiter
 
 
@@ -489,11 +513,11 @@ def main(argv=None, *, builder=build) -> int:
         if args.cmd in ('export', 'blind'):
             return outputs(args, store)
         if args.cmd == 'dry' and not args.live:
-            print(json.dumps(command(apps.ARMS[args.arm]), indent=1))
+            print(json.dumps(command(apps.ALL[args.arm]), indent=1))
         if not args.live:
             raise Stop("nothing sent: a live run needs --live and Hasan's yes in the session")
         if args.cmd == 'dry':
-            arm = apps.ARMS[args.arm]
+            arm = apps.ALL[args.arm]
             senders, folders, _ = builder(args, {arm.app}, store)
             return dry_report(senders[arm.app], arm, folders, store)
         with c611.Lock(SimpleNamespace(out=store.out)):
@@ -504,6 +528,8 @@ def main(argv=None, *, builder=build) -> int:
 
 
 def live(args, store: Store, builder) -> int:
+    if getattr(args, 'sha256', None):
+        return live_set(args, store, builder)
     sha = json.loads(MANIFEST.read_text('utf-8'))['sha256']
     items = c611.load(args.requests, sha)
     groups = jobs(args.arms, conversation=not args.no_conversation, run_no=args.run_no, ids=args.ids)
@@ -517,6 +543,27 @@ def live(args, store: Store, builder) -> int:
                        turn_seconds=apps.TURN_SECONDS))
     write_json(store.out / f'versions-{c611.now()[:19].replace(":", "")}.json', versions)
     n = Runner(store, items, senders, folders, waiter).run(groups, args.at_once)
+    print(f'{n} of {sum(map(len, groups))} items done')
+    return 0
+
+
+def live_set(args, store: Store, builder) -> int:
+    """Another sealed set, checked against the SHA-256 given: run 1 of each item, all chosen arms together."""
+    if args.no_conversation or args.run_no:
+        raise Stop('another sealed set runs each item once, with its cards')
+    items = c611.load(args.requests, args.sha256)
+    if args.ids and any(i not in items for i in args.ids):
+        raise Stop('no such item')
+    arms = {a: apps.ALL[a] for a in args.arms}
+    groups = set_jobs(arms, items, args.ids)
+    senders, folders, waiter = builder(args, {a.app for a in arms.values()}, store)
+    check = folders.empty('v' + secrets.token_hex(6))
+    versions = {k: s.version(check) for k, s in sorted(senders.items()) if hasattr(s, 'version')}
+    frozen(store, dict(requests=args.sha256.lower(), arms={a.name: [a.model, a.effort] for a in arms.values()},
+                       rules=hashlib.sha256(Path(rules.__file__).read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
+                       commands={a: command(arms[a]) for a in sorted(arms)}, turn_seconds=apps.TURN_SECONDS))
+    write_json(store.out / f'versions-{c611.now()[:19].replace(":", "")}.json', versions)
+    n = Runner(store, items, senders, folders, waiter, arms=arms).run(groups, args.at_once)
     print(f'{n} of {sum(map(len, groups))} items done')
     return 0
 

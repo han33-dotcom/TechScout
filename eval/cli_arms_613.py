@@ -46,6 +46,16 @@ ARMS = {a.name: a for a in (
     Arm('chatgpt_default', 'codex', 'gpt-6.2-sol', 'high', False),
     Arm('claude_default', 'claude', 'claude-opus-5-5', 'medium', False),
 )}
+# The agentic experiment's stage 1 (its protocol, Amendment 6): claude_strongest above, three Codex models at high
+# effort and LebTech's Volt advisor (eval/lebtech_chat.py). Kept apart so #613's frozen folders are unchanged.
+STAGE1 = {a.name: a for a in (
+    Arm('codex_sol', 'codex', 'gpt-6.2-sol', 'high', True),
+    Arm('codex_terra', 'codex', 'gpt-6.1-terra', 'high', True),
+    Arm('codex_luna', 'codex', 'gpt-6-luna', 'high', True),
+    Arm('lebtech', 'lebtech', 'volt', 'options', True),
+)}
+STAGE1_ARMS = ('claude_strongest', 'codex_sol', 'codex_terra', 'codex_luna', 'lebtech')
+ALL = {**ARMS, **STAGE1}
 
 
 @dataclass

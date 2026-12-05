@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S02",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "I'm an architecture student in Lebanon and I need a new laptop that can handle AutoCAD, SketchUp and some rendering. It needs a dedicated NVIDIA card (RTX 3050 or better), 16GB of RAM and at least a 512GB SSD. My hard limit is $1,000.",
+   "reply": "Here are the best fits under $1,000 — the Lenovo Slim 9 (RTX 4060, 14\") is the standout for rendering, while the Dell G15 gives you 32GB RAM + 1TB if you want headroom.\n[Just guide me]\n[Show me options]\nDell G15 5511 Gaming Laptop · RTX 3060 · 32GB · Core i7 $755 AR Electronics https://lebtechlb.com/product/f7c9e58b-ab43-4179-a520-b2ff117cbdbf\nDell Gaming G15 Core i7 11th H Proces… · RTX 3060 · 16GB · Core i7 $794 ITWorks Lebanon https://lebtechlb.com/product/9a4eb9ee-f100-4f90-8bb1-6e22854b1f36\nLenovo Slim 9 · RTX 4060 · 16GB · Core i7 $750 Gamma LB https://lebtechlb.com/product/351aa23b-0f32-418c-b84b-7ccee3848e35\nASUS TUF F15 · RTX 3050 · 16GB · Core i5 $851 GCS Computers Pro https://lebtechlb.com/product/784b1c4e-2e82-4002-8197-24d426781b09\nHP Victus 15 · RTX 3050 · 16GB · Core i5 $865 Gadget LB https://lebtechlb.com/product/5414efec-ac18-43bd-be85-8b276f0b6aec\nASUS TUF A15 · RTX 3050 · 16GB · Ryzen 7 $875 Mojitech https://lebtechlb.com/product/297eb3a8-2bbb-499b-ad7d-28545a5c4f82",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T01:03:18.719Z",
+   "replied_at": "2026-12-05T01:03:30.024Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 8,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T01:03:18.719Z",
+     "received": "2026-12-05T01:03:30.024Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T01:03:18.697Z",
+ "finished": "2026-12-05T01:03:30.049Z"
+}

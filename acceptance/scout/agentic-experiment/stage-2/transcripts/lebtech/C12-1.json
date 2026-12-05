@@ -1,0 +1,170 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "C12",
+ "run": 1,
+ "language": "arabizi",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Kifak, baddi laptop gaming jdid b lebnen, bi hdoud el 900$. Shu bta'tine?",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:19:16.248Z",
+   "replied_at": "2026-12-05T16:19:29.805Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:18:55.016Z",
+     "received": "2026-12-05T16:19:16.230Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:19:16.248Z",
+     "received": "2026-12-05T16:19:29.805Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Ma fi shi? Max 1000$, jdid, la Valorant w GTA. Jarreb kamen marra.",
+   "reply": "",
+   "links": [],
+   "status": "no_answer",
+   "sent_at": "2026-12-05T16:19:43.579Z",
+   "replied_at": "2026-12-05T16:19:57.128Z",
+   "searches": 0,
+   "events": [],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:19:29.831Z",
+     "received": "2026-12-05T16:19:43.560Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    },
+    {
+     "sent": "2026-12-05T16:19:43.579Z",
+     "received": "2026-12-05T16:19:57.128Z",
+     "status": "error",
+     "model": "volt",
+     "effort": "options",
+     "detail": "Volt reported an error (http 200)",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Bas bala Acer. Shu fi jdid taht el 1000$?",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:19:57.152Z",
+   "replied_at": "2026-12-05T16:20:00.651Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:19:57.152Z",
+     "received": "2026-12-05T16:20:00.651Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Sar el max 1100$, bala Acer. Fi shi b RTX 4060 aw ahsan?",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:20:00.691Z",
+   "replied_at": "2026-12-05T16:20:04.274Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:20:00.691Z",
+     "received": "2026-12-05T16:20:04.274Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Yalla, aatini el laptop yalli enta btekhdo, maa el se'r w el link.",
+   "reply": "Volt is on a quick maintenance break ☕ Back soon, fully charged!",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:20:04.311Z",
+   "replied_at": "2026-12-05T16:20:07.963Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 0,
+     "links": 0
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T16:20:04.311Z",
+     "received": "2026-12-05T16:20:07.963Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [
+  "turn 2: no earlier message was answered, so this one opens a new conversation",
+  "turn 3: no earlier message was answered, so this one opens a new conversation"
+ ],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T16:18:55.001Z",
+ "finished": "2026-12-05T16:20:07.984Z"
+}

@@ -1,0 +1,867 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "S10",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "I need a 27-inch 4K monitor in Lebanon for photo editing on my MacBook. USB-C with charging would be ideal. New, up to $450 max.",
+   "reply": "I’d choose the **[ViewSonic VG2781-4K from Technodel](https://technodel.net/product/viewsonic-27-vg2781-4k-vg2781-4-uhd-monitor-flat-black-ips-technology-4ms-response-time-black-resolution3840-2160-60hz-c)**. It’s listed at **$385**, with a three-year warranty and an add-to-cart option. Its 27-inch 4K IPS panel, factory calibration report, and USB-C connection with up to 96W charging make it a strong fit for photo editing on a MacBook. ViewSonic specifies 100% sRGB coverage and Delta E ≤2 in its default sRGB/Rec.709 modes. [ViewSonic specifications](https://www.viewsonic.com/hk-en/products/sheet/VG2781-4K)\n\nTwo alternatives are worth considering:\n\n| Monitor | Lebanese listing | Why consider it |\n|---|---|---|\n| **Xiaomi A27Ui** | [From $348 according to LebTech](https://lebtechlb.com/product/ca85f4c3-0c39-4616-8326-8382af92afd7), which reports new units in stock | Lower price, up to 90W USB-C charging, and claimed 100% sRGB and 95% DCI-P3 coverage. Xiaomi also claims Delta E <1. [Xiaomi FAQ](https://www.mi.com/uk/support/faq/details/KA-590124/) |\n| **Philips 27E1N5900R** | [$359 at Gadget LB](https://gadgetlb.com/products/philips-27e1n5900r-27-4k-uhd-usb-c-ips-monitor), shipping calculated at checkout | A lower-cost option with 65W USB-C charging; Philips specifies Delta E <2 in sRGB. [Philips specifications](https://www.documents.philips.com/assets/20240730/7f06cc6b4fc04b7dba14b1bd00c6a598.pdf) |\n\nAll three are 27-inch 4K IPS displays. I’d spend the extra on the ViewSonic for its higher charging power and listed warranty; the Xiaomi is the value pick if its shop price and warranty check out.\n\nBefore ordering, confirm the **final price including delivery, new/sealed condition, warranty terms, and whether a USB-C cable that carries video is included**. For color-critical work, use a calibrator if possible: factory accuracy figures don’t guarantee how an individual screen will perform in your room. A larger MacBook Pro can also charge more slowly under heavy load than with its higher-wattage Apple adapter.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T14:20:51.870Z",
+   "replied_at": "2026-12-05T14:21:31.133Z",
+   "searches": 3,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon 27 4k monitor USB C 65W IPS price photo editing ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon 27 4k monitor USB C 65W IPS price photo editing",
+       "site:pcandparts.com 27 4K USB-C monitor Lebanon",
+       "Lebanon 27 4K monitor USB C 65W Dell LG BenQ price"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news12",
+       "snippet": "This 27in monitor is the device the we've long rated as the best budget option in our guide to the best monitors for graphics artists,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/K9OFngM87nOIWxRnfk_RlRwC1WChqbWL0dvqE4RaJ5Nny2NRjst6Oeq2Q6Qr4F214cdqAiWUtFH8KT0PQbX6g1QAHjNPFxQbDJWNqj9A9oevnhY5MtvGpsgSvu_9Z5Ow",
+       "title": "The cheapest 4K monitor we can recommend for creatives is just $303 in this late Cyber Monday deal",
+       "url": "https://www.creativebloq.com/deals/the-cheapest-4k-monitor-we-can-recommend-for-creatives-is-just-usd303-in-this-late-cyber-monday-deal"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news13",
+       "snippet": "[Image 7: A BenQ Creative Pro PD2730S monitor][Image 1: Editor's Choice] ... Screen Size: 27 inches | Resolution: 5120 x 2880 | Refresh Rate: 60Hz",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Ry5qcxbhqtbZRgA_vwvNw2WuvQY8yfaDfs3rgaFP2Md8v3W8l_n-REG5Ub8XC4gKGmG4Qej8JzcfDDbe-vvqqI35tNjxyoDdZ3b0bEPZKI4ZXwd-f3HKmqNJjhVx2rkS",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news14",
+       "snippet": "UltraGear G6 | 27-inch | 1440p | 300 Hz: was $299.99 now $219.99 If you're looking for a 1440p gaming monitor capable of competitive-level frame",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/i1vrunhg4rAbXsV-Nr1zUkzPeANqEazHV5zljNr3vemQ5vZsrlyTmgkMUbvMmwo_qMmMaDWvyiOTECXChJuAG3ca-RrZ8KSjr0bAPTJG6f2NtRIrhKNwecCjBq_UyeBM",
+       "title": "Best cheap gaming monitor deals today",
+       "url": "https://www.pcgamer.com/cheap-gaming-monitor-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news15",
+       "snippet": "Look for at least 99% sRGB; 4K (3840 x 2160) is a good target for a 27-inch monitor. IPS is a safe choice for colour",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/Z-T1t1phE6xqxcv9YpizGYxoKl46sdPLHHL9VYARH0QnIHmAhlgGJUVbtVyZrQfyOLmldnhloId3AzI5u-nG9lHNAiXvrx9OrOqeat_L10ldLqRP5X8q6ky-R6emyyHX",
+       "title": "The best Cyber Monday deals LIVE: Creative picks from Apple, Cricut, Wacom, 3D printing, art supplies, Nintendo Switch and more",
+       "url": "https://www.creativebloq.com/inspiration/live/the-best-cyber-monday-deals-live-creative-picks-from-apple-cricut-wacom-3d-printing-art-supplies-nintendo-switch-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news16",
+       "snippet": "Dell's £90 monitor is the one I'd buy for working from home this Cyber Monday — the 27-inch display features an IPS panel, 1080p Full",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/MuSsyb6X3Uya2CbMD0Ubgqoy5gBEkX4olnYmaUd22hJc8fmBdmw1CjQOG5KZPpjqdbDJGtSTIYJ9eRxojtxGXzKLUwLh86-YtKbHjlsJZLU0OFLKebSbS2IqSRtGC6u5",
+       "title": "Dell's £90 monitor is the one I'd buy for working from home this Cyber Monday - the 27-inch display features an IPS panel, 1080p Full HD resolution, and a 240Hz refresh rate that's perfect for smoothly scrolling through documents",
+       "url": "https://www.techradar.com/pro/dells-gbp90-monitor-is-the-one-id-buy-for-working-from-home-this-cyber-monday-the-27-inch-display-features-an-ips-panel-1080p-full-hd-resolution-and-a-240hz-refresh-rate-thats-perfect-for-smoothly-scrolling-through-documents"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn0news17",
+       "snippet": "Price check: B&H Photo OOS | Best Buy OOS | Amazon $699.99 | Newegg OOS View Deal ... An upgrade that actually feels worthwhile is",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yU6uYMSh01S42Tqu3s5oLHDBeqcuJci8OBoPL17U3YdDgMF9oAtKspF-SMhnURl6ZtmZLXWm4t38qS7JFSd_hzv7rZnJohA4ASbeKlPABKKpY_UInJtJZ41TLfB2U0ea",
+       "title": "Most popular Cyber Monday PC gaming deals still live: These are the deals on hardware that got you clickin'",
+       "url": "https://www.pcgamer.com/hardware/live/news/most-popular-cyber-monday-deals-2026-live/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search0",
+       "snippet": "Image: Optionsmegastore logo Optionsmegastore In stock Philips 27E1N5900R 27\" 4K UHD IPS USB-C Monitor HDR400 & 65W Charging ... Image: Gadgetlb logo Gadgetlb In stock",
+       "title": "Philips 27E1N5900R/27 27” 4K UHD USB-C IPS Monitor price in Lebanon - compare 4 stores",
+       "url": "https://www.bromlebnen.com/philips/philips-27e1n5900r-27-27-4k-uhd-usb-c-ips-monitor-p11662"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "# BenQ MA270U 27″ 4K Nano Matte 90W USB-C – Business Monitor As of 25 Nov 2026, the BenQ MA270U 27\" costs $849 at DSLR",
+       "title": "BenQ MA270U 27\" - Compare 4 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/51bf04d6-3e48-4e02-9b8c-7741969b0c51"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search2",
+       "snippet": "LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C # LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C",
+       "title": "LG 27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C price in Lebanon - Adkomsal",
+       "url": "https://www.bromlebnen.com/lg/lg-27-ips-4k-uhd-vesa-hdr400-monitor-with-usb-type-c-p2624789"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "VAT Dell SE2425HM 24-Inch FHD IPS Monitor 100Hz HDMI VGA 24\"$140 compare 3 Cheapest of 3 · up to $175 Compare 961Souq cheapest of 3",
+       "title": "Dell Monitors in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/monitors?brand=Dell"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search4",
+       "snippet": "### BENQ PD3205U｜31.5-inch 4K UHD sRGB USB Type-C Designer Monitor ... ### LG - 27'' 4K UHD IPS - LED HDR Monitor - USB-C port",
+       "title": "monitor at Selfanistore - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/selfanistore.com/monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "Its ergonomic stand provides additional flexibility for users who spend long periods working at a desk, while eye-comfort technologies help make extended daily use more",
+       "title": "Xiaomi A27ui 27\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/166f1538-a6f3-4c5b-96b8-30dec07737a4"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search6",
+       "snippet": "Image: Dell 27″ 4K UHD USB-C Monitor – S2722QC – Stunning Display with Advanced Features – Business Monitor ... Delivery is a flat $4 anywhere",
+       "title": "Dell 27″ 4K UHD USB-C Monitor – S2722QC – Price in Lebanon",
+       "url": "https://technodel.net/product/dell-27"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search7",
+       "snippet": "Its 27-inch 4K UHD panel delivers a sharp 3840 × 2160 resolution, providing excellent clarity for spreadsheets, web development, photo editing, content creation, office applications,",
+       "title": "Xiaomi 4K Monitor A27Ui 27\" UHD IPS USB-C Monitor price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-4k-monitor-a27ui-27-uhd-ips-usb-c-monitor-p2579273"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "Decrease quantity for Philips 27E1N5900R 27&quot; 4K UHD USB-C IPS Monitor [Input] Increase quantity for Philips 27E1N5900R 27&quot; 4K UHD USB-C IPS Monitor ... A",
+       "title": "Philips 27E1N5900R 27\" 4K UHD USB-C IPS Monitor | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/philips-27e1n5900r-27-4k-uhd-usb-c-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn0search9",
+       "snippet": "Image: Ayoubcomputers logo Ayoubcomputers In stock Xiaomi 4K Monitor A27Ui 27\" UHD IPS USB-C Monitor ... Image: Zaytounsolutions logo Zaytounsolutions In stock Xiaomi 4K Monitor",
+       "title": "Xiaomi A27Ui 27\" 4K UHD IPS USB-C Monitor price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-a27ui-27-4k-uhd-ips-usb-c-monitor-p2857417"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search10",
+       "snippet": "Viewsonic Viewsonic 27” VG2781-4K | VG2781-4 UHD Monitor | Flat | Black | IPS Technology | 4ms Response time | Black | Resolution:3840* 2160 |",
+       "title": "4K Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/4k-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn0search11",
+       "snippet": "OUT OF STOCK Alienware Alienware AW2725Q 27″ 4K UHD 240Hz 0.03ms QD-OLED Frameless Gaming Monitor with G-SYNC Compatible & FreeSync Premium Pro Monitors Market price:",
+       "title": "Dell Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/dell"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lc-power.com",
+       "ref_id": "turn0search18",
+       "snippet": "Other features of the monitor include a screen refresh rate of **160 Hz** for a very fluent display of content, **Adaptive Sync** for a smooth",
+       "title": "# LC-POWER – PC monitors",
+       "url": "https://www.lc-power.com/wp-content/uploads/2024/02/LC-M27-4K-UHD-144-V2_datasheet.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "dell.tdsynnex.pt",
+       "ref_id": "turn0search19",
+       "snippet": "Dell UltraSharp 27 4K USB-C Monitor ... | Design Features / Other | Dell Express Daisy Chaining allows connecting two QHD monitors automating manual OSD",
+       "title": "Dell UltraSharp Monitors",
+       "url": "https://dell.tdsynnex.pt/img/layout/Dell_Monitors_Family_Brochure_Commercial.pdf#page=9"
+      },
+      {
+       "type": "text_result",
+       "domain": "aoc.com",
+       "ref_id": "turn0search20",
+       "snippet": "4K UHD resolution, USB-C with PD and ... 65W Power Delivery, 4 USB 3.2 and a 27” IPS panel with wide viewing",
+       "title": "U27P2CA\n27” productivity-focused monitor with\n4K U",
+       "url": "https://aoc.com/at/products/283/leaflet?language=en-US#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.espir.co.il",
+       "ref_id": "turn0search21",
+       "snippet": "Dell 27 4K USB-C Monitor – P2721Q ... - 1 x USB Type-C® (Alternate mode with DisplayPort 1.2, USB 3.2 Gen1 (5 Gbps) upstream port,",
+       "title": "Features & Technical Specifications",
+       "url": "https://www.espir.co.il/itemfiles/6236_p2721q.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.delltechnologies.com",
+       "ref_id": "turn0search22",
+       "snippet": "Dell 27 4K USB-C Hub Monitor - P2723QE",
+       "title": "Pure  \nproductivity\nDell 27 4K USB-C Hub Monitor",
+       "url": "https://www.delltechnologies.com/asset/en-my/products/electronics-and-accessories/technical-support/dell-27-4k-usb-c-hub-monitor-p2723qe-datasheet.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "downloads.monoprice.com",
+       "ref_id": "turn0search23",
+       "snippet": "The CrystalPro™ 4K UHD Monitor by Monoprice™ provides stunning detail in 27” with IPS panel technology ensuring rich, accurate color reproduction and a fast <7ms",
+       "title": "# Introduction",
+       "url": "https://downloads.monoprice.com/files/manuals/44522_UserManual_230130.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube24",
+       "snippet": "# Dell P2721Q 27\" 4K LED Anti-Glare Monitor with USB-C Black - More Information ... Features: 4K; USB-C up to 65W",
+       "title": "Dell P2721Q 27” 4K LED Anti-Glare Monitor with USB-C Black - More Information - YouTube",
+       "url": "https://www.youtube.com/watch?v=Rp539pEO8CQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn0youtube25",
+       "snippet": "# Innocn 27C1U Review - AWESOME 4k Type-C Monitor With 94% Adobe RGB! ... A 27-Inch 4k UHD IPS Monitor with Type-C 4k60 & 65W,",
+       "title": "Innocn 27C1U Review - AWESOME 4k Type-C Monitor With 94% Adobe RGB! - YouTube",
+       "url": "https://www.youtube.com/watch?v=LqShopleTJo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit26",
+       "snippet": "I'm looking for recommendations for a good external monitor for photo editing. ... * I'm planning to buy a 27” monitor with USB-C, ideally something",
+       "title": "Looking for Monitor Recommendations for Photo Editing.",
+       "url": "https://www.reddit.com/r/Lightroom/comments/1luep0l"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit27",
+       "snippet": "[Friday June 27 2025] [+3 votes] ... | **USB** | 65W pd via usb-c, 2x usb a | \\- | ... | TUV Blue light",
+       "title": "27\" 4k: Lenovo n27p vs Dell S2725qs",
+       "url": "https://www.reddit.com/r/Monitors/comments/1llszb0/27_4k_lenovo_n27p_vs_dell_s2725qs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news28",
+       "snippet": "Otherwise, connectivity is refreshingly practical: you get DisplayPort 1.4, HDMI 1.4, two USB-A ports, and crucially, USB-C with 65W power delivery, and that's ideal for",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KutBwcy-MB1qrhGrNGBivVz-mMAncnHXponFFciDGRIOmp7ujfDZqt4vmq8f3wsUJAlAo-mIR-fU4PlptQCjp-RS-tYoAAMfQJ4Q58pWuCW6GlcmSrJitaXY7QAGw6WM",
+       "title": "Best monitor for photo editing of 2026",
+       "url": "https://www.techradar.com/news/best-monitor-for-photo-editing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn0news29",
+       "snippet": "USB-C: Yes | Screen size: 27 inches | Resolution: 5120 x 2880 | Aspect ratio: 16:9 | HDMI inputs: 1 | Display ports: 2 ...",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/uxCAabtHCu6lLTG9SD42kxu3ca8vS1wSgGQRSXMTa1ajPlz11vnqChWJKjSd3uKCgSbnXCdncPszI0pJyUJXM70Mmp5pJKkCXeXZQubp-0hck9TzNJErbWblr8ZPuOYW",
+       "title": "The best monitors for photo editing in 2026: affordable and premium computer screens",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitors-for-photographers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news30",
+       "snippet": "If you want a sharper work screen that also charges your laptop, the Dell 27 Plus 4K USB-C monitor (S2725QC) is $249.99 at Best Buy.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/55uLmEzABWgKr74RY4lGYX0r3741027QXnx_AFLf-cT1wGjvz5X6rwasS20gcsF3QT3spQikCN-m0MF8ptkCMLk1HllIp5y2bXfwWOQvfJWp_8R0CTwshLf59L0mPMWL",
+       "title": "This Dell 27-inch 4K monitor with USB-C charging is $249.99, and it's the home office upgrade I'd make",
+       "url": "https://www.techradar.com/pro/this-dell-27-inch-4k-monitor-with-usb-c-charging-is-usd249-99-and-its-the-home-office-upgrade-id-make"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "**Dell S2725QC** \\- 27\" 4K 120Hz with USB-C power delivery 65W. ... what helped me before was the benq pd3425q - it's 34 inches and",
+       "title": "Need very specific monitor, any suggestions?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1r5msdb/need_very_specific_monitor_any_suggestions/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit34",
+       "snippet": "4k resolution, mini-LED IPS panel, USB-C (65w) and KVM! ... Edit: forgot to write it's 27' monitor",
+       "title": "27 to 32 inch, 4k, USB-C, office / media consuming monitor reco in PL",
+       "url": "https://www.reddit.com/r/Monitors/comments/1u5yjre/27_to_32_inch_4k_usbc_office_media_consuming/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit35",
+       "snippet": "for a cheaper usb c option look at the 27 inch 1440p monitors with 65w usb c. they charge most laptops and carry video over",
+       "title": "Looking for a budget 2K/4K work monitor preferably with a thunderbolt dock function or usb-c pd",
+       "url": "https://www.reddit.com/r/Monitors/comments/1xshgf7/looking_for_a_budget_2k4k_work_monitor_preferably/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit36",
+       "snippet": "Clean cables: USB-C with at least 65W Power Delivery so I can run a single-cable setup. ... I’ve been looking at options like the Dell",
+       "title": "Best budget 4K USB-C monitor for a Mac-based digital marketing & remote work desk setup?",
+       "url": "https://www.reddit.com/r/mac/comments/1xwwbph/best_budget_4k_usbc_monitor_for_a_macbased/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit37",
+       "snippet": "While a solid monitor, that one tops out at 65watt. ... Dell U2723QE. 27 inch 4k, USB-C monitor, power delivery, port hub.",
+       "title": "What are some decent monitors that have mac-compatible USB-C power delivery?",
+       "url": "https://www.reddit.com/r/mac/comments/1gp2r14/what_are_some_decent_monitors_that_have/"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search38",
+       "snippet": "16:9 | Dell UltraSharp UP2715K | 27 | 596.74 × 335.66 (684.67 diagonal) | 23.49 × 13.22 (26.95 diagonal) | 5120 × 2880 | 14.75",
+       "title": "5K resolution",
+       "url": "https://en.wikipedia.org/wiki/5K_resolution"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit39",
+       "snippet": "I'm trying to use amazon as I have some gift cards on there but I've no idea what 4k monitors around that price are worth",
+       "title": "Looking For A 4K Monitor Under $400?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1vtunmu/looking_for_a_4k_monitor_under_400/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit40",
+       "snippet": "Both can do 65W ... It literally is called the \"Dell 27 4K UHD USB-C Monitor - S2722QC\" on mine ... https://www.creativebloq.com/tech/monitors/benq-gw2786tc-review-27-inch-home-office-monitor-offers-a",
+       "title": "Budget monitor with USB C power delivery?",
+       "url": "https://www.reddit.com/r/Monitors/comments/1i5fhkz"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit41",
+       "snippet": "DELL S2722QC — 27\" 4K UHD USB-C MONITOR ... ✅ USB-C with 65W Power Delivery (Display, Data & Charging via DP Alt Mode)",
+       "title": "NEW DELL S2722QC — 27\" 4K UHD USB-C MONITOR, HDR10 support, Price; Kes 28,500/=",
+       "url": "https://www.reddit.com/r/marketplacekenya/comments/1vkcblr/new_dell_s2722qc_27_4k_uhd_usbc_monitor_hdr10/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit42",
+       "snippet": "Dell 27 Plus 4K USB-C Monitor - S2725QC $380 (New) ... Same spec monitor from BenQ is priced at $499 for me it's over budget.",
+       "title": "Choosing Best Monitor for MacBook Pro is a hassle?",
+       "url": "https://www.reddit.com/r/macbookpro/comments/1m8trxv/choosing_best_monitor_for_macbook_pro_is_a_hassle/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "Viewsonic VG2781-4K 96W sRGB color gamut official ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Viewsonic VG2781-4K 96W sRGB color gamut official",
+       "Philips 27E1N5900R Lebanon price 65w",
+       "Xiaomi A27Ui Lebanon price 90W 4k monitor",
+       "Viewsonic VG2781-4K technodel Lebanon $385"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn1news12",
+       "snippet": "Peak brightness (HDR) (Toms Guide): MSI MPG 341CQR QD-OLED X36 scores 278. ... Along with a range of editing features, like sRGB, Display P3, DCI",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/aaEIW1RsigHC_P-pjxdiLaYecmsLMFf2RqAeKl9LbLTLnqrPx2Z6vAStBt68zGq4X_kYQXY6Peyj6zgV3SAu2yicYJWmH_MXRgOhnThHGsJQfCcjEc92aOBSGSutHcvf",
+       "title": "Best monitor of 2026: Our top displays tested for remote work, creators and gaming we recommend",
+       "url": "https://www.tomsguide.com/best-picks/best-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "The lowest price for ViewSonic VG2781-4K 27\" in Lebanon today is $425 (≈ 38,038,000 LBP) at LordCell, compared across 3 Lebanese stores with prices from",
+       "title": "ViewSonic VG2781-4K 27\" Price in Lebanon — $425 | One Souq",
+       "url": "https://onesouqlb.com/product/44520-viewsonic-vg2781-4k-27"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "# Xiaomi 4K Monitor A27Ui ... $335 Prices differ by $90 (27%)$425 ... * Image ITWorks Lebanon In stock · checked 3 days ago+$13 ·",
+       "title": "Xiaomi A27Ui - Compare 3 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ca85f4c3-0c39-4616-8326-8382af92afd7"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search2",
+       "snippet": "Sold Out ViewSonic VG2781-4K - 27\" 4K UHD IPS Monitor$383.00$500.00",
+       "title": "ViewSonic Monitors | Lebanon | 961Souq",
+       "url": "https://961souq.com/collections/viewsonic-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search3",
+       "snippet": "Image: Ayoubcomputers logo Ayoubcomputers In stock Xiaomi 4K Monitor A27Ui 27\" UHD IPS USB-C Monitor ... Image: Zaytounsolutions logo Zaytounsolutions In stock Xiaomi 4K Monitor",
+       "title": "Xiaomi A27Ui 27\" 4K UHD IPS USB-C Monitor price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-a27ui-27-4k-uhd-ips-usb-c-monitor-p2857417"
+      },
+      {
+       "type": "text_result",
+       "domain": "gpudoctor.com",
+       "ref_id": "turn1search4",
+       "snippet": "The Xiaomi A27Ui 27\" IPS 4K UHD is a 27-inch IPS monitor with a 3840 × 2160 (4K UHD) resolution, about 163 pixels per inch.",
+       "title": "Xiaomi A27Ui 27\" IPS 4K UHD price in Lebanon | GPU Doctor",
+       "url": "https://gpudoctor.com/products/xiaomi-a27ui-27-ips-4k-uhd"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.viewsonic.com",
+       "ref_id": "turn1search5",
+       "snippet": "Image: VG2781-4K ... The above color gamut data comes from ViewSonic Labs. ... Special Features: | DisplayHDR™ 400; Blue Light Filter; Flicker-Free; ViewMode; Multiple Color",
+       "title": "ViewSonic VG2781-4K 27” 4K UHD IPS Display, DisplayHDR™ 400 Certified, Blue Light Filter & Flicker-Free Eye Care, LED Backlit HDMI/DP/Type-C 96W, Ergonomic Height-Adjustable Pivot Stand, Wall-Mountable, Built-in Speakers, High-Efficiency Monitor - Datasheet - ViewSonic Hong Kong",
+       "url": "https://www.viewsonic.com/hk-en/products/sheet/VG2781-4K"
+      },
+      {
+       "type": "text_result",
+       "domain": "techtronics.com.lb",
+       "ref_id": "turn1search6",
+       "snippet": "* * * # Philips 27\" 4K USB-C Monitor 27E1N5900R – IPS – 3840x2160 – 60Hz – Black",
+       "title": "Philips 27\" 4K USB-C Monitor 27E1N5900R – IPS – Techtronics",
+       "url": "https://techtronics.com.lb/products/philips-27-4k-usb-c-monitor-27e1n5900r-ips-3840x2160-60hz-black"
+      },
+      {
+       "type": "text_result",
+       "domain": "store.as.com.lb",
+       "ref_id": "turn1search7",
+       "snippet": "Philips 27\" 4K USB-C Monitor 27E1N5900R 60Hz",
+       "title": "Philips 27\" 4K USB-C Monitor 27E1N5900R 60Hz | AS Store",
+       "url": "https://store.as.com.lb/product/philips-27-4k-usb-c-monitor-27e1n5900r-60hz"
+      },
+      {
+       "type": "text_result",
+       "domain": "961souq.com",
+       "ref_id": "turn1search8",
+       "snippet": "# ViewSonic VG2781-4K - 27\" 4K UHD IPS Monitor",
+       "title": "ViewSonic VG2781-4K - 27\" 4K UHD IPS Monitor | Lebanon | 961Souq",
+       "url": "https://961souq.com/products/viewsonic-vg2781-4k-27-4k-uhd-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "phonefinity.net",
+       "ref_id": "turn1search9",
+       "snippet": "Image: Xiaomi 4K Monitor A27Ui ... With versatile connectivity capabilities, including USB-C with 90W Power Delivery, HDMI 2.0, DisplayPort 1.4 and USB 2.0, this monitor",
+       "title": "Xiaomi 4K Monitor A27Ui in Lebanon with Warranty - Phonefinity",
+       "url": "https://phonefinity.net/products/xiaomi-4k-monitor-a27ui/"
+      },
+      {
+       "type": "text_result",
+       "domain": "compu-techno.com",
+       "ref_id": "turn1search10",
+       "snippet": "# ViewSonic VG2781-4K 27″ 4K UHD IPS Display Monitor (TAX included)",
+       "title": "ViewSonic VG2781-4K 27″ 4K UHD IPS Display Monitor (TAX included) — $188 price in Lebanon | Compu Techno",
+       "url": "https://compu-techno.com/p/viewsonic-vg2781-4k-27-4k-uhd-ips-display-monitor-tax-included"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.itpromax.store",
+       "ref_id": "turn1search11",
+       "snippet": "### ViewSonic VG2781-4K 27″ 4K UHD IPS Display Monitor (TAX included) ... +961 70 945 470 WhatsApp chat info@itpromax.net Mar Elias Street · Beirut, Lebanon",
+       "title": "Monitors &amp; Projectors — متجر IT Promax لبنان",
+       "url": "https://www.itpromax.store/ar/shop?category=monitors-displays"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.viewsonic.com",
+       "ref_id": "turn1search13",
+       "snippet": "<th>VP2786-4K</th> ... <td>100% Adobe RGB<br>100% sRGB<br>96% DCI-P3</td> ... <td>100% sRGB<br>21:9 aspect ratio<br>100Hz<br>Curved 1800R<br>Sonic Mode<br>USB-C 60W<br>Ethernet (RJ45)<br>HDR10<br>Free",
+       "title": "ColorPro® Spec Table",
+       "url": "https://www.viewsonic.com/vsAssetFile/global/img/colorpro/pdf/ColorPro-Brochure-2409.pdf#page=16"
+      },
+      {
+       "type": "text_result",
+       "domain": "doi-product-assets.s3.amazonaws.com",
+       "ref_id": "turn1search14",
+       "snippet": "1. ... VP2786-4K ... sRGB | Precise color gamut and gamma of sRGB standard.",
+       "title": "VP2786-4K\nDisplay\nUser Guide\nIMPORTANT: Please rea",
+       "url": "https://doi-product-assets.s3.amazonaws.com/pub/User-Manual/1074476093.pdf#page=51"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn1search15",
+       "snippet": "27E1N5900R/27 ... Signal Input: HDMI 2.0 x 1, DisplayPort 1.2 x 1, USB-C x 1 (DP Alt mode, Power Delivery up to 65W), USB3.2 x",
+       "title": "27E1N5900R/27 Philips USB-C monitor",
+       "url": "https://www.documents.philips.com/assets/20240730/7f06cc6b4fc04b7dba14b1bd00c6a598.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "assets.grandandtoy.com",
+       "ref_id": "turn1search16",
+       "snippet": "20M:1 Display | Type A Down Stream: 4 Net (lbs): SB: | 1 Net (kg): 1 Net Without Sta 2 Gross (kg): 1 | Display",
+       "title": "LCD DISPLAY",
+       "url": "https://assets.grandandtoy.com/assets/Manufacturer-Brochure/10/74/1074476093.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "manuals.plus",
+       "ref_id": "turn1search17",
+       "snippet": "| Xiaomi LED 27\" - A27Ui ELA6221EU (3 th) Borderless, 4K (3840 x 2160), IPS, 100% sRGB, HDR10, High colour accuracy ΔE <1, USB-C 90W",
+       "title": "# PRODUCT PRICE LIST",
+       "url": "https://manuals.plus/m/c13e97196d123a24391bf28ab4a7eff5a3cbefaec867c0653657eb3d5e646199.pdf#page=40"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn1search18",
+       "snippet": ")مس 68.6( ةصوب27 | ةحوللا مجح ... C/R > 10 دنع )يسأر( °178 / )يقفأ( °178 | ضرعلا ةيواز ... معن | Delta E ...",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nعربي\n1\n دليل المستخ",
+       "url": "https://www.documents.philips.com/assets/20241205/0501a5e0ad39436d993db23d007d5552.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube19",
+       "snippet": "# ViewSonic VG2781-4K 27-inch Monitor Launched For MacBooks With PD 96W Reverse Charging Support ... In terms of color accuracy, it boasts a 10-bit color,",
+       "title": "ViewSonic VG2781-4K 27-inch Monitor Launched For MacBooks With PD 96W Reverse Charging Support - YouTube",
+       "url": "https://www.youtube.com/watch?v=FuMbJLBePSw"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn1youtube20",
+       "snippet": "# Review of the Xiaomi 4K A27Ui monitor: Vertical swivel capability, Type-C 90W power supply - all ...",
+       "title": "Review of the Xiaomi 4K A27Ui monitor: Vertical swivel capability, Type-C 90W power supply – all ... - YouTube",
+       "url": "https://www.youtube.com/watch?v=UNbrAf5FCa0"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn1reddit21",
+       "snippet": "| Component | Link | Part | Price | Comment | ... | **Monitor** | LINK | 4k IPS Lazada Xiaomi A27Ui 60hz | 14299",
+       "title": "Monitor for Graphic Design HELP",
+       "url": "https://www.reddit.com/r/PHbuildapc/comments/1kzrwtf"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news23",
+       "snippet": "The new 4K display boasts factory color calibration to an accuracy of Delta E ≤1.5 and is capable of displaying 100% sRGB and 99% AdobeRGB",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/s91sRu1986JQA58ceAspkHhitEvu6NSln-QIl0KA2U1nVE6TMY_X3ZRxBrdpiVzFLS4-Vcy5BrIiyiJLBgXyzXx51G1EwFJE7gfcLgaw5iiYOCXDXxjL-wt6RblepnF5",
+       "title": "The best monitors for photo editing in 2026: affordable and premium computer screens",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-monitors-for-photographers"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn1news24",
+       "snippet": "[Image 4: Display Testing Explained: How We Test PC Monitors] ... Our standard is 6500 Kelvins or D65, which matches all computer and video-based content",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/y6ZjKwGSnP864b3G77s2Ce-1280-80.jpg",
+       "title": "Display Testing Explained: How We Test PC Monitors",
+       "url": "https://www.tomshardware.com/reference/how-we-test-pc-monitors-benchmarking"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn1news25",
+       "snippet": "Display: You get full 4K UHD resolution on a 27-inch IPS panel, with 99% sRGB coverage straight out of the box. ... Display: ASUS claims",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/olhhSgo0zoTJ_TRQKzOuJnrzM4Xo4vyMF_yZI4myCqt4U0wUDzRYq0k1JIVXx6ZnlchXEGo4GYJi35hkUsxOUjdOp9FNnqNcgYLuZVkbFx6jQG2kS92ySVsYqDkDiGFI",
+       "title": "The best monitors for graphic artists: We test for accuracy, ergonomics and style",
+       "url": "https://www.creativebloq.com/buying-guides/best-monitor-for-graphic-artists"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn1news26",
+       "snippet": "After our testing, it has easily become our top pick if you want sharp, true-to-life 4K images and reliable color for editing. ... Delta E",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ioUmq2IRKE7AnfLCx_SgqloXkUYRaeHpiD_dtkkPfZlR6y517BjSv93oC0I6x5RF2346GOwejhiB2iL_DDeuzbvx7w6tia3ekN6WbS3KttONKernpTfben6bdkLIhjJm",
+       "title": "Best monitor for photo editing of 2026",
+       "url": "https://www.techradar.com/news/best-monitor-for-photo-editing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn1news28",
+       "snippet": "DCI-P3 has a wider color gamut (more colors), so you'll therefore need to splash out on a higher-quality display if you want near-full reproduction of",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/B-6SacSXq-tXWsb85uDJEx8HZhqdHvJOVmOxfUyv-ydAO8NzoAX8eaMSzcCOtPOCRmvglwu7wXAiYpRRnOgOXj9qytDt285Bm1DI0b-uEaeMLAwT7Bbu1zT0XLusyJHD",
+       "title": "The best video editing monitors in 2026: superb screens for movie makers",
+       "url": "https://www.digitalcameraworld.com/buying-guides/best-video-editing-monitors"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn1view0",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 605",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TKNhpoJ85RMtae5iHhzZS_5nxavXWhk1pUOYl8lU6obCIncWyNJYVXyd8rWLBCffrer66Vu__HoxiaHQX-obEg",
+       "title": "Xiaomi 4K Monitor A27Ui 27\" UHD IPS USB-C Monitor price in Lebanon - compare 3 stores",
+       "url": "https://www.bromlebnen.com/xiaomi/xiaomi-4k-monitor-a27ui-27-uhd-ips-usb-c-monitor-p2579273"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 226",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/RaD1VseJ-NoAYz2s3ws1FsW0aOCU44fRgKEl3KKbzWprGgW2KO_inCXPR1hKOgaNPLOb25qPJo2T6MbPWmVOMHkIdcfgpqsqIiOfK5k7QXc",
+       "title": "4K Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/4k-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "gadgetlb.com",
+       "ref_id": "turn1view3",
+       "snippet": "Total lines: 260",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1JUEUgwb7SleG1EaSDqk7c7dS1T1_Ihn5wrHbGVPf1HYyUf3SyU52NNJqH3HtSBzIjOj3bmktO_PSRRSDebZvWHCGIvfnMecIoA2Yq0HZFNKHQQkIabJ16eFu2-SRtyaCN8e_ts0v791FLGC0AfAUQ",
+       "title": "Philips 27E1N5900R 27\" 4K UHD USB-C IPS Monitor | LEBANON – Gadget LB",
+       "url": "https://gadgetlb.com/products/philips-27e1n5900r-27-4k-uhd-usb-c-ips-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view4",
+       "snippet": "Total lines: 202",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/StjxkK7qCeKjJcESaDNsluyLsgtfS75oH0zGh1fE6ieUSJ-JiLgoFnMm2LY9EVs7Dk4xm_Gmj6YBxqmtMU4VtqZ9vcfOQUHEbqfWJX8w5PRPVT9G9VGHPryjMnZUQIUvlaR_dA5rEnl8b7Xe4X0C3ra_O_7gQeCaanpTKSgxRXejkUTtRMrTFOj0Kj8t8UrV2TbavuYqe7J6TVXDqOP7Fw",
+       "title": "Xiaomi A27Ui 27\" Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/166f1538-a6f3-4c5b-96b8-30dec07737a4"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "site:mi.com global xiaomi 4k monitor a27ui 90w delta e 95 dci p3 ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "site:mi.com global xiaomi 4k monitor a27ui 90w delta e 95 dci p3",
+       "site:ayoubcomputers.com \"A27Ui\" 4k monitor price",
+       "\"VG2781-4K\" \"technodel\" 385 warranty",
+       "site:philips.com 27E1N5900R sRGB delta e specifications"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn2search12",
+       "snippet": "27E1N5900R/27 ... Delta E: < 2 (sRGB)",
+       "title": "27E1N5900R/27 Philips USB-C monitor",
+       "url": "https://www.documents.philips.com/assets/20240730/7f06cc6b4fc04b7dba14b1bd00c6a598.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "acc.usa.philips.com",
+       "ref_id": "turn2search0",
+       "snippet": "27E1N5900R/27 ... Adobe RGB 91.38%; DCI-P3:96.2%, sRGB: 128.69%, NTSC 109.05%* ... Delta E",
+       "title": "Monitor USB-C monitor 27E1N5900R/27 | Philips",
+       "url": "https://acc.usa.philips.com/c-p/27E1N5900R_27/monitor-usb-c-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn2search13",
+       "snippet": "Gambar/Layar Ukuran panel | 27\" W (68,6 cm) ... Gambar/Layar Sudut pandang | 178° (H) / 178° (V) pada C/R > 10 (biasa) ... Gambar/Layar",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nID\nPanduan pengguna",
+       "url": "https://www.documents.philips.com/assets/20241205/6c46858ea3ed497e874eb23d007d773a.pdf#page=21"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search1",
+       "snippet": "Image 98% DCI-P3^{4} ... Sharp detail in every frame 4K UHD resolution^{1}Featuring a 27” IPS panel with 3840 × 2160 resolution and a 1500:1 native",
+       "title": "All Specs, Features of Xiaomi 4K Monitor A27Ui 120Hz | Xiaomi",
+       "url": "https://www.mi.com/global/product/xiaomi-4k-monitor-a27ui-120hz/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn2search14",
+       "snippet": "27E1N5900R/69 ... Delta E: < 2 (sRGB)",
+       "title": "27E1N5900R/69 Philips USB-C 顯示器",
+       "url": "https://www.documents.philips.com/assets/20240917/797d5de0c3e24d0690adb1ee012f7df1.pdf#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn2search15",
+       "snippet": ")مس 68.6( ةصوب27 | ةحوللا مجح ... C/R > 10 دنع )يسأر( °178 / )يقفأ( °178 | ضرعلا ةيواز ... معن | sRGB ... معن",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nعربي\n1\n دليل المستخ",
+       "url": "https://www.documents.philips.com/assets/20241205/0501a5e0ad39436d993db23d007d5552.pdf#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn2search16",
+       "snippet": "27''W (1 6:9) ... sRGB",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nCS\t\nUživatelská pří",
+       "url": "https://www.documents.philips.com/assets/20241205/6e4bd0a412a74f23a9a2b23d007d5cbb.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2search2",
+       "snippet": "Viewsonic Viewsonic 27” VG2781-4K | VG2781-4 UHD Monitor | Flat | Black | IPS Technology | 4ms Response time | Black | Resolution:3840* 2160 |",
+       "title": "4K Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/4k-monitors"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.usa.philips.com",
+       "ref_id": "turn2search3",
+       "snippet": "27E1N5900R/27 ... Adobe RGB and DCI-P3 Coverage based on CIE1976, sRGB Area based on CIE1931, NTSC Area based on CIE1976.",
+       "title": "Monitor USB-C monitor 27E1N5900R/27 | Philips",
+       "url": "https://www.usa.philips.com/c-p/27E1N5900R_27/monitor-usb-c-monitor"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2search4",
+       "snippet": "Viewsonic Viewsonic 27” VG2781-4K | VG2781-4 UHD Monitor | Flat | Black | IPS Technology | 4ms Response time | Black | Resolution:3840* 2160 |",
+       "title": "ViewSonic Monitors in Lebanon | Technodel Lebanon",
+       "url": "https://technodel.net/shop/monitors/viewsonic"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2search5",
+       "snippet": "Home›Monitors›ViewSonic Monitors›Viewsonic 27” VG2781-4K VG2781-4 UHD Monitor Flat ... $385 ... Where a manufacturer warranty applies, warranty support is handled through Technodel.",
+       "title": "Viewsonic 27” VG2781-4K VG2781-4 UHD Monitor Flat, Black",
+       "url": "https://technodel.net/product/viewsonic-27-vg2781-4k-vg2781-4-uhd-monitor-flat-black-ips-technology-4ms-response-time-black-resolution3840-2160-60hz-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search6",
+       "snippet": "Calidad de imagen 4K UHD | Carga inversa con USB-C | Alta precisión de color ΔE<1 | Certificación TÜV de luz azul reducida | Uniformidad",
+       "title": "Xiaomi 4K Monitor A27Ui | Xiaomi Colombia | Todas las especificaciones y características",
+       "url": "https://www.mi.com/co/product/xiaomi-4k-monitor-a27ui/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.documents.philips.com",
+       "ref_id": "turn2search17",
+       "snippet": "Format 444/RGB | Sursă HDMI 2.0 | 3840 x 2160 @ 60Hz 10 bits N/A Format 422/420 | Sursă DP1.4 | 3840 x 2160 @",
+       "title": "Monitor\n5000 Series\n27E1N5900R\nID\nPanduan pengguna",
+       "url": "https://www.documents.philips.com/assets/20241205/6c46858ea3ed497e874eb23d007d773a.pdf#page=24"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search7",
+       "snippet": "Model P27UEC-RAGL ... Refresh rate 4K 120Hz, 1080P 240Hz ... USB-C port ×1 (supports up to 90W reverse charging) ... USB-A 2.0 ×2 ... Monitor",
+       "title": "All Specs, Features of Xiaomi 4K Monitor A27Ui 120Hz | Xiaomi",
+       "url": "https://www.mi.com/global/product/xiaomi-4k-monitor-a27ui-120hz/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search8",
+       "snippet": "Product model P27UCB-RAGL ... Power input 24V 5A ... Dot pitch 0.1554 (H) x 0.1554 (V)mm ... Display monitor x1",
+       "title": "Xiaomi 4K Monitor A27Ui Specs - Xiaomi Global",
+       "url": "https://www.mi.com/global/product/xiaomi-4k-monitor-a27ui/specs/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search9",
+       "snippet": "The monitor delivers vivid and accurate colors with 100% sRGB, 95% DCI-P3 coverage, and ΔE<1 for highly precise color reproduction; ... A full-featured USB-C port",
+       "title": "Xiaomi 4K Monitor A27Ui FAQ",
+       "url": "https://www.mi.com/uk/support/faq/details/KA-590124/%3Fsrsltid%3DAfmBOoohfUQzohvDxq95nlIOJU8o3MA3Wqj9Mc-461EiDjZv9Ty0EnNE"
+      },
+      {
+       "type": "text_result",
+       "domain": "dev.usa.philips.com",
+       "ref_id": "turn2search10",
+       "snippet": "* Adobe RGB and DCI-P3 Coverage based on CIE1976, sRGB Area based on CIE1931, NTSC Area based on CIE1976. * For USB-C power and charging",
+       "title": "Monitor USB-C monitor 27E1N5900R/27 | Philips",
+       "url": "https://dev.usa.philips.com/c-p/27E1N5900R_27/monitor-usb-c-monitor/overview"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.mi.com",
+       "ref_id": "turn2search11",
+       "snippet": "DCI-P3 is a color gamut standard unified for digital cinema industry encoding, serving as the shooting standard for Hollywood movies. ... It is generally represented",
+       "title": "Xiaomi 2K Monitor A27Qi FAQ",
+       "url": "https://www.mi.com/global/support/faq/details/KA-509034/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.viewsonic.com",
+       "ref_id": "turn2view0",
+       "snippet": "Total lines: 82",
+       "title": "ViewSonic VG2781-4K 27” 4K UHD IPS Display, DisplayHDR™ 400 Certified, Blue Light Filter & Flicker-Free Eye Care, LED Backlit HDMI/DP/Type-C 96W, Ergonomic Height-Adjustable Pivot Stand, Wall-Mountable, Built-in Speakers, High-Efficiency Monitor - Datasheet - ViewSonic Hong Kong",
+       "url": "https://www.viewsonic.com/hk-en/products/sheet/VG2781-4K"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2view1",
+       "snippet": "Total lines: 158",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/UqyBKfLjbbzmaJFgYs9SsayM4bTXMhluvR-6TpzcrH0jG5SRZy4N53vQXlIEHn_DUGK4Z3YULnw2_PQLuFIvTZLCxJtygsSPGuqLhX1wN3Nh4if8kgsFYhHrDNry3uX5HeFb3BGnPueaDOB0SBY2X89cz40pTwyGJmYx6tMJe-VK-PUvPrv2OQBjeZdfyDa8",
+       "title": "Xiaomi A27Ui - Compare 3 Prices in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/ca85f4c3-0c39-4616-8326-8382af92afd7"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn2view2",
+       "snippet": "Total lines: 223",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ogwgWm3owXPIhW1poV16kukPh_xH9LmlAJ31wIMyXVIomfJkQp3zN3fIgkFBHeyzosk0-D_f-B0ai8KfRKm_z_Zmm-A8VXc5LbdUwSGLWQ4",
+       "title": "Viewsonic 27” VG2781-4K VG2781-4 UHD Monitor Flat, Black",
+       "url": "https://technodel.net/product/viewsonic-27-vg2781-4k-vg2781-4-uhd-monitor-flat-black-ips-technology-4ms-response-time-black-resolution3840-2160-60hz-c"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn2view3",
+       "snippet": "Total lines: 6399",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/TqgjSVRd7kr75fpv2JtByPC7PdRuYzIqtecwUZIvZlS831T0YmNtddBxCeeyAnpWLg-HCJJ0gCOd5BCrUngeetJr2F6-YP6xGru_WW8R3y-9bg8e2IPp52NyzmKSEAl9kZeeyUcS5rmKeDeNjeUNqqPKBdXUrgZHqPbikxZcKhhxl1V8Br8rOKdPS-HD7eIzhEC7sSK8hC8OigghBWWiwA",
+       "title": "Xiaomi 4K Monitor A27Ui 27\" UHD IPS USB-C Monitor",
+       "url": "https://ayoubcomputers.com/xiaomi-4k-monitor-a27ui-27-uhd-ips-usb-c-monitor/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanese listings and compare color coverage, MacBook connectivity, charging power, and price against your $450 limit."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T14:20:51.870Z",
+     "received": "2026-12-05T14:21:31.133Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T14:20:51.837Z",
+ "finished": "2026-12-05T14:21:31.161Z"
+}

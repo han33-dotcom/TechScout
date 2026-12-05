@@ -1,0 +1,1747 @@
+{
+ "format": 1,
+ "arm": "codex_terra",
+ "item": "C08",
+ "run": 1,
+ "language": "en",
+ "model": "gpt-6.1-terra",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "How much is a MacBook Pro 14 with the M4 chip, the base 16GB/512GB one, in Lebanon right now? I edit 4K wedding videos.",
+   "reply": "As of **December 5, 2026**, I’d budget around **$1,400–$1,700** for the 14-inch MacBook Pro with the standard M4, 16 GB memory and 512 GB SSD in Lebanon.\n\n- [OneSouq lists it at $1,415 from Classic Phones](https://onesouqlb.com/guides/macbook-pro-price).\n- [LebTech lists it at $1,699 from Options Megastore](https://lebtechlb.com/product/9bc1d484-4bf6-42f6-83d1-de457463d50f), marked in stock when checked.\n\nThese are comparison-site listings, so confirm the **final price, stock, condition, warranty and whether VAT is included** with the shop before buying.\n\nFor **4K wedding editing**, the base M4 should handle typical editing well, especially with hardware-accelerated H.264, HEVC and ProRes footage. The main constraints are **16 GB of memory** for demanding multicamera timelines, effects and noise reduction, and the **512 GB SSD**, which wedding footage can fill quickly. Budget for a fast external SSD and a separate backup; proxies can help with heavier projects.\n\nIf you regularly edit multiple 4K camera angles or use heavy effects, I’d consider **24 GB or more memory** if the price difference is manageable. Also compare newer models before paying near $1,700: [LebTech lists a 14-inch M5 with 16 GB/512 GB at $1,699](https://lebtechlb.com/laptops?brand=Apple), though that listing also needs confirmation.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:07:49.511Z",
+   "replied_at": "2026-12-05T16:08:13.239Z",
+   "searches": 2,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon MacBook Pro 14 M4 16GB 512GB price Lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon MacBook Pro 14 M4 16GB 512GB price Lebanon",
+       "site:apple.com macbook pro M4 14 16gb 512 technical specifications external displays"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news12",
+       "snippet": "The base model features a 14.2-inch 3024 x 1964 Retina display, Apple M5 CPU, 16GB of RAM, and a 512GB SSD.Price check: $1,999 @ Best",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/S7PeDatA9V0DcTliRkFHHJOX0UFGmxPKIXNzpkNEkcqRbs-bdS5IuSnw-j-UrQ7Co3O5VWgu2f34l8ZFjVgzY7NduG04jTJrgM6DiYKX8sbvepEYvuH612b6CYyIQ2rU",
+       "title": "Best MacBook deals in December 2026",
+       "url": "https://www.tomsguide.com/news/cheap-macbook-deals-and-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news13",
+       "snippet": "Finally, there are some true record-low prices on MacBooks today - they're just on the higher-end Pro models. ... MacBook Air 13-inch (M5): was $1299",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/eYgrp2qnbF3Bcume0EVGQNpQ1wFXjyyx7qmWhFOPlHG7cPLp2ZwOH9VgIXHs2JYSyU6Wrf537y6KDRctw_hxTbnOIViEfgyo_d60iLxot0cPNjj_do81DI3bh1rxpROk",
+       "title": "I've been tracking MacBook prices all year, and today could be the last time to get a 'cheap' Neo, Air, or Pro model for a while",
+       "url": "https://www.techradar.com/computing/macbooks/ive-been-tracking-macbook-prices-all-year-and-today-could-be-the-last-time-to-get-a-cheap-neo-air-or-pro-model-for-a-while"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news14",
+       "snippet": "Rather than being a revolutionary reimagining of its iconic 13-inch laptop, Apple's MacBook Air 13-inch (M4) is more of a refinement, keeping the modern thin",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/1i6eZI6f7Ik_4QzF1yV5ZGBp-EfZYPrkZFmHX6FQ3rzecqVCQREwgOo2nG5FGFfg8EGcVC_vP9NtvkcP5Yb6RygJvFRFIizPUgStvFz7YqaNzzGgnkk8YX_rfKuhIyNG",
+       "title": "The best 13-inch laptops 2026: top smaller-screen notebooks",
+       "url": "https://www.techradar.com/news/mobile-computing/laptops/best-13-inch-laptops-which-is-right-for-you-901574"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn0news15",
+       "snippet": "Best Cyber Monday Mac Deals ... 13-inch MacBook Air with M5: was $1299 now $999 Display: 13.6 inchesProcessor: Apple M5RAM: 16GBStorage: 512GB The MacBook Air",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/W7depUSorJycvJynoG1zycvw9Y4z2v_Mf6E5AAz5zkzR19ROit4aUArEd1SRF4rJK1itLZACQESGsxJZF2rGIxDdm76eHBLrg3GA1_rOVNI6OxAN7g2eagD6TZXAFRjV",
+       "title": "Cyber Monday Apple deals end soon - AirPods Max 2 for $399, Apple Watches from $299, and more",
+       "url": "https://www.techradar.com/seasonal-sales/i-review-apple-tech-for-a-living-and-these-are-the-cyber-monday-deals-id-snap-up-before-midnight-starting-with-airpods-max-2-for-usd399"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news16",
+       "snippet": "I've been covering MacBooks since the original MacBook Air in 2008 and I was there when Steve Jobs pulled it out of the manila envelope.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-ZXE8GPCwgwwPldyd722myOlYG8_v2Yuf4wsParVmpbCoON9B_2UBEA2GiF5bDPkYH1m9RDbzFNHvqp8SrC87ATUuSu_JjaWJD2KQQqY5g2i1ZaiUKfUQGCbaDJvrNxy",
+       "title": "I found the Cyber Monday MacBook deals actually worth it from $599",
+       "url": "https://www.tomsguide.com/sales-events/i-found-the-cyber-monday-macbook-deals-actually-worth-it-from-usd599"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn0news17",
+       "snippet": "Apple Cyber Monday deals you can still get: I’ve found 17 discounts on AirPods, iPads, iPhones and MacBooks ... In our MacBook Neo review, we",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/WNNpRUuWbj-690aig-dzJJIqKdtlF_FKPaXY5d_0TyruIF-Ku6pEjZq8pRSiWqGWQ34LxBBaSYUKWksAYFl3jTJAwXWsexZOIyZ6SLAgyhqb9BlTZ1hu5nu77Q4dj6SK",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search0",
+       "snippet": "Apple MacBook Pro MX2H3LL/A - Apple M4 PRO 12-Core - 16-Core GPU Apple M4 Pro | ITWorks Lebanon | $2,165 | View → ... Apple",
+       "title": "Apple Macbookpro M4 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9bc1d484-4bf6-42f6-83d1-de457463d50f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search1",
+       "snippet": "Cheapest MacBook MacBook Neo 13\" (A18 Pro)256GB$695 at Mr Cell (mrcell.net)10 shops stock it · 90-day low $651 Why: The cheapest new MacBook of any",
+       "title": "MacBook Prices in Lebanon (December 2026)",
+       "url": "https://lebtechlb.com/guides/macbook-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn0search2",
+       "snippet": "Delivery for all orders in Lebanon ... # MacBook Pro 14\" M4 ... * Apple M4 10-Core Chip * 16GB Unified RAM | 512GB SSD",
+       "title": "MacBook Pro 14\" M4 Price in Lebanon | LYNQED",
+       "url": "https://www.lynqed.net/products/macbook-pro-14-m4"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search3",
+       "snippet": "# MacBook Pro price in Lebanon (December 2026) ... 17 Apple Macbook pro M4 16R 14\" 512GB 512GB At 1 store · cheapest at Classic",
+       "title": "MacBook Pro Price in Lebanon (Dec 2026)",
+       "url": "https://onesouqlb.com/guides/macbook-pro-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search4",
+       "snippet": "Apple MacBook Pro M4 10-Core CPU, 16GB Ram, 512GB SSD, 14.2 Inch, 10-Core GPU, Space Black↓ 16GB RAM Apple M4↑ 14.2\" | TechZone Lebanon |",
+       "title": "Apple MacBook Pro M4 14 24GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/139b89b7-39f0-433a-9bf6-55bffb0aabb1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search5",
+       "snippet": "Apple MacBook Pro M4 10-Core CPU, 16GB Ram, 512GB SSD, 14.2 Inch, 10-Core GPU, Space Black↓ 16GB RAM Apple M4 | TechZone Lebanon | $1,600",
+       "title": "Apple Macbookpro M4 14 32GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/8cf78c57-e75f-4ae5-a7f8-94c39fa0f2b0"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search6",
+       "snippet": "Apple MacBook Pro M4 10-Core CPU, 16GB Ram, 512GB SSD, 14.2 Inch, 10-Core GPU, Space Black↓ 16GB RAM Apple M4↑ 14.2\" | TechZone Lebanon |",
+       "title": "Apple Macbookpro M4 14 24GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/40cd9fc8-e236-4e77-bc48-972157d380c6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search7",
+       "snippet": "›What is the cheapest price for the Apple Macbookpro M4 14 24GB / 512GB in Lebanon? ... ›How many shops sell the Apple Macbookpro M4",
+       "title": "Apple Macbookpro M4 14 24GB / 512GB Price in Lebanon - Compare 2 Shops | LebTech",
+       "url": "https://www.lebtechlb.com/product/46a61e73-3cee-46f4-9b40-20c88cc80a66"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn0search8",
+       "snippet": "›What is the cheapest price for the Apple Macbookpro M4 14 24GB / 512GB in Lebanon? ... VAT Apple MacBook Pro 14\" 2024 - M4",
+       "title": "Apple Macbookpro M4 14 24GB / 512GB Price in Lebanon - Compare 2 Shops | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/apple-macbookpro-m4-14-24gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn0search9",
+       "snippet": "Compare Ayoub Computers cheapest of 29 shops+28 Apple+11% VAT Apple MacBook Neo 13\"A18 Pro - 8GB RAM, 256GB SSD 8GB RAM 256GB SSD 13\"$699 compare",
+       "title": "Apple Laptops in Lebanon | Compare Prices | LebTech",
+       "url": "https://lebtechlb.com/laptops?brand=Apple"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn0search10",
+       "snippet": "17 Apple Macbook pro M4 16R 14\" 512GB 512GB يبيعه متجر واحد · الأرخص عند Classic Phones $1,415 ... 18 Apple MacBook Pro يبيعه متجرين",
+       "title": "سعر ماك بوك برو (MacBook Pro) في لبنان (كانون الأول 2026)",
+       "url": "https://onesouqlb.com/ar/guides/macbook-pro-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn0search11",
+       "snippet": "# MacBook Pro (14-inch, M4, 2024) - Tech Specs ... Apple M4 chip ... * 14.2-inch (diagonal) Liquid Retina XDR display;^{2 }3024-by-1964 native resolution at",
+       "title": "MacBook Pro (14-inch, M4, 2024) - Tech Specs - Apple Support",
+       "url": "https://support.apple.com/en-asia/121552"
+      },
+      {
+       "type": "text_result",
+       "domain": "education-static.apple.com",
+       "ref_id": "turn0search18",
+       "snippet": "three Thunderbolt 4 ports, and supports two external displays along with the internal display. ... 6Testing conducted by Apple August through October 2024 using preproduction",
+       "title": "What’s New for Education — October 2024 (PDF)",
+       "url": "https://education-static.apple.com/leadership/whats-new-october-2024.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn0search19",
+       "snippet": "<td>All ports and connectors are compliant with publicly available industry standards, including but not limited to: Thunderbolt 4 (USB-C), HDMI, SDXC, and the headphone jack.",
+       "title": "VPAT_14-inch_MacBook_Pro_2024",
+       "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/accessibility/VPAT_14-inch_MacBook_Pro_2024.pdf#page=8"
+      },
+      {
+       "type": "text_result",
+       "domain": "images.apple.com",
+       "ref_id": "turn0search20",
+       "snippet": "# Technical Specifications ... | Display | **PROLED XDR display**<br>14.2-inch (diagonal) or 16.3-inch (diagonal) Tandem OLED display<br>• 14-inch model: 3024 by 1986 with 254 pixels",
+       "title": "PROLED XDR DISPLAY Technology Overview",
+       "url": "https://images.apple.com/macbook-pro/proled-xdr-display/pdf/PROLED_XDR_Display_Technical_Paper.pdf#page=20"
+      },
+      {
+       "type": "text_result",
+       "domain": "res.cloudinary.com",
+       "ref_id": "turn0search21",
+       "snippet": "| MacBook Pro 14-inch | Apple M4 chip \\| Ram 16 \\| 512GB Storage | Space Black / Silver; MWU2TH/A / MW2W3TH/A | 10-Core CPU,",
+       "title": "18.03.68 Pricelist U•Store",
+       "url": "https://res.cloudinary.com/spvi-production/image/upload/v1744096695/8.04.68_Pricelist_U_Store_compressed_z966nt.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "support.apple.com",
+       "ref_id": "turn0search22",
+       "snippet": "<td>More information on product technical specifications at https://www.apple.com/macbook-pro-14-and-16/specs/</td> ... <td>macOS supports display of closed-captioned audio and video text descriptions",
+       "title": "VPAT_16-inch_MacBook_Pro_2024",
+       "url": "https://support.apple.com/content/dam/edam/applecare/images/en_US/otherassets/accessibility/VPAT_16-inch_MacBook_Pro_2024.pdf#page=13"
+      },
+      {
+       "type": "text_result",
+       "domain": "cdsassets.apple.com",
+       "ref_id": "turn0search23",
+       "snippet": "© 2024 Apple Inc. ... Apple, the Apple logo, Mac, and MacBook Pro are trademarks of Apple Inc., registered in the U.S. and other countries",
+       "title": "MacBook Pro Info Guide",
+       "url": "https://cdsassets.apple.com/live/6GJYWVAV/information/macbook-pro-14inch-m4-2024-info.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit24",
+       "snippet": "Macbook Pro M5 14” 512GB 16GB Ram Used in Good Condition With Box: ... \\-(including Original Apple Adapter Cost Alone 100 us) For Free Since",
+       "title": "Macbook pro m5 same as new 1480 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1y4f23k/macbook_pro_m5_same_as_new_1480_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit25",
+       "snippet": "Amazon or Microcenter usually low ball Apple stuff and I always have Best Buy price Match them XD ... Crap website ngl I bought a",
+       "title": "Best Buy ripping people off",
+       "url": "https://www.reddit.com/r/macbookpro/comments/1kk6p81"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn0news26",
+       "snippet": "It's also still worth noting that Apple bumped all MacBooks to a base 16GB of RAM now, which was formerly a $200 upgrade we recommended",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/QlA4bLB7xpNpTwblj0VIhiInRH5uaLGpGdZ-0pGfFt4NdEToLdQ_TZ7FzrpGLBv2hhZ6twElQV8L9s27CNb4bUE1X25rvTZzC7IK55aggr4QCygcC_yFi522gJRHxioX",
+       "title": "Best MacBook: Which Apple laptop should you buy?",
+       "url": "https://www.laptopmag.com/laptops/macbooks/best-macbooks"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn0news27",
+       "snippet": "For the best overall battery life, performance, and build quality, check out the Apple MacBook Pro 14 M4. ... Best ultrabookPower, price, battery life, and",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SEDu6VrXuEWxYxnIJVKrx3kx1vGQCpoGEYsrYs3fC_K6pJ9fsZUb2h9_uWKFl6_IKZKVqR5Ltg0fWW2_F193KRL96N58QCjfncv85UOsbPu2oikroCx6xTm2RncroIQL",
+       "title": "Best 14-inch laptops: 7 tested and reviewed picks",
+       "url": "https://www.laptopmag.com/laptops/best-14-inch-laptops"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit28",
+       "snippet": "I was thinking that if I visit Lebanon at some point (or someone comes from Lebanon), the laptop can be brought to where I am",
+       "title": "Buy a laptop in Lebanon or abroad?",
+       "url": "https://www.reddit.com/r/lebanon/comments/pb6nng"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn0search29",
+       "snippet": "On October 27, 2026, Apple announced the 14-inch MacBook Pro with the Apple M6 chip, the dual 16-core Neural Engine, and the N1 chip with",
+       "title": "MacBook Pro (Apple silicon)",
+       "url": "https://en.wikipedia.org/wiki/MacBook_Pro_%28Apple_silicon%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn0news30",
+       "snippet": "Processor: Apple M4, 10-core (4 performance, 6 efficiency) | Graphics: Integrated 10-core GPU | RAM: 16GB-32GB | Screen: 14-inch Liquid Retina XDR, 3024 x 1964,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FDzeOOTqo9tv6ruifWY1UoLRqtOZRnDaVOWNzA_J0OyEzqXekyeSuxds1j2rRxim8PcvYC5QsgIIVEWZzT3scQVSD_4vQuQaftirCPoaM7SBpf37RLo71aSgNMKi8j-a",
+       "title": "The best Mac for video editing, all thoroughly tested and reviewed",
+       "url": "https://www.creativebloq.com/buying-guides/best-macbook-for-video-editing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn0reddit31",
+       "snippet": "Found on Facebook marketplace, listed as a MacBook Air M2 512gb ssd, 16gb ram. ... it depends on where you live here in lebanon bro",
+       "title": "Worth $700?",
+       "url": "https://www.reddit.com/r/macbook/comments/1tozeh1/worth_700/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "query": "\"Classic Phones\" \"M4\" \"512\" \"1415\" macbook lebanon ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "\"Classic Phones\" \"M4\" \"512\" \"1415\" macbook lebanon",
+       "\"Options Megastore\" \"MW2W3LL\" 1699",
+       "\"TechZone Lebanon\" \"M4\" \"16GB\" \"512GB\" 1600 macbook pro"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn1search0",
+       "snippet": "Apple MacBook Pro M4 10-Core CPU, 16GB Ram, 512GB SSD, 14.2 Inch, 10-Core GPU, Space Black↓ 16GB RAM Apple M4 | TechZone Lebanon | $1,600",
+       "title": "Apple Macbookpro M4 14 32GB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/8cf78c57-e75f-4ae5-a7f8-94c39fa0f2b0"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search1",
+       "snippet": "Compare Out of stock TechZone Lebanon MSI MSI Katana B13VEK 15 Core i7 RTX 4050 16GB RAM$1,149$1,299−12%Compare Out of stock TechZone Lebanon ASUS ASUS ROG",
+       "title": "TechZone Lebanon - Prices & Location in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/shop/48?page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search2",
+       "snippet": "Apple MacBook Pro M4 10-Core CPU, 16GB Ram, 512GB SSD, 14.2 Inch, 10-Core GPU, Space Black↓ 16GB RAM Apple M4↑ 14.2\" | TechZone Lebanon |",
+       "title": "Apple MacBook Pro M4 14 24GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/139b89b7-39f0-433a-9bf6-55bffb0aabb1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search3",
+       "snippet": "Apple MacBook Pro M4 10-Core CPU, 16GB Ram, 512GB SSD, 14.2 Inch, 10-Core GPU, Space Black↓ 16GB RAM Apple M4↑ 14.2\" | TechZone Lebanon |",
+       "title": "Apple Macbookpro M4 14 24GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/40cd9fc8-e236-4e77-bc48-972157d380c6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn1search4",
+       "snippet": "VAT Apple MacBook Pro 14\" 2024 - M4 Chip, 512GB, 16GB (MW2W3LL/A)Apple M416GB RAM512GB$1,699Options Megastore Compare Apple Apple Macbook Pro M4 14 Inch Retina 10",
+       "title": "Apple Macbookpro M4 14 24GB / 512GB Price in Lebanon - Compare 2 Shops | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/apple-macbookpro-m4-14-24gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search5",
+       "snippet": "Apple MacBook Pro M4 10-Core CPU, 16GB Ram, 512GB SSD, 14.2 Inch, 10-Core GPU, Space Black↓ 16GB RAM↓ 512GB | TechZone Lebanon | $1,600 |",
+       "title": "Apple Macbookpro M4 14 24GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/5a784ff9-c6a5-4863-af87-c99daeea969c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.bromlebnen.com",
+       "ref_id": "turn1search6",
+       "snippet": "Prices are read from Techzone's own site and compared with every other Lebanese store on BromLebnen, so the full Techzone listing and each product page",
+       "title": "Branded Desktops at Techzone - prices in Lebanon",
+       "url": "https://www.bromlebnen.com/store/techzone.com.lb/branded-desktops"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search7",
+       "snippet": "* Image Options Megastore In stock · checked today+$20 · 1%$1,699 Go to shop → ... Apple MacBook Pro 2024 M4 MW2W3LL/A | Technodel |",
+       "title": "Apple Macbookpro M4 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9bc1d484-4bf6-42f6-83d1-de457463d50f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search8",
+       "snippet": "VAT Apple MacBook Pro 14\" 2024 - M4 Chip, 512GB, 16GB (MW2W3LL/A)Apple M416GB RAM512GB$1,699Options Megastore Compare Apple Apple Macbook Pro M4 14 Inch Retina 10",
+       "title": "Apple Macbookpro M4 14 24GB / 1TB Price in Lebanon - Compare 3 Shops | LebTech",
+       "url": "https://lebtechlb.com/laptop/apple-macbookpro-m4-14-24gb-1tb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search9",
+       "snippet": "Apple MacBook Pro M4 Max 14-Core CPU, 36GB Ram, 1TB SSD, 16.2 Inch, 32-Core GPU, Space Black↓ 36GB RAM Apple M4 Max↑ 16.2\" | TechZone",
+       "title": "Apple Macbookpro M4 16 48GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/25fb6647-522e-4570-a3eb-6f26cd45747a"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search10",
+       "snippet": "Compare TechZone Lebanon Apple Apple Macbookpro M4 16 Apple M4 Max48GB RAM1TB SSD$3,850 Compare Options Megastore DellIncl.",
+       "title": "ASUS Zephyrus G16 RTX 5090, 64GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/cf7b3ea5-328c-4d3c-a569-c7a1cd63bd24"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1search11",
+       "snippet": "Image: HP Omen 14T-FB000, Intel Core Ultra 7 155H, 512gB SSD, 16GB DDR5, 14.0 Inch, 2560x1600, Nvidia GeForce RTX 4050 6GB, W11H, White ... Compare",
+       "title": "HP OMEN 14t RTX 4050, 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/6379a627-c029-4eed-a31e-93fe6f1922a2"
+      },
+      {
+       "type": "text_result",
+       "domain": "onesouqlb.com",
+       "ref_id": "turn1view0",
+       "snippet": "Total lines: 197",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/M4ksNIYUKQXN5-ZkvTRkJ50Cr5VSAsutjizZNEUQaOzE-FeCxy0udqmFAiiGtHBKphaE7vRsgMU0IjXjVVwgohFEXO6kJWAbIE0dz1ir9_X1TmGDg9VtKujPDmRImWCt",
+       "title": "MacBook Pro Price in Lebanon (Nov 2026)",
+       "url": "https://onesouqlb.com/guides/macbook-pro-price"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view1",
+       "snippet": "Total lines: 211",
+       "title": "MacBook Prices in Lebanon (November 2026)",
+       "url": "https://lebtechlb.com/guides/macbook-price-lebanon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lynqed.net",
+       "ref_id": "turn1view2",
+       "snippet": "Total lines: 251",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/jUNq4SO00HB5fLfHTKQjKNuosTXH6_4O9q711X5bueKaSojDRhv6kXX-xmaGhKEjNrf3TXPvbWzGxQKk0u6OzwTgeDV31FsKUHBPV4EBbz0",
+       "title": "MacBook Pro 14\" M4 Price in Lebanon | LYNQED",
+       "url": "https://www.lynqed.net/products/macbook-pro-14-m4"
+      },
+      {
+       "type": "text_result",
+       "ref_id": "turn1view3",
+       "title": "Internal Error"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn1view4",
+       "snippet": "Total lines: 200",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2x4-166mPJ60pfwMfsHzpz-LkUxse01nv10AdFK7GBcNVaqF_Wn7hq_WoZtIKeOvNuckH-XM1q6_7Ol_nRKZ3ts72UE8058e_YdpA5Tf6PEc9sYeGSL4v6nWUGK2qk0DCNlADKSswlJqDBHNklMg1DGoaGCwbNYYViEo6IrRCxM",
+       "title": "Apple Macbookpro M4 16GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/9bc1d484-4bf6-42f6-83d1-de457463d50f"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check current Lebanese listings for the exact 14-inch M4, 16 GB/512 GB model and flag anything that matters for 4K wedding editing."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:07:49.511Z",
+     "received": "2026-12-05T16:08:13.239Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "My max is $1,600, and refurbished is okay if the shop gives a warranty. Is 16GB of RAM enough for 4K in DaVinci Resolve, or should I look for more?",
+   "reply": "**16 GB is enough to edit 4K wedding videos in DaVinci Resolve, but I’d look for 24 GB or more first** within your budget. For paid work, the extra memory gives you more room for multicamera timelines, heavier color grades, noise reduction and Fusion effects. Apple silicon uses unified memory for both the system and graphics, and you can’t upgrade it later.\n\nA **16 GB M4 MacBook Pro is still a reasonable choice** if your projects are mostly straightforward cuts and grades. Expect to use proxies or render cache when playback gets heavy, and allow more time for demanding effects and exports. Performance also depends on your camera codecs and how many angles you use—not just resolution.\n\nFor your **$1,600 maximum**, I’d shop in this order:\n\n1. A **refurbished 14-inch MacBook Pro with 24 GB or more**, including an older M1 Pro or M2 Pro, if you find one in good condition with a shop warranty.\n2. The **16 GB M4** if the higher-memory machines cost too much or have questionable condition. [OneSouq lists the exact 16 GB/512 GB model at $1,415 from Classic Phones](https://onesouqlb.com/guides/macbook-pro-price); confirm stock, condition, warranty and final price directly.\n\nI couldn’t verify a current Lebanese refurbished **24 GB-or-higher** listing under $1,600 with a stated shop warranty, so I wouldn’t count on one until a seller confirms it. For any refurbished Mac, get the warranty duration and coverage in writing, and check battery health and that Activation Lock is off.\n\nLeave room in the budget for an external SSD if you don’t already have one: **512 GB will fill quickly** with wedding footage, proxies and cache. Keep a separate backup of the footage too.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:08:13.321Z",
+   "replied_at": "2026-12-05T16:08:34.741Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "DaVinci Resolve 20 Mac minimum system requirements 16 GB 32 GB Fusion Blackmagic ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "DaVinci Resolve 20 Mac minimum system requirements 16 GB 32 GB Fusion Blackmagic",
+       "Lebanon refurbished macbook pro 14 M4 24GB warranty price",
+       "Lebanon used macbook pro M3 pro 18GB 512 warranty price",
+       "Lebanon MacBook Pro M4 24GB 512 refurbished warranty 1600"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news12",
+       "snippet": "In our MacBook Air M4 review, we said the Editor's Choice laptop is irresistible thanks to its speedy performance, sharper camera, and lower starting price.View",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/YHASDn0grQ9j_4YaTGtcJzlLtpbLBpRq7hlfuu54WwTBFO-a_mr3mjg02iRrNBQZBOrC9p4PWkCKNnWJOqmv-GKIUVn2vI5cNs22ULFYrmsUJzQYbJdkcxBebPzezYX8",
+       "title": "Best MacBook deals in December 2026",
+       "url": "https://www.tomsguide.com/news/cheap-macbook-deals-and-sales"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news13",
+       "snippet": "In our MacBook Neo review, we said no other laptop comes close in terms of bang for your buck. ... 14\" MacBook Pro (M5 Pro):",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/-kr7kV_L3DecS2RE_BuuD9ZhKq624lbQtrz-R3xOQTr7G-10zq09jfc6QDlq2-k8PmvVDBjW2BLem9HelDCsVrcD_rm1le6wH1QlvdQRDV7Ll3-IIgdjO9awHVEFtE6l",
+       "title": "I found the Cyber Monday MacBook deals actually worth it from $599",
+       "url": "https://www.tomsguide.com/sales-events/i-found-the-cyber-monday-macbook-deals-actually-worth-it-from-usd599"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn2news14",
+       "snippet": "MacBook Pro 14.2-Inch PROLED (M5 Pro): was £2899 now £2654.97 Display: 14.2 inchesProcessor: Apple M5 ProRAM: 24GBStorage: 1TB ... But the larger of Apple's two",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/tRcjo0DrVohYItk2LD9hPup4sH_AvesWY1syK51NGmbqjdCdgQmjttrEWxJI3XXD-i7WMdnWEj5K6lv2ckSI9yjh6S0iYDjgaCvHzQEtHpbTF9cAiItU4kmr1ich64oS",
+       "title": "Black Friday MacBook deals 2026: even bigger savings on MacBook Neo, MacBook Pro M6, and the new PROLED MacBook Pros as Cyber Monday draws near",
+       "url": "https://www.techradar.com/computing/macbooks/best-black-friday-macbook-deals-nov-28"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news15",
+       "snippet": "In our MacBook Neo review, we said it's the best cheap laptop ever.View Deal ... 14\" MacBook Pro (M5 Pro): was $2499 now $2299 Apple's",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/H8FxSXLEZcsQySwaTnXAggoMDZD9qSXZPPRJvJ6wlD74gHVrnrFQ-9O-AC00KlgnTsFA3nL-X9YbIU6AeB70sHMfMZud7eu2exxAgQCtvQKp1KnsuB_VLB_I9nDMCmn7",
+       "title": "Apple Cyber Monday deals you can still get: I've found 17 discounts on AirPods, iPads, iPhones and MacBooks",
+       "url": "https://www.tomsguide.com/sales-events/apple-cyber-monday-deals-december-1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.digitalcameraworld.com",
+       "ref_id": "turn2news16",
+       "snippet": "Compatibility: Windows, Mac OS | Connection: USB-C / Bluetooth | Dimensions: Dialpad 3.62x3.69x1.33in / 92.1x93.7x33.8mm, Keypad 3.61x3.06x1.00in / 91.7x77.9x25.5mm | Weight: Dialpad 4.52oz / 128g,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/SFKzbQYnJIzGAqnlzfeTLABtC7GB7aKWexEN7eQfT3yfTXMVXQ6618A0WB8oWBB7wIvJMElFbNNnOXGzKy87nRiOJYS6AGD1l3PUm0CjPZis4fegAbDQZ7RFCz6G5xi_",
+       "title": "The best keyboard for video editing in 2026",
+       "url": "https://www.digitalcameraworld.com/buying-guides/the-best-keyboards-for-video-editing"
+      },
+      {
+       "type": "text_result",
+       "domain": "wiicco.com",
+       "ref_id": "turn2search0",
+       "snippet": "Minimum System Requirements for macOS ... * For monitoring, Blackmagic Design Desktop Video 12.9 or later. ... * 16 GB of system memory or 32",
+       "title": "DaVinci Resolve 20.0 Relased - New Project Server is also required for this upgrade",
+       "url": "https://wiicco.com/ticket/knowledgebase.php?article=44"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube17",
+       "snippet": "# Davinci Resolve 20.2 Latest Update ... Minimum system requirements for Mac OS ... For monitoring, Blackmagic Design Desktop Video 12.9 or later. ... 16",
+       "title": "Davinci Resolve 20.2 Latest Update - YouTube",
+       "url": "https://www.youtube.com/watch?v=rQMk8Usu7ds"
+      },
+      {
+       "type": "text_result",
+       "domain": "blog.camaralia.com",
+       "ref_id": "turn2search18",
+       "snippet": "Support Center | Blackmagic Design ... # Minimum system requirements for Mac OS ... 32 GB when using Fusion. ... # Installing DaVinci Resolve Software",
+       "title": "Support Center | Blackmagic Design",
+       "url": "https://blog.camaralia.com/wp-content/uploads/2024/09/Support-Center-Blackmagic-Design.pdf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.coremicro.com",
+       "ref_id": "turn2search1",
+       "snippet": "> BUY Blackmagic Design DaVinci Resolve Studio (Activation Key) ... ### Minimum system requirements for Mac OS ... * Memory: 16 GB of system memory",
+       "title": "DaVinci Resolve System Requirements",
+       "url": "https://www.coremicro.com/blogs/support/davinci-resolve-system-requirement"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit19",
+       "snippet": "* **Intel Driver**: With DaVinci Resolve Studio 20.2.3, AI features like Magic Mask 2, Depth Map and Super Scale show a vastly improved performance on",
+       "title": "DaVinci Resolve 20.3.1 Release Notes",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1ppiqri/davinci_resolve_2031_release_notes/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search2",
+       "snippet": "# Macbook Pro 14 in Lebanon ... * Image: Used apple macbook pro 14 \" [M5] ... * Image: Apple MacBook Neo 13\" A18 Pro,",
+       "title": "Macbook Pro 14 - Laptops, Tablets, Computers for sale in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/electronics-home-appliances/laptops-tablets-computers/q-macbook-pro-14/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit20",
+       "snippet": "* **Intel Driver**: With DaVinci Resolve Studio 20.2.3, AI features like Magic Mask 2, Depth Map and Super Scale show a vastly improved performance on",
+       "title": "DaVinci Resolve 20.3.2 Release Notes",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1r2ik43/davinci_resolve_2032_release_notes/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pick-spec.com",
+       "ref_id": "turn2search3",
+       "snippet": "# DaVinci Resolve 20 System Requirements ... Blackmagic Design publishes only a minimum for DaVinci Resolve 20, and it is built around the graphics card:",
+       "title": "DaVinci Resolve 20 System Requirements – Pick Spec",
+       "url": "https://www.pick-spec.com/en/requirements/davinci-resolve/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit21",
+       "snippet": "* For monitoring, Blackmagic Design Desktop Video 12.9 or later ... # Official Minimum System Requirements for Resolve 20 Beta ... * 16 GB of",
+       "title": "r/davinciresolve Monthly Hardware Thread",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1t0lxfl/rdavinciresolve_monthly_hardware_thread/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit22",
+       "snippet": "For DaVinci Resolve 20, BMD has taken efforts to keep the project libraries compatible with DaVinci Resolve 19.1. ... **Minimum System Requirements for macOS** ...",
+       "title": "DaVinci Resolve 20.1 Release Notes",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1mk0dch"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit23",
+       "snippet": "* For monitoring, Blackmagic Design Desktop Video 12.9 or later ... # Official Minimum System Requirements for Resolve 20 Beta ... * 16 GB of",
+       "title": "r/davinciresolve Monthly Hardware Thread",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1qsshm0/rdavinciresolve_monthly_hardware_thread/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search4",
+       "snippet": "✓ Best price for this laptop across 2 shops. ... Apple MacBook Pro M4 10-Core CPU, 24GB Ram, 512GB SSD, 14.2 Inch, 10-Core GPU, Space",
+       "title": "Apple Macbookpro M4 14 24GB/512GB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/40cd9fc8-e236-4e77-bc48-972157d380c6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit24",
+       "snippet": "For DaVinci Resolve 20, BMD has taken efforts to keep the project libraries compatible with DaVinci Resolve 19.1. ... **Minimum System Requirements for macOS** ...",
+       "title": "DaVinci Resolve 20.0.1 Release Notes",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1lnzkb8"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit25",
+       "snippet": "* For monitoring, Blackmagic Design Desktop Video 12.9 or later ... # Official Minimum System Requirements for Resolve 20 Beta ... * 16 GB of",
+       "title": "r/davinciresolve Monthly Hardware Thread",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1q0z2ly/rdavinciresolve_monthly_hardware_thread/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit26",
+       "snippet": "* For monitoring, Blackmagic Design Desktop Video 12.9 or later ... # Official Minimum System Requirements for Resolve 20 Beta ... * 16 GB of",
+       "title": "r/davinciresolve Monthly Hardware Thread",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1s9d649/rdavinciresolve_monthly_hardware_thread/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tebdil.net",
+       "ref_id": "turn2search5",
+       "snippet": "Image: MacBook Pro 14\" M3 Pro 18GB/512GB ... # MacBook Pro 14\" M3 Pro 18GB/512GB ... Cycle count 60, AppleCare still active.",
+       "title": "MacBook Pro 14\" M3 Pro 18GB/512GB · Tebdil",
+       "url": "https://www.tebdil.net/?id=97&page=listing"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn2search6",
+       "snippet": "›What is the cheapest price for the Apple Macbookpro M4 14 24GB / 512GB in Lebanon? ... VAT Apple MacBook Pro 14\" 2024 - M4",
+       "title": "Apple Macbookpro M4 14 24GB / 512GB Price in Lebanon - Compare 2 Shops | LebTech",
+       "url": "https://www.lebtechlb.com/laptop/apple-macbookpro-m4-14-24gb-512gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit27",
+       "snippet": "# Official Minimum System Requirements for Resolve 20 ... * 16 GB of system memory or 32 GB when using Fusion. ... * The Resolve",
+       "title": "r/davinciresolve Monthly Hardware Thread",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1l0ipyp"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.cined.com",
+       "ref_id": "turn2search7",
+       "snippet": "Blackmagic Design has released DaVinci Resolve 20.3, a significant update that introduces support for up to 32K resolution on Apple M5 Macs, enhanced timeline backup",
+       "title": "DaVinci Resolve 20.3 Released – 32K Support on Apple M5, Timeline Snapshots, Metadata Improvements | CineD",
+       "url": "https://www.cined.com/davinci-resolve-20-3-released-32k-support-on-apple-m5-timeline-snapshots-metadata-improvements/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn2search8",
+       "snippet": "As of 25 Nov 2026, the Apple MacBook Pro M4 14 24GB/512GB costs from $2,130 at Mediatech LB to $2,711 across 2 shops in Lebanon.",
+       "title": "Apple MacBook Pro M4 14 24GB/512GB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/139b89b7-39f0-433a-9bf6-55bffb0aabb1"
+      },
+      {
+       "type": "text_result",
+       "domain": "olx.com.lb",
+       "ref_id": "turn2search9",
+       "snippet": "For Sale: Apple MacBook Pro 14-inch, Late 2023 🔹 Apple M3 Pro 🔹 18GB Unified Memory 🔹 1TB SSD 🔹 14-inch Liquid Retina XDR Display",
+       "title": "MacBook Pro 14” M3 Pro | 18GB RAM | 1TB SSD | 2023 - لابتوب، تابلت و كمبيوتر - 117065191",
+       "url": "https://olx.com.lb/ar/ad/macbook-pro-14-m3-pro-18gb-ram-1tb-ssd-2023-ID117065191.html"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.olx.com.lb",
+       "ref_id": "turn2search10",
+       "snippet": "# Macbook Used in Lebanon ... * Image: Used apple macbook pro 14 \" [M5] ... * Image: MacBook Pro 14” M3 Pro | 18GB",
+       "title": "Macbook Used in Lebanon, Classifieds in Lebanon | olx Lebanon",
+       "url": "https://www.olx.com.lb/ads/q-macbook-used/"
+      },
+      {
+       "type": "text_result",
+       "domain": "pacinghouse.com",
+       "ref_id": "turn2search11",
+       "snippet": "DaVinci Resolve 21.2 minimum system requirements, as published by Blackmagic Design ... Officially, 8 GB on an Apple Silicon Mac (16 GB with Fusion), 16",
+       "title": "DaVinci Resolve System Requirements (21.2): Mac and PC",
+       "url": "https://pacinghouse.com/guides/davinci-resolve-system-requirements/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit28",
+       "snippet": "* For monitoring, Blackmagic Design Desktop Video 12.9 or later ... # Official Minimum System Requirements for Resolve 20 Beta ... * 16 GB of",
+       "title": "r/davinciresolve Monthly Hardware Thread",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1olhds2/rdavinciresolve_monthly_hardware_thread/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit29",
+       "snippet": "# What’s New in DaVinci Resolve 20.1.1 ... **Minimum System Requirements for macOS** ... * 16 GB of system memory or 32 GB when using",
+       "title": "DaVinci Resolve 20.1.1 Release Notes",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1n0bmmh"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn2reddit30",
+       "snippet": "For DaVinci Resolve 20, BMD has taken efforts to keep the project libraries compatible with DaVinci Resolve 19.1. ... # Minimum system requirements for Mac",
+       "title": "DaVinci Resolve 20.2.2 Release Notes",
+       "url": "https://www.reddit.com/r/davinciresolve/comments/1o7175w"
+      },
+      {
+       "type": "text_result",
+       "domain": "forum.edius.de",
+       "ref_id": "turn2search31",
+       "snippet": "- Collaboration workflows are now available in DaVinci Resolve. ... ## Minimum system requirements for macOS ... 16 GB when using Fusion - Blackmagic Design",
+       "title": "Support Center | Blackmagic Design",
+       "url": "https://forum.edius.de/wcf/index.php?attachment%2F13461-support-center-blackmagic-design-pdf%2F=#page=7"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn2youtube32",
+       "snippet": "Minimum System Requirements for macOS ... • 16 GB of system memory or 32 GB when using Fusion. ... You will need to download and",
+       "title": "DaVinci Resolve 19.1.2 - Update: Small Changes, BIG Improvements! (Discover the Best New Features) - YouTube",
+       "url": "https://www.youtube.com/watch?v=VGpdHvzNm_4"
+      },
+      {
+       "type": "text_result",
+       "domain": "documents.blackmagicdesign.com",
+       "ref_id": "turn2search33",
+       "snippet": "Please visit www.blackmagicdesign.com/products/davinciresolve/training. System Requirements This book supports DaVinci Resolve 20 for macOS and Windows. ... if you are using the version of software fr",
+       "title": "DAVINCI RESOLVE 20",
+       "url": "https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Editors-Guide.pdf?_v=1757574010000#page=15"
+      },
+      {
+       "type": "text_result",
+       "domain": "documents.blackmagicdesign.com",
+       "ref_id": "turn2search34",
+       "snippet": "**DaVinci Resolve 20 – Quick System Check screen** ... Message: \"Checking your operating system and graphics card to see how it will perform with DaVinci",
+       "title": "The Beginner’s Guide to DaVinci Resolve 20",
+       "url": "https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Beginners-Guide.pdf?_v=1757574013000#page=19"
+      },
+      {
+       "type": "text_result",
+       "domain": "documents.blackmagicdesign.com",
+       "ref_id": "turn2search35",
+       "snippet": "The following pages can be used to help select a hardware configuration for a Mac, Windows or Linux DaVinci Resolve system. ... As there are",
+       "title": "Hardware Selection and Setup",
+       "url": "https://documents.blackmagicdesign.com/ConfigGuides/DaVinci_Resolve_15_Windows_Configuration_Guide.pdf#page=10"
+      },
+      {
+       "type": "text_result",
+       "domain": "documents.blackmagicdesign.com",
+       "ref_id": "turn2search36",
+       "snippet": "There are no special configurations for the majority of Mac systems so you can select from the options listed, select your Blackmagic Design supplied components",
+       "title": "# DaVinci Resolve for Mac",
+       "url": "https://documents.blackmagicdesign.com/ConfigGuides/DaVinci_Resolve_15_Mac_Configuration_Guide.pdf?from=gyagbbb3#page=11"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search37",
+       "snippet": "DaVinci Resolve | Blackmagic Design | Linux | 2004 | 20.3.2 | 2026-02-12 | Freeware, Commercial | professional ... Note that minimum system requirements are",
+       "title": "Comparison of video editing software",
+       "url": "https://en.wikipedia.org/wiki/Comparison_of_video_editing_software"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search38",
+       "snippet": "Blackmagic Design officially announced DaVinci Resolve version 16 at NAB 2019, in April 2019. ... Version 17.1 was released on March 10, 2021, and was",
+       "title": "DaVinci Resolve",
+       "url": "https://en.wikipedia.org/wiki/DaVinci_Resolve"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn2news39",
+       "snippet": "The big two-Premiere Pro and DaVinci Resolve-have minimum and recommended hardware specs that offer a decent starting point. ... The minimum requirement is higher, though.",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/2s08HTGFQgV2JrpvAXd-stN8fLqg4ug9yKm__ThwzYwN5jvN3ZdoeIR4mQ3iY5OHBur3SjDVDRUfY4z1u9-b_9SdavgmTB6ZQ8WkhOJs66WU2fs2P6keICPyZTpmnAzJ",
+       "title": "I edit video for a living - and this is how much RAM you need in 2026",
+       "url": "https://www.tomsguide.com/computing/i-edit-video-for-a-living-and-this-is-how-much-ram-you-need-in-2026"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn2news40",
+       "snippet": "DaVinci Resolve Studio just got a very rare 20% discount ... Studio 21: was $295 now $236 Blackmagic Design's DaVinci Resolve Studio is a powerful",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/dBqtt7RGmZmfoSxEzbnfFn27rNFztGsytJuptxWODqnXdPIk-BqYEfe_muM5O9LFhoSPpJj3JgM6lAI3YAR6-x1_BrSLN8NnGLZ5dZ3XeC9G2kF2F0nlDYCkEuVseJZD",
+       "title": "DaVinci Resolve Studio just got a very rare 20% discount",
+       "url": "https://www.creativebloq.com/deals/davinci-resolve-studio-just-got-a-super-rare-20-percent-discount"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.musicradar.com",
+       "ref_id": "turn2news41",
+       "snippet": "CPU: Intel Core Ultra 7 265, 20 cores | RAM: 32 - 128GB DDR5 | Storage: 512GB to 1TB | Graphics: Integrated graphics | USB-C:",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/__LNt7ML6Rcp-y6J_tS1G6tIVMW7DprG8VUfaZ0a1kcLmRA73nnbAC9yAtq-h_6B6edc32B4QwS3bGG3LX4V6-NN2373go1w47mCCczFpjdi87duGwRZ3I3c4HavDKen",
+       "title": "Best PCs for music production 2026: Tried and tested Mac and Windows desktops",
+       "url": "https://www.musicradar.com/news/best-pc-for-music-production"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.creativebloq.com",
+       "ref_id": "turn2news42",
+       "snippet": "Our team puts every desktop PC on this list through the same battery of industry-standard benchmarks, then follows up with real-world editing in Premiere Pro,",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qvw2fmiCas0pvaDCDU0xL1pGi6q-Sxp9JLV5Zz4xuatNPQS3fnJM7lb_KqQOo-rbuaKcihHgjjc_zigMISCbqL3lcELPILOaQ7bzlx-gZf9m2GIZh8r45z03sT1ocAM3",
+       "title": "The best desktop PCs for video editors that money can buy",
+       "url": "https://www.creativebloq.com/features/best-computer-for-video-editing"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search44",
+       "snippet": "MacBook Pro (Apple silicon) ... (M3 Pro or M3 Max) | 16-inch, Nov 2023 Basic info | Hardware strings | Mac15,3 | Mac15,6 | Mac15,10",
+       "title": "MacBook Pro (Apple silicon)",
+       "url": "https://en.wikipedia.org/wiki/MacBook_Pro_%28Apple_silicon%29"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn2search45",
+       "snippet": "Released in 2018, version 15 of DaVinci Resolve, also developed by Blackmagic Design, added an integrated version of Fusion within the application. ... Fusion 8.0",
+       "title": "Blackmagic Fusion",
+       "url": "https://en.wikipedia.org/wiki/Blackmagic_Fusion"
+      },
+      {
+       "type": "text_result",
+       "domain": "de.wikipedia.org",
+       "ref_id": "turn2search46",
+       "snippet": "Avid Media Composer | Microsoft Windows , Mac OS X | Profi | kostenpflichtig | 20 GB | deutsch | Ja | ? ... Blackmagic",
+       "title": "Liste von Videobearbeitungssoftware",
+       "url": "https://de.wikipedia.org/wiki/Liste_von_Videobearbeitungssoftware"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check Resolve’s requirements and current Lebanese options against your $1,600 ceiling, including refurbished machines with a stated warranty."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:08:13.321Z",
+     "received": "2026-12-05T16:08:34.741Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Show me a Windows option too, something with an RTX 4060 or better and 32GB RAM under $1,600, so I can compare it with the Mac.",
+   "reply": "A good Windows option is the **[MSI Katana 17 at Mojitech for $1,375](https://mojitech.net/shop/brands/msi-brands/msi-katana-17-9s7-17l541-1436/)**, with tax included according to the listing:\n\n- Intel Core i7-13620H and **RTX 4070 laptop GPU with 8 GB VRAM**\n- **32 GB RAM** and a **1 TB SSD**\n- 17.3-inch, 1920 × 1080 display and Windows 11\n\n[LebTech marked it new and in stock](https://lebtechlb.com/product/775c8f29-fb3f-43f0-94d1-fcb057a5b368) when it checked three days ago. Confirm availability and warranty terms with Mojitech; I couldn’t verify the warranty duration on the product page.\n\n| | MSI Katana 17 | MacBook Pro 14 M4 |\n|---|---|---|\n| Listed price | $1,375, tax included | $1,415 at Classic Phones, with final terms to confirm |\n| Memory and storage | 32 GB RAM, 1 TB SSD | 16 GB unified memory, 512 GB SSD |\n| Resolve | More system memory and a dedicated GPU make it appealing for demanding timelines and effects; the GPU has 8 GB VRAM | Capable for 4K editing, but complex work may need proxies or caching sooner |\n| Screen and mobility | Larger screen, but its color range is modest; best used with a suitable external monitor for critical grading | Better built-in display for color work, smaller chassis and generally better battery life |\n\nFor **your wedding workflow, I’d lean toward the MSI if you usually edit plugged in and have—or can budget for—a good external monitor**. Its 32 GB RAM and larger SSD are useful at this price. The Mac is more attractive if you frequently edit on location or rely on the laptop’s own screen for color decisions. Actual Resolve performance will still vary with your footage, effects and whether you use the free or Studio version.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:08:34.810Z",
+   "replied_at": "2026-12-05T16:09:05.460Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop RTX 4060 32GB RAM price gaming laptop ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop RTX 4060 32GB RAM price gaming laptop",
+       "site:ayoubcomputers.com RTX 4060 32GB laptop Lebanon",
+       "site:pcandparts.com laptop RTX 4060 32GB Lebanon",
+       "Lebanon gaming laptop RTX 4070 32GB RAM price in stock"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn3news12",
+       "snippet": "Key specs: RTX 5060 (115 W) | Ryzen 7 260 | 16-inch | 1200p | 144 Hz | 16 GB DDR5 | 512 GB SSD",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/ZU4SCKztjYwRFMernrh4PC1_6ZkWiO8m_RyxZgeMdjb5WuKPYpRA4LJiEubsIUFH2S-ZCyVIt0MfQoBMaGwp-7IzQhKReQHSqik-tLGP99lhLUTd7AH4-W7wCCvtZ_PM",
+       "title": "Here's every gaming laptop deal under $1500 that we'd recommend this Cyber Monday",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/heres-every-gaming-laptop-deal-under-usd1500-that-wed-recommend-this-cyber-monday/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn3news13",
+       "snippet": "Nitro V 16S | RTX 5070 (85 W) | 16 GB DDR5: was $1519.99 now $1499.99 In these RAMpocalypse-infested times, you have to sacrifice something",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/qfY7grPCJMJ-qHmX4wL5XULF7gjT-Qy44dPfVWRVx7ZxUEHqqaOO8nyqIlBxI8YCgnFF3aaI2H-eKQkiWsimdQsBEiIHLWnkeHrmCWds-fZwHA0n0L_-DFDBDt59j673",
+       "title": "Best deals on gaming laptops",
+       "url": "https://www.pcgamer.com/gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn3news14",
+       "snippet": "🕹️ RTX 5090: $6,500 @ Newegg🕹️ RTX 5080: $2,120 @ Walmart🕹️ RTX 5070 Ti: $1,399 @ Amazon🕹️ RTX 5070: $950 @ Walmart🕹️ RTX 5060 Ti",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KyZjHTvyopwKYrxLz3f9SiS8cj5MMN_1fxlEK3RAi3NA653__k4E4usoELMZ72LxDC9c1q7Xamt4D4pG9FuPqE7pcrVMtKBqcnoKHVYjGM8sg1OX3ObJXAETtvol0lh2",
+       "title": "Cheap graphics card deals this week",
+       "url": "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn3news15",
+       "snippet": "That's considerably higher than last year's $299 starting price for laptops, but the RAM crisis has caused laptop prices to soar. ... Inside, it packs",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/oRbBxXpiaMMApcxRXXT1kG0-oiCQrynF4gnW3i09Ut44NkDf426Bs61HLJBm2mNGkRYoFAtv2CM0cYEmjI26HRzBxkhfOA6hMlHRBPJS5UPxSUnyTIE6ilc-oOKZV1cT",
+       "title": "Cyber Monday laptop deals are here - save up to $1,100 on MacBooks, Dell, HP, Acer and more",
+       "url": "https://www.tomsguide.com/computing/laptops/cyber-monday-laptop-deals-are-here-save-up-to-usd1-100-on-macbooks-dell-hp-acer-and-more"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn3news16",
+       "snippet": "The gains come from tuned memory compression that keeps up to 2GB more active data in RAM, Widgets that load only when opened, Edge tabs",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/LQCvz_gk1JAV4piT6RoFRZV7qY9yaQS-BqbSwjPNYVg4LvmhqfDALafggRnfPrBSS8QW25XrTjXCZutpr8uSKoPTySsFY9yGrdDuWlc1OVsTy-7NIVGKrZ60bqdfyc6S",
+       "title": "Bad news, budget fans: Asus co-CEO says basic PCs will only offer 8GB RAM going forward as rising memory prices bite",
+       "url": "https://www.techradar.com/pro/bad-news-budget-fans-asus-co-ceo-says-basic-pcs-will-only-offer-8gb-ram-going-forward-as-rising-memory-prices-bite"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.windowscentral.com",
+       "ref_id": "turn3news17",
+       "snippet": "Update Tuesday, 10 AM ET: We originally ran this deal when it was $500 off, but Best Buy has reduced this HP RTX Spark laptop",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/niRBF1Kfrgh7_uHVONkalh8Vz-ojhcCJpo3ZEJhiJ0FkQOAk2at7M9Hvem_upF5n5yuAHthv82doY4GU34-nI_M7w677Ek0UB41mF-7gY7xXfftwBCciT7OC7Nkaxm8d",
+       "title": "This excellent HP RTX Spark laptop is now $700 off",
+       "url": "https://www.windowscentral.com/hardware/hp/this-incredible-rtx-spark-laptop-from-hp-is-already-usd500-off-for-cyber-monday-just-weeks-after-it-first-launched"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search0",
+       "snippet": "Image: HP OMEN 17 AMD Ryzen 7 8845HS 1TB SSD 32GB 17.3 Inch Nvidia GeForce RTX 4070 8GB W11H Black 1 Year Warranty ... As",
+       "title": "HP OMEN 17 RTX 4070, Ryzen 7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/48f21a97-e8f7-4c5f-8c45-38daf6bbe52c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search1",
+       "snippet": "Image: HP OMEN Laptop17-CM2005CL Core i713700HX, 32GB RAM, 1T SSD, 17.3FHD, RTX4070 8 ... # HP OMEN Laptop17-CM2005CL Core i713700HX, 32GB RAM, 1T SSD, 17.3FHD,",
+       "title": "HP OMEN Laptop17-CM2005CL Core i713700HX, 32GB RAM, 1T SSD, 17.3FHD, RTX4070 8 | Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0f1d0555-80d6-465b-986b-fbb8fe4c3fb1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search2",
+       "snippet": "Multitech LBCheapestCore i7 · RTX 4060 · 32GB RAM$1,450 Technomedia TradeCore Ultra 9 · RTX 5060 · 32GB RAM+$325$1,775 Laptops KingCore i9 · RTX 5070",
+       "title": "Lenovo Legion 5i 32GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-legion-5i-32gb-1tb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search3",
+       "snippet": "Mojitech Cheapest Core i9 · RTX 4070 · 32GB RAM · 1TB SSD | $2,045 | In stock checked today | Visit shop →details ...",
+       "title": "ASUS ROG G814JIR RTX 4070, i9, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/asus-rog-g814jir-32gb-1tb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search4",
+       "snippet": "Image: MSI Raider GE68HX 16″ FHD Gaming Laptop – Intel Core i9-13950HX – RAM 32GB – SSD 1TB – Nvidia RTX 4060 ... # MSI",
+       "title": "MSI Raider Ge68hx 32GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/85696e23-e993-4cba-975d-68f48d77d3c0"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search5",
+       "snippet": "* Image Mojitech Cheapest viewing In stock · checked today Lowest price$1,375 Go to shop → ... MSI (B13VFK-803CA) Katana 17 17.3″ FHD, Core i9-13900H,",
+       "title": "MSI Katana 17 RTX 4070, i7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/775c8f29-fb3f-43f0-94d1-fcb057a5b368"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn3search6",
+       "snippet": "Brand: MSI · Color: Black Gunmetal · Processor: Intel Core I7 13620H · RAM: 32 GB RAM DDR5 · Storage: 1 TB SSD · Display:",
+       "title": "MSI KATANA 17 B13VGK-845US Intel I7 13620H RTX 4070 8GB | Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/8821617e-0ca4-4f25-b2de-bbc4a6d7901b"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search7",
+       "snippet": "HP OMEN Laptop17-CM2005CL Core i713700HX, 32GB RAM, 1T SSD, 17.3FHD, RTX4070 8↑ 13th Gen↑ 17.3\" | TechZone Lebanon | $1,450 | View → ... HP",
+       "title": "HP OMEN 17 RTX 4070, Ryzen 7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/57c0a3dd-f367-4377-a77b-d037c27a8ac6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.lebtechlb.com",
+       "ref_id": "turn3search8",
+       "snippet": "Brand: Lenovo · Color: Luna Grey · Processor: Intel core I9 14900HX · RAM: 32 GB RAM DDR5 · Storage: 1 TB SSD · Display:",
+       "title": "Lenovo Legion 16IRX9 32GB/1TB Price in Lebanon | LebTech",
+       "url": "https://www.lebtechlb.com/product/f2bbe2c3-66fa-461f-a87f-dff13340c379"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search9",
+       "snippet": "* Image ITWorks Lebanon Cheapest viewing In stock · checked today Lowest price$1,832 Go to shop → ... laptop | Shop | Price | ...",
+       "title": "HP OMEN 14T RTX 4070, Ultra 9, 32GB/2TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a01dad40-6787-4b27-a0c2-7a5b4e830c42"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search10",
+       "snippet": "Image: Asus ROG Strix G18 | Core i9-14900HX – RTX4070 – 32GB – 1TB NVMe – 18″ | 3 Years Warranty ... ## The lowest",
+       "title": "ASUS ROG G18 RTX 4070, i9, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/581eddfa-1146-473a-8271-fd0afb1ddabe"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn3search11",
+       "snippet": "Gaming New ... In stock ... Brand: HP · Color: Shadow Black · Processor: Intel Core I7 13700HX · Storage: 1 TB SSD · RAM:",
+       "title": "HP OMEN Cm2005cl 32GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/de3acbcc-3f21-4000-9ad5-45643251a56e"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube18",
+       "snippet": "Price: ONLY $945 🤯 ... #LenovoLOQ #RTX4060 #Ryzen7Laptop #GamingLaptop #LaptopDeals #PCGaming #LebanonTech #GamersOfYouTube #DMDMegastore #GamingSetup #LaptopUnder1000",
+       "title": "🎮 UNBEATABLE GAMING LAPTOP DEAL! 🎮 Get the Lenovo LOQ 15ARP9  #dmdmegastore #gaming #laptop #lenovo - YouTube",
+       "url": "https://www.youtube.com/watch?v=itMmoGEicgk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn3youtube19",
+       "snippet": "• ⚡ 16GB DDR5 RAM - speed that keeps up with your grind ... #KizilTech #HPVictus #Ryzen7Power #RTX4060Gaming #LaptopDealsLebanon #144HzDisplay #DDR5Speed #GamingLaptop #CreatorRig #Windows11Pro #TechD",
+       "title": "🎮 Level Up with the HP Victus 15-FB2694NW 🎮 - YouTube",
+       "url": "https://www.youtube.com/watch?v=XpbXWjy-TxQ"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit20",
+       "snippet": "Cheapest gaming laptop is a hp victus 15 rtx 3050 6vram, better than cheap msi and jst add 8gb ram if it has only 8.",
+       "title": "Laptop prices",
+       "url": "https://www.reddit.com/r/lebanon/comments/1y1qve8/laptop_prices/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit21",
+       "snippet": "So i live in lebanon and im trying to buy a laptop that is really good and my budget is 1100-->1400$. So please if you",
+       "title": "Hello, I need help in picking a laptop",
+       "url": "https://www.reddit.com/r/SuggestALaptop/comments/1u08oi0/hello_i_need_help_in_picking_a_laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit22",
+       "snippet": "\\-Rtx 4070(140 watts) full tdp \\-32gb rams ddr5 ... Price 1300",
+       "title": "Msi pulse rtx 4070 Core Ultra9 32gb ddr5 1300 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1viuyct/msi_pulse_rtx_4070_core_ultra9_32gb_ddr5_1300_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "simonian.store",
+       "ref_id": "turn3search23",
+       "snippet": "# MSI Katana 15 Gaming Laptop ... **Graphics:** RTX 4050 ... | RAM | 16 GB | ... Scan for the price, every version and",
+       "title": "MSI Katana 15 Gaming Laptop, Spec Sheet | SIMONIAN Store",
+       "url": "https://simonian.store/img/1795033829578-msi-katana-15-b13vek-spec-sheet-simonian-store.pdf#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.varsai.ae",
+       "ref_id": "turn3search24",
+       "snippet": "# ASUS ROG Strix G16 G614J Intel Core i7-14650HX 16GB DDR5 1TB Gen4 SSD RTX 4060 FHD+ 165Hz Win11 Gaming Laptop ... ASUS ROG Strix",
+       "title": "Varsai Product",
+       "url": "https://www.varsai.ae/prdmdf?productid=10911&tkon=VElMSUxJXzEwOTEx#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com",
+       "ref_id": "turn3search25",
+       "snippet": "**MSI Gaming RAIDER GE68HX 13VG-093UK laptop Intel® Core™ i9 i9-13980HX 40.6 cm (16\") UHD+ 32 GB DDR5-SDRAM 1 TB SSD NVIDIA GeForce RTX 4070 Wi-Fi",
+       "title": "MSI MSI Gaming RAIDER GE68HX 13VG-093UK laptop Intel® Core™ i9 i9-13980HX 40.6 cm (16\") UHD+ 32 GB DDR5-SDRAM 1 TB SSD NVIDIA GeForce RTX 4070 Wi-Fi 6E (802.11ax) Windows 11 Home Black",
+       "url": "https://8ad48833d1ade579b77fe49652b73f00.r2.cloudflarestorage.com/qxlstore-manuals/manuals/m/msi-gaming-raider-ge68hx-13vg-093uk-laptop-intel-raider-ge68hx-13vg-093uk-datasheet.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=563a487b4bba244c5956338a5de5fcde%2F20261106%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261106T045702Z&X-Amz-Expires=3600&X-Amz-Signature=93df4d763d969d913ffb0dc0d34175393ec5001e670d19004647fc44c2d998a4&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B+filename%3D%22msi-gaming-raider-ge68hx-13vg-093uk-laptop-intel-raider-ge68hx-13vg-093uk-datasheet.pdf%22#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit26",
+       "snippet": "Asus Rog Zephyrus G14 G402x Rtx 4060 Ryzen 9 7940HS 32gb ddr5 2tb nvme ... Price: 1040(upgrading 32 rams and 2tb nvme for any laptop",
+       "title": "Asus rog Zyphyrus G14 Rtx 4060 Ryzen 9 7th 32gb rams ddr5 2tb nvme 1040 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1tgp1nj/asus_rog_zyphyrus_g14_rtx_4060_ryzen_9_7th_32gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit27",
+       "snippet": "Gaming Laptop Rtx 4070 Acer Nitro 330 watts laptop in new condition ... Laptop condition is 10/10, price new for any similar performance laptop is",
+       "title": "Rtx 4070 gaming laptop Acer Nitro 1020 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1u23i96/rtx_4070_gaming_laptop_acer_nitro_1020_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn3search28",
+       "snippet": "Intel i9-13950HX GeForce RTX 4060 32GB ... Lenovo Legion 7i Gaming Laptop",
+       "title": "Dec 26, 2024 - Jan 2, 2025",
+       "url": "https://www.canadacomputers.com/marketing/ccflyer/241226_pdf/cc-flyer-12-26-en.pdf?srsltid=AfmBOore6QQ8C9ciH7tXvfU1zZlJj5pqDy8FA2PeYenlFkuGpkVGiGGm#page=6"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit29",
+       "snippet": "Lenovo LOQ 15ARP9 15.6\" FHD Gaming Laptop - AMD Ryzen 7-7435HS - RAM 16GB - SSD 512GB - GeForce RTX 4060 ... I'm located in",
+       "title": "What should I buy?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1jr7hz1"
+      },
+      {
+       "type": "text_result",
+       "domain": "usj.edu.lb",
+       "ref_id": "turn3search30",
+       "snippet": "512 GB NVME RTX 4050 6GB 16” 120HZ INDIE BLACK original price:1050$ - discounted price: 1000$ 2- ASUS TUF FA607N Gaming AMD Ryzen 7 7445HS",
+       "title": "Carte Privilege",
+       "url": "https://usj.edu.lb/carte-privilege/liste-2024.pdf#page=78"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit31",
+       "snippet": "16ARX8 Ryzen 7 Rtx 4070 300 watts full tdp(desktop like performance) New open box ... \\-Perfect temps under stress test depsite being a high tdp",
+       "title": "Lenovo legion pro Rtx 4070 300 watts full tdp laptop 16 inch 1300 usd new open box",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ux3ujy/lenovo_legion_pro_rtx_4070_300_watts_full_tdp/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn3search32",
+       "snippet": "| LPEN03761 | Lenovo Legion Slim 5 Gaming Laptop 16\" | 165Hz, AMD Ryzen 7 8845HS, GeForce RTX 4060; 32GB, 1TB SSD, Windows 11 Home",
+       "title": "Digital Flyer-2025-03.21-03.27-EN",
+       "url": "https://www.canadacomputers.com/marketing/ccflyer/250321_pdf/cc-flyer-03-21-en.pdf#page=3"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit33",
+       "snippet": "I wanted to go portable, so I sold my gaming pc and was on the hunt for a mid-range gaming laptop that is good and",
+       "title": "Shipping laptops from the US",
+       "url": "https://www.reddit.com/r/lebanon/comments/19cq9hq"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit34",
+       "snippet": "Country: Lebanon ... \\- RAM: 32GB ... \\- RTX 5060 8GB (115W) ... There's also an Acer laptop with the same price range and it's",
+       "title": "[HELP] Choosing a Gaming Laptop – $2,000 Budget (Lebanon): Legion vs Legion Pro vs RTX 5070 Ti",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1y3tm7v/help_choosing_a_gaming_laptop_2000_budget_lebanon/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn3reddit35",
+       "snippet": "For context I live in Lebanon and we don't get many deals here. ... ASUS ROG STRIX G16 G614JV-AS73 CORE I7-13650HX 16GB DDR5 512GB NVME",
+       "title": "Is 1500 USD for the Asus strix G16 a good deal?",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/160u05c"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.pcgamer.com",
+       "ref_id": "turn3news40",
+       "snippet": "CPU: Intel Core i7 13th Gen | GPU: Up to Nvidia GeForce RTX 4060 | RAM: Up to 32 GB DDR5-4800 | Screen: 16-inch IPS",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/bNdPQYTtAtVvhR5fomr56o-1280-80.jpg",
+       "title": "Best gaming laptop in 2025: I've tested a ton of notebooks this generation and these are the best in every category",
+       "url": "https://www.pcgamer.com/hardware/gaming-laptops/best-gaming-laptop/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn3news41",
+       "snippet": "For its budget price point, the Asus TUF A15 certainly gives the effect of a more premium gaming laptop. ... A $1,499.99 MSRP nets you",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/prZpkSHV1RoXPi3qgbJkWT7JKE3rgEFPpiQjGS_A3hpvdzk7Z4vj2ix-zPS16inIVPia2MGZA2zWW3FTfWBjW6AO146vgzaTXBgn-UczcM2rsDv6Kqqh5H-I8hB5jwmd",
+       "title": "The best Asus gaming laptops 2026",
+       "url": "https://www.gamesradar.com/the-best-asus-gaming-laptops/"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view0",
+       "snippet": "Total lines: 183",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/rOb3wtCCretKE1hiX4HopWt3wAgoH4jR3ka91EODWqoy-jzUGT31bCziAwq8bStRo-mIL-7C6TpUJuRJpqaQEYTSO28Emb9DpxcYxw_kAE1ZHUbu9NVM3OMWVS6cBBHTx8FA8QYcv7F-hUIMdxsbLg",
+       "title": "MSI Katana 17 RTX 4070, i7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/775c8f29-fb3f-43f0-94d1-fcb057a5b368"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn4view1",
+       "snippet": "Total lines: 237",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/q2b9-eWFcXzbCnZc96ww5EIYgT1sO_ypSp0vUC3N0-zHtm90CM8KC3gko52eKAYC-8invy-rcUVwL3X4ZTYcbJxlB2wCkQWL90oDqIEi0ZZYpKtAjA_fmXSlSjPmukrFrkrlMbmvZxnu1bDVMCcXLadD1ogL1g30Xojl7HnwRStzfnaVuZ4KaoCu9yKzcXFbemBwdPN3oFAoZ_2iNWmBRPnnh6Bwl_ZEYMP8IZe842E",
+       "title": "HP OMEN 17 RTX 4070, Ryzen 7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/48f21a97-e8f7-4c5f-8c45-38daf6bbe52c"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "mojitech.net",
+       "ref_id": "turn5view0",
+       "snippet": "Total lines: 288",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/B61M3kPMyMJfuKGBN_7IRn8qPw94YFVmhnhtXNvas0k9CfjDXrY9jY1thpWoE9mbPXpfwwBKQ-5ZAryK-X6I-niLz7Hn4Al_oUX3Hkz6Fdc0eKnWlFT5v_4hK0tN3xz-viemHDXuFAEkMXV5SAEW1w",
+       "title": "MSI Katana 17 | Core i7-13620H - RTX 4070 - 32GB - 1TB - 17.3\" - Mojitech",
+       "url": "https://mojitech.net/shop/brands/msi-brands/msi-katana-17-9s7-17l541-1436/"
+      },
+      {
+       "type": "text_result",
+       "domain": "mediatechlb.com",
+       "ref_id": "turn5view1",
+       "snippet": "Total lines: 369",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/gQpu_rgeZ9X7f5TlDfd2xwMoKKptxYpKhLk2VA0yLz99VUg50LSuX52lp-Hb-17f2WEEosY449yiRtO9GZ0CKE7DGhWWCtkUSyUfrTjnIA7iK1RszKC3leTeT2jojv0oRnRKk7blRl_FOvJ8MpgcM2-0BmJgsUQfLB0L5LJddZZKmEShUG-k6Q_9t5Rwfhtrw3CFjr_f5avbOQGoQVfgV_ZBIMUz54NeuHmX3iHToHk",
+       "title": "HP OMEN 17 RTX 4070 GAMING LAPTOPS in lebanon",
+       "url": "https://mediatechlb.com/product/hp-omen-17-b6xb6u8r/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll look for a Lebanese listing that meets the GPU, memory and price requirements, then compare the practical trade-offs for Resolve."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:08:34.810Z",
+     "received": "2026-12-05T16:09:05.460Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Not MSI, my cousin's had hinge problems. Of the rest, which is the cheapest?",
+   "reply": "The cheapest non-MSI option I found that appears available is the **[HP Omen 17 at TechZone for $1,450](https://techzone.com.lb/product/hp-omen-laptop17-cm2005cl-core-i713700hx-32gb-ram-1t-ssd-17-3fhd-rtx4070-8/)**. It has an i7-13700HX, **RTX 4070 with 8 GB VRAM, 32 GB RAM and a 1 TB SSD**. TechZone calls it **factory certified** and lists a **one-year warranty**.\n\nThere are cheaper listings, but they aren’t currently reliable buying options: the [$1,240 Omen 16 with RTX 4060](https://techzone.com.lb/product/hp-omen-laptop-16-ae0073-gaming-intel-core-i7-14650hx-32gb-ram-1tb-ssd-16-1fhd144hz-rtx-4060-8gb-win11/) is out of stock, and the [$1,299 Ryzen Omen 17](https://mediatechlb.com/product/hp-omen-17-b6xb6u8r/) is marked sold on the retailer’s page.\n\nBefore buying the $1,450 Omen, confirm it’s still available, whether tax is included, and what **factory certified** and the warranty cover. Its large 17.3-inch screen is useful for editing, though I’d check its color quality before relying on it for final wedding grades.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:09:05.530Z",
+   "replied_at": "2026-12-05T16:09:34.125Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "Lebanon laptop \"32GB\" \"RTX 4070\" \"1TB\" price laptop in stock ...",
+     "action": {
+      "type": "search",
+      "queries": [
+       "Lebanon laptop \"32GB\" \"RTX 4070\" \"1TB\" price laptop in stock",
+       "site:mojitech.net \"32GB\" \"RTX 4060\" laptop",
+       "site:mediatechlb.com \"32GB\" \"RTX 4070\" laptop gaming",
+       "Lebanon laptop \"RTX 4060\" \"32GB\" 1199 1299"
+      ]
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "www.techradar.com",
+       "ref_id": "turn6news12",
+       "snippet": "Gaming PC: was $1199 now $989 The MXZ desktop is listed at $1,034 on Newegg, but there's an additional $45 discount available with promo code",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/DljIru3m7pomFFs_5iRX6gITqhim7ntT0YY_-Iq8Mxle9kOMy_MAGe_Vv89GgBKG0USn1JTWblbm0k1m_Si420K-14eItqzF7Ia_hbtj1KBXuZe8UgrkkqjjpiJmxHPB",
+       "title": "Turbocharge your creative work for under $1,000 with this RTX 4060 PC that's on offer at Newegg",
+       "url": "https://www.techradar.com/pro/turbocharge-your-creative-work-for-under-usd1-000-with-this-rtx-4060-pc-thats-on-offer-at-newegg"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search0",
+       "snippet": "Image: HP OMEN 17 AMD Ryzen 7 8845HS 1TB SSD 32GB 17.3 Inch Nvidia GeForce RTX 4070 8GB W11H Black 1 Year Warranty ... As",
+       "title": "HP OMEN 17 RTX 4070, Ryzen 7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/48f21a97-e8f7-4c5f-8c45-38daf6bbe52c"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search1",
+       "snippet": "Image: HP OMEN Laptop17-CM2005CL Core i713700HX, 32GB RAM, 1T SSD, 17.3FHD, RTX4070 8 ... View this laptop on TechZone Lebanon → ... Hp Omen 17-Cm2005Cl,",
+       "title": "HP OMEN Laptop17-CM2005CL Core i713700HX, 32GB RAM, 1T SSD, 17.3FHD, RTX4070 8 | Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0f1d0555-80d6-465b-986b-fbb8fe4c3fb1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search2",
+       "snippet": "Mojitech Cheapest Core i9 · RTX 4070 · 32GB RAM · 1TB SSD | $2,045 | In stock checked today | Visit shop →details ...",
+       "title": "ASUS ROG G814JIR RTX 4070, i9, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/asus-rog-g814jir-32gb-1tb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search3",
+       "snippet": "Image: HP OMEN 14T-FB000, Intel Core Ultra 9-185H, 1TB SSD, 32GB DDR5, 14.0 Inch, 2880x1800, Nvidia GeForce RTX 4070 8GB, W11H, White ... * Image",
+       "title": "HP OMEN 14T RTX 4070, Ultra 9, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0d506fbf-7ba0-4cbf-8e94-9da1102331db"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search4",
+       "snippet": "* Image GCS Computers Pro Cheapest viewing In stock Lowest price$1,239 Go to shop → ... HP OMEN Laptop17-CM2005CL Core i713700HX, 32GB RAM, 1T SSD,",
+       "title": "HP OMEN 17 RTX 4070, Ryzen 7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/57c0a3dd-f367-4377-a77b-d037c27a8ac6"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search5",
+       "snippet": "Image: MSI Katana 17 | Core i7-13620H – RTX 4070 – 32GB – 1TB NVMe – 17.3″ | Tax Included ... MSI (B13VFK-803CA) Katana 17",
+       "title": "MSI Katana 17 RTX 4070, i7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/775c8f29-fb3f-43f0-94d1-fcb057a5b368"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search6",
+       "snippet": "In stock ... Brand: HP · Color: Shadow Black · Processor: Intel Core I7 13700HX · Storage: 1 TB SSD · RAM: 32 GB RAM",
+       "title": "HP OMEN Cm2005cl 32GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/de3acbcc-3f21-4000-9ad5-45643251a56e"
+      },
+      {
+       "type": "text_result",
+       "domain": "ayoubcomputers.com",
+       "ref_id": "turn6search7",
+       "snippet": "# Dell G16 16\" QHD Gaming Laptop - Intel Core i9-13900HX - RAM 32GB - SSD 1TB - NVIDIA RTX 4070 - Win 11 |",
+       "title": "Dell G16 16\" QHD Gaming Laptop - Intel Core i9-13900HX - RAM 32GB - SSD 1TB - NVIDIA RTX 4070 - Win 11 | G7630-9350GRY-PUS | AYOUB COMPUTERS | LEBANON",
+       "url": "https://ayoubcomputers.com/dell-g16-16-qhd-gaming-laptop-intel-core-i9-13900hx-ram-32gb-ssd-1tb-nvidia-rtx-4070-win-11-g7630-9350gry-pus/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.goldencell.net",
+       "ref_id": "turn6search8",
+       "snippet": "# Dell Alienware M16 R2 - 16\" - Core Ultra 9 185H - 32GB Ram - 1TB SSD - RTX 4070 8GB ... Dell Alienware",
+       "title": "Dell Alienware M16 R2 - 16\" - Core Ultra 9 185H - 32GB Ram - 1TB SS... | Golden Cell",
+       "url": "https://www.goldencell.net/en/products/dell-alienware-m16-r2-ins0169855-r0025132-sa-16-core-ultra-9-185h-32gb-ram-1tb-ssd-rtx-4070-8gb"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search9",
+       "snippet": "Image: Asus ROG Strix G18 | Core i9-14900HX – RTX4070 – 32GB – 1TB NVMe – 18″ | 3 Years Warranty ... ## The lowest",
+       "title": "ASUS ROG G18 RTX 4070, i9, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/581eddfa-1146-473a-8271-fd0afb1ddabe"
+      },
+      {
+       "type": "text_result",
+       "domain": "technodel.net",
+       "ref_id": "turn6search10",
+       "snippet": "# Acer Laptops in Lebanon ... OUT OF STOCK Acer Acer Predator Helios Neo 16 PHN16-72-99B2 Intel Core i9-14900HX | 32 GB DDR5 RAM, 1",
+       "title": "Acer Laptops in Lebanon – Page 2 | Technodel Lebanon",
+       "url": "https://technodel.net/shop/laptops/acer?page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn6search11",
+       "snippet": "Asus (FX507VV-CH76) TUF Gaming F15 15.6\" FHD,i7-13620H ,32Gb, 1Tb SSD, RTX4060 8Gb - Grey[RETURN_TO_LINE]- Processor: Intel i7-13620H up to 4.9GHz 24mBc 10 Cores 16 Threads[RETURN_TO_LINE]-",
+       "title": "ASUS TUF F15 RTX 4060, i7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a67657ec-30da-4dea-afde-bd304cf4f34f"
+      },
+      {
+       "type": "text_result",
+       "domain": "boulanger.scene7.com",
+       "ref_id": "turn6search13",
+       "snippet": "Razer Blade 14 (2023) Gaming Laptop: NVIDIA GeForce RTX 4070 GPU, AMD Ryzen 9 8945HS Processor, 14” QHD+ 240Hz, 1TB SSD, 32GB DDR5 5600MHz, CNC",
+       "title": "Razer Blade 14 (P10-NT/Win-11/QHD+ 240Hz/R9-8945HS/32GB DDR5/RTX 4070/1TB/PCIe Gen4",
+       "url": "https://boulanger.scene7.com/is/content/Boulanger/8887910014103_n_0#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit14",
+       "snippet": "16ARX8 Ryzen 7 Rtx 4070 300 watts full tdp(desktop like performance) New open box ... \\-1tb nvme ... \\-Battery capacity 100% laptop charged 3 times",
+       "title": "Lenovo legion pro Rtx 4070 300 watts full tdp laptop 16 inch 1300 usd new open box",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1ux3ujy/lenovo_legion_pro_rtx_4070_300_watts_full_tdp/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn6search15",
+       "snippet": "Gaming Laptop 16\" Intel i9-14900HX GeForce RTX 4060 ... RTX 4070 32GB 1TB SSD Windows 11",
+       "title": "Jan 24 - Jan 30, 2025",
+       "url": "https://www.canadacomputers.com/marketing/ccflyer/250124_pdf/cc-flyer-01-24-en.pdf?srsltid=AfmBOooyYzzbLVpAxYQK5kRWGezL3cifNqSjKexSYpUthvNCHcDqddnf#page=2"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.canadacomputers.com",
+       "ref_id": "turn6search16",
+       "snippet": "Lenovo Legion 7i Gaming Laptop 16\" 240Hz Intel i9-14900HX GeForce RTX 4070 32GB 1TB SSD Windows ... Intel i7-14650HX GeForce RTX 4060 16GB 1TB SSD",
+       "title": "Dec 13 - 19, 2024",
+       "url": "https://www.canadacomputers.com/marketing/ccflyer/241213_pdf/cc-flyer-12-13-en.pdf?srsltid=AfmBOop-9tlh3hLu8sPm-JA7e5cLb3NKOgbVDiKElK04KuD5hAGepPyZ#page=4"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit17",
+       "snippet": "\\-Rtx 4070(140 watts) full tdp \\-32gb rams ddr5 ... \\-1tb nvme(upgradable) ... Price 1300",
+       "title": "Msi pulse rtx 4070 Core Ultra9 32gb ddr5 1300 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1viuyct/msi_pulse_rtx_4070_core_ultra9_32gb_ddr5_1300_usd/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit18",
+       "snippet": "- Rtx 4070( 140 watts tdp Max performance) - 32gb rams - 1Tb nvme ... Laptop condition 10/10",
+       "title": "Asus tuf gaming f15 4070 i7 12700h , full tdp laptop 1000 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1omiz95"
+      },
+      {
+       "type": "text_result",
+       "domain": "dmcomputo.com",
+       "ref_id": "turn6search19",
+       "snippet": "QHD+ 240Hz W11 SKU: MS9147RD Precio: Antes $ 10,929.00 AHORA: $ 9,565.00 Stock: outofstock Categorias: Laptop, Zona Gamer Descripción de Producto: Marca MSI Modelo Raider",
+       "title": "Image not found or type unknown None | | | --- | -",
+       "url": "https://dmcomputo.com/?action=catelog_single&id=3504#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "tehnomax.me",
+       "ref_id": "turn6search20",
+       "snippet": "G16 7630 16 inch QHD+ 240Hz 300nits i9-13900HX 32GB 1TB SSD GeForce RTX 4070 8GB Win11Pro gaming laptop",
+       "title": "TEHNOMAX\n\n# DELL G16 7630\n\n**DELL**\n\nG16 7630 16 i",
+       "url": "https://tehnomax.me/index.php?format=pdf&mod=catalog&op=export_product_data&product_id=30356#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit21",
+       "snippet": "Asus Rog Zephyrus G14 G402x Rtx 4060 Ryzen 9 7940HS 32gb ddr5 2tb nvme ... Price: 1040(upgrading 32 rams and 2tb nvme for any laptop",
+       "title": "Asus rog Zyphyrus G14 Rtx 4060 Ryzen 9 7th 32gb rams ddr5 2tb nvme 1040 usd",
+       "url": "https://www.reddit.com/r/LebaneseMarketplace/comments/1tgp1nj/asus_rog_zyphyrus_g14_rtx_4060_ryzen_9_7th_32gb/"
+      },
+      {
+       "type": "text_result",
+       "domain": "dmcomputo.com",
+       "ref_id": "turn6search22",
+       "snippet": "QHD+ 240Hz W11 SKU: DE9178AW Precio: Antes $ 10,649.00 AHORA: $ 9,399.00 Stock: outofstock Categorias: Laptop, Zona Gamer Descripción de Producto: Marca Dell Modelo AW16R2-9517SLV-PUS",
+       "title": "Image not found or type unknown None | | | --- | -",
+       "url": "https://dmcomputo.com/?action=catelog_single&id=4211#page=1"
+      },
+      {
+       "type": "text_result",
+       "domain": "en.wikipedia.org",
+       "ref_id": "turn6search23",
+       "snippet": "| Up to 32 GB DDR5 4800 MHz | | | 15.6″ FHD (1920 x 1080) IPS, 300 nits, 165 Hz refresh rate with OverDrive,",
+       "title": "Lenovo Legion",
+       "url": "https://en.wikipedia.org/wiki/Lenovo_Legion"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube24",
+       "snippet": "# RTX 4060 FİYAT PERFORMANS OYUNCU LAPTOP - Monster Tulpar T5 ... 32GB (2x16GB) DDR4 3200MHz RAM",
+       "title": "RTX 4060 FİYAT PERFORMANS OYUNCU LAPTOP - Monster Tulpar T5 - YouTube",
+       "url": "https://www.youtube.com/watch?v=0pGWqhBvbGo"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit25",
+       "snippet": "1299$ Lenovo Legion 5 Gaming Laptop (15.6\" 2K 165Hz, AMD Ryzen 7 7735HS, GeForce RTX 4060 8GB, 32GB DDR5 RAM, 1TB SSD, (8 Core Beat",
+       "title": "Legion5",
+       "url": "https://www.reddit.com/r/pcmasterrace/comments/1aoh53m"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.reddit.com",
+       "ref_id": "turn6reddit26",
+       "snippet": "I nearly cried tears of joy when I bought my RTX 4070 laptop new in a shop for €1400 - only 1 month ago. ...",
+       "title": "Hurry! Must be a misprint.",
+       "url": "https://www.reddit.com/r/GamingLaptops/comments/1gk75zx"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.youtube.com",
+       "ref_id": "turn6youtube28",
+       "snippet": "RTX 4070 Gaming Laptop Comparison | Legion Pro | Legion Slim | Vide... ... If a product is out of stock or the price has",
+       "title": "Legion Pro vs. Slim? Buy Now! RTX 4070 Gaming Laptop Comparison | Legion Pro | Legion Slim | Vide... - YouTube",
+       "url": "https://www.youtube.com/watch?v=uYm0-Qekbuk"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn6news29",
+       "snippet": "A $1,499.99 MSRP nets you a turbo-charged AMD Ryzen AI 9 HX 370 processor, RTX 4060 GPU, 32GB RAM, and a 2TB SSD. ... The",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/kPMl3Y1pTNPSHQ2EQBucz_KSHFyf0ed5zsuZrBBY7RtflOk4REMjyaC4AvhL7aSMTsmdUKip7qrsGwLhklrm_ih_OLvohDtuDLVfAEKq03E5PuCEEgfqhgHAlfhwr2PF",
+       "title": "The best Asus gaming laptops 2026",
+       "url": "https://www.gamesradar.com/the-best-asus-gaming-laptops/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn6news30",
+       "snippet": "Specs: Intel Core Ultra 9 185H | RTX 4070 | 32GB RAM | 1TB SSD | 165Hz FHD+ display View Deal ... HP Omen Transcend",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/Jnou7PGUgZFcHLPE88LQHd-845-80.jpg",
+       "title": "Memorial Day gaming laptop deals 2025: the biggest offers available now",
+       "url": "https://www.gamesradar.com/memorial-day-gaming-laptop-deals/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomsguide.com",
+       "ref_id": "turn6news31",
+       "snippet": "Best Buy has dropped the price of this MSI Stealth 14 gaming laptop. ... Sporting an Intel Core Ultra 9 185H CPU, an Nvidia GeForce",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3EdRReTW0RclWglxepa3yEx34tBJ8RIuKovdeuKoHoo5T6F2O_NBVcENdlr_J-lfhxXVlTcBE-VkgjacjBp60_dxFjD2Tnn4qAm0ODE-a5JuWOhVcZuq19HQyA5gAEFx",
+       "title": "Best RTX 40 laptop deals in June 2026 - I found the best deals on RTX 40-series gaming laptops from across the web",
+       "url": "https://www.tomsguide.com/sales-events/best-rtx-40-laptop-deals"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.gamesradar.com",
+       "ref_id": "turn6news32",
+       "snippet": "CPU: AMD Ryzen 7 7735HS | AMD Ryzen 9 7940HS | GPU: Nvidia RTX 4050 | RTX 4060 | RTX 4070 | RAM: 16GB |",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/cfCfXBs51qqAQFu3YjTjX1E52RsG4BjjRPQ2-KHTVizbJkSYomhpA42OIzsCOwZpH-_MAD7OYcRS1u3lO2FerH56UfxTLeHBIZSEwqJ1L66K5jN7URvODgii-pZZqFY9",
+       "title": "The best gaming laptop 2025 - the latest and greatest benchmarked and compared",
+       "url": "https://www.gamesradar.com/best-gaming-laptops-compared/"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.tomshardware.com",
+       "ref_id": "turn6news33",
+       "snippet": "It comes with 32GB of LPDDR5x-7500 and a 1TB internal SSD for storage. ... For accelerated video beyond the realms of the iGPU, it relies",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/qBFfBTSn3JAcS8tan57T6U-845-80.png",
+       "title": "Pick up this MSI Creator A16 AI+ RTX 4060 laptop for just $1,499 at Amazon",
+       "url": "https://www.tomshardware.com/laptops/pick-up-this-msi-creator-a16-ai-rtx-4060-laptop-for-just-usd1-499-at-amazon"
+      },
+      {
+       "type": "text_result",
+       "domain": "www.laptopmag.com",
+       "ref_id": "turn6news36",
+       "snippet": "It packs an RTX 4070 GPU and an AMD Ryzen 7 CPU, yet somehow manages to come in at an incredibly affordable price. ... ✔️",
+       "thumbnail_url": "https://cdn.mos.cms.futurecdn.net/BK86Yw8GnHbEGmUFeFj3k-845-80.jpg",
+       "title": "I found the 6 best gaming laptops under $1,500 - this is budget gaming done right",
+       "url": "https://www.laptopmag.com/best-picks/best-gaming-laptops-under-1500"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view0",
+       "snippet": "Total lines: 207",
+       "title": "ASUS TUF F15 RTX 4060, i7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/a67657ec-30da-4dea-afde-bd304cf4f34f"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view1",
+       "snippet": "Total lines: 192",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/KoFtE8P0_jzaKkazbsSGiT0tAg1nPOfZuR_pJBsawvmO0Fa6KO7CdWyhMoQQELC3TTxZrWlv8Iuu8JgopIdO-OAaiR-DQ-hH-FUKxjF7-Xbuxub-Go8Mt9VofvIdODvHfGC51ASmunWCFl1rZiPObQ",
+       "title": "HP OMEN 17 RTX 4070, i7, 32GB/1TB Price in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/0f1d0555-80d6-465b-986b-fbb8fe4c3fb1"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn7view2",
+       "snippet": "Total lines: 216",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/yVXIsX82sSDDfnyY02CfdHB3EuzjQgYaGp_kKHs5WgSKOEydNLO0OLKDP-O4_zC3WDdNqwbvMLJPbeRG0zo0m0I3CbTI0NcX6XW_UlhTXT3n05RBuJs8ke1fFadh3igf9d6G3zpYt4kFH6-3nWj0CZesu8TT3Hna3dXrdJXqzNbRmuTcgvwdijRqn-6Q35AZIYgHdD86YRPIbwGxxY8xiWKWImeAO8_0h9mVS6AT_Ck",
+       "title": "Lenovo Legion 5i RTX 5060, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/laptop/lenovo-legion-5i-32gb-1tb"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn8view0",
+       "snippet": "Total lines: 328",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/JB66w-FrAZiyGpJitRorYcOwdn42pudE879hnw5zpxIR6O6f7uhDfWMd9BFLq9-nzNR4U4VUUJ_7GwXP8P_1IZcD700PDH0fm3v6e6yoprDJ4SZKaMkyiEH6olU-PSh2qFDkkIkhRilqBqUlCO3yLw",
+       "title": "HP OMEN Laptop17-CM2005CL Core i713700HX, 32GB RAM, 1T SSD, 17.3FHD, RTX4070 8 - Tech Zone",
+       "url": "https://techzone.com.lb/product/hp-omen-laptop17-cm2005cl-core-i713700hx-32gb-ram-1t-ssd-17-3fhd-rtx4070-8/"
+      },
+      {
+       "type": "text_result",
+       "domain": "lebtechlb.com",
+       "ref_id": "turn8view1",
+       "snippet": "Total lines: 179",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/NAf2rGriuGSI2lJTd2MXNX3xU3ZKKMXNicfbId3r5tjNSRBDVKBXzFQOAFtAzYixGXui6p4CAtUutCeH_UG7gzgr-6Fh9om2logtbYbTwOOuBGbcCl-olbHay1GmwPqyj2B_l-HD5MixaNOixoh7zw",
+       "title": "HP OMEN 17 RTX 4070, Ryzen 7, 32GB/1TB in Lebanon | LebTech",
+       "url": "https://lebtechlb.com/product/57c0a3dd-f367-4377-a77b-d037c27a8ac6"
+      }
+     ]
+    },
+    {
+     "type": "web_search",
+     "action": {
+      "type": "other"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn9view0",
+       "snippet": "Total lines: 344",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/3kOYLwLE7pIUpF8vAE9599wJYAicH2k_W-EqZg6pqBod_sfLVhtOjvFCqaGX1yyZ2T7sq1p3omZ3GAIAG4GqW37fbT3189nCMj5qAjl9JvxcNrskpYHha3ggH2XpRh98CBKgFdtx2TtntxB7AwiQSEYmLl1wZk_UMWZrycUD_3s",
+       "title": "HP OMEN Laptop 16-AE0073 GAMING, Intel Core i7-14650HX, 32GB RAM, 1TB SSD, 16.1\"FHD144Hz, RTX 4060 8GB, Win11 - Tech Zone",
+       "url": "https://techzone.com.lb/product/hp-omen-laptop-16-ae0073-gaming-intel-core-i7-14650hx-32gb-ram-1tb-ssd-16-1fhd144hz-rtx-4060-8gb-win11/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll check the other listings’ current prices and stock, since the lowest-priced HP listing was marked sold when I opened the shop page."
+    }
+   ],
+   "notes": [],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:09:05.530Z",
+     "received": "2026-12-05T16:09:34.125Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Mac or Windows, pick the one laptop you'd buy for my work, with the price and the link.",
+   "reply": "I’d buy the **[HP Omen 17 from TechZone for $1,450](https://techzone.com.lb/product/hp-omen-laptop17-cm2005cl-core-i713700hx-32gb-ram-1t-ssd-17-3fhd-rtx4070-8/)**.\n\nFor your 4K wedding work in DaVinci Resolve, its **32 GB RAM, RTX 4070 and 1 TB SSD** give you more room for complex timelines and footage within your budget. TechZone lists it as **factory certified with a one-year warranty**.\n\nIts main trade-off is portability: it’s a large 17-inch laptop. I’d also check the screen’s color accuracy before using it for final grading. Confirm stock, the warranty coverage and whether the price includes tax before paying.",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T16:09:34.214Z",
+   "replied_at": "2026-12-05T16:09:48.636Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "web_search",
+     "query": "https://techzone.com.lb/product/hp-omen-laptop17-cm2005cl-core-i713700hx-32gb-ram-1t-ssd-17-3fhd-rtx4070-8/",
+     "action": {
+      "type": "open_page",
+      "url": "https://techzone.com.lb/product/hp-omen-laptop17-cm2005cl-core-i713700hx-32gb-ram-1t-ssd-17-3fhd-rtx4070-8/"
+     },
+     "results": [
+      {
+       "type": "text_result",
+       "domain": "techzone.com.lb",
+       "ref_id": "turn10view0",
+       "snippet": "Total lines: 327",
+       "thumbnail_url": "https://images.openai.com/static-rsc-1/FfodqNRAGsXd7qL__WxJxxhF6yKFCuNXH82jIzzK0jrxlgNNgmR7SeDKJnNGr0cNyaNzD67INnUrRaTS4FLbIRxvGhBQWS-r6oexSIO-dsjLI6Repdcv0IzDI81EOt22A0ttzoGgxQ2JbFU1q9dmrw",
+       "title": "HP OMEN Laptop17-CM2005CL Core i713700HX, 32GB RAM, 1T SSD, 17.3FHD, RTX4070 8 - Tech Zone",
+       "url": "https://techzone.com.lb/product/hp-omen-laptop17-cm2005cl-core-i713700hx-32gb-ram-1t-ssd-17-3fhd-rtx4070-8/"
+      }
+     ]
+    },
+    {
+     "type": "progress_message",
+     "text": "I’ll make the choice based on your Resolve workload, budget and the listings we’ve checked."
+    }
+   ],
+   "notes": [
+    "no web search seen"
+   ],
+   "version": null,
+   "sends": [
+    {
+     "sent": "2026-12-05T16:09:34.214Z",
+     "received": "2026-12-05T16:09:48.636Z",
+     "status": "ok",
+     "model": "gpt-6.1-terra",
+     "effort": "high",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "codex",
+ "started": "2026-12-05T16:07:49.472Z",
+ "finished": "2026-12-05T16:09:48.668Z"
+}

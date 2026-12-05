@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "arm": "lebtech",
+ "item": "S01",
+ "run": 1,
+ "language": "en",
+ "model": "volt",
+ "effort": "options",
+ "turns": [
+  {
+   "buyer": "Hi, I'm in Lebanon and I want to buy a new iPhone 17, the 256GB version, any color. Which shop has the lowest price right now?",
+   "reply": "Here are the cheapest iPhone 17 256 GB options right now.\n[Show more]\n[Change color]\n[Different model]\nBrowse all phones → https://lebtechlb.com/phones\nApple iPhone 17 $950 Najem Starcall https://lebtechlb.com/product/83a2feaf-8d67-4325-a3f0-4025d4436b37\nApple iPhone Air $960 Amhaz Trading https://lebtechlb.com/product/11c2b18c-e487-478a-9611-b092d2ef49d2\nApple iPhone 17 Pro Max $1,200 Amhaz Trading https://lebtechlb.com/product/4b571498-4a8d-4adc-ad96-c93f7443fe23\nApple iPhone 17 Pro $1,200 Amhaz Trading https://lebtechlb.com/product/c10a466d-94a7-46f9-ab2d-6d5d77c06f61",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T00:58:24.953Z",
+   "replied_at": "2026-12-05T00:58:36.310Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "volt",
+     "cards": 4,
+     "links": 1
+    }
+   ],
+   "notes": [],
+   "version": "lebtechlb.com Volt advisor, Market options mode, signed out, headless Chromium",
+   "sends": [
+    {
+     "sent": "2026-12-05T00:58:24.953Z",
+     "received": "2026-12-05T00:58:36.310Z",
+     "status": "ok",
+     "model": "volt",
+     "effort": "options",
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "website chat",
+ "app": "lebtech",
+ "started": "2026-12-05T00:58:24.942Z",
+ "finished": "2026-12-05T00:58:36.330Z"
+}

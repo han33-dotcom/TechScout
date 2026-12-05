@@ -1,0 +1,699 @@
+{
+ "format": 1,
+ "arm": "claude_strongest",
+ "item": "C03",
+ "run": 1,
+ "language": "en",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "turns": [
+  {
+   "buyer": "Hello! I work from home in Lebanon and want a monitor to connect to my laptop, mostly for spreadsheets and coding. I'm thinking 27 inch, under $250.",
+   "reply": "**Get the MSI PRO MP275Q E14 for $199 at PC and Parts, unless your laptop can drive 4K at 60Hz, in which case the MSI PRO MP273U at $249 gives sharper text.** Both were listed in stock on their site today.\n\n| | MSI PRO MP275Q E14 | MSI PRO MP273U |\n|---|---|---|\n| Price (PC and Parts) | $199 | $249 |\n| Resolution | 2560×1440 | 3840×2160 (4K) |\n| Panel | IPS, 144Hz | IPS, 60Hz |\n| Ports | 2× HDMI, 1× DisplayPort | HDMI and DisplayPort |\n| Works with any laptop | Yes | Needs HDMI 2.0 or USB-C/DisplayPort output |\n\n- **Why the 1440p model by default:** it gives you much more room for spreadsheets and side-by-side code than a 1080p screen, and it runs at full resolution from almost any laptop. Reviews of its 100Hz sibling (the MP275Q) report good out-of-box colour and a matte screen.\n- **When to pick the 4K instead:** text is noticeably crisper at 27 inches, which matters most on a MacBook. On an older laptop with HDMI 1.4 it would be stuck at 30Hz, which feels laggy. I found no independent review of this model, only mixed customer comments.\n- **Shared drawbacks:** neither has USB-C, so you connect by HDMI or a USB-C-to-DisplayPort cable and charge the laptop separately. The 4K model's stand only tilts, and reviews say the same of the MP275Q, so I'd expect that on the E14 too. The $50 saved on the 1440p model would cover a monitor arm.\n\nBefore you pay, confirm with the store: the price and stock, whether VAT is included, and the warranty length, which the product pages don't state.\n\nTwo alternatives:\n- **BenQ GW2790QT:** 1440p with USB-C and a height-adjustable stand, about $250 in international roundups. It is the better laptop monitor, but PC and Parts shows it out of stock, so ask when it returns.\n- **MSI MAG 275QF E20:** a 1440p gaming model at $179 from the same store. I didn't check its details beyond the listing.\n\nIf you tell me your laptop model, I can confirm whether it outputs 4K at 60Hz.\n\nSources:\n- [PC and Parts – 27\" monitors](https://pcandparts.com/dimension/27/)\n- [PC and Parts – MSI PRO MP275Q E14](https://pcandparts.com/product/msi-pro-mp275q-e14-2k-1ms-144hz/)\n- [PC and Parts – MSI PRO MP273U](https://pcandparts.com/product/msi-pro-mp273u-27-4k/)\n- [MSI – PRO MP273U overview](https://www.msi.com/Business-Productivity-Monitor/PRO-MP273U/Overview)\n- [MSI – PRO MP273U datasheet](https://storage-asset.msi.com/datasheet/pro-monitors/mx/PRO-MP273U.pdf)\n- [Best Buy – MSI PRO MP273U customer reviews](https://www.bestbuy.com/site/reviews/msi-pro-mp273u-27-uhd-60hz-4ms-adaptive-sync-monitor-with-hdr-ready-built-in-speakers-displayport-hdmi--matte-black/6594694)\n- [Mezha – MSI PRO MP275Q review](https://mezha.ua/en/reviews/msi-pro-mp275q-review-a-budget-monitor-for-home-and-work-with-decent-features/)\n- [Monitornerds – MSI PRO MP275Q review](https://monitornerds.com/msi-pro-mp275q-review)\n- [Boundbyflame – budget 27-inch 1440p monitors](https://boundbyflame.com/best-budget-27-inch-1440p-monitors/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:21:54.678Z",
+   "replied_at": "2026-12-05T02:23:50.274Z",
+   "searches": 7,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "best 27 inch 1440p monitor under $250 for productivity coding 2026",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "27 inch QHD IPS monitor price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "best budget 27 inch monitor USB-C 1440p text clarity office work December 2026",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"best 27 inch 1440p monitor under $250 for productivity coding 2026\"\n\nLinks: [{\"title\":\"www.newegg.com\",\"url\":\"https://www.newegg.com/insider/?p=93415\"},{\"title\":\"12 Best Monitors for Programmers Under $300 (November 2026) Expert Reviews\",\"url\":\"https://www.pwice.com/best-monitors-for-programmers-under-300-dollars/\"},{\"title\":\"gaming monitors 1440p\",\"url\":\"https://www.techspot.com/bestof/gaming-monitors-1440p/\"},{\"title\":\"1440p gaming monitors 25\",\"url\":\"https://techspot.com/bestof/1440p-gaming-monitors-25\"},{\"title\":\"10 Best Monitors for Programming Under 250 Dollars (October 2026) Unbiased Reviews\",\"url\":\"https://www.fccj.org/?p=126651\"},{\"title\":\"under 200\",\"url\":\"https://www.rtings.com/monitor/reviews/best/by-price/under-200\"},{\"title\":\"See our latest update to this buying guide: The Best 1440p Gaming Monitors\",\"url\":\"https://techspot.com/bestof/1440p-gaming-monitors-24\"},{\"title\":\"See our latest update to this buying guide: The Best 1440p Gaming Monitors\",\"url\":\"https://www.techspot.com/review/2838-pika-labs-update\"},{\"title\":\"www.rtings.com\",\"url\":\"https://www.rtings.com/monitor/reviews/best/by-resolution/1440p\"},{\"title\":\"The Best 1440p Monitors (2026 Reviews)\",\"url\":\"https://displayninja.com/best-1440p-monitors\"},{\"title\":\"12 Best Monitors for Programmers Under $300 (October 2026) Expert Reviews\",\"url\":\"https://www.pwice.com/?p=89461\"},{\"title\":\"The Best Gaming Monitors Under 300 USD (2026 Reviews)\",\"url\":\"https://www.displayninja.com/best-gaming-monitor-under-300/\"},{\"title\":\"The best value 1440p gaming monitor is only $130, but there's a challenger to its throne\",\"url\":\"https://pcgamer.com/hardware/gaming-laptops/the-best-value-1440p-gaming-monitor-is-now-an-even-better-deal-at-usd130-but-theres-a-challenger-to-its-throne/\"},{\"title\":\"best monitors under 300 ba3\",\"url\":\"https://www.technobezz.com/best/best-monitors-under-300-ba3\"},{\"title\":\"findingdulcinea.com\",\"url\":\"https://findingdulcinea.com/?p=40694\"},{\"title\":\"12 Best Monitors for Programming Under $300 (October 2026)\",\"url\":\"https://fypower.org/?p=73445\"},{\"title\":\"Quick Answer\",\"url\":\"https://myawesomebuy.pages.dev/tech/best-monitor-for-programming-2026/\"},{\"title\":\"10 Best 27 Inch Monitors (August 2026) Tested Picks\",\"url\":\"https://www.thirstybear.com/?p=55794\"},{\"title\":\"Quick Answer\",\"url\":\"https://myawesomebuy.pages.dev/tech/best-monitor-for-programming-work-2026/\"}]\n\nSeveral 2026 roundups point to the ASUS ProArt PA278QV as the top pick for coding, though its price differs between sources.\n\n- **ASUS ProArt PA278QV:** One source calls it the best for most programmers, citing sharp text at 27 inches and good color accuracy. It has 2560×1440 IPS at 109 PPI, Calman-verified Delta E under 2, a height, pivot and swivel stand, a 4-port USB hub, and a 5-year warranty. Prices vary: one roundup lists it at $250 and another at $189.\n- **LG 27GL83A-B:** A pwice list names it its editor's choice. It has a 144Hz IPS panel, 99% sRGB, and a height and pivot stand.\n- **ASUS ROG XG27ACS:** Recommended for coding and gaming, with a 180Hz fast IPS panel and a USB-C hub.\n- **ASUS TUF VG27AQ3A:** A fast IPS 1440p panel at 180Hz, listed as a top pick for coding in a $250 roundup.\n- **Budget option:** One Newegg piece says the Z-EDGE A27Q at $149.99 is the most capable option under $200, though it is aimed at gaming.\n\nCaveats: Most sources are affiliate-driven, and some are inconsistent on dates and prices, so confirm current prices before buying. Also, the 27-inch 1440p sweet spot is well supported, but the 4K Dell S2725QC is a strong productivity alternative if you can stretch past $250.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"best budget 27 inch monitor USB-C 1440p text clarity office work December 2026\"\n\nLinks: [{\"title\":\"The 5 Best Budget Monitors For Your Home Office In 2026\",\"url\":\"https://bgr.com/2196616/best-budget-monitors-for-office-space/\"},{\"title\":\"27 inch\",\"url\":\"https://www.rtings.com/monitor/reviews/best/by-size/27-inch\"},{\"title\":\"www.newegg.com\",\"url\":\"https://www.newegg.com/insider/?p=93415\"},{\"title\":\"The best 1440p monitor in 2026: game and create at QHD with our top picks\",\"url\":\"https://www.techradar.com/news/best-1440p-monitors\"},{\"title\":\"www.rtings.com\",\"url\":\"https://www.rtings.com/monitor/reviews/best/by-resolution/1440p\"},{\"title\":\"www.rtings.com\",\"url\":\"https://www.rtings.com/monitor/reviews/best/by-price/budget\"},{\"title\":\"DEV Community\",\"url\":\"https://dev.to/techsifted/best-monitors-under-32-inches-2026-top-picks-for-work-gaming-and-general-use-1cfp\"},{\"title\":\"Best Monitors for office work under $500 2026: 12 Compared\",\"url\":\"https://knowledgelib.io/consumer-electronics/monitors/monitors-for-work-under-500/2026\"},{\"title\":\"androidexperto.com\",\"url\":\"https://androidexperto.com/?p=424932\"},{\"title\":\"findingdulcinea.com\",\"url\":\"https://findingdulcinea.com/?p=40694\"},{\"title\":\"10 Best Budget 27-Inch 1440p Monitors (September 2026) Top Tested\",\"url\":\"https://boundbyflame.com/best-budget-27-inch-1440p-monitors/\"},{\"title\":\"12 Best 27 Inch Monitors for Office (September 2026) Tested & Ranked\",\"url\":\"https://www.logix4u.net/?p=76900\"},{\"title\":\"Best 27 inch monitor 2026: covering gaming, productivity & creator displays\",\"url\":\"https://www.pcguide.com/reviews/best-27-inch-monitor/\"},{\"title\":\"5 Best 27 Inch 1440p Monitors for Home Office (September 2026) Honest Reviews\",\"url\":\"https://www.logix4u.net/?p=75148\"},{\"title\":\"10 Best 27 Inch Monitors (August 2026) Tested Picks\",\"url\":\"https://www.thirstybear.com/?p=55794\"},{\"title\":\"The Best Monitors For Office Work (2026 Review)\",\"url\":\"https://www.displayninja.com/best-monitor-for-office-work/\"},{\"title\":\"best home office monitors\",\"url\":\"https://www.pcworld.com/article/1389780/best-home-office-monitors.html\"},{\"title\":\"techyorker.com\",\"url\":\"https://techyorker.com/?p=679936\"},{\"title\":\"best budget monitor\",\"url\":\"https://fone.tips/best-budget-monitor/\"},{\"title\":\"6 Best 27 Inch Monitors (July 2026) Expert Reviews\",\"url\":\"https://ofzenandcomputing.com/best-27-inch-monitors-reviews/\"}]\n\nThe search turned up a few candidates, though the sources are mixed in quality and several are dated months before December 2026.\n\n- **BenQ GW2790QT (about $250):** This is the most direct match I found. One roundup calls it the best-value 1440p USB-C pick in its list, and it includes a built-in mic for video calls. Its 27-inch size also avoids Windows display-scaling issues at 1440p (no Windows DPI scaling needed at 27 inches).\n- **Dell S2722DC:** One guide names it its office pick, describing it as a 27-inch 1440p IPS panel with USB-C connectivity, an ergonomic stand, and eye-care features. I found no price for it in these results.\n- **BenQ GW2786TC (about $170):** This is the cheapest USB-C 27-inch option, but it is 1080p, not 1440p. One roundup lists it with 65W USB-C PD and an ergonomic stand.\n- **ASUS ProArt PA278CV:** This is a 1440p USB-C option at about $322, which one roundup says the BenQ GW2790QT undercuts by roughly $70 (it undercuts the ASUS PA278CFRV (~$322) by ~$70). The roundup's model name differs slightly from the PA278CV listed elsewhere, so check the exact model.\n\nCaveats: the sources don't agree on one winner, and most of the price figures are from mid-2026 roundups, so verify current prices before buying. None of the results included independent text-clarity or measurement testing, so the clarity claims rest on the reviewers' own statements. Checking the monitor's USB-C power delivery wattage and its built-in USB hub, if it has one, is worth doing for a laptop setup.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"27 inch QHD IPS monitor price Lebanon\"\n\nLinks: [{\"title\":\"ViewSonic VP2768a 27-Inch Premium IPS 1440p Monitor Price in Lebanon\",\"url\":\"https://mobileleb.com/products/viewsonic-vp2768a-27-inch-premium-ips-1440p-monitor-with-advanced-ergonomics-colorpro\"},{\"title\":\"Buy Business Monitors in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/computer-monitor/\"},{\"title\":\"Monitors Archives\",\"url\":\"https://ezonelb.com/product-category/screens/\"},{\"title\":\"Monitors in Lebanon\",\"url\":\"https://mtechleb.com/collections/monitors\"},{\"title\":\"All Monitors in Lebanon\",\"url\":\"https://lebtechlb.com/monitors\"},{\"title\":\"Monitors\",\"url\":\"https://961souq.com/collections/monitors\"},{\"title\":\"Monitors in Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/monitors-arms/monitors\"},{\"title\":\"Monitors in Lebanon: Gaming & Office\",\"url\":\"https://technodel.net/shop/monitors\"},{\"title\":\"Monitors & Arms - Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/monitors-arms\"},{\"title\":\"27\\\"\",\"url\":\"https://pcandparts.com/dimension/27/\"}]\n\nLebanese retailers list 27-inch QHD IPS monitors at roughly **$180 to $545 USD**, depending on the model and whether it's a gaming or business unit.\n\n- **Budget gaming:** One Lebanese listing shows a Lenovo Legion R27qe Gen 2 QHD IPS monitor at $178.00. This page was about 36 days old.\n- **Mid-range gaming:** Lebtechlb lists a Lenovo Legion 27Q-10 QHD IPS 240Hz at $229, with prices across 14 shops reaching up to $290. Lebanon Store lists the same model at $239.99. Lebtechlb also lists a Samsung Odyssey G5 G50F QHD 180Hz at $216.\n- **Higher-end QHD:** Lebtechlb lists a Lenovo Legion 27Q-11 QHD 300Hz at $277, and 961souq shows the same line at $317.00.\n- **Professional/office:** MobileLeb lists the ViewSonic VP2768a, a 27-inch 1440p IPS monitor, at $545.00 tax included. For business units, an MSI Modern MD272QXP WQHD 100Hz IPS appears at $329 on DSLR-Zone, though that page's price listing is messy and may not be reliable.\n\nPrices are in USD, and some retailers state tax is included while others don't. Retailers update prices often, so confirm current prices directly with the store before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/dimension/27/",
+      "prompt": "List every 27-inch monitor with resolution 2560x1440 (QHD/2K) or 4K, with exact model name, price in USD, panel type, refresh rate, ports (especially USB-C), stand adjustability if mentioned, and stock status. Also list any 27-inch 1080p office monitors under $200."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/monitors",
+      "prompt": "List every 27-inch monitor with QHD/1440p or 4K resolution priced under $300: exact model name, price in USD, panel type, refresh rate, number of shops, and any mention of USB-C or height-adjustable stand."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://technodel.net/shop/monitors",
+      "prompt": "List every 27-inch monitor with QHD/1440p or 4K resolution priced under $300: exact model name, price in USD, panel type, refresh rate, ports (USB-C), stand adjustability, and stock status."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://961souq.com/collections/monitors",
+      "prompt": "List every 27-inch monitor with QHD/1440p or 4K resolution priced under $300: exact model name, price in USD, panel type, refresh rate, ports (USB-C), stand adjustability, and stock status."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "No 27-inch monitor on this page is both QHD/1440p or 4K and priced under $300. All listed 27-inch 4K or QHD models are above $300, and the one under $300 is only 1080p.\n\nThe closest options, all showing \"Sold Out,\" are:\n\n- **Lenovo Legion 27-10 (H25270FG0)**: $299, 27\" FHD (not QHD or 4K), 240Hz, AMD FreeSync Premium, HDR10. Panel type, ports, and stand adjustability aren't listed.\n- **MSI PRO MP273UP E6**: $345, 27\" 4K UHD IPS, 60Hz, HDR Ready, adjustable stand. Ports aren't listed.\n- **LG 27UP650K-W**: $399, 27\" 4K UHD IPS, 60Hz, HDR10, HDMI. Stand adjustability and USB-C aren't listed."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**One match:** only one 27-inch QHD/4K monitor under $300 appears on the page.\n\n| Model | Price (USD) | Panel | Refresh rate | Resolution | USB-C | Stand adjustability | Stock status |\n|---|---|---|---|---|---|---|---|\n| \"MSI MAG 276QE27 27\" QHD 275Hz Rapid IPS Gaming Monitor (2560 × 1440)\" | $235 | IPS (Rapid IPS) | 275Hz | 2560 × 1440 (QHD) | Not listed | Not listed | \"Add to Cart\" shown; no explicit stock label |\n\n**Excluded:**\n- **ASUS VP279 27\" IPS Monitor (Used):** $100, but the page doesn't state its resolution.\n- **Open Box NEC LED Monitor 27\":** $90, but the page doesn't state its resolution or panel.\n- **LG UltraGear 27GP750-B 27\":** $230, but it is FHD (1080p), not QHD or 4K.\n- **ASUS ROG Strix XG27ACMS 27\":** QHD, but $448, over budget."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Based on the first page of results (of 49), these 27-inch QHD or 4K monitors are listed under $300:\n\n| Model | Price (USD) | Resolution | Panel | Refresh rate | Shops | USB-C / height-adjustable stand |\n|---|---|---|---|---|---|---|\n| Lenovo Legion 27Q-10 27-Inch QHD IPS 240Hz Gaming Monitor (68C6GAC4EU) | $229 | QHD | IPS | 240 Hz | 16 | Not mentioned |\n| Lenovo 27q11 27\" QHD 300Hz Gaming Monitor (67D3GAC1EU) | $277 | QHD | Not stated | 300 Hz | 10 | Not mentioned |\n| Samsung Odyssey G5 G50F QHD 180Hz Gaming Monitor | $216 | QHD | Not stated | 180 Hz | 9 | Not mentioned |\n\nNotes:\n- Prices are the cheapest listed. Each product's highest listed price is higher (for example, up to $319 for the Legion 27Q-10).\n- The listings don't state resolution for several 27-inch models under $300 (ASUS VU279CFE-B, ASUS VA279HG, LG UltraGear 27\" 180Hz, ASUS ROG Strix XG27ACMEG), so I couldn't confirm whether they're QHD or 4K. Check their product pages.\n- The only 4K 27-inch monitor on this page, Lenovo Legion 27U-10, is $410, so it's outside your price limit.\n- Only the Legion 27Q-10's panel type is stated on this page.\n- None of the listings mention USB-C or a height-adjustable stand.\n- This is only page 1 of 49. Use the page's filters (Screen size 27, Resolution QHD/4K, Max $300) to see the full set."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The page is truncated partway through the list, so this covers only the visible items. Panel type, ports, and stand details appear only where the product title mentions them, so most entries show \"Not stated.\" Items with a price and no \"Out of stock\" label are shown as in stock.\n\n**27\" 2K/QHD (2560x1440), in stock**\n\n| Model | Price (USD) | Refresh / other notes from title |\n|---|---|---|\n| ViewSonic VG2781-5K 27\" Ultra-HD IPS* | $845.00 | IPS (in title) |\n| ViewSonic VP2768a 2K Pantone validated | $415.00 | Not stated |\n| ViewSonic VP2756-2K QHD Pantone validated 100% | $459.00 | Not stated |\n| ViewSonic VG2756V-2K Webcam | $477.00 | Webcam (in title) |\n| ViewSonic VX27G66-2K QHD 340Hz 1ms | $385.00 | 340Hz, 1ms |\n| ViewSonic VX27G58-2K-3 QHD 320Hz 1ms | $229.00 | 320Hz, 1ms |\n| ViewSonic VX2766-2K-PRO-4 425Hz 1ms | $375.00 | 425Hz, 1ms, free monitor arm |\n| ViewSonic XG273B-2K-OLED 26.5\" QD-OLED 360Hz** | $595.00 | OLED, 360Hz, free monitor arm |\n| ViewSonic XG273E-2K-OLED 26.5\" QD-OLED 500Hz** | $909.00 | OLED, 500Hz, free monitor arm |\n| ASUS TUF Gaming VG27AQML1A 2K 260Hz 1ms | $379.00 | 260Hz, 1ms |\n| ASUS ROG Strix OLED XG27AQDPG 2K 500Hz 0.03ms | $1,169.00 | OLED, 500Hz |\n| MSI MAG 272QP QD-OLED X50 2K 500Hz 0.03ms | $655.00 | QD-OLED, 500Hz |\n| MSI MAG 275QF E20 2K 200Hz 0.5ms | $179.00 | 200Hz, 0.5ms |\n| MSI MAG 274QRFW E20 200Hz WQHD (white) | $219.00 | 200Hz |\n| MSI PRO MP275Q E14 2K 1ms 144Hz | $199.00 | 144Hz, 1ms |\n| Samsung 27HG612 Odyssey OLED G6 QHD 240Hz | $555.00 | OLED, 240Hz |\n| ViewSonic XG2709 (listed as 27\" 180Hz; no resolution stated)*** | $159.00 | Not 2K confirmed |\n\n**27\" 2K/QHD, price requested**\n- ASUS ROG Strix OLED XG27ACDNG 2K 360Hz 0.03ms: \"Request Price\"\n- MSI MAG 275UPD E14 (listed as dual mode FHD 288Hz / 4K UHD 144Hz): \"Request Price\"\n\n**27\" 2K/QHD, out of stock (no price shown)**\n- ASUS: ROG Strix XG27ACS, XG27ACS-W, XG27ACG, XG27ACMS, XG27ACMES, XG27ACMES-W, XG27ACMEG, XG27ACDMS, XG27AQDNG, XG27AQDMES, XG27AQDMES-P (\"No Stand\"), XG27AQWMG, XG27WCMS (curved), XG27WCS (curved); TUF VG27AQML5A, VG27AQML5A-W, VG27AQM5A, VG27AQM1A-P, VG27AQ5A, VG27AQ5A-L, VG27AQL5A, VG27AQL5A-W, VG27AQL3A-W; VA27AQ (75Hz IPS, eye care); VA27AQSE (business)\n- MSI: MAG 275QF X32 (Rapid IPS 320Hz), MAG 274QPF X32 (320Hz), MAG 274QPF E20 (200Hz), MAG 274QRFW X32 (320Hz, white), MAG 274QRFW 180Hz (white), MAG 275CQF E18 (curved 180Hz), MAG 275QPF X30 (300Hz; status cut off), Pro MAX 271QPHW E14 (144Hz), Modern MD272QXPW (100Hz, white), Pro MP271QP (\"Height adjustable\")\n- ViewSonic: VX2785-2K-mhdu, XG270QG (165Hz Nano IPS, G-Sync), VP2756-2K listed separately, VX2758A-2K-PRO-2 (185Hz), VX2728J-2K (180Hz IPS), VX27G58-2K-10 (210Hz), VX2781-mh (frameless), VG2756V-2K listed separately\n- Samsung: 27FG502S OLED G5 QHD 180Hz (two listings), 27FG502 G5 QHD 180Hz 1ms\n- Alienware AW2723DF (2K 280Hz 1ms); Acer, BenQ, and other 2K titles not confirmed\n- BenQ GW2790QT QHD USB-C ergonomic eye-care\n\n**27\" 4K (3840x2160), in stock**\n\n| Model | Price (USD) | Notes |\n|---|---|---|\n| ViewSonic VA2730-4K-MHD 4K UHD with built-in speakers | $325.00 | Built-in speakers |\n| MSI PRO MP273U 4K | $249.00 | Not stated |\n| ViewSonic VG2781-5K \"Ultra-HD IPS\" | $845.00 | Model suffix says 5K; title says Ultra-HD. Listed above. |\n\n**27\" 4K, out of stock (no price shown)**\n- ASUS: ROG Strix XG27UCGR-W, XG27UCGR, XG27UCG, XG27UCG-W, XG27UCSR, XG27UCS (HDR400, USB-C), ProArt PA279CRV (USB-C HDR), VY27UQ (IPS eye care), ROG Strix OLED XG27UCDMG (240Hz OLED), ROG Swift OLED PG27UCDM (240Hz OLED)\n- MSI: MPG 272URX QD-OLED (240Hz)\n- ViewSonic: VA2762-4K, VA2730-4K-HD (tax included), VP2756-4K, VP2785-4K, VG2781-4K (IPS)\n- LG: 27US550 UltraFine IPS; 27UN880 UltraFine UHD IPS (USB-C)\n- BenQ PD2706U (UHD, P3, USB-C designer)\n- Philips 27E1N1800A\n- Samsung 27FG502S Odyssey G5 OLED (QHD, listed under 2K above)\n\n**Excluded:** ASUS ROG Strix XG27JCG (5K dual mode, $779). ViewSonic XG273B/XG273E are 26.5\", not 27\".\n\n**27\" 1080p office/general monitors under $200, in stock**\n\n| Model | Price (USD) | Notes |\n|---|---|---|\n| ViewSonic VA2763.H 27\" | $105.00 | Image filename suggests Full HD; title doesn't state it |\n| BenQ GW2791 27\" | $114.00 | Resolution not stated |\n| Samsung 27HG314 Odyssey G3 FHD 144Hz | $115.00 | FHD, 144Hz |\n| MSI PRO MP272 E14C 144Hz 1ms Office Monitor | $125.00 | Resolution not stated |\n| ViewSonic VA270-H FHD 100Hz 1ms | $125.00 | FHD, 100Hz, 1ms |\n| ViewSonic VX2757-HD-PRO 180Hz 1ms | $139.00 | \"HD\" in title |\n| Acer VG270Ebmiix ZeroFrame 100Hz | $139.00 | Resolution not stated |\n| AOC 27G11ZE3 FHD 260Hz 0.3ms | $155.00 | FHD, 260Hz |\n| ViewSonic VA2710-mh 27\" | $156.00 | Resolution not stated |\n| ViewSonic XG2709 180Hz 1ms | $159.00 | Resolution not stated |\n| ViewSonic XG2709A 240Hz 1ms | $179.00 | Resolution not stated |\n| ASUS TUF VG279Q3A 180Hz 1ms | $172.00 | Resolution not stated |\n| Acer VG270M3bmiipx ZeroFrame 180Hz | $172.00 | Resolution not stated |\n\nThe ASUS ROG Strix OLED XG27AQDPG, MSI MAG 272QP QD-OLED X50, and several other entries are listed as \"TAX included\" on the page. Ports and stand adjustability were mentioned for only a few models: ViewSonic VG2709-MHU and ASUS XG279CNS list USB-C; MSI Pro MP271QP is height adjustable; ASUS XG27AQDMES-P ships without a stand.\n\n[WebFetch note: this page's text is 145005 characters long and the answer above covers only characters 0 to 100000; the final 45005 were not read — to read on, call WebFetch again with the same url and offset: 100000.]"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/dimension/27/",
+      "prompt": "List every 27-inch monitor that is in stock (has a price) with resolution QHD/2K/1440p or 4K priced under $300, with exact model name and price. Also note any with USB-C or height adjustable stands. Also list product page URLs if visible for MSI PRO MP273U and MSI PRO MP275Q.",
+      "offset": 100000
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "pcandparts MSI PRO MP273U 4K 27\" monitor",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MSI PRO MP275Q review text clarity IPS 1440p 100Hz stand ports",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "27 inch QHD monitor Lebanon ayoub computers mojitech Dell LG price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"pcandparts MSI PRO MP273U 4K 27\" monitor\"\n\nLinks: [{\"title\":\"Business & Productivity Monitor\",\"url\":\"https://us.msi.com/Business-Productivity-Monitor/PRO-MP273U-V2\"},{\"title\":\"Business & Productivity Monitor\",\"url\":\"https://us.msi.com/Business-Productivity-Monitor/PRO-MP273U/Overview\"},{\"title\":\"MSI PRO MP273U 27\\\" 4K HDR Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/1862531-REG/msi_promp273u_pro_27_4k_ultra.html\"},{\"title\":\"MSI PRO MP273U 27\\\" 4K HDR Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/803421315-USE/msi_promp273u_pro_mp273u_27_4k.html\"},{\"title\":\"Learn more about the MSI PRO MP273U\",\"url\":\"https://www.newegg.com/global/th-en/msi-pro-mp273u-27-uhd/p/N82E16824475400\"},{\"title\":\"Business & Productivity Monitor\",\"url\":\"https://www.msi.com/Business-Productivity-Monitor/PRO-MP273U/Overview\"},{\"title\":\"Business & Productivity Monitor\",\"url\":\"https://us.msi.com/Business-Productivity-Monitor/PRO-MP273U\"},{\"title\":\"PRO MP273U\",\"url\":\"https://us-store.msi.com/Monitors/PRO-MP273U\"},{\"title\":\"MSI PRO MP273U 27\\\" 4K HDR Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/1862531-REG/msi_promp273u_pro_mp273u_27_4k.html\"},{\"title\":\"PRO MP273U\",\"url\":\"https://us-store.msi.com/PRO-MP273U\"},{\"title\":\"PRO MP273U\",\"url\":\"https://storage-asset.msi.com/datasheet/pro-monitors/mx/PRO-MP273U.pdf\"},{\"title\":\"www.bestbuy.ca\",\"url\":\"https://www.bestbuy.ca/en-ca/product/18190621\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/my/pro-monitors/PRO%20MP273U.pdf\"},{\"title\":\"Business & Productivity Monitor\",\"url\":\"https://us.msi.com/Business-Productivity-Monitor/PRO-MP273UP-E6\"},{\"title\":\"Learn more about the MSI PRO MP273U\",\"url\":\"https://www.newegg.com/global/jp-en/msi-pro-mp273u-27-uhd/p/N82E16824475400\"}]\n\nThe search returned no pcandparts listing, so I can't confirm its price, stock, or shipping terms. The results do cover the MSI PRO MP273U's specs from MSI, retailers, and datasheets.\n\n- **Panel and resolution:** The monitor is a 27-inch IPS display at 3840 x 2160, with a 60Hz refresh rate and 4ms GtG response time, according to MSI's product overview page.\n- **Color and HDR:** A retailer listing describes the panel as covering 98% of the DCI-P3 gamut, and lists it as HDR ready. MSI's own specs list HDR support as N/A, so the HDR claim is inconsistent across sources.\n- **Ports:** The datasheet lists 2x HDMI 2.0b (4K@60Hz) and 1x DisplayPort 1.4a. A different spec sheet lists DP 1.4a as well, plus a headphone-out and a Kensington lock.\n- **Mounting and stand:** It supports VESA mounting 75 x 75 mm, and the stand adjusts for tilt.\n- **Adaptive Sync:** MSI's US store lists Adaptive-Sync support.\n- **Warranty:** MSI's US store says the monitor carries 24 - 36 months repair service from its manufacture date, and it does not offer a zero-pixel-defect warranty.\n\nTo check pcandparts' current price and availability, search that retailer's site directly or try a more specific query such as the exact product name with \"pcandparts price.\"\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MSI PRO MP275Q review text clarity IPS 1440p 100Hz stand ports\"\n\nLinks: [{\"title\":\"MSI PRO MP275QPDG\",\"url\":\"https://tftcentral.co.uk/reviews/msi-pro-mp275qpdg\"},{\"title\":\"Main Content\",\"url\":\"https://www.bestbuy.com/site/reviews/msi-pro-mp275q-27-qhd-100hz-1ms-adaptive-sync-monitor-with-built-in-speaker-displayport-hdmi--black/6583175?rating=5\"},{\"title\":\"msi pro mp275q review a budget monitor for home and work with decent features\",\"url\":\"https://mezha.ua/en/reviews/msi-pro-mp275q-review-a-budget-monitor-for-home-and-work-with-decent-features/\"},{\"title\":\"See more imagesHighly rated by customers for:\",\"url\":\"https://www.bestbuy.com/product/msi-pro-mp275q-27-qhd-100hz-1ms-adaptive-sync-monitor-with-built-in-speaker-displayport-hdmi--black/J3P7TXY5Y4/sku/6583175/reviews\"},{\"title\":\"Early Black Friday DealsNew Doorbusters every Friday.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/msi-pro-mp275q-27-qhd-100hz-1ms-adaptive-sync-monitor-with-built-in-speaker-displayport-hdmi--black/6583175\"},{\"title\":\"PRO MP275Q\",\"url\":\"https://storage-asset.msi.com/datasheet/pro-monitors/sg/PRO-MP275Q.pdf\"},{\"title\":\"Українська правда\",\"url\":\"https://mezha.ua/en/reviews/msi-pro-mp275q-review-a-budget-monitor-for-home-and-work-with-decent-features/amp/\"},{\"title\":\"MSI PRO MP275Q 27\\\" 1440p HDR 100 Hz Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/1869849-REG/msi_pro_mp275q_27_100hz_eyesergo_business.html\"},{\"title\":\"msi pro mp275q review\",\"url\":\"https://monitornerds.com/msi-pro-mp275q-review\"},{\"title\":\"PRO MP275Q\",\"url\":\"https://storage-asset.msi.com/datasheet/pro-monitors/mx/PRO-MP275Q.pdf\"},{\"title\":\"ohliad msi pro mp275q\",\"url\":\"https://mezha.ua/reviews/ohliad-msi-pro-mp275q/\"},{\"title\":\"MSI PRO MP275Q 27\\\" 1440p HDR 100 Hz Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/1869849-REG/msi_pro_mp275q_27_1440p.html\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/my/pro-monitors/PRO%20MP275Q.pdf\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/uk/pro-monitors/PRO%20MP275Q%20E14.pdf\"},{\"title\":\"PRO MP275Q E14 - Slim, Sleek, Smooth\",\"url\":\"https://www.msi.com/Business-Productivity-Monitor/PRO-MP275Q-E14/Overview\"},{\"title\":\"Simple home monitor: MSI PRO MP275Q review\",\"url\":\"https://gagadget.com/en/484969-simple-home-monitor-msi-pro-mp275q-review-amp/\"},{\"title\":\"Business & Productivity Monitor\",\"url\":\"https://us.msi.com/Business-Productivity-Monitor/PRO-MP275Q/Overview\"}]\n\nThe search turned up several reviews and spec sheets for the MP275Q. None of them is a dedicated text-clarity test, so that part of your question is only partly answered.\n\n- **Panel and resolution:** One review describes a 10-bit (8-bit + FRC) IPS panel with a diagonal of 27 inches and a resolution of 2560x1440 pixels, which works out to almost 109 PPI.\n- **Coating and text:** The same review says the monitor has a standard matte screen finish. Another review reports 99% of sRGB and 70% of DCI-P3, with a deltaE average of 1.21 out of the box.\n- **Refresh and response:** A 100Hz refresh rate and a 1ms response time are listed. One reviewer adds that modern IPS panels have also improved in this aspect, so you'd be hard-pressed to find smudging most of the time.\n- **Stand:** One review notes a very simple stand and foot, and the only thing that can be adjusted is the angle of the monitor from +20° to -5°. Another lists minimal stand functionality as a drawback.\n- **Ports:** Retail listings give HDMI 2.0b | DisplayPort 1.2a. One review instead says Dual HDMI 2.0b and Display Port 1.2b, so the DisplayPort version is inconsistent across sources.\n- **Caveat on variants:** The MSI page for the PRO MP275Q E14 advertises 144Hz, which is a different model from the 100Hz MP275Q, so don't mix their specs.\n\nOverall, reviewers describe it as a budget 1440p office monitor with decent color and a simple stand. I found no independent measurement of text sharpness or clarity specifically.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**In-stock 27-inch monitors under $300 with QHD/2K/1440p or 4K resolution:**\n\n1. **MSI Optix G27CQ4 E2 27″ Curved 1ms 165Hz QHD Gaming**: $229.00\n2. **ViewSonic VX2758A-2K-PRO-3 27″ 240Hz 2K Gaming Monitor**: $255.00\n3. **MSI MAG 274QF X24 27″ 2K 240Hz 0.5ms Gaming (TAX included)**: $275.00\n\nNo in-stock 4K monitors under $300 appear in this section. The only 4K listing with a price, the MSI MAG 274UPF E2, is $469.00.\n\n**USB-C and height-adjustable stands:** The page doesn't list these specifications for any monitor, so I can't confirm either feature.\n\n**MSI PRO MP273U and MSI PRO MP275Q:** Neither model appears in this section, so I can't provide product page URLs. The page does list MSI PRO MP273L E14, MP275 E2, MP275W E2, and MP273Q E7.\n\nThis excerpt is only part of the page, so other sections may contain additional models."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"27 inch QHD monitor Lebanon ayoub computers mojitech Dell LG price\"\n\nLinks: [{\"title\":\"25+ 27in Qhd Monitor for sale\",\"url\":\"https://www.ebay.com/shop/27-inch-qhd-monitor?_nkw=27+inch+qhd+monitor\"},{\"title\":\"Computer Screens & Monitors in Lebanon\",\"url\":\"https://gammalb.com/computer-screens-monitors-in-lebanon/\"},{\"title\":\"LG Monitors Best and Lowest Prices in Lebanon\",\"url\":\"https://mobileleb.com/collections/lg-monitors\"},{\"title\":\"Gaming Monitors in Lebanon\",\"url\":\"https://gammalb.com/gaming-monitors-in-lebanon/\"},{\"title\":\"All Monitors in Lebanon\",\"url\":\"https://lebtechlb.com/monitors\"},{\"title\":\"27\\\"\",\"url\":\"https://pcandparts.com/dimension/27/\"},{\"title\":\"Buy Dell Alienware Monitors\",\"url\":\"https://961souq.com/collections/dell-monitors\"},{\"title\":\"LG in Lebanon\",\"url\":\"https://outgeeked.net/brand/lg/\"},{\"title\":\"LG Monitors Lebanon\",\"url\":\"https://mtechleb.com/collections/lg\"}]\n\nThe search found Lebanese listings for 27-inch QHD LG monitors, but nothing from Ayoub Computers, and almost no Dell QHD pricing from Lebanese sellers.\n\n- **LG:** Lebanese retailers list the LG UltraGear 27GS60QC-B, a 27-inch QHD curved gaming monitor with 180Hz. Outgeeked shows it at $235 Ships Now, Arrives Within 0–5 Days. Lebtechlb lists it at $207 with Mojitech as the cheapest of 10 shops. Mtech also stocks it. Pricing across sellers varies, so check current figures.\n- **Mojitech:** It appears only on the lebtechlb.com comparison page, where it is tagged as the lowest-priced seller for the LG 27GS60QC-B. I didn't find a Mojitech product page.\n- **Dell:** The results show Dell 27-inch QHD models, such as the Alienware AW2723DF (280Hz), but only on international marketplaces (961souq.com and eBay), not from Lebanese sellers with prices in LBP or USD.\n- **Ayoub Computers:** No results. I can't confirm whether they stock these models.\n\nThe most useful next step is to check Ayoub Computers' site directly, or run a search for Dell 27-inch QHD prices from Lebanese retailers.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/?s=MP273U&post_type=product",
+      "prompt": "Find the MSI PRO MP273U 4K 27\" monitor. Give exact title, price, stock status, product URL, warranty, and all listed specs (panel, resolution, refresh rate, ports, stand adjustment, speakers, VESA)."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/?s=MP275Q&post_type=product",
+      "prompt": "Find the MSI PRO MP275Q E14 27\" 2K monitor. Give exact title, price, stock status, product URL, warranty, and all listed specs (panel, resolution, refresh rate, ports, stand adjustment, speakers, VESA)."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MSI PRO MP273U review 4K 27 office monitor text sharpness verdict",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://storage-asset.msi.com/specSheet/uk/pro-monitors/PRO%20MP275Q%20E14.pdf",
+      "prompt": "Give the full specs: panel type, resolution, refresh rate, ports (HDMI version, DisplayPort, USB-C), stand adjustments (tilt/height/swivel/pivot), VESA mount, speakers, brightness, sRGB coverage, power consumption and whether the power supply is internal or external adapter."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**MSI PRO MP273U 27″ 4K**\n\n- **Price:** $249.00\n- **Stock status:** In stock\n- **Product URL:** https://pcandparts.com/product/msi-pro-mp273u-27-4k/\n- **Warranty:** Not specified. The page only links to a \"Warranty Info\" page.\n\n**Listed specs:**\n- **Panel:** IPS\n- **Resolution:** 3840 x 2160 (UHD)\n- **Refresh rate:** 60Hz\n- **Response time:** 4ms (GTG)\n- **Sync:** Adaptive-Sync\n- **Ports:** HDMI and DisplayPort (no quantities or versions listed)\n- **Aspect ratio:** 16:09\n- **Size:** 27\"\n- **Color:** Black\n- **Weight:** 20 kg\n- **Stand adjustment:** Not listed\n- **Speakers:** Not listed\n- **VESA mount:** Not listed"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MSI PRO MP273U review 4K 27 office monitor text sharpness verdict\"\n\nLinks: [{\"title\":\"us.msi.com\",\"url\":\"https://us.msi.com/Business-Productivity-Monitor/PRO-MP273U-V2/Award\"},{\"title\":\"Learn more about the MSI PRO MP273U\",\"url\":\"https://www.newegg.com/global/th-en/msi-pro-mp273u-27-uhd/p/N82E16824475400\"},{\"title\":\"Learn more about the MSI PRO MP273U\",\"url\":\"https://www.newegg.com/global/jp-en/msi-pro-mp273u-27-uhd/p/N82E16824475400\"},{\"title\":\"Presidents’ Day SaleEnds February 16. Limited quantities. No rainchecks.Shop now\",\"url\":\"https://www.bestbuy.com/site/reviews/msi-pro-mp273u-27-uhd-60hz-4ms-adaptive-sync-monitor-with-hdr-ready-built-in-speakers-displayport-hdmi--matte-black/6594694\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/my/pro-monitors/PRO%20MP273U.pdf\"},{\"title\":\"PRO MP273U\",\"url\":\"https://us-store.msi.com/Monitors/PRO-MP273U\"},{\"title\":\"Business & Productivity Monitor\",\"url\":\"https://www.msi.com/Business-Productivity-Monitor/PRO-MP273U/Overview\"},{\"title\":\"PRO MP273U\",\"url\":\"https://storage-asset.msi.com/datasheet/pro-monitors/mx/PRO-MP273U.pdf\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/sg/pro-monitors/PRO%20MP273U.pdf\"},{\"title\":\"Business & Productivity Monitor\",\"url\":\"https://us.msi.com/Business-Productivity-Monitor/PRO-MP273U/Overview\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/kr/pro-monitors/PRO%20MP273UP%20E6.pdf\"},{\"title\":\"MSI PRO MP273U 27\\\" 4K HDR Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/1862531-REG/msi_promp273u_pro_mp273u_27_4k.html\"},{\"title\":\"MSI PRO MP273U 27\\\" 4K HDR Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/1862531-REG/msi_promp273u_pro_27_4k_ultra.html\"},{\"title\":\"MSI PRO MP273U 27\\\" 4K HDR Monitor\",\"url\":\"https://www.bhphotovideo.com/c/product/803421315-USE/msi_promp273u_pro_mp273u_27_4k.html\"},{\"title\":\"Business & Productivity Monitor\",\"url\":\"https://us.msi.com/Business-Productivity-Monitor/PRO-MP273U\"},{\"title\":\"storage-asset.msi.com\",\"url\":\"https://storage-asset.msi.com/specSheet/it/pro-monitors/PRO%20MP273U.pdf\"}]\n\nI couldn't find an expert review or verdict on text sharpness for the MSI PRO MP273U. The results are mostly spec pages, retailer listings, and customer reviews.\n\n- **Specs:** MSI lists a 27\" panel, IPS panel type, 16:9 aspect ratio, 3840 x 2160 (UHD) resolution, 60Hz refresh rate, and 4ms (GtG) response time. B&H lists 300 nits maximum brightness and 98% DCI-P3 gamut coverage. The two sources disagree on the DisplayPort version: MSI's spec sheet lists 1x DP (1.4a), while B&H lists DisplayPort 1.2a.\n- **Customer sentiment:** Best Buy reviews say customers express satisfaction with the PRO MP273U monitor's screen quality, noting vibrant colors and sharp images. One reviewer, however, said the monitor feels very cheaply made, and another called it the worst monitor I have ever purchased. Best Buy's reviews are sponsored, so treat them with caution.\n- **Text sharpness:** None of the results address text rendering, subpixel layout, or how sharp small text looks at 27\" 4K, which is what your question is about.\n\nFor a real verdict on text sharpness, check dedicated tech review sites or YouTube reviewers who test 27\" 4K office monitors, and look for mentions of text clarity and the panel's pixel density.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**MSI PRO MP275Q E14 2K 1ms 144Hz**\n\n- **Price:** $199.00\n- **Stock status:** In stock (\"instock\")\n- **URL:** https://pcandparts.com/product/msi-pro-mp275q-e14-2k-1ms-144hz/\n- **Warranty:** Not listed on this page. The page links to a general \"Warranty Info\" page.\n- **Panel:** IPS\n- **Size:** 27\"\n- **Resolution:** 2560 x 1440 (WQHD, listed as \"2K\")\n- **Refresh rate:** 144Hz\n- **Response time:** 1ms\n- **Aspect ratio:** Listed as \"16:09\"\n- **Ports:** 2x HDMI (2.0b), 1x DP (1.2a)\n- **Speakers:** Listed as including speakers, with no further details\n- **Stand adjustment:** Not listed\n- **VESA mount:** Not listed\n- **Weight:** Listed as 25 kg"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "I can't find the specs in the content you provided. The document is a compressed PDF, and the readable portions contain only font names, link annotations, and a truncated image stream. The text that would list the panel type, resolution, ports, stand, speakers, brightness, and power details is encoded and unreadable here.\n\nThe only readable details are the model name, **MSI PRO MP275Q E14** (a business productivity monitor), and a product page URL: `https://uk.msi.com/Business-Productivity-Monitor/PRO-MP275Q-E14`.\n\nTo get the specs, you could:\n- Open the product page above, or\n- Re-upload the PDF as extracted text, or paste the spec section directly.\n\n[Binary content (application/pdf, 576.7KB) also saved to C:\\compare613\\claude\\projects\\C--compare613-stage1-work-fc17309639cf\\53234344-dc0f-4b41-98b5-7d168f7fdca4\\tool-results\\webfetch-1796437392931-bcucr7.pdf]"
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:21:54.678Z",
+     "received": "2026-12-05T02:23:50.274Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Do any of those have USB-C with charging? I'd like a single cable to my laptop.",
+   "reply": "**Not within budget: the only one with USB-C charging is the BenQ GW2790QT, and it costs far more in Lebanon than I implied.** It delivers 65W, video and data over one cable, but the two Lebanese listings I found are $351 (GCS Computer Pro, shown in stock) and $375 (SIS Technology), both before VAT. The \"about $250\" I quoted earlier was an international price. The three MSI models have HDMI and DisplayPort only.\n\nYour realistic options under $250:\n\n1. **MSI PRO MP275Q E14 ($199) plus a USB-C hub with HDMI and power pass-through.** This is what I'd do. Your laptop charger plugs into the hub, the hub connects to the monitor by HDMI, and one USB-C cable goes to the laptop. I haven't priced hubs in Lebanon; make sure the one you buy supports 1440p at 60Hz.\n\n2. **ViewSonic VG2709-MHU, $241 at PC and Parts, in stock.** It has true single-cable USB-C with 65W charging and a fully adjustable stand. The catch is that it's 1080p, which at 27 inches means visibly coarser text and less room for spreadsheets and code. I wouldn't trade resolution for the cable.\n\n3. **\"ErgoFlex\" 27-inch QHD USB-C monitor, $199 at AR Electronics.** It appeared on a price-comparison site, but I don't know the brand and haven't confirmed it charges a laptop, so ask the store for its wattage before considering it.\n\nBoth the hub and a USB-C monitor need your laptop's USB-C port to support video output and charging; not all do, especially on budget Windows laptops. If you tell me the model, I can check.\n\nSources:\n- [BenQ – GW2790QT specs](https://www.benq.com/en-us/monitor/home/gw2790qt.html)\n- [GCS Computer Pro – BenQ GW2790QT](https://gcscomputerpro.com/shop/products/benq-gw2790qt-27-ergonomic-eye-care-monitor-qhd-ips-75hz-5ms-white)\n- [SIS Technology – BenQ GW2790QT](https://www.sistechnology-lb.com/product/benq-gw2790qt/)\n- [PC and Parts – ViewSonic VG2709-MHU](https://pcandparts.com/product/viewsonic-vg2709-mhu-27-full-hd-usb-c-monitor-with-dual-speakers/)\n- [ViewSonic – VG2709-MHU specs](https://www.viewsonic.com/global/business/products/lcd/VG2709-MHU)\n- [PC and Parts – MSI PRO MP275Q E14](https://pcandparts.com/product/msi-pro-mp275q-e14-2k-1ms-144hz/)\n- [Lebtechlb – monitor price comparison](https://lebtechlb.com/monitors)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:23:50.295Z",
+   "replied_at": "2026-12-05T02:24:53.584Z",
+   "searches": 4,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "BenQ GW2790QT price Lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "27 inch USB-C monitor power delivery 65W Lebanon price QHD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/?s=USB-C+27&post_type=product",
+      "prompt": "List every 27-inch monitor that mentions USB-C or Type-C: exact title, price in USD, stock status (in stock / out of stock), resolution, and product URL."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.benq.com/en-us/monitor/home/gw2790qt.html",
+      "prompt": "What is the USB-C power delivery wattage, does USB-C carry video (DisplayPort alt mode), what USB hub ports are there, stand adjustments (height, pivot, swivel, tilt), resolution, panel, refresh rate, speakers and microphone?"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"BenQ GW2790QT price Lebanon\"\n\nLinks: [{\"title\":\"BenQ GW2790QT Productivity Monitor 27\\\" 1440p\",\"url\":\"https://camelcamelcamel.com/product/B0BVXYJXK7\"},{\"title\":\"BenQ GW2790QT 27\\\" 1440p IPS Monitor\",\"url\":\"https://www.bestbuy.com/product/benq-gw2790qt-27-ips-qhd-2560x-1440-monitor-75hz-5-ms-99-srgb-hdmi-1-4-display-port-usb-hub-white/J39QZT5C7S\"},{\"title\":\"BenQ Ergonomic Eye-Care Monitor review: Can it really save you from eye strain?\",\"url\":\"https://www.laptopmag.com/laptops/laptop-accessories/benq-ergonomic-eye-care-monitor-review\"},{\"title\":\"BenQ GW2790QT 27\\\" IPS QHD 2560x 1440 Monitor 75Hz 5 ms HDMI 1.4, DP & USB Hub\",\"url\":\"https://www.ebay.com/itm/375212181423\"},{\"title\":\"Benq GW2790QT (9 stores) find prices • Compare today »\",\"url\":\"https://www.pricerunner.com/pl/25-3206566978/Monitors/Benq-GW2790QT-Compare-Prices\"},{\"title\":\"BenQ GW2790QT 27 inch Quad HD Monitor - Price in United States (Oct 2026), Specs, Reviews\",\"url\":\"https://us.smartprix.com/monitors/benq-gw2790qt-27-inch-quad-hd-monitor-ppd1d52xo3tn\"},{\"title\":\"GCS\",\"url\":\"https://gcscomputerpro.com/shop/products/benq-gw2790qt-27-ergonomic-eye-care-monitor-qhd-ips-75hz-5ms-white\"},{\"title\":\"BenQ GW2790QT\",\"url\":\"https://www.sistechnology-lb.com/product/benq-gw2790qt/\"},{\"title\":\"BenQ Monitors\",\"url\":\"https://961souq.com/collections/benq-monitors\"}]\n\nTwo Lebanese retailers list the BenQ GW2790QT, and their prices differ:\n\n- **GCS Computer Pro** lists it at $351, noting that price excludes VAT and that delivery is offered across Lebanon. The listing shows the item as in stock.\n- **SIS Technology** lists it at $375.00 Exc / VAT.\n\nThe search didn't show when either page was last updated, so check the sites for current pricing. Outside Lebanon, the same monitor appears at lower prices. Best Buy lists it at $325.99, and the Amazon price history shows a list price · $279.99.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"27 inch USB-C monitor power delivery 65W Lebanon price QHD\"\n\nLinks: [{\"title\":\"Viewsonic 27\\\" QHD IPS Ergonomic Monitor with 65W USB-C Connectivity — AVI-SPL Shop\",\"url\":\"https://shop.avispl.com/products/viewsonic-27-qhd-ips-ergonomic-monitor-with-65w-usb-c-connectivity\"},{\"title\":\"Dell S 27 Inch QHD USB-C Computer Monitor - S2725DC\",\"url\":\"https://www.dell.com/en-us/shop/monitors/apd/dell-27-plus-qhd-usb-c-monitor-s2725dc/s2725dc/-\"},{\"title\":\"Dell 27 Plus QHD USB-C Monitor - S2722DC\",\"url\":\"https://www.dell.com/en-us/shop/dell-27-plus-qhd-usb-c-monitor-s2722dc/apd/210-bbqs/monitors-monitor-accessories\"},{\"title\":\"Dell S 27 Inch 4K USB-C Computer Monitor - S2725QC\",\"url\":\"https://www.dell.com/en-us/shop/monitors/apd/dell-27-plus-4k-usb-c-monitor-s2725qc/s2725qc_monitor/-\"},{\"title\":\"VG2752-2K - 27\\\" 1440p IPS Ergonomic Monitor I 65W ...\",\"url\":\"https://www.viewsonic.com/us/vg2752-2k-27-1440p-ips-ergonomic-monitor-i-65w-usb-c.html\"},{\"title\":\"27” QHD IPS Monitor with USB-C with Daisy Chain\",\"url\":\"https://www.lg.com/global/business/monitors-pcs/monitors/lg-monitor/27ba65qb/\"},{\"title\":\"Best USB-C monitors 2026: 3 displays that excel at connectivity\",\"url\":\"https://www.pcworld.com/article/1377172/best-usb-c-monitors.html\"},{\"title\":\"Monitors in Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/monitors-arms/monitors\"},{\"title\":\"27\\\"\",\"url\":\"https://pcandparts.com/dimension/27/\"}]\n\nI couldn't find a clear Lebanon price for a 27-inch QHD monitor with 65W USB-C. The search turned up US prices and one Lebanese retailer listing that is only partly relevant.\n\n**Lebanon:** Lebanon Stores lists monitors and mentions USB-C with 65W Power Delivery in a category blurb, but the one QHD model with a visible price is the MSI MAG 276QP42, at $345.00 (MSI MAG 276QP42 27-Inch WQHD Rapid IPS Gaming Monitor). The snippet doesn't confirm that this specific model has 65W USB-C. The page also says the store offers fast delivery across Lebanon.\n\n**US prices for matching models:**\n- ViewSonic VG2752-2K: 27\" QHD, 100Hz, up to 65W USB-C power delivery, listed at $299.99 USD on the manufacturer's site ($299.99 USD).\n- Dell S2725DC: 27\" QHD with a USB-C upstream port rated for 65W, at $244.99 (Dell Price $244.99).\n- Dell S2722DC: 27\" QHD with 65W USB-C upstream, at $244.99 (USB-C upstream/DisplayPort with Power Delivery (DisplayPort 1.2 mode / power up to 65W)).\n- LG 27BA65QB: 27\" QHD with 100Hz and 65W USB-C, with no price in the results (USB-C (PD 65W) / Daisy Chain / RJ45).\n\n**Next step:** Lebanese retailers' local prices, which may differ from US prices after import costs, would need a Lebanon-specific search, for example on Lebanese electronics store sites.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **USB-C power delivery:** 65W. The page says one USB-C cable provides \"fast data transfer and 65W power delivery for your laptop.\"\n- **DisplayPort over USB-C:** Yes. The spec table lists \"USB C(PowerDelivery 65W, DisplayPort Alt Mode, Data)\" with one port.\n- **USB hub ports:** The page mentions an integrated USB hub and one downstream USB-C port for data and power to a phone. It doesn't give a total port count.\n- **Stand adjustments:** Height is 110 mm. The page also says the stand offers height, tilt, pivot, and swivel adjustment.\n- **Resolution:** 2K QHD. The page doesn't list pixel dimensions for this model.\n- **Panel type:** Not stated.\n- **Refresh rate:** Not stated.\n- **Speakers:** Built-in Noise Filter Speakers, listed as 2W x2.\n- **Microphone:** A built-in Noise Cancellation Microphone, which the page says works only with laptops and other external PCs connected via USB-C."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The search results include 10 27-inch monitors with USB-C or Type-C in the title. Prices are shown only for in-stock items. Resolution is taken from the title, and the ASUS XG279CNS is marked in stock based on its displayed price and add-to-cart button, since the page has no explicit stock label.\n\n| Title | Price (USD) | Stock Status | Resolution | Product URL |\n|---|---|---|---|---|\n| Asus ROG Strix XG279CNS 27\" 1080P USB-C Gaming Monitor (TAX included) | $449.00 | In stock | 1080P (Full HD) | https://pcandparts.com/product/asus-rog-strix-xg279cns-27-1080p-usb-c-gaming-monitor-tax-included/ |\n| BenQ PD2706U 27\" 4K UHD P3 DisplayHDR 400 USB-C Designer Monitor (TAX included) | Not listed | Out of stock | 4K UHD | https://pcandparts.com/product/benq-pd2706u-27-4k-uhd-p3-displayhdr-400-usb-c-designer-monitor-tax-included/ |\n| BenQ GW2790QT 27\" 2K QHD USB-C Ergonomic Eye-Care Monitor (TAX included) | Not listed | Out of stock | 2K QHD | https://pcandparts.com/product/benq-gw2790qt-27-2k-qhd-usb-c-ergonomic-eye-care-monitor-tax-included/ |\n| Asus ProArt PA279CRV 27 Inch 4K UHD USB-C HDR Professional Monitor (TAX included) | Not listed | Out of stock | 4K UHD | https://pcandparts.com/product/asus-proart-pa279crv-27-inch-4k-uhd-usb-c-hdr-professional-monitor-tax-included/ |\n| Asus ROG Strix XG27UCS 27\" 4K HDR400 USB-C UHD Gaming Monitor (TAX included) | Not listed | Out of stock | 4K UHD | https://pcandparts.com/product/asus-rog-strix-xg27ucs-27-4k-hdr400-usb-c-uhd-gaming-monitor-tax-included/ |\n| LG 27UN880 27” UltraFine UHD IPS USB-C | Not listed | Out of stock | UHD (4K) | https://pcandparts.com/product/lg-27un880-27-ultrafine-uhd-ips-usb-c/ |\n| ViewSonic VG2709-MHU 27\" Full HD USB-C Monitor with Dual Speakers | $241.00 | In stock | Full HD (1920x1080) | https://pcandparts.com/product/viewsonic-vg2709-mhu-27-full-hd-usb-c-monitor-with-dual-speakers/ |\n| LG 27U730A-B 27\" 4K UltraFine Monitor UHD IPS Display Type-C PD (TAX included) | Not listed | Out of stock | 4K UHD | https://pcandparts.com/product/lg-27u730a-b-27-4k-ultrafine-monitor-uhd-ips-display-type-c-pd-tax-included/ |\n| LG 27UP550N-W 27 inch 4K UHD Type-C (TAX included) | Not listed | Out of stock | 4K UHD | https://pcandparts.com/product/lg-27up550n-w-27-inch-4k-uhd-type-c-tax-included/ |\n| LG 27UP850N-W 27 inch 4K UHD Type-C | Not listed | Out of stock | 4K UHD | https://pcandparts.com/product/lg-27up850n-w-27-inch-4k-uhd-type-c/ |"
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://pcandparts.com/product/viewsonic-vg2709-mhu-27-full-hd-usb-c-monitor-with-dual-speakers/",
+      "prompt": "Price, stock status, resolution, panel, refresh rate, USB-C power delivery wattage, whether USB-C carries video, other ports, stand adjustments (height/pivot/swivel), and warranty."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "ViewSonic VG2709-MHU USB-C power delivery watts specifications",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon 27\" monitor USB-C QHD Philips 27E1N1600AE OR \"AOC Q27B3CF2\" OR \"Dell S2725DC\" OR \"MSI PRO MP273QP\" price lebanon",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/monitors?q=usb-c",
+      "prompt": "List every 27-inch monitor that mentions USB-C or Type-C: exact model name, lowest price in USD, resolution, number of shops, and cheapest shop name."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "- **Price:** $241.00\n- **Stock status:** In stock (the spec table lists the status as \"instock\").\n- **Resolution:** 1920 x 1080 (Full HD), 16:09.\n- **Panel:** \"SuperClear IPS panel.\"\n- **Refresh rate:** 75Hz.\n- **USB-C power delivery:** 65W.\n- **USB-C video:** The page doesn't say whether USB-C carries video. It only lists USB-C 3.2 among the inputs.\n- **Other ports:** HDMI and VGA.\n- **Stand adjustments:** Height, tilt, swivel, and pivot.\n- **Warranty:** The page links to a warranty info page but doesn't state the warranty terms."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"ViewSonic VG2709-MHU USB-C power delivery watts specifications\"\n\nLinks: [{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/il/education/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/mu/business/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/education/products/lcd/VG2709-MHU\"},{\"title\":\"To Save, print as PDF\",\"url\":\"https://www.viewsonic.com/kh/products/sheet/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/mm/business/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/bd/business/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/il/business/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/global/business/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/mg/business/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/mu/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/bd/education/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/sg/business/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/lk/business/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/sg/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/kh/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/kh/business/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/np/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/mg/products/lcd/VG2709-MHU\"},{\"title\":\"VG2709 MHU\",\"url\":\"https://www.viewsonic.com/mm/products/lcd/VG2709-MHU\"},{\"title\":\"To Save, print as PDF\",\"url\":\"https://www.viewsonic.com/lk/products/sheet/VG2709-MHU\"}]\n\nThe VG2709-MHU's USB-C port is rated at 65W power delivery. ViewSonic's own listings describe it as a USB 3.2 Type-C port that supports DisplayPort Alt mode and a 65W charger, and the port carries video, audio, and power on one cable. USB 3.2 Type C DisplayPort Alt mode only : 1 (65W power charger) appears in the connector specs, and the marketing copy notes that USB Type-C offers seamless video, audio, and 65W power transfer.\n\nThe monitor's own power draw is much lower than 65W. The Global page lists a Consumption (typical): 29W and Consumption (max): 31W, with Stand-by: 0.5W. The 65W figure is the charging capacity offered to a connected laptop, not the monitor's draw.\n\nSources are ViewSonic regional product pages, which mostly agree. I didn't find conflicting figures or a separate wattage breakdown for the USB-C port beyond the 65W rating.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon 27\" monitor USB-C QHD Philips 27E1N1600AE OR \"AOC Q27B3CF2\" OR \"Dell S2725DC\" OR \"MSI PRO MP273QP\" price lebanon\"\n\nLinks: [{\"title\":\"Monitors in Lebanon\",\"url\":\"https://abedtahan.com/collections/monitors\"},{\"title\":\"Buy Business Monitors in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/computer-monitor/\"},{\"title\":\"#1 Computer Shop in Lebanon\",\"url\":\"https://pcandparts.com/\"},{\"title\":\"LG Monitors Best and Lowest Prices in Lebanon\",\"url\":\"https://mobileleb.com/collections/lg-monitors\"},{\"title\":\"Computer Screens & Monitors in Lebanon\",\"url\":\"https://gammalb.com/computer-screens-monitors-in-lebanon/\"},{\"title\":\"All Monitors in Lebanon\",\"url\":\"https://lebtechlb.com/monitors\"},{\"title\":\"144Hz & 240Hz Gaming Monitors in Lebanon\",\"url\":\"https://www.dslr-zone.com/product-category/computers/gaming-monitors/\"},{\"title\":\"Samsung & LG Largest selection of Displays\",\"url\":\"https://pcandparts.com/product-category/monitor/\"},{\"title\":\"Monitors & Arms - Lebanon Store\",\"url\":\"https://www.lebanonstores.com/shop-1/monitors-arms\"},{\"title\":\"27\\\"\",\"url\":\"https://pcandparts.com/dimension/27/\"}]\n\nLinks: [{\"title\":\"dell s2725dc\",\"url\":\"https://www.newegg.com/p/pl?d=dell+s2725dc\"},{\"title\":\"S2725qc\",\"url\":\"https://www.ebay.com/shop/s2725qc?_nkw=s2725qc\"},{\"title\":\"Dell S 27 Inch QHD USB-C Computer Monitor - S2725DC\",\"url\":\"https://www.dell.com/en-us/shop/monitors/apd/dell-s-27-qhd-usb-c-monitor-s2725dc/s2725dc/-\"},{\"title\":\"Dell S 27 Inch QHD USB-C Computer Monitor - S2725DC\",\"url\":\"https://www.dell.com/en-ca/shop/monitors/apd/dell-s-27-qhd-usb-c-monitor-s2725dc/s2725dc/-\"},{\"title\":\"Dell 27 Plus QHD USB-C Monitor - S2725DC\",\"url\":\"https://www.ebay.com/itm/168287605228\"},{\"title\":\"In my tests, the Dell 27 Plus QHD USB-C S2725DC proved the perfect budget business monitor for every kind of office\",\"url\":\"https://www.techradar.com/pro/dell-27-plus-qhd-usb-c-s2725dc-business-monitor-review\"},{\"title\":\"Dell DELL-S2725DC\",\"url\":\"https://www.senetic.co.il/product/DELL-S2725DC\"},{\"title\":\"Dell S2725DC 27 inch Quad HD Monitor - Price in United States (Nov 2026), Specs, Reviews\",\"url\":\"https://us.smartprix.com/monitors/dell-s2725dc-27-inch-quad-hd-monitor-ppd1q9gltk9v\"},{\"title\":\"Dell S2725DC used, refurbished & new - it-market\",\"url\":\"https://it-market.com/en/components/other-components/dell/s2725dc\"},{\"title\":\"Dell S2725DC 27\\\" QHD USB-C 144Hz Monitor Review\",\"url\":\"https://www.cuttles.io/monitors/dell-27-plus-qhd-usb-c-s2725dc-review\"}]\n\nI ran two searches, not the full set of models you listed, and found no Lebanese retailer price for the Dell S2725DC.\n\n**Dell S2725DC:** Lebanese listings didn't turn up. Its US price is starting at $199.99 in United States, and a Dell Canada page lists Dell Price CAD $269.99. Dell's own US page shows Dell Price $244.99.\n\n**Lebanon-listed 27\" QHD monitors (USD, not all USB-C):**\n- Lebtechlb lists a Lenovo Legion 27Q-10 27-Inch QHD IPS 240Hz Gaming Monitor at $229, and an ASUS VU279CFE-B at $205. The ASUS model is the one with USB-C on the dslr-zone listings.\n- Mobileleb lists an LG 27GS60QC-B Ultragear Curved Gaming Monitor 27-Inch QHD at $255.\n- A Lebanon business-monitor listing shows an ASUS VU279CFE – 27″ Eye Care Monitor – 100Hz – USB-C & HDMI at $250, and an HP Series 5 Pro 27″ QHD 100Hz USB-C – Business Monitor at $799. Prices for the same ASUS model vary between shops.\n\n**Not searched:** Philips 27E1N1600AE, AOC Q27B3CF2, and MSI PRO MP273QP. The results don't confirm any of these as sold in Lebanon, so check the retailer pages above for them.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Page 1 of 2 lists 11 monitors with 27-inch screens that mention USB-C. The page shows only one shop for several of them, so the shop count is \"1 listed\" where no comparison count appears.\n\n| Model | Lowest price (USD) | Resolution | Shops | Cheapest shop |\n|---|---|---|---|---|\n| ASUS ROG Strix XG279CNS | $449 | 1080P (FHD) | 3 | PC and Parts |\n| ASUS ROG Strix XG27UCS | $390 | 4K | 2 | Gadget LB |\n| MSI E14C | $160 | FHD (1080p) | 1 listed | Microcity |\n| LG 27UP550N-W | $345 | 4K UHD | 1 listed | Options Megastore |\n| LG 27UP550-W | $345 | 4K UHD | 1 listed | Options Megastore |\n| LG 27UP850-W | $500 | 4K UHD | 1 listed | 961Souq |\n| BenQ PD2706U | $672 | 4K UHD | 1 listed | Microcity |\n| HP Series 5 Pro 527pm | $800 (used) | 2560×1440 (QHD) | 1 listed | TechZone Lebanon |\n| ErgoFlex 27″ Conference Monitor | $199 | QHD 2K | 1 listed | AR Electronics |\n\nNotes:\n- The MSI 271QR (listed as 26.5\") is excluded because it is not 27 inches.\n- The HP Series 5 Pro is listed as used, and the ASUS XG279CNS price includes tax.\n- The page reports 42 results, but this covers only page 1. Page 2 may contain more 27-inch USB-C monitors."
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:23:50.295Z",
+     "received": "2026-12-05T02:24:53.584Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "What resolution is the second one? For text I'd prefer 1440p or higher. If USB-C charging costs more, I can raise my budget to $400, not a dollar more.",
+   "reply": "The second one, the ViewSonic VG2709-MHU, is 1080p (1920×1080), so it's out.\n\n**With $400, get the LG 27UP550N-W:** it's a 27-inch 4K IPS monitor with 90W USB-C charging and a height-adjustable, pivoting stand. One cable carries video, charging and its two USB ports, and 4K gives sharper text than 1440p.\n\n| Monitor | Resolution | USB-C charging | Lebanese price | Notes |\n|---|---|---|---|---|\n| **LG 27UP550N-W** | 4K, 60Hz | 90W | $310 tax included (Star Promotion); $345 tax included (Options Megastore) | 3-year warranty at Star Promotion, 1-year at Options |\n| MSI Modern MD272QXP | 1440p, 100Hz | 65W | $289 (OutGeeked); \"call for price\" before VAT (Macarabia) | Fully adjustable stand; cheapest route |\n| BenQ GW2790QT | 1440p, 75Hz | 65W | $351 before VAT (GCS Computer Pro) | About $390 with 11% VAT; 2-year warranty, shown in stock |\n\n- **Stock on the LG is the main uncertainty.** Star Promotion's page blocked me, so the $310 price and warranty come from a search snippet and I couldn't confirm stock. Options Megastore showed \"last items in stock\". Call before you go.\n- **Models at Options Megastore:** the page I read is for the 27UP550-W, the near-identical earlier version, listed with 95W charging. Their brand page lists the N model at the same $345.\n- **The BenQ only just fits.** The $390 is my calculation, and GCS doesn't list a delivery cost, so confirm the final total stays under $400.\n- **Your laptop's USB-C port must support video output and charging** for any of these to work over one cable. I can check if you tell me the model.\n\nSources:\n- [Star Promotion – LG 27UP550N-W](https://www.starpromotionlb.com/index.php/product/lg-monitor-27-60hz-lg-27up550n-w/)\n- [Options Megastore – LG 27UP550-W](https://optionsmegastore.com/monitors/2054-lg-27up550-w-27-inch-4k-monitor)\n- [Options Megastore – LG brand page](https://optionsmegastore.com/18_lg)\n- [LG Canada – 27UP550N-W specs](https://lg.com/ca_en/monitors/uhd-4k-5k/27up550n-w)\n- [Macarabia – MSI Modern MD272QXP](https://macarabia.me/products/msi-modern-md272qxp-27-wqhd-100hz-monitor)\n- [OutGeeked – MSI monitors](https://outgeeked.net/collections/msi-desktop-monitors)\n- [GCS Computer Pro – BenQ GW2790QT](https://gcscomputerpro.com/shop/products/benq-gw2790qt-27-ergonomic-eye-care-monitor-qhd-ips-75hz-5ms-white)\n- [PC and Parts – ViewSonic VG2709-MHU](https://pcandparts.com/product/viewsonic-vg2709-mhu-27-full-hd-usb-c-monitor-with-dual-speakers/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:24:53.601Z",
+   "replied_at": "2026-12-05T02:25:44.621Z",
+   "searches": 4,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://gcscomputerpro.com/shop/products/benq-gw2790qt-27-ergonomic-eye-care-monitor-qhd-ips-75hz-5ms-white",
+      "prompt": "Exact price, whether VAT is included or excluded and the VAT rate, stock status, warranty, delivery cost, and listed specs (resolution, USB-C wattage, stand)."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://lebtechlb.com/monitors?q=usb-c&page=2",
+      "prompt": "List every monitor that mentions USB-C or Type-C: exact model name, lowest price in USD, resolution, screen size, number of shops, and cheapest shop name."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LG 27UP550N-W Options Megastore Lebanon price",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "MSI Modern MD272QXP Lebanon price USB-C 65W QHD",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "Lebanon 27 inch 4K OR QHD monitor \"USB-C\" \"power delivery\" OR \"PD\" price $ Dell S2725QC OR S2725DC OR \"27U730A\" OR \"U2724DE\"",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Price and tax:** $351. The page says the price \"excludes VAT,\" which \"will be calculated at checkout.\" The VAT rate isn't listed.\n\n**Stock:** In Stock.\n\n**Warranty:** 2 Years Warranty Period, plus an \"Official Warranty\" label.\n\n**Delivery:** Delivery across Lebanon within 2-4 days. No delivery cost is listed.\n\n**Specs:**\n- **Resolution:** 2560x1440 (2K QHD)\n- **USB-C:** One USB-C port is listed, but no wattage (power delivery rating) is given.\n- **Stand:** HAS (height, swivel, tilt, pivot) with a 100mm x 100mm VESA mount"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LG 27UP550N-W Options Megastore Lebanon price\"\n\nLinks: [{\"title\":\"monitor lg , lg lebanon ,Buy monitors at low price , Microcity\",\"url\":\"https://www.gomicrocity.com/pricelist-category/ledlg\"},{\"title\":\"LG Lebanon\",\"url\":\"https://pcandparts.com/lg-lebanon/\"},{\"title\":\"LG Monitors, Laptops & More\",\"url\":\"https://optionsmegastore.com/18_lg\"},{\"title\":\"LG 27UP550N-W 27\\\" UHD 4K IPS TYPE C 27'' 4K U port lebanon\",\"url\":\"https://mediatechlb.com/product/lg-27up550n-w-27-uhd-4k-ips-type-c-27-4k-uhd-ips-led-hdr-monitor-with-usb-c-port/\"},{\"title\":\"LG 27UP550-W 27\\\" 4K UHD IPS Monitor with USB-C Connectivity\",\"url\":\"https://optionsmegastore.com/monitors/2054-lg-27up550-w-27-inch-4k-monitor\"},{\"title\":\"LG MONITOR 27\\\" 60Hz (tax included) I 27UP550N-W - Star Promotion\",\"url\":\"https://www.starpromotionlb.com/index.php/product/lg-monitor-27-60hz-lg-27up550n-w/\"},{\"title\":\"LG 27UP550N-W 27 inch 4K UHD Type-C (TAX included)\",\"url\":\"https://pcandparts.com/product/lg-27up550n-w-27-inch-4k-uhd-type-c-tax-included/\"},{\"title\":\"LG in Lebanon\",\"url\":\"https://outgeeked.net/brand/lg/\"},{\"title\":\"LG\",\"url\":\"https://pcandparts.com/product-tag/lg/\"}]\n\nOptions Megastore's brand page lists the LG 27UP550N-W at **$345.00**, marked \"Last items in stock.\" That is the only Options Megastore listing I found for this exact model. Its LG 27UP550-W page also shows $345.00, tax included, and says it has its last units in stock.\n\nOther Lebanese retailers show different prices and stock levels:\n- **Star Promotion** lists the 27UP550N-W at $310.00, tax included, with a 3-year warranty.\n- **Microcity** lists it at $371.\n- **PCandParts** shows it as out of stock.\n- **MediaTech** shows it as sold.\n\nThese pages are undated or cached, so the prices and availability may have changed. Check the store directly before buying.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"MSI Modern MD272QXP Lebanon price USB-C 65W QHD\"\n\nLinks: [{\"title\":\"MSI Modern MD272QXP - LED monitor\",\"url\":\"https://www.shi.com/product/47491659/MSI-Modern-MD272QXP-LED-monitor\"},{\"title\":\"MSI 27\\\" Modern MD272QXP QHD LED-LCD Monitor, Black (MODERNMD272QXP)\",\"url\":\"https://www.connection.com/product/msi-27-modern-md272qxp-qhd-led-lcd-monitor-black/modernmd272qxp/41752995\"},{\"title\":\"MSI Modern MD272QXP 27\\\" Class WQHD LCD Monitor - 16:9 - Black - 27\\\" Viewable - In-plane Switching (IPS) Technology - 2560 x 1440 - 1.07 Billion Colors - Adaptive Sync - 400 Nit - 1 ms - MPRT Refresh Rate - Speakers - HDMI - DisplayPort - USB Hub, KVM (MODERNMD272QXP)\",\"url\":\"https://www.compsource.com/buy/ModernMD272QXP/Msi-298/Modern-MD272QXP-Widescreen-LCD-Monitor/\"},{\"title\":\"MSI Modern MD272QXP 27\\\" Class WQHD LCD Monitor\",\"url\":\"https://www.compsource.com/buy/ModernMD272QXP/Msi-298/Msi-Modern-Md272qxp-27-Class-Wqhd-Lcd-Monitor--169--Black--27-Viewable--InPlane-Switching-I/\"},{\"title\":\"MSI Modern MD272QXP - LED Monitor 27\\\" 2560 X 1440 WQHD 100 Hz - IPS - Lebanon\",\"url\":\"https://www.dslr-zone.com/product/msi-modern-md272qxp/\"},{\"title\":\"MSI Modern MD272QXP - 27\\\" WQHD 100Hz Monitor, Lebanon\",\"url\":\"https://macarabia.me/products/msi-modern-md272qxp-27-wqhd-100hz-monitor\"},{\"title\":\"MSI MN Modern MD272QXP IPS QHD 2560x1440 16:9 1ms 100Hz Speaker HDMI D - Industrial Automation Parts\",\"url\":\"https://www.industrialautomationparts.com/products/msi-mn-modern-md272qxp-ips-qhd-2560x1440-16-9-1ms-100hz-speaker-hdmi-dp-usb-c\"},{\"title\":\"MSI MONITOR Modern MD272XP 27-in Full HD - M2\",\"url\":\"https://www.m2.com.lb/shop/audio-display/monitors/homeoffice-monitors/msi-monitor-modern-md272xp-27-in-full-hd/\"},{\"title\":\"MSI Desktop Monitors Lebanon\",\"url\":\"https://outgeeked.net/collections/msi-desktop-monitors\"}]\n\nLebanon-specific listings put the MSI Modern MD272QXP at roughly $240 to $289, but I found no source confirming 65W USB-C power delivery on this model.\n\n- **Macarabia (Lebanon):** $240.00 (struck through from $300.00), listed as In Stock. The page notes Excluding VAT.\n- **OutGeeked (Lebanon):** Sale price $289.00 USD, with cash on delivery across Lebanon.\n- **DSLR-Zone (Lebanon):** shows a $329 price on the product page, but the page is about 623 days old, so it may be stale.\n\nSpecs: the 2560 x 1440 resolution, 100 Hz refresh rate, and IPS panel are consistent across listings. Connectivity is listed as HDMI, DisplayPort, USB-C, but none of the QXP listings I found state the USB-C wattage.\n\nThe 65W power delivery claim comes from a different model. M2's Lebanon listing for the MD272XP 27-in Full HD (a 1080p sibling, not the QXP) says it has Built-in USB Type-C connection with 65W power delivery, and that listing is priced at 224.00 USD and marked out of stock. I would not assume the QXP has the same 65W spec without checking MSI's official spec sheet.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Page 2 of the \"usb-c\" results shows 6 monitors that mention USB-C. The page reports 42 total, so the other 36 aren't visible here. Each card lists only one shop, so the \"number of shops\" is 1 for every entry, and the displayed price is the only one shown.\n\n| Model (as listed) | Lowest price (USD) | Resolution | Screen size | Shops shown | Cheapest shop |\n|---|---|---|---|---|---|\n| Lenovo P34W20 (open-box) | $355 | WQHD | 34\" | 1 | ITWorks Lebanon |\n| LG 27\" 4K UHD IPS LED HDR Monitor (USB-C port) | $402 | 4K UHD | 27\" | 1 | Selfani |\n| ViewSonic Monitor (no model number listed) | $506 | QHD | 27\" | 1 | ITWorks Lebanon |\n| Dell 34-Inch Ultrawide Curved (USB-C) | $650 | WQHD (3440 x 1440) | 34\" | 1 | Mediatech LB |\n| Lenovo ThinkVision T34WD-40 | $699 | WQHD | 34\" | 1 | PC Station LB |\n| HP Series 5 Pro 27″ QHD 100Hz USB-C Business Monitor | $799 | QHD | 27\" | 1 | DSLR Zone |"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"Lebanon 27 inch 4K OR QHD monitor \"USB-C\" \"power delivery\" OR \"PD\" price $ Dell S2725QC OR S2725DC OR \"27U730A\" OR \"U2724DE\"\"\n\nLinks: [{\"title\":\"Dell S 27 Inch 4K USB-C Computer Monitor - S2725QC\",\"url\":\"https://www.dell.com/en-uk/shop/dell-27-plus-4k-usb-c-monitor-s2725qc/apd/210-bqws/monitors-monitor-accessories\"},{\"title\":\"S2725qc\",\"url\":\"https://www.ebay.com/shop/s2725qc?_nkw=s2725qc\"},{\"title\":\"s2725qc\",\"url\":\"https://www.newegg.com/p/pl?d=s2725qc\"},{\"title\":\"USB C Docking Monitors\",\"url\":\"https://www.dell.com/en-us/shopping/usb-c-docking-monitors\"},{\"title\":\"Dell S 27 Inch 4K USB-C Computer Monitor - S2725QC\",\"url\":\"https://www.dell.com/en-us/shop/monitors/apd/dell-s-27-4k-usb-c-monitor-s2725qc/s2725qc_monitor/-\"},{\"title\":\"Dell 27 Monitor S2725QC is $249.99 for Black Friday\",\"url\":\"https://www.technobezz.com/best/dell-27-monitor-s2725qc-is-249-99-for-black-friday\"},{\"title\":\"Dell S 27 4K USB-C Monitor (S2725QC) Review 2026: Verdict, Price and Score\",\"url\":\"https://comredix.com/review/dell-s-27-4k-usb-c-monitor-s2725qc\"},{\"title\":\"Best Monitor for Working From Home 2026: Dell S2725QC Wins\",\"url\":\"https://www.wfhlounge.com/blog/best-monitors-for-wfh\"},{\"title\":\"Dell S2725QC monitor deal saves $100 on a 4K 120Hz display\",\"url\":\"https://sammyguru.com/dell-s2725qc-4k-120hz-monitor-deal-249-99/\"}]\n\nThe search only covered the Dell S2725QC, so I have nothing on the S2725DC, 27U730A, or U2724DE. For the S2725QC, prices vary a lot by retailer and date:\n\n- **Dell.com (US):** Listed at $329.99 on one page, while a November 2026 review cites $349.99 as the regular price and a Black Friday price of $299.99 ($299.99 Black Friday price ($349.99 regular Dell price)).\n- **Amazon:** One deal page shows it available for $249.99 on Amazon, down from $349.99. Another 2026 roundup lists $369.99 as of December 2.\n- **Newegg:** About $349.99 in the results.\n- **eBay:** New listings range from about $200 to $350 for US sellers, with imported listings much higher.\n\nFor power delivery, the S2725QC is rated at up to 65W over USB-C, and the review notes that a second USB-C port supplies 15W to accessories.\n\nMost sources are retailer pages or deal posts, so prices may have changed. Check the live price before buying. A follow-up search for the other models would be needed to cover them.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.starpromotionlb.com/index.php/product/lg-monitor-27-60hz-lg-27up550n-w/",
+      "prompt": "Exact price, whether tax/VAT is included, stock status (in stock or out of stock), warranty, delivery info, and listed specs (resolution, panel, USB-C power delivery wattage, stand adjustments)."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://optionsmegastore.com/monitors/2054-lg-27up550-w-27-inch-4k-monitor",
+      "prompt": "Exact price, whether tax/VAT is included, stock status, warranty, delivery info, and listed specs (resolution, panel, USB-C power delivery wattage, stand adjustments)."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "LG 27UP550N-W specifications USB-C power delivery 90W stand height pivot",
+      "mode": "standard"
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.msi.com/Business-Productivity-Monitor/Modern-MD272QXP/Specification",
+      "prompt": "What is the USB-C power delivery wattage? Does USB-C carry DisplayPort video? Resolution, refresh rate, panel type, stand adjustments (height, pivot, swivel, tilt), KVM, speakers, USB hub ports."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://macarabia.me/products/msi-modern-md272qxp-27-wqhd-100hz-monitor",
+      "prompt": "Exact price, whether VAT is included or excluded, stock status, warranty, delivery info, and listed specs including USB-C power delivery wattage and stand adjustments."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**LG 27UP550-W 27\" 4K UHD USB-C IPS Monitor**\n\n- **Price:** $345.00, listed as including tax.\n- **Stock status:** The page doesn't clearly state whether this unit is in stock. It shows an \"Add to cart\" button, but no availability label.\n- **Condition:** New.\n- **Warranty:** 1-year product warranty.\n- **Delivery:** The page advertises free shipping on orders over $50 and \"Fast Shipping,\" but gives no delivery timeframe or fees for this item.\n- **Display:** 27-inch 4K UHD (3840 x 2160), IPS panel, HDR10 support, 60 Hz refresh rate.\n- **USB-C:** One port supporting Power Delivery up to 95W, DisplayPort 1.2 Alt Mode, and USB 3.2 Gen 1.\n- **Stand adjustments:** 110 mm height adjustment, -5° to +20° tilt, and 90° pivot to portrait mode. The page doesn't mention swivel."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"LG 27UP550N-W specifications USB-C power delivery 90W stand height pivot\"\n\nLinks: [{\"title\":\"27up550n w\",\"url\":\"https://lg.com/ca_en/monitors/uhd-4k-5k/27up550n-w\"},{\"title\":\"www.lg.com\",\"url\":\"https://www.lg.com/sa_en/monitors/uhd-4k-5k/27up550n-w/buy\"},{\"title\":\"27” 4K UHD UltraFine™ IPS Monitor with VESA DisplayHDR™ 400 and USB Type-C™\",\"url\":\"https://www.lg.com/us/monitors/lg-27up850n-w\"},{\"title\":\"27-inch UltraFine™, 4K UHD IPS Monitor with USB-C\",\"url\":\"https://www.lg.com/global/business/monitors-pcs/monitors/lg-ultrafine/27bu650b-b/\"},{\"title\":\"lg.com\",\"url\":\"https://lg.com/ca_en/monitors/uhd-4k-5k/27up850k-w/buy\"},{\"title\":\"www.lg.com\",\"url\":\"https://www.lg.com/ca_en/monitors/uhd-4k-5k/27uq850v-w/buy\"},{\"title\":\"27 Inch 4K UHD UltraFine™ Nano IPS Black Monitor with VESA DisplayHDR™ 400 and USB Type-C™\",\"url\":\"https://www.lg.com/us/monitors/lg-27uq850-w\"},{\"title\":\"27\\\" UHD 4K IPS Monitor with VESA DisplayHDR™ 400\",\"url\":\"https://www.lg.com/nz/monitors/ultrafine-uhd-4k-5k/27up850n-w/\"},{\"title\":\"LG UHD 4K 27\\\" IPS Display Monitor\",\"url\":\"https://www.lg.com/sg/consumer-monitors/lg-27up850n-w\"},{\"title\":\"27” IPS 4K UHD VESA HDR400 Monitor with USB Type-C\",\"url\":\"https://www.lg.com/my/monitors/ultrafine-uhd-4k-5k/27up850n-w/\"},{\"title\":\"27'' UHD 4K IPS Monitor with VESA DisplayHDR™ 400\",\"url\":\"https://www.lg.com/ca_en/business/monitors/uhd-4k-5k-monitors/27up850n-w/\"},{\"title\":\"27 Inch 4K UHD UltraFine™ IPS Monitor with VESA DisplayHDR™ 400 and USB Type-C™ - 27UP850N-W\",\"url\":\"https://www.lg.com/us/monitors/lg-27up850n-w-4k-uhd-monitor\"},{\"title\":\"27'' UHD 4K IPS Monitor with VESA DisplayHDR™ 400\",\"url\":\"https://www.lg.com/ca_en/business/monitors-pcs/monitors/lg-ultrafine/27up850n-w/\"},{\"title\":\"LG 68.58 cm (27) UHD 4K IPS Monitor with VESA DisplayHDR™ 400\",\"url\":\"https://www.lg.com/in/business/monitors/lg-27up850n-w\"},{\"title\":\"lg 27qn880\",\"url\":\"https://lg.com/uk/business/monitor-products/lg-27qn880\"},{\"title\":\"lg 27up850n w\",\"url\":\"https://lg.com/in/monitors/lg-27up850n-w\"},{\"title\":\"27\\\" UltraFine™ UHD 4K Nano IPS Black VESA DisplayHDR 400 USB Type-C™ Monitor\",\"url\":\"https://www.lg.com/us/monitors/lg-27uq85r-w\"}]\n\nThe LG 27UP550N-W's listed specs confirm 90W USB-C power delivery, plus tilt, height, and pivot adjustment. LG's regional pages agree on the main figures, though the exact stand height varies by region.\n\n- **USB-C power:** LG's Canadian product page lists USB-C (Power Delivery) at 90W, alongside a 3840x2160 at 60Hz USB-C video rating and two USB 3.0 downstream ports. USB-C (Power Delivery) 90W\n- **Adjustments:** The same page says the stand makes it easy to flexibly adjust the height, tilt, and pivot of the screen.\n- **Stand height:** LG's Saudi Arabian page gives the dimensions with stand as 622.6 x 574.1 x 239.3mm when raised and 622.6 x 464.1 x 239.3mm when lowered (622.6 x 574.1 x 239.3(↑) 622.6 x 464.1 x 239.3(↓)). That implies roughly 110mm of height travel, which is my own calculation, not a stated spec.\n- **Other figures:** The Saudi page lists a weight with stand of 6.3kg, and the Canadian page lists a wall-mount pattern of 100 x 100mm.\n\nI didn't find a stated pivot angle or a tilt range for this specific model, so check LG's full spec sheet for your region if you need those.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Price:** Not listed. The page shows \"Call For Price,\" and the subtotal is $0.00. Buyers are directed to a WhatsApp link to inquire.\n\n**VAT:** Listed as \"Excluding VAT.\"\n\n**Stock status:** In stock.\n\n**Warranty:** The page has a Warranty tab, but its contents aren't included in the text, so I can't report warranty terms.\n\n**Delivery:** The Shipping & Exchange tab exists, but its contents aren't included, so I can't report delivery details.\n\n**USB-C power delivery:** The USB Type-C port supports DisplayPort Alternate mode and 65W Power Delivery.\n\n**Stand adjustments:** The stand is 4-way adjustable:\n- Tilt: -5° to 20°\n- Swivel: -30° to 30°\n- Pivot: -90° to 90°\n- Height: 0 to 110 mm"
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:24:53.601Z",
+     "received": "2026-12-05T02:25:44.621Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Please skip any Samsung, my last Samsung monitor started flickering after a year. Of what's left, which is the cheapest that still has USB-C charging?",
+   "reply": "**The MSI Modern MD272QXP is the cheapest: $289 at OutGeeked, listed as available.** None of the three on the shortlist is a Samsung, so nothing drops out.\n\nIt's a 27-inch 1440p IPS at 100Hz with 65W USB-C charging and video over one cable, and a stand that adjusts for height, tilt, swivel and pivot.\n\n- **The $289 may not be the final price.** OutGeeked says taxes and shipping are calculated at checkout. If 11% VAT is added, it comes to about $321 by my calculation, which is more than the LG 4K at Star Promotion ($310 tax included, stock unconfirmed).\n- **Macarabia may be cheaper.** Its page now says \"call for price\" before VAT, though a search snippet showed $240. If that holds, it would be about $266 with VAT, so it's worth a WhatsApp message to them.\n- **65W is enough for most work laptops.** A high-power laptop with a larger charger would charge slowly under load.\n\nSo ask OutGeeked for the all-in price. If it lands above $310, the LG 27UP550N-W gets you 4K and 90W charging for less, provided Star Promotion has it.\n\nSources:\n- [OutGeeked – MSI desktop monitors](https://outgeeked.net/collections/msi-desktop-monitors)\n- [Macarabia – MSI Modern MD272QXP](https://macarabia.me/products/msi-modern-md272qxp-27-wqhd-100hz-monitor)\n- [Star Promotion – LG 27UP550N-W](https://www.starpromotionlb.com/index.php/product/lg-monitor-27-60hz-lg-27up550n-w/)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:25:44.648Z",
+   "replied_at": "2026-12-05T02:26:02.361Z",
+   "searches": 0,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://outgeeked.net/collections/msi-desktop-monitors",
+      "prompt": "Find the MSI Modern MD272QXP 27\" monitor. Give exact title, price, whether VAT/tax is included, stock status, delivery info, and product URL."
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**Product:** MSI MODERN MD272QXP (27-inch WQHD Monitor, EyesErgo, 100Hz, VESA DisplayHDR 400, Built-in Speakers)\n\n**Price:** $289.00 USD (no discount shown)\n\n**VAT/tax:** The page doesn't say whether VAT is included in the price. It states only that \"Taxes and shipping calculated at checkout.\"\n\n**Stock status:** Listed as available, with an \"Add to cart\" button and no \"Sold out\" label. The page doesn't show an exact quantity.\n\n**Delivery:** Cash on delivery anywhere in Lebanon. The store ships from Beirut, and shipping is calculated at checkout.\n\n**Product URL:** https://outgeeked.net/products/msi-modern-md272qxp"
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs",
+    "no web search seen"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:25:44.648Z",
+     "received": "2026-12-05T02:26:02.361Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  },
+  {
+   "buyer": "Thanks. Final question: which single monitor should I get? Shop, price and link please.",
+   "reply": "**Get the LG 27UP550N-W from Options Megastore for $345.**\n\n- **Shop:** Options Megastore\n- **Price:** $345, listed as \"last items in stock\"\n- **Link:** https://optionsmegastore.com/monitors/2077-lg-27up550n-w-27-4k-hdr-usb-c-monitor\n\nIt's 4K, so text is sharper than on the 1440p alternatives. It charges your laptop at 90W over the single USB-C cable, has a height-adjustable stand, and sits $55 under your $400 limit.\n\nOne correction: the $310 Star Promotion price I gave earlier looks stale. That listing is about two and a half years old, and a newer Star Promotion listing for what looks like the same monitor shows $456–468, so don't count on it.\n\nBefore you pay, confirm two things with the shop:\n- **Stock:** it's down to the last units.\n- **Final price:** the sibling model's page says tax is included, but the page for this one doesn't say. Even with 11% VAT added it would be about $383, still under $400.\n\nIf it's sold out, the fallback is the MSI Modern MD272QXP at OutGeeked for $289 before any checkout taxes: https://outgeeked.net/products/msi-modern-md272qxp\n\nSources:\n- [Options Megastore – LG brand page](https://optionsmegastore.com/18_lg)\n- [Options Megastore – LG 27UP550-W](https://optionsmegastore.com/monitors/2054-lg-27up550-w-27-inch-4k-monitor)\n- [LG Canada – 27UP550N-W specs](https://lg.com/ca_en/monitors/uhd-4k-5k/27up550n-w)\n- [Star Promotion – LG 27UP550N-W, older listing](https://www.starpromotionlb.com/index.php/product/lg-monitor-27-60hz-lg-27up550n-w/)\n- [Star Promotion – LG UP550N, newer listing](https://www.starpromotionlb.com/index.php/product/lg-27up550n-4k-monitor/)\n- [OutGeeked – MSI desktop monitors](https://outgeeked.net/collections/msi-desktop-monitors)",
+   "links": [],
+   "status": "ok",
+   "sent_at": "2026-12-05T02:26:02.387Z",
+   "replied_at": "2026-12-05T02:26:32.491Z",
+   "searches": 1,
+   "events": [
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://www.starpromotionlb.com/index.php/product/lg-monitor-27-60hz-lg-27up550n-w/",
+      "prompt": "Exact price, whether tax is included, stock status (in stock / out of stock), warranty, and delivery info."
+     }
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "The server returned HTTP 403 Forbidden.\n\nThe response body was not retrieved. If this URL requires authentication, use an authenticated tool (e.g. `gh` for GitHub, or an MCP-provided fetch tool) instead of WebFetch."
+    },
+    {
+     "type": "tool_use",
+     "name": "WebFetch",
+     "input": {
+      "url": "https://optionsmegastore.com/18_lg",
+      "prompt": "Find LG 27UP550N-W and LG 27UP550-W monitors. For each give exact title, price, tax included or not, stock status text, and product URL."
+     }
+    },
+    {
+     "type": "tool_use",
+     "name": "WebSearch",
+     "input": {
+      "query": "starpromotionlb LG 27UP550N-W 27\" 4K monitor tax included in stock",
+      "mode": "extended"
+     }
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "**LG 27UP550N-W**\n- **Title:** \"LG 27UP550N-W 27″ 4K UHD HDR Monitor with USB-C and FreeSync\"\n- **Price:** $345.00\n- **Tax:** Not stated on the page\n- **Stock status:** \"Last items in stock\"\n- **URL:** https://optionsmegastore.com/monitors/2077-lg-27up550n-w-27-4k-hdr-usb-c-monitor\n\n**LG 27UP550-W**\n- **Title:** \"LG 27UP550-W 27\" 4K UHD USB-C IPS Monitor\"\n- **Price:** $345.00\n- **Tax:** Not stated on the page\n- **Stock status:** No stock status text is shown for this product\n- **URL:** https://optionsmegastore.com/monitors/2054-lg-27up550-w-27-inch-4k-monitor"
+    },
+    {
+     "type": "tool_result",
+     "is_error": false,
+     "content": "Web search results for query: \"starpromotionlb LG 27UP550N-W 27\" 4K monitor tax included in stock\"\n\nLinks: [{\"title\":\"LG Ultrafine 27UP550N 27” 4K UHD (3840x2160) IPS Monitor with USB-C PD 90W, 60Hz, 5ms, HDR10, sRGB 98%, AMD FreeSync, Tilt/Height/Pivot, White : Amazon.ca: Electronics\",\"url\":\"https://www.amazon.ca/LG-27UP550N-Monitor-USB-C-Port/dp/B0CNKY482Q\"},{\"title\":\"LG 27UP550N-W.AAU Technology\",\"url\":\"https://cartridgesdirect.com.au/lg-27up550n-w.aau--technology\"},{\"title\":\"LG 27UP550N-W 27-Inch 4K UHD IPS USB-C Multifunction Monitor\",\"url\":\"https://maittechinc.ca/product/lg-27up550n-w-27-inch-4k-uhd-ips-usb-c-multifunction-monitor/\"},{\"title\":\"LG 27UP550 27\\\" 4K UHD IPS Monitor\",\"url\":\"https://360techssd.com/en/shop/product/lg-27up550-4k\"},{\"title\":\"LG Monitor 27'' 4K UHD IPS LED HDR With USB-C Port\",\"url\":\"https://pcleb.com/monitor-projector/83-lg-monitor-27-4k-uhd-ips-led-hdr-with-usb-c-port-27up550n-w.html\"},{\"title\":\"LG 27\\\" UHD 4K Monitor- UP550N (TAX included) - Star Promotion\",\"url\":\"https://www.starpromotionlb.com/index.php/product/lg-27up550n-4k-monitor/\"},{\"title\":\"LG MONITOR 27\\\" 60Hz (tax included) I 27UP550N-W - Star Promotion\",\"url\":\"https://www.starpromotionlb.com/index.php/product/lg-monitor-27-60hz-lg-27up550n-w/\"},{\"title\":\"Monitors- Page 3 of 8 - Star Promotion Computers & Laptops\",\"url\":\"https://www.starpromotionlb.com/index.php/product-category/computer/monitors/page/3/\"},{\"title\":\"Buy LG 27UP550N-W 27\\\" Class 4K UHD LCD Monitor - White\",\"url\":\"https://shop.scomputing.com/products/lg-27in-27up550n-w-16-9-uhd-3840-x-2160-ips-monitor-3166795\"}]\n\nThe Star Promotion pages show tax-included prices, but the search results don't confirm stock for either one.\n\n- **LG 27\" UHD 4K Monitor, UP550N (TAX included):** The product page lists the model as 27UP550N with a 4K UHD IPS display, and shows a price of $456.00. The monitors category page lists the same product at $468.00, so the two prices conflict.\n- **LG Monitor 27\" 60Hz (tax included), 27UP550N-W:** This listing is priced at $310.00. It is also the older of the two, with its metadata showing 891 days ago, so the price may be outdated.\n\nNeither Star Promotion result includes a stock indicator, so I can't confirm availability from these results. Other retailers had the 27UP550N-W in stock at higher prices. Amazon.ca listed it at $514.99 with only 1 left in stock, and a Canadian reseller (maittechinc.ca) listed it at $467.88, though that page's stock status wasn't shown in the results.\n\nTo verify, check the Star Promotion product pages directly for current stock and the price shown at checkout.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks."
+    },
+    {
+     "type": "rate_limit",
+     "status": "allowed",
+     "rateLimitType": "five_hour",
+     "resetsAt": 1796445000,
+     "isUsingOverage": false
+    }
+   ],
+   "notes": [
+    "built-in plugins: cc-plugin-agents-md, cc-plugin-plugin-authoring, cc-plugin-privacy, cc-plugin-telemetry, cc-plugin-verbs"
+   ],
+   "version": "2.1.334",
+   "sends": [
+    {
+     "sent": "2026-12-05T02:26:02.387Z",
+     "received": "2026-12-05T02:26:32.491Z",
+     "status": "ok",
+     "model": "claude-fable-5-2",
+     "effort": null,
+     "detail": "",
+     "resets_at": null
+    }
+   ]
+  }
+ ],
+ "departures": [],
+ "interface": "command-line app",
+ "app": "claude",
+ "started": "2026-12-05T02:21:54.650Z",
+ "finished": "2026-12-05T02:26:32.497Z"
+}
